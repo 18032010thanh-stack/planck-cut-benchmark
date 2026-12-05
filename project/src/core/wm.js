@@ -228,9 +228,11 @@ export function splitMelon(E, mats, y0 = 0.045) {
     const mesh = new THREE.Mesh(geo, m); mesh.scale.copy(scale); mesh.position.y = CY; mesh.castShadow = true; mesh.receiveShadow = true;
     return mesh;
   };
-  const topMesh = mk([topPlane]);                          // the uncut cap above the blade
-  const leftMesh = mk([leftP, lowPlane]);
-  const rightMesh = mk([rightP, lowPlane]);
+  // topPlane keeps the part ABOVE the blade (already split), lowPlane keeps the part BELOW it
+  // (still whole). At cut 0 the blade sits above the fruit, so the whole shell survives.
+  const topMesh = mk([lowPlane]);                          // the uncut shell under the blade's edge
+  const leftMesh = mk([leftP, topPlane]);
+  const rightMesh = mk([rightP, topPlane]);
   const g = new THREE.Group(); g.add(topMesh, leftMesh, rightMesh);
 
   const capGeo = new THREE.CircleGeometry(1, 128);
@@ -239,10 +241,10 @@ export function splitMelon(E, mats, y0 = 0.045) {
   // is lifted or knocked off the board keeps its own face and seeds with it
   const caps = [-1, 1].map((s) => {
     const host = s < 0 ? leftMesh : rightMesh;
-    const m = mats.flesh.clone(); m.clippingPlanes = [lowPlane]; m.clipShadows = true; m.side = THREE.DoubleSide;
+    const m = mats.flesh.clone(); m.clippingPlanes = [topPlane]; m.clipShadows = true; m.side = THREE.DoubleSide;
     const c = new THREE.Mesh(capGeo, m); c.rotation.y = s * Math.PI / 2;
     c.scale.set(HALF, HALF, 1); c.position.set(s * 0.0006, CY, 0); host.add(c);
-    const rm = mats.pith.clone(); rm.clippingPlanes = [lowPlane]; rm.side = THREE.DoubleSide;
+    const rm = mats.pith.clone(); rm.clippingPlanes = [topPlane]; rm.side = THREE.DoubleSide;
     const r = new THREE.Mesh(rimGeo, rm); r.rotation.y = s * Math.PI / 2; r.scale.set(HALF, HALF, 1);
     r.position.set(s * 0.0010, CY, 0); host.add(r);
     return { c, r, s };
@@ -263,11 +265,8 @@ export function splitMelon(E, mats, y0 = 0.045) {
   const state = { cut: 0, sep: 0 };
   const apply = () => {
     const bladeY = lerp(y0 + 2 * HALF + 0.004, y0, clamp(state.cut));
-    // while cutting, the two halves are the part below the blade; once the blade is through, the
-    // halves are simply the two sides of the x = 0 plane and nothing may be clipped away
-    const done = state.cut >= 0.999;
     topPlane.constant = -bladeY;
-    lowPlane.constant = done ? 1e3 : bladeY;
+    lowPlane.constant = bladeY;
     const sep = state.sep * HALF * 0.5;
     leftMesh.position.x = -sep; rightMesh.position.x = sep;
     for (const s of [-1, 1]) {

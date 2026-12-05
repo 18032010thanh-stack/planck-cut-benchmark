@@ -112,8 +112,8 @@ export function buildShots(E) {
     // once the blade is through, the far half is pushed away to the right and tips over, leaving the
     // kept half standing with its fresh face to the lens
     const away = eio(seg(t, c1 + 0.34, c1 + 1.15));
-    melon.halves.right.position.set(away * 0.30, away * 0.01, away * 0.02);
-    melon.halves.right.rotation.set(0, 0, away * 0.26);
+    melon.halves.right.position.set(away * 0.03, away * 0.01, -away * 0.34);
+    melon.halves.right.rotation.set(away * -0.30, 0, 0);
     const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
     knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
@@ -209,13 +209,15 @@ export function buildShots(E) {
     mont.position.y = BOARD + s / 2;
     mont.rotation.y = p * 1.5;
     // the camera only glides part of the way (the piece really does get smaller on screen)
-    const zoom = Math.pow(s / 0.04, 0.45);
-    wood2.repeat.set(1.6 / zoom, 1.1 / zoom);
-    cam.position.set(0.05, BOARD + 0.16 + 0.30 * zoom, 0.62 * zoom + 0.004);
-    cam.lookAt(0, BOARD + 0.006 + 0.02 * zoom, 0);
-    // the blade keeps its real size (it is one physical knife, not a shrinking prop)
+    // the camera follows the piece but not all the way, so it visibly shrinks on screen
+    const dd = Math.max(1.33 * Math.sqrt(s), 0.05);
+    wood2.repeat.set(1.7 / dd, 1.2 / dd);
+    cam.position.set(0.42 * dd, BOARD + s * 0.5 + 0.40 * dd, 0.80 * dd);
+    cam.lookAt(0, BOARD + s * 0.5, 0);
+    // one physical knife, scaled to the world it is cutting in
+    const ks = 0.18 * (s / 0.04);
     const flash = (p * 3) % 1;
-    knifePose(kn2, { x: -0.19, y: BOARD + 0.085, z: 0.02, ry: 0, scale: 0.55, show: flash < 0.22 });
+    knifePose(kn2, { x: 0, y: BOARD + s * 1.15, z: s * 0.55, ry: Math.PI / 2, scale: ks, show: flash < 0.22 });
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + s / 2, 0)), 0.0016)); blit();
     const kk = Math.round(kf);
     drawHud({ stage: '04', title: 'EVERY CUT 8x SMALLER', k: kk });
