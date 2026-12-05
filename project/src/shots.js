@@ -211,7 +211,7 @@ export function buildShots(E) {
     mont.rotation.y = p * 1.5;
     // the camera only glides part of the way (the piece really does get smaller on screen)
     // the camera follows the piece but not all the way, so it visibly shrinks on screen
-    const dd = Math.max(1.68 * Math.pow(s, 0.54), 0.05);
+    const dd = Math.max(1.30 * Math.pow(s, 0.52), 0.045);
     wood2.repeat.set(1.7 / dd, 1.2 / dd);
     cam.position.set(0.42 * dd, BOARD + s * 0.5 + 0.40 * dd, 0.80 * dd);
     cam.lookAt(0, BOARD + s * 0.5, 0);
@@ -293,7 +293,7 @@ export function buildShots(E) {
   add({ id: 'S10', at: cut(9), transition: { type: 'zoomblur', dur: 0.32 }, note: 'inside a proton: three quarks (illustration)', draw(lt, d, t, blit) {
     QUARK.update(t);
     const k = eio(clamp(lt / d));
-    cam2.position.set(lerp(0.55, 0.30, k), lerp(0.22, 0.10, k), lerp(0.95, 0.66, k));
+    cam2.position.set(lerp(0.62, 0.34, k), lerp(0.24, 0.11, k), lerp(1.55, 1.12, k));
     cam2.lookAt(0, 0, 0);
     E.render(QUARK.scene, cam2, { ...QUARK.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0026 }); blit();
     drawHud({ stage: '10', title: 'PROTONS · QUARKS', k: 52, note: 'HYPOTHETICAL ILLUSTRATION' });
