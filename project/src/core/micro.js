@@ -33,6 +33,7 @@ export function cellWorld(E) {
   const wallMat = new THREE.MeshPhysicalMaterial({ color: '#f3e2c0', roughness: 0.3, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.25, envMap: E.envMap, envMapIntensity: 1.0, transparent: true, opacity: 0.5, side: THREE.DoubleSide });
   const vacMat = new THREE.MeshPhysicalMaterial({ color: '#d8382c', roughness: 0.18, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1, envMap: E.envMap, envMapIntensity: 1.2, transparent: true, opacity: 0.72 });
   const nucMat = new THREE.MeshStandardMaterial({ color: '#f6c98a', roughness: 0.45, emissive: '#3a1d08', emissiveIntensity: 0.5 });
+  const bubbleMat = new THREE.MeshPhysicalMaterial({ color: '#ffe0d0', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.34, depthWrite: false, envMap: E.envMap, envMapIntensity: 1.4, clearcoat: 1 });
   const grid = new THREE.Group(); scene.add(grid);
   const R = 0.165, cols = 6, rows = 8;
   const cells = [];
@@ -50,7 +51,7 @@ export function cellWorld(E) {
     nuc.position.set(R * 0.2, R * 0.15, R * 0.2); cg.add(nuc);
     // glycerol bubbles
     for (let k = 0; k < 3; k++) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(R * (0.05 + rnd1(ix * 7 + iy * 3 + k) * 0.05), 10, 8), new THREE.MeshPhysicalMaterial({ color: '#ffd9c8', roughness: 0.05, transmission: 0.6, thickness: 0.02, transparent: true, opacity: 0.5, envMap: E.envMap }));
+      const b = new THREE.Mesh(new THREE.SphereGeometry(R * (0.05 + rnd1(ix * 7 + iy * 3 + k) * 0.05), 10, 8), bubbleMat);
       b.position.set((rnd1(ix * 11 + k) - 0.5) * R, (rnd1(iy * 13 + k) - 0.5) * R, 0.01 * k);
       cg.add(b);
     }
@@ -74,7 +75,7 @@ export function celluloseWorld(E) {
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); return t;
   })();
   const fiberMat = new THREE.MeshPhysicalMaterial({ color: '#e8c98d', roughness: 0.3, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMap: E.envMap, envMapIntensity: 1.0, bumpMap: bump, bumpScale: 0.006 });
-  const gelMat = new THREE.MeshPhysicalMaterial({ color: '#9fd7c8', roughness: 0.1, transmission: 0.55, thickness: 0.3, transparent: true, opacity: 0.28, envMap: E.envMap, envMapIntensity: 1.0 });
+  const gelMat = new THREE.MeshPhysicalMaterial({ color: '#9fd7c8', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.20, depthWrite: false, envMap: E.envMap, envMapIntensity: 1.1, clearcoat: 1 });
   const group = new THREE.Group(); scene.add(group);
   const nF = 54;
   for (let i = 0; i < nF; i++) {
@@ -218,7 +219,7 @@ export function nucleusWorld(E) {
     m.castShadow = true; m.receiveShadow = true; group.add(m);
     items.push({ m, base: m.position.clone(), ph: rnd1(i * 7.1) * 6.28 });
   }
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.56, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#ffd0c0', roughness: 0.05, transmission: 0.85, thickness: 0.2, transparent: true, opacity: 0.16, envMap: E.envMap }));
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.56, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#ffd0c0', roughness: 0.08, metalness: 0, transparent: true, opacity: 0.10, depthWrite: false, side: THREE.DoubleSide, envMap: E.envMap, envMapIntensity: 1.2, clearcoat: 1 }));
   scene.add(shell);
   const look = { bloom: 0.34, bloomThreshold: 0.82, focus: 1.6, aperture: 0.0024, maxblur: 0.012, exposure: 1.05, vignette: 0.45, grain: 0.02, ao: 0.8, aoRadius: 0.06 };
   return { scene, look, group, shell, update(t) {
@@ -232,7 +233,7 @@ export function quarkWorld(E) {
   const scene = new THREE.Scene(); scene.environment = E.envMap; scene.environmentIntensity = 0.5;
   bg(scene, '#0a0518', '#020106');
   lightRig(scene, { key: '#e8f2ff', keyI: 2.4, keyPos: [1.6, 2.2, 2.4], rimCol: '#8f7aff', rimI: 2.6, sky: '#9fb0ff', ground: '#08040f', hemiI: 0.5, shadowBox: 2, target: [0, 0, 0] });
-  const skin = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#a8c0ff', roughness: 0.06, transmission: 0.9, thickness: 0.4, transparent: true, opacity: 0.2, envMap: E.envMap, envMapIntensity: 1.4 }));
+  const skin = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#a8c0ff', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide, envMap: E.envMap, envMapIntensity: 1.5, clearcoat: 1 }));
   scene.add(skin);
   const cols = ['#ff3b3b', '#3bff7a', '#3b7bff'];
   const quarks = cols.map((c, i) => {

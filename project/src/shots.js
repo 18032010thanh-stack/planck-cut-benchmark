@@ -28,6 +28,7 @@ function knifePose(kn, pose) {
   const g = kn.group;
   g.position.set(pose.x || 0, pose.y || 0, pose.z || 0);
   g.rotation.set(pose.rx || 0, pose.ry || 0, pose.rz || 0);
+  g.scale.setScalar(pose.scale || 1);
   g.visible = pose.show !== false;
 }
 
@@ -126,6 +127,9 @@ export function buildShots(E) {
       const keepMesh = WM.melonCube(mats, sp.keep, cutFacesFor(axis, -1, dims[1] < 0.16 ? ['+y'] : ['+y']));
       const goneMesh = WM.melonCube(mats, sp.gone, cutFacesFor(axis, +1, ['+y']));
       keepMesh.visible = false; goneMesh.visible = false;
+      const cy0 = BOARD + dims[1] / 2;
+      keepMesh.position.set(sp.kp[0], cy0 + sp.kp[1], sp.kp[2]);
+      goneMesh.position.set(sp.gp[0], cy0 + sp.gp[1], sp.gp[2]);
       cubeScene.add(keepMesh, goneMesh);
       cutsSpec.push({ axis, dims, sp, keepMesh, goneMesh });
       dims = sp.keep;
@@ -153,8 +157,7 @@ export function buildShots(E) {
       c.goneMesh.rotation.z = -sep * 4; c.goneMesh.rotation.x = sep * 2;
       // pieces from earlier cuts stay on the board, out of focus, as evidence of the work
       for (let i = 0; i < idx; i++) { cutsSpec[i].goneMesh.visible = true; }
-      hudK = 1 + Math.floor(idx / 3) + (idx >= 3 ? 1 : 0);
-      hudK = idx >= 3 ? 3 : 2;                              // 16 cm → 8 cm → 4 cm
+      hudK = idx < 2 ? 1 : idx < 5 ? 2 : 3;                  // 16 cm → 8 cm → 4 cm
       // knife stroke for this axis
       const kp = clamp(f / 0.55);
       if (c.axis === 'x') knifePose(kn2, { x: -0.15, y: lerp(cy + 0.20, BOARD + 0.001, eio(kp)), z: 0, ry: 0, show: f < 0.95 });
@@ -190,7 +193,7 @@ export function buildShots(E) {
     cam.lookAt(0, BOARD + 0.012 + 0.02 * zoom, 0);
     // knife flashes at each halving
     const flash = (p * 3) % 1;
-    knifePose(kn2, { x: -0.15 * zoom, y: BOARD + 0.25 * zoom, z: 0, ry: 0, show: flash < 0.30 });
+    knifePose(kn2, { x: -0.15 * zoom, y: BOARD + 0.18 * zoom + 0.004, z: 0, ry: 0, scale: zoom * 1.4, show: flash < 0.30 });
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + s / 2, 0)), 0.0016)); blit();
     const kk = Math.round(kf);
     drawHud({ stage: '04', title: 'EVERY CUT 8x SMALLER', k: kk });
