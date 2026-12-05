@@ -29,7 +29,7 @@ export function rindTexture(rep = [3, 2]) {
     // long stripes (uneven spacing, soft wavy edges)
     let x = -40;
     for (let i = 0; x < w + 60; i++) {
-      const sw = 26 + rnd(i * 3.1) * 54, amp = 6 + rnd(i * 5.3) * 16, ph = rnd(i * 7.7) * 6.28;
+      const sw = 20 + rnd(i * 3.1) * 30, amp = 5 + rnd(i * 5.3) * 12, ph = rnd(i * 7.7) * 6.28;
       g.beginPath();
       for (let y = -10; y <= h + 10; y += 8) {
         const xx = x + Math.sin(y / h * 3.4 + ph) * amp + Math.sin(y / h * 9.1 + ph * 2) * amp * 0.3;
@@ -43,7 +43,7 @@ export function rindTexture(rep = [3, 2]) {
       const sg = g.createLinearGradient(x, 0, x + sw, 0);
       sg.addColorStop(0, 'rgba(60,92,32,0.9)'); sg.addColorStop(0.3, C.stripe); sg.addColorStop(0.7, C.rindLight); sg.addColorStop(1, 'rgba(60,92,32,0.9)');
       g.fillStyle = sg; g.fill();
-      x += sw + 44 + rnd(i * 11.3) * 92;
+      x += sw + 26 + rnd(i * 11.3) * 46;
     }
     // mottle + speckle
     for (let i = 0; i < 2600; i++) {
@@ -262,7 +262,7 @@ export function splitMelon(E, mats, y0 = 0.045) {
   }
   const state = { cut: 0, sep: 0 };
   const apply = () => {
-    const bladeY = lerp(y0 + 2 * HALF, y0, clamp(state.cut));
+    const bladeY = lerp(y0 + 2 * HALF + 0.004, y0, clamp(state.cut));
     // while cutting, the two halves are the part below the blade; once the blade is through, the
     // halves are simply the two sides of the x = 0 plane and nothing may be clipped away
     const done = state.cut >= 0.999;

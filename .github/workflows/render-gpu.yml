@@ -1,0 +1,56 @@
+name: render-gpu
+
+# Thin entry point for the GPU render. It runs the same job, steps and artifacts as render.yml;
+# the only difference is the `runner` input it forwards (self-hosted-gpu). render.yml is the single
+# source of truth - nothing is duplicated here, so the two workflows cannot drift apart.
+#
+# Requires a self-hosted runner carrying ALL FOUR labels: self-hosted, linux, x64, gpu.
+# Setup, driver / Chrome dependencies and the fallback plan: docs/gpu-rendering.md
+#
+# No pull_request / push trigger on purpose: an unattended GPU render would occupy a machine you
+# pay for. This only runs when someone dispatches it by hand.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills | check | sheet | preview | final | all"
+        type: choice
+        options: [stills, check, sheet, preview, final, all]
+        default: stills
+      times:
+        description: "stills: comma-separated timestamps (seconds)"
+        default: "1.5,3.0,4.6,6.2,8.0,10.5,14.0,18.0,22.0,27.0,33.0,40.0,47.0,52.0"
+      start:
+        description: "preview: start second"
+        default: "0"
+      end:
+        description: "preview: end second"
+        default: "8"
+      draft:
+        description: "preview/final: 1 = fast draft encode"
+        default: "1"
+      res:
+        description: "3D render scale (1 = full 1080x1920)"
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  # Same group as render.yml: a CPU render and a GPU render cannot run at the same time,
+  # and neither cancels the other (cancel-in-progress: false).
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    uses: ./.github/workflows/render.yml
+    with:
+      mode: ${{ inputs.mode }}
+      times: ${{ inputs.times }}
+      start: ${{ inputs.start }}
+      end: ${{ inputs.end }}
+      draft: ${{ inputs.draft }}
+      res: ${{ inputs.res }}
+      runner: self-hosted-gpu

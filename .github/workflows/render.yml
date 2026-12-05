@@ -23,6 +23,13 @@ on:
       res:
         description: "3D render scale (1 = full 1080x1920)"
         default: "1"
+      runner:
+        description: "hosted-cpu = GitHub-hosted ubuntu-latest (no GPU, SwiftShader). self-hosted-gpu = your own runner labelled self-hosted,linux,x64,gpu. See docs/gpu-rendering.md"
+        type: choice
+        options:
+          - hosted-cpu
+          - self-hosted-gpu
+        default: hosted-cpu
 
 permissions:
   contents: read
@@ -33,15 +40,35 @@ concurrency:
 
 env:
   FACELESS_HOME: ${{ github.workspace }}/.cache/kokoro
-  SOFTWARE_GL: "1"
+  # capture.mjs turns SwiftShader on whenever SOFTWARE_GL is NON-EMPTY:
+  #   ...(process.env.SOFTWARE_GL ? ['--use-angle=swiftshader'] : [])
+  # so the GPU path must leave it EMPTY, not "0" - "0" is a non-empty string and would still
+  # force software GL. hosted-cpu keeps today's "1"; self-hosted-gpu gets "" (= off).
+  SOFTWARE_GL: "${{ inputs.runner != 'self-hosted-gpu' && '1' || '' }}"
   FPS: "30"
 
 jobs:
   render:
-    runs-on: ubuntu-latest
+    # hosted-cpu: GitHub-hosted ubuntu-latest, no GPU - the unchanged default.
+    # self-hosted-gpu: a runner you attached with ALL FOUR labels; if any label is missing the
+    # job simply queues forever instead of failing, so check docs/gpu-rendering.md first.
+    runs-on: ${{ (inputs.runner == 'self-hosted-gpu' && fromJSON('["self-hosted","linux","x64","gpu"]')) || 'ubuntu-latest' }}
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+
+      - name: Render backend
+        id: gl
+        run: |
+          if [ "${{ inputs.runner }}" = "self-hosted-gpu" ]; then
+            echo "mode=gpu" >> "$GITHUB_OUTPUT"
+            echo "backend: GPU (self-hosted runner, SOFTWARE_GL empty -> no --use-angle=swiftshader)"
+          else
+            echo "mode=hosted" >> "$GITHUB_OUTPUT"
+            echo "backend: CPU (ubuntu-latest, SOFTWARE_GL=1 -> --use-angle=swiftshader)"
+          fi
+          echo "SOFTWARE_GL=${SOFTWARE_GL:-<empty>}"
+          echo "FPS=$FPS"
 
       - uses: actions/setup-node@v4
         with:
@@ -57,13 +84,56 @@ jobs:
         with:
           chrome-version: stable
 
+      - name: GPU check
+        if: ${{ inputs.runner == 'self-hosted-gpu' }}
+        run: |
+          export CHROME="${{ steps.chrome.outputs.chrome-path }}"
+          if [ -n "$CHROME" ]; then echo "CHROME=$CHROME" >> "$GITHUB_ENV"; fi
+          echo "capture.mjs CHROME=$CHROME"
+          nvidia-smi || echo "nvidia-smi unavailable (no NVIDIA driver, or not an NVIDIA runner)"
+          node -e '
+          let chromium = null;
+          try { ({ chromium } = require("playwright")); } catch {}
+          if (!chromium) { console.log("playwright not installed: skipping the WebGL renderer probe"); process.exit(0); }
+          (async () => {
+            const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--ignore-gpu-blocklist"] });
+            const p = await b.newPage();
+            const info = await p.evaluate(() => {
+              const c = document.createElement("canvas");
+              const gl = c.getContext("webgl2") || c.getContext("webgl");
+              if (!gl) return "NO WEBGL CONTEXT";
+              const d = gl.getExtension("WEBGL_debug_renderer_info");
+              return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+            });
+            console.log("WebGL renderer: " + info);
+            await b.close();
+            if (/swiftshader|llvmpipe|softpipe|software/i.test(String(info))) {
+              console.log("::error::GPU runner fell back to software rendering: " + info);
+              process.exitCode = 1;
+            }
+          })().catch((e) => { console.log("::error::GPU probe failed: " + e.message); process.exitCode = 1; });
+          '
+
       - name: System deps (ffmpeg, chrome libs)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core \
-            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm1 libxkbcommon0 \
-            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libx11-xcb1 libxcursor1 libxi6 \
-            libxtst6 libasound2t64 libpango-1.0-0 libcairo2 libxss1 || true
+          if [ "${{ inputs.runner }}" = "self-hosted-gpu" ]; then
+            # A self-hosted GPU runner is expected to be pre-provisioned (see docs/gpu-rendering.md).
+            # Only fill gaps, and only when sudo runs without a password.
+            if ! command -v ffmpeg >/dev/null 2>&1; then
+              if sudo -n true 2>/dev/null; then
+                sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+              else
+                echo "::warning::ffmpeg missing on this runner and sudo is not passwordless"
+              fi
+            fi
+            fc-list 2>/dev/null | grep -qi dejavu || echo "::warning::fonts-dejavu-core missing on this runner (captions may render differently)"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core \
+              libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libgbm1 libxkbcommon0 \
+              libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libx11-xcb1 libxcursor1 libxi6 \
+              libxtst6 libasound2t64 libpango-1.0-0 libcairo2 libxss1 || true
+          fi
           "${{ steps.chrome.outputs.chrome-path }}" --version
           ffmpeg -version | head -n 1
           node --version

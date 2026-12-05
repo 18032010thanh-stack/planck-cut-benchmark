@@ -94,7 +94,7 @@ export function buildShots(E) {
     melon.halves.right.position.set(0, 0, 0); melon.halves.right.rotation.set(0, 0, 0);
     const k = eio(clamp(lt / d));
     // far enough back that the whole 32 cm fruit sits in frame with air around it
-    cam.position.set(lerp(0.86, 0.76, k), lerp(0.55, 0.48, k), lerp(0.66, 0.58, k));
+    cam.position.set(lerp(1.14, 1.00, k), lerp(0.70, 0.62, k), lerp(0.86, 0.76, k));
     cam.lookAt(0, 0.145, 0);
     // the blade is squared up for an x-cut: edge along z, handle toward the lens, edge just above the rind
     const settle = eio(seg(lt, d * 0.30, d * 0.90));
@@ -107,20 +107,20 @@ export function buildShots(E) {
   // ═══════════════════ 02 · one real cut ═══════════════════
   const c1 = Wd('cut', 1);
   add({ id: 'S02', at: cut(1), transition: { type: 'dissolve', dur: 0.28 }, note: 'the blade crosses the fruit; halves separate; camera stays on the left half', draw(lt, d, t, blit) {
-    const p = clamp((t - (c1 - 0.10)) / 0.55);
+    const p = clamp((t - (c1 - 0.06)) / 0.40);
     melon.setCut(eio(p)); melon.setSep(0);
-    // the near half topples toward the lens and drops off the front of the board, leaving the kept
-    // half and its fresh face in full view
-    const away = eio(seg(t, c1 + 0.42, c1 + 1.30));
-    melon.halves.right.position.set(0, away * -0.13, away * 0.42);
-    melon.halves.right.rotation.set(away * 0.40, 0, 0);
+    // once the blade is through, the far half is pushed away to the right and tips over, leaving the
+    // kept half standing with its fresh face to the lens
+    const away = eio(seg(t, c1 + 0.34, c1 + 1.15));
+    melon.halves.right.position.set(away * 0.30, away * 0.01, away * 0.02);
+    melon.halves.right.rotation.set(0, 0, away * 0.26);
     const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
     knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
     if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.11 + lift * 0.40, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(BOARD, 0.56, lift) }); }
-    const swing = eio(seg(t, c1 + 0.30, c1 + 1.45));
-    cam.position.set(lerp(0.76, 0.40, swing), lerp(0.48, 0.20, swing), lerp(0.58, 0.26, swing));
-    cam.lookAt(lerp(0, -0.01, swing), lerp(0.145, 0.155, swing), 0.0);
+    const swing = eio(seg(t, c1 + 0.26, c1 + 1.35));
+    cam.position.set(lerp(1.00, 0.34, swing), lerp(0.62, 0.23, swing), lerp(0.76, 0.33, swing));
+    cam.lookAt(lerp(0, 0, swing), lerp(0.145, 0.155, swing), 0.0);
     juice.update(clamp((t - c1) / 1.2));
     E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0014)); blit();
     drawHud({ stage: '02', title: 'HALVED', k: 1 });
@@ -186,7 +186,8 @@ export function buildShots(E) {
     const dd = Math.max(piece * 7.4, 0.14) * (1 - 0.05 * eio(clamp(lt / d)));
     const ty = BOARD + piece * 0.5;
     wood2.repeat.set(1.9 / dd, 1.35 / dd);
-    cam.position.set(0.30 * dd, ty + 0.42 * dd, 0.86 * dd);
+    // 32 deg off the x axis: the squared-up blade shows its face instead of its edge
+    cam.position.set(0.53 * dd, ty + 0.44 * dd, 0.84 * dd);
     cam.lookAt(0, ty, 0);
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + 0.06, 0)), 0.0018)); blit();
     drawHud({ stage: '03', title: 'THREE AXES', k: hudK });
