@@ -48,13 +48,13 @@ function splitSpec(dims, axis) {
  *  'y' cuts top↔bottom (a board plane) → blade lies on its side and travels along x */
 function strokePose(axis, u, p) {                 // u = the piece's edge length: the stroke scales with it
   const drop = eio(clamp(p));
-  const top = u * 1.9 + 0.03, scale = u * 4.9;
+  const top = u * 1.3 + 0.01, scale = u * 3.4;
   // 'x' and 'z' are downward cuts: the blade is squared so its edge lies in the cut plane, and the
   // handle (local -x) ends up on the near side of the piece
-  if (axis === 'x') return { x: 0, y: lerp(top, u * 0.06, drop), z: u * 0.78, ry: Math.PI / 2, scale };
-  if (axis === 'z') return { x: -u * 1.0, y: lerp(top, u * 0.06, drop), z: 0, ry: 0, scale };
+  if (axis === 'x') return { x: 0, y: lerp(top, u * 0.06, drop), z: u * 0.5, ry: Math.PI / 2, scale };
+  if (axis === 'z') return { x: -u * 0.5, y: lerp(top, u * 0.06, drop), z: 0, ry: 0, scale };
   // 'y' is a horizontal slice: the blade lies flat and travels through the piece at half its height
-  return { x: lerp(-u * 1.35, u * 1.35, drop), y: u * 0.5 + 0.001, z: 0, rx: -Math.PI / 2, ry: 0, scale };
+  return { x: lerp(-u * 0.6, u * 0.5, drop), y: u * 0.5 + 0.001, z: 0, rx: -Math.PI / 2, ry: 0, scale };
 }
 function cutFacesFor(axis, side, extra) {
   const f = new Set(extra || []);
@@ -188,7 +188,7 @@ export function buildShots(E) {
     const ty = BOARD + piece * 0.5;
     wood2.repeat.set(1.9 / dd, 1.35 / dd);
     // 32 deg off the x axis: the squared-up blade shows its face instead of its edge
-    cam.position.set(0.53 * dd, ty + 0.44 * dd, 0.84 * dd);
+    cam.position.set(0.42 * dd, ty + 0.44 * dd, 0.80 * dd);
     cam.lookAt(0, ty, 0);
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + 0.06, 0)), 0.0018)); blit();
     drawHud({ stage: '03', title: 'THREE AXES', k: hudK });
