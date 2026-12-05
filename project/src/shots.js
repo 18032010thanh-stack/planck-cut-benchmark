@@ -113,7 +113,8 @@ export function buildShots(E) {
     // kept half standing with its fresh face to the lens
     const away = eio(seg(t, c1 + 0.34, c1 + 1.15));
     melon.halves.right.position.set(away * 0.03, away * 0.01, -away * 0.34);
-    melon.halves.right.rotation.set(away * -0.30, 0, 0);
+    // turn the far half's cut face away from the lens so it never ghosts over the board
+    melon.halves.right.rotation.set(away * -0.30, away * -1.1, 0);
     const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
     knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
