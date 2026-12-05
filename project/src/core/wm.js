@@ -151,7 +151,7 @@ export function woodTexture(rep = [1, 1]) {
 
 // ───────────────────────────── materials ─────────────────────────────
 export function makeMaterials(envMap) {
-  const rindMap = rindTexture([4, 2]);
+  const rindMap = rindTexture([1, 1]);        // one wrap = no mirrored tile seam on the fruit
   const fleshMap = fleshTexture(true), cutMap = cutFaceTexture();
   const wood = woodTexture([3, 2]);
   const rind = new THREE.MeshPhysicalMaterial({
@@ -171,7 +171,7 @@ export function makeMaterials(envMap) {
   cut.bumpMap = cutMap; cut.bumpScale = 0.0035;
   const pith = new THREE.MeshStandardMaterial({ color: C.pith, roughness: 0.62, envMap, envMapIntensity: 0.5 });
   const seed = new THREE.MeshPhysicalMaterial({ color: C.seed, roughness: 0.28, metalness: 0.0, clearcoat: 0.7, clearcoatRoughness: 0.2, envMap, envMapIntensity: 1.0 });
-  const steel = new THREE.MeshPhysicalMaterial({ color: '#c9d2da', metalness: 1.0, roughness: 0.115, envMap, envMapIntensity: 1.45, clearcoat: 0.3, clearcoatRoughness: 0.1 });
+  const steel = new THREE.MeshPhysicalMaterial({ color: '#b8c2cc', metalness: 1.0, roughness: 0.17, envMap, envMapIntensity: 1.05, clearcoat: 0.3, clearcoatRoughness: 0.1 });
   const steelDark = new THREE.MeshPhysicalMaterial({ color: '#8f9aa5', metalness: 1.0, roughness: 0.26, envMap, envMapIntensity: 1.1 });
   const handle = new THREE.MeshPhysicalMaterial({ color: '#241a16', roughness: 0.36, metalness: 0.05, clearcoat: 0.55, clearcoatRoughness: 0.3, envMap, envMapIntensity: 0.7 });
   const woodMat = new THREE.MeshPhysicalMaterial({ map: wood, roughness: 0.62, metalness: 0.0, clearcoat: 0.12, clearcoatRoughness: 0.55, envMap, envMapIntensity: 0.45 });
@@ -263,7 +263,11 @@ export function splitMelon(E, mats, y0 = 0.045) {
   const state = { cut: 0, sep: 0 };
   const apply = () => {
     const bladeY = lerp(y0 + 2 * HALF, y0, clamp(state.cut));
-    topPlane.constant = -bladeY; lowPlane.constant = bladeY;
+    // while cutting, the two halves are the part below the blade; once the blade is through, the
+    // halves are simply the two sides of the x = 0 plane and nothing may be clipped away
+    const done = state.cut >= 0.999;
+    topPlane.constant = -bladeY;
+    lowPlane.constant = done ? 1e3 : bladeY;
     const sep = state.sep * HALF * 0.5;
     leftMesh.position.x = -sep; rightMesh.position.x = sep;
     for (const s of [-1, 1]) {
@@ -277,7 +281,9 @@ export function splitMelon(E, mats, y0 = 0.045) {
       im.instanceMatrix.needsUpdate = true;
       im.visible = state.cut > 0.015;
     }
+    // one surface at a time: before the first cut only the whole shell, after it only the two halves
     topMesh.visible = state.cut < 0.999;
+    leftMesh.visible = rightMesh.visible = state.cut > 0.002;
     const show = state.cut > 0.015;
     caps.forEach((c) => { c.c.visible = show; c.r.visible = show; });
   };
@@ -297,12 +303,12 @@ export function melonCube(mats, size, cutFaces) {
   const rind = mats.rind.clone();
   rind.map = mats.rindMap.clone(); rind.map.needsUpdate = true;
   rind.bumpMap = rind.map; rind.roughnessMap = rind.map;
-  rind.map.repeat.set(Math.max(0.35, (s[ext['+x']] / 0.32) * 4), Math.max(0.35, (s[ev['+x']] / 0.22) * 2));
   const list = order.map((k) => {
     if (cutFaces.includes(k)) return mats.cut;
     const mm = rind.clone();
     mm.map = rind.map.clone(); mm.map.needsUpdate = true;
-    mm.map.repeat.set(Math.max(0.35, (s[ext[k]] / 0.32) * 4), Math.max(0.35, (s[ev[k]] / 0.22) * 2));
+    // a 1.6 cm chip shows the same stripe spacing as the whole fruit, not four stripes stretched over it
+    mm.map.repeat.set(Math.max(0.18, s[ext[k]] / 0.32), Math.max(0.18, s[ev[k]] / 0.22));
     mm.bumpMap = mm.map; mm.roughnessMap = mm.map;
     return mm;
   });

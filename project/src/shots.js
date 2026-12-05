@@ -46,15 +46,15 @@ function splitSpec(dims, axis) {
  *  'x' cuts left↔right          → blade edge runs along z, comes straight down
  *  'z' cuts front↔back          → same, squared up by 90°
  *  'y' cuts top↔bottom (a board plane) → blade lies on its side and travels along x */
-function strokePose(axis, h, p) {
+function strokePose(axis, u, p) {                 // u = the piece's edge length: the stroke scales with it
   const drop = eio(clamp(p));
-  const top = BOARD + h + 0.085;
+  const top = u * 1.45, scale = u * 4.9;
   // 'x' and 'z' are downward cuts: the blade is squared so its edge lies in the cut plane, and the
-  // handle (local -x) ends up on the near side of the fruit
-  if (axis === 'x') return { x: 0, y: lerp(top, BOARD + 0.002, drop), z: 0.11, ry: Math.PI / 2 };
-  if (axis === 'z') return { x: -0.16, y: lerp(top, BOARD + 0.002, drop), z: 0, ry: 0 };
+  // handle (local -x) ends up on the near side of the piece
+  if (axis === 'x') return { x: 0, y: lerp(top, u * 0.06, drop), z: u * 0.78, ry: Math.PI / 2, scale };
+  if (axis === 'z') return { x: -u * 1.0, y: lerp(top, u * 0.06, drop), z: 0, ry: 0, scale };
   // 'y' is a horizontal slice: the blade lies flat and travels through the piece at half its height
-  return { x: lerp(-0.22, 0.22, drop), y: BOARD + h * 0.5 + 0.001, z: 0, rx: -Math.PI / 2, ry: 0 };
+  return { x: lerp(-u * 1.35, u * 1.35, drop), y: u * 0.5 + 0.001, z: 0, rx: -Math.PI / 2, ry: 0, scale };
 }
 function cutFacesFor(axis, side, extra) {
   const f = new Set(extra || []);
@@ -98,7 +98,7 @@ export function buildShots(E) {
     cam.lookAt(0, 0.145, 0);
     // the blade is squared up for an x-cut: edge along z, handle toward the lens, edge just above the rind
     const settle = eio(seg(lt, d * 0.30, d * 0.90));
-    knifePose(kn, { x: 0, z: 0.17, ry: Math.PI / 2, y: lerp(0.76, 0.30, settle) });
+    knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(0.78, 0.295, settle) });
     E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.14, 0)), 0.0012)); blit();
     drawHud({ stage: '01', title: 'WHOLE FRUIT', k: 0 });
   } });
@@ -115,9 +115,9 @@ export function buildShots(E) {
     melon.halves.right.position.set(0, away * -0.13, away * 0.42);
     melon.halves.right.rotation.set(away * 0.40, 0, 0);
     const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
-    knifePose(kn, { x: 0, z: 0.17, ry: Math.PI / 2, y });
+    knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
-    if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.17 + lift * 0.44, ry: Math.PI / 2, y: lerp(BOARD, 0.54, lift) }); }
+    if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.11 + lift * 0.40, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(BOARD, 0.56, lift) }); }
     const swing = eio(seg(t, c1 + 0.30, c1 + 1.45));
     cam.position.set(lerp(0.76, 0.40, swing), lerp(0.48, 0.20, swing), lerp(0.58, 0.26, swing));
     cam.lookAt(lerp(0, -0.01, swing), lerp(0.145, 0.155, swing), 0.0);
@@ -178,12 +178,16 @@ export function buildShots(E) {
       // knife stroke for this axis
       const kp = clamp(f / 0.55);
       // the knife is smaller than a chef's knife here: the pieces are 4–16 cm and the camera is close
-      knifePose(kn2, { ...strokePose(c.axis, c.dims[1], kp), scale: 0.62, show: f < 0.92 });
+      const sp2 = strokePose(c.axis, c.dims[0], kp);
+      knifePose(kn2, { ...sp2, y: BOARD + sp2.y, show: f < 0.92 });
     }
-    const zoom = 1 + 1.6 * clamp(idx / 6) + 0.25 * eio(clamp(lt / d));
-    wood2.repeat.set(3 / zoom * 1.4, 2 / zoom * 1.4);
-    cam.position.set(0.20 / zoom + 0.03, 0.24 / zoom + 0.09, 0.60 / zoom);
-    cam.lookAt(0, BOARD + 0.05 / zoom + 0.02, 0);
+    // frame the piece at a constant fraction of its own size, so every halving reads as the same size
+    const piece = (idx >= 0 ? cutsSpec[idx].sp.keep : cutsSpec[0].dims)[0];
+    const dd = Math.max(piece * 7.4, 0.14) * (1 - 0.05 * eio(clamp(lt / d)));
+    const ty = BOARD + piece * 0.5;
+    wood2.repeat.set(1.9 / dd, 1.35 / dd);
+    cam.position.set(0.30 * dd, ty + 0.42 * dd, 0.86 * dd);
+    cam.lookAt(0, ty, 0);
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + 0.06, 0)), 0.0018)); blit();
     drawHud({ stage: '03', title: 'THREE AXES', k: hudK });
   } });

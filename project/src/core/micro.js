@@ -64,7 +64,7 @@ export function cellWorld(E) {
 // ── 2 · cellulose ───────────────────────────────────────────────────
 export function celluloseWorld(E) {
   const scene = new THREE.Scene(); scene.environment = E.envMap; scene.environmentIntensity = 0.6;
-  bg(scene, '#20251c', '#0a0d0a');
+  bg(scene, '#0f211c', '#040a09');
   lightRig(scene, { key: '#ffedc4', keyI: 3.6, keyPos: [1.4, 2.2, 2.2], rimCol: '#c8ff9a', rimI: 2.2, sky: '#d9e8b0', ground: '#1b2416', hemiI: 0.6, shadowBox: 2, target: [0, 0, 0] });
   const bump = (() => {
     const c = canvas(512, 512, (g, w, h) => {
@@ -74,8 +74,9 @@ export function celluloseWorld(E) {
     });
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); return t;
   })();
-  const fiberMat = new THREE.MeshPhysicalMaterial({ color: '#e8c98d', roughness: 0.3, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMap: E.envMap, envMapIntensity: 1.0, bumpMap: bump, bumpScale: 0.006 });
-  const gelMat = new THREE.MeshPhysicalMaterial({ color: '#9fd7c8', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.20, depthWrite: false, envMap: E.envMap, envMapIntensity: 1.1, clearcoat: 1 });
+  const fiberMat = new THREE.MeshPhysicalMaterial({ color: '#c98f3f', roughness: 0.44, metalness: 0.0, clearcoat: 0.22, clearcoatRoughness: 0.4, envMap: E.envMap, envMapIntensity: 0.65, bumpMap: bump, bumpScale: 0.006 });
+  const fiberDeep = new THREE.MeshPhysicalMaterial({ color: '#8a5a22', roughness: 0.5, metalness: 0.0, clearcoat: 0.15, envMap: E.envMap, envMapIntensity: 0.5, bumpMap: bump, bumpScale: 0.006 });
+  const gelMat = new THREE.MeshPhysicalMaterial({ color: '#2f7d6a', roughness: 0.15, metalness: 0, transparent: true, opacity: 0.14, depthWrite: false, envMap: E.envMap, envMapIntensity: 0.9, clearcoat: 1 });
   const group = new THREE.Group(); scene.add(group);
   const nF = 54;
   for (let i = 0; i < nF; i++) {
@@ -88,13 +89,13 @@ export function celluloseWorld(E) {
     }
     const curve = new THREE.CatmullRomCurve3(pts);
     const rad = 0.006 + rnd1(i * 7.1) * 0.012;
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, rad, 8, false), fiberMat);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, rad, 8, false), i % 3 === 0 ? fiberDeep : fiberMat);
     tube.castShadow = true; tube.receiveShadow = true; group.add(tube);
   }
   const gel = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 24), gelMat);
   gel.scale.set(0.85, 0.85, 1.6); gel.position.z = -0.3; scene.add(gel);
   scene.add(dust(220, 3, '#d8ffc0', 0.004));
-  const look = { bloom: 0.3, bloomThreshold: 0.82, focus: 1.5, aperture: 0.0026, maxblur: 0.012, exposure: 1.02, vignette: 0.42, grain: 0.022, ao: 0.75, aoRadius: 0.06 };
+  const look = { bloom: 0.18, bloomThreshold: 0.95, focus: 1.5, aperture: 0.0026, maxblur: 0.012, exposure: 0.92, vignette: 0.46, grain: 0.022, ao: 0.75, aoRadius: 0.06 };
   return { scene, look, group, update(t) { group.rotation.z = Math.sin(t * 0.2) * 0.03; group.position.z = Math.sin(t * 0.35) * 0.05; } };
 }
 
