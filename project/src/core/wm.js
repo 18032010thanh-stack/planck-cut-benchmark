@@ -233,14 +233,18 @@ export function splitMelon(E, mats, y0 = 0.045) {
   const topMesh = mk([lowPlane]);                          // the uncut shell under the blade's edge
   const leftMesh = mk([leftP, topPlane]);
   const rightMesh = mk([rightP, topPlane]);
-  const g = new THREE.Group(); g.add(topMesh, leftMesh, rightMesh);
+  // each half is a group: the sphere inside is scaled to the fruit's shape, while the cut face and
+  // the seeds are added to the unscaled group so they keep real-world dimensions
+  const leftHalf = new THREE.Group(), rightHalf = new THREE.Group();
+  leftHalf.add(leftMesh); rightHalf.add(rightMesh);
+  const g = new THREE.Group(); g.add(topMesh, leftHalf, rightHalf);
 
   const capGeo = new THREE.CircleGeometry(1, 128);
   const rimGeo = new THREE.RingGeometry(0.905, 1.0, 128);
   // the cut face, its pith rim and its seeds live inside the half they belong to, so a half that
   // is lifted or knocked off the board keeps its own face and seeds with it
   const caps = [-1, 1].map((s) => {
-    const host = s < 0 ? leftMesh : rightMesh;
+    const host = s < 0 ? leftHalf : rightHalf;
     const m = mats.flesh.clone(); m.clippingPlanes = [topPlane]; m.clipShadows = true; m.side = THREE.DoubleSide;
     const c = new THREE.Mesh(capGeo, m); c.rotation.y = s * Math.PI / 2;
     c.scale.set(HALF, HALF, 1); c.position.set(s * 0.0006, CY, 0); host.add(c);
@@ -259,7 +263,7 @@ export function splitMelon(E, mats, y0 = 0.045) {
   for (const s of [-1, 1]) {
     const im = new THREE.InstancedMesh(seedGeo, mats.seed, seedData[s].length);
     im.castShadow = false;
-    (s < 0 ? leftMesh : rightMesh).add(im);
+    (s < 0 ? leftHalf : rightHalf).add(im);
     seeds[s] = im;
   }
   const state = { cut: 0, sep: 0 };
@@ -268,7 +272,7 @@ export function splitMelon(E, mats, y0 = 0.045) {
     topPlane.constant = -bladeY;
     lowPlane.constant = bladeY;
     const sep = state.sep * HALF * 0.5;
-    leftMesh.position.x = -sep; rightMesh.position.x = sep;
+    leftHalf.position.x = -sep; rightHalf.position.x = sep;
     for (const s of [-1, 1]) {
       const d = seedData[s], im = seeds[s];
       for (let i = 0; i < d.length; i++) {
@@ -282,12 +286,12 @@ export function splitMelon(E, mats, y0 = 0.045) {
     }
     // one surface at a time: before the first cut only the whole shell, after it only the two halves
     topMesh.visible = state.cut < 0.999;
-    leftMesh.visible = rightMesh.visible = state.cut > 0.002;
+    leftHalf.visible = rightHalf.visible = state.cut > 0.002;
     const show = state.cut > 0.015;
     caps.forEach((c) => { c.c.visible = show; c.r.visible = show; });
   };
   apply();
-  return { group: g, halves: { left: leftMesh, right: rightMesh }, setCut: (v) => { state.cut = v; apply(); }, setSep: (v) => { state.sep = v; apply(); } };
+  return { group: g, halves: { left: leftHalf, right: rightHalf }, setCut: (v) => { state.cut = v; apply(); }, setSep: (v) => { state.sep = v; apply(); } };
 }
 
 /** a cube piece: outer faces keep rind, cut faces show flesh.

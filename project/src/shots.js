@@ -94,7 +94,7 @@ export function buildShots(E) {
     melon.halves.right.position.set(0, 0, 0); melon.halves.right.rotation.set(0, 0, 0);
     const k = eio(clamp(lt / d));
     // far enough back that the whole 32 cm fruit sits in frame with air around it
-    cam.position.set(lerp(1.14, 1.00, k), lerp(0.70, 0.62, k), lerp(0.86, 0.76, k));
+    cam.position.set(lerp(1.40, 1.25, k), lerp(0.80, 0.72, k), lerp(1.05, 0.95, k));
     cam.lookAt(0, 0.145, 0);
     // the blade is squared up for an x-cut: edge along z, handle toward the lens, edge just above the rind
     const settle = eio(seg(lt, d * 0.30, d * 0.90));
@@ -118,8 +118,8 @@ export function buildShots(E) {
     knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
     if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.11 + lift * 0.40, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(BOARD, 0.56, lift) }); }
-    const swing = eio(seg(t, c1 + 0.26, c1 + 1.35));
-    cam.position.set(lerp(1.00, 0.34, swing), lerp(0.62, 0.23, swing), lerp(0.76, 0.33, swing));
+    const swing = eio(seg(t, c1 + 0.40, c1 + 1.55));
+    cam.position.set(lerp(1.25, 0.34, swing), lerp(0.72, 0.23, swing), lerp(0.95, 0.33, swing));
     cam.lookAt(lerp(0, 0, swing), lerp(0.145, 0.155, swing), 0.0);
     juice.update(clamp((t - c1) / 1.2));
     E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0014)); blit();
