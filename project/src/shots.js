@@ -48,7 +48,7 @@ function splitSpec(dims, axis) {
  *  'y' cuts top↔bottom (a board plane) → blade lies on its side and travels along x */
 function strokePose(axis, u, p) {                 // u = the piece's edge length: the stroke scales with it
   const drop = eio(clamp(p));
-  const top = u * 1.45, scale = u * 4.9;
+  const top = u * 1.9 + 0.03, scale = u * 4.9;
   // 'x' and 'z' are downward cuts: the blade is squared so its edge lies in the cut plane, and the
   // handle (local -x) ends up on the near side of the piece
   if (axis === 'x') return { x: 0, y: lerp(top, u * 0.06, drop), z: u * 0.78, ry: Math.PI / 2, scale };
@@ -119,7 +119,7 @@ export function buildShots(E) {
     // through: the knife lifts away over the shoulder of the fruit
     if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.11 + lift * 0.40, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(BOARD, 0.56, lift) }); }
     const swing = eio(seg(t, c1 + 0.40, c1 + 1.55));
-    cam.position.set(lerp(1.25, 0.34, swing), lerp(0.72, 0.23, swing), lerp(0.95, 0.33, swing));
+    cam.position.set(lerp(1.25, 0.56, swing), lerp(0.72, 0.34, swing), lerp(0.95, 0.68, swing));
     cam.lookAt(lerp(0, 0, swing), lerp(0.145, 0.155, swing), 0.0);
     juice.update(clamp((t - c1) / 1.2));
     E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0014)); blit();
@@ -182,8 +182,9 @@ export function buildShots(E) {
       knifePose(kn2, { ...sp2, y: BOARD + sp2.y, show: f < 0.92 });
     }
     // frame the piece at a constant fraction of its own size, so every halving reads as the same size
+    // the piece on screen is what is still there plus what is flying away, so frame that pair
     const piece = (idx >= 0 ? cutsSpec[idx].sp.keep : cutsSpec[0].dims)[0];
-    const dd = Math.max(piece * 7.4, 0.14) * (1 - 0.05 * eio(clamp(lt / d)));
+    const dd = Math.max(piece * 2 * 6.6, 0.10) * (1 - 0.05 * eio(clamp(lt / d)));
     const ty = BOARD + piece * 0.5;
     wood2.repeat.set(1.9 / dd, 1.35 / dd);
     // 32 deg off the x axis: the squared-up blade shows its face instead of its edge

@@ -177,7 +177,7 @@ export function makeMaterials(envMap) {
   const woodMat = new THREE.MeshPhysicalMaterial({ map: wood, roughness: 0.62, metalness: 0.0, clearcoat: 0.12, clearcoatRoughness: 0.55, envMap, envMapIntensity: 0.45 });
   woodMat.bumpMap = wood; woodMat.bumpScale = 0.006;
   const tableMat = new THREE.MeshStandardMaterial({ map: woodTexture([5, 4]), roughness: 0.78, metalness: 0.0, envMap, envMapIntensity: 0.3 });
-  const juice = new THREE.MeshPhysicalMaterial({ color: '#e0493a', roughness: 0.08, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.05, transparent: true, opacity: 0.82, envMap, envMapIntensity: 1.3 });
+  const juice = new THREE.MeshPhysicalMaterial({ color: '#a32b21', roughness: 0.08, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.05, transparent: true, opacity: 0.82, envMap, envMapIntensity: 1.3 });
   return { rind, flesh, cut, pith, seed, steel, steelDark, handle, woodMat, tableMat, juice, envMap, rindMap, fleshMap, cutMap };
 }
 
@@ -381,7 +381,7 @@ export function juiceFX(mats, count = 90) {
       drops.setMatrixAt(i, O.matrix);
     }
     drops.instanceMatrix.needsUpdate = true;
-    pool.scale.set(0.5 + 0.5 * clamp(t), 0.3 + 0.4 * clamp(t), 1);
+    pool.scale.set(0.34 + 0.20 * clamp(t), 0.22 + 0.16 * clamp(t), 1);
     pool.visible = t > 0.05;
   };
   update(0);
