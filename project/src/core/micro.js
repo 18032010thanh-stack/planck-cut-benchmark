@@ -220,9 +220,9 @@ export function nucleusWorld(E) {
     m.castShadow = true; m.receiveShadow = true; group.add(m);
     items.push({ m, base: m.position.clone(), ph: rnd1(i * 7.1) * 6.28 });
   }
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.56, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#ffd0c0', roughness: 0.08, metalness: 0, transparent: true, opacity: 0.10, depthWrite: false, side: THREE.DoubleSide, envMap: E.envMap, envMapIntensity: 1.2, clearcoat: 1 }));
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.56, 48, 32), new THREE.MeshPhysicalMaterial({ color: '#ffd0c0', roughness: 0.12, metalness: 0, transparent: true, opacity: 0.03, depthWrite: false, side: THREE.DoubleSide, envMap: E.envMap, envMapIntensity: 0.35, clearcoat: 0.2 }));
   scene.add(shell);
-  const look = { bloom: 0.34, bloomThreshold: 0.82, focus: 1.6, aperture: 0.0024, maxblur: 0.012, exposure: 1.05, vignette: 0.45, grain: 0.02, ao: 0.8, aoRadius: 0.06 };
+  const look = { bloom: 0.22, bloomThreshold: 0.94, focus: 1.6, aperture: 0.0024, maxblur: 0.012, exposure: 0.86, vignette: 0.5, grain: 0.02, ao: 0.8, aoRadius: 0.06 };
   return { scene, look, group, shell, update(t) {
     for (const it of items) it.m.position.copy(it.base).add(new THREE.Vector3(Math.sin(t * 3 + it.ph) * 0.008, Math.cos(t * 2.6 + it.ph) * 0.008, Math.sin(t * 3.4 + it.ph) * 0.008));
     group.rotation.y = t * 0.16;

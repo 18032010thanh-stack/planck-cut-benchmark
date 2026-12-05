@@ -211,7 +211,7 @@ export function buildShots(E) {
     mont.rotation.y = p * 1.5;
     // the camera only glides part of the way (the piece really does get smaller on screen)
     // the camera follows the piece but not all the way, so it visibly shrinks on screen
-    const dd = Math.max(1.33 * Math.sqrt(s), 0.05);
+    const dd = Math.max(1.68 * Math.pow(s, 0.54), 0.05);
     wood2.repeat.set(1.7 / dd, 1.2 / dd);
     cam.position.set(0.42 * dd, BOARD + s * 0.5 + 0.40 * dd, 0.80 * dd);
     cam.lookAt(0, BOARD + s * 0.5, 0);
@@ -281,7 +281,7 @@ export function buildShots(E) {
   add({ id: 'S09', at: cut(8), transition: { type: 'zoomblur', dur: 0.32 }, note: 'the nucleus: 100,000x smaller than the atom', draw(lt, d, t, blit) {
     NUC.update(t);
     const k = eio(clamp(lt / d));
-    cam2.position.set(lerp(0.16, 0.06, k), lerp(0.10, 0.02, k), lerp(1.05, 0.62, k));
+    cam2.position.set(lerp(0.16, 0.06, k), lerp(0.10, 0.02, k), lerp(1.75, 1.18, k));
     cam2.lookAt(0, 0, 0);
     E.render(NUC.scene, cam2, { ...NUC.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0024 }); blit();
     drawHud({ stage: '09', title: 'THE NUCLEUS', k: 48 });
