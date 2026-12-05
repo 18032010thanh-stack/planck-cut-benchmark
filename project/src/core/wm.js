@@ -43,7 +43,7 @@ export function rindTexture(rep = [3, 2]) {
       const sg = g.createLinearGradient(x, 0, x + sw, 0);
       sg.addColorStop(0, 'rgba(60,92,32,0.9)'); sg.addColorStop(0.3, C.stripe); sg.addColorStop(0.7, C.rindLight); sg.addColorStop(1, 'rgba(60,92,32,0.9)');
       g.fillStyle = sg; g.fill();
-      x += sw + 30 + rnd(i * 11.3) * 46;
+      x += sw + 44 + rnd(i * 11.3) * 92;
     }
     // mottle + speckle
     for (let i = 0; i < 2600; i++) {
@@ -155,7 +155,7 @@ export function makeMaterials(envMap) {
   const fleshMap = fleshTexture(true), cutMap = cutFaceTexture();
   const wood = woodTexture([3, 2]);
   const rind = new THREE.MeshPhysicalMaterial({
-    map: rindMap, color: '#ffffff', roughness: 0.46, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.42,
+    map: rindMap, color: '#ffffff', roughness: 0.42, metalness: 0.0, clearcoat: 0.12, clearcoatRoughness: 0.55,
     sheen: 0.25, sheenRoughness: 0.7, sheenColor: new THREE.Color('#9dbb72'), envMap, envMapIntensity: 0.75,
   });
   rind.bumpMap = rindMap; rind.bumpScale = 0.012; rind.roughnessMap = rindMap;
@@ -178,7 +178,7 @@ export function makeMaterials(envMap) {
   woodMat.bumpMap = wood; woodMat.bumpScale = 0.006;
   const tableMat = new THREE.MeshStandardMaterial({ map: woodTexture([5, 4]), roughness: 0.78, metalness: 0.0, envMap, envMapIntensity: 0.3 });
   const juice = new THREE.MeshPhysicalMaterial({ color: '#e0493a', roughness: 0.08, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.05, transparent: true, opacity: 0.82, envMap, envMapIntensity: 1.3 });
-  return { rind, flesh, cut, pith, seed, steel, steelDark, handle, woodMat, tableMat, juice, envMap };
+  return { rind, flesh, cut, pith, seed, steel, steelDark, handle, woodMat, tableMat, juice, envMap, rindMap, fleshMap, cutMap };
 }
 
 // ───────────────────────────── the fruit ─────────────────────────────
@@ -235,22 +235,30 @@ export function splitMelon(E, mats, y0 = 0.045) {
 
   const capGeo = new THREE.CircleGeometry(1, 128);
   const rimGeo = new THREE.RingGeometry(0.905, 1.0, 128);
+  // the cut face, its pith rim and its seeds live inside the half they belong to, so a half that
+  // is lifted or knocked off the board keeps its own face and seeds with it
   const caps = [-1, 1].map((s) => {
+    const host = s < 0 ? leftMesh : rightMesh;
     const m = mats.flesh.clone(); m.clippingPlanes = [lowPlane]; m.clipShadows = true; m.side = THREE.DoubleSide;
     const c = new THREE.Mesh(capGeo, m); c.rotation.y = s * Math.PI / 2;
-    c.scale.set(HALF, HALF, 1); c.position.set(s * 0.0006, CY, 0); g.add(c);
+    c.scale.set(HALF, HALF, 1); c.position.set(s * 0.0006, CY, 0); host.add(c);
     const rm = mats.pith.clone(); rm.clippingPlanes = [lowPlane]; rm.side = THREE.DoubleSide;
     const r = new THREE.Mesh(rimGeo, rm); r.rotation.y = s * Math.PI / 2; r.scale.set(HALF, HALF, 1);
-    r.position.set(s * 0.0010, CY, 0); g.add(r);
+    r.position.set(s * 0.0010, CY, 0); host.add(r);
     return { c, r, s };
   });
   const seedGeo = new THREE.SphereGeometry(1, 14, 10);
-  const seeds = new THREE.InstancedMesh(seedGeo, mats.seed, 46);
-  seeds.castShadow = false; g.add(seeds);
-  const O = new THREE.Object3D(), seedData = [];
+  const O = new THREE.Object3D(), seedData = { '-1': [], '1': [] };
   for (let i = 0; i < 46; i++) {
     const s = i % 2 === 0 ? -1 : 1, a = rnd(i * 3.1) * 6.2832, rr = (0.34 + rnd(i * 5.7) * 0.45) * HALF;
-    seedData.push({ s, y: CY + Math.sin(a) * rr, z: Math.cos(a) * rr, rot: a, sz: 0.0030 + rnd(i * 7.3) * 0.0017 });
+    seedData[s].push({ y: CY + Math.sin(a) * rr, z: Math.cos(a) * rr, rot: a, sz: 0.0030 + rnd(i * 7.3) * 0.0017 });
+  }
+  const seeds = {};
+  for (const s of [-1, 1]) {
+    const im = new THREE.InstancedMesh(seedGeo, mats.seed, seedData[s].length);
+    im.castShadow = false;
+    (s < 0 ? leftMesh : rightMesh).add(im);
+    seeds[s] = im;
   }
   const state = { cut: 0, sep: 0 };
   const apply = () => {
@@ -258,31 +266,46 @@ export function splitMelon(E, mats, y0 = 0.045) {
     topPlane.constant = -bladeY; lowPlane.constant = bladeY;
     const sep = state.sep * HALF * 0.5;
     leftMesh.position.x = -sep; rightMesh.position.x = sep;
-    caps[0].c.position.x = -sep - 0.0006; caps[1].c.position.x = sep + 0.0006;
-    caps[0].r.position.x = -sep - 0.0010; caps[1].r.position.x = sep + 0.0010;
-    for (let i = 0; i < seedData.length; i++) {
-      const d = seedData[i];
-      O.position.set(d.s * (sep + 0.0018), d.y, d.z);
-      O.rotation.set(0.2, d.s * Math.PI / 2, d.rot);
-      O.scale.set(d.sz * 0.62, d.sz * 1.5, d.sz * 0.55);
-      O.updateMatrix(); seeds.setMatrixAt(i, O.matrix);
+    for (const s of [-1, 1]) {
+      const d = seedData[s], im = seeds[s];
+      for (let i = 0; i < d.length; i++) {
+        O.position.set(s * 0.0018, d[i].y, d[i].z);
+        O.rotation.set(0.2, s * Math.PI / 2, d[i].rot);
+        O.scale.set(d[i].sz * 0.62, d[i].sz * 1.5, d[i].sz * 0.55);
+        O.updateMatrix(); im.setMatrixAt(i, O.matrix);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      im.visible = state.cut > 0.015;
     }
-    seeds.instanceMatrix.needsUpdate = true;
     topMesh.visible = state.cut < 0.999;
     const show = state.cut > 0.015;
     caps.forEach((c) => { c.c.visible = show; c.r.visible = show; });
-    seeds.visible = show;
   };
   apply();
-  return { group: g, setCut: (v) => { state.cut = v; apply(); }, setSep: (v) => { state.sep = v; apply(); } };
+  return { group: g, halves: { left: leftMesh, right: rightMesh }, setCut: (v) => { state.cut = v; apply(); }, setSep: (v) => { state.sep = v; apply(); } };
 }
 
-/** a cube piece: outer faces keep rind, cut faces show flesh */
+/** a cube piece: outer faces keep rind, cut faces show flesh.
+ *  The rind texture is cloned per piece and re-scaled to the piece's real size, so a 1.5 cm chip shows
+ *  the same stripes as the whole fruit instead of the same count of stripes stretched over a smaller face. */
 export function melonCube(mats, size, cutFaces) {
   const s = typeof size === 'number' ? [size, size, size] : size;
   const geo = new THREE.BoxGeometry(s[0], s[1], s[2], 1, 1, 1);
   const order = ['+x', '-x', '+y', '-y', '+z', '-z'];
-  const list = order.map((k) => (cutFaces.includes(k) ? mats.cut : mats.rind));
+  const ext = { '+x': 2, '-x': 2, '+y': 0, '-y': 0, '+z': 0, '-z': 0 };   // map u spans z for x faces, x otherwise
+  const ev = { '+x': 1, '-x': 1, '+y': 2, '-y': 2, '+z': 1, '-z': 1 };   // map v spans y for x/z faces
+  const rind = mats.rind.clone();
+  rind.map = mats.rindMap.clone(); rind.map.needsUpdate = true;
+  rind.bumpMap = rind.map; rind.roughnessMap = rind.map;
+  rind.map.repeat.set(Math.max(0.35, (s[ext['+x']] / 0.32) * 4), Math.max(0.35, (s[ev['+x']] / 0.22) * 2));
+  const list = order.map((k) => {
+    if (cutFaces.includes(k)) return mats.cut;
+    const mm = rind.clone();
+    mm.map = rind.map.clone(); mm.map.needsUpdate = true;
+    mm.map.repeat.set(Math.max(0.35, (s[ext[k]] / 0.32) * 4), Math.max(0.35, (s[ev[k]] / 0.22) * 2));
+    mm.bumpMap = mm.map; mm.roughnessMap = mm.map;
+    return mm;
+  });
   const m = new THREE.Mesh(geo, list);
   m.castShadow = true; m.receiveShadow = true;
   return m;

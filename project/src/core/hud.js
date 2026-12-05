@@ -10,8 +10,8 @@ const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
 
 /** human length with a fixed 3 significant figures, or scientific notation below 1 am */
 export function fmtLen(m) {
-  if (m >= 0.1) return (m * 100).toFixed(1) + ' cm';
-  if (m >= 0.01) return (m * 1000).toFixed(1) + ' mm';
+  if (m >= 0.01) return (m * 100).toFixed(1) + ' cm';
+  if (m >= 0.0005) return (m * 1000).toFixed(2) + ' mm';
   if (m >= 1e-4) return (m * 1e3).toFixed(2) + ' mm';
   if (m >= 1e-6) return (m * 1e6).toFixed(m >= 1e-5 ? 1 : 2) + ' µm';
   if (m >= 1e-9) return (m * 1e9).toFixed(m >= 1e-8 ? 1 : 2) + ' nm';

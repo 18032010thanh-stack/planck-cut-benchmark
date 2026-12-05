@@ -42,6 +42,20 @@ function splitSpec(dims, axis) {
   kp[i] = -half / 2; gp[i] = half / 2;
   return { keep, gone, kp, gp, half };
 }
+/** a knife stroke cut across the middle of a piece lying on the board (h = the piece's height):
+ *  'x' cuts left↔right          → blade edge runs along z, comes straight down
+ *  'z' cuts front↔back          → same, squared up by 90°
+ *  'y' cuts top↔bottom (a board plane) → blade lies on its side and travels along x */
+function strokePose(axis, h, p) {
+  const drop = eio(clamp(p));
+  const top = BOARD + h + 0.085;
+  // 'x' and 'z' are downward cuts: the blade is squared so its edge lies in the cut plane, and the
+  // handle (local -x) ends up on the near side of the fruit
+  if (axis === 'x') return { x: 0, y: lerp(top, BOARD + 0.002, drop), z: 0.11, ry: Math.PI / 2 };
+  if (axis === 'z') return { x: -0.16, y: lerp(top, BOARD + 0.002, drop), z: 0, ry: 0 };
+  // 'y' is a horizontal slice: the blade lies flat and travels through the piece at half its height
+  return { x: lerp(-0.22, 0.22, drop), y: BOARD + h * 0.5 + 0.001, z: 0, rx: -Math.PI / 2, ry: 0 };
+}
 function cutFacesFor(axis, side, extra) {
   const f = new Set(extra || []);
   f.add(side > 0 ? '-' + axis : '+' + axis);
@@ -77,13 +91,15 @@ export function buildShots(E) {
   // ═══════════════════ 01 · the whole fruit ═══════════════════
   add({ id: 'S01', at: cut(0), note: 'tabletop: whole 32 cm watermelon, knife comes in', draw(lt, d, t, blit) {
     melon.setCut(0); melon.setSep(0);
+    melon.halves.right.position.set(0, 0, 0); melon.halves.right.rotation.set(0, 0, 0);
     const k = eio(clamp(lt / d));
-    cam.position.set(lerp(0.40, 0.26, k), lerp(0.30, 0.235, k), lerp(0.70, 0.54, k));
-    cam.lookAt(0.01, 0.145, 0.02);
-    // knife: hovering, then settles above the centre line
-    const settle = eio(seg(lt, d * 0.45, d * 0.95));
-    knifePose(kn, { x: lerp(-0.10, -0.16, settle), y: lerp(0.40, 0.29, settle), z: lerp(0.10, 0.0, settle), ry: lerp(-0.25, 0, settle), show: true });
-    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.14, 0)))); blit();
+    // far enough back that the whole 32 cm fruit sits in frame with air around it
+    cam.position.set(lerp(0.86, 0.76, k), lerp(0.55, 0.48, k), lerp(0.66, 0.58, k));
+    cam.lookAt(0, 0.145, 0);
+    // the blade is squared up for an x-cut: edge along z, handle toward the lens, edge just above the rind
+    const settle = eio(seg(lt, d * 0.30, d * 0.90));
+    knifePose(kn, { x: 0, z: 0.17, ry: Math.PI / 2, y: lerp(0.76, 0.30, settle) });
+    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.14, 0)), 0.0012)); blit();
     drawHud({ stage: '01', title: 'WHOLE FRUIT', k: 0 });
   } });
   cue(0.5, 'slide', { dur: 0.8, gain: 0.30 });
@@ -92,18 +108,21 @@ export function buildShots(E) {
   const c1 = Wd('cut', 1);
   add({ id: 'S02', at: cut(1), transition: { type: 'dissolve', dur: 0.28 }, note: 'the blade crosses the fruit; halves separate; camera stays on the left half', draw(lt, d, t, blit) {
     const p = clamp((t - (c1 - 0.10)) / 0.55);
-    melon.setCut(eio(p));
-    const sep = eio(seg(t, c1 + 0.30, c1 + 1.05));
-    melon.setSep(sep);
-    const y = lerp(BOARD + 0.30, BOARD - 0.01, eio(p));
-    knifePose(kn, { x: -0.16, y, z: 0, ry: 0 });
-    // the cut is done: knife lifts away, camera swings to the fresh face of the kept half
-    if (p >= 1) { const lift = eio(seg(t, c1 + 0.55, c1 + 1.0)); knifePose(kn, { x: -0.16, y: lerp(BOARD, 0.42, lift), z: lerp(0, 0.18, lift), ry: lerp(0, -0.5, lift) }); }
-    const swing = eio(seg(t, c1 + 0.35, c1 + 1.5));
-    cam.position.set(lerp(0.26, -0.30, swing), lerp(0.235, 0.185, swing), lerp(0.54, 0.30, swing));
-    cam.lookAt(lerp(0.01, -0.055, swing), 0.15, 0.0);
+    melon.setCut(eio(p)); melon.setSep(0);
+    // the near half topples toward the lens and drops off the front of the board, leaving the kept
+    // half and its fresh face in full view
+    const away = eio(seg(t, c1 + 0.42, c1 + 1.30));
+    melon.halves.right.position.set(0, away * -0.13, away * 0.42);
+    melon.halves.right.rotation.set(away * 0.40, 0, 0);
+    const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
+    knifePose(kn, { x: 0, z: 0.17, ry: Math.PI / 2, y });
+    // through: the knife lifts away over the shoulder of the fruit
+    if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.17 + lift * 0.44, ry: Math.PI / 2, y: lerp(BOARD, 0.54, lift) }); }
+    const swing = eio(seg(t, c1 + 0.30, c1 + 1.45));
+    cam.position.set(lerp(0.76, 0.40, swing), lerp(0.48, 0.20, swing), lerp(0.58, 0.26, swing));
+    cam.lookAt(lerp(0, -0.01, swing), lerp(0.145, 0.155, swing), 0.0);
     juice.update(clamp((t - c1) / 1.2));
-    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(-0.03, 0.15, 0)), 0.0014)); blit();
+    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0014)); blit();
     drawHud({ stage: '02', title: 'HALVED', k: 1 });
   } });
   cue(c1 - 0.05, 'whoosh', { gain: 0.4 }); cue(c1 + 0.5, 'thud', { gain: 0.5 }); cue(c1 + 0.55, 'bubbles', { dur: 1.1, gain: 0.35 });
@@ -155,18 +174,15 @@ export function buildShots(E) {
       c.keepMesh.position.set(lerp(c.sp.kp[0], 0, drop), cy, lerp(c.sp.kp[2], 0, drop));
       c.goneMesh.position.set(c.sp.gp[0] + sep * 0.6, cy + c.sp.gp[1] + sep * 0.2 - drop * 0.10, c.sp.gp[2] + sep);
       c.goneMesh.rotation.z = -sep * 4; c.goneMesh.rotation.x = sep * 2;
-      // pieces from earlier cuts stay on the board, out of focus, as evidence of the work
-      for (let i = 0; i < idx; i++) { cutsSpec[i].goneMesh.visible = true; }
       hudK = idx < 2 ? 1 : idx < 5 ? 2 : 3;                  // 16 cm → 8 cm → 4 cm
       // knife stroke for this axis
       const kp = clamp(f / 0.55);
-      if (c.axis === 'x') knifePose(kn2, { x: -0.15, y: lerp(cy + 0.20, BOARD + 0.001, eio(kp)), z: 0, ry: 0, show: f < 0.95 });
-      else if (c.axis === 'z') knifePose(kn2, { x: 0, y: lerp(cy + 0.20, BOARD + 0.001, eio(kp)), z: 0.15, ry: Math.PI / 2, show: f < 0.95 });
-      else knifePose(kn2, { x: lerp(-0.22, 0.16, eio(kp)), y: cy, z: 0, rx: -Math.PI / 2, ry: 0, show: f < 0.95 });
+      // the knife is smaller than a chef's knife here: the pieces are 4–16 cm and the camera is close
+      knifePose(kn2, { ...strokePose(c.axis, c.dims[1], kp), scale: 0.62, show: f < 0.92 });
     }
-    const zoom = 1 + 0.9 * clamp(idx / 6) + 0.25 * eio(clamp(lt / d));
-    wood2.repeat.set(3 * zoom, 2 * zoom);
-    cam.position.set(0.16 / zoom + 0.03, 0.20 / zoom + 0.10, 0.52 / zoom);
+    const zoom = 1 + 1.6 * clamp(idx / 6) + 0.25 * eio(clamp(lt / d));
+    wood2.repeat.set(3 / zoom * 1.4, 2 / zoom * 1.4);
+    cam.position.set(0.20 / zoom + 0.03, 0.24 / zoom + 0.09, 0.60 / zoom);
     cam.lookAt(0, BOARD + 0.05 / zoom + 0.02, 0);
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + 0.06, 0)), 0.0018)); blit();
     drawHud({ stage: '03', title: 'THREE AXES', k: hudK });
@@ -181,19 +197,20 @@ export function buildShots(E) {
   add({ id: 'S04', at: cut(3), transition: { type: 'whip', dur: 0.3, dir: 1 }, note: 'rapid halving: 2 cm → 5 mm, the camera keeps the kept piece the same size', draw(lt, d, t, blit) {
     cutsSpec.forEach((c) => { c.keepMesh.visible = false; c.goneMesh.visible = false; });
     const p = clamp((t - (cut(3) + 0.1)) / Math.max(0.4, d - 0.5));
-    const kf = 3 + p * 3.4;                                  // 4 cm → 5 mm
+    const kf = 3 + p * 3.0;                                  // 4 cm → 5 mm (the number the next line says)
     const s = 0.32 / Math.pow(2, kf);
     mont.visible = true;
     mont.scale.setScalar(s / 0.04);
     mont.position.y = BOARD + s / 2;
     mont.rotation.y = p * 1.5;
-    const zoom = s / 0.04;                                  // camera closes in as the piece shrinks
-    wood2.repeat.set(3 / Math.max(zoom, 0.02) * 0.12, 2 / Math.max(zoom, 0.02) * 0.12);
-    cam.position.set(0.03, BOARD + 0.05 + 0.30 * zoom, 0.55 * zoom + 0.006);
-    cam.lookAt(0, BOARD + 0.012 + 0.02 * zoom, 0);
-    // knife flashes at each halving
+    // the camera only glides part of the way (the piece really does get smaller on screen)
+    const zoom = Math.pow(s / 0.04, 0.45);
+    wood2.repeat.set(1.6 / zoom, 1.1 / zoom);
+    cam.position.set(0.05, BOARD + 0.16 + 0.30 * zoom, 0.62 * zoom + 0.004);
+    cam.lookAt(0, BOARD + 0.006 + 0.02 * zoom, 0);
+    // the blade keeps its real size (it is one physical knife, not a shrinking prop)
     const flash = (p * 3) % 1;
-    knifePose(kn2, { x: -0.15 * zoom, y: BOARD + 0.18 * zoom + 0.004, z: 0, ry: 0, scale: zoom * 1.4, show: flash < 0.30 });
+    knifePose(kn2, { x: -0.19, y: BOARD + 0.085, z: 0.02, ry: 0, scale: 0.55, show: flash < 0.22 });
     E.render(cubeScene, cam, LOOK(cam.position.distanceTo(V3(0, BOARD + s / 2, 0)), 0.0016)); blit();
     const kk = Math.round(kf);
     drawHud({ stage: '04', title: 'EVERY CUT 8x SMALLER', k: kk });
