@@ -284,7 +284,10 @@ export function foamWorld(E, opts = {}) {
   const knots2 = new THREE.InstancedMesh(knotGeo, matB, Math.round(N * 0.5)); scene.add(knots2);
   const cube = wireCube(1.9, '#bcd4ff', 0.4); scene.add(cube);
   const cube2 = wireCube(0.95, '#9f8bff', 0.22); scene.add(cube2);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#7f6bff', transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false }));
+  // a real radial falloff, not a bare sprite quad (an unmapped sprite shows its square edge)
+  const glowC = canvas(128, 128, (g) => { const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,255,255,0.9)'); rg.addColorStop(0.45, 'rgba(255,255,255,0.35)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); });
+  const glowTex = new THREE.CanvasTexture(glowC); glowTex.colorSpace = THREE.SRGBColorSpace;
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#7f6bff', transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
   glow.scale.setScalar(1.1); scene.add(glow);
   const look = { bloom: 0.22, bloomThreshold: 0.95, focus: 2.0, aperture: 0.0016, maxblur: 0.01, exposure: 0.92, vignette: 0.58, grain: 0.022, ao: 0, warm: 0.0 };
   return { scene, look, cube, cube2, update(t, zoom = 0) {
@@ -301,6 +304,6 @@ export function foamWorld(E, opts = {}) {
     }
     knots.instanceMatrix.needsUpdate = true; knots2.instanceMatrix.needsUpdate = true;
     cube.rotation.y = t * 0.05; cube2.rotation.y = -t * 0.12; cube2.rotation.x = t * 0.05;
-    glow.material.opacity = 0.28 + 0.12 * Math.sin(t * 1.6);
+    glow.material.opacity = 0.26 + 0.08 * Math.sin(t * 1.6);
   } };
 }
