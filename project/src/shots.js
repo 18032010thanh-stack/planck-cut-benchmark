@@ -201,7 +201,7 @@ export function buildShots(E) {
   const mont = WM.melonCube(mats, [0.04, 0.04, 0.04], ['+y', '+x', '-x', '+z', '-z']);
   mont.position.y = BOARD + 0.02; cubeScene.add(mont);
   const M4 = [Wd('three', 3), Wd('hundred', 3), Wd('every', 3), Wd('smaller', 3)];
-  add({ id: 'S04', at: cut(3), transition: { type: 'whip', dur: 0.3, dir: 1 }, note: 'rapid halving: 2 cm → 5 mm, the camera keeps the kept piece the same size', draw(lt, d, t, blit) {
+  add({ id: 'S04', at: cut(3), transition: { type: 'whip', dur: 0.3, dir: 1 }, note: 'rapid halving: 4 cm → 5 mm, the camera only partly follows the piece', draw(lt, d, t, blit) {
     cutsSpec.forEach((c) => { c.keepMesh.visible = false; c.goneMesh.visible = false; });
     const p = clamp((t - (cut(3) + 0.1)) / Math.max(0.4, d - 0.5));
     const kf = 3 + p * 3.0;                                  // 4 cm → 5 mm (the number the next line says)
