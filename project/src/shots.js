@@ -306,7 +306,7 @@ export function buildShots(E) {
   add({ id: 'S11', at: cut(10), transition: { type: 'zoomblur', dur: 0.4 }, note: 'the part no knife can reach: a map, not a surface', draw(lt, d, t, blit) {
     FOAM.update(t, 0);
     const k = eio(clamp(lt / d));
-    cam2.position.set(0.05 + Math.sin(t * 0.2) * 0.1, 0.08, lerp(2.6, 1.9, k));
+    cam2.position.set(0.05 + Math.sin(t * 0.2) * 0.1, 0.08, lerp(5.0, 4.2, k));
     cam2.lookAt(0, 0, 0);
     E.render(FOAM.scene, cam2, { ...FOAM.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0018 }); blit();
     drawHud({ stage: '11', title: 'BEYOND THE ATOM', k: 80, note: 'HYPOTHETICAL ILLUSTRATION' });
@@ -318,7 +318,7 @@ export function buildShots(E) {
   add({ id: 'S12', at: cut(11), transition: { type: 'zoomblur', dur: 0.42 }, note: '1.54e-35 m: the same order as the Planck length', draw(lt, d, t, blit) {
     PLANCK.update(t, 0.15 * eio(clamp(lt / d)));
     const k = eio(clamp(lt / d));
-    cam2.position.set(Math.sin(t * 0.12) * 0.2, 0.05, lerp(1.9, 1.55, k));
+    cam2.position.set(Math.sin(t * 0.12) * 0.2, 0.05, lerp(4.2, 3.6, k));
     cam2.lookAt(0, 0, 0);
     E.render(PLANCK.scene, cam2, { ...PLANCK.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0016 }); blit();
     drawHud({ stage: '12', title: 'PLANCK LENGTH', k: 114, note: 'NOT A PROVEN SMALLEST LENGTH' });
@@ -330,7 +330,7 @@ export function buildShots(E) {
   add({ id: 'S13', at: cut(12), transition: { type: 'dissolve', dur: 0.4 }, note: 'close: 342 cuts, and the model itself runs out', draw(lt, d, t, blit) {
     FIN.update(t, -0.1 * eio(clamp(lt / d)));
     const k = eio(clamp(lt / d));
-    cam2.position.set(0, 0.02, lerp(1.5, 2.15, k));
+    cam2.position.set(0, 0.02, lerp(3.4, 4.4, k));
     cam2.lookAt(0, 0, 0);
     E.render(FIN.scene, cam2, { ...FIN.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0014 }); blit();
     drawHud({ stage: '13', title: '342 CUTS · 114 PER AXIS', k: 114 });

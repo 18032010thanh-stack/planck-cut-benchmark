@@ -272,8 +272,8 @@ export function foamWorld(E, opts = {}) {
   bg(scene, opts.bgTop || '#0b0a2a', '#010104');
   lightRig(scene, { key: '#b9c6ff', keyI: 1.6, keyPos: [1.2, 2, 2.4], rimCol: '#6f5bff', rimI: 2.2, sky: '#6f8fff', ground: '#050410', hemiI: 0.35, shadowBox: 2, target: [0, 0, 0] });
   const knotGeo = new THREE.TorusKnotGeometry(0.055, 0.014, 70, 8, 2, 3);
-  const matA = new THREE.MeshBasicMaterial({ color: '#6fe8ff', transparent: true, opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false });
-  const matB = new THREE.MeshBasicMaterial({ color: '#a98bff', transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
+  const matA = new THREE.MeshBasicMaterial({ color: '#6fe8ff', transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false });
+  const matB = new THREE.MeshBasicMaterial({ color: '#a98bff', transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false });
   const N = opts.count || 260;
   const knots = new THREE.InstancedMesh(knotGeo, matA, N);
   const O = new THREE.Object3D(), seeds = [];
@@ -286,7 +286,7 @@ export function foamWorld(E, opts = {}) {
   const cube2 = wireCube(0.95, '#9f8bff', 0.22); scene.add(cube2);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#7f6bff', transparent: true, opacity: 0.10, blending: THREE.AdditiveBlending, depthWrite: false }));
   glow.scale.setScalar(1.1); scene.add(glow);
-  const look = { bloom: 0.34, bloomThreshold: 0.9, focus: 2.0, aperture: 0.0018, maxblur: 0.01, exposure: 0.92, vignette: 0.58, grain: 0.022, ao: 0, warm: 0.0 };
+  const look = { bloom: 0.22, bloomThreshold: 0.95, focus: 2.0, aperture: 0.0016, maxblur: 0.01, exposure: 0.92, vignette: 0.58, grain: 0.022, ao: 0, warm: 0.0 };
   return { scene, look, cube, cube2, update(t, zoom = 0) {
     for (let i = 0; i < N; i++) {
       const s = seeds[i];
