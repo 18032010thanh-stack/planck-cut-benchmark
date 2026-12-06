@@ -61,7 +61,7 @@ export function drawHud(o) {
   if (o.note) {
     ctx.textAlign = 'center'; ctx.font = '800 24px Inter'; ctx.letterSpacing = '5px';
     ctx.fillStyle = 'rgba(255,255,255,0.66)'; shadow(true, 16, 3, 0.55);
-    ctx.fillText(o.note, 540, 1418);
+    ctx.fillText(o.note, 540, 258);
   }
   ctx.restore();
 }

@@ -111,19 +111,19 @@ export function buildShots(E) {
     melon.setCut(eio(p)); melon.setSep(0);
     // once the blade is through, the far half is pushed away to the right and tips over, leaving the
     // kept half standing with its fresh face to the lens
-    const away = eio(seg(t, c1 + 0.34, c1 + 1.15));
-    melon.halves.right.position.set(away * 0.03, away * 0.01, -away * 0.34);
+    const away = eio(seg(t, c1 - 0.02, c1 + 0.78));
+    melon.halves.right.position.set(away * 0.03, away * 0.01, -away * 0.42);
     // turn the far half's cut face away from the lens so it never ghosts over the board
-    melon.halves.right.rotation.set(away * -0.30, away * -1.1, 0);
+    melon.halves.right.rotation.set(away * -0.24, away * -0.75, 0);
     const y = lerp(BOARD + 2 * WM.HALF + 0.02, BOARD - 0.015, eio(p));
     knifePose(kn, { x: 0, z: 0.11, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y });
     // through: the knife lifts away over the shoulder of the fruit
     if (p >= 1) { const lift = eio(seg(t, c1 + 0.50, c1 + 1.05)); knifePose(kn, { x: lift * 0.04, z: 0.11 + lift * 0.40, ry: Math.PI / 2, rz: 0.10, scale: 0.80, y: lerp(BOARD, 0.56, lift) }); }
-    const swing = eio(seg(t, c1 + 0.40, c1 + 1.55));
+    const swing = eio(seg(t, c1 + 0.62, c1 + 1.60));
     cam.position.set(lerp(1.25, 0.56, swing), lerp(0.72, 0.34, swing), lerp(0.95, 0.68, swing));
     cam.lookAt(lerp(0, 0, swing), lerp(0.145, 0.155, swing), 0.0);
     juice.update(clamp((t - c1) / 1.2));
-    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0014)); blit();
+    E.render(sc, cam, LOOK(cam.position.distanceTo(V3(0, 0.15, 0)), 0.0009)); blit();
     drawHud({ stage: '02', title: 'HALVED', k: 1 });
   } });
   cue(c1 - 0.05, 'whoosh', { gain: 0.4 }); cue(c1 + 0.5, 'thud', { gain: 0.5 }); cue(c1 + 0.55, 'bubbles', { dur: 1.1, gain: 0.35 });
@@ -282,7 +282,7 @@ export function buildShots(E) {
   add({ id: 'S09', at: cut(8), transition: { type: 'zoomblur', dur: 0.32 }, note: 'the nucleus: 100,000x smaller than the atom', draw(lt, d, t, blit) {
     NUC.update(t);
     const k = eio(clamp(lt / d));
-    cam2.position.set(lerp(0.16, 0.06, k), lerp(0.10, 0.02, k), lerp(1.75, 1.18, k));
+    cam2.position.set(lerp(0.56, 0.27, k), lerp(0.35, 0.09, k), lerp(6.16, 5.39, k));
     cam2.lookAt(0, 0, 0);
     E.render(NUC.scene, cam2, { ...NUC.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0024 }); blit();
     drawHud({ stage: '09', title: 'THE NUCLEUS', k: 48 });
@@ -294,7 +294,7 @@ export function buildShots(E) {
   add({ id: 'S10', at: cut(9), transition: { type: 'zoomblur', dur: 0.32 }, note: 'inside a proton: three quarks (illustration)', draw(lt, d, t, blit) {
     QUARK.update(t);
     const k = eio(clamp(lt / d));
-    cam2.position.set(lerp(0.62, 0.34, k), lerp(0.24, 0.11, k), lerp(1.55, 1.12, k));
+    cam2.position.set(lerp(2.36, 1.50, k), lerp(0.91, 0.48, k), lerp(5.88, 4.95, k));
     cam2.lookAt(0, 0, 0);
     E.render(QUARK.scene, cam2, { ...QUARK.look, focus: cam2.position.distanceTo(V3(0, 0, 0)), aperture: 0.0026 }); blit();
     drawHud({ stage: '10', title: 'PROTONS · QUARKS', k: 52, note: 'HYPOTHETICAL ILLUSTRATION' });
