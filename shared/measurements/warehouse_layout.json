@@ -264,21 +264,21 @@
     },
     "S23_F588": {
       "position_m": [
-        -4.183288170588857,
-        21.757798202137806,
-        0.5000000000000001
+        -2.599000000037398,
+        16.800999999994644,
+        1.1990000002941705
       ],
       "target_m": [
-        0.6291121668936759,
-        13.01075825330243,
-        1.0745390546133724
+        3.053183166475695,
+        8.552160068339173,
+        1.2962894350349743
       ],
       "yaw_pitch_roll_radians": [
-        2.638615303257387,
-        0.057485561263202374,
-        0.004306601230890765
+        2.5408623501949448,
+        0.009729096958497318,
+        0.010450832689049009
       ],
-      "lens_mm": 30.210499638108015,
+      "lens_mm": 19.071837161807977,
       "sensor_fit": "VERTICAL",
       "sensor_height_mm": 36,
       "observations": [
@@ -293,10 +293,10 @@
             539
           ],
           "predicted_xy_px": [
-            258.24608943589595,
-            537.356492951335
+            224.09074385781577,
+            528.9024268258728
           ],
-          "error_px": 5.497505778844685
+          "error_px": 30.621986785662195
         },
         {
           "world_m": [
@@ -309,10 +309,10 @@
             1010
           ],
           "predicted_xy_px": [
-            251.11268558324332,
-            1026.2632537576249
+            217.3098479073114,
+            1030.117675171483
           ],
-          "error_px": 16.372396846295796
+          "error_px": 40.96959617453588
         },
         {
           "world_m": [
@@ -325,10 +325,10 @@
             591
           ],
           "predicted_xy_px": [
-            376.77724506411505,
-            589.9879198052352
+            373.2968025746415,
+            594.9446919538631
           ],
-          "error_px": 6.85239789998414
+          "error_px": 5.140963122512638
         },
         {
           "world_m": [
@@ -341,10 +341,10 @@
             1024
           ],
           "predicted_xy_px": [
-            372.2636355390407,
-            1029.3820530068128
+            368.1310650478246,
+            1022.2866667785532
           ],
-          "error_px": 5.838710510185552
+          "error_px": 2.5354345945371812
         },
         {
           "world_m": [
@@ -357,10 +357,10 @@
             599
           ],
           "predicted_xy_px": [
-            396.681564185575,
-            598.8260409757033
+            396.86854678134966,
+            605.3781247099892
           ],
-          "error_px": 6.320830078648132
+          "error_px": 8.847326906397873
         },
         {
           "world_m": [
@@ -373,10 +373,10 @@
             1027
           ],
           "predicted_xy_px": [
-            392.5652662681351,
-            1029.904679620127
+            391.93842030321935,
+            1021.0505303625159
           ],
-          "error_px": 10.831474126382808
+          "error_px": 12.560045157385973
         },
         {
           "world_m": [
@@ -389,10 +389,10 @@
             637
           ],
           "predicted_xy_px": [
-            489.9263683660879,
-            640.2295611280415
+            502.15449182325585,
+            651.9802691303114
           ],
-          "error_px": 10.43852738747316
+          "error_px": 26.74378378545697
         },
         {
           "world_m": [
@@ -405,10 +405,10 @@
             1036
           ],
           "predicted_xy_px": [
-            487.5087301153634,
-            1032.3488173166954
+            498.21169878603547,
+            1015.5325604672873
           ],
-          "error_px": 8.349380990961443
+          "error_px": 27.396752612281166
         },
         {
           "world_m": [
@@ -421,10 +421,10 @@
             647
           ],
           "predicted_xy_px": [
-            505.80708780447867,
-            647.2810820474072
+            519.2862901943466,
+            659.5632237359962
           ],
-          "error_px": 13.195906157445576
+          "error_px": 12.566485296855166
         },
         {
           "world_m": [
@@ -437,10 +437,10 @@
             1040
           ],
           "predicted_xy_px": [
-            503.6520948110695,
-            1032.7643973324584
+            515.4941040642996,
+            1014.6352154958699
           ],
-          "error_px": 16.967973940660517
+          "error_px": 25.605928986328873
         },
         {
           "world_m": [
@@ -453,10 +453,10 @@
             681
           ],
           "predicted_xy_px": [
-            581.0755521571704,
-            680.7025622902013
+            597.5500378918623,
+            694.2046801205458
           ],
-          "error_px": 4.086391388135295
+          "error_px": 24.426781090493996
         },
         {
           "world_m": [
@@ -469,15 +469,17 @@
             1046
           ],
           "predicted_xy_px": [
-            580.0601583216506,
-            1034.731376635515
+            594.4101348837033,
+            1010.537701158032
           ],
-          "error_px": 11.676747898459723
+          "error_px": 39.50553677430282
         }
       ],
-      "rms_landmark_error_px": 10.529172578664632,
-      "max_landmark_error_px": 16.967973940660517,
-      "success": true
+      "rms_landmark_error_px": 24.701297183649725,
+      "max_landmark_error_px": 40.96959617453588,
+      "success": true,
+      "status": "CANDIDATE_FULL_MESH_OCCLUSION_CHECK",
+      "revision_reason": "Actual B revealed rack occlusion. Gym moves coherently to back wallY17.3, camera remains inside in front of rack, height1.2m."
     }
   },
   "quality_state": "CALIBRATION_CANDIDATE_REQUIRES_BLENDER_IMAGE_COMPARISON",
@@ -487,5 +489,451 @@
     "The exterior roof is higher than the interior ceiling in this hypothesis; full multi-shot consistency remains to verify.",
     "F358 contains exposure/flash processing; only structural edges are used."
   ],
-  "revision_reason": "Actual attempt1 Blender image exposed the floor and ceiling boundary because the first camera hypothesis sat outside the room; revised depth/focal hypothesis retains measured anchors with camera inside."
+  "revision_reason": "Actual attempt1 Blender image exposed the floor and ceiling boundary because the first camera hypothesis sat outside the room; revised depth/focal hypothesis retains measured anchors with camera inside.",
+  "superseded_camera_hypotheses": [
+    {
+      "shot": "S23_F588",
+      "reason": "Actual integrated A failed room floor and occlusion",
+      "solution": {
+        "position_m": [
+          -4.183288170588857,
+          21.757798202137806,
+          0.5000000000000001
+        ],
+        "target_m": [
+          0.6291121668936759,
+          13.01075825330243,
+          1.0745390546133724
+        ],
+        "yaw_pitch_roll_radians": [
+          2.638615303257387,
+          0.057485561263202374,
+          0.004306601230890765
+        ],
+        "lens_mm": 30.210499638108015,
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36,
+        "observations": [
+          {
+            "world_m": [
+              4.0,
+              11.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              253,
+              539
+            ],
+            "predicted_xy_px": [
+              258.24608943589595,
+              537.356492951335
+            ],
+            "error_px": 5.497505778844685
+          },
+          {
+            "world_m": [
+              4.0,
+              11.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              253,
+              1010
+            ],
+            "predicted_xy_px": [
+              251.11268558324332,
+              1026.2632537576249
+            ],
+            "error_px": 16.372396846295796
+          },
+          {
+            "world_m": [
+              4.0,
+              9.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              370,
+              591
+            ],
+            "predicted_xy_px": [
+              376.77724506411505,
+              589.9879198052352
+            ],
+            "error_px": 6.85239789998414
+          },
+          {
+            "world_m": [
+              4.0,
+              9.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              370,
+              1024
+            ],
+            "predicted_xy_px": [
+              372.2636355390407,
+              1029.3820530068128
+            ],
+            "error_px": 5.838710510185552
+          },
+          {
+            "world_m": [
+              4.0,
+              9.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              403,
+              599
+            ],
+            "predicted_xy_px": [
+              396.681564185575,
+              598.8260409757033
+            ],
+            "error_px": 6.320830078648132
+          },
+          {
+            "world_m": [
+              4.0,
+              9.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              403,
+              1027
+            ],
+            "predicted_xy_px": [
+              392.5652662681351,
+              1029.904679620127
+            ],
+            "error_px": 10.831474126382808
+          },
+          {
+            "world_m": [
+              4.0,
+              7.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              480,
+              637
+            ],
+            "predicted_xy_px": [
+              489.9263683660879,
+              640.2295611280415
+            ],
+            "error_px": 10.43852738747316
+          },
+          {
+            "world_m": [
+              4.0,
+              7.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              480,
+              1036
+            ],
+            "predicted_xy_px": [
+              487.5087301153634,
+              1032.3488173166954
+            ],
+            "error_px": 8.349380990961443
+          },
+          {
+            "world_m": [
+              4.0,
+              7.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              519,
+              647
+            ],
+            "predicted_xy_px": [
+              505.80708780447867,
+              647.2810820474072
+            ],
+            "error_px": 13.195906157445576
+          },
+          {
+            "world_m": [
+              4.0,
+              7.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              519,
+              1040
+            ],
+            "predicted_xy_px": [
+              503.6520948110695,
+              1032.7643973324584
+            ],
+            "error_px": 16.967973940660517
+          },
+          {
+            "world_m": [
+              4.0,
+              5.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              577,
+              681
+            ],
+            "predicted_xy_px": [
+              581.0755521571704,
+              680.7025622902013
+            ],
+            "error_px": 4.086391388135295
+          },
+          {
+            "world_m": [
+              4.0,
+              5.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              577,
+              1046
+            ],
+            "predicted_xy_px": [
+              580.0601583216506,
+              1034.731376635515
+            ],
+            "error_px": 11.676747898459723
+          }
+        ],
+        "rms_landmark_error_px": 10.529172578664632,
+        "max_landmark_error_px": 16.967973940660517,
+        "success": true
+      }
+    },
+    {
+      "shot": "S23_F588",
+      "reason": "Actual integrated B foreground rack occlusion",
+      "solution": {
+        "position_m": [
+          -2.5990000000000006,
+          16.601,
+          0.8509999999998485
+        ],
+        "target_m": [
+          3.1498029502565497,
+          8.430621942405983,
+          1.2939300566767822
+        ],
+        "yaw_pitch_roll_radians": [
+          2.528444436957103,
+          0.044307501324476306,
+          0.003908328908068165
+        ],
+        "lens_mm": 18.934075754454955,
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36,
+        "observations": [
+          {
+            "world_m": [
+              4.0,
+              11.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              253,
+              539
+            ],
+            "predicted_xy_px": [
+              221.42167367195896,
+              524.4272450911474
+            ],
+            "error_px": 34.778669889944595
+          },
+          {
+            "world_m": [
+              4.0,
+              11.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              253,
+              1010
+            ],
+            "predicted_xy_px": [
+              212.32610250532838,
+              1022.959334624419
+            ],
+            "error_px": 42.68852645986645
+          },
+          {
+            "world_m": [
+              4.0,
+              9.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              370,
+              591
+            ],
+            "predicted_xy_px": [
+              371.9650591144986,
+              595.0661064592222
+            ],
+            "error_px": 4.5160468400142095
+          },
+          {
+            "world_m": [
+              4.0,
+              9.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              370,
+              1024
+            ],
+            "predicted_xy_px": [
+              367.08352386817376,
+              1020.6636746735272
+            ],
+            "error_px": 4.431354162282206
+          },
+          {
+            "world_m": [
+              4.0,
+              9.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              403,
+              599
+            ],
+            "predicted_xy_px": [
+              395.7839914665702,
+              606.2425673539171
+            ],
+            "error_px": 10.22377430455884
+          },
+          {
+            "world_m": [
+              4.0,
+              9.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              403,
+              1027
+            ],
+            "predicted_xy_px": [
+              391.4770167102306,
+              1020.3018234350747
+            ],
+            "error_px": 13.328342477263254
+          },
+          {
+            "world_m": [
+              4.0,
+              7.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              480,
+              637
+            ],
+            "predicted_xy_px": [
+              502.2939648385179,
+              656.2198096035281
+            ],
+            "error_px": 29.43504627849165
+          },
+          {
+            "world_m": [
+              4.0,
+              7.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              480,
+              1036
+            ],
+            "predicted_xy_px": [
+              500.24997769625134,
+              1018.6882935114269
+            ],
+            "error_px": 26.641260823113857
+          },
+          {
+            "world_m": [
+              4.0,
+              7.64,
+              4.65
+            ],
+            "reference_xy_px": [
+              519,
+              647
+            ],
+            "predicted_xy_px": [
+              519.6434968481452,
+              664.3606600489089
+            ],
+            "error_px": 17.372582005198744
+          },
+          {
+            "world_m": [
+              4.0,
+              7.64,
+              0.7
+            ],
+            "reference_xy_px": [
+              519,
+              1040
+            ],
+            "predicted_xy_px": [
+              517.9208724580237,
+              1018.4261647873645
+            ],
+            "error_px": 21.600807439394515
+          },
+          {
+            "world_m": [
+              4.0,
+              5.96,
+              4.65
+            ],
+            "reference_xy_px": [
+              577,
+              681
+            ],
+            "predicted_xy_px": [
+              598.9681253585139,
+              701.5818333335811
+            ],
+            "error_px": 30.103328638851455
+          },
+          {
+            "world_m": [
+              4.0,
+              5.96,
+              0.7
+            ],
+            "reference_xy_px": [
+              577,
+              1046
+            ],
+            "predicted_xy_px": [
+              598.5469097737439,
+              1017.2301642128213
+            ],
+            "error_px": 35.94402275788133
+          }
+        ],
+        "rms_landmark_error_px": 25.652861123735757,
+        "max_landmark_error_px": 42.68852645986645,
+        "success": true,
+        "status": "INSIDE_CAMERA_CANDIDATE_REQUIRES_ACTUAL_IMAGE",
+        "revision_reason": "Actual integrated A exposed grass/floor edge with prior camera outside the room. Constrain camera inside gym area; preserve shared prop and window layout."
+      }
+    }
+  ]
 }

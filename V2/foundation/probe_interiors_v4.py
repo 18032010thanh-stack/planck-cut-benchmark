@@ -3,7 +3,7 @@ from pathlib import Path
 from mathutils import Vector
 HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE));import interiors_v4_candidate as I
 p=argparse.ArgumentParser();p.add_argument('--output',default=str(HERE/'interiors_r01'));p.add_argument('--only',default='bed,desk,gym');p.add_argument('--samples',type=int,default=16);p.add_argument('--width',type=int,default=540);p.add_argument('--height',type=int,default=960);a=p.parse_args(sys.argv[sys.argv.index('--')+1:]if'--'in sys.argv else[])
-OUT=Path(a.output);OUT.mkdir(parents=True,exist_ok=True);report={'scope':'Provisional object-only actual Blender probes. Camera and room are not film layout.','module_sha256':hashlib.sha256((HERE/'interiors_v4_candidate.py').read_bytes()).hexdigest(),'groups':[]}
+OUT=Path(a.output);OUT.mkdir(parents=True,exist_ok=True);source_bytes=(HERE/'interiors_v4_candidate.py').read_bytes();(OUT/'RENDER_SOURCE_INTERIORS.py').write_bytes(source_bytes);report={'scope':'Provisional object-only actual Blender probes. Camera and room are not film layout.','module_sha256':hashlib.sha256(source_bytes).hexdigest(),'groups':[]}
 for group in a.only.split(','):
     bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;g=getattr(I,'build_'+group)();root=g['root'];bpy.context.view_layer.update()
     S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=a.samples;S.cycles.use_denoising=True;S.cycles.denoiser='OPENIMAGEDENOISE';S.cycles.max_bounces=8;S.cycles.transparent_max_bounces=12;S.render.threads_mode='FIXED';S.render.threads=4
@@ -20,5 +20,5 @@ for group in a.only.split(','):
     c.rotation_euler=(Vector(target)-c.location).to_track_quat('-Z','Y').to_euler();S.render.filepath=str(OUT/f'frame_{f:04d}.png');t=time.time();bpy.ops.render.render(write_still=True)
     points=[o.matrix_world@Vector(p)for o in g['objects']if o.type in ('MESH','FONT')for p in o.bound_box];lo=[min(p[i]for p in points)for i in range(3)];hi=[max(p[i]for p in points)for i in range(3)]
     report['groups'].append({'group':group,'frame':f,'seconds':time.time()-t,'min':lo,'max':hi,'dimensions':[hi[i]-lo[i]for i in range(3)],'source_models':g['source_models'],'source_objects':sum(o.get('source_asset')in g['source_models']for o in g['objects']),'authored_objects':sum(o.get('source_asset')=='INTERIOR_V3_CUSTOM'for o in g['objects'])})
-    txt=bpy.data.texts.new('INTERIORS_V3_SOURCE.py');txt.write((HERE/'interiors_v4_candidate.py').read_text())
+    txt=bpy.data.texts.new('INTERIORS_V3_SOURCE.py');txt.write(source_bytes.decode())
 (OUT/'PROBE_RECEIPT.json').write_text(json.dumps(report,indent=2))

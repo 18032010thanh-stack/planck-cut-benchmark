@@ -12,7 +12,8 @@ p.add_argument('--scene',required=True);p.add_argument('--output',required=True)
 p.add_argument('--frames',default='589,598');p.add_argument('--width',type=int,default=540);p.add_argument('--height',type=int,default=960)
 p.add_argument('--samples',type=int,default=16);p.add_argument('--ground-z',type=float,default=.005)
 p.add_argument('--build-only',action='store_true');p.add_argument('--replay-scene',action='store_true')
-p.add_argument('--sequence',choices=['highfive','front'],default='highfive')
+p.add_argument('--no-save',action='store_true');p.add_argument('--save-art-library',action='store_true')
+p.add_argument('--sequence',choices=['highfive','front','film'],default='highfive')
 args=p.parse_args(sys.argv[sys.argv.index('--')+1:]);out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sources={f:(HERE/f).read_text()for f in ['drawing.py','motion.py','expressions.py','render_motion.py']}
@@ -24,6 +25,7 @@ sc=bpy.context.scene;sc.render.resolution_x=args.width;sc.render.resolution_y=ar
 sc.render.engine='CYCLES';profile=apply_cycles_profile(sc,args.samples,True,threads=4)
 input_sha=sha(args.scene);hidden=[];placement={}
 if not args.replay_scene:
+    if args.sequence=='film':raise ValueError('film mode is saved native-scene replay only')
     from motion import highfive_582_599
     old=set()
     for rootname in ['HERO_OUTDOOR','HERO_BACK','HERO_RENOVATE','HERO_RENOVATE_BACK','HERO_AT_DOOR','HERO_AT_DOOR_BACK','FRIEND_AT_DOOR','HERO_FINAL','FRIEND_FINAL']:
@@ -46,7 +48,12 @@ if not args.replay_scene:
     sc['art_v3_source_hashes']=json.dumps(source_hashes)
     sc['art_v3_native_animation_coverage']='582–599 only; no handlers' if args.sequence=='highfive' else '185–199 only; no handlers'
     blend_name='V2_ART_V3_HIGHFIVE.blend' if args.sequence=='highfive' else 'V2_ART_V3_FRONT_STATES.blend'
-    bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/blend_name),compress=True)
+    if args.save_art_library:
+        for d in arts:d.root['art_v3_source_hashes']=json.dumps(source_hashes)
+        datablocks={d.collection for d in arts}|{bpy.data.texts[n]for n in sources}
+        bpy.data.libraries.write(str(out/blend_name.replace('.blend','_ART_LIBRARY.blend')),datablocks,fake_user=True,compress=True)
+    if not args.no_save:
+        bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/blend_name),compress=True)
 else:
     if bpy.app.handlers.frame_change_pre or bpy.app.handlers.frame_change_post:raise RuntimeError('Unexpected replay handler')
     embedded=json.loads(sc.get('art_v3_source_hashes','{}'))
@@ -59,9 +66,9 @@ report={'stage':'ART_MOTION_DIAGNOSTIC_NOT_FINAL','variant':'V2_SINGLE_HYBRID_AF
         'input_scene_sha256':input_sha,'dimensions':[args.width,args.height],'profile':profile,'old_actor_objects_hidden':len(hidden),
         'curve_objects':len(curves),'objects_with_native_shape_keys':len(shape_objects),
         'native_shape_keys':sum(len(ob.data.shape_keys.key_blocks)-1 for ob in shape_objects),
-        'coverage':[582,599] if args.sequence=='highfive' else [185,199],'sequence':args.sequence,'contact_frame':589 if args.sequence=='highfive' else None,'recoil_frame':598 if args.sequence=='highfive' else None,'impact_flash_used':False,'reference_pixels_used':False,
+        'coverage':[min(frames),max(frames)]if args.replay_scene and frames else ([582,599] if args.sequence=='highfive' else [185,199]),'requested_frames':frames,'sequence':args.sequence,'contact_frame':589 if args.sequence=='highfive' else None,'recoil_frame':598 if args.sequence=='highfive' else None,'impact_flash_used':False,'reference_pixels_used':False,
         'replay_without_builder':args.replay_scene,'frame_change_handlers':0,'placement':placement,
-        'limitations':'Baseline environment remains ENVIRONMENT_FAIL. Frame589 obscured source body is partly inferred from silhouette. No full-film art replacement yet.','renders':[]}
+        'limitations':('Neutral actor-state replay; environment, occlusion, physical prop contact and full-scene quality remain pending integration.' if args.sequence=='film' else 'Probe environment remains ENVIRONMENT_FAIL. Frame589 obscured source body is partly inferred from silhouette. This targeted replay does not establish full-film quality.'),'renders':[]}
 if not args.build_only:
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB';sc.render.image_settings.color_depth='8'
     for f in frames:

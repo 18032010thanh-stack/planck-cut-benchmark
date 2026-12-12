@@ -27,6 +27,8 @@ def validate_production_scope(request, scope_path=Path('shared/production_scope.
     if scope['foundation_stage_only'] or request.get('stage') == 'probe':
         if request.get('stage') != 'probe':
             raise ValueError('Foundation overhaul is active: full preview/final requests are blocked until the visual phase gate changes')
+        if scope['foundation_stage_only'] and request.get('dependency_profile') != 'foundation_v3':
+            raise ValueError('The rejected foundation is archived: new foundation probes require dependency_profile foundation_v3')
         frames = request.get('frames')
         maximum = scope['maximum_foundation_frames_per_request']
         if type(maximum) is not int or not 1 <= maximum <= 48:

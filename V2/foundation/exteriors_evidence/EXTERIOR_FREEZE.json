@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FOR_BOUNDED_INTEGRATION_NOT_FULL_VISUAL_PASS",
+  "scope": "Single active V2 opening-house geometry and diagnostic context",
+  "created_utc": "2026-12-12T19:20:21.476035+00:00",
+  "source": {
+    "path": "project/V2/foundation/exteriors_v3.py",
+    "sha256": "f8b2b43315dc195209403be83c53ff48e511025fdca26d941ededfe6d148a931"
+  },
+  "camera_measurements": {
+    "path": "project/V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json",
+    "sha256": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc"
+  },
+  "current_source_actual_evidence": [
+    {
+      "frame": 7,
+      "image": "project/V2/foundation/exteriors_evidence/repair6/frame_0007.png",
+      "sha256": "abbd0bd7a49bd5117ef8e6a05a47b639895b84cf34051261e1a6e1ffa4899963",
+      "receipt": "project/V2/foundation/exteriors_evidence/repair6/EXTERIOR_PROBE_RECEIPT.json",
+      "observed": "Near asphalt/concrete boundary and aggregate/concrete distinction are closer to reference than repair5. This does not approve all architecture, materials, context or motion."
+    }
+  ],
+  "earlier_actual_geometry_evidence": [
+    {
+      "frame": 45,
+      "image": "project/V2/foundation/exteriors_evidence/repair5/frame_0045.png",
+      "sha256": "6ad5d6d3bddc3b7f8f674bf53a7ad1960105821d31759e7ba0db1b8531c0e318",
+      "source_sha256": "1b53798efc27989c0b832d4d283cc850e64acd2639899f6c4004ce435b517bfc",
+      "unchanged_since_that_render": "House geometry and camera",
+      "changed_since_that_render": "Road/pavement materials and near boundary; shared camera sky remains the same4k derivative",
+      "current_source_visual_review_pending": true
+    },
+    {
+      "frame": 80,
+      "image": "project/V2/foundation/exteriors_evidence/repair5/frame_0080.png",
+      "sha256": "0033ebafe2593bc7a42ed4e19a77c12b57e04bceb9cc7981a156400f0a9c9d1b",
+      "source_sha256": "1b53798efc27989c0b832d4d283cc850e64acd2639899f6c4004ce435b517bfc",
+      "unchanged_since_that_render": "House geometry and camera",
+      "changed_since_that_render": "Road/pavement materials and near boundary; shared camera sky remains the same4k derivative",
+      "current_source_visual_review_pending": true
+    }
+  ],
+  "bounded_fixes_observed": [
+    "F7 road/pavement material and near boundary corrected against measured source edge; current actual image inspected",
+    "F45 curved fanlights, heavy spring transom and concentric arch mouldings rendered atrepair5; slate darkened and white roofgrid removed",
+    "F80 physical lower connector/sideglass/return enclosure rendered atrepair5; bright lower gap closed"
+  ],
+  "remaining_differences": [
+    "Opening camera within-shot motion is still unbaked",
+    "Whole integrated characters/captions/street and transition motion pending",
+    "Cottage upper window divisions and fa\u00e7ade/roof finish still differ",
+    "Mansion Baroque ornament and balustrade density remain approximate",
+    "Modern glass/curtain and wood variation remain less detailed",
+    "Current road delta atF45/F80 awaits root integrated actual batch"
+  ],
+  "reference_pixels_used_as_scene_input": false,
+  "renderer": "Official Blender4.3.2 Cycles CPU4,24samples,540x960,OIDN",
+  "shared_sky_originals_preserved": true,
+  "actual_process_resources": "repair6/PROCESS_RESOURCES.json",
+  "failed_pre_render_attempt_preserved": "repair6/failed_import/FAILURE.json",
+  "visual_gate": "NOT_PASS_FULL_SHOT",
+  "active_blender_process_owned": false
+}

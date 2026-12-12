@@ -9,8 +9,8 @@ from mathutils import Vector,Matrix
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ASSETS=HERE.parent/'assets'
-LOCK=json.loads((HERE.parent.parent/'shared/tools/asset_locks_V2.json').read_text())
-SOURCE={a['id']:a for a in LOCK['assets']}
+# Explicit selected-model closure; no dependency on the rejected 42-asset film.
+SOURCE={'rumpled-single-bed': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/rumpled-single-bed', 'url': 'https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb', 'sha256': '649ddbc255f49725f23b78b2400b084335e14ba98f6fe65e56a6952ad66e4414'}, 'office-desk': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/office-desk', 'url': 'https://tevy.dev/models/office-desk/v2/lod0.glb', 'sha256': '38f07e25dd2203823b25746d7761b0155c87a0049637beda513d11e023fda1ef'}, 'desktop-monitor': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/desktop-monitor', 'url': 'https://tevy.dev/models/desktop-monitor/v1/lod0.glb', 'sha256': '9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac'}, 'office-chair': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/office-chair', 'url': 'https://tevy.dev/models/office-chair/v1/lod0.glb', 'sha256': 'afb893f580fc71bcec661f0da12e5899c04c40786ee5c877bc7ef7c8d4de4087'}, 'bookshelf-speaker': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/bookshelf-speaker', 'url': 'https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb', 'sha256': '0cfc202259e8dd9ca2bf036fa9e484056e5624e3944571a626ee6a46cb6e9148'}, 'smartphone': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/smartphone', 'url': 'https://tevy.dev/models/smartphone/v1/lod0.glb', 'sha256': '9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1'}, 'lying-book-stack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/lying-book-stack', 'url': 'https://tevy.dev/models/lying-book-stack/v1/lod0.glb', 'sha256': '8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c'}, 'potted-houseplant': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/potted-houseplant', 'url': 'https://tevy.dev/models/potted-houseplant/v1/lod0.glb', 'sha256': '7710c5725a9c2c0001e9ea3422d02d76afe5b7f0f0bc96695d9a89e7c4a5e2cf'}, 'power-rack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/power-rack', 'url': 'https://tevy.dev/models/power-rack/v1/lod0.glb', 'sha256': 'fe69326d575119281635b9cf3e9589156a896a53f6d7f1803df895b62b1951f5'}, 'weight-bench': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/weight-bench', 'url': 'https://tevy.dev/models/weight-bench/v1/lod0.glb', 'sha256': '244121ed2d8786e9ae308db4e66d2a1b8b7a92d2f7cf3e21a99ef3c4e635f0ae'}, 'dumbbell-rack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/dumbbell-rack', 'url': 'https://tevy.dev/models/dumbbell-rack/v1/lod0.glb', 'sha256': '404969b1cac2c653d5399d2885215633cb656b828d30dedddc9d84bf5ceb0947'}}
 
 def collection(name):
     c=bpy.data.collections.new(name);bpy.context.scene.collection.children.link(c);return c
@@ -110,14 +110,14 @@ def build_bed(col=None):
         n=o['source_mesh_name']
         if n!='mattress':bpy.data.objects.remove(o,do_unlink=True);continue
         if n=='mattress':
-            for v in o.data.vertices:v.co.x*=1.75;v.co.z=.08+(v.co.z-.255)*2.0
+            for v in o.data.vertices:v.co.x*=1.75;v.co.z=.08+(v.co.z-.255)*2.3
             assign([o],sheet_mat)
         o['derivation']='Licensed mattress reshaped to double bed. Original pointed pillows and torn duvet rejected after actual R01 render; authored bedding added under hybrid scope.'
     box(root,'low padded bed platform',(0,0,.04),(1.98,2.25,.08),black,.018)
     make_duvet(root,duvet_mat)
     for side in (-1,1):
         make_pillow(root,f'{side} upright back pillow',(side*.41,1.035,.555),(.70,.49,.18),pillow_mat,rx=math.pi/2-.13,rz=side*.04)
-        make_pillow(root,f'{side} loose front pillow',(side*.41,.53,.343),(.66,.43,.18),pillow_mat,rx=.06,rz=side*.10)
+        make_pillow(root,f'{side} loose front pillow',(side*.41,.53,.403),(.66,.43,.18),pillow_mat,rx=.06,rz=side*.10)
     # Low continuous floor platform and a gently raked channel headboard.
     back=box(root,'raked black bed headboard',(0,1.105,.48),(1.96,.08,.86),black,.02)
     back.data.transform(Matrix.Translation((0,1.105,.48))@Matrix.Rotation(-.13,4,'X')@Matrix.Translation((0,-1.105,-.48)))
@@ -137,7 +137,7 @@ def make_pillow(root,name,loc,size,m,rx=0,rz=0):
             for i in range(nu+1):
                 u=-1+2*i/nu;x=a*u*(1-.11*abs(v)**8);y=b*v*(1-.11*abs(u)**8)
                 dome=max(0,(1-abs(u)**3.4)*(1-abs(v)**3.4))**.56
-                folds=.005*math.sin(u*31+v*8)*(abs(v)**7)+.004*math.sin(v*27-u*5)*abs(u)**7
+                folds=(.0005 if 'chair' in name else .005)*math.sin(u*31+v*8)*(abs(v)**7)+(.0004 if 'chair' in name else .004)*math.sin(v*27-u*5)*abs(u)**7
                 z=side*(.004+t*dome)+folds
                 verts.append((x,y,z))
     layer=(nu+1)*(nv+1);faces=[]
@@ -149,7 +149,7 @@ def make_pillow(root,name,loc,size,m,rx=0,rz=0):
     o=mesh(root,name,verts,faces,m,True);o.location=loc;o.rotation_euler=(rx,0,rz)
     seam_points=[verts[i]for i in edge]+[verts[edge[0]]];seam=tube(root,name+' sewn edge',seam_points,.0017,m,6);seam.location=loc;seam.rotation_euler=(rx,0,rz);return o
 
-def make_duvet(root,m):
+def make_duvet_analytic_rejected(root,m):
     # High-density continuous cloth surface with broad relaxed folds, gathered
     # edge pleats, a turned-back upper edge and gravity-shaped hanging sides.
     # Deterministic geometry; no simulation needed during production rendering.
@@ -175,16 +175,35 @@ def make_duvet(root,m):
     su=o.modifiers.new('Smooth cloth folds','SUBSURF');su.levels=1;su.render_levels=1
     return o
 
+def make_duvet(root,m):
+    import numpy as np,hashlib
+    cache=HERE/'derived_assets/bed_duvet_simulation_v4.npz'
+    if not cache.exists():raise RuntimeError('Missing authored cloth cache: '+str(cache)+'; run bake_bed_cloth_v4.py or restore the verified derived asset.')
+    data=np.load(cache);verts=data['vertices'].copy();verts[:,1]=verts[:,1]*.88-.105;verts[:,2]=np.maximum(verts[:,2],.094);o=mesh(root,'physically settled grey duvet',verts.tolist(),data['faces'].tolist(),m,True)
+    o['derivation']='Authored cloth simulation, 52 frames against rounded mattress/platform; baked editable geometry fitted to source mattress/pillows and projected onto platform contact. No reference-image texture.';o['mesh_cache_sha256']=hashlib.sha256(cache.read_bytes()).hexdigest()
+    sub=o.modifiers.new('Smooth physical cloth','SUBSURF');sub.levels=2;sub.render_levels=2;so=o.modifiers.new('Heavy duvet shell thickness','SOLIDIFY');so.thickness=.012
+    return o
+
 def screen_material():
     # Mathematically authored fan-fold wallpaper, generated from coordinates.
     # No image-generation service or reference frame contributes pixels.
     import numpy as np
-    w,h=768,480;u,v=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h));rgb=np.ones((h,w,3),dtype=np.float32)*np.array([.80,.85,.85])
-    for cx,phase in ((-.05,.3),(.40,1.2),(.85,2.0)):
-        center=cx+.13*np.sin((v-.10)*2.1)+.055*np.sin(v*4+phase);width=.09+.22*(1-v);d=(u-center)/width;q=(d+1)*3.7+.25*np.sin(v*3+phase);frac=q-np.floor(q)
-        shade=(.12+.88*np.sin(np.pi*frac)**1.6);heightlight=.15+.60*v
-        color=np.stack([.012+.67*shade*heightlight,.07+.75*shade*(.55+.4*v),.09+.72*shade*(.60+.35*v)],axis=2)
-        alpha=np.clip((1-np.abs(d))*20,0,1)[...,None];rgb=rgb*(1-alpha)+color*alpha
+    w,h=768,480;u,v=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h));height=np.zeros((h,w),dtype=np.float32)
+    # Broad irregular overlapping ridges, shaded by their surface normals.
+    # This replaces the rejected periodic colour stripes with actual analytic
+    # folded-surface lighting, still authored entirely from coordinates.
+    for group,(cx,phase) in enumerate(((-.12,.15),(.29,1.10),(.72,2.15))):
+        for k in range(3):
+            center=cx+.12*k*(1.18-.28*v)+.17*np.sin(v*1.8+phase)+.025*np.sin(v*5.3+k*.8+phase)
+            width=.042+.016*(1+np.sin(v*3.8+phase+k))
+            amp=.13+.075*np.cos(v*2.6+phase+k*.7)**2
+            height+=amp*np.exp(-((u-center)/width)**2)
+    dy,dx=np.gradient(height,1/(h-1),1/(w-1));normal=np.stack([-dx*.19,-dy*.19,np.ones_like(dx)],axis=2);normal/=np.linalg.norm(normal,axis=2)[...,None]
+    light=np.array([-.48,-.35,1]);light=light/np.linalg.norm(light);diff=np.clip(np.sum(normal*light,axis=2),0,1)
+    half=np.array([-.24,-.175,1]);half=half/np.linalg.norm(half);spec=np.clip(np.sum(normal*half,axis=2),0,1)**18
+    hnorm=np.clip(height/.22,0,1);white=np.clip(.43*spec+.60*hnorm*np.clip((v-.12)/.88,0,1),0,1)
+    base=np.array([.018,.29,.32])[None,None,:]*(.30+.70*diff[...,None]);ribbon=base*(1-white[...,None])+np.array([.86,.91,.90])[None,None,:]*white[...,None]
+    alpha=np.clip(height/.045,0,1)[...,None];rgb=np.array([.80,.85,.85])[None,None,:]*(1-alpha)+ribbon*alpha
     rgba=np.concatenate([rgb,np.ones((h,w,1),dtype=np.float32)],axis=2);im=bpy.data.images.new('V3 own mathematical teal fan wallpaper',width=w,height=h,alpha=True);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(rgba.astype(np.float32).ravel());im.update();im.pack()
     m=bpy.data.materials.new('V3 authored teal folded desktop');m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;n.clear();out=n.new('ShaderNodeOutputMaterial');em=n.new('ShaderNodeEmission');em.inputs[1].default_value=.8;tex=n.new('ShaderNodeTexImage');tex.image=im;tex.interpolation='Linear';l.new(tex.outputs['Color'],em.inputs[0]);l.new(em.outputs[0],out.inputs['Surface']);return m
 
@@ -280,25 +299,19 @@ def build_desk(col=None):
         a=j*2.39996;r=.02*math.sqrt((j+.5)/20);cx=.56+r*math.cos(a);cy=.08+r*math.sin(a);h=.05+.025*(.5+.5*math.sin(j*1.72));tip=(cx+.028*math.cos(a),cy+.028*math.sin(a),.822+h)
         mesh(root,'grass blade '+str(j),[(cx-.003,cy,.82),(cx+.003,cy,.82),tip],[(0,1,2)],grass)
     chair,ch=source('office-chair',col,root,loc=(1.04,-.68,0),rz=-.50);monochrome(ch,(.006,.007,.008),(.035,.038,.04),.53,.09)
-    for ob in ch:
-        if ob['source_mesh_name']!='seat_mesh':continue
-        bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.00001)
-        left=set(bm.verts);remove=[]
-        while left:
-            v=left.pop();island={v};todo=[v]
-            while todo:
-                vv=todo.pop()
-                for e in vv.link_edges:
-                    w=e.other_vert(vv)
-                    if w in left:left.remove(w);island.add(w);todo.append(w)
-            lo=[min(v.co[i]for v in island)for i in range(3)];hi=[max(v.co[i]for v in island)for i in range(3)]
-            if (lo[0]>.09 or hi[0]<-.09) and lo[2]>.435 and hi[2]<.70 and lo[1]>-.13 and hi[1]<.13:remove.extend(island)
-        bmesh.ops.delete(bm,geom=remove,context='VERTS');bm.to_mesh(ob.data);bm.free();ob['derivation']='Licensed seat/back preserved intact; six complete welded source armrest islands removed by measured bounds for curved authored arms.'
-    armframe=mat('V3 chair curved arm metal',(.008,.009,.01),.24,.7);armpad=mat('V3 chair padded armrest',(.015,.017,.018),.56)
+    # The source's narrow mesh back/seat is replaced by thick contoured
+    # upholstery; its actual five-star base, gas lift and casters remain intact.
+    for ob in list(ch):
+        if ob['source_mesh_name']=='seat_mesh':bpy.data.objects.remove(ob,do_unlink=True)
+    leather=fabric('V4 contoured black chair leather',(.014,.016,.018));lp=leather.node_tree.nodes.get('Principled BSDF');lp.inputs['Roughness'].default_value=.48;lp.inputs['Sheen Weight'].default_value=.08
+    make_pillow(chair,'thick contoured chair seat',(0,-.015,.485),(.56,.54,.13),leather,rx=.03)
+    make_pillow(chair,'contoured full height chair back',(0,.255,.86),(.55,.63,.18),leather,rx=math.pi/2-.12)
+    make_pillow(chair,'chair upper padded head zone',(0,.172,1.07),(.44,.23,.07),leather,rx=math.pi/2-.12)
+    armframe=mat('V4 continuous black arm frame',(.012,.014,.016),.38,.15);armpad=mat('V3 chair padded armrest',(.015,.017,.018),.56)
     for s in (-1,1):
         armpts=[(s*.22,-.13,.43),(s*.30,-.25,.60),(s*.30,-.25,.71),(s*.30,-.18,.74),(s*.30,.18,.74),(s*.29,.25,.68),(s*.22,.23,.43)]
-        tube(chair,'curved chair arm '+str(s),smooth_points(armpts),.018,armframe,12)
-        box(chair,'chair arm pad '+str(s),(s*.30,-.02,.758),(.075,.32,.035),armpad,.017)
+        tube(chair,'curved chair arm '+str(s),smooth_points(armpts),.021,armframe,12)
+        box(chair,'chair arm pad '+str(s),(s*.30,-.02,.768),(.085,.38,.045),armpad,.017)
     root['orientation']='Desk front -Y; monitor at +Y; chair is independent child anchor on right.'
     return {'root':root,'objects':objects(root),'anchors':{'chair':chair,'monitor':monitor,'phone':phone,'table':table},'source_models':['office-desk','desktop-monitor','bookshelf-speaker','smartphone','lying-book-stack','potted-houseplant','office-chair']}
 

@@ -50,7 +50,7 @@ def build_shell(exterior=False,material_set=None):
     mats=material_set or {}
     wall=mats.get('wall') or material('V2 shell neutral plaster',(.42,.42,.40),.82)
     floor=mats.get('floor') or material('V2 shell pale floor',(.53,.54,.53),.6)
-    black=mats.get('metal') or material('V2 shell dark steel',(.018,.02,.021),.38,.65)
+    black=mats.get('metal') or material('V2 shell dark steel',(.009,.011,.012),.72,.15)
     white=mats.get('lamp') or material('V2 suspended fluorescent diffuser',(.95,.97,1),.35,emission=3)
     cladding=mats.get('cladding') or material('V2 exterior vertical metal',(.085,.080,.085),.78,.20)
     pavement=mats.get('pavement') or material('V2 sidewalk neutral concrete',(.38,.37,.36),.87)
@@ -105,8 +105,21 @@ def build_shell(exterior=False,material_set=None):
         b('V2 personnel door',(1.65,-.275,1.15),(1.06,.08,2.30),black,.015)
         handle=material('V2 personnel door brushed handle',(.45,.45,.43),.26,.8)
         b('V2 personnel latch',(1.28,-.335,1.12),(.16,.065,.045),handle,.01)
-        shutter_mat=material('V2 matte charcoal shutter',(.022,.023,.022),.76,.05)
-        for i in range(44):b('V2 facade shutter rib',(-1.60,-.30,.056+i*.108),(3.80,.035,.102),shutter_mat,.002)
+        shutter_mat=material('V2 matte charcoal shutter',(.029,.030,.029),.47,.45)
+        shutter_root=bpy.data.objects.new('V2 rolling shutter control',None);bpy.context.scene.collection.objects.link(shutter_root);objects.append(shutter_root)
+        backing=b('V2 opaque rolling shutter backing',(-1.60,-.26,2.376),(3.80,.035,4.752),shutter_mat);backing.parent=shutter_root
+        for i in range(44):
+            rib=b('V2 facade shutter rib',(-1.60,-.30,.056+i*.108),(3.80,.035,.108),shutter_mat,.002);rib.parent=shutter_root
+            z=i*.108
+            profile=[(-.227,z),(-.211,z+.012),(-.202,z+.047),(-.213,z+.093),(-.227,z+.108)]
+            vv=[(xx,yy,zz) for xx in [-3.50,.30] for yy,zz in profile]
+            ff=[(k,k+1,k+6,k+5) for k in range(4)]
+            me=bpy.data.meshes.new('V2 rolled steel shutter section');me.from_pydata(vv,[],ff);me.update();me.materials.append(shutter_mat)
+            rib_inside=bpy.data.objects.new('V2 shutter interior rolled profile',me);bpy.context.scene.collection.objects.link(rib_inside);objects.append(rib_inside);rib_inside.parent=shutter_root
+        for xx in [-3.53,.33]:b('V2 opaque roller side guide',(xx,-.22,2.43),(.11,.16,4.86),cladding,.004)
+        b('V2 opaque roller header',(-1.60,-.22,4.80),(3.92,.16,.12),cladding,.004)
+        for xx in [1.11,2.19]:b('V2 opaque personnel door jamb',(xx,-.27,1.16),(.08,.16,2.38),cladding,.005)
+        b('V2 opaque personnel door header',(1.65,-.27,2.31),(1.15,.16,.08),cladding,.005)
         for x in [-3.0+i*.24 for i in range(29)]:b('V2 fine facade standing seam',(x,-.26,5.48),(.014,.025,1.20),black)
         for lo,hi in [(-3.85,-3.55),(.70,1.08),(2.23,3.82)]:
             for i in range(int((hi-lo)/.22)+1):b('V2 lower facade standing seam',(lo+i*.22,-.26,2.45),(.014,.025,4.85),black)

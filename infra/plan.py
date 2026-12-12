@@ -38,7 +38,7 @@ for base in ['V1','V2','shared','infra']:
  if Path(base).exists():
   for f in sorted(Path(base).rglob('*')):
    if f.is_file() and not any(x in f.parts for x in ['__pycache__','outputs','cache','artifacts']):
-    if f.suffix in ('.py','.json','.sh','.cjs','.mjs','.wasm','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
+    if f.suffix in ('.py','.json','.sh','.txt','.npz','.cjs','.mjs','.wasm','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
 source_id=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
 variant_source_ids={};variant_dependency_hashes={}
 for variant in r['variants']:
@@ -73,6 +73,11 @@ plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_i
       'jobs':jobs,'active_scope_decision':scope_decision,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
 output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'render_timeout_minutes':r['render_timeout_minutes'],'stage':r['stage'],'request_id':r['request_id']}
+output['dependency_profile']=r.get('dependency_profile','legacy_dual_v2')
+if output['dependency_profile']=='foundation_v3':
+ from foundation_v3 import asset_cache_key
+ output['assets_cache_key']=asset_cache_key()
+else:output['assets_cache_key']='legacy-per-variant-key'
 if os.environ.get('GITHUB_OUTPUT'):
  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
   for k,v in output.items():f.write(f'{k}={v}\n')

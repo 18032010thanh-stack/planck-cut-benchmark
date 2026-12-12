@@ -1,6 +1,8 @@
 # New V2 foundation: bounded GitHub integration contract
 
-Status: planning interface only, not a render request. The current published
+Status: infrastructure and current adapter dependency closure pass non-render
+readiness checks. Scene files remain editable and have not been frozen or
+visually approved. This is not a render request. The current published
 production scope archives V1 and permits bounded V2 probes. No old dual/native
 request is authorized by this document.
 
@@ -22,8 +24,10 @@ not sufficient for this combined GitHub request.
 
 ## Source closure
 
-Add an explicit `dependency_profile: foundation_v3` branch to `scene_dependencies`
-only when the root adapter is ready. This profile must require the adapter,
+The explicit `dependency_profile: foundation_v3` branch now reads
+`infra/foundation_v3_dependencies.json`. Its `status` must become
+`READY_FOR_ROOT_REQUEST` only after the actual adapter exists and import audit
+passes. This profile requires the adapter,
 `infra/setup_blender.sh`, `infra/render_job.py`, `shared/tools/render_profile.py`
 and an explicit root-reviewed list of imported modules/data/locked download
 manifests. It must not silently inject the rejected legacy face generator,
@@ -42,6 +46,36 @@ or old packed scene as a convenience fallback. If a selected packed environment
 is deliberately reused, bind its artifact API hash, scene SHA and embedded source
 and state explicitly which visual components are still under examination.
 
+The selected model lock is `infra/foundation_v3_model_locks.json`: exactly 15
+Tevy sources and the independently licensed R35/NSX originals. The photographic
+maps, original sky, scanned bark and Ground111 ZIP/member identities live in
+`infra/foundation_v3_assets.json`. It also binds the selected authored cloth NPZ
+and the deterministic camera-sky derivative. The old asset lock is not loaded.
+
+The preparation entry point is:
+
+```sh
+python -m pip install -r infra/foundation_v3_requirements.txt
+python infra/prepare_foundation_v3.py --workers 4
+```
+
+Set the V2 request's `prepare_commands` to
+`[["python", "infra/prepare_foundation_v3.py", "--workers", "4"]]`.
+The workflow prewarms this closure once, then each render job verifies/restores
+the exact same inputs. Cache keys bind the new lock and decoder/preparation
+source. No old face generator runs. The 67,108-byte authored cloth NPZ is a
+required repository binary; its SHA is checked before any preparation/render.
+
+`infra/FOUNDATION_V3_PREPARATION_TEST.json` records the current offline check:
+all selected existing originals, conversions, material maps, sky derivative
+and cloth cache verified. The selected interiorV4 source has now been promoted
+with its explicit11-source mapping; all existing local module imports pass the
+closure audit. The real root adapter, camera module and environment module are
+now present. A clean-checkout planner test succeeded before any downloaded
+assets existed in that checkout. An unrelated archived V1/post document change
+did not alter the current V2 scene ID. These are technical readiness checks,
+not visual approval or permission to reuse a changing source revision.
+
 ## Request and runtime constraints
 
 - Variant exactly V2, stage probe, explicit unique frames; scope policy cap48.
@@ -52,7 +86,10 @@ and state explicitly which visual components are still under examination.
 - Cycles CPU4 with the shared measured profile. No new renderer benchmark.
 - Initial request max_parallel3 and `render_timeout_minutes: 15`; revise only
   using actual coherent-scene prep/render measurements.
-- First job saves the packed scene. Technical receipts verify pixels/scene
+- For the bounded per-shot adapter request, omit `save_blend_once` or set it
+  false, preserving a native scene for each probed shot. The historical
+  first-variant-job optimization would otherwise retain only its shot(s).
+  Technical receipts verify pixels/scene
   hashes and dimensions but remain VISUAL_NOT_REVIEWED until direct comparison.
 - Do not ask for transition/depth passes during this bounded foundation gate.
 - Source, jobs and costs are active V2; historical V1 remains archival.

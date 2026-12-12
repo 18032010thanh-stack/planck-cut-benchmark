@@ -48,7 +48,7 @@ def principled(name,color,metallic=0,roughness=.4):
     return m
 
 def repaint_base(root,meshes):
-    paint=principled(root.name+' silver paint',(.20,.22,.24),.68,.24)
+    paint=principled(root.name+' silver paint',(.30,.305,.31),.68,.24)
     pb=paint.node_tree.nodes.get('Principled BSDF');pb.inputs['Coat Weight'].default_value=.32;pb.inputs['Coat Roughness'].default_value=.19
     for o in meshes:
         for s in o.material_slots:
@@ -62,8 +62,63 @@ def build_gtr(collection=None,corrected=False):
     paint=repaint_base(root,meshes)
     root['paint_material']=paint.name
     if corrected:correct_gtr(root,meshes)
-    if corrected:discard_excluded_source_alternates(root,meshes)
+    if corrected:
+        discard_excluded_source_alternates(root,meshes)
+        repair_painted_normals(root,paint)
     return root,[o for o in root.children_recursive if o.type in ('MESH','FONT')]
+
+def repair_painted_normals(root,paint):
+    """Recompute corner normals without moving/merging geometry or touching UVs.
+
+    The decoded game mesh splits many coincident points and retains deliberate
+    flat triangle normals. Angle-weighted coincident-corner smoothing is limited
+    to each source-painted mesh and a 35-degree face crease. Separate body
+    panels, vent walls and larger hard folds remain independent.
+    """
+    import hashlib
+    import numpy as np
+    cosine=math.cos(math.radians(35));records=[]
+    for o in root.children_recursive:
+        if o.type!='MESH' or o.get('source_asset')!='nissan_gtr_r35':continue
+        if not any(slot.material==paint for slot in o.material_slots):continue
+        if o.hide_render:continue
+        m=o.data
+        xyz=np.array([v.co[:] for v in m.vertices],dtype=np.float32)
+        loops=np.array([loop.vertex_index for loop in m.loops],dtype=np.int32)
+        spans=np.array([(p.loop_start,p.loop_total)for p in m.polygons],dtype=np.int32)
+        uvbytes=b''.join(np.array([x.uv[:]for x in layer.data],dtype=np.float32).tobytes()for layer in m.uv_layers)
+        before=hashlib.sha256(xyz.tobytes()+loops.tobytes()+spans.tobytes()+uvbytes).hexdigest()
+        groups={};corner_normals=np.zeros((len(m.loops),3),dtype=float);weights=np.zeros(len(m.loops),dtype=float)
+        for poly in m.polygons:
+            ids=list(poly.loop_indices);normal=np.array(poly.normal[:],dtype=float)
+            for k,li in enumerate(ids):
+                vi=m.loops[li].vertex_index;p=np.array(m.vertices[vi].co[:],dtype=float)
+                a=np.array(m.vertices[m.loops[ids[k-1]].vertex_index].co[:],dtype=float)-p
+                b=np.array(m.vertices[m.loops[ids[(k+1)%len(ids)]].vertex_index].co[:],dtype=float)-p
+                denom=np.linalg.norm(a)*np.linalg.norm(b)
+                angle=math.acos(float(np.clip(np.dot(a,b)/denom,-1,1)))if denom>1e-16 else 0.
+                corner_normals[li]=normal;weights[li]=angle
+                groups.setdefault(tuple(np.round(p,6)),[]).append(li)
+        smoothed=np.empty_like(corner_normals)
+        for indices in groups.values():
+            ii=np.array(indices,dtype=int);normals=corner_normals[ii];weight=weights[ii]
+            for li in indices:
+                allowed=normals@corner_normals[li]>=cosine
+                direction=np.sum(normals[allowed]*weight[allowed,None],axis=0)
+                size=float(np.linalg.norm(direction))
+                smoothed[li]=direction/size if size>1e-12 else corner_normals[li]
+        for poly in m.polygons:poly.use_smooth=True
+        m.normals_split_custom_set(smoothed.tolist());m.update()
+        after_xyz=np.array([v.co[:]for v in m.vertices],dtype=np.float32)
+        after_loop=np.array([loop.vertex_index for loop in m.loops],dtype=np.int32)
+        after_spans=np.array([(p.loop_start,p.loop_total)for p in m.polygons],dtype=np.int32)
+        after_uv=b''.join(np.array([x.uv[:]for x in layer.data],dtype=np.float32).tobytes()for layer in m.uv_layers)
+        after=hashlib.sha256(after_xyz.tobytes()+after_loop.tobytes()+after_spans.tobytes()+after_uv).hexdigest()
+        if before!=after:raise RuntimeError('Paint-normal repair changed geometry/UV: '+o.name)
+        o['normal_derivation']='35deg crease-limited angle-weighted normals over coincident source vertices within this painted panel; source positions/topology/UV unchanged.'
+        o['geometry_uv_sha256_before_after']=before
+        records.append({'mesh':o.name,'vertices':len(m.vertices),'polygons':len(m.polygons),'coincident_groups':len(groups),'geometry_uv_unchanged':True,'geometry_uv_sha256':before})
+    root['paint_normal_repair']=json.dumps(records)
 
 def correct_gtr(root,meshes):
     """A derived Nismo-like body kit, inferred from the supplied moving image.
@@ -116,10 +171,10 @@ def correct_gtr(root,meshes):
         else:transform=Matrix.Translation(Vector((-side*.025,0,0)))
         for ob in group:ob.data.transform(transform);ob['v3_derivation']='Source wheel assembly straightened around measured axle and adjusted 25mm inward; black alloy material.'
     # Curved fascia coordinates wrap around the stock headlights and fenders.
-    fy=lambda x,z:-2.382+.22*(abs(x)/.98)**2+.055*(z-.2)
+    fy=lambda x,z:-2.382+.22*(abs(x)/.98)**2+.23*(z-.18)
     # Main centre intake: a continuous rim with a 19 cm deep recessed duct.
-    center_outer=[(-.69,.65),(-.53,.74),(.53,.74),(.69,.65),(.57,.19),(.47,.145),(-.47,.145),(-.57,.19)]
-    center_inner=[(-.61,.59),(-.49,.66),(.49,.66),(.61,.59),(.49,.23),(.43,.205),(-.43,.205),(-.49,.23)]
+    center_outer=[(-.69,.60),(-.51,.69),(.51,.69),(.69,.60),(.57,.19),(.47,.145),(-.47,.145),(-.57,.19)]
+    center_inner=[(-.60,.55),(-.48,.625),(.48,.625),(.60,.55),(.49,.23),(.43,.205),(-.43,.205),(-.49,.23)]
     fascia_ring(root,'sculpted centre bumper surround',center_outer,center_inner,fy,paint,.20,black)
     # Deep carbon splitter follows the entire curved front edge and returns
     # behind the front corners; its thickness and underside are real geometry.
@@ -150,32 +205,48 @@ def correct_gtr(root,meshes):
         p=[(sign*x,fy(sign*x,z)-.018,z)for x,z in lpoly]
         solid_polygon(root,f'{sign} inset red L duct accent',p,(0,.018,0),red,.008)
     # Black cross-beam within the centre opening and visible radiator depth.
-    nose=[(-.58,fy(-.58,.49)+.025,.49),(-.3,fy(-.3,.49)+.025,.49),(0,fy(0,.49)+.025,.49),(.3,fy(.3,.49)+.025,.49),(.58,fy(.58,.49)+.025,.49)]
-    ribbon(root,'inner centre bumper crossbeam',nose,.075,.065,carbon,axis='Y')
+    nose=[(x,fy(x,.565)+.01,.565)for x in (-.58,-.30,0,.30,.58)]
+    ribbon(root,'inner centre bumper crossbeam',nose,.095,.13,carbon,axis='Y')
     grille(root,'centre recessed honeycomb',(-.45,-2.21,.23),(.45,-2.21,.46),black,.036)
     # Smooth integrated side-skirt extensions and red edge, actual profile.
     for s in (-1,1):
         poly=[(s*.90,-.96,.23),(s*.98,-.97,.145),(s*1.005,-.83,.12),(s*1.0,.94,.12),(s*.95,1.08,.17),(s*.91,1.03,.26)]
         solid_polygon(root,f'{s} deep side skirt',poly,(0,0,-.025),carbon,.006)
         tube(root,f'{s} red skirt edge',[(s*1.001,-.88,.127),(s*1.001,.20,.126),(s*.998,.93,.127)],.007,red)
-    # Rear lower bumper: remove only its low silver faces, retaining the source
-    # upper shape and taillight recesses; replace the actual volume below it.
+    # Modify the actual licensed rear-paint shell instead of covering it with
+    # a second skin. The source lower contour is a single continuous boundary.
+    # These measured samples come from REAR_SOURCE_BOUNDARY_INSPECTION.json.
+    source_bottom=[(-.831113,.475606),(-.738456,.474910),(-.637421,.473403),(-.541286,.472127),(-.445818,.469576),(-.363018,.457515),(-.349218,.453920),(-.283814,.453456),(-.159702,.452993),(0,.452761),(.159702,.452993),(.283814,.453456),(.349218,.453920),(.363018,.457515),(.445818,.469576),(.541286,.472127),(.637421,.473403),(.738456,.474910),(.831113,.475606)]
+    def original_bottom(x):
+        for (x0,z0),(x1,z1) in zip(source_bottom,source_bottom[1:]):
+            if x0<=x<=x1:return z0+(z1-z0)*(x-x0)/(x1-x0)
+        return .475606
+    def smoothstep(v):
+        v=max(0,min(1,v));return v*v*(3-2*v)
     for o in meshes:
         if 'r35_bumper_R_2017' in o.name:
             if 'paint' in o.name:
-                bm=bmesh.new();bm.from_mesh(o.data);fs=[f for f in bm.faces if max(v.co.z for v in f.verts)<.43]
-                bmesh.ops.delete(bm,geom=fs,context='FACES');bm.to_mesh(o.data);bm.free();o['v3_derivation']='Source rear upper bumper retained; lower fascia faces replaced with authored deep diffuser.'
+                changed=0
+                for v in o.data.vertices:
+                    x,y,z=v.co
+                    if y<2.045 or z>=.70 or abs(x)>.90:continue
+                    oldlow=original_bottom(x);newlow=.24+.16*smoothstep((abs(x)-.29)/.50)
+                    sideweight=1-smoothstep((abs(x)-.81)/.09)
+                    yweight=smoothstep((y-2.045)/.065)
+                    zweight=max(0,min(1,(.70-z)/(.70-oldlow)))
+                    v.co.z-=(oldlow-newlow)*sideweight*yweight*zweight;changed+=1
+                o.data.update();o['v3_derivation']='Original rear paint shell extended continuously down to the measured target profile; topology/UV retained, no overlaid patch.';o['rear_lower_vertices_deformed']=changed
             else:o.hide_render=True;o.hide_viewport=True
     rear_y=lambda x,z:2.398-.21*(abs(x)/.97)**2
     rear_path=[(-.99,1.91,.13),(-1.0,2.16,.10),(-.91,2.31,.095),(-.67,2.425,.087),(0,2.455,.085),(.67,2.425,.087),(.91,2.31,.095),(1.0,2.16,.10),(.99,1.91,.13)]
     ribbon(root,'deep rear diffuser lower curved edge',rear_path,.10,.035,carbon,axis='Y');tube(root,'continuous rear red diffuser edge',rear_path,.0085,red)
     for s in (-1,1):
-        outer=[(.30,.46),(.86,.52),(.98,.40),(.99,.12),(.88,.09),(.34,.13)]
-        inner=[(.38,.405),(.83,.448),(.91,.37),(.92,.18),(.83,.15),(.40,.19)]
+        outer=[(.30,.31),(.88,.395),(.98,.31),(.99,.12),(.88,.09),(.34,.13)]
+        inner=[(.38,.275),(.84,.342),(.91,.285),(.92,.17),(.83,.14),(.40,.18)]
         oo=[(s*x,z)for x,z in outer];ii=[(s*x,z)for x,z in inner]
         if s<0:oo.reverse();ii.reverse()
         fascia_ring(root,f'{s} deep rear corner diffuser',oo,ii,rear_y,carbon,-.24,black)
-        for j,z in enumerate((.34,.385,.43)):
+        for j,z in enumerate((.245,.28,.315)):
             pp=[(s*.40,rear_y(s*.40,z)-.015,z),(s*.78,rear_y(s*.78,z)-.045,z+.03),(s*.89,rear_y(s*.89,z)-.06,z+.015)]
             ribbon(root,f'{s} rear three dimensional cooling louvre {j}',pp,.08,.018,carbon,axis='Y')
         # Large profiled end fence extends the bumper lower corners vertically.
@@ -183,17 +254,31 @@ def correct_gtr(root,meshes):
         solid_polygon(root,f'{s} rear diffuser corner fence',side,(s*.027,0,0),carbon,.008)
         # Four exhaust barrels have a deep black interior, polished annular lip.
         for xx in (.49,.66):
-            optical_ring(root,f'{s} exhaust barrel {xx}',(s*xx,2.39,.236),.074,.059,.17,black,normal=(0,1,0))
-            optical_ring(root,f'{s} exhaust polished rim {xx}',(s*xx,2.405,.236),.074,.066,.015,chrome,normal=(0,1,0))
+            optical_ring(root,f'{s} exhaust barrel {xx}',(s*xx,2.39,.195),.060,.049,.17,black,normal=(0,1,0))
+            optical_ring(root,f'{s} exhaust polished rim {xx}',(s*xx,2.405,.195),.060,.055,.015,satin,normal=(0,1,0))
     # Diffuser floor and longitudinal channels create rear underbody depth.
     solid_polygon(root,'rear diffuser undertray',[(-.84,1.67,.14),(.84,1.67,.14),(.85,2.34,.11),(-.85,2.34,.11)],(0,0,-.035),carbon)
     for x in (-.30,-.14,.14,.30):
         solid_polygon(root,f'rear diffuser longitudinal fin {x}',[(x,1.67,.12),(x,2.36,.105),(x,2.39,.23),(x,2.12,.28)],(.014,0,0),carbon,.003)
+    # Read the deformed original shell only to seat the number plate. There
+    # is deliberately no second silver panel: the source topology is continuous.
+    from mathutils.bvhtree import BVHTree
+    pv=[];pf=[]
+    for ob in meshes:
+        if ob.hide_render or not any(slot.material==paint for slot in ob.material_slots):continue
+        offset=len(pv);pv.extend(v.co.copy()for v in ob.data.vertices);pf.extend(tuple(offset+i for i in poly.vertices)for poly in ob.data.polygons)
+    source_body_bvh=BVHTree.FromPolygons(pv,pf,all_triangles=False)
+    def rear_surface_y(x,z):
+        hit=source_body_bvh.ray_cast(Vector((x,3.0,z)),Vector((0,-1,0)),1.15)
+        return hit[0].y if hit[0] is not None and hit[0].y>1.96 else 2.30
     make_wing(root,carbon)
     # Small physical rear plate and raised lettering remain editable objects.
     plate=principled('V3 rear plate white',(.73,.74,.70),0,.32)
-    solid_polygon(root,'rear number plate',[(-.15,2.402,.455),(.15,2.402,.455),(.15,2.402,.62),(-.15,2.402,.62)],(0,-.012,0),plate,.009)
-    label(root,'rear plate nismo','nismo',(0,2.418,.501),.065,black,normal=(0,1,0))
+    plate_bottom=rear_surface_y(0,.405)+.012;plate_top=rear_surface_y(0,.57)+.012
+    solid_polygon(root,'rear number plate',[(-.15,plate_bottom,.405),(.15,plate_bottom,.405),(.15,plate_top,.57),(-.15,plate_top,.57)],(0,-.010,0),plate,.006)
+    plate_normal=Vector((0,1,-(plate_top-plate_bottom)/.165)).normalized()
+    label_z=.451;label_y=plate_bottom+(plate_top-plate_bottom)*(label_z-.405)/.165+.005
+    label(root,'rear plate nismo','nismo',(0,label_y,label_z),.065,black,normal=plate_normal)
     root['license_plate_note']='Reconstructed visible plate lettering; exact vehicle manufacturer trim remains an inference.'
     # Desaturate the original reflector geometry and preserve its recesses.
     # The source red tail paint is replaced with clear/chrome optical structure.
@@ -209,6 +294,17 @@ def correct_gtr(root,meshes):
             for j in range(24):
                 ang=j*math.tau/24;v1=c+u*(math.cos(ang)*r*.75)+v*(math.sin(ang)*r*.75)-normal*.008;v2=c+u*(math.cos(ang)*r*.91)+v*(math.sin(ang)*r*.91)-normal*.009
                 tube(root,f'{s} tail reflector rib {xx} {j}',[v1,v2],.0018,chrome,segments=5)
+    # Local rear light band adjustment, including body cutouts, keeps lens
+    # geometry seated while moving the complete optical assembly 40 mm lower.
+    for ob in list(root.children_recursive):
+        if ob.type!='MESH':continue
+        if ob.get('source_asset')=='nissan_gtr_r35' or 'tail ' in ob.name:
+            for v in ob.data.vertices:
+                if v.co.y<1.78:continue
+                wy=min(1,max(0,(v.co.y-1.78)/.20));z=v.co.z
+                wz=min(1,max(0,(z-.65)/.07))*min(1,max(0,(1.035-z)/.075))
+                v.co.z-=.04*wy*wz
+            ob.data.update()
     root['v3_correction_summary']='Hybrid derived visual Nismo-style bumpers, ducts, carbon diffuser, profiled wing, optical tail details, smooth arches and straight dark wheels. Exact trim is an inference.'
     return root
 
@@ -422,7 +518,7 @@ def thin_windscreen(name):
 def label(root,name,text,loc,size,mat,normal=(0,1,0)):
     d=bpy.data.curves.new('V3 '+name,'FONT');d.body=text;d.size=size;d.align_x='CENTER';d.extrude=.0008;d.bevel_depth=.0002;d.materials.append(mat)
     o=bpy.data.objects.new('V3 '+name,d);root.users_collection[0].objects.link(o);o.parent=root;o.location=loc
-    n=Vector(normal);v=Vector((0,0,1));u=v.cross(n);o.rotation_euler=Matrix((u,v,n)).transposed().to_euler();o['source_asset']='V3_CUSTOM_CAR_CORRECTION';o['asset_license']='Project-authored visible lettering';return o
+    n=Vector(normal).normalized();up=Vector((0,0,1));u=up.cross(n).normalized();v=n.cross(u).normalized();o.rotation_euler=Matrix((u,v,n)).transposed().to_euler();o['source_asset']='V3_CUSTOM_CAR_CORRECTION';o['asset_license']='Project-authored visible lettering';return o
 
 def discard_excluded_source_alternates(root,meshes):
     excluded=[o for o in meshes if o.hide_render]

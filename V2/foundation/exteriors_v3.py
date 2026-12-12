@@ -14,6 +14,7 @@ from mathutils import Vector,Matrix
 HERE=Path(__file__).resolve().parent
 V2=HERE.parent
 PROJECT=V2.parent
+if str(HERE) not in sys.path:sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(PROJECT/'shared/tools'))
 from render_profile import apply_cycles_profile
 
@@ -96,16 +97,33 @@ def arch_shape(x,y,z,width,height,material):
     v=[(x-r,y,z),(x+r,y,z)]+[(x+math.cos(t)*r,y,spring+math.sin(t)*r)for t in [i*math.pi/28 for i in range(29)]]
     return mesh('arched dark glazing',v,[tuple(range(len(v)))],material)
 
-def arched_window(x,y,z,w,h,glass,trim,bar,ornament=False):
+def arched_window(x,y,z,w,h,glass,trim,bar,ornament=False,classical=False):
     arch_shape(x,y-.005,z,w,h,glass);r=w/2;spring=z+h-r
     points=[(x-r,y,z),(x-r,y,spring)]+[(x+math.cos(t)*r,y,spring+math.sin(t)*r)for t in [math.pi-i*math.pi/32 for i in range(33)]]+[(x+r,y,z)]
     line('rounded arched stone jamb',points,.055,trim)
     box('window projecting sill',(x,y-.04,z-.06),(w+.20,.25,.11),trim,.016)
-    for dx in [-w/3,0,w/3]:box('window slender vertical muntin',(x+dx,y-.005,z+(h-r)/2),(.029,.048,h-r),bar)
+    for dx in ([-w/4,0,w/4] if classical else [-w/3,0,w/3]):
+        thickness=.075 if classical and dx==0 else .029
+        box('window slender vertical muntin',(x+dx,y-.005,z+(h-r)/2),(thickness,.048,h-r),bar)
     for zz in [z+.30,z+.65,z+1.0,z+1.35,spring]:
         if zz<spring+.001:box('window horizontal muntin',(x,y-.01,zz),(w,.048,.026),bar)
-    for t in [math.pi/4,math.pi/2,math.pi*3/4]:
-        line('window fanlight division',[(x,y,spring),(x+math.cos(t)*r,y,spring+math.sin(t)*r)],.015,bar)
+    if classical:
+        # The mansion has a round fanlight with a heavy horizontal transom and
+        # curved inner divisions, not the cottage's three triangular fan rays.
+        box('classical fanlight heavy spring transom',(x,y-.025,spring),(w,.075,.115),bar)
+        box('classical fanlight central upright',(x,y-.025,spring+r/2),(.075,.075,r),bar)
+        fan=[(x+math.cos(t)*r*.59,y-.025,spring+.025+math.sin(t)*r*.59)
+             for t in [i*math.pi/40 for i in range(41)]]
+        line('classical curved inner fanlight',fan,.014,bar)
+        for rr,depth,radius in [(r+.070,y-.040,.031),(r+.132,y+.005,.026)]:
+            arc=[(x+math.cos(t)*rr,depth,spring+math.sin(t)*rr)
+                 for t in [i*math.pi/48 for i in range(49)]]
+            line('classical concentric round stone moulding',arc,radius,trim)
+        for side in [-1,1]:
+            box('classical arch spring impost',(x+side*(r+.045),y-.055,spring),(.24,.22,.11),trim,.012)
+    else:
+        for t in [math.pi/4,math.pi/2,math.pi*3/4]:
+            line('window fanlight division',[(x,y,spring),(x+math.cos(t)*r,y,spring+math.sin(t)*r)],.015,bar)
     if ornament:
         for sign in [-1,1]:
             pts=[]
@@ -184,7 +202,8 @@ def mansion():
     white=mat('mansion warm white limestone',(.70,.69,.66),.78,noise=.035)
     shadow=mat('mansion recessed stone joints',(.48,.48,.45),.9)
     plinth=mat('mansion pale stone foundation',(.47,.47,.43),.86,noise=.20)
-    roof=mat('mansion grey slate mansard',(.28,.29,.28),.88,noise=.32)
+    roof=mat('mansion grey slate mansard',(.18,.19,.185),.90,noise=.26)
+    slate_joint=mat('mansion muted grey slate course edges',(.19,.20,.19),.93,noise=.08)
     black=mat('mansion black iron',(.018,.022,.022),.45,.55)
     glass=mat('mansion blue black glazing',(.055,.082,.096),.17,.2)
     # Side wings sit behind the central three-bay projecting classical portico.
@@ -198,8 +217,8 @@ def mansion():
         for z in [2.1,2.6,3.1,3.6,4.1,5.3,5.85,6.40,6.95,7.5]:
             box('mansion coursed side facade',(side*5,.245,z),(4.0,.035,.018),shadow)
     for x in [-2,0,2]:
-        arched_window(x,-.39,1.55,1.48,2.75,glass,white,black)
-        arched_window(x,-.39,5.05,1.48,2.65,glass,white,black,True)
+        arched_window(x,-.39,1.55,1.48,2.75,glass,white,black,classical=True)
+        arched_window(x,-.39,5.05,1.48,2.65,glass,white,black,True,True)
     for x in [-5.15,5.15]:
         rectangular_window(x,.23,1.6,1.15,2.60,glass,white,2,5)
         rectangular_window(x,.23,5.05,1.15,2.30,glass,white,2,4)
@@ -238,10 +257,10 @@ def mansion():
     mesh('mansion roof flat top',inner,[(0,1,2,3)],roof)
     # Slate courses are individually modelled thin boundaries over the slope.
     for k in range(12):
-        t=k/12;line('mansion slate horizontal course',[(-7.25+t,1.6*t,8.65+1.9*t),(7.25-t,1.6*t,8.65+1.9*t)],.013,white)
+        t=k/12;line('mansion slate horizontal course',[(-7.25+t,1.6*t,8.65+1.9*t),(7.25-t,1.6*t,8.65+1.9*t)],.010,slate_joint)
         for i in range(26):
             x=-6.9+(i+.5*(k%2))*.54
-            line('mansion slate tile joint',[(x,1.6*t-.008,8.65+1.9*t),(x,1.6*(t+1/12)-.008,8.65+1.9*(t+1/12))],.007,white)
+            line('mansion slate tile joint',[(x,1.6*t-.008,8.65+1.9*t),(x,1.6*(t+1/12)-.008,8.65+1.9*(t+1/12))],.005,slate_joint)
     iron_railing(-6.28,6.28,1.58,10.56,.40,black)
     for x in [-6.3,-4.5,4.5,6.3]:
         box('mansion ridge ornament base',(x,1.58,10.57),(.26,.28,.22),white,.01)
@@ -274,6 +293,11 @@ def modern():
     box('modern upper horizontal balcony slab',((left+right)/2,depth/2,split),(right-left,depth,.60),white,.015)
     box('modern far wall',((left+right)/2,depth,5.2),(right-left,.24,4.4),white)
     box('modern upper right return',(right-.10,depth/2,5.35),(.20,depth,4.0),white)
+    # The observed lower side belongs to a continuous enclosed house. The
+    # previous candidate omitted this entire return, exposing sky through the
+    # ground floor between the front cantilever and receding right wing.
+    box('modern ground floor right structural return',(right-.10,3.0,1.67),(.20,4.0,3.34),white,.012)
+    box('modern ground floor rear connecting wall',((left+right)/2,depth,1.67),(right-left,.24,3.34),white)
     box('modern recessed upper interior',(-.20,1.8,5.10),(4.25,.12,3.8),recess)
     for x in [-2.65,1.45]:
         box('modern upper glazing panel',(x/2-.35,.70,5.18),(2.05,.035,3.36),glass)
@@ -290,15 +314,19 @@ def modern():
     for x in [-3.5,-1.6,.4,2.3]:box('modern ground mullion',(x,.98,1.74),(.045,.075,3.16),black)
     for x in [-3.45+i*.095 for i in range(60)]:
         if not -.6<x<.3:box('modern ground curtain vertical fold',(x,1.25,1.74),(.016,.045,3.12),curtain)
-    box('modern lower floor edge',(-2.10,2.95,.10),(8.8,4.0,.20),white,.012)
+    box('modern lower floor edge',(-1.95,2.95,.10),(9.1,4.0,.20),white,.012)
     # Receding side has tall, thin windows in the concrete returns.
     for yy in [1.3,3.2,4.45]:
         box('modern tall side glass',(right+.009,yy,5.30),(.025,.85,3.40),glass)
         for y in [yy-.45,yy+.45]:box('modern tall side black jamb',(right+.035,y,5.30),(.045,.035,3.45),black)
+        box('modern lower side glazing',(right+.009,yy,1.72),(.025,.85,2.98),glass)
+        for y in [yy-.45,yy+.45]:box('modern lower side black jamb',(right+.035,y,1.72),(.045,.035,3.04),black)
     # Right narrower wing has full-height cedar at the outside edge.
     wx1,wx2,fy=2.5,6.8,4.8
     box('modern right wing roof',((wx1+wx2)/2,fy+1.75,6.45),(wx2-wx1,3.5,.28),white,.015)
     box('modern right wing floor division',((wx1+wx2)/2,fy+1.75,3.08),(wx2-wx1,3.5,.28),white,.015)
+    box('modern right wing rear enclosure',((wx1+wx2)/2,fy+3.5,3.08),(wx2-wx1,.20,6.16),white)
+    box('modern right wing outside return',(wx2-.08,fy+1.75,3.08),(.16,3.5,6.16),white)
     box('modern right edge cedar',(6.08,fy+.03,3.08),(1.44,.16,6.0),wood,.012)
     for z in [.2+i*.19 for i in range(31)]:box('modern right wood board seam',(6.08,fy-.06,z),(1.44,.018,.011),black)
     for z,h in [(1.55,2.85),(4.55,2.85)]:
@@ -318,19 +346,28 @@ def tree(path,location,height,name):
     return root
 
 def context(frame):
-    sidewalk=mat('street pale neutral concrete',(.38,.38,.36),.92,noise=.18)
-    asphalt=mat('street dark asphalt aggregate',(.11,.12,.12),.97,noise=.28)
+    from materials.materials import photographic_material
+    sidewalk=photographic_material('concrete_floor_02','EX3 measured foreground concrete',3.0,.92,.005,
+                                   gray_range=(.13,.27),gray_input=(.04,.60))
+    asphalt=photographic_material('concrete_floor_02','EX3 photographed road aggregate',.9,.94,.004,
+                                  gray_range=(.018,.070))
     grass=mat('small trimmed grey green lawns',(.27,.32,.23),.97,noise=.17)
     curb=mat('street red edge paint',(.38,.16,.16),.89)
     yellow=mat('road faded double yellow',(.54,.44,.14),.90)
     # Context is diagnostic only; root owns the shared final street module.
     box('diagnostic house ground plot',(0,5,-.06),(35,20,.12),grass)
-    far,near=(-6.5,-14.5) if frame==7 else ((-6.5,-15.5) if frame==45 else (-8.0,-21.0))
+    far,paint_near=(-6.5,-14.5) if frame==7 else ((-6.5,-15.5) if frame==45 else (-8.0,-21.0))
+    # Near road/pavement edges were measured at native x800 as y1497/1571/1568
+    # for frames7/45/80. Intersecting those rays with pavementZ.065 gives the
+    # following Y positions under the existing house camera hypotheses.
+    # This keeps the observed near pavement, unlike the overextended repair5.
+    near={7:-15.62029019,45:-17.07720622,80:-19.64108283}[frame]
     box('diagnostic far sidewalk',(0,(far-2)/2,-.015),(70,abs(far+2),.14),sidewalk,.012)
     box('diagnostic street roadway',(0,(far+near)/2,-.11),(70,far-near,.14),asphalt)
     box('diagnostic near sidewalk',(0,near-11,-.02),(70,22,.17),sidewalk,.012)
     for x in range(-30,31,3):box('diagnostic concrete expansion joint',(x,near-11,.068),(.008,22,.003),asphalt)
-    center=far+(near-far)*.54
+    for i in range(1,12):box('diagnostic transverse pavement joint',(0,near-2.0*i,.068),(70,.006,.003),asphalt)
+    center=far+(paint_near-far)*.54
     for y in [center-.085,center+.085]:box('diagnostic road double yellow',(0,y,-.033),(70,.055,.006),yellow)
     box('diagnostic far red curb',(0,far,.035),(70,.12,.17),curb,.01)
     for yy in [far-.17,far-.27]:box('diagnostic gutter seam',(0,yy,-.02),(70,.028,.02),sidewalk)

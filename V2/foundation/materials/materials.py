@@ -13,7 +13,11 @@ def photographic_material(asset,name,scale_m=2.5,roughness=.8,bump_distance=.018
     coords=n.new('ShaderNodeTexCoord');coords.object=anchor
     mapping=n.new('ShaderNodeVectorMath');mapping.operation='SCALE';mapping.inputs[3].default_value=1/scale_m;l.new(coords.outputs['Object'],mapping.inputs[0])
     def tex(suffix,noncolor=False):
-        t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(str(ROOT/'maps'/asset/f'{asset}_{suffix}_2k.jpg'),check_existing=True)
+        t=n.new('ShaderNodeTexImage')
+        if asset=='Ground111':
+            part={'diff':'Color','rough':'Roughness','disp':'Displacement','nor_gl':'NormalGL'}[suffix];path=ROOT/'ambientcg_ground111'/f'Ground111_2K-JPG_{part}.jpg'
+        else:path=ROOT/'maps'/asset/f'{asset}_{suffix}_2k.jpg'
+        t.image=bpy.data.images.load(str(path),check_existing=True)
         if noncolor:t.image.colorspace_settings.name='Non-Color'
         t.projection='BOX';t.projection_blend=.15;l.new(mapping.outputs[0],t.inputs['Vector']);return t
     diffuse=tex('diff');color=n.new('ShaderNodeMixRGB');color.blend_type='MULTIPLY';color.inputs[0].default_value=1;color.inputs[2].default_value=(*tint,1)
@@ -25,12 +29,12 @@ def photographic_material(asset,name,scale_m=2.5,roughness=.8,bump_distance=.018
     l.new(source,color.inputs[1]);l.new(color.outputs[0],p.inputs['Base Color'])
     rough=tex('rough',True);r=n.new('ShaderNodeMapRange');r.inputs['To Min'].default_value=roughness*.65;r.inputs['To Max'].default_value=min(1,roughness*1.15);l.new(rough.outputs['Color'],r.inputs['Value']);l.new(r.outputs[0],p.inputs['Roughness'])
     height=tex('disp',True);bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.6;bump.inputs['Distance'].default_value=bump_distance;l.new(height.outputs['Color'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
-    m['asset_source']='https://polyhaven.com/a/'+asset;m['license']='CC0-1.0';m['physical_tile_m']=scale_m;m['visual_status']='CANDIDATE_REQUIRES_REFERENCE_COMPARISON'
+    m['asset_source']='https://ambientcg.com/view?id=Ground111' if asset=='Ground111' else 'https://polyhaven.com/a/'+asset;m['license']='CC0-1.0';m['physical_tile_m']=scale_m;m['visual_status']='CANDIDATE_REQUIRES_REFERENCE_COMPARISON'
     return m
 
 def shell_materials():
-    return {'wall':photographic_material('concrete_wall_008','V2 light mottled concrete',3.0,.85,.020,tint=(1,.985,.95),gray_range=(.18,.72),gray_input=(.025,.50)),
-            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.57,.006,tint=(1,.995,.975),gray_range=(.60,.90),gray_input=(.04,.60)),
-            'ceiling':photographic_material('concrete_wall_008','V2 darker mottled concrete ceiling',2.6,.9,.028,tint=(1,.985,.955),gray_range=(.08,.40),gray_input=(.025,.50)),
+    return {'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.85,.012,tint=(1,.985,.95),gray_range=(.13,.50),gray_input=(.025,.50)),
+            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.68,.0018,tint=(1,.995,.975),gray_range=(.38,.64),gray_input=(.04,.60)),
+            'ceiling':photographic_material('concrete_floor_02','V2 darker mottled concrete ceiling',2.6,.9,.015,tint=(1,.985,.955),gray_range=(.035,.17),gray_input=(.025,.50)),
             'pavement':photographic_material('concrete_floor_02','V2 exterior weathered pavement',2.7,.9,.02,gray_range=(.15,.38)),
             'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.94,.004,gray_range=(.018,.070))}

@@ -1,0 +1,57 @@
+{
+  "status": "E_DIALOGUE_NATIVE_FREEZE_READY_FOR_INTEGRATED_REVIEW",
+  "source_hashes": {
+    "drawing.py": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
+    "poses.py": "7fd8917530d1ce7a43781e647ba27fa1d35d54a52b3dacf45ebcbe72d1c81c7b",
+    "motion.py": "b91b419d707766a7b0776d1ba58ee6e25133334e5553d9e27440f4e29db3c20f",
+    "expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "expressions_dialogue.py": "9010a06a7efde14d0f032c829ee47a22406af2ea584ac788f1195b93ca8ed572",
+    "film_actors.py": "b2e020c8246559b6787d8770de555b8c3af7d8bbc04480780b3fa51fb11f10e0",
+    "render_actor_grid.py": "b36b1903df7bee0dacc37f485e4ae98f4149c38c881a6b4403537baab5725b12"
+  },
+  "native_scene": {
+    "file": "V2_ART_V3_NEUTRAL_REPLAY.blend",
+    "sha256": "b845152c27795b616d7abf9cd4fd12bb25cd46eed3397319d4cb3630bffaf7c5",
+    "bytes": 889759
+  },
+  "art_library": {
+    "file": "V2_ART_V3_FILM_ACTORS.blend",
+    "sha256": "bf6fc7b07bc4aed38772d7e743f894007744b97f9346d864cf9b87ea2ddb9fe0",
+    "bytes": 843646
+  },
+  "coverage_frames": 599,
+  "actual_still_frames": [
+    165,
+    172,
+    175,
+    367,
+    370,
+    371,
+    393,
+    395,
+    413,
+    414,
+    423,
+    428,
+    440,
+    444,
+    516
+  ],
+  "actual_still_render_seconds": 8.923,
+  "actual_replay_frames": 57,
+  "actual_replay_render_seconds": 45.763000000000005,
+  "native_clip_receipt": "replay/DIALOGUE_E_CLIP_RECEIPT.json",
+  "independent_persistence_audit": "pending github_infra",
+  "same_core_as_D": [
+    "drawing.py",
+    "motion.py",
+    "expressions.py",
+    "poses.py"
+  ],
+  "remaining_limits": [
+    "Fine line weight, hood folds, body width and individual finger contours differ from source.",
+    "The early155\u2013161 head drift hold is an extrapolated pose, not measured individual frames.",
+    "Remote press/release440/444 inspected as actual stills, not part of these four clips.",
+    "Small-body gestures are drawing silhouettes with3D placement; these clips do not prove volumetric anatomy or final physical interactions."
+  ]
+}

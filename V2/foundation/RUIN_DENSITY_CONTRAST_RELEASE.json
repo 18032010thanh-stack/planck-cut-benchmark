@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "revision": "Ruin post-d_ruin photographic contrast and vegetation density pass",
+  "created_utc": "2026-12-12T19:35:11.230099+00:00",
+  "state": "FROZEN_CANDIDATE__UNRENDERED_NOT_PASS",
+  "source_sha256": "d899f0965d9bc817e0e3223047cbbdb9ed589f705daae1f7b54a19bc079a95ca",
+  "previous_source_sha256": "eb7d21ab3b5963657cf9e45eb80200cbb45c1757a2f1eab36e065a4bfd15280e",
+  "previous_checkpoint": "project/V2/foundation/source_checkpoints/ruin_d_ruin_eb7d21ab3b59.py",
+  "observed_actual": "qa/foundation/integrated/d_ruin/frame_0220.png",
+  "reference": "qa/reference/reference_0220.png",
+  "source_luminance_evidence": [
+    "qa/independent/integrated_v3_review/RUIN_SOURCE_LINEAR_LUMINANCE_STATS.json",
+    "qa/independent/integrated_v3_review/RUIN_BARK_UV_LUMINANCE_STATS.json"
+  ],
+  "changes": [
+    "Bark diffuse ramp lowered, deep dark grain preserved, roughness source detail remapped to .83\u20131 and reduced IOR sheen. Original UV, normal/ARM texture links and mesh untouched.",
+    "Existing CC0 rubble diffuse+displacement layered72% over Ground111 at1.25m for fractured surface detail; original terrain vertices and displacement-derived heights unchanged.",
+    "Photographed plaster luminance remapped in measured .06\u2013.16 range; metre-scale world-coordinate damp mask preserves actual map detail; physical tile1.75m.",
+    "NSX oxidation mask now normalizes narrow photographic luminance before mixing with corrosion noise, giving genuinely dark rust islands. Car geometry unchanged.",
+    "Main roof vegetation100leaders (36/28/20/16) with dense irregular branches/leaves and longervariablehang; entry remains12leaders. Separate RNG prevents debris/roof drift."
+  ],
+  "unchanged_geometry_sections": {
+    "terrain_height": true,
+    "terrain_vertex_face_generation": true,
+    "plaster_fragment_and_lath_geometry": true,
+    "scanned_source_transforms_and_instances": true,
+    "rebar_and_wreck_positions": true,
+    "machine_geometry": true,
+    "roof_holes": true,
+    "near_wreck_geometry": true
+  },
+  "new_active_map_dependencies": [
+    {
+      "asset": "rubble",
+      "channel": "Diffuse",
+      "path": "maps/rubble/rubble_diff_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_diff_2k.jpg",
+      "bytes": 3004880,
+      "sha256": "81a931b8cf6d448f030ea21cd2089dc492cd560ce0508e651c8d7c28dab23b91",
+      "official_md5": "3830df0a751c1c9dceb1ab9042a96283",
+      "license": "CC0-1.0",
+      "asset_page": "https://polyhaven.com/a/rubble",
+      "license_page": "https://polyhaven.com/license",
+      "visual_status": "MAP_DOWNLOADED_REQUIRES_RENDER_COMPARISON",
+      "active_path": "project/V2/foundation/materials/maps/rubble/rubble_diff_2k.jpg"
+    },
+    {
+      "asset": "rubble",
+      "channel": "Displacement",
+      "path": "maps/rubble/rubble_disp_2k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_disp_2k.jpg",
+      "bytes": 1328135,
+      "sha256": "2a7ac899a650e9c81bb8b5a57ce95d7007e3824988afc139fe7d8d77b9abafd8",
+      "official_md5": "e6cbf9eae8e2047623f49044138c22e7",
+      "license": "CC0-1.0",
+      "asset_page": "https://polyhaven.com/a/rubble",
+      "license_page": "https://polyhaven.com/license",
+      "visual_status": "MAP_DOWNLOADED_REQUIRES_RENDER_COMPARISON",
+      "active_path": "project/V2/foundation/materials/maps/rubble/rubble_disp_2k.jpg"
+    }
+  ],
+  "not_changed": [
+    "Camera, lighting, room dimensions or roots",
+    "Terrain, debris, scanned piece sizes/counts/poses, machinery geometry and roof hole positions",
+    "Near NSX source/shape and rear wreck",
+    "Cars/interior/character/shared modules"
+  ],
+  "remaining_known_risks": [
+    "Photographic material node build and actual render pending; syntax alone is not visual pass.",
+    "Existing broad machinery silhouette/density is not solved by this material pass.",
+    "Current scan-piece physical sizes remain unchanged as required; apparent scale still requires integrated comparison.",
+    "No new asset search or download. Existing rubble files must be added to foundation dependency closure before remote render."
+  ]
+}

@@ -1,5 +1,5 @@
 """Warehouse surroundings with reference-observed pole/wire/street anchors."""
-import bpy,math
+import bpy,bmesh,math
 from mathutils import Vector
 from architecture_v3 import box,rod,material
 from asset_import import import_asset
@@ -14,6 +14,13 @@ def build_surroundings(exterior=False):
     roots=[]
     for loc,height,angle in [((11,6,0),9,.4),((12,13,0),10,2.3),((-7,-1,0),10,1.2),((-7,12,0),12,2.8)]:
         root,objects=import_asset('plane-tree',loc,target_height=height,rotation=angle);roots.append(root)
+        bpy.context.view_layer.update()
+        for ob in objects:
+            if ob.type!='MESH':continue
+            bm=bmesh.new();bm.from_mesh(ob.data)
+            cut=[v for v in bm.verts if -4.32<(ob.matrix_world@v.co).x<4.32 and -.45<(ob.matrix_world@v.co).y<18.45 and (ob.matrix_world@v.co).z<6.5]
+            if cut:bmesh.ops.delete(bm,geom=cut,context='VERTS');bm.to_mesh(ob.data);ob.data.update()
+            bm.free();ob['derivation']='Source tree positioned outdoors; foliage intersecting actual warehouse volume pruned'
     if not exterior:return roots
     grass=material('V2 muted distant green verge',(.10,.18,.055),.97);box('V2 distant ground',(0,12,-.19),(100,65,.12),grass)
     wood=material('V2 utility pole weathered timber',(.21,.16,.075),.84);steel=material('V2 street pole galvanized steel',(.30,.32,.33),.36,.65);black=material('V2 cable dark rubber',(.008,.007,.006),.8)
@@ -34,4 +41,14 @@ def build_surroundings(exterior=False):
     joint=material('V2 pavement joint',(.085,.085,.08),.95)
     for x in [-7.5+i*.8 for i in range(20)]:box('V2 pavement contraction joint',(x,-1.85,.002),(.009,3.65,.003),joint)
     for y in [-3.0,-2.2,-1.4,-.6]:box('V2 pavement transverse joint',(0,y,.002),(16,.009,.003),joint)
+    far_pavement=material('V2 opposite sidewalk muted grey',(.30,.30,.28),.93)
+    box('V2 opposite sidewalk',(0,-16.3,-.07),(70,4.0,.14),far_pavement,.02)
+    box('V2 opposite curb',(0,-14.34,-.01),(70,.15,.18),far_pavement,.01)
+    for x,y,h in [(-9,-20,10),(-2,-20.5,8),(5,-20,10),(12,-21,12)]:
+        root,obs=import_asset('plane-tree',(x,y,-.06),target_height=h,rotation=x*.15);roots.append(root)
+    distant=material('V2 distant neutral neighbourhood facade',(.32,.34,.31),.9)
+    glazing=material('V2 distant neighbourhood glass',(.075,.11,.13),.3,.25)
+    box('V2 distant low-rise context building',(-14,-27,2.6),(14,7,5.2),distant,.06)
+    for x in [-19,-16.5,-14,-11.5,-9]:
+        for z in [1.5,3.8]:box('V2 distant building window',(x,-23.48,z),(1.4,.035,1.5),glazing,.02)
     return roots

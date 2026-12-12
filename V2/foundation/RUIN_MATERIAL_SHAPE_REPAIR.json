@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "state": "UNRENDERED_BOUNDED_CANDIDATE_NOT_PASS",
+  "module_sha256": "eb7d21ab3b5963657cf9e45eb80200cbb45c1757a2f1eab36e065a4bfd15280e",
+  "baseline_sha256": "91a2789143526c21290b7720bb5c4b12fe648638727ac6fa6ce1e031e907c866",
+  "scope_file": "V2/foundation/ruin_v3.py",
+  "preserved_geometry_source_blocks": {
+    "terrain_height_function": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "863996d02b3e5f655abd095d71c0c40359f8618bf54f79f951e484375dbae769",
+      "new_sha256": "863996d02b3e5f655abd095d71c0c40359f8618bf54f79f951e484375dbae769"
+    },
+    "terrain_vertex_face_generation": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "11cb2699ca4b554373094e35c92677c82e7dfa70c45dba9f2814cf10ff4d392a",
+      "new_sha256": "11cb2699ca4b554373094e35c92677c82e7dfa70c45dba9f2814cf10ff4d392a"
+    },
+    "fragment_and_lath_geometry": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "e641c2b00ccc7b9c8ce29b2bfd77a7267c1a8e55ff3f3bf16eb384d7a0596167",
+      "new_sha256": "e641c2b00ccc7b9c8ce29b2bfd77a7267c1a8e55ff3f3bf16eb384d7a0596167"
+    },
+    "scan_instance_transforms": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "9ecce7e261552f2850384b89df6c861b9be33bb570dbc0e1c27d09f6ad3f17c7",
+      "new_sha256": "9ecce7e261552f2850384b89df6c861b9be33bb570dbc0e1c27d09f6ad3f17c7"
+    },
+    "rebar_geometry_and_transforms": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "c5af705cbb8154c8c9a478b81fafee9f3dc6d006128fc26f7b07032ef8d2b4f5",
+      "new_sha256": "c5af705cbb8154c8c9a478b81fafee9f3dc6d006128fc26f7b07032ef8d2b4f5"
+    },
+    "roof_holes_geometry": {
+      "unchanged_source_bytes": true,
+      "old_sha256": "a75bebcf4f71908112ecdc0381d25796570dd6f06f3716c9888afed272c03b9e",
+      "new_sha256": "a75bebcf4f71908112ecdc0381d25796570dd6f06f3716c9888afed272c03b9e"
+    }
+  },
+  "palette_changes": [
+    "Ground111 diffuse luminance mapped to low-saturation dirty grey-brown; original height and roughness inputs retained.",
+    "Bark scan original UV, geometry, normal and ARM links retained; source colour luminance remapped to dark rot/pale worn wood.",
+    "Authored laths recolored pale worn timber."
+  ],
+  "allowed_shape_changes": [
+    "Near sedan replaced by private damaged derivative of pristine licensed NSX with original proportions.",
+    "Removed two original glass meshes and central removable roof region; controlled localized dents are analytically bounded under5cm.",
+    "Four gauge faces reduced to radius.042m with dark bezels and dirty non-emissive ivory.",
+    "92 regular vine leaders replaced by34 varied leaders plus small branches/leaves in8 combined meshes, separate seed2205888.",
+    "If exterior personnel door exists,12 additional entry leaders use separate seed194220; no F220 entry addition."
+  ],
+  "near_wreck_original": {
+    "file": "V2/assets/honda_nsx_1990.glb",
+    "sha256": "16828f079ff8581ed716b1cb5253d27cdaf35cbf95116fa11fbf628d1f44f379",
+    "bytes": 6604608,
+    "license": "CC-BY-4.0",
+    "author": "Lexyc16",
+    "source": "https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d",
+    "importer": "V2/candidatecar_v3/hero_cars.py",
+    "importer_sha256": "ae7b5a759fec86a4a9610dcae019ad1bf7499c9abf23e51079979b5c57368f0e",
+    "provenance_scope": "Uses import_source only; no clean final NSX derived mesh is copied. Original file unchanged.",
+    "placement": [
+      -2.35,
+      7.2,
+      0.27
+    ],
+    "rotation_z": -1.4207963267948966,
+    "front_axis": "Source -Y; placed approximately -X",
+    "cleanup_contract": "wrecks[0] root retained"
+  },
+  "determinism_change": {
+    "scan_name_order": [
+      "bark_debris_01_a",
+      "bark_debris_01_b",
+      "bark_debris_01_c",
+      "bark_debris_01_d"
+    ],
+    "scan_instances": 230,
+    "main_rng_seed": 220281,
+    "note": "Explicitly authorized lexical source order replaces nondeterministic set iteration. Instance positions/count/seed and original mesh bytes are unchanged, but earlier per-instance shape assignments were not stable and may differ."
+  },
+  "validation": "Python syntax only at checkpoint; root will run actual integrated F220. No render or scene PASS claimed.",
+  "current_car_importer_sha256": "7765a856a4436cba399ff6790a819e4f04f5a49a7814e1a1780bcd1faf95ae69",
+  "car_importer_update_note": "R05 changes clean-car normal repair only; import_source function used by near wreck is unchanged. Runtime wreck records actual importer SHA."
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "state": "Selected bounded bodykit correction for integrated scene; overall car/camera/lighting PASS not claimed",
+  "stable_module": {
+    "path": "hero_cars.py",
+    "bytes": 32652,
+    "sha256": "ae7b5a759fec86a4a9610dcae019ad1bf7499c9abf23e51079979b5c57368f0e"
+  },
+  "previous_module_sha256": "b4179c76cb4a2438c0def74d7bad2c0e6cc43ff04e022119fe96016a2f0350fd",
+  "api_unchanged": true,
+  "sources_unchanged": [
+    "nissan_gtr_r35",
+    "honda_nsx_1990"
+  ],
+  "corrections": [
+    "R35 neutral silver material and reduced front intake height with receding upper fascia.",
+    "Rear lower paint shell is deformed continuously using its measured original boundary; original topology and UV remain, no overlapping silver patch.",
+    "Lower and smaller rear corner ducts/exhaust; source rear optical band lowered 40 mm together with matching source body vertices.",
+    "Rear plate text is seated in front of the actual plate plane and is visibly readable.",
+    "NSX geometry unchanged from selected R03."
+  ],
+  "exact_rear_evidence": {
+    "path": "integrated_r04_source_shell/frame_0489.png",
+    "bytes": 701401,
+    "sha256": "12fba9d62fab10299fc3f6e36832a718493e0ecae33eb7ead1fb0395d11740cb"
+  },
+  "exact_probe_receipt": {
+    "module_sha256": "ae7b5a759fec86a4a9610dcae019ad1bf7499c9abf23e51079979b5c57368f0e",
+    "records": [
+      {
+        "frame": 489,
+        "seconds": 31.57095694541931,
+        "base_scene_sha256": "f0ffa4fb588254fcbd06bed5896073891f54f7bd5c822b9648b159d4304e11ab",
+        "camera_unchanged": true,
+        "car_root_transforms": {
+          "V3_GTR": [
+            [
+              -1.0,
+              8.742277657347586e-08,
+              0.0,
+              1.5499999523162842
+            ],
+            [
+              -8.742277657347586e-08,
+              -1.0,
+              0.0,
+              6.599999904632568
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "V3_NSX": [
+            [
+              -1.0,
+              8.742277657347586e-08,
+              0.0,
+              -1.25
+            ],
+            [
+              -8.742277657347586e-08,
+              -1.0,
+              0.0,
+              6.599999904632568
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "scope": "Only car groups replaced. Existing room/camera/light/world retained."
+      }
+    ]
+  },
+  "prior_front_evidence": {
+    "file": {
+      "path": "integrated_r04/frame_0516.png",
+      "bytes": 708387,
+      "sha256": "11a433566c02e62bd12ebea8006bf25efc4ff6d5821122d78f944ccd3fa5bd61"
+    },
+    "scope": "Earlier R04 diagnostic; subsequent edits affect rear bumper/plate only. It is not labelled an exact whole-module freeze render."
+  },
+  "rejected_methods": [
+    "Guessed overlay rear panel",
+    "Ray-conformed but overlapping rear panel"
+  ],
+  "limitations": [
+    "Diagnostic root attempt1 room/camera/light retained in the rear comparison; root is revising integrated framing and lighting separately.",
+    "The exact original manufacturer trim remains an inference; model is a licensed R35 with explicitly authored corrections.",
+    "Rear shell is still visibly somewhat faceted in grazing highlights at diagnostic resolution.",
+    "CARS_V3_ASSETS.blend remains R03; final scene must rebuild from selected current module."
+  ]
+}

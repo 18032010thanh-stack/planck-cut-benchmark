@@ -3,13 +3,13 @@ import argparse,datetime,hashlib,json,os,resource,subprocess,sys,time
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0,str(Path('shared/tools').resolve()))
-from post_effects import inspect_auxiliary_picture
 p=argparse.ArgumentParser();p.add_argument('--job',required=True);a=p.parse_args()
 plan=json.loads(Path('render_plan.json').read_text());r=plan['request'];job=next(x for x in plan['jobs'] if x['id']==a.job)
 out=Path('render_output')/job['variant']/job['id'];out.mkdir(parents=True,exist_ok=True)
 variant=r.get('variant_config',{}).get(job['variant'],{})
 receipt={'id':job['id'],'variant':job['variant'],'stage':r['stage'],'request_id':r['request_id'],'source_id':plan['variant_source_ids'][job['variant']],'global_plan_id':plan['source_id'],'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'git_sha':os.environ.get('GITHUB_SHA'),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'expected_frames':job['frames'],'width':r['width'],'height':r['height'],'samples':r['samples'],'fps':r['fps'],'cpu_count':os.cpu_count(),'status':'RUNNING','frames':[],'auxiliary_requested':bool(job.get('auxiliary')),'auxiliary_files':[],'scene_files':[]}
 started=time.monotonic();prep=0;exit_code=1
+receipt['dependency_profile']=r.get('dependency_profile','legacy_dual_v2')
 try:
  t=time.monotonic()
  try:
@@ -47,6 +47,7 @@ try:
   receipt['scene_files'].append({'path':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
  if job.get('save_scene'):assert receipt['scene_files'],'Missing requested packed Blender scene'
  if job.get('auxiliary'):
+  from post_effects import inspect_auxiliary_picture
   expected_aux=[f'hero_plates/frame_{f:04d}.png' for f in range(141,162)]+['park_plate_0155.png']+[f'warehouse_plates/frame_{f:04d}.png' for f in range(155,162)]
   for relative in expected_aux:
    path=out/relative;assert path.exists(),f'Missing own-render auxiliary pass {relative}'

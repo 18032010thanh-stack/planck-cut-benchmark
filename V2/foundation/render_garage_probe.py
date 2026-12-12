@@ -12,7 +12,8 @@ p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argum
 source_paths=[BASE/x for x in ['architecture_v3.py','materials/materials.py','scene_lighting.py','street_v3.py','asset_import.py','render_garage_probe.py','exteriors_v3.py']]+[BASE.parent/'candidatecar_v3/hero_cars.py']
 snapshot={str(x.relative_to(BASE.parent)):x.read_bytes() for x in source_paths};t0=time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=a.samples;s.cycles.use_denoising=True;s.render.threads_mode='FIXED';s.render.threads=4;s.render.resolution_x=a.width;s.render.resolution_y=round(a.width*16/9);s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG';s.render.fps=24;s.frame_start=1;s.frame_end=599;s.view_settings.view_transform='Standard';s.view_settings.look='Medium High Contrast'
-shell=build_shell(exterior=True,material_set=shell_materials());build_surroundings(False);setup_lighting('clean',489)
+shell=build_shell(exterior=True,material_set=shell_materials());build_surroundings(True);setup_lighting('clean',489)
+bpy.data.objects['V2 rolling shutter control'].location.z=1.10
 gtr,gtr_objects=build_gtr(corrected=True);nsx,nsx_objects=build_nsx(corrected=True)
 gtr.location=(1.55,6.60,0);nsx.location=(-1.25,6.60,0);gtr.rotation_euler.z=nsx.rotation_euler.z=math.pi
 if a.interiors:
@@ -26,7 +27,7 @@ if a.interiors:
         mw=pullup.matrix_world.copy();mw.translation.y=17.92;pullup.matrix_world=mw
     snapshot['foundation/interiors_v3.py']=(BASE/'interiors_v3.py').read_bytes()
 d=bpy.data.cameras.new('V2 new garage actual-shot camera');cam=bpy.data.objects.new(d.name,d);s.collection.objects.link(cam);s.camera=cam;d.sensor_fit='VERTICAL';d.sensor_height=36;d.clip_start=.05
-camera_specs={489:{'position':(3.9,2.0,1.75),'target':(-1.3,16.0,2.10),'lens_mm':20.5},516:{'position':(.8,11.3,2.3),'target':(-1.3,0,-.20),'lens_mm':21.0}}
+camera_specs={489:{'position':(3.55,2.0,1.75),'target':(-1.3,16.0,2.10),'lens_mm':20.5},516:{'position':(.8,11.3,1.50),'target':(-1.3,0,.80),'lens_mm':21.0}}
 for name,raw in snapshot.items():bpy.data.texts.new('SOURCE_'+name).write(raw.decode())
 bpy.ops.file.pack_all();records=[];build_seconds=time.time()-t0
 for frame in map(int,a.frames.split(',')):

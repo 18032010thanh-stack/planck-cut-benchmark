@@ -28,6 +28,12 @@ def scene_dependencies(source_hashes, request, variant):
     list. Newly authored data used by a builder must be declared in the request's
     additional_scene_dependencies when it is outside the explicit list below.
     """
+    profile=request.get('dependency_profile','legacy_dual_v2')
+    if profile=='foundation_v3':
+        from foundation_v3 import dependencies_for_foundation
+        return dependencies_for_foundation(source_hashes,request,variant)
+    if profile!='legacy_dual_v2':
+        raise ValueError('Unknown dependency_profile; do not fall back to a historical scene')
     builder=request.get('variant_config',{}).get(variant,{}).get('builder',variant+'/build.py')
     required=[builder,'shared/tools/asset_locks_'+variant+'.json',
               'shared/tools/prepare_assets.py','shared/tools/decode_glb.cjs',

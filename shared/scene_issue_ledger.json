@@ -1,7 +1,7 @@
 {
   "scope": "one final V2; V1 archival only",
   "revision": "foundation-repair-v3",
-  "updated_utc": "2026-12-12T18:54:59.561683+00:00",
+  "updated_utc": "2026-12-12T19:28:11.680447+00:00",
   "audit_zip_sha256": "0a0a7a1431d4cf0ca3adc0b0662904680d81345c0d30a5729734e345689dfc48",
   "status_definitions": {
     "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX": "Old evidence is actionable but is not proof the latest candidate still has every listed issue. Shared P0 foundation not accepted.",
@@ -51,7 +51,7 @@
       "required_correction": "Tái thiết kế hình vẽ theo silhouette gốc, vai cong, hoodie đúng nếp, tóc/viền/mắt/mũi/miệng; khoanh tay cao, ngón tay bám bắp tay đối diện; đổi biểu cảm theo frame và âm tiết.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "ART_DESIGN_VERIFIED_MOTION_AND_ENVIRONMENT_PENDING",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CHARACTER_DRAWING_AND_ANIMATION"
       ],
@@ -65,9 +65,17 @@
           "revision": "V2 art_v3 source3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
           "path": "V2/foundation/art_v3/evidence/F024_REFERENCE_NEW_V2.jpg",
           "status": "ART_DESIGN_ACCEPTED_FOR_ACTUAL_MOTION_VERIFICATION; environment remains FAIL; no scene PASS"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0024.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
-      "verified_local_subfixes": []
+      "verified_local_subfixes": [],
+      "scene_pass": false
     },
     {
       "issue_id": "V2-S03-AUDIT",
@@ -242,7 +250,7 @@
       "required_correction": "Đặt nhân vật đúng trước cửa cuốn nâng một phần, hậu cảnh và phối cảnh khớp; vẽ grimace/răng và chuyển nét mặt theo frame, giữ tay trong khung khi có ở nguồn.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "ART_DESIGN_VERIFIED_MOTION_AND_ENVIRONMENT_PENDING",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CHARACTER_DRAWING_AND_ANIMATION",
         "CAMERA_ARCHITECTURE_LAYOUT"
@@ -257,9 +265,17 @@
           "revision": "V2 art_v3 source3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
           "path": "V2/foundation/art_v3/evidence/F194_REFERENCE_NEW_V2.jpg",
           "status": "ART_DESIGN_ACCEPTED_FOR_ACTUAL_MOTION_VERIFICATION; environment remains FAIL; no scene PASS"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0194.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
-      "verified_local_subfixes": []
+      "verified_local_subfixes": [],
+      "scene_pass": false
     },
     {
       "issue_id": "V2-S10-AUDIT",
@@ -484,7 +500,7 @@
       "required_correction": "Đối chiếu hình xe từ góc sau 3/4, chọn asset đúng silhouette/body kit, hoặc chỉnh hợp lệ wing/diffuser/trim/rims/lights. PBR sơn xám, kính, cao su, carbon và phản xạ cửa sổ/đèn. Camera làm xe lớn ở tiền cảnh trái, gym và desk phía xa; khớp kết cấu trần và ánh sáng.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "CARS_IN_NEW_GARAGE_CAMERA_LIGHTING_CORRECTION_REQUIRED",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CAMERA_ARCHITECTURE_LAYOUT",
         "HERO_CARS"
@@ -498,6 +514,13 @@
           "type": "actual Blender candidate evidence",
           "path": "qa/foundation/garage/attempt2/frame_0489.png",
           "status": "CARS_IN_NEW_GARAGE_CAMERA_LIGHTING_CORRECTION_REQUIRED"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0489.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [],
@@ -515,7 +538,7 @@
       "required_correction": "Hai xe lớn, silver trái/white open-top phải ghế đỏ, nhân vật nhỏ ở cửa sau; mặt trước xe thể thao, gầm thấp, mâm/chi tiết đúng; không thay bằng Lamborghini chỉ vì đắt. Chốt bằng ảnh đúng góc và camera.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "CARS_IN_NEW_GARAGE_CAMERA_LIGHTING_CORRECTION_REQUIRED",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CHARACTER_DRAWING_AND_ANIMATION",
         "CAMERA_ARCHITECTURE_LAYOUT",
@@ -530,6 +553,13 @@
           "type": "actual Blender candidate evidence",
           "path": "qa/foundation/garage/attempt2/frame_0516.png",
           "status": "CARS_IN_NEW_GARAGE_CAMERA_LIGHTING_CORRECTION_REQUIRED"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0516.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [],
@@ -547,7 +577,7 @@
       "required_correction": "Khớp toàn bộ vùng gym, rack với tạ trên giá, tạ rời/mat, các vật thể ven khung hình theo nguồn; tỷ lệ thực, chất liệu, shadow.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "PROP_ASSEMBLY_READY_SCENE_INTEGRATION_PENDING",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CAMERA_ARCHITECTURE_LAYOUT",
         "INTERIOR_ASSETS"
@@ -561,6 +591,13 @@
           "type": "actual Blender candidate evidence",
           "path": "V2/foundation/INTERIORS_REFERENCE_COMPARE_R03.jpg",
           "status": "PROP_ASSEMBLY_READY_SCENE_INTEGRATION_PENDING"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0540.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [],
@@ -578,7 +615,7 @@
       "required_correction": "Giường thấp khung đen, chăn xám nhăn, hai gối, đúng vị trí sát tường và cạnh mat gym, ống đen dọc tường nếu nguồn có.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "CLOTH_METHOD_REPLACEMENT_IN_PROGRESS",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CAMERA_ARCHITECTURE_LAYOUT",
         "INTERIOR_ASSETS"
@@ -592,6 +629,13 @@
           "type": "actual Blender candidate evidence",
           "path": "V2/foundation/INTERIORS_REFERENCE_COMPARE_R03.jpg",
           "status": "CLOTH_METHOD_REPLACEMENT_IN_PROGRESS"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0555.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [],
@@ -609,7 +653,7 @@
       "required_correction": "Đúng bàn chân chữ T, màn cong và hình teal tự tạo, hai loa, keyboard/mouse, điện thoại, cốc/sách/cây, ghế; sửa casing và geometry màn theo nguồn, cửa sổ kính chia ô/ánh sáng đúng.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "CHAIR_CONTOUR_CORRECTION_SCENE_INTEGRATION_PENDING",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CAMERA_ARCHITECTURE_LAYOUT",
         "INTERIOR_ASSETS"
@@ -623,6 +667,13 @@
           "type": "actual Blender candidate evidence",
           "path": "V2/foundation/INTERIORS_REFERENCE_COMPARE_R03.jpg",
           "status": "CHAIR_CONTOUR_CORRECTION_SCENE_INTEGRATION_PENDING"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0574.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [],
@@ -640,7 +691,7 @@
       "required_correction": "Đo silhouette hai người, vị trí và hướng tay, take-off/wind-up→contact 589→recoil→598. Đúng bench/dumbbells tiền cảnh, cửa kính/desk trái, R35 sau phải. Kiểm clip beauty không effect và clip finish có impact 589–597, không dùng flash che lỗi.",
       "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
       "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
-      "status": "ART_CONTACT_MOTION_REPLAY_REVIEWED_ENVIRONMENT_PENDING",
+      "status": "INTEGRATED_C_REVIEWED_CORRECTIONS_OPEN",
       "root_cause_groups": [
         "CHARACTER_DRAWING_AND_ANIMATION",
         "CAMERA_ARCHITECTURE_LAYOUT",
@@ -667,6 +718,13 @@
           "type": "actual Blender candidate evidence",
           "path": "qa/independent/V2_ART_V3_HIGHFIVE_C_NATIVE_AUDIT.json",
           "status": "ART_CONTACT_MOTION_REPLAY_REVIEWED_ENVIRONMENT_PENDING"
+        },
+        {
+          "type": "actual Blender integrated candidate",
+          "path": "qa/foundation/integrated/c/frame_0588.png",
+          "receipt": "qa/foundation/integrated/c/foundation_build_receipt.json",
+          "source_binding": "source_snapshot and receipt hashes; later working source may differ",
+          "status": "CORRECTIONS_OPEN_NOT_PASS"
         }
       ],
       "verified_local_subfixes": [

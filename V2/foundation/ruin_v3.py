@@ -4,7 +4,7 @@ The rubble has a continuous authored height field, distinct ridges and valleys,
 embedded fragment layers and sourced wreck/machinery assets. It is not a flat
 floor covered with unconnected random heap instances. All new geometry is V2.
 """
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from mathutils import Vector, Euler
@@ -63,17 +63,235 @@ def source_lathe(location):
     root['derivation']='Existing CC0 cnc-machine-set lathe geometry spatially isolated; other machines removed; aged material and uniform physical scale'
     return root,objects
 
+def aged_bark_material(source):
+    """Retain the scan's UV, colour detail, normal and roughness textures."""
+    m=source.copy();m.name='V2 scanned timber dark rot and pale worn grain'
+    if not m.use_nodes:return m
+    n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    if p is None or not p.inputs['Base Color'].is_linked:return m
+    original=p.inputs['Base Color'].links[0].from_socket
+    lum=n.new('ShaderNodeRGBToBW');l.new(original,lum.inputs[0])
+    ramp=n.new('ShaderNodeValToRGB');ramp.name='Measured scan luminance to worn grey timber'
+    ramp.color_ramp.elements.remove(ramp.color_ramp.elements[1])
+    # The prior palette raised the bright grain several times above the source
+    # diffuse level. Keep its photographed tonal separation without chalk-white
+    # scan pieces. These stops are in scene-linear diffuse luminance.
+    for i,(position,color) in enumerate([(.020,(.0045,.0043,.0038,1)),(.060,(.018,.017,.014,1)),(.120,(.062,.059,.050,1)),(.230,(.175,.170,.154,1)),(.45,(.32,.31,.285,1))]):
+        el=ramp.color_ramp.elements[0] if i==0 else ramp.color_ramp.elements.new(position)
+        el.position=position;el.color=color
+    l.new(lum.outputs[0],ramp.inputs[0]);l.new(ramp.outputs['Color'],p.inputs['Base Color'])
+    p.inputs['Metallic'].default_value=0
+    p.inputs['Specular IOR Level'].default_value=.12
+    if p.inputs['Roughness'].is_linked:
+        original_rough=p.inputs['Roughness'].links[0].from_socket
+        rough=n.new('ShaderNodeMapRange');rough.inputs['To Min'].default_value=.83;rough.inputs['To Max'].default_value=1.
+        l.new(original_rough,rough.inputs['Value']);l.new(rough.outputs['Result'],p.inputs['Roughness'])
+    else:p.inputs['Roughness'].default_value=.94
+    m['asset_source']='https://polyhaven.com/a/bark_debris_01';m['asset_license']='CC0-1.0'
+    m['derivation']='Source UV/color details, original normal and ARM links retained; only diffuse luminance palette remapped to dark rot and pale worn timber.'
+    return m
+
+def broken_terrain_surface(m):
+    """Layer existing photographed broken plaster over unchanged gravel relief."""
+    n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    old_color=p.inputs['Base Color'].links[0].from_socket
+    old_normal=p.inputs['Normal'].links[0].from_socket
+    coords=n.new('ShaderNodeTexCoord');coords.object=bpy.data.objects.get('V2 world material coordinates')
+    scale=n.new('ShaderNodeVectorMath');scale.operation='SCALE';scale.inputs[3].default_value=1/1.25;l.new(coords.outputs['Object'],scale.inputs[0])
+    images={}
+    for channel in ('diff','disp'):
+        node=n.new('ShaderNodeTexImage');path=Path(__file__).resolve().parent/'materials/maps/rubble'/('rubble_'+channel+'_2k.jpg')
+        node.image=bpy.data.images.load(str(path),check_existing=True)
+        if channel=='disp':node.image.colorspace_settings.name='Non-Color'
+        node.projection='BOX';node.projection_blend=.18;l.new(scale.outputs[0],node.inputs['Vector']);images[channel]=node
+    lum=n.new('ShaderNodeRGBToBW');l.new(images['diff'].outputs['Color'],lum.inputs[0])
+    palette=n.new('ShaderNodeValToRGB');palette.name='Photographic broken-surface shadows and pale flakes'
+    palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
+    for i,(pos,col) in enumerate([(.12,(.008,.0075,.0065,1)),(.22,(.040,.037,.031,1)),(.36,(.18,.17,.15,1)),(.53,(.37,.36,.33,1))]):
+        el=palette.color_ramp.elements[0]if i==0 else palette.color_ramp.elements.new(pos);el.position=pos;el.color=col
+    l.new(lum.outputs[0],palette.inputs[0]);mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[0].default_value=.72
+    l.new(old_color,mix.inputs[1]);l.new(palette.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
+    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.85;bump.inputs['Distance'].default_value=.065
+    l.new(images['disp'].outputs['Color'],bump.inputs['Height']);l.new(old_normal,bump.inputs['Normal']);l.new(bump.outputs[0],p.inputs['Normal'])
+    p.inputs['Specular IOR Level'].default_value=.14
+    m['additional_asset_source']='https://polyhaven.com/a/rubble';m['additional_asset_license']='CC0-1.0'
+    m['surface_derivation']='Ground111 geometry/height and photographic material retained. Existing licensed rubble diffuse/displacement add fractured-scale optical detail at1.25m; no terrain vertex displaced.'
+
+def mottled_photographic_plaster(m):
+    """Use the actual narrow photographic tonal range, plus metre-scale aging."""
+    n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    photo=next(nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and '_diff_'in nd.image.name)
+    bw=n.new('ShaderNodeRGBToBW');l.new(photo.outputs['Color'],bw.inputs[0])
+    palette=n.new('ShaderNodeValToRGB');palette.name='Measured photograph: rot, green staining and pale surviving plaster'
+    palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
+    stops=[(.060,(.012,.016,.009,1)),(.085,(.032,.041,.022,1)),(.104,(.10,.12,.075,1)),(.123,(.245,.26,.20,1)),(.160,(.45,.45,.38,1))]
+    for i,(pos,col)in enumerate(stops):
+        el=palette.color_ramp.elements[0]if i==0 else palette.color_ramp.elements.new(pos);el.position=pos;el.color=col
+    l.new(bw.outputs[0],palette.inputs[0])
+    coords=n.new('ShaderNodeTexCoord');coords.object=bpy.data.objects.get('V2 world material coordinates')
+    cloud=n.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=.78;cloud.inputs['Detail'].default_value=5.;cloud.inputs['Roughness'].default_value=.78
+    l.new(coords.outputs['Object'],cloud.inputs['Vector'])
+    mask=n.new('ShaderNodeValToRGB');mask.name='Irregular metre-scale damp/peeling pattern'
+    mask.color_ramp.elements[0].position=.34;mask.color_ramp.elements[0].color=(.12,.16,.09,1)
+    mask.color_ramp.elements[1].position=.64;mask.color_ramp.elements[1].color=(1.03,1.01,.97,1)
+    l.new(cloud.outputs['Fac'],mask.inputs[0]);mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+    l.new(palette.outputs[0],mix.inputs[1]);l.new(mask.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
+    p.inputs['Specular IOR Level'].default_value=.15
+    m['aging_derivation']='Original damaged_concrete_floor_03 color/height/roughness retained. Measured diffuse luminance .06–.16 remapped for observed mold/pale plaster; independent world-coordinate stain mask, no uniform paint override.'
+
+def near_wreck_nsx(location):
+    """A damaged private copy of the already licensed NSX, never the clean car."""
+    car_module=Path(__file__).resolve().parents[1]/'candidatecar_v3'
+    if str(car_module) not in sys.path:sys.path.insert(0,str(car_module))
+    from hero_cars import import_source
+    root,objects=import_source('honda_nsx_1990')
+    original=Path(__file__).resolve().parents[1]/'assets/honda_nsx_1990.glb'
+    source_sha=hashlib.sha256(original.read_bytes()).hexdigest()
+    body=next(o for o in objects if o.name.split('.')[0]=='Object_4')
+    source_paint=body.data.materials[0]
+    # Original body paint is a flat white material. New aged paint uses real
+    # existing photographic surface maps; the source mesh UVs remain intact.
+    paint=photographic_material('damaged_concrete_floor_03','V2 NSX faded rose paint with dark oxidation',.46,.91,.009)
+    n=paint.node_tree.nodes;l=paint.node_tree.links;p=n.get('Principled BSDF')
+    coords=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value=6.5;noise.inputs['Detail'].default_value=4.2;noise.inputs['Roughness'].default_value=.78
+    l.new(coords.outputs['Generated'],noise.inputs['Vector'])
+    image=next(nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and '_diff_' in nd.image.name)
+    lum=n.new('ShaderNodeRGBToBW');l.new(image.outputs['Color'],lum.inputs[0])
+    # The photographic map occupies luminance~.076–.135, not0–1. Normalize
+    # that observed range before mixing; otherwise all paint becomes one rose.
+    photo_range=n.new('ShaderNodeMapRange');photo_range.inputs['From Min'].default_value=.075;photo_range.inputs['From Max'].default_value=.135
+    l.new(lum.outputs[0],photo_range.inputs['Value'])
+    combine=n.new('ShaderNodeMixRGB');combine.blend_type='MIX';combine.inputs[0].default_value=.38
+    l.new(photo_range.outputs['Result'],combine.inputs[1]);l.new(noise.outputs['Fac'],combine.inputs[2])
+    ramp=n.new('ShaderNodeValToRGB');ramp.name='Rose paint chalking and rust islands'
+    ramp.color_ramp.elements.remove(ramp.color_ramp.elements[1])
+    for i,(position,color) in enumerate([(.22,(.008,.006,.004,1)),(.39,(.032,.017,.010,1)),(.46,(.085,.037,.024,1)),(.54,(.28,.13,.11,1)),(.70,(.48,.29,.25,1))]):
+        el=ramp.color_ramp.elements[0] if i==0 else ramp.color_ramp.elements.new(position)
+        el.position=position;el.color=color
+    l.new(combine.outputs[0],ramp.inputs[0]);l.new(ramp.outputs['Color'],p.inputs['Base Color'])
+    p.inputs['Metallic'].default_value=.12;p.inputs['Coat Weight'].default_value=0
+    paint['derivation']='Photographic damage maps and authored oxidation mask on source flat-paint faces; source car UVs unchanged.'
+    metal=material('V2 near wreck oxidized dark wheel metal',(.026,.023,.020),.79,.35)
+    dark=material('V2 near wreck dusty cabin surfaces',(.025,.022,.019),.94)
+    removed=[];max_dent=0.;original_counts={}
+    for o in list(objects):
+        base=o.name.split('.')[0];original_counts[base]=len(o.data.vertices)
+        o['source_original_sha256']=source_sha
+        if base in {'Object_5','Object_6'}:
+            removed.append(base);objects.remove(o);bpy.data.objects.remove(o,do_unlink=True);continue
+        if base in {'Object_4','Object_7','Object_9','Object_25'}:
+            bm=bmesh.new();bm.from_mesh(o.data)
+            for coordinate,axis in ((-.18,1),(.82,1),(.94,2)):
+                co=[0,0,0];normal=[0,0,0];co[axis]=coordinate;normal[axis]=1
+                bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.000001,plane_co=co,plane_no=normal,clear_inner=False,clear_outer=False)
+            bad=[f for f in bm.faces if f.calc_center_median().z>.94 and -.18<f.calc_center_median().y<.82 and abs(f.calc_center_median().x)<.77]
+            bmesh.ops.delete(bm,geom=bad,context='FACES');bm.to_mesh(o.data);bm.free()
+        if base in {'Object_4','Object_22'}:
+            for v in o.data.vertices:
+                x,y,z=v.co
+                d=.045*math.exp(-((x-.85)/.28)**2-((y-.63)/.46)**2-((z-.50)/.25)**2)
+                d+=.025*math.exp(-((x-.83)/.28)**2-((y+1.62)/.34)**2-((z-.52)/.23)**2)
+                v.co.x-=d;v.co.z-=d*.24;max_dent=max(max_dent,d*math.sqrt(1+.24**2))
+            o.data.update()
+        for slot in o.material_slots:
+            src=slot.material
+            if src is source_paint:slot.material=paint
+            elif base in {'Object_20','Object_44','Object_49','Object_54'}:slot.material=metal
+            elif base in {'Object_33','Object_35'}:slot.material=dark
+            elif src and src.use_nodes:
+                copy=src.copy();slot.material=copy;bs=copy.node_tree.nodes.get('Principled BSDF')
+                if bs:
+                    bs.inputs['Coat Weight'].default_value=0
+                    if not bs.inputs['Roughness'].is_linked:bs.inputs['Roughness'].default_value=max(.73,bs.inputs['Roughness'].default_value)
+        o['v3_derivation']='Private damaged NSX derivative: glass removed, central roof opening, controlled sub-5cm body dents and worn rose paint; proportions and source UVs retained.'
+    root.name='V2 original sourced wreck 0';root.location=location;root.rotation_euler.z=-math.pi/2+.15
+    root['source_original_sha256']=source_sha;root['source_original_path']='V2/assets/honda_nsx_1990.glb'
+    root['source_importer_sha256']=hashlib.sha256((car_module/'hero_cars.py').read_bytes()).hexdigest()
+    root['wreck_correction_scope']='Near coupe only; rear wreck unchanged. Original licensed file unchanged. Not derived from the clean final-car mesh.'
+    root['removed_source_meshes']=json.dumps(removed);root['source_original_vertex_counts']=json.dumps(original_counts)
+    root['maximum_authored_dent_m']=max_dent;root['source_front_axis']='-Y';root['placed_front_direction']='Approximately -X; rear quarter and intake face camera'
+    root['cleanup_control_contract']='Returned as wrecks[0], same movable root as previous near wreck'
+    return root,objects
+
+def wispy_hanging_vegetation(roof,holes,entry=False):
+    """Dense irregular branching clusters; independent of debris/roof RNG."""
+    seed=194_220 if entry else 220_588_8
+    rng=random.Random(seed)
+    stem=material('V2 dried vine woody stems',(.016,.020,.010),.98)
+    leaves=[material('V2 vine leaf palette '+str(i),color,.98) for i,color in enumerate([(.045,.063,.018),(.095,.090,.032),(.055,.037,.014),(.017,.027,.007)])]
+    result=[]
+    for hole_index,(cx,cy,rx,ry) in enumerate(holes):
+        sv=[];sf=[];lv=[];lf=[];lm=[];stem_count=0
+        def tube(points,radius):
+            nonlocal stem_count
+            base=len(sv);sides=5;stem_count+=1
+            for i,point in enumerate(points):
+                tangent=(points[min(i+1,len(points)-1)]-points[max(0,i-1)]).normalized()
+                u=tangent.cross(Vector((0,0,1)))
+                if u.length<.01:u=tangent.cross(Vector((1,0,0)))
+                u.normalize();v=tangent.cross(u).normalized();rr=radius*(1-.65*i/(len(points)-1))
+                for j in range(sides):sv.append(point+rr*(u*math.cos(j*math.tau/sides)+v*math.sin(j*math.tau/sides)))
+            sf.extend([(base+i*sides+j,base+i*sides+(j+1)%sides,base+(i+1)*sides+(j+1)%sides,base+(i+1)*sides+j) for i in range(len(points)-1) for j in range(sides)])
+        def leaf(point,direction,scale,color_id):
+            base=len(lv);axis=Vector(direction).normalized();side=axis.cross(Vector((rng.uniform(-1,1),rng.uniform(-1,1),.4))).normalized()
+            length=scale;width=length*rng.uniform(.16,.34);fold=Vector((0,0,-length*.08))
+            lv.extend([point,point+axis*length*.35+side*width,point+axis*length*.62+fold,point+axis*length,point+axis*length*.35-side*width])
+            lf.extend([(base,base+1,base+2),(base+1,base+3,base+2),(base+2,base+3,base+4),(base,base+2,base+4)]);lm.extend([color_id]*4)
+        leader_count=12 if entry else [36,28,20,16][hole_index]
+        for leader in range(leader_count):
+            # Concentrated uneven drapes around several damaged rim sectors,
+            # with occasional separate strands, instead of a uniform curtain.
+            cluster=(leader%3)*math.tau/3+.35*hole_index
+            a=cluster+rng.uniform(-.50,.50) if rng.random()<.78 else rng.random()*math.tau
+            edge=rng.uniform(.77,1.14)
+            guess=Vector((cx+rx*edge*math.cos(a),cy+ry*edge*math.sin(a),4.70 if entry else 4.765))
+            if entry:start=guess
+            else:
+                hit,point,normal,index=roof.closest_point_on_mesh(roof.matrix_world.inverted()@guess)
+                start=roof.matrix_world@point if hit else guess;start.z=min(start.z,4.78)
+            length=rng.uniform(.40,1.10) if rng.random()<.22 else rng.uniform(1.20,2.90)
+            if entry:length*=.78
+            drift=Vector((rng.uniform(-.34,.34),rng.uniform(-.32,.32),0));phase=rng.random()*math.tau
+            points=[]
+            for k in range(25):
+                t=k/24;points.append(start+drift*t+Vector((.082*t*math.sin(phase+t*7),.070*t*math.cos(phase+t*9),-length*t)))
+            tube(points,rng.uniform(.0024,.0058))
+            bare=rng.random()<.17
+            for k in range(2,24):
+                if rng.random()<( .24 if bare else .88):
+                    point=points[k];side=1 if rng.random()<.5 else -1
+                    direction=(side*rng.uniform(.4,1),rng.uniform(-.7,.7),-rng.uniform(.8,1.7))
+                    leaf(point,direction,rng.uniform(.045,.115),rng.randrange(len(leaves)))
+                if k in (3,7,11,15,19) and not bare and rng.random()<.85:
+                    origin=points[k];side=1 if rng.random()<.5 else -1;branch_length=rng.uniform(.16,.43)
+                    branch=[origin+Vector((side*branch_length*t,.07*math.sin(phase+t*3),-branch_length*(.25*t+.85*t*t))) for t in (0,.125,.25,.375,.5,.625,.75,.875,1)]
+                    tube(branch,rng.uniform(.0014,.0030))
+                    for pp in branch[1:]:
+                        if rng.random()<.9:leaf(pp,(side*.6,rng.uniform(-.4,.4),-1),rng.uniform(.04,.09),rng.randrange(len(leaves)))
+        prefix='V2 ruined entry header ' if entry else 'V2 '
+        stalks=mesh_object(prefix+'wispy mixed vine stems '+str(hole_index),sv,sf,stem)
+        foliage=mesh_object(prefix+'irregular olive brown leaf clusters '+str(hole_index),lv,lf,leaves[0])
+        for mat in leaves[1:]:foliage.data.materials.append(mat)
+        for polygon,index in zip(foliage.data.polygons,lm):polygon.material_index=index
+        stalks['independent_rng_seed']=seed;stalks['leader_and_branch_count']=stem_count
+        stalks['main_leader_count']=leader_count;foliage['leaf_count']=len(lf)//4
+        foliage['derivation']='Authored irregular small leaves and woody twigs; mixed dry brown/olive palette, no image alpha cards or emission'
+        result.extend([stalks,foliage])
+    return result
+
 def build_ruin(shell):
     rng=random.Random(220_281)
-    rubble=photographic_material('rubble','V2 actual scanned plaster fragments',1.35,.95,.055,tint=(.93,.90,.83),gray_range=(.045,.36),gray_input=(.02,.50))
+    rubble=photographic_material('Ground111','V2 real scanned demolition dirt and aggregate',2.8,.97,.055,tint=(1.0,.94,.90),gray_range=(.025,.17),gray_input=(.045,.35))
+    broken_terrain_surface(rubble)
     damaged=photographic_material('damaged_concrete_floor_03','V2 stained broken concrete',.75,.95,.045,gray_range=(.035,.31),gray_input=(.02,.50))
-    decayed=photographic_material('damaged_concrete_floor_03','V2 weathered warehouse plaster',2.2,.95,.025,tint=(.92,.94,.75),gray_range=(.035,.31),gray_input=(.015,.43))
+    decayed=photographic_material('damaged_concrete_floor_03','V2 weathered warehouse plaster',1.75,.95,.038,tint=(.92,.94,.75),gray_range=(.035,.31),gray_input=(.015,.43))
+    mottled_photographic_plaster(decayed)
     plaster=photographic_material('concrete_wall_008','V2 fractured pale concrete chunks',.60,.95,.05,gray_range=(.18,.65),gray_input=(.02,.50))
-    wood=photographic_material('damaged_concrete_floor_03','V2 splintered timber dirt grain',.36,.97,.032,tint=(.62,.48,.34),gray_range=(.055,.38),gray_input=(.015,.5))
+    wood=photographic_material('damaged_concrete_floor_03','V2 splintered pale worn timber dirt grain',.36,.97,.032,tint=(.96,.95,.91),gray_range=(.045,.45),gray_input=(.015,.5))
     brick=material('V2 weathered red brick core',(.17,.075,.04),.95)
     rust=material('V2 oxidized scrap steel',(.12,.066,.031),.85,.5)
     steel=material('V2 old cast iron machine',(.028,.025,.020),.66,.6)
-    moss=material('V2 desaturated olive vine leaves',(.095,.13,.043),.94)
     for o in shell['objects']:
         if any(x in o.name for x in ['wall','pilaster','beam']):o.data.materials.clear();o.data.materials.append(decayed)
         if any(x in o.name for x in ['pendant','diffuser','suspension']):o.hide_render=True
@@ -81,12 +299,12 @@ def build_ruin(shell):
         if 'clean clear' in o.name:o.hide_render=True
     debris=[];roof_objects=[];vines=[]
     nx,ny=115,255;verts=[];faces=[]
-    height_image=bpy.data.images.load(str(Path(__file__).resolve().parent/'materials/maps/rubble/rubble_disp_2k.jpg'),check_existing=False)
+    height_image=bpy.data.images.load(str(Path(__file__).resolve().parent/'materials/ambientcg_ground111/Ground111_2K-JPG_Displacement.jpg'),check_existing=False)
     height_image.scale(256,256);height_pixels=np.array(height_image.pixels[:],dtype=float).reshape(256,256,4)[:,:,0]
     for j in range(ny):
         y=.3+j*(17.2/(ny-1))
         for i in range(nx):
-            x=-3.85+i*7.7/(nx-1);detail=(height_pixels[int((y/1.35%1)*255),int((x/1.35%1)*255)]-.5)*.15;verts.append((x,y,terrain_height(x,y)+detail))
+            x=-3.85+i*7.7/(nx-1);detail=(height_pixels[int((y/2.8%1)*255),int((x/2.8%1)*255)]-.5)*.15;verts.append((x,y,terrain_height(x,y)+detail))
     for j in range(ny-1):
         for i in range(nx-1):
             a=j*nx+i;faces.append((a,a+1,a+1+nx,a+nx))
@@ -96,9 +314,9 @@ def build_ruin(shell):
     # individual plaster flakes, timber splinters and brick cores add the
     # multi-scale broken surface that sparse primitive chunks failed to show.
     vv=[];ff=[];material_ids=[]
-    for i in range(5600):
+    for i in range(1600):
         x=rng.uniform(-3.75,3.75);y=rng.uniform(.6,17.3);z=terrain_height(x,y)
-        length=rng.uniform(.04,.38) if i%8 else rng.uniform(.45,1.0)
+        length=rng.uniform(.035,.22) if i%18 else rng.uniform(.30,.70)
         width=length*rng.uniform(.35,.92);thick=rng.uniform(.012,.065)
         count=rng.choice([5,6,7]);corners=[(math.cos(k*math.tau/count)*length*.5*rng.uniform(.55,1.15),math.sin(k*math.tau/count)*width*.5*rng.uniform(.55,1.15)) for k in range(count)]
         rotation=Euler((rng.uniform(-.55,.55),rng.uniform(-.55,.55),rng.random()*math.tau)).to_matrix();offset=Vector((x,y,z+.04+rng.uniform(-.02,.04)))
@@ -110,24 +328,40 @@ def build_ruin(shell):
     for face,mat_id in zip(fragments.data.polygons,material_ids):face.material_index=mat_id
     debris.append(fragments)
     vv=[];ff=[]
-    for i in range(1800):
+    for i in range(420):
         x=rng.uniform(-3.7,3.7);y=rng.uniform(.7,17.0);z=terrain_height(x,y)+rng.uniform(.025,.09)
-        length=rng.uniform(.22,1.5);width=rng.uniform(.025,.13);thick=rng.uniform(.008,.035)
+        length=rng.uniform(.15,.8);width=rng.uniform(.015,.075);thick=rng.uniform(.008,.035)
         outline=[(-length*.5,-width*.5),(-length*.38,-width*.53),(length*.43,-width*.5),(length*.5,-width*.15),(length*.41,width*.05),(length*.50,width*.48),(-length*.45,width*.5),(-length*.40,width*.13)]
         n=len(outline);base=len(vv);rotation=Euler((rng.uniform(-.22,.22),rng.uniform(-.22,.22),rng.random()*math.tau)).to_matrix();offset=Vector((x,y,z))
         vv.extend([rotation@Vector((xx,yy,zz))+offset for zz in [-thick*.5,thick*.5] for xx,yy in outline]);ff.extend([tuple(base+k for k in reversed(range(n))),tuple(base+k for k in range(n,2*n))]+[(base+k,base+(k+1)%n,base+(k+1)%n+n,base+k+n) for k in range(n)])
     debris.append(mesh_object('V2 tangled rotted laths and splinters',vv,ff,wood))
-    # Existing CC0 rubble provides recognisable larger concrete slabs and
-    # exposed reinforcement at selected ridge locations, merged into terrain.
-    for i,(x,y,scale) in enumerate([(-2.3,4.3,2.4),(-.2,7.0,3.5),(2.6,6.1,2.2),(-.7,11,3.1),(2.7,11.7,2.3),(-2.5,15,2.6),(0,16.4,2.7)]):
-        root,obs=import_asset('rubble-heap-small' if i%2 else 'rubble-heap-medium',(x,y,max(.02,terrain_height(x,y)-.25)),target_longest=scale,rotation=rng.random()*math.tau)
-        root.name='V2 source-derived major rubble ridge '+str(i)
-        for o in obs:
-            if o.type=='MESH':
-                # Preserve original UV/photo/geometry; combine with authored
-                # strata rather than overwriting with unrelated surface art.
-                o['ruin_placement']='Reference-directed macro ridge on continuous rubble field'
-        debris.extend([root]+obs)
+    # Change of method after direct visual failure of uniform low-poly
+    # rubble: retain authored macro terrain, use four photographed/scanned
+    # cracked-wood pieces with original UVs, normals and roughness as linked
+    # geometry. No preview image or reference frame is used as scene content.
+    before_scan=set(bpy.data.objects)
+    scan_path=Path(__file__).resolve().parent/'ruin_assets/bark_debris_01/bark_debris_01_2k.gltf'
+    bpy.ops.import_scene.gltf(filepath=str(scan_path))
+    sources=sorted([o for o in set(bpy.data.objects)-before_scan if o.type=='MESH'],key=lambda ob:ob.name)
+    terrain['scan_source_name_order']=json.dumps([ob.name for ob in sources])
+    terrain['scan_instance_count']=230;terrain['geometry_rng_seed']=220_281
+    terrain['scan_assignment_revision']='Lexical original glTF object order replaces nondeterministic set iteration; instance positions, seed, count and original scan geometry unchanged.'
+    bark_material_copies={}
+    for o in sources:
+        bpy.context.view_layer.update();pts=[o.matrix_world@Vector(v) for v in o.bound_box]
+        lo=Vector([min(p[i] for p in pts) for i in range(3)]);hi=Vector([max(p[i] for p in pts) for i in range(3)]);center=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+        for v in o.data.vertices:v.co=o.matrix_world@v.co-center
+        o.parent=None;o.location=(0,0,-10);o.rotation_mode='XYZ';o.rotation_euler=(0,0,0);o.scale=(1,1,1);o.hide_render=True;o.hide_viewport=True
+        o['asset_source']='https://polyhaven.com/a/bark_debris_01';o['asset_license']='CC0-1.0';o['derivation']='Original scanned geometry and UVs; world matrix baked, floor-centred for linked placement'
+        for slot in o.material_slots:
+            if slot.material is None:continue
+            original=slot.material
+            if original not in bark_material_copies:bark_material_copies[original]=aged_bark_material(original)
+            slot.material=bark_material_copies[original]
+    for i in range(230):
+        src=sources[i%len(sources)];o=src.copy();o.data=src.data;bpy.context.scene.collection.objects.link(o);o.name='V2 photographed splinter '+str(i);o.hide_render=False;o.hide_viewport=False
+        x=rng.uniform(-3.7,3.7);y=rng.uniform(2.8,17.1);o.location=(x,y,terrain_height(x,y)+rng.uniform(.025,.10));o.rotation_euler=(rng.uniform(-.23,.23),rng.uniform(-.23,.23),rng.random()*math.tau)
+        scale=rng.uniform(.75,1.65);o.scale=(scale,)*3;debris.append(o)
     for i in range(26):
         x=rng.uniform(-3.5,3.5);y=rng.uniform(2,17);z=terrain_height(x,y)+.12
         o=rod('V2 bent exposed reinforcing bar',(x,y,z),(x+rng.uniform(-.7,.7),y+rng.uniform(.4,1.1),z+rng.uniform(.03,.25)),.012,rust,6);debris.append(o)
@@ -135,8 +369,12 @@ def build_ruin(shell):
     # is deliberately embedded in the terrain rather than floating above it.
     wrecks=[]
     for i,(x,y,angle) in enumerate([(-2.35,7.2,math.pi/2+.15),(-2.35,11.2,math.pi/2-.12)]):
+        if i==0:
+            root,obs=near_wreck_nsx((x,y,.27));wrecks.append(root)
+            continue
         root,obs=import_asset('wrecked-sedan',(x,y,.13),target_longest=4.55,rotation=angle)
         for o in obs:
+            if o.name.split('.')[0] in ['bonnet','door_FL','door_FR','door_RR']:o.rotation_mode='XYZ'
             if o.name.split('.')[0]=='bonnet':o.rotation_euler.x=math.radians(43)
             if o.name.split('.')[0]=='door_FL':o.rotation_euler.z=math.radians(63)
             if o.name.split('.')[0]=='door_FR':o.rotation_euler.z=math.radians(-5)
@@ -164,8 +402,13 @@ def build_ruin(shell):
     box('V2 near engine block',(2.25,8.85,.75),(1.25,1.10,.85),steel,.12)
     rod('V2 near engine rounded upper housing',(1.66,8.85,1.23),(2.84,8.85,1.23),.35,steel,40)
     for i in range(6):box('V2 near engine cooling rib',(1.74+i*.20,8.18,.70),(.045,.15,.74),steel,.012)
-    gauge=material('V2 old machine ivory gauge dials',(.30,.29,.25),.6,.2)
-    for i in range(4):rod('V2 engine front control dial',(2.05+i*.18,8.49,1.28),(2.05+i*.18,8.445,1.28),.062,gauge,20)
+    gauge=material('V2 old machine dirty ivory gauge dials',(.12,.115,.09),.92,0)
+    gp=gauge.node_tree.nodes.get('Principled BSDF');gp.inputs['Specular IOR Level'].default_value=.15
+    for i in range(4):
+        x=2.05+i*.18
+        rod('V2 engine dark gauge bezel',(x,8.495,1.28),(x,8.445,1.28),.053,steel,28)
+        rod('V2 engine front control dial',(x,8.443,1.28),(x,8.438,1.28),.042,gauge,28)
+        rod('V2 engine gauge dark needle',(x-.016,8.435,1.271),(x+.017,8.435,1.294),.002,steel,5)
     wheel('V2 near machine hand wheel',(3.13,8.88,1.10),.24,steel,'X')
     wheel('V2 rear lathe large flywheel',(-.2,12.4,1.58),.50,steel,'Y')
     rod('V2 rear flywheel stand',(-.2,12.55,.2),(-.2,12.55,1.58),.12,steel,16)
@@ -188,7 +431,7 @@ def build_ruin(shell):
     machine_parts.extend(set(bpy.data.objects)-before)
     # Exact Boolean openings use explicitly jagged polygon boundaries rather
     # than a grid-cell mask, which produced staircase holes in attempt1.
-    holes=[(-2.1,8.1,.68,.8),(.1,9.4,.65,.9),(2.3,11.8,.55,.72),(-1.6,15.7,.5,.7)]
+    holes=[(-.9,7.8,.68,.8),(.1,9.4,.65,.9),(2.3,11.8,.55,.72),(-1.6,15.7,.5,.7)]
     roof=box('V2 physically perforated deteriorated roof',(0,9,4.85),(8,18,.16),decayed)
     for index,(cx,cy,rx,ry) in enumerate(holes):
         n=34;boundary=[]
@@ -198,14 +441,13 @@ def build_ruin(shell):
         vv=[(x,y,z) for z in [4.3,5.4] for x,y in boundary];ff=[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(k,(k+1)%n,(k+1)%n+n,k+n) for k in range(n)]
         cutter=mesh_object('V2 temporary exact roof opening',vv,ff,decayed);mod=roof.modifiers.new('Irregular physical roof opening '+str(index),'BOOLEAN');mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=cutter;bpy.context.view_layer.objects.active=roof;bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
     roof_objects.append(roof)
-    # Hanging vegetation follows hole/beam areas, not a uniform ceiling carpet.
-    for i in range(92):
-        cx,cy,rx,ry=holes[i%len(holes)];x=cx+rng.uniform(-rx,rx);y=cy+rng.uniform(-ry,ry);length=rng.uniform(.55,2.25)
-        pts=[Vector((x+.04*math.sin(k),y+.04*math.cos(k),4.68-k*length/7)) for k in range(8)]
-        for k in range(7):vines.append(rod('V2 hanging vine stalk',pts[k],pts[k+1],.006,moss,5))
-        for k,p in enumerate(pts[1:]):
-            for sign in [-1,1]:
-                leaf=mesh_object('V2 hanging leaf',[(0,0,0),(.020*sign,.010,.01),(.038*sign,.012,-.013),(.055*sign,0,-.045),(.020*sign,-.010,-.025)],[(0,1,2,3,4)],moss);leaf.location=p;leaf.rotation_euler.z=rng.random()*math.tau;vines.append(leaf)
+    # New independent vegetation seed cannot perturb terrain, fragment, scan,
+    # bar or roof-hole positions. Stems attach to the actual roof boundary.
+    vines.extend(wispy_hanging_vegetation(roof,holes))
+    if any(ob.name=='V2 personnel door' for ob in shell['objects']):
+        # S09 exterior entry has its own decayed header/jamb strands. This
+        # conditional does not add front vegetation to interior F220 builds.
+        vines.extend(wispy_hanging_vegetation(roof,[(.35,-.10,.28,.12)],entry=True))
     # Some panes are intact, others have real triangular remnants.
     for i,o in enumerate([x for x in shell['objects'] if 'clear glazing' in x.name]):
         if i%3!=2:o.hide_render=True

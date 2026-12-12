@@ -1,0 +1,120 @@
+"""Reference-bound shot cameras for the single active V2.
+
+Metric coordinates are declared reconstruction hypotheses. The measured shell
+and accepted numerical corrections stay separate from unreviewed shot poses.
+Every camera is baked to native keys before character placement is calculated.
+"""
+import bpy
+from mathutils import Vector, Matrix
+from architecture_v3 import LAYOUT_DATA
+from exteriors_v3 import camera_parameters
+import camera_motion_v3
+
+SHOTS = [
+    ('S01',1,11),('S02',12,35),('S03',36,53),('S04',54,68),
+    ('S05',69,85),('S06',86,117),('S07',118,154),('S08',155,185),
+    ('S09',186,199),('S10',200,248),('S11',249,262),('S12',263,335),
+    ('S13',336,366),('S14',367,413),('S15',414,432),('S16',433,445),
+    ('S17',446,475),('S18',476,505),('S19',506,531),('S20',532,548),
+    ('S21',549,564),('S22',565,581),('S23',582,599)]
+
+def shot_for_frame(frame):
+    for row in SHOTS:
+        if row[1] <= frame <= row[2]:
+            return row
+    raise ValueError('Frame must be one-based 1–599')
+
+def camera_spec(shot, frame):
+    if shot in {'S01','S03','S05'}:
+        c=camera_parameters(frame)
+        return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
+                    status='Reference-measured architecture hypothesis; motion pending review')
+    if shot in {'S02','S04','S06','S08'}:
+        return dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
+                    focus=3.15,aperture=1.4,status='New park background; drawn actors use measured screen anchors')
+    if shot=='S07':
+        c=LAYOUT_DATA['shots']['S07_F135']
+        return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
+                    roll=c['yaw_pitch_roll_radians'][2],status='Six measured building corners')
+    if shot=='S09':
+        t=(frame-186)/13
+        y=-1.7+4.9*min(1,t/.62)
+        return dict(position=(-2.65,y,1.65),target=(3.35,y-10,1.92),lens=26,
+                    status='Observed outward-facing entry: camera retreats under raised shutter, road/trees remain behind actor')
+    if shot=='S10':
+        t=(frame-200)/48
+        return dict(position=(-.2,1.6+.35*t,1.9),target=(.5,13,1.0),lens=22,
+                    status='F220 actual ruin probe, small source-observed forward drift')
+    if shot=='S11':
+        return dict(position=(1.3,2.5,4.0),target=(-1,7,.5),lens=25,
+                    status='Actual kneel framing hypothesis; ground contact requires image check')
+    if shot in {'S12','S13'}:
+        c=LAYOUT_DATA['shots']['S13_F358']
+        return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
+                    roll=c['yaw_pitch_roll_radians'][2],status='Six measured interior corners; shared cleanup/repair camera')
+    if shot=='S14':
+        return dict(position=(-2.3,-4.6,1.7),target=(1.4,-.2,2.0),lens=22,
+                    status='Facade dialogue hypothesis')
+    if shot=='S15':
+        return dict(position=(1.65,-.40,3.8),target=(.5,-4.3,1.0),lens=22,
+                    status='High-angle doorway reverse; road/curb anchors pending image check')
+    if shot=='S16':
+        return dict(position=(-.2,-3.2,1.65),target=(1.35,-.25,1.8),lens=30,
+                    status='Remote close-up; actor and prop measured canvas anchors')
+    if shot=='S17':
+        t=(frame-446)/29
+        return dict(position=(-1.2,-4.6+.4*t,1.45),target=(-1.25,1.0,2.1),lens=23,
+                    status='Wide shutter reveal; actual opening and car visibility keyed')
+    if shot=='S18':
+        t=(frame-489)/29
+        return dict(position=(3.55,4.5+.22*t,1.75),target=(-1.3,18.5,2.10),lens=20.5,
+                    status='F489 numerical landmark correction; physical car dimensions retained')
+    if shot=='S19':
+        return dict(position=(.8,13.8,1.5),target=(-1.3,2.5,.8),lens=21,
+                    status='F516 measured roof/bumper/raised-shutter anchors; physical dimensions retained')
+    if shot=='S20':
+        return dict(position=(3.1246081231,10.0458917197,1.0),target=(-2.8319046311,18.0699256343,.6328004004),lens=33.5457175737,roll=.01473250795,
+                    status='Eight actual rack upright anchors and GT-R lamp jointly fitted; candidate6.11px rack RMS; car+Y2.5 common layout')
+    if shot=='S21':
+        return dict(position=(-1.4899266,13.9962158,1.2701761),target=(1.1519822,16.8878968,.458697),lens=24,
+                    status='Native bed platform/headboard four-corner hypothesis,12.9px RMS; pending full-room actual')
+    if shot=='S22':
+        return dict(position=(1.3758306,15.9504389,1.3758261),target=(3.6688282,12.7689553,.58822),lens=33,
+                    status='Native monitor corner hypothesis,4.62px RMS; looking toward front along window wall, deskY13.2')
+    if shot=='S23':
+        c=LAYOUT_DATA.get('shots',{}).get('S23_F588')
+        if c:
+            pos,target,lens=c['position_m'],c['target_m'],c['lens_mm']
+        else:
+            pos=(-4.183288,21.757798,.5);target=(.629112,13.010758,1.074539);lens=30.2105
+        return dict(position=pos,target=target,lens=lens,roll=c['yaw_pitch_roll_radians'][2] if c else 0,
+                    status='Inside camera constrained by actual floor/rack failure of prior window-only fit; shared physical layout retained')
+    raise ValueError(shot)
+
+def install_camera(scene, shot, frame_range=None):
+    _,start,end=next(row for row in SHOTS if row[0]==shot)
+    data=bpy.data.cameras.new('V2 camera '+shot)
+    camera=bpy.data.objects.new(data.name,data);scene.collection.objects.link(camera);scene.camera=camera
+    data.sensor_fit='VERTICAL';data.sensor_height=36;data.clip_start=.025;data.clip_end=500
+    motion_row=camera_motion_v3.DATA['shots'].get(shot)
+    anchor_spec=camera_spec(shot,motion_row['anchor_frame']) if motion_row else None
+    motion_keys=camera_motion_v3.prepare_motion(scene,shot,anchor_spec) if motion_row else None
+    for f in frame_range if frame_range is not None else range(start,end+1):
+        c=camera_motion_v3.at_frame(motion_keys,f,anchor_spec) if motion_keys else camera_spec(shot,f)
+        camera.location=c['position']
+        if c.get('orientation_quaternion'):
+            camera.rotation_euler=c['orientation_quaternion'].to_euler()
+        else:
+            camera.rotation_euler=(Vector(c['target'])-camera.location).to_track_quat('-Z','Y').to_euler()
+            if c.get('roll'):
+                camera.rotation_euler=(camera.rotation_euler.to_matrix().to_4x4()@Matrix.Rotation(-c['roll'],4,'Z')).to_euler()
+        data.lens=c['lens'];data.dof.use_dof=bool(c.get('aperture'))
+        data.dof.focus_distance=c.get('focus',3.15);data.dof.aperture_fstop=c.get('aperture',4)
+        camera.keyframe_insert('location',frame=f);camera.keyframe_insert('rotation_euler',frame=f);data.keyframe_insert('lens',frame=f)
+    for obj in [camera,data]:
+        if obj.animation_data and obj.animation_data.action:
+            for fc in obj.animation_data.action.fcurves:
+                for key in fc.keyframe_points:key.interpolation='LINEAR'
+    camera['reference_status']=c['status'];camera['original_technology_inferred']=False
+    scene.frame_set(start);bpy.context.view_layer.update()
+    return camera

@@ -1,0 +1,2742 @@
+{
+  "schema": 1,
+  "status": "REFERENCE_MOTION_MEASURED_3D_PATHS_ARE_HYPOTHESES",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "coordinate_convention": "Image Xright,Ydown; no referencepixels used as scene input",
+  "reference_mp4_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "source_bindings": [
+    {
+      "path": "project/V2/foundation/cameras_v3.py",
+      "sha256": "b46f41bb72f7de4eefb3077e01af4510afcb706266e18564afa8979a923256ea",
+      "analysis_snapshot": "qa/independent/camera_motion_v3/snapshots/cameras_v3.py"
+    },
+    {
+      "path": "project/shared/measurements/warehouse_layout.json",
+      "sha256": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+      "analysis_snapshot": "qa/independent/camera_motion_v3/snapshots/warehouse_layout.json"
+    }
+  ],
+  "raw_tracks": "AUTOMATED_LANDMARK_TRACKS.json",
+  "raw_tracks_sha256": "0436879d8d43f707a2fe84288c9ceac1cc0b257a56c5a4e2bdbcd1a5fb454a99",
+  "uncertainty": "Approx1\u20132native pixels for ordinary NCC patches; larger near blends/occlusions. Camera technology, original lens and physical metric scale are not uniquely recoverable.",
+  "shots": {
+    "S07": {
+      "interval": [
+        118,
+        154
+      ],
+      "anchor_frame": 135,
+      "keyframes": [
+        118,
+        126,
+        135,
+        140,
+        154
+      ],
+      "landmarks": [
+        {
+          "name": "Main roof front corner",
+          "track_id": 12,
+          "native_coordinates": {
+            "135": {
+              "xy": [
+                636,
+                550
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "118": {
+              "xy": [
+                630.599,
+                527.722
+              ],
+              "ncc": 0.9929062801530465,
+              "back_error_px": 0.7073326233337307
+            },
+            "126": {
+              "xy": [
+                633.316,
+                540.45
+              ],
+              "ncc": 0.9942035061118821,
+              "back_error_px": 0.7794173514551277
+            },
+            "154": {
+              "xy": [
+                638.622,
+                566.25
+              ],
+              "ncc": 0.9873136220688027,
+              "back_error_px": 0.7036983790573684
+            }
+          },
+          "begin_to_end_shift_px": [
+            8.02299999999991,
+            38.52800000000002
+          ]
+        },
+        {
+          "name": "Left facade base detail",
+          "track_id": 22,
+          "native_coordinates": {
+            "135": {
+              "xy": [
+                118,
+                1094
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "118": {
+              "xy": [
+                127.492,
+                1052.498
+              ],
+              "ncc": 0.9811784479363947,
+              "back_error_px": 0.5792945556465308
+            },
+            "126": {
+              "xy": [
+                121.82,
+                1076.324
+              ],
+              "ncc": 0.9947622935145544,
+              "back_error_px": 0.509902929926365
+            },
+            "140": {
+              "xy": [
+                115.959,
+                1102.482
+              ],
+              "ncc": 0.9919706222791489,
+              "back_error_px": 0.6898271751190378
+            },
+            "154": {
+              "xy": [
+                112.718,
+                1120.415
+              ],
+              "ncc": 0.9565727766775757,
+              "back_error_px": 1.0375015057351904
+            }
+          },
+          "begin_to_end_shift_px": [
+            -14.774000000000001,
+            67.91699999999992
+          ]
+        }
+      ],
+      "motion_interpretation": "Forward dolly with upward aim change, slowing toward fade.",
+      "bounded_camera_proposal": "Keep F135 anchor; bake118/126/135/140/154. Fit facadebase and roofcorner jointly. F154 is blended and sparse: retain lower confidence, use clean140 trend. The two-view118 solution has camera back and aim down relative135. Hold anchor lens before considering any focal change.",
+      "two_view_pose_hypotheses": {
+        "118": {
+          "matched_points": 32,
+          "epipolar_inliers": 32,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.033525910276723456,
+                -0.055974897562957406,
+                -0.9978691418131606
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.0012237145791956195,
+                0.040426039801589694,
+                0.999181784175727
+              ],
+              "camera_axis_yaw_degrees": 0.07017106073364093,
+              "camera_axis_downpitch_degrees": 2.3168728194217976,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999992488100058,
+                  -0.00011942745143705955,
+                  -0.0012198838092848062
+                ],
+                [
+                  7.001466257897871e-05,
+                  0.9991825263899706,
+                  -0.040426155579066564
+                ],
+                [
+                  0.0012237145791956195,
+                  0.040426039801589694,
+                  0.999181784175727
+                ]
+              ],
+              "positive_depth_points": 32,
+              "points": 32,
+              "median_epipolar_residual_native_px": 0.22487240552946602,
+              "triangulated_positive_median_depth_in_baseline_units": 25.02823055768002,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.029707082990562513,
+                -0.045876050107285495,
+                -0.9985053215916004
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.0010068157935472224,
+                0.03429709251516624,
+                0.9994111745257623
+              ],
+              "camera_axis_yaw_degrees": 0.05772026336407913,
+              "camera_axis_downpitch_degrees": 1.9654641053327286,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999994927339388,
+                  -5.327803227436407e-06,
+                  -0.0010072256347756073
+                ],
+                [
+                  -2.9220244698371688e-05,
+                  0.9994116816490692,
+                  -0.03429708048153165
+                ],
+                [
+                  0.0010068157935472224,
+                  0.03429709251516624,
+                  0.9994111745257623
+                ]
+              ],
+              "positive_depth_points": 32,
+              "points": 32,
+              "median_epipolar_residual_native_px": 0.21646861218230368,
+              "triangulated_positive_median_depth_in_baseline_units": 25.05970064690867,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.025770785992318194,
+                -0.03898168981539092,
+                -0.9989075505012834
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.0008909984097857551,
+                0.02978319666008701,
+                0.9995559850846475
+              ],
+              "camera_axis_yaw_degrees": 0.051073112135876404,
+              "camera_axis_downpitch_degrees": 1.7067038512316903,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999995989847006,
+                  6.37131206109383e-05,
+                  -0.0008932922679734936
+                ],
+                [
+                  -9.028993032707313e-05,
+                  0.9995563801693952,
+                  -0.029783127948280343
+                ],
+                [
+                  0.0008909984097857551,
+                  0.02978319666008701,
+                  0.9995559850846475
+                ]
+              ],
+              "positive_depth_points": 32,
+              "points": 32,
+              "median_epipolar_residual_native_px": 0.20376188782336785,
+              "triangulated_positive_median_depth_in_baseline_units": 25.199354069889175,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S10": {
+      "interval": [
+        200,
+        248
+      ],
+      "anchor_frame": 224,
+      "keyframes": [
+        200,
+        212,
+        224,
+        236,
+        248
+      ],
+      "landmarks": [
+        {
+          "name": "Rear machinery flywheel hub",
+          "track_id": 107,
+          "native_coordinates": {
+            "224": {
+              "xy": [
+                544,
+                914
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "200": {
+              "xy": [
+                459.353,
+                921.695
+              ],
+              "ncc": 0.9524548955448361,
+              "back_error_px": 0.8785729035329229
+            },
+            "212": {
+              "xy": [
+                500.561,
+                915.403
+              ],
+              "ncc": 0.9667225782489842,
+              "back_error_px": 0.7909819447944554
+            },
+            "236": {
+              "xy": [
+                588.328,
+                929.298
+              ],
+              "ncc": 0.979589442812711,
+              "back_error_px": 0.796757540346574
+            },
+            "248": {
+              "xy": [
+                611.876,
+                953.141
+              ],
+              "ncc": 0.9866961097727902,
+              "back_error_px": 0.8895959451495512
+            }
+          },
+          "begin_to_end_shift_px": [
+            152.52299999999997,
+            31.445999999999913
+          ]
+        },
+        {
+          "name": "Right window divider",
+          "track_id": 0,
+          "native_coordinates": {
+            "224": {
+              "xy": [
+                954,
+                798
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "200": {
+              "xy": [
+                842.985,
+                789.908
+              ],
+              "ncc": 0.8605543953666743,
+              "back_error_px": 0.9162043114183098
+            },
+            "212": {
+              "xy": [
+                896.66,
+                793.701
+              ],
+              "ncc": 0.9252604017229629,
+              "back_error_px": 0.6362077659115933
+            },
+            "236": {
+              "xy": [
+                1012.675,
+                809.069
+              ],
+              "ncc": 0.8934633237114409,
+              "back_error_px": 0.9891311745333928
+            },
+            "248": {
+              "xy": [
+                1041.965,
+                827.972
+              ],
+              "ncc": 0.8880132797037918,
+              "back_error_px": 0.2137069044359924
+            }
+          },
+          "begin_to_end_shift_px": [
+            198.9799999999999,
+            38.063999999999965
+          ]
+        },
+        {
+          "name": "Near-right engine corner",
+          "track_id": 40,
+          "native_coordinates": {
+            "224": {
+              "xy": [
+                904,
+                1590
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "200": {
+              "xy": [
+                847.265,
+                1546.873
+              ],
+              "ncc": 0.8949648126459478,
+              "back_error_px": 1.2409951484716772
+            },
+            "212": {
+              "xy": [
+                869.881,
+                1565.484
+              ],
+              "ncc": 0.9529132096357136,
+              "back_error_px": 0.5284808276215407
+            },
+            "236": {
+              "xy": [
+                966.165,
+                1641.07
+              ],
+              "ncc": 0.9619237533907187,
+              "back_error_px": 0.865131080711821
+            },
+            "248": {
+              "xy": [
+                1017.937,
+                1699.523
+              ],
+              "ncc": 0.9276612415045926,
+              "back_error_px": 0.3348627882256892
+            }
+          },
+          "begin_to_end_shift_px": [
+            170.67200000000003,
+            152.64999999999986
+          ]
+        }
+      ],
+      "motion_interpretation": "Horizontal scan and nonlinear vertical movement, with substantial depth parallax.",
+      "bounded_camera_proposal": "Use200/212/224/236/248, not forward-only creep. Far-window and near-engine shifts differ strongly. Late two-view pose favors aim sweeping left/up with lateral/down camera displacement. Early200 translation is unstable and has invalid cheirality for some focal hypotheses; do not assign it exact metres. Fixed lens first.",
+      "two_view_pose_hypotheses": {
+        "200": {
+          "matched_points": 37,
+          "epipolar_inliers": 37,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.08325312744400981,
+                -0.004324172905959111,
+                -0.9965190506455311
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.08255080847081596,
+                -0.0013598019997350312,
+                0.9965859295411189
+              ],
+              "camera_axis_yaw_degrees": 4.7352058416391545,
+              "camera_axis_downpitch_degrees": -0.07791093956863221,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9945041657502888,
+                  0.06472875868058021,
+                  -0.08229004863890445
+                ],
+                [
+                  -0.06439587196503134,
+                  0.9979019685010109,
+                  0.006695740113726305
+                ],
+                [
+                  0.08255080847081596,
+                  -0.0013598019997350312,
+                  0.9965859295411189
+                ]
+              ],
+              "positive_depth_points": 23,
+              "points": 37,
+              "median_epipolar_residual_native_px": 0.4093620949991983,
+              "triangulated_positive_median_depth_in_baseline_units": 49.10078896537742,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.5141265744623839,
+                0.588223752975352,
+                -0.6242328747087639
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.07781045619700164,
+                -0.003874870824930414,
+                0.9969606402875215
+              ],
+              "camera_axis_yaw_degrees": 4.462755296178788,
+              "camera_axis_downpitch_degrees": -0.2220143000061214,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9948028871575667,
+                  0.06617249888694086,
+                  -0.0773848570072185
+                ],
+                [
+                  -0.06567152053504118,
+                  0.997800674366954,
+                  0.009003645010091849
+                ],
+                [
+                  0.07781045619700164,
+                  -0.003874870824930414,
+                  0.9969606402875215
+                ]
+              ],
+              "positive_depth_points": 29,
+              "points": 37,
+              "median_epipolar_residual_native_px": 2.0338225338606444,
+              "triangulated_positive_median_depth_in_baseline_units": 126.2656076397774,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.05474563828020521,
+                0.001980373312845653,
+                -0.9984983691578242
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.061088723479892935,
+                -0.0010584052881840917,
+                0.9981317786955003
+              ],
+              "camera_axis_yaw_degrees": 3.5023086398338004,
+              "camera_axis_downpitch_degrees": -0.06064216734939218,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9960643307915299,
+                  0.06440327814427346,
+                  -0.06089389697739126
+                ],
+                [
+                  -0.06421850814538571,
+                  0.9979233926221579,
+                  0.004988553804835458
+                ],
+                [
+                  0.061088723479892935,
+                  -0.0010584052881840917,
+                  0.9981317786955003
+                ]
+              ],
+              "positive_depth_points": 23,
+              "points": 37,
+              "median_epipolar_residual_native_px": 0.4336040365951636,
+              "triangulated_positive_median_depth_in_baseline_units": 29.56019297721987,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "248": {
+          "matched_points": 56,
+          "epipolar_inliers": 56,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.8712099043697948,
+                0.48210612913097356,
+                0.0925579968577642
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.12028546181318629,
+                -0.06932563898471195,
+                0.9903157897639268
+              ],
+              "camera_axis_yaw_degrees": -6.925320733781593,
+              "camera_axis_downpitch_degrees": -3.9752550812104577,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9927137799133812,
+                  -0.0012405274632559986,
+                  0.12048988447873883
+                ],
+                [
+                  -0.007124524298184492,
+                  0.9975933123627956,
+                  0.06896973454023356
+                ],
+                [
+                  -0.12028546181318629,
+                  -0.06932563898471195,
+                  0.9903157897639268
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.17506203258258457,
+              "triangulated_positive_median_depth_in_baseline_units": 17.402176195474816,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.8677632459136095,
+                0.48767986400242064,
+                0.09568332816147578
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.1413069068149683,
+                -0.0812685236590294,
+                0.9866244397685816
+              ],
+              "camera_axis_yaw_degrees": -8.15062106496334,
+              "camera_axis_downpitch_degrees": -4.661484233055858,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9899274868151489,
+                  -0.002827419707961741,
+                  0.14154708243421385
+                ],
+                [
+                  -0.008713721032313094,
+                  0.9966882324779783,
+                  0.08084947931616018
+                ],
+                [
+                  -0.1413069068149683,
+                  -0.0812685236590294,
+                  0.9866244397685816
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.17474031307468418,
+              "triangulated_positive_median_depth_in_baseline_units": 10.680708436081963,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.8655846586881123,
+                0.4898138276789737,
+                0.10414227219653294
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.16217761010444115,
+                -0.09319157072057019,
+                0.9823511357592278
+              ],
+              "camera_axis_yaw_degrees": -9.374476578313393,
+              "camera_axis_downpitch_degrees": -5.347242657678659,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9867051825354985,
+                  -0.004671577775008621,
+                  0.16245325210250622
+                ],
+                [
+                  -0.010550143999030042,
+                  0.9956372369029419,
+                  0.09271023111757795
+                ],
+                [
+                  -0.16217761010444115,
+                  -0.09319157072057019,
+                  0.9823511357592278
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.1757522689919545,
+              "triangulated_positive_median_depth_in_baseline_units": 7.888135364701732,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S18": {
+      "interval": [
+        476,
+        505
+      ],
+      "anchor_frame": 489,
+      "keyframes": [
+        476,
+        483,
+        489,
+        497,
+        505
+      ],
+      "landmarks": [
+        {
+          "name": "GT-R near rear-wheel detail",
+          "track_id": 41,
+          "native_coordinates": {
+            "489": {
+              "xy": [
+                604,
+                1414
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "476": {
+              "xy": [
+                612.001,
+                1394.274
+              ],
+              "ncc": 0.9248335532882631,
+              "back_error_px": 0.2749339559949413
+            },
+            "483": {
+              "xy": [
+                608.123,
+                1404.655
+              ],
+              "ncc": 0.9423309434136499,
+              "back_error_px": 0.6567845353493522
+            },
+            "497": {
+              "xy": [
+                597.866,
+                1427.284
+              ],
+              "ncc": 0.9165525828065603,
+              "back_error_px": 0.7532622018114676
+            },
+            "505": {
+              "xy": [
+                594.198,
+                1436.84
+              ],
+              "ncc": 0.9104466248117367,
+              "back_error_px": 0.8489350708121305
+            }
+          },
+          "begin_to_end_shift_px": [
+            -17.802999999999997,
+            42.56600000000003
+          ]
+        },
+        {
+          "name": "Distant rack upper detail",
+          "track_id": 34,
+          "native_coordinates": {
+            "489": {
+              "xy": [
+                698,
+                914
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "476": {
+              "xy": [
+                688.752,
+                929.466
+              ],
+              "ncc": 0.9134209857468314,
+              "back_error_px": 0.9268321361913735
+            },
+            "483": {
+              "xy": [
+                693.869,
+                920.938
+              ],
+              "ncc": 0.9457722364602,
+              "back_error_px": 0.9276929774730376
+            },
+            "497": {
+              "xy": [
+                703.842,
+                904.613
+              ],
+              "ncc": 0.9584603954943233,
+              "back_error_px": 0.6165268969476151
+            },
+            "505": {
+              "xy": [
+                709.58,
+                895.604
+              ],
+              "ncc": 0.9442148199174439,
+              "back_error_px": 0.5947816391246802
+            }
+          },
+          "begin_to_end_shift_px": [
+            20.828000000000088,
+            -33.861999999999966
+          ]
+        },
+        {
+          "name": "Ceiling lamp end",
+          "track_id": 16,
+          "native_coordinates": {
+            "489": {
+              "xy": [
+                896,
+                650
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "476": {
+              "xy": [
+                881.361,
+                667.992
+              ],
+              "ncc": 0.9915922117734154,
+              "back_error_px": 0.6014481292203321
+            },
+            "483": {
+              "xy": [
+                889.703,
+                658.152
+              ],
+              "ncc": 0.9919596894547001,
+              "back_error_px": 0.280593312241071
+            },
+            "497": {
+              "xy": [
+                906.547,
+                638.701
+              ],
+              "ncc": 0.9575136873477306,
+              "back_error_px": 0.9489938886564341
+            },
+            "505": {
+              "xy": [
+                914.349,
+                627.941
+              ],
+              "ncc": 0.9933801922655284,
+              "back_error_px": 0.3970878882021555
+            }
+          },
+          "begin_to_end_shift_px": [
+            32.988000000000056,
+            -40.05099999999993
+          ]
+        }
+      ],
+      "motion_interpretation": "Forward/right/up camera move with down-aim compensation.",
+      "bounded_camera_proposal": "Preserve F489. Beforemid direction left/down/back; aftermid right/up/forward. At assumed20.5mm, exploratory start/end yaw are+1.02/\u22121.34deg and downpitch\u22121.71/+2.24deg relative489. Direction survives\u00b115% focal test; magnitude awaits metric layout. Native near-wheel and far-rack parallax rules out uniform zoom.",
+      "two_view_pose_hypotheses": {
+        "476": {
+          "matched_points": 60,
+          "epipolar_inliers": 52,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.47705616991730404,
+                0.7189355975825991,
+                -0.5055185627376935
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.017359514541684808,
+                -0.029900778057876155,
+                0.9994021166309438
+              ],
+              "camera_axis_yaw_degrees": 0.9951218717946203,
+              "camera_axis_downpitch_degrees": -1.713443770844794,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998486290190054,
+                  -0.0006494023591285289,
+                  -0.01738669966932467
+                ],
+                [
+                  0.0011688899402296058,
+                  0.9995526608178829,
+                  0.029884978638072334
+                ],
+                [
+                  0.017359514541684808,
+                  -0.029900778057876155,
+                  0.9994021166309438
+                ]
+              ],
+              "positive_depth_points": 52,
+              "points": 52,
+              "median_epipolar_residual_native_px": 0.28688217506129066,
+              "triangulated_positive_median_depth_in_baseline_units": 36.21337705218955,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.4832955432273737,
+                0.729549050150279,
+                -0.4839252021969756
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.017778503621531314,
+                -0.02987335263492396,
+                0.9993955711385402
+              ],
+              "camera_axis_yaw_degrees": 1.0191417912642413,
+              "camera_axis_downpitch_degrees": -1.7118717075890866,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998412666292321,
+                  -0.0006373872930092161,
+                  -0.017805484623892302
+                ],
+                [
+                  0.0011689115587386447,
+                  0.9995534885836718,
+                  0.029857278944667
+                ],
+                [
+                  0.017778503621531314,
+                  -0.02987335263492396,
+                  0.9993955711385402
+                ]
+              ],
+              "positive_depth_points": 52,
+              "points": 52,
+              "median_epipolar_residual_native_px": 0.3924935753933183,
+              "triangulated_positive_median_depth_in_baseline_units": 34.55611410534899,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.48714767387825275,
+                0.7369976489594425,
+                -0.46853133221083737
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.018067109397748648,
+                -0.029885633786424608,
+                0.999390028192794
+              ],
+              "camera_axis_yaw_degrees": 1.0356881081616431,
+              "camera_axis_downpitch_degrees": -1.7125756800555267,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998361541000642,
+                  -0.0005752259090970053,
+                  -0.018092376006102962
+                ],
+                [
+                  0.0011155771611543704,
+                  0.9995531591708053,
+                  0.029870344478433647
+                ],
+                [
+                  0.018067109397748648,
+                  -0.029885633786424608,
+                  0.999390028192794
+                ]
+              ],
+              "positive_depth_points": 52,
+              "points": 52,
+              "median_epipolar_residual_native_px": 0.48228033811503424,
+              "triangulated_positive_median_depth_in_baseline_units": 33.17385699363889,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "505": {
+          "matched_points": 58,
+          "epipolar_inliers": 51,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.47999372945948865,
+                -0.727394024645226,
+                0.490412023292651
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.022155002634010493,
+                0.037960036629444256,
+                0.999033628802043
+              ],
+              "camera_axis_yaw_degrees": -1.270407800346255,
+              "camera_axis_downpitch_degrees": 2.175472565574768,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9997544734446978,
+                  0.0012266253942230963,
+                  0.02212438061183165
+                ],
+                [
+                  -0.0003855977203425408,
+                  0.9992785052272632,
+                  -0.03797789232125145
+                ],
+                [
+                  -0.022155002634010493,
+                  0.037960036629444256,
+                  0.999033628802043
+                ]
+              ],
+              "positive_depth_points": 51,
+              "points": 51,
+              "median_epipolar_residual_native_px": 0.3358865490885458,
+              "triangulated_positive_median_depth_in_baseline_units": 29.24614633615838,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.48978219553999963,
+                -0.7406568489772232,
+                0.4599356835418931
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.023439813904552933,
+                0.038996629232648364,
+                0.9989643827647766
+              ],
+              "camera_axis_yaw_degrees": -1.3441480436936633,
+              "camera_axis_downpitch_degrees": 2.234908966021745,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9997250330869015,
+                  0.0015722928351307717,
+                  0.02339628420570686
+                ],
+                [
+                  -0.0006582883209802748,
+                  0.9992381051599923,
+                  -0.03902276070134594
+                ],
+                [
+                  -0.023439813904552933,
+                  0.038996629232648364,
+                  0.9989643827647766
+                ]
+              ],
+              "positive_depth_points": 51,
+              "points": 51,
+              "median_epipolar_residual_native_px": 0.4898224593957167,
+              "triangulated_positive_median_depth_in_baseline_units": 26.966659565330847,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.4976541616962774,
+                -0.7503748406596507,
+                0.43506083925283295
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.024679005011697418,
+                0.04019252446491823,
+                0.9988871346096962
+              ],
+              "camera_axis_yaw_degrees": -1.41529025492585,
+              "camera_axis_downpitch_degrees": 2.303482493168804,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9996950192408182,
+                  0.0018946516771349798,
+                  0.024622729339424013
+                ],
+                [
+                  -0.0009028935334889561,
+                  0.9991901577138154,
+                  -0.04022702463652892
+                ],
+                [
+                  -0.024679005011697418,
+                  0.04019252446491823,
+                  0.9988871346096962
+                ]
+              ],
+              "positive_depth_points": 51,
+              "points": 51,
+              "median_epipolar_residual_native_px": 0.5703242520005184,
+              "triangulated_positive_median_depth_in_baseline_units": 24.975655951728132,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S19": {
+      "interval": [
+        506,
+        531
+      ],
+      "anchor_frame": 516,
+      "keyframes": [
+        506,
+        512,
+        516,
+        523,
+        531
+      ],
+      "landmarks": [
+        {
+          "name": "GT-R front bumper corner",
+          "track_id": 2,
+          "native_coordinates": {
+            "516": {
+              "xy": [
+                228,
+                1564
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "506": {
+              "xy": [
+                219.416,
+                1589.847
+              ],
+              "ncc": 0.9711081538437967,
+              "back_error_px": 0.5973226366191688
+            },
+            "512": {
+              "xy": [
+                224.507,
+                1573.723
+              ],
+              "ncc": 0.9844098034129936,
+              "back_error_px": 0.5827945989520261
+            },
+            "523": {
+              "xy": [
+                233.962,
+                1547.587
+              ],
+              "ncc": 0.9859819465874877,
+              "back_error_px": 0.43753705014684785
+            },
+            "531": {
+              "xy": [
+                240.158,
+                1529.33
+              ],
+              "ncc": 0.9640909828950427,
+              "back_error_px": 0.792878196962137
+            }
+          },
+          "begin_to_end_shift_px": [
+            20.74199999999999,
+            -60.51700000000005
+          ]
+        },
+        {
+          "name": "Far left ceiling lamp end",
+          "track_id": 0,
+          "native_coordinates": {
+            "516": {
+              "xy": [
+                174,
+                608
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "506": {
+              "xy": [
+                171.67,
+                605.622
+              ],
+              "ncc": 0.9802803566833102,
+              "back_error_px": 0.5388401330425111
+            },
+            "512": {
+              "xy": [
+                173.733,
+                607.281
+              ],
+              "ncc": 0.9583286685237239,
+              "back_error_px": 0.790684886935788
+            },
+            "523": {
+              "xy": [
+                176.207,
+                609.892
+              ],
+              "ncc": 0.9981012603704924,
+              "back_error_px": 0.17590959154848224
+            },
+            "531": {
+              "xy": [
+                178.409,
+                611.904
+              ],
+              "ncc": 0.9962845893682922,
+              "back_error_px": 0.3649124813764862
+            }
+          },
+          "begin_to_end_shift_px": [
+            6.739000000000004,
+            6.282000000000039
+          ]
+        },
+        {
+          "name": "NSX front bumper detail",
+          "track_id": 9,
+          "native_coordinates": {
+            "516": {
+              "xy": [
+                846,
+                1408
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "506": {
+              "xy": [
+                857.049,
+                1424.211
+              ],
+              "ncc": 0.9741709301120383,
+              "back_error_px": 0.9863151472799986
+            },
+            "512": {
+              "xy": [
+                849.897,
+                1414.144
+              ],
+              "ncc": 0.9923494884156122,
+              "back_error_px": 0.18987570855253652
+            },
+            "523": {
+              "xy": [
+                839.809,
+                1397.844
+              ],
+              "ncc": 0.9794539681696223,
+              "back_error_px": 0.24707915799681854
+            },
+            "531": {
+              "xy": [
+                831.058,
+                1386.194
+              ],
+              "ncc": 0.974197418506313,
+              "back_error_px": 0.9383855887871837
+            }
+          },
+          "begin_to_end_shift_px": [
+            -25.990999999999985,
+            -38.01700000000005
+          ]
+        }
+      ],
+      "motion_interpretation": "Nearly axial backward dolly, negligible aim rotation.",
+      "bounded_camera_proposal": "Preserve F516. Move forward before516 and backward after; nearly linear. Relative translation direction remains axial under\u00b115% focal. Hold21mm first; derive metric translation from actual car-front distance and bumper tracks.",
+      "two_view_pose_hypotheses": {
+        "506": {
+          "matched_points": 61,
+          "epipolar_inliers": 58,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.003848892069841954,
+                -0.04795398632487559,
+                0.9988421302815516
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0007657839024323946,
+                -6.960352557055883e-07,
+                0.9999997067872222
+              ],
+              "camera_axis_yaw_degrees": -0.043876189916794574,
+              "camera_axis_downpitch_degrees": -3.987988254424248e-05,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999996547153802,
+                  0.0003227132664126906,
+                  0.0007657840871764814
+                ],
+                [
+                  -0.0003227137048017602,
+                  0.9999999479278303,
+                  4.489063908551044e-07
+                ],
+                [
+                  -0.0007657839024323946,
+                  -6.960352557055883e-07,
+                  0.9999997067872222
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 58,
+              "median_epipolar_residual_native_px": 0.1847771815658783,
+              "triangulated_positive_median_depth_in_baseline_units": 54.79830013938588,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.0030630210741170744,
+                -0.04081154069505353,
+                0.999162167041965
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0006546650623446633,
+                -3.881560159714749e-07,
+                0.9999997857067298
+              ],
+              "camera_axis_yaw_degrees": -0.03750954774636792,
+              "camera_axis_downpitch_degrees": -2.2239701507778643e-05,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.999999730828695,
+                  0.0003312945402810841,
+                  0.00065466515501192
+                ],
+                [
+                  -0.000331294723399112,
+                  0.999999945121887,
+                  1.71268950623451e-07
+                ],
+                [
+                  -0.0006546650623446633,
+                  -3.881560159714749e-07,
+                  0.9999997857067298
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 58,
+              "median_epipolar_residual_native_px": 0.18459072456741116,
+              "triangulated_positive_median_depth_in_baseline_units": 54.72450090768361,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.0025473737234489864,
+                -0.035515611987835954,
+                0.9993658750388882
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0005713588434708703,
+                -2.3454439557261332e-07,
+                0.9999998367744951
+              ],
+              "camera_axis_yaw_degrees": -0.03273645209949863,
+              "camera_axis_downpitch_degrees": -1.3438403974757738e-05,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999997800577267,
+                  0.0003367989263616848,
+                  0.0005713588900595513
+                ],
+                [
+                  -0.0003367990053965355,
+                  0.9999999432832125,
+                  4.211129893814277e-08
+                ],
+                [
+                  -0.0005713588434708703,
+                  -2.3454439557261332e-07,
+                  0.9999998367744951
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 58,
+              "median_epipolar_residual_native_px": 0.18447076024776032,
+              "triangulated_positive_median_depth_in_baseline_units": 54.67720539041299,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "531": {
+          "matched_points": 60,
+          "epipolar_inliers": 57,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.020717030204472384,
+                0.0458345711977123,
+                -0.9987341972430047
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.00046185499837245755,
+                0.00018347330155772809,
+                0.9999998765137464
+              ],
+              "camera_axis_yaw_degrees": 0.02646234353993768,
+              "camera_axis_downpitch_degrees": 0.010512245891566848,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999998756626909,
+                  -0.00018813943658478477,
+                  -0.0004618204794115473
+                ],
+                [
+                  0.00018805468162406597,
+                  0.9999999654705494,
+                  -0.00018356017188432913
+                ],
+                [
+                  0.00046185499837245755,
+                  0.00018347330155772809,
+                  0.9999998765137464
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.1818818689686911,
+              "triangulated_positive_median_depth_in_baseline_units": 37.9967324594731,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.017498248723956174,
+                0.03898818199862588,
+                -0.9990864491904776
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.00039578318621099473,
+                0.00015610246863620244,
+                0.9999999094938404
+              ],
+              "camera_axis_yaw_degrees": 0.022676707040452767,
+              "camera_axis_downpitch_degrees": 0.008944012660752291,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999999030605542,
+                  -0.00019302436195726613,
+                  -0.0003957530520826724
+                ],
+                [
+                  0.00019296256645897201,
+                  0.9999999691868071,
+                  -0.0001561788493007074
+                ],
+                [
+                  0.00039578318621099473,
+                  0.00015610246863620244,
+                  0.9999999094938404
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.18162562136163962,
+              "triangulated_positive_median_depth_in_baseline_units": 37.9592994747655,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.015153734064783915,
+                0.033918816194755105,
+                -0.9993097008694753
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.00034594717663502387,
+                0.00013582263688817896,
+                0.9999999309363787
+              ],
+              "camera_axis_yaw_degrees": 0.019821313733850713,
+              "camera_axis_downpitch_degrees": 0.007782063879957522,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999999209279326,
+                  -0.0001961711406951022,
+                  -0.00034592052868917924
+                ],
+                [
+                  0.0001961241433084525,
+                  0.999999971534547,
+                  -0.000135890491000663
+                ],
+                [
+                  0.00034594717663502387,
+                  0.00013582263688817896,
+                  0.9999999309363787
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.18146243001595325,
+              "triangulated_positive_median_depth_in_baseline_units": 37.93517911217031,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S20": {
+      "interval": [
+        532,
+        548
+      ],
+      "anchor_frame": 540,
+      "keyframes": [
+        532,
+        536,
+        540,
+        544,
+        548
+      ],
+      "landmarks": [
+        {
+          "name": "Near GT-R bumper detail",
+          "track_id": 84,
+          "native_coordinates": {
+            "540": {
+              "xy": [
+                272,
+                1476
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "532": {
+              "xy": [
+                309.757,
+                1436.405
+              ],
+              "ncc": 0.9309583400336693,
+              "back_error_px": 0.49573363166461776
+            },
+            "536": {
+              "xy": [
+                292.553,
+                1455.805
+              ],
+              "ncc": 0.9688886718522733,
+              "back_error_px": 0.7420048424935982
+            },
+            "544": {
+              "xy": [
+                250.862,
+                1497.129
+              ],
+              "ncc": 0.9639263142203356,
+              "back_error_px": 1.272816150264613
+            },
+            "548": {
+              "xy": [
+                227.693,
+                1520.382
+              ],
+              "ncc": 0.9481315447230502,
+              "back_error_px": 0.5023778777562128
+            }
+          },
+          "begin_to_end_shift_px": [
+            -82.064,
+            83.97700000000009
+          ]
+        },
+        {
+          "name": "Rack upper-right corner",
+          "track_id": 35,
+          "native_coordinates": {
+            "540": {
+              "xy": [
+                910,
+                622
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "532": {
+              "xy": [
+                910.421,
+                638.238
+              ],
+              "ncc": 0.9751676601134563,
+              "back_error_px": 0.40359470551252585
+            },
+            "536": {
+              "xy": [
+                910.256,
+                630.131
+              ],
+              "ncc": 0.9912718128774878,
+              "back_error_px": 0.21392780973545442
+            },
+            "544": {
+              "xy": [
+                909.835,
+                613.887
+              ],
+              "ncc": 0.9915309987530027,
+              "back_error_px": 0.28810129175230076
+            },
+            "548": {
+              "xy": [
+                909.585,
+                605.726
+              ],
+              "ncc": 0.9721052745511974,
+              "back_error_px": 0.5829528494465098
+            }
+          },
+          "begin_to_end_shift_px": [
+            -0.8360000000000127,
+            -32.51200000000006
+          ]
+        },
+        {
+          "name": "Dumbbell stand left foot",
+          "track_id": 50,
+          "native_coordinates": {
+            "540": {
+              "xy": [
+                116,
+                1128
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "532": {
+              "xy": [
+                128.789,
+                1136.048
+              ],
+              "ncc": 0.9880894175713135,
+              "back_error_px": 0.7881481622363552
+            },
+            "536": {
+              "xy": [
+                122.352,
+                1131.939
+              ],
+              "ncc": 0.9963589731481518,
+              "back_error_px": 0.3472465499328136
+            },
+            "544": {
+              "xy": [
+                109.4,
+                1123.974
+              ],
+              "ncc": 0.9916581525086808,
+              "back_error_px": 0.6043992594249525
+            },
+            "548": {
+              "xy": [
+                102.616,
+                1120.363
+              ],
+              "ncc": 0.9895288910575999,
+              "back_error_px": 0.7351104068795973
+            }
+          },
+          "begin_to_end_shift_px": [
+            -26.172999999999988,
+            -15.684999999999945
+          ]
+        }
+      ],
+      "motion_interpretation": "Forward/right/up with down-aim compensation; large near-car parallax.",
+      "bounded_camera_proposal": "Preserve F540. End direction approximately(+.38right,+.40up,+.83forward); start reverse. Exploratory downpitch before/aftermid\u2212.79/+.82deg at27mm, yaw+.09/\u2212.10deg. Scale by corrected known car/rack depth. Gym-only similarity hides much larger foreground movement.",
+      "two_view_pose_hypotheses": {
+        "532": {
+          "matched_points": 73,
+          "epipolar_inliers": 67,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.3932602660394599,
+                0.3978087169436349,
+                -0.8289116888295351
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.0008005400193508125,
+                -0.015027765446466189,
+                0.9998867562886126
+              ],
+              "camera_axis_yaw_degrees": 0.045872749440009936,
+              "camera_axis_downpitch_degrees": -0.8610599470662588,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999996601707671,
+                  0.00020897014794957547,
+                  -0.0007974897036290444
+                ],
+                [
+                  -0.00019696199518234335,
+                  0.9998870549202861,
+                  0.015027927628558469
+                ],
+                [
+                  0.0008005400193508125,
+                  -0.015027765446466189,
+                  0.9998867562886126
+                ]
+              ],
+              "positive_depth_points": 67,
+              "points": 67,
+              "median_epipolar_residual_native_px": 0.1546534879785262,
+              "triangulated_positive_median_depth_in_baseline_units": 57.18704800392963,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.37705372900696693,
+                0.3855188400875447,
+                -0.8421435206539885
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.001610776527030432,
+                -0.013834473685773912,
+                0.9999030016640701
+              ],
+              "camera_axis_yaw_degrees": 0.09229956980772129,
+              "camera_axis_downpitch_degrees": -0.7926822409450188,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999987023269593,
+                  4.954664349407492e-05,
+                  -0.0016102451761360454
+                ],
+                [
+                  -2.7264943035206594e-05,
+                  0.9999042978620342,
+                  0.013834535541720714
+                ],
+                [
+                  0.001610776527030432,
+                  -0.013834473685773912,
+                  0.9999030016640701
+                ]
+              ],
+              "positive_depth_points": 67,
+              "points": 67,
+              "median_epipolar_residual_native_px": 0.11385227050894627,
+              "triangulated_positive_median_depth_in_baseline_units": 55.531276252974216,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.3603300310290752,
+                0.3703476840855976,
+                -0.8561570309417661
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.002076748801689952,
+                -0.012773281839958824,
+                0.9999162616866734
+              ],
+              "camera_axis_yaw_degrees": 0.118998735108945,
+              "camera_axis_downpitch_degrees": -0.7318750426038215,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999978374440545,
+                  -8.401574257783614e-05,
+                  -0.002077991474864636
+                ],
+                [
+                  0.00011055147801073748,
+                  0.9999184147781218,
+                  0.012773079737429515
+                ],
+                [
+                  0.002076748801689952,
+                  -0.012773281839958824,
+                  0.9999162616866734
+                ]
+              ],
+              "positive_depth_points": 67,
+              "points": 67,
+              "median_epipolar_residual_native_px": 0.1528275223553003,
+              "triangulated_positive_median_depth_in_baseline_units": 54.871213689411405,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "548": {
+          "matched_points": 72,
+          "epipolar_inliers": 64,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.39574291400219164,
+                -0.4158332824401549,
+                0.8188224638052504
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0008891117423819876,
+                0.015401107633810465,
+                0.9998810006015523
+              ],
+              "camera_axis_yaw_degrees": -0.05094839975610097,
+              "camera_axis_downpitch_degrees": 0.8824533550461111,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.999999602406953,
+                  -5.4608536990044244e-05,
+                  0.0008900583372399645
+                ],
+                [
+                  6.830992285919538e-05,
+                  0.9998813944171376,
+                  -0.015401052957345682
+                ],
+                [
+                  -0.0008891117423819876,
+                  0.015401107633810465,
+                  0.9998810006015523
+                ]
+              ],
+              "positive_depth_points": 64,
+              "points": 64,
+              "median_epipolar_residual_native_px": 0.17233196293353412,
+              "triangulated_positive_median_depth_in_baseline_units": 57.3312429675444,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.3780907027445215,
+                -0.4032135370092261,
+                0.8333464250062296
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0016889587307141129,
+                0.014228457444206788,
+                0.9998973439394487
+              ],
+              "camera_axis_yaw_degrees": -0.09678005006666336,
+              "camera_axis_downpitch_degrees": 0.8152580701429294,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999985728692882,
+                  6.498809314547867e-05,
+                  0.001688204944500542
+                ],
+                [
+                  -4.096086951392818e-05,
+                  0.9998987682637208,
+                  -0.0142285469005455
+                ],
+                [
+                  -0.0016889587307141129,
+                  0.014228457444206788,
+                  0.9998973439394487
+                ]
+              ],
+              "positive_depth_points": 64,
+              "points": 64,
+              "median_epipolar_residual_native_px": 0.1428343085358233,
+              "triangulated_positive_median_depth_in_baseline_units": 55.48314942402891,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.36067831984394705,
+                -0.38802055458864004,
+                0.8481457414921515
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.002150840992874513,
+                0.01318115127053033,
+                0.9999108115898171
+              ],
+              "camera_axis_yaw_degrees": -0.12324491324813394,
+              "camera_axis_downpitch_degrees": 0.755246207760267,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999976773444696,
+                  0.00016686215604548674,
+                  0.0021488282124636493
+                ],
+                [
+                  -0.00013852324415220273,
+                  0.9999131109292467,
+                  -0.013181479549221817
+                ],
+                [
+                  -0.002150840992874513,
+                  0.01318115127053033,
+                  0.9999108115898171
+                ]
+              ],
+              "positive_depth_points": 64,
+              "points": 64,
+              "median_epipolar_residual_native_px": 0.1463559936366674,
+              "triangulated_positive_median_depth_in_baseline_units": 54.59508799717025,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S21": {
+      "interval": [
+        549,
+        564
+      ],
+      "anchor_frame": 555,
+      "keyframes": [
+        549,
+        552,
+        555,
+        560,
+        564
+      ],
+      "landmarks": [
+        {
+          "name": "Near bed platform corner",
+          "track_id": 15,
+          "native_coordinates": {
+            "555": {
+              "xy": [
+                732,
+                1340
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "549": {
+              "xy": [
+                749.638,
+                1340.074
+              ],
+              "ncc": 0.9988931171289684,
+              "back_error_px": 0.33429458427161857
+            },
+            "552": {
+              "xy": [
+                740.731,
+                1340.059
+              ],
+              "ncc": 0.9974211723118499,
+              "back_error_px": 0.7526069605388995
+            },
+            "560": {
+              "xy": [
+                717.321,
+                1339.683
+              ],
+              "ncc": 0.9959016416405129,
+              "back_error_px": 0.753495518888249
+            },
+            "564": {
+              "xy": [
+                705.774,
+                1339.241
+              ],
+              "ncc": 0.9905964801234083,
+              "back_error_px": 0.779290308835315
+            }
+          },
+          "begin_to_end_shift_px": [
+            -43.86400000000003,
+            -0.8330000000000837
+          ]
+        },
+        {
+          "name": "Headboard left inner corner",
+          "track_id": 2,
+          "native_coordinates": {
+            "555": {
+              "xy": [
+                186,
+                862
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "549": {
+              "xy": [
+                188.204,
+                863.443
+              ],
+              "ncc": 0.9835994320509442,
+              "back_error_px": 0.5472850539086096
+            },
+            "552": {
+              "xy": [
+                186.556,
+                862.433
+              ],
+              "ncc": 0.9792673065529607,
+              "back_error_px": 0.6570693797464994
+            },
+            "560": {
+              "xy": [
+                184.172,
+                860.664
+              ],
+              "ncc": 0.9747887688537344,
+              "back_error_px": 0.6869570680885202
+            },
+            "564": {
+              "xy": [
+                183.837,
+                859.952
+              ],
+              "ncc": 0.997401385641282,
+              "back_error_px": 0.23257116394804056
+            }
+          },
+          "begin_to_end_shift_px": [
+            -4.367000000000019,
+            -3.4909999999999854
+          ]
+        },
+        {
+          "name": "Headboard upper-right corner",
+          "track_id": 14,
+          "native_coordinates": {
+            "555": {
+              "xy": [
+                620,
+                776
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "549": {
+              "xy": [
+                617.585,
+                776.2
+              ],
+              "ncc": 0.996482878448159,
+              "back_error_px": 0.4975744507921898
+            },
+            "552": {
+              "xy": [
+                618.701,
+                776.082
+              ],
+              "ncc": 0.9951747954447537,
+              "back_error_px": 0.6354267557412441
+            },
+            "560": {
+              "xy": [
+                621.939,
+                775.988
+              ],
+              "ncc": 0.9997855652045458,
+              "back_error_px": 0.04707593052341425
+            },
+            "564": {
+              "xy": [
+                623.534,
+                775.91
+              ],
+              "ncc": 0.9967016506245592,
+              "back_error_px": 0.45191942713922834
+            }
+          },
+          "begin_to_end_shift_px": [
+            5.948999999999955,
+            -0.2900000000000773
+          ]
+        },
+        {
+          "name": "Back wall plaster spot",
+          "track_id": 19,
+          "native_coordinates": {
+            "555": {
+              "xy": [
+                356,
+                580
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "549": {
+              "xy": [
+                356.0,
+                579.989
+              ],
+              "ncc": 0.9993774790550775,
+              "back_error_px": 0.004821002362259794
+            },
+            "552": {
+              "xy": [
+                356.0,
+                579.989
+              ],
+              "ncc": 0.999377552223382,
+              "back_error_px": 0.005027162857802903
+            },
+            "560": {
+              "xy": [
+                356.181,
+                580.029
+              ],
+              "ncc": 0.9919773205244312,
+              "back_error_px": 0.17923464258915703
+            },
+            "564": {
+              "xy": [
+                356.181,
+                580.028
+              ],
+              "ncc": 0.9919359312715483,
+              "back_error_px": 0.17938604881854753
+            }
+          },
+          "begin_to_end_shift_px": [
+            0.18099999999998317,
+            0.03899999999998727
+          ]
+        }
+      ],
+      "motion_interpretation": "Truck/orbit right while panning left, holding headboard/backwall nearly still.",
+      "bounded_camera_proposal": "Preserve F555. Nearly lateral displacement; start/end yaw approximately+.75/\u22121.04deg at24mm. Near bedfoot slides\u221243.8px, backwall practically0. Use known1.98\u00d72.25m platform to scale. Do not translate dominant2D similarity roll into physical camera roll.",
+      "two_view_pose_hypotheses": {
+        "549": {
+          "matched_points": 39,
+          "epipolar_inliers": 39,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9961875020267144,
+                -0.05141074857525628,
+                0.07047975409084975
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.011118215737668505,
+                0.0003518861275254929,
+                0.99993812881346
+              ],
+              "camera_axis_yaw_degrees": 0.6370400019722676,
+              "camera_axis_downpitch_degrees": 0.02016159039249397,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999306628823733,
+                  0.003876366526635385,
+                  -0.011119496848705787
+                ],
+                [
+                  -0.003880039487925041,
+                  0.9999924249506614,
+                  -0.00030876344943426865
+                ],
+                [
+                  0.011118215737668505,
+                  0.0003518861275254929,
+                  0.99993812881346
+                ]
+              ],
+              "positive_depth_points": 39,
+              "points": 39,
+              "median_epipolar_residual_native_px": 0.11279299665278178,
+              "triangulated_positive_median_depth_in_baseline_units": 69.78528098594265,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9964919765661117,
+                -0.052178524478419315,
+                0.06543043804392112
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.013021454165808265,
+                0.0004824822345049296,
+                0.9999151008672192
+              ],
+              "camera_axis_yaw_degrees": 0.7460955391254274,
+              "camera_axis_downpitch_degrees": 0.02764419679971844,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9999078958629342,
+                  0.0038204651170402576,
+                  -0.013023203801264253
+                ],
+                [
+                  -0.003826424227335449,
+                  0.9999925856011048,
+                  -0.0004326897844814619
+                ],
+                [
+                  0.013021454165808265,
+                  0.0004824822345049296,
+                  0.9999151008672192
+                ]
+              ],
+              "positive_depth_points": 39,
+              "points": 39,
+              "median_epipolar_residual_native_px": 0.10802696265756438,
+              "triangulated_positive_median_depth_in_baseline_units": 63.59580408045271,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9967514451999575,
+                -0.05314375949205761,
+                0.06051691762512698
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.014940277862204258,
+                0.0006180052543435323,
+                0.9998881968334788
+              ],
+              "camera_axis_yaw_degrees": 0.8560468783947358,
+              "camera_axis_downpitch_degrees": 0.03540909504476249,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998812113582342,
+                  0.0037794950449981865,
+                  -0.01494250949456324
+                ],
+                [
+                  -0.0037883070348650226,
+                  0.9999926667164667,
+                  -0.0005614651361876675
+                ],
+                [
+                  0.014940277862204258,
+                  0.0006180052543435323,
+                  0.9998881968334788
+                ]
+              ],
+              "positive_depth_points": 39,
+              "points": 39,
+              "median_epipolar_residual_native_px": 0.10638126294147017,
+              "triangulated_positive_median_depth_in_baseline_units": 57.893645874256094,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "564": {
+          "matched_points": 38,
+          "epipolar_inliers": 38,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.9935294031021575,
+                0.03551775796129297,
+                -0.107878700589475
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.015533811014079225,
+                2.700487836188e-05,
+                0.9998793427139674
+              ],
+              "camera_axis_yaw_degrees": -0.890057608676714,
+              "camera_axis_downpitch_degrees": 0.0015472655565879447,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998624621900266,
+                  -0.005810395062906751,
+                  0.015533705691514483
+                ],
+                [
+                  0.005810113482240393,
+                  0.9999831191474933,
+                  6.325641465428093e-05
+                ],
+                [
+                  -0.015533811014079225,
+                  2.700487836188e-05,
+                  0.9998793427139674
+                ]
+              ],
+              "positive_depth_points": 38,
+              "points": 38,
+              "median_epipolar_residual_native_px": 0.12814876408747136,
+              "triangulated_positive_median_depth_in_baseline_units": 48.73607449039396,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.9945231629279998,
+                0.036035852756870324,
+                -0.09810757216327512
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.01810056377274247,
+                -0.00012845707367027513,
+                0.9998361631236835
+              ],
+              "camera_axis_yaw_degrees": -1.0371425580411966,
+              "camera_axis_downpitch_degrees": -0.007360048190149486,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9998201292195289,
+                  -0.005667068330426953,
+                  0.018099545408178108
+                ],
+                [
+                  0.0056638148410159276,
+                  0.9999839337885976,
+                  0.0002310110997155593
+                ],
+                [
+                  -0.01810056377274247,
+                  -0.00012845707367027513,
+                  0.9998361631236835
+                ]
+              ],
+              "positive_depth_points": 38,
+              "points": 38,
+              "median_epipolar_residual_native_px": 0.12656962311331088,
+              "triangulated_positive_median_depth_in_baseline_units": 44.71595804912309,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.9954565942359384,
+                0.03706905626015348,
+                -0.08770435599312043
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.0207022420749283,
+                -0.0002945727359382012,
+                0.9997856422253594
+              ],
+              "camera_axis_yaw_degrees": -1.186235892502205,
+              "camera_axis_downpitch_degrees": -0.016877774772970068,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9997702649026683,
+                  -0.005560179802646951,
+                  0.020700285433073316
+                ],
+                [
+                  0.005552890195163132,
+                  0.9999844986935875,
+                  0.00040961325049656346
+                ],
+                [
+                  -0.0207022420749283,
+                  -0.0002945727359382012,
+                  0.9997856422253594
+                ]
+              ],
+              "positive_depth_points": 38,
+              "points": 38,
+              "median_epipolar_residual_native_px": 0.12489334861291952,
+              "triangulated_positive_median_depth_in_baseline_units": 40.95558761605264,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    },
+    "S22": {
+      "interval": [
+        565,
+        581
+      ],
+      "anchor_frame": 574,
+      "keyframes": [
+        565,
+        569,
+        574,
+        578,
+        581
+      ],
+      "landmarks": [
+        {
+          "name": "Near desk T-foot end",
+          "track_id": 48,
+          "native_coordinates": {
+            "574": {
+              "xy": [
+                456,
+                1492
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "565": {
+              "xy": [
+                443.469,
+                1496.147
+              ],
+              "ncc": 0.9870044260792968,
+              "back_error_px": 0.5483375370503757
+            },
+            "569": {
+              "xy": [
+                448.47,
+                1493.869
+              ],
+              "ncc": 0.9932374063697753,
+              "back_error_px": 0.5358353132023745
+            },
+            "578": {
+              "xy": [
+                461.726,
+                1490.085
+              ],
+              "ncc": 0.9950948256472587,
+              "back_error_px": 0.23402397927083937
+            },
+            "581": {
+              "xy": [
+                467.976,
+                1487.91
+              ],
+              "ncc": 0.9919380555098294,
+              "back_error_px": 0.10651851013474381
+            }
+          },
+          "begin_to_end_shift_px": [
+            24.507000000000005,
+            -8.236999999999853
+          ]
+        },
+        {
+          "name": "High window mullion junction",
+          "track_id": 28,
+          "native_coordinates": {
+            "574": {
+              "xy": [
+                872,
+                86
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "565": {
+              "xy": [
+                910.025,
+                79.661
+              ],
+              "ncc": 0.8962841540838942,
+              "back_error_px": 0.4146081702937843
+            },
+            "569": {
+              "xy": [
+                892.962,
+                81.658
+              ],
+              "ncc": 0.9293781513643704,
+              "back_error_px": 1.0145972724874475
+            },
+            "578": {
+              "xy": [
+                855.513,
+                89.658
+              ],
+              "ncc": 0.9515114985272295,
+              "back_error_px": 0.621620174429605
+            },
+            "581": {
+              "xy": [
+                841.729,
+                90.267
+              ],
+              "ncc": 0.9156425765483652,
+              "back_error_px": 0.358849504878162
+            }
+          },
+          "begin_to_end_shift_px": [
+            -68.29599999999994,
+            10.605999999999995
+          ]
+        },
+        {
+          "name": "Lower window mullion junction",
+          "track_id": 52,
+          "native_coordinates": {
+            "574": {
+              "xy": [
+                756,
+                742
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "565": {
+              "xy": [
+                784.021,
+                743.615
+              ],
+              "ncc": 0.9956281552060581,
+              "back_error_px": 0.3944901435030613
+            },
+            "569": {
+              "xy": [
+                771.764,
+                742.664
+              ],
+              "ncc": 0.9902326290890744,
+              "back_error_px": 0.6856889740606358
+            },
+            "578": {
+              "xy": [
+                743.44,
+                741.279
+              ],
+              "ncc": 0.9850292630096101,
+              "back_error_px": 0.9238417078717026
+            },
+            "581": {
+              "xy": [
+                734.461,
+                740.119
+              ],
+              "ncc": 0.9942429705429935,
+              "back_error_px": 0.3772308651296628
+            }
+          },
+          "begin_to_end_shift_px": [
+            -49.559999999999945,
+            -3.495999999999981
+          ]
+        },
+        {
+          "name": "Left speaker upper corner",
+          "track_id": 51,
+          "native_coordinates": {
+            "574": {
+              "xy": [
+                112,
+                842
+              ],
+              "ncc": 1.0,
+              "back_error_px": 0.0
+            },
+            "565": {
+              "xy": [
+                110.423,
+                840.824
+              ],
+              "ncc": 0.9802268032182352,
+              "back_error_px": 0.8893744623258286
+            },
+            "569": {
+              "xy": [
+                111.386,
+                841.587
+              ],
+              "ncc": 0.9872519836101183,
+              "back_error_px": 0.7715487232197872
+            },
+            "578": {
+              "xy": [
+                112.64,
+                842.302
+              ],
+              "ncc": 0.9900409346028428,
+              "back_error_px": 0.6709265201279817
+            },
+            "581": {
+              "xy": [
+                114.375,
+                843.078
+              ],
+              "ncc": 0.9811158930090871,
+              "back_error_px": 1.0093085016486218
+            }
+          },
+          "begin_to_end_shift_px": [
+            3.951999999999998,
+            2.254000000000019
+          ]
+        }
+      ],
+      "motion_interpretation": "Truck/orbit left while panning right; opposite near/far horizontal shifts.",
+      "bounded_camera_proposal": "Preserve F574. Start/end yaw approximately\u22122.47/+1.84deg at33mm. Direction survives\u00b115% focal, exact angle depends on lens. Fit near deskfoot and distant window jointly; keep physical desk/wall dimensions. Do not use one uniform zoom or apparent2Droll.",
+      "two_view_pose_hypotheses": {
+        "565": {
+          "matched_points": 65,
+          "epipolar_inliers": 56,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.9847400145787878,
+                -0.04035223467801879,
+                0.169289104327061
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.037941622718626423,
+                7.526293935810217e-05,
+                0.9992799545677713
+              ],
+              "camera_axis_yaw_degrees": -2.1744167717719436,
+              "camera_axis_downpitch_degrees": 0.004312248783039437,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9992326089861064,
+                  -0.00973176220337289,
+                  0.03794055802483016
+                ],
+                [
+                  0.009727610410368653,
+                  0.9999526424485845,
+                  0.0002940336666530033
+                ],
+                [
+                  -0.037941622718626423,
+                  7.526293935810217e-05,
+                  0.9992799545677713
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.14433538287155845,
+              "triangulated_positive_median_depth_in_baseline_units": 28.20092656960878,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.9881197176272422,
+                -0.038362941519773264,
+                0.14882106152762692
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.04306275344083405,
+                0.00037667578157002694,
+                0.9990722983755728
+              ],
+              "camera_axis_yaw_degrees": -2.4680774034439654,
+              "camera_axis_downpitch_degrees": 0.021581933039111722,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9990236556845239,
+                  -0.009858757072151678,
+                  0.04306437381086809
+                ],
+                [
+                  0.009865832393864042,
+                  0.9999513303278055,
+                  4.8237208719233214e-05
+                ],
+                [
+                  -0.04306275344083405,
+                  0.00037667578157002694,
+                  0.9990722983755728
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.157790934157005,
+              "triangulated_positive_median_depth_in_baseline_units": 24.45098817539045,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                0.990251671105617,
+                -0.03735215127543045,
+                0.13418809435874024
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                -0.048391930389509265,
+                0.000678329668488702,
+                0.9988281939062582
+              ],
+              "camera_axis_yaw_degrees": -2.7737373112935613,
+              "camera_axis_downpitch_degrees": 0.038865430103443725,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9987786960401537,
+                  -0.009945641140359883,
+                  0.048396286620333774
+                ],
+                [
+                  0.009966815414524694,
+                  0.9999503108110762,
+                  -0.00019621244803516048
+                ],
+                [
+                  -0.048391930389509265,
+                  0.000678329668488702,
+                  0.9988281939062582
+                ]
+              ],
+              "positive_depth_points": 56,
+              "points": 56,
+              "median_epipolar_residual_native_px": 0.15340902439760376,
+              "triangulated_positive_median_depth_in_baseline_units": 21.519624948674117,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        },
+        "581": {
+          "matched_points": 65,
+          "epipolar_inliers": 57,
+          "focal_hypotheses": {
+            "0.85": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9862028862634756,
+                0.05767652170908013,
+                -0.15516857274954957
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.028364834020495604,
+                0.00010349502948367987,
+                0.999597631789796
+              ],
+              "camera_axis_yaw_degrees": 1.6254032911528018,
+              "camera_axis_downpitch_degrees": 0.005929828400582827,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9995461733159616,
+                  0.010144301515217516,
+                  -0.028364424129283562
+                ],
+                [
+                  -0.010143155347684615,
+                  0.9999485398937022,
+                  0.00018429336805537207
+                ],
+                [
+                  0.028364834020495604,
+                  0.00010349502948367987,
+                  0.999597631789796
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.18071809189666158,
+              "triangulated_positive_median_depth_in_baseline_units": 36.8769263420787,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.0": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9900720968406699,
+                0.051808280859454804,
+                -0.1306642456523862
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.03204682992088658,
+                -0.0001526769517272318,
+                0.9994863567762043
+              ],
+              "camera_axis_yaw_degrees": 1.8364625551266787,
+              "camera_axis_downpitch_degrees": -0.008747744996878344,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9994347632600825,
+                  0.010166623547549615,
+                  -0.0320436226557678
+                ],
+                [
+                  -0.010156509207626155,
+                  0.9999483068916066,
+                  0.00047839870880278003
+                ],
+                [
+                  0.03204682992088658,
+                  -0.0001526769517272318,
+                  0.9994863567762043
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.14951852685385272,
+              "triangulated_positive_median_depth_in_baseline_units": 32.325580917527994,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            },
+            "1.15": {
+              "camera_displacement_direction_anchor_view_xyz": [
+                -0.9926927793858858,
+                0.047590468257612414,
+                -0.11088820084276857
+              ],
+              "camera_optical_axis_anchor_view_xyz": [
+                0.03594031320168291,
+                -0.0003840388657548469,
+                0.999353864454986
+              ],
+              "camera_axis_yaw_degrees": 2.05967199029426,
+              "camera_axis_downpitch_degrees": -0.022003806717618975,
+              "rotation_matrix_world_to_new_view": [
+                [
+                  0.9993023111835899,
+                  0.01017836633860665,
+                  -0.03593454774743353
+                ],
+                [
+                  -0.010157989471366764,
+                  0.9999481253409231,
+                  0.0007495846002241325
+                ],
+                [
+                  0.03594031320168291,
+                  -0.0003840388657548469,
+                  0.999353864454986
+                ]
+              ],
+              "positive_depth_points": 57,
+              "points": 57,
+              "median_epipolar_residual_native_px": 0.1646495446482621,
+              "triangulated_positive_median_depth_in_baseline_units": 28.59482781038366,
+              "warning": "Hypothesized focal length; monocular unit-baseline scale; planar/small-baseline degeneracy possible."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "state": "Selected module for integration; no whole-scene PASS claimed",
+  "stable_module": {
+    "path": "interiors_v3.py",
+    "bytes": 32758,
+    "sha256": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672"
+  },
+  "previous_source_sha256": "8c5aa3fb536f6d484a2c1879990440f59a43c4cadbf88077c809ef3f89fddd97",
+  "api_unchanged": true,
+  "source_models": {
+    "rumpled-single-bed": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/rumpled-single-bed",
+      "url": "https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb",
+      "sha256": "649ddbc255f49725f23b78b2400b084335e14ba98f6fe65e56a6952ad66e4414"
+    },
+    "office-desk": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/office-desk",
+      "url": "https://tevy.dev/models/office-desk/v2/lod0.glb",
+      "sha256": "38f07e25dd2203823b25746d7761b0155c87a0049637beda513d11e023fda1ef"
+    },
+    "desktop-monitor": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/desktop-monitor",
+      "url": "https://tevy.dev/models/desktop-monitor/v1/lod0.glb",
+      "sha256": "9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac"
+    },
+    "office-chair": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/office-chair",
+      "url": "https://tevy.dev/models/office-chair/v1/lod0.glb",
+      "sha256": "afb893f580fc71bcec661f0da12e5899c04c40786ee5c877bc7ef7c8d4de4087"
+    },
+    "bookshelf-speaker": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/bookshelf-speaker",
+      "url": "https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb",
+      "sha256": "0cfc202259e8dd9ca2bf036fa9e484056e5624e3944571a626ee6a46cb6e9148"
+    },
+    "smartphone": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/smartphone",
+      "url": "https://tevy.dev/models/smartphone/v1/lod0.glb",
+      "sha256": "9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1"
+    },
+    "lying-book-stack": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/lying-book-stack",
+      "url": "https://tevy.dev/models/lying-book-stack/v1/lod0.glb",
+      "sha256": "8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c"
+    },
+    "potted-houseplant": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/potted-houseplant",
+      "url": "https://tevy.dev/models/potted-houseplant/v1/lod0.glb",
+      "sha256": "7710c5725a9c2c0001e9ea3422d02d76afe5b7f0f0bc96695d9a89e7c4a5e2cf"
+    },
+    "power-rack": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/power-rack",
+      "url": "https://tevy.dev/models/power-rack/v1/lod0.glb",
+      "sha256": "fe69326d575119281635b9cf3e9589156a896a53f6d7f1803df895b62b1951f5"
+    },
+    "weight-bench": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/weight-bench",
+      "url": "https://tevy.dev/models/weight-bench/v1/lod0.glb",
+      "sha256": "244121ed2d8786e9ae308db4e66d2a1b8b7a92d2f7cf3e21a99ef3c4e635f0ae"
+    },
+    "dumbbell-rack": {
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/dumbbell-rack",
+      "url": "https://tevy.dev/models/dumbbell-rack/v1/lod0.glb",
+      "sha256": "404969b1cac2c653d5399d2885215633cb656b828d30dedddc9d84bf5ceb0947"
+    }
+  },
+  "required_derived_cache": {
+    "path": "derived_assets/bed_duvet_simulation_v4.npz",
+    "bytes": 67108,
+    "sha256": "975def934d622f37956ea73e8f9dadad9edd0f451389a990e0d8fe0d265be720"
+  },
+  "actual_probe_evidence": [
+    {
+      "file": {
+        "path": "interiors_v4_probe/frame_0555.png",
+        "bytes": 483627,
+        "sha256": "0c52b3bd7937d00b6c3c72c980afe5dd978087544b68dcd076e69e1fa08577dd"
+      },
+      "scope": "Physical draped duvet and pillow/bed geometry selected by root; recorded receipt source hash differs from final only by later chair/closure edits. Not an exact whole-module freeze image."
+    },
+    {
+      "file": {
+        "path": "interiors_v4_chair_verified/frame_0574.png",
+        "bytes": 478050,
+        "sha256": "dbf32e25c74828dd90d7c207cffc32a1d02bf0f328299933930b04406ce34ee9"
+      },
+      "scope": "Exact promoted module; smooth contoured black chair upholstery, lowered metallic arm sheen, desk monitor own analytic teal image. Camera/room are diagnostic."
+    }
+  ],
+  "chair_exact_receipt": {
+    "scope": "Provisional object-only actual Blender probes. Camera and room are not film layout.",
+    "module_sha256": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+    "groups": [
+      {
+        "group": "desk",
+        "frame": 574,
+        "seconds": 10.02587342262268,
+        "min": [
+          -0.8259999752044678,
+          -1.1359331607818604,
+          -1.2040138244628906e-05
+        ],
+        "max": [
+          1.46640944480896,
+          0.3500533998012543,
+          1.2960000038146973
+        ],
+        "dimensions": [
+          2.2924094200134277,
+          1.4859865605831146,
+          1.296012043952942
+        ],
+        "source_models": [
+          "office-desk",
+          "desktop-monitor",
+          "bookshelf-speaker",
+          "smartphone",
+          "lying-book-stack",
+          "potted-houseplant",
+          "office-chair"
+        ],
+        "source_objects": 10,
+        "authored_objects": 103
+      }
+    ]
+  },
+  "limitations": [
+    "Duvet needs evaluation under final integrated camera before any further detail changes.",
+    "Chair is authored approximation; source padding segmentation and continuous broad arm-pad curvature are not exact.",
+    "Monitor pattern is original mathematical approximation, not source wallpaper.",
+    "Old INTERIORS_V3_ASSETS.blend remains R03 and is not promoted. Final integrated .blend should rebuild from current module/cache."
+  ]
+}

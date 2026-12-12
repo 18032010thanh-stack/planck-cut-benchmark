@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "revision": "R05 crease-aware painted-body normals",
+  "status": "TARGETED_NORMAL_REPAIR_SELECTED__OVERALL_SCENE_NOT_PASS",
+  "created_utc": "2026-12-12T19:29:22.314016+00:00",
+  "stable_module": "project/V2/candidatecar_v3/hero_cars.py",
+  "stable_module_sha256": "7765a856a4436cba399ff6790a819e4f04f5a49a7814e1a1780bcd1faf95ae69",
+  "previous_module_sha256": "ae7b5a759fec86a4a9610dcae019ad1bf7499c9abf23e51079979b5c57368f0e",
+  "previous_checkpoint": "project/V2/candidatecar_v3/source_checkpoints/hero_cars_r04_ae7b5a759fec.py",
+  "changes": [
+    "Recompute painted source-mesh custom corner normals after R04 source-shell deformation.",
+    "Average coincident positions within each source mesh at a 35-degree crease threshold; angle-weighted face normals.",
+    "Set painted source faces smooth, preserving explicit corner normals at hard creases."
+  ],
+  "preserved": [
+    "All 395 mesh-object positions, topology and UV bytes are identical to R04 in fresh-build independent comparison.",
+    "No changes to car roots, NSX, material colors, optical surfaces, geometry silhouette, source asset bytes, room, camera, world, lights."
+  ],
+  "proof": "NORMALS_R05_GEOMETRY_PRESERVATION.json",
+  "actual_probe": "integrated_r05_normals/frame_0489.png",
+  "render_receipt": "integrated_r05_normals/RECEIPT.json",
+  "comparison": "integrated_r05_normals/R04_R05_NORMALS_COMPARE.jpg",
+  "actual_render_seconds": 32.03605890274048,
+  "visual_review": {
+    "rear_body": "Large triangular shading boundaries reduced; highlight across side shoulder more continuous.",
+    "hard_edges": "No new silhouette or panel-boundary error observed at this sampled angle.",
+    "limits": [
+      "Single F489 angle; no claim of front F516 visual verification in R05.",
+      "Underlying geometric panel creases and original low polygon surfaces remain.",
+      "Room/light in this isolated comparison is the old immutable diagnostic scene, not current integrated lighting.",
+      "Overall car/reference match and integrated scene quality remain unapproved."
+    ]
+  }
+}

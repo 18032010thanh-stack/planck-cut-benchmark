@@ -9,8 +9,8 @@ from mathutils import Vector,Matrix
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ASSETS=HERE.parent/'assets'
-LOCK=json.loads((HERE.parent.parent/'shared/tools/asset_locks_V2.json').read_text())
-SOURCE={a['id']:a for a in LOCK['assets']}
+# Explicit selected-model closure; no dependency on the rejected 42-asset film.
+SOURCE={'rumpled-single-bed': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/rumpled-single-bed', 'url': 'https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb', 'sha256': '649ddbc255f49725f23b78b2400b084335e14ba98f6fe65e56a6952ad66e4414'}, 'office-desk': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/office-desk', 'url': 'https://tevy.dev/models/office-desk/v2/lod0.glb', 'sha256': '38f07e25dd2203823b25746d7761b0155c87a0049637beda513d11e023fda1ef'}, 'desktop-monitor': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/desktop-monitor', 'url': 'https://tevy.dev/models/desktop-monitor/v1/lod0.glb', 'sha256': '9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac'}, 'office-chair': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/office-chair', 'url': 'https://tevy.dev/models/office-chair/v1/lod0.glb', 'sha256': 'afb893f580fc71bcec661f0da12e5899c04c40786ee5c877bc7ef7c8d4de4087'}, 'bookshelf-speaker': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/bookshelf-speaker', 'url': 'https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb', 'sha256': '0cfc202259e8dd9ca2bf036fa9e484056e5624e3944571a626ee6a46cb6e9148'}, 'smartphone': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/smartphone', 'url': 'https://tevy.dev/models/smartphone/v1/lod0.glb', 'sha256': '9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1'}, 'lying-book-stack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/lying-book-stack', 'url': 'https://tevy.dev/models/lying-book-stack/v1/lod0.glb', 'sha256': '8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c'}, 'potted-houseplant': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/potted-houseplant', 'url': 'https://tevy.dev/models/potted-houseplant/v1/lod0.glb', 'sha256': '7710c5725a9c2c0001e9ea3422d02d76afe5b7f0f0bc96695d9a89e7c4a5e2cf'}, 'power-rack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/power-rack', 'url': 'https://tevy.dev/models/power-rack/v1/lod0.glb', 'sha256': 'fe69326d575119281635b9cf3e9589156a896a53f6d7f1803df895b62b1951f5'}, 'weight-bench': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/weight-bench', 'url': 'https://tevy.dev/models/weight-bench/v1/lod0.glb', 'sha256': '244121ed2d8786e9ae308db4e66d2a1b8b7a92d2f7cf3e21a99ef3c4e635f0ae'}, 'dumbbell-rack': {'license': 'CC0-1.0', 'source_page': 'https://tevy.dev/models/dumbbell-rack', 'url': 'https://tevy.dev/models/dumbbell-rack/v1/lod0.glb', 'sha256': '404969b1cac2c653d5399d2885215633cb656b828d30dedddc9d84bf5ceb0947'}}
 
 def collection(name):
     c=bpy.data.collections.new(name);bpy.context.scene.collection.children.link(c);return c
@@ -137,7 +137,7 @@ def make_pillow(root,name,loc,size,m,rx=0,rz=0):
             for i in range(nu+1):
                 u=-1+2*i/nu;x=a*u*(1-.11*abs(v)**8);y=b*v*(1-.11*abs(u)**8)
                 dome=max(0,(1-abs(u)**3.4)*(1-abs(v)**3.4))**.56
-                folds=.005*math.sin(u*31+v*8)*(abs(v)**7)+.004*math.sin(v*27-u*5)*abs(u)**7
+                folds=(.0005 if 'chair' in name else .005)*math.sin(u*31+v*8)*(abs(v)**7)+(.0004 if 'chair' in name else .004)*math.sin(v*27-u*5)*abs(u)**7
                 z=side*(.004+t*dome)+folds
                 verts.append((x,y,z))
     layer=(nu+1)*(nv+1);faces=[]
@@ -307,7 +307,7 @@ def build_desk(col=None):
     make_pillow(chair,'thick contoured chair seat',(0,-.015,.485),(.56,.54,.13),leather,rx=.03)
     make_pillow(chair,'contoured full height chair back',(0,.255,.86),(.55,.63,.18),leather,rx=math.pi/2-.12)
     make_pillow(chair,'chair upper padded head zone',(0,.172,1.07),(.44,.23,.07),leather,rx=math.pi/2-.12)
-    armframe=mat('V3 chair curved arm metal',(.008,.009,.01),.24,.7);armpad=mat('V3 chair padded armrest',(.015,.017,.018),.56)
+    armframe=mat('V4 continuous black arm frame',(.012,.014,.016),.38,.15);armpad=mat('V3 chair padded armrest',(.015,.017,.018),.56)
     for s in (-1,1):
         armpts=[(s*.22,-.13,.43),(s*.30,-.25,.60),(s*.30,-.25,.71),(s*.30,-.18,.74),(s*.30,.18,.74),(s*.29,.25,.68),(s*.22,.23,.43)]
         tube(chair,'curved chair arm '+str(s),smooth_points(armpts),.021,armframe,12)

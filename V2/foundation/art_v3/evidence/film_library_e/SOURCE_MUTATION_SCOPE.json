@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_SCOPE_AND_TARGETED_NATIVE_REPLAY_REVIEWED",
+  "core_files": {
+    "drawing.py": {
+      "D": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
+      "E": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1"
+    },
+    "motion.py": {
+      "D": "b91b419d707766a7b0776d1ba58ee6e25133334e5553d9e27440f4e29db3c20f",
+      "E": "b91b419d707766a7b0776d1ba58ee6e25133334e5553d9e27440f4e29db3c20f"
+    },
+    "expressions.py": {
+      "D": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+      "E": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf"
+    },
+    "poses.py": {
+      "D": "7fd8917530d1ce7a43781e647ba27fa1d35d54a52b3dacf45ebcbe72d1c81c7b",
+      "E": "7fd8917530d1ce7a43781e647ba27fa1d35d54a52b3dacf45ebcbe72d1c81c7b"
+    }
+  },
+  "unchanged_exact": [
+    "S02 F24 drawing/actions",
+    "S09 F185\u2013199 drawing/actions",
+    "S23 F582\u2013599 contact/recoil drawing/actions",
+    "cleanup D F263\u2013366"
+  ],
+  "new_dependency": "expressions_dialogue.py",
+  "affected_ranges": [
+    [
+      155,
+      184
+    ],
+    [
+      367,
+      445
+    ],
+    [
+      506,
+      531
+    ]
+  ],
+  "fine_scope": {
+    "155\u2013184": "hero mouth/head only; mouth values155\u2013164 retain original grin",
+    "367\u2013413": "friend mouth/arms/lean/profile; listening hero unchanged",
+    "414\u2013432": "friend face direction/mouth/arms; hero rear unchanged",
+    "433\u2013439": "same hero face/pose; thumb rest only",
+    "440\u2013445": "remote button/press/release thumb curves only",
+    "506\u2013531": "friend frontal standing pose; exact root/sole anchor retained; hero unchanged"
+  },
+  "camera_geometry_material_edits": false,
+  "runtime_handlers_added": false,
+  "blender_native_data": [
+    "CURVE splines and cubic handles",
+    "shape-key co/handle targets",
+    "visibility actions",
+    "group location action"
+  ],
+  "source_hashes": {
+    "drawing.py": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
+    "motion.py": "b91b419d707766a7b0776d1ba58ee6e25133334e5553d9e27440f4e29db3c20f",
+    "expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "poses.py": "7fd8917530d1ce7a43781e647ba27fa1d35d54a52b3dacf45ebcbe72d1c81c7b",
+    "film_actors.py": "b2e020c8246559b6787d8770de555b8c3af7d8bbc04480780b3fa51fb11f10e0",
+    "expressions_dialogue.py": "9010a06a7efde14d0f032c829ee47a22406af2ea584ac788f1195b93ca8ed572"
+  }
+}

@@ -1,0 +1,253 @@
+"""One coherent warehouse/prop layout with native narrative state changes.
+
+This is the new V2 environment; no old Cartoon, casual-walker, flattened face,
+old room builder or reference-image backdrop is imported. Scene validation is
+separate from successful construction.
+"""
+import bpy, math
+from mathutils import Vector
+from architecture_v3 import build_shell, box, rod, material
+from materials.materials import shell_materials, photographic_material
+from scene_lighting import setup_lighting
+from street_v3 import build_surroundings
+from asset_import import import_asset
+from exteriors_v3 import build_opening_house, environment
+from ruin_v3 import build_ruin
+from hero_cars import build_gtr, build_nsx
+from interiors_v3 import build_bed, build_desk, build_gym
+
+def native_visibility(objects, rows):
+    for o in objects:
+        for frame,visible in rows:
+            o.hide_render=not visible;o.hide_viewport=not visible
+            o.keyframe_insert('hide_render',frame=frame);o.keyframe_insert('hide_viewport',frame=frame)
+        if o.animation_data and o.animation_data.action:
+            for fc in o.animation_data.action.fcurves:
+                if fc.data_path in {'hide_render','hide_viewport'}:
+                    for p in fc.keyframe_points:p.interpolation='CONSTANT'
+
+def move_keys(obj, rows):
+    for frame,loc in rows:
+        obj.location=loc;obj.keyframe_insert('location',frame=frame)
+    if obj.animation_data and obj.animation_data.action:
+        for fc in obj.animation_data.action.fcurves:
+            if fc.data_path=='location':
+                for p in fc.keyframe_points:p.interpolation='LINEAR'
+
+def descendants(root):
+    return [root]+list(root.children_recursive)
+
+def soften_foliage(objects):
+    """Retain licensed leaf albedo and UVs, reduce excessively dark backfaces."""
+    materials=set()
+    for o in objects:
+        if o.type=='MESH':materials.update(m for m in o.data.materials if m)
+    for mat in materials:
+        if not mat.use_nodes or mat.get('v2_foliage_adjusted'):continue
+        p=mat.node_tree.nodes.get('Principled BSDF')
+        if p is None or not p.inputs['Base Color'].is_linked:continue
+        # Tree source material naming varies; only textured foliage uses alpha.
+        if not p.inputs['Alpha'].is_linked:continue
+        source=p.inputs['Base Color'].links[0].from_socket
+        hs=mat.node_tree.nodes.new('ShaderNodeHueSaturation')
+        hs.inputs['Value'].default_value=1.35;hs.inputs['Saturation'].default_value=.85
+        mat.node_tree.links.new(source,hs.inputs['Color']);mat.node_tree.links.new(hs.outputs[0],p.inputs['Base Color'])
+        mat.node_tree.links.new(hs.outputs[0],p.inputs['Emission Color'])
+        p.inputs['Emission Strength'].default_value=.10
+        p.inputs['Roughness'].default_value=.83;mat['v2_foliage_adjusted']=True
+
+def build_park():
+    mats=shell_materials()
+    grass=material('V2 park grass muted green',(.13,.20,.075),.98)
+    nodes=grass.node_tree.nodes;links=grass.node_tree.links;pr=nodes.get('Principled BSDF')
+    tc=nodes.new('ShaderNodeTexCoord');noise=nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value=32;noise.inputs['Detail'].default_value=5
+    links.new(tc.outputs['Generated'],noise.inputs['Vector'])
+    ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.035,.061,.019,1)
+    ramp.color_ramp.elements[1].color=(.16,.22,.063,1)
+    links.new(noise.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs[0],pr.inputs['Base Color'])
+    fine=nodes.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=800
+    links.new(tc.outputs['Generated'],fine.inputs['Vector']);bump=nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value=.45;bump.inputs['Distance'].default_value=.018
+    links.new(fine.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs[0],pr.inputs['Normal'])
+    box('V2 park lawn',(0,8,-.075),(90,70,.15),grass)
+    box('V2 park distant path',(0,8,.007),(80,2.5,.025),mats['pavement'])
+    box('V2 park quiet road',(0,13,-.01),(90,5,.06),mats['asphalt'])
+    plants=[]
+    for i,(x,y,h) in enumerate([(-3.1,9.0,12),(4.2,13.5,13),(-7,9,11),(6,11,12),(-10,18,13),(0,23,11),(12,19,12)]):
+        root,obs=import_asset('plane-tree' if i<5 else 'silver-birch',(x,y,0),target_height=h,rotation=.7*i)
+        plants+=obs
+    building=material('V2 park distant gray masonry',(.27,.29,.27),.9)
+    trim=material('V2 park distant stone trim',(.43,.44,.40),.87)
+    glass=material('V2 park distant muted glazing',(.11,.16,.16),.35,.15)
+    for i,(x,width,h) in enumerate([(-17,10,4.5),(-5,12,3.5),(9,13,4),(24,11,5.2)]):
+        box('V2 park background urban block',(x,40,h/2),(width,5,h),building)
+        for zz in [1.6,3.5,5.4]:
+            if zz<h:
+                box('V2 park distant horizontal stone band',(x,37.45,zz+.8),(width,.12,.12),trim)
+                for j in range(int(width/1.5)):
+                    box('V2 park distant window',(x-width/2+.8+j*1.5,37.43,zz),(.9,.04,1.05),glass)
+    soften_foliage(plants)
+    environment(rotation=2.2,lighting_strength=.72,camera_haze_mix=.55,add_sun=True)
+    return {'state':'PARK_NEW_FOUNDATION','source_geometry':'licensed trees and authored land/path'}
+
+def build_finished_contents():
+    gtr,gtr_objects=build_gtr(corrected=True);nsx,nsx_objects=build_nsx(corrected=True)
+    gtr.location=(1.55,9.10,0);nsx.location=(-1.25,9.65,0)
+    gtr.rotation_euler.z=math.pi-.15;nsx.rotation_euler.z=math.pi
+    bed=build_bed();bed['root'].location=(1.25,16.5,0)
+    desk=build_desk();desk['root'].location=(3.6,13.2,0);desk['root'].rotation_euler.z=-math.pi/2
+    gym=build_gym();gym['root'].location=(-1.45,17.3,0)
+    # The original pack groups the bench against the rack. The reference has
+    # a bench projecting into the room, with loose weights in front of it.
+    # Move those independent pieces; never scale the whole gym to hide depth.
+    gym['anchors']['bench'].location.y-=1.0
+    for name in ['V3 loose floor dumbbell 0','V3 loose floor dumbbell 1']:
+        ob=bpy.data.objects.get(name)
+        if ob:ob.location.y-=1.15
+    for tile in list(gym['objects']):
+        if 'rubber tile ' in tile.name and tile.name.split('rubber tile ')[-1].split('.')[0].endswith('-0'):
+            for row in range(1,6):
+                ob=tile.copy();ob.data=tile.data.copy();tile.users_collection[0].objects.link(ob)
+                ob.name=tile.name+' foreground extension '+str(row);ob.location.y-=row*.5
+                gym['objects'].append(ob)
+    bpy.context.view_layer.update()
+    pullup=gym['anchors'].get('wall_pullup')
+    if pullup:
+        matrix=pullup.matrix_world.copy();matrix.translation.y=17.92;pullup.matrix_world=matrix
+    # The cage is actually against the rear wall. Clip only the authored mat
+    # tiles beyond the room boundary; licensed equipment retains full meshes.
+    for ob in gym['objects']:
+        if 'rubber tile' in ob.name:
+            for v in ob.data.vertices:
+                if v.co.y+17.3>17.98:v.co.y=17.98-17.3
+    build_wheel_display(gtr_objects)
+    return {'gtr':gtr,'nsx':nsx,'bed':bed,'desk':desk,'gym':gym}
+
+def build_wheel_display(car_objects):
+    rims=[o for o in car_objects if o.type=='MESH' and 'r35_wheel_05a' in o.name]
+    if not rims:return
+    source=max(rims,key=lambda o:sum(v[0] for v in o.bound_box))
+    points=[Vector(v) for v in source.bound_box]
+    low=Vector([min(v[i] for v in points) for i in range(3)])
+    high=Vector([max(v[i] for v in points) for i in range(3)]);center=(low+high)/2
+    frame=material('V2 diamond wheel display black steel',(.009,.011,.012),.4,.65)
+    alloy=material('V2 display wheel satin alloy',(.23,.25,.26),.26,.86)
+    for i in range(4):
+        y=9.65+i*.79;z=2.06
+        ob=source.copy();ob.data=source.data.copy();ob.parent=None;ob.matrix_world.identity()
+        bpy.context.scene.collection.objects.link(ob);ob.name='V2 licensed R35 rim display '+str(i)
+        for v in ob.data.vertices:v.co-=center
+        ob.location=(-3.73,y,z);ob.data.materials.clear();ob.data.materials.append(alloy)
+        ob['derivation']='Separate display instance of licensed R35 wheel mesh; recentered, original topology retained'
+        corners=[(-3.91,y-.40,z),(-3.91,y,z+.43),(-3.91,y+.40,z),(-3.91,y,z-.43)]
+        for j in range(4):rod('V2 diamond wheel display frame',corners[j],corners[(j+1)%4],.021,frame,12)
+
+def shutter_animation():
+    root=bpy.data.objects.get('V2 rolling shutter control')
+    if root:
+        # Source F516 includes green outdoors below the raised lower edge.
+        move_keys(root,[(1,(0,0,0)),(445,(0,0,0)),(446,(0,0,.02)),
+                        (452,(0,0,.20)),(461,(0,0,.70)),(475,(0,0,1.10)),(599,(0,0,1.10))])
+        root['source_observation']='S17 opening; S19 lower edge about1.1m with exterior visible below'
+
+def personnel_door_open(angle=-95):
+    door=bpy.data.objects.get('V2 personnel door')
+    latch=bpy.data.objects.get('V2 personnel latch')
+    if not door:return
+    hinge=bpy.data.objects.new('V2 personnel door hinge',None)
+    bpy.context.scene.collection.objects.link(hinge);hinge.location=(2.18,-.275,0)
+    bpy.context.view_layer.update()
+    for ob in [door,latch]:
+        if ob:
+            matrix=ob.matrix_world.copy();ob.parent=hinge;ob.matrix_world=matrix
+    hinge.rotation_euler.z=math.radians(angle)
+    hinge['observed_state']='Open dark door behind hero in facade dialogue and remote closeup'
+
+def build_cleanup(shot):
+    scene=bpy.context.scene;mats=shell_materials();shell=build_shell(exterior=shot=='S09',material_set=mats)
+    clean_copies=[]
+    # Preserve the intact geometry/materials as an explicit state. Copies are
+    # never visible simultaneously with the ruined shell surfaces.
+    for ob in shell['objects']:
+        if ob.type!='MESH' and ob.type!='CURVE':continue
+        duplicate=ob.copy();duplicate.data=ob.data.copy();scene.collection.objects.link(duplicate)
+        duplicate.name='RESTORED '+ob.name;clean_copies.append(duplicate)
+    ruin=build_ruin(shell)
+    if shot=='S09':
+        surroundings=build_surroundings(True)
+        soften_foliage([o for root in surroundings for o in descendants(root)])
+        shutter=bpy.data.objects.get('V2 rolling shutter control')
+        if shutter:shutter.location.z=3.2
+        weathered=photographic_material('damaged_concrete_floor_03','V2 exposed entry worn masonry',2.2,.95,.025,tint=(.85,.88,.78),gray_range=(.18,.48),gray_input=(.015,.43))
+        aged_shutter=photographic_material('damaged_concrete_floor_03','V2 abandoned shutter stained metal',1.6,.73,.012,gray_range=(.08,.24),gray_input=(.02,.50))
+        for ob in shell['objects']:
+            if ob.type!='MESH':continue
+            if any(n in ob.name for n in ['facade solid pier','facade light concrete pilaster','personnel door upper pier']):
+                if weathered:ob.data.materials.clear();ob.data.materials.append(weathered)
+            if 'shutter' in ob.name:
+                ob.data.materials.clear();ob.data.materials.append(aged_shutter)
+    setup_lighting('ruin' if shot!='S13' else 'clean',220)
+    if shot=='S09':
+        dust=bpy.data.objects.get('V2 restrained physical warehouse dust')
+        if dust:bpy.data.objects.remove(dust,do_unlink=True)
+    native_visibility(clean_copies,[(1,False),(339,False),(340,True),(599,True)])
+    old_structure=[o for o in shell['objects'] if not any(t in o.name for t in ['pendant','diffuser','suspension','continuous clean ceiling','clear glazing'])]
+    native_visibility(old_structure,[(1,True),(339,True),(340,False),(599,False)])
+    # A few broken panes remain in the abandoned state; complete restored
+    # panes are a different, intact state used after renovation.
+    for ob in shell['objects']:
+        if 'clear glazing' in ob.name:
+            visible=not ob.hide_render
+            native_visibility([ob],[(1,visible),(339,visible),(340,False),(599,False)])
+    native_visibility(ruin['vines'],[(1,True),(343,True),(344,False),(599,False)])
+    native_visibility(ruin['roof'],[(1,True),(347,True),(348,False),(599,False)])
+    terrain=next((o for o in ruin['debris'] if 'continuous layered debris terrain' in o.name),None)
+    debris=[o for o in ruin['debris'] if o is not terrain]
+    native_visibility(debris,[(1,True),(281,True),(285,False),(599,False)])
+    if terrain:
+        terrain.shape_key_add(name='Original debris mass')
+        flat=terrain.shape_key_add(name='Cleared level dusty floor')
+        for v in flat.data:v.co.z=.012
+        for f,val in [(1,0),(281,0),(287,1),(599,1)]:flat.value=val;flat.keyframe_insert('value',frame=f)
+        native_visibility([terrain],[(1,True),(335,True),(336,False),(599,False)])
+    for index,root in enumerate(ruin['wrecks']):
+        start=root.location.copy();begin=300+index*9;end=308+index*9
+        move_keys(root,[(1,start),(begin,start),(end,(start.x-7,start.y,start.z))])
+        native_visibility(descendants(root),[(1,True),(end,True),(end+1,False),(599,False)])
+    for root in ruin['machine_roots']:
+        start=root.location.copy();move_keys(root,[(1,start),(314,start),(321,(start.x+6,start.y,start.z))])
+        native_visibility(descendants(root),[(1,True),(321,True),(322,False),(599,False)])
+    native_visibility(ruin['machine_parts'],[(1,True),(324,True),(325,False),(599,False)])
+    # Light state changes are native keys, not Python handlers.
+    for ob in scene.objects:
+        if ob.type=='LIGHT' and 'pendant illumination' in ob.name:
+            power=ob.data.energy
+            for f,e in [(1,0),(344,0),(348,power),(599,power)]:ob.data.energy=e;ob.data.keyframe_insert('energy',frame=f)
+    return {'state':'RUIN_TO_RENOVATED_NATIVE_STATES','shell':shell,'ruin':ruin,
+            'clean_objects':clean_copies,'interaction_status':'ACTOR_PROP_CONTACT_REQUIRES_INTEGRATED_MOTION_QA'}
+
+def build_environment(shot, frame):
+    if shot in {'S01','S03','S05'}:
+        result=build_opening_house(frame,include_context=True)
+        environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=True)
+        # Shared photographed road surface; original house geometry is retained.
+        mats=shell_materials()
+        for ob in bpy.context.scene.objects:
+            if ob.type=='MESH' and 'street roadway' in ob.name:
+                ob.data.materials.clear();ob.data.materials.append(mats['asphalt'])
+        return {'state':'OPENING_HOUSE_NEW_FOUNDATION','house':result}
+    if shot in {'S02','S04','S06','S08'}:
+        return build_park()
+    if shot in {'S09','S10','S11','S12','S13'}:
+        return build_cleanup(shot)
+    mats=shell_materials();shell=build_shell(exterior=True,material_set=mats)
+    surroundings=build_surroundings(True)
+    soften_foliage([o for root in surroundings for o in descendants(root)])
+    is_exterior=shot in {'S07','S14','S15','S16','S17'}
+    setup_lighting('exterior' if is_exterior else 'clean',frame)
+    contents=build_finished_contents() if shot!='S07' else {}
+    shutter_animation()
+    if shot in {'S14','S15','S16'}:personnel_door_open()
+    return {'state':'FINISHED_WAREHOUSE' if contents else 'EXTERIOR_WAREHOUSE',
+            'shell':shell,'contents':contents,'surroundings':surroundings}

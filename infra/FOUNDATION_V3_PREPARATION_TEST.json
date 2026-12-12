@@ -1,0 +1,366 @@
+{
+  "status": "INTEGRITY_CHECKS_COMPLETE_SCENE_CLOSURE_NOT_FROZEN",
+  "render_started": false,
+  "network_used": false,
+  "tests": {
+    "existing_asset_integrity": {
+      "returncode": 0,
+      "stdout": "{\n  \"status\": \"VERIFIED_EXISTING\",\n  \"model_count\": 17,\n  \"wall_seconds\": 0.2789959949986951,\n  \"receipt\": \"/workspace/scratch/2a63329d9da4/infra/foundation_test_wpbj017g/infra/TEST_PREPARATION_RECEIPT.json\"\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    "confined_path_../escape": true,
+    "confined_path_/tmp/escape": true,
+    "confined_path_V2/../../escape": true,
+    "wrong_authored_hash_rejected": true,
+    "gltf_external_closure": {
+      "pass": true,
+      "paths": [
+        "V2/foundation/ruin_assets/bark_debris_01/bark_debris_01.bin",
+        "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_nor_gl_2k.jpg",
+        "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_diff_2k.jpg",
+        "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_arm_2k.jpg"
+      ]
+    },
+    "cold_checkout_planner": {
+      "pass": true,
+      "stdout": "{\n  \"request_id\": \"local-foundation-planner-integrity-test\",\n  \"stage\": \"probe\",\n  \"jobs\": 11,\n  \"variants\": [\n    \"V2\"\n  ],\n  \"frames_per_variant\": 11,\n  \"source_id\": \"21b9221247db6512b502a0eedb4797826869abae8d288f6d5e4d6aea651e762d\"\n}\n",
+      "stderr": "",
+      "render_dispatched": false,
+      "scene_dependency_count": 43,
+      "source_id": "39130c45067e11b477771eaa7d9fcc5fd82df6435842917debe0d5d53b7fe560"
+    },
+    "unrelated_archived_source_excluded": true
+  },
+  "scope": "Infrastructure/integrity only; not a scene or visual approval",
+  "preparation_receipt": {
+    "dependency_profile": "foundation_v3",
+    "variant": "V2",
+    "started_utc": "2026-12-12T19:36:23.658999+00:00",
+    "status": "VERIFIED_EXISTING",
+    "downloads": [
+      {
+        "id": "polyhaven-concrete_wall_008-Diffuse",
+        "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-concrete_wall_008-Rough",
+        "sha256": "f88aab6f11e0cbe3d366a2beb4ea1e50468e8e31da32bf1ea4a098b3be2f984e",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-concrete_wall_008-Displacement",
+        "sha256": "95d38f253bdd8767a2b4b2ce9dcf832355c71fd03627a42a24f8373df801465a",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-concrete_floor_02-Diffuse",
+        "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-concrete_floor_02-Rough",
+        "sha256": "cb539b0f8fdc8c63241683e01c923eb040fa701ec4c60cff27b674294746ae67",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-concrete_floor_02-Displacement",
+        "sha256": "42d7bc227614d6a12a7d0d4f009bd17db478965957b9b23b87daceaa10eb1d08",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-rubble-Diffuse",
+        "sha256": "81a931b8cf6d448f030ea21cd2089dc492cd560ce0508e651c8d7c28dab23b91",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-rubble-Rough",
+        "sha256": "0aa465607f588db6cbafbe2b3cf949ae8331304b00df0466c29f29ec460194a7",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-rubble-Displacement",
+        "sha256": "2a7ac899a650e9c81bb8b5a57ce95d7007e3824988afc139fe7d8d77b9abafd8",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-damaged_concrete_floor_03-Diffuse",
+        "sha256": "882e8034e0cdce5127ddf7f58c6ad5652872f914eb35895e2b7d9a148184228f",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-damaged_concrete_floor_03-Rough",
+        "sha256": "bd198dd8ee77f94b8184cdf250e9fef2ab2f9f5eed963d3614b4dec35a151f21",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-damaged_concrete_floor_03-Displacement",
+        "sha256": "666ac68c3c0154f91f2243be13815f63dab9b16895c3e58642e998c710ef7a78",
+        "verified_existing": true
+      },
+      {
+        "id": "ambientcg-Ground111",
+        "sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-bark-textures-bark_debris_01_nor_gl_2k.jpg",
+        "sha256": "548cdd16ab944d31c35e3c1e83c4a5f4ae5acf44cb3a4064267dee0766e5f53f",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-bark-textures-bark_debris_01_diff_2k.jpg",
+        "sha256": "3b76826f9e544bdbeab91512d8342973e344e42e15cc5a8d4e33accaf02ef3f6",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-bark-textures-bark_debris_01_arm_2k.jpg",
+        "sha256": "8e95b2e46ddd4cb86db2a780fe52d469f257d1300e65a9679feb3513c8fe29c8",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-bark-bark_debris_01.bin",
+        "sha256": "c22b98d6c42741cf9002b237c386d62e10fb90ce11210d974ae179bba9490a17",
+        "verified_existing": true
+      },
+      {
+        "id": "polyhaven-bark-bark_debris_01_2k.gltf",
+        "sha256": "c2c414e9e7753f27cefae9b7c4836ff5ffd1d878cd0230fc6555175d11945ac5",
+        "verified_existing": true
+      },
+      {
+        "id": "sky-kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+        "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+        "verified_existing": true
+      },
+      {
+        "id": "sky-kloofendal_48d_partly_cloudy_puresky.jpg",
+        "sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+        "verified_existing": true
+      }
+    ],
+    "extracted": [],
+    "authored_inputs": [
+      {
+        "id": "owned-bed-cloth-v4",
+        "path": "V2/foundation/derived_assets/bed_duvet_simulation_v4.npz",
+        "bytes": 67108,
+        "sha256": "975def934d622f37956ea73e8f9dadad9edd0f451389a990e0d8fe0d265be720",
+        "origin": "Authored offline Blender cloth simulation, selected explicitly by root; publish exact NPZ as Git binary blob.",
+        "source_recipe": "V2/foundation/bake_bed_cloth_v4.py",
+        "receipt": "V2/foundation/derived_assets/BED_DUVET_SIMULATION_V4_RECEIPT.json"
+      }
+    ],
+    "failures": [],
+    "model_count": 17,
+    "dependency_manifest_sha256": "2786f2d435edd08307ac2f346cf2df6b8b196ba6dd28347c2641cd142e6f69fc",
+    "asset_lock_sha256": "63329d23557d19403eb6cdad92010936563d284f321a088abde8e5768771113d",
+    "model_lock_sha256": "eb8cdf194811d3ac81c507dc7664aee338159bea2f8a590506fe928098f858ac",
+    "python_version": "3.12.16",
+    "decoder_source_sha256": "c357ed1c3edd8b9dcef5fd76e671e2405b6c30bff8c70c4c5dc5055061eea7cd",
+    "ended_utc": "2026-12-12T19:36:23.938534+00:00",
+    "wall_seconds": 0.2789959949986951
+  },
+  "scene_closure_missing": [],
+  "scene_import_audit": {
+    "pass": true,
+    "imports": [
+      {
+        "importer": "V2/foundation/build_v3.py",
+        "module": "cameras_v3",
+        "path": "V2/foundation/cameras_v3.py"
+      },
+      {
+        "importer": "V2/foundation/build_v3.py",
+        "module": "film_environment",
+        "path": "V2/foundation/film_environment.py"
+      },
+      {
+        "importer": "V2/foundation/build_v3.py",
+        "module": "film_actors",
+        "path": "V2/foundation/art_v3/film_actors.py"
+      },
+      {
+        "importer": "V2/foundation/build_v3.py",
+        "module": "render_profile",
+        "path": "shared/tools/render_profile.py"
+      },
+      {
+        "importer": "V2/foundation/scene_lighting.py",
+        "module": "architecture_v3",
+        "path": "V2/foundation/architecture_v3.py"
+      },
+      {
+        "importer": "V2/foundation/scene_lighting.py",
+        "module": "exteriors_v3",
+        "path": "V2/foundation/exteriors_v3.py"
+      },
+      {
+        "importer": "V2/foundation/exteriors_v3.py",
+        "module": "render_profile",
+        "path": "shared/tools/render_profile.py"
+      },
+      {
+        "importer": "V2/foundation/exteriors_v3.py",
+        "module": "materials.materials",
+        "path": "V2/foundation/materials/materials.py"
+      },
+      {
+        "importer": "V2/foundation/street_v3.py",
+        "module": "architecture_v3",
+        "path": "V2/foundation/architecture_v3.py"
+      },
+      {
+        "importer": "V2/foundation/street_v3.py",
+        "module": "asset_import",
+        "path": "V2/foundation/asset_import.py"
+      },
+      {
+        "importer": "V2/foundation/ruin_v3.py",
+        "module": "architecture_v3",
+        "path": "V2/foundation/architecture_v3.py"
+      },
+      {
+        "importer": "V2/foundation/ruin_v3.py",
+        "module": "asset_import",
+        "path": "V2/foundation/asset_import.py"
+      },
+      {
+        "importer": "V2/foundation/ruin_v3.py",
+        "module": "materials.materials",
+        "path": "V2/foundation/materials/materials.py"
+      },
+      {
+        "importer": "V2/foundation/ruin_v3.py",
+        "module": "hero_cars",
+        "path": "V2/candidatecar_v3/hero_cars.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/expressions.py",
+        "module": "drawing",
+        "path": "V2/foundation/art_v3/drawing.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/expressions.py",
+        "module": "motion",
+        "path": "V2/foundation/art_v3/motion.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/expressions.py",
+        "module": "drawing",
+        "path": "V2/foundation/art_v3/drawing.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/motion.py",
+        "module": "drawing",
+        "path": "V2/foundation/art_v3/drawing.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/poses.py",
+        "module": "drawing",
+        "path": "V2/foundation/art_v3/drawing.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/poses.py",
+        "module": "motion",
+        "path": "V2/foundation/art_v3/motion.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/film_actors.py",
+        "module": "drawing",
+        "path": "V2/foundation/art_v3/drawing.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/film_actors.py",
+        "module": "poses",
+        "path": "V2/foundation/art_v3/poses.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/film_actors.py",
+        "module": "motion",
+        "path": "V2/foundation/art_v3/motion.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/film_actors.py",
+        "module": "expressions",
+        "path": "V2/foundation/art_v3/expressions.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/film_actors.py",
+        "module": "expressions_dialogue",
+        "path": "V2/foundation/art_v3/expressions_dialogue.py"
+      },
+      {
+        "importer": "V2/foundation/cameras_v3.py",
+        "module": "architecture_v3",
+        "path": "V2/foundation/architecture_v3.py"
+      },
+      {
+        "importer": "V2/foundation/cameras_v3.py",
+        "module": "exteriors_v3",
+        "path": "V2/foundation/exteriors_v3.py"
+      },
+      {
+        "importer": "V2/foundation/cameras_v3.py",
+        "module": "camera_motion_v3",
+        "path": "V2/foundation/camera_motion_v3.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "architecture_v3",
+        "path": "V2/foundation/architecture_v3.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "materials.materials",
+        "path": "V2/foundation/materials/materials.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "scene_lighting",
+        "path": "V2/foundation/scene_lighting.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "street_v3",
+        "path": "V2/foundation/street_v3.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "asset_import",
+        "path": "V2/foundation/asset_import.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "exteriors_v3",
+        "path": "V2/foundation/exteriors_v3.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "ruin_v3",
+        "path": "V2/foundation/ruin_v3.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "hero_cars",
+        "path": "V2/candidatecar_v3/hero_cars.py"
+      },
+      {
+        "importer": "V2/foundation/film_environment.py",
+        "module": "interiors_v3",
+        "path": "V2/foundation/interiors_v3.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/expressions_dialogue.py",
+        "module": "motion",
+        "path": "V2/foundation/art_v3/motion.py"
+      },
+      {
+        "importer": "V2/foundation/art_v3/expressions_dialogue.py",
+        "module": "expressions",
+        "path": "V2/foundation/art_v3/expressions.py"
+      }
+    ]
+  }
+}
