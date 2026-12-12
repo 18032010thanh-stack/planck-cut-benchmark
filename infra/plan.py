@@ -17,7 +17,7 @@ assert r['stage'] in ('probe','preview','final')
 assert set(r['variants'])<= {'V1','V2'} and len(r['variants'])>0
 for key in ['total_frames','fps','width','height','samples','chunk_frames','max_parallel']:
  assert isinstance(r[key],int) and r[key]>0,key
-assert r['max_parallel']<=12, 'Increase only after a measured capacity review.'
+assert r['max_parallel']<=20, 'Project cap follows the reviewed standard-runner concurrency ceiling; actual allocation remains scheduler-controlled.'
 if r['stage']=='final':
  gate=json.loads(Path(r['quality_gate_path']).read_text())
  for variant in r['variants']:
@@ -67,7 +67,7 @@ plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_i
       'dependency_schema':2,'variant_dependency_hashes':variant_dependency_hashes,'approved_reuse':approved_reuse,
       'jobs':jobs,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
-output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'parallel':r['max_parallel'],'stage':r['stage'],'request_id':r['request_id']}
+output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'stage':r['stage'],'request_id':r['request_id']}
 if os.environ.get('GITHUB_OUTPUT'):
  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
   for k,v in output.items():f.write(f'{k}={v}\n')

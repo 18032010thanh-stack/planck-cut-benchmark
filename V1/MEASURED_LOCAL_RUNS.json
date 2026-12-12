@@ -1,0 +1,2793 @@
+{
+  "source": "Direct Blender/script measured wall clocks; file timestamps are observations, not inferred work start.",
+  "search_seconds": null,
+  "implementation_seconds": null,
+  "tokens": null,
+  "credits": null,
+  "comparison_warning": "Diagnostics vary in dimensions/profile and parallelism. GitHub controlled final measurements are authoritative.",
+  "runs": [
+    {
+      "revision": "checkpoint_r10",
+      "artifacts_last_write_utc": "2026-12-12T16:40:17.325162+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 3276,
+        "meshes": 1659,
+        "materials": 149,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 25.891,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 149,
+        "procedural_geometry_object_count": 1728,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      }
+    },
+    {
+      "revision": "contact_r07",
+      "artifacts_last_write_utc": "2026-12-12T16:33:39.898690+00:00",
+      "render_metrics": [
+        {
+          "frame": 7,
+          "seconds": 6.720344543457031
+        },
+        {
+          "frame": 24,
+          "seconds": 6.7554450035095215
+        },
+        {
+          "frame": 47,
+          "seconds": 6.844849109649658
+        },
+        {
+          "frame": 60,
+          "seconds": 6.565384387969971
+        },
+        {
+          "frame": 82,
+          "seconds": 5.58551025390625
+        },
+        {
+          "frame": 105,
+          "seconds": 6.792581081390381
+        },
+        {
+          "frame": 135,
+          "seconds": 5.017963647842407
+        },
+        {
+          "frame": 168,
+          "seconds": 7.165873289108276
+        },
+        {
+          "frame": 194,
+          "seconds": 5.292357683181763
+        },
+        {
+          "frame": 220,
+          "seconds": 6.334875106811523
+        },
+        {
+          "frame": 255,
+          "seconds": 6.059507369995117
+        },
+        {
+          "frame": 270,
+          "seconds": 5.430385112762451
+        },
+        {
+          "frame": 288,
+          "seconds": 6.3756585121154785
+        },
+        {
+          "frame": 310,
+          "seconds": 7.126101493835449
+        },
+        {
+          "frame": 343,
+          "seconds": 6.009471416473389
+        },
+        {
+          "frame": 358,
+          "seconds": 6.646545171737671
+        },
+        {
+          "frame": 391,
+          "seconds": 5.08152174949646
+        },
+        {
+          "frame": 423,
+          "seconds": 4.974273920059204
+        },
+        {
+          "frame": 439,
+          "seconds": 4.076460123062134
+        },
+        {
+          "frame": 461,
+          "seconds": 6.226708173751831
+        },
+        {
+          "frame": 489,
+          "seconds": 8.708407402038574
+        },
+        {
+          "frame": 516,
+          "seconds": 11.859207153320312
+        },
+        {
+          "frame": 540,
+          "seconds": 10.727778911590576
+        },
+        {
+          "frame": 555,
+          "seconds": 11.895210981369019
+        },
+        {
+          "frame": 574,
+          "seconds": 9.48008131980896
+        },
+        {
+          "frame": 588,
+          "seconds": 10.867916345596313
+        }
+      ]
+    },
+    {
+      "revision": "contact_r09",
+      "artifacts_last_write_utc": "2026-12-12T16:37:14.228921+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 2956,
+        "meshes": 1510,
+        "materials": 148,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          270,
+          480
+        ],
+        "samples": 8,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 8.544,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 101,
+        "procedural_geometry_object_count": 1554,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 7,
+          "seconds": 5.002
+        },
+        {
+          "frame": 24,
+          "seconds": 3.719
+        },
+        {
+          "frame": 47,
+          "seconds": 2.403
+        },
+        {
+          "frame": 60,
+          "seconds": 3.466
+        },
+        {
+          "frame": 82,
+          "seconds": 2.717
+        },
+        {
+          "frame": 105,
+          "seconds": 3.638
+        },
+        {
+          "frame": 135,
+          "seconds": 2.467
+        },
+        {
+          "frame": 168,
+          "seconds": 3.17
+        },
+        {
+          "frame": 194,
+          "seconds": 2.361
+        },
+        {
+          "frame": 220,
+          "seconds": 2.927
+        },
+        {
+          "frame": 255,
+          "seconds": 2.622
+        },
+        {
+          "frame": 270,
+          "seconds": 2.806
+        },
+        {
+          "frame": 288,
+          "seconds": 3.258
+        },
+        {
+          "frame": 310,
+          "seconds": 2.89
+        },
+        {
+          "frame": 343,
+          "seconds": 2.522
+        },
+        {
+          "frame": 358,
+          "seconds": 3.057
+        },
+        {
+          "frame": 391,
+          "seconds": 2.145
+        },
+        {
+          "frame": 423,
+          "seconds": 2.264
+        },
+        {
+          "frame": 439,
+          "seconds": 1.95
+        },
+        {
+          "frame": 461,
+          "seconds": 2.43
+        },
+        {
+          "frame": 489,
+          "seconds": 3.768
+        },
+        {
+          "frame": 516,
+          "seconds": 3.591
+        },
+        {
+          "frame": 540,
+          "seconds": 3.464
+        },
+        {
+          "frame": 555,
+          "seconds": 3.53
+        },
+        {
+          "frame": 574,
+          "seconds": 3.722
+        },
+        {
+          "frame": 588,
+          "seconds": 3.389
+        },
+        {
+          "frame": 593,
+          "seconds": 3.217
+        }
+      ]
+    },
+    {
+      "revision": "motion_r10",
+      "artifacts_last_write_utc": "2026-12-12T16:43:27.484090+00:00",
+      "render_metrics": {
+        "profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "resolution": [
+          270,
+          480
+        ],
+        "frames": [
+          {
+            "frame": 263,
+            "seconds": 18.342
+          },
+          {
+            "frame": 264,
+            "seconds": 12.156
+          },
+          {
+            "frame": 265,
+            "seconds": 10.985
+          },
+          {
+            "frame": 266,
+            "seconds": 11.733
+          },
+          {
+            "frame": 267,
+            "seconds": 11.831
+          },
+          {
+            "frame": 268,
+            "seconds": 13.299
+          },
+          {
+            "frame": 269,
+            "seconds": 11.682
+          },
+          {
+            "frame": 270,
+            "seconds": 11.226
+          },
+          {
+            "frame": 271,
+            "seconds": 14.859
+          },
+          {
+            "frame": 272,
+            "seconds": 13.2
+          },
+          {
+            "frame": 273,
+            "seconds": 13.848
+          },
+          {
+            "frame": 274,
+            "seconds": 9.571
+          },
+          {
+            "frame": 275,
+            "seconds": 12.553
+          }
+        ],
+        "purpose": "Motion diagnostic, not final image quality"
+      }
+    },
+    {
+      "revision": "motion_r12",
+      "artifacts_last_write_utc": "2026-12-12T16:50:32.070117+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 3345,
+        "meshes": 1660,
+        "materials": 149,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          270,
+          480
+        ],
+        "samples": 8,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 22.134,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 149,
+        "procedural_geometry_object_count": 1797,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 255,
+          "seconds": 15.176
+        },
+        {
+          "frame": 391,
+          "seconds": 7.306
+        },
+        {
+          "frame": 423,
+          "seconds": 7.748
+        },
+        {
+          "frame": 582,
+          "seconds": 15.649
+        },
+        {
+          "frame": 583,
+          "seconds": 13.008
+        },
+        {
+          "frame": 584,
+          "seconds": 4.5
+        },
+        {
+          "frame": 585,
+          "seconds": 3.327
+        },
+        {
+          "frame": 586,
+          "seconds": 3.643
+        },
+        {
+          "frame": 587,
+          "seconds": 3.615
+        },
+        {
+          "frame": 588,
+          "seconds": 3.924
+        },
+        {
+          "frame": 589,
+          "seconds": 3.652
+        },
+        {
+          "frame": 590,
+          "seconds": 3.314
+        },
+        {
+          "frame": 591,
+          "seconds": 3.518
+        },
+        {
+          "frame": 592,
+          "seconds": 3.445
+        },
+        {
+          "frame": 593,
+          "seconds": 3.564
+        },
+        {
+          "frame": 594,
+          "seconds": 3.763
+        },
+        {
+          "frame": 595,
+          "seconds": 3.644
+        },
+        {
+          "frame": 596,
+          "seconds": 4.427
+        },
+        {
+          "frame": 597,
+          "seconds": 3.463
+        },
+        {
+          "frame": 598,
+          "seconds": 3.183
+        },
+        {
+          "frame": 599,
+          "seconds": 3.324
+        }
+      ]
+    },
+    {
+      "revision": "motion_r16",
+      "artifacts_last_write_utc": "2026-12-12T17:18:49.855535+00:00",
+      "metrics_A": {
+        "profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "resolution": [
+          216,
+          384
+        ],
+        "start_utc": "2026-12-12T17:11:50.145654+00:00",
+        "frames": [
+          {
+            "frame": 263,
+            "seconds": 6.383
+          },
+          {
+            "frame": 264,
+            "seconds": 3.623
+          },
+          {
+            "frame": 265,
+            "seconds": 4.811
+          },
+          {
+            "frame": 266,
+            "seconds": 6.645
+          },
+          {
+            "frame": 267,
+            "seconds": 5.922
+          },
+          {
+            "frame": 268,
+            "seconds": 5.98
+          },
+          {
+            "frame": 269,
+            "seconds": 7.207
+          },
+          {
+            "frame": 270,
+            "seconds": 4.55
+          },
+          {
+            "frame": 271,
+            "seconds": 6.522
+          },
+          {
+            "frame": 272,
+            "seconds": 6.056
+          },
+          {
+            "frame": 273,
+            "seconds": 7.789
+          },
+          {
+            "frame": 274,
+            "seconds": 4.969
+          },
+          {
+            "frame": 275,
+            "seconds": 7.246
+          },
+          {
+            "frame": 276,
+            "seconds": 5.068
+          },
+          {
+            "frame": 277,
+            "seconds": 6.471
+          },
+          {
+            "frame": 278,
+            "seconds": 5.578
+          },
+          {
+            "frame": 279,
+            "seconds": 5.19
+          },
+          {
+            "frame": 280,
+            "seconds": 7.037
+          },
+          {
+            "frame": 281,
+            "seconds": 5.767
+          },
+          {
+            "frame": 282,
+            "seconds": 4.536
+          },
+          {
+            "frame": 283,
+            "seconds": 4.814
+          },
+          {
+            "frame": 284,
+            "seconds": 5.701
+          },
+          {
+            "frame": 285,
+            "seconds": 4.187
+          },
+          {
+            "frame": 286,
+            "seconds": 4.126
+          },
+          {
+            "frame": 287,
+            "seconds": 3.726
+          },
+          {
+            "frame": 288,
+            "seconds": 3.925
+          },
+          {
+            "frame": 289,
+            "seconds": 3.701
+          },
+          {
+            "frame": 290,
+            "seconds": 3.483
+          },
+          {
+            "frame": 291,
+            "seconds": 2.962
+          },
+          {
+            "frame": 292,
+            "seconds": 3.706
+          },
+          {
+            "frame": 293,
+            "seconds": 3.453
+          },
+          {
+            "frame": 294,
+            "seconds": 4.794
+          },
+          {
+            "frame": 295,
+            "seconds": 6.276
+          },
+          {
+            "frame": 296,
+            "seconds": 5.166
+          },
+          {
+            "frame": 297,
+            "seconds": 5.762
+          },
+          {
+            "frame": 298,
+            "seconds": 4.72
+          },
+          {
+            "frame": 299,
+            "seconds": 5.847
+          },
+          {
+            "frame": 300,
+            "seconds": 4.605
+          }
+        ],
+        "purpose": "Consecutive motion diagnostic, not final image quality",
+        "native_source": "/workspace/scratch/2a63329d9da4/project/V1/evidence/probes_r16/DREAM_HOUSE_V1.blend",
+        "finish_utc": "2026-12-12T17:15:11.553915+00:00",
+        "wall_seconds": 201.4082329273224,
+        "peak_rss_kib": 1491676
+      },
+      "metrics_B": {
+        "profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "resolution": [
+          216,
+          384
+        ],
+        "start_utc": "2026-12-12T17:14:34.321397+00:00",
+        "frames": [
+          {
+            "frame": 301,
+            "seconds": 7.554
+          },
+          {
+            "frame": 302,
+            "seconds": 4.504
+          },
+          {
+            "frame": 303,
+            "seconds": 4.246
+          },
+          {
+            "frame": 304,
+            "seconds": 6.32
+          },
+          {
+            "frame": 305,
+            "seconds": 5.823
+          },
+          {
+            "frame": 306,
+            "seconds": 4.73
+          },
+          {
+            "frame": 307,
+            "seconds": 5.017
+          },
+          {
+            "frame": 308,
+            "seconds": 4.289
+          },
+          {
+            "frame": 309,
+            "seconds": 4.567
+          },
+          {
+            "frame": 310,
+            "seconds": 4.678
+          },
+          {
+            "frame": 311,
+            "seconds": 4.244
+          },
+          {
+            "frame": 312,
+            "seconds": 4.612
+          },
+          {
+            "frame": 313,
+            "seconds": 4.394
+          },
+          {
+            "frame": 314,
+            "seconds": 4.45
+          },
+          {
+            "frame": 315,
+            "seconds": 4.155
+          },
+          {
+            "frame": 316,
+            "seconds": 4.337
+          },
+          {
+            "frame": 317,
+            "seconds": 4.405
+          },
+          {
+            "frame": 318,
+            "seconds": 4.755
+          },
+          {
+            "frame": 319,
+            "seconds": 4.0
+          },
+          {
+            "frame": 320,
+            "seconds": 4.031
+          },
+          {
+            "frame": 321,
+            "seconds": 3.9
+          },
+          {
+            "frame": 322,
+            "seconds": 3.798
+          },
+          {
+            "frame": 323,
+            "seconds": 3.974
+          },
+          {
+            "frame": 324,
+            "seconds": 4.727
+          },
+          {
+            "frame": 325,
+            "seconds": 6.547
+          },
+          {
+            "frame": 326,
+            "seconds": 5.148
+          },
+          {
+            "frame": 327,
+            "seconds": 4.633
+          },
+          {
+            "frame": 328,
+            "seconds": 4.596
+          },
+          {
+            "frame": 329,
+            "seconds": 5.741
+          },
+          {
+            "frame": 330,
+            "seconds": 5.187
+          },
+          {
+            "frame": 331,
+            "seconds": 4.961
+          },
+          {
+            "frame": 332,
+            "seconds": 5.017
+          },
+          {
+            "frame": 333,
+            "seconds": 5.562
+          },
+          {
+            "frame": 334,
+            "seconds": 5.105
+          },
+          {
+            "frame": 335,
+            "seconds": 5.306
+          },
+          {
+            "frame": 582,
+            "seconds": 5.11
+          },
+          {
+            "frame": 583,
+            "seconds": 3.671
+          },
+          {
+            "frame": 584,
+            "seconds": 3.781
+          },
+          {
+            "frame": 585,
+            "seconds": 4.566
+          },
+          {
+            "frame": 586,
+            "seconds": 5.04
+          },
+          {
+            "frame": 587,
+            "seconds": 4.837
+          },
+          {
+            "frame": 588,
+            "seconds": 3.433
+          },
+          {
+            "frame": 589,
+            "seconds": 4.781
+          },
+          {
+            "frame": 590,
+            "seconds": 4.164
+          },
+          {
+            "frame": 591,
+            "seconds": 4.369
+          },
+          {
+            "frame": 592,
+            "seconds": 4.998
+          },
+          {
+            "frame": 593,
+            "seconds": 4.265
+          },
+          {
+            "frame": 594,
+            "seconds": 4.758
+          },
+          {
+            "frame": 595,
+            "seconds": 3.106
+          },
+          {
+            "frame": 596,
+            "seconds": 5.377
+          },
+          {
+            "frame": 597,
+            "seconds": 4.969
+          },
+          {
+            "frame": 598,
+            "seconds": 5.146
+          },
+          {
+            "frame": 599,
+            "seconds": 5.308
+          }
+        ],
+        "purpose": "Consecutive motion diagnostic, not final image quality",
+        "native_source": "/workspace/scratch/2a63329d9da4/project/V1/evidence/probes_r17/DREAM_HOUSE_V1.blend",
+        "finish_utc": "2026-12-12T17:18:49.855026+00:00",
+        "wall_seconds": 255.53362035751343,
+        "peak_rss_kib": 1465032
+      }
+    },
+    {
+      "revision": "motion_r20_patch",
+      "artifacts_last_write_utc": "2026-12-12T17:26:36.302454+00:00",
+      "metrics_JUMP": {
+        "profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "resolution": [
+          216,
+          384
+        ],
+        "start_utc": "2026-12-12T17:26:03.947554+00:00",
+        "frames": [
+          {
+            "frame": 284,
+            "seconds": 4.853
+          },
+          {
+            "frame": 285,
+            "seconds": 3.343
+          },
+          {
+            "frame": 286,
+            "seconds": 2.962
+          },
+          {
+            "frame": 287,
+            "seconds": 2.877
+          },
+          {
+            "frame": 288,
+            "seconds": 3.054
+          },
+          {
+            "frame": 289,
+            "seconds": 3.024
+          },
+          {
+            "frame": 290,
+            "seconds": 2.94
+          },
+          {
+            "frame": 291,
+            "seconds": 3.152
+          },
+          {
+            "frame": 292,
+            "seconds": 2.97
+          },
+          {
+            "frame": 293,
+            "seconds": 2.811
+          }
+        ],
+        "purpose": "Consecutive motion diagnostic, not final image quality",
+        "native_source": "/workspace/scratch/2a63329d9da4/project/V1/evidence/release_r20/DREAM_HOUSE_V1.blend",
+        "finish_utc": "2026-12-12T17:26:36.301911+00:00",
+        "wall_seconds": 32.354334592819214,
+        "peak_rss_kib": 1483916
+      }
+    },
+    {
+      "revision": "probes_r02",
+      "artifacts_last_write_utc": "2026-12-12T16:14:25.972478+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2096,
+        "meshes": 1386,
+        "materials": 166,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 16,
+        "build_seconds": 11.332,
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "industrial machinery",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Spectral GT RS is a CC0 sports coupe substitute, not licensed Nissan original.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 132.826
+        }
+      ]
+    },
+    {
+      "revision": "probes_r03",
+      "artifacts_last_write_utc": "2026-12-12T16:14:47.908523+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2149,
+        "meshes": 1378,
+        "materials": 123,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 16,
+        "build_seconds": 6.903,
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "industrial machinery",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Spectral GT RS is a CC0 sports coupe substitute, not licensed Nissan original.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      }
+    },
+    {
+      "revision": "probes_r04",
+      "artifacts_last_write_utc": "2026-12-12T16:16:59.199448+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2173,
+        "meshes": 1378,
+        "materials": 123,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 16,
+        "build_seconds": 6.058,
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "industrial machinery",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Spectral GT RS is a CC0 sports coupe substitute, not licensed Nissan original.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 6.609
+        },
+        {
+          "frame": 220,
+          "seconds": 8.625
+        },
+        {
+          "frame": 489,
+          "seconds": 13.505
+        },
+        {
+          "frame": 588,
+          "seconds": 10.547
+        }
+      ]
+    },
+    {
+      "revision": "probes_r05",
+      "artifacts_last_write_utc": "2026-12-12T16:20:47.282757+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2373,
+        "meshes": 1426,
+        "materials": 127,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 32,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 7.598,
+        "imported_unique_asset_ids": [
+          "desktop-monitor",
+          "dumbbell-rack",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "spectral_gt_rs",
+          "street-lamp",
+          "supercar",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 58,
+        "procedural_geometry_object_count": 1329,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "industrial machinery",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero car source under replacement following failed silhouette QA.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 22.934
+        },
+        {
+          "frame": 220,
+          "seconds": 18.52
+        },
+        {
+          "frame": 588,
+          "seconds": 13.754
+        }
+      ]
+    },
+    {
+      "revision": "probes_r06",
+      "artifacts_last_write_utc": "2026-12-12T16:24:34.130737+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 1878,
+        "meshes": 1177,
+        "materials": 115,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 32,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 6.735,
+        "imported_unique_asset_ids": [
+          "desktop-monitor",
+          "dumbbell-rack",
+          "nissan_skyline_r34",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "supercar",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 61,
+        "procedural_geometry_object_count": 1333,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "industrial machinery",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan Skyline R34 is a licensed earlier-generation substitute for the reference R35; model source attribution retained.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 33.559
+        },
+        {
+          "frame": 220,
+          "seconds": 26.736
+        },
+        {
+          "frame": 489,
+          "seconds": 30.357
+        },
+        {
+          "frame": 588,
+          "seconds": 23.896
+        }
+      ]
+    },
+    {
+      "revision": "probes_r07",
+      "artifacts_last_write_utc": "2026-12-12T16:30:15.563496+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2746,
+        "meshes": 1439,
+        "materials": 160,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 32,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 9.399,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "desktop-monitor",
+          "dumbbell-rack",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "supercar",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 17,
+        "imported_instance_count": 101,
+        "procedural_geometry_object_count": 1450,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and a narrower source wing.",
+          "White secondary car uses CC0 supercar and is not an exact make match.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 29.982
+        },
+        {
+          "frame": 220,
+          "seconds": 24.418
+        },
+        {
+          "frame": 489,
+          "seconds": 26.783
+        },
+        {
+          "frame": 588,
+          "seconds": 24.665
+        }
+      ]
+    },
+    {
+      "revision": "probes_r08",
+      "artifacts_last_write_utc": "2026-12-12T16:36:30.452297+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "blender": "4.3.2",
+        "objects": 2714,
+        "meshes": 1404,
+        "materials": 148,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          540,
+          960
+        ],
+        "samples": 24,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 9.886,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 103,
+        "procedural_geometry_object_count": 1356,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 39.498
+        },
+        {
+          "frame": 489,
+          "seconds": 36.912
+        },
+        {
+          "frame": 516,
+          "seconds": 31.391
+        },
+        {
+          "frame": 555,
+          "seconds": 30.936
+        },
+        {
+          "frame": 574,
+          "seconds": 31.221
+        },
+        {
+          "frame": 588,
+          "seconds": 29.872
+        },
+        {
+          "frame": 593,
+          "seconds": 30.617
+        }
+      ]
+    },
+    {
+      "revision": "probes_r11",
+      "artifacts_last_write_utc": "2026-12-12T16:46:30.714271+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 3276,
+        "meshes": 1659,
+        "materials": 149,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 38.675,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 149,
+        "procedural_geometry_object_count": 1728,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 24,
+          "seconds": 48.092
+        },
+        {
+          "frame": 255,
+          "seconds": 33.172
+        },
+        {
+          "frame": 391,
+          "seconds": 23.906
+        },
+        {
+          "frame": 423,
+          "seconds": 17.28
+        },
+        {
+          "frame": 489,
+          "seconds": 31.562
+        },
+        {
+          "frame": 516,
+          "seconds": 32.776
+        },
+        {
+          "frame": 574,
+          "seconds": 33.276
+        },
+        {
+          "frame": 588,
+          "seconds": 31.982
+        },
+        {
+          "frame": 593,
+          "seconds": 23.764
+        }
+      ]
+    },
+    {
+      "revision": "probes_r14",
+      "artifacts_last_write_utc": "2026-12-12T16:57:21.397413+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 3685,
+        "meshes": 1915,
+        "materials": 149,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 11.848,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 154,
+        "procedural_geometry_object_count": 2091,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 7,
+          "seconds": 11.477
+        },
+        {
+          "frame": 47,
+          "seconds": 7.2
+        },
+        {
+          "frame": 82,
+          "seconds": 8.909
+        },
+        {
+          "frame": 255,
+          "seconds": 7.55
+        },
+        {
+          "frame": 423,
+          "seconds": 7.455
+        },
+        {
+          "frame": 540,
+          "seconds": 9.436
+        },
+        {
+          "frame": 588,
+          "seconds": 10.907
+        },
+        {
+          "frame": 593,
+          "seconds": 9.874
+        }
+      ]
+    },
+    {
+      "revision": "probes_r15",
+      "artifacts_last_write_utc": "2026-12-12T17:07:29.332887+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 3754,
+        "meshes": 1943,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 12.348,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 154,
+        "procedural_geometry_object_count": 2143,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ]
+      },
+      "render_metrics": [
+        {
+          "frame": 194,
+          "seconds": 10.037
+        },
+        {
+          "frame": 255,
+          "seconds": 10.651
+        },
+        {
+          "frame": 263,
+          "seconds": 11.048
+        },
+        {
+          "frame": 275,
+          "seconds": 12.205
+        },
+        {
+          "frame": 281,
+          "seconds": 11.715
+        },
+        {
+          "frame": 287,
+          "seconds": 12.157
+        },
+        {
+          "frame": 299,
+          "seconds": 12.481
+        },
+        {
+          "frame": 311,
+          "seconds": 12.312
+        },
+        {
+          "frame": 323,
+          "seconds": 11.813
+        },
+        {
+          "frame": 423,
+          "seconds": 7.759
+        },
+        {
+          "frame": 588,
+          "seconds": 8.775
+        },
+        {
+          "frame": 589,
+          "seconds": 8.518
+        },
+        {
+          "frame": 598,
+          "seconds": 8.968
+        }
+      ]
+    },
+    {
+      "revision": "probes_r16",
+      "artifacts_last_write_utc": "2026-12-12T17:10:51.902468+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 4049,
+        "meshes": 1973,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 12.891,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 236,
+        "procedural_geometry_object_count": 2185,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "White open-top secondary car derives from CC BY Honda NSX 1990; it is not an exact make match to the reference convertible.",
+          "Source original renderer unknown."
+        ],
+        "authored_model_groups": [
+          "cartoon male red hoodie design and rig",
+          "cartoon male green polo design and rig",
+          "gable cottage",
+          "classical mansion",
+          "modern box villa",
+          "warehouse facade",
+          "detailed garage shell",
+          "road and sidewalk",
+          "utility poles and cables",
+          "broom",
+          "shutter remote",
+          "R35 wing and lower trim",
+          "NSX red seats",
+          "bed pillows and low plinth",
+          "desk speakers",
+          "smartphone",
+          "ceramic mug",
+          "stacked books",
+          "desk plant",
+          "loose dumbbells",
+          "ceiling service pipes",
+          "pendant lights",
+          "hanging ivy"
+        ],
+        "authored_model_group_count": 23,
+        "authored_count_definition": "Distinct designed object groups, excluding duplicate instances, shader graphs, camera, animation and imported source geometry.",
+        "modified_imported_original_models": [
+          "nissan_gtr_r35",
+          "honda_nsx_1990",
+          "cnc-machine-set",
+          "rumpled-single-bed",
+          "office-desk",
+          "office-chair",
+          "rubble-heap-large",
+          "rubble-heap-small"
+        ],
+        "modified_count_definition": "Original model IDs with geometry or material edits; placement, rotation and uniform instance scaling alone do not count."
+      },
+      "render_metrics": [
+        {
+          "frame": 194,
+          "seconds": 11.439
+        },
+        {
+          "frame": 263,
+          "seconds": 13.668
+        },
+        {
+          "frame": 423,
+          "seconds": 6.751
+        },
+        {
+          "frame": 588,
+          "seconds": 10.769
+        },
+        {
+          "frame": 589,
+          "seconds": 9.812
+        }
+      ]
+    },
+    {
+      "revision": "probes_r17",
+      "artifacts_last_write_utc": "2026-12-12T17:13:25.095279+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 4050,
+        "meshes": 1973,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 16.355,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 236,
+        "procedural_geometry_object_count": 2185,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "Licensed 1990 Honda NSX is modified as a white targa; the exact original asset/model trim is unknown and geometry differences remain.",
+          "Source original renderer unknown."
+        ],
+        "authored_model_groups": [
+          "cartoon male red hoodie design and rig",
+          "cartoon male green polo design and rig",
+          "gable cottage",
+          "classical mansion",
+          "modern box villa",
+          "warehouse facade",
+          "detailed garage shell",
+          "road and sidewalk",
+          "utility poles and cables",
+          "broom",
+          "shutter remote",
+          "R35 wing and lower trim",
+          "NSX red seats",
+          "bed pillows and low plinth",
+          "desk speakers",
+          "smartphone",
+          "ceramic mug",
+          "stacked books",
+          "desk plant",
+          "loose dumbbells",
+          "ceiling service pipes",
+          "pendant lights",
+          "hanging ivy"
+        ],
+        "authored_model_group_count": 23,
+        "authored_count_definition": "Distinct designed object groups, excluding duplicate instances, shader graphs, camera, animation and imported source geometry.",
+        "modified_imported_original_models": [
+          "nissan_gtr_r35",
+          "honda_nsx_1990",
+          "cnc-machine-set",
+          "rumpled-single-bed",
+          "office-desk",
+          "office-chair",
+          "rubble-heap-large",
+          "rubble-heap-small"
+        ],
+        "modified_count_definition": "Original model IDs with geometry or material edits; placement, rotation and uniform instance scaling alone do not count."
+      },
+      "render_metrics": [
+        {
+          "frame": 1,
+          "seconds": 16.046
+        },
+        {
+          "frame": 3,
+          "seconds": 10.753
+        },
+        {
+          "frame": 5,
+          "seconds": 13.146
+        },
+        {
+          "frame": 7,
+          "seconds": 13.687
+        },
+        {
+          "frame": 194,
+          "seconds": 13.075
+        },
+        {
+          "frame": 423,
+          "seconds": 13.342
+        }
+      ]
+    },
+    {
+      "revision": "release_r18",
+      "artifacts_last_write_utc": "2026-12-12T17:20:31.166995+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 4050,
+        "meshes": 1973,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          216,
+          384
+        ],
+        "samples": 8,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 22.228,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 236,
+        "procedural_geometry_object_count": 2185,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "Licensed 1990 Honda NSX is modified as a white targa; the exact original asset/model trim is unknown and geometry differences remain.",
+          "Source original renderer unknown."
+        ],
+        "authored_model_groups": [
+          "cartoon male red hoodie design and rig",
+          "cartoon male green polo design and rig",
+          "gable cottage",
+          "classical mansion",
+          "modern box villa",
+          "warehouse facade",
+          "detailed garage shell",
+          "road and sidewalk",
+          "utility poles and cables",
+          "broom",
+          "shutter remote",
+          "R35 wing and lower trim",
+          "NSX red seats",
+          "bed pillows and low plinth",
+          "desk speakers",
+          "smartphone",
+          "ceramic mug",
+          "stacked books",
+          "desk plant",
+          "loose dumbbells",
+          "ceiling service pipes",
+          "pendant lights",
+          "hanging ivy"
+        ],
+        "authored_model_group_count": 23,
+        "authored_count_definition": "Distinct designed object groups, excluding duplicate instances, shader graphs, camera, animation and imported source geometry.",
+        "modified_imported_original_models": [
+          "nissan_gtr_r35",
+          "honda_nsx_1990",
+          "cnc-machine-set",
+          "rumpled-single-bed",
+          "office-desk",
+          "office-chair",
+          "rubble-heap-large",
+          "rubble-heap-small"
+        ],
+        "modified_count_definition": "Original model IDs with geometry or material edits; placement, rotation and uniform instance scaling alone do not count."
+      },
+      "render_metrics": [
+        {
+          "frame": 263,
+          "seconds": 7.886
+        },
+        {
+          "frame": 264,
+          "seconds": 4.943
+        },
+        {
+          "frame": 265,
+          "seconds": 5.156
+        },
+        {
+          "frame": 266,
+          "seconds": 5.287
+        },
+        {
+          "frame": 267,
+          "seconds": 5.343
+        },
+        {
+          "frame": 268,
+          "seconds": 5.988
+        },
+        {
+          "frame": 269,
+          "seconds": 5.299
+        },
+        {
+          "frame": 270,
+          "seconds": 4.75
+        },
+        {
+          "frame": 271,
+          "seconds": 5.997
+        },
+        {
+          "frame": 272,
+          "seconds": 4.342
+        },
+        {
+          "frame": 273,
+          "seconds": 6.089
+        },
+        {
+          "frame": 274,
+          "seconds": 6.078
+        },
+        {
+          "frame": 275,
+          "seconds": 4.862
+        },
+        {
+          "frame": 276,
+          "seconds": 5.175
+        },
+        {
+          "frame": 277,
+          "seconds": 5.55
+        },
+        {
+          "frame": 278,
+          "seconds": 5.208
+        },
+        {
+          "frame": 279,
+          "seconds": 7.298
+        },
+        {
+          "frame": 280,
+          "seconds": 4.849
+        },
+        {
+          "frame": 281,
+          "seconds": 5.258
+        },
+        {
+          "frame": 282,
+          "seconds": 4.683
+        },
+        {
+          "frame": 283,
+          "seconds": 5.699
+        },
+        {
+          "frame": 294,
+          "seconds": 6.078
+        },
+        {
+          "frame": 295,
+          "seconds": 5.369
+        },
+        {
+          "frame": 296,
+          "seconds": 4.078
+        },
+        {
+          "frame": 297,
+          "seconds": 4.702
+        },
+        {
+          "frame": 298,
+          "seconds": 3.617
+        },
+        {
+          "frame": 299,
+          "seconds": 4.01
+        },
+        {
+          "frame": 300,
+          "seconds": 5.078
+        },
+        {
+          "frame": 311,
+          "seconds": 3.986
+        },
+        {
+          "frame": 312,
+          "seconds": 4.184
+        },
+        {
+          "frame": 313,
+          "seconds": 4.056
+        },
+        {
+          "frame": 314,
+          "seconds": 4.65
+        },
+        {
+          "frame": 315,
+          "seconds": 3.919
+        },
+        {
+          "frame": 316,
+          "seconds": 3.887
+        },
+        {
+          "frame": 317,
+          "seconds": 3.69
+        },
+        {
+          "frame": 318,
+          "seconds": 3.464
+        },
+        {
+          "frame": 319,
+          "seconds": 4.096
+        },
+        {
+          "frame": 320,
+          "seconds": 3.428
+        },
+        {
+          "frame": 321,
+          "seconds": 3.814
+        },
+        {
+          "frame": 322,
+          "seconds": 5.135
+        },
+        {
+          "frame": 323,
+          "seconds": 4.123
+        },
+        {
+          "frame": 324,
+          "seconds": 4.463
+        },
+        {
+          "frame": 325,
+          "seconds": 4.96
+        },
+        {
+          "frame": 326,
+          "seconds": 5.092
+        },
+        {
+          "frame": 327,
+          "seconds": 5.535
+        }
+      ]
+    },
+    {
+      "revision": "release_r19",
+      "artifacts_last_write_utc": "2026-12-12T17:21:48.229114+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 8,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 4050,
+        "meshes": 1973,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          216,
+          384
+        ],
+        "samples": 8,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 17.89,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 236,
+        "procedural_geometry_object_count": 2185,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "Licensed 1990 Honda NSX is modified as a white targa; the exact original asset/model trim is unknown and geometry differences remain.",
+          "Source original renderer unknown."
+        ],
+        "authored_model_groups": [
+          "cartoon male red hoodie design and rig",
+          "cartoon male green polo design and rig",
+          "gable cottage",
+          "classical mansion",
+          "modern box villa",
+          "warehouse facade",
+          "detailed garage shell",
+          "road and sidewalk",
+          "utility poles and cables",
+          "broom",
+          "shutter remote",
+          "R35 wing and lower trim",
+          "NSX red seats",
+          "bed pillows and low plinth",
+          "desk speakers",
+          "smartphone",
+          "ceramic mug",
+          "stacked books",
+          "desk plant",
+          "loose dumbbells",
+          "ceiling service pipes",
+          "pendant lights",
+          "hanging ivy"
+        ],
+        "authored_model_group_count": 23,
+        "authored_count_definition": "Distinct designed object groups, excluding duplicate instances, shader graphs, camera, animation and imported source geometry.",
+        "modified_imported_original_models": [
+          "nissan_gtr_r35",
+          "honda_nsx_1990",
+          "cnc-machine-set",
+          "rumpled-single-bed",
+          "office-desk",
+          "office-chair",
+          "rubble-heap-large",
+          "rubble-heap-small"
+        ],
+        "modified_count_definition": "Original model IDs with geometry or material edits; placement, rotation and uniform instance scaling alone do not count."
+      },
+      "render_metrics": [
+        {
+          "frame": 302,
+          "seconds": 5.18
+        },
+        {
+          "frame": 303,
+          "seconds": 3.178
+        },
+        {
+          "frame": 304,
+          "seconds": 3.141
+        },
+        {
+          "frame": 305,
+          "seconds": 3.235
+        },
+        {
+          "frame": 306,
+          "seconds": 3.245
+        }
+      ]
+    },
+    {
+      "revision": "release_r20",
+      "artifacts_last_write_utc": "2026-12-12T17:25:45.166093+00:00",
+      "build_metrics": {
+        "method": "V1_HYBRID",
+        "controlled_render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 16,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "blender": "4.3.2",
+        "objects": 4050,
+        "meshes": 1973,
+        "materials": 151,
+        "source_frames": 599,
+        "fps": 24,
+        "dimensions": [
+          360,
+          640
+        ],
+        "samples": 16,
+        "engine": "CYCLES",
+        "denoise": true,
+        "build_seconds": 12.557,
+        "imported_unique_asset_ids": [
+          "cnc-machine-set",
+          "dumbbell-rack",
+          "honda_nsx_1990",
+          "nissan_gtr_r35",
+          "office-chair",
+          "office-desk",
+          "plane-tree",
+          "power-rack",
+          "race-tyre-stack",
+          "rubble-heap-large",
+          "rubble-heap-small",
+          "rumpled-single-bed",
+          "silver-birch",
+          "street-lamp",
+          "weight-bench",
+          "wrecked-sedan"
+        ],
+        "imported_unique_asset_count": 16,
+        "imported_instance_count": 236,
+        "procedural_geometry_object_count": 2185,
+        "procedural_count_definition": "Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.",
+        "custom_components": [
+          "articulated cartoon hero/friend",
+          "candidate cottage mansion modernvilla",
+          "warehouse facade and detailed garage shell",
+          "CC0 industrial machinery adaptation",
+          "broom",
+          "renovation choreography",
+          "utility lines and roads",
+          "desk small props"
+        ],
+        "imported_manifest": "assets_manifest.json",
+        "limitations": [
+          "Hero Nissan R35 uses Black Snow CC BY 4.0 asset with original geometry, silver material edits and an authored V1 wing (source mirror contains no spoiler).",
+          "Licensed 1990 Honda NSX is modified as a white targa; the exact original asset/model trim is unknown and geometry differences remain.",
+          "Source original renderer unknown."
+        ],
+        "authored_model_groups": [
+          "cartoon male red hoodie design and rig",
+          "cartoon male green polo design and rig",
+          "gable cottage",
+          "classical mansion",
+          "modern box villa",
+          "warehouse facade",
+          "detailed garage shell",
+          "road and sidewalk",
+          "utility poles and cables",
+          "broom",
+          "shutter remote",
+          "R35 wing and lower trim",
+          "NSX red seats",
+          "bed pillows and low plinth",
+          "desk speakers",
+          "smartphone",
+          "ceramic mug",
+          "stacked books",
+          "desk plant",
+          "loose dumbbells",
+          "ceiling service pipes",
+          "pendant lights",
+          "hanging ivy"
+        ],
+        "authored_model_group_count": 23,
+        "authored_count_definition": "Distinct designed object groups, excluding duplicate instances, shader graphs, camera, animation and imported source geometry.",
+        "modified_imported_original_models": [
+          "nissan_gtr_r35",
+          "honda_nsx_1990",
+          "cnc-machine-set",
+          "rumpled-single-bed",
+          "office-desk",
+          "office-chair",
+          "rubble-heap-large",
+          "rubble-heap-small"
+        ],
+        "modified_count_definition": "Original model IDs with geometry or material edits; placement, rotation and uniform instance scaling alone do not count."
+      },
+      "render_metrics": [
+        {
+          "frame": 287,
+          "seconds": 16.588
+        },
+        {
+          "frame": 293,
+          "seconds": 13.871
+        }
+      ]
+    }
+  ]
+}

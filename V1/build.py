@@ -293,12 +293,22 @@ class Cartoon:
                 elbow=-math.acos(max(-.999,min(.999,(dx*dx+dz*dz-L1*L1-L2*L2)/(2*L1*L2))))
                 aa.append(math.atan2(-dx,-dz)-math.atan2(L2*math.sin(elbow),L1+L2*math.cos(elbow)));ff.append(elbow)
 
-        elif gesture=='jump':aa=[2.9,-2.65];ff=[.08,-.15];legs=[-.3,.35]
+        elif gesture=='jump':aa=[2.57,-.55];ff=[1.423,-.65];legs=[1.1,-1.05]
+        elif gesture=='land':aa=[2.0,-.25];ff=[.8,-.3];legs=[1.05,-1.05];tilt=.10
         elif gesture=='push':aa=[1.0,1.15];ff=[.7,.6];tilt=-.18;legs=[.22+.12*math.sin(phase*25),-.35-.12*math.sin(phase*25)]
         elif gesture=='kneel':aa=[-.4,.35];ff=[-.7,.7];legs=[.65,-.8];tilt=.08;body_drop=-.20
         elif gesture=='run':aa=[.65*math.sin(phase*17),-.65*math.sin(phase*17)];ff=[-.4,.4];legs=[.65*math.sin(phase*17),-.65*math.sin(phase*17)]
         elif gesture=='highfiveL':aa=[-.08,-2.18];ff=[.0,-.61]
         elif gesture=='highfiveR':aa=[1.90,.08];ff=[1.15,0]
+        if gesture in ['sweep','kneel','land']:
+            if gesture=='sweep':legs=[.34*math.sin(phase*17),-.34*math.sin(phase*17)]
+            walking_shins=[-.45*abs(math.sin(phase*17+i*math.pi)) for i in range(2)] if gesture=='sweep' else [-x for x in legs]
+            sole_heights=[]
+            for i in range(2):
+                x=(-.135 if i==0 else .135)-.34*math.sin(legs[i])-.34*math.sin(legs[i]+walking_shins[i])
+                z=.76-.34*math.cos(legs[i])-.34*math.cos(legs[i]+walking_shins[i])
+                sole_heights.append(-math.sin(tilt)*x*1.05+math.cos(tilt)*z*1.1-.07*1.1)
+            body_drop=-(loc[2]+bob)/scale-min(sole_heights)
         if gesture=='headkneel':
             # Palm centres are derived from the actual authored face bounds after
             # the full-body head rescale. The wrists solve a two-link arm chain.
@@ -350,9 +360,9 @@ class Cartoon:
         for i in range(2):
             shoulder=(.04 if gesture=='highfiveL' else -.04) if profile else (-1 if i==0 else 1)*.29
             kf(self.arms[i],f,loc=(shoulder,-.065 if profile and i==(1 if gesture=='highfiveL' else 0) else .025 if profile else -.025,1.28),rot=(0,aa[i],0),scale=(.001,.001,.001) if gesture=='cross' else (1,1,1));kf(self.fore[i],f,rot=(0,ff[i],0),scale=(1,1,1.35 if gesture=='cross' else 1));kf(self.legs[i],f,rot=(0,legs[i],0),scale=(.001,.001,.001) if gesture=='headkneel' else (1,1,1))
-            shin_angle=(-math.pi/2-.10 if i==0 else math.pi/2) if gesture=='headkneel' else -legs[i] if gesture=='kneel' or profile else (-.55*abs(math.sin(phase*17+i*math.pi)) if gesture=='run' else 0)
-            kf(self.shins[i],f,rot=(0,shin_angle,0));kf(self.feet[i],f,rot=(0,-legs[i]-shin_angle if gesture=='headkneel' else 0,0))
-            closed_hand=gesture in ['cross','sweep'] or (gesture=='jump' and i==1)
+            shin_angle=(-math.pi/2-.10 if i==0 else math.pi/2) if gesture=='headkneel' else walking_shins[i] if gesture in ['sweep','kneel','land'] else (-1.3 if i==0 else 1.3) if gesture=='jump' else -legs[i] if profile else (-.55*abs(math.sin(phase*17+i*math.pi)) if gesture=='run' else 0)
+            kf(self.shins[i],f,rot=(0,shin_angle,0));kf(self.feet[i],f,rot=(0,-legs[i]-shin_angle if gesture=='headkneel' else -legs[i]-shin_angle-tilt if gesture in ['sweep','kneel','land','jump'] else 0,0))
+            closed_hand=gesture in ['cross','sweep'] or (gesture in ['jump','land'] and i==0)
             kf(self.openhands[i],f,scale=(.001,.001,.001)if closed_hand else(1,1,1));kf(self.grips[i],f,scale=(1,1,1)if closed_hand else(.001,.001,.001))
             wrist=temple_wrists[i] if gesture=='headkneel' else push_wrists[i] if gesture in ['push','kneel'] and contact is not None else contact_wrists[i]*w if profile and contact is not None else (-.2*w if i==1 and gesture=='highfiveL' else .2*w if i==0 and gesture=='highfiveR' else 0)
             kf(self.hands[i],f,loc=(0,.03 if gesture=='cross' else (-.07/scale+.085) if profile and contact is not None else -.025,-.265),rot=(0,wrist,0))
@@ -791,7 +801,7 @@ def sampled_path(f,keys):
 # These curves are used by BOTH the pushed asset and the contacting actor.
 car_routes={
     'back':[(308,(G-3,8.1,0)),(310,(G-4.5,-6,0))],
-    'front':[(301,(G-2.3,3,0)),(307,(G-4.5,-6,0))]}
+    'front':[(301,(G-2.3,3,0)),(305,(G-3.4,.5,0)),(307,(G-4.5,-6,0))]}
 machine_routes=[[(311,(G+3.3,6.7,.01)),(314,(G+3.3,6.7,.01)),(317,(G+3.4,-6,.01))],[(318,(G-1.5,9.7,.01)),(323,(G-1.5,9.7,.01)),(327,(G-2,-6,.01))]]
 # Camera animation: hard cuts, handheld/whip-pan motion, dolly reveal, final details.
 camd=bpy.data.cameras.new('Reference-matched lens');cam=bpy.data.objects.new('CAMERA',camd);sc.collection.objects.link(cam);sc.camera=cam;camd.sensor_fit='VERTICAL';camd.sensor_height=36;camd.lens=30
@@ -849,9 +859,16 @@ for f in range(1,600):
         bx=(.33 if actor.back else -.33)+math.sin(t*10)*.075
         kf(broom,f,loc=(pos[0]+bx*1.26,pos[1]-.09,.015),rot=(0,0,0))
     elif f<=293:
-        u=(f-284)/9;pos=(G+.5,7.7-1.7*u,1.85*math.sin(math.pi*u))
-        cam_key(f,(G-1,-2.5,2.4),(G+.8,7.5,2.5),18.5);hero_work_back.pose(f,pos,0,'jump',phase,1.1);vis=[hero_work_back]
-        kf(broom,f,loc=(pos[0]+.7,pos[1]-.14,pos[2]+2.0),rot=(0,.1,0))
+        u=max(0,min(1,(f-283)/9));pos=(G+.5,7.7-1.7*u,1.85*math.sin(math.pi*u) if f<292 else 0)
+        cam_key(f,(G-1,-2.5,2.4),(G+.8,7.5,2.5),18.5);hero_work_back.pose(f,pos,0,'jump' if f<292 else 'land',phase,1.1);vis=[hero_work_back]
+        # Anchor the unchanged existing broom geometry to the actual posed hand.
+        # Reading freshly assigned control transforms avoids stale frame evaluation.
+        chain=[];node=hero_work_back.hands[0]
+        while node is not None:chain.append(node);node=node.parent
+        hand_matrix=Matrix.Identity(4)
+        for node in reversed(chain):hand_matrix=hand_matrix@Matrix.Translation(node.location)@node.rotation_euler.to_matrix().to_4x4()@Matrix.Diagonal((*node.scale,1))
+        grip=hand_matrix@Vector((0,-.015,-.045));angle=2.45+.40*smooth((f-288)/5);rot=Matrix.Rotation(angle,4,'Y')
+        base=grip-(rot@Vector((0,0,1.50)));kf(broom,f,loc=base,rot=(0,angle,0))
     elif f<=300:
         cam_key(f,(G-1,-2.5,2.4),(G+.8,7.5,2.5),18.5)
         pos=sampled_path(f,[(294,(G+.5,5.8,0)),(299,(G+2.3,6.3,0)),(300,(G+2.3,6.3,0))]);hero_work_back.pose(f,pos,0,'kneel',phase,1.05);vis=[hero_work_back]

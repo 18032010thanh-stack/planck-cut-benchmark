@@ -1,0 +1,16 @@
+{
+  "reviewed_utc": "2026-12-12T17:15:04.927954+00:00",
+  "previous_project_cap": 12,
+  "next_project_cap": 20,
+  "source": "https://docs.github.com/en/actions/reference/limits",
+  "official_document_observation": "Standard hosted runner Free plan limit20 total concurrent jobs; higher plans can differ. Account plan not inferred.",
+  "measured_project_evidence": [
+    "qa/github_preview/48999106245/CONTROLLED_PREVIEW_RENDER_SETTINGS.json",
+    "qa/cost_ledger.json"
+  ],
+  "measured_observation": "Preview used4CPU perrunner, currentprojectmax12. APIreports queuedV2work whilevalidV1chunksfinish. Thisdoesnotprove20runnerswillbeallocated.",
+  "decision": "Allowup to20independentnativejobs, interleavevariantsandprioritizerepresentativeframes; preserveallotherworkflows. GitHubschedulerwillenforcerealaccountcapacity. Noadditionalpicturesrequestedbyraisingcap.",
+  "account_capacity_guaranteed": false,
+  "larger_paid_runners_selected": false,
+  "billing_telemetry_available": false
+}

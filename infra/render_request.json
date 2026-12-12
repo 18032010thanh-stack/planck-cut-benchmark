@@ -1,36 +1,24 @@
 {
-  "request_id": "renderer-native-cold-warm-r01",
+  "request_id": "native-full-dual-candidate-r02",
   "authorized": true,
-  "stage": "probe",
+  "stage": "preview",
   "variants": [
-    "V1"
-  ],
-  "frames": [
-    489,
-    588,
-    589,
-    590,
-    591
+    "V1",
+    "V2"
   ],
   "total_frames": 599,
   "fps": 24,
   "width": 1080,
   "height": 1920,
   "samples": 32,
-  "chunk_frames": 60,
-  "max_parallel": 1,
+  "chunk_frames": 20,
+  "max_parallel": 20,
   "threads": 4,
-  "probe_frames_per_job": 5,
-  "save_blend_once": false,
-  "auxiliary_render": false,
-  "additional_scene_dependencies": {
-    "V1": [
-      "V1/build.py"
-    ]
-  },
+  "save_blend_once": true,
+  "auxiliary_render": true,
   "variant_config": {
     "V1": {
-      "builder": "infra/renderer_benchmark.py",
+      "builder": "V1/build.py",
       "prepare_commands": [
         [
           "python",
@@ -39,8 +27,44 @@
           "V1"
         ]
       ],
-      "extra_arguments": []
+      "extra_arguments": [
+        "--engine",
+        "CYCLES"
+      ]
+    },
+    "V2": {
+      "builder": "V2/build.py",
+      "prepare_commands": [
+        [
+          "python",
+          "shared/tools/prepare_assets.py",
+          "--variant",
+          "V2"
+        ],
+        [
+          "python",
+          "V2/make_face_texture.py"
+        ]
+      ],
+      "extra_arguments": [
+        "--engine",
+        "CYCLES",
+        "--denoise"
+      ]
     }
   },
-  "reuse_run_ids": []
+  "reuse_run_ids": [],
+  "notes": "Full native1080x1920 599frame candidate for eachmethod; stagepreview because visualQA remainspending. CommonCycles32/OIDN/adaptive.03/CPU4. Prioritize riskyshots, interleavevariants; never labeltechnicalsuccessfinal. Per-variantassetcache preparedonce; preserveallvalidchunks.",
+  "priority_frames": [
+    7,
+    24,
+    194,
+    255,
+    270,
+    423,
+    588,
+    155,
+    489,
+    574
+  ]
 }

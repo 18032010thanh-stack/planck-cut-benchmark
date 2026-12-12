@@ -6,6 +6,7 @@ No bpy.ops.mesh primitive creation; no V1 imported data; no reference frame used
 import bpy,bmesh,sys,os,json,math,random,time,argparse,hashlib
 from pathlib import Path
 from mathutils import Vector,Matrix,Quaternion
+from mathutils.bvhtree import BVHTree
 ROOT=Path(__file__).resolve().parent; ASSETS=ROOT/'assets'; DECODED=ASSETS/'decoded'
 argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 p=argparse.ArgumentParser();p.add_argument('--output',default=str(ROOT/'output'));p.add_argument('--start',type=int,default=1);p.add_argument('--end',type=int,default=599);p.add_argument('--width',type=int,default=1080);p.add_argument('--height',type=int,default=1920);p.add_argument('--samples',type=int,default=32);p.add_argument('--probe',default='');p.add_argument('--save-only',action='store_true');p.add_argument('--no-bake',action='store_true');p.add_argument('--texture-cap',type=int,default=0);p.add_argument('--denoise',action='store_true');p.add_argument('--engine',default='CYCLES');p.add_argument('--hero-plate',action='store_true');p.add_argument('--no-save-blend',action='store_true');args=p.parse_args(argv)
@@ -135,6 +136,12 @@ def character(who,shirt,skin):
   head_weight=sum(g.weight for g in v.groups if vg_names.get(g.group,'') in ['head','eye_L','eye_R','jaw','neck'])
   comp=components[v.index]
   v.co=v.co.lerp(headmap(v.co),min(1,head_weight))
+  if comp==0:
+   torso_weight=sum(g.weight for g in v.groups if vg_names.get(g.group,'')in ['hips','spine','spine1','chest']);v.co.x+=original[v.index].x*.35*torso_weight
+   for g in v.groups:
+    name=vg_names.get(g.group,'')
+    if name.startswith(('upperarm_','forearm_','shoulder_')):
+     bone=arm.data.bones[name];direction=(bone.tail_local-bone.head_local).normalized();offset=original[v.index]-bone.head_local;radial=offset-direction*offset.dot(direction);v.co+=radial*.20*g.weight
   if comp==2 and v.co.z>1.60 and original[v.index].y<-.025:
    # Flatten the existing face front, retaining original head topology/UV/rig.
    v.co.y=-.065
@@ -299,6 +306,11 @@ for ob in vobs:
   white_slot=len(ob.data.materials);ob.data.materials.append(VILLA_WHITE)
   for poly in ob.data.polygons:
    if poly.material_index in wood_slots and (ob.matrix_world@poly.center).x<2.2:poly.material_index=white_slot
+# Distant urban blocks reuse the complete downloaded villa, behind the park trees.
+for i,x in enumerate([-16,-1,14]):
+ clone=villa.copy();clone.name='Existing distant house '+str(i);GROUPS['street'].objects.link(clone);clone.location=(x,-35-i%2*3,0);clone.scale=(1.25,1.25,1.20);clone.rotation_euler[2]=math.pi;mapping={villa:clone}
+ for old in villa.children_recursive:
+  ob=old.copy();ob.data=old.data;GROUPS['street'].objects.link(ob);mapping[old]=ob;ob.parent=mapping.get(old.parent,clone);ob['derivation']='Existing complete modern-house reused as a distant urban background building'
 HOUSE_SCALES={root.name:root.scale.copy()for root in [cottage,mansion,villa]}
 # Exterior assembly uses only existing architectural meshes: warehouse doors,
 # gallery-wall modules, plaster-ceiling panel and the imported industrial windows.
@@ -513,6 +525,18 @@ for o in list(ruobs):
 bpy.context.view_layer.update()
 floor_points=[ob.matrix_world@ob.data.vertices[i].co for ob in ruobs if ob.type=='MESH'for poly in ob.data.polygons if poly.material_index<len(ob.data.materials)and ob.data.materials[poly.material_index]and 'floor_abandoned-warehouse'in ob.data.materials[poly.material_index].name for i in poly.vertices]
 RUIN_FLOOR_SHIFT=sum(v.z for v in floor_points)/len(floor_points);RUIN.location.z-=RUIN_FLOOR_SHIFT;bpy.context.view_layer.update();print('RUIN_FLOOR_CORRECTION',RUIN_FLOOR_SHIFT,flush=True)
+OLD_RUIN_FLOORS=[]
+for ob in list(ruobs):
+ if ob.type!='MESH':continue
+ indices={i for i,ma in enumerate(ob.data.materials)if ma and'floor_abandoned-warehouse'in ma.name}
+ if not indices:continue
+ old=ob.copy();old.data=ob.data.copy();GROUPS['ruin'].objects.link(old);old.name='Separated existing ruin floor';OLD_RUIN_FLOORS.append(old);ruobs.append(old);old['derivation']='Original warehouse floor faces separated for cleanup visibility animation'
+ bm=bmesh.new();bm.from_mesh(old.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index not in indices],context='FACES');bm.to_mesh(old.data);bm.free()
+ bm=bmesh.new();bm.from_mesh(ob.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index in indices],context='FACES');bm.to_mesh(ob.data);bm.free()
+CLEANUP_FLOOR=floor.copy();CLEANUP_FLOOR.name='Existing floor panel after debris cleanup';GROUPS['ruin'].objects.link(CLEANUP_FLOOR);mapping={floor:CLEANUP_FLOOR};cleanup_obs=[]
+for old in floor.children_recursive:
+ ob=old.copy();ob.data=old.data.copy()if old.data else None;GROUPS['ruin'].objects.link(ob);mapping[old]=ob;ob.parent=mapping.get(old.parent,CLEANUP_FLOOR);cleanup_obs.append(ob);ob['derivation']='Existing floor panel reused under cleaned room before final floor finishing'
+assign_mat(cleanup_obs,concrete('V2 swept dusty concrete',(.39,.37,.32),22,.88))
 ROTTEN_WALL=concrete('V2 decayed green plaster',(.32,.335,.23),25,.9)
 ROTTEN=concrete('V2 rotten plaster over existing roof',(.29,.30,.24),38,.94)
 for ma in [ROTTEN,ROTTEN_WALL]:
@@ -584,6 +608,20 @@ for ob in mcobs:
  if ob.type!='MESH':continue
  bm=bmesh.new();bm.from_mesh(ob.data);bad=[f for f in bm.faces if sum((ob.matrix_world@v.co).x for v in f.verts)/len(f.verts)>.95];bmesh.ops.delete(bm,geom=bad,context='FACES');bm.to_mesh(ob.data);bm.free()
 MACHINE.location=(3,2,0);MACHINE.scale=(.95,.95,.95);MACHINE.rotation_euler[2]=math.pi/2;tint_textures(mcobs,(.38,.36,.29),.75)
+bpy.context.view_layer.update();machine_vertices=[];machine_faces=[];mi=MACHINE.matrix_world.inverted()
+for ob in mcobs:
+ if ob.type!='MESH':continue
+ base=len(machine_vertices);machine_vertices.extend(mi@ob.matrix_world@v.co for v in ob.data.vertices);machine_faces.extend(tuple(base+i for i in poly.vertices)for poly in ob.data.polygons)
+MACHINE_BVH=BVHTree.FromPolygons(machine_vertices,machine_faces)
+def machine_grips(point):
+ bpy.context.view_layer.update();inv=MACHINE.matrix_world.inverted();goals={}
+ for side,dy in [('R',.15),('L',-.15)]:
+  hit=None
+  for z in [.8,.7,.9,.6]:
+   origin=Vector((point.x-3,point.y-.65+dy,z));local,distance_normal,face,distance=MACHINE_BVH.ray_cast(inv@origin,(inv.to_3x3()@Vector((1,0,0))).normalized(),10)
+   if local is not None:hit=MACHINE.matrix_world@local;break
+  goals[side]=hit if hit is not None else Vector((point.x-.53,point.y-.65+dy,.8))
+ return goals
 ruin_back,rbobs=asset('gallery-wall','ruin',(0,7.1,0),scale=(2.17,1,1.05));assign_mat(rbobs,ROTTEN_WALL)
 for pos in [(-2.7,3.8,0),(2.9,4.8,0)]:asset('steam-pipe-run','ruin',pos,scale=(.7,.7,1.1),rot=math.pi/2)
 for i in range(9):
@@ -615,7 +653,7 @@ def pose(c,kind,t=0,expr=2):
  for b in arm.pose.bones:b.rotation_quaternion=(1,0,0,0);b.location=(0,0,0);b.scale=(1,1,1)
  arm.pose.bones['head'].rotation_quaternion=Quaternion((0,0,1),.04*math.sin(t*3))
  breath=.008*math.sin(t*3)
- goals={'R':(-.22,-.04,.89+breath),'L':(.22,-.04,.89+breath)};palms={'R':(0,-.1,-1),'L':(0,-.1,-1)}
+ goals={'R':(-.34,-.04,.93+breath),'L':(.34,-.04,.93+breath)};palms={'R':(0,-.1,-1),'L':(0,-.1,-1)}
  if kind=='cross':goals={'R':(.24,-.16,1.32),'L':(-.24,-.25,1.37)};palms={'R':(.2,1,.3),'L':(-.2,1,-.1)}
  elif kind in ['dismiss','remote']:goals['R']=(-.37,-.25,1.57+.025*math.sin(t*4));palms['R']=(0,0,1)
  elif kind=='shrug':goals={'R':(-.48,-.17,1.47+.025*math.sin(t*3)),'L':(.48,-.17,1.47+.025*math.sin(t*3))};palms={'R':(0,0,1),'L':(0,0,1)}
@@ -662,6 +700,30 @@ def path_at(frame,keys):
   if a<=frame<=b:
    u=(frame-a)/(b-a);return Vector(av).lerp(Vector(bv),u*u*(3-2*u))
 
+def path_distance_at(frame,keys):
+ distance=0.0
+ for (a,av),(b,bv)in zip(keys,keys[1:]):
+  if frame<=a:break
+  u=min(1,(frame-a)/(b-a));distance+=(Vector(bv)-Vector(av)).length*u*u*(3-2*u)
+ return distance
+
+def locomotion_legs(c,distance):
+ # A planted stance and lifted swing derived from the travelled distance, so the
+ # downloaded deform rig does not glide as its root crosses the room quickly.
+ arm=c['arm'];stride=.70;phase=distance/stride;depth=.08+.015*math.sin(math.pi*phase)**2;c['root'].location.z=-depth;arm.pose.bones['spine'].rotation_quaternion=Quaternion((1,0,0),.08);bpy.context.view_layer.update()
+ for sd,offset in [('L',0),('R',1)]:
+  q=(phase+offset)%2
+  along=(q-.5)*stride if q<1 else (1.5-(q-1))*stride-stride
+  lift=0.0 if q<1 else .22*math.sin(math.pi*(q-1))
+  # Initial rear stance is near full extension; correct the measured left sole
+  # penetration locally without raising the already planted opposite foot.
+  if sd=='L':lift+=.013*max(0,1-distance/.35)
+  th=arm.pose.bones['thigh_'+sd];calf=arm.pose.bones['calf_'+sd];foot=arm.pose.bones['foot_'+sd];hip=th.bone.head_local.copy();ankle=foot.bone.head_local+Vector((0,along,depth+lift));delta=ankle-hip;l1=th.bone.length;l2=calf.bone.length;dist=min(delta.length,l1+l2-.0002);axis=delta.normalized();ankle=hip+axis*dist;hint=Vector((0,-1,0));perp=(hint-axis*hint.dot(axis)).normalized();a=(l1*l1-l2*l2+dist*dist)/(2*dist);knee=hip+axis*a+perp*math.sqrt(max(0,l1*l1-a*a))
+  for b,a0,a1 in [(th,hip,knee),(calf,knee,ankle)]:
+   rest=(b.bone.tail_local-b.bone.head_local).normalized();rotation=rest.rotation_difference((a1-a0).normalized())@b.bone.matrix_local.to_quaternion();b.matrix=Matrix.Translation(a0)@rotation.to_matrix().to_4x4();bpy.context.view_layer.update()
+  foot.matrix=Matrix.Translation(ankle)@foot.bone.matrix_local.to_quaternion().to_matrix().to_4x4();bpy.context.view_layer.update()
+ return depth
+
 SPEC=json.load(open(ROOT.parent/'shared/reference_spec.json'));shots=SPEC['shots']
 ALL_DYNAMIC=[H['root'],F['root'],BROOM,REMOTE,wreck,wreck2,roof]
 def stage(frame,force_shot=None):
@@ -676,6 +738,11 @@ def stage(frame,force_shot=None):
  for c in [H,F]:vis(c['root'],False);c['root'].scale=(1,1,1);c['root'].rotation_euler=(0,0,0);c['root'].location=(0,0,0)
  for rr in [BROOM,REMOTE]:vis(rr,False)
  for rr in [wreck,wreck2]+DEBRIS:vis(rr,True)
+ vis(CLEANUP_FLOOR,287<=frame<346 and sid in [12,13])
+ for ob in OLD_RUIN_FLOORS:ob.hide_render=frame>=287
+ for ob in ruobs:
+  if ob.name.startswith('debris'):ob.hide_render=frame>=287
+  elif ob.name.startswith('racking'):ob.hide_render=frame>=326
  roof.location=(0,1,4.54);fixture.location=(0,1,0)
  for ob in OLD_ROOFS:ob.matrix_world=OLD_ROOF_BASE[ob.name].copy()
  MACHINE.location=(3,2,0);wreck.location=(-1.9,-1.7,0);wreck2.location=(-2.5,2.0,0)
@@ -712,6 +779,7 @@ def stage(frame,force_shot=None):
   groups('street','park');vis(road,False)
   for sw in SIDEWALKS:vis(sw,False)
   hero((0,-3.6,0),0,'cross' if sid==2 else 'dismiss' if sid==4 else 'shrug' if sid==6 else 'idle',0 if sid in [2,4,6] else 1);camera((.15,-6.0,1.7),(0,-3.6,1.70),48 if sid in [2,4] else 38);CAM.data.dof.aperture_fstop=2.4
+  if sid==8:camera((.15,-6.0,1.7),(0,-3.6,1.58),38);CAM.data.dof.aperture_fstop=2.4
  elif sid==7:
   groups('street','factory');camera((8,-13+smooth,3.0),(-.3,1.5,3),27)
  elif sid==9:
@@ -725,21 +793,29 @@ def stage(frame,force_shot=None):
  elif sid in [12,13]:
   groups('ruin');camera((.2,-6.0,2.4),(0,2.4,1.95),23)
   if frame<282:
-   pt=path_at(frame,[(263,(.50,-2.2,0)),(269,(.40,1.2,0)),(275,(.25,5.2,0)),(278,(1.65,2.8,0)),(281,(2.15,-.15,0))]);yaw=math.pi*min(1,max(0,(frame-263)/3)) if frame<=275 else math.pi*(1-(frame-275)/6)
-   hero(pt,yaw,'sweep',2);vis(BROOM,True);GROUPS['props'].hide_render=False;bpy.context.view_layer.update();BROOM.location=H['root'].matrix_world@Vector((-.05,-.42,.015));axis=H['root'].matrix_world.to_3x3()@Vector((.12,.18,1)).normalized();BROOM.rotation_euler=Vector((0,0,1)).rotation_difference(axis).to_euler();bpy.context.view_layer.update()
+   keys=[(263,(.50,-2.2,0)),(269,(.40,1.2,0)),(275,(.25,5.2,0)),(278,(1.65,2.8,0)),(281,(2.15,-.15,0))];pt=path_at(frame,keys);yaw=math.pi*min(1,max(0,(frame-263)/3)) if frame<=275 else math.pi*(1-(frame-275)/6)
+   hero(pt,yaw,'sweep',2);depth=locomotion_legs(H,path_distance_at(frame,keys));vis(BROOM,True);GROUPS['props'].hide_render=False;bpy.context.view_layer.update();BROOM.location=H['root'].matrix_world@Vector((-.05,-.42,.015+depth));axis=H['root'].matrix_world.to_3x3()@Vector((.12,.18,1)).normalized();BROOM.rotation_euler=Vector((0,0,1)).rotation_difference(axis).to_euler();bpy.context.view_layer.update()
    for side,height in [('R',1.20),('L',1.02)]:
     world=BROOM.location+axis*height;local=H['arm'].matrix_world.inverted()@world;arm_target(H,side,local,(1 if side=='L' else -1,-.2,-.3),(1 if side=='L' else -1,0,0))
   elif frame<292:
-   hero((.65,3.8,.65*math.sin((frame-282)/10*math.pi)),0,'reach',2);vis(BROOM,True);GROUPS['props'].hide_render=False;bpy.context.view_layer.update();hand=H['arm'].matrix_world@H['arm'].pose.bones['hand_R'].head;BROOM.location=hand+Vector((0,0,1.35));BROOM.rotation_euler=(0,math.pi,0)
-   target=H['arm'].matrix_world.inverted()@(hand+Vector((0,0,.12)));arm_target(H,'L',target,(1,-.2,-.3),(1,0,0),1.1)
-  elif frame<300:
-   q=(frame-292)/7;motion=Vector((math.sin(.18),-math.cos(.18),0))*q*6.6;wreck.location=Vector((-1.9,-1.7,0))+motion;bpy.context.view_layer.update();pt=wreck.matrix_world@Vector((0,2.85,0));hero(pt,.18,'push',2);bpy.context.view_layer.update()
+   leap=math.sin((frame-282)/10*math.pi);hero((.65,3.8,.65*leap),0,'reach',2);vis(BROOM,True);GROUPS['props'].hide_render=False
+   for sd,thigh_angle in [('R',-.55),('L',.45)]:
+    H['arm'].pose.bones['thigh_'+sd].rotation_quaternion=Quaternion((1,0,0),thigh_angle*leap);H['arm'].pose.bones['calf_'+sd].rotation_quaternion=Quaternion((1,0,0),.90*leap)
+   bpy.context.view_layer.update();hand=H['arm'].matrix_world@H['arm'].pose.bones['hand_R'].head;axis=Vector((.45,0,-.893)).normalized();BROOM.location=hand-axis*1.35;BROOM.rotation_euler=Vector((0,0,1)).rotation_difference(axis).to_euler();bpy.context.view_layer.update()
+   target=H['arm'].matrix_world.inverted()@(hand+axis*.22);arm_target(H,'L',target,(1,-.2,-.3),(1,0,0),1.1)
+  elif frame<294:
+   hero((-.55,-.1,-.3385),-.5,'kneel',2)
+  elif frame<301:
+   pt=path_at(frame,[(294,(3.0,1.4,0)),(300,(3.0,3.2,0))]);MACHINE.location=pt;grips=machine_grips(pt);actor_x=(grips['R'].x+grips['L'].x)/2-.46
+   hero((actor_x,pt.y-.65,-.3385),math.pi/2,'kneel',2)
+   for side,target in grips.items():arm_target(H,side,H['arm'].matrix_world.inverted()@target,(1 if side=='L'else -1,-.2,-.3),(0,0,1),1.1)
+  elif frame<311:
+   MACHINE.location=(3,3.2,0);q=(frame-301)/9;motion=Vector((math.sin(.18),-math.cos(.18),0))*q*6.6;wreck.location=Vector((-1.9,-1.7,0))+motion;bpy.context.view_layer.update();pt=wreck.matrix_world@Vector((0,2.55,0));hero(pt,.18,'push',2);crouch_contact(H,.05,.15);bpy.context.view_layer.update()
    for side,dx in [('R',-.18),('L',.18)]:
-    target=wreck.matrix_world@Vector((dx,2.26,1.02));arm_target(H,side,H['arm'].matrix_world.inverted()@target,(1 if side=='L'else -1,-.2,-.3),(0,-1,0),1.1)
+    target=wreck.matrix_world@Vector((dx,2.26,.96));arm_target(H,side,H['arm'].matrix_world.inverted()@target,(1 if side=='L'else -1,-.2,-.3),(0,-1,0),1.1)
   elif frame<319:
-   vis(wreck,False);vis(wreck2,frame<310);pt=path_at(frame,[(300,(3.0,1.4,0)),(307,(3.0,4.3,0)),(313,(1.8,4.5,0)),(318,(-4.6,4.5,0))]);MACHINE.location=pt;hero((pt.x-1.2,pt.y-.65,-.3385),math.pi/2,'kneel',2);bpy.context.view_layer.update()
-   for side,dy in [('R',.15),('L',-.15)]:
-    target=Vector((pt.x-.76,pt.y-.65+dy,.71));arm_target(H,side,H['arm'].matrix_world.inverted()@target,(1 if side=='L'else -1,-.2,-.3),(0,0,1),1.1)
+   vis(wreck,False);vis(wreck2,False);pt=path_at(frame,[(311,(3.0,3.2,0)),(314,(1.8,4.5,0)),(318,(-4.6,4.5,0))]);MACHINE.location=pt;grips=machine_grips(pt);actor_x=(grips['R'].x+grips['L'].x)/2-.46;hero((actor_x,pt.y-.65,-.3385),math.pi/2,'kneel',2);bpy.context.view_layer.update()
+   for side,target in grips.items():arm_target(H,side,H['arm'].matrix_world.inverted()@target,(1 if side=='L'else -1,-.2,-.3),(0,0,1),1.1)
   elif frame<336:
    vis(wreck,False);vis(wreck2,False);vis(MACHINE,False);pt=path_at(frame,[(319,(-2.5,4.3,0)),(330,(-2.5,1.4,0)),(335,(-2.5,1.4,0))]);hero(pt,0,'walk'if frame<330 else'idle',2)
   else:

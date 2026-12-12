@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "variant": "V2_FREE_ASSET",
+  "status": "source frozen for complete native candidate rendering; final full video QA pending",
+  "source": {
+    "candidate_builder": "V2/build_r07_candidate.py",
+    "canonical_builder_target": "V2/build.py",
+    "builder_sha256": "5b6382299ad4fab761e7975de46866026107fe97f572ff9e4f281c6308b9f29c",
+    "face_generator_candidate": "V2/make_face_texture_r07_candidate.py",
+    "face_generator_canonical_target": "V2/make_face_texture.py",
+    "face_generator_sha256": "1955b9d5655ec4fd9d15a79995747ab5c3420d3e66fb40dc3942749f2b44321f",
+    "face_output_paths": [
+      "V2/assets/hero_face_paint_r07.png",
+      "V2/assets/friend_face_paint_r07.png"
+    ],
+    "asset_lock": "shared/tools/asset_locks_V2.json"
+  },
+  "final_native_scene": {
+    "path": null,
+    "sha256": null,
+    "embedded_source_sha256": null,
+    "status": "not yet rendered/saved for this freeze; do not substitute diagnostic no-bake scenes"
+  },
+  "latest_diagnostic_scene": {
+    "path": "V2/jump_landing_final_r07/V2_FREE_ASSET.blend",
+    "sha256": "cfd58ece3c96fe8599c4a200ef5da11d2678c5726e6f67e726018b5b7bf00886",
+    "expected_embedded_source_sha256": "5b6382299ad4fab761e7975de46866026107fe97f572ff9e4f281c6308b9f29c",
+    "no_bake": true,
+    "purpose": "two jump/landing stills287293; not standalone animated final"
+  },
+  "runtime_geometry_audit": {
+    "scene_path": "V2/character_final_r07/V2_FREE_ASSET.blend",
+    "embedded_source_sha256": "f7f12ca5742595f9bf6c328e017e0a8dc7281327c8d0be01471303c50b1dfc74",
+    "difference_from_release": "only later pose branches: initial ankle263 and jump/landing282\u2013293; model geometry/materials/source inventory unchanged",
+    "mesh_objects": 573,
+    "unique_existing_model_sources": 39,
+    "missing_mesh_source": 0,
+    "missing_mesh_license": 0,
+    "license_lock_mismatches": 0,
+    "packed_images": 195,
+    "images": 195,
+    "preserved_source_actions_fake_user": 9,
+    "diagnostic_film_actions": 0,
+    "report": "V2/release_evidence/V2_R07_RELEASE_SCENE_PROVENANCE.json"
+  },
+  "asset_counts": {
+    "downloaded_original_model_candidates": 57,
+    "used_unique_original_models": 39,
+    "unused_downloaded_candidates": 18,
+    "authored_model_sources": 0,
+    "authored_face_paint_atlases": 2,
+    "shared_environment_sky": 1,
+    "used_manifest": "V2/USED_ASSET_MANIFEST.json"
+  },
+  "evidence": {
+    "mixed_source_cleanup_clip": {
+      "path": "V2/motion_verified_r07/CLEANUP_263_335_R07.mp4",
+      "frame_sources": "V2/motion_verified_r07/FRAME_PROVENANCE.json",
+      "not_exact_final_freeze": true
+    },
+    "highfive_clip": {
+      "path": "V2/motion_verified_r07/HIGHFIVE_582_599_R07.mp4",
+      "launch_source_sha256_reported": "27588bea1ef130c424420ad8add07b162eb3aae0d687581970be9223ee78198d",
+      "same_source_scene_independently_verified": "V2/motion_r07_floor_timing_fix/V2_FREE_ASSET.blend",
+      "own_saved_scene_available": false,
+      "not_exact_final_freeze": true
+    },
+    "torso_final_stills": {
+      "directory": "V2/character_final_r07",
+      "frames": [
+        24,
+        168,
+        270,
+        589
+      ],
+      "builder_sha256": "f7f12ca5742595f9bf6c328e017e0a8dc7281327c8d0be01471303c50b1dfc74"
+    },
+    "jump_landing_final_stills": {
+      "directory": "V2/jump_landing_final_r07",
+      "frames": [
+        287,
+        293
+      ],
+      "builder_sha256": "5b6382299ad4fab761e7975de46866026107fe97f572ff9e4f281c6308b9f29c"
+    },
+    "auxiliary_isolation": {
+      "directory": "V2/aux_r07",
+      "fully_baked_scene_test": true,
+      "hero145_visual": "only hero on alpha",
+      "park155_visual": "park without hero",
+      "warehouse157_visual": "warehouse without hero/park",
+      "validation_report": "V2/aux_r07/SEMANTIC_AUX_VALIDATION.json",
+      "must_rerender_for_release_camera": true
+    }
+  },
+  "measured_costs": {
+    "local_partial_ledger": "V2/LOCAL_MEASURED_RESOURCE_LEDGER.json",
+    "github_final_costs": "pending parent run metrics",
+    "asset_search_active_time": null,
+    "coding_active_time": null,
+    "tokens": null,
+    "credits": null
+  },
+  "quality_status": "focused root-cause fixes verified as labeled; no claim that entire video matches source or final 3-round QA is complete"
+}

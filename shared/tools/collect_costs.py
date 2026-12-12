@@ -47,6 +47,21 @@ def numeric_summary(rows, field, method='sum'):
     return {'value': result, 'covered_records': len(numbers), 'total_records': len(rows)}
 
 
+def classify_runner_job(name, role):
+    """Allocate measured job wall time once, including per-variant cache warmup."""
+    is_asset_prep = name.startswith('prepare_assets (')
+    variant = next((v for v in ('V1', 'V2')
+                    if ', ' + v + ')' in name or '(' + v + '-' in name
+                    or (is_asset_prep and '(' + v + ')' in name)), None)
+    category = ('common_' + role if role in ('canary', 'renderer_benchmark')
+                else variant if variant else 'common_plan_assembly')
+    component = ('asset_preparation' if is_asset_prep else
+                 'render' if name.startswith('render (') else
+                 'plan' if name == 'plan' else
+                 'assembly' if name.startswith('assemble') else 'workflow_other')
+    return variant, category, component
+
+
 def load_ledger(qa_root, additional_receipts=()):
     errors = []
     api_runs = {}
@@ -132,6 +147,8 @@ def load_ledger(qa_root, additional_receipts=()):
         records.append(record)
 
     api_jobs = []
+    execution_index = {}
+    inherited_api_aliases = []
     workflows = []
     for run_id, metadata in sorted(api_runs.items()):
         role = metadata.get('role', 'variant_production')
@@ -143,23 +160,43 @@ def load_ledger(qa_root, additional_receipts=()):
         completed = []
         for job in jobs:
             name = job['name']
-            variant = next((v for v in ('V1', 'V2') if ', ' + v + ')' in name or '(' + v + '-' in name), None)
-            category = ('common_' + role if role in ('canary', 'renderer_benchmark')
-                        else variant if variant else 'common_plan_assembly')
+            variant, category, component = classify_runner_job(name, role)
             start, end = timestamp(job.get('started_at')), timestamp(job.get('completed_at'))
             created = timestamp(job.get('created_at'))
             queue_seconds = ((start - created).total_seconds() if created and start and job.get('status') != 'queued' else None)
             elapsed = (end - start).total_seconds() if job.get('status') == 'completed' and start and end else None
             if elapsed is not None:
                 completed.append(job)
-            api_jobs.append({'run_id': run_id, 'api_job_id': job['id'], 'run_attempt': job.get('run_attempt', metadata.get('run_attempt')),
-                             'name': name, 'variant': variant, 'allocation_category': category, 'stage': stage,
+            # GitHub failed-only reruns expose inherited successful jobs with new
+            # API IDs/run_attempt but unchanged execution times, runner and steps.
+            # Those aliases are not a second execution or a second charge.
+            execution_key = None
+            if elapsed is not None:
+                execution_key = (run_id, name, job.get('started_at'), job.get('completed_at'),
+                                 job.get('runner_id'), job.get('head_sha'), job.get('conclusion'),
+                                 hashlib.sha256(json.dumps(job.get('steps', []), sort_keys=True).encode()).hexdigest())
+                if execution_key in execution_index:
+                    original = execution_index[execution_key]
+                    alias = {'run_id': run_id, 'api_job_id': job['id'], 'run_attempt': job.get('run_attempt'),
+                             'canonical_api_job_id': original['api_job_id'], 'name': name,
+                             'reported_elapsed_seconds': elapsed,
+                             'reason': 'Inherited completed execution has identical name, start/end, runner, commit, conclusion and step timing/content; no new execution.'}
+                    inherited_api_aliases.append(alias)
+                    original['inherited_api_job_aliases'].append(alias)
+                    continue
+            record = {'run_id': run_id, 'api_job_id': job['id'], 'run_attempt': job.get('run_attempt', metadata.get('run_attempt')),
+                             'name': name, 'variant': variant, 'allocation_category': category,
+                             'component': component, 'stage': stage,
                              'status': job['status'], 'conclusion': job.get('conclusion'),
                              'created_utc_api': job.get('created_at'), 'queue_seconds_api': queue_seconds,
                              'started_utc_api': job.get('started_at'), 'completed_utc_api': job.get('completed_at'),
                              'runner_job_elapsed_seconds': elapsed,
+                             'inherited_api_job_aliases': [],
                              'status_history': metadata.get('job_status_history', {}).get(str(job['id']), []),
-                             'note': 'Actual runner-job elapsed time includes setup, command execution and artifact transfer. Incomplete jobs have no final cost yet.'})
+                             'note': 'Actual runner-job elapsed time includes setup, command execution and artifact transfer. Incomplete jobs have no final cost yet.'}
+            api_jobs.append(record)
+            if execution_key is not None:
+                execution_index[execution_key] = record
         all_complete = bool(jobs) and len(completed) == len(jobs)
         complete_span = ((max(timestamp(j['completed_at']) for j in completed) -
                           min(timestamp(j['started_at']) for j in completed)).total_seconds()) if all_complete else None
@@ -188,6 +225,14 @@ def load_ledger(qa_root, additional_receipts=()):
                       'runner_job_elapsed_seconds': numeric_summary(rows, 'runner_job_elapsed_seconds'),
                       'note': 'Sum of completed runner-job elapsed seconds. Do not add command totals to this value.'}
                      for key, rows in sorted(runner_groups.items())]
+    runner_component_groups = defaultdict(list)
+    for row in api_jobs:
+        runner_component_groups[(row['allocation_category'], row['stage'], row['component'])].append(row)
+    runner_component_totals = [
+        {'allocation_category': key[0], 'stage': key[1], 'component': key[2],
+         'runner_job_elapsed_seconds': numeric_summary(rows, 'runner_job_elapsed_seconds'),
+         'note': 'Breakdown of runner_totals; do not add this value to aggregate runner totals or command receipts.'}
+        for key, rows in sorted(runner_component_groups.items())]
     experiments = {}
     experiment_paths = list(qa_root.rglob('renderer_benchmark.json')) + list(additional_receipts)
     default_canary = qa_root.parent / 'infra/canary_download/canary_output/receipt.json'
@@ -222,6 +267,8 @@ def load_ledger(qa_root, additional_receipts=()):
     return {'schema': 1, 'generated_utc': datetime.now(timezone.utc).isoformat(), 'status': 'MEASURED_PARTIAL_LEDGER_NOT_FINAL_COST_CLAIM',
             'definitions': {'receipt_deduplication': ['run_id', 'run_attempt', 'variant_job_id', 'source_id'],
                             'common_costs': 'Canary, renderer comparison experiments, workflow planning and assembly are accounted separately from V1/V2 production commands.',
+                            'asset_preparation_jobs': 'prepare_assets (V1)/(V2) cache warmup jobs are charged to the corresponding variant with component asset_preparation. API job wall time is counted once; component totals are a breakdown, not extra cost.',
+                            'github_failed_retry_aliases': 'GitHub may reissue inherited successful jobs under new API IDs and attempt numbers. Completed entries with identical run, name, start/end, runner, commit, conclusion and steps describe one execution; aliases are retained but excluded from cost totals.',
                             'independent_variants': 'All method-specific failed/probe/preview/final work remains charged to its method; no selective removal of inconvenient runs.',
                             'parallelism': 'Summed runner/command times are resource consumption. Per-workflow elapsed spans are separate. Project elapsed wall time is unavailable without a task-start/end telemetry record.'},
             'unavailable_telemetry': {'token_count': None, 'credit_consumption': None, 'billed_github_minutes': None,
@@ -230,7 +277,9 @@ def load_ledger(qa_root, additional_receipts=()):
                                       'reason': 'No corresponding metered source was provided. No values inferred from output length or job durations.'},
             'command_receipts': records, 'command_totals': command_totals,
             'common_experiment_breakdowns': list(experiments.values()),
-            'github_runner_jobs': api_jobs, 'runner_totals': runner_totals, 'workflow_elapsed': workflows,
+            'github_runner_jobs': api_jobs, 'runner_totals': runner_totals,
+            'github_inherited_api_aliases_excluded': inherited_api_aliases,
+            'runner_component_totals': runner_component_totals, 'workflow_elapsed': workflows,
             'duplicate_receipt_copies_excluded': sum(len(x) - 1 for x in duplicates.values()),
             'conflicting_receipts': conflicts, 'rejected_unproven_receipts': rejected, 'read_errors': errors}
 

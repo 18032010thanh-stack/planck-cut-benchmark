@@ -1,0 +1,59 @@
+{
+  "scope": "Exact current candidate sweep branch evaluated on saved corrected gait scene. Only explicitly requested frames. Actual imported floor polygon BVH rays; no assumed plane. Geometry/rig diagnostic, not a full rendered-motion quality pass.",
+  "scene": "/workspace/scratch/2a63329d9da4/project/V2/gait_and_final_r07/V2_FREE_ASSET.blend",
+  "scene_sha256": "7514af39c56ebb3f20686e2543e9a3ffbd1ca2b9a15c37c60c305f4a40367bf3",
+  "source": "project/V2/build_r07_candidate.py",
+  "source_sha256": "4abedb324554a016c28d36a2646bb47596934e304ed6b2dce8d62f74935c582b",
+  "floor_objects": [
+    {
+      "name": "Separated existing ruin floor",
+      "polygon_count": 140,
+      "world_z_min": 0.0,
+      "world_z_max": 0.0
+    }
+  ],
+  "frames": [
+    {
+      "frame": 263,
+      "root_location": [
+        0.5,
+        -2.200000047683716,
+        -0.07999999821186066
+      ],
+      "root_yaw": 0.0,
+      "distance_along_path_m": 0.0,
+      "feet": {
+        "L": {
+          "weighted_vertex_count": 1049,
+          "floor_hit_count": 1049,
+          "min_world_z": 0.0032313913106918335,
+          "max_world_z": 0.13956888020038605,
+          "min_clearance_to_actual_floor_m": 0.0032313913106918335,
+          "max_clearance_to_actual_floor_m": 0.13956888020038605,
+          "vertices_below_floor_more_than_2mm": 0,
+          "floor_z_min": -9.5367431640625e-07,
+          "floor_z_max": 1.9073486328125e-06
+        },
+        "R": {
+          "weighted_vertex_count": 1032,
+          "floor_hit_count": 1032,
+          "min_world_z": -0.0012030452489852905,
+          "max_world_z": 0.1083153784275055,
+          "min_clearance_to_actual_floor_m": -0.0012030452489852905,
+          "max_clearance_to_actual_floor_m": 0.10831442475318909,
+          "vertices_below_floor_more_than_2mm": 0,
+          "floor_z_min": -1.9073486328125e-06,
+          "floor_z_max": 9.5367431640625e-07
+        }
+      },
+      "joint_connection_errors_m": {
+        "thigh_calf_L": 6.848052318737541e-07,
+        "calf_foot_L": 2.1696418193818683e-07,
+        "thigh_calf_R": 5.693725697559952e-07,
+        "calf_foot_R": 9.06402249678704e-08
+      }
+    }
+  ],
+  "saved_or_rendered": false,
+  "file_unchanged": true
+}
