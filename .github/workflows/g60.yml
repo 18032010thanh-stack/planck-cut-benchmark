@@ -1,0 +1,44 @@
+name: Gravity 60 | Blender
+on:
+  push:
+    branches: [codex-g60-d6e3d1a]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        span: ['1034 1053']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install distribution Blender
+        run: |
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install --no-install-recommends -y blender python3-cairo python3-numpy python3-pil ffmpeg fonts-dejavu-core > /dev/null
+          blender -v | head -3
+      - name: Draw cels, post and verify
+        env:
+          TEST: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          read first last <<< "${{ matrix.span }}"
+          mkdir -p deliver
+          blender -b -t 3 --python-exit-code 1 -P render.py -- "$first" "$last" 1920 frames | tee deliver/log.txt
+          test "$(find frames -name '*.png' | wc -l)" = "$((last-first+1))"
+          ffmpeg -v error -framerate 30 -start_number "$first" -i frames/f%04d.png -c:v libx264 -preset veryfast -crf 13 -pix_fmt yuv420p -color_primaries bt709 -colorspace bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 -movflags +faststart "deliver/g$first.mp4"
+          ffprobe -v error -show_streams "deliver/g$first.mp4" > deliver/meta.txt
+          grep -q "^nb_frames=$((last-first+1))$" deliver/meta.txt
+          cp "frames/f$(printf '%04d' "$first").png" deliver/
+          sha256sum deliver/*.mp4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g60-${{ matrix.span }}
+          path: deliver/
+          retention-days: 5
+          compression-level: 0
