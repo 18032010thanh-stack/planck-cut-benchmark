@@ -1,25 +1,21 @@
 {
-  "request_id": "foundation-native-v1-r01",
+  "request_id": "full-preview-dual-r01",
   "authorized": true,
-  "stage": "probe",
+  "stage": "preview",
   "variants": [
-    "V1"
-  ],
-  "frames": [
-    24,
-    220,
-    489,
-    588
+    "V1",
+    "V2"
   ],
   "total_frames": 599,
   "fps": 24,
-  "width": 1080,
-  "height": 1920,
-  "samples": 32,
-  "chunk_frames": 50,
-  "max_parallel": 2,
+  "width": 360,
+  "height": 640,
+  "samples": 16,
+  "chunk_frames": 60,
+  "max_parallel": 12,
   "threads": 4,
-  "probe_frames_per_job": 4,
+  "save_blend_once": true,
+  "auxiliary_render": true,
   "variant_config": {
     "V1": {
       "builder": "V1/build.py",
@@ -32,11 +28,31 @@
         ]
       ],
       "extra_arguments": [
-        "--save-blend",
         "--engine",
         "CYCLES"
       ]
+    },
+    "V2": {
+      "builder": "V2/build.py",
+      "prepare_commands": [
+        [
+          "python",
+          "shared/tools/prepare_assets.py",
+          "--variant",
+          "V2"
+        ],
+        [
+          "python",
+          "V2/make_face_texture.py"
+        ]
+      ],
+      "extra_arguments": [
+        "--engine",
+        "CYCLES",
+        "--denoise"
+      ]
     }
   },
-  "reuse_run_ids": []
+  "reuse_run_ids": [],
+  "notes": "Full599 frame diagnostic low-resolution preview. Same controlled Cycles CPU4threads/OIDN/adaptiveprofile for both. Does not satisfy native final graphical QA."
 }

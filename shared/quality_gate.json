@@ -5,31 +5,70 @@
     "motion": "NOT_REVIEWED",
     "full_preview": "NOT_REVIEWED",
     "evidence": [
-      "V1/evidence/probes_r02/frame_0024.png",
-      "V1/evidence/cycles_frame24.png"
+      "V1/evidence/contact_r07/contact_sheet.jpg",
+      "V1/evidence/probes_r08/frame_0024.png",
+      "V1/evidence/probes_r08/frame_0489.png",
+      "V1/evidence/probes_r08/frame_0516.png",
+      "V1/evidence/probes_r08/frame_0555.png",
+      "V1/evidence/probes_r08/frame_0574.png"
     ],
     "unresolved": [
-      "Atframe24 eyes/mouth are cheerful instead of skeptical closed-eyes frown",
-      "Crossedforearms form a sharp X ratherthan natural cross with hands over opposite biceps",
-      "Reaction background overbright/road visible instead of defocused treepark",
-      "Head is too broad and angular relative reference; corrective pass underway"
-    ]
+      "Rear car clipped on right; front car order reversed; car hood occludes desk; chair placement missing from desk composition",
+      "Rear head, OTS obstruction, perfect-shot distance, true kneeling and back-facing broom action, high-angle planar foreshortening need global fixes",
+      "Face contour angular; blanket retains peach area and pillows arranged differently"
+    ],
+    "review_record": "qa/round1_all_shots_review.json"
   },
   "V2": {
     "graphics": "FAIL",
     "motion": "NOT_REVIEWED",
     "full_preview": "NOT_REVIEWED",
     "evidence": [
-      "V2/probe/frame_0024.png",
-      "V2/probe/frame_0220.png"
+      "V2/all_shots_r05/frame_0007.png",
+      "V2/all_shots_r05/frame_0024.png",
+      "V2/all_shots_r05/frame_0047.png",
+      "V2/all_shots_r05/frame_0060.png",
+      "V2/all_shots_r05/frame_0082.png",
+      "V2/all_shots_r05/frame_0105.png",
+      "V2/all_shots_r05/frame_0135.png",
+      "V2/all_shots_r05/frame_0168.png",
+      "V2/all_shots_r05/frame_0194.png",
+      "V2/all_shots_r05/frame_0220.png",
+      "V2/all_shots_r05/frame_0255.png",
+      "V2/all_shots_r05/frame_0270.png",
+      "V2/all_shots_r05/frame_0288.png",
+      "V2/all_shots_r05/frame_0310.png",
+      "V2/all_shots_r05/frame_0343.png",
+      "V2/all_shots_r05/frame_0358.png",
+      "V2/all_shots_r05/frame_0391.png",
+      "V2/all_shots_r05/frame_0423.png",
+      "V2/all_shots_r05/frame_0439.png",
+      "V2/all_shots_r05/frame_0461.png",
+      "V2/all_shots_r05/frame_0489.png",
+      "V2/all_shots_r05/frame_0516.png",
+      "V2/all_shots_r05/frame_0540.png",
+      "V2/all_shots_r05/frame_0555.png",
+      "V2/all_shots_r05/frame_0574.png",
+      "V2/all_shots_r05/frame_0588.png"
     ],
     "unresolved": [
-      "Character shoulder/arm deformation and low crossed-arm placement",
-      "Face UV mapping and contour artifacts; wrong head silhouette",
-      "Outdoor reaction background is street/sky instead of tree park",
-      "Ruin room proportions/roof/mezzanine/windows and floor-debris density differ materially",
-      "Process exit137 after two probes; memory/per-shot render scope needs correction"
-    ]
+      "Balcony fully hides conversation; foreground power rack largely hides high-five",
+      "Two-storey office/balcony pit garage differs from single warehouse box; replacement imported components underway",
+      "Car framing/order opposite reference; chair obstructs monitor/desk",
+      "Exterior excessively dark; ruin has active ceiling lamps, clean sparse floor and uniform green roof; clean room overbright; wooden/orange bed and blank screen mismatch",
+      "Kneeling legs sink; sweep faces camera; renovation and debris stages need motion review"
+    ],
+    "review_record": "qa/round1_all_shots_review.json"
   },
-  "updated_utc": "2026-12-12T16:16:42.395402+00:00"
+  "updated_utc": "2026-12-12T16:38:00.593709+00:00",
+  "retracted_findings": [
+    {
+      "finding": "Frame24 should have a closed-eye frown",
+      "correction": "Exact reference frame24 has closed eyes and a wide white grin. Earlier root QA instruction was incorrect and was corrected before finalproduction."
+    },
+    {
+      "finding": "Any diagonal X crossing is wrong",
+      "correction": "Reference arms cross diagonally high on chest; opposite hands grip biceps. Low straight cross and splayed open hands remain wrong."
+    }
+  ]
 }

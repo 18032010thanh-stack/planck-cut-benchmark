@@ -65,6 +65,7 @@ def main():
     p.add_argument('--picture-master',required=True);p.add_argument('--reference-audio',required=True)
     p.add_argument('--output',required=True);p.add_argument('--variant',choices=['V1','V2'],required=True)
     p.add_argument('--no-captions',action='store_true');p.add_argument('--crf',type=int,default=16)
+    p.add_argument('--preview',action='store_true',help='Finish a lower-resolution full-timeline diagnostic preview; never label it final')
     p.add_argument('--hero-plates',help='Directory containing own RGBA frames0141 through0161')
     p.add_argument('--hero-plate',help='Own static RGBA hero0155; reported limitation versus animated sequence')
     p.add_argument('--park-plate',help='Own clean park155 with identical S08 camera')
@@ -72,22 +73,28 @@ def main():
     p.add_argument('--effects-spec',default=str(BASE/'reference_effects.json'))
     a=p.parse_args();started=time.monotonic();out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
     work=out.parent/(out.stem+'_finish');work.mkdir(exist_ok=True)
-    spec=json.loads((BASE/'reference_spec.json').read_text());overlay=work/'title_overlay.png';title_overlay(overlay)
+    spec=json.loads((BASE/'reference_spec.json').read_text());overlay=work/'title_overlay.png'
     captions=work/'captions.ass';write_ass(captions,spec)
     fontsrc=Path('/usr/share/fonts/truetype/artifacts/montserrat/Montserrat_700Bold.ttf')
     if fontsrc.exists() and not (BASE/'fonts/Montserrat_700Bold.ttf').exists():shutil.copy2(fontsrc,BASE/'fonts/Montserrat_700Bold.ttf')
     master_info=metadata(a.picture_master)
     master_video=next(x for x in master_info['streams'] if x['codec_type']=='video')
     assert int(master_video['nb_frames'])==599, 'Picture master must contain all599 rendered frames'
-    assert (int(master_video['width']),int(master_video['height']))==(1080,1920)
+    width,height=int(master_video['width']),int(master_video['height'])
+    if a.preview:
+        assert width*16==height*9 and width>=180 and width%2==0 and height%2==0
+        assert 'PREVIEW' in out.stem.upper(), 'A diagnostic preview must be labelled PREVIEW in its filename'
+    else:
+        assert (width,height)==(1080,1920), 'Final delivery requires native1080x1920'
     assert master_video['avg_frame_rate']=='24/1'
+    title_overlay(overlay,width,height)
     plate_root=Path(a.picture_master).parent
     hero_sequence=a.hero_plates or (str(plate_root/'hero_plates') if (plate_root/'hero_plates').is_dir() else None)
     hero_static=a.hero_plate or (str(plate_root/'hero_plate_0155.png') if (plate_root/'hero_plate_0155.png').exists() else None)
     park_plate=a.park_plate or str(plate_root/'park_plate_0155.png')
     warehouse_plates=a.warehouse_plates or (str(plate_root/'warehouse_plates') if (plate_root/'warehouse_plates').is_dir() else None)
     effects_spec=json.loads(Path(a.effects_spec).read_text())
-    processor=CandidateEffects(1080,1920,effects_spec,hero_sequence,hero_static,park_plate,warehouse_plates)
+    processor=CandidateEffects(width,height,effects_spec,hero_sequence,hero_static,park_plate,warehouse_plates)
     typographic=work/'picture_with_type.mp4'
     filt=f'[0:v][1:v]overlay=shortest=1'
     if not a.no_captions:filt+=f",ass=filename='{captions.as_posix()}':fontsdir='{(BASE/'fonts').as_posix()}'"
@@ -96,7 +103,7 @@ def main():
     filt+='[picture]'
     # Candidate frames are streamed; only the transition and impact span is
     # modified in Python. The native sequence is not expanded to599 PNG files.
-    command=['ffmpeg','-v','warning','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','pipe:0',
+    command=['ffmpeg','-v','warning','-f','rawvideo','-pix_fmt','rgb24','-s',f'{width}x{height}','-r','24','-i','pipe:0',
              '-loop','1','-framerate','24','-i',str(overlay),'-filter_complex',filt,'-map','[picture]','-an',
              '-c:v','libx264','-preset','medium','-threads','4','-crf',str(a.crf),'-pix_fmt','yuv420p','-r','24',
              '-frames:v','599','-movflags','+faststart','-y',str(typographic)]
@@ -115,7 +122,7 @@ def main():
                     '-c','copy','-movflags','+faststart','-y',str(out)],check=True)
     info=metadata(out);v=next(x for x in info['streams'] if x['codec_type']=='video');au=next(x for x in info['streams'] if x['codec_type']=='audio')
     assert int(v['nb_frames'])==599
-    assert (int(v['width']),int(v['height']))==(1080,1920)
+    assert (int(v['width']),int(v['height']))==(width,height)
     assert v['avg_frame_rate']=='24/1'
     assert abs(float(au['duration'])-25.007891)<0.001
     subprocess.run(['ffmpeg','-v','error','-i',str(out),'-f','null','-'],check=True)
@@ -126,7 +133,8 @@ def main():
     receipt={'variant':a.variant,'output':out.name,'sha256':sha(out),'bytes':out.stat().st_size,
              'picture_master_sha256':sha(a.picture_master),'reference_audio_source_sha256':sha(a.reference_audio),
              'audio_packet_hash':audio_hashes[0],'audio_payload_identical_to_supplied_reference':True,
-             'picture_frames':599,'fps':24,'resolution':[1080,1920],
+             'picture_frames':599,'fps':24,'resolution':[width,height],
+             'deliverable_type':'DIAGNOSTIC_FULL_TIMELINE_PREVIEW' if a.preview else 'NATIVE_RESOLUTION_FINAL_CANDIDATE',
              'video_duration':float(v['duration']),'audio_duration':float(au['duration']),
              'container_duration':float(info['format']['duration']),
              'postproduction':'Own Blender RGBA hero and clean park plates, measured two-stage dissolve, global renovation flash, procedural scene-only impact burst, newly typeset title/captions. No reference picture pixels used.',

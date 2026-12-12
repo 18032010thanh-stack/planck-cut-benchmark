@@ -36,7 +36,7 @@
       "skin": "light peach",
       "hair": "short angular dark-brown top with irregular front hairline",
       "clothes": "bright red hoodie, dark red shadow planes, charcoal/grey loose trousers, white grey outlined shoes",
-      "expression": "skeptical closed eyes and frown to delighted wide eyes and smile",
+      "expression": "At exact frame24: closed eyelids and a broad white grin; later open-eyed pleased smile, eyes-squeezed grimace at194, delighted jackpot and high-five. Exact frame references take precedence over inferred emotion labels.",
       "proportion": "stylized large head; preserve head/body silhouette and black contour thickness"
     },
     "friend": {
@@ -137,7 +137,7 @@
       "id": "S07",
       "start": 118,
       "end": 154,
-      "action": "Exterior grey industrial warehouse with large shutter and narrow door; slow approach/pan",
+      "action": "Exterior grey industrial warehouse with large shutter and narrow door; slow approach/pan. Own-render hero begins fading over warehouse141–150; background begins warehouse-to-park dissolve152–161.",
       "camera": "three-quarter corner view across road; wires diagonal above",
       "assets": [
         "warehouse",
@@ -154,7 +154,7 @@
       "id": "S08",
       "start": 155,
       "end": 185,
-      "action": "Crossdissolve to smiling hero: It's perfect",
+      "action": "Warehouse-to-park background dissolve finishes161 behind already-visible smiling hero; It’s perfect. Hero medium view, arms at sides.",
       "camera": "front medium closeup; outdoor pole and crossing signal behind",
       "assets": [
         "hero_front",
@@ -377,7 +377,7 @@
       "id": "S23",
       "start": 582,
       "end": 599,
-      "action": "Both heroes highfive in finishedgarage with bench andloosedumbbellsforeground; quick whiteflash pulses nearend",
+      "action": "Both heroes in facing profiles high-five; frame588 is pre-contact, contact/impact589–597 with black/gray high-contrast burst; normal color returns598.",
       "camera": "wide medium low interior",
       "assets": [
         "hero",
@@ -499,6 +499,10 @@
     {
       "change": "S13 ends366; S14 starts367 under residual flash",
       "evidence": "Exact reference frame audit by shared QA; first clear exterior368."
+    },
+    {
+      "change": "Corrected exact hero expression and measured two-stage dissolve/high-five impact",
+      "evidence": "Direct exact-frame reference audit24,141–161,194,588–599; see reference_effects.json and quality_gate.retracted_findings"
     }
   ]
 }

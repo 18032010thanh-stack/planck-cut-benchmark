@@ -1038,7 +1038,8 @@
     "download_url": "https://tevy.dev/models/supercar/v2/lod0.glb",
     "download_sha256": "60b2270427220e045af1fa8368b9107021c473178045eb8fa2395698b4e183ab",
     "local_file": "assets/tevy/supercar.glb",
-    "status": "used"
+    "status": "rejected_alternate",
+    "rejection_reason": "NSX open targa and existing desk monitor used in final current scene."
   },
   {
     "slug": "race-tyre-stack",
@@ -1168,7 +1169,8 @@
     "download_url": "https://tevy.dev/models/desktop-monitor/v1/lod0.glb",
     "download_sha256": "9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac",
     "local_file": "assets/tevy/desktop-monitor.glb",
-    "status": "used"
+    "status": "rejected_alternate",
+    "rejection_reason": "NSX open targa and existing desk monitor used in final current scene."
   },
   {
     "slug": "rumpled-single-bed",
@@ -1349,6 +1351,20 @@
     "file": "assets/nissan_gtr_r35.glb",
     "sha256": "dd608ba7de5d39914e093159e50d4293753f133ff12d880cc4a585538ce49506",
     "status": "used",
-    "modifications": "Lossless buffer/texture compatibility decode; silver paint, physically smoked glass, wing width adjustment, custom lower red trim. Original car geometry, wheels, interior and lights preserved."
+    "modifications": "Lossless compatibility decode; silver paint, cabin glass tint. Original body, wheels, interior/lights retained; authored V1 moderate wing and red lower trim (verified mirror has no source spoiler)."
+  },
+  {
+    "slug": "honda_nsx_1990",
+    "name": "Honda NSX 1990",
+    "author": "Lexyc16",
+    "source": "https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d",
+    "download": "https://raw.githubusercontent.com/edwinpaul121/Deliverift-Midnight-Noodles/eea34776a150fd4a3a6f44f6de560d2ac35797f5/public/models/car-meridian-sprint.glb",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence": "assets/honda_nsx_1990_SOURCE.json",
+    "file": "assets/honda_nsx_1990.glb",
+    "sha256": "16828f079ff8581ed716b1cb5253d27cdaf35cbf95116fa11fbf628d1f44f379",
+    "status": "used",
+    "modifications": "Existing roof/glass edited to open targa; body white and authored V1 red seats; normalization and scale. Original source body, wheel, cabin and closed headlight state retained."
   }
 ]

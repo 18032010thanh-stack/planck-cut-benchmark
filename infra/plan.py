@@ -1,6 +1,7 @@
 """Freeze one explicitly requested dual-method render workload for GitHub Actions."""
 import hashlib,json,os,re,sys
 from pathlib import Path
+from reuse_policy import scene_dependencies,quality,freeze_approvals
 
 def sha(path):
  h=hashlib.sha256()
@@ -33,23 +34,32 @@ for base in ['V1','V2','shared','infra']:
  if Path(base).exists():
   for f in sorted(Path(base).rglob('*')):
    if f.is_file() and not any(x in f.parts for x in ['__pycache__','outputs','cache','artifacts']):
-    if f.suffix in ('.py','.json','.sh','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
+    if f.suffix in ('.py','.json','.sh','.cjs','.mjs','.wasm','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
 source_id=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
-variant_source_ids={}
+variant_source_ids={};variant_dependency_hashes={}
 for variant in r['variants']:
- dependency={k:v for k,v in source.items() if k.startswith(variant+'/') or k.startswith('shared/') or k in ['infra/setup_blender.sh','infra/render_job.py']}
- quality={k:r[k] for k in ['fps','width','height','samples']}
- quality['variant_config']=r.get('variant_config',{}).get(variant,{})
- variant_source_ids[variant]=hashlib.sha256(json.dumps({'files':dependency,'quality':quality},sort_keys=True).encode()).hexdigest()
+ dependency=scene_dependencies(source,r,variant);variant_dependency_hashes[variant]=dependency
+ variant_source_ids[variant]=hashlib.sha256(json.dumps({'files':dependency,'quality':quality(r,variant)},sort_keys=True).encode()).hexdigest()
+approved_reuse=freeze_approvals(r,source,variant_source_ids,dependency_hashes=variant_dependency_hashes)
+assert type(r.get('auxiliary_render',False)) is bool
+assert type(r.get('save_blend_once',False)) is bool
 jobs=[]
 for variant in r['variants']:
  chunk=r['chunk_frames'] if r['stage']!='probe' else max(1,r.get('probe_frames_per_job',len(frames)))
- selected_frames=r.get('render_frames',{}).get(variant,frames)
- assert selected_frames and all(f in frames for f in selected_frames)
+ reused={f for approval in approved_reuse if approval['variant']==variant for f in approval['frames']}
+ assert reused<=set(frames), 'Reuse approvals must belong to this request timeline'
+ selected_frames=r.get('render_frames',{}).get(variant,[f for f in frames if f not in reused])
+ assert selected_frames and all(type(f) is int and f in frames for f in selected_frames)
+ selected_frames=sorted(set(selected_frames))
+ assert not reused.intersection(selected_frames), 'A frame cannot be both newly rendered and selectively reused'
  for i in range(0,len(selected_frames),chunk):
   selected=selected_frames[i:i+chunk]
-  jobs.append({'id':f'{variant}-{i//chunk:03d}','variant':variant,'frames':selected,'start':selected[0],'end':selected[-1]})
-plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_ids':variant_source_ids,'jobs':jobs,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
+  jobs.append({'id':f'{variant}-{i//chunk:03d}','variant':variant,'frames':selected,'start':selected[0],'end':selected[-1],
+               'auxiliary':bool(r.get('auxiliary_render',False) and 155 in selected),
+               'save_scene':bool(r.get('save_blend_once',False) and i==0)})
+plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_ids':variant_source_ids,
+      'dependency_schema':2,'variant_dependency_hashes':variant_dependency_hashes,'approved_reuse':approved_reuse,
+      'jobs':jobs,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
 output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'parallel':r['max_parallel'],'stage':r['stage'],'request_id':r['request_id']}
 if os.environ.get('GITHUB_OUTPUT'):

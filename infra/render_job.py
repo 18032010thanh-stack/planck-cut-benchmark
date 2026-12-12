@@ -6,7 +6,7 @@ p=argparse.ArgumentParser();p.add_argument('--job',required=True);a=p.parse_args
 plan=json.loads(Path('render_plan.json').read_text());r=plan['request'];job=next(x for x in plan['jobs'] if x['id']==a.job)
 out=Path('render_output')/job['variant']/job['id'];out.mkdir(parents=True,exist_ok=True)
 variant=r.get('variant_config',{}).get(job['variant'],{})
-receipt={'id':job['id'],'variant':job['variant'],'stage':r['stage'],'request_id':r['request_id'],'source_id':plan['variant_source_ids'][job['variant']],'global_plan_id':plan['source_id'],'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'git_sha':os.environ.get('GITHUB_SHA'),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'expected_frames':job['frames'],'width':r['width'],'height':r['height'],'samples':r['samples'],'fps':r['fps'],'cpu_count':os.cpu_count(),'status':'RUNNING','frames':[]}
+receipt={'id':job['id'],'variant':job['variant'],'stage':r['stage'],'request_id':r['request_id'],'source_id':plan['variant_source_ids'][job['variant']],'global_plan_id':plan['source_id'],'run_id':os.environ.get('GITHUB_RUN_ID'),'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'git_sha':os.environ.get('GITHUB_SHA'),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'expected_frames':job['frames'],'width':r['width'],'height':r['height'],'samples':r['samples'],'fps':r['fps'],'cpu_count':os.cpu_count(),'status':'RUNNING','frames':[],'auxiliary_requested':bool(job.get('auxiliary')),'auxiliary_files':[],'scene_files':[]}
 started=time.monotonic();prep=0;exit_code=1
 try:
  t=time.monotonic()
@@ -16,7 +16,14 @@ try:
  prep=time.monotonic()-t
  cmd=['blender','-b','-t',str(r.get('threads',4)),'--python',variant.get('builder',f"{job['variant']}/build.py"),'--','--output',str(out),'--start',str(job['start']),'--end',str(job['end']),'--width',str(r['width']),'--height',str(r['height']),'--samples',str(r['samples'])]
  if r['stage']=='probe' or len(job['frames'])!=job['end']-job['start']+1:cmd+=['--probe',','.join(map(str,job['frames']))]
- cmd+=variant.get('extra_arguments',[])
+ extra=list(variant.get('extra_arguments',[]))
+ if r.get('save_blend_once'):
+  if job['variant']=='V1':
+   extra=[x for x in extra if x!='--save-blend']
+   if job.get('save_scene'):extra.append('--save-blend')
+  elif not job.get('save_scene'):extra.append('--no-save-blend')
+ if job.get('auxiliary') and '--hero-plate' not in extra:extra.append('--hero-plate')
+ cmd+=extra
  if os.environ.get('GITHUB_ACTIONS')=='true':cmd=['xvfb-run','-a']+cmd
  receipt['command']=cmd
  with (out/'blender.log').open('w') as log:
@@ -32,6 +39,19 @@ try:
    image.load();assert image.size==(r['width'],r['height']),f'{path}: wrong dimensions'
   receipt['frames'].append({'frame':frame,'path':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
  receipt['missing_frames']=sorted(set(job['frames'])-{x['frame'] for x in receipt['frames']})
+ for path in sorted(out.glob('*.blend')):
+  receipt['scene_files'].append({'path':path.name,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+ if job.get('save_scene'):assert receipt['scene_files'],'Missing requested packed Blender scene'
+ if job.get('auxiliary'):
+  expected_aux=[f'hero_plates/frame_{f:04d}.png' for f in range(141,162)]+['park_plate_0155.png']+[f'warehouse_plates/frame_{f:04d}.png' for f in range(155,162)]
+  for relative in expected_aux:
+   path=out/relative;assert path.exists(),f'Missing own-render auxiliary pass {relative}'
+   with Image.open(path) as im:
+    im.load();assert im.size==(r['width'],r['height']),f'Incorrect plate dimensions: {relative}'
+    if relative.startswith('hero_plates/'):
+     assert im.mode=='RGBA',f'Hero plate must be RGBA: {relative}'
+     alpha=im.getchannel('A').getextrema();assert alpha[0]==0 and alpha[1]>0,f'Hero plate lacks transparent background or visible hero: {relative}'
+   receipt['auxiliary_files'].append({'path':relative,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'width':r['width'],'height':r['height']})
  assert exit_code==0,f'Blender exited {exit_code}'
  assert not receipt['missing_frames'],f"Missing {receipt['missing_frames']}"
  receipt['status']='TECHNICAL_PASS_VISUAL_NOT_REVIEWED'
