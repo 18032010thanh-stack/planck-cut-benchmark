@@ -1,0 +1,51 @@
+name: Stop superseded Dream House renderer experiment
+on:
+  push:
+    branches: [dream-house-dual-20261212]
+    paths: [.github/workflows/dream-house-stop-benchmark.yml]
+permissions: {}
+jobs:
+  stop-experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Stop only the pinned over-budget experiment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, urllib.request, urllib.error
+          repo = '18032010thanh-stack/planck-cut-benchmark'
+          run_id = 48999627652
+          expected_commit = '083e376e11dffb783da664c87cddd8bbce7af0f7'
+          base = f'https://api.github.com/repos/{repo}/actions/runs/{run_id}'
+          headers = {'Accept': 'application/vnd.github+json',
+                     'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'X-GitHub-Api-Version': '2026-03-10'}
+          def request(url, method='GET'):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=30)
+          with request(base) as response:
+              run = json.load(response)
+          assert run['head_sha'] == expected_commit, 'Pinned experiment commit mismatch'
+          assert run['head_branch'] == 'dream-house-dual-20261212', 'Pinned branch mismatch'
+          if run['status'] == 'completed':
+              print(json.dumps({'run_id':run_id, 'action':'none_already_completed', 'conclusion':run['conclusion']}))
+          else:
+              started = datetime.datetime.fromisoformat(run['run_started_at'].replace('Z','+00:00'))
+              elapsed = (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds()
+              assert elapsed > 3600, 'Experiment has not exceeded the reviewed one-hour budget'
+              try:
+                  with request(base + '/cancel', 'POST') as response:
+                      assert response.status == 202
+                  print(json.dumps({'run_id':run_id, 'action':'normal_cancellation_requested', 'elapsed_seconds':elapsed,
+                                    'reason':'Superseded renderer experiment exceeded one hour without returned comparison artifact; actual Cycles production is established.'}))
+              except urllib.error.HTTPError as error:
+                  if error.code != 409:
+                      raise
+                  with request(base) as response:
+                      current = json.load(response)
+                  assert current['status'] == 'completed', 'Cancellation conflict on a still-active experiment'
+                  print(json.dumps({'run_id':run_id, 'action':'none_completed_during_request', 'conclusion':current['conclusion']}))
+          PY
