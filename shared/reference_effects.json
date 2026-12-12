@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "fps": 24,
+  "frame_count": 599,
+  "frame_numbering": "one-based; timestamp=(frame-1)/24",
+  "source_pixels_in_output": false,
+  "measurement": "Reference RGB decoded at270x480 for scalar measurements; frame contacts visually inspected. No reference bitmap is used by the renderer or postprocessor.",
+  "dissolve": {
+    "observed": "Hero alone fades over warehouse141–150. Park replaces warehouse152–161; hero remains opaque. Title remains opaque throughout.",
+    "hero_alpha": {
+      "141": 0.1,
+      "142": 0.2,
+      "143": 0.3,
+      "144": 0.4,
+      "145": 0.5,
+      "146": 0.6,
+      "147": 0.7,
+      "148": 0.8,
+      "149": 0.9,
+      "150": 1,
+      "151": 1,
+      "152": 1,
+      "153": 1,
+      "154": 1,
+      "155": 1,
+      "156": 1,
+      "157": 1,
+      "158": 1,
+      "159": 1,
+      "160": 1,
+      "161": 1
+    },
+    "background_alpha": {
+      "141": 0,
+      "142": 0,
+      "143": 0,
+      "144": 0,
+      "145": 0,
+      "146": 0,
+      "147": 0,
+      "148": 0,
+      "149": 0,
+      "150": 0,
+      "151": 0,
+      "152": 0.1,
+      "153": 0.2,
+      "154": 0.3,
+      "155": 0.4,
+      "156": 0.5,
+      "157": 0.6,
+      "158": 0.7,
+      "159": 0.8,
+      "160": 0.9,
+      "161": 1
+    },
+    "hero_chroma_measured_141_150": [
+      0.1003,
+      0.2063,
+      0.3075,
+      0.4067,
+      0.5079,
+      0.6104,
+      0.7109,
+      0.8079,
+      0.9096,
+      1.0
+    ],
+    "background_least_squares_measured_151_161": [
+      0.04473,
+      0.10475,
+      0.20015,
+      0.29839,
+      0.39879,
+      0.49929,
+      0.59857,
+      0.70199,
+      0.80043,
+      0.89865,
+      1.0
+    ],
+    "estimation_notes": "Hero red-chroma ROI native-scaled[113,300,151,360], normalized frame140→150. Background least-squares fit excludes title and central actor; residual151=.04473 includes camera drift. Reconstructed intended ramps are linear ten-frame fades.",
+    "required_passes": [
+      "hero_plates/frame_0141.png through frame_0161.png RGBA, isolated actor with S08 camera",
+      "park_plate_0155.png RGB/RGBA, identical camera and actor hidden",
+      "warehouse_plates/frame_0155.png through frame_0161.png, continued S07 camera"
+    ],
+    "implementation": "Use own main warehouse frames141–154 and own continued S07 camera plates155–161, blend to own clean park plate, then composite own isolated hero141–161. The same timeline/alpha data applies to both independent variants.",
+    "remaining_difference": "Outgoing camera movement after154 is held for seven frames because main shot switches to S08 at155. An optional independently rendered warehouse tail can remove this limitation."
+  },
+  "renovation_flash": {
+    "observed": "Global pale-white wash includes title/captions357–367; solidwhite364–365, exterior scene begins367, clear368.",
+    "target_rgb": [
+      252,
+      252,
+      252
+    ],
+    "alpha": {
+      "357": 0.01587302,
+      "358": 0.13492063,
+      "359": 0.28571429,
+      "360": 0.43253968,
+      "361": 0.57936508,
+      "362": 0.72619048,
+      "363": 0.86507937,
+      "364": 1.0,
+      "365": 1.0,
+      "366": 0.66666667,
+      "367": 0.32539683
+    },
+    "measurement_method": "Median originally-black title glyph pixels divided by solidwhite frame364 value252; full title/scene are washed together.",
+    "order": "after title and captions"
+  },
+  "impact": {
+    "observed": "Scene-only black/gray anime impact589–597 with expanding radial wedges; normal scene returns598. Title remains full-color and unflashed. Gray plateau RGB~210. Repeated pairs589/590,592/593,595/596.",
+    "threshold": 78,
+    "vertical_bias": 145,
+    "light_value": 210,
+    "center_normalized": [
+      0.53,
+      0.49
+    ],
+    "ray_angles_degrees": [
+      -173,
+      -152,
+      -137,
+      -117,
+      -96,
+      -76,
+      -57,
+      -39,
+      -18,
+      3,
+      23,
+      43,
+      65,
+      86,
+      109,
+      131,
+      151,
+      171
+    ],
+    "frames": {
+      "589": {
+        "polarity": "negative",
+        "outer_radius_height": 0.18,
+        "inner_radius_height": 0.014,
+        "ray_value": 210,
+        "repeat_previous": false
+      },
+      "590": {
+        "polarity": "negative",
+        "outer_radius_height": 0.18,
+        "inner_radius_height": 0.014,
+        "ray_value": 210,
+        "repeat_previous": true
+      },
+      "591": {
+        "polarity": "negative",
+        "outer_radius_height": 0.23,
+        "inner_radius_height": 0.018,
+        "ray_value": 210,
+        "repeat_previous": false
+      },
+      "592": {
+        "polarity": "positive",
+        "outer_radius_height": 0.76,
+        "inner_radius_height": 0.075,
+        "ray_value": 0,
+        "repeat_previous": false
+      },
+      "593": {
+        "polarity": "positive",
+        "outer_radius_height": 0.76,
+        "inner_radius_height": 0.075,
+        "ray_value": 0,
+        "repeat_previous": true
+      },
+      "594": {
+        "polarity": "positive",
+        "outer_radius_height": 1.12,
+        "inner_radius_height": 0.22,
+        "ray_value": 0,
+        "repeat_previous": false
+      },
+      "595": {
+        "polarity": "negative",
+        "outer_radius_height": 1.35,
+        "inner_radius_height": 0.28,
+        "ray_value": 210,
+        "repeat_previous": false
+      },
+      "596": {
+        "polarity": "negative",
+        "outer_radius_height": 1.35,
+        "inner_radius_height": 0.28,
+        "ray_value": 210,
+        "repeat_previous": true
+      },
+      "597": {
+        "polarity": "negative",
+        "outer_radius_height": 2.2,
+        "inner_radius_height": 0.81,
+        "ray_value": 210,
+        "repeat_previous": false
+      }
+    },
+    "order": "before title and captions",
+    "inference": "The original impact shader is unknown. Binary scene posterization with vertical exposure bias and procedural radial wedges is an approximation to the observed visual grammar; it is not claimed to reproduce the original shader. All silhouettes and lighting derive from each own Blender render."
+  },
+  "candidate_exterior_cut_fix": {
+    "enabled": false,
+    "reason": "Shared shot specification and both builders corrected to first exterior frame367; no duplicated candidate frame is needed."
+  },
+  "audio": "Retain complete original AAC stream byte-identically for both variants; video remains599 frames24fps, full audio25.007891seconds."
+}

@@ -1,0 +1,145 @@
+{
+  "shared_runtime_files": [
+    {
+      "path": "shared/tools/prepare_assets.py",
+      "bytes": 6487,
+      "sha256": "c630f6f3bd083df52ff04d222cfc5c343021644e9e6225425a77d872b40ce0c7"
+    },
+    {
+      "path": "shared/tools/decode_glb.cjs",
+      "bytes": 8899,
+      "sha256": "c357ed1c3edd8b9dcef5fd76e671e2405b6c30bff8c70c4c5dc5055061eea7cd"
+    },
+    {
+      "path": "shared/tools/asset_locks_V1.json",
+      "bytes": 7658,
+      "sha256": "61d22de88520fd351f7d14bb7fd86865a3bfd2126d7ae9f8ae3272cb526767fa"
+    },
+    {
+      "path": "shared/tools/asset_locks_V2.json",
+      "bytes": 17260,
+      "sha256": "ffb7d576d7a8eb343470271903b7b8d1c55040c9da611d417985e1eee571f697"
+    },
+    {
+      "path": "shared/tools/vendor/meshopt_decoder.cjs",
+      "bytes": 29330,
+      "sha256": "4c1796248648750fc5154e7b83aa26b15f01d0c4c703d3f26bc1248a30e4256a"
+    },
+    {
+      "path": "shared/tools/vendor/basis_transcoder.cjs",
+      "bytes": 57529,
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1"
+    },
+    {
+      "path": "shared/tools/vendor/basis_transcoder.wasm",
+      "bytes": 527333,
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a"
+    },
+    {
+      "path": "shared/tools/vendor/DEPENDENCIES.json",
+      "bytes": 1695,
+      "sha256": "ccdcfe1f8ddc7db80d8eaaeddca8462ad07a21c36d717227cca48a90649ad137"
+    },
+    {
+      "path": "shared/tools/vendor/meshoptimizer_LICENSE.md",
+      "bytes": 1079,
+      "sha256": "f03037ca7bad1e3eb7f4a63fa6084a8baabd5ba30d3c239a9a7f35705d873e26"
+    },
+    {
+      "path": "shared/tools/vendor/basisu_LICENSE",
+      "bytes": 11347,
+      "sha256": "065fcf48d6af21c0b75e23be5ed5753aee75c892e1c2cf178fa6736305614a5c"
+    },
+    {
+      "path": "shared/tools/vendor/THREE_LICENSE",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "shared/tools/blender_memory.py",
+      "bytes": 4019,
+      "sha256": "2acb55e39e0c382ffa5168866eb9036a12d71b1a8b803c9dbdf60548939ad79e"
+    },
+    {
+      "path": "shared/tools/post_effects.py",
+      "bytes": 10722,
+      "sha256": "a679515e61247f61fffb8b30a418d4f5b69ba15a878b50edc75bb2abb451c507"
+    },
+    {
+      "path": "shared/reference_effects.json",
+      "bytes": 6462,
+      "sha256": "da0a9c2d4945232ab942a3c8f638e22f5836c1cfe2370dd1d8287737134b6513"
+    },
+    {
+      "path": "shared/finish_video.py",
+      "bytes": 9323,
+      "sha256": "7b0f8a0f329b779ed03176dc083cd3ae78f150b3e24e07e7565c3dd063044ce9"
+    }
+  ],
+  "variant_source_and_provenance_files": [
+    "V1/build.py",
+    "V1/assets_manifest.json",
+    "V2/build.py",
+    "V2/make_face_texture.py",
+    "V2/assets/manifest_downloaded.json",
+    "V2/assets/modern-house_LICENSE.txt",
+    "V2/assets/mansion_LICENSE.txt",
+    "V2/assets/convertible_LICENSE.txt",
+    "V1/assets/nissan_gtr_r35_LICENSE.json",
+    "V1/assets/nissan_gtr_r35_SOURCE.json",
+    "V1/assets/nissan_gtr_r35_ATTRIBUTION.txt",
+    "V2/assets/nissan_gtr_r35_LICENSE.json",
+    "V2/assets/nissan_gtr_r35_SOURCE.json",
+    "V2/assets/nissan_gtr_r35_ATTRIBUTION.txt"
+  ],
+  "runtime_shared_bytes": 700224,
+  "prepare_commands": {
+    "V1": [
+      [
+        "python",
+        "shared/tools/prepare_assets.py",
+        "--variant",
+        "V1"
+      ]
+    ],
+    "V2": [
+      [
+        "python",
+        "shared/tools/prepare_assets.py",
+        "--variant",
+        "V2"
+      ],
+      [
+        "python",
+        "V2/make_face_texture.py"
+      ]
+    ]
+  },
+  "not_needed_in_git": [
+    "V1/assets/tevy/*.glb",
+    "V1/assets/tevy/decoded/*.glb",
+    "V1/assets/spectral_gt_rs.glb",
+    "V2/assets/*.glb",
+    "V2/assets/decoded/*.glb",
+    "V2/assets/sky.jpg",
+    "V2/assets/hero_face_paint.png",
+    "V2/assets/friend_face_paint.png"
+  ],
+  "custom_data": "V1 custom geometry/rig/animation is authored in V1/build.py. V2 face PNGs are regenerated from V2/make_face_texture.py; no V1 mesh is consumed. Root shared caption/title/audio finishing files remain outside this asset-preparation inventory.",
+  "auxiliary_render_passes": {
+    "purpose": "Reference-matched hero141\u2013150 and warehouse/park152\u2013161 dissolves",
+    "run_policy": "Run explicitly only in one auxiliary GitHub job pervariant, never every foundation probe chunk. No original reference pixels.",
+    "required_outputs": [
+      "hero_plates/frame_0141.png throughframe_0161.png withRGBAtransparentbackground",
+      "park_plate_0155.png cleanS08camera",
+      "warehouse_plates/frame_0155.png throughframe_0161.png continuedS07camera"
+    ],
+    "V1_cli": "--hero-plate-only (builder owns final flag)",
+    "V2_cli": "--hero-plate (builder owns final flag)",
+    "native_final_size": [
+      1080,
+      1920
+    ],
+    "coverage": "All599normalframes arestillrequired; theseadditionalplatesarenot a replacement for main timeline."
+  }
+}

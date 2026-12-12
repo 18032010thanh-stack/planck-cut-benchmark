@@ -15,6 +15,9 @@ p.add_argument('--width',type=int,default=1080);p.add_argument('--height',type=i
 p.add_argument('--samples',type=int,default=32);p.add_argument('--probe',default='')
 p.add_argument('--build-only',action='store_true');p.add_argument('--save-blend',action='store_true')
 p.add_argument('--engine',default='BLENDER_EEVEE_NEXT')
+p.add_argument('--no-denoise',action='store_true')
+p.add_argument('--hero-plate',action='store_true')
+p.add_argument('--hero-plate-only',action='store_true')
 args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 OUT=Path(args.output);OUT.mkdir(parents=True,exist_ok=True)
 started=time.time()
@@ -30,13 +33,15 @@ if args.engine=='BLENDER_EEVEE_NEXT':
     sc.eevee.taa_render_samples=args.samples
     sc.eevee.use_raytracing=False
 else:
-    sc.cycles.samples=args.samples;sc.cycles.use_denoising=True
+    sc.cycles.samples=args.samples;sc.cycles.use_denoising=not args.no_denoise
+    sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.07
 sc.view_settings.view_transform='Standard';sc.view_settings.look='Medium High Contrast' if 'Medium High Contrast' in [i.name for i in sc.view_settings.bl_rna.properties['look'].enum_items] else 'None'
 sc.view_settings.exposure=0;sc.view_settings.gamma=1
 sc.world.use_nodes=True
-wn=sc.world.node_tree.nodes;wn.clear();out=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');sky=wn.new('ShaderNodeTexSky')
-sky.sky_type='NISHITA';sky.sun_elevation=math.radians(38);sky.sun_rotation=math.radians(128);sky.air_density=1.2
-bg.inputs['Strength'].default_value=.35;sc.world.node_tree.links.new(sky.outputs[0],bg.inputs[0]);sc.world.node_tree.links.new(bg.outputs[0],out.inputs[0])
+wn=sc.world.node_tree.nodes;wn.clear();out=wn.new('ShaderNodeOutputWorld');bg=wn.new('ShaderNodeBackground');cloud=wn.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=3.8;cloud.inputs['Detail'].default_value=4
+coord=wn.new('ShaderNodeTexCoord');sc.world.node_tree.links.new(coord.outputs['Normal'],cloud.inputs['Vector'])
+cr=wn.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.48;cr.color_ramp.elements[0].color=(.24,.43,.71,1);cr.color_ramp.elements[1].position=.66;cr.color_ramp.elements[1].color=(.88,.91,.96,1)
+bg.inputs['Strength'].default_value=.65;sc.world.node_tree.links.new(cloud.outputs['Fac'],cr.inputs[0]);sc.world.node_tree.links.new(cr.outputs[0],bg.inputs[0]);sc.world.node_tree.links.new(bg.outputs[0],out.inputs[0])
 
 def mat(name,color,metal=0,rough=.5,emit=0):
     m=bpy.data.materials.new(name);m.diffuse_color=(*color,1);m.use_nodes=True
@@ -104,7 +109,7 @@ _asset_cache={}
 def import_asset(slug,loc=(0,0,0),rot=0,scale=1):
     if slug in _asset_cache:
         r=clone_hierarchy(_asset_cache[slug],'ASSET '+slug,loc,rot);r.scale=(scale,)*3;return r
-    if slug=='spectral_gt_rs':f=BASE/'assets/spectral_gt_rs.glb'
+    if slug in ['nissan_skyline_r34']:f=BASE/'assets'/f'{slug}.glb'
     else:
         f=BASE/'assets/tevy/decoded'/f'{slug}.glb'
         if not f.exists():f=BASE/'assets/tevy'/f'{slug}.glb'
@@ -132,13 +137,13 @@ def clone_hierarchy(source,name,loc,rotation=None):
     return r
 def area(name,loc,target,power,size,color=(1,1,1)):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.shape='DISK';d.size=size;d.color=color;o=bpy.data.objects.new(name,d);sc.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();return o
-bpy.ops.object.light_add(type='SUN',location=(0,0,12));sun=bpy.context.object;sun.name='afternoon sun';sun.data.energy=2.4;sun.data.angle=.12;sun.rotation_euler=(.35,-.55,-.7)
+bpy.ops.object.light_add(type='SUN',location=(0,0,12));sun=bpy.context.object;sun.name='afternoon sun';sun.data.energy=1.45;sun.data.angle=.12;sun.rotation_euler=(.35,-.55,-.7)
 
 class Cartoon:
     """Vector shapes modeled as Blender mesh + curves, articulated without image billboards."""
     def __init__(self,name,loc=(0,0,0),friend=False,back=False):
         self.root=empty(name,loc);self.name=name;self.back=back;skin=TAN if friend else SKIN;cloth=GREEN if friend else RED;lit=GREEN_L if friend else RED_L
-        self.body=empty(name+' torso',parent=self.root)
+        self.body=empty(name+' torso',parent=self.root);self.body.scale.x=1.25
         self.legs=[]
         for side in [-1,1]:
             leg=empty(name+f' leg {side}',(side*.135,0,.76),self.body);self.legs.append(leg)
@@ -154,7 +159,8 @@ class Cartoon:
             poly('hood',[(-.22,1.34),(-.24,1.46),(-.1,1.48),(.1,1.48),(.25,1.39),(.22,1.28),(.02,1.2),(-.12,1.25)],cloth,-.03,self.body,weight=.012)
             poly('hood shade',[(-.18,1.43),(-.08,1.39),(0,1.26),(.14,1.41),(.22,1.37),(.18,1.31),(.02,1.22),(-.13,1.29)],RED_D,-.04,self.body,False)
         self.head=empty(name+' head',(0,-.055,1.41),self.body)
-        for side in [-1,1]:oval('ear',side*.25,.26,.043,.075,skin,0,self.head,True)
+        self.head.scale.x=.60
+        for side in [-1,1]:oval('ear',side*.24,.26,.028,.058,skin,0,self.head,True)
         face=[(-.23,.53),(-.25,.36),(-.24,.16),(-.18,.035),(-.08,-.02),(.08,-.02),(.19,.06),(.25,.2),(.25,.5),(.15,.59),(-.12,.6)]
         poly('head',face,skin,-.01,self.head,weight=.015)
         if not back:
@@ -163,20 +169,21 @@ class Cartoon:
         if friend:hair=[(-.25,.43),(-.3,.60),(-.27,.75),(-.19,.80),(.13,.81),(.26,.75),(.29,.63),(.25,.48),(.16,.5),(.02,.49),(-.1,.54),(-.21,.5)]
         poly('angular hair',hair,HAIR,-.04,self.head,weight=.016)
         poly('hair bevel patch',hair[:5]+[(-.02,.62),(-.2,.60)],HAIR_L,-.045,self.head,False)
-        self.eyes=[];self.mouth=None
+        self.eyes=[];self.eye_inside=[];self.brows=[];self.mouth=None;self.frown=None
         if not back:
             for side in [-1,1]:
                 eye=empty(name+f' eye {side}',(side*.115,-.06,.31),self.head);self.eyes.append(eye)
                 poly('eyelid',[(-.065,.024),(-.055,.038),(.055,.025),(.063,.005),(.04,-.009),(-.055,-.008)],BLACK,0,eye,False)
-                oval('eye sclera',.0,.0,.026,.026,WHITE,-.008,eye)
-                oval('eye pupil',.008,-.001,.016,.024,BLACK,-.012,eye)
-                oval('eye shine',.006,.009,.006,.008,WHITE,-.015,eye)
-                line('brow',[(side*.115-.065,-.064,.4),(side*.115-.02,-.064,.416),(side*.115+.05,-.064,.402)],BLACK,.012,self.head)
+                inside=[oval('eye sclera',.0,.0,.026,.026,WHITE,-.008,eye),oval('eye pupil',.008,-.001,.016,.024,BLACK,-.012,eye),oval('eye shine',.006,.009,.006,.008,WHITE,-.015,eye)];self.eye_inside.append(inside)
+                brow=empty(name+f' brow {side}',(side*.115,-.064,.4),self.head);self.brows.append(brow)
+                line('brow',[(-.065,0,0),(-.02,0,.016),(.05,0,.002)],BLACK,.012,brow)
             line('nose',[(-.014,-.079,.245),(.017,-.079,.23),(.047,-.079,.247)],BLACK,.006,self.head)
             self.mouth=empty('smile',(0,-.07,.125),self.head)
             poly('smiling lips',[(-.13,.054),(-.11,.075),(-.02,.059),(.08,.067),(.13,.049),(.128,.005),(.08,-.026),(-.02,-.038),(-.1,-.01),(-.13,.025)],BLACK,0,self.mouth,False)
             poly('teeth',[(-.105,.049),(-.02,.034),(.085,.044),(.104,.032),(.1,.007),(.055,-.008),(-.025,-.014),(-.09,.005)],WHITE,-.006,self.mouth,False)
-        self.arms=[];self.fore=[];self.hands=[]
+            self.frown=empty('skeptical mouth',(0,-.08,.125),self.head)
+            line('frown mouth',[(-.10,0,.01),(-.07,0,.025),(-.025,0,.034),(.035,0,.032),(.085,0,.014)],BLACK,.009,self.frown)
+        self.arms=[];self.fore=[];self.hands=[];self.openhands=[];self.grips=[]
         for side in [-1,1]:
             a=empty(name+f' upperarm {side}',(side*.29,-.025,1.28),self.body);self.arms.append(a)
             poly('sleeve upper',[(-.095,.035),(.1,.015),(.09,-.34),(.055,-.4),(-.08,-.4),(-.105,-.32)],cloth,0,a,weight=.013)
@@ -184,16 +191,21 @@ class Cartoon:
             fore=empty(name+f' forearm {side}',(0,-.01,-.35),a);self.fore.append(fore)
             poly('sleeve forearm',[(-.084,.03),(.084,.03),(.072,-.25),(.045,-.29),(-.075,-.28)],cloth,-.01,fore,weight=.013)
             hand=empty(name+f' hand {side}',(0,-.025,-.265),fore);self.hands.append(hand)
-            poly('hand',[(-.06,0),(.06,0),(.087,-.075),(.075,-.12),(.046,-.105),(.036,-.059),(.013,-.072),(.024,-.145),(-.012,-.175),(-.041,-.145),(-.05,-.09),(-.069,-.07)],skin,-.01,hand,weight=.009)
-            line('finger crease',[(-.012,-.025,-.08),(-.003,-.025,-.14)],BLACK,.0035,hand)
+            op=empty('open palm',parent=hand);self.openhands.append(op)
+            poly('hand',[(-.06,0),(.06,0),(.087,-.075),(.075,-.12),(.046,-.105),(.036,-.059),(.013,-.072),(.024,-.145),(-.012,-.175),(-.041,-.145),(-.05,-.09),(-.069,-.07)],skin,-.01,op,weight=.009)
+            line('finger crease',[(-.012,-.025,-.08),(-.003,-.025,-.14)],BLACK,.0035,op)
+            grip=empty('curled biceps grip',parent=hand);self.grips.append(grip)
+            poly('curled fingers',[(-.058,0),(.055,0),(.072,-.035),(.055,-.075),(.015,-.10),(-.04,-.092),(-.065,-.055)],skin,-.015,grip,weight=.009)
+            for zz in [-.03,-.052,-.073]:line('grip finger crease',[(-.015,-.027,zz),(.04,-.027,zz+.006)],BLACK,.003,grip)
     def pose(self,f,loc,face_angle=0,gesture='idle',phase=0,scale=1):
         bob=.008*math.sin(phase*5)
         kf(self.root,f,loc=(loc[0],loc[1],loc[2]+bob),rot=(0,0,face_angle),scale=(scale,)*3)
         aa=[-.08,.08];ff=[0,0];legs=[0,0];tilt=0
         if gesture=='dismiss':aa=[1.45,.1];ff=[.8,.05];tilt=-.035
         elif gesture=='shrug':aa=[1.05,-1.05];ff=[1.0,-1.0]
-        elif gesture=='cross':aa=[-.47,.47];ff=[-1.75,1.75]
+        elif gesture=='cross':aa=[-.32,.32];ff=[-1.25,1.25]
         elif gesture=='point':aa=[1.2,.10];ff=[.3,0]
+        elif gesture=='remote':aa=[.1,.08];ff=[2.5,0]
         elif gesture=='head':aa=[2.6,-2.6];ff=[1.3,-1.3]
         elif gesture=='sweep':aa=[-.75,.66];ff=[-.7,-.45];tilt=.04*math.sin(phase*7)
         elif gesture=='jump':aa=[2.9,-2.65];ff=[.08,-.15];legs=[-.3,.35]
@@ -209,9 +221,17 @@ class Cartoon:
             aa=[x+.035*math.sin(phase*4+i)for i,x in enumerate(aa)]
         kf(self.body,f,loc=(0,0,-.4 if gesture=='kneel' else 0),rot=(0,tilt,.0))
         for i in range(2):
-            kf(self.arms[i],f,rot=(0,aa[i],0));kf(self.fore[i],f,rot=(0,ff[i],0));kf(self.legs[i],f,rot=(0,legs[i],0))
-        if self.mouth:kf(self.mouth,f,scale=(1,.999,(.35 if gesture=='cross' else .65)+.25*math.sin(phase*16)**2))
-        for eye in self.eyes:kf(eye,f,scale=(1,1,.12 if int(phase*24)%86 in [0,1,2] else .28 if gesture in ['cross','dismiss','shrug'] else 1))
+            kf(self.arms[i],f,rot=(0,aa[i],0));kf(self.fore[i],f,rot=(0,ff[i],0),scale=(1,1,1.35 if gesture=='cross' else 1));kf(self.legs[i],f,rot=(0,legs[i],0))
+            kf(self.openhands[i],f,scale=(.001,.001,.001)if gesture=='cross'else(1,1,1));kf(self.grips[i],f,scale=(1,1,1)if gesture=='cross'else(.001,.001,.001))
+            wrist=(-1.0*w if i==1 and gesture=='highfiveL' else 1.0*w if i==0 and gesture=='highfiveR' else 0)
+            kf(self.hands[i],f,loc=(0,.03 if gesture=='cross' else -.025,-.265),rot=(0,wrist,0))
+        if self.mouth:kf(self.mouth,f,scale=(.001,.001,.001) if gesture=='cross' else (1,.999,.65+.25*math.sin(phase*16)**2))
+        if self.frown:kf(self.frown,f,scale=(1,1,1) if gesture=='cross' else (.001,.001,.001))
+        closed=int(phase*24)%86 in [0,1,2] or gesture in ['cross','dismiss','shrug']
+        for i,eye in enumerate(self.eyes):
+            kf(eye,f,scale=(1,1,.4 if closed else 1))
+            for ob in self.eye_inside[i]:kf(ob,f,scale=(.001,.001,.001)if closed else(1,1,1))
+        for i,brow in enumerate(self.brows):kf(brow,f,loc=((-1 if i==0 else 1)*.115,-.064,.365 if gesture=='cross' else .4),rot=(0,(.12 if i==0 else -.12) if gesture=='cross' else 0,0))
 
 # OUTDOOR STREET: scale and detail from the reference are bespoke.
 cube('street',(10,1,-.12),(160,9,.2),asphalt)
@@ -224,13 +244,17 @@ for x in [-23,-12,-1,11,22,36,57,68]:
     tr=import_asset('plane-tree',(x,10,0),random.random()*6,.72)
 for x in [-18,-8,4,17,28]:
     tr=import_asset('silver-birch',(x,17,0),random.random()*6,.7)
+# Layered midground crowns hide the city in the front dialogue views.
+for x,y,s in [(5,18,.45),(9,19,.42),(13,18,.46),(6,23,.50),(11,24,.46)]:
+    import_asset('plane-tree',(x,y,0),random.random()*6,s)
+area('soft daylight park fill',(8,3,12),(8,20,5),1800,18,(.84,.91,1))
 for x in [-19,3,24]:import_asset('street-lamp',(x,6,0),math.pi,.9)
 for x in [-18,0,18]:
     cyl('timber utility pole',(x,7,0),(x,7,8),.13,wood)
     cube('power crossarm',(x,7,7.6),(2.2,.16,.16),wood)
 for j in [-.7,0,.7]:line('overhead cable',[(-35,7+j,7.5),(-18,7+j,7.2),(0,7+j,7.5),(18,7+j,7.2),(35,7+j,7.5)],metal,.016)
 for i in range(14):
-    x=-34+i*5;h=4+random.random()*9;y=30+random.random()*8
+    x=-34+i*5;h=4+random.random()*9;y=60+random.random()*20
     cube('distant urban building',(x,y,h/2),(4,5,h),whiteplaster,.03)
     for z in range(2,int(h),2):
         for dx in [-1,0,1]:cube('city window',(x+dx,y-2.52,z),(.5,.03,.8),glass)
@@ -300,33 +324,42 @@ cube('warehouse flat roof rim',(XW,10.8,7.28),(12.5,10.6,.22),charcoal)
 shutter=[]
 for z in [.15+i*.16 for i in range(34)]:shutter.append(cube('rolling shutter slat',(XW-1.6,5.83,z),(6.65,.12,.14),charcoal,.012))
 for xx in [XW-5.15,XW+1.95]:cube('shutter concrete jamb',(xx,5.6,2.8),(.3,.5,5.9),concrete)
-cube('person doorway',(XW+3.4,5.84,1.25),(1.25,.12,2.5),metal,.025)
-cyl('silver door handle',(XW+3.83,5.7,1.1),(XW+3.83,5.55,1.1),.065,silver)
+cube('person doorway',(XW+3.4,5.64,1.25),(1.25,.12,2.5),metal,.025)
+cyl('silver door handle',(XW+3.83,5.55,1.1),(XW+3.83,5.40,1.1),.065,silver)
+cube('warehouse front pavement',(XW,3.9,-.045),(12,3.0,.09),concrete)
+for xx in [XW-9+i*.9 for i in range(6)]:cube('warehouse corner crosswalk',(xx,1,.008),(.5,5,.012),whiteplaster)
 cube('shutter pushbutton casing',(XW+2.35,5.6,1.35),(.16,.08,.25),metal,.02)
 button=mat('push button green',(.07,.35,.08),.2,.25)
 cyl('shutter pushbutton',(XW+2.35,5.5,1.35),(XW+2.35,5.46,1.35),.045,button,24)
-for xx in [XW-5.8,XW-4.0,XW-2.2,XW-.4,XW+1.4,XW+3.2,XW+5.0]:window(xx,5.82,6.3,1.5,.8,charcoal)
+for xx in [XW-5.8,XW-4.0,XW-2.2,XW-.4,XW+1.4,XW+3.2,XW+5.0]:window(xx,5.68,6.3,1.5,.8,charcoal)
 
 # GARAGE: common layout for ruin and renovated state, staged at X=100.
 G=100
 garage_before=set(bpy.data.objects)
 floor=cube('garage slab',(G,5,-.12),(10,13,.24),floor_dirty)
+cube('garage exterior apron',(G,-8,-.10),(13,14,.2),concrete)
+cube('garage entry lintel',(G,-1.5,4.95),(10,.3,1.7),concrete)
+for xx in [G-4.35,G+4.35]:cube('garage entry side wall',(xx,-1.5,2.0),(1.3,.3,4.0),concrete)
+for xx in [G-6,G,G+7]:import_asset('plane-tree',(xx,-19,0),random.random()*6,.55)
 walls=[cube('back plaster wall',(G,11.5,2.9),(10,.25,5.8),dirty),cube('left plaster wall',(G-5,5,2.9),(.25,13,5.8),dirty),cube('right window sill wall',(G+5,5,1),(.25,13,2),dirty)]
 roof_old=[]
 for i in range(6):
     for j in range(5):
         if (i,j) in [(1,1),(2,1),(4,3),(4,4)]:continue
         roof_old.append(cube('broken roof panel',(G-4.15+i*1.65,-.2+j*2.5,5.8),(1.64,2.48,.18),dirty))
+old_structure=[]
 for yy in [0,5,10.5]:
-    cyl('old steel crossbeam',(G-5,yy,5.5),(G+5,yy,5.5),.09,rust)
-    for xx in [G-4.7,G+4.7]:cyl('old steel post',(xx,yy,0),(xx,yy,5.5),.12,rust)
+    old_structure.append(cyl('old steel crossbeam',(G-5,yy,5.5),(G+5,yy,5.5),.09,rust))
+    for xx in [G-4.7,G+4.7]:old_structure.append(cyl('old steel post',(xx,yy,0),(xx,yy,5.5),.12,rust))
+visible_range(old_structure,1,346)
 for yy in [0,2,4,6,8,10]:
     # Explicit mullions to preserve perspective on right-wall glazing.
     cube('right window glass',(G+4.87,yy,3.7),(.035,1.9,3.3),glass)
     for zz in [2.1,3.7,5.35]:cube('right window transom',(G+4.8,yy,zz),(.11,2,.075),metal)
     cube('right window mullion',(G+4.8,yy+.98,3.7),(.1,.075,3.4),metal)
 for xx in [G-3,G+2.8]:
-    for yy in [9.8,10.8]:cyl('aged drain pipe',(xx,yy,0),(xx,yy,5.6),.13,rust)
+    for yy in [9.8,10.8]:
+        pipe=cyl('aged drain pipe',(xx,yy,0),(xx,yy,5.6),.13,rust);visible_range([pipe],1,346)
 vines=[]
 for i in range(24):
     x=G+random.uniform(-4.4,4.4);y=random.uniform(.5,10);h=random.uniform(.5,1.8)
@@ -334,8 +367,9 @@ for i in range(24):
     for j in range(5):
         z=5.7-h*j/5;leaf=cube('dead ivy leaf',(x+random.uniform(-.12,.12),y,z),(.16,.025,.07),grass);leaf.rotation_euler[1]=random.uniform(-1,1);vines.append(leaf)
 rubble=[]
-for i in range(10):
-    ob=import_asset('rubble-heap-large' if i%3==0 else 'rubble-heap-small',(G+random.uniform(-4.3,4),random.uniform(-.5,10.4),0),random.uniform(0,6),random.uniform(.7,1.25));rubble+=descendants(ob)
+for i in range(22):
+    big=i%5==0
+    ob=import_asset('rubble-heap-large' if big else 'rubble-heap-small',(G+random.uniform(-4.0,4),random.uniform(1.4,10.4),0),random.uniform(0,6),random.uniform(.22,.32) if big else random.uniform(.35,.60));rubble+=descendants(ob)
 wreck=import_asset('wrecked-sedan',(G-2.3,3.0,.0),math.pi/2,1)
 wreck2=clone_hierarchy(wreck,'second wrecked car',(G-3.0,8.1,0),math.pi/2)
 machines=[]
@@ -351,35 +385,45 @@ for x,y in [(G+2.8,6.5),(G-2.5,9.8),(G+.8,10.2)]:
 # Fresh structural elements appear in renovation montage.
 roof_new=cube('new concrete ceiling',(G,5,5.8),(10,13,.2),concrete)
 visible_range([roof_new],341,599)
+new_structure=[]
+for yy in [0,5,10.5]:
+    new_structure.append(cube('clean concrete crossbeam',(G,yy,5.5),(9.9,.22,.38),concrete))
+    for xx in [G-4.7,G+4.7]:new_structure.append(cube('clean concrete column',(xx,yy,2.8),(.3,.3,5.6),concrete))
+visible_range(new_structure,347,599)
 new_surface=[]
 new_surface.append(cube('clean concrete floor',(G,5,.006),(9.85,12.9,.025),concrete))
 new_surface.append(cube('clean back wall',(G,11.35,2.9),(9.85,.035,5.75),concrete))
 new_surface.append(cube('clean left wall',(G-4.85,5,2.9),(.035,12.9,5.75),concrete))
+new_surface.append(cube('clean right low wall',(G+4.85,5,1.0),(.035,12.9,2.0),concrete))
 for o in new_surface:visible_range([o],349 if 'floor' not in o.name else 353,599)
 new_lights=[]
 for yy in [.4,4,8.3]:
     for xx in [G-2.1,G+2.1]:
         new_lights.append(cube('suspended linear LED',(xx,yy,5.0),(2.9,.09,.045),lightmat,.015))
         for dx in [-1.15,1.15]:new_lights.append(cyl('pendant suspension',(xx+dx,yy,5.05),(xx+dx,yy,5.7),.009,metal,8))
-        area('ceiling area light',(xx,yy,5.15),(xx,yy,0),320,2.5)
+        new_lights.append(area('ceiling area light',(xx,yy,5.15),(xx,yy,0),60,2.5))
 for xx in [G-4.2,G+4.2]:new_lights.append(cyl('exposed ceiling services',(xx,-1,5.55),(xx,11.4,5.55),.04,metal))
 for yy in [-.5,6,11]:new_lights.append(cyl('cross ceiling service',(G-4.2,yy,5.55),(G+4.2,yy,5.55),.035,metal))
 visible_range(new_lights,357,599)
-area('garage doorway daylight',(G,-3,4.5),(G,5,1),1200,6,(.8,.87,1))
-area('window side daylight',(G+4,4,4),(G-2,5,1),600,4,(1,.91,.75))
+area('garage doorway daylight',(G,-3,4.5),(G,5,1),400,6,(.8,.87,1))
+area('window side daylight',(G+4,4,4),(G-2,5,1),200,4,(1,.91,.75))
 
 # Imported hero cars and furnished facilities; visible only after reveal.
 final_objs0=set(bpy.data.objects)
-car=import_asset('spectral_gt_rs',(G-1.25,3.9,.02),math.pi/2,1)
+car=import_asset('nissan_skyline_r34',(G-1.25,3.9,.02),math.pi,1.35)
+# Retain authored body, lights, windows, wheels, UVs and texture detail; recolor blue paint.
 for o in descendants(car):
     if o.type=='MESH':
         for ma in o.data.materials:
-            if ma and any(s in ma.name for s in ['Spectral Blue','Midnight Blue']):
+            if ma and ma.use_nodes:
                 n=ma.node_tree.nodes.get('Principled BSDF')
-                if n:n.inputs['Base Color'].default_value=(.38,.4,.42,1);n.inputs['Metallic'].default_value=.85;n.inputs['Roughness'].default_value=.2
-            if ma and 'Ice Blue Emission' in ma.name:
-                n=ma.node_tree.nodes.get('Principled BSDF')
-                if n:n.inputs['Emission Strength'].default_value=0
+                if not n:continue
+                co=n.inputs['Base Color'].default_value
+                if co[2]>.30 and co[2]>co[0]*3 and co[1]>.02:
+                    n.inputs['Base Color'].default_value=(.32,.34,.36,1);n.inputs['Metallic'].default_value=.8;n.inputs['Roughness'].default_value=.24
+                if n.inputs['Alpha'].default_value<.5:
+                    n.inputs['Alpha'].default_value=1;n.inputs['Base Color'].default_value=(.012,.018,.022,1);n.inputs['Roughness'].default_value=.12
+for xx in [-.66,.66]:cube('V1 red lower trim',(xx,0,.2),(.022,2.9,.025),RED,.006,car)
 # Existing CC0 supercar modified into a white open-top secondary car.
 car2=import_asset('supercar',(G+1.3,4.2,0),math.pi, .84)
 for o in descendants(car2):
@@ -389,12 +433,12 @@ for o in descendants(car2):
                 bs=ma.node_tree.nodes.get('Principled BSDF')
                 if bs and bs.inputs['Metallic'].default_value>.2:
                     bs.inputs['Base Color'].default_value=(.72,.73,.71,1)
-gym=import_asset('power-rack',(G+.4,9.35,0),0,1)
-bench=import_asset('weight-bench',(G+.4,8.3,0),0,1)
-dumb=import_asset('dumbbell-rack',(G-2.15,10.6,0),0,1)
+gym=import_asset('power-rack',(G-2.0,9.35,0),0,1)
+bench=import_asset('weight-bench',(G-2.0,8.3,0),0,1)
+dumb=import_asset('dumbbell-rack',(G-3.8,9.5,0),math.pi/2,1)
 gym_mat=mat('gym rubber tiles',(.018,.022,.022),rough=.95)
 for x in range(5):
-    for y in range(4):cube('rubber tile',(G-2.2+x*.75,7.5+y*.75,.028),(.746,.746,.045),gym_mat,.002)
+    for y in range(4):cube('rubber tile',(G-4.2+x*.75,7.5+y*.75,.028),(.746,.746,.045),gym_mat,.002)
 bed=import_asset('rumpled-single-bed',(G+3.6,9.15,0),-math.pi/2,1.0)
 bed.scale.x*=1.55
 desk=import_asset('office-desk',(G+3.5,5.8,0),-math.pi/2,1)
@@ -413,7 +457,7 @@ final_objs=list(set(bpy.data.objects)-final_objs0);visible_range(final_objs,476,
 garage_environment=set(bpy.data.objects)-garage_before
 # The shutter reveal contains real duplicate instances of the same imported cars,
 # inside the external shell, rather than an image pasted into the doorway.
-reveal_car=clone_hierarchy(car,'shutter reveal silver coupe',(XW-2.9,10.0,.02),-math.pi/2)
+reveal_car=clone_hierarchy(car,'shutter reveal silver coupe',(XW-2.9,10.0,.02),0)
 reveal_car2=clone_hierarchy(car2,'shutter reveal white car',(XW+.1,10.3,0),0)
 visible_range(descendants(reveal_car)+descendants(reveal_car2),446,475)
 reveal_light=area('warehouse reveal lighting',(XW,9,5),(XW,10,1),850,5)
@@ -444,6 +488,8 @@ visible_range(descendants(broom),263,294)
 camd=bpy.data.cameras.new('Reference-matched lens');cam=bpy.data.objects.new('CAMERA',camd);sc.collection.objects.link(cam);sc.camera=cam;camd.sensor_fit='VERTICAL';camd.sensor_height=36;camd.lens=30
 def cam_key(f,loc,target,lens=30):
     cam.location=loc;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f);camd.lens=lens;camd.keyframe_insert('lens',frame=f)
+    camd.dof.use_dof=True;camd.dof.focus_distance=(Vector(target)-Vector(loc)).length;camd.dof.aperture_fstop=.8 if (12<=f<=35 or 54<=f<=68 or 86<=f<=117 or 155<=f<=199) else 10
+    camd.dof.keyframe_insert('focus_distance',frame=f);camd.dof.keyframe_insert('aperture_fstop',frame=f)
 def lerp(a,b,u):return tuple(x+(y-x)*u for x,y in zip(a,b))
 def smooth(u):u=max(0,min(1,u));return u*u*(3-2*u)
 _visible_cache={}
@@ -463,27 +509,27 @@ for f in range(1,600):
     if f<=11:
         cam_key(f,(-1.1,-6.1,2.1),(0,12,2.1),26);hero_back.pose(f,(-2.0,-3.5,0),0,'idle',phase,1.3);vis=[hero_back]
     elif f<=35:
-        cam_key(f,(8,-7.25,2.0),(8,-4,2.0),45);hero.pose(f,(8,-4,0),0,'cross',phase,1.18);vis=[hero]
+        cam_key(f,(8,4.75,2.0),(8,8,2.0),45);hero.pose(f,(8,8,0),0,'cross',phase,1.18);vis=[hero]
     elif f<=40:
         cam_key(f,(-1.2,-5.8,2.1),(0,10,2),27);hero_back.pose(f,(-2,-3.3,0),0,'point',phase,1.3);vis=[hero_back]
     elif f<=53:
         cam_key(f,(18.4,-4.8,2.0),(20,11,3.2),26);hero_back.pose(f,(17.65,-2.8,0),0,'point',phase,1.25);vis=[hero_back]
     elif f<=68:
-        cam_key(f,(8,-7,2.0),(8,-4,2.0),43);hero.pose(f,(8,-4,0),0,'dismiss',phase,1.18);vis=[hero]
+        cam_key(f,(8,5,2.0),(8,8,2.0),43);hero.pose(f,(8,8,0),0,'dismiss',phase,1.18);vis=[hero]
     elif f<=75:
         u=smooth((t-2.95)/.175);cam_key(f,lerp((18.4,-4.8,2),(-21.3,-4.8,2),u),lerp((20,11,3.3),(-20,11,3.3),u),25);hero_back.pose(f,lerp((18.7,-2.8,0),(-21.2,-2.8,0),u),0,'point',phase,1.4);vis=[hero_back]
     elif f<=85:
         cam_key(f,(-21.4,-4.8,2),(-20,11,3),25);hero_back.pose(f,(-21.2,-2.8,0),0,'point',phase,1.4);vis=[hero_back]
     elif f<=117:
-        cam_key(f,(8,-7.1,2.05),(8,-4,1.95),40);hero.pose(f,(8,-4,0),0,'shrug',phase,1.12);vis=[hero]
+        cam_key(f,(8,4.9,2.05),(8,8,1.95),40);hero.pose(f,(8,8,0),0,'shrug',phase,1.12);vis=[hero]
     elif f<=154:
         cam_key(f,lerp((XW-8,-8,2.3),(XW-6,-5.5,2.4),(t-4.98)/1.22),(XW,9,3.1),24)
     elif f<=185:
-        cam_key(f,(8,-7.7,2.05),(8,-4,2.0),38);hero.pose(f,(8,-4,0),0,'idle',phase,1.16);vis=[hero]
+        cam_key(f,(8,4.3,2.05),(8,8,2.0),38);hero.pose(f,(8,8,0),0,'idle',phase,1.16);vis=[hero]
     elif f<=199:
         cam_key(f,(G,-1.8,2.4),(G,1.5,1.5),39);hero_work.pose(f,(G,1.5,0),0,'dismiss',phase,1.15);vis=[hero_work]
     elif f<=248:
-        u=(f-200)/48;cam_key(f,lerp((G+.3,-1.5,2.4),(G+.8,2.3,2.1),u),(G-.2,7.9,2.25),22)
+        u=(f-200)/48;cam_key(f,lerp((G+.3,-1.8,2.2),(G+.8,.0,2.1),u),(G+.4,7.9,1.15),17)
     elif f<=262:
         cam_key(f,(G+.7,-1.5,2.4),(G,4,1.9),25);hero_work.pose(f,(G+.1,4,.0),0,'head',phase,1.3);vis=[hero_work]
     elif t<11.75:
@@ -509,7 +555,7 @@ for f in range(1,600):
         hero_ext.pose(f,(XW+3.25,4.2,0),1.1,'idle',phase,1.18);friend_ext.pose(f,(XW+1.7,2.0,0),2.85,'shrug',phase,1.2);vis=[hero_ext,friend_ext]
     elif f<=445:
         cam_key(f,(XW+3,2.1,2.0),(XW+3,5.1,1.85),43)
-        hero_ext.pose(f,(XW+3.3,5.1,0),-.08,'point',phase,1.2);vis=[hero_ext]
+        hero_ext.pose(f,(XW+3.3,5.1,0),-.08,'remote',phase,1.2);vis=[hero_ext]
     elif f<=475:
         u=(t-18.542)/1.25;cam_key(f,(XW-1.1,-6,2.7),(XW,6,2.7),25)
         hero_ext.pose(f,(XW+2.9,4.3,0),0,'idle',phase,1.2);friend_ext.pose(f,(XW+.6,3.1,0),0,'idle',phase,1.2);vis=[hero_ext,friend_ext]
@@ -520,14 +566,14 @@ for f in range(1,600):
         u=(t-21.042)/1.083;cam_key(f,lerp((G+2.4,8.5,2.1),(G+2.9,7.9,2.0),u),(G-1.7,3.9,1.3),23)
         hero_final.pose(f,(G+2.4,2.9,0),math.pi,'idle',phase,1.1);friend_final.pose(f,(G+.8,2.6,0),math.pi,'idle',phase,1.1);vis=[hero_final,friend_final]
     elif f<=548:
-        cam_key(f,lerp((G-2,5.6,2),(G-1.7,5.8,1.9),(t-22.125)/.708),(G+.3,9.3,1.4),30)
+        cam_key(f,lerp((G+.5,5.6,2),(G+.3,5.8,1.9),(t-22.125)/.708),(G-2,9.3,1.4),30)
     elif f<=564:
         cam_key(f,lerp((G+.7,6.8,2.3),(G+1.1,6.8,2.1),(t-22.833)/.667),(G+3.5,9.0,.7),34)
     elif f<=581:
         cam_key(f,lerp((G+.8,4,1.8),(G+1.1,4.4,1.7),(t-23.5)/.708),(G+3.4,5.8,1),32)
     else:
-        cam_key(f,(G+1.0,2.5,2),(G+.9,6,1.65),37)
-        hero_final.pose(f,(G,6,0),0,'highfiveL',phase,1.15);friend_final.pose(f,(G+1.8,6,0),0,'highfiveR',phase,1.15);vis=[hero_final,friend_final]
+        cam_key(f,(G+1.6,11.0,2.1),(G+1.6,6.4,1.65),28)
+        hero_final.pose(f,(G+2.65,6.4,0),math.pi,'highfiveL',phase,1.15);friend_final.pose(f,(G+.55,6.4,0),math.pi,'highfiveR',phase,1.15);vis=[hero_final,friend_final]
     show_only(chars,vis,f)
 
 # Renovation progression: debris sweeps away, wreck is pushed out, machines removed,
@@ -573,14 +619,42 @@ for ob in list(bpy.data.objects)+list(bpy.data.cameras):
             for k in fc.keyframe_points:k.interpolation='CONSTANT' if 'hide' in fc.data_path else 'LINEAR'
 sc.frame_set(args.start)
 # Packed external resources make the native file self-contained and reusable.
+sys.path.insert(0,str(BASE.parent/'shared/tools'))
+try:
+    from blender_memory import optimize_scene_images
+    optimize_scene_images(OUT/'memory_optimization.json')
+except ImportError:
+    pass
 if args.save_blend or args.build_only:
     bpy.data.texts.load(str(BASE/'build.py'))
     bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'DREAM_HOUSE_V1.blend'),compress=True)
-summary={'method':'V1_HYBRID','blender':bpy.app.version_string,'objects':len(sc.objects),'meshes':len(bpy.data.meshes),'materials':len(bpy.data.materials),'source_frames':599,'fps':24,'dimensions':[args.width,args.height],'samples':args.samples,'build_seconds':round(time.time()-started,3),'custom_components':['articulated cartoon hero/friend','candidate cottage mansion modernvilla','warehouse facade and detailed garage shell','industrial machinery','broom','renovation choreography','utility lines and roads','desk small props'],'imported_manifest':'assets_manifest.json','limitations':['Spectral GT RS is a CC0 sports coupe substitute, not licensed Nissan original.','White secondary car uses CC0 supercar and is not an exact make match.','Source original renderer unknown.']}
+def imported_object(ob):
+    q=ob
+    while q:
+        if q.get('provenance'):return True
+        q=q.parent
+    return False
+summary={'method':'V1_HYBRID','blender':bpy.app.version_string,'objects':len(sc.objects),'meshes':len(bpy.data.meshes),'materials':len(bpy.data.materials),'source_frames':599,'fps':24,'dimensions':[args.width,args.height],'samples':args.samples,'engine':args.engine,'denoise':args.engine=='CYCLES' and not args.no_denoise,'build_seconds':round(time.time()-started,3),'imported_unique_asset_ids':sorted(_asset_cache),'imported_unique_asset_count':len(_asset_cache),'imported_instance_count':sum(bool(o.get('provenance'))for o in sc.objects),'procedural_geometry_object_count':sum(o.type in ['MESH','CURVE'] and not imported_object(o)for o in sc.objects),'procedural_count_definition':'Scene mesh/curve objects without an imported provenance ancestor, not equivalent to number of designed assets.','custom_components':['articulated cartoon hero/friend','candidate cottage mansion modernvilla','warehouse facade and detailed garage shell','industrial machinery','broom','renovation choreography','utility lines and roads','desk small props'],'imported_manifest':'assets_manifest.json','limitations':['Hero Nissan Skyline R34 is a licensed earlier-generation substitute for the reference R35; model source attribution retained.','White secondary car uses CC0 supercar and is not an exact make match.','Source original renderer unknown.']}
 (OUT/'build_metrics.json').write_text(json.dumps(summary,indent=2))
-if not args.build_only:
+if not args.build_only and not args.hero_plate_only:
     frames=[int(x)for x in args.probe.split(',')if x] if args.probe else range(args.start,args.end+1)
     log=[]
     for f in frames:
         sc.frame_set(f);sc.render.filepath=str(OUT/f'frame_{f:04d}.png');st=time.time();bpy.ops.render.render(write_still=True);log.append({'frame':f,'seconds':round(time.time()-st,3)});(OUT/'render_metrics.json').write_text(json.dumps(log,indent=2))
+if args.hero_plate or args.hero_plate_only:
+    plate_dir=OUT/'hero_plates';plate_dir.mkdir(exist_ok=True)
+    keep=set(descendants(hero.root));plate_log=[]
+    sc.frame_set(155)
+    for ob in keep:ob.hide_render=True
+    sc.render.film_transparent=False;sc.render.image_settings.color_mode='RGB'
+    sc.render.filepath=str(OUT/'park_plate_0155.png');bpy.ops.render.render(write_still=True)
+    sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA'
+    for f in range(141,162):
+        sc.frame_set(f)
+        hero.pose(f,(8,8,0),0,'idle',(f-1)/24,1.16)
+        cam_key(f,(8,4.3,2.05),(8,8,2.0),38)
+        for ob in sc.objects:
+            if ob.type not in ['CAMERA','LIGHT']:ob.hide_render=ob not in keep
+        sc.render.filepath=str(plate_dir/f'frame_{f:04d}.png');st=time.time();bpy.ops.render.render(write_still=True);plate_log.append({'frame':f,'seconds':round(time.time()-st,3)})
+    (OUT/'hero_plate_metrics.json').write_text(json.dumps({'kind':'actual Blender RGBA render','frames':plate_log,'camera':'S08 same optical framing','pose':'S08 idle/smile evaluated at actual source time','native_beauty_sequence_unchanged':True},indent=2))
 print('V1_BUILD_FINISHED',json.dumps(summary))

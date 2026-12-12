@@ -1,0 +1,46 @@
+{
+  "request_id": "foundation-native-v2-r01",
+  "authorized": true,
+  "stage": "probe",
+  "variants": [
+    "V2"
+  ],
+  "frames": [
+    24,
+    220,
+    489,
+    588
+  ],
+  "total_frames": 599,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "chunk_frames": 50,
+  "max_parallel": 2,
+  "threads": 4,
+  "probe_frames_per_job": 4,
+  "variant_config": {
+    "V2": {
+      "builder": "V2/build.py",
+      "prepare_commands": [
+        [
+          "python",
+          "shared/tools/prepare_assets.py",
+          "--variant",
+          "V2"
+        ],
+        [
+          "python",
+          "V2/make_face_texture.py"
+        ]
+      ],
+      "extra_arguments": [
+        "--engine",
+        "CYCLES",
+        "--denoise"
+      ]
+    }
+  },
+  "reuse_run_ids": []
+}

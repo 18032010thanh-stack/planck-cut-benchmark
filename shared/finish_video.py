@@ -1,13 +1,15 @@
-"""Common, disclosed typography and exact reference-audio mux for the A/B experiment.
+"""Common measured transitions, typography and exact reference-audio mux.
 
 This program never uses reference picture pixels in either candidate video.
 The reference file is opened only as the explicitly retained audio source.
 """
 from pathlib import Path
-import argparse, hashlib, json, shutil, subprocess, time
+import argparse, hashlib, json, shutil, subprocess, sys, time
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE/'tools'))
+from post_effects import CandidateEffects, flash_filters, stream_frames
 
 def sha(path):
     h=hashlib.sha256()
@@ -63,19 +65,51 @@ def main():
     p.add_argument('--picture-master',required=True);p.add_argument('--reference-audio',required=True)
     p.add_argument('--output',required=True);p.add_argument('--variant',choices=['V1','V2'],required=True)
     p.add_argument('--no-captions',action='store_true');p.add_argument('--crf',type=int,default=16)
+    p.add_argument('--hero-plates',help='Directory containing own RGBA frames0141 through0161')
+    p.add_argument('--hero-plate',help='Own static RGBA hero0155; reported limitation versus animated sequence')
+    p.add_argument('--park-plate',help='Own clean park155 with identical S08 camera')
+    p.add_argument('--warehouse-plates',help='Own continuing S07 camera frames0155 through0161')
+    p.add_argument('--effects-spec',default=str(BASE/'reference_effects.json'))
     a=p.parse_args();started=time.monotonic();out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
     work=out.parent/(out.stem+'_finish');work.mkdir(exist_ok=True)
     spec=json.loads((BASE/'reference_spec.json').read_text());overlay=work/'title_overlay.png';title_overlay(overlay)
     captions=work/'captions.ass';write_ass(captions,spec)
     fontsrc=Path('/usr/share/fonts/truetype/artifacts/montserrat/Montserrat_700Bold.ttf')
     if fontsrc.exists() and not (BASE/'fonts/Montserrat_700Bold.ttf').exists():shutil.copy2(fontsrc,BASE/'fonts/Montserrat_700Bold.ttf')
+    master_info=metadata(a.picture_master)
+    master_video=next(x for x in master_info['streams'] if x['codec_type']=='video')
+    assert int(master_video['nb_frames'])==599, 'Picture master must contain all599 rendered frames'
+    assert (int(master_video['width']),int(master_video['height']))==(1080,1920)
+    assert master_video['avg_frame_rate']=='24/1'
+    plate_root=Path(a.picture_master).parent
+    hero_sequence=a.hero_plates or (str(plate_root/'hero_plates') if (plate_root/'hero_plates').is_dir() else None)
+    hero_static=a.hero_plate or (str(plate_root/'hero_plate_0155.png') if (plate_root/'hero_plate_0155.png').exists() else None)
+    park_plate=a.park_plate or str(plate_root/'park_plate_0155.png')
+    warehouse_plates=a.warehouse_plates or (str(plate_root/'warehouse_plates') if (plate_root/'warehouse_plates').is_dir() else None)
+    effects_spec=json.loads(Path(a.effects_spec).read_text())
+    processor=CandidateEffects(1080,1920,effects_spec,hero_sequence,hero_static,park_plate,warehouse_plates)
     typographic=work/'picture_with_type.mp4'
     filt=f'[0:v][1:v]overlay=shortest=1'
     if not a.no_captions:filt+=f",ass=filename='{captions.as_posix()}':fontsdir='{(BASE/'fonts').as_posix()}'"
+    global_flash=flash_filters(effects_spec)
+    if global_flash:filt+=','+global_flash
     filt+='[picture]'
-    subprocess.run(['ffmpeg','-v','warning','-i',a.picture_master,'-loop','1','-framerate','24','-i',str(overlay),
-                    '-filter_complex',filt,'-map','[picture]','-an','-c:v','libx264','-preset','medium','-crf',str(a.crf),
-                    '-pix_fmt','yuv420p','-r','24','-frames:v','599','-movflags','+faststart','-y',str(typographic)],check=True)
+    # Candidate frames are streamed; only the transition and impact span is
+    # modified in Python. The native sequence is not expanded to599 PNG files.
+    command=['ffmpeg','-v','warning','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','pipe:0',
+             '-loop','1','-framerate','24','-i',str(overlay),'-filter_complex',filt,'-map','[picture]','-an',
+             '-c:v','libx264','-preset','medium','-threads','4','-crf',str(a.crf),'-pix_fmt','yuv420p','-r','24',
+             '-frames:v','599','-movflags','+faststart','-y',str(typographic)]
+    (work/'encode_command.json').write_text(json.dumps(command,indent=2))
+    with open(work/'encode.log','w') as encode_log:
+        encoder=subprocess.Popen(command,stdin=subprocess.PIPE,stderr=encode_log)
+        try:
+            stream_frames(a.picture_master,encoder.stdin,processor)
+            encoder.stdin.close()
+            if encoder.wait()!=0:raise RuntimeError(f'Finishing encoder failed; see {work}/encode.log')
+        finally:
+            if encoder.poll() is None:
+                encoder.terminate();encoder.wait()
     # Separate mux prevents the video frame limit from truncating the source AAC tail.
     subprocess.run(['ffmpeg','-v','warning','-i',str(typographic),'-i',a.reference_audio,'-map','0:v:0','-map','1:a:0',
                     '-c','copy','-movflags','+faststart','-y',str(out)],check=True)
@@ -95,7 +129,11 @@ def main():
              'picture_frames':599,'fps':24,'resolution':[1080,1920],
              'video_duration':float(v['duration']),'audio_duration':float(au['duration']),
              'container_duration':float(info['format']['duration']),
-             'postproduction':'Common newly typeset title and visible captions; no reference picture pixels used.',
+             'postproduction':'Own Blender RGBA hero and clean park plates, measured two-stage dissolve, global renovation flash, procedural scene-only impact burst, newly typeset title/captions. No reference picture pixels used.',
+             'effects_spec_sha256':sha(a.effects_spec),'effect_plate_provenance':processor.plate_receipt,
+             'post_modified_scene_frames':processor.used_frames,
+             'global_white_flash_frames':list(map(int,effects_spec['renovation_flash']['alpha'])),
+             'effect_limitations':([effects_spec['dissolve']['remaining_difference']] if not warehouse_plates else [])+[effects_spec['impact']['inference']]+([processor.plate_receipt['hero_motion']] if not hero_sequence else []),
              'status':'TECHNICAL_PASS_REQUIRES_VISUAL_QA','elapsed_seconds':time.monotonic()-started,
              'audio_rights':'Supplied reference soundtrack reused for this requested private comparison. No independent commercial rights established.'}
     out.with_suffix('.receipt.json').write_text(json.dumps(receipt,indent=2))
