@@ -27,12 +27,14 @@
       "V1": "R11",
       "V2": "R06"
     },
-    "full_preview_review_record": "qa/round3_full_video_review_V1_R10.json"
+    "full_preview_review_record": "qa/round3_full_video_review_V1_R10.json",
+    "production_state": "ARCHIVED_DEVELOPMENT_STOPPED",
+    "reason": "User removed V1 from active scope; all historical results retained."
   },
   "V2": {
     "graphics": "FAIL",
     "motion": "FAIL",
-    "full_preview": "NOT_REVIEWED",
+    "full_preview": "FAIL_OLD_PREVIEW_NEW_FOUNDATION_NOT_YET_FULL",
     "evidence": [
       "V2/all_shots_r05/frame_0007.png",
       "V2/all_shots_r05/frame_0024.png",
@@ -61,22 +63,32 @@
       "V2/all_shots_r05/frame_0574.png",
       "V2/all_shots_r05/frame_0588.png"
     ],
-    "unresolved": [
+    "review_record": "qa/round1_all_shots_review.json",
+    "latest_graphics_comparison": "deliverables/DREAM_HOUSE_V2_CHARACTER_FIRST_BEZIER_F24.jpg",
+    "latest_graphics_revisions": {
+      "archived_first_drawing": "V1 R23 first Bezier F24",
+      "active_migration": "V2 art_v3"
+    },
+    "motion_review_record": "qa/round2_motion_review.json",
+    "production_state": "FOUNDATION_REBUILD",
+    "active_foundation": "V2/foundation/art_v3 + reference-measured architecture and car correction",
+    "source_geometry_restriction": "Removed by latest user instruction; custom and reused V1 components allowed with provenance.",
+    "unresolved_historical": [
       "R06 monitorhasblackcasingtriangle, bedorangebasecolor, taillampdark andceilinggrid mismatch",
       "R06 highfive actors/clipping, opposingactororientation andbroomIKreach underR07correction",
       "Housearchitecture shape andOTSscale remain approximations; verifylicensed-only R07edits",
       "Need actualsequentialmotion andfull599framepreview review",
       "Imported ruin floor Z0.28209 buries actor feet/rubble atZ0; R07 lowering shell requires actualproof"
     ],
-    "review_record": "qa/round1_all_shots_review.json",
-    "latest_graphics_comparison": "deliverables/DREAM_HOUSE_THREE_WAY_R03.jpg",
-    "latest_graphics_revisions": {
-      "V1": "R11",
-      "V2": "R06"
-    },
-    "motion_review_record": "qa/round2_motion_review.json"
+    "unresolved": [
+      "Intentional 2D character foundation: first24candidate only;194/profile588 and actualmotion pending",
+      "All23scene camera/layout/assets must be reconciled against independent audit and exactlatestrevision",
+      "Warehouse proportions, rubble massing, materials and finishedgarage composition still below reference",
+      "R35 modifiedsportsstyling and whiteopentopcar details require directimported/rendered evidence",
+      "Full native599framefinishedvideo includingeffects/audio notvalidated"
+    ]
   },
-  "updated_utc": "2026-12-12T17:05:47.030887+00:00",
+  "updated_utc": "2026-12-12T18:24:58.121342+00:00",
   "retracted_findings": [
     {
       "finding": "Frame24 should have a closed-eye frown",
@@ -86,5 +98,11 @@
       "finding": "Any diagonal X crossing is wrong",
       "correction": "Reference arms cross diagonally high on chest; opposite hands grip biceps. Low straight cross and splayed open hands remain wrong."
     }
-  ]
+  ],
+  "scope": "SINGLE_V2_FINAL_CUSTOM_AND_FREE_ASSET_ALLOWED",
+  "independent_audit": {
+    "zip_sha256": "0a0a7a1431d4cf0ca3adc0b0662904680d81345c0d30a5729734e345689dfc48",
+    "fix_spec": "audit/DREAM_HOUSE_FIX_SPEC.md",
+    "rule": "version-bound evidence, not blanket carry-forward of old faults"
+  }
 }

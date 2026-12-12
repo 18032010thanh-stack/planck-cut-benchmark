@@ -101,5 +101,34 @@
     "tokens": null,
     "credits": null
   },
-  "quality_status": "focused root-cause fixes verified as labeled; no claim that entire video matches source or final 3-round QA is complete"
+  "quality_status": "focused root-cause fixes verified as labeled; no claim that entire video matches source or final 3-round QA is complete",
+  "packaging": {
+    "manifest": "V2/packaging/PACKAGE_MANIFEST.json",
+    "script": "V2/package_release.py",
+    "native_scene_gate": "V2/inspect_native_for_pack.py",
+    "standalone_scene_replay": "V2/replay_native_for_qa.py",
+    "status": "asset_allowlist_hashes_verified_waiting_root_designated_native_scene",
+    "third_party_model_sources": 39,
+    "sky_sources": 1,
+    "original_glb_files": 39,
+    "distinct_additional_decoded_glb_files": 36,
+    "direct_original_aliases": [
+      "honda_nsx_1990",
+      "mansion",
+      "modern-house"
+    ],
+    "python_repository_source_files_in_asset_artifact": 0,
+    "unused_candidates_included": 0,
+    "modified_model_report": "V2/packaging/metadata/MODEL_MODIFICATION_COMPARISON.json",
+    "modified_model_counts": {
+      "geometry": 12,
+      "material_shader": 20,
+      "rig": 1,
+      "union": 23,
+      "no_change_detected_under_declared_criteria": 16,
+      "texture_pixel_only": null
+    },
+    "negative_gate_test": "V2/packaging/GATE_NEGATIVE_TEST.json",
+    "negative_gate_result": "diagnostic no-bake scene correctly rejected; source file unchanged"
+  }
 }

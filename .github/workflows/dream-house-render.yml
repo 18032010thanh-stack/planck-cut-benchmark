@@ -1,4 +1,4 @@
-name: Dream House Dual Method Render
+name: Dream House V2 Foundation and Production
 on:
   push:
     branches: [dream-house-dual-20261212]
@@ -16,6 +16,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       parallel: ${{ steps.plan.outputs.parallel }}
+      render_timeout_minutes: ${{ steps.plan.outputs.render_timeout_minutes }}
       stage: ${{ steps.plan.outputs.stage }}
       request_id: ${{ steps.plan.outputs.request_id }}
       variants: ${{ steps.plan.outputs.variants }}
@@ -64,7 +65,7 @@ jobs:
   render:
     needs: [plan,prepare_assets]
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.render_timeout_minutes) }}
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
@@ -111,7 +112,7 @@ jobs:
     needs: [plan,render]
     if: always() && needs.plan.result == 'success' && !cancelled()
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

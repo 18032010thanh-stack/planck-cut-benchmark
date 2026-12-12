@@ -53,9 +53,13 @@ def classify_runner_job(name, role):
     variant = next((v for v in ('V1', 'V2')
                     if ', ' + v + ')' in name or '(' + v + '-' in name
                     or (is_asset_prep and '(' + v + ')' in name)), None)
-    category = ('common_' + role if role in ('canary', 'renderer_benchmark')
+    category = ('common_' + role if role in ('canary', 'renderer_benchmark', 'baseline_stop')
                 else variant if variant else 'common_plan_assembly')
     component = ('asset_preparation' if is_asset_prep else
+                 'cancellation_control' if name.startswith('stop-') else
+                 'depth_auxiliary' if name.startswith('depth (') else
+                 'depth_plan' if name == 'depth_plan' else
+                 'depth_assembly' if name == 'depth_collect' else
                  'render' if name.startswith('render (') else
                  'plan' if name == 'plan' else
                  'assembly' if name.startswith('assemble') else 'workflow_other')
@@ -70,7 +74,7 @@ def load_ledger(qa_root, additional_receipts=()):
         if value and 'run_id' in value and 'jobs' in value:
             api_runs[str(value['run_id'])] = value
     plans = {}
-    for path in qa_root.rglob('render_plan.json'):
+    for path in list(qa_root.rglob('render_plan.json')) + list(qa_root.rglob('depth_plan.json')):
         value = read_json(path, errors)
         if value and value.get('run_id'):
             plans[str(value['run_id'])] = value
@@ -110,10 +114,14 @@ def load_ledger(qa_root, additional_receipts=()):
         category = 'common_' + role if role in ('canary', 'renderer_benchmark') else row['variant']
         times = []
         timing_file = None
-        for name in ('render_metrics.json', 'V2_RENDER_TIMINGS.json'):
+        component = row.get('component', 'beauty_render')
+        for name in ('render_metrics.json', 'V2_RENDER_TIMINGS.json', 'DEPTH_RENDER_METRICS.json'):
             candidate = path.parent / name
             if candidate.exists():
                 values = read_json(candidate, errors)
+                if name == 'DEPTH_RENDER_METRICS.json' and isinstance(values, dict):
+                    values = [{'frame': x['frame'], 'seconds': x['render_seconds']}
+                              for x in values.get('frames', []) if 'render_seconds' in x]
                 if isinstance(values, list):
                     times = [x for x in values if isinstance(x, dict) and isinstance(x.get('seconds'), (int, float))]
                     timing_file = str(candidate)
@@ -124,6 +132,7 @@ def load_ledger(qa_root, additional_receipts=()):
         record = {'deduplication_key': list(key), 'run_id': key[0], 'run_attempt': key[1],
                   'variant_job_id': key[2], 'source_id': key[3], 'git_sha': row.get('git_sha'),
                   'variant': row['variant'], 'allocation_category': category, 'stage': stage,
+                  'component': component,
                   'request_id': row.get('request_id'), 'status': row.get('status'),
                   'receipt_primary': str(path), 'receipt_copies': [str(p) for p, _ in copies],
                   'duplicate_copy_count_excluded': len(copies) - 1,
@@ -131,6 +140,8 @@ def load_ledger(qa_root, additional_receipts=()):
                   'started_utc': row.get('started_utc'), 'ended_utc': row.get('ended_utc'),
                   'dimensions': [row.get('width'), row.get('height')], 'samples': row.get('samples'), 'fps': row.get('fps'),
                   'cpu_count': row.get('cpu_count'), 'frame_count': len(frames),
+                  'beauty_frame_count': 0 if component == 'depth_auxiliary' else len(frames),
+                  'depth_auxiliary_frame_count': len(frames) if component == 'depth_auxiliary' else 0,
                   'first_frame': min(frames) if frames else None, 'last_frame': max(frames) if frames else None,
                   'command_wall_seconds': row.get('wall_seconds'),
                   'asset_preparation_seconds': None if failed_prep_timer else row.get('asset_preparation_seconds'),
@@ -164,8 +175,13 @@ def load_ledger(qa_root, additional_receipts=()):
             start, end = timestamp(job.get('started_at')), timestamp(job.get('completed_at'))
             created = timestamp(job.get('created_at'))
             queue_seconds = ((start - created).total_seconds() if created and start and job.get('status') != 'queued' else None)
-            elapsed = (end - start).total_seconds() if job.get('status') == 'completed' and start and end else None
-            if elapsed is not None:
+            reported_span = (end - start).total_seconds() if job.get('status') == 'completed' and start and end else None
+            runner_allocated = bool(job.get('runner_id') or job.get('runner_name') or job.get('steps'))
+            # A cancelled queued job can have started_at equal to its enqueue
+            # time while runner_id=0 and steps=[]. That span is queue waiting,
+            # not runner consumption. Preserve it, but never charge it.
+            elapsed = reported_span if runner_allocated else None
+            if job.get('status') == 'completed' and start and end:
                 completed.append(job)
             # GitHub failed-only reruns expose inherited successful jobs with new
             # API IDs/run_attempt but unchanged execution times, runner and steps.
@@ -191,9 +207,12 @@ def load_ledger(qa_root, additional_receipts=()):
                              'created_utc_api': job.get('created_at'), 'queue_seconds_api': queue_seconds,
                              'started_utc_api': job.get('started_at'), 'completed_utc_api': job.get('completed_at'),
                              'runner_job_elapsed_seconds': elapsed,
+                             'reported_job_timestamp_span_seconds': reported_span,
+                             'runner_allocated': runner_allocated,
+                             'excluded_from_runner_cost_reason': None if runner_allocated else 'No runner ID/name and no steps; cancelled/queued timestamp span is not allocated runner time',
                              'inherited_api_job_aliases': [],
                              'status_history': metadata.get('job_status_history', {}).get(str(job['id']), []),
-                             'note': 'Actual runner-job elapsed time includes setup, command execution and artifact transfer. Incomplete jobs have no final cost yet.'}
+                             'note': 'Allocated runner-job elapsed time includes setup, command execution and artifact transfer. Incomplete or never-allocated jobs have no measured runner duration; raw timestamp spans are separate.'}
             api_jobs.append(record)
             if execution_key is not None:
                 execution_index[execution_key] = record
@@ -216,7 +235,8 @@ def load_ledger(qa_root, additional_receipts=()):
                                'unique_receipts': len(clean), 'conflicted_receipts_excluded': len(rows) - len(clean),
                                'metrics': {field: numeric_summary(clean, field, 'max' if field == 'peak_child_rss_kib' else 'sum') for field in
                                            ('command_wall_seconds', 'asset_preparation_seconds', 'child_cpu_user_seconds',
-                                            'child_cpu_system_seconds', 'peak_child_rss_kib', 'frame_render_seconds', 'frame_count')},
+                                            'child_cpu_system_seconds', 'peak_child_rss_kib', 'frame_render_seconds', 'frame_count',
+                                            'beauty_frame_count', 'depth_auxiliary_frame_count')},
                                'aggregation_note': 'Command times are summed compute activity, not elapsed project wall time. Asset prep and frame render time are components of command wall. Peak RSS is maximum, not summed.'})
     runner_groups = defaultdict(list)
     for row in api_jobs:
@@ -234,7 +254,8 @@ def load_ledger(qa_root, additional_receipts=()):
          'note': 'Breakdown of runner_totals; do not add this value to aggregate runner totals or command receipts.'}
         for key, rows in sorted(runner_component_groups.items())]
     experiments = {}
-    experiment_paths = list(qa_root.rglob('renderer_benchmark.json')) + list(additional_receipts)
+    experiment_paths = (list(qa_root.rglob('renderer_benchmark.json')) +
+                        list(qa_root.rglob('renderer_benchmark_observation.json')) + list(additional_receipts))
     default_canary = qa_root.parent / 'infra/canary_download/canary_output/receipt.json'
     if default_canary.exists():
         experiment_paths.append(default_canary)
@@ -256,6 +277,7 @@ def load_ledger(qa_root, additional_receipts=()):
         item = {'run_id': run_id, 'role': role, 'allocation_category': 'common_' + role,
                 'source_receipt': str(path), 'source_receipt_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 'builder_sha256': value.get('builder_sha256'), 'git_sha': value.get('git_sha'),
+                'complete': value.get('complete'), 'comparison_limit': value.get('comparison_limit'),
                 'blender': value.get('blender'), 'cpu_count': value.get('cpu_count'),
                 'scene_construction_seconds': value.get('build_seconds', value.get('setup_seconds')),
                 'render_operations': operations,
@@ -264,6 +286,21 @@ def load_ledger(qa_root, additional_receipts=()):
                 'accounting_note': 'Informational breakdown of an already counted common runner/command. Never add these seconds to runner-job cost.'}
         if key not in experiments or len(operations) > len(experiments[key]['render_operations']):
             experiments[key] = item
+    cancelled_observations = []
+    for path in qa_root.rglob('NATIVE_CANCELLED_CHECKPOINT_COVERAGE.json'):
+        value = read_json(path, errors)
+        if not isinstance(value, dict) or str(value.get('run_id')) not in api_runs:
+            continue
+        for variant, observed in value.get('variants', {}).items():
+            cancelled_observations.append({'run_id': str(value['run_id']), 'variant': variant,
+                'source_id': observed['source_id'], 'evidence_path': str(path),
+                'readable_native_frames': observed['readable_frame_count'],
+                'original_receipt_validated_frames': observed['receipt_validated_frame_count'],
+                'additional_readable_pngs_without_completed_receipts': observed['additional_readable_png_count'],
+                'reported_completed_frame_seconds_including_cancelled_jobs': observed['reported_frame_seconds'],
+                'reported_frame_timing_count': observed['reported_frame_timing_count'],
+                'visual_approval': False,
+                'accounting_note': 'Observed per-frame render timings are a partial breakdown of already-counted runner jobs, not additional cost. Cancelled in-progress frames, setup and upload are not included. Missing command CPU/RSS receipts remain unavailable.'})
     return {'schema': 1, 'generated_utc': datetime.now(timezone.utc).isoformat(), 'status': 'MEASURED_PARTIAL_LEDGER_NOT_FINAL_COST_CLAIM',
             'definitions': {'receipt_deduplication': ['run_id', 'run_attempt', 'variant_job_id', 'source_id'],
                             'common_costs': 'Canary, renderer comparison experiments, workflow planning and assembly are accounted separately from V1/V2 production commands.',
@@ -277,6 +314,7 @@ def load_ledger(qa_root, additional_receipts=()):
                                       'reason': 'No corresponding metered source was provided. No values inferred from output length or job durations.'},
             'command_receipts': records, 'command_totals': command_totals,
             'common_experiment_breakdowns': list(experiments.values()),
+            'cancelled_output_observations': cancelled_observations,
             'github_runner_jobs': api_jobs, 'runner_totals': runner_totals,
             'github_inherited_api_aliases_excluded': inherited_api_aliases,
             'runner_component_totals': runner_component_totals, 'workflow_elapsed': workflows,

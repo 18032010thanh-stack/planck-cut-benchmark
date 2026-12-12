@@ -1,0 +1,53 @@
+{
+  "run_id": 49003903018,
+  "status": "CANCELLED_REJECTED_FOUNDATION",
+  "scope_after_user_override": "V1 archived; one V2 final with custom geometry/hybrid reuse allowed",
+  "native_runner_wall_seconds": 53721.0,
+  "by_variant_runner_wall_seconds": {
+    "V1": 27861.0,
+    "V2": 25855.0
+  },
+  "common_plan_assembly_runner_wall_seconds": 5.0,
+  "cancel_control_runner_wall_seconds": 3.0,
+  "notes": [
+    "Runner job seconds are summed compute allocation, not project wall time and not monetary billing.",
+    "Cancelled jobs without command receipts have no fabricated CPU/RSS measurements.",
+    "Observed completed-frame timings are a partial breakdown, not extra cost.",
+    "Historical V1/V2 work is retained as prior exploration; active work is V2 only.",
+    "GitHub gives queued cancelled jobs a started_at timestamp despite runner_id0 and no steps. Their raw timestamp spans are excluded from runner resource costs."
+  ],
+  "cancelled_output_observations": [
+    {
+      "run_id": "49003903018",
+      "variant": "V1",
+      "source_id": "f625572f4885b73d3dc57ec112378fbabe82f71697be1e619c58ab3103f4c501",
+      "evidence_path": "qa/github_native/49003903018/NATIVE_CANCELLED_CHECKPOINT_COVERAGE.json",
+      "readable_native_frames": 180,
+      "original_receipt_validated_frames": 79,
+      "additional_readable_pngs_without_completed_receipts": 101,
+      "reported_completed_frame_seconds_including_cancelled_jobs": 25580.274,
+      "reported_frame_timing_count": 180,
+      "visual_approval": false,
+      "accounting_note": "Observed per-frame render timings are a partial breakdown of already-counted runner jobs, not additional cost. Cancelled in-progress frames, setup and upload are not included. Missing command CPU/RSS receipts remain unavailable."
+    },
+    {
+      "run_id": "49003903018",
+      "variant": "V2",
+      "source_id": "5f3291cf1cb51de0be86bbd806c9ebde62375d8b96f117f20c317ace6e3880fe",
+      "evidence_path": "qa/github_native/49003903018/NATIVE_CANCELLED_CHECKPOINT_COVERAGE.json",
+      "readable_native_frames": 175,
+      "original_receipt_validated_frames": 99,
+      "additional_readable_pngs_without_completed_receipts": 76,
+      "reported_completed_frame_seconds_including_cancelled_jobs": 21717.27,
+      "reported_frame_timing_count": 175,
+      "visual_approval": false,
+      "accounting_note": "Observed per-frame render timings are a partial breakdown of already-counted runner jobs, not additional cost. Cancelled in-progress frames, setup and upload are not included. Missing command CPU/RSS receipts remain unavailable."
+    }
+  ],
+  "token_count": null,
+  "credit_consumption": null,
+  "billed_minutes": null,
+  "allocated_runner_jobs": 30,
+  "never_allocated_cancelled_jobs": 34,
+  "raw_queue_timestamp_spans_excluded_seconds": 97956.0
+}

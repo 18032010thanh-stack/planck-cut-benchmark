@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "variant": "V2",
+  "status": "preserved_intermediate_after_user_foundation_overhaul_steering",
+  "created_utc": "2026-12-12T18:18:03.659005+00:00",
+  "canonical_builder_sha256": "5b6382299ad4fab761e7975de46866026107fe97f572ff9e4f281c6308b9f29c",
+  "combined_candidate_builder": "V2/build_r08_candidate.py",
+  "combined_candidate_sha256": "cb2e229401512a63d9945ce30ba11e696621799b044c495fdb53bda93ca7c93d",
+  "candidate_face_generator": "V2/make_face_texture_r08_candidate.py",
+  "candidate_face_generator_sha256": "f601ce7a407ad4396cd77893b143067d8337a27ac6c7215540d59b5f994fcd10",
+  "canonical_modified": false,
+  "native_final": null,
+  "render_launch_authorized_now": false,
+  "previous_selective_scope_before_new_user_steering": [
+    [
+      186,
+      366
+    ],
+    [
+      414,
+      599
+    ]
+  ],
+  "current_direction": "Research better freely licensed existing character/rig foundations; wait for shared fix spec before implementation. Existing validated environmental/camera corrections remain reusable.",
+  "source_models_unique": 39,
+  "new_source_models": 0,
+  "source_sky_images": 1,
+  "authored_face_texture_images": 3,
+  "original_face_texture_images": 2,
+  "authored_additional_s16_face_texture_images": 1,
+  "new_from_scratch_3d_models": 0,
+  "candidate_runtime_full_provenance_audit_pending": true,
+  "fully_baked_candidate_replay_pending": true,
+  "evidence": [
+    {
+      "frames": [
+        287,
+        220
+      ],
+      "builder_sha256": "7cd51ec1518d082d2f78595909d3f08e8761d7a143551ea7c02d44fd6ca86173",
+      "files": [
+        {
+          "path": "V2/roof_r08_attempt2/frame_0287.png",
+          "sha256": "69dfff850ebcc99aed097792f7cd6e9a605751c7f9958c6ba9464b1709373a87"
+        },
+        {
+          "path": "V2/roof_r08_attempt2/frame_0220.png",
+          "sha256": "ba99e0327b9942bb728b25eee3c5f2aebc702bc16288e6ddce38bfeac68b76af"
+        }
+      ],
+      "scope": "Roof attempt2; before scope crop",
+      "actual_render_timings": [
+        {
+          "frame": 287,
+          "seconds": 6.96,
+          "output": "project/V2/roof_r08_attempt2/frame_0287.png"
+        },
+        {
+          "frame": 220,
+          "seconds": 7.359,
+          "output": "project/V2/roof_r08_attempt2/frame_0220.png"
+        }
+      ]
+    },
+    {
+      "frames": [
+        194
+      ],
+      "builder_sha256": "c7ac3ce61d6f542aa2d4ac96188aa329d6ec714b0c282032aa63f11e3f96e907",
+      "files": [
+        {
+          "path": "V2/roof_r08_scope_fix/frame_0194.png",
+          "sha256": "2a970cb396c334a83af9d75ea26b2c39b2dd047272d7a33dd451b9b267efadad"
+        }
+      ],
+      "scope": "Authorized roof front crop clears S09",
+      "actual_render_timings": [
+        {
+          "frame": 194,
+          "seconds": 5.442,
+          "output": "project/V2/roof_r08_scope_fix/frame_0194.png"
+        }
+      ]
+    },
+    {
+      "frames": [
+        423,
+        439
+      ],
+      "builder_sha256": "b90ffa8572b994979dea01d7acc3ebb023d8cca947f9f477a813dc45630a8aa5",
+      "files": [
+        {
+          "path": "V2/s15_s16_r08_attempt2/frame_0423.png",
+          "sha256": "f51c541e3a6211912a3f9b7ba26bacc5bdba173390b0032f1b22bf82738fe8b4"
+        },
+        {
+          "path": "V2/s15_s16_r08_attempt2/frame_0439.png",
+          "sha256": "96a6462a59a198e19f3c819fba7a960ea89fa63bbe65c038aa5d413e90633dde"
+        }
+      ],
+      "scope": "S16 final accepted direction; S15 prior background-regression version",
+      "actual_render_timings": [
+        {
+          "frame": 423,
+          "seconds": 5.482,
+          "output": "project/V2/s15_s16_r08_attempt2/frame_0423.png"
+        },
+        {
+          "frame": 439,
+          "seconds": 5.097,
+          "output": "project/V2/s15_s16_r08_attempt2/frame_0439.png"
+        }
+      ]
+    },
+    {
+      "frames": [
+        588
+      ],
+      "builder_sha256": "392738ac81879ae9e66c31be9aebc6dc4ec3908cb430359fcec7e1af6e3cd43c",
+      "files": [
+        {
+          "path": "V2/clean_glazing_r08/frame_0588.png",
+          "sha256": "c545a599bc5f228e45bc43c3cfc030bcfc3d047a7a0a740d012be1b6291d48be"
+        }
+      ],
+      "scope": "Private clean glazing repair; high-five/camera unchanged",
+      "actual_render_timings": [
+        {
+          "frame": 588,
+          "seconds": 6.122,
+          "output": "project/V2/clean_glazing_r08/frame_0588.png"
+        }
+      ]
+    },
+    {
+      "frames": [
+        423
+      ],
+      "builder_sha256": "cb2e229401512a63d9945ce30ba11e696621799b044c495fdb53bda93ca7c93d",
+      "files": [
+        {
+          "path": "V2/s15_background_r08/frame_0423.png",
+          "sha256": "69eadcc902656fcf0bea3b615bde3cd14b1d3f9a0c89e2ef1d8ff58450c40c2b"
+        }
+      ],
+      "scope": "Joint actor/curb/background projection repair at23degree pitch",
+      "actual_render_timings": [
+        {
+          "frame": 423,
+          "seconds": 6.22,
+          "output": "project/V2/s15_background_r08/frame_0423.png"
+        }
+      ]
+    }
+  ],
+  "scope_proof": "V2/r08_combined_checkpoint/COMBINED_SCOPE_PROOF.json",
+  "roof_source_report": "V2/roof_r08_scope_fix/R08_ROOF_DERIVATION.json",
+  "glazing_source_report": "V2/clean_glazing_r08/R08_CLEAN_WINDOWS_DERIVATION.json",
+  "s15_background_projection": "V2/S15_BACKGROUND_PROJECTION_PLAN.json",
+  "s16_face_texture_scope": "V2/S16_FACE_TEXTURE_SCOPE.json",
+  "limitations": [
+    "Current casual-walker deformation, repainted flat face and inverted hull remain an unaccepted character foundation under the new user instruction.",
+    "S15 yellow tactile paving at lower edge and stock foliage/building appearance still differ from source; no further tweak launched after stop steering.",
+    "Clean glazing is intact but dark lower-wall/pier regions remain from baseline.",
+    "S16 hand/collar/head proportions remain source-asset differences despite improved framing, lower arm and visible red button.",
+    "New face/material selectors have bake code but no completed packed fully baked candidate replay gate yet.",
+    "Native24 cuff/cheek artifact diagnosis was not started after the stop instruction."
+  ],
+  "packaging": "Existing package plan remains bound to canonical5b. No diagnostic scene packaged as final; no final ZIP generated."
+}

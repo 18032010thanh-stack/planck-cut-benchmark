@@ -58,6 +58,7 @@ class CandidateEffects:
         self.outgoing = None
         self.impact_cache = None
         self.used_frames = []
+        self.depth_composite = None
         self.plate_receipt = {}
         self.hero_dir = Path(hero_plates) if hero_plates else None
         self.hero_path = Path(hero_plate) if hero_plate else None
@@ -167,6 +168,9 @@ class CandidateEffects:
     def process(self, picture, frame):
         if picture.size != self.size:
             raise ValueError('Picture size changed within the candidate master')
+        if self.depth_composite is not None and self.depth_composite.applies(frame):
+            picture = self.depth_composite.process(picture, frame)
+            self.used_frames.append(frame)
         if frame == 154:
             self.outgoing = picture.copy()
         if 141 <= frame <= 161:
@@ -224,7 +228,9 @@ def stream_frames(picture_master, sink, processor, frame_count=599, fps=24):
                 if len(cached) != frame_bytes:
                     raise RuntimeError('Missing candidate exterior frame368')
                 raw = cached
-            if 141 <= frame <= 161 or 589 <= frame <= 597:
+            depth = getattr(processor, 'depth_composite', None)
+            if (141 <= frame <= 161 or 589 <= frame <= 597 or
+                    (depth is not None and depth.applies(frame))):
                 raw = processor.process(Image.frombytes('RGB', (width, height), raw), frame).tobytes()
             sink.write(raw)
         if decoder.stdout.read(1):

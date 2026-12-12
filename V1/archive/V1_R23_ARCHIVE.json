@@ -1,0 +1,61 @@
+{
+  "status": "V1_ARCHIVED_AFTER_USER_SCOPE_OVERRIDE",
+  "observed_utc": "2026-12-12T18:24:21.641408+00:00",
+  "scope_change": "One final V2; former100%freeasset restriction removed. Newly authored B\u00e9zier artwork may migrate to V2 explicitly.",
+  "V1_source_sha256": "d1ef7c2d8d9f5fe8123b848940d7fd29f2fe07dfa84586756643f57ecc597f13",
+  "V1_runner_sha256": "310765489683cb2934850792ffe7d13830a01c352c458cc269f0d5d3d199516a",
+  "V1_first_art_scene_sha256": "f41f927be2c89b58d76946b466192a4b5b12271e1ef384083e200dc5b9120628",
+  "V1_first_art_render_sha256": "a48678dd2d6153121f28a236725ec7f294d90cd259cd3a59f7cc01ca8d143259",
+  "first_probe_metrics": {
+    "stage": "ART_FOUNDATION_PROBE_NOT_FINAL",
+    "frame": 24,
+    "method": "Original authored native cubic B\u00e9zier fill curves and ink curves; no old Cartoon/poly drawing geometry",
+    "art_source_sha256": "d1ef7c2d8d9f5fe8123b848940d7fd29f2fe07dfa84586756643f57ecc597f13",
+    "runner_sha256": "310765489683cb2934850792ffe7d13830a01c352c458cc269f0d5d3d199516a",
+    "environment_scene_sha256": "17570d683b22f3609037065f61bf4ca916561b9205cf02721476febe6d255e6e",
+    "render_png_sha256": "a48678dd2d6153121f28a236725ec7f294d90cd259cd3a59f7cc01ca8d143259",
+    "reference_pixels_in_scene": false,
+    "auto_trace_used": false,
+    "embedded_baseline_builder_executed": false,
+    "dimensions": [
+      540,
+      960
+    ],
+    "profile": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples_max": 16,
+      "adaptive_threshold": 0.03,
+      "adaptive_min_samples": 8,
+      "denoise": true,
+      "denoiser": "OPENIMAGEDENOISE",
+      "denoising_prefilter": "ACCURATE",
+      "threads": 4,
+      "persistent_data": true,
+      "max_bounces": 12,
+      "diffuse_bounces": 4,
+      "glossy_bounces": 4,
+      "transmission_bounces": 12,
+      "transparent_max_bounces": 16,
+      "seed": 120126,
+      "animated_seed": false
+    },
+    "render_seconds": 25.553,
+    "total_seconds": 28.173,
+    "authored_curve_objects": 46,
+    "control_groups": [
+      "crossed arms",
+      "head",
+      "hood",
+      "neck",
+      "torso"
+    ],
+    "old_actor_objects_hidden": 1272,
+    "camera_matrix_lens_unchanged": true,
+    "full_replacement_animation_complete": false,
+    "limitations": "Only the actual frame24 design is implemented. Environment/camera remain baseline and are not claimed matched by this art gate."
+  },
+  "known_issue": "Near forearm shadow covers lower ink contour; fix will occur only in V2.",
+  "next_owner_directory": "project/V2/foundation/art_v3",
+  "V1_development_stopped": true
+}

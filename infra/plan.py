@@ -2,6 +2,7 @@
 import hashlib,json,os,re,sys
 from pathlib import Path
 from reuse_policy import scene_dependencies,quality,freeze_approvals
+from scope_policy import validate_production_scope,validate_scope_source_bindings
 
 def sha(path):
  h=hashlib.sha256()
@@ -18,6 +19,9 @@ assert set(r['variants'])<= {'V1','V2'} and len(r['variants'])>0
 for key in ['total_frames','fps','width','height','samples','chunk_frames','max_parallel']:
  assert isinstance(r[key],int) and r[key]>0,key
 assert r['max_parallel']<=20, 'Project cap follows the reviewed standard-runner concurrency ceiling; actual allocation remains scheduler-controlled.'
+r.setdefault('render_timeout_minutes',180)
+assert type(r['render_timeout_minutes']) is int and 1<=r['render_timeout_minutes']<=180, 'Render timeout must be an integer from1 through180 minutes.'
+scope_decision=validate_production_scope(r)
 if r['stage']=='final':
  gate=json.loads(Path(r['quality_gate_path']).read_text())
  for variant in r['variants']:
@@ -40,6 +44,7 @@ variant_source_ids={};variant_dependency_hashes={}
 for variant in r['variants']:
  dependency=scene_dependencies(source,r,variant);variant_dependency_hashes[variant]=dependency
  variant_source_ids[variant]=hashlib.sha256(json.dumps({'files':dependency,'quality':quality(r,variant)},sort_keys=True).encode()).hexdigest()
+validate_scope_source_bindings(scope_decision,variant_source_ids)
 approved_reuse=freeze_approvals(r,source,variant_source_ids,dependency_hashes=variant_dependency_hashes)
 assert type(r.get('auxiliary_render',False)) is bool
 assert type(r.get('save_blend_once',False)) is bool
@@ -65,9 +70,9 @@ def job_order(job):
 jobs.sort(key=job_order)
 plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_ids':variant_source_ids,
       'dependency_schema':2,'variant_dependency_hashes':variant_dependency_hashes,'approved_reuse':approved_reuse,
-      'jobs':jobs,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
+      'jobs':jobs,'active_scope_decision':scope_decision,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
-output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'stage':r['stage'],'request_id':r['request_id']}
+output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'render_timeout_minutes':r['render_timeout_minutes'],'stage':r['stage'],'request_id':r['request_id']}
 if os.environ.get('GITHUB_OUTPUT'):
  with open(os.environ['GITHUB_OUTPUT'],'a') as f:
   for k,v in output.items():f.write(f'{k}={v}\n')

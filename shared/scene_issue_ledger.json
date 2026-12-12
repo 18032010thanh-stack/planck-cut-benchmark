@@ -1,0 +1,570 @@
+{
+  "scope": "one final V2; V1 archival only",
+  "revision": "foundation-repair-v3",
+  "updated_utc": "2026-12-12T18:24:58.122250+00:00",
+  "audit_zip_sha256": "0a0a7a1431d4cf0ca3adc0b0662904680d81345c0d30a5729734e345689dfc48",
+  "status_definitions": {
+    "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX": "Old evidence is actionable but is not proof the latest candidate still has every listed issue. Shared P0 foundation not accepted.",
+    "SCENE_FINAL_VERIFIED": "Only after native graphics, actual motion and finishedvideo evidence pass."
+  },
+  "issues": [
+    {
+      "issue_id": "V2-S01-AUDIT",
+      "shot": "S01",
+      "frames": [
+        1,
+        11
+      ],
+      "priority": "P1",
+      "observed_evidence": "Nhà V1 mái mở/ngược, cột điện chắn; V2 nhà kiểu khác, lát vỉa hè ô và màu trời khác. Nhân vật lưng quá lớn/pose sai.",
+      "required_correction": "Khớp silhouette mái tam giác, hiên, cửa sổ vòm, màu tường, đường phố; đo bbox nhà và nhân vật, vị trí mép đường. V1 tự dựng chính xác, V2 chọn/chỉnh cấu kiện có nguồn. Kiểm F1/3/5/7/11 và pop-in.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S02-AUDIT",
+      "shot": "S02",
+      "frames": [
+        12,
+        35
+      ],
+      "priority": "P0",
+      "observed_evidence": "V1 vai/cổ áo đa giác, nụ cười/mắt và bàn tay kém; V2 tay khoanh thấp, tóc/mặt không đúng nét. Native V2 F21/24/30/35 vẫn dùng biểu cảm cứng, F35 chưa đổi ánh mắt/miệng như mẫu.",
+      "required_correction": "Tái thiết kế hình vẽ theo silhouette gốc, vai cong, hoodie đúng nếp, tóc/viền/mắt/mũi/miệng; khoanh tay cao, ngón tay bám bắp tay đối diện; đổi biểu cảm theo frame và âm tiết.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S03-AUDIT",
+      "shot": "S03",
+      "frames": [
+        36,
+        53
+      ],
+      "priority": "P1",
+      "observed_evidence": "Nhà V1 lặp ô kính đơn điệu, V2 biệt thự vàng kiểu đền; nhân vật quá lớn; thiếu mặt phố.",
+      "required_correction": "Đúng biệt thự trắng cổ điển, mái mansard/lan can/chi tiết vòm, phào chỉ, bậc thềm; nhân vật nhỏ ở dưới trái; pan theo nhịp và vị trí camera gốc.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S04-AUDIT",
+      "shot": "S04",
+      "frames": [
+        54,
+        68
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1 cánh tay chìa khỏi hình, nét mặt cười cố định; V2 giơ tay nhưng hướng/ngón và nét mặt khác.",
+      "required_correction": "Bàn tay ngửa đúng hình vẽ, khuỷu/vai tự nhiên, mặt từ chối với mắt/lông mày/miệng tương ứng; kiểm chuỗi động tác.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S05-AUDIT",
+      "shot": "S05",
+      "frames": [
+        69,
+        85
+      ],
+      "priority": "P1",
+      "observed_evidence": "Nhà hiện đại khác cấu trúc, cửa kính/mảng gỗ/tường/hàng rào sai; nhân vật lưng quá lớn, không khoanh tay.",
+      "required_correction": "Match khối 2 tầng, tầng trên nhô ra, kính tối, gỗ ở vị trí đúng, hàng rào; bố cục nhỏ nhân vật dưới trái; khớp whip-pan.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S06-AUDIT",
+      "shot": "S06",
+      "frames": [
+        86,
+        117
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1 thân vuông, cổ áo to như giáp, ngón gãy; V2 tay và mặt quá đều, đường viền mỏng.",
+      "required_correction": "Hai tay shrug với lòng bàn tay/ngón đúng, vai thả, tỷ lệ thân gọn, nét mặt và khẩu hình biến đổi. Nền công viên sáng, cây/đường đúng chiều sâu.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S07-AUDIT",
+      "shot": "S07",
+      "frames": [
+        118,
+        154
+      ],
+      "priority": "P0",
+      "observed_evidence": "Nhà kho chính V1 quá trực diện, ô cửa ngang phía trên, vạch qua đường sai; V2 mặt cửa phẳng, cấu trúc và đường phố thiếu.",
+      "required_correction": "Camera 3/4 góc nhà, mặt tiền/cạnh bên đúng tỷ lệ; lam cửa cuốn, cửa người, cửa kính công nghiệp, cột/dây điện chéo, đường/vỉa hè; màu trời chuyển theo nguồn.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S08-AUDIT",
+      "shot": "S08",
+      "frames": [
+        155,
+        185
+      ],
+      "priority": "P1",
+      "observed_evidence": "Nhân vật V1 như robot, V2 chống tay hông khác nguồn; nền cây tối, mất cột/tín hiệu.",
+      "required_correction": "Dáng tay buông, nụ cười mở mắt đúng nét, background park sáng và có cột/tín hiệu. Kiểm plate hero, park, warehouse và dissolve F141–161 sau finish.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S09-AUDIT",
+      "shot": "S09",
+      "frames": [
+        186,
+        199
+      ],
+      "priority": "P0",
+      "observed_evidence": "Preview cả hai sai framing/pose; native V2 đã có grimace nhưng camera quá cận, mặt/cổ áo vẫn sai, background đường phố khác và F199 chưa chuyển sang nét mặt buồn.",
+      "required_correction": "Đặt nhân vật đúng trước cửa cuốn nâng một phần, hậu cảnh và phối cảnh khớp; vẽ grimace/răng và chuyển nét mặt theo frame, giữ tay trong khung khi có ở nguồn.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S10-AUDIT",
+      "shot": "S10",
+      "frames": [
+        200,
+        248
+      ],
+      "priority": "P0",
+      "observed_evidence": "Kho gốc dày đặc mảnh vụn kéo tới sâu, mái rách bất quy tắc và ánh nắng bụi; V1 mái lỗ chữ nhật, mảnh vụn dạng cụm rải; V2 sàn trống, tường phẳng. Native V2 F200 đã thêm mottled moss nhưng vẫn thiếu bụi sáng, mật độ và chiều sâu.",
+      "required_correction": "Tự kiểm soát khung nhà kho V1, bố trí xe hỏng dài trái, máy bánh đà/tiện phải và hậu cảnh; dựng địa hình đổ nát theo vùng, tái sử dụng mảnh/asset rời, đổ nát dày có chồng lớp. Mái thủng không đều, dây leo, tường bong, ánh sáng xuyên cửa/mái. V2 lắp/biến đổi mesh nguồn để đạt bố cục, không tạo mesh độc lập.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "RUBBLE_MACHINERY_MASSING"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S11-AUDIT",
+      "shot": "S11",
+      "frames": [
+        249,
+        262
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1 thân rộng, chân như quỳ gối rời, tay chưa bám thái dương; V2 chân gần như cụt/chìm, nét mặt cứng.",
+      "required_correction": "Dáng quỳ bất đối xứng đúng hình gốc, đầu gối tiếp đất, tay bám hai bên đầu, mảnh vụn và xe hỏng đúng hậu cảnh, camera nhìn từ cao.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "RUBBLE_MACHINERY_MASSING"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S12-AUDIT",
+      "shot": "S12",
+      "frames": [
+        263,
+        335
+      ],
+      "priority": "P0",
+      "observed_evidence": "V1/V2 nhân vật quay lưng hoặc đứng gần giữa sai nhịp; V1 dọn rác trước F281, V2 rác còn sau F288; nhảy/cầm chổi, hướng đi và machine contact sai; khung nhà sai chiều sâu.",
+      "required_correction": "Dùng timeline reference chính xác, vị trí nhân vật biến đổi gần–xa–gần, giữ rác dày đến 281, dọn 282–287, chổi dính tay và chạm nền, nhảy đúng hướng/pose, hạ đất, đẩy xe/máy theo tiếp xúc, rác/xe/máy biến mất đúng lúc. Kiểm clip liên tục, không chỉ still; tái dùng phần đã sửa R20/R07 nếu kiểm chứng đúng source.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "RUBBLE_MACHINERY_MASSING"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S13-AUDIT",
+      "shot": "S13",
+      "frames": [
+        336,
+        366
+      ],
+      "priority": "P0",
+      "observed_evidence": "Mái/nhân vật sai vị trí và tỷ lệ; V2 kho cũ còn đồ trong lúc mái nâng; garage V1 đơn điệu, V2 tối/trống.",
+      "required_correction": "Đồng bộ từng trạng thái mái cũ/ mới, bề mặt, cửa sổ, sàn và đèn; camera cố định; nhân vật nhỏ ở sâu phòng theo nguồn; kiểm flash ở finish riêng.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S14-AUDIT",
+      "shot": "S14",
+      "frames": [
+        367,
+        413
+      ],
+      "priority": "P1",
+      "observed_evidence": "Cảnh hội thoại V1 đứng thẳng như robot, V2 tay/giải phẫu khác, mất không gian phố bên trái, cửa/tường sai.",
+      "required_correction": "Bố cục hai người green trái red phải, red tựa cạnh cửa, dáng và biểu cảm riêng; shutter có lam, đường phố và bóng nắng; so sánh thoại/khẩu hình.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S15-AUDIT",
+      "shot": "S15",
+      "frames": [
+        414,
+        432
+      ],
+      "priority": "P1",
+      "observed_evidence": "Preview sai góc; native V1/V2 F421/423 vẫn không đúng góc cao, nhân vật đứng gần/trên đường, thiếu mép nhà chéo và bóng dài.",
+      "required_correction": "Dựng camera high-angle nhìn từ mép cửa xuống vỉa hè; đúng vị trí green, red bị che một phần, chiều sâu vỉa hè/đường phố, bóng và nét mặt hoài nghi.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S16-AUDIT",
+      "shot": "S16",
+      "frames": [
+        433,
+        445
+      ],
+      "priority": "P1",
+      "observed_evidence": "Native R20/R07 vẫn cận quá, remote to và cầm sai, nụ cười/ánh mắt sai; cửa cuốn thành nền tường phẳng.",
+      "required_correction": "Nhân vật ở phải, tay đưa remote nhỏ ra trái, ngón cái nhấn nút đỏ, cử chỉ/ánh mắt tự tin, khớp shutter/khung cửa và bóng; kiểm các frame trước/trong/sau nhấn.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": [
+        "R08b90 S16 remote redbutton/closedconfidentsmile actual439 improved; not foundation PASS; preserve source/evidence"
+      ]
+    },
+    {
+      "issue_id": "V2-S17-AUDIT",
+      "shot": "S17",
+      "frames": [
+        446,
+        475
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1 mở sớm/xe nhìn sai hướng, thừa nhân vật green; V2 cửa tối phẳng và nhân vật không thấy.",
+      "required_correction": "Camera và mặt cửa giống nguồn, shutter lam ngang nâng liên tục đúng cao độ từng frame, đúng nhân vật ở bên phải, thứ tự và hướng xe phía sau đúng; không để xe lộ trước thời điểm.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "HERO_CARS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S18-AUDIT",
+      "shot": "S18",
+      "frames": [
+        476,
+        505
+      ],
+      "priority": "P0",
+      "observed_evidence": "Hai xe bạc nguồn R35 đều thiếu ngoại hình độ hầm hố; wing, đèn hậu, bumper/viền đỏ, mâm và phản xạ sai. Probe native cũ vẫn camera sai phía và sáng gắt. Trần V2 lưới văn phòng, V1 cũng chưa đúng dầm/đèn.",
+      "required_correction": "Đối chiếu hình xe từ góc sau 3/4, chọn asset đúng silhouette/body kit, hoặc chỉnh hợp lệ wing/diffuser/trim/rims/lights. PBR sơn xám, kính, cao su, carbon và phản xạ cửa sổ/đèn. Camera làm xe lớn ở tiền cảnh trái, gym và desk phía xa; khớp kết cấu trần và ánh sáng.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "HERO_CARS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S19-AUDIT",
+      "shot": "S19",
+      "frames": [
+        506,
+        531
+      ],
+      "priority": "P0",
+      "observed_evidence": "Xe nhỏ/hiền, kính phản xạ sáng trắng, người quá lớn ở V1, trần và cửa không khớp; V2 white NSX chưa có dáng mui mở và ghế như mẫu.",
+      "required_correction": "Hai xe lớn, silver trái/white open-top phải ghế đỏ, nhân vật nhỏ ở cửa sau; mặt trước xe thể thao, gầm thấp, mâm/chi tiết đúng; không thay bằng Lamborghini chỉ vì đắt. Chốt bằng ảnh đúng góc và camera.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "HERO_CARS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S20-AUDIT",
+      "shot": "S20",
+      "frames": [
+        532,
+        548
+      ],
+      "priority": "P1",
+      "observed_evidence": "Gym bị cô lập, thiếu phối cảnh xe/ghế, vật liệu đen tối; bố cục rack/bench/dumbbell khác.",
+      "required_correction": "Khớp toàn bộ vùng gym, rack với tạ trên giá, tạ rời/mat, các vật thể ven khung hình theo nguồn; tỷ lệ thực, chất liệu, shadow.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "INTERIOR_ASSETS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S21-AUDIT",
+      "shot": "S21",
+      "frames": [
+        549,
+        564
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1 giường đế dày, gối/chăn đơn giản; V2 đế/tấm vải cam và sai phối cảnh; nền không có quan hệ gym.",
+      "required_correction": "Giường thấp khung đen, chăn xám nhăn, hai gối, đúng vị trí sát tường và cạnh mat gym, ống đen dọc tường nếu nguồn có.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "INTERIOR_ASSETS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S22-AUDIT",
+      "shot": "S22",
+      "frames": [
+        565,
+        581
+      ],
+      "priority": "P1",
+      "observed_evidence": "V1/R20 bàn chân mảnh, monitor nhỏ, bố cục loa/ghế/cửa sổ khác; V2 preview màn hình bị casing đen che, ảnh native mới S22 V2 chưa có trong snapshot.",
+      "required_correction": "Đúng bàn chân chữ T, màn cong và hình teal tự tạo, hai loa, keyboard/mouse, điện thoại, cốc/sách/cây, ghế; sửa casing và geometry màn theo nguồn, cửa sổ kính chia ô/ánh sáng đúng.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "INTERIOR_ASSETS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": []
+    },
+    {
+      "issue_id": "V2-S23-AUDIT",
+      "shot": "S23",
+      "frames": [
+        582,
+        599
+      ],
+      "priority": "P0",
+      "observed_evidence": "Preview V1 cứng và bị rack chiếm khung; V2 dáng/ánh sáng sai. R20 native F589 có cải thiện tiếp xúc nhưng nhân vật vẫn vuông, chênh tỷ lệ, mặt/pose/camera khác; F598 tay/cơ thể chưa follow-through tự nhiên.",
+      "required_correction": "Đo silhouette hai người, vị trí và hướng tay, take-off/wind-up→contact 589→recoil→598. Đúng bench/dumbbells tiền cảnh, cửa kính/desk trái, R35 sau phải. Kiểm clip beauty không effect và clip finish có impact 589–597, không dùng flash che lỗi.",
+      "evidence_default_commit": "8dc8102eb38e1487f2af76aa86620e4a84901ea6",
+      "native_commit_if_explicitly_named": "7f6960b0bd98287b2f62ac92cf829dbed70e754a",
+      "status": "FOUNDATION_BLOCKED_RECONCILE_LATEST_BEFORE_FIX",
+      "root_cause_groups": [
+        "CHARACTER_DRAWING_AND_ANIMATION",
+        "CAMERA_ARCHITECTURE_LAYOUT",
+        "HERO_CARS",
+        "INTERIOR_ASSETS"
+      ],
+      "before_evidence": [
+        "audit/DREAM_HOUSE_FIX_SPEC.md",
+        "audit/QA_DETAIL_*.jpg (match labelled shot/frame, not wildcard acceptance)"
+      ],
+      "after_evidence": [],
+      "verified_local_subfixes": [
+        "R07 native589 palmcontact measured; preserve control timing, redraw figure",
+        "R08 clean240pane derived glazing actual588; preserve corrected cleanwindow state"
+      ]
+    }
+  ]
+}

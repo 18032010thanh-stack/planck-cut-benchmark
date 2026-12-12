@@ -61,6 +61,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def metadata(path):
     return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(path)]))
 
+def verify_audio_timing(reference, output):
+    """Compare every copied AAC packet's timing, including priming metadata."""
+    records=[]
+    stream_keys=('codec_name','sample_rate','channels','time_base','start_pts','duration_ts')
+    for path in (reference,output):
+        data=json.loads(subprocess.check_output([
+            'ffprobe','-v','error','-select_streams','a:0','-show_packets','-show_streams',
+            '-show_entries','packet=pts,dts,duration,size,flags,side_data_list:stream='+','.join(stream_keys),
+            '-of','json',str(path)]))
+        stream=data['streams'][0]
+        records.append({'stream':{key:stream.get(key) for key in stream_keys},
+                        'packets':data['packets']})
+    if records[0]!=records[1]:
+        raise ValueError('Copied audio packet timing, priming metadata or sizes differ from the reference')
+    record=records[0]
+    return {'all_packet_pts_dts_duration_and_sizes_identical':True,
+            'priming_side_data_identical':True,'packet_count':len(record['packets']),
+            'stream':record['stream'],
+            'packet_timing_sha256':hashlib.sha256(json.dumps(record,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--picture-master',required=True);p.add_argument('--reference-audio',required=True)
@@ -72,6 +92,8 @@ def main():
     p.add_argument('--park-plate',help='Own clean park155 with identical S08 camera')
     p.add_argument('--warehouse-plates',help='Own continuing S07 camera frames0155 through0161')
     p.add_argument('--effects-spec',default=str(BASE/'reference_effects.json'))
+    p.add_argument('--depth-passes',help='Verified own Blender Z/ID/roof-scope pass directory for frames200–356')
+    p.add_argument('--frame-manifest',help='Assembly frame_manifest.json; required to bind optional depth to the beauty source')
     a=p.parse_args();started=time.monotonic();out=Path(a.output);out.parent.mkdir(parents=True,exist_ok=True)
     work=out.parent/(out.stem+'_finish');work.mkdir(exist_ok=True)
     spec=json.loads((BASE/'reference_spec.json').read_text());overlay=work/'title_overlay.png'
@@ -96,6 +118,11 @@ def main():
     warehouse_plates=a.warehouse_plates or (str(plate_root/'warehouse_plates') if (plate_root/'warehouse_plates').is_dir() else None)
     effects_spec=json.loads(Path(a.effects_spec).read_text())
     processor=CandidateEffects(width,height,effects_spec,hero_sequence,hero_static,park_plate,warehouse_plates)
+    if a.depth_passes:
+        if not a.frame_manifest:
+            raise ValueError('--depth-passes requires the verified --frame-manifest')
+        from depth_composite import DepthComposite
+        processor.depth_composite=DepthComposite(a.depth_passes,a.variant,(width,height),a.frame_manifest)
     typographic=work/'picture_with_type.mp4'
     filt=f'[0:v][1:v]overlay=shortest=1'
     if not a.no_captions:filt+=f",ass=filename='{captions.as_posix()}':fontsdir='{(BASE/'fonts').as_posix()}'"
@@ -131,9 +158,11 @@ def main():
     for source in [a.reference_audio,str(out)]:
         audio_hashes.append(subprocess.check_output(['ffmpeg','-v','error','-i',source,'-map','0:a:0','-c:a','copy','-f','hash','-hash','sha256','-'],text=True).strip())
     assert audio_hashes[0]==audio_hashes[1], 'AAC packet payload changed'
+    audio_timing=verify_audio_timing(a.reference_audio,out)
     receipt={'variant':a.variant,'output':out.name,'sha256':sha(out),'bytes':out.stat().st_size,
              'picture_master_sha256':sha(a.picture_master),'reference_audio_source_sha256':sha(a.reference_audio),
              'audio_packet_hash':audio_hashes[0],'audio_payload_identical_to_supplied_reference':True,
+             'audio_timing_verification':audio_timing,
              'picture_frames':599,'fps':24,'resolution':[width,height],
              'deliverable_type':'DIAGNOSTIC_FULL_TIMELINE_PREVIEW' if a.preview else 'NATIVE_RESOLUTION_FINAL_CANDIDATE',
              'video_duration':float(v['duration']),'audio_duration':float(au['duration']),
@@ -143,8 +172,13 @@ def main():
              'post_modified_scene_frames':processor.used_frames,
              'global_white_flash_frames':list(map(int,effects_spec['renovation_flash']['alpha'])),
              'effect_limitations':([effects_spec['dissolve']['remaining_difference']] if not warehouse_plates else [])+[effects_spec['impact']['inference']]+([processor.plate_receipt['hero_motion']] if not hero_sequence else []),
+             'depth_atmosphere':processor.depth_composite.receipt if processor.depth_composite else None,
+             'depth_compositor_source_sha256':sha(BASE/'tools/depth_composite.py') if processor.depth_composite else None,
              'status':'TECHNICAL_PASS_REQUIRES_VISUAL_QA','elapsed_seconds':time.monotonic()-started,
              'audio_rights':'Supplied reference soundtrack reused for this requested private comparison. No independent commercial rights established.'}
+    if processor.depth_composite:
+        receipt['postproduction']+=' Warehouse atmosphere uses this variant\'s own native Blender depth/actor-ID/roof-scope passes with exact source binding and a fixed fade; no reference image is sampled.'
+        receipt['effect_limitations'].append('Depth haze and image-space skylight glow approximate atmosphere; they do not simulate shadowed light shafts or multiple volumetric scattering.')
     out.with_suffix('.receipt.json').write_text(json.dumps(receipt,indent=2))
     print(json.dumps(receipt,indent=2))
 

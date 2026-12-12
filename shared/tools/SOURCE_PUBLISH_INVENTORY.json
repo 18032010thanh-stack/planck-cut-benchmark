@@ -62,8 +62,9 @@
     },
     {
       "path": "shared/tools/post_effects.py",
-      "bytes": 12278,
-      "sha256": "cda3f316f9312d61ab93e0da952fe040ca65c9d89e9892d0f2c086af0880aa90"
+      "bytes": 12661,
+      "sha256": "bb90e404400f883ce745a58585b69ef34c60f6d90ae5f3e1730ec000e7c03202",
+      "purpose": "Shared final postproduction only; not a scene geometry dependency"
     },
     {
       "path": "shared/reference_effects.json",
@@ -72,8 +73,9 @@
     },
     {
       "path": "shared/finish_video.py",
-      "bytes": 10014,
-      "sha256": "425a4295c814da40a7cdd7e11e159ba8d65c6c00d5be88822b17ebcca8a6b803"
+      "bytes": 12543,
+      "sha256": "5224d199f145994e4ef781a9170efd067a1d74756413d32c8ad1e1b425af0c8e",
+      "purpose": "Shared final postproduction only; not a scene geometry dependency"
     },
     {
       "path": "shared/tools/render_profile.py",
@@ -85,6 +87,18 @@
       "bytes": 20638,
       "sha256": "0aca9240bca7c06b4b3fd00085f01a35a136e3e07ae5ed1f9289da21e1d136e8",
       "purpose": "Measured reporting helper; not a scene render dependency"
+    },
+    {
+      "path": "shared/tools/depth_composite.py",
+      "bytes": 9225,
+      "sha256": "bd1cb0264e1987f54a8b768fdc15e2c80db408f9a65a85d5b98536f61345ce42",
+      "purpose": "Shared final postproduction only; not a scene geometry dependency"
+    },
+    {
+      "path": "shared/requirements-post.txt",
+      "bytes": 28,
+      "sha256": "895c0757ceedd424095d67a968c7e188f54ce243d796dd009f024e174f3a333f",
+      "purpose": "Shared final postproduction only; not a scene geometry dependency"
     }
   ],
   "variant_source_and_provenance_files": [
@@ -131,7 +145,7 @@
     "V2/release_evidence/V2_R07_RELEASE_SOURCE_CONFORMANCE.json",
     "shared/NATIVE_CANDIDATE_RELEASE.json"
   ],
-  "runtime_shared_bytes": 729003,
+  "runtime_shared_bytes": 741168,
   "prepare_commands": {
     "V1": [
       [

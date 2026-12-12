@@ -88,7 +88,10 @@ keeps the complete25.007891-second AAC tail; it does not shorten audio to the
 24.958333-second picture stream.
 
 The receipt verifies599frames,24fps,1080×1920, full-file decoding and identical AAC
-packet hashes. It records every auxiliary plate hash, the effect spec hash and
+packet hashes. It also compares every AAC packet's PTS, DTS, duration, byte size,
+flags and priming side data, together with stream time base, sample rate, channel
+count and duration. This prevents an unchanged payload from hiding a shifted or
+truncated soundtrack. It records every auxiliary plate hash, the effect spec hash and
 known reconstruction differences. Its status remains
 `TECHNICAL_PASS_REQUIRES_VISUAL_QA`.
 
@@ -96,3 +99,50 @@ known reconstruction differences. Its status remains
 linear hero/background blend values, exact white wash including a title marker,
 unwashed title during impact, repeated impact pairs and return to normal color.
 Synthetic files are named as tests and never presented as Blender evidence.
+
+## Optional own-depth warehouse atmosphere
+
+The single reviewed atmosphere formula is implemented in
+`tools/depth_composite.py`. Install the pinned post dependencies from
+`requirements-post.txt`. Production use additionally requires:
+
+```bash
+  --depth-passes /absolute/path/V1_native_depth \
+  --frame-manifest /absolute/path/V1/frame_manifest.json
+```
+
+Use the corresponding V2 files for V2. The compositor rejects a variant,
+resolution, frame, packed-scene hash, file hash or beauty-source identity mismatch.
+There is no resizing, inferred missing frame or cross-variant pass substitution.
+`DEPTH_MANIFEST.json` must cover each frame200–356 once. Frame356 has zero effect;
+the smooth fade begins after335. S09, the exterior and the clean garage retain
+their own ungraded beauty images.
+
+The auxiliary renderer opens the current fully baked packed scene with automatic
+Python execution disabled and does not execute the builder. It does not save over
+the scene. A separate one-sample Cycles render measures surface depth and actor
+ObjectIndex. Volume output is disabled only in this unsaved auxiliary process so
+that stochastic volume events do not create false infinite-depth holes. These
+passes do not replace or lower the sampling of the32-sample beauty render.
+
+Depth is stored in uint16 millimetres with65535 reserved for infinity. Finite
+depth outside the representable range fails explicitly. The selected formula is
+`1-exp(-0.018*max(depth-2.5,0))`, capped at0.24, with neutral warm airlight. Infinite
+world pixels are excluded from this finite-depth haze. A white skylight/glow mask
+additionally requires an upward camera ray intersecting the intact architectural
+roof plane inside that variant's actual roof footprint. Thus a background gap
+beside a machine is not silently painted white. The architectural plane is sampled
+before the roof-removal animation and remains fixed during the fade.
+
+Actor ID is binarized above0.01, dilated and feathered at a scale proportional to
+native width. The complete dilated core, including ink outlines, is restored from
+the unmodified beauty image exactly. Pilot regression against both actual
+360×640 render sets measured at most one8-bit channel step from millimetre
+quantization and zero actor-core difference. This is numerical evidence only;
+native silhouette edges, aperture masks and temporal stability still require
+direct image and clip review before acceptance.
+
+The treatment is an approximation of distance haze and image-space skylight glow.
+It does not claim shadowed volumetric light shafts or multiple scattering. All
+geometry, masks, depths and camera rays come from each candidate's own Blender
+scene; the source video supplies only separately recorded comparison targets.

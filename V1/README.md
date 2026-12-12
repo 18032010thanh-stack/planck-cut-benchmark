@@ -2,9 +2,31 @@
 
 ## Method and current review state
 
+**Current status: character foundation rejected; production rendering paused.** The latest user review explicitly rejects the existing `Cartoon`/`poly` construction. R20 and the isolated R22 candidate remain recoverable checkpoints, not approved final results. Root's small S02 corner-smoothing test is diagnostic only. The four completed R22 probes and their remaining failures are recorded in `evidence/exterior_r22/R22_CHECKPOINT.json`; no further polygon-rounding variant or new motion render follows that review.
+
 This is a native Blender recreation combining original articulated 2.5D cartoon character artwork, bespoke architecture and props with independently downloaded licensed 3D models. Source frames and generated images are never used as scene textures. Work remains in visual and motion review until the parent project records the actual complete final-video checks; render success alone is not a fidelity pass.
 
 The observed source mixes flat toon people and detailed perspective environments. The original production software is unknown. V1 therefore uses native mesh/curve silhouette artwork over physically shaded 3D scenes, verified through actual Blender images and clips.
+
+### Pending replacement: authored 2D drawing and shape animation
+
+This is a technical proposal awaiting the parent's audit fix specification, not an implemented or approved replacement. The redesign should begin with deliberate drawings for reference frames24,194 and588, then derive animation controls from those drawings. The previous process assembled a character from generic limb polygons and repeatedly rounded them; it did not establish the anatomy, silhouette, expression or line language first.
+
+The reference observations that determine the new design are:
+
+| Probe | Observed drawing requirements | Failure to avoid |
+|---|---|---|
+|24, dismissive crossed-arm portrait|Head begins near32% picture height; broad but softly tapered cheek/chin; asymmetric closed curved eyelids; relaxed curved eyebrows; a wide rounded white grin; fingers genuinely wrap the opposite upper arm; broad overlapping forearms and a coherent red hood/shoulder silhouette; torso continues through the bottom edge.|Independent sleeve blocks, oversized collar wedges, floating fingers and a long rectangular face.|
+|194, squeezed grimace portrait|Different complete expression drawing: sharply pinched brows and squeezed eyelids, curved teeth opening and cheek tension, a tapered face, a continuous rounded hoodie torso, relaxed arms that continue off the lower frame. Hair retains intentional angular design while skin and fabric contours remain curved.|Reusing the neutral mouth or grin with a single scale change; applying the same angular construction to hair, cheeks, hands and fabric.|
+|588, side-profile high-five anticipation|Purpose-drawn left and right profiles; forehead/nose/lips/chin form one coherent contour; neck joins the collar; friend and hero have similar apparent height; friend is about4–4.5 head heights tall; wrists and fingers have readable direction; red hand is still cocked beside the head before contact589. Window wall recedes diagonally behind them and the low bench occupies the foreground.|Rotating a front-face plate, rigid straight trouser bars, disconnected head/collar, uniformly oversized head, or early palm contact.|
+
+The proposed drawing representation is native Blender **filled Bézier paths with separately authored ink strokes**, or native Grease Pencil if the audit's selected workflow supports the same editable fills, strokes and deformation reliably. Each silhouette should be drawn using intentional cubic handles. Its curve is the actual artwork, not a smoothing filter applied to the old polygons. Front, three-quarter, rear and profile views need their own drawings where the contour changes. The fill colors, limited shadow shapes and line thickness are authored as one design sheet before assembling the actor.
+
+The important layers are complete torso/hood silhouettes; upper and lower arm drawings with generous hidden overlap; hands with real grip, open-palm and high-five drawings; front/profile head and neck; facial features; and trouser/shoe silhouettes with bent-knee alternatives. The depth order is explicit for each pose so that the opposite biceps, forearm, hand and hood intersect as drawings should. Internal finger and fabric marks are designed sparingly rather than outlined as separate geometric parts. Closed lids, grin, grimace and calm smile are separate authored shape states with compatible control topology when interpolation is useful.
+
+The existing world-space timing, root trajectories, broom/remote targets, contact589 and recoil timing are reusable **control data**, subject to the new silhouettes passing contact checks. They do not justify retaining the old visual construction. World-space shoulder, wrist, palm, pelvis, knee and sole landmarks can drive new artwork anchors; bending and foreshortening are completed with shape states so an elbow rotation does not expose a seam. Each camera view receives an explicitly chosen drawing orientation. Native curve/Grease Pencil controls and their shape/visibility changes must be baked into the delivered599-frame `.blend`, with script auto-execution disabled during replay validation.
+
+Implementation should be tested as three actual Blender renders over the existing environment at24,194 and588, followed by the short588→589 contact/recoil check only after the drawings pass. The comparison must use matching crops, observed anatomical landmarks, silhouette, facial expression, stroke consistency and body/prop contact. A successful render or smoother outline is not sufficient. No reference frame, extracted character image or AI image becomes an output texture. Existing licensed 3D environments, cars and furniture can remain reusable while this visual foundation is replaced.
 
 ## Rebuild and render
 

@@ -1,0 +1,10 @@
+from pathlib import Path
+p=Path(__file__).with_name('build.py');s=p.read_text()
+s=s.replace("if name in ['eyelid','smiling lips','teeth','curled fingers']:", "if name in ['eyelid','smiling lips','teeth','curled fingers','hoodie body','hood','sleeve upper','sleeve forearm','trouser thigh','trouser shin','white sneaker']:")
+s=s.replace("for _ in range(2):pts=[q", "for _ in range(2 if name in ['eyelid','smiling lips','teeth','curled fingers'] else 1):pts=[q")
+s=s.replace("        profile=gesture.startswith('highfive')\n        kf(self.body", "        profile=gesture.startswith('highfive')\n        portrait=(12<=f<=35 or 54<=f<=68 or 86<=f<=117 or 141<=f<=199 or 433<=f<=445)\n        if profile:legs=[.06,-.14*w] if gesture=='highfiveL' else [.12*w,-.04]\n        kf(self.body")
+s=s.replace("scale=(.90 if profile else 1.25,1,1))", "scale=(.88 if profile else 1.25 if portrait else 1.05,1,1 if portrait else 1.1))")
+s=s.replace("if profile else (.68,1,1))", "if profile else ((.68,1,1) if portrait else (.76,1,.70)))")
+s=s.replace("kf(self.profile,f,scale=((-1 if gesture=='highfiveR' else 1),1,1) if profile else", "kf(self.profile,f,scale=((-0.8 if gesture=='highfiveR' else .8),1,.70) if profile else")
+s=s.replace("else -legs[i] if gesture=='kneel' else", "else -legs[i] if gesture=='kneel' or profile else")
+p.write_text(s)

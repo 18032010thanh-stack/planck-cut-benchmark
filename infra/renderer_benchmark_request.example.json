@@ -1,0 +1,47 @@
+{
+  "request_id": "renderer-native-cold-warm-r01",
+  "authorized": false,
+  "stage": "probe",
+  "variants": [
+    "V1"
+  ],
+  "frames": [
+    489,
+    588,
+    589,
+    590,
+    591
+  ],
+  "total_frames": 599,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "chunk_frames": 60,
+  "max_parallel": 1,
+  "threads": 4,
+  "probe_frames_per_job": 5,
+  "save_blend_once": false,
+  "auxiliary_render": false,
+  "additional_scene_dependencies": {
+    "V1": [
+      "V1/build.py"
+    ]
+  },
+  "variant_config": {
+    "V1": {
+      "builder": "infra/renderer_benchmark.py",
+      "prepare_commands": [
+        [
+          "python",
+          "shared/tools/prepare_assets.py",
+          "--variant",
+          "V1"
+        ]
+      ],
+      "extra_arguments": []
+    }
+  },
+  "reuse_run_ids": [],
+  "render_timeout_minutes": 15
+}

@@ -108,3 +108,10 @@ Các hạn chế còn thấy: mái ruin có lỗ tam giác/sky xanh khác nguồ
 ### Narrow jump/landing correction after freeze review
 
 Source`5b6382299ad4fab761e7975de46866026107fe97f572ff9e4f281c6308b9f29c` supersedes4abedb only in the jump282–291 and kneel292–293 branches. `jump_landing_final_r07/frame_0287.png` shows the existing broom angled up-left and airborne legs bent; dark broom remains low contrast against mottled ceiling. `frame_0293.png` shows kneeling next to the car before machine294. These two actual probes are supplemental evidence; the earlier motion clip is not relabeled as this final freeze.
+
+
+## Đếm model chỉnh sửa bằng so sánh với nguồn gốc
+
+Lượt audit read-only mở scene5b638229… rồi import mới từng39model từ GLB pristine/decoded đã kiểm hash. Kết quả:23model nguồn có thay đổi theo các tiêu chí công bố;12geometry hoặc chọn/bỏ component nguồn,20shader/material,1rig. Các nhóm chồng nhau nên không cộng thành33.16model không phát hiện thay đổi ở ba tiêu chí này. Không tính object placement/scale, instance hay pose animation. Pixel-only texture changes chưa được đo riêng nên đểnull; hai face atlas khai riêng. Report đầy đủ với hash/model baseline tại `packaging/metadata/MODEL_MODIFICATION_COMPARISON.json`. File scene được audit không thay đổi hash.
+
+Gói asset chuẩn bị chỉ39model+1sky,39GLB nguyên bản và36GLB decoded khác byte. NSX/mansion/modern-house dùng trực tiếp file gốc, không tạo bản trùng. Model đã chỉnh nằm trong native.blend; GLB gốc/decoded được giữ pristine. `package_release.py` chỉ tạo ZIP sau khi được chỉ định native.blend và qua gate nguồn5b,1080×1920/24fps/599frame,rig/camera bake1–599,sourceactions vàtexturepacked. Probe no-bake đã được thử và bị gate từ chối đúng. Source repository Python không đóng vào asset artifact; source GitHub được dẫn riêng.

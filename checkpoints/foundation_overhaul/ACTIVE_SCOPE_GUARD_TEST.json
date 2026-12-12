@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "allowed_layout_and_character_probe_frames": [
+    24,
+    135,
+    194,
+    220,
+    358,
+    489,
+    516,
+    588
+  ],
+  "rejections": [
+    {
+      "case": "V1 render",
+      "rejected": true,
+      "reason": "V1 is archived. New render requests must contain only V2; old dual manifests are historical evidence."
+    },
+    {
+      "case": "dual render",
+      "rejected": true,
+      "reason": "V1 is archived. New render requests must contain only V2; old dual manifests are historical evidence."
+    },
+    {
+      "case": "full preview",
+      "rejected": true,
+      "reason": "Foundation overhaul is active: full preview/final requests are blocked until the visual phase gate changes"
+    },
+    {
+      "case": "full599 disguised as probe",
+      "rejected": true,
+      "reason": "Foundation request needs an explicit bounded frame list, at most48 unique frames"
+    }
+  ],
+  "read_only_archival_exempt": true,
+  "historical_requests_modified": false,
+  "new_render_launched": false
+}
