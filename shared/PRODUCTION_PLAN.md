@@ -28,6 +28,15 @@ Khung cảnh gồm ba kiểu nhà bị từ chối (cottage, biệt thự cổ �
 6. Render/ghép một final V2 đúng599 frame,24fps,1080×1920; kiểm decode, thời lượng, chữ/flash/âm thanh và xuất bảng đối chiếu.
 7. Bàn giao một MP4 final V2, source/asset/rig/.blend/giấy phép/QA và toàn bộ checkpoint. Không tuyên bố hoàn thành nếu còn lỗi nhìn thấy rõ hoặc thiếu bằng chứng.
 
+## Phân công phiên sửa hiện hành
+
+- Root: quyết định kỹ thuật, camera đo từ ảnh, nhà kho/garage, địa hình đổ nát, tích hợp và kiểm định toàn cảnh; chỉ root publish/dispatch.
+- Agent `v1_hybrid` (tên phiên lịch sử): chỉ artwork/animation V2 mới tại `V2/foundation/art_v3`; không phát triển V1.
+- Agent `v2_free_asset` (tên phiên lịch sử): xe thể thao `candidatecar_v3`, tiếp đến nội thất `interiors_v3`; ràng buộc free-only đã hủy.
+- Agent `github_infra`: archive/checkpoint/guard và adapter GitHub; tiếp đến ba nhà mở đầu `exteriors_v3`, tách khỏi nhà kho do root phụ trách.
+
+Các agent thực sự đang hoạt động trong cùng phiên; không có giả định một model Extra High bên ngoài tự chạy. Mỗi phần có owner để tránh nghiên cứu và sửa trùng.
+
 ## Cấu trúc và tái sử dụng
 
 - `V1/`: lưu trữ lịch sử; không còn tác vụ phát triển/render mới.

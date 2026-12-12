@@ -48,10 +48,14 @@ def main():
     room={'width_m':8.0,'depth_m':18.0,'inside_ceiling_m':4.8,'outside_roof_m':6.1,
           'metric_status':'INFERRED_SCALE_HYPOTHESIS_NOT_MEASURED_ORIGINAL',
           'front_y_m':0.0,'back_y_m':18.0,'window_wall_x_m':4.0}
-    points=[[-4,18,4.8],[4,18,4.8],[-4,18,0],[4,18,0],[-4,6,0],[-4,6,4.8]]
+    # The first fit used a 6m bay hypothesis and placed the camera outside the
+    # shell. Actual Blender evidence showed the foreground floor/ceiling edge.
+    # Resolve that depth/focal ambiguity with the camera inside the same 18m
+    # building and the observed near pilaster at Y=9.25m. This remains inferred.
+    points=[[-4,18,4.8],[4,18,4.8],[-4,18,0],[4,18,0],[-4,9.25,0],[-4,9.25,4.8]]
     pixels=[[303,783],[737,783],[312,1033],[718,1033],[65,1134],[51,574]]
-    interior=fit(points,pixels,[.4,-1.0,2.05,-.02,-.045,0,18],
-                 ([-2,-8,1,-.3,-.3,-.08,10],[2,5,3.5,.3,.3,.08,35]),
+    interior=fit(points,pixels,[-.1,2.0,1.55,0,0,0,15.6],
+                 ([-2,1,1,-.3,-.3,-.08,10],[2,3,3.5,.3,.3,.08,25]),
                  priors=[(5,0,200)])
     # F135: front-left, front-right and side-back vertical building corners.
     extpoints=[[-4,0,0],[-4,0,6.1],[4,0,0],[4,0,6.1],[4,18,0],[4,18,6.1]]
@@ -65,7 +69,8 @@ def main():
           'evidence_type':'manual structural landmarks from actual reference; numerical camera hypothesis',
           'room':room,'shots':{'S07_F135':exterior,'S13_F358':interior},
           'quality_state':'CALIBRATION_CANDIDATE_REQUIRES_BLENDER_IMAGE_COMPARISON',
-          'limitations':['Single-view metric reconstruction is not unique. Width8m/depth18m are declared hypotheses.','Point residual measures selected architectural anchors only, not complete image similarity.','The exterior roof is higher than the interior ceiling in this hypothesis; full multi-shot consistency remains to verify.','F358 contains exposure/flash processing; only structural edges are used.']}
+          'limitations':['Single-view metric reconstruction is not unique. Width8m/depth18m and pilasterY9.25m are declared hypotheses.','Point residual measures selected architectural anchors only, not complete image similarity.','The exterior roof is higher than the interior ceiling in this hypothesis; full multi-shot consistency remains to verify.','F358 contains exposure/flash processing; only structural edges are used.'],
+          'revision_reason':'Actual attempt1 Blender image exposed the floor and ceiling boundary because the first camera hypothesis sat outside the room; revised depth/focal hypothesis retains measured anchors with camera inside.'}
     OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps({k:{q:v[q] for q in ['position_m','lens_mm','rms_landmark_error_px','max_landmark_error_px']} for k,v in data['shots'].items()},indent=2))
 

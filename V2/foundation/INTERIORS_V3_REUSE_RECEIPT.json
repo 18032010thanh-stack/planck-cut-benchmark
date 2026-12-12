@@ -1,0 +1,223 @@
+{
+  "scope": "Reusable provisional furniture assets. Final film camera/room/light validation pending.",
+  "module_sha256": "8c5aa3fb536f6d484a2c1879990440f59a43c4cadbf88077c809ef3f89fddd97",
+  "unit": "metre",
+  "front": "-Y",
+  "floor": 0,
+  "groups": [
+    {
+      "name": "bed",
+      "root": "V3 BED ANCHOR",
+      "collection": "INTERIOR_V3_BED",
+      "bbox_min": [
+        -0.9900000095367432,
+        -1.125,
+        0.0
+      ],
+      "bbox_max": [
+        0.9900000095367432,
+        1.1978124380111694,
+        0.9089643359184265
+      ],
+      "dimensions": [
+        1.9800000190734863,
+        2.3228124380111694,
+        0.9089643359184265
+      ],
+      "anchors": {
+        "headboard": "V3 raked black bed headboard"
+      },
+      "source_models": [
+        "rumpled-single-bed"
+      ],
+      "source_objects": 1,
+      "authored_objects": 23
+    },
+    {
+      "name": "desk",
+      "root": "V3 DESK ANCHOR",
+      "collection": "INTERIOR_V3_DESK",
+      "bbox_min": [
+        -0.8259999752044678,
+        -1.1359331607818604,
+        -1.2040138244628906e-05
+      ],
+      "bbox_max": [
+        1.462814211845398,
+        0.3500533998012543,
+        1.2960000038146973
+      ],
+      "dimensions": [
+        2.2888141870498657,
+        1.4859865605831146,
+        1.296012043952942
+      ],
+      "anchors": {
+        "chair": "V3 office-chair",
+        "monitor": "V3 desktop-monitor",
+        "phone": "V3 smartphone",
+        "table": "V3 office-desk"
+      },
+      "source_models": [
+        "office-desk",
+        "desktop-monitor",
+        "bookshelf-speaker",
+        "smartphone",
+        "lying-book-stack",
+        "potted-houseplant",
+        "office-chair"
+      ],
+      "source_objects": 11,
+      "authored_objects": 97
+    },
+    {
+      "name": "gym",
+      "root": "V3 GYM ANCHOR",
+      "collection": "INTERIOR_V3_GYM",
+      "bbox_min": [
+        -2.308500051498413,
+        -1.468500018119812,
+        0.0
+      ],
+      "bbox_max": [
+        1.6885000467300415,
+        1.528499960899353,
+        2.869999885559082
+      ],
+      "dimensions": [
+        3.9970000982284546,
+        2.996999979019165,
+        2.869999885559082
+      ],
+      "anchors": {
+        "cage": "V3 power-rack",
+        "bench": "V3 weight-bench",
+        "dumbbell_rack": "V3 dumbbell-rack",
+        "wall_pullup": "V3 optional wall pull-up bracket"
+      },
+      "source_models": [
+        "power-rack",
+        "weight-bench",
+        "dumbbell-rack"
+      ],
+      "source_objects": 5,
+      "authored_objects": 224
+    }
+  ],
+  "sources": [
+    {
+      "id": "bookshelf-speaker",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb",
+      "original_sha256": "0cfc202259e8dd9ca2bf036fa9e484056e5624e3944571a626ee6a46cb6e9148",
+      "original_bytes": 697876,
+      "decoded_sha256": "103abdd540caef8abcc3af4276de348029fab192b846a525a53b795381b1d9dc",
+      "decoded_bytes": 1196084
+    },
+    {
+      "id": "desktop-monitor",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/desktop-monitor/v1/lod0.glb",
+      "original_sha256": "9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac",
+      "original_bytes": 2371324,
+      "decoded_sha256": "3f66681101457341e6da69379a6b1526102dafedede676b0bbde99e47a295829",
+      "decoded_bytes": 2511852
+    },
+    {
+      "id": "dumbbell-rack",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/dumbbell-rack/v1/lod0.glb",
+      "original_sha256": "404969b1cac2c653d5399d2885215633cb656b828d30dedddc9d84bf5ceb0947",
+      "original_bytes": 614804,
+      "decoded_sha256": "aaca47c185d5337c4e70a83c84afb3adbc193ff70409a17f5b263a65eeea286f",
+      "decoded_bytes": 711236
+    },
+    {
+      "id": "lying-book-stack",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/lying-book-stack",
+      "download_url": "https://tevy.dev/models/lying-book-stack/v1/lod0.glb",
+      "original_sha256": "8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c",
+      "original_bytes": 123264,
+      "decoded_sha256": "aadf0ce524a32d103e49a9adb897809583a047c41feba05f6a382a1dab44d13d",
+      "decoded_bytes": 135528
+    },
+    {
+      "id": "office-chair",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/office-chair/v1/lod0.glb",
+      "original_sha256": "afb893f580fc71bcec661f0da12e5899c04c40786ee5c877bc7ef7c8d4de4087",
+      "original_bytes": 436548,
+      "decoded_sha256": "04deb1ef3f473a12e411b16c12286071b9195de3244f16c6ebe542e6c790a901",
+      "decoded_bytes": 635324
+    },
+    {
+      "id": "office-desk",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/office-desk/v2/lod0.glb",
+      "original_sha256": "38f07e25dd2203823b25746d7761b0155c87a0049637beda513d11e023fda1ef",
+      "original_bytes": 404904,
+      "decoded_sha256": "1c3feafd935e35a02c1f1e7633ce2f138799d1621283119b3df0d569e766a530",
+      "decoded_bytes": 464168
+    },
+    {
+      "id": "potted-houseplant",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/potted-houseplant/v1/lod0.glb",
+      "original_sha256": "7710c5725a9c2c0001e9ea3422d02d76afe5b7f0f0bc96695d9a89e7c4a5e2cf",
+      "original_bytes": 889512,
+      "decoded_sha256": "4a926d8ffec90db417be539407cf0f9217737af7ce819d4a8c9351efbc819b0c",
+      "decoded_bytes": 1201020
+    },
+    {
+      "id": "power-rack",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/power-rack/v1/lod0.glb",
+      "original_sha256": "fe69326d575119281635b9cf3e9589156a896a53f6d7f1803df895b62b1951f5",
+      "original_bytes": 988012,
+      "decoded_sha256": "b14951dfa0ea845753e1c9f0b718bf1f29b4f28efd65110f3d8e5495105cde23",
+      "decoded_bytes": 1269116
+    },
+    {
+      "id": "rumpled-single-bed",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb",
+      "original_sha256": "649ddbc255f49725f23b78b2400b084335e14ba98f6fe65e56a6952ad66e4414",
+      "original_bytes": 6009916,
+      "decoded_sha256": "a1763d85bc931fc9dd9a8616e31f647cabb369df2bd10ee2d2ce0390d368a6bf",
+      "decoded_bytes": 10597628
+    },
+    {
+      "id": "smartphone",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev/models/smartphone",
+      "download_url": "https://tevy.dev/models/smartphone/v1/lod0.glb",
+      "original_sha256": "9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1",
+      "original_bytes": 916916,
+      "decoded_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+      "decoded_bytes": 1259180
+    },
+    {
+      "id": "weight-bench",
+      "license": "CC0-1.0",
+      "source_page": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/weight-bench/v1/lod0.glb",
+      "original_sha256": "244121ed2d8786e9ae308db4e66d2a1b8b7a92d2f7cf3e21a99ef3c4e635f0ae",
+      "original_bytes": 488484,
+      "decoded_sha256": "8cc97b4d30953fc1873b89b813e6cdd2798fba19b2eac321f2bad6bd8596caa4",
+      "decoded_bytes": 552740
+    }
+  ],
+  "packed_images": 47,
+  "image_count": 47,
+  "blend_bytes": 36950729,
+  "blend_sha256": "bead37a16e0c27e6456eccd216c4bb1635c9aaf2b6a0683c90ec25221baa43ad"
+}

@@ -1,0 +1,92 @@
+{
+  "stage": "ART_FOUNDATION_PROBE_NOT_FINAL",
+  "variant": "V2_HYBRID_AFTER_USER_SCOPE_CHANGE",
+  "frame": 588,
+  "method": "Original authored native cubic B\u00e9zier fill curves and ink curves; no old Cartoon/poly drawing geometry",
+  "art_source_sha256": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
+  "runner_sha256": "7071a15da523b6dea337165f1f5712c39afe623f9d5dfebc5fea280fa448abd0",
+  "environment_scene_sha256": "bb5fae4e6a6f41c924a618955d108c3109bb7b102013a2e2f71c176ae3f96fbb",
+  "render_png_sha256": "f0f62931fd6e54bcbc34e9ba1830a2d00c7fc0a99113a5fbfb1b16375f1df4cd",
+  "reference_pixels_in_scene": false,
+  "auto_trace_used": false,
+  "embedded_baseline_builder_executed": false,
+  "dimensions": [
+    540,
+    960
+  ],
+  "art_depth_m": 4.0721611976623535,
+  "profile_ground_anchors": {
+    "[155, 692.5]": {
+      "screen_canvas": [
+        155,
+        692.5
+      ],
+      "world": [
+        -0.012224912643432617,
+        4.502330303192139,
+        0.004999995231628418
+      ],
+      "depth_m": 3.788302345632391,
+      "ground_z": 0.005
+    },
+    "[350, 720]": {
+      "screen_canvas": [
+        350,
+        720
+      ],
+      "world": [
+        -0.48079490661621094,
+        3.5371251106262207,
+        0.004999995231628418
+      ],
+      "depth_m": 3.4997070807963016,
+      "ground_z": 0.005
+    }
+  },
+  "profile": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples_max": 16,
+    "adaptive_threshold": 0.03,
+    "adaptive_min_samples": 8,
+    "denoise": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_prefilter": "ACCURATE",
+    "threads": 4,
+    "persistent_data": true,
+    "max_bounces": 12,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 4,
+    "transmission_bounces": 12,
+    "transparent_max_bounces": 16,
+    "seed": 120126,
+    "animated_seed": false
+  },
+  "render_seconds": 20.863,
+  "total_seconds": 23.262,
+  "authored_curve_objects": 78,
+  "control_groups": {
+    "V2 ART3 HERO PROFILE": [
+      "far lowered arm",
+      "hood",
+      "legs",
+      "near raised arm",
+      "neck",
+      "profile head",
+      "torso"
+    ],
+    "V2 ART3 FRIEND PROFILE": [
+      "far raised arm",
+      "legs",
+      "near relaxed arm",
+      "neck",
+      "polo collar",
+      "profile head",
+      "torso"
+    ]
+  },
+  "old_actor_objects_hidden": 8,
+  "camera_matrix_lens_unchanged": true,
+  "full_replacement_animation_complete": false,
+  "limitations": "Only actual authored gate poses are implemented. Environment/camera remain baseline and are explicitly ENVIRONMENT_FAIL; this image tests artwork."
+}

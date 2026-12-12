@@ -1,0 +1,129 @@
+{
+  "blender": "4.3.2",
+  "status": "PASS",
+  "checks": {
+    "basis_points": true,
+    "expression_points": true,
+    "samples": true,
+    "autoexec_disabled": true,
+    "real_deformation": true,
+    "editable_spline_retained": true,
+    "keyframe_count": true
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "value": 0.0,
+      "vertices": 48,
+      "bounds": [
+        [
+          -1.056249976158142,
+          1.056249976158142
+        ],
+        [
+          -1.0281250476837158,
+          1.0281250476837158
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 6,
+      "value": 0.43200597167015076,
+      "vertices": 48,
+      "bounds": [
+        [
+          -1.056249976158142,
+          1.1954702138900757
+        ],
+        [
+          -1.0281250476837158,
+          1.3669770956039429
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 12,
+      "value": 1.0,
+      "vertices": 48,
+      "bounds": [
+        [
+          -1.056249976158142,
+          1.4539930820465088
+        ],
+        [
+          -1.0281250476837158,
+          1.824363350868225
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 18,
+      "value": 0.5,
+      "vertices": 48,
+      "bounds": [
+        [
+          -1.056249976158142,
+          1.226417899131775
+        ],
+        [
+          -1.0281250476837158,
+          1.4217302799224854
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 24,
+      "value": 0.0,
+      "vertices": 48,
+      "bounds": [
+        [
+          -1.056249976158142,
+          1.056249976158142
+        ],
+        [
+          -1.0281250476837158,
+          1.0281250476837158
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "api": {
+    "object_method": "Object.shape_key_add(name, from_mix=False)",
+    "key_block": "Object.data.shape_keys.key_blocks[name]",
+    "point_rna_type": "ShapeKeyBezierPoint",
+    "editable_properties": [
+      "co",
+      "handle_left",
+      "handle_right"
+    ],
+    "animation": "ShapeKey.value.keyframe_insert(data_path=\"value\", frame=...)"
+  },
+  "limitations": [
+    "Spline/Bezier point topology and order must stay consistent across keys.",
+    "Key blocks store positions and handles; handle types remain spline-point properties.",
+    "A separate curve object needs its own key blocks unless curve datablock is intentionally shared.",
+    "This verifies native data serialization/deformation only; no art or visual quality claim."
+  ],
+  "no_builder_execution": true,
+  "no_render": true
+}

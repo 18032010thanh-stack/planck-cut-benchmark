@@ -1,0 +1,53 @@
+{
+  "asset": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+  "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+  ],
+  "source_page": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "license_page": "https://polyhaven.com/license",
+  "official_manifest_url": "https://api.polyhaven.com/files/kloofendal_48d_partly_cloudy_puresky",
+  "license": "CC0-1.0",
+  "commercial_and_redistribution_allowed": true,
+  "attribution_required": false,
+  "records": [
+    {
+      "path": "kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "bytes": 5451493,
+      "md5": "2eba3a4d7eeb23cbfbeca364c97e7980",
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "kloofendal_48d_partly_cloudy_puresky.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
+      "bytes": 22162150,
+      "md5": "3f2b19fa9c14943b34e5d4f480ba13ba",
+      "sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+      "license": "CC0-1.0"
+    }
+  ],
+  "visual_status": "Downloaded original HDRI and tonemapped asset, not website previews; requires actual Blender comparison.",
+  "derivatives": [
+    {
+      "path": "kloofendal_48d_partly_cloudy_puresky_camera_4k.jpg",
+      "source_path": "kloofendal_48d_partly_cloudy_puresky.jpg",
+      "source_sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+      "source_resolution": [
+        8192,
+        4096
+      ],
+      "resolution": [
+        4096,
+        2048
+      ],
+      "sha256": "9af94e6350e25476f618820fcbf19fabb1dfe4099c509a20373ae8da6a401184",
+      "bytes": 1405817,
+      "license": "CC0-1.0",
+      "operation": "Pillow RGB resize LANCZOS then JPEG quality95,subsampling0,optimizeFalse,progressiveFalse; no colour, exposure, crop or other edit",
+      "pillow_version": "13.0.0",
+      "purpose": "4k camera background derivative to reduce per-runner texture memory; immutable full original preserved."
+    }
+  ]
+}

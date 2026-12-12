@@ -1,0 +1,77 @@
+{
+  "status": "INTEGRATED_GARAGE_CANDIDATE_NOT_PASS",
+  "source_hashes": {
+    "foundation/architecture_v3.py": "5750ce73704a72a822065ed36f29800220b5b96c5cab742b0174479bc672ae09",
+    "foundation/materials/materials.py": "cfd26a43ab4a0c0ae844fc7e1d7d564cbc98017e300b33111c6c75d4c3d31233",
+    "foundation/scene_lighting.py": "1676dc1702f1c3792a96eeb1781d04dc32a39b8b41f51c718fc39b7ba643fa3e",
+    "foundation/street_v3.py": "3e5bc9b017a600a633749df259e8366f525d24a23bd6a793247350c10cdcf839",
+    "foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "foundation/render_garage_probe.py": "d87c6cd876ebab4c2ff8b7cb988c61b1bf4b1563a561e2cb9c3a0935dff65390",
+    "candidatecar_v3/hero_cars.py": "b4179c76cb4a2438c0def74d7bad2c0e6cc43ff04e022119fe96016a2f0350fd"
+  },
+  "source_binding": "source bytes captured before build; exact text embedded",
+  "build_and_pack_seconds": 2.842707633972168,
+  "dimensions": [
+    540,
+    960
+  ],
+  "engine": "CYCLES",
+  "samples": 16,
+  "interiors_included": false,
+  "cars": {
+    "R35_position": [
+      1.5499999523162842,
+      6.599999904632568,
+      0.0
+    ],
+    "NSX_position": [
+      -1.25,
+      6.599999904632568,
+      0.0
+    ],
+    "orientation": "front +Y, both imported models authored front -Y and rotated180deg"
+  },
+  "records": [
+    {
+      "frame": 489,
+      "camera": {
+        "position": [
+          3.2,
+          2.0,
+          1.6
+        ],
+        "target": [
+          -3.0,
+          16.0,
+          2.1
+        ],
+        "lens_mm": 20.0
+      },
+      "render_wall_seconds": 30.38182282447815,
+      "png_sha256": "a54cc974e2ac455b1ab8042ea580803f68e73eb411a204615c570f3c1ea2a35f"
+    },
+    {
+      "frame": 516,
+      "camera": {
+        "position": [
+          0.8,
+          12.1,
+          2.3
+        ],
+        "target": [
+          -1.6,
+          0,
+          0.2
+        ],
+        "lens_mm": 17.8
+      },
+      "render_wall_seconds": 25.717092514038086,
+      "png_sha256": "fc210953b903e010606a6df094b8324f8fa5e7605dc52f195942d2c5633df202"
+    }
+  ],
+  "limitations": [
+    "Camera values are reference-informed perspective hypotheses, require actual comparison",
+    "Characters are not included in this environment/car probe",
+    "Final grading/effects not applied"
+  ]
+}

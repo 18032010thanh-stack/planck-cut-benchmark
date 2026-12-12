@@ -1,0 +1,27 @@
+{
+  "state": "waiting for root local heavy-render slot; no own Blender process running",
+  "stable_interiors": "interiors_v3.py / 8c5aa3fb536f6d484a2c1879990440f59a43c4cadbf88077c809ef3f89fddd97",
+  "candidate_interiors": "interiors_v4_candidate.py",
+  "candidate_changes": [
+    "authored offline cloth simulation mesh instead of analytic cover",
+    "source office-chair base/casters retained, thick contoured upholstered seat/back replace narrow source seat mesh",
+    "thicker swept arm padding",
+    "own mathematical folded-surface teal wallpaper, no regular colour stripes"
+  ],
+  "runtime_added_dependency": {
+    "path": "V2/foundation/derived_assets/bed_duvet_simulation_v4.npz",
+    "sha256": "975def934d622f37956ea73e8f9dadad9edd0f451389a990e0d8fe0d265be720",
+    "bytes": 67108,
+    "origin": "authored cloth simulation; bake source and receipt included"
+  },
+  "pending_visuals": [
+    "V4 bed555 and desk574",
+    "R04 car489 curved silver center rear panel after first integrated R04 test"
+  ],
+  "unchanged": [
+    "canonical R07/R08 source",
+    "stable hero_cars.py R03",
+    "stable interiors_v3.py R03",
+    "root architecture/light/cameras"
+  ]
+}

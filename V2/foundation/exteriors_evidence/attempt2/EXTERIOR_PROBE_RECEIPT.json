@@ -1,0 +1,163 @@
+{
+  "status": "ACTUAL_BLENDER_DIAGNOSTICS_NOT_VISUAL_PASS",
+  "new_variant": "V2",
+  "source_sha256": "99c71425e3a25120710a5c42ff265bd6ce8529300e79681e1b021cdf13c6afae",
+  "reference_pixels_used_as_texture": false,
+  "character_absent_by_scope": true,
+  "shared_street_finalization_pending": true,
+  "records": [
+    {
+      "frame": 7,
+      "image": "project/V2/foundation/exteriors_evidence/attempt2/frame_0007.png",
+      "sha256": "438a72839649a5fb416e2f6dc4ecf3802a724fb8dccb7fe693cb9e8ccdedaa7c",
+      "build_seconds": 1.0650629997253418,
+      "render_seconds": 18.278060913085938,
+      "camera": {
+        "position_m": [
+          3.8,
+          -22,
+          2.3
+        ],
+        "target_m": [
+          -0.5,
+          0,
+          2.3
+        ],
+        "lens_mm": 28.5,
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36,
+        "reason": "Camera-only optimizer hit bounds because metric house dimensions were initially wrong; use declared standing-camera hypothesis and compare actual Blender geometry before refinement."
+      },
+      "house": {
+        "height": 6.86,
+        "width": 7.68,
+        "front_y": -1.6,
+        "authored": "cottage clapboards, two actual gable roofs, arched fanlight and open three-post porch"
+      },
+      "objects": 390,
+      "width": 540,
+      "height": 960,
+      "profile": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "samples_max": 16,
+        "adaptive_threshold": 0.03,
+        "adaptive_min_samples": 8,
+        "denoise": true,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoising_prefilter": "ACCURATE",
+        "threads": 4,
+        "persistent_data": true,
+        "max_bounces": 12,
+        "diffuse_bounces": 4,
+        "glossy_bounces": 4,
+        "transmission_bounces": 12,
+        "transparent_max_bounces": 16,
+        "seed": 120126,
+        "animated_seed": false
+      }
+    },
+    {
+      "frame": 45,
+      "image": "project/V2/foundation/exteriors_evidence/attempt2/frame_0045.png",
+      "sha256": "d812fb87377592a295af85cd2cbfc7a528ae7993dc28187fdc296ebc3255e2d3",
+      "build_seconds": 3.6225438117980957,
+      "render_seconds": 14.952869415283203,
+      "camera": {
+        "position_m": [
+          6,
+          -24,
+          2.1
+        ],
+        "target_m": [
+          0.4,
+          0,
+          3.85
+        ],
+        "lens_mm": 30.5,
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36,
+        "reason": "Actual attempt1 shows roof and facade~120 native pixels too high; upward look and 4.7% wider field move architectural bbox toward observed frame45."
+      },
+      "house": {
+        "height": 11.24,
+        "width": 14.5,
+        "front_y": -0.55,
+        "authored": "classical stone facade, three arched bays, raised plinth, actual mansard, dormer, balusters and scroll ironwork"
+      },
+      "objects": 1084,
+      "width": 540,
+      "height": 960,
+      "profile": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "samples_max": 16,
+        "adaptive_threshold": 0.03,
+        "adaptive_min_samples": 8,
+        "denoise": true,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoising_prefilter": "ACCURATE",
+        "threads": 4,
+        "persistent_data": true,
+        "max_bounces": 12,
+        "diffuse_bounces": 4,
+        "glossy_bounces": 4,
+        "transmission_bounces": 12,
+        "transparent_max_bounces": 16,
+        "seed": 120126,
+        "animated_seed": false
+      }
+    },
+    {
+      "frame": 80,
+      "image": "project/V2/foundation/exteriors_evidence/attempt2/frame_0080.png",
+      "sha256": "f0ae386d1795af8c81c024a0cbeadd9deb441de32a34c0badf024ce16cff7d0d",
+      "build_seconds": 0.5222210884094238,
+      "render_seconds": 14.256963729858398,
+      "camera": {
+        "position_m": [
+          10,
+          -25,
+          2
+        ],
+        "target_m": [
+          0.2,
+          0,
+          2
+        ],
+        "lens_mm": 32,
+        "sensor_fit": "VERTICAL",
+        "sensor_height_mm": 36,
+        "reason": "Declared initial perspective hypothesis; actual render remains required."
+      },
+      "house": {
+        "height": 7.4,
+        "width": 15.05,
+        "front_y": 0,
+        "authored": "two original cantilevered white volumes, true recessed balcony, cedar panels, dark glass, curtain folds and narrow side lights"
+      },
+      "objects": 312,
+      "width": 540,
+      "height": 960,
+      "profile": {
+        "engine": "CYCLES",
+        "device": "CPU",
+        "samples_max": 16,
+        "adaptive_threshold": 0.03,
+        "adaptive_min_samples": 8,
+        "denoise": true,
+        "denoiser": "OPENIMAGEDENOISE",
+        "denoising_prefilter": "ACCURATE",
+        "threads": 4,
+        "persistent_data": true,
+        "max_bounces": 12,
+        "diffuse_bounces": 4,
+        "glossy_bounces": 4,
+        "transmission_bounces": 12,
+        "transparent_max_bounces": 16,
+        "seed": 120126,
+        "animated_seed": false
+      }
+    }
+  ]
+}

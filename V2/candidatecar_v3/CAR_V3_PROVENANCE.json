@@ -1,0 +1,45 @@
+{
+  "scope": "single final V2 hybrid car correction; supersedes earlier free-only method constraint per user instruction relayed by root",
+  "sources": [
+    {
+      "slug": "nissan_gtr_r35",
+      "local_path": "project/V2/assets/decoded/nissan_gtr_r35.glb",
+      "sha256": "7b37906f02f083008556cce74c6afc04f7598e82c01a7aab0511e38a428618ad",
+      "bytes": 5370512,
+      "license": "CC-BY-4.0",
+      "attribution_file": "project/V2/assets/nissan_gtr_r35_ATTRIBUTION.txt"
+    },
+    {
+      "slug": "honda_nsx_1990",
+      "local_path": "project/V2/assets/honda_nsx_1990.glb",
+      "sha256": "16828f079ff8581ed716b1cb5253d27cdaf35cbf95116fa11fbf628d1f44f379",
+      "bytes": 6604608,
+      "license": "CC-BY-4.0",
+      "attribution_file": "project/V2/assets/honda_nsx_1990_ATTRIBUTION.txt"
+    }
+  ],
+  "reference_frames": [
+    "qa/reference/native/reference_0489.png",
+    "qa/reference/native/reference_0516.png"
+  ],
+  "promotional_candidates_used": false,
+  "exact_trim_status": "inferred Nismo-like visual features, not asserted exact manufacturer edition",
+  "authored_details": [
+    "front fascia/duct inner surfaces/splitter",
+    "red inset corner accents and perimeter lip",
+    "rear diffuser/vanes/end fences/quad exhaust surfaces",
+    "rear airfoil/endplates/pedestals",
+    "clear tail reflector rings/ribs",
+    "NSX red bucket seat surfaces/harness apertures",
+    "small rear plate lettering"
+  ],
+  "modified_source_geometry": [
+    "R35 source front wheels straightened around measured axle",
+    "bolt-on fender flare meshes excluded; smooth original arches retained",
+    "source rear lower bumper faces removed, upper shape retained",
+    "NSX existing roof/glass cut at targa opening planes",
+    "NSX old black seat faces removed after raycast proved they occluded the new red bucket seats; windshield/header retained",
+    "All four wheel assemblies shifted 25mm inward; both front steering axes identified geometrically instead of node-name suffix assumption"
+  ],
+  "unchanged_originals": true
+}

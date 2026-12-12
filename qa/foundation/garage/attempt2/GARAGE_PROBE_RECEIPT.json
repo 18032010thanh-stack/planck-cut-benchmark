@@ -1,0 +1,79 @@
+{
+  "status": "INTEGRATED_GARAGE_CANDIDATE_NOT_PASS",
+  "source_hashes": {
+    "foundation/architecture_v3.py": "124389df4fc2459a9b87ccf27bc7edaf5ee73b967f322bf7ceb90107451761f4",
+    "foundation/materials/materials.py": "f541e93239df4d6c2e4736635979349915a5d2793a6d43783fb737b824744c06",
+    "foundation/scene_lighting.py": "a644db94ac9739aa0b79d0b1d5a0abc1d580115458945089d95f581e37e05b62",
+    "foundation/street_v3.py": "fe7f715813636ad1818ac37823a04aea5d35da8e7f7ceb63df9046560caf79ff",
+    "foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "foundation/render_garage_probe.py": "7ebe3cf8c289b35c9e6c94f73178dc2977fea532f606b98474017654d15f7456",
+    "foundation/exteriors_v3.py": "75b6583bd323e25982d0347c1e184a4761023003f37a6df31c5704a6ed472262",
+    "candidatecar_v3/hero_cars.py": "b4179c76cb4a2438c0def74d7bad2c0e6cc43ff04e022119fe96016a2f0350fd",
+    "foundation/interiors_v3.py": "8c5aa3fb536f6d484a2c1879990440f59a43c4cadbf88077c809ef3f89fddd97"
+  },
+  "source_binding": "source bytes captured before build; exact text embedded",
+  "build_and_pack_seconds": 6.0252909660339355,
+  "dimensions": [
+    540,
+    960
+  ],
+  "engine": "CYCLES",
+  "samples": 16,
+  "interiors_included": true,
+  "cars": {
+    "R35_position": [
+      1.5499999523162842,
+      6.599999904632568,
+      0.0
+    ],
+    "NSX_position": [
+      -1.25,
+      6.599999904632568,
+      0.0
+    ],
+    "orientation": "front +Y, both imported models authored front -Y and rotated180deg"
+  },
+  "records": [
+    {
+      "frame": 489,
+      "camera": {
+        "position": [
+          3.9,
+          2.0,
+          1.75
+        ],
+        "target": [
+          -1.3,
+          16.0,
+          2.1
+        ],
+        "lens_mm": 20.5
+      },
+      "render_wall_seconds": 63.066197872161865,
+      "png_sha256": "c68517279410f488388c99916b9f5a8ea2147f5235ed9b2ebfc6744f86821f05"
+    },
+    {
+      "frame": 516,
+      "camera": {
+        "position": [
+          0.8,
+          11.3,
+          2.3
+        ],
+        "target": [
+          -1.3,
+          0,
+          -0.2
+        ],
+        "lens_mm": 21.0
+      },
+      "render_wall_seconds": 40.09369111061096,
+      "png_sha256": "adb340caa103e2595dba1b3b7883726ff3afc5ef946b9d285c18e86afe4944bf"
+    }
+  ],
+  "limitations": [
+    "Camera values are reference-informed perspective hypotheses, require actual comparison",
+    "Characters are not included in this environment/car probe",
+    "Final grading/effects not applied"
+  ]
+}

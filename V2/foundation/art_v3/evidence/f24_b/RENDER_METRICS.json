@@ -1,0 +1,54 @@
+{
+  "stage": "ART_FOUNDATION_PROBE_NOT_FINAL",
+  "variant": "V2_HYBRID_AFTER_USER_SCOPE_CHANGE",
+  "frame": 24,
+  "method": "Original authored native cubic B\u00e9zier fill curves and ink curves; no old Cartoon/poly drawing geometry",
+  "art_source_sha256": "3bbf0cc705360bb2d1ca3eea071794456b74c98549d480b8d34bbe0aeebc01d1",
+  "runner_sha256": "7071a15da523b6dea337165f1f5712c39afe623f9d5dfebc5fea280fa448abd0",
+  "environment_scene_sha256": "bb5fae4e6a6f41c924a618955d108c3109bb7b102013a2e2f71c176ae3f96fbb",
+  "render_png_sha256": "2b705268a478af846828e48cdf720ccaa66e83ae604ae2737ca515824ce5e7a9",
+  "reference_pixels_in_scene": false,
+  "auto_trace_used": false,
+  "embedded_baseline_builder_executed": false,
+  "dimensions": [
+    540,
+    960
+  ],
+  "art_depth_m": 2.4046828746795654,
+  "profile_ground_anchors": {},
+  "profile": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples_max": 16,
+    "adaptive_threshold": 0.03,
+    "adaptive_min_samples": 8,
+    "denoise": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "denoising_prefilter": "ACCURATE",
+    "threads": 4,
+    "persistent_data": true,
+    "max_bounces": 12,
+    "diffuse_bounces": 4,
+    "glossy_bounces": 4,
+    "transmission_bounces": 12,
+    "transparent_max_bounces": 16,
+    "seed": 120126,
+    "animated_seed": false
+  },
+  "render_seconds": 23.754,
+  "total_seconds": 24.975,
+  "authored_curve_objects": 47,
+  "control_groups": {
+    "V2 ART3 HERO CROSS": [
+      "crossed arms",
+      "head",
+      "hood",
+      "neck",
+      "torso"
+    ]
+  },
+  "old_actor_objects_hidden": 8,
+  "camera_matrix_lens_unchanged": true,
+  "full_replacement_animation_complete": false,
+  "limitations": "Only actual authored gate poses are implemented. Environment/camera remain baseline and are explicitly ENVIRONMENT_FAIL; this image tests artwork."
+}
