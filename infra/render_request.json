@@ -1,9 +1,9 @@
 {
-  "request_id": "foundation-native-v2-r01",
+  "request_id": "foundation-native-v1-r01",
   "authorized": true,
   "stage": "probe",
   "variants": [
-    "V2"
+    "V1"
   ],
   "frames": [
     24,
@@ -21,24 +21,20 @@
   "threads": 4,
   "probe_frames_per_job": 4,
   "variant_config": {
-    "V2": {
-      "builder": "V2/build.py",
+    "V1": {
+      "builder": "V1/build.py",
       "prepare_commands": [
         [
           "python",
           "shared/tools/prepare_assets.py",
           "--variant",
-          "V2"
-        ],
-        [
-          "python",
-          "V2/make_face_texture.py"
+          "V1"
         ]
       ],
       "extra_arguments": [
+        "--save-blend",
         "--engine",
-        "CYCLES",
-        "--denoise"
+        "CYCLES"
       ]
     }
   },

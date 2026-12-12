@@ -1264,7 +1264,8 @@
     "license_file": "assets/nissan_skyline_r34_LICENSE.json",
     "attribution_file": "assets/nissan_skyline_r34_ATTRIBUTION.txt",
     "modifications": "Uniform scale, orientation, blue body material recolored silver; original geometry preserved; V1 red lowertrim added separately.",
-    "status": "used"
+    "status": "rejected_alternate",
+    "rejection_reason": "Verified R35 source found; R34 is wrong generation."
   },
   {
     "slug": "cnc-machine-set",
@@ -1333,6 +1334,21 @@
     "download_sha256": "60e0244ecd4c965f96749df8f0d0b5f9bdb8cecbeba152110c8fe00e26b39c71",
     "local_file": "assets/tevy/cnc-machine-set.glb",
     "status": "used",
-    "modifications": "Extract lathe and drill from set; source geometry preserved, transforms and aged-material overlay adjusted."
+    "modifications": "Retain existing lathe and pillar drill geometry; remove modern CNC cabinet by original bounds; rescale and place two independent copies."
+  },
+  {
+    "slug": "nissan_gtr_r35",
+    "name": "Nissan Skyline GTR r35",
+    "author": "Black Snow",
+    "source": "https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2",
+    "download": "https://www.hotwheelsaua.com/models/gtr.glb",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "license_evidence": "assets/nissan_gtr_r35_SOURCE.json",
+    "attribution": "Nissan Skyline GTR r35 by Black Snow, licensed CC BY 4.0. Modified for this recreation.",
+    "file": "assets/nissan_gtr_r35.glb",
+    "sha256": "dd608ba7de5d39914e093159e50d4293753f133ff12d880cc4a585538ce49506",
+    "status": "used",
+    "modifications": "Lossless buffer/texture compatibility decode; silver paint, physically smoked glass, wing width adjustment, custom lower red trim. Original car geometry, wheels, interior and lights preserved."
   }
 ]
