@@ -1,70 +1,83 @@
 {
-  "request_id": "native-full-dual-candidate-r02",
+  "request_id": "single-v2-foundation-all-scenes-e01",
   "authorized": true,
-  "stage": "preview",
+  "dependency_profile": "foundation_v3",
+  "stage": "probe",
   "variants": [
-    "V1",
     "V2"
   ],
   "total_frames": 599,
   "fps": 24,
-  "width": 1080,
-  "height": 1920,
-  "samples": 32,
-  "chunk_frames": 20,
-  "max_parallel": 20,
+  "width": 540,
+  "height": 960,
+  "samples": 24,
+  "frames": [
+    7,
+    24,
+    36,
+    41,
+    45,
+    60,
+    73,
+    80,
+    100,
+    135,
+    175,
+    194,
+    220,
+    255,
+    281,
+    288,
+    305,
+    318,
+    340,
+    350,
+    358,
+    395,
+    413,
+    423,
+    428,
+    440,
+    461,
+    489,
+    516,
+    540,
+    555,
+    574,
+    588,
+    589
+  ],
+  "chunk_frames": 3,
+  "probe_frames_per_job": 3,
+  "max_parallel": 6,
   "threads": 4,
-  "save_blend_once": true,
-  "auxiliary_render": true,
+  "render_timeout_minutes": 20,
+  "save_blend_once": false,
+  "auxiliary_render": false,
+  "foundation_scope": "Bounded actual-shot foundation audit:34 selected frames across all23 shots of the rebuilt single V2. Validate integrated native Bezier actors, reference-derived camera motion, opening houses, dirty/clean warehouse, physical props, coupled car/gym placement and materials. This is a diagnostic gate, not full production or final visual approval.",
+  "evidence_targets": [
+    "Compare all23 source-shot compositions at the selected actual timestamps; preserve original599-frame source timeline metadata.",
+    "Check source-observed S03 mansion drop at36/41/45 and S05 whip at73/80 with native camera/object keys and S05 motion blur.",
+    "Check native actor expression/gesture/visibility and integrated shadows at24,175,194,255,281,288,305,318,395,413,423,428,440,588,589.",
+    "Check renovation states and continuity at220,340,350,358; observe roof removal and exact own geometry/material states.",
+    "Check shared physical layout and camera framing across489,516,540,555,574,588 without resizing individual furniture for eachshot.",
+    "Preserve packed native scene(s) for every probed shot; render receipts and source hashes support later independent replay.",
+    "540x960/24samples output is explicitly diagnostic; successful jobs do not constitute native1080 final or graphics/motion approval."
+  ],
   "variant_config": {
-    "V1": {
-      "builder": "V1/build.py",
-      "prepare_commands": [
-        [
-          "python",
-          "shared/tools/prepare_assets.py",
-          "--variant",
-          "V1"
-        ]
-      ],
-      "extra_arguments": [
-        "--engine",
-        "CYCLES"
-      ]
-    },
     "V2": {
-      "builder": "V2/build.py",
+      "builder": "V2/foundation/build_v3.py",
       "prepare_commands": [
         [
           "python",
-          "shared/tools/prepare_assets.py",
-          "--variant",
-          "V2"
-        ],
-        [
-          "python",
-          "V2/make_face_texture.py"
+          "infra/prepare_foundation_v3.py",
+          "--workers",
+          "4"
         ]
       ],
-      "extra_arguments": [
-        "--engine",
-        "CYCLES",
-        "--denoise"
-      ]
+      "extra_arguments": []
     }
   },
   "reuse_run_ids": [],
-  "notes": "Full native1080x1920 599frame candidate for eachmethod; stagepreview because visualQA remainspending. CommonCycles32/OIDN/adaptive.03/CPU4. Prioritize riskyshots, interleavevariants; never labeltechnicalsuccessfinal. Per-variantassetcache preparedonce; preserveallvalidchunks.",
-  "priority_frames": [
-    7,
-    24,
-    194,
-    255,
-    270,
-    423,
-    588,
-    155,
-    489,
-    574
-  ]
+  "notes": "Root-authorized bounded actual-shot review. All source is frozen by this commit. No full599-frame production request; all23 shots represented and opening transition frames included. Rebuilt single V2 only."
 }

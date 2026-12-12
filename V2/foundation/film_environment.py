@@ -15,6 +15,7 @@ from exteriors_v3 import build_opening_house, environment
 from ruin_v3 import build_ruin
 from hero_cars import build_gtr, build_nsx
 from interiors_v3 import build_bed, build_desk, build_gym
+from opening_motion_v3 import build_opening_sequence
 
 def native_visibility(objects, rows):
     for o in objects:
@@ -93,10 +94,14 @@ def build_park():
 
 def build_finished_contents():
     gtr,gtr_objects=build_gtr(corrected=True);nsx,nsx_objects=build_nsx(corrected=True)
-    gtr.location=(1.55,9.10,0);nsx.location=(-1.25,9.65,0)
+    gtr.location=(.05,9.10,0);nsx.location=(-2.75,9.65,0)
     gtr.rotation_euler.z=math.pi-.15;nsx.rotation_euler.z=math.pi
     bed=build_bed();bed['root'].location=(1.25,16.5,0)
     desk=build_desk();desk['root'].location=(3.6,13.2,0);desk['root'].rotation_euler.z=-math.pi/2
+    # Backrest orientation and caster contact are separate from the monitor
+    # fit. The former source-chair orientation faced away from the desk.
+    desk['anchors']['chair'].location=(.049,-.864,0)
+    desk['anchors']['chair'].rotation_euler.z=3.0097963268
     gym=build_gym();gym['root'].location=(-1.45,17.3,0)
     # The original pack groups the bench against the rack. The reference has
     # a bench projecting into the room, with loose weights in front of it.
@@ -204,13 +209,12 @@ def build_cleanup(shot):
     native_visibility(ruin['roof'],[(1,True),(347,True),(348,False),(599,False)])
     terrain=next((o for o in ruin['debris'] if 'continuous layered debris terrain' in o.name),None)
     debris=[o for o in ruin['debris'] if o is not terrain]
-    native_visibility(debris,[(1,True),(281,True),(285,False),(599,False)])
+    native_visibility(debris,[(1,True),(282,True),(283,False),(599,False)])
     if terrain:
-        terrain.shape_key_add(name='Original debris mass')
-        flat=terrain.shape_key_add(name='Cleared level dusty floor')
-        for v in flat.data:v.co.z=.012
-        for f,val in [(1,0),(281,0),(287,1),(599,1)]:flat.value=val;flat.keyframe_insert('value',frame=f)
-        native_visibility([terrain],[(1,True),(335,True),(336,False),(599,False)])
+        # Source283 switches to exposed concrete. Flattening the same debris
+        # kept its stone albedo visible through335 in the actual E clip.
+        # Preserve the original rubble mesh and reveal the existing slab.
+        native_visibility([terrain],[(1,True),(282,True),(283,False),(599,False)])
     for index,root in enumerate(ruin['wrecks']):
         start=root.location.copy();begin=300+index*9;end=308+index*9
         move_keys(root,[(1,start),(begin,start),(end,(start.x-7,start.y,start.z))])
@@ -229,7 +233,7 @@ def build_cleanup(shot):
 
 def build_environment(shot, frame):
     if shot in {'S01','S03','S05'}:
-        result=build_opening_house(frame,include_context=True)
+        result=build_opening_sequence(shot,frame)
         environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=True)
         # Shared photographed road surface; original house geometry is retained.
         mats=shell_materials()

@@ -12,7 +12,7 @@ def cable(name,points,mat,radius=.014):
 
 def build_surroundings(exterior=False):
     roots=[]
-    for loc,height,angle in [((11,6,0),9,.4),((12,13,0),10,2.3),((-7,-1,0),10,1.2),((-7,12,0),12,2.8)]:
+    for loc,height,angle in [((24,6,0),9,.4),((26,13,0),10,2.3),((-7,-1,0),10,1.2),((-7,12,0),12,2.8)]:
         root,objects=import_asset('plane-tree',loc,target_height=height,rotation=angle);roots.append(root)
         bpy.context.view_layer.update()
         for ob in objects:

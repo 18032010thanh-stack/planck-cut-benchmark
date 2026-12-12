@@ -59,9 +59,9 @@ V1 điều khiển bộ phận 2.5D; V2 dùng rig nhập và mục tiêu cổ ta
 
 ### S03 — Cottage sang mansion · frame36–53 · 1,458–2,208s
 
-Cảnh qua vai thấp ở bên trái; whip-pan khoảng41 chuyển từ cottage sang biệt thự cổ điển trắng. Biệt thự nhiều ô cửa cong, chi tiết cornice/pilaster, mansard/dormer và balustrade; không thay bằng khối nhà trắng không có tỷ lệ cửa đúng.
+Quan sát sửa ngày13/12/2026 từ các frame36–47: cảnh qua vai ở bên trái; mansion rơi từ trên xuống ở40–42, đồng thời camera lùi và nhân vật nhỏ lại. Cottage còn hiện phía dưới qua41 rồi mất khi mansion chạm đất42. Đây không phải whip-pan. Biệt thự nhiều ô cửa cong, chi tiết cornice/pilaster, mansard/dormer và balustrade; không thay bằng khối nhà trắng không có tỷ lệ cửa đúng.
 
-V1 dựng kiến trúc riêng với mái/dormer/balustrade. V2 chỉnh mansion tải sẵn, có thể lắp module arched-window-wall tải sẵn nếu provenance được ghi đầy đủ. Cây/đèn/đường giữ liên tục trong pan. Kiểm cỡ đầu hero thấp hơn S01, mặt tiền không méo do scale, pan đủ nhanh nhưng không lộ khoảng trống ngoài set.
+V1 dựng kiến trúc riêng với mái/dormer/balustrade. V2 chỉnh mansion tải sẵn, có thể lắp module arched-window-wall tải sẵn nếu provenance được ghi đầy đủ. Cây/đèn/đường giữ liên tục trong pan. Kiểm cỡ đầu hero thấp hơn S01, mặt tiền không méo do scale, mansion rơi đúng40–42, nền đường liên tục và không lộ khoảng trống ngoài set.
 
 ### S04 — “too big” · frame54–68 · 2,208–2,833s
 

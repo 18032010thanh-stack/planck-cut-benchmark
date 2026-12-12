@@ -1,0 +1,1210 @@
+{
+  "status": "READ_ONLY_REFERENCE_CAMERA_OBSERVATIONS_NOT_ORIGINAL_CAMERA_SOLVE",
+  "source_video_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "measurement_resolution": [
+    360,
+    640
+  ],
+  "scale_to_native": 3,
+  "inspected_shots": [
+    "S01",
+    "S03",
+    "S05",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S23"
+  ],
+  "not_repeated": [
+    "S07",
+    "S10",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22"
+  ],
+  "findings": {
+    "S01": "Sky stationary to~.03px; small finite-ground drift is plausible but not confidently solved. House pop observed; base camera held in reconstruction.",
+    "S03": "Camera starts changing39 and reaches smaller hero/mansion composition42. Mansion physically falls from above40\u201342 over visible cottage; not a post whip at41.",
+    "S05": "Mansion image travels right; camera/view shifts left to modern. House holds69\u201370, whip71\u201378, modern facade stable79\u201385.",
+    "S14": "Slow real background image motion369\u2013413: cloud~(+13.04,+3.12)px, wall edgeX~+13.70px; geometry depth means exact physical camera motion is underdetermined.",
+    "S15": "Four fixed scene patches remain within~.05px414\u2013432. Static camera supported by inspected background.",
+    "S16": "Fixed architecture remains within~.12px433\u2013445. Shutter texture changes are object motion and must not be treated as camera movement.",
+    "S17": "Camera advances and shifts: pillarX~+32.95px, foreground ground~(+44.91,+50.02)px446\u2013475. Pure2D translation cannot reproduce both.",
+    "S23": "Fixed desk corner moves~(+23.54,.01)px582\u2013599 while foreground bench visibly moves left. This supports parallax/sideways camera motion, not pure image translation. Flash589\u2013597 excluded from tracking."
+  },
+  "accepted_tracks": [
+    {
+      "shot_segment": "S01",
+      "from_frame": 1,
+      "to_frame": 6,
+      "template_center": [
+        50,
+        65
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999999999994809,
+        "scale": 1.0,
+        "xy": [
+          49.983570179407856,
+          65.00746832844182
+        ],
+        "displacement": [
+          -0.01642982059214404,
+          0.007468328441817107
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Sky almost stationary; does not prove finite-depth camera is static.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S01",
+      "from_frame": 1,
+      "to_frame": 6,
+      "template_center": [
+        250,
+        165
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999999999998473,
+        "scale": 1.0,
+        "xy": [
+          250.031902806062,
+          165.02782607924127
+        ],
+        "displacement": [
+          0.031902806061992806,
+          0.027826079241265234
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Sky almost stationary; does not prove finite-depth camera is static.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S01",
+      "from_frame": 1,
+      "to_frame": 11,
+      "template_center": [
+        50,
+        65
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999999999994809,
+        "scale": 1.0,
+        "xy": [
+          49.983570179407856,
+          65.00746832844182
+        ],
+        "displacement": [
+          -0.01642982059214404,
+          0.007468328441817107
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Sky almost stationary; does not prove finite-depth camera is static.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S01",
+      "from_frame": 1,
+      "to_frame": 11,
+      "template_center": [
+        250,
+        165
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999999999997572,
+        "scale": 1.0,
+        "xy": [
+          250.03190280606046,
+          165.02782607923834
+        ],
+        "displacement": [
+          0.03190280606045803,
+          0.027826079238337798
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Sky almost stationary; does not prove finite-depth camera is static.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S03_early",
+      "from_frame": 36,
+      "to_frame": 37,
+      "template_center": [
+        40,
+        150
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999999999998367,
+        "scale": 1.0,
+        "xy": [
+          40.009112848236825,
+          150.0094697645251
+        ],
+        "displacement": [
+          0.009112848236824789,
+          0.009469764525107394
+        ]
+      },
+      "scale_search_result": {
+        "score": 0.9999999999998367,
+        "scale": 1.0,
+        "xy": [
+          40.009112848236825,
+          150.0094697645251
+        ],
+        "displacement": [
+          0.009112848236824789,
+          0.009469764525107394
+        ]
+      },
+      "human_review": "Cloud motion39\u201341; later occlusion invalidates this track.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S03_early",
+      "from_frame": 36,
+      "to_frame": 38,
+      "template_center": [
+        40,
+        150
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9997642281933996,
+        "scale": 1.0,
+        "xy": [
+          40.04489807740204,
+          150.00132720777466
+        ],
+        "displacement": [
+          0.04489807740203844,
+          0.0013272077746648847
+        ]
+      },
+      "scale_search_result": {
+        "score": 0.9997642281933996,
+        "scale": 1.0,
+        "xy": [
+          40.04489807740204,
+          150.00132720777466
+        ],
+        "displacement": [
+          0.04489807740203844,
+          0.0013272077746648847
+        ]
+      },
+      "human_review": "Cloud motion39\u201341; later occlusion invalidates this track.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S03_early",
+      "from_frame": 36,
+      "to_frame": 39,
+      "template_center": [
+        40,
+        150
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9963606525271356,
+        "scale": 1.0,
+        "xy": [
+          36.97667638140056,
+          151.1654249394238
+        ],
+        "displacement": [
+          -3.0233236185994414,
+          1.1654249394237866
+        ]
+      },
+      "scale_search_result": {
+        "score": 0.9964212368975447,
+        "scale": 1.02,
+        "xy": [
+          36.862672804091964,
+          151.42522361750443
+        ],
+        "displacement": [
+          -3.1373271959080355,
+          1.4252236175044288
+        ]
+      },
+      "human_review": "Cloud motion39\u201341; later occlusion invalidates this track.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S03_early",
+      "from_frame": 36,
+      "to_frame": 40,
+      "template_center": [
+        40,
+        150
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9986450956527838,
+        "scale": 1.0,
+        "xy": [
+          29.985662612804777,
+          155.0598784660167
+        ],
+        "displacement": [
+          -10.014337387195223,
+          5.059878466016698
+        ]
+      },
+      "scale_search_result": {
+        "score": 0.9986450956527838,
+        "scale": 1.0,
+        "xy": [
+          29.985662612804777,
+          155.0598784660167
+        ],
+        "displacement": [
+          -10.014337387195223,
+          5.059878466016698
+        ]
+      },
+      "human_review": "Cloud motion39\u201341; later occlusion invalidates this track.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S03_early",
+      "from_frame": 36,
+      "to_frame": 41,
+      "template_center": [
+        40,
+        150
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.995973828288648,
+        "scale": 1.0,
+        "xy": [
+          19.456612931704527,
+          160.1627226466438
+        ],
+        "displacement": [
+          -20.543387068295473,
+          10.1627226466438
+        ]
+      },
+      "scale_search_result": {
+        "score": 0.997310518355417,
+        "scale": 1.02,
+        "xy": [
+          19.349981460802464,
+          160.5276173932068
+        ],
+        "displacement": [
+          -20.650018539197536,
+          10.52761739320681
+        ]
+      },
+      "human_review": "Cloud motion39\u201341; later occlusion invalidates this track.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S05_before_whip",
+      "from_frame": 69,
+      "to_frame": 70,
+      "template_center": [
+        295,
+        183
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9970718119388265,
+        "scale": 1.0,
+        "xy": [
+          295.0153562402059,
+          182.96742566015675
+        ],
+        "displacement": [
+          0.01535624020590376,
+          -0.032574339843250755
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Facade held before whip.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S05_after_whip",
+      "from_frame": 79,
+      "to_frame": 80,
+      "template_center": [
+        274,
+        246
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9991005922374697,
+        "scale": 1.0,
+        "xy": [
+          274.14978013717,
+          245.97804896913632
+        ],
+        "displacement": [
+          0.14978013717001204,
+          -0.02195103086367567
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Modern facade stable after whip settles.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S05_after_whip",
+      "from_frame": 79,
+      "to_frame": 85,
+      "template_center": [
+        274,
+        246
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.997881460999569,
+        "scale": 1.0,
+        "xy": [
+          274.16666913789174,
+          245.93242159304728
+        ],
+        "displacement": [
+          0.16666913789174487,
+          -0.06757840695271966
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Modern facade stable after whip settles.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S14",
+      "from_frame": 369,
+      "to_frame": 391,
+      "template_center": [
+        253,
+        180
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9919791900467467,
+        "scale": 1.0,
+        "xy": [
+          259.7855232867772,
+          196.87636486855277
+        ],
+        "displacement": [
+          6.78552328677722,
+          16.87636486855277
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Vertical wall edge: X displacement reliable; Y ambiguous and excluded.",
+      "allowed_axes": [
+        "x"
+      ]
+    },
+    {
+      "shot_segment": "S14",
+      "from_frame": 369,
+      "to_frame": 413,
+      "template_center": [
+        253,
+        180
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.986011420343867,
+        "scale": 1.0,
+        "xy": [
+          266.70078647267826,
+          195.8426077164019
+        ],
+        "displacement": [
+          13.70078647267826,
+          15.842607716401886
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Vertical wall edge: X displacement reliable; Y ambiguous and excluded.",
+      "allowed_axes": [
+        "x"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 423,
+      "template_center": [
+        225,
+        171
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999447897597203,
+        "scale": 1.0,
+        "xy": [
+          224.99923158063115,
+          170.9630515689878
+        ],
+        "displacement": [
+          -0.0007684193688533014,
+          -0.03694843101220613
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 423,
+      "template_center": [
+        293,
+        269
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999959326553626,
+        "scale": 1.0,
+        "xy": [
+          292.9884250537096,
+          268.99643092400095
+        ],
+        "displacement": [
+          -0.011574946290409116,
+          -0.003569075999052984
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 423,
+      "template_center": [
+        289,
+        546
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9969254345601958,
+        "scale": 1.0,
+        "xy": [
+          288.9574801376409,
+          545.9824643618895
+        ],
+        "displacement": [
+          -0.04251986235908589,
+          -0.01753563811053027
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 432,
+      "template_center": [
+        225,
+        171
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999447897597203,
+        "scale": 1.0,
+        "xy": [
+          224.99923158063115,
+          170.9630515689878
+        ],
+        "displacement": [
+          -0.0007684193688533014,
+          -0.03694843101220613
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 432,
+      "template_center": [
+        293,
+        269
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999959326553616,
+        "scale": 1.0,
+        "xy": [
+          292.98842505370953,
+          268.9964309240009
+        ],
+        "displacement": [
+          -0.01157494629046596,
+          -0.0035690759991098275
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S15",
+      "from_frame": 414,
+      "to_frame": 432,
+      "template_center": [
+        289,
+        546
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9969964678685154,
+        "scale": 1.0,
+        "xy": [
+          288.95737493810975,
+          545.9825574621318
+        ],
+        "displacement": [
+          -0.04262506189024862,
+          -0.01744253786819172
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed scene features; consistent with static camera within matching precision.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S16",
+      "from_frame": 433,
+      "to_frame": 439,
+      "template_center": [
+        223,
+        59
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9999747692704535,
+        "scale": 1.0,
+        "xy": [
+          223.0247395885019,
+          59.02716141706935
+        ],
+        "displacement": [
+          0.02473958850188751,
+          0.027161417069351046
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed architecture outside moving shutter; consistent with static camera.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S16",
+      "from_frame": 433,
+      "to_frame": 439,
+      "template_center": [
+        73,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9985223225445753,
+        "scale": 1.0,
+        "xy": [
+          73.11094737968037,
+          549.9397682566054
+        ],
+        "displacement": [
+          0.11094737968036839,
+          -0.060231743394638215
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed architecture outside moving shutter; consistent with static camera.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S16",
+      "from_frame": 433,
+      "to_frame": 445,
+      "template_center": [
+        223,
+        59
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9998281058360708,
+        "scale": 1.0,
+        "xy": [
+          223.0222175720609,
+          59.10488992740544
+        ],
+        "displacement": [
+          0.022217572060895918,
+          0.10488992740543779
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed architecture outside moving shutter; consistent with static camera.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S16",
+      "from_frame": 433,
+      "to_frame": 445,
+      "template_center": [
+        73,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9786651527875464,
+        "scale": 1.0,
+        "xy": [
+          73.11793452179035,
+          550.0073012906836
+        ],
+        "displacement": [
+          0.11793452179034603,
+          0.007301290683585648
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed architecture outside moving shutter; consistent with static camera.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S17",
+      "from_frame": 446,
+      "to_frame": 461,
+      "template_center": [
+        305,
+        181
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9752503400812846,
+        "scale": 1.0,
+        "xy": [
+          321.5351697085103,
+          176.6105178654331
+        ],
+        "displacement": [
+          16.535169708510296,
+          -4.38948213456689
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Right vertical pillar: X displacement reliable; Y ambiguous and excluded.",
+      "allowed_axes": [
+        "x"
+      ]
+    },
+    {
+      "shot_segment": "S17",
+      "from_frame": 446,
+      "to_frame": 461,
+      "template_center": [
+        190,
+        523
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9867660442055054,
+        "scale": 1.0,
+        "xy": [
+          210.0118269572192,
+          546.0150248940658
+        ],
+        "displacement": [
+          20.0118269572192,
+          23.015024894065846
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Foreground fixed ground/shadow feature: useful parallax evidence, not a unique camera solve.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S17",
+      "from_frame": 446,
+      "to_frame": 475,
+      "template_center": [
+        305,
+        181
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9740052665343603,
+        "scale": 1.0,
+        "xy": [
+          337.95269844180314,
+          186.0062550456979
+        ],
+        "displacement": [
+          32.952698441803136,
+          5.0062550456979125
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Right vertical pillar: X displacement reliable; Y ambiguous and excluded.",
+      "allowed_axes": [
+        "x"
+      ]
+    },
+    {
+      "shot_segment": "S17",
+      "from_frame": 446,
+      "to_frame": 475,
+      "template_center": [
+        190,
+        523
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.981986222683319,
+        "scale": 1.0,
+        "xy": [
+          234.91108196124762,
+          573.021047885549
+        ],
+        "displacement": [
+          44.91108196124762,
+          50.021047885549024
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Foreground fixed ground/shadow feature: useful parallax evidence, not a unique camera solve.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 585,
+      "template_center": [
+        48,
+        328
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.994295430499041,
+        "scale": 1.0,
+        "xy": [
+          52.18581943371231,
+          328.00245701422045
+        ],
+        "displacement": [
+          4.185819433712311,
+          0.002457014220453857
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed desk/monitor corner; observed through non-flash frames.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 588,
+      "template_center": [
+        48,
+        328
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9799262850724094,
+        "scale": 1.0,
+        "xy": [
+          56.403308365973174,
+          328.00831631102153
+        ],
+        "displacement": [
+          8.403308365973174,
+          0.008316311021530964
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed desk/monitor corner; observed through non-flash frames.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 598,
+      "template_center": [
+        48,
+        328
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.970015646821442,
+        "scale": 1.0,
+        "xy": [
+          70.15848346476652,
+          328.0112401781998
+        ],
+        "displacement": [
+          22.15848346476652,
+          0.011240178199784623
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed desk/monitor corner; observed through non-flash frames.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 599,
+      "template_center": [
+        48,
+        328
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9564386669865366,
+        "scale": 1.0,
+        "xy": [
+          71.53944748460732,
+          328.0052270801256
+        ],
+        "displacement": [
+          23.539447484607322,
+          0.005227080125621342
+        ]
+      },
+      "scale_search_result": null,
+      "human_review": "Fixed desk/monitor corner; observed through non-flash frames.",
+      "allowed_axes": [
+        "x",
+        "y"
+      ]
+    }
+  ],
+  "explicitly_rejected_tracks": [
+    {
+      "shot_segment": "S14",
+      "from_frame": 369,
+      "to_frame": 391,
+      "template_center": [
+        239,
+        535
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9952391567002508,
+        "scale": 1.0,
+        "xy": [
+          245.93884728255793,
+          541.043049630874
+        ],
+        "displacement": [
+          6.93884728255793,
+          6.043049630873952
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Patch is on the red hero trousers, not background."
+    },
+    {
+      "shot_segment": "S14",
+      "from_frame": 369,
+      "to_frame": 413,
+      "template_center": [
+        239,
+        535
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9885321813037158,
+        "scale": 1.0,
+        "xy": [
+          252.86729679279583,
+          548.6227095379071
+        ],
+        "displacement": [
+          13.867296792795827,
+          13.622709537907099
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Patch is on the red hero trousers, not background."
+    },
+    {
+      "shot_segment": "S17",
+      "from_frame": 446,
+      "to_frame": 475,
+      "template_center": [
+        265,
+        568
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.4183753188750064,
+        "scale": 1.0,
+        "xy": [
+          217.42283614018274,
+          527.0440763667789
+        ],
+        "displacement": [
+          -47.57716385981726,
+          -40.95592363322112
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 585,
+      "template_center": [
+        84,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9882194860600861,
+        "scale": 1.0,
+        "xy": [
+          78.87427913768438,
+          552.9765168347905
+        ],
+        "displacement": [
+          -5.125720862315617,
+          2.976516834790459
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 588,
+      "template_center": [
+        84,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9827415908514195,
+        "scale": 1.0,
+        "xy": [
+          83.77705428179257,
+          550.9212323341128
+        ],
+        "displacement": [
+          -0.22294571820742703,
+          0.9212323341128013
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 598,
+      "template_center": [
+        148,
+        267
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.626662702577633,
+        "scale": 1.0,
+        "xy": [
+          173.10932682680863,
+          238.40428743618298
+        ],
+        "displacement": [
+          25.109326826808626,
+          -28.595712563817017
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 598,
+      "template_center": [
+        84,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9640439284132957,
+        "scale": 1.0,
+        "xy": [
+          81.05481597125032,
+          553.0346973045549
+        ],
+        "displacement": [
+          -2.9451840287496793,
+          3.034697304554925
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 599,
+      "template_center": [
+        148,
+        267
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.6142799632285346,
+        "scale": 1.0,
+        "xy": [
+          174.82276629835263,
+          238.71688277628823
+        ],
+        "displacement": [
+          26.822766298352633,
+          -28.28311722371177
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    },
+    {
+      "shot_segment": "S23",
+      "from_frame": 582,
+      "to_frame": 599,
+      "template_center": [
+        84,
+        550
+      ],
+      "template_size": 31,
+      "fixed_scale_result": {
+        "score": 0.9599043694159918,
+        "scale": 1.0,
+        "xy": [
+          78.85025752398792,
+          553.9482304352056
+        ],
+        "displacement": [
+          -5.149742476012079,
+          3.9482304352055735
+        ]
+      },
+      "scale_search_result": null,
+      "rejection_reason": "Occlusion/repeated texture or low correlation; do not infer camera motion."
+    }
+  ],
+  "limitations": [
+    "A high NCC value on a repeated line is not a unique correspondence. Ambiguous axes are excluded.",
+    "Camera translation/rotation/lens are not uniquely recoverable from these sparse landmarks.",
+    "No reference patch or pixel is supplied to any Blender renderer."
+  ]
+}

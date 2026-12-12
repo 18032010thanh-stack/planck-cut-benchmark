@@ -16,11 +16,13 @@ for path in [HERE,HERE/'art_v3',HERE.parent/'candidatecar_v3',PROJECT/'shared/to
 from cameras_v3 import SHOTS, shot_for_frame, install_camera, camera_spec
 from film_environment import build_environment
 import film_actors
+from opening_motion_v3 import opening_actor_placement
 from render_profile import apply_cycles_profile
 
 SOURCE_NAMES=[
     'V2/foundation/build_v3.py','V2/foundation/cameras_v3.py',
     'V2/foundation/camera_motion_v3.py','V2/foundation/camera_motion_measurements.json',
+    'V2/foundation/opening_motion_v3.py',
     'V2/foundation/film_environment.py','V2/foundation/architecture_v3.py',
     'V2/foundation/asset_import.py','V2/foundation/scene_lighting.py',
     'V2/foundation/street_v3.py','V2/foundation/ruin_v3.py',
@@ -51,6 +53,8 @@ def character_placement(frame):
     # Recompute native camera-dependent roots on this new geometry. High-five
     # owns its per-frame ground calibration and must not receive a generic
     # override that would erase the accepted attack/recoil root trajectories.
+    if 36<=frame<=53:
+        return opening_actor_placement('S03',frame)
     if 186<=frame<=199:
         return {'hero':{'depth_m':1.85}}
     if 335<=frame<=350:
@@ -76,6 +80,9 @@ def build_shot(shot, args):
     scene.frame_set(row[1])
     env=build_environment(shot,(row[1]+row[2])//2)
     camera=install_camera(scene,shot)
+    if shot=='S05':
+        scene.render.use_motion_blur=True
+        scene.render.motion_blur_shutter=.45
     actor_records=film_actors.bake_film_actors(scene,range(row[1],row[2]+1),camera,character_placement)
     # Filled native art can cast its actual silhouette into the 3D scene. It
     # retains emission/unlit artwork; no face texture or bitmap shadow is used.
@@ -87,6 +94,7 @@ def build_shot(shot, args):
     embed_sources(scene,shot)
     return scene, {'shot':shot,'range':[row[1],row[2]],'environment_state':env['state'],
                    'camera_hypothesis':camera_spec(shot,(row[1]+row[2])//2),
+                   'camera_motion_evidence':json.loads(scene['camera_motion_evidence']) if 'camera_motion_evidence' in scene else None,
                    'actor_frame_records':actor_records,'render_profile':profile,
                    'quality_status':'TECHNICAL_BUILD_ONLY_NOT_VISUAL_PASS'}
 

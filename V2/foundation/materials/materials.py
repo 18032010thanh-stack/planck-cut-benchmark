@@ -33,8 +33,14 @@ def photographic_material(asset,name,scale_m=2.5,roughness=.8,bump_distance=.018
     return m
 
 def shell_materials():
-    return {'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.85,.012,tint=(1,.985,.95),gray_range=(.13,.50),gray_input=(.025,.50)),
+    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.97,.003,tint=(1,.985,.95),gray_range=(.20,.34),gray_input=(.025,.50)),
             'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.68,.0018,tint=(1,.995,.975),gray_range=(.38,.64),gray_input=(.04,.60)),
-            'ceiling':photographic_material('concrete_floor_02','V2 darker mottled concrete ceiling',2.6,.9,.015,tint=(1,.985,.955),gray_range=(.035,.17),gray_input=(.025,.50)),
+            'ceiling':photographic_material('concrete_floor_02','V2 darker mottled concrete ceiling',2.6,.98,.003,tint=(1,.985,.955),gray_range=(.070,.115),gray_input=(.025,.50)),
             'pavement':photographic_material('concrete_floor_02','V2 exterior weathered pavement',2.7,.9,.02,gray_range=(.15,.38)),
             'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.94,.004,gray_range=(.018,.070))}
+    for role in ['wall','ceiling']:
+        nodes=result[role].node_tree.nodes
+        nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.15
+        for node in nodes:
+            if node.type=='MAP_RANGE':node.inputs['To Min'].default_value=.87;node.inputs['To Max'].default_value=1.
+    return result

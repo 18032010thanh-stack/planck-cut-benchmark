@@ -8,6 +8,7 @@ import bpy
 from mathutils import Vector, Matrix
 from architecture_v3 import LAYOUT_DATA
 from exteriors_v3 import camera_parameters
+from opening_motion_v3 import opening_camera_spec
 import camera_motion_v3
 
 SHOTS = [
@@ -26,9 +27,7 @@ def shot_for_frame(frame):
 
 def camera_spec(shot, frame):
     if shot in {'S01','S03','S05'}:
-        c=camera_parameters(frame)
-        return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
-                    status='Reference-measured architecture hypothesis; motion pending review')
+        return opening_camera_spec(shot,frame)
     if shot in {'S02','S04','S06','S08'}:
         return dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
                     focus=3.15,aperture=1.4,status='New park background; drawn actors use measured screen anchors')
@@ -67,13 +66,13 @@ def camera_spec(shot, frame):
                     status='Wide shutter reveal; actual opening and car visibility keyed')
     if shot=='S18':
         t=(frame-489)/29
-        return dict(position=(3.55,4.5+.22*t,1.75),target=(-1.3,18.5,2.10),lens=20.5,
+        return dict(position=(2.05,4.5+.22*t,1.75),target=(-2.8,18.5,2.10),lens=20.5,
                     status='F489 numerical landmark correction; physical car dimensions retained')
     if shot=='S19':
-        return dict(position=(.8,13.8,1.5),target=(-1.3,2.5,.8),lens=21,
+        return dict(position=(-.7,13.8,1.5),target=(-2.8,2.5,.8),lens=21,
                     status='F516 measured roof/bumper/raised-shutter anchors; physical dimensions retained')
     if shot=='S20':
-        return dict(position=(3.1246081231,10.0458917197,1.0),target=(-2.8319046311,18.0699256343,.6328004004),lens=33.5457175737,roll=.01473250795,
+        return dict(position=(3.1246081231,10.0458917197,1.5),target=(-2.8319046311,18.0699256343,.6328004004),lens=33.5457175737,roll=.01473250795,
                     status='Eight actual rack upright anchors and GT-R lamp jointly fitted; candidate6.11px rack RMS; car+Y2.5 common layout')
     if shot=='S21':
         return dict(position=(-1.4899266,13.9962158,1.2701761),target=(1.1519822,16.8878968,.458697),lens=24,
