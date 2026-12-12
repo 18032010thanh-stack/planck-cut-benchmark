@@ -41,6 +41,7 @@ def fetch(asset,root,variant):
    assert digest(temporary)==expected,f"SHA-256 mismatch for {asset['id']}; source changed or download damaged."
    os.replace(temporary,dest);result.update({'downloaded':True,'attempts':attempt+1,'seconds':time.monotonic()-start});return result
   except (urllib.error.URLError,TimeoutError) as exc:
+   print(json.dumps({'asset_id':asset['id'],'url':asset['url'],'attempt':attempt+1,'elapsed_seconds':time.monotonic()-start,'download_error':repr(exc)}),flush=True)
    if isinstance(exc,urllib.error.HTTPError) and exc.code<500 and exc.code not in (408,429):raise
    if attempt==2:raise
    time.sleep(2**attempt)
@@ -63,10 +64,24 @@ def main():
    if a.get('decoded_path'):
     out=local_path(root,a['decoded_path'],args.variant);r=json.loads(Path(str(out)+'.conversion.json').read_text());assert r['input_sha256']==a['sha256'] and digest(out)==r['output_sha256'],f"Missing/incorrect decoded {a['decoded_path']}"
   print(json.dumps({'variant':args.variant,'assets':len(assets),'status':'VERIFIED_EXISTING'},indent=2));return
+ target=root/args.variant/'assets'/'preparation_receipt.json';target.parent.mkdir(parents=True,exist_ok=True)
+ failures=[];results_by_id={}
  with concurrent.futures.ThreadPoolExecutor(max_workers=max(1,min(8,args.workers))) as pool:
-  results=pool.map(lambda a:fetch(a,root,args.variant),assets)
-  for result in results:receipt['assets'].append(result);print(json.dumps(result),flush=True)
+  futures={pool.submit(fetch,a,root,args.variant):a for a in assets}
+  for future in concurrent.futures.as_completed(futures):
+   asset=futures[future]
+   try:
+    result=future.result();results_by_id[asset['id']]=result;print(json.dumps(result),flush=True)
+   except Exception as exc:
+    failures.append({'id':asset['id'],'path':asset['path'],'url':asset['url'],'error':repr(exc),'observed_elapsed_seconds':time.monotonic()-started})
+   receipt['assets']=[results_by_id[a['id']] for a in assets if a['id'] in results_by_id]
+   receipt['failures']=failures;receipt['elapsed_seconds']=time.monotonic()-started
+   target.write_text(json.dumps(receipt,indent=2))
  receipt['download_seconds']=time.monotonic()-started
+ if failures:
+  receipt.update({'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'wall_seconds':time.monotonic()-started,'status':'FAILED_DOWNLOAD'})
+  target.write_text(json.dumps(receipt,indent=2))
+  raise RuntimeError('Locked asset downloads failed: '+', '.join(f["id"] for f in failures)+'; see '+str(target))
  if not args.download_only:
   decode_started=time.monotonic();groups={}
   for a in assets:
@@ -85,6 +100,6 @@ def main():
     out=local_path(root,a['decoded_path'],args.variant);proof=json.loads(Path(str(out)+'.conversion.json').read_text());assert proof['input_sha256']==a['sha256'];assert digest(out)==proof['output_sha256'];r['decoded_path']=a['decoded_path'];r['decoded_sha256']=proof['output_sha256'];r['decoded_bytes']=out.stat().st_size
   receipt['decode_seconds']=time.monotonic()-decode_started
  receipt.update({'ended_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'wall_seconds':time.monotonic()-started,'status':'PREPARED_VERIFIED_ORIGINALS_AND_CONVERSIONS'})
- target=root/args.variant/'assets'/'preparation_receipt.json';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(receipt,indent=2));print(json.dumps({'variant':args.variant,'assets':len(assets),'downloaded':sum(r['downloaded'] for r in receipt['assets']),'wall_seconds':receipt['wall_seconds'],'status':receipt['status']},indent=2))
+ target.write_text(json.dumps(receipt,indent=2));print(json.dumps({'variant':args.variant,'assets':len(assets),'downloaded':sum(r['downloaded'] for r in receipt['assets']),'wall_seconds':receipt['wall_seconds'],'status':receipt['status']},indent=2))
 
 if __name__=='__main__':main()

@@ -2,8 +2,8 @@
   "definition": "PASS requires observed rendered evidence, not merely successful code or encoding.",
   "V1": {
     "graphics": "FAIL",
-    "motion": "NOT_REVIEWED",
-    "full_preview": "NOT_REVIEWED",
+    "motion": "FAIL",
+    "full_preview": "FAIL",
     "evidence": [
       "V1/evidence/contact_r07/contact_sheet.jpg",
       "V1/evidence/probes_r08/frame_0024.png",
@@ -13,15 +13,25 @@
       "V1/evidence/probes_r08/frame_0574.png"
     ],
     "unresolved": [
-      "Rear car clipped on right; front car order reversed; car hood occludes desk; chair placement missing from desk composition",
-      "Rear head, OTS obstruction, perfect-shot distance, true kneeling and back-facing broom action, high-angle planar foreshortening need global fixes",
-      "Face contour angular; blanket retains peach area and pillows arranged differently"
+      "Cleanup actorroot/propcontact mustfollow source trajectory",
+      "Highfive actualpalmcontact late by~5frames; root/recoil too rigid",
+      "Cottage inverted roof, otherhouseOTSscale andarchitecture detail underR14correction",
+      "Kneel truecontact, high-angle background andhighfiveforeground need fresh R14evidence",
+      "Auxiliary hero/park isolation semantically reversed inR10; correct and inspect actualplates",
+      "S09 closefront grimace framing differs; latest correction pending"
     ],
-    "review_record": "qa/round1_all_shots_review.json"
+    "review_record": "qa/round1_all_shots_review.json",
+    "motion_review_record": "qa/round2_motion_review.json",
+    "latest_graphics_comparison": "deliverables/DREAM_HOUSE_THREE_WAY_R03.jpg",
+    "latest_graphics_revisions": {
+      "V1": "R11",
+      "V2": "R06"
+    },
+    "full_preview_review_record": "qa/round3_full_video_review_V1_R10.json"
   },
   "V2": {
     "graphics": "FAIL",
-    "motion": "NOT_REVIEWED",
+    "motion": "FAIL",
     "full_preview": "NOT_REVIEWED",
     "evidence": [
       "V2/all_shots_r05/frame_0007.png",
@@ -52,15 +62,21 @@
       "V2/all_shots_r05/frame_0588.png"
     ],
     "unresolved": [
-      "Balcony fully hides conversation; foreground power rack largely hides high-five",
-      "Two-storey office/balcony pit garage differs from single warehouse box; replacement imported components underway",
-      "Car framing/order opposite reference; chair obstructs monitor/desk",
-      "Exterior excessively dark; ruin has active ceiling lamps, clean sparse floor and uniform green roof; clean room overbright; wooden/orange bed and blank screen mismatch",
-      "Kneeling legs sink; sweep faces camera; renovation and debris stages need motion review"
+      "R06 monitorhasblackcasingtriangle, bedorangebasecolor, taillampdark andceilinggrid mismatch",
+      "R06 highfive actors/clipping, opposingactororientation andbroomIKreach underR07correction",
+      "Housearchitecture shape andOTSscale remain approximations; verifylicensed-only R07edits",
+      "Need actualsequentialmotion andfull599framepreview review",
+      "Imported ruin floor Z0.28209 buries actor feet/rubble atZ0; R07 lowering shell requires actualproof"
     ],
-    "review_record": "qa/round1_all_shots_review.json"
+    "review_record": "qa/round1_all_shots_review.json",
+    "latest_graphics_comparison": "deliverables/DREAM_HOUSE_THREE_WAY_R03.jpg",
+    "latest_graphics_revisions": {
+      "V1": "R11",
+      "V2": "R06"
+    },
+    "motion_review_record": "qa/round2_motion_review.json"
   },
-  "updated_utc": "2026-12-12T16:38:00.593709+00:00",
+  "updated_utc": "2026-12-12T17:05:47.030887+00:00",
   "retracted_findings": [
     {
       "finding": "Frame24 should have a closed-eye frown",

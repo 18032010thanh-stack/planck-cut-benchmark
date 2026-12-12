@@ -63,6 +63,21 @@ Use V2's independent master and passes for the second command. If all passes sit
 beside the picture master with the names above, explicit plate arguments can be
 omitted. Plate dimensions and transparency are checked; plates are not stretched.
 
+The full R10 preview exposed a visibility-keyframe error: an RGBA pass contained
+the park while the purported clean park retained the hero. Having an alpha
+channel was insufficient. `inspect_auxiliary_picture` now rejects excessive
+opaque coverage in an isolated hero, absence of the red hoodie, and substantial
+red-hero pixels in a clean park. Known incorrect actual R10 plates are regression
+fixtures. These project-specific checks supplement direct viewing of corrected
+passes; they do not certify pose, camera or perfect isolation.
+
+Caption boundaries were measured again at exact frame intervals. ASS timestamps
+are floored to centiseconds to prevent an exact24fps boundary rounding into the
+next frame. A real rendered caption probe calibrated the nominal font size from54
+to78: the reference Nah white glyphs measure97×37native pixels; the earlier font54
+gave66×24native-equivalent pixels. Font contours remain an approximation to the
+unidentified original typeface.
+
 ## Order and validation
 
 The bounded-memory stream applies actor/background transitions and the impact

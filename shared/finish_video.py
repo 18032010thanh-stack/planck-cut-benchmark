@@ -4,7 +4,7 @@ This program never uses reference picture pixels in either candidate video.
 The reference file is opened only as the explicitly retained audio source.
 """
 from pathlib import Path
-import argparse, hashlib, json, shutil, subprocess, sys, time
+import argparse, hashlib, json, math, shutil, subprocess, sys, time
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path(__file__).resolve().parent
@@ -35,7 +35,8 @@ def title_overlay(path,width=1080,height=1920):
     im.save(path)
 
 def ass_time(t):
-    n=round(t*100);cs=n%100;s=(n//100)%60;m=(n//6000)%60;h=n//360000
+    # ASS centiseconds must not round an exact24fps boundary into the next picture.
+    n=math.floor(t*100+1e-8);cs=n%100;s=(n//100)%60;m=(n//6000)%60;h=n//360000
     return f'{h}:{m:02d}:{s:02d}.{cs:02d}'
 
 def write_ass(path,spec):
@@ -48,7 +49,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Montserrat,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,5,30,30,20,1
+Style: Default,Montserrat,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,5,30,30,20,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

@@ -57,6 +57,12 @@ for variant in r['variants']:
   jobs.append({'id':f'{variant}-{i//chunk:03d}','variant':variant,'frames':selected,'start':selected[0],'end':selected[-1],
                'auxiliary':bool(r.get('auxiliary_render',False) and 155 in selected),
                'save_scene':bool(r.get('save_blend_once',False) and i==0)})
+priority=r.get('priority_frames',[])
+assert isinstance(priority,list) and all(type(f) is int and 1<=f<=r['total_frames'] for f in priority)
+def job_order(job):
+ matching=[i for i,f in enumerate(priority) if f in job['frames']]
+ return (min(matching) if matching else len(priority)+int(job['id'].rsplit('-',1)[1]),job['variant'])
+jobs.sort(key=job_order)
 plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_ids':variant_source_ids,
       'dependency_schema':2,'variant_dependency_hashes':variant_dependency_hashes,'approved_reuse':approved_reuse,
       'jobs':jobs,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}

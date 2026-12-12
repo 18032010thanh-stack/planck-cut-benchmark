@@ -1,7 +1,9 @@
 """Run one frozen Blender job, retain real outputs, and record measured resource use."""
-import argparse,datetime,hashlib,json,os,resource,subprocess,time
+import argparse,datetime,hashlib,json,os,resource,subprocess,sys,time
 from pathlib import Path
 from PIL import Image
+sys.path.insert(0,str(Path('shared/tools').resolve()))
+from post_effects import inspect_auxiliary_picture
 p=argparse.ArgumentParser();p.add_argument('--job',required=True);a=p.parse_args()
 plan=json.loads(Path('render_plan.json').read_text());r=plan['request'];job=next(x for x in plan['jobs'] if x['id']==a.job)
 out=Path('render_output')/job['variant']/job['id'];out.mkdir(parents=True,exist_ok=True)
@@ -10,10 +12,12 @@ receipt={'id':job['id'],'variant':job['variant'],'stage':r['stage'],'request_id'
 started=time.monotonic();prep=0;exit_code=1
 try:
  t=time.monotonic()
- for command in variant.get('prepare_commands',[]):
-  assert isinstance(command,list) and all(isinstance(x,str) for x in command)
-  subprocess.run(command,check=True)
- prep=time.monotonic()-t
+ try:
+  for command in variant.get('prepare_commands',[]):
+   assert isinstance(command,list) and all(isinstance(x,str) for x in command)
+   subprocess.run(command,check=True)
+ finally:
+  prep=time.monotonic()-t
  cmd=['blender','-b','-t',str(r.get('threads',4)),'--python',variant.get('builder',f"{job['variant']}/build.py"),'--','--output',str(out),'--start',str(job['start']),'--end',str(job['end']),'--width',str(r['width']),'--height',str(r['height']),'--samples',str(r['samples'])]
  if r['stage']=='probe' or len(job['frames'])!=job['end']-job['start']+1:cmd+=['--probe',','.join(map(str,job['frames']))]
  extra=list(variant.get('extra_arguments',[]))
@@ -51,6 +55,11 @@ try:
     if relative.startswith('hero_plates/'):
      assert im.mode=='RGBA',f'Hero plate must be RGBA: {relative}'
      alpha=im.getchannel('A').getextrema();assert alpha[0]==0 and alpha[1]>0,f'Hero plate lacks transparent background or visible hero: {relative}'
+     receipt.setdefault('auxiliary_semantic_smoke_checks',{})[relative]=inspect_auxiliary_picture(im,'hero')
+    elif relative=='park_plate_0155.png':
+     receipt.setdefault('auxiliary_semantic_smoke_checks',{})[relative]=inspect_auxiliary_picture(im,'park')
+    elif relative.startswith('warehouse_plates/'):
+     receipt.setdefault('auxiliary_semantic_smoke_checks',{})[relative]=inspect_auxiliary_picture(im,'warehouse')
    receipt['auxiliary_files'].append({'path':relative,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'width':r['width'],'height':r['height']})
  assert exit_code==0,f'Blender exited {exit_code}'
  assert not receipt['missing_frames'],f"Missing {receipt['missing_frames']}"

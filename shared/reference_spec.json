@@ -210,7 +210,7 @@
       "id": "S12",
       "start": 263,
       "end": 335,
-      "action": "Rapid cleanup: sweep with both hands, jump to reach ceiling with broom, push/remove wrecked cars, kneel and move machines; debris disappears progressively",
+      "action": "Rapidcleanup: hero sweeps263foreground→269middle→275rear→281foregroundright. Rubble remainsdense281 andclearby287; cleanup window282–287. Herojumps withbroom, pusheswreckedcars left, movesmachineryright/back, thenleft; firstroofrepairvisible335.",
       "camera": "continuous fixedwide interior, hero travels near-to-far and across room",
       "assets": [
         "hero",
@@ -219,6 +219,52 @@
         "wreckedcars",
         "machinery",
         "vines"
+      ],
+      "measured_motion_beats": [
+        {
+          "frame": 263,
+          "observation": "foreground hero holding broom, rubble dense"
+        },
+        {
+          "frame": 269,
+          "observation": "hero receding toward middle, rear view"
+        },
+        {
+          "frame": 275,
+          "observation": "hero far at rear"
+        },
+        {
+          "frame": 281,
+          "observation": "hero returned foreground right, rubble stilldense"
+        },
+        {
+          "frame": 287,
+          "observation": "hero jumping with broom; rubble cleared"
+        },
+        {
+          "frame": 299,
+          "observation": "hero at right machinery"
+        },
+        {
+          "frame": 305,
+          "observation": "hero pushing rustycar outleft"
+        },
+        {
+          "frame": 311,
+          "observation": "hero at right machinery again"
+        },
+        {
+          "frame": 323,
+          "observation": "hero at rearleft"
+        },
+        {
+          "frame": 329,
+          "observation": "hero near left wall, room clear"
+        },
+        {
+          "frame": 335,
+          "observation": "roof opening and newbeam alreadyvisible, hero abovebeam"
+        }
       ]
     },
     {
@@ -392,68 +438,68 @@
   ],
   "caption_cues_seconds": [
     [
-      0.4583,
-      0.9167,
+      0.4583333333333333,
+      1.0416666666666667,
       "Nah"
     ],
     [
-      0.9167,
-      1.6667,
+      1.0416666666666667,
+      1.6666666666666667,
       "too small"
     ],
     [
-      2.2083,
-      2.75,
+      2.2083333333333335,
+      2.8333333333333335,
       "too big"
     ],
     [
-      3.5417,
-      4.375,
+      3.5416666666666665,
+      4.416666666666667,
       "not my style"
     ],
     [
-      6.6667,
-      7.375,
+      6.708333333333333,
+      7.5,
       "It’s perfect"
     ],
     [
-      8.2083,
-      8.7083,
+      8.291666666666666,
+      8.75,
       "oh"
     ],
     [
-      8.7083,
-      9.1667,
+      8.75,
+      9.208333333333334,
       "my"
     ],
     [
-      9.1667,
-      9.7083,
+      9.208333333333334,
+      9.708333333333334,
       "God"
     ],
     [
-      10.3333,
-      10.9167,
+      10.333333333333334,
+      11.0,
       "jackpot!"
     ],
     [
-      15.2083,
+      15.25,
       15.5,
       "BRO!"
     ],
     [
       15.5,
-      16.1667,
+      16.166666666666668,
       "You said"
     ],
     [
-      16.1667,
-      17.2083,
+      16.166666666666668,
+      17.208333333333332,
       "you got a new house!"
     ],
     [
-      17.2083,
-      18,
+      17.333333333333332,
+      18.0,
       "What IS this?!"
     ]
   ],
@@ -503,6 +549,94 @@
     {
       "change": "Corrected exact hero expression and measured two-stage dissolve/high-five impact",
       "evidence": "Direct exact-frame reference audit24,141–161,194,588–599; see reference_effects.json and quality_gate.retracted_findings"
+    },
+    {
+      "change": "Caption boundaries replaced quarter-second estimates with exact frame ranges",
+      "evidence": "qa/caption_boundaries/mask_measurements.json; inspect caption_samples.jpg. Nah12–25 andtoo small26–40."
+    },
+    {
+      "change": "S12 exact travel/debris timing androofstart corrected after denseframeaudit",
+      "evidence": "qa/motion/REFERENCE_CLEANUP_CONTACT.jpg, exactsourceframes263–335; earlier progressiveclearfrom263 inference rejected."
+    }
+  ],
+  "caption_cues_frames": [
+    {
+      "first_frame": 12,
+      "last_frame": 25,
+      "text": "Nah",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 26,
+      "last_frame": 40,
+      "text": "too small",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 54,
+      "last_frame": 68,
+      "text": "too big",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 86,
+      "last_frame": 106,
+      "text": "not my style",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 162,
+      "last_frame": 180,
+      "text": "It’s perfect",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 200,
+      "last_frame": 210,
+      "text": "oh",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 211,
+      "last_frame": 221,
+      "text": "my",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 222,
+      "last_frame": 233,
+      "text": "God",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 249,
+      "last_frame": 264,
+      "text": "jackpot!",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 367,
+      "last_frame": 372,
+      "text": "BRO!",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 373,
+      "last_frame": 388,
+      "text": "You said",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 389,
+      "last_frame": 413,
+      "text": "you got a new house!",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
+    },
+    {
+      "first_frame": 417,
+      "last_frame": 432,
+      "text": "What IS this?!",
+      "evidence": "Direct caption-band letter/outline mask matching across all599 reference frames; frame1=t0"
     }
   ]
 }

@@ -21,6 +21,33 @@ def sha256(path):
     return h.hexdigest()
 
 
+def inspect_auxiliary_picture(source, kind):
+    """Catch this project's known swapped/background-contaminated passes.
+
+    These red-hoodie/coverage checks supplement direct visual review. They do
+    not certify silhouette, facial pose, camera or complete object isolation.
+    No reference picture or reference-pixel template is used.
+    """
+    sample=source.convert('RGBA').resize((90,160),Image.Resampling.BOX)
+    pixels=list(sample.getdata());count=len(pixels)
+    opaque=sum(a>127 for r,g,b,a in pixels)/count
+    red=sum(a>127 and r>90 and r>1.8*(g+1) and r>1.8*(b+1)
+            for r,g,b,a in pixels)/count
+    result={'opaque_fraction':opaque,'red_hoodie_fraction':red,
+            'check':'Project-specific semantic smoke check; direct visual QA remains required'}
+    if kind=='hero':
+        if not .01<opaque<.80:
+            raise ValueError(f'Hero isolation failed: opaque coverage {opaque:.3f}; likely background included')
+        if red<.01:
+            raise ValueError(f'Hero isolation failed: no substantial red-clothed actor ({red:.3f})')
+    elif kind in ('park','warehouse'):
+        if red>.03:
+            raise ValueError(f'Clean {kind} likely contains the red hero ({red:.3f}); inspect visibility animation')
+    else:
+        raise ValueError('Unknown auxiliary picture kind')
+    return result
+
+
 class CandidateEffects:
     """Small, bounded-memory processor for 21 transition and nine impact frames."""
 
@@ -56,7 +83,8 @@ class CandidateEffects:
             raise ValueError('Blender-rendered hero plates are required: --hero-plates DIR or --hero-plate PATH')
         self.park = self._read(self.park_path, 'RGB')
         self.plate_receipt['park_plate'] = {
-            'path': str(self.park_path), 'sha256': sha256(self.park_path)}
+            'path': str(self.park_path), 'sha256': sha256(self.park_path),
+            'semantic_smoke_check':inspect_auxiliary_picture(self.park,'park')}
         if self.warehouse_dir:
             expected = [self.warehouse_dir / f'frame_{frame:04d}.png' for frame in range(155,162)]
             absent = [str(path) for path in expected if not path.is_file()]
@@ -81,6 +109,8 @@ class CandidateEffects:
                 extrema = result.getchannel('A').getextrema()
                 if extrema[0] > 0 or extrema[1] == 0:
                     raise ValueError(f'Hero plate {path} must contain transparent background and visible actor')
+                metrics=inspect_auxiliary_picture(result,'hero')
+                self.plate_receipt.setdefault('hero_semantic_smoke_checks',{})[str(path)]=metrics
             return result
 
     def _hero(self, frame):
