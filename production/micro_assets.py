@@ -811,9 +811,23 @@ def _fog_material(stage, film):
         tint_noise.inputs['Detail'].default_value=2.0
         ls.new(flow.outputs[0],tint_noise.inputs['Vector'])
         tint=_ramp(ns,ls,tint_noise.outputs['Fac'],[
-            (.35,(.18,.32,.43,1)),(.48,(.23,.29,.42,1)),
-            (.61,(.29,.23,.46,1))],'FOAM_BLUE_VIOLET_PALETTE')
-        ls.new(tint,volume.inputs['Color']);ls.new(tint,volume.inputs['Emission Color'])
+            (.35,(.18,.35,.49,1)),(.48,(.23,.33,.48,1)),
+            (.61,(.29,.27,.51,1))],'FOAM_BLUE_VIOLET_PALETTE')
+        # R17 actual final lower cube ROI (340,1390)-(690,1510):
+        # S source median21/55/73, W21/52/72, native38/39/55 both.
+        # Restore the lower blue-green region using the continuous *native*
+        # source-volume height, not a camera-space gradient. Keep the web,
+        # motion, density, geometry, and camera unchanged.
+        height=_node(ns,'ShaderNodeSeparateXYZ','R19_FOAM_SOURCE_HEIGHT')
+        ls.new(coord,height.inputs[0])
+        cool=_ramp(ns,ls,height.outputs['Z'],[
+            (.10,(.84,.84,.84,1)),(.28,(.67,.67,.67,1)),
+            (.64,(0,0,0,1))],'R19_FOAM_LOWER_COOL_WEIGHT')
+        palette=_node(ns,'ShaderNodeMixRGB','R19_FOAM_HEIGHT_COLOR')
+        ls.new(cool,palette.inputs[0]);ls.new(tint,palette.inputs[1])
+        palette.inputs[2].default_value=(.060,.355,.54,1)
+        ls.new(palette.outputs[0],volume.inputs['Color'])
+        ls.new(palette.outputs[0],volume.inputs['Emission Color'])
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
         e = _math(ns, ls, 'MULTIPLY', mottled, emissive, name='ATOM_CLOUD_EMISSION' if stage=='atom' else None)

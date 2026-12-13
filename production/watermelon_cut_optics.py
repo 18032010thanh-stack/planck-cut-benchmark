@@ -43,6 +43,67 @@ def configure_watermelon_cut_optics(material):
     # remains conservatively about5px below source until actual light QA.
     mix.inputs[2].default_value=(1.0,.632,.626,1.0)
     links.new(mix.outputs[0],surface.inputs['Base Color'])
+    # R19 source W150, native-camera ray/plane calibration. In the original
+    # normalized ellipsoid, the visible lower rind boundary approximately
+    # follows r=0.9940+0.2125*x. Six measured points span x=-.317..-.023.
+    # Use this only on the W5 native X-facing cap (original y=-.50), not the
+    # Y-facing pink cut or the rest of the fruit. No source image or screen mask.
+    ellipsoid=nodes.get('Original ellipsoid coordinates')
+    radius=next(n for n in nodes if n.type=='VECT_MATH' and n.operation=='LENGTH'
+                and n.inputs[0].is_linked
+                and n.inputs[0].links[0].from_node==ellipsoid)
+    local=node('ShaderNodeSeparateXYZ','R19_W_SOURCE_ELLIPSOID_XYZ')
+    links.new(ellipsoid.outputs['Vector'],local.inputs[0])
+    threshold=math_node('ADD',.9940,math_node('MULTIPLY',local.outputs['X'],.2125))
+    delta=math_node('SUBTRACT',radius.outputs['Value'],threshold)
+    ring=node('ShaderNodeMapRange','R19_W_MEASURED_RIND_EDGE')
+    ring.clamp=True;ring.interpolation_type='SMOOTHERSTEP'
+    links.new(delta,ring.inputs['Value'])
+    ring.inputs['From Min'].default_value=-.011
+    ring.inputs['From Max'].default_value=.014
+    ring.inputs['To Min'].default_value=0.
+    ring.inputs['To Max'].default_value=1.
+    front=math_node('GREATER_THAN',xyz.outputs['X'],.92)
+    cap_error=math_node('ABSOLUTE',math_node('ADD',local.outputs['Y'],.50))
+    cap=math_node('LESS_THAN',cap_error,.018)
+    below=math_node('LESS_THAN',local.outputs['Z'],-.55)
+    x_low=math_node('GREATER_THAN',local.outputs['X'],-.38)
+    x_high=math_node('LESS_THAN',local.outputs['X'],.025)
+    domain=math_node('MULTIPLY',math_node('MULTIPLY',front,cap),
+                     math_node('MULTIPLY',below,math_node('MULTIPLY',x_low,x_high)))
+    weight=math_node('MULTIPLY',domain,ring.outputs['Result'])
+    noise=node('ShaderNodeTexNoise','R19_W_NATIVE_RIND_VARIATION')
+    noise.inputs['Scale'].default_value=8.
+    noise.inputs['Detail'].default_value=3.
+    links.new(ellipsoid.outputs['Vector'],noise.inputs['Vector'])
+    olive=node('ShaderNodeValToRGB','R19_W_DARK_OLIVE_BAND')
+    olive.color_ramp.elements[0].position=.24
+    olive.color_ramp.elements[0].color=(.016,.020,.0015,1)
+    olive.color_ramp.elements[1].position=.80
+    olive.color_ramp.elements[1].color=(.065,.062,.0045,1)
+    links.new(noise.outputs['Fac'],olive.inputs[0])
+    rind=node('ShaderNodeMixRGB','R19_W_NATIVE_CAP_RIND')
+    links.new(weight,rind.inputs[0]);links.new(mix.outputs[0],rind.inputs[1])
+    links.new(olive.outputs['Color'],rind.inputs[2])
+    # Measured source flesh has a broad mottled optical structure. Multiply a
+    # bounded native rest-coordinate field into only the existing flesh mask.
+    mottling=node('ShaderNodeTexNoise','R19_W_FLESH_MOTTLE_FIELD')
+    mottling.inputs['Scale'].default_value=13.
+    mottling.inputs['Detail'].default_value=2.5
+    links.new(ellipsoid.outputs['Vector'],mottling.inputs['Vector'])
+    pigment=node('ShaderNodeValToRGB','R19_W_FLESH_MOTTLE_STRENGTH')
+    pigment.color_ramp.elements[0].position=.25
+    pigment.color_ramp.elements[0].color=(.83,.77,.73,1)
+    pigment.color_ramp.elements[1].position=.75
+    pigment.color_ramp.elements[1].color=(1.03,1.03,1.03,1)
+    links.new(mottling.outputs['Fac'],pigment.inputs[0])
+    flesh_mix=node('ShaderNodeMixRGB','R19_W_FLESH_MOTTLE')
+    flesh_mix.blend_type='MULTIPLY'
+    links.new(math_node('MULTIPLY',flesh.outputs['Result'],.48),flesh_mix.inputs[0])
+    links.new(rind.outputs[0],flesh_mix.inputs[1])
+    links.new(pigment.outputs['Color'],flesh_mix.inputs[2])
+    links.new(flesh_mix.outputs[0],surface.inputs['Base Color'])
+    material['R19_NATIVE_CAP_RIND_FIT']='approximate 6-point W150 inverse projection; source-coordinate-only'
     material['R09_WATERMELON_CUT_OPTICS']=True
     material['R09_WATERMELON_CUT_OPTICS_SCOPE']='Y cut flesh only; existing ellipsoidal core mask; pith/rind/front/top preserved'
     material['R09_WATERMELON_LEFT_SOURCE_RGB']=(222,163,164)
