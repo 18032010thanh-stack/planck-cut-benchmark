@@ -1,0 +1,262 @@
+{
+  "schema": "V01_S24_PREIMPACT_SMOKE_PREFLIGHT_R01",
+  "status": "CANDIDATE_NOT_NATIVE_PROVEN",
+  "source_git_sha": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "source_run_id": 49155049712,
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "candidate_module_sha256": "7051b64a3150f8224523a031090d021e06035dbe37bb75d86518af9aa3b4817c",
+  "actual_observation": "Six source/native same-frame pairs show a soft pale foreground veil crossing lower body and drifting upward/right before F560; R07 scarcely renders this veil. Missing actors are excluded from environment verdict.",
+  "root_cause": "Legacy low-strength finite puffs remain left of the actor with low ray optical depth; origin/history does not reproduce observed broad foreground coverage.",
+  "method": "One bounded world medium with two MAX-combined Gaussian lobes, deterministic drift, mild3Dnoise, no emission, one volume bounce and120W4x4m volume-scatter-only fill; no camera-space smoke quad or source pixels.",
+  "numeric_limits": "Optical depth uses mean noise and analytic sphere envelope, not rendered radiance or measured similarity; actor witness is a future contact-depth diagnostic.",
+  "rows": [
+    {
+      "frame": 534,
+      "native_r07_png_sha256": "605259019abf7945a6aaf2bae6a7b713c72b727c5b2922913c1e1037ace74612",
+      "reference_png_sha256": "4d5a395a89488ebab59efe249ee63e7b560c75b0ee610da16fc012e2e6d1ec18",
+      "legacy_puff_count": 4,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.7696021326395258,
+          "candidate_mean_transmittance": 0.46319732275056524,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.6097852099424482,
+          "candidate_mean_transmittance": 0.5434675879735199,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.10172739108243886,
+          "candidate_mean_transmittance": 0.9032757591351337,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.2496448833038278,
+          "candidate_mean_transmittance": 0.779077397344732,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.0006630529451351072,
+          "candidate_mean_transmittance": 0.9993371668258929,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    },
+    {
+      "frame": 542,
+      "native_r07_png_sha256": "5469b506004b586b8abcb971a691cdbe43e5e1dd20ff99a6456565d9c6577e4e",
+      "reference_png_sha256": "15087a281b339eebc77af538cc491302298123f357d696b77507dbd0423fdb6f",
+      "legacy_puff_count": 6,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 1.085191146238777,
+          "candidate_mean_transmittance": 0.3378372034118092,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9799377356670491,
+          "candidate_mean_transmittance": 0.37533446807414556,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.24181743773603967,
+          "candidate_mean_transmittance": 0.7851995122682964,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.645759881637682,
+          "candidate_mean_transmittance": 0.5242640121118556,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.0020889168744326336,
+          "candidate_mean_transmittance": 0.9979132633940241,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    },
+    {
+      "frame": 546,
+      "native_r07_png_sha256": "c19a8cb21f8ef7235cc281c18bbae4e6209c3f7e1d99db388929e83ae9762964",
+      "reference_png_sha256": "fa703c081da6653c1f4fdd7ed3c6898ae3ea8c94d444ad6a14057560b6721998",
+      "legacy_puff_count": 7,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 1.029001943397074,
+          "candidate_mean_transmittance": 0.3573634515929518,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9696716111090256,
+          "candidate_mean_transmittance": 0.3792075452041243,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.2819895945536228,
+          "candidate_mean_transmittance": 0.754281533128301,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.7741694241244295,
+          "candidate_mean_transmittance": 0.4610865893989518,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.0028302431143702824,
+          "candidate_mean_transmittance": 0.9971737582478402,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    },
+    {
+      "frame": 550,
+      "native_r07_png_sha256": "6cd54fcefd6c48105414860570d672a4c0f7ab400f7331a304c5ae08faf8456d",
+      "reference_png_sha256": "ffd523cf8ac8e5a826c3f7706ed0fd3eced9b7f9c67719b07e0f24212a337534",
+      "legacy_puff_count": 8,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9430509496701107,
+          "candidate_mean_transmittance": 0.3894378656849383,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9173601060537538,
+          "candidate_mean_transmittance": 0.39957247895888315,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.30622488415417537,
+          "candidate_mean_transmittance": 0.736221036393239,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.8646040728266211,
+          "candidate_mean_transmittance": 0.42121829138442396,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.0035117926215064966,
+          "candidate_mean_transmittance": 0.9964943665102278,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    },
+    {
+      "frame": 554,
+      "native_r07_png_sha256": "1100afc91c549674e7760e4e94005347fa5471d01d00676c251d9c491d9e9a37",
+      "reference_png_sha256": "e328e4c7b8b04969619900166e84c71f6e84dbb2c6b5bf9b81d6505e7c7f55da",
+      "legacy_puff_count": 10,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.933883682227618,
+          "candidate_mean_transmittance": 0.39302436081489966,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.929299255533864,
+          "candidate_mean_transmittance": 0.39483028859474945,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.336608065765997,
+          "candidate_mean_transmittance": 0.7141887000568404,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9796291202563445,
+          "candidate_mean_transmittance": 0.37545031995107964,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.004182058171967678,
+          "candidate_mean_transmittance": 0.9958266744556157,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    },
+    {
+      "frame": 558,
+      "native_r07_png_sha256": "552819ea6344598a94ab596db2c462ecd9d44affda5b92dba96630c9ded90a79",
+      "reference_png_sha256": "ccbf236334fe6da91c99de5af97f47fdb227c7d52c6f83d65f3c3cdd8586c37a",
+      "legacy_puff_count": 11,
+      "witnesses": {
+        "left_lower_background": {
+          "mean_noise_legacy_tau": 0.007740621398043525,
+          "candidate_envelope_tau": 0.9092966281179826,
+          "candidate_mean_transmittance": 0.4028074478488094,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "actor_lower_torso": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.9229059544563599,
+          "candidate_mean_transmittance": 0.39736264393363036,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "actor_head": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.36046543708326756,
+          "candidate_mean_transmittance": 0.6973516771944336,
+          "integration_end": "ACTOR_Y_MINUS_POINT3"
+        },
+        "right_middle_background": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 1.0821747089410765,
+          "candidate_mean_transmittance": 0.33885780667173787,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        },
+        "clear_upper_sky": {
+          "mean_noise_legacy_tau": 0.0,
+          "candidate_envelope_tau": 0.0048347833187788545,
+          "candidate_mean_transmittance": 0.9951768854332209,
+          "integration_end": "FIELD_FAR_Y_2_POINT15"
+        }
+      }
+    }
+  ],
+  "required_native_frames": [
+    534,
+    546,
+    558
+  ],
+  "required_motion_interval": [
+    534,
+    559
+  ],
+  "protected": [
+    "camera",
+    "existing geometry and object transforms",
+    "all surface lights",
+    "post560 flash/dust/debris",
+    "vignette",
+    "render profile except explicit minimum one volume bounce"
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "local_blender_execution": false
+}

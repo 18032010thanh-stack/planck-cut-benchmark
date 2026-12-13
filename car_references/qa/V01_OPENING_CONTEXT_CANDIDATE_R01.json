@@ -1,0 +1,399 @@
+{
+  "schema": "V01_OPENING_CONTEXT_R10_CANDIDATE_R01",
+  "status": "CANDIDATE_PENDING_NATIVE_BUILD_STILLS_AND_MOTION",
+  "quality_pass": false,
+  "module": "car_references/video01/opening_context_refinement.py",
+  "module_sha256": "3dd68fb98a2158035cea0b87da2b0872d1099b8757394873f4bff148137ef4f4",
+  "api": "build_opening_context_refinement(frame, shot, camera) -> JSON-safe receipt; only S01 0..14 / S02 15..35",
+  "hook": "After existing lookout context, surface details and S01 atmosphere; receipt[opening_context_refinement] = helper(frame,shot,cam). No existing production file edited by this task.",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_r09_evidence": [
+    {
+      "frame": 0,
+      "image_sha256": "174f3c532c73ac8653542b97d9623ec026b2c4b0e2a3236458779b7369927ac0",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16695696108"
+    },
+    {
+      "frame": 7,
+      "image_sha256": "3fd9f6ae12f2798f029a98b2093ce2fc6cf4fe6d44c140b9d8e6a5888891236d",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16695696108"
+    },
+    {
+      "frame": 14,
+      "image_sha256": "3424e1d3cc51a95cf0c74fcd830e3dfd6efe9bce1ca23dc39b1e7d3807f4643c",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16695696108"
+    },
+    {
+      "frame": 15,
+      "image_sha256": "3c4b2ef13849490150533ce7831968a5f8adaa21bc1aa21183759b9ae4dd3059",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16694918945"
+    },
+    {
+      "frame": 28,
+      "image_sha256": "f6c1999a9704cbda3e86dff8f0abf5b098dc074be2b2aaf17f74dc6df852839c",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16694918945"
+    },
+    {
+      "frame": 35,
+      "image_sha256": "3887b9d359ac7305231af9b6261189427edd49092930ede2661d3c3c84698f24",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_artifact": "receipts_16694918945"
+    }
+  ],
+  "baseline_recipe_hashes": {
+    "opening_tracking_motion.py": "e7313909855758e8038a5bb376b0d8e39a094bd1b322351cafe1ea930b4ec21a",
+    "location_rear_lookout.py": "06af8506ccdffc8a2da2e33821dd70e97497b30733d8bfaa29a9540905c4d97b",
+    "location_lookout_context.py": "8752fea9c039bbd9dcbe9a8287c587262f9ea512c9a312e49d2fa48735033c99",
+    "lookout_surface_details.py": "228c295d000c22818a7de1757f929446810b35c95c9dae4d0d60b99f202ad532",
+    "opening_atmosphere.py": "5dd372c538ed23bf31ecd8368f6332b25c0024b3df69a0feed5e3833587bff12"
+  },
+  "observations": [
+    {
+      "shot": "S01",
+      "frames": [
+        0,
+        7,
+        14
+      ],
+      "finding": "Repeated large native window grids erase source distinctions between low older plaster blocks, narrow stepped tower and vertical striped tower."
+    },
+    {
+      "shot": "S01",
+      "frames": [
+        0,
+        7
+      ],
+      "finding": "Actual source construction tower has substantial opaque dark wrap, with narrower interrupted open floor bands; R09 is too skeletal."
+    },
+    {
+      "shot": "S01",
+      "frames": [
+        7,
+        14
+      ],
+      "finding": "One fixed near twig shrub and the left billboard/low street block are absent in R09; source parallax reveals both during the cut."
+    },
+    {
+      "shot": "S01",
+      "frames": [
+        0,
+        7,
+        14
+      ],
+      "finding": "R09 near9.1m rail is too high/heavy in the window; source has finer lower street layers."
+    },
+    {
+      "shot": "S02",
+      "frames": [
+        15,
+        28,
+        35
+      ],
+      "finding": "Inherited Yellow parking objects create a long longitudinal foreground stripe. Source exposes a short transverse bay end behind/right of the car."
+    },
+    {
+      "shot": "S02",
+      "frames": [
+        15,
+        28,
+        35
+      ],
+      "finding": "R09 warehouse/upper-ground boxes form a continuous wall. Source has a lower street and smaller lower-city exteriors beyond the raised right parapet."
+    },
+    {
+      "shot": "S02",
+      "frames": [
+        28,
+        35
+      ],
+      "finding": "R09 broad dark gullies and simple roof/window strip differ from finer irregular brown/ochre relief and street clutter."
+    }
+  ],
+  "changes": {
+    "S01": [
+      "Replace only named old skyline meshes with full3D varied exteriors, all bases anchored to the preserved descending city ground.",
+      "Replace old construction skeleton with observed broad wrap/narrow openings and a restrained green-net/ochre-hoist arrangement.",
+      "Retain original ground; lower and thin the three fixed rail layers.",
+      "Add native twig shrub rooted into the actual sloping ground and new billboard/low buildings visible only as the preserved camera turns."
+    ],
+    "S02": [
+      "Hide inherited generic parking lines; add one grounded transverse2.93m bay-end paint strip and two fine concrete-joint segments.",
+      "Remove complete connected obsolete warehouse/right-city components from copies of two exact generated meshes; preserve the old source meshes and all retained vertices/material indices.",
+      "Retain sign/shop, near car floor, curb, right post, existing verified plane-tree assets and rigid motion.",
+      "Reconstruct continuous lower ground behind the right parapet, thin street fixtures and grounded lower city exteriors.",
+      "Refine hill material at real metre scale; lower only the near right terrain toe to expose the lower street. Every900m crest point and terrain from520m remains unchanged."
+    ]
+  },
+  "numeric_checks_without_blender": {
+    "all_architecture_coordinates_finite": true,
+    "architecture_vertices": 16536,
+    "architecture_faces": 4793,
+    "minimum_building_height_m": 10.625030013301254,
+    "source_top_ray_pins_max_error_px": 2.2737367544323206e-13,
+    "fixed_shrub_top_world_m": [
+      -7.844880694779384,
+      -4.4385047149040195,
+      1.9483860947555358
+    ],
+    "fixed_shrub_top_projected_px": {
+      "0": [
+        -302.1879359593729,
+        618.0109002289405
+      ],
+      "7": [
+        129.99999999999994,
+        610.0
+      ],
+      "14": [
+        755.8840312722715,
+        594.8709038633251
+      ]
+    },
+    "new_rail_top_projection_F0_px": [
+      [
+        15,
+        [
+          540.0,
+          943.5011637344127
+        ]
+      ],
+      [
+        31,
+        [
+          540.0,
+          954.779292931659
+        ]
+      ],
+      [
+        66,
+        [
+          540.0,
+          990.4524768228642
+        ]
+      ]
+    ],
+    "terrain_toe_vertex_count_candidate": 3836,
+    "terrain_toe_max_lowering_m_candidate": 42.603887753334845,
+    "terrain_from520m_max_coordinate_delta_m": 0,
+    "parking_line_fit_rms_m": 0.10593355103963305,
+    "parking_line_projection_residuals": [
+      {
+        "frame": 15,
+        "pixel": [
+          1015,
+          1249
+        ],
+        "point_to_projected_line_distance_px": 13.853595053615866
+      },
+      {
+        "frame": 15,
+        "pixel": [
+          1078,
+          1251
+        ],
+        "point_to_projected_line_distance_px": 12.683188817612576
+      },
+      {
+        "frame": 28,
+        "pixel": [
+          610,
+          1278
+        ],
+        "point_to_projected_line_distance_px": 18.074385066340668
+      },
+      {
+        "frame": 28,
+        "pixel": [
+          1078,
+          1306
+        ],
+        "point_to_projected_line_distance_px": 8.907458017578524
+      },
+      {
+        "frame": 35,
+        "pixel": [
+          720,
+          1311
+        ],
+        "point_to_projected_line_distance_px": 15.011324668738872
+      },
+      {
+        "frame": 35,
+        "pixel": [
+          1078,
+          1337
+        ],
+        "point_to_projected_line_distance_px": 36.724568316066055
+      }
+    ],
+    "syntax_compile": true,
+    "native_scene_build": false,
+    "s01_building_ground_embed_m": [
+      {
+        "name": "stepped narrow tower",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "tall vertical slab",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "right cropped slab",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "lower beige infill",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "left hotel",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "stepped hotel",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "low infill A",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "low infill B",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "middle low shoulder",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "left reveal striped block",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "left reveal horizontal block",
+        "base_minus_actual_ground_m": -0.02499999999999858
+      },
+      {
+        "name": "left reveal street block",
+        "base_minus_actual_ground_m": -1.3410032742855709
+      }
+    ]
+  },
+  "runtime_guards": [
+    "Evaluate dependency graph before both snapshots; every existing object world transform must remain identical.",
+    "Camera lens, shifts and sensor settings, all light energy/colors/types and world node/input/link values must remain identical.",
+    "All existing vehicle descendant mesh coordinate/topology hashes and material slots must remain identical, including all wheel assemblies.",
+    "Only exact named generated context meshes can be edited; textured/custom-normal meshes reject the component-removal path.",
+    "Duplicate helper execution rejects; all new world geometry is frame-independent; no random state depends on frame order."
+  ],
+  "residuals": [
+    "Billboard native wording, frame, support and colors now have a real world layout, but the small photographic figure/art remains unresolved.",
+    "The frozen R09 ground/camera homographies leave about38px worst F35 parking-line residual; no moving scenery or re-fit camera is used to conceal this.",
+    "Far facade reflection patterns, minor rooftop lettering and unobserved building depths remain inferred.",
+    "The lower-city grade and near hill valley are physically connected candidates inferred from the visible depth layers, not an asserted reconstruction of the original source world.",
+    "Current sky, global light/exposure, ground material and source-car anatomy differences are explicitly outside this task."
+  ],
+  "required_native_proof": {
+    "stills": [
+      0,
+      14,
+      15,
+      35
+    ],
+    "optional_if_available": [
+      7,
+      28
+    ],
+    "motion_ranges": [
+      [
+        0,
+        14
+      ],
+      [
+        15,
+        35
+      ]
+    ],
+    "check": [
+      "No doubled old architecture/paint; no arbitrary empty blocks or floating footing.",
+      "S01 shrub and billboard parallax follows fixed world during the full camera turn; only thin lower rails remain.",
+      "S02 bay end is on pavement with correct occlusion and never drifts; exact unchanged car/wheel/camera hashes.",
+      "Lower street/building walls are visible without invented continuous warehouse or a terrain cliff sealing their lower halves.",
+      "Actual image and full-speed motion comparison, excluding actor regions; no quality conclusion from recipe hashes alone."
+    ]
+  },
+  "local_blender_execution": false,
+  "reference_pixels_used_as_production_texture": false,
+  "new_external_assets": []
+}

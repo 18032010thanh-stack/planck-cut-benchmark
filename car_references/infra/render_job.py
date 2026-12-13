@@ -245,6 +245,7 @@ root = Path(config['root'])
 sys.path.insert(0, str(root))
 module = importlib.import_module(config['builder_module'])
 money_occlusion = importlib.import_module('car_references.infra.money_occlusion')
+generated_image_resources = importlib.import_module('car_references.infra.generated_image_resources')
 request = config['request']
 output = Path(config['output'])
 os.environ['CAR_NATIVE_SCENE_DIR'] = str((output / 'scenes').resolve())
@@ -311,7 +312,7 @@ def state_signature(scene):
              'title_mask_producer': scene.get('native_title_occlusion_producer')}
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
-def check_resources():
+def check_resources(expected_native_images=()):
     if list(bpy.data.libraries):
         raise RuntimeError('Packed scene still has externally linked libraries')
     external = []
@@ -388,7 +389,8 @@ def check_resources():
     if bpy.data.sounds:
         raise RuntimeError('Environment snapshot unexpectedly contains audio')
     return {'packed_images': images, 'unpacked_external_resources': [], 'linked_libraries': 0,
-            'scene_linear_phone_images': linear_phone_images, 'packed_volumes': packed_volumes}
+            'scene_linear_phone_images': linear_phone_images, 'packed_volumes': packed_volumes,
+            'generated_images': generated_image_resources.inspect_generated_image_resources(expected_native_images)}
 
 def render_auxiliary(scene, frame, component_shot=None):
     """Capture scene-linear phone pixels; apply the view transform only in beauty."""
@@ -742,6 +744,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
+    expected_native_images = (('Yaris licensed atlas DRL region R02',)
+        if metadata.get('approaching_compact_car', {}).get('schema') == 'V01_APPROACH_YARIS_MATERIAL_R02'
+        else ())
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
     if transition:
         scene['car_reference_transition_recipe'] = json.dumps(transition, sort_keys=True)
@@ -763,7 +768,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # not certify full animation unless the builder itself has baked it.
         bpy.data.orphans_purge(do_recursive=True)
         bpy.ops.file.pack_all()
-        packed_before = check_resources()
+        packed_before = check_resources(expected_native_images)
+        resource_evidence = output / 'receipts' / 'resources'
+        resource_evidence.mkdir(parents=True, exist_ok=True)
+        resource_prefix = resource_evidence / ('F%06d_' % frame + shot)
+        resource_prefix.with_suffix('.before.json').write_text(json.dumps(packed_before, indent=2, allow_nan=False) + '\n')
         before = state_signature(scene)
         target = output / 'scenes' / ('VIDEO_01_ENV_' + shot + '_F%06d.blend' % frame)
         # Blender 4.3.2 retains packed VDB bytes, but its grid reader still
@@ -783,13 +792,17 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         blend_sha = sha(target)
         bpy.ops.wm.open_mainfile(filepath=str(target), load_ui=False, use_scripts=False)
         scene = bpy.context.scene
-        packed_after = check_resources()
+        packed_after = check_resources(expected_native_images)
+        resource_prefix.with_suffix('.after.json').write_text(json.dumps(packed_after, indent=2, allow_nan=False) + '\n')
+        generated_image_reopen = generated_image_resources.compare_generated_image_resources(
+            packed_before['generated_images'], packed_after['generated_images'])
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
         blend_record = {'file': target.name, 'sha256': blend_sha, 'bytes': target.stat().st_size,
                         'state_sha256': before, 'resources_before_save': packed_before,
                         'resources_after_reopen': packed_after,
+                        'generated_image_reopen': generated_image_reopen,
                         'bundled_volume_sidecars': volume_sidecars,
                         'status': ('PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),

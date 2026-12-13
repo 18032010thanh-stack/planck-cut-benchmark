@@ -1,0 +1,399 @@
+{
+  "schema": "V01_S09_MALL_OPEN_LOT_CANDIDATE_QA_R01",
+  "status": "STATIC_SCOPE_PROJECTION_ONLY_NATIVE_F195_PENDING",
+  "module_sha256": "91ef490de7da47e11e0b9195b80bd92dc4f082000877798cb486ec15b4419240",
+  "api": "refine_mall_open_lot(camera,frame,shot=9)",
+  "integration": "After actual S09 camera and refine_mall_lighting; before final title. New helper only, existing producers untouched.",
+  "no_local_Blender": true,
+  "source_frames": [
+    191,
+    195,
+    200
+  ],
+  "native_baseline": {
+    "frame": 195,
+    "source": {
+      "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+      "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+      "builder_module": "car_references.video01.environment",
+      "run_id": "49159417878",
+      "run_attempt": "1",
+      "shot_override": null
+    },
+    "image_sha256": "e95ed81124f0d2e2560630c0ca85d2798feca770958c7696e661f8c556c15a74",
+    "dimensions": [
+      720,
+      1280
+    ]
+  },
+  "scope_checks": {
+    "other_shots_early_exit_without_bpy": true,
+    "188_200_boundaries_declared": true,
+    "outside_frames_rejected": true,
+    "bpy_imported": false
+  },
+  "landmark_projection": [
+    {
+      "name": "main_finial",
+      "target_pixels": [
+        190,
+        610
+      ],
+      "depth_camera_m": 350,
+      "world": [
+        -239.62431830460525,
+        258.177956875,
+        13.833442986513155
+      ],
+      "projected_pixels": [
+        189.99989187449904,
+        609.9999445906384
+      ],
+      "residual_pixels": 0.00012149617817517758,
+      "minimum_ray_clearance_before_endpoint_m": 1.4853705428865132
+    },
+    {
+      "name": "main_base",
+      "target_pixels": [
+        200,
+        715
+      ],
+      "depth_camera_m": 350,
+      "world": [
+        -236.8369542832237,
+        257.0497515625,
+        -4.1
+      ],
+      "projected_pixels": [
+        199.99568826393818,
+        714.8138371187083
+      ],
+      "residual_pixels": 0.18621280686003294,
+      "minimum_ray_clearance_before_endpoint_m": 0.005563000100000437
+    },
+    {
+      "name": "gold_top",
+      "target_pixels": [
+        260,
+        640
+      ],
+      "depth_camera_m": 350,
+      "world": [
+        -229.09358542631577,
+        264.15606763157894,
+        8.70048431052632
+      ],
+      "projected_pixels": [
+        259.99989257156153,
+        639.9999487595878
+      ],
+      "residual_pixels": 0.00011902289372974314,
+      "minimum_ray_clearance_before_endpoint_m": 1.4802375842105262
+    },
+    {
+      "name": "gold_base",
+      "target_pixels": [
+        260,
+        715
+      ],
+      "depth_camera_m": 350,
+      "world": [
+        -229.09358542631577,
+        264.15606763157894,
+        -4.1
+      ],
+      "projected_pixels": [
+        261.3832038214352,
+        714.6528082562493
+      ],
+      "residual_pixels": 1.4261118183934873,
+      "minimum_ray_clearance_before_endpoint_m": 0.005563000100000437,
+      "note": "Actual vertical gold-tower foot under its top, not a separately fit ground point."
+    },
+    {
+      "name": "utility_top",
+      "target_pixels": [
+        310,
+        602
+      ],
+      "depth_camera_m": 165,
+      "world": [
+        -102.70203423453948,
+        123.4094332467105,
+        7.940066551480257
+      ],
+      "projected_pixels": [
+        309.9998903320112,
+        601.9999493009552
+      ],
+      "residual_pixels": 0.00012081995244043626,
+      "minimum_ray_clearance_before_endpoint_m": 1.47947716645148
+    }
+  ],
+  "landmark_pixel_uncertainty": "About5--10px in blurred source; fixed195 target, not a claimed exact recovered architecture.",
+  "pavilion_projected_envelope_px": [
+    [
+      746.7899709692415,
+      641.88342394064
+    ],
+    [
+      946.0892670953228,
+      742.9265181945253
+    ]
+  ],
+  "pavilion_reference_envelope_approx": [
+    [
+      752,
+      637
+    ],
+    [
+      950,
+      750
+    ]
+  ],
+  "pavilion_caveat": "Envelope includes grey rear wing and red barrel; actual geometry silhouette/material and car occlusion require native proof.",
+  "terrain": {
+    "near_top_z": -0.01,
+    "near_end_forward_m": 60,
+    "slope_end_forward_m": 85,
+    "far_top_z": -4.1,
+    "original_paving_shader_reused_exactly": true,
+    "world_texture_anchor_unchanged": true,
+    "near_car_top_unchanged": true,
+    "main_base_ray_clears_terrace": true,
+    "near_original_pole_forward_distance_m": 59.41455456809292,
+    "near_original_pole_still_on_high_terrace": true
+  },
+  "paint": {
+    "shape": "Planar native quad strips, no extrusion/cast shadow",
+    "paint_z": -0.0095,
+    "near_width_m": 0.11,
+    "terminal_cap_width_m": 0.095,
+    "anchors": [
+      {
+        "reference_pixel": [
+          539,
+          1250
+        ],
+        "world": [
+          1.1894963656047803,
+          -2.647888090259152,
+          -0.009500000000000064
+        ],
+        "reprojection": [
+          538.9999222430563,
+          1249.9999916698753
+        ],
+        "forward_distance": 5.1536989977238665,
+        "surface_z": -0.01,
+        "paint_offset_m": 0.0004999999999999363
+      },
+      {
+        "reference_pixel": [
+          745,
+          1140
+        ],
+        "world": [
+          1.0511842694809306,
+          -1.2042475990082053,
+          -0.009500000000000064
+        ],
+        "reprojection": [
+          744.9999190263271,
+          1139.9999968767036
+        ],
+        "forward_distance": 6.440789389603522,
+        "surface_z": -0.01,
+        "paint_offset_m": 0.0004999999999999363
+      },
+      {
+        "reference_pixel": [
+          434,
+          1223
+        ],
+        "world": [
+          0.8017807504840917,
+          -2.580278747273951,
+          -0.009500000000000064
+        ],
+        "reprojection": [
+          433.99992042155725,
+          1222.9999843486476
+        ],
+        "forward_distance": 5.421125652277398,
+        "surface_z": -0.01,
+        "paint_offset_m": 0.0004999999999999363
+      },
+      {
+        "reference_pixel": [
+          581,
+          1266
+        ],
+        "world": [
+          1.3591010215242338,
+          -2.7129796185375366,
+          -0.009500000000000064
+        ],
+        "reprojection": [
+          580.9999233800601,
+          1265.999994924448
+        ],
+        "forward_distance": 5.006898484166303,
+        "surface_z": -0.01,
+        "paint_offset_m": 0.0004999999999999363
+      }
+    ],
+    "source_row_samples_path": "research/video1/mall_context_r10/PAINT_STRIP_ROW_SAMPLES.json",
+    "correction_to_rough_parent_pin": "Observed near junction\u2248539,1250, not445,1250. Source strip partly rear-wheel occluded; copied rough far endpoint965,1065 was not used.",
+    "unobserved_geometry": "Straight rear extension/regular distant bays are bounded parking-layout inferences; no full bar spans the foreground.",
+    "all_defined_rows_forward_distance_bounds_m": [
+      -3.5557528910973453,
+      47.49920714034466
+    ],
+    "all_paint_rows_on_preserved_high_terrace": true
+  },
+  "vegetation": {
+    "existing_CC0_plane_tree_instances_reused": 29,
+    "source_sha256": "c32b9fe0ec875a7adaca31fb5e0b5a7a7afb042d5518515c6de5813c7459f2cc",
+    "uniform_scales_only": true,
+    "geometry_UV_original_alpha_preserved": true,
+    "leaf_material_derivative_object_slots_only": true,
+    "leaf_mix": 0.24,
+    "leaf_tint_linear": [
+      0.16,
+      0.2,
+      0.065
+    ],
+    "native_narrow_evergreen_crowns": 9,
+    "depth_order": "Sector135..285 trees450m behind main350m landmark; othertrees280..373m behind195m pavilion."
+  },
+  "atmosphere": {
+    "method": "One constant native Volume Scatter behind45m, ending900m",
+    "density": 0.00075,
+    "color": [
+      0.91,
+      0.87,
+      0.64,
+      1.0
+    ],
+    "max_forward_optical_depth": 0.64125,
+    "near_car_material_light_exclusion": "Shadow/diffuse/glossy/transmission visibility disabled; camera and volume-scatter visibility retained. A controlled proxy, not claimed fully physical atmospheric transport.",
+    "native_cost_and_color": "Unmeasured; must inspect actual F195 and render time before reuse."
+  },
+  "adjacent_motion_evidence": {
+    "main_landmark": {
+      "template_bounds_F195": [
+        140,
+        590,
+        244,
+        725
+      ],
+      "matches": [
+        {
+          "frame": 191,
+          "offset_from195_pixels": [
+            5,
+            7
+          ],
+          "patch_ncc": 0.9895890325878091
+        },
+        {
+          "frame": 195,
+          "offset_from195_pixels": [
+            0,
+            0
+          ],
+          "patch_ncc": 1.000000000000001
+        },
+        {
+          "frame": 200,
+          "offset_from195_pixels": [
+            -6,
+            -9
+          ],
+          "patch_ncc": 0.9902555369710948
+        }
+      ]
+    },
+    "gold_tower": {
+      "template_bounds_F195": [
+        244,
+        626,
+        283,
+        712
+      ],
+      "matches": [
+        {
+          "frame": 191,
+          "offset_from195_pixels": [
+            4,
+            8
+          ],
+          "patch_ncc": 0.9942952342325126
+        },
+        {
+          "frame": 195,
+          "offset_from195_pixels": [
+            0,
+            0
+          ],
+          "patch_ncc": 1.0000000000000002
+        },
+        {
+          "frame": 200,
+          "offset_from195_pixels": [
+            -5,
+            -10
+          ],
+          "patch_ncc": 0.9949583665539249
+        }
+      ]
+    },
+    "pavilion": {
+      "template_bounds_F195": [
+        770,
+        625,
+        965,
+        720
+      ],
+      "matches": [
+        {
+          "frame": 191,
+          "offset_from195_pixels": [
+            -5,
+            8
+          ],
+          "patch_ncc": 0.9869401463521381
+        },
+        {
+          "frame": 195,
+          "offset_from195_pixels": [
+            0,
+            0
+          ],
+          "patch_ncc": 1.0000000000000002
+        },
+        {
+          "frame": 200,
+          "offset_from195_pixels": [
+            6,
+            -10
+          ],
+          "patch_ncc": 0.9847639421078982
+        }
+      ]
+    }
+  },
+  "unresolved": [
+    "Source small camera push/upward drift remains because camera preservation was mandatory. No scenery is animated to compensate.",
+    "F195 native must judge main/dome silhouette, pavilion extent, foliage density/hue, distant haze and painted-strip visibility.",
+    "Camera/car/paint-material/existing-light data are protected; environment has not been marked PASS.",
+    "S10 remains unchanged; no automatic reuse."
+  ],
+  "evidence_images": [
+    "research/video1/mall_context_r10/S09_THREE_FRAME_CONTEXT.jpg",
+    "research/video1/mall_context_r10/MALL_LANDMARK_DETAIL.jpg",
+    "research/video1/mall_context_r10/PARKING_LINE_SOURCE_DETAIL.jpg",
+    "research/video1/mall_context_r10/FRONT_BAY_CORNER_THREE_FRAMES.jpg"
+  ]
+}

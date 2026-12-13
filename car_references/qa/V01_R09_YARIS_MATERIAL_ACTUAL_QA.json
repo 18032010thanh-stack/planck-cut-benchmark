@@ -1,0 +1,518 @@
+{
+  "schema": "V01_R09_YARIS_MATERIAL_R02_ACTUAL_READONLY_QA",
+  "status": "MATERIAL_IMPROVEMENT_PARTIAL_NOT_VISUAL_PASS_WAIT_R10_DAYLIGHT",
+  "local_Blender_executed": false,
+  "production_helpers_edited": [],
+  "reference": {
+    "file": "research/video1/frames/F0530.png",
+    "sha256": "7be90f896bcc6219ed4a3fb356a10cf3c16e5dcf6678ba01ed0cc0d9d247a141",
+    "frame": 530,
+    "timestamp_seconds": 22.083333333333332
+  },
+  "actual_runs": [
+    {
+      "tag": "R08",
+      "receipt_dir": "renders/v01_r08_integrated/receipts_16694293615",
+      "frame_record_sha256": "fd86962390ba36f0bfdc3c348e11c5f531eb993b35bd0207d5c4a0d1b3775022",
+      "source": {
+        "plan_id": "349c74c75033b66d1c4b7e6a364adf43049edafee1b0669dacef84fd296de24c",
+        "git_sha": "3bb9c6d3498040c9a1e2294ca225a629f9142bdf",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49157279675",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "png": "renders/v01_r08_integrated/frames/frame_000530.png",
+      "png_sha256": "c2ce87d858ed0dbf81387c4850841f89f361a8065770da2f09c428e82eeb2cd7",
+      "profile": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "fps": 24.0,
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "render_seconds": 104.12,
+      "total_seconds": 165.173,
+      "png_matches_exact_run_and_attempt_receipt": true
+    },
+    {
+      "tag": "R09",
+      "receipt_dir": "renders/v01_r09_integrated/receipts_16695327329",
+      "frame_record_sha256": "c17b6acf3ce07342518c3b7dd5b8379da1ec2e5ce7c693dbfe973f6ac6981987",
+      "source": {
+        "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+        "git_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49159417878",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "png": "renders/v01_r09_integrated/frames/frame_000530.png",
+      "png_sha256": "366b737994b5ab9ebb74c0dba0a5e6b1e80b24ca1902053f83f947eb5ae0f3ce",
+      "profile": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "fps": 24.0,
+        "engine": "CYCLES",
+        "device": "CPU"
+      },
+      "render_seconds": 132.524,
+      "total_seconds": 180.477,
+      "png_matches_exact_run_and_attempt_receipt": true
+    }
+  ],
+  "visual_board": {
+    "file": "research/video1/approaching_car_audit/R09_F530_REFERENCE_R08_R09.jpg",
+    "sha256": "8cb061702d00f022e82c769269ef089b3673fcac955029fabfa93d2a5ca367ad",
+    "recipe": "Reference downsampled to720; identical ROI [204,612,432,756] from all three inputs, nearest-neighbour 2x enlargement. Analysis only; reference pixels are never a texture."
+  },
+  "isolation": {
+    "camera_receipt_exactly_equal": true,
+    "unchanged_Yaris_native_receipt_fields": [
+      "state",
+      "native_proof",
+      "wheel_partitions",
+      "source_obj_bounds",
+      "nominal_bounds_m"
+    ],
+    "source_module_hashes": {
+      "R08": {
+        "common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+        "vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+        "location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1",
+        "departure_smoke_vdb.py": "f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199",
+        "city_distance_refinement.py": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+        "city_facade_refinement.py": "4c760af1eff10ad81c9e8de37b8d244ba8298edb212f751362e5b9cce2e0f5b6",
+        "approach_yaris_refinement.py": "417e5832b4842b6385d720dca99810ed19883ad63754d49da4adef089b4d302e"
+      },
+      "R09": {
+        "common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+        "vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+        "location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1",
+        "departure_smoke_vdb.py": "f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199",
+        "city_distance_refinement.py": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+        "city_facade_refinement.py": "4c760af1eff10ad81c9e8de37b8d244ba8298edb212f751362e5b9cce2e0f5b6",
+        "approach_yaris_refinement.py": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7"
+      }
+    },
+    "profile_equal": true,
+    "note": "Shared lighting/common, vehicle, city, smoke and facade helper source hashes are equal. Scene revisions also include unrelated-shot changes; no claim that entire repository source is identical."
+  },
+  "geometry_and_wheel_native_proof": {
+    "vertices": 19542,
+    "triangles": 12562,
+    "projected_bbox_px1080": [
+      330.99748249510424,
+      942.1775631318615,
+      628.3352718935546,
+      1115.1597464763029
+    ],
+    "world_bounds_m": [
+      [
+        -4.158891813109572,
+        -17.368884455543995,
+        0.002988010223378912
+      ],
+      [
+        -1.8272140768614105,
+        -12.660723755327416,
+        1.686479455102885
+      ]
+    ],
+    "four_wheel_positions_UV_normal_proofs_exactly_equal_R08": true,
+    "all_wheel_UV_max_error": 0.0,
+    "max_corner_normal_vector_error": 0.00033567882566577545,
+    "no_new_visible_shape_regression": true,
+    "limits": "F530 still only; this does not establish full approaching motion or ASSET_READY."
+  },
+  "material_native_proof": {
+    "module_sha256": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7",
+    "changes": [
+      {
+        "source": "Bonnetunrefunblend1Mtl",
+        "change": "source atlas paint tint only",
+        "linear_rgb_multiplier": [
+          0.035,
+          0.05,
+          0.075
+        ],
+        "paint_only_roughness": 0.34,
+        "paint_only_coat_weight": 0.12,
+        "unmasked_source_roughness_preserved": 0.3005714416503906,
+        "preserved_source_uv_and_images": true,
+        "headlamp_atlas_region_excluded": false,
+        "native_material_appearance_pending": true
+      },
+      {
+        "source": "Glass1Mtl",
+        "change": "symmetric thin-sheet dark cool cabin glass; clear optics unchanged",
+        "reason": "Original alpha-blend glass omitted metallicFactor, whose glTF default is one.",
+        "cabin_transmission_tint_linear": [
+          0.055,
+          0.075,
+          0.105,
+          1.0
+        ],
+        "cabin_reflection_roughness": 0.15,
+        "clear_optical_cover_tint_linear": [
+          0.985,
+          0.99,
+          1.0,
+          1.0
+        ],
+        "clear_optical_cover_roughness": 0.055,
+        "source_geometry_preserved": true,
+        "source_glass_face_partition": {
+          "front_optics": 105,
+          "rear_optics": 414,
+          "cabin_windows": 57
+        },
+        "headlamp_and_tail_covers": "separate untinted clear sheet on original lens triangles"
+      },
+      {
+        "source": "Intbodyunrefunblendbodyunrefunblend1Mtl",
+        "change": "source atlas paint tint only",
+        "linear_rgb_multiplier": [
+          0.09,
+          0.11,
+          0.14
+        ],
+        "paint_only_roughness": 0.34,
+        "paint_only_coat_weight": 0.12,
+        "unmasked_source_roughness_preserved": 0.27619048953056335,
+        "preserved_source_uv_and_images": true,
+        "headlamp_atlas_region_excluded": true,
+        "native_material_appearance_pending": true
+      },
+      {
+        "source": "Intbody original headlamp atlas and source triangles",
+        "change": "Existing white guide strips only emit; reflectors and optical covers are not emissive",
+        "source_headlamp_triangles": 208,
+        "sides": {
+          "left": 104,
+          "right": 104
+        },
+        "objects": [
+          {
+            "object": "Object_6.001",
+            "source_headlamp_triangles": 208
+          }
+        ],
+        "atlas_region_float_sha256": "6d61e04c5f7fb650cd16b324cd2658136db7ea5b37cb882bc180c3ade6c94db7",
+        "atlas_region_nonzero_pixels": 2939,
+        "atlas_region_paths_top_left_px": [
+          [
+            2.0,
+            [
+              [
+                381,
+                109
+              ],
+              [
+                382,
+                141
+              ],
+              [
+                381,
+                160
+              ],
+              [
+                378,
+                171
+              ],
+              [
+                373,
+                180
+              ],
+              [
+                366,
+                189
+              ],
+              [
+                355,
+                198
+              ],
+              [
+                343,
+                207
+              ],
+              [
+                331,
+                215
+              ],
+              [
+                320,
+                221
+              ]
+            ]
+          ],
+          [
+            2.4,
+            [
+              [
+                373,
+                194
+              ],
+              [
+                374,
+                219
+              ],
+              [
+                375,
+                248
+              ],
+              [
+                375,
+                268
+              ],
+              [
+                372,
+                282
+              ],
+              [
+                366,
+                291
+              ],
+              [
+                355,
+                300
+              ],
+              [
+                342,
+                308
+              ],
+              [
+                329,
+                314
+              ],
+              [
+                316,
+                318
+              ]
+            ]
+          ],
+          [
+            3.6,
+            [
+              [
+                366,
+                296
+              ],
+              [
+                366,
+                325
+              ],
+              [
+                365,
+                350
+              ],
+              [
+                363,
+                369
+              ],
+              [
+                355,
+                384
+              ],
+              [
+                343,
+                393
+              ],
+              [
+                324,
+                398
+              ],
+              [
+                307,
+                402
+              ]
+            ]
+          ]
+        ],
+        "licensed_texture_luminance_gate_linear": [
+          0.42,
+          0.8
+        ],
+        "emission_strength_upper_bound": 3.0,
+        "geometry_uv_and_normals_unchanged": true,
+        "reference_pixels_used": false,
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530"
+      }
+    ],
+    "prepared_glb_sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2"
+  },
+  "native_pack_and_reopen": {
+    "scene_snapshot": {
+      "file": "VIDEO_01_ENV_V01_S23_F000530.blend",
+      "sha256": "9d4dc0538578dad67fe1b2b99143349f7bd26fcf07955689810946d7ed7c65f7",
+      "bytes": 52551537,
+      "state_sha256": "88252364a485c956ea7e86e9b3ff2d84ba5395c0272e149f1a6da3f9161c806a",
+      "resources_before_save": {
+        "packed_images": 7,
+        "unpacked_external_resources": [],
+        "linked_libraries": 0,
+        "scene_linear_phone_images": [],
+        "packed_volumes": [
+          {
+            "volume": "V01_S23_density_F000530_37298e962905191a2249",
+            "packed_vdb_sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+            "source_vdb_sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+            "grids": [
+              "density"
+            ],
+            "grids_loaded": true,
+            "bundled_sidecar": {
+              "file": "volumes/V01_S23_density_F000530_37298e962905191a2249.vdb",
+              "sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+              "bytes": 3925362,
+              "relative_in_saved_scene": false
+            },
+            "grid_read_source": "HASH_VERIFIED_SCENE_SIDECAR"
+          }
+        ]
+      },
+      "resources_after_reopen": {
+        "packed_images": 7,
+        "unpacked_external_resources": [],
+        "linked_libraries": 0,
+        "scene_linear_phone_images": [],
+        "packed_volumes": [
+          {
+            "volume": "V01_S23_density_F000530_37298e962905191a2249",
+            "packed_vdb_sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+            "source_vdb_sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+            "grids": [
+              "density"
+            ],
+            "grids_loaded": true,
+            "bundled_sidecar": {
+              "file": "volumes/V01_S23_density_F000530_37298e962905191a2249.vdb",
+              "sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273",
+              "bytes": 3925362,
+              "relative_in_saved_scene": true
+            },
+            "grid_read_source": "HASH_VERIFIED_SCENE_SIDECAR"
+          }
+        ]
+      },
+      "bundled_volume_sidecars": [
+        {
+          "volume": "V01_S23_density_F000530_37298e962905191a2249",
+          "file": "volumes/V01_S23_density_F000530_37298e962905191a2249.vdb",
+          "sha256": "37298e962905191a22497eec13d99204b442b57fb415816bdad22708be845273"
+        }
+      ],
+      "status": "PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+      "finishing": "Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required"
+    },
+    "reopened_before_actual_beauty_render": true,
+    "native_driver_file_sha256": "069e9eba476e67df65fedcc09500de85c621ab46ffd4750cd07ec7669da22cf5",
+    "blend_locally_opened": false,
+    "image_counter_scope": "check_resources only increments for FILE/TILED/SEQUENCE/MOVIE images with a nonempty filepath. It excludes generated or pathless images.",
+    "file_backed_packed_count_before_after": [
+      7,
+      7
+    ],
+    "eight_images_individually_verified_after_reopen": false,
+    "interpretation": "Seven counted file-backed images does not prove the additional generated mask is missing. It also does not justify claiming eight explicitly verified packed images. Actual rendered scene was reopened; geometry/camera signature and external-file checks passed.",
+    "minimal_future_receipt_improvement": "Include named generated/pathless production images in resource diagnostics, with dimensions, colorspace, packed presence and post-reopen pixel/packed hash; do not alter the shader merely to change this counter.",
+    "expected_DRL_region_mask": "Yaris licensed atlas DRL region R02; code creates/updates/packs a pathless generated image. Its creation hash is in material metadata, but the receipt has no post-reopen image pixel/packed-byte hash."
+  },
+  "observed_improvements": [
+    "The broad hood region is darker and slightly cooler than R08; its front portion now separates better from the bright left-fender reflection.",
+    "The shared body paint is slightly darker without moving the silhouette, wheel contact, grille or camera."
+  ],
+  "remaining_major_residuals": [
+    "The car still reads silver/gray with a broad pale hood reflection, while the source reads darker blue-charcoal. This is not a material visual pass.",
+    "The cabin glass retains a broad warm white hotspot and brown/gray reflection. The stronger tint did not produce the source dark blue-black window appearance under unchanged R09 lighting.",
+    "The existing DRL lines are not yet as continuous and bright as the source. The near lamp/fender specular flare remains visually stronger than the guide strips. Exact source light-guide shape is not proven by this still."
+  ],
+  "display_pixel_witnesses": {
+    "metrics": {
+      "hood": {
+        "ROI_common720": [
+          298,
+          674,
+          358,
+          681
+        ],
+        "median_display_RGB_reference_R08_R09": [
+          [
+            69.0,
+            77.0,
+            91.0
+          ],
+          [
+            205.0,
+            202.0,
+            199.0
+          ],
+          [
+            177.5,
+            176.0,
+            172.0
+          ]
+        ]
+      },
+      "cabin_glass": {
+        "ROI_common720": [
+          295,
+          644,
+          338,
+          660
+        ],
+        "median_display_RGB_reference_R08_R09": [
+          [
+            18.0,
+            25.0,
+            35.0
+          ],
+          [
+            68.0,
+            63.0,
+            58.0
+          ],
+          [
+            73.0,
+            69.0,
+            64.0
+          ]
+        ]
+      },
+      "near_side": {
+        "ROI_common720": [
+          239,
+          675,
+          254,
+          698
+        ],
+        "median_display_RGB_reference_R08_R09": [
+          [
+            109.0,
+            101.0,
+            98.0
+          ],
+          [
+            166.0,
+            156.0,
+            144.0
+          ],
+          [
+            154.0,
+            144.0,
+            131.0
+          ]
+        ]
+      }
+    },
+    "limits": "These are display RGB observations in small common720 rectangles, not reflectance/albedo estimates, not a similarity score, and not an isolated decomposition of diffuse/specular terms."
+  },
+  "next_action": "Preserve geometry, UVs, wheel planes, path and current material revision. Review already queued R10 native530 with the daylight candidate before deciding any material follow-up. No additional Yaris source edit in this task.",
+  "technical_import_and_reopen_evidence": "PASS_FOR_RECORDED_SCOPE_ONLY",
+  "visual_pass": false,
+  "motion_pass": false,
+  "asset_ready": false,
+  "timing_limit": "R08 and R09 timings are measured but not a controlled performance result; no speed claim."
+}

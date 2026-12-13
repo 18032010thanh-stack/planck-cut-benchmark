@@ -16,8 +16,8 @@
 | V1 specification | Initial complete: 24 shots, 623 frames, 1080×1920, 24 FPS |
 | V1 environment | **NOT PASS**; visual and interaction defects remain |
 | V1 graphics QA | FAIL on observed canaries; repairs ongoing |
-| V1 motion QA | Full 623-frame diagnostic running; 560 frames0–559 independently verified at20:31UTC, more crash frames received afterward; no motion pass |
-| V1 full synchronized comparison QA | Not performed |
+| V1 motion QA | Full 623-frame R07 diagnostic completed and independently verified at20:41UTC. Whole synchronized MP4 assembled; actual motion/visual QA is ongoing and NOT_PASS. |
+| V1 full synchronized comparison QA | Full R07 comparison exists; actual risk-interval review exposes additional defects. NOT_PASS. |
 | V2 specification and environment | Not started; ordered gate |
 | Character production | Not started |
 | V1 / V2 final | Neither exists or passes |
@@ -26,11 +26,11 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 
 ## Immediate next execution
 
-1. Continue the already-dispatched coherent full 623-frame **432×768 / Cycles 16 / 4 CPU** motion diagnostic, all 24 shots at 24 FPS. New S23 resource lifecycle now passes; measured total time is about 67–71 seconds on its two canary frames. Update the provisional chunks from those actual totals.
-2. Recover explicit source/run/attempt/plan-matched frames and receipts as jobs finish. Handle failed jobs independently; do not wait for an entire batch to discover deterministic errors.
-3. Assemble with `infra/assemble_video.py`, retaining all original AAC packets. Produce native and synchronized side-by-side movies. This reduced-resolution diagnostic cannot satisfy the requested environment deliverable or be reused as 1080 production images.
-4. Review the whole movie at real speed, then the actual risk intervals below. Group root-cause corrections; avoid another long sequence of isolated still-only edits.
-5. Correct the environment, produce full 1080×1920 V1 environment, and complete graphics, motion and full-film QA before marking `VIDEO_01_ENVIRONMENT_PASS` or starting V2.
+1. Full R07 diagnostic is complete: all623frames and original audio packets verified; both synchronized/native MP4s delivered. Do not redispatch this finished run. It is432x768/Cycles16, predatesR08--R10 and is not the required1080 environment.
+2. R10 run49160782277 currently has13/15nativeframes independently verified; only572/606 remain. Recover those two with exact source/run/attempt/plan identity. No failed jobs at20:49UTC.
+3. Actual R10 confirms restored currency brightness, but severe city underlighting and narrow gray smoke remain. Physical cause: the shared city SUN is blocked by a37m ArtDeco block. Source-compatible open-side light correction is being diagnosed; do not increase exposure to conceal blocked direct light.
+4. Next grouped canary integrates frozenS01/S02context, S09openlot, explicit generated-image persistence proof, pre-impact S24whitehaze and source-evidenced debris paths. Daylight/S23smoke remain agent-owned until frozen. Do not commit unfinished helpers.
+5. Review the changed real intervals continuously after representative native frames; preserve passes only within their proven scope. Correct whole environment, render1080x1920 and complete graphics/motion/full-film QA before VIDEO_01_ENVIRONMENT_PASS or V2 work.
 
 ## Full-motion request frozen for dispatch
 
@@ -38,7 +38,7 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 - S23 has four chunks500–508,509–517,518–525,526–533;30min each,130s/frame reservation based on measured67–71s totals with headroom. Other ranges retain their scoped measured or explicitly unmeasured budgets.
 - Source geometry/material/animation are unchanged from the verified E sidecar source; this commit changes only the request and evidence. The existing S16 and new phone candidates are not included.
 - Timing model9.22–15.14 aggregate runner-hours /1.20–1.97h at eight ideal slots excludes queue/contention and preimpact uncertainties; it is not an ETA. See `qa/V01_FULL_ENV_MOTION_EXECUTION_BUDGET.json`.
-- Dispatched source `5e8832ef0be79a2b26655c2430afa34e1ee4218c`, run `49155049712`, attempt1. Immutable plan `b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a`. Plan/assets plus58render jobs succeeded at20:33:52UTC;6render jobs active, no queued jobs or failures.560frames0–559 independently verified at20:31UTC; additional crash chunks received afterward, final23frames still awaited at the last retrieval. No image or motion acceptance follows from success.
+- Dispatched source `5e8832ef0be79a2b26655c2430afa34e1ee4218c`, run `49155049712`, attempt1. Immutable plan `b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a`. All66jobs succeeded and all623frames0--622 were independently verified at20:41UTC. Native and same-frame comparison MP4s were assembled and delivered; details and exact media hashes are recorded below. No image or motion acceptance follows from success.
 
 ## R08 integrated candidate and next native canary
 
@@ -53,7 +53,7 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 
 ## R09 integrated native canary and actual findings
 
-- Request `v01_env_r09_tracking_context_light_currency_canary`:18frames0/7/14/15/28/35/82/94/114/188/195/202/210/336/390/396/399/530,720×1280/Cycles32/4CPU,10jobs,3parallel. Dispatched source `61427098445c1b1edf5c399a6b5a7dce2482c44e`, run `49159417878`, attempt1; immutable plan `db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac`. Plan/assets and8render jobs successful at20:33:52UTC;2render jobs still active (396/399 and530). Exact25file frozen snapshot recorded separately. Fifteen actual images viewed; `qa/V01_R09_ACTUAL_NATIVE_REVIEW.json` records improvements and failures.
+- Request `v01_env_r09_tracking_context_light_currency_canary`:18frames0/7/14/15/28/35/82/94/114/188/195/202/210/336/390/396/399/530,720×1280/Cycles32/4CPU,10jobs,3parallel. Dispatched source `61427098445c1b1edf5c399a6b5a7dce2482c44e`, run `49159417878`, attempt1; immutable plan `db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac`. All12jobs succeeded and all18nativeframes were independently verified; see qa/V01_R09_NATIVE_TECHNICAL_AUDIT.json. Exact25file frozen snapshot recorded separately. Fifteen actual images viewed; `qa/V01_R09_ACTUAL_NATIVE_REVIEW.json` records improvements and failures.
 - S01 coupled rigidcar/camera motion preserves F0 and nativebody/pivots, with separate perwheel rolling/steering. Steering20–47degrees and groundtip residual31px require actualcanary/motion review.
 - S02 groundedworld/camera/vehicle candidate replaces oldfixed35mm context;14.711mm is an inference. Nativepostfloor andtwo-viewdepth retained, secondarymodel/plate residuals and.358m lateraltravel unresolved until nativeproof.
 - S04/S06 sharedroad now levelZ0 with layeredcurbs/verge; fixedphone/camera/sign/contact functions preserved. Actual82/94/114 confirm removal of the large gray ramp/wall. Far buildings, vegetation, signs, paving and lighting still differ.
@@ -65,13 +65,13 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 
 ## R10 scoped corrections frozen for native dispatch
 
-- Request `v01_env_r10_day_cabin_smoke_currency_axis_canary`:15frames279/285/288/290/390/396/399/410/432/456/515/522/530/572/606;720×1280/Cycles32/4CPU;9jobs,4parallel. Commit/run/immutable plan are pending at this snapshot. No claim that this candidate has rendered.
+- Request `v01_env_r10_day_cabin_smoke_currency_axis_canary`:15frames279/285/288/290/390/396/399/410/432/456/515/522/530/572/606;720×1280/Cycles32/4CPU;9jobs,4parallel. Dispatched commit `7c39f583fca72bf520dbbacd702cec695dc49957`, run `49160782277`, attempt1. Immutable plan `402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba`. Thirteen actualnativeframes independently verified and viewed at20:50UTC; only572/606 pending. Camera-axis correction restores bright/dark paper, but current folds/tail still differ. No visual/motion pass.
 - Currency: nativeR09F390 exposed black paper. Blender4.3.2 Cycles camera conversion flips camera Z. One explicit `(1,1,-1)` normal conversion now reconciles shader camera and the Blender camera-local key. No pose, UV, scans, ID, opacity, SOLD or masking changes. See `qa/V01_R09_CURRENCY_NATIVE_AXIS_ROOT_CAUSE.json`.
 - S15: exactF285 camera retained; small source-supported drift replaces a static camera. The failed absolute refit is rejected; static windshield/model perspective remains unresolved.
 - S15 and S19–24: one physical daylight key with unchanged camera sky/materials/geometry. Campus solar direction is inferred from source glow/shadow; city retains one shared world key. No copied mall azimuth or global grading.
 - S19/S21: rounded native overhead housing/rim/recess/support replaces only the speculative thick rectangular header. Real source roof/glass/lining/seat/wheel/contact geometry and camera retained. Shape identity remains an inference; actual410/456 required.
 - S23: density tails below1.0/m removed, transition to exact retained cores≥1.5/m; gain/lattice/tyre history unchanged. Native volume bounces1 is a bounded quality/cost candidate. **Known underfill risk:** some source-bright foreground witness rays lose almost all density; evaluate both gaps and bright coverage on515/522/530. No numerical-graph result counts as visual acceptance.
-- Other ongoing independent work, excluded until frozen: S01/S02 context detail; S09 open-lot context; lawful photographic S10 poster assets. Do not commit another agent's unfinished work.
+- S01/S02context andS09open-lot helpers nowfrozen and integrated locally for nextcanary. Photographicposter search has no suitableverifiedcandidate; actual printedphoto remainsunresolved. No arbitraryphoto substitution.
 
 ## Preserved sparse-smoke resource baseline
 
@@ -113,10 +113,10 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 ### Materials, environment and action effects
 
 - Dirty paint R03actual210 improves blankoval and directionalregions; gray/cream belt is still too narrow/uniform and panel-edge wear weak. Global salmon/orange body and bright optics remain. Test frozenmallphysical-light helper at195/210 before repainting to compensate.
-- Money: completeR07F382–402comparison confirms pale/warm/flat paper and wrong largeWashington inupperleft. R09candidate changes native normal-based studio shading and onlytwohero families12/10+their existingdescendants; no globalside swap, originalscans/IDs/holds/clear401/SOLD/samebeautyCryptomatte preserved. Numericguards pass, native390/396/399pending.
+- Money: R10actual390/396/399 restores bright/dark paper after the camera-axis fix. Largefrontpaper at390 still has wrong curl/orientation/overlap, and399tail differs; no visualpass. Preserve originalscans/IDs/holds/clear401/SOLD/samebeautyCryptomatte while investigating neighboringframes; do not changeglobalfaces fromonecrop.
 - Bridge: camera guard fixed; face/backlight/fog improved, moon still too hard and roof reflection too bright. Review249–261.
 - S23: sparse VDB is a usable technical path but visual smoke, curb/road shading, palms/facades, approaching-car silhouette and red-car orientation remain deficient.
-- S24: D572 white blowout reduced, but late606 haze too clear/neutral, shadows hard, paving/curb too clean, right glow too dim. Preserve original debris IDs/trajectories until whole movement evidence shows necessary change.
+- S24: fullR07actual534/542/546/550/554/558 shows missing whiteforegroundhaze; one world-medium candidate is integrated locally for534/546/558canary. Fullmotion also shows wrong wheel/hood trajectories, now being fit fromdenseactualsource withoriginalgeometry/IDs retained. Latehaze/ground/context remain unresolved; R10day572/606stillpending.
 - Early wide-shot cloud/sky structure and selected city background details remain different. A few good close-up frames do not establish whole environment quality.
 - Reviews: `qa/V01_R06D_DIRTY_NATIVE_REVIEW.json`, `qa/V01_R06D_MONEY_MASK_NATIVE_REVIEW.json`, `qa/V01_R06D_MONEY_FACE_TAIL_DIAGNOSIS.json`, `qa/V01_R06D_CRASH_NATIVE_REVIEW.json`, `qa/V01_R06D_RECOVERY_NATIVE_REVIEW.json`.
 
@@ -150,3 +150,20 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 ## Required final handoff still outstanding
 
 Both environment MP4s, both final MP4s, synchronized final comparisons, large paired image boards, three-round QA evidence and reusable source/assets/scenes. Split video/boards, source and assets into separately downloadable packages. Integrate only tested capabilities into Production Master and preserve its prior baseline. No fabricated90% similarity score.
+
+## Full R07 diagnostic MP4 available — still NOT environment pass
+
+- All66jobs succeeded; all623nativePNG identities, expected15blackframes, profile and provenance verified. `qa/V01_R07_FULL_NATIVE_TECHNICAL_AUDIT.json`.
+- Native `V01_ENVIRONMENT_R07_FULL_DIAGNOSTIC.mp4`:432x768,24FPS,623frames,25.958333s video/26.006349s container, SHA4539d34e69e328d232e1306ee7af0a82229b6d389ac5c759a1feb9cea184079f.
+- Same-frame comparison `V01_ENVIRONMENT_R07_FULL_COMPARE.mp4`:864x768, SHA52f75651670e14a1f28b6a806d83523d1be3a5ae62521103dd251b87d9e97dff. Original reference left, native right.
+- Both preserve all1120originalAAC packet bytes and exact timing, verified by hashes. Audio was not perceptually listened to.
+- Actual S24 analysis now exposes absent pre-impact white haze at534/558, excessive white earlyflash, wrong wheel height at580, and several late debris/background/ground/haze differences. These were missed by sparse572/606-only canaries; do not treat old sparse results as full motion acceptance.
+- These R07 videos predate R08/R09/R10 corrections. They are full-motion evidence at a diagnostic profile, not the required final1080 environment deliverable.
+
+## Next integrated corrections — not yet dispatched or accepted
+
+- Opening: `opening_context_refinement.py` SHA3dd68fb98a2158035cea0b87da2b0872d1099b8757394873f4bff148137ef4f4. Native0/14/15/35 required; sourcefixedshrub/parallax, distinctfarbuildings/constructionwrap, loweredrail, fineparkingandlowerstreet. Existingcamera/car/wheels/lightingguarded. Photographicbillboard figure and up to36.7pxgroundline residual remain explicit.
+- S09: `mall_open_lot_refinement.py` SHA91ef490de7da47e11e0b9195b80bd92dc4f082000877798cb486ec15b4419240. Fixed195fit, groundedboundedterrace/fargrade, correctedlandmarks/pavilion/trees/flatpaint; originalpaving andnearcar retained. Native195required. Slight191--200sourcecamera motion remains unresolved.
+- S24preimpact: `crash_preimpact_smoke.py` SHA7051b64a3150f8224523a031090d021e06035dbe37bb75d86518af9aa3b4817c. Replacesonly534--559legacyfinitepuffs withoneworldvolume/twolobes; lowerbodyraytau~.61--.98 atmeannoise, uppersky<.005. These arenumericcoveragechecks, not actualbrightness/quality. Onevolumebounce and120W4x4scatter-onlyfill areexplicitinferences. Native534/546/558 thencontinuous534--559required.
+- Generatedimageproof: rootdriver nowrecords exactusedpathlessimagepixels afterpackandafterreopen, savesbothmanifests beforecomparison, failsonthedeclaredYarisDRLmask loss/pixel/colorspacechange. Tenpureguardtests pass; actual530GitHubsave/reopenstillrequired. Existingfile-backedcount7 neverproved generatedmasklossorcomplete8-imagepersistence.
+- Debris anddaylight/S23smoke revisions are still being investigated; inspectagentfreeze hashes beforeinclusion. No new environment/character gate has passed.

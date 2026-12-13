@@ -796,6 +796,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if shot==1:
             from .opening_atmosphere import refine_opening_atmosphere
             receipt['opening_atmosphere']=refine_opening_atmosphere(cam)
+        if shot in {1,2}:
+            from .opening_context_refinement import build_opening_context_refinement
+            receipt['opening_context_refinement']=build_opening_context_refinement(frame,shot,cam)
+    if shot==9:
+        from .mall_open_lot_refinement import refine_mall_open_lot
+        receipt['mall_open_lot_refinement']=refine_mall_open_lot(cam,frame,shot=9)
     if shot==10:
         from .location_mall_context import build_mall_context
         mall_context=build_mall_context(shot,cam,frame)
@@ -893,6 +899,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         legacy_crash_atmosphere=_crash_atmosphere(cam,frame,reaction)
         receipt['crash_atmosphere']=refine_crash_atmosphere(
             cam,frame,reaction,legacy_diagnostics=legacy_crash_atmosphere)
+        from .crash_preimpact_smoke import refine_preimpact_smoke
+        receipt['crash_preimpact_smoke']=refine_preimpact_smoke(cam,frame,reaction)
         extras.update({'crash_'+name:obj for name,obj in debris.get('anchors',{}).items()})
         receipt['pending_quality_items'].append('crash_flash_piece_trajectory_and_settling_qa')
 

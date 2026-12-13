@@ -1,0 +1,82 @@
+{
+  "schema": "NATIVE_GENERATED_IMAGE_RESOURCES_R01_PREFLIGHT",
+  "status": "PURE_GUARDS_PASS_PENDING_ACTUAL_GITHUB_REOPEN",
+  "module": "car_references/infra/generated_image_resources.py",
+  "module_sha256": "c4b7af582975549d4d1d5c6a19d818ff02b443533ddef746638338c93891bdd8",
+  "test_file": "car_references/qa/test_generated_image_resources.py",
+  "test_sha256": "fecf76c468b6ec3b3e158e6a2a6090f19d13fb2781231ef71e59dac7ad694fec",
+  "local_Blender_executed": false,
+  "dependencies": "Python standard library only (array, hashlib, math, pathlib, sys); bpy imported only at native call time.",
+  "reason": "R09 Yaris DRL image is generated/pathless. The existing driver counted seven file-backed images, excluding this mask; an exact generated-buffer reopen proof is required.",
+  "api": {
+    "capture": "inspect_generated_image_resources(expected_names=(), *, images=None)",
+    "compare": "compare_generated_image_resources(before, after)",
+    "expected_R02_name": "Yaris licensed atlas DRL region R02"
+  },
+  "selection": "Only used generated/pathless native still buffers; fake-user-only and unused images excluded. RENDER_RESULT, COMPOSITING and VIEWER excluded. Explicit expected names remain tracked if source/filename changes during serialization. Unsupported multiview/tiled/movie resources fail rather than pretending to cover all buffers.",
+  "capture_fields": [
+    "exact name/source/type/filepath/users",
+    "dimensions/source channels/decoded channels/value count",
+    "is_float/colorspace/alpha_mode/use_view_as_render",
+    "packed state/count/actual payload hashes and byte lengths",
+    "actual foreach_get float32 pixel hash (canonical little endian)",
+    "per-channel minimum/maximum/nonzero/fractional-value counts"
+  ],
+  "comparison_policy": "The exact image set, expected-name declaration, producer hash, pixel dimensions/channels/interpretation and float32 decoded pixel hash must survive reopen. Missing, unreferenced or unpacked expected masks fail. Container-byte/source-label-only changes are recorded separately if decoded pixels are exact; they are not reported as identical packed bytes.",
+  "quantization_policy": "No 8-bit cast, threshold, RGBA rounding, gamma conversion or hidden tolerance. The DRL mask has fractional antialiased edges and is not strictly binary. A PNG or float serialization change must be diagnosed from before/after evidence; the helper fails rather than silently dropping meaningful pixel differences.",
+  "pure_test_result": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 0.007,
+    "covered": [
+      "exact fractional readback",
+      "expected absent/unreferenced/unpacked rejection",
+      "ignore render result/viewer/ordinary file-backed/unused/fake-only images",
+      "detect 1e-6 float pixel change",
+      "reject unexplained 0.5 to128/255 PNG quantization",
+      "report changed container with same decoded pixels",
+      "track serialization source/filename label changes",
+      "fail on colorspace/alpha/dimensions/channels/float interpretation change",
+      "reject lost packed data or added image",
+      "reject NaN/unsupported tiled/multiview buffers"
+    ]
+  },
+  "primary_API_source": {
+    "url": "https://docs.blender.org/api/4.3/bpy.types.Image.html",
+    "verified_fields": "pixels is floating-point image-buffer data; is_float denotes backing-buffer type; packed_file/packed_files, size, channels, source/type, pack() documented. The documentation does not promise arbitrary generated-buffer quantization will preserve every float value, so the helper does not assume this."
+  },
+  "driver_hooks": [
+    {
+      "where": "imports after repository root added to sys.path",
+      "code": "from car_references.infra.generated_image_resources import inspect_generated_image_resources, compare_generated_image_resources"
+    },
+    {
+      "where": "render_native_scene after metadata snapshot",
+      "code": "expected_native_images = ('Yaris licensed atlas DRL region R02',) if metadata.get('approaching_compact_car', {}).get('schema') == 'V01_APPROACH_YARIS_MATERIAL_R02' else ()"
+    },
+    {
+      "where": "check_resources signature/return",
+      "code": "def check_resources(expected_native_images=()): ...; return {..., 'generated_images': inspect_generated_image_resources(expected_native_images)}"
+    },
+    {
+      "where": "before save, after pack_all and after native reopen",
+      "code": "packed_before = check_resources(expected_native_images); ...; packed_after = check_resources(expected_native_images)"
+    },
+    {
+      "where": "immediately after after-reopen resource inspection, before beauty render",
+      "code": "generated_image_reopen = compare_generated_image_resources(packed_before['generated_images'], packed_after['generated_images'])"
+    },
+    {
+      "where": "blend_record",
+      "code": "'generated_image_reopen': generated_image_reopen"
+    }
+  ],
+  "integration_limits": [
+    "Do not derive the expected mask name only from images already present: that would miss an absent mask at the first capture. Use the builder schema declaration.",
+    "Capture only after pack_all; preserve both actual manifests if an exception occurs, so quantization/container differences can be diagnosed without another blind retry.",
+    "An exact resource persistence proof is not a visual/DRL appearance pass.",
+    "Current R09 receipt cannot be retroactively upgraded to eight verified images by this pure test. A native GitHub reopen must execute the helper."
+  ],
+  "source_edits_outside_owned_helper_and_QA": false
+}

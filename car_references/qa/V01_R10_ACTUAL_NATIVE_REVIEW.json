@@ -1,0 +1,90 @@
+{
+  "schema": "V01_R10_ACTUAL_NATIVE_REVIEW",
+  "source_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+  "run_id": 49160782277,
+  "attempt": 1,
+  "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+  "reviewed_frames": [
+    279,
+    285,
+    288,
+    290,
+    390,
+    396,
+    399,
+    410,
+    432,
+    456,
+    515,
+    522,
+    530
+  ],
+  "pending_frames": [
+    572,
+    606
+  ],
+  "native_frame_hashes": {
+    "279": "655074131ddbb8549fc4f04388559c500eff4fc3306b55da0c39c1fb596a010e",
+    "285": "337ab06580ea358b99dcdbd35d4e84877f04e69fbdaea76c88c0e1f415cee82d",
+    "288": "0361c97b95f99688a3fd9839c7157603d62f80698fdc9edc6ea877e4bb12e457",
+    "290": "8686c0cca90a30af84b566a11871c47fbb8354183e1b2ed7b324c84fe625f358",
+    "390": "f6e6f3b30b57d06df2630e98cb947e24101844237ce21cd526d859d014bf3b41",
+    "396": "8b3184552608db8f2b35ee264d36c1cb68fc90e8c013321725af09e7097e2bb8",
+    "399": "1f692bd26257fdd88cc625cc017fef3fe0517c94ee7e824a58401fb329cf932c",
+    "410": "46477dab0ad93c5c18c50c9756b0d6853a05776543d5cc5e5cae5c510dcf8eb8",
+    "432": "f29659592937bbd97b8e3101b1944ba97804ddcf20a99bbd97bf49af06788eb6",
+    "456": "a2cc0bc182716556a477f76fbe4feb9ed5d60342de049b4990d609f6003aa6ff",
+    "515": "fdb8185e497d097b9b1631963da7c63abf6df9cd8b5fdbfcc20f6e8de81cc21e",
+    "522": "9760f64ca9bc03d8a1abc29f630ff6b76711132fdc031e5a1f42a5319ea4029b",
+    "530": "2870cac06291ecc3cc41aaa39ffe78df3780da4b7a6392d2533c6242c826b867"
+  },
+  "findings": [
+    {
+      "scope": [
+        279,
+        285,
+        288,
+        290
+      ],
+      "result": "Source camera drift now authored, but warm sun/sky/ground, static car/windshield projection and background detail remain wrong; no motionpass fromthese fourstills."
+    },
+    {
+      "scope": [
+        390,
+        396,
+        399
+      ],
+      "result": "Nearly-black currency regression repaired byactualcamera-axis conversion. Sourcebright/darkmixednotes restored; largefrontcurl/orientation/overlap andtail stilldiffers. Do not falselyapprovegeometryfromlightingrepair."
+    },
+    {
+      "scope": [
+        410,
+        456
+      ],
+      "result": "Roundedoverheadhousing present,but sourcewarmtexturedroof/visor/arm shape andlight differ; cabin remains tooblack. Actorabsence excluded."
+    },
+    {
+      "scope": [
+        432
+      ],
+      "result": "Carpaint rendersdarkburgundy andnearblackcabin versus brightredsourcesurfaces. NumericalraydiagnosisfromagentfindscitySUNoccludedby37mArtDecoblock; fixphysicaldirectionratherthanexposure."
+    },
+    {
+      "scope": [
+        515,
+        522,
+        530
+      ],
+      "result": "R03densitygateproduces narrowgraytube-likeplumes andlosesbroadbrightforegroundcoverage. StillNOTPASS; distinguishlightingocclusionfromfieldtopologyunderfill. Yarisnowdark,butneedsnewdaylightbeforefurtherpaintchange."
+    }
+  ],
+  "technical_pass_scope": "13verifiedPNGandprovenanceonly; remaining2pending",
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "excluded_from_environment_verdict": [
+    "Absentactors",
+    "Absentdialoguesubtitles"
+  ],
+  "percent_similarity_claimed": null
+}
