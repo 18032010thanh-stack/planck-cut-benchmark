@@ -1,0 +1,589 @@
+{
+  "schema": "V01_S02_GROUNDED_REAR_LOOKOUT_CANDIDATE_R01",
+  "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+  "production_module": "car_references/video01/location_rear_lookout.py",
+  "module_sha256": "06af8506ccdffc8a2da2e33821dd70e97497b30733d8bfaa29a9540905c4d97b",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_frames": [
+    15,
+    28,
+    35
+  ],
+  "reference_video_tool_observed_frames": [
+    15,
+    19,
+    23
+  ],
+  "baseline_native_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "scope": "Only S02 rigid camera/car and fixed exterior background. No shared source, other shots, character art, physical light or world shader changed.",
+  "api": {
+    "camera_pose(frame)": "dict location,target,lens,roll,shift_y,focus; use before _camera",
+    "vehicle_pose(frame)": "dict location,yaw,wheel_spin,steer; use before build_vehicle",
+    "build_s02_background(frame,camera)": "Replace old S02 build_lookout_context(2,cam); also safely hides its old objects if called afterward. Returns diagnostics."
+  },
+  "integration_order": [
+    "common.build_location(lookout)",
+    "common.setup_lighting(golden) unchanged",
+    "S02 camera_pose and vehicle_pose assignments",
+    "existing build_vehicle and _camera",
+    "build_s02_background(frame,cam)",
+    "existing overlays/interaction receipt"
+  ],
+  "observed": [
+    "Same near-side front/rear wheels throughout15/28/35; source flank opening occurs chiefly before28.",
+    "Far mountain peak moves344,653\u2192448,652\u2192449,650; source tall post top914,666\u21921030,646\u21921055,638.",
+    "Tall post visibly ends on the raised parking-right curb; its prior24m inferred depth was rejected.",
+    "Visible left CAR ACCESSORIES board, picket fence, white commercial exterior, broadleaf crown and connected road are missing or sparse in old native context.",
+    "Mountain is rugged brown with unequal pale exposed gullies, not a smooth single hump."
+  ],
+  "construction_inferences": {
+    "lens_mm": 14.711208117010388,
+    "sensor_height_mm": 36,
+    "camera": "Three rigid source/model-coupled keys; inferred pinhole, no fisheye or model warp.",
+    "mountain_crest_horizontal_depth_m": 900,
+    "shop_horizontal_depth_m": 56.165427567692944,
+    "post_ground_z_m": 0.14,
+    "post_height_m": 2.570169067565945,
+    "post_lean_m": 0.04079119748450329,
+    "temporal_interpolation": "Absolute-frame monotone cubic Hermite, no simulation/cache/randomness; intermediate pacing remains unproved.",
+    "new_assets": false,
+    "existing_asset_reused": "CC0 plane-tree, original mesh and texture retained; native sign/terrain/exterior geometry"
+  },
+  "source_pose_and_projection_records": [
+    {
+      "frame": 15,
+      "camera_pose": {
+        "location": [
+          2.006653626404401,
+          4.182499489001947,
+          1.4434122088989132
+        ],
+        "target": [
+          -1.4110247029946605,
+          -1.8128458177463118,
+          0.270676309555981
+        ],
+        "lens": 14.711208117010388,
+        "roll": 0.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "focus": null,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "absolute_frame": 15.0
+      },
+      "vehicle_pose": {
+        "location": [
+          -0.18414849757694754,
+          0.8281096034555672,
+          0.0
+        ],
+        "yaw": -0.3216700131595294,
+        "wheel_spin": 0.0,
+        "steer": -0.1,
+        "distance_m": 0.0,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "uncertainty": "Three image keys constrain the direct body path; intermediate tyre slip/steer and source-model rear proportions require actual15--35 motion QA."
+      },
+      "bbox_error_px": [
+        3.037647211024364,
+        -16.97920914722181,
+        0.3386853074566716,
+        18.61639174799393
+      ],
+      "car_landmarks": {
+        "front_wheel": {
+          "native_px": [
+            428.31250483815825,
+            992.2753842027382
+          ],
+          "reference_px": [
+            426,
+            989
+          ],
+          "error_px": [
+            2.3125048381582474,
+            3.2753842027382234
+          ]
+        },
+        "rear_wheel": {
+          "native_px": [
+            472.8958852069087,
+            1148.083223419277
+          ],
+          "reference_px": [
+            466,
+            1143
+          ],
+          "error_px": [
+            6.8958852069087015,
+            5.083223419276919
+          ]
+        },
+        "front_ground": {
+          "native_px": [
+            429.41418192949374,
+            1037.4990850858512
+          ],
+          "reference_px": [
+            438,
+            1047
+          ],
+          "error_px": [
+            -8.585818070506264,
+            -9.50091491414878
+          ]
+        },
+        "rear_ground": {
+          "native_px": [
+            474.1662276456368,
+            1231.9272951363237
+          ],
+          "reference_px": [
+            479,
+            1240
+          ],
+          "error_px": [
+            -4.833772354363191,
+            -8.072704863676336
+          ]
+        },
+        "plate": {
+          "native_px": [
+            803.7425976710996,
+            1104.829209950442
+          ],
+          "reference_px": [
+            807,
+            1120
+          ],
+          "error_px": [
+            -3.2574023289004117,
+            -15.170790049558036
+          ]
+        }
+      },
+      "fixed_background_landmarks": {
+        "mountain_peak": {
+          "native_px": [
+            353.5727333483729,
+            653.379280233401
+          ],
+          "reference_px": [
+            344,
+            653
+          ],
+          "error_px": [
+            9.572733348372878,
+            0.3792802334010048
+          ]
+        },
+        "left_shop_sign_right_top": {
+          "native_px": [
+            35.17046348303177,
+            687.9705645180031
+          ],
+          "reference_px": [
+            40,
+            690
+          ],
+          "error_px": [
+            -4.829536516968233,
+            -2.0294354819968703
+          ]
+        },
+        "right_tall_pole_top": {
+          "native_px": [
+            914.5498196029016,
+            670.3477589735438
+          ],
+          "reference_px": [
+            914,
+            666
+          ],
+          "error_px": [
+            0.5498196029016071,
+            4.347758973543819
+          ]
+        }
+      }
+    },
+    {
+      "frame": 28,
+      "camera_pose": {
+        "location": [
+          1.66598336387838,
+          3.9738333465722935,
+          1.4392407708826633
+        ],
+        "target": [
+          -1.0600707813584158,
+          -2.359318035686261,
+          0.2310096809690505
+        ],
+        "lens": 14.711208117010388,
+        "roll": 0.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "focus": null,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "absolute_frame": 28.0
+      },
+      "vehicle_pose": {
+        "location": [
+          0.084525,
+          0.231035,
+          0.0
+        ],
+        "yaw": 0.009592862252707569,
+        "wheel_spin": 2.0754687960464846,
+        "steer": -0.034999999999999996,
+        "distance_m": 0.6658103897717121,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "uncertainty": "Three image keys constrain the direct body path; intermediate tyre slip/steer and source-model rear proportions require actual15--35 motion QA."
+      },
+      "bbox_error_px": [
+        7.258933381275256,
+        -16.234108592185294,
+        -8.635199368582448,
+        20.825568281958567
+      ],
+      "car_landmarks": {
+        "front_wheel": {
+          "native_px": [
+            345.42937398878394,
+            993.4705216979439
+          ],
+          "reference_px": [
+            343,
+            987
+          ],
+          "error_px": [
+            2.4293739887839365,
+            6.470521697943923
+          ]
+        },
+        "rear_wheel": {
+          "native_px": [
+            484.24930917468834,
+            1143.5807762902773
+          ],
+          "reference_px": [
+            477,
+            1125
+          ],
+          "error_px": [
+            7.249309174688335,
+            18.5807762902773
+          ]
+        },
+        "front_ground": {
+          "native_px": [
+            347.47505494524916,
+            1040.1933755781665
+          ],
+          "reference_px": [
+            355,
+            1044
+          ],
+          "error_px": [
+            -7.5249450547508445,
+            -3.806624421833476
+          ]
+        },
+        "rear_ground": {
+          "native_px": [
+            485.3379187266675,
+            1227.423866399692
+          ],
+          "reference_px": [
+            478,
+            1228
+          ],
+          "error_px": [
+            7.33791872666751,
+            -0.5761336003079123
+          ]
+        },
+        "plate": {
+          "native_px": [
+            844.3898009105774,
+            1073.2340745027536
+          ],
+          "reference_px": [
+            849,
+            1094
+          ],
+          "error_px": [
+            -4.610199089422622,
+            -20.76592549724637
+          ]
+        }
+      },
+      "fixed_background_landmarks": {
+        "mountain_peak": {
+          "native_px": [
+            448.0,
+            652.0
+          ],
+          "reference_px": [
+            448,
+            652
+          ],
+          "error_px": [
+            0.0,
+            0.0
+          ]
+        },
+        "left_shop_sign_right_top": {
+          "native_px": [
+            148.0,
+            691.0
+          ],
+          "reference_px": [
+            148,
+            691
+          ],
+          "error_px": [
+            0.0,
+            0.0
+          ]
+        },
+        "right_tall_pole_top": {
+          "native_px": [
+            1030.0000000000002,
+            646.0
+          ],
+          "reference_px": [
+            1030,
+            646
+          ],
+          "error_px": [
+            2.2737367544323206e-13,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "camera_pose": {
+        "location": [
+          1.5887536234563215,
+          3.706087227581012,
+          1.4595302616646049
+        ],
+        "target": [
+          -1.1201514416606602,
+          -2.6314084162807836,
+          0.23560938504865936
+        ],
+        "lens": 14.711208117010388,
+        "roll": 0.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "focus": null,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "absolute_frame": 35.0
+      },
+      "vehicle_pose": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw": 0.04034977386562779,
+        "wheel_spin": 2.8585854178785732,
+        "steer": -0.0,
+        "distance_m": 0.9170342020554463,
+        "status": "CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35",
+        "revision": "V01_S02_GROUNDED_REAR_LOOKOUT_R01",
+        "uncertainty": "Three image keys constrain the direct body path; intermediate tyre slip/steer and source-model rear proportions require actual15--35 motion QA."
+      },
+      "bbox_error_px": [
+        1.9340979812748742,
+        -7.774024815946177,
+        -28.83147264804643,
+        7.85551442671067
+      ],
+      "car_landmarks": {
+        "front_wheel": {
+          "native_px": [
+            343.5230788978886,
+            996.8927549937229
+          ],
+          "reference_px": [
+            343,
+            991
+          ],
+          "error_px": [
+            0.5230788978885812,
+            5.8927549937228605
+          ]
+        },
+        "rear_wheel": {
+          "native_px": [
+            504.26510811827154,
+            1151.2051003912459
+          ],
+          "reference_px": [
+            492,
+            1130
+          ],
+          "error_px": [
+            12.265108118271542,
+            21.205100391245878
+          ]
+        },
+        "front_ground": {
+          "native_px": [
+            345.64021084198293,
+            1044.1038974082735
+          ],
+          "reference_px": [
+            362,
+            1049
+          ],
+          "error_px": [
+            -16.359789158017065,
+            -4.896102591726503
+          ]
+        },
+        "rear_ground": {
+          "native_px": [
+            504.9792017630372,
+            1235.674420665122
+          ],
+          "reference_px": [
+            491,
+            1238
+          ],
+          "error_px": [
+            13.979201763037224,
+            -2.325579334878057
+          ]
+        },
+        "plate": {
+          "native_px": [
+            875.8298026368749,
+            1079.0514689487072
+          ],
+          "reference_px": [
+            895,
+            1110
+          ],
+          "error_px": [
+            -19.170197363125112,
+            -30.948531051292775
+          ]
+        }
+      },
+      "fixed_background_landmarks": {
+        "mountain_peak": {
+          "native_px": [
+            450.0424405138074,
+            649.9518641988208
+          ],
+          "reference_px": [
+            449,
+            650
+          ],
+          "error_px": [
+            1.042440513807378,
+            -0.04813580117922811
+          ]
+        },
+        "left_shop_sign_right_top": {
+          "native_px": [
+            148.8026461240226,
+            688.808375075378
+          ],
+          "reference_px": [
+            154,
+            687
+          ],
+          "error_px": [
+            -5.197353875977399,
+            1.8083750753779668
+          ]
+        },
+        "right_tall_pole_top": {
+          "native_px": [
+            1062.5550844469024,
+            637.8897613130331
+          ],
+          "reference_px": [
+            1055,
+            638
+          ],
+          "error_px": [
+            7.555084446902356,
+            -0.11023868696690897
+          ]
+        }
+      }
+    }
+  ],
+  "pure_numeric_checks": {
+    "syntax": true,
+    "ascending_vs_descending_frame_values_identical": true,
+    "post_base_px": [
+      1000.0,
+      990.0
+    ],
+    "post_top_px": [
+      1030.0,
+      646.0
+    ],
+    "actual_mesh_crest_max_error_px": 4.547473508864641e-13,
+    "all_21_frames_finite": true,
+    "native_Blender_executed": false
+  },
+  "motion_risk": {
+    "interval": [
+      15,
+      28
+    ],
+    "net_body_lateral_travel_m": 0.3581983522317465,
+    "net_average_heading_forward_travel_m": 0.5480670313477308,
+    "status": "UNRESOLVED_SOURCE_SLIP_OR_COUPLED_OPTICAL_MODEL_AMBIGUITY",
+    "required_proof": "Actual native15--35 clip; no no-slip or MOTION_PASS claim."
+  },
+  "residuals": [
+    "Front-wheel centres within about7px; original rear centres up to21px; original rear plate centre up to31px.",
+    "F35 native rear-right bbox about29px inward; model anatomy/plate-aspect and uncertain wheel silhouette are not corrected by warping.",
+    "Fine erosion, distant heights, ground outside observed crop and lower sign microtext remain inferred; ambiguous microtext omitted.",
+    "Physical sky/light unchanged, so existing sky-color mismatch may remain."
+  ],
+  "runtime_guards": [
+    "Only15--35; reject double application.",
+    "Existing object world transforms, camera values, lights and world node structure must be unchanged by background builder.",
+    "Every imported tree min-Z matches declared ground within2mm; tall post on .14m sidewalk; pickets on .21m footer.",
+    "Native current hill height used for radio-mast feet; no hanging poles or model cards."
+  ],
+  "native_validation_required": {
+    "stills": [
+      15,
+      28,
+      35
+    ],
+    "continuous_after_stills": [
+      15,
+      35
+    ],
+    "acceptance": "Coherent car and background projections, grounded supports, no visible sliding/sudden camera acceleration, actual rugged terrain/sign/fence density."
+  },
+  "quality_pass": false,
+  "local_render": false,
+  "reference_texture": false
+}

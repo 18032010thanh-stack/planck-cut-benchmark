@@ -751,6 +751,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
     occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
+    if float(result.get('display_fade_factor', 1.)) < 1.:
+        scene['native_snapshot_finishing'] = 'Native beauty still needs infra/display_fade.py with scene reference_display_fade_factor, then original independent title overlay'
     if transition:
         # prepare_title records its own finishing dependency; preserve the
         # wider two-shot dependency in the actual packed component as well.
@@ -793,7 +795,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
                         'finishing': ('Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
                                       if transition else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
-                                      if occlusion_setup and occlusion_setup['enabled'] else 'Native title overlay and FFmpeg RGB composition required'
+                                      if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(shot)
     png.parent.mkdir(parents=True, exist_ok=True)
@@ -899,6 +901,11 @@ for frame_index, frame in enumerate(config['frames']):
     else:
         native = render_native_scene(scene, result, frame, png)
         native_records = [native]
+    from car_references.infra.display_fade import apply_display_fade
+    display_fade = float(native.get('builder_metadata', {}).get('display_fade_factor', 1.))
+    if display_fade != 1. and (native.get('title_occlusion') or {}).get('enabled', False):
+        raise RuntimeError('Display fade cannot silently invalidate an active same-beauty currency mask')
+    display_fade_record = apply_display_fade(png, display_fade)
     title_record = dict(native['title_overlay'])
     title_record['rendered_now'] = any(value['title_overlay']['rendered_now'] for value in native_records)
     title_record['render_seconds_this_frame'] = round(sum(value['title_overlay_render_seconds'] for value in native_records), 3)
@@ -911,6 +918,7 @@ for frame_index, frame in enumerate(config['frames']):
               'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
               'title_composite_seconds': title_record['composite_seconds'],
               'transition': transition_record,
+              'display_fade_finishing': display_fade_record,
               'transition_composite_seconds': transition_record['composite_seconds'] if transition_record else 0,
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
     records.append(record)

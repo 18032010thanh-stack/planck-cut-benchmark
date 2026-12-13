@@ -1,0 +1,71 @@
+{
+  "schema": "V01_R09_INTEGRATION_PREFLIGHT_R01",
+  "status": "LOCAL_STATIC_AND_PURE_GUARDS_PASS_NATIVE_PENDING",
+  "parent_source": "3bb9c6d3498040c9a1e2294ca225a629f9142bdf",
+  "request": "v01_env_r09_tracking_context_light_currency_canary",
+  "frames": [
+    0,
+    7,
+    14,
+    15,
+    28,
+    35,
+    82,
+    94,
+    114,
+    188,
+    195,
+    202,
+    210,
+    336,
+    390,
+    396,
+    399,
+    530
+  ],
+  "jobs": 10,
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "CPU_threads": 4
+  },
+  "scope": [
+    "S01coupled car/camera/wheels",
+    "S02coupled camera/car/fixedworld",
+    "S04/S06roadgrade correction",
+    "S09/S10physicalsinglekey",
+    "nativecurrencystudio+twofoldfamilies",
+    "observeddisplayRGBfades",
+    "Yaris bounded source-atlas paint/cabin glass/DRLmaterial R02"
+  ],
+  "checked": [
+    "Python source AST",
+    "generated immutable Blender driver AST",
+    "exact request partition/no duplicateframes",
+    "currency mask frames all no displayfade",
+    "S01/S02 pure state APIs called at all own integer frames without Blender"
+  ],
+  "runtime_sha256": {
+    "car_references/video01/environment.py": "d6c6469aa01115000b5d9b4038a82cc7e3877abf46307c1146bda07051fdcf51",
+    "car_references/video01/opening_tracking_motion.py": "e7313909855758e8038a5bb376b0d8e39a094bd1b322351cafe1ea930b4ec21a",
+    "car_references/video01/location_rear_lookout.py": "06af8506ccdffc8a2da2e33821dd70e97497b30733d8bfaa29a9540905c4d97b",
+    "car_references/video01/lookout_phone_bundle.py": "bce749356fedc2e48e79cabd7a12311e6a419e196eed895ccfb6014d6d90abaf",
+    "car_references/video01/mall_lighting_refinement.py": "ce5fced3124e625da8c0e156e760382f5c744ae032ad041310582e1792bbe03d",
+    "car_references/video01/currency_motion.py": "ad6792ed2ea0681de3efd434f380e9d77f8c7a4fe81b755b87a39a3b9dc46e76",
+    "car_references/video01/currency_studio.py": "4323290dc6a7f1b6674572049b0c91347e3d03665ca4f051e44681a9a27ba4db",
+    "car_references/video01/transition_fades.py": "23470095aabd7567122989396b29d120151086910984fa2b58cce2aa50576c03",
+    "car_references/infra/display_fade.py": "062eef76cc6bf1e417432e05777c5ea1a632e96746d26a3cee4e19d5efe7195c",
+    "car_references/infra/render_job.py": "824f29c5662903ed7e9ee0e46b82058c110a92c6df3a51a4aecc250bff5e736a",
+    "car_references/video01/approach_yaris_refinement.py": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7"
+  },
+  "no_local_blender": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "remaining_global_gate": "VIDEO_01_ENVIRONMENT_NOT_PASS",
+  "R07_ongoing_run": 49155049712,
+  "R08_native_run": 49157279675,
+  "R08_native_frames_verified": 13,
+  "Yaris_new_packed_image_count_expected": 8,
+  "Yaris_added_image": "GeneratedNonColorDRLregionmaskfromlicensedsourceatlasguides,no referencepixels"
+}

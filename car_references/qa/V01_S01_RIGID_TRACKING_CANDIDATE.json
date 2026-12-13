@@ -1,0 +1,340 @@
+{
+  "schema": "V01_S01_RIGID_TRACKING_CANDIDATE_QA_R01",
+  "status": "CANDIDATE_NO_NATIVE_RENDER_NO_VISUAL_OR_MOTION_PASS",
+  "scope": "S01 absolute reference frames0..14 only; no environment hook; car body and skyline geometry remain unchanged",
+  "baseline": {
+    "source_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+    "run_id": "49155049712",
+    "actual_receipt": "renders/v01_r07_full_motion/receipts_16693244383/frame_records.json",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "car_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e"
+  },
+  "observation": {
+    "sampled_source_frames": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      14
+    ],
+    "door_hinge_evidence": false,
+    "explanation": "Mirror and lower rear-door marker expand outward while roof nearly holds; a rigid car and camera approach fit this without a hinge. Strong rightward skyline and ground motion require coupled world yaw/translation, not the old .18m camera-Y drift.",
+    "correspondence_quality_note": "Source-only NCC is correspondence confidence, never similarity/quality approval. False late patch matches were rejected and bounded source features inspected."
+  },
+  "method": "FixedF0 framing. Car-local camera approaches and tilts smoothly; body remains rigid. A world-space rear-axle curve follows inferredheading at constant speed, while nativecamera follows the same car transform. Existing city/ground stay fixed. Six-point Gauss integration per key interval; no simulated state.",
+  "kinematics": {
+    "speed_m_per_s_inferred": 3.577035082489423,
+    "speed_km_per_h_inferred": 12.877326296961922,
+    "rear_axle_distance_at14_m": 2.08660379811883,
+    "yaw_at14_degrees": 23.50515527273481,
+    "camera_local_approach_x_m": 0.5125696316544892,
+    "lens_mm": 44,
+    "sensor_fit": "VERTICAL",
+    "sensor_height_mm": 36,
+    "roll_and_shift": 0,
+    "keyframes": [
+      {
+        "frame": 0.0,
+        "root_position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_rad": 0.0,
+        "camera_location_m": [
+          3.7,
+          -0.12,
+          1.3
+        ],
+        "target_m": [
+          -4.440892098500626e-16,
+          -0.17999999999999994,
+          0.97
+        ],
+        "rear_axle_distance_m": 0.0
+      },
+      {
+        "frame": 3.0,
+        "root_position_m": [
+          0.10226495993241709,
+          -0.4436432180976231,
+          0.0
+        ],
+        "yaw_rad": 0.06963566741092994,
+        "camera_location_m": [
+          3.6991335897103523,
+          -0.3766840499410855,
+          1.3079130250255353
+        ],
+        "target_m": [
+          0.006380811829420185,
+          -0.6048729345310716,
+          0.9702641624445387
+        ],
+        "rear_axle_distance_m": 0.4471293853111778
+      },
+      {
+        "frame": 6.0,
+        "root_position_m": [
+          0.24374154167923176,
+          -0.8778894581881657,
+          0.0
+        ],
+        "yaw_rad": 0.1451606373916333,
+        "camera_location_m": [
+          3.7218635891116563,
+          -0.5895717503865376,
+          1.3230136549838964
+        ],
+        "target_m": [
+          0.05029793473485755,
+          -1.0352189048402676,
+          0.971581927150499
+        ],
+        "rear_axle_distance_m": 0.8942587706223556
+      },
+      {
+        "frame": 7.0,
+        "root_position_m": [
+          0.299255450282073,
+          -1.0199188391575587,
+          0.0
+        ],
+        "yaw_rad": 0.17113959733698472,
+        "camera_location_m": [
+          3.728426410839404,
+          -0.6477222509724186,
+          1.329698613232448
+        ],
+        "target_m": [
+          0.06946568715047885,
+          -1.1827496838501452,
+          0.9715756335591348
+        ],
+        "rear_axle_distance_m": 1.043301899059415
+      },
+      {
+        "frame": 9.0,
+        "root_position_m": [
+          0.4252802111113845,
+          -1.2984921956739859,
+          0.0
+        ],
+        "yaw_rad": 0.22617889977132863,
+        "camera_location_m": [
+          3.7473338838506134,
+          -0.7532256209818959,
+          1.344161365282216
+        ],
+        "target_m": [
+          0.12363289593441218,
+          -1.482946908553747,
+          0.9716053391067834
+        ],
+        "rear_axle_distance_m": 1.3413881559335337
+      },
+      {
+        "frame": 12.0,
+        "root_position_m": [
+          0.6653243343531855,
+          -1.6949041531014044,
+          0.0
+        ],
+        "yaw_rad": 0.3253948519356386,
+        "camera_location_m": [
+          3.8106827212506387,
+          -0.839121760421434,
+          1.3614254887203097
+        ],
+        "target_m": [
+          0.28155888667277384,
+          -1.9337540406677,
+          0.9746889747249479
+        ],
+        "rear_axle_distance_m": 1.7885175412447112
+      },
+      {
+        "frame": 14.0,
+        "root_position_m": [
+          0.8709054523775608,
+          -1.9349020532510963,
+          0.0
+        ],
+        "yaw_rad": 0.41024235070172815,
+        "camera_location_m": [
+          3.864530009650772,
+          -0.826152780222839,
+          1.3751627887007767
+        ],
+        "target_m": [
+          0.4481247550850176,
+          -2.2304390861872294,
+          0.9768474519932997
+        ],
+        "rear_axle_distance_m": 2.08660379811883
+      }
+    ],
+    "front_steer_range_degrees": [
+      20.196755750743417,
+      47.396808798250554
+    ],
+    "wheel_spin": "Per-native-wheel radius and turning-distance; positive localX spin for local\u2212Y forward; separate front steering from each pivot tangent; rear steer exactly0"
+  },
+  "residuals_at_source1080x1920": {
+    "maximum_far_landmark_coordinate_error_px": 6.579460528303912,
+    "maximum_near_car_motion_coordinate_error_px": 11.714848040478387,
+    "ground_marker": [
+      {
+        "frame": 0,
+        "source_pixel": [
+          254.00900900900902,
+          1781.045045045045
+        ],
+        "projected_pixel": [
+          254.0090090090091,
+          1781.0450450450448
+        ],
+        "error_px": [
+          8.526512829121202e-14,
+          -2.2737367544323206e-13
+        ]
+      },
+      {
+        "frame": 3,
+        "source_pixel": [
+          568.3333333333334,
+          1766.9166666666667
+        ],
+        "projected_pixel": [
+          559.5083222456461,
+          1782.7277158809338
+        ],
+        "error_px": [
+          -8.825011087687244,
+          15.811049214267086
+        ]
+      },
+      {
+        "frame": 6,
+        "source_pixel": [
+          859.664,
+          1756.656
+        ],
+        "projected_pixel": [
+          862.4972467459984,
+          1787.732236041658
+        ],
+        "error_px": [
+          2.8332467459983945,
+          31.07623604165815
+        ]
+      }
+    ],
+    "fit_is_motion_relative_to_native_F0_not_claimed_static_car_match": true
+  },
+  "pure_numeric_verification": {
+    "module_imports_without_bpy": true,
+    "all15_frames_finite": true,
+    "key_state_errors": [
+      {
+        "frame": 0,
+        "root_position_error_m": 0.0,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 0.0,
+        "camera_direction_error": 1.1102230246251565e-16
+      },
+      {
+        "frame": 3,
+        "root_position_error_m": 0.0,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 0.0,
+        "camera_direction_error": 1.1102230246251565e-16
+      },
+      {
+        "frame": 6,
+        "root_position_error_m": 1.1102230246251565e-16,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 4.440892098500626e-16,
+        "camera_direction_error": 1.1102230246251565e-16
+      },
+      {
+        "frame": 9,
+        "root_position_error_m": 2.220446049250313e-16,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 4.440892098500626e-16,
+        "camera_direction_error": 1.1102230246251565e-16
+      },
+      {
+        "frame": 12,
+        "root_position_error_m": 1.1102230246251565e-16,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 1.1102230246251565e-16,
+        "camera_direction_error": 1.3877787807814457e-17
+      },
+      {
+        "frame": 14,
+        "root_position_error_m": 2.220446049250313e-16,
+        "yaw_error_rad": 0.0,
+        "camera_location_error_m": 2.220446049250313e-16,
+        "camera_direction_error": 1.1102230246251565e-16
+      }
+    ],
+    "maximum_rear_axle_heading_velocity_error_m_per_s": 1.0707575868932962e-10,
+    "wheel_travel_strictly_forward_all15": true,
+    "scope_rejects_minus1_15_nan": true,
+    "F0_root_error_m": 0.0,
+    "F0_camera_error_m": 0.0,
+    "F0_target_error_m": 4.440892098500626e-16,
+    "ground_Z_car_root_constant0": true,
+    "source_asset_hash_verified": true
+  },
+  "runtime_invariants": [
+    "locked E46 hash; clean state; original four wheel assembly set",
+    "root position and yaw must match coupled state before wheel application",
+    "native steering pivots within0.1mm, source rolling radii.319\u2013.323m",
+    "only spinX/steerZ change; native wheel minZ is recorded after refresh; no claimed exact contact for discretized rotated tire",
+    "own helper result persisted into both vehicle diagnostics and scene receipt properties"
+  ],
+  "required_native_evidence": {
+    "first_canary_frames": [
+      0,
+      7,
+      14
+    ],
+    "motion_clip_frames": [
+      0,
+      14
+    ],
+    "checks": [
+      "whole rigid-door body, mirror, roof and lower fastener continuity",
+      "skyline rightward scroll and near-floor parallax",
+      "car position/no visible tire slip/ground clearance",
+      "fixed skyline/terrace remains spatially valid",
+      "S01\u2192S02 cut continuity; only existing cut-level layout is retained"
+    ]
+  },
+  "limitations": [
+    "Speed is inferred from one stable near-ground paint feature at0/3/6; late speed remains a bounded extrapolation.",
+    "Source far landmark depths230/235/450m are retained from current context proxies; the author scene scale is not recovered.",
+    "F0 native car/asset and far-context static appearance residuals remain.",
+    "Source car-body mirror/roof glints are lower confidence at12/14; all residuals retained.",
+    "S01\u2192S02 global root registration is not changed by this helper; cut-level continuity requires actual clip review.",
+    "Ground-tip Y residual reaches31.08px atF6; polygon-tip identity/paint geometry is uncertain. It was not hidden by a perspective texture or moved ground.",
+    "First-frame body/camera are unchanged, but front-wheel initial steering is newly inferred from the fitted turning path.",
+    "No Blender execution occurred locally. GitHub native wheel/API/build checks and pixel/motion proof remain outstanding.",
+    "The source shows motion, not metric speed/yaw/depth truth; these world values are one coherent bounded reconstruction."
+  ],
+  "production_files": {
+    "helper": "car_references/video01/opening_tracking_motion.py",
+    "helper_sha256": "e7313909855758e8038a5bb376b0d8e39a094bd1b322351cafe1ea930b4ec21a",
+    "numeric_recipe_sha256": "361a5c6860d7c55e455de1740838bf12f56f99a7cb7d367a27b4ebf1817f0125"
+  },
+  "research_evidence": [
+    "research/video1/s01_tracking/S01_SIX_FRAME_REFERENCE_NATIVE.jpg",
+    "research/video1/s01_tracking/SOURCE_MOTION_MEASUREMENTS.json",
+    "research/video1/s01_tracking/ADAPTIVE_CORRESPONDENCE_CORRECTIONS.json",
+    "research/video1/s01_tracking/GROUND_MARK_MEASUREMENTS.json",
+    "research/video1/s01_tracking/S01_COUPLED_WORLD_MOTION_CANDIDATE.json"
+  ]
+}

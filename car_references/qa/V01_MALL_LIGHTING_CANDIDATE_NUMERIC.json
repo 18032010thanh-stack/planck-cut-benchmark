@@ -1,0 +1,295 @@
+{
+  "schema": "V01_MALL_LIGHTING_CANDIDATE_NUMERIC_R01",
+  "status": "NUMERIC_SCOPE_AND_ENERGY_PASS_ONLY_NATIVE_VISUAL_PENDING",
+  "module_sha256": "ce5fced3124e625da8c0e156e760382f5c744ae032ad041310582e1792bbe03d",
+  "native_Blender_executed": false,
+  "scope_guard": {
+    "other_shots_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "all_return_without_scene_access": true,
+    "bpy_imported": false
+  },
+  "HDR_sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+  "physical_HDR_channel_cap": 1.2,
+  "key_before_ray": [
+    0.6636988184713337,
+    -0.3733305853901252,
+    -0.6481729340014301
+  ],
+  "key_candidate_ray": [
+    -0.5628194520209403,
+    -0.36427919656416635,
+    -0.741980411720831
+  ],
+  "key_actual_elevation_degrees_before": 40.403990151987976,
+  "key_candidate_elevation_degrees": 47.900390625,
+  "key_energy_before_after": 1.4,
+  "key_color_before_after": [
+    1,
+    0.94,
+    0.8
+  ],
+  "key_source_azimuth_degrees": 32.912554704857,
+  "key_direction_status": "INFERRED_FROM_S09_SHADOW_AND_S09_S10_PANEL_ILLUMINATION_PENDING_NATIVE_QA",
+  "physical_Nishita_sun_disc_after": false,
+  "physical_Nishita_RNA_rotation_degrees": 57.087445295143,
+  "unoccluded_horizontal_plane_energy": {
+    "HDR_branch_before_RGB": [
+      1.5008291309480735,
+      1.4652097326567375,
+      1.3923275638369363
+    ],
+    "HDR_branch_capped_RGB": [
+      0.35336168682983565,
+      0.39088667655341713,
+      0.5089432707852487
+    ],
+    "SUN_RGB_before": [
+      0.9074421076020021,
+      0.8529955811458818,
+      0.7259536860816016
+    ],
+    "SUN_RGB_after": [
+      1.0387725764091633,
+      0.9764462218246134,
+      0.8310180611273306
+    ],
+    "HDR_plus_explicit_SUN_before_RGB": [
+      2.4082712385500757,
+      2.3182053138026193,
+      2.118281249918538
+    ],
+    "HDR_plus_explicit_SUN_after_RGB": [
+      1.392134263238999,
+      1.3673328983780304,
+      1.3399613319125794
+    ],
+    "after_before_ratio_without_Nishita": [
+      0.5780637334178137,
+      0.5898238996506977,
+      0.6325700763126284
+    ],
+    "Nishita_contribution": "Not numerically integrated. The new physical branch retains its diffuse sky, aligns its azimuth/elevation to the one SUN and removes the separate disc.",
+    "limits": "These are unoccluded horizontal irradiance integrals; no claim of rendered panel brightness or complete scene lighting."
+  },
+  "shadow_projection_examples": [
+    {
+      "frame": 195,
+      "point_role": "hood_anchor",
+      "point_m": [
+        0.0,
+        -1.5,
+        0.9
+      ],
+      "ground_under_point_pixels1080": [
+        429.1194266656094,
+        1116.0482019666033
+      ],
+      "before": {
+        "ground_shadow_m": [
+          0.9215579751790167,
+          -2.018376361038197,
+          0.0
+        ],
+        "pixels1080": [
+          578.8534773451324,
+          1183.3898725464835
+        ],
+        "pixel_delta_from_vertical_ground": [
+          149.73405067952302,
+          67.3416705798802
+        ]
+      },
+      "candidate": {
+        "ground_shadow_m": [
+          -0.682683125884771,
+          -1.9418597468730796,
+          0.0
+        ],
+        "pixels1080": [
+          190.25465368708154,
+          1116.0482019666033
+        ],
+        "pixel_delta_from_vertical_ground": [
+          -238.86477297852787,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 195,
+      "point_role": "roof_structure",
+      "point_m": [
+        0.0,
+        0.0,
+        1.35
+      ],
+      "ground_under_point_pixels1080": [
+        648.8427459590561,
+        1049.6281712066673
+      ],
+      "before": {
+        "ground_shadow_m": [
+          1.3823369627685254,
+          -0.7775645415572955,
+          0.0
+        ],
+        "pixels1080": [
+          892.6148934354868,
+          1125.2465517920834
+        ],
+        "pixel_delta_from_vertical_ground": [
+          243.77214747643075,
+          75.61838058541616
+        ]
+      },
+      "candidate": {
+        "ground_shadow_m": [
+          -1.0240246888271565,
+          -0.6627896203096193,
+          0.0
+        ],
+        "pixels1080": [
+          345.41177901095944,
+          1049.6281712066673
+        ],
+        "pixel_delta_from_vertical_ground": [
+          -303.4309669480966,
+          0.0
+        ]
+      }
+    },
+    {
+      "frame": 210,
+      "point_role": "hood_anchor",
+      "point_m": [
+        0.0,
+        -1.5,
+        0.9
+      ],
+      "ground_under_point_pixels1080": [
+        337.62349425734277,
+        1461.1231814339858
+      ],
+      "before": {
+        "ground_shadow_m": [
+          0.9215579751790167,
+          -2.018376361038197,
+          0.0
+        ],
+        "pixels1080": [
+          925.3509117651488,
+          1298.098897105984
+        ],
+        "pixel_delta_from_vertical_ground": [
+          587.727417507806,
+          -163.02428432800184
+        ]
+      },
+      "candidate": {
+        "ground_shadow_m": [
+          -0.682683125884771,
+          -1.9418597468730796,
+          0.0
+        ],
+        "pixels1080": [
+          317.95118700696247,
+          1849.4250073738408
+        ],
+        "pixel_delta_from_vertical_ground": [
+          -19.6723072503803,
+          388.301825939855
+        ]
+      }
+    },
+    {
+      "frame": 210,
+      "point_role": "roof_structure",
+      "point_m": [
+        0.0,
+        0.0,
+        1.35
+      ],
+      "ground_under_point_pixels1080": [
+        -395.33437670132616,
+        1252.5344110319343
+      ],
+      "before": {
+        "ground_shadow_m": [
+          1.3823369627685254,
+          -0.7775645415572955,
+          0.0
+        ],
+        "pixels1080": [
+          425.97577301023773,
+          1098.941868860958
+        ],
+        "pixel_delta_from_vertical_ground": [
+          821.3101497115639,
+          -153.59254217097623
+        ]
+      },
+      "candidate": {
+        "ground_shadow_m": [
+          -1.0240246888271565,
+          -0.6627896203096193,
+          0.0
+        ],
+        "pixels1080": [
+          -769.4292757432288,
+          1662.3902837635778
+        ],
+        "pixel_delta_from_vertical_ground": [
+          -374.09489904190264,
+          409.85587273164356
+        ]
+      }
+    }
+  ],
+  "appearance_constraints": [
+    "Source F191-F200 visible ground shadow is on screen-left; candidate moves its isolated-key projection left. The retained dominant HDR elevation47.9004deg keeps the S10 hood shadow near the source low-frame extent, instead of beyond the image under the former explicit SUN40.404deg.",
+    "Source S09 driver side remains readable; S10 passenger face/front is darker. One fixed world azimuth is used in both views.",
+    "No original camera/cloud world nodes are modified; a Light Path branch retains their exact camera result.",
+    "Other scene object transforms, original world-graph nodes/internal links, exposure and color management are checked unchanged at native runtime.",
+    "Actual F195/F210 must decide the key azimuth and material appearance; no VISUAL_PASS."
+  ],
+  "primary_Blender_4_3_2_source_proof": [
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/scene/shader_nodes.cpp",
+      "sha256": "629fc9ad11ab37b50be00d34dc44b30a05e983818463ebe5f52f99b557a4e9e3",
+      "fact": "Nishita RNA rotation is negated/wrapped before passing into the kernel."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/sky.h",
+      "sha256": "e6bdbc3a963a6c5f88ff7fa3b6073d7b3109961a992feef23caf71ebd5112fa8",
+      "fact": "Kernel geographical azimuth adds pi/2 to that rotation; explicit sun-disc flag gates solar evaluation."
+    }
+  ],
+  "integration": {
+    "API": "refine_mall_lighting(shot)",
+    "point": "After common.setup_lighting(mode), only on shot9 or10; may be called after camera creation for a camera-preservation receipt.",
+    "existing_files_edited": false
+  }
+}

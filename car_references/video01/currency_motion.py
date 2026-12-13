@@ -54,20 +54,20 @@ TRACK_POSE_CORRECTIONS = {
         (399,(.585,.71,.43),(1.25,.08,1.46)),
     ),
     'upper_left_dark': (
-        (386,(.30,.035,.65),(3.02,.10,.08)),
-        (390,(.34,.23,.66),(2.88,.12,-.40)),
-        (393,(.35,.34,.69),(2.96,.18,-.55)),
-        (396,(.23,.47,.70),(2.92,.16,-.22)),
-        (398,(.12,.65,.67),(2.74,.14,-.18)),
-        (399,(.07,.74,.65),(2.66,.12,-.08)),
+        (386,(.30,.035,.65),(1.08,.10,.08)),
+        (390,(.34,.23,.66),(1.16,.12,-.40)),
+        (393,(.35,.34,.69),(1.20,.18,-.55)),
+        (396,(.23,.47,.70),(1.24,.16,-.22)),
+        (398,(.12,.65,.67),(1.29,.14,-.18)),
+        (399,(.07,.74,.65),(1.32,.12,-.08)),
     ),
     'middle_downward': (
         (386,(.66,.55,.62),(2.92,.15,.78)),
         (390,(.63,.41,.65),(2.95,.12,.25)),
-        (393,(.65,.39,.62),(3.05,.20,.15)),
-        (396,(.38,.54,.76),(2.95,.15,-.17)),
-        (398,(.20,.69,.70),(2.40,.12,-.12)),
-        (399,(.13,.82,.69),(1.65,.10,-.08)),
+        (393,(.65,.39,.62),(1.10,.20,.15)),
+        (396,(.38,.54,.64),(1.22,.15,-.17)),
+        (398,(.20,.69,.58),(1.35,.12,-.12)),
+        (399,(.13,.82,.57),(1.40,.10,-.08)),
     ),
     'lower_right_upright': (
         (386,(.84,.87,.52),(.20,.25,-1.02)),
@@ -109,9 +109,9 @@ PAPER_PROFILES = {
     'lower_right_upright':('crease',.60),
     'lower_right_horizontal':('flat',.12),
     'lower_center_diagonal':('crease',.52),
-    'middle_downward':('end_fold',.58),
+    'middle_downward':('end_fold',1.10),
     'bottom_left_edge':('flat',.10),
-    'upper_left_dark':('flat',.08),
+    'upper_left_dark':('crease',.65),
     'late_narrow_tail':('flat',.10),
 }
 
@@ -145,7 +145,7 @@ HERO_TRACKS = (
     ('bottom_left_edge', ((.15,.94,.60),(.10,1.18,.65),(-.10,1.70,.50),(-.10,1.95,.40),(-.15,2.20,.35)),
      (.18,1.15,.10), (.68,-.65,-.82), 1.16, -.14),
     ('upper_left_dark', ((.32,.15,.55),(.35,.05,.65),(.25,.28,.60),(.20,.64,.50),(.15,1.12,.45)),
-     (3.00,.15,.40), (.48,.28,-.38), .78, .14),
+     (1.08,.15,.40), (.48,.28,-.38), .78, .14),
     ('late_narrow_tail', ((.50,.015,.70),(.70,-.08,.73),(.60,.15,.64),(.50,.65,.46),(.51,.88,.35)),
      (.32,1.12,.12), (.52,.36,.54), .88, -.12),
 )
@@ -454,6 +454,8 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
     poses=evaluate_money_tracks(frame)
     if poses:
         material=material or build_banknote_material()
+        from .currency_studio import apply_currency_studio
+        studio_receipt=apply_currency_studio(material)
         material=_fade_material(material,poses[0]['opacity'])
     objects=[];records=[]
     for pose in poses:
@@ -494,6 +496,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',
                  'SOLD':sold,'notes':records,
+                 'native_currency_studio':studio_receipt if poses else None,
                  'pending':['projected_density_scale_orientation','paper_held_pose_cadence',
                             'individual_exits_and_tail_opacity','SOLD_stencil_shape_color_and_fade']}
     scene['money_motion_diagnostics_json']=json.dumps(diagnostics,sort_keys=True)

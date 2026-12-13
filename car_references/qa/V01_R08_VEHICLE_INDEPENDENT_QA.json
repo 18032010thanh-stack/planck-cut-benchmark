@@ -1,0 +1,413 @@
+{
+  "schema": "V01_R08_VEHICLE_INDEPENDENT_READONLY_QA_V1",
+  "scope": [
+    "S10_F210_dirty_paint_R03_vs_R07_R02",
+    "S23_F530_licensed_approaching_car_when_available"
+  ],
+  "status": "F210_AND_F530_READONLY_NATIVE_REVIEW_COMPLETE_VISUAL_PENDING",
+  "not_a_quality_pass": true,
+  "local_Blender_executed": false,
+  "production_helpers_edited": [],
+  "F210": {
+    "reference": {
+      "file": "research/video1/frames/F0210.png",
+      "sha256": "fad6fe1de1bb68abe354e12ab4baa38041fb803ed9014981e7ac91db1c1dbead",
+      "video_frame_zero_based": 210,
+      "timestamp_seconds": 8.75
+    },
+    "actual_inputs": [
+      {
+        "run": "v01_r07_full_motion",
+        "receipt_dir": "renders/v01_r07_full_motion/receipts_16694450123",
+        "git_sha": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+        "run_id": "49155049712",
+        "run_attempt": "1",
+        "plan_id": "b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a",
+        "frame": 210,
+        "image_sha256": "2a7c06af7966bb7edad2ab002715c5e7b432a6e1ee9df197d3201de006b2ebf5",
+        "actual_image_sha256": "2a7c06af7966bb7edad2ab002715c5e7b432a6e1ee9df197d3201de006b2ebf5",
+        "width": 432,
+        "height": 768,
+        "samples": 16,
+        "render_seconds": 11.399,
+        "total_seconds": 19.915,
+        "source_module_sha256": {
+          "common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+          "dirty_paint_refinement.py": "96c39431f14b62a66bcd9b9298eb521fc3586428aceb4d396988c8e4da418488",
+          "vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+          "location_mall_context.py": "bb49376393175f786cf3be1dc6e1b01cd9990d1c68c261822e5ae3dbc247db54"
+        }
+      },
+      {
+        "run": "v01_r08_integrated",
+        "receipt_dir": "renders/v01_r08_integrated/receipts_16694786709",
+        "git_sha": "3bb9c6d3498040c9a1e2294ca225a629f9142bdf",
+        "run_id": "49157279675",
+        "run_attempt": "1",
+        "plan_id": "349c74c75033b66d1c4b7e6a364adf43049edafee1b0669dacef84fd296de24c",
+        "frame": 210,
+        "image_sha256": "612ab7fbf2ee5ce9dcacac22def0a8c9df7bbbe1d7b654a765082473d4610c86",
+        "actual_image_sha256": "612ab7fbf2ee5ce9dcacac22def0a8c9df7bbbe1d7b654a765082473d4610c86",
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "render_seconds": 100.275,
+        "total_seconds": 114.021,
+        "source_module_sha256": {
+          "common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+          "dirty_paint_refinement.py": "8933a5fb1ca3a6c68bf8d9c3e924bdefe1240cc1bcc5e838a3052b20f12b8060",
+          "vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+          "location_mall_context.py": "bb49376393175f786cf3be1dc6e1b01cd9990d1c68c261822e5ae3dbc247db54"
+        }
+      }
+    ],
+    "visual_evidence": {
+      "board": "research/video1/dirty_r08_review/F0210_REFERENCE_R07_R08.jpg",
+      "sha256": "8a8f414ace720b721fe6b39d8d87112ee8a9830faf5c23d15ec4bda170af8f81",
+      "common_viewing_size": [
+        432,
+        768
+      ],
+      "columns": [
+        "reference",
+        "R07_paint_R02",
+        "R08_paint_R03"
+      ],
+      "characters_excluded": true
+    },
+    "isolation": {
+      "camera_receipts_exactly_equal": true,
+      "vehicle_transform_receipts_exactly_equal": true,
+      "dirty_mesh_geometry_uv_proofs_equal": true,
+      "common_vehicle_mall_module_sha_equal": true,
+      "R08_paint_revision": "V01_DIRTY_PAINT_REGIONAL_SCRAPES_R03",
+      "R07_paint_revision": "V01_DIRTY_PAINT_RED_GAPS_LOCAL_HOOD_R02",
+      "new_mall_lighting_applied_in_either": false,
+      "confound": "R07 is432x768/Cycles16; R08 is720x1280/Cycles32. Common432 viewing supports broad region judgment, not one-to-one fine scratch fidelity or speed comparison."
+    },
+    "confirmed_spatial_improvements": [
+      {
+        "feature": "pale_upper_hood_region",
+        "observation": "The prior soft, nearly uniform oval is replaced by an irregular bounded region with directional red interruptions. This reads as worn material rather than a smooth pale spotlight. Its major location remains the source upper-hood region.",
+        "strength": "clear improvement at common432 view"
+      },
+      {
+        "feature": "gray_near_side_hood_band",
+        "observation": "An asymmetric gray abrasion band now crosses the visible near portion of the hood, which was almost uniformly red/white speckle in R02. Source also has a broad gray scraped band in this region.",
+        "strength": "structural improvement; shape/tonality not matched yet"
+      },
+      {
+        "feature": "front_bumper_wear_hierarchy",
+        "observation": "R03 reduces the uniformly white stippled coverage, retains larger surviving red areas, and introduces darker brown lower/side wear. It preserves more panel-scale hierarchy than R02.",
+        "strength": "clear improvement; vertical drip marks remain more isolated and bright than source"
+      }
+    ],
+    "remaining_spatial_residuals": [
+      "Source has a broader, darker, more continuous gray/cream abrasion belt across the hood; native gray remains a relatively narrow repeated directional scrape pattern.",
+      "Source front/right hood crest contains strong angular red islands and pale interruptions; those localized shapes remain much less distinct in native R03.",
+      "Source damage has scraped panel edges and a dense pale line along the front hood/corner. Native still distributes many small chips over areas rather than reproducing those edge-weighted features.",
+      "The new upper pale patch is directionally scratched fairly uniformly; source has larger smooth/pinkish surviving intervals mixed with sparse fine interruptions."
+    ],
+    "separate_global_residuals": [
+      {
+        "cause": "lighting_and_material_response",
+        "observation": "Native body remains pale salmon/orange overall and source body retains deeper red intervals. The unchanged common.py still combines uncapped HDR solar energy, a Nishita solar disc and a separate SUN; this cannot be judged as a failed new lighting candidate because that candidate is absent."
+      },
+      {
+        "cause": "optics_reflection",
+        "observation": "Native headlamp bowls retain intense silver/chrome highlights while source bowl/lens region reads mostly dark. Dirty lamp emission was already zero; this remains an illumination/reflectance issue, not proof of lamps switched on."
+      },
+      {
+        "cause": "rim_response",
+        "observation": "Only a very narrow rim sliver is visible at the far left of F210. This frame is insufficient to reassess the full silver wheel. Existing R07 F195 wheel-brightness diagnosis remains pending R09 F195; no new whole-rim pass/fail claim from F210."
+      },
+      {
+        "cause": "background_content_and_haze",
+        "observation": "Printed billboard people remain flat native layout proxies and the building/ground retain a crisp bright response relative to source. These were unchanged and do not measure the spatial wear patch."
+      }
+    ],
+    "recommended_next_action": "Retain R03 as the spatial-wear improvement. First compare the already frozen mall lighting candidate on nativeF195/F210 with unchanged paint/rims. Only then decide whether dirty-only paint values or rim roughness need a bounded correction. Do not roll back the regional wear or alter clean/repair materials to solve the global lighting residual.",
+    "visual_pass": false,
+    "motion_review": "Not established by this single R08 frame; R07 baseline sequence was previously reviewed."
+  },
+  "F530": {
+    "status": "TECHNICAL_IMPORT_PACK_REOPEN_PASS_F530_GEOMETRY_ACCEPTABLE_CANDIDATE_MATERIAL_AND_MOTION_PENDING",
+    "source": {
+      "plan_id": "349c74c75033b66d1c4b7e6a364adf43049edafee1b0669dacef84fd296de24c",
+      "git_sha": "3bb9c6d3498040c9a1e2294ca225a629f9142bdf",
+      "builder_module": "car_references.video01.environment",
+      "run_id": "49157279675",
+      "run_attempt": "1",
+      "shot_override": null
+    },
+    "receipt_dir": "renders/v01_r08_integrated/receipts_16694293615",
+    "frame": 530,
+    "timestamp_seconds": 22.083333333333332,
+    "profile": {
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "engine": "CYCLES",
+      "device": "CPU"
+    },
+    "png": {
+      "file": "renders/v01_r08_integrated/frames/frame_000530.png",
+      "sha256": "c2ce87d858ed0dbf81387c4850841f89f361a8065770da2f09c428e82eeb2cd7",
+      "actual_sha_verified": true,
+      "bytes": 1286872
+    },
+    "reference": {
+      "file": "research/video1/frames/F0530.png",
+      "sha256": "7be90f896bcc6219ed4a3fb356a10cf3c16e5dcf6678ba01ed0cc0d9d247a141"
+    },
+    "visual_evidence": {
+      "file": "research/video1/approaching_car_audit/R08_F530_NATIVE_COMPARE.jpg",
+      "sha256": "0a165c08464ef68a26f141a65c9e5affdec0f2f95822cd176ebe9fae373d0438",
+      "recipe": "Reference downsampled to720; same720px ROI[204,612,432,756] from both images, enlarged2x with nearest-neighbour for inspection. Source pixels are analysis only, never a production texture."
+    },
+    "native_timing": {
+      "render_seconds": 104.12,
+      "total_seconds": 165.173,
+      "not_a_speed_claim": true
+    },
+    "identity_and_rights": {
+      "module_sha256": "417e5832b4842b6385d720dca99810ed19883ad63754d49da4adef089b4d302e",
+      "source_asset_id": "approaching-yaris-2020",
+      "source_gzip_sha256": "3e196d3a273c97acc9ba65bf40cf642c51e9222f4166fe155a89ea13f0879727",
+      "source_glb_sha256": "b32117a9b048e80186cf9ebc55f90d0be2ba92dd7ccc96037ab5da91f88c550f",
+      "prepared_sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2",
+      "converter_sha256": "410cb652a8f2aeb9a666e852bc35c762e275195d85cc9f665845a0b63665dba3",
+      "author": "DisneyCars (https://sketchfab.com/supercarmodels)",
+      "source_page": "https://sketchfab.com/3d-models/2020-toyota-gr-yaris-44cb958908b94aa5aad0d856994f35a3",
+      "publisher_page": "https://alacars.net/lisanslar",
+      "download_url": "https://alacars.net/assets/vehicles/v2-toyota-yaris.glb.gz",
+      "license": "CC-BY-4.0"
+    },
+    "license_evidence": {
+      "author_primary_API": "https://api.sketchfab.com/v3/models/44cb958908b94aa5aad0d856994f35a3",
+      "saved_API_sha256": "4def722242615522b94313c7518dbc39f4a6f44e36d95c3c937ac3931277345c",
+      "attribution_file": "car_references/assets/candidates/YARIS_ATTRIBUTION.md",
+      "publisher_reduction_and_project_changes_recorded": true
+    },
+    "source_preparation": {
+      "native_prepared_hash_matches_pixel_verified_candidate": true,
+      "source_meshopt_decode_then_WebP_to_PNG": true,
+      "seven_decoded_pixel_roundtrips_previously_verified": true,
+      "nonimage_buffer_and_material_UV_document_preserved_by_converter": true
+    },
+    "mesh_and_wheel_checks": {
+      "mesh_vertices": 19542,
+      "mesh_faces": 12562,
+      "source_face_count_preserved": true,
+      "body_geometry_source_triangles_preserved": true,
+      "uniform_proportions_preserved": true,
+      "world_bounds_m": [
+        [
+          -4.158891813109572,
+          -17.368884455543995,
+          0.002988010223378912
+        ],
+        [
+          -1.8272140768614105,
+          -12.660723755327416,
+          1.686479455102885
+        ]
+      ],
+      "ground_minimum_z_m": 0.002988010223378912,
+      "wheel_partitions": [
+        {
+          "id": "rear_left",
+          "source_faces": 861,
+          "source_vertices": 1568,
+          "positions_exact": true,
+          "uv_max_absolute_error": 0.0,
+          "corner_normal_max_vector_error": 0.00033567882566577545,
+          "centre_world_m": [
+            -3.82199368897823,
+            -16.68369951981054,
+            0.35765290682551704
+          ],
+          "roll_radians": 74.513681593067,
+          "steer_radians": 0.0
+        },
+        {
+          "id": "front_left",
+          "source_faces": 866,
+          "source_vertices": 1575,
+          "positions_exact": true,
+          "uv_max_absolute_error": 0.0,
+          "corner_normal_max_vector_error": 0.00014381519660070172,
+          "centre_world_m": [
+            -3.92902157918917,
+            -13.666067349516517,
+            0.35776659179272163
+          ],
+          "roll_radians": 74.7003848471847,
+          "steer_radians": 0.0517625945701532
+        },
+        {
+          "id": "rear_right",
+          "source_faces": 863,
+          "source_vertices": 1570,
+          "positions_exact": true,
+          "uv_max_absolute_error": 0.0,
+          "corner_normal_max_vector_error": 0.00033556971360094594,
+          "centre_world_m": [
+            -2.0110459972958,
+            -16.619606254976148,
+            0.35765290682551704
+          ],
+          "roll_radians": 74.14836710828922,
+          "steer_radians": 0.0
+        },
+        {
+          "id": "front_right",
+          "source_faces": 866,
+          "source_vertices": 1575,
+          "positions_exact": true,
+          "uv_max_absolute_error": 0.0,
+          "corner_normal_max_vector_error": 0.00014384272050349157,
+          "centre_world_m": [
+            -2.1176194321745925,
+            -13.601958000547782,
+            0.35776659179272163
+          ],
+          "roll_radians": 74.33368141885758,
+          "steer_radians": 0.0517625945701532
+        }
+      ],
+      "body_UV_claim_limit": "Prepared source UV buffer is proven unchanged and body native UVs are not rewritten. The exact zero-error native loop check specifically covers the four split wheel meshes; no unmeasured whole-body UV error number is claimed.",
+      "other_object_transforms_preserved_count": 1579,
+      "motion_claim_limit": "One nativeF530 confirms visible wheel orientation/contact and partitioning only. Travel/roll values are deterministic but continuous rolling and steering are not visually proven yet."
+    },
+    "native_scene_portability": {
+      "blend_file": "VIDEO_01_ENV_V01_S23_F000530.blend",
+      "blend_sha256": "db636918d20143e2e28e61827f66454257a0c713583cd4914b228f9d22b4a98d",
+      "blend_bytes": 52536162,
+      "state_sha256": "e344c5d20ef9559c1023cf11295e082478582852668caa060bc29ba5a58626ea",
+      "runtime_saved_then_reopened_with_use_scripts_false": true,
+      "evidence": "The exact artifact blender_driver.py calls save_as_mainfile then open_mainfile, check_resources and state-signature equality before emitting this completed snapshot record. This is GitHub native execution, not a local Blender check.",
+      "driver_sha256": "fbed4d19fbc13d7dda745042c06b8b385a8a73ceb9d27dfaa0cf172de29dde90",
+      "packed_image_count_before_after": [
+        7,
+        7
+      ],
+      "unpacked_external_resources_after_reopen": [],
+      "linked_libraries_after_reopen": 0,
+      "density_sidecar_loaded_and_relative": true,
+      "local_scene_archive_opened_by_this_reviewer": false,
+      "not_full_animation_scene_proof": true
+    },
+    "visual_findings": [
+      {
+        "severity": "improvement",
+        "observation": "The real licensed3-door GRYaris silhouette now matches the reference type closely: short sloping roof, rounded rear quarter, narrow angular lamps, large low black front opening, black mirrors and dark multi-spoke wheels. This is a meaningful improvement over the boxier earlier compact/SUV candidate."
+      },
+      {
+        "severity": "geometry_supported_at_this_frame",
+        "observation": "Reference and native front/rear quarter, wheel placement, roof height and full projected bounds are closely aligned atF530. No visible missing wheel, texture loss, flipped entire wheel, pink map failure or gross panel distortion."
+      },
+      {
+        "severity": "material_high",
+        "observation": "Body is bright silver/near-white under the current lights; source is darker cool graphite, especially the hood. Preserve the good silhouette/path and inspect only the paint-mask/material response before any geometry change."
+      },
+      {
+        "severity": "material_high",
+        "observation": "Windscreen reads brown and rather transparent with a bright hotspot; source is mainly dark blue/charcoal with subdued interior. Cabin glass/transmission/reflection balance needs a bounded material correction separate from untinted lamp covers."
+      },
+      {
+        "severity": "material_medium",
+        "observation": "Source narrow white daytime-running-light outlines are bright; native optics remain dark/gray. Identify the actual source optic region before adding only the observed white light response; do not illuminate the entire cover or invent large lamps."
+      },
+      {
+        "severity": "separate_smoke_system",
+        "observation": "Native continuous gray foreground volume obscures the lower front. Source has fragmented white smoke with gaps. This is the already-known VDB field/material issue, not evidence that the Yaris tires or lower bumper are missing."
+      }
+    ],
+    "projection_support": {
+      "native_full_mesh_bbox_px1080": [
+        330.99748249510424,
+        942.1775631318615,
+        628.3352718935546,
+        1115.1597464763029
+      ],
+      "prior_reference_manual_bbox_px1080": [
+        331.0,
+        944.0,
+        630.0,
+        1110.0
+      ],
+      "residual_px1080": [
+        -0.0025,
+        -1.8224,
+        -1.6647,
+        5.1597
+      ],
+      "scope": "Manual source silhouette estimate; lower tire contact partly smoke-occluded. This is not a similarity score."
+    },
+    "display_patch_evidence": {
+      "scope": "Medians of the same720px screen patches, reference downsampled and native unchanged. Display RGB, not albedo or a prescription for shader multipliers.",
+      "central_hood": {
+        "roi": [
+          298,
+          674,
+          358,
+          681
+        ],
+        "reference_rgb": [
+          69,
+          77,
+          91
+        ],
+        "native_rgb": [
+          205,
+          202,
+          199
+        ]
+      },
+      "windscreen": {
+        "roi": [
+          295,
+          644,
+          338,
+          660
+        ],
+        "reference_rgb": [
+          18,
+          25,
+          35
+        ],
+        "native_rgb": [
+          68,
+          63,
+          58
+        ]
+      },
+      "side_door": {
+        "roi": [
+          239,
+          675,
+          254,
+          698
+        ],
+        "reference_rgb": [
+          109,
+          101,
+          98
+        ],
+        "native_rgb": [
+          166,
+          156,
+          144
+        ]
+      }
+    },
+    "recommended_next_action": "Retain this licensed model and the unchanged rigid path/camera/geometry. Next bounded correction should be paint, cabin glass and actualDRL material regions, followed by nativeF515/F530 and continuous motion once available. Do not restart asset search or reshape the body to solve material brightness.",
+    "native_import_ready_at_F530": true,
+    "ASSET_READY": false,
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "full_R07_motion_limit": "The forthcoming R07F500–533 belongs to older source5e8832e and uses the previous approaching-car helper. It can validate the shared smoke/camera/history baseline, but cannot prove new Yaris wheel motion or its material state.",
+    "production_helper_changes_during_review": []
+  }
+}

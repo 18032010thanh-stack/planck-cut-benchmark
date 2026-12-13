@@ -1,0 +1,287 @@
+{
+  "schema": "V01_YARIS_MATERIAL_R02_NUMERIC_PREFLIGHT",
+  "status": "CANDIDATE_FROZEN_PENDING_GITHUB_F515_F530_NOT_VISUAL_PASS",
+  "module_sha256": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7",
+  "baseline_native_R08_module_sha256": "417e5832b4842b6385d720dca99810ed19883ad63754d49da4adef089b4d302e",
+  "baseline_native_frame": "renders/v01_r08_integrated/frames/frame_000530.png",
+  "baseline_native_png_sha256": "c2ce87d858ed0dbf81387c4850841f89f361a8065770da2f09c428e82eeb2cd7",
+  "prepared_asset_sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2",
+  "local_Blender_executed": false,
+  "body_geometry_UV_normals_camera_path_unchanged": {
+    "unchanged_AST_functions": [
+      "_sha",
+      "_source_name",
+      "_wheel_world",
+      "approach_state",
+      "_world_points",
+      "_verify_prepared",
+      "_split_wheels",
+      "refine_approaching_car"
+    ],
+    "unchanged_AST_constants": [
+      "SOURCE_ORIGIN",
+      "SOURCE_BOUNDS",
+      "NORMALIZATION_SCALE",
+      "NOMINAL_DIMENSIONS_M",
+      "UNIFORM_SCALE",
+      "WHEEL_MATERIAL",
+      "WHEELS"
+    ],
+    "edits_are_material_nodes_image_mask_and_headlamp_material_indices_only": true
+  },
+  "paint": {
+    "multipliers_linear": {
+      "Bonnetunrefunblend1Mtl": [
+        0.035,
+        0.05,
+        0.075,
+        1.0
+      ],
+      "Intbodyunrefunblendbodyunrefunblend1Mtl": [
+        0.09,
+        0.11,
+        0.14,
+        1.0
+      ]
+    },
+    "roughness_masked": 0.34,
+    "coat_weight_masked": 0.12,
+    "existing_paint_masks_unchanged": true,
+    "hood_atlas": {
+      "full_mask_pixels": 80288,
+      "source_linear_rgb_median": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "R08_tinted_linear_rgb_median": [
+        0.3,
+        0.32,
+        0.34
+      ],
+      "R02_tinted_linear_rgb_median": [
+        0.035,
+        0.05,
+        0.075
+      ]
+    },
+    "body_atlas": {
+      "full_mask_pixels": 226584,
+      "source_linear_rgb_median": [
+        0.5394794890121071,
+        0.5394794890121071,
+        0.5394794890121071
+      ],
+      "R08_tinted_linear_rgb_median": [
+        0.1618438467036321,
+        0.17263343648387428,
+        0.1834230262641164
+      ],
+      "R02_tinted_linear_rgb_median": [
+        0.04855315401108964,
+        0.05934274379133178,
+        0.075527128461695
+      ]
+    },
+    "interpretation": "The source bonnet atlas is near-white; the body atlas has gray baked shading. Fixed per-material factors normalize these inputs towards charcoal. This is not a prediction of rendered display RGB or a per-camera recoloring."
+  },
+  "glass": {
+    "cabin_tint_before": [
+      0.26,
+      0.31,
+      0.35,
+      1.0
+    ],
+    "cabin_tint_after": [
+      0.055,
+      0.075,
+      0.105,
+      1.0
+    ],
+    "transmission_ratio_rgb": [
+      0.21153846153846154,
+      0.24193548387096772,
+      0.3
+    ],
+    "cabin_reflection_roughness_before": 0.055,
+    "cabin_reflection_roughness_after": 0.15,
+    "exact_symmetric_Fresnel_unchanged": true,
+    "front_105_and_rear_414_optic_cover_faces_keep_clear_R08_material": true,
+    "cabin_faces": 57
+  },
+  "DRL": {
+    "source": "Author image2 licensed headlamp texture and original front headlamp triangles; no reference film pixels.",
+    "mask_proof": "research/video1/approaching_car_audit/YARIS_R02_DRL_SOURCE_MASK_PROOF.jpg",
+    "mask_proof_sha256": "fcc9bb1b9605135963997cf28d05f587f55726f9cce16e3af0d31ce83a84401e",
+    "source_atlas_paths_top_left_px": [
+      [
+        2.0,
+        [
+          [
+            381,
+            109
+          ],
+          [
+            382,
+            141
+          ],
+          [
+            381,
+            160
+          ],
+          [
+            378,
+            171
+          ],
+          [
+            373,
+            180
+          ],
+          [
+            366,
+            189
+          ],
+          [
+            355,
+            198
+          ],
+          [
+            343,
+            207
+          ],
+          [
+            331,
+            215
+          ],
+          [
+            320,
+            221
+          ]
+        ]
+      ],
+      [
+        2.4,
+        [
+          [
+            373,
+            194
+          ],
+          [
+            374,
+            219
+          ],
+          [
+            375,
+            248
+          ],
+          [
+            375,
+            268
+          ],
+          [
+            372,
+            282
+          ],
+          [
+            366,
+            291
+          ],
+          [
+            355,
+            300
+          ],
+          [
+            342,
+            308
+          ],
+          [
+            329,
+            314
+          ],
+          [
+            316,
+            318
+          ]
+        ]
+      ],
+      [
+        3.6,
+        [
+          [
+            366,
+            296
+          ],
+          [
+            366,
+            325
+          ],
+          [
+            365,
+            350
+          ],
+          [
+            363,
+            369
+          ],
+          [
+            355,
+            384
+          ],
+          [
+            343,
+            393
+          ],
+          [
+            324,
+            398
+          ],
+          [
+            307,
+            402
+          ]
+        ]
+      ]
+    ],
+    "source_triangle_count": 208,
+    "sides": {
+      "left": 104,
+      "right": 104
+    },
+    "shared_atlas_low_fog_triangles_excluded": 4,
+    "source_triangles_sha256": "6baa941589bae0a815ee3bcf9bfcac90e38fb427cc8a291e502e4d988385a746",
+    "mask_float32_top_left_sha256": "6d61e04c5f7fb650cd16b324cd2658136db7ea5b37cb882bc180c3ade6c94db7",
+    "region_pixels_nonzero": 2939,
+    "source_brightness_gated_pixels_nonzero": 1479,
+    "gated_bounds_px": [
+      303,
+      107,
+      381,
+      405
+    ],
+    "whole_atlas_emissive_pixel_fraction": 0.0014104843139648438,
+    "headlamp_rectangle_emissive_pixel_fraction": 0.03502747252747253,
+    "emission_upper_bound": 3.0,
+    "gate_linear": [
+      0.42,
+      0.8
+    ],
+    "outside_headlamp_region_emission_zero": true,
+    "paint_region_emission_zero": true,
+    "image_pixels_bottom_left_vs_GLTF_top_left_numeric_check": true,
+    "mask_native_storage": "One generated Non-Color1024 image, packed with the scene. Eight packed images expected including the seven locked author maps.8-bit storage/linear filtering can change edge values by normal quantization; no exact packed-byte claim.",
+    "headlamp_lens_or_entire_reflector_emissive": false
+  },
+  "official_importer_default_check": {
+    "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/scripts/addons_core/io_scene_gltf2/blender/imp/pbrMetallicRoughness.py",
+    "saved_sha256": "424d0dbb82c23cb09c8296e08302c499a63fc3932ee2b1e1df01fe128a9d465f",
+    "finding": "Source emissiveTexture without emissiveFactor defaults factor[0,0,0]; the importer folds that into strength0. R08 brightness was not an accidentally enabled source emission channel."
+  },
+  "native_required": [
+    "F530 paint/cabin/DRL brightness and shape against reference without geometry/path/camera change.",
+    "F515 small-front optics and source atlas mask do not produce broad glow or fog-lamp emission.",
+    "Saved scene must pack the derived mask and reopen with original maps; material correction is not an asset-wide visual/motion pass."
+  ],
+  "ASSET_READY": false,
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false
+}

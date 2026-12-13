@@ -1,0 +1,177 @@
+{
+  "schema": "V01_R07_DIRTY_GLOBAL_VISUAL_DIAGNOSIS_R01",
+  "mode": "READ_ONLY_ACTUAL_REFERENCE_NATIVE_SEQUENCE_REVIEW",
+  "status": "ENVIRONMENT_VISUAL_NOT_PASS",
+  "source_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "run_id": "49155049712",
+  "attempt": 1,
+  "frames_inspected": [
+    188,
+    191,
+    194,
+    197,
+    200,
+    202,
+    203,
+    206,
+    209,
+    210,
+    212,
+    215,
+    217
+  ],
+  "full_native_frame_identity": {
+    "range": [
+      188,
+      217
+    ],
+    "count": 30,
+    "all_SHA_match_receipts": true,
+    "profile": "432x768 Cycles16 CPU4"
+  },
+  "actual_dirty_revision": "V01_DIRTY_PAINT_RED_GAPS_LOCAL_HOOD_R02",
+  "R03_candidate_not_in_actual_R07": true,
+  "evidence": {
+    "paired_clip": "research/video1/dirty_r07_review/R07_S09_S10_DIRTY_SYNC.mp4",
+    "paired_clip_video_tool_source_ref": "sediment://file_000000006c1c820b871c884628f6777e",
+    "original_video_tool_source_ref": "sediment://file_000000009ab8820bb0dbb42ddb67a945",
+    "paired_board": "research/video1/dirty_r07_review/R07_DIRTY_ACTUAL_COMPARISON.jpg",
+    "receipt_directories": [
+      "receipts_16693523597",
+      "receipts_16694450123"
+    ],
+    "receipt_subset": "research/video1/dirty_r07_review/RECEIPT_SUBSET.json"
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "issue": "Uncalibrated multiple solar sources affect body, wheels, optics and ground together",
+      "observed": "F191\u2013200 native paint and rims are brighter/paler with clean hot reflections; F202\u2013217 preserves the same bright reflective optics and flat bright surrounding ground. Reference has darker inactive lamp bowls, more directional car/ground shading and richer red gaps.",
+      "source_cause_confirmed": "overcast world mixes uncapped licensed HDR solar peak with Nishita sun_disc=True, plus a separate SUN. Golden mode already separates the solar HDR from physical lighting; overcast does not.",
+      "numeric_evidence": {
+        "schema": "V01_R07_MALL_HDR_LIGHTING_READONLY_R01",
+        "source_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+        "hdr_path": "car_references/assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+        "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+        "linear_rgb_max": [
+          71168.0,
+          73216.0,
+          70144.0
+        ],
+        "max_luminance": 72558.7968,
+        "peak_pixel_xy": [
+          1218,
+          239
+        ],
+        "peak_elevation_degrees": 47.900390625,
+        "background_strength": 0.42,
+        "HDR_mix_weight": 0.78,
+        "HDR_tint": [
+          1,
+          0.93,
+          0.82
+        ],
+        "Nishita_mix_weight": 0.22,
+        "Nishita_sun_disc_enabled": true,
+        "explicit_sun_energy": 1.4,
+        "hemisphere_irradiance_raw_HDR_RGB": [
+          4.581285503504498,
+          4.809201270421369,
+          5.183029437434619
+        ],
+        "bright_HDR_region_luma_over10_irradiance_RAW_RGB": [
+          3.383843454189677,
+          3.4049291135748803,
+          3.1019831878337416
+        ],
+        "bright_HDR_region_AFTER_world_tint_mix_strength_RGB": [
+          1.1085471155925382,
+          1.0373729431746317,
+          0.8332919477141536
+        ],
+        "explicit_sun_horizontal_irradiance_RGB": [
+          0.9074421076020021,
+          0.8529955811458818,
+          0.7259536860816016
+        ],
+        "ratio_bright_HDR_to_explicit_SUN_RGB": [
+          1.2216174522934298,
+          1.2161527751187928,
+          1.1478582775878163
+        ],
+        "inference_limit": "Unoccluded horizontal-plane radiance integral; not a native material render, not final irradiance on slanted car panels. Actual object occlusion and Cycles sampling affect results. No claim that every visible difference is caused by this term.",
+        "explicit_sun_declared_angle_parameter_degrees": 38,
+        "explicit_sun_actual_elevation_degrees": 40.403990151987976,
+        "explicit_sun_ray_direction": [
+          0.6636988184713337,
+          -0.3733305853901252,
+          -0.6481729340014301
+        ]
+      },
+      "bounded_next_action": "New S09/S10-only lighting helper: preserve camera/cloud branch, cap solar HDR only in physical lighting, disable duplicate Nishita disc only there, retain one warm SUN. Match its fixed world direction to both source views; no global exposure change.",
+      "certainty": "Multiple-source code/data fact; rendered contribution is a supported inference pending the next native pair."
+    },
+    {
+      "rank": 2,
+      "issue": "Global worn-paint hierarchy is too even and too pale, separate from the local hood island",
+      "observed": "F191\u2013200 the front fender/door and bumper have relatively even small pale speckling on salmon/orange red. Source retains broader deep-red regions, irregular gray/cream scuff bands and darker lower bumper. F202\u2013217 native close-up continues this even grain and regular pale oval; source has a larger irregular scraped structure with directional marks.",
+      "source_cause_confirmed": "R02 global abrasion mixes (.50,.42,.30) into red using fine135/m and crossed155/m structure; runoff and dust add further warm pale coverage. The local hood core is a separate ellipse/incidence mask.",
+      "bounded_next_action": "Judge root R03 after native proof; its muted abrasion, stronger lower grime and regional scraped boundaries address distinct parts. Do not chase the hood alone or lower red base globally to compensate for the lighting defect. Keep native mesh/UV/normal data.",
+      "certainty": "Appearance observed; decomposition follows the exact rendered R02 shader."
+    },
+    {
+      "rank": 3,
+      "issue": "Dirty rims still use clean polished silver response",
+      "observed": "F191\u2013200 the native wheel face/lip flashes as a bright warm metallic mass; reference silver spokes remain individually legible against darker spoke valleys and a duller rim. This is not a request for another rim redesign.",
+      "actual_receipt_values": {
+        "Alu_ext": {
+          "base": [
+            0.47,
+            0.49,
+            0.48
+          ],
+          "metallic": 0.88,
+          "roughness": 0.31,
+          "coat": 0.1
+        },
+        "machined_channel": {
+          "base": [
+            0.34,
+            0.36,
+            0.35
+          ],
+          "metallic": 0.9,
+          "roughness": 0.3
+        },
+        "polished_lip": {
+          "base": [
+            0.66,
+            0.69,
+            0.67
+          ],
+          "metallic": 0.96,
+          "roughness": 0.21
+        }
+      },
+      "source_cause_confirmed": "Dirty and stripped/repair state share polished silver values; body dirt refinement targets only Car_Paint materials.",
+      "bounded_next_action": "After the light correction, if still too bright apply dirty-only deposition/roughness to existing rim surfaces and recesses. Keep silver identity, native source spokes and black cap; preserve clean and repair materials. No blanket black paint or geometry changes.",
+      "certainty": "Material omission is confirmed; magnitude of remaining excess depends on coherent native lighting."
+    },
+    {
+      "rank": 4,
+      "issue": "Mall billboard reads as flat graphic proxies rather than the source photograph",
+      "observed": "F202\u2013217 source poster has photographic people/fabric and hazy tonal variation; native has simplified ink silhouettes, sharp regular slabs/signs and too-clear repeated parking strips.",
+      "source_cause_confirmed": "Actual receipt explicitly says NATIVE_PRINT_LAYOUT_PROXY_PHOTOGRAPHIC_ASSET_UNRESOLVED. Fixed-world planar billboard is physically appropriate, but the printed content is provisional.",
+      "bounded_next_action": "Keep existing world anchoring; a genuinely suitable licensed photographic print is the missing content. Material/lighting can match muted cladding and print contrast but cannot supply missing photographic structure. Do not use reference frames/AI textures or rebuild an unseen interior.",
+      "certainty": "Confirmed unresolved asset/content gap."
+    }
+  ],
+  "guardrails": [
+    "Exclude absent main characters from environment scoring.",
+    "Do not judge material exposure from incoming/outgoing fade frames188\u2013190/200\u2013201.",
+    "R07 diagnostic resolution cannot establish final small-scratch fidelity.",
+    "The dirty lamp emissions are already zero in vehicle.py; bright native optics should not be misdiagnosed as lights left on.",
+    "No shared source, paint, car geometry, camera, exposure or clean-state materials were edited during this review."
+  ],
+  "new_authorized_work_after_review": "One separate mall_lighting_refinement.py candidate, S09/S10 only; root owns integration and dirty shader."
+}

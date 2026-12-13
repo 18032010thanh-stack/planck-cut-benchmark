@@ -2,9 +2,10 @@
 
 The author mesh supplies the observed three-door silhouette, narrow lamps and
 large low intake.  Only rigid normalization, a common world scale, four exact
-wheel partitions and bounded paint/glass shading are changed.  This module is
-not wired into the environment; native GitHub import and F515/F530 comparison
-must precede ASSET_READY.  No reference-image pixels enter this asset.
+wheel partitions and bounded paint/glass shading are changed. Native R08 F530
+proved import, packed maps, wheel partitions and save/reopen. The R02 material
+correction remains a candidate until actual F515/F530 and motion comparison.
+No reference-image pixels enter this asset.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ import re
 from .approach_car_refinement import _sample, _subtree, _mesh_proof
 
 
-VERSION = 'V01_APPROACH_YARIS_CANDIDATE_R01'
+VERSION = 'V01_APPROACH_YARIS_MATERIAL_R02'
 ASSET_ID = 'approaching-yaris-2020'
 GZIP_SHA256 = '3e196d3a273c97acc9ba65bf40cf642c51e9222f4166fe155a89ea13f0879727'
 SOURCE_GLB_SHA256 = 'b32117a9b048e80186cf9ebc55f90d0be2ba92dd7ccc96037ab5da91f88c550f'
@@ -33,7 +34,31 @@ NORMALIZATION_SCALE = .25959596327659984
 NOMINAL_DIMENSIONS_M = (1.9820927038288085,3.995,1.4332500286517247)
 # Inference under the already frozen S23 camera, not an actual vehicle size.
 UNIFORM_SCALE = 1.1766843932616924
-PAINT_MULTIPLIER_LINEAR = (.30,.32,.34,1.)
+# The two licensed atlases have different baked paint values: the separate
+# bonnet is nearly white, while the body panels contain gray baked shading.
+# Fixed material-space factors normalize both towards the observed charcoal;
+# these are not per-camera or per-frame masks. R08's .30/.32/.34 was silver.
+PAINT_MULTIPLIERS_LINEAR = {
+    'Bonnetunrefunblend1Mtl': (.035,.050,.075,1.),
+    'Intbodyunrefunblendbodyunrefunblend1Mtl': (.090,.110,.140,1.),
+}
+PAINT_ROUGHNESS = .34
+PAINT_COAT_WEIGHT = .12
+CABIN_TRANSMISSION_TINT = (.055,.075,.105,1.)
+CABIN_REFLECTION_ROUGHNESS = .15
+DRL_EMISSION_STRENGTH = 3.0
+# Existing white light-guide strips in the author's image2 atlas, in its
+# top-left pixel convention. Their licensed texture supplies the final fine
+# luminance gate; the broad reflectors, badges and lower fog lamps stay dark.
+DRL_ATLAS_PATHS = (
+    (2.0, ((381,109),(382,141),(381,160),(378,171),(373,180),
+           (366,189),(355,198),(343,207),(331,215),(320,221))),
+    (2.4, ((373,194),(374,219),(375,248),(375,268),(372,282),
+           (366,291),(355,300),(342,308),(329,314),(316,318))),
+    (3.6, ((366,296),(366,325),(365,350),(363,369),(355,384),
+           (343,393),(324,398),(307,402))),
+)
+DRL_BRIGHTNESS_RANGE_LINEAR = (.42,.80)
 WHEEL_MATERIAL = 'Whbodyunrefunblend1004bodyunrefunblend10041Mtl'
 WHEELS = {
     'rear_left': {'centre':(.770015474815226,1.3927332223516578,.30394973271815606),
@@ -201,18 +226,119 @@ def _split_wheels(wheel,root):
     return created,records
 
 
+def _drl_mask_values():
+    """Small derived region mask from licensed atlas features, not film pixels."""
+    import numpy as np
+    yy,xx=np.mgrid[40:417,282:394]
+    points=np.stack((xx+.5,yy+.5),axis=-1).astype(np.float64)
+    region=np.zeros(xx.shape,dtype=np.float64)
+    for radius,path in DRL_ATLAS_PATHS:
+        distance=np.full(xx.shape,np.inf)
+        for start,end in zip(path,path[1:]):
+            start=np.asarray(start,dtype=float);delta=np.asarray(end,dtype=float)-start
+            t=np.clip(np.sum((points-start)*delta,axis=-1)/np.dot(delta,delta),0.,1.)
+            nearest=start+t[...,None]*delta
+            distance=np.minimum(distance,np.linalg.norm(points-nearest,axis=-1))
+        region=np.maximum(region,np.clip((radius+.60-distance)/1.20,0.,1.))
+    values=np.zeros((1024,1024),dtype=np.float32)
+    values[40:417,282:394]=region.astype(np.float32)
+    return values
+
+
+def _source_drl_material(objects,body_material):
+    """Use existing headlamp triangles/UVs; only the author's guide strips emit."""
+    import bpy
+    import numpy as np
+    values=_drl_mask_values()
+    mask_name='Yaris licensed atlas DRL region R02'
+    image=bpy.data.images.get(mask_name)
+    mask_sha=hashlib.sha256(values.astype('<f4').tobytes()).hexdigest()
+    if image is None:
+        image=bpy.data.images.new(mask_name,width=1024,height=1024,alpha=False,float_buffer=False)
+        image.colorspace_settings.name='Non-Color'
+        # Image.pixels starts at the bottom; atlas paths above start at the top.
+        rgba=np.ones((1024,1024,4),dtype=np.float32)
+        rgba[:,:,:3]=np.flipud(values)[:,:,None]
+        image.pixels.foreach_set(rgba.ravel())
+        image.update();image.pack()
+        image['licensed_atlas_region_sha256']=mask_sha
+        image['source_asset_id']=ASSET_ID
+        image['source_pixels_from_reference_video']=False
+    elif image.get('licensed_atlas_region_sha256')!=mask_sha:
+        raise RuntimeError('Yaris DRL region cache differs from the locked source-atlas paths')
+    drl=body_material.copy();drl.name='Yaris existing source DRL guides only'
+    nodes,links=drl.node_tree.nodes,drl.node_tree.links
+    shaders=[n for n in nodes if n.type=='BSDF_PRINCIPLED']
+    if len(shaders)!=1:raise RuntimeError('Expected one source Yaris DRL Principled shader')
+    shader=shaders[0]
+    color=shader.inputs['Base Color'].links[0].from_socket
+    for socket_name in ('Emission Color','Emission Strength'):
+        for link in list(shader.inputs[socket_name].links):links.remove(link)
+    shader.inputs['Emission Color'].default_value=(.93,.97,1.,1.)
+    source_brightness=nodes.new('ShaderNodeRGBToBW')
+    source_brightness.label='Only bright existing source light-guide texels'
+    links.new(color,source_brightness.inputs[0])
+    gate=nodes.new('ShaderNodeMapRange');gate.clamp=True
+    gate.inputs['From Min'].default_value=DRL_BRIGHTNESS_RANGE_LINEAR[0]
+    gate.inputs['From Max'].default_value=DRL_BRIGHTNESS_RANGE_LINEAR[1]
+    gate.inputs['To Min'].default_value=0.;gate.inputs['To Max'].default_value=1.
+    links.new(source_brightness.outputs[0],gate.inputs['Value'])
+    mask=nodes.new('ShaderNodeTexImage');mask.image=image;mask.interpolation='Linear';mask.extension='EXTEND'
+    mask.label='Derived region of licensed atlas light guides; no film pixels'
+    uv=nodes.new('ShaderNodeTexCoord');links.new(uv.outputs['UV'],mask.inputs['Vector'])
+    multiply=nodes.new('ShaderNodeMath');multiply.operation='MULTIPLY'
+    links.new(mask.outputs['Color'],multiply.inputs[0]);links.new(gate.outputs['Result'],multiply.inputs[1])
+    strength=nodes.new('ShaderNodeMath');strength.operation='MULTIPLY';strength.inputs[1].default_value=DRL_EMISSION_STRENGTH
+    links.new(multiply.outputs[0],strength.inputs[0]);links.new(strength.outputs[0],shader.inputs['Emission Strength'])
+    counts={'left':0,'right':0};selected=[]
+    for obj in objects:
+        if obj.type!='MESH' or body_material not in list(obj.data.materials):continue
+        source_index=list(obj.data.materials).index(body_material)
+        uv_layer=obj.data.uv_layers.active
+        if uv_layer is None:raise RuntimeError('Yaris headlamp source UVs are required')
+        faces=[]
+        for poly in obj.data.polygons:
+            if poly.material_index!=source_index:continue
+            points=[obj.matrix_world@obj.data.vertices[i].co for i in poly.vertices]
+            pixels=[(uv_layer.data[i].uv.x*1024,(1-uv_layer.data[i].uv.y)*1024)for i in poly.loop_indices]
+            if (max(p.y for p in points)<-1.25 and min(p.z for p in points)>.60
+                and max(p.z for p in points)<.90 and min(u[0] for u in pixels)>280
+                and max(u[0] for u in pixels)<394 and min(u[1] for u in pixels)>39
+                and max(u[1] for u in pixels)<417):
+                faces.append(poly)
+                counts['left' if sum(p.x for p in points)>0 else 'right']+=1
+        if faces:
+            index=len(obj.data.materials);obj.data.materials.append(drl)
+            for poly in faces:poly.material_index=index
+            selected.append({'object':obj.name,'source_headlamp_triangles':len(faces)})
+    if counts!={'left':104,'right':104}:
+        raise RuntimeError('Yaris source headlamp DRL material partition differs from the 208-triangle atlas audit')
+    return {'source':'Intbody original headlamp atlas and source triangles',
+        'change':'Existing white guide strips only emit; reflectors and optical covers are not emissive',
+        'source_headlamp_triangles':208,'sides':counts,'objects':selected,
+        'atlas_region_float_sha256':mask_sha,'atlas_region_nonzero_pixels':int(np.count_nonzero(values)),
+        'atlas_region_paths_top_left_px':DRL_ATLAS_PATHS,
+        'licensed_texture_luminance_gate_linear':list(DRL_BRIGHTNESS_RANGE_LINEAR),
+        'emission_strength_upper_bound':DRL_EMISSION_STRENGTH,
+        'geometry_uv_and_normals_unchanged':True,'reference_pixels_used':False,
+        'status':'CANDIDATE_PENDING_NATIVE_F515_F530'}
+
+
 def _material_candidates(objects):
     """Retain author atlases; recolor only their visible paint region."""
     from .vehicle import _thin_glass
     materials={slot.material for obj in objects if obj.type=='MESH'
                for slot in obj.material_slots if slot.material}
-    records=[]
-    for material in materials:
+    records=[];body_material=None
+    for material in sorted(materials,key=lambda value:value.name):
         name=_source_name(material.name)
         if name=='Glass1Mtl':
             clear=material.copy();clear.name='Yaris original optical covers clear glass'
             _thin_glass(clear,(.985,.99,1.,1.))
-            _thin_glass(material,(.26,.31,.35,1.))
+            _thin_glass(material,CABIN_TRANSMISSION_TINT)
+            reflections=[n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED']
+            if len(reflections)!=1:raise RuntimeError('Yaris cabin thin glass must retain one reflection lobe')
+            reflections[0].inputs['Roughness'].default_value=CABIN_REFLECTION_ROUGHNESS
             counts={'front_optics':0,'rear_optics':0,'cabin_windows':0}
             for obj in objects:
                 if obj.type!='MESH' or material not in list(obj.data.materials):continue
@@ -230,8 +356,12 @@ def _material_candidates(objects):
                     if component!='cabin_windows':poly.material_index=clear_index
             if counts!={'front_optics':105,'rear_optics':414,'cabin_windows':57}:
                 raise RuntimeError('Yaris clear optical covers/window partition differs from source islands')
-            records.append({'source':name,'change':'symmetric thin-sheet tinted glass',
+            records.append({'source':name,'change':'symmetric thin-sheet dark cool cabin glass; clear optics unchanged',
                 'reason':'Original alpha-blend glass omitted metallicFactor, whose glTF default is one.',
+                'cabin_transmission_tint_linear':list(CABIN_TRANSMISSION_TINT),
+                'cabin_reflection_roughness':CABIN_REFLECTION_ROUGHNESS,
+                'clear_optical_cover_tint_linear':[.985,.99,1.,1.],
+                'clear_optical_cover_roughness':.055,
                 'source_geometry_preserved':True,'source_glass_face_partition':counts,
                 'headlamp_and_tail_covers':'separate untinted clear sheet on original lens triangles'})
             continue
@@ -242,6 +372,8 @@ def _material_candidates(objects):
         if len(shaders)!=1 or len(shaders[0].inputs['Base Color'].links)!=1:
             raise RuntimeError('Yaris paint must retain its one source atlas-to-Principled chain')
         shader=shaders[0];link=shader.inputs['Base Color'].links[0];source=link.from_socket
+        if name.startswith('Intbody'):body_material=material
+        source_roughness=float(shader.inputs['Roughness'].default_value)
         links.remove(link)
         luminance=nodes.new('ShaderNodeRGBToBW');links.new(source,luminance.inputs[0])
         # Bright source paint is recolored, while low-value grille, window,
@@ -264,20 +396,32 @@ def _material_candidates(objects):
             mask=both.outputs[0]
         color=nodes.new('ShaderNodeMixRGB');color.blend_type='MULTIPLY'
         links.new(mask,color.inputs[0]);links.new(source,color.inputs[1])
-        color.inputs[2].default_value=PAINT_MULTIPLIER_LINEAR
+        multiplier=PAINT_MULTIPLIERS_LINEAR[name]
+        color.inputs[2].default_value=multiplier
         links.new(color.outputs[0],shader.inputs['Base Color'])
         # Only the same paint mask gains a mild metallic/clear-coat response;
         # the atlas' interior and lamp region is not globally polished.
         metal=nodes.new('ShaderNodeMath');metal.operation='MULTIPLY';metal.inputs[1].default_value=.15
         links.new(mask,metal.inputs[0]);links.new(metal.outputs[0],shader.inputs['Metallic'])
         if 'Coat Weight' in shader.inputs:
-            coat=nodes.new('ShaderNodeMath');coat.operation='MULTIPLY';coat.inputs[1].default_value=.28
+            coat=nodes.new('ShaderNodeMath');coat.operation='MULTIPLY';coat.inputs[1].default_value=PAINT_COAT_WEIGHT
             links.new(mask,coat.inputs[0]);links.new(coat.outputs[0],shader.inputs['Coat Weight'])
+        if shader.inputs['Roughness'].links:
+            raise RuntimeError('Yaris source paint roughness unexpectedly gained a texture')
+        rough_delta=nodes.new('ShaderNodeMath');rough_delta.operation='MULTIPLY'
+        rough_delta.inputs[1].default_value=PAINT_ROUGHNESS-source_roughness
+        links.new(mask,rough_delta.inputs[0])
+        rough=nodes.new('ShaderNodeMath');rough.operation='ADD';rough.inputs[1].default_value=source_roughness
+        links.new(rough_delta.outputs[0],rough.inputs[0]);links.new(rough.outputs[0],shader.inputs['Roughness'])
         records.append({'source':name,'change':'source atlas paint tint only',
-            'linear_rgb_multiplier':list(PAINT_MULTIPLIER_LINEAR[:3]),
+            'linear_rgb_multiplier':list(multiplier[:3]),
+            'paint_only_roughness':PAINT_ROUGHNESS,'paint_only_coat_weight':PAINT_COAT_WEIGHT,
+            'unmasked_source_roughness_preserved':source_roughness,
             'preserved_source_uv_and_images':True,'headlamp_atlas_region_excluded':name.startswith('Intbody'),
             'native_material_appearance_pending':True})
-    if len(records)!=3:raise RuntimeError('Expected exactly glass, hood and shared body material adaptations')
+    if len(records)!=3 or body_material is None:
+        raise RuntimeError('Expected exactly glass, hood and shared body material adaptations')
+    records.append(_source_drl_material(objects,body_material))
     return records
 
 

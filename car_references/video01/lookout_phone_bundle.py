@@ -376,6 +376,136 @@ def _extend_native_supports(context, common):
     return {'hidden_obsolete_extensions': removed, 'native_supports': rows}
 
 
+def _shared_road_profile(distance):
+    """Fixed cross-street level, then the retained distant planted hillside.
+
+    R08's camera-compensated grade made the actual asphalt rise0.86m across
+    7.4m and project as a broad gray wall. Road level is independently inferred
+    from the unobscured source curb bands in both cuts; it does not inherit a
+    background-image projection correction. Original far bases resume at35m.
+    """
+    keys = ((7.2, 0.), (13.5, 0.), (26., 0.), (26.2, .16),
+            (28.2, .16), (32., .80), (35., _new_ground_level(4, 35.)))
+    if distance <= keys[0][0]:
+        return 0.
+    for (a, za), (b, zb) in zip(keys, keys[1:]):
+        if distance <= b:
+            return za+(zb-za)*(distance-a)/(b-a)
+    return _new_ground_level(4, distance)
+
+
+def _refine_shared_road(context, common):
+    """Replace only the failed shared street, curb and near fence/post layer.
+
+    Main cameras,20cm phone poses, signboards, distant houses/trees, terrace
+    contact atZ0 and light/material settings outside this layer are untouched.
+    All new geometry is fixed in the F82 world basis and reused by S06.
+    """
+    import bpy
+    from mathutils import Vector
+    scene = bpy.context.scene
+    old = bpy.data.objects.get('S04 context descending apron road and shoulder')
+    post = bpy.data.objects.get('S04 context bare timber post')
+    if old is None or old.type != 'MESH' or len(old.data.materials) != 3 or post is None:
+        raise RuntimeError('Shared road refinement requires its original native factory layer')
+    bpy.context.view_layer.update()
+    protected = {obj.name: tuple(v for row in obj.matrix_world for v in row)
+                 for obj in scene.objects
+                 if obj.type == 'CAMERA' or obj.get('joint_lookout_bundle_group')}
+    origin, right, _, _, forward = context.anchor_basis(4)
+    origin, right, forward = map(tuple, (origin, right, forward))
+    source_bounds = [list(old.matrix_world@Vector(corner)) for corner in old.bound_box]
+    hide_prefixes = ('S04 context roadside curb', 'S04 context yellow curb segment',
+                     'S04 context road centre dash', 'S04 context fence ')
+    hidden = []
+    for obj in scene.objects:
+        if obj == old or obj == post or obj.name.startswith(hide_prefixes):
+            obj.hide_render = True; hidden.append(obj.name)
+    paving, _, shoulder = list(old.data.materials)
+    asphalt = context._s04_weathered_surface(
+        common, 'Joint lookout matte weathered cross street',
+        (.028, .023, .017), (.065, .052, .034), .9, .95)
+    shader = next(node for node in asphalt.node_tree.nodes if node.type == 'BSDF_PRINCIPLED')
+    shader.inputs['Specular IOR Level'].default_value = .14
+    grass = context._s04_weathered_surface(
+        common, 'Joint lookout low planted roadside bank',
+        (.025, .037, .005), (.11, .067, .015), .28, 1.)
+    vertices, faces, indices = [], [], []
+    bands = ((7.2, 13.5, 0), (13.5, 26., 1), (26., 26.2, 2),
+             (26.2, 28.2, 2), (28.2, 32., 3), (32., 35., 3),
+             (35., 52., 2), (52., 75., 2))
+    for near, far, material in bands:
+        points = [context._point((origin[0], origin[1], 0.), right, forward,
+                                 x, depth, _shared_road_profile(depth))
+                  for x, depth in ((-110., near), (110., near), (110., far), (-110., far))]
+        context._append_quad(vertices, faces, indices, points, material)
+    road = context._mesh(common, 'Joint lookout level cross street and planted verge',
+                         vertices, faces, indices, [paving, asphalt, shoulder, grass])
+    road['lookout_context_scope'] = 'S04_S06_SHARED'
+    road['world_space_fixed'] = True
+    curb = bpy.data.materials.get('Lookout old pale curb')
+    yellow = bpy.data.materials.get('Lookout curb faded yellow')
+    if curb is None or yellow is None:
+        raise RuntimeError('Observed shared curb materials missing')
+    curb_rows = []
+    for label, depth in (('near', 13.40), ('far', 26.10)):
+        ob = context._local_box(common, 4, 'Joint lookout '+label+' roadside curb',
+                                0., depth, .07, (70., .20, .18), curb, .012)
+        ob['lookout_context_scope'] = 'S04_S06_SHARED'
+        # Source shows worn yellow sections on the camera-facing curb faces.
+        # Use native thin paint volumes, not reference textures or an overlay.
+        for x in range(-21, 25, 3):
+            context._local_box(common, 4, 'Joint lookout '+label+' worn curb paint',
+                               x, depth-.108, .07, (1.30, .018, .14), yellow, .003)
+        curb_rows.append({'object': ob.name, 'depth_m': depth, 'top_z_m': .16})
+    # The old17m fence and bare pole would now be in the roadway. Put this
+    # observed layer on its far verge. Retain the bare pole's F82 top ray and
+    # angular shaft width; its source height/depth were never measured units.
+    fence_depth = 28.25
+    fence_scale = fence_depth/17.
+    configured_ground = context._ground_level
+    try:
+        context._ground_level = lambda shot, distance: _shared_road_profile(distance) if shot == 4 else configured_ground(shot, distance)
+        fence = context._picket_fence(common, 4, fence_depth,
+                                      fence_scale, 9.*fence_scale, 2.10)
+    finally:
+        context._ground_level = configured_ground
+    bounds = [post.matrix_world@Vector(corner) for corner in post.bound_box]
+    old_top = Vector((post.matrix_world.translation.x, post.matrix_world.translation.y,
+                      max(point.z for point in bounds)))
+    anchor = Vector(origin)
+    old_depth = sum((old_top[i]-anchor[i])*forward[i] for i in range(3))
+    if not 16.9 < old_depth < 17.1:
+        raise RuntimeError('Observed bare timber post no longer matches the audited17m layer')
+    factor = fence_depth/old_depth
+    top = anchor+(old_top-anchor)*factor
+    base = Vector((top.x, top.y, _shared_road_profile(fence_depth)))
+    replacement_post = common.rod('Joint lookout bare timber verge post', base, top,
+                                  .135*factor, post.data.materials[0], vertices=8)
+    replacement_post['lookout_context_scope'] = 'S04_S06_SHARED'
+    bpy.context.view_layer.update()
+    if any(tuple(v for row in bpy.data.objects[name].matrix_world for v in row) != matrix
+           for name, matrix in protected.items()):
+        raise RuntimeError('Shared street correction moved a camera or calibrated signboard')
+    return {'schema': 'V01_S04_S06_SHARED_ROAD_R08_NATIVE_REPAIR_R01',
+            'prior_status': 'R08_VISUAL_FAIL_BROAD_GRAY_RISING_ASPHALT',
+            'old_native_surface_bounds': source_bounds, 'hidden_old_layer': sorted(hidden),
+            'old_asphalt_depth_z_m': [[10.4, _new_ground_level(4, 10.4)], [17.8, _new_ground_level(4, 17.8)]],
+            'new_road_depth_m': [13.5, 26.], 'new_road_surface_z_m': 0.,
+            'new_ground_profile_m': [[d, _shared_road_profile(d)] for d in [0., 7.2, 13.5, 26., 26.2, 28.2, 32., 35., 52., 75.]],
+            'curbs': curb_rows, 'fence_on_far_verge': fence,
+            'bare_post': {'old_top_world_m': list(old_top), 'new_top_world_m': list(top),
+                          'new_base_world_m': list(base), 'fixed_F82_top_ray_preserved': True,
+                          'depth_scale_inferred': factor},
+            'reference_visible_road_bands_px_at1080': {'F82_right': [1100, 1140], 'F114_left': [1400, 1480]},
+            'road_depth_and_width_are_inferences': True,
+            'protected_camera_and_native_sign_matrices_unchanged': True,
+            'physical_phone_camera_contact_data_unchanged': True,
+            'far_geometry_and_grade_from35m_preserved': True,
+            'no_new_asset_or_reference_pixels': True,
+            'status': 'CANDIDATE_PENDING_NATIVE_R09_82_114_AND_CLIP', 'quality_pass': False}
+
+
 def build_shared_context(frame, shot, camera):
     """Replace build_lookout_context for4/6; original common.lookout runs first.
 
@@ -429,6 +559,7 @@ def build_shared_context(frame, shot, camera):
         if terrace is None:
             raise RuntimeError('Missing native shared parking terrace')
         terrace.location.z = -.08  # Native .16m-thick slab has its contact surface at Z0.
+        street_refinement = _refine_shared_road(context, common)
         supports = _extend_native_supports(context, common)
     finally:
         context.ANCHOR_CAMERAS[4] = old_anchor
@@ -436,12 +567,14 @@ def build_shared_context(frame, shot, camera):
         context._roadside_context = old_roadside
         _CONTEXT_BUILDING = False
     recipe = {'anchor': _fixed_anchor(), 'sign_matrices': _DATA['sign_transforms'],
-              'grade_m': [[d, _new_ground_level(4, d)] for d in [0., 7.2, 10.4, 17., 17.8, 35., 52., 74., 850.]]}
+              'grade_m': [[d, _shared_road_profile(d)] for d in [0., 7.2, 13.5, 26., 26.2, 28.2, 32., 35., 52., 74., 850.]],
+              'street_refinement': street_refinement['schema']}
     result = {'schema': SCHEMA, 'applied': True, 'shot': shot, 'frame_zero_based': int(frame),
               'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'fixed_world_layout_sha256': hashlib.sha256(json.dumps(recipe, sort_keys=True).encode()).hexdigest(),
               'fixed_world_layout': recipe, 'native_sign_adjustments': signs,
               'support_contacts': supports, 'existing_native_factory': existing,
+              'shared_road_native_refinement': street_refinement,
               'shared_world_layout_shots': [4, 6], 'camera_parented_objects': False,
               'original_context_configuration_restored': context.ANCHOR_CAMERAS[4] is old_anchor and context._ground_level is old_ground and context._roadside_context is old_roadside,
               'other_shots_including_F101_unchanged': True, 'reference_texture_used': False,

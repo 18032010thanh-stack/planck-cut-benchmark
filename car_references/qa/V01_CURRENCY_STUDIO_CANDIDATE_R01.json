@@ -1,0 +1,210 @@
+{
+  "schema": "V01_CURRENCY_STUDIO_AND_SELECTED_FOLDS_R01",
+  "status": "NUMERIC_CANDIDATE_PENDING_GITHUB_NATIVE_CANARY",
+  "basis": "R07 complete21frame same-timestamp comparison reviewed at12FPS; original21 source samples available. R07 paper too pale/warm/flat and upper-left Washington card wrong after390; selected pose families inferred through occlusions.",
+  "baseline_source": "3bb9c6d3498040c9a1e2294ca225a629f9142bdf",
+  "native_baseline_run": 49155049712,
+  "changes": [
+    "Shared camera-space matte studio response driven by actual native normals, uniform across all notes",
+    "Two persistent folded-note families, no global engraving swap",
+    "Preserve original muted-green scan information with25percent desaturation instead of complete monochrome"
+  ],
+  "preserved": [
+    "38 persistent note IDs",
+    "six pose holds",
+    "paper opacity and all SOLD outputs",
+    "source scan bytes",
+    "All other12hero families and their existing descendants",
+    "camera/world/exposure",
+    "same-beauty Cryptomatte16 title occlusion"
+  ],
+  "changed_parent_families": [
+    "middle_downward",
+    "upper_left_dark"
+  ],
+  "minimum_camera_depth_m_at_S18_gate": 0.2488120851730452,
+  "studio_key_camera": [
+    -0.2515773027133138,
+    0.855362829225267,
+    0.4528391448839649
+  ],
+  "ambient": 0.018,
+  "key_gain": 1.8,
+  "representative_normal_checks": [
+    {
+      "frame": 384,
+      "note": "middle_downward",
+      "central_normal_camera": [
+        0.35237082031453343,
+        -0.4935794576446987,
+        -0.7951189370037843
+      ],
+      "central_studio_response": 1.5856182024874041,
+      "profile": "end_fold",
+      "rotation": [
+        2.49,
+        0.0,
+        0.6200000000000001
+      ]
+    },
+    {
+      "frame": 384,
+      "note": "upper_left_dark",
+      "central_normal_camera": [
+        0.419836535633201,
+        -0.6150408186818445,
+        0.6674294529781245
+      ],
+      "central_studio_response": 0.018,
+      "profile": "crease",
+      "rotation": [
+        0.8400000000000001,
+        0.009999999999999981,
+        0.5900000000000001
+      ]
+    },
+    {
+      "frame": 390,
+      "note": "middle_downward",
+      "central_normal_camera": [
+        -0.06675695451348934,
+        -0.2135782115891155,
+        -0.9746424249736305
+      ],
+      "central_studio_response": 1.11104742791623,
+      "profile": "end_fold",
+      "rotation": [
+        2.95,
+        0.12,
+        0.25
+      ]
+    },
+    {
+      "frame": 390,
+      "note": "upper_left_dark",
+      "central_normal_camera": [
+        -0.3129878739555772,
+        -0.8630480444933348,
+        0.396467733432367
+      ],
+      "central_studio_response": 0.018,
+      "profile": "crease",
+      "rotation": [
+        1.16,
+        0.12,
+        -0.4
+      ]
+    },
+    {
+      "frame": 393,
+      "note": "middle_downward",
+      "central_normal_camera": [
+        0.22228409995449694,
+        -0.867733349438806,
+        0.44455439844762584
+      ],
+      "central_studio_response": 0.018,
+      "profile": "end_fold",
+      "rotation": [
+        1.1,
+        0.19999999999999996,
+        0.1499999999999999
+      ]
+    },
+    {
+      "frame": 393,
+      "note": "upper_left_dark",
+      "central_normal_camera": [
+        -0.43185931332043254,
+        -0.8284943364368961,
+        0.356503391274742
+      ],
+      "central_studio_response": 0.018,
+      "profile": "crease",
+      "rotation": [
+        1.2,
+        0.18,
+        -0.55
+      ]
+    },
+    {
+      "frame": 396,
+      "note": "middle_downward",
+      "central_normal_camera": [
+        -0.10826553323544291,
+        -0.9342501730932264,
+        0.3397869750130538
+      ],
+      "central_studio_response": 0.018,
+      "profile": "end_fold",
+      "rotation": [
+        1.2199999999999998,
+        0.1499999999999999,
+        -0.16999999999999993
+      ]
+    },
+    {
+      "frame": 396,
+      "note": "upper_left_dark",
+      "central_normal_camera": [
+        -0.15589933382427135,
+        -0.9342806943659009,
+        0.3206477535369905
+      ],
+      "central_studio_response": 0.018,
+      "profile": "crease",
+      "rotation": [
+        1.24,
+        0.16000000000000003,
+        -0.21999999999999997
+      ]
+    },
+    {
+      "frame": 399,
+      "note": "middle_downward",
+      "central_normal_camera": [
+        -0.06183778292927356,
+        -0.983653996868523,
+        0.16911801514614525
+      ],
+      "central_studio_response": 0.018,
+      "profile": "end_fold",
+      "rotation": [
+        1.4,
+        0.10000000000000009,
+        -0.08000000000000007
+      ]
+    },
+    {
+      "frame": 399,
+      "note": "upper_left_dark",
+      "central_normal_camera": [
+        -0.04779995978297531,
+        -0.9679911007972705,
+        0.24639073160740949
+      ],
+      "central_studio_response": 0.018,
+      "profile": "crease",
+      "rotation": [
+        1.32,
+        0.12,
+        -0.07999999999999996
+      ]
+    }
+  ],
+  "source_api_evidence": [
+    "https://docs.blender.org/manual/en/4.3/render/shader_nodes/vector/transform.html",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/geometry.h"
+  ],
+  "limitations": [
+    "No inter-paper cast shadows are added",
+    "Banknote identities across dense overlaps are authored hypotheses",
+    "Native image/motion proof required; no visual pass asserted"
+  ],
+  "module_hashes": {
+    "currency_motion.py": "ad6792ed2ea0681de3efd434f380e9d77f8c7a4fe81b755b87a39a3b9dc46e76",
+    "currency_studio.py": "4323290dc6a7f1b6674572049b0c91347e3d03665ca4f051e44681a9a27ba4db"
+  },
+  "native_baseline_source": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "baseline_source_relation": "currency.py and currency_motion.py identical at the native R07 source and R08 integration parent"
+}

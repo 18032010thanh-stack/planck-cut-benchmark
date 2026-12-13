@@ -1,0 +1,124 @@
+{
+  "schema": "V01_SOURCE_DISPLAY_FADE_R01",
+  "status": "LOCAL_FINISHING_PIXEL_CHECK_PASS_NATIVE_GITHUB_VISUAL_PENDING",
+  "finding": "Generic3frame scene-exposure fades were not equivalent to source edit opacity. Actual R07F336 proved visible mismatch.",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "observations": {
+    "roi_original1080": [
+      200,
+      100,
+      880,
+      230
+    ],
+    "source_display_luma_S09_188_to192": [
+      30.0,
+      62.2,
+      94.7,
+      126.6,
+      158.7
+    ],
+    "source_display_luma_S17_335_to342": [
+      16.7,
+      36.5,
+      54.9,
+      72.6,
+      91.4,
+      108.8,
+      127.8,
+      144.8
+    ],
+    "source_S10_202_to205": [
+      110.0,
+      109.8,
+      110.1,
+      110.1
+    ],
+    "interpretation": "Equal display-space increments support rational alpha ramps; small residuals include moving image content, codec quantization and black pedestal. Not an exact per-pixel source reconstruction."
+  },
+  "alpha_by_frame": {
+    "184": 0.6666666666666666,
+    "185": 0.3333333333333333,
+    "188": 0.2,
+    "189": 0.4,
+    "190": 0.6,
+    "191": 0.8,
+    "219": 0.5,
+    "234": 0.5,
+    "249": 0.3333333333333333,
+    "250": 0.6666666666666666,
+    "260": 0.6666666666666666,
+    "261": 0.3333333333333333,
+    "264": 0.3333333333333333,
+    "265": 0.6666666666666666,
+    "276": 0.5,
+    "279": 0.5,
+    "293": 0.2,
+    "294": 0.4,
+    "295": 0.6,
+    "296": 0.8,
+    "331": 0.6666666666666666,
+    "332": 0.3333333333333333,
+    "335": 0.125,
+    "336": 0.25,
+    "337": 0.375,
+    "338": 0.5,
+    "339": 0.625,
+    "340": 0.75,
+    "341": 0.875
+  },
+  "explicit_black_frames": [
+    186,
+    187,
+    201,
+    218,
+    233,
+    247,
+    248,
+    262,
+    263,
+    277,
+    278,
+    291,
+    292,
+    333,
+    334
+  ],
+  "other_frames_alpha": 1,
+  "ordering": [
+    "Native Blender beauty with scene exposure fade1",
+    "NativePNG display transform",
+    "FFmpeg scalarRGBopacity",
+    "Original independent native title overlay"
+  ],
+  "local_probe": {
+    "input_native_frame": 336,
+    "input_source_sha": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+    "alpha": 0.25,
+    "pixel_max_error_vs_floor_uint8_multiply": 0.0,
+    "dimensions_unchanged": true,
+    "alpha1_byte_identity": true,
+    "receipt": {
+      "applied": true,
+      "alpha": 0.25,
+      "space": "Blender display-encoded RGB8",
+      "order": "Native beauty after display transform; multiply RGB; then unchanged native title overlay",
+      "input_sha256": "bbbc6d706d3ce85c092b9394fa356af79bf5816f8d9a3ac63c2dfc3cd80bae78",
+      "output_sha256": "89fc7229a37e3b46c85ef6ae2708c536cf5bc8598d2ce96699a3bebbaa355662",
+      "module_sha256": "062eef76cc6bf1e417432e05777c5ea1a632e96746d26a3cee4e19d5efe7195c",
+      "reference_pixels_used": false,
+      "status": "EXACT_SCALAR_FINISHING_PENDING_NATIVE_VISUAL_QA"
+    },
+    "not_a_new_blender_render": true
+  },
+  "money_mask_contract": "Currency frames383\u2013400 allalpha1; fail closed if a future non1fade overlaps active same-beauty mask",
+  "native_canary_required": [
+    188,
+    202,
+    336
+  ],
+  "visual_pass": false,
+  "limits": [
+    "Beachs331/332 active sunset changes brightness concurrently; rational2/3,1/3remain bounded edit reconstruction",
+    "Allsourceaudio and timestamps unchanged"
+  ]
+}

@@ -226,13 +226,8 @@ def _shot(frame):
 
 
 def _fade_for(frame, row):
-    number,start,end,_,_ = row
-    fade = 1.
-    if number in {9,10,11,12,13,14,15,16,17}:
-        fade = min(fade,_clamp((frame-start+1)/3.0))
-    if number in {8,9,10,11,12,13,14,15,16}:
-        fade = min(fade,_clamp((end-frame+1)/2.5))
-    return fade
+    from .transition_fades import reference_display_fade
+    return reference_display_fade(frame)
 
 
 def _interaction(name, location, shot, start, end, parent=None, role=None):
@@ -540,14 +535,22 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     extras={}
     smoke=[]
     if shot==1:
-        # R04 roof/lower-door were 146/167 native pixels too low.  The
-        # lower aim retains the side azimuth and car scale while correcting
-        # both observed boundaries together.
-        camera_location=(3.7,-.12+u*.18,1.30);target=(0,-.18+u*.18,.97);lens=44
+        from .opening_tracking_motion import opening_motion_state
+        opening_state=opening_motion_state(frame)
+        position=opening_state['position'];yaw=opening_state['yaw']
+        spin=opening_state['wheel_spin'];steer=opening_state['steer']
+        camera_location=opening_state['camera_location'];target=opening_state['target']
+        lens=opening_state['lens'];roll=opening_state['roll'];shift_y=opening_state['shift_y']
+        receipt['opening_coupled_camera_vehicle_state']=opening_state
     elif shot==2:
-        position=(.30*(1-_ease(u)),.82*(1-_ease(u)),0)
-        yaw=_lerp(-.17,-.07,_ease(u));spin=.82*_ease(u)/.3208;steer=-.10*(1-u)
-        camera_location=(2.6,6.5,1.90);target=(0,.05,1.08);lens=35
+        from .location_rear_lookout import camera_pose,vehicle_pose
+        rear_camera=camera_pose(frame);rear_vehicle=vehicle_pose(frame)
+        position=rear_vehicle['location'];yaw=rear_vehicle['yaw']
+        spin=rear_vehicle['wheel_spin'];steer=rear_vehicle['steer']
+        camera_location=rear_camera['location'];target=rear_camera['target']
+        lens=rear_camera['lens'];roll=rear_camera['roll'];shift_y=rear_camera['shift_y']
+        focus=rear_camera['focus']
+        receipt['rear_lookout_camera']=rear_camera;receipt['rear_lookout_vehicle']=rear_vehicle
     elif shot==3:
         # Fit the actual near-wheel centre/top/ground, lamp and nose; the old
         # azimuth put that wheel +226px and the nose +331px too far right.
@@ -718,6 +721,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
+    if shot==1 and vehicle:
+        from .opening_tracking_motion import apply_opening_wheel_motion
+        receipt['opening_tracking_motion']=apply_opening_wheel_motion(vehicle,frame)
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     if shot==11 and vehicle:
         from .hand_props import build_s11_drill
         from .repair_contacts import attach_s11_drill_contact
@@ -739,6 +746,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['repair_state_refinement']=repair_state['diagnostics']
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot in {9,10}:
+        from .mall_lighting_refinement import refine_mall_lighting
+        receipt['mall_lighting_refinement']=refine_mall_lighting(shot)
     if shot==13:
         from .bridge_lighting_refinement import refine_bridge_lighting
         receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
@@ -769,6 +779,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if shot in {4,6}:
             from .lookout_phone_bundle import build_shared_context
             receipt['lookout_shot_context']=build_shared_context(frame,shot,cam)
+        elif shot==2:
+            from .location_rear_lookout import build_s02_background
+            receipt['lookout_shot_context']=build_s02_background(frame,cam)
         else:
             from .location_lookout_context import build_lookout_context
             receipt['lookout_shot_context']=build_lookout_context(shot,cam)
@@ -1019,9 +1032,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             prefixes=json.loads(scene['auxiliary_exclude_prefixes'])
             scene['auxiliary_exclude_prefixes']=json.dumps(prefixes+['Money'])
     fade=_fade_for(frame,row)
-    common.set_fade(fade)
+    # These source fades are edit opacity in display RGB, not exposure.
+    # The GitHub driver applies the scalar before the independent title.
+    common.set_fade(1.)
+    scene['reference_display_fade_factor']=fade
+    scene['reference_display_fade_requires_finishing']=fade<1.
+    receipt['display_fade_factor']=fade
     if not 388<=frame<=392:
-        _title_independent_fade(cam,fade)
+        _title_independent_fade(cam,1.)
     receipt['title_sharp_overlay_required']=bool(scene.get('title_requires_sharp_overlay',False))
     receipt['interactions']=_export_interactions(vehicle,extras,shot_id,start,end)
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,
