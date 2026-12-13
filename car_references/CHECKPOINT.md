@@ -24,7 +24,22 @@
 
 The current work is still V1 environment. Missing actors and dialogue subtitles are excluded from environment image evaluation.
 
-## Active checkpoint — R12F coastal/campus environment candidates
+## Active checkpoint — R12J native reviews and R12K first geometry guard
+
+As of14December2026 (UTC+7), V01 environment remains NOT PASS. No current complete1080 environment, three completed environment QA rounds, V02 production, final characters or final videos exists. All following work is authorized environment correction.
+
+- R12A12, R12B6, R12C7, R12D11 and R12E8 requested native stills are received and match archive/PNG/source receipts. This is technical provenance only. R12F currently4of6 canaries received; no full F review/pass yet.
+- Actual C reveals a definite oversized/early S17 phone at356. The inherited S17/18 phone uses a camera plane at fixed depth rather than the later20cm native phone. A scoped rigid replacement is being researched; S03–06 and the current world/camera are protected.
+- Actual D confirms S02 sampled grounding/steer, improved ceiling fixture geometry, moon detail and smoke depth. S11 reflective strip and S13 road darkness remain P1. New I/J candidates address those causes separately.
+- Actual E confirms the selected front trim normal helper executed without changing source geometry/UV/materials. Lower intake/splitter geometry remains wrong. The new static source-bound candidate keeps original source arrays and transfers exact surviving custom normals after evaluated face removal. Its first native gate is F52 only; broaden to69/181/258/290 only after this new API/evaluated-normal gate and image review. See FRONT_INTAKE_GEOMETRY_CANDIDATE and NUMERIC evidence. Rejected absolute S15 camera fits are retained; no frame-specific car warp.
+- Currency E386/390/392/396 is under actual review. Broad hero-sheet shape/overlap interpretation and dark/bright balance remain open. Numeric emblem pin agreement does not certify bill identity or visible folds. An independent temporal source audit precedes any further curvature/UV patch.
+- R12G source33c333e0321d4af6748cdf200135451bd624a9bc / run49173772206: fourteen cabin/smoke/reaction-camera/sunset canaries queued. Frozen G producers remain the source of the whole-motion baseline below.
+- R12H source32db8c57e7504fdb5ba210d3fb77ad794262f3d9 / run49174104829: all623frames,540×960/Cycles24,39bounded chunks, up to20standard free runners. Plan has completed; render jobs are queued. This diagnostic precedes I/J/K; it is necessary for whole-timeline continuity but cannot pass later changed scopes.
+- R12I source8015cc3e0c2141d348df9223d094dfea46a68fbb / run49175241161:253/258 bridge diffuse footprint/exterior plus534/558/609 fixed-world reaction detail canaries. Camera/effect/support invariants and inferred geometry are documented. Queued, not validated.
+- R12J source9bb0480dd2e1a4e7101462a082fc39fa87154d17 / run49175682740:226/232/242 probe of analytic Area reflection contribution. Luminous meshes, glass and diffuse lighting remain; no native result yet.
+- The request in this candidate commit is R12K first native geometry gate52 only. All previous runs remain pinned to their own source and are neither cancelled nor silently relabelled current. After each sparse success, review affected connected ranges at24FPS; only a full reviewed environment can unlock V02.
+
+## Previous checkpoint — R12F coastal/campus environment candidates
 
 - Parent source53cba86b5f1e12f71c0412df697f2fd89f4ce9f5; R12E run49171571580 is queued. R12A all12 native frames are now retrieved and integrity checked; smoke has improved structure but remains P1 in S23 foreground coverage and S24 left-side clearance at558. No environment QA round or acceptance is claimed.
 - S16 uses a rigid28.02847mm camera, observed small dolly, unchanged E46 root/contact triangle and fixed-world native palm crowns with proportioned source trunks. Source tire/model residual remains disclosed. Preserve the sky RGB palette while remapping its angular knots for the changed lens/pitch; solar disc and physical SUN use the same measured pixel ray, Nishita RNA azimuth corrected.

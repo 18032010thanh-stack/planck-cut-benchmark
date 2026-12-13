@@ -1,7 +1,7 @@
 {
   "schema": "r12_v01_live_shot_gate",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
-  "checkpoint": "eacd003392f800e54ec8855c2fa7242089518d54",
+  "checkpoint": "9bb0480dd2e1a4e7101462a082fc39fa87154d17",
   "fps": 24,
   "frame_index": "zero_based",
   "scope": "Live unresolved defects; no current shot certified from static canaries",
@@ -29,20 +29,23 @@
       "frame_end_inclusive": 14,
       "name": "Giới thiệu bên cửa lái",
       "priority": "P0",
-      "known_evidence": "R11 F0/14: nền fixed-world tiến bộ; skyline, đường, phản xạ còn lệch.",
+      "known_evidence": "R12C native0/7/14 verified; coupled background/sky improves; clouds too weak and roof reflection clipped.",
       "proposed_fix": "Giữ cabin/xe; giải camera–world, lớp skyline/cây, ánh sáng sớm; giữ driver seat/wheel/window.",
       "required_review": "0–14; F0/7/14; board 01",
       "acceptance": "Camera, thân xe, parallax, cửa và nội thất có độ sâu; ghế/vô lăng sẵn sàng.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12C fixed-world solar field and height-dependent haze awaits native0/7/14; licensed cloud morphology remains approximate."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12C_OPENING_PHONE_NATIVE_REVIEW.json"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12C native0/7/14 verified; coupled background/sky improves; clouds too weak and roof reflection clipped."
+      ],
+      "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S02",
@@ -50,20 +53,23 @@
       "frame_end_inclusive": 35,
       "name": "Xe đỗ, góc sau",
       "priority": "P0",
-      "known_evidence": "R11 F15/35: vạch/bố cục cải thiện; tỷ lệ, hướng xe, lớp xa chưa đạt.",
+      "known_evidence": "R12D native15/24/35 confirms grounded sampled wheels and source steering; F15 rear angle and reflection/world residuals remain.",
       "proposed_fix": "Khóa model scale, fit yaw/camera theo cả đoạn; parking/địa hình/vạch; bánh theo path.",
       "required_review": "15–35; F15/25/35; board 01",
       "acceptance": "Xe đi đúng hướng, bánh chạm đất, đường/vạch và nền không trượt.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12D coupled no-slip Ackermann parking candidate awaits native15/24/35 and full15–35; original model silhouette residuals must be reviewed."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12D_NATIVE_REVIEW.md"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12D native15/24/35 confirms grounded sampled wheels and source steering; F15 rear angle and reflection/world residuals remain."
+      ],
+      "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S03",
@@ -71,20 +77,23 @@
       "frame_end_inclusive": 69,
       "name": "Chủ xe xuất hiện cạnh mũi",
       "priority": "P0",
-      "known_evidence": "R08 phone switch đã có proof; chưa có kiểm toán độc lập toàn cảnh mới.",
+      "known_evidence": "R12E native52/69 preserves original geometry/UV/normals outside300 selected vertices; lower bumper still needs static shape repair. R12K52 tests evaluated topology/normal preservation before multi-angle expansion.",
       "proposed_fix": "Giữ car/bumper; low front camera, tree/palm/pole; owner foot path và phone anchor; phone chỉ khi nguồn thấy.",
       "required_review": "36–69; 62–70; F36/52/69",
       "acceptance": "Không méo xe, không wheel-spin khi dừng; world path cạnh bumper đủ không gian.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "Latest source reused; whole36–69 motion, near foliage/pole parallax and phone onset63 need independent review."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12E_FRONT_TRIM_NATIVE_AUDIT.md"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12E native52/69 preserves original geometry/UV/normals outside300 selected vertices; lower bumper still needs static shape repair. R12K52 tests evaluated topology/normal preservation before multi-angle expansion."
+      ],
+      "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S04",
@@ -239,20 +248,23 @@
       "frame_end_inclusive": 232,
       "name": "Quỳ sửa phía trước",
       "priority": "P1",
-      "known_evidence": "Source F226 bánh còn gắn, drill ở mép hốc bánh/đèn.",
+      "known_evidence": "R12D native219/226/232 improves fixture geometry and bounded camera; windshield/hood reflection P1 persists. R12J analytic-light contribution probe queued.",
       "proposed_fix": "Giữ bánh gắn; tool tip/handle anchor, floor/knee, garage lights đúng.",
       "required_review": "219–232; F220/226/232",
       "acceptance": "Prop và trạng thái đúng; đủ khoảng cho tư thế quỳ, ánh sáng garage hợp lý.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12D static fixture geometry and held-frame camera push await219/226/232, all14 frames and drill/body contacts."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12D_NATIVE_REVIEW.md"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12D native219/226/232 improves fixture geometry and bounded camera; windshield/hood reflection P1 persists. R12J analytic-light contribution probe queued."
+      ],
+      "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S12",
@@ -260,20 +272,23 @@
       "frame_end_inclusive": 246,
       "name": "Lăn bánh rời",
       "priority": "P1",
-      "known_evidence": "R06D rotor/brake cải thiện; chưa motion pass toàn đoạn.",
+      "known_evidence": "R12B/D detached wheel sampled contact and fixture correction verified; real-speed motion and final hand contact remain unapproved.",
       "proposed_fix": "Bare metal, hốc trống/strut/disc/block; wheel roll theo translation, grips trên lốp.",
       "required_review": "234–246; F237/242/246",
       "acceptance": "Bánh đứng/lăn trên sàn, đúng hướng; không tự lắp bánh cuối cảnh.",
-      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
       "tech_pass": true,
       "visual_pass": false,
-      "motion_pass": null,
+      "motion_pass": false,
       "environment_pass": false,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12B F237/242/246 are native720x1280 and integrity-verified. Grounded detached wheel/contact candidate preserved; source body/fender/garage texture differ and continuous234–246 movement is not yet reviewed."
+      "evidence_receipts": [
+        "car_references/qa/V01_R12D_NATIVE_REVIEW.md"
       ],
-      "last_verified_commit": "585bdff6b1b0467f7aed77368e7ad7218c83f745"
+      "unresolved_defects": [
+        "R12B/D detached wheel sampled contact and fixture correction verified; real-speed motion and final hand contact remain unapproved."
+      ],
+      "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S13",
@@ -281,20 +296,23 @@
       "frame_end_inclusive": 261,
       "name": "Cầu đêm",
       "priority": "P1",
-      "known_evidence": "Checkpoint: moon quá cứng, phản xạ mái/kính trắng.",
+      "known_evidence": "R12D253/256/258 improves moon/glass/smoke ordering but road too dark and left facade too low; R12I bridge correction queued.",
       "proposed_fix": "Giữ native car path; sửa source light/reflection, bridge depth, smoke theo cảnh.",
       "required_review": "249–261; F250/254/258/261",
       "acceptance": "Ánh sáng đêm, reflection, yaw/bánh/khói đúng và không pop.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12D rigid turn, actual tire smoke histories, depth-ordered front wisp and lunar light/reflection candidate need253/256/258 plus all13 motion."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12D_NATIVE_REVIEW.md"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12D253/256/258 improves moon/glass/smoke ordering but road too dark and left facade too low; R12I bridge correction queued."
+      ],
+      "last_verified_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S14",
@@ -365,21 +383,23 @@
       "frame_end_inclusive": 357,
       "name": "Trở lại bãi chụp xe",
       "priority": "P1",
-      "known_evidence": "Chưa độc lập nghiệm thu toàn cảnh.",
+      "known_evidence": "R12C354/356 plus D343 native evidence: phone at356 too large/high, because legacy camera-plane phone keeps fixed depth. Native20cm replacement under study; ground correction retained.",
       "proposed_fix": "Reuse lookout đã đạt; camera nhẹ, phone rise, fade đúng timing.",
       "required_review": "335–357; F342/350/357; 354–359",
       "acceptance": "Continuity với S05/S07, phone rise/fade đúng.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12C camera retreat and fixed lower-city context pending343/354/356; no background zoom should occur on phone rise.",
-        "Independent P1 roots/paint ground-contact audit repaired in R12D; R12C stills have prior root placement and are historical candidate evidence only."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12C_OPENING_PHONE_NATIVE_REVIEW.json"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12C354/356 plus D343 native evidence: phone at356 too large/high, because legacy camera-plane phone keeps fixed depth. Native20cm replacement under study; ground correction retained."
+      ],
+      "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S18",
@@ -387,21 +407,23 @@
       "frame_end_inclusive": 392,
       "name": "Chụp/bán và tiền bay",
       "priority": "P1",
-      "known_evidence": "R10 sửa axis nhưng large bill curl và tail lệch.",
+      "known_evidence": "R12C360 phone/world residuals and R12E386/390/392/396 actual paper review incomplete. Hero2 print orientation/overlap/shape identity needs source temporal reassessment; no further bending patch accepted yet.",
       "proposed_fix": "Giữ native phone, seed/IDs, SOLD/Cryptomatte; sửa tờ nổi bật và overlap.",
       "required_review": "358–402; F358/369/382/386/390/396/399; board 10",
       "acceptance": "Đúng SOLD, hold/wipe, tờ tiền không tráo ID, title không lỗ giả.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
-      "unresolved_defects": [
-        "R12C independent native phone capture optics and background continuity pending360; R12A curled bill pending390; SOLD/depth/white transition still need motion review.",
-        "Independent P1 roots/paint ground-contact audit repaired in R12D; R12C stills have prior root placement and are historical candidate evidence only."
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12C_OPENING_PHONE_NATIVE_REVIEW.json"
       ],
-      "last_verified_commit": null
+      "unresolved_defects": [
+        "R12C360 phone/world residuals and R12E386/390/392/396 actual paper review incomplete. Hero2 print orientation/overlap/shape identity needs source temporal reassessment; no further bending patch accepted yet."
+      ],
+      "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
+      "tech_pass_scope": "Selected received native stills and receipts only"
     },
     {
       "id": "V01_S19",
@@ -537,5 +559,7 @@
     "current_full_environment_motion_rounds_completed": 0,
     "current_full_environment_integrated_rounds_completed": 0,
     "minimum_required": 3
-  }
+  },
+  "active_candidate": "R12K static source-bound front geometry first native guard52",
+  "whole_current_motion_run": 49174104829
 }

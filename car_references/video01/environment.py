@@ -1097,6 +1097,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if not 388<=frame<=392:
         _title_independent_fade(cam,1.)
     receipt['title_sharp_overlay_required']=bool(scene.get('title_requires_sharp_overlay',False))
+    if vehicle and state=='clean':
+        from .front_intake_geometry import refine_front_intake_geometry
+        receipt['front_intake_geometry']=refine_front_intake_geometry(vehicle)
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     receipt['interactions']=_export_interactions(vehicle,extras,shot_id,start,end)
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,
         'wheel_spin_radians':spin,'steer_radians':steer,'axes':'front=-Y,left=+X,up=+Z'} if vehicle else None
