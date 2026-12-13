@@ -47,6 +47,7 @@ def clear_scene(width, height, samples):
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGB'
     scene.render.film_transparent = False
+    scene.render.use_motion_blur = False
     scene.view_settings.view_transform = 'AgX'
     scene.view_settings.look = 'AgX - Medium High Contrast'
     scene.view_settings.exposure = 0
@@ -302,6 +303,15 @@ def setup_lighting(mode='golden', progress=0):
             tint=n.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
             tint.inputs[2].default_value=(.025,.05,.10,1)
             l.new(cap.outputs[0],tint.inputs[1]);l.new(tint.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.35
+            if mode=='night_bridge':
+                cloud=n.new('ShaderNodeRGBToBW');l.new(cap.outputs[0],cloud.inputs[0])
+                night=n.new('ShaderNodeValToRGB')
+                night.color_ramp.elements[0].position=.015
+                night.color_ramp.elements[0].color=(.008,.018,.034,1)
+                night.color_ramp.elements[1].position=.42
+                night.color_ramp.elements[1].color=(.055,.080,.115,1)
+                l.new(cloud.outputs[0],night.inputs[0]);l.new(night.outputs[0],bg.inputs[0])
+                bg.inputs[1].default_value=.85
             if mode=='neon':
                 # S14 is violet/pink blue hour, not a black nighttime sky.
                 # Native direction-dependent colour retains licensed cloud
@@ -325,9 +335,9 @@ def setup_lighting(mode='golden', progress=0):
         bg.inputs[0].default_value=(.22,.20,.145,1);bg.inputs[1].default_value=.3
         color=(1,.88,.64);energy=.15;angle=32
     else:
-        sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=mode not in ['golden','sunset']
+        sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=mode not in ['golden','sunset','beach']
         if mode in ['sunset','beach']:
-            elevation=11-16*progress if mode=='beach' else 9
+            elevation=math.degrees(math.atan2(94-150*progress,math.hypot(95,600))) if mode=='beach' else 9
             color=(1,.68-.46*progress,.32-.24*progress)
             energy=(2*(1-progress)**1.4 if elevation>0 else 0) if mode=='beach' else 1.75
             angle=elevation
@@ -352,9 +362,17 @@ def setup_lighting(mode='golden', progress=0):
             coords=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping')
             mapping.inputs['Rotation'].default_value.z=1.25+(.08*progress if mode=='beach' else 0)
             l.new(coords.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs['Vector'],env.inputs['Vector'])
+            env_source=env.outputs[0]
+            if mode=='beach':
+                # R04 exposed a second solar disk from the photographic HDR
+                # while a native moving sun already supplied the time lapse.
+                # Retain cloud structure without that source's unrelated sun.
+                cap=n.new('ShaderNodeVectorMath');cap.operation='MINIMUM'
+                cap.inputs[1].default_value=(1.2,1.2,1.2)
+                l.new(env_source,cap.inputs[0]);env_source=cap.outputs[0]
             tint=n.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
             tint.inputs[2].default_value=(*(color if mode in ['sunset','beach'] else (1,.93,.82)),1)
-            l.new(env.outputs[0],tint.inputs[1])
+            l.new(env_source,tint.inputs[1])
             mix=n.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.22
             l.new(tint.outputs[0],mix.inputs[1]);l.new(sky.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],bg.inputs[0])
             if mode=='beach':
@@ -368,7 +386,7 @@ def setup_lighting(mode='golden', progress=0):
                 r.elements[0].position=values[0][0];r.elements[0].color=values[0][1]
                 for pos,col in values[1:]:r.elements.new(pos).color=col
                 l.new(sep.outputs['Z'],dusk.inputs[0])
-                cloud_bw=n.new('ShaderNodeRGBToBW');l.new(env.outputs[0],cloud_bw.inputs[0])
+                cloud_bw=n.new('ShaderNodeRGBToBW');l.new(env_source,cloud_bw.inputs[0])
                 cloud=n.new('ShaderNodeMapRange');cloud.inputs['From Min'].default_value=0
                 cloud.inputs['From Max'].default_value=1;cloud.inputs['To Min'].default_value=.72;cloud.inputs['To Max'].default_value=1.25
                 l.new(cloud_bw.outputs[0],cloud.inputs[0])
@@ -394,10 +412,23 @@ def setup_lighting(mode='golden', progress=0):
             l.new(split.outputs['Z'],altitude.inputs[0])
             sky_tint=n.new('ShaderNodeMixRGB');sky_tint.name='Observed blue upper sky, warm horizon'
             sky_tint.inputs[1].default_value=(1.10,.92,.76,1)
-            sky_tint.inputs[2].default_value=(.52,.66,.82,1)
+            # Same unobstructed upper-sky ROI: source median98/130/155,
+            # R04 112/142/166. Only the camera sky branch is corrected.
+            sky_tint.inputs[2].default_value=(.39,.54,.71,1)
             l.new(altitude.outputs[0],sky_tint.inputs[0])
             visible=n.new('ShaderNodeMixRGB');visible.blend_type='MULTIPLY';visible.inputs[0].default_value=1
             l.new(visible_source,visible.inputs[1]);l.new(sky_tint.outputs[0],visible.inputs[2]);l.new(visible.outputs[0],bg.inputs[0])
+            rays=n.new('ShaderNodeLightPath');mix_bg=n.new('ShaderNodeMixShader')
+            l.new(rays.outputs['Is Camera Ray'],mix_bg.inputs[0])
+            l.new(lighting.outputs[0],mix_bg.inputs[1]);l.new(bg.outputs[0],mix_bg.inputs[2])
+            l.new(mix_bg.outputs[0],out.inputs[0])
+        elif mode=='beach':
+            # Lighting follows the native sun height, independently of the
+            # camera's cloud grading. This also removes the HDR high-sun
+            # reflection that was visible as a second disk in R04 F309.
+            lighting=n.new('ShaderNodeBackground');lighting.name='Coastal time-lapse sky lighting'
+            l.new(sky.outputs[0],lighting.inputs[0])
+            lighting.inputs[1].default_value=.12+.34*(1-progress)
             rays=n.new('ShaderNodeLightPath');mix_bg=n.new('ShaderNodeMixShader')
             l.new(rays.outputs['Is Camera Ray'],mix_bg.inputs[0])
             l.new(lighting.outputs[0],mix_bg.inputs[1]);l.new(bg.outputs[0],mix_bg.inputs[2])
@@ -428,14 +459,17 @@ def setup_lighting(mode='golden', progress=0):
     sun=bpy.data.objects.new(sun_data.name,sun_data);scene.collection.objects.link(sun)
     ray=Vector((449,-600,-92)) if mode=='golden' else Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
     if mode=='sunset':ray=Vector((549,-869,-101))
-    if mode=='beach':ray=Vector((-80,600,-max(.1,115-150*progress)))
+    if mode=='beach':ray=Vector((95,600,-(94-150*progress)))
     sun.rotation_euler=ray.to_track_quat('-Z','Y').to_euler()
     if mode=='golden':
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(-449,600,92))
         disc=bpy.context.object;disc.name='Low warm sun disc';disc.visible_shadow=False
         disc.data.materials.append(mat('Low sun luminous disc',(1,.65,.31),1,emission=75))
     if mode=='beach':
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(80,-600,115-150*progress))
+        # The observed warm light sits behind the rear car at F309 rather
+        # than as the isolated left-hand orb in R04. The absolute world
+        # trajectory is a fitted hypothesis, held consistent with the SUN.
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(-95,-600,94-150*progress))
         disc=bpy.context.object;disc.name='Beach setting sun';disc.visible_shadow=False
         disc.data.materials.append(mat('Beach sunset solar disc',(1,.62,.27),1,emission=35))
     if mode=='sunset':
@@ -453,11 +487,29 @@ def area_light(name, loc, target, energy, size, color=(1,1,1), size_y=None):
     return ob
 
 
+def cabin_bounce_fill():
+    """Small native indirect-light proxy for the observed readable headliner.
+
+    R04 F410/F466 put the upper cabin near black while the supplied frames
+    retain gray/brown padded forms. This changes lighting, not roof geometry
+    or surface opacity. The strength is an explicit actual-render candidate.
+    """
+    loc=(-.26,-.10,.86);target=(0,.30,1.27)
+    area_light('Cabin soft reflected daylight',loc,target,6.0,.70,(.87,.90,1.0),.45)
+    return {'role':'inferred soft indirect daylight','location_m':list(loc),
+            'target_m':list(target),'power_w':6.0,'size_m':[.70,.45],
+            'reference_frames':[410,466],
+            'status':'CANDIDATE_PENDING_NATIVE_INTERIOR_FRAME_QA',
+            'roof_geometry_or_opacity_changed':False}
+
+
 def ground(width=180,length=300):
     material=photo_material('concrete_floor_02','V01 worn asphalt',3.8,True)
     ramp=next(node for node in material.node_tree.nodes if node.type=='VALTORGB')
-    ramp.color_ramp.elements[0].color=(.035,.023,.013,1)
-    ramp.color_ramp.elements[1].color=(.22,.145,.080,1)
+    # R04 unobstructed foreground median88/80/69 vs source92/64/43:
+    # adjust the real surface albedo while leaving car/world exposure alone.
+    ramp.color_ramp.elements[0].color=(.036,.015,.0045,1)
+    ramp.color_ramp.elements[1].color=(.230,.092,.028,1)
     return box('V01 continuous paved ground',(0,20,-.09),(width,length,.16),material)
 
 
@@ -481,8 +533,9 @@ def hills():
                 # Smooth native ridges have no floating, jagged underside.
                 # Small deterministic terrain detail replaces the coarse
                 # independent +/-4 m vertex jitter seen as triangles in R03.
-                z=max(0,45*(1-(x/150)**2)*(1-(y/75)**2))
-                z+=1.4*math.sin(x*.065+y*.045)+.55*math.cos(y*.15-x*.05)
+                envelope=max(0,(1-(x/130)**2)*(1-(y/60)**2))
+                z=45*envelope
+                z+=envelope*(1.4*math.sin(x*.065+y*.045)+.55*math.cos(y*.15-x*.05))
                 vertices.append((center[0]+x,center[1]+y,max(-.12,z-3)))
         for j in range(count-1):
             for i in range(count-1):
@@ -664,10 +717,10 @@ def _sign_point(center,yaw,x=0,y=0,z=0):
 def _sign_text(name,label,center,yaw,size,material,z=0,border=None):
     font=REPO/'shared/fonts/Montserrat_700Bold.ttf'
     if border:
-        outline=text3d(name+' outline',label,_sign_point(center,yaw,y=-.155,z=z),
+        outline=text3d(name+' outline',label,_sign_point(center,yaw,y=-.245,z=z),
                        size,border,rotation=(math.pi/2,0,yaw),font=font)
         outline.data.offset=size*.035
-    return text3d(name,label,_sign_point(center,yaw,y=-.17,z=z),size,material,
+    return text3d(name,label,_sign_point(center,yaw,y=-.260,z=z),size,material,
                   rotation=(math.pi/2,0,yaw),font=font)
 
 
@@ -791,51 +844,53 @@ def sunset_road():
 
 def neon_street():
     """S14 blue-hour street: continuous shop architecture, lit trim and sky."""
+    # R04 facade planes were too near: their roofs swallowed the sky.
+    # Match the observed angular sizes through real distance and road depth.
     road=photo_material('concrete_floor_02','Neon warm dry road',4.2,True)
     ramp=next(node for node in road.node_tree.nodes if node.type=='VALTORGB')
     ramp.color_ramp.elements[0].color=(.07,.045,.032,1)
     ramp.color_ramp.elements[1].color=(.27,.16,.095,1)
-    box('Neon street road',(2.6,44,-.09),(11.0,140,.16),road)
+    box('Neon street road',(2.6,150,-.09),(11.0,400,.16),road)
     walk=photo_material('concrete_floor_02','Neon worn sidewalk',3.4)
     curb=mat('Neon street pale curb',(.38,.34,.26),.9)
-    for x,w in [(-3.5,3.4),(10.0,3.8)]:
-        box('Neon raised shop sidewalk',(x,45,.09),(w,140,.18),walk)
-        box('Neon continuous curb',(x+(w/2 if x<0 else -w/2),45,.12),(.17,140,.24),curb,.015)
+    for x,w in [(-7.4,11.2),(10.0,3.8)]:
+        box('Neon raised shop sidewalk',(x,150,.09),(w,400,.18),walk)
+        box('Neon continuous curb',(x+(w/2 if x<0 else -w/2),150,.12),(.17,400,.24),curb,.015)
     stucco=mat('Neon shops cream stucco',(.40,.36,.30),.9)
     blue_stucco=mat('Neon shops muted blue stucco',(.10,.19,.23),.9)
     dark=mat('Neon shop recessed window glass',(.015,.024,.035),.28,.20)
     frame=mat('Neon shop metal window frames',(.19,.21,.21),.65,.25)
     palette=[(.10,1,.12),(.65,.12,.8),(.045,.6,.85),(1,.57,.10),(.9,.68,.45)]
-    for i,y in enumerate([8,19,31,43,55,67]):
+    for i,y in enumerate([35,68,96,124,152,180]):
         height=[9.0,14.0,10.5,12.5,9.5,14][i]
         color=palette[i%len(palette)];glow=mat('Neon shop light '+str(i),color,.6,emission=4.0)
-        box('Neon left shop exterior',(-7.0,y,height/2),(6.0,9.5,height),stucco if i%2 else blue_stucco,.04)
-        box('Neon left shop base glazing',(-3.96,y,2.2),(.04,8.1,3.1),dark)
+        box('Neon left shop exterior',(-15.0,y,height/2),(6.0,9.5,height),stucco if i%2 else blue_stucco,.04)
+        box('Neon left shop base glazing',(-11.96,y,2.2),(.04,8.1,3.1),dark)
         for yy in [y-3.9,y-1.3,y+1.3,y+3.9]:
-            box('Neon shop glazing mullion',(-3.89,yy,2.2),(.10,.08,3.25),frame)
-        for z in [4.15,height-.35]:box('Neon shop continuous luminous cornice',(-3.83,y,z),(.14,9.35,.12),glow)
-        for yy in [y-4.56,y+4.56]:box('Neon shop luminous vertical edge',(-3.82,yy,height*.5),(.13,.12,height-.75),glow)
+            box('Neon shop glazing mullion',(-11.89,yy,2.2),(.10,.08,3.25),frame)
+        for z in [4.15,height-.35]:box('Neon shop continuous luminous cornice',(-11.83,y,z),(.14,9.35,.12),glow)
+        for yy in [y-4.56,y+4.56]:box('Neon shop luminous vertical edge',(-11.82,yy,height*.5),(.13,.12,height-.75),glow)
         for z in range(6,int(height),3):
             for yy in [y-3.2,y,y+3.2]:
-                box('Neon shop upper window',(-3.94,yy,z),(.06,1.65,1.85),dark)
-                box('Neon shop upper sill',(-3.80,yy,z-.99),(.22,1.95,.13),stucco)
+                box('Neon shop upper window',(-11.94,yy,z),(.06,1.65,1.85),dark)
+                box('Neon shop upper sill',(-11.80,yy,z-.99),(.22,1.95,.13),stucco)
         # Multiple sign/trim shapes sit on a real facade and share its depth.
         if i%2==0:
-            box('Neon shop hanging sign support',(-3.34,y-2.5,5.5),(1.25,.07,.08),frame)
-            box('Neon shop framed hanging sign',(-2.80,y-2.5,5.10),(.16,1.45,1.35),glow,.025)
-        area_light('Neon facade spill',(-3.5,y,4.3),(1.0,y,1.0),190,4,color,2.2)
+            box('Neon shop hanging sign support',(-11.34,y-2.5,5.5),(1.25,.07,.08),frame)
+            box('Neon shop framed hanging sign',(-10.80,y-2.5,5.10),(.16,1.45,1.35),glow,.025)
+        area_light('Neon facade spill',(-11.5,y,4.3),(1.0,y,1.0),190,4,color,2.2)
     archmat=mat('Observed warm arched facade trim',(1,.63,.20),.55,emission=4.5)
-    points=[(-3.68,19-3,2),(-3.68,19-3,7)]
-    points += [(-3.68,19+3*math.cos(math.pi-i*math.pi/14),7+3*math.sin(math.pi-i*math.pi/14)) for i in range(15)]
-    points.append((-3.68,19+3,2));path_curve('Observed luminous storefront arch',points,.075,archmat)
+    points=[(-11.68,68-3,2),(-11.68,68-3,7)]
+    points += [(-11.68,68+3*math.cos(math.pi-i*math.pi/14),7+3*math.sin(math.pi-i*math.pi/14)) for i in range(15)]
+    points.append((-11.68,68+3,2));path_curve('Observed luminous storefront arch',points,.075,archmat)
     tower=mat('Neon distant charcoal building',(.025,.030,.045),.72)
-    box('Neon distant right slab tower',(15.0,56,17.5),(13,15,35),tower,.08)
+    box('Neon distant right slab tower',(22.0,160,17.5),(13,15,35),tower,.08)
     lit=mat('Neon distant window warm glow',(.66,.72,.75),.8,emission=1.4)
     unlit=mat('Neon distant dark window',(.009,.014,.021),.4,.15)
     rng=random.Random(27024)
     for z in range(5,34,3):
-        for x in [9.5,11.7,13.9,16.1,18.3,20.5]:
-            box('Neon tower front window',(x,48.45,z),(1.0,.06,1.65),lit if rng.random()<.30 else unlit)
+        for x in [16.5,18.7,20.9,23.1,25.3,27.5]:
+            box('Neon tower front window',(x,152.45,z),(1.0,.06,1.65),lit if rng.random()<.30 else unlit)
     for i,(x,y,h) in enumerate([(-3.0,2,18),(-3.4,33,15),(10.1,18,14),(10.0,42,17),(10,74,15)]):
         palm((x,y,.18),h,i*.8,'PWA')
     area_light('Neon warm near shop fill',(-3.0,-2.5,4.8),(0,-1,.6),380,5,(1,.52,.22),3)
@@ -848,8 +903,8 @@ def mall():
     # brand is observed, so the prior speculative mall frontage is removed.
     material=photo_material('concrete_floor_02','Open lot dusty pale paving',4.5,True)
     ramp=next(node for node in material.node_tree.nodes if node.type=='VALTORGB')
-    ramp.color_ramp.elements[0].color=(.19,.17,.115,1)
-    ramp.color_ramp.elements[1].color=(.42,.38,.27,1)
+    ramp.color_ramp.elements[0].color=(.24,.21,.135,1)
+    ramp.color_ramp.elements[1].color=(.42,.36,.23,1)
     box('Open lot continuous paving',(0,100,-.09),(1400,1400,.16),material)
     white=mat('Faded white parking markings',(.63,.59,.43),.94)
     for x in range(-42,43,3):
@@ -886,8 +941,10 @@ def mall():
     for side in [-1,1]:
         roof=box('Pavilion red sloping roof',(-52.2+side*2.18,115.8,4.65),(4.7,6.6,.18),red)
         roof.rotation_euler.y=side*math.radians(24)
-    for i,x in enumerate(range(-145,41,13)):
-        root,objs=import_asset('plane-tree',(x,160+(i%3)*12,0),height=5.5+i%4,yaw=i*.31);foliage_materials(objs)
+    for i,x in enumerate(range(-152,45,7)):
+        root,objs=import_asset('plane-tree',(x,160+(i%3)*12,0),height=6.2+i%4,yaw=i*.31);foliage_materials(objs)
+    hedge=mat('Open lot distant low vegetation',(.065,.10,.025),.96)
+    box('Open lot continuous distant green boundary',(-60,173,1.0),(220,5,2),hedge)
     pole=mat('Open lot pale steel light poles',(.45,.46,.38),.75,.25)
     for x,y,h in [(-28.3,42.9,10.2),(-63,100,11),(3,108,11),(-100,151,10.5)]:
         rod('Open lot tall multiarm light',(x,y,0),(x,y,h),.065,pole)
@@ -900,6 +957,12 @@ def mall():
 
 def garage():
     floor=photo_material('damaged_concrete_floor_03','Garage stained floor',2.6)
+    floor_nodes,floor_links=floor.node_tree.nodes,floor.node_tree.links
+    base=floor_nodes.get('Principled BSDF').inputs['Base Color']
+    original_color=base.links[0].from_socket
+    tint=floor_nodes.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
+    tint.inputs[2].default_value=(.72,1.03,.60,1)
+    floor_links.new(original_color,tint.inputs[1]);floor_links.new(tint.outputs[0],base)
     # R02's pavement texture made the vertical wall read as mottled stone.
     # The observed workshop has low cream ceiling panels and dark plain walls.
     plaster=mat('Garage plain aged plaster',(.21,.18,.105),.92)
@@ -912,7 +975,7 @@ def garage():
     for y in [-5,-3,-1,1,3,5,7]:box('Ceiling panel seam',(0,y,2.631),(12.6,.016,.012),beam)
     glow=mat('Warm fluorescent diffuser',(1,.83,.50),.4,emission=3.2)
     for x,y in [(-3,-3),(2,-3),(-3,3),(2,3)]:
-        box('Fluorescent ceiling fixture',(x,y,2.55),(.36,2.6,.08),glow,.02)
+        box('Fluorescent ceiling fixture',(x,y,2.55),(2.6,.36,.08),glow,.02)
         area_light('Garage practical',(x,y,2.49),(x,y,0),105,2.5,(1,.88,.63),.35)
     window=mat('Garage window daylight',(.8,.88,1),.2,emission=2)
     box('Small garage rear window',(3.8,8.24,1.85),(2.0,.02,.8),window)
@@ -929,15 +992,69 @@ def bridge():
     # Z=0, and keep the camera inside the X-longitudinal truss corridor.
     # R03's quarter turn put its camera outside a rail and below the deck.
     root,objects=import_asset('steel-truss-bridge',(0,0,-6.6566),height=13,yaw=0)
+    # R04 proved that the source truss's repeated tunnel bays do not match
+    # the reference's broad portal beams. Keep the licensed real roadbed/
+    # abutments, and reconstruct only the visible structural bay as native
+    # full-depth I-girders. The downloaded original asset is never mutated.
+    for ob in objects:
+        if ob.type!='MESH':continue
+        original=ob.data
+        kept=[p for p in original.polygons if 'truss_steel' not in original.materials[p.material_index].name]
+        indices=sorted({v for p in kept for v in p.vertices});index={v:i for i,v in enumerate(indices)}
+        mesh=bpy.data.meshes.new('Licensed bridge roadbed adapted from source')
+        mesh.from_pydata([tuple(original.vertices[i].co) for i in indices],[],
+                         [tuple(index[v] for v in p.vertices) for p in kept])
+        for material in original.materials:mesh.materials.append(material)
+        for p,old in zip(mesh.polygons,kept):
+            p.material_index=old.material_index;p.use_smooth=old.use_smooth
+        for layer in original.uv_layers:
+            uv=mesh.uv_layers.new(name=layer.name)
+            for p,old in zip(mesh.polygons,kept):
+                for dst,src in zip(p.loop_indices,old.loop_indices):uv.data[dst].uv=layer.data[src].uv
+        mesh.update();ob.data=mesh
+    root['reference_adaptation']='Original roadbed retained; nonmatching tunnel truss replaced by observed portal bay'
     box('Bridge continuous driving deck',(0,0,-.062),(70,8.8,.12),photo_material('concrete_floor_02','Bridge worn deck',1.8,True))
+    cam=Vector((10.2,1,.22));forward=(Vector((.2,0,.83))-cam).normalized()
+    right=forward.cross(Vector((0,0,1))).normalized();up=right.cross(forward)
+    focal=1920*35/36
+    def portal_point(x,y):
+        ray=forward+right*((x-540)/focal)+up*((960-y)/focal)
+        return cam+ray*((-6.0-cam.x)/ray.x)
+    steel=mat('Reference bridge dark blue structural steel',(.014,.021,.026),.72,.45)
+    def girder(name,a,b,width=.68,depth=.82):
+        a,b=Vector(a),Vector(b);direction=(b-a).normalized()
+        normal=Vector((1,0,0));side=direction.cross(normal).normalized()
+        half_w,half_d=width/2,depth/2;t=.075;web=.07
+        section=[(-half_w,-half_d),(half_w,-half_d),(half_w,-half_d+t),(web,-half_d+t),
+                 (web,half_d-t),(half_w,half_d-t),(half_w,half_d),(-half_w,half_d),
+                 (-half_w,half_d-t),(-web,half_d-t),(-web,-half_d+t),(-half_w,-half_d+t)]
+        vertices=[tuple(c+side*x+normal*y) for c in (a,b) for x,y in section];count=len(section)
+        faces=[tuple(reversed(range(count))),tuple(range(count,count*2))]
+        faces += [(i,(i+1)%count,(i+1)%count+count,i+count) for i in range(count)]
+        mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.materials.append(steel);mesh.update()
+        ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob)
+        bevel=ob.modifiers.new('Structural steel edge radius','BEVEL');bevel.width=.018;bevel.segments=2
+        ob.modifiers.new('Structural steel weighted normals','WEIGHTED_NORMAL')
+    for name,a,b,w in [
+        ('Bridge dominant upright',(630,-120),(645,1110),.78),
+        ('Bridge right portal upright',(1110,-150),(1110,1110),.94),
+        ('Bridge upper transverse girder',(-170,430),(1180,220),.80),
+        ('Bridge left diagonal girder',(-180,450),(280,-120),.90),
+        ('Bridge right diagonal girder',(630,690),(1160,100),.74)]:
+        girder(name,portal_point(*a),portal_point(*b),w)
+    wall=mat('Bridge far dark concrete wall',(.035,.041,.044),.94)
+    box('Bridge left distant retaining wall',(-24,-9.7,2.2),(36,.45,4.4),wall)
+    rail=mat('Bridge distant railing',(.025,.031,.036),.78,.3)
+    for x in range(-41,-5,2):rod('Bridge distant rail post',(x,-9.7,4.35),(x,-9.7,5.0),.024,rail)
+    rod('Bridge distant railing top',(-42,-9.7,5),(-6,-9.7,5),.026,rail)
+    area_light('Bridge broad moonlit road fill',(7,-1,7),(0,0,.4),1350,8,(.73,.82,1),8)
+    area_light('Bridge soft reflected warm fill',(5,-6,3.8),(0,0,.7),230,6,(.88,.81,.67),6)
     moon=mat('Moon diffuse glow',(.72,.67,.49),1,.0,1.7)
     nodes,links=moon.node_tree.nodes,moon.node_tree.links
     noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=6.5;noise.inputs['Detail'].default_value=4
     ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.25,.23,.16,1);ramp.color_ramp.elements[1].color=(.82,.78,.58,1)
     links.new(noise.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs[0],nodes.get('Principled BSDF').inputs['Emission Color'])
     # Exact upper-left ray through the observed low camera; no image card.
-    cam=Vector((10.2,1,.22));forward=(Vector((.2,0,.83))-cam).normalized()
-    right=forward.cross(Vector((0,0,1))).normalized();up=right.cross(forward)
     point=cam+180*(forward+right*((240-540)/(1920*35/36))+up*((960-180)/(1920*35/36)))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=4.75,location=point)
     bpy.context.object.name='Observed full moon';bpy.context.object.data.materials.append(moon)
@@ -945,16 +1062,43 @@ def bridge():
 
 
 def beach():
-    sand=mat('Warm fine sand',(.46,.37,.25),.94)
-    n=sand.node_tree.nodes;l=sand.node_tree.links;p=n.get('Principled BSDF')
-    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=120
-    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.22;bump.inputs['Distance'].default_value=.012
-    l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
-    box('Sandy beach',(0,5,-.1),(300,200,.2),sand)
+    # Adjacent day/dusk source frames show a broad, subdued granular surface,
+    # rather than conspicuous sand dunes or a close palm trunk at the left.
+    surface=photo_material('concrete_floor_02','Coastal flat granular surface',4.6,True)
+    ramp=next(node for node in surface.node_tree.nodes if node.type=='VALTORGB')
+    ramp.color_ramp.elements[0].color=(.16,.15,.12,1)
+    ramp.color_ramp.elements[1].color=(.34,.31,.25,1)
+    box('Coastal level foreground',(0,5,-.1),(300,400,.2),surface)
     water=mat('Ocean at horizon',(.065,.14,.18),.18,.25)
-    box('Ocean beyond beach',(0,-350,-.15),(2000,500,.1),water)
-    for loc,h,var,yaw in [((-8,-14,0),15,'PWA',.3),((6,-13,0),16,'PCO',2.0),((-16,-25,0),13,'PWA',0)]:palm(loc,h,yaw,var)
-    return {'ground_z':0,'beach_sit':(1.6,2.0,0)}
+    box('Ocean beyond beach',(0,-445,-.15),(2000,500,.1),water)
+    # Shared lower camera preserves the car fit and observed ~980px horizon.
+    # Palm anchors are real world-space reconstructions, not view-facing art.
+    cam=Vector((.2,5.5,.8));forward=(Vector((-.05,0,.845))-cam).normalized()
+    right=forward.cross(Vector((0,0,1))).normalized();up=right.cross(forward)
+    focal=1920*43/36
+    def at_height(x,y,z):
+        ray=forward+right*((x-540)/focal)+up*((960-y)/focal)
+        depth=(z-cam.z)/ray.z
+        if depth<=0:raise ValueError('Coast palm landmark behind camera')
+        return cam+depth*ray
+    top_left=at_height(40,550,15.0)
+    root_left=(top_left.x,top_left.y,0)
+    palm(root_left,15.0,.3,'PWA')
+    top_middle=at_height(268,675,16.0)
+    root_middle=(top_middle.x,top_middle.y,0)
+    palm(root_middle,16.0,1.1,'PWA')
+    leaning_root=at_height(235,1000,0)
+    leaning=palm(tuple(leaning_root),9.5,0,'PWA');leaning.rotation_euler.y=.60
+    near_root=at_height(1450,1010,0)
+    near=palm(tuple(near_root),20.5,0,'PWA');near.rotation_euler.y=.80
+    # Faint terrain/promenade line near the coast gives the low depth layer
+    # seen behind the seated figure without inventing close foreground props.
+    line=mat('Coastal distant dark seam',(.055,.055,.044),.95)
+    box('Coastal distant edge joint',(0,-48,.002),(200,.055,.003),line)
+    return {'ground_z':0,'beach_sit':(1.6,2.0,0),
+            'beach_diagnostics':{'status':'CANDIDATE_PENDING_NATIVE_MOTION_QA',
+             'reference_frames':[309,329],'camera_horizon_reference_px':978.8,
+             'palm_roots':[list(root_left),list(root_middle),list(leaning_root),list(near_root)]}}
 
 
 def campus():

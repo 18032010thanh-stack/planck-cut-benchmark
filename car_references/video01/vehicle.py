@@ -142,7 +142,12 @@ def _repair_wheel_winding(obj):
 
 
 def _source_spoke_pair(obj):
-    """One real 45-degree pair from the licensed sixteen-spoke source face."""
+    """Clip a complete source sector, retaining its connected inner web.
+
+    R04 discarded every triangle crossing the sector boundary and started
+    at radius .078m. That cut away the broad spoke roots and left thin ribs.
+    Interpolate source vertices/normals at the two radial sector planes.
+    """
     mesh = obj.data
     normals = [Vector(n.vector) for n in mesh.corner_normals]
     rim_slots = {i for i,m in enumerate(mesh.materials)
@@ -153,16 +158,41 @@ def _source_spoke_pair(obj):
             continue
         points = [mesh.vertices[vi].co.copy() for vi in poly.vertices]
         center = sum(points,Vector())/len(points)
-        angles = [math.atan2(p.z,p.y) for p in points]
         radius = math.hypot(center.y,center.z)
-        if (max(abs(a) for a in angles)<math.pi/8 and .078<radius<.235
-                and center.x>.085):
-            faces.append((points,[normals[li].copy() for li in poly.loop_indices]))
+        if not (.052<radius<.243 and center.x>.085):
+            continue
+        clipped = list(zip(points,[normals[li].copy() for li in poly.loop_indices]))
+        slope = math.tan(math.pi/8)
+        for plane in [(0,1,0),(0,slope,-1),(0,slope,1)]:
+            result = []
+            for a,b in zip(clipped,clipped[1:]+clipped[:1]):
+                da,db = Vector(plane).dot(a[0]),Vector(plane).dot(b[0])
+                if da>=-1e-9:
+                    result.append(a)
+                if (da>=0)!=(db>=0):
+                    fraction = da/(da-db)
+                    result.append((a[0].lerp(b[0],fraction),
+                                   a[1].lerp(b[1],fraction).normalized()))
+            clipped = result
+            if len(clipped)<3:
+                break
+        cleaned = []
+        for pair in clipped:
+            if not cleaned or (pair[0]-cleaned[-1][0]).length>1e-10:
+                cleaned.append(pair)
+        if len(cleaned)>1 and (cleaned[0][0]-cleaned[-1][0]).length<1e-10:
+            cleaned.pop()
+        if len(cleaned)>=3:
+            area = sum(((cleaned[i][0]-cleaned[0][0]).cross(cleaned[i+1][0]-cleaned[0][0])
+                        for i in range(1,len(cleaned)-1)),Vector()).length*.5
+            if area>1e-12:
+                faces.append(([pair[0] for pair in cleaned],[pair[1] for pair in cleaned]))
     if len(faces)<40:
         raise RuntimeError('Cannot isolate the actual E46 45-degree spoke pair')
     signature = hashlib.sha256(b''.join(struct.pack('<3f',*p)
                                         for points,_ in faces for p in points)).hexdigest()
     return {'faces':faces,'source_mesh':obj.name,'source_sector_degrees':45,
+            'selection':'Source triangle clipping retains connected web below radius .078m',
             'source_geometry_sha256':signature}
 
 
@@ -183,11 +213,10 @@ def _face_bounds(mesh, indices):
 def _adapt_reference_rim(obj, physical, state, template):
     """Twenty-spoke derived face; original tire, brakes and rear barrel kept.
 
-    F242 has ten pairs, a wide recessed dish, approximately twenty perimeter
-    fasteners, five visible lugs and a black cap. Only the exposed rim face is
-    adapted. Source pair geometry is compressed 45->36 degrees and repeated
-    ten times; new dish/fasteners are explicitly authored. The 25-35mm recess
-    is an inference from the visible perspective and is pending canary QA.
+    R04's smoothed annular faces appeared inflated and creamy, and its sector
+    filter removed the connected inner spoke webs. Retain the actual source
+    web, use explicit machined-profile normals, a flat center, distinct lip
+    and channel finishes, and native BBS lettering observed at F242.
     """
     old = obj.data
     if old.uv_layers:
@@ -257,8 +286,8 @@ def _adapt_reference_rim(obj, physical, state, template):
     materials = list(old.materials)
     dark = bpy.data.materials.new('V01_'+physical+'_rim_black_cap_fasteners')
     _set(dark,'Base Color',(.008,.009,.010,1))
-    _set(dark,'Metallic',.28)
-    _set(dark,'Roughness',.45)
+    _set(dark,'Metallic',.08)
+    _set(dark,'Roughness',.51)
     dark['vehicle_component'] = 'rim'
     dark['v01_source_material'] = 'AUTHORED_RIM_CAP_AND_FASTENERS'
     dark_slot = len(materials)
@@ -271,6 +300,22 @@ def _adapt_reference_rim(obj, physical, state, template):
     lug['v01_source_material'] = 'AUTHORED_FIVE_LUG_HEADS'
     lug_slot = len(materials)
     materials.append(lug)
+    channel = bpy.data.materials.new('V01_'+physical+'_rim_machined_channel')
+    _set(channel,'Base Color',(.34,.36,.35,1) if state in {'dirty','repair'} else (.024,.028,.031,1))
+    _set(channel,'Metallic',.90)
+    _set(channel,'Roughness',.30)
+    channel['vehicle_component'] = 'rim'
+    channel['v01_source_material'] = 'AUTHORED_MACHINED_RIM_CHANNEL'
+    channel_slot = len(materials)
+    materials.append(channel)
+    lip = bpy.data.materials.new('V01_'+physical+'_rim_narrow_polished_lip')
+    _set(lip,'Base Color',(.66,.69,.67,1) if state in {'dirty','repair'} else (.045,.049,.052,1))
+    _set(lip,'Metallic',.96)
+    _set(lip,'Roughness',.21)
+    lip['vehicle_component'] = 'rim'
+    lip['v01_source_material'] = 'AUTHORED_NARROW_POLISHED_RIM_LIP'
+    lip_slot = len(materials)
+    materials.append(lip)
 
     def add_face(ids,slot=rim_slot,is_smooth=True,normals=None):
         if sign<0:
@@ -286,7 +331,7 @@ def _adapt_reference_rim(obj, physical, state, template):
         vertices.append((sign*point[0],point[1],point[2]))
         return len(vertices)-1
 
-    radial_scale = (.190-.075)/(.243-.075)
+    radial_scale = (.194-.064)/(.243-.062)
     for sector in range(10):
         angle_offset = sector*math.tau/10
         mapping = {}
@@ -295,9 +340,9 @@ def _adapt_reference_rim(obj, physical, state, template):
             for p,normal in zip(points,normals):
                 radius = math.hypot(p.y,p.z)
                 theta = math.atan2(p.z,p.y)
-                new_radius = .075+(radius-.075)*radial_scale
+                new_radius = .064+(radius-.062)*radial_scale
                 angle = theta*.8+angle_offset
-                position = (.099+(p.x-.13468)*.65,
+                position = (.102+(p.x-.13468)*.85,
                             new_radius*math.cos(angle),new_radius*math.sin(angle))
                 key = tuple(round(v,8) for v in position)
                 if key not in mapping:
@@ -308,7 +353,7 @@ def _adapt_reference_rim(obj, physical, state, template):
                 nr = normal.y*math.cos(theta)+normal.z*math.sin(theta)
                 nt = -normal.y*math.sin(theta)+normal.z*math.cos(theta)
                 tangential_scale = .8*new_radius/max(radius,1e-8)
-                nx,nr,nt = normal.x/.65,nr/radial_scale,nt/tangential_scale
+                nx,nr,nt = normal.x/.85,nr/radial_scale,nt/tangential_scale
                 direction = Vector((sign*nx,nr*math.cos(angle)-nt*math.sin(angle),
                                      nr*math.sin(angle)+nt*math.cos(angle))).normalized()
                 transformed_normals.append(direction)
@@ -316,7 +361,7 @@ def _adapt_reference_rim(obj, physical, state, template):
                 add_face(ids,normals=transformed_normals)
     spoke_faces = len(faces)-retained_count
 
-    def revolved(profile,segments=128,slot=rim_slot):
+    def revolved(profile,segments=128,slot=rim_slot,segment_slots=None):
         rings = []
         for x,radius in profile:
             rings.append([add_vertex((x,radius*math.cos(k*math.tau/segments),
@@ -324,15 +369,33 @@ def _adapt_reference_rim(obj, physical, state, template):
                           for k in range(segments)])
         for a in range(len(rings)):
             b = (a+1)%len(rings)
+            dx = profile[b][0]-profile[a][0]
+            dr = profile[b][1]-profile[a][1]
             for k in range(segments):
                 j = (k+1)%segments
-                add_face([rings[a][k],rings[b][k],rings[b][j],rings[a][j]],slot)
+                # Smooth around the wheel, split across profile creases.
+                # R04 averaged front/side/back normals and inflated the flat
+                # center into a torus; these are exact surface normals.
+                values = []
+                for index in [k,k,j,j]:
+                    theta = index*math.tau/segments
+                    values.append(Vector((sign*dr,-dx*math.cos(theta),
+                                          -dx*math.sin(theta))).normalized())
+                selected_slot = segment_slots[a] if segment_slots else slot
+                add_face([rings[a][k],rings[b][k],rings[b][j],rings[a][j]],
+                         selected_slot,normals=values)
 
-    # Wide annular dish with a thin rolled outer lip, retaining original bead.
-    revolved([(.099,.182),(.100,.205),(.105,.211),(.118,.244),
-              (.124,.263),(.120,.267),(.108,.267),(.084,.205),(.084,.182)])
-    # Center face covers the old extra mounting holes; five lugs remain visible.
-    revolved([(.104,.034),(.104,.080),(.094,.080),(.094,.034)],segments=80)
+    # Separate the bolted mounting ring, recessed machined channel and narrow
+    # rolled lip. The outer lip stays inside the original rim's .13474m depth.
+    revolved([(.096,.188),(.096,.207),(.094,.210),(.104,.216),
+              (.127,.235),(.129,.247),(.127,.250),(.132,.254),
+              (.132,.262),(.127,.267),(.108,.267),(.083,.207),(.083,.188)],
+             segment_slots=[rim_slot,channel_slot,channel_slot,channel_slot,
+                            channel_slot,channel_slot,lip_slot,lip_slot,
+                            lip_slot,channel_slot,channel_slot,channel_slot,rim_slot])
+    # Flat, smaller five-lug mounting face; black cap remains at the measured
+    # 35.5mm radius. R04's perceived small cap came from the swollen hub ring.
+    revolved([(.101,.034),(.101,.073),(.091,.073),(.091,.034)],segments=80)
 
     def cylinder(x0,x1,radius,center_y=0,center_z=0,segments=16,slot=dark_slot):
         rings = [[add_vertex((x,center_y+radius*math.cos(k*math.tau/segments),
@@ -343,13 +406,62 @@ def _adapt_reference_rim(obj, physical, state, template):
         for k in range(segments):
             j = (k+1)%segments
             add_face([rings[0][k],rings[0][j],rings[1][j],rings[1][k]],slot,False)
-    cylinder(.103,.116,.0355,segments=64)
+    cylinder(.1005,.1025,.0355,segments=64)
     for k in range(20):
         angle = math.pi/2+k*math.tau/20
-        cylinder(.100,.102,.0045,.198*math.cos(angle),.198*math.sin(angle),segments=12)
+        cylinder(.0955,.0970,.0045,.198*math.cos(angle),.198*math.sin(angle),segments=12)
     for k in range(5):
         angle = math.pi/2+k*math.tau/5
-        cylinder(.104,.116,.0088,.058*math.cos(angle),.058*math.sin(angle),segments=6,slot=lug_slot)
+        y,z = .058*math.cos(angle),.058*math.sin(angle)
+        cylinder(.1005,.1012,.0112,y,z,segments=32)
+        cylinder(.101,.109,.0088,y,z,segments=6,slot=lug_slot)
+
+    # Native glyph geometry merges into the wheel mesh, so the detached-wheel
+    # extraction and wheel-spin hierarchy keep the actual cap lettering.
+    lettering = bpy.data.materials.new('V01_'+physical+'_BBS_cap_lettering')
+    _set(lettering,'Base Color',(.43,.37,.20,1))
+    _set(lettering,'Metallic',.55)
+    _set(lettering,'Roughness',.42)
+    lettering['vehicle_component'] = 'rim'
+    lettering['v01_source_material'] = 'AUTHORED_NATIVE_BBS_CAP_LETTERING'
+    lettering_slot = len(materials)
+    materials.append(lettering)
+    font_data = bpy.data.curves.new('Observed BBS center-cap native lettering','FONT')
+    font_data.body = 'BBS'
+    font_data.align_x = 'CENTER'
+    font_data.align_y = 'CENTER'
+    font_data.size = .020
+    font_data.shear = .16
+    font_data.extrude = .00006
+    font_path = Path(__file__).resolve().parents[2]/'shared/fonts/Montserrat_700Bold.ttf'
+    if font_path.is_file():
+        font_data.font = bpy.data.fonts.load(str(font_path),check_existing=True)
+    lettering_obj = bpy.data.objects.new(font_data.name,font_data)
+    bpy.context.scene.collection.objects.link(lettering_obj)
+    bpy.context.view_layer.update()
+    glyph = bpy.data.meshes.new_from_object(lettering_obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    glyph.update()
+    glyph_map = []
+    logo_angle = .10
+    for vertex in glyph.vertices:
+        x,y,z = vertex.co
+        horizontal = x*math.cos(logo_angle)-y*math.sin(logo_angle)
+        vertical = x*math.sin(logo_angle)+y*math.cos(logo_angle)
+        glyph_map.append(add_vertex((.1027+z,sign*horizontal,vertical)))
+    glyph_normals = [Vector(n.vector) for n in glyph.corner_normals]
+    for poly in glyph.polygons:
+        values = []
+        for li in poly.loop_indices:
+            n = glyph_normals[li]
+            horizontal = n.x*math.cos(logo_angle)-n.y*math.sin(logo_angle)
+            vertical = n.x*math.sin(logo_angle)+n.y*math.cos(logo_angle)
+            values.append(Vector((sign*n.z,sign*horizontal,vertical)).normalized())
+        add_face([glyph_map[i] for i in poly.vertices],lettering_slot,
+                 is_smooth=False,normals=values)
+    bpy.data.objects.remove(lettering_obj,do_unlink=True)
+    bpy.data.meshes.remove(glyph)
+    if font_data.users==0:
+        bpy.data.curves.remove(font_data)
 
     result = bpy.data.meshes.new(obj.name+'_reference_twenty_spoke_mesh')
     result.from_pydata(vertices,[],faces)
@@ -381,15 +493,19 @@ def _adapt_reference_rim(obj, physical, state, template):
         'source_pair_faces':len(template['faces']),'derived_spoke_faces':spoke_faces,
         'source_spokes':16,'reference_spokes':20,'pairs':10,'sector_degrees':36,
         'outer_fasteners':20,'fastener_radius_m':.198,'lug_count':5,'lug_radius_m':.058,
-        'black_cap_radius_m':.0355,'spoke_tip_radius_target_m':.190,
-        'axial_recess_candidate_m':.025,'before_bounds':original_bounds,
+        'black_cap_radius_m':.0355,'spoke_tip_radius_target_m':.194,
+        'center_face_outer_radius_m':.073,'center_face_flat_axial_m':.101,
+        'outer_lip_axial_m':.132,'native_cap_lettering':'BBS',
+        'source_sector_selection':template['selection'],
+        'profile_normals':'Exact annular-face normals with split machined creases',
+        'axial_recess_candidate_m':.036,'before_bounds':original_bounds,
         'after_bounds':_face_bounds(result,range(len(result.polygons))),
         'tire_bounds_before':tire_bounds,'tire_bounds_after':_face_bounds(result,tire_after_faces),
         'tire_geometry_unchanged':True,'tire_geometry_sha256':tire_before,
         'retained_barrel_faces':len(barrel_faces),'source_barrel_geometry_sha256':barrel_before,
         'all_retained_geometry_unchanged':True,'retained_geometry_sha256':retained_before,
         'normal_check':winding,'source_license':'CC-BY-4.0','source_author':AUTHOR,
-        'status':'DERIVED_REFERENCE_FACE_PENDING_R04_CLOSEUP_AND_EXTERIOR_QA'}
+        'status':'DERIVED_REFERENCE_FACE_PENDING_R05_F242_F101_QA'}
     obj['rim_derivation'] = json.dumps(record,sort_keys=True)
     if old.users==0:
         bpy.data.meshes.remove(old)
@@ -497,6 +613,84 @@ def _repair_visible_panel_normals(obj):
             'position_sha256': before, 'topology_sha256': topology_before,
             'uv_sha256': uv_hash_before, 'normal_sha256_before': normal_hash_before,
             'normal_sha256_after': normal_hash_after}
+
+
+def _reference_black_mirror_housings(obj):
+    """Assign only the two original painted shells seen black in F0/F438.
+
+    Source Object_12 stores the shells as separate connected islands. Reflective
+    faces/glass use other source geometry and materials; neither is replaced.
+    Called for clean cars only: the dirty/stripped states remain unchanged.
+    """
+    mesh = obj.data
+    adjacency = [set() for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    selected, seen, shells = set(), set(), []
+    for start in range(len(mesh.vertices)):
+        if start in seen:
+            continue
+        seen.add(start)
+        stack, component = [start], []
+        while stack:
+            vi = stack.pop()
+            component.append(vi)
+            for other in adjacency[vi]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        points = [obj.matrix_world @ mesh.vertices[vi].co for vi in component]
+        lo = [min(p[k] for p in points) for k in range(3)]
+        hi = [max(p[k] for p in points) for k in range(3)]
+        if (50 < len(component) < 220 and (lo[0] > .75 or hi[0] < -.75)
+                and lo[1] > -.65 and hi[1] < -.43
+                and lo[2] > .89 and hi[2] < 1.04
+                and .15 < hi[0]-lo[0] < .21):
+            selected.update(component)
+            shells.append({'side': 'driver' if lo[0] > 0 else 'passenger',
+                           'vertices': len(component), 'bounds_car_local': [lo,hi]})
+    paint_slots = {i for i,mat in enumerate(mesh.materials)
+                   if mat and _source_material_name(mat)=='Car_Paint_-_All_Colors'}
+    faces = [p for p in mesh.polygons if p.material_index in paint_slots
+             and all(vi in selected for vi in p.vertices)]
+    if len(shells) != 2 or len(faces) != 334:
+        raise RuntimeError('Could not isolate the two original painted E46 mirror shells')
+    positions_before = _position_hash(mesh)
+    topology_before = [tuple(p.vertices) for p in mesh.polygons]
+    normals_before = [tuple(n.vector) for n in mesh.corner_normals]
+    uv_before = [tuple(loop.uv) for layer in mesh.uv_layers for loop in layer.data]
+    slots_before = [p.material_index for p in mesh.polygons]
+    mat = bpy.data.materials.new('V01_REFERENCE_BLACK_MIRROR_HOUSING')
+    _set(mat, 'Base Color', (.008,.009,.011,1))
+    _set(mat, 'Metallic', 0)
+    _set(mat, 'Roughness', .28)
+    _set(mat, 'Coat Weight', .15)
+    _set(mat, 'Coat Roughness', .22)
+    mat['vehicle_component'] = 'mirror_housing'
+    mat['v01_source_material'] = 'Car_Paint_-_All_Colors'
+    mat['derivation'] = 'Observed black clean mirror shells F0/F438; original geometry retained'
+    slot = len(mesh.materials)
+    mesh.materials.append(mat)
+    for poly in faces:
+        poly.material_index = slot
+    selected_faces = {p.index for p in faces}
+    fixed_faces_unchanged = all(p.material_index==slots_before[p.index]
+                                for p in mesh.polygons if p.index not in selected_faces)
+    if (positions_before != _position_hash(mesh)
+            or topology_before != [tuple(p.vertices) for p in mesh.polygons]
+            or normals_before != [tuple(n.vector) for n in mesh.corner_normals]
+            or uv_before != [tuple(loop.uv) for layer in mesh.uv_layers for loop in layer.data]
+            or not fixed_faces_unchanged):
+        raise RuntimeError('Mirror material assignment altered geometry or another face')
+    return {'mesh':obj.name, 'shells':shells, 'reassigned_faces':len(faces),
+            'source_position_sha256':positions_before,
+            'positions_topology_normals_uv_unchanged':True,
+            'all_other_material_assignments_unchanged':True,
+            'glass_and_reflective_materials_untouched':True,
+            'material':mat.name, 'evidence_frames':[0,438],
+            'status':'REFERENCE_MATERIAL_PENDING_ACTUAL_CANARY'}
 
 
 def _thin_glass(mat, tint=(0.88, 0.92, 0.95, 1)):
@@ -846,6 +1040,26 @@ def _open_driver_window(obj):
         raise RuntimeError('Could not identify the original driver-side glass island')
 
 
+def _dirty_panel_position(point, panel):
+    """The existing bounded dirty-body field, shared by attached source trim."""
+    x, y, z = point
+    result = [x, y, z]
+    passenger_weight = max(0, min(1, (0.25-x)/1.0))
+    front_weight = max(0, min(1, (-y-0.9)/1.15))
+    if panel == 'hood':
+        result[2] += .085*passenger_weight*front_weight
+        result[1] += .018*passenger_weight*front_weight
+    elif panel == 'bumper':
+        result[2] -= .095*passenger_weight
+        result[1] -= .075*passenger_weight
+        result[0] -= .035*passenger_weight
+        if z > .43:
+            result[2] -= (.018*math.sin(x*37)+.011*math.sin(x*67))*passenger_weight
+    else:
+        raise ValueError('Unknown damaged panel attachment')
+    return tuple(result)
+
+
 def _damage_painted_body(obj):
     """Move actual panel islands: raised hood seam and hanging front bumper.
 
@@ -857,7 +1071,7 @@ def _damage_painted_body(obj):
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     inv = obj.matrix_world.inverted()
-    affected, seen = 0, set()
+    affected, seen, panel_samples = 0, set(), []
     for start in bm.verts:
         if start in seen:
             continue
@@ -881,29 +1095,443 @@ def _damage_painted_body(obj):
                      and hi[1] < -1.7 and hi[2] < 0.56)
         if not (is_hood or is_bumper):
             continue
+        panel = 'hood' if is_hood else 'bumper'
+        source_points, deformed_points = [], []
         for vert in component:
             world = obj.matrix_world @ vert.co
-            x, y, z = world
-            passenger_weight = max(0, min(1, (0.25 - x) / 1.0))
-            front_weight = max(0, min(1, (-y - 0.9) / 1.15))
-            if is_hood:
-                world.z += 0.085 * passenger_weight * front_weight
-                world.y += 0.018 * passenger_weight * front_weight
-            else:
-                world.z -= 0.095 * passenger_weight
-                world.y -= 0.075 * passenger_weight
-                world.x -= 0.035 * passenger_weight
-                if z > 0.43:
-                    world.z -= (0.018 * math.sin(x * 37.0)
-                                + 0.011 * math.sin(x * 67.0)) * passenger_weight
+            source_points.append(tuple(world))
+            world = Vector(_dirty_panel_position(world, panel))
+            deformed_points.append(tuple(world))
             vert.co = inv @ world
             affected += 1
+        panel_samples.append({'panel': panel, 'source': source_points,
+                              'deformed': deformed_points})
     bm.to_mesh(obj.data)
     bm.free()
     obj.data.update()
     obj['dirty_state_displaced_panel_vertices'] = affected
     if not affected:
         raise RuntimeError('Could not identify the original hood/bumper islands')
+    return panel_samples
+
+
+def _dirty_attachment_role(source, low, high):
+    """SourcePart is a merged-material label, not proof of one rigid part."""
+    kidney = (low[0] > -.32 and high[0] < .32 and high[1] < -2.04
+              and low[2] > .50 and high[2] < .75)
+    if '/front-grill.001_' in source:
+        return 'kidney_grille' if kidney else None
+    if '/front-bumper-grill_' in source:
+        if high[1] < -1.95 and high[2] < .44:
+            return 'bumper_grille'
+        if kidney:
+            return 'kidney_grille'
+        if (low[0] > -.28 and high[0] < .28 and low[1] > -1.30
+                and high[1] < -1.10 and low[2] > .89 and high[2] < .95):
+            return 'hood_vent'
+    # The misleadingly named hood-plastic-trim mesh contains window frames
+    # and fixed cowl pieces. None belongs to the moving hood or bumper.
+    return None
+
+
+def _dirty_attachment_position(point, attachment):
+    """Coherent affine trim map tied to the actual source attachment bounds.
+
+    A literal vertexwise clamped paint field folds one long thin grille
+    triangle where x crosses .25. The grille attaches at its two side edges:
+    fit those to the existing field and keep its unsupported lattice affine.
+    The hood vent additionally follows the local fore/aft hood slope.
+    """
+    specs = {'kidney_grille': ('hood', -.2785, .2785, -2.14, .62),
+             'bumper_grille': ('bumper', -.346, .346, -2.10, .32),
+             'hood_vent': ('hood', -.260, .260, -1.20, .925)}
+    panel, left, right, y, z = specs[attachment]
+    a, b = (left, y, z), (right, y, z)
+    da = tuple(m-v for m, v in zip(_dirty_panel_position(a, panel), a))
+    db = tuple(m-v for m, v in zip(_dirty_panel_position(b, panel), b))
+    t = (point[0]-left)/(right-left)
+    delta = [u+(v-u)*t for u, v in zip(da, db)]
+    if attachment == 'hood_vent':
+        a, b = (0, y-.05, z), (0, y+.05, z)
+        da = tuple(m-v for m, v in zip(_dirty_panel_position(a, panel), a))
+        db = tuple(m-v for m, v in zip(_dirty_panel_position(b, panel), b))
+        for k in range(3):
+            delta[k] += (db[k]-da[k])*(point[1]-y)/.10
+    return tuple(p+d for p, d in zip(point, delta))
+
+
+def _deform_dirty_attachments(objects, panel_samples):
+    """Move only native grille/hood trim that belongs to the displaced panels.
+
+    R04 moved paint but left kidney chrome/bars, hood-vent lattice and lower
+    bumper grille pristine. The glTF merged these with fixed fender vents,
+    so select actual connected islands before sharing the displacement.
+    Source Object_59 is window/cowl trim and is deliberately excluded.
+    """
+    from mathutils import Matrix
+    import numpy as np
+    selectors = ['/front-grill.001_', '/front-bumper-grill_']
+    records = []
+    for obj in objects:
+        source = obj.get('sourcePart', '')
+        if obj.type != 'MESH' or not any(key in source for key in selectors):
+            continue
+        mesh, matrix = obj.data, obj.matrix_world.copy()
+        inverse = matrix.inverted()
+        original = [matrix @ vertex.co for vertex in mesh.vertices]
+        original_normals = [Vector(n.vector) for n in mesh.corner_normals]
+        topology = [tuple(face.vertices) for face in mesh.polygons]
+        before_hash = _position_hash(mesh)
+        before_bounds = [[min(p[k] for p in original) for k in range(3)],
+                         [max(p[k] for p in original) for k in range(3)]]
+        alignment_before = [sum((original_normals[li] for li in face.loop_indices),
+                                Vector()).normalized().dot(face.normal)
+                            for face in mesh.polygons]
+        opposed_before = sum(value < -.25 for value in alignment_before)
+        adjacency = [set() for _ in mesh.vertices]
+        for edge in mesh.edges:
+            a, b = edge.vertices
+            adjacency[a].add(b)
+            adjacency[b].add(a)
+        attachment_names = ['kidney_grille', 'hood_vent', 'bumper_grille']
+        roles, seen = [None]*len(mesh.vertices), set()
+        island_counts = {kind: 0 for kind in attachment_names}
+        for start in range(len(mesh.vertices)):
+            if start in seen:
+                continue
+            stack, component = [start], []
+            seen.add(start)
+            while stack:
+                index = stack.pop()
+                component.append(index)
+                for other in adjacency[index]:
+                    if other not in seen:
+                        seen.add(other)
+                        stack.append(other)
+            low = [min(original[i][k] for i in component) for k in range(3)]
+            high = [max(original[i][k] for i in component) for k in range(3)]
+            role = _dirty_attachment_role(source, low, high)
+            if role:
+                island_counts[role] += 1
+                for index in component:
+                    roles[index] = role
+        untouched = [i for i, role in enumerate(roles) if role is None]
+        untouched_hash = hashlib.sha256(b''.join(struct.pack('<3f', *mesh.vertices[i].co)
+                                                for i in untouched)).hexdigest()
+        normal_to_world = matrix.to_3x3().inverted().transposed()
+        normal_to_local = matrix.to_3x3().transposed()
+        normal_maps, deformed = [], []
+        field_deviations = []
+        for vertex, point, attachment in zip(mesh.vertices, original, roles):
+            if attachment is None:
+                deformed.append(point.copy())
+                normal_maps.append(None)
+                continue
+            moved = Vector(_dirty_attachment_position(point, attachment))
+            panel = 'bumper' if attachment == 'bumper_grille' else 'hood'
+            field_deviations.append((moved-Vector(_dirty_panel_position(point, panel))).length)
+            vertex.co = inverse @ moved
+            deformed.append(moved)
+            columns, epsilon = [], .0001
+            for axis in range(3):
+                positive, negative = list(point), list(point)
+                positive[axis] += epsilon
+                negative[axis] -= epsilon
+                a = _dirty_attachment_position(positive, attachment)
+                b = _dirty_attachment_position(negative, attachment)
+                columns.append(tuple((x-y)/(2*epsilon) for x, y in zip(a, b)))
+            jacobian = Matrix([[columns[column][row] for column in range(3)]
+                               for row in range(3)])
+            if jacobian.determinant() <= 0:
+                raise RuntimeError('Dirty attachment deformation inverted a source surface')
+            normal_maps.append(normal_to_local @ jacobian.inverted().transposed()
+                               @ normal_to_world)
+        restored = [(normal_maps[loop.vertex_index] @ original_normals[loop.index]).normalized()
+                    if normal_maps[loop.vertex_index] is not None else original_normals[loop.index]
+                    for loop in mesh.loops]
+        mesh.update()
+        mesh.normals_split_custom_set(restored)
+        mesh.update()
+        if topology != [tuple(face.vertices) for face in mesh.polygons]:
+            raise RuntimeError('Dirty attachment changed source topology')
+        actual_normals = [Vector(n.vector) for n in mesh.corner_normals]
+        alignment_after = [sum((actual_normals[li] for li in face.loop_indices),
+                               Vector()).normalized().dot(face.normal)
+                           for face in mesh.polygons]
+        opposed_after = sum(value < -.25 for value in alignment_after)
+        newly_opposed = sum(a >= .25 and b < -.25 for a, b in zip(alignment_before, alignment_after))
+        minimum_normal_dot = min(a.dot(b) for a, b in zip(original_normals, actual_normals))
+        if minimum_normal_dot < .85 or newly_opposed:
+            raise RuntimeError('Dirty attachment introduced opposed source normals')
+        if untouched_hash != hashlib.sha256(b''.join(struct.pack('<3f', *mesh.vertices[i].co)
+                                                     for i in untouched)).hexdigest():
+            raise RuntimeError('Dirty attachment changed a fixed fender/cowl/window island')
+        max_displacement = max((a-b).length for a, b in zip(original, deformed))
+        if max_displacement > .155:
+            raise RuntimeError('Dirty attachment exceeded the existing bounded body displacement')
+
+        # Record actual near-contact source-vertex pairs before/after motion.
+        # These diagnose retained attachment gaps without claiming welded
+        # topology between the licensed model's originally separate meshes.
+        anchors = []
+        for attachment in attachment_names:
+            panel = 'bumper' if attachment == 'bumper_grille' else 'hood'
+            selected = [i for i, role in enumerate(roles) if role == attachment]
+            if not selected:
+                continue
+            panel_data = next(row for row in panel_samples if row['panel'] == panel)
+            panel_points = np.asarray(panel_data['source'], dtype=np.float64)
+            nearest = []
+            for start in range(0, len(selected), 256):
+                chunk = selected[start:start+256]
+                points = np.asarray([original[index][:] for index in chunk])
+                squared = ((points[:, None, :]-panel_points[None, :, :])**2).sum(axis=2)
+                others = squared.argmin(axis=1)
+                nearest.extend((math.sqrt(float(squared[i, other])), index, int(other))
+                               for i, (index, other) in enumerate(zip(chunk, others)))
+            nearest.sort()
+            chosen = []
+            for gap, index, other in nearest:
+                if chosen and any((original[index]-Vector(row['part_source_point'])).length < .12
+                                  for row in chosen):
+                    continue
+                after_panel = Vector(panel_data['deformed'][other])
+                chosen.append({'panel': panel, 'attachment': attachment,
+                               'part_source_point': list(original[index]),
+                               'panel_source_point': list(panel_points[other]),
+                               'part_deformed_point': list(deformed[index]),
+                               'panel_deformed_point': list(after_panel),
+                               'gap_before_m': gap,
+                               'gap_after_m': (deformed[index]-after_panel).length})
+                if len(chosen) == 3:
+                    break
+            anchors.extend(chosen)
+        record = {'source_part': source, 'object': obj.name,
+                  'selected_islands_by_attachment': island_counts,
+                  'selected_vertices_by_attachment': {kind: roles.count(kind) for kind in attachment_names},
+                  'fixed_vertices_unchanged': len(untouched), 'fixed_position_sha256': untouched_hash,
+                  'vertices': len(mesh.vertices), 'topology_unchanged': True,
+                  'source_position_sha256': before_hash,
+                  'deformed_position_sha256': _position_hash(mesh),
+                  'bounds_before': before_bounds,
+                  'bounds_after': [[min(p[k] for p in deformed) for k in range(3)],
+                                   [max(p[k] for p in deformed) for k in range(3)]],
+                  'max_displacement_m': max_displacement,
+                  'maximum_interior_deviation_from_paint_field_m': max(field_deviations),
+                  'attachment_map': 'Affine from source side anchors; hood vent includes fore/aft slope; avoids clamp-induced lattice triangle folding',
+                  'opposed_faces_before': opposed_before, 'opposed_faces_after': opposed_after,
+                  'newly_opposed_previously_aligned_faces': newly_opposed,
+                  'minimum_old_new_normal_dot': minimum_normal_dot,
+                  'near_contact_anchors': anchors,
+                  'status': 'PENDING_GITHUB_F195_F210_F225'}
+        obj['dirty_attachment_json'] = json.dumps(record, sort_keys=True)
+        records.append(record)
+    if len(records) != len(selectors):
+        raise RuntimeError('Missing a licensed native dirty-panel attachment')
+    return records
+
+
+def _windshield_surface_sample(triangles, x, z):
+    """Intersect the source pane at X/Z by exact triangle barycentrics.
+
+    The original curved screen is single-valued along Y.  If overlapping
+    sheets ever occur, the smallest Y is the front-facing outer surface.
+    """
+    candidates = []
+    for index, row in enumerate(triangles):
+        a, b, c = row['points']
+        determinant = (b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2])
+        if abs(determinant) < 1e-12:
+            continue
+        u = ((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/determinant
+        v = ((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/determinant
+        w = 1-u-v
+        if min(u, v, w) < -1e-7:
+            continue
+        y = u*a[1]+v*b[1]+w*c[1]
+        candidates.append({'point': (x, y, z), 'normal': row['normal'],
+                           'barycentric': (u, v, w), 'triangle': index})
+    return min(candidates, key=lambda row: row['point'][1]) if candidates else None
+
+
+def _windshield_fracture_paths():
+    """Authored sparse branching topology, in approximate pane-distance metres.
+
+    F195 and F225 show concentrated upper-driver and passenger-side fractures
+    with long branching runs. Exact branch topology is an inference; source
+    triangles, not an arbitrary flat plane, determine every emitted 3D point.
+    """
+    import random
+    rng = random.Random(195225)
+    paths = []
+    # q is distance up the slanted pane, z=.90+q*.5. Actual Y is recovered
+    # from source triangles, so this design coordinate is not an image UV.
+    centers = [(.29, .65, 16, .95, 0), (-.31, .48, 12, .70, 1),
+               (-.47, .67, 8, .42, 1)]
+    for cx, cq, count, reach, kind in centers:
+        phase = rng.uniform(0, math.tau)
+        for i in range(count):
+            angle = phase+math.tau*i/count+rng.uniform(-.13, .13)
+            length = reach*rng.uniform(.55, 1.20)
+            points = [(cx, .90+cq*.5)]
+            x, q, travelled = cx, cq, 0.
+            while travelled < length:
+                step = min(length-travelled, rng.uniform(.035, .095))
+                angle += rng.uniform(-.17, .17)
+                x += math.cos(angle)*step
+                q += math.sin(angle)*step
+                points.append((x, .90+q*.5))
+                travelled += step
+                if travelled > .13 and rng.random() < .20:
+                    branch_angle = angle+rng.choice([-1, 1])*rng.uniform(.35, .78)
+                    branch = [(x, .90+q*.5)]
+                    bx, bq = x, q
+                    for _ in range(rng.randint(2, 5)):
+                        amount = rng.uniform(.025, .060)
+                        branch_angle += rng.uniform(-.12, .12)
+                        bx += math.cos(branch_angle)*amount
+                        bq += math.sin(branch_angle)*amount
+                        branch.append((bx, .90+bq*.5))
+                    paths.append((1, branch))
+            paths.append((kind, points))
+        # Incomplete uneven linking arcs, avoiding an artificial regular web.
+        for radius in ([.035, .10, .21, .34] if kind == 0 else [.06, .16, .27]):
+            for section in range(6):
+                if rng.random() < .42:
+                    continue
+                start = section*math.tau/6+rng.uniform(-.12, .12)
+                end = start+rng.uniform(.38, .85)
+                points = []
+                for j in range(8):
+                    angle = start+(end-start)*j/7
+                    r = radius*rng.uniform(.87, 1.12)
+                    points.append((cx+math.cos(angle)*r, .90+(cq+math.sin(angle)*r)*.5))
+                paths.append((1, points))
+    return paths
+
+
+def _add_dirty_windshield_fractures(obj, root):
+    """Thin native curves, clipped and attached to the actual curved glass."""
+    mesh = obj.data
+    source_hash = _position_hash(mesh)
+    matrix = root.matrix_world.inverted() @ obj.matrix_world
+    adjacency = [set() for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    seen, windshield = set(), set()
+    for start in range(len(mesh.vertices)):
+        if start in seen:
+            continue
+        stack, component = [start], []
+        seen.add(start)
+        while stack:
+            vertex = stack.pop()
+            component.append(vertex)
+            for other in adjacency[vertex]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        points = [matrix @ mesh.vertices[index].co for index in component]
+        lo = [min(point[k] for point in points) for k in range(3)]
+        hi = [max(point[k] for point in points) for k in range(3)]
+        if (lo[0] < -.6 and hi[0] > .6 and lo[1] < -1.0 and hi[1] < .1
+                and lo[2] > .85 and hi[2] > 1.28):
+            windshield.update(component)
+    if len(windshield) != 51:
+        raise RuntimeError('Original E46 curved windshield component changed')
+    mesh.calc_loop_triangles()
+    triangles = []
+    reference_normal = Vector((0, -.46, .89)).normalized()
+    for triangle in mesh.loop_triangles:
+        if not set(triangle.vertices) <= windshield:
+            continue
+        points = [matrix @ mesh.vertices[index].co for index in triangle.vertices]
+        normal = (points[1]-points[0]).cross(points[2]-points[0]).normalized()
+        if normal.dot(reference_normal) < 0:
+            normal.negate()
+        triangles.append({'points': [tuple(point) for point in points],
+                          'normal': tuple(normal)})
+    if not triangles or min(Vector(row['normal']).dot(reference_normal) for row in triangles) < .70:
+        raise RuntimeError('Windshield triangle normals do not point outside the car')
+
+    groups = [[], []]
+    min_barycentric, maximum_offset = 1., 0.
+    clipped, sample_count, all_points = 0, 0, []
+    for kind, path in _windshield_fracture_paths():
+        dense = []
+        for a, b in zip(path, path[1:]):
+            steps = max(1, int(math.hypot(b[0]-a[0], 2*(b[1]-a[1]))/.014)+1)
+            dense.extend((a[0]+(b[0]-a[0])*i/steps,
+                          a[1]+(b[1]-a[1])*i/steps) for i in range(steps))
+        dense.append(path[-1])
+        segment = []
+        for x, z in dense:
+            sample = _windshield_surface_sample(triangles, x, z)
+            if sample is None:
+                clipped += 1
+                if len(segment) > 1:
+                    groups[kind].append(segment)
+                segment = []
+                continue
+            offset = .00090 if kind == 0 else .00065
+            position = tuple(v+n*offset for v, n in zip(sample['point'], sample['normal']))
+            segment.append(position)
+            all_points.append(position)
+            sample_count += 1
+            min_barycentric = min(min_barycentric, *sample['barycentric'])
+            maximum_offset = max(maximum_offset, math.dist(position, sample['point']))
+        if len(segment) > 1:
+            groups[kind].append(segment)
+    if sample_count < 150 or min_barycentric < -1e-6 or maximum_offset > .000901:
+        raise RuntimeError('Dirty glass fracture attachment failed its numerical surface gate')
+    objects = []
+    for kind, splines in enumerate(groups):
+        mat = bpy.data.materials.new('V01_DIRTY_GLASS_FRACTURE_'+str(kind))
+        _set(mat, 'Base Color', (.62, .68, .65, 1) if kind == 0 else (.34, .40, .38, 1))
+        _set(mat, 'Roughness', .56)
+        _set(mat, 'Metallic', 0)
+        _set(mat, 'Coat Weight', 0)
+        _set(mat, 'Emission Strength', 0)
+        _set(mat, 'Specular IOR Level', .28)
+        curve = bpy.data.curves.new('V01_SURFACE_ATTACHED_GLASS_FRACTURES_'+str(kind), 'CURVE')
+        curve.dimensions = '3D'
+        curve.resolution_u = 1
+        curve.bevel_depth = .00065 if kind == 0 else .00032
+        curve.bevel_resolution = 0
+        curve.use_fill_caps = True
+        curve.materials.append(mat)
+        for points in splines:
+            spline = curve.splines.new('POLY')
+            spline.points.add(len(points)-1)
+            for point, co in zip(spline.points, points):
+                point.co = (*co, 1)
+        added = bpy.data.objects.new(curve.name, curve)
+        bpy.context.scene.collection.objects.link(added)
+        added.parent = root
+        added.matrix_parent_inverse.identity()
+        added['derivation'] = 'Authored native fracture curves attached by barycentric interpolation to licensed original E46 windshield; no image texture'
+        added['reference_frames'] = [195, 210, 225]
+        added['status'] = 'PENDING_GITHUB_F195_F210_F225'
+        objects.append(added)
+    if _position_hash(mesh) != source_hash:
+        raise RuntimeError('Windshield fracture addition changed the original glass vertices')
+    record = {'source_mesh': obj.name, 'source_component_vertices': len(windshield),
+              'source_component_triangles': len(triangles),
+              'source_positions_unchanged': True, 'source_position_sha256': source_hash,
+              'curve_objects': [item.name for item in objects],
+              'splines_by_weight': [len(group) for group in groups],
+              'surface_samples': sample_count, 'out_of_pane_samples_clipped': clipped,
+              'minimum_barycentric_weight': min_barycentric,
+              'maximum_surface_offset_m': maximum_offset,
+              'minimum_outward_normal_dot': min(Vector(row['normal']).dot(reference_normal)
+                                                 for row in triangles),
+              'car_local_bounds': [[min(p[k] for p in all_points) for k in range(3)],
+                                   [max(p[k] for p in all_points) for k in range(3)]],
+              'fracture_graph_status': 'Authored inference from observed concentrations and branching; not pixel-exact',
+              'status': 'PENDING_GITHUB_F195_F210_F225'}
+    return objects, record
 
 
 def _keep_material_faces(obj, indices):
@@ -1088,6 +1716,55 @@ def _clean_splitter(root):
     return objects
 
 
+def _rear_registration_plate(root):
+    """Observed rear plate, fitted inside the actual source trunk recess.
+
+    Native F504/F508 resolves LUGAN 3D, with PARAGUAY in the blue top band.
+    The licensed E46 has no plate geometry. Its central rear recess spans
+    approximately X±.26, Y2.13..2.17, Z.690.. .822m. No front plate is added.
+    """
+    from . import common as C
+    holder = C.mat('V01 rear registration black holder',(.012,.014,.014),.63)
+    white = C.mat('V01 rear registration white plate',(.73,.72,.67),.46,.08)
+    blue = C.mat('V01 rear registration blue top band',(.018,.075,.23),.50)
+    black = C.mat('V01 rear registration black embossed letters',(.008,.009,.010),.54)
+    silver = C.mat('V01 rear registration fixing screws',(.38,.40,.40),.31,.75)
+    objects = [C.box('V01 rear plate recessed holder',(0,2.149,.754),(.540,.010,.126),holder,.005),
+               C.box('V01 observed rear registration plate',(0,2.157,.754),(.520,.004,.110),white,.003),
+               C.box('V01 observed blue PARAGUAY band',(0,2.160,.793),(.513,.0008,.019),blue)]
+    font = Path(__file__).resolve().parents[2]/'shared/fonts/Montserrat_700Bold.ttf'
+    for name,body,z,size,material in [
+            ('V01 rear registration LUGAN 3D','LUGAN 3D',.741,.065,black),
+            ('V01 rear registration country','PARAGUAY',.793,.013,white)]:
+        data = bpy.data.curves.new(name,'FONT')
+        data.body, data.align_x, data.align_y = body,'CENTER','CENTER'
+        data.size, data.extrude = size,.00008
+        if font.is_file():
+            data.font = bpy.data.fonts.load(str(font),check_existing=True)
+        data.materials.append(material)
+        text = bpy.data.objects.new(name,data)
+        bpy.context.scene.collection.objects.link(text)
+        text.location = (0,2.1612,z)
+        # Viewed from +Y at the rear, screen-right is world -X.
+        text.rotation_euler = (math.pi/2,0,math.pi)
+        objects.append(text)
+    for x in [-.226,.226]:
+        screw = C.cylinder('V01 rear registration screw',(x,2.162,.787),.0032,.002,silver,12)
+        screw.rotation_euler.x = math.pi/2
+        objects.append(screw)
+    for obj in objects:
+        obj.parent = root
+        obj.matrix_parent_inverse.identity()
+        obj['derivation'] = 'Native observed rear registration geometry; source rear recess unchanged'
+        obj['reference_frames'] = [504,508,515]
+        obj['status'] = 'PENDING_REAR_CAMERA_QA'
+    return objects, {'registration':'LUGAN 3D','country_band':'PARAGUAY',
+                     'center_car_local':[0,2.157,.754], 'size_m':[.520,.004,.110],
+                     'source_recess_bounds_approx':[[-.26,2.13,.690],[.26,2.17,.822]],
+                     'geometry':'Native plate, text, holder and fixing screws; no texture',
+                     'front_plate_added':False,'status':'PENDING_REAR_CAMERA_QA'}
+
+
 def _material_diagnostic(mat):
     node = _principled(mat)
     values = {}
@@ -1212,11 +1889,11 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
     materials = {mat for obj in imported if obj.type == 'MESH'
                  for mat in obj.data.materials if mat}
     _tag_source_materials(materials, source_bytes)
-    diagnostics = {'schema': 'E46_CANARY_R04', 'state': state,
+    diagnostics = {'schema': 'E46_CANARY_R05', 'state': state,
                    'source_sha256': digest, 'wheel_winding': [],
                    'rim_adaptations': [],
                    'panel_normals': [], 'headlamp_cover_faces': 0,
-                   'interior_lining': [],
+                   'interior_lining': [], 'mirror_housings': [],
                    'motion_status': 'AXES_REPORTED_PENDING_ACTUAL_MOTION_QA'}
     for mat in materials:
         name = _source_material_name(mat)
@@ -1248,6 +1925,9 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
             _set(mat, 'Emission Color', (1.0, 0.76, 0.32, 1))
             _set(mat, 'Emission Strength', 3.0 if state == 'clean' else 0)
     interior_additions = []
+    dirty_additions, dirty_panel_samples = [], []
+    if state == 'dirty':
+        diagnostics['dirty_damage'] = {'windshield_fractures': [], 'attached_trim': []}
     for obj in imported:
         if obj.type != 'MESH':
             continue
@@ -1255,15 +1935,24 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
         if '/glass-side-front_' in source:
             _open_driver_window(obj)
             diagnostics['headlamp_cover_faces'] += _separate_headlamp_lens(obj)
+            if state == 'dirty':
+                additions, fracture_record = _add_dirty_windshield_fractures(obj, root)
+                dirty_additions.extend(additions)
+                diagnostics['dirty_damage']['windshield_fractures'].append(fracture_record)
         if any(m and _source_material_name(m) == 'Car_Paint_-_All_Colors'
                for m in obj.data.materials):
             diagnostics['panel_normals'].append(_repair_visible_panel_normals(obj))
             if state == 'dirty':
-                _damage_painted_body(obj)
+                dirty_panel_samples.extend(_damage_painted_body(obj))
             additions,lining_record = _add_source_roof_lining(obj,root)
             interior_additions.extend(additions)
             diagnostics['interior_lining'].append(lining_record)
+            if state == 'clean':
+                diagnostics['mirror_housings'].append(_reference_black_mirror_housings(obj))
+    if state == 'dirty':
+        diagnostics['dirty_damage']['attached_trim'] = _deform_dirty_attachments(imported, dirty_panel_samples)
     imported.extend(interior_additions)
+    imported.extend(dirty_additions)
     wheels = {}
     spoke_template = None
     for physical, native in [('front_left', 'front-right'),
@@ -1291,11 +1980,11 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
                 rim = slot.material.copy()
                 rim.name = f'V01_{physical}_{state}_rim'
                 rim['vehicle_component'] = 'rim'
-                rim_color = ((0.49, 0.47, 0.39, 1) if state in {'dirty', 'repair'}
+                rim_color = ((0.47, 0.49, 0.48, 1) if state in {'dirty', 'repair'}
                              else (0.035, 0.039, 0.045, 1))
                 _set(rim, 'Base Color', rim_color, unlink=True)
-                _set(rim, 'Metallic', 0.64)
-                _set(rim, 'Roughness', 0.34)
+                _set(rim, 'Metallic', 0.88 if state in {'dirty','repair'} else 0.72)
+                _set(rim, 'Roughness', 0.31 if state in {'dirty','repair'} else 0.34)
                 _set(rim, 'Coat Weight', 0.10)
                 _set(rim, 'Coat Roughness', 0.22)
                 slot.material = rim
@@ -1323,6 +2012,9 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
     support = None
     if state == 'clean':
         imported.extend(_clean_splitter(root))
+        plate_objects, plate_record = _rear_registration_plate(root)
+        imported.extend(plate_objects)
+        diagnostics['rear_plate'] = plate_record
     # S11 (dirty) retains all wheels. S12 (bare metal) shows the passenger-front
     # wheel removed, then rolled upright toward the empty arch by the owner.
     if state == 'repair':

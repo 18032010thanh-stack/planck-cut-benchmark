@@ -285,7 +285,7 @@
       "name": "Garage front repair",
       "environment": "garage",
       "car_state": "dirty_stock",
-      "observed": "Dim brown garage, overhead warm fluorescent rectangular strips, dirty coupe front toward right, owner kneeling by front wheel/headlamp. Visible floor, beams, rear wall and small bright window. Native-resolution check F226: near front wheel remains fitted; owner uses a yellow/black cordless drill at front wheel/corner. Do not remove wheel in this shot.",
+      "observed": "Dim brown garage, overhead warm fluorescent rectangular strips, dirty coupe front toward right, owner kneeling by front wheel/headlamp. Visible floor, beams, rear wall and small bright window. Native-resolution check F226: near front wheel remains fitted; owner uses a yellow/black cordless drill at the upper front wheel-arch/headlamp-fender edge, not central lug bolts. Do not remove wheel in this shot.",
       "camera_inference": "Wide low garage corner, ~28\u201335 mm; enough depth to keep whole damaged car behind kneeling owner.",
       "noncharacter_animation": "Car static; repair contact/tool timeline required but body/hands finalized later. Lighting warm with subtle dark vignette.",
       "risk_frames": [
@@ -443,7 +443,7 @@
       "name": "Sell capture money transition",
       "environment": "lookout",
       "car_state": "restored",
-      "observed": "Phone full foreground, matching screen car, thumb taps capture. Red SOLD stamp appears F382\u2013383 and many grayscale bills burst toward viewer, then white field occupies background F388\u2013392.",
+      "observed": "Phone full foreground, matching screen car, thumb taps capture. Red SOLD stamp appears F383 and many grayscale bills burst toward viewer, then white field occupies background F388\u2013392.",
       "camera_inference": "Phone nearly front-on, modest tilt. Bill planes bend/rotate in depth; blank white transition deliberate.",
       "noncharacter_animation": "Phone/thumb shutter trigger, SOLD stamp scale/opacity, money burst with deterministic random seed; background wipe white. Must be original recreated UI/bill artwork or properly licensed assets.",
       "risk_frames": [
@@ -588,14 +588,17 @@
       "name": "Owner lonely reaction",
       "environment": "city_sale",
       "car_state": "none_in_frame",
-      "observed": "Front-facing owner centered, palm-lined sidewalk receding behind with pale structures/white buildings. Heavy smoke initially, clears gradually; warm light bloom around F550\u2013580, dark vignette; red bench/right greenery.",
+      "observed": "Front-facing owner centered on palm-lined sidewalk. Actual light pulse at F560, brown dust and dark corners around F570, lighter residual haze at F598. Red door with pale inner face and dark mirror is visible in adjacent F571/F572; detached wheels and one loose registration plate fall and settle. Greenery at right; any independent bench identity remains unconfirmed.",
       "camera_inference": "Slow close push from medium full-body to medium shot; environment parallax and sun flare must agree.",
-      "noncharacter_animation": "Smoke dissipation and light bloom/vignette; camera push. Hold melancholy timing through final frame.",
+      "noncharacter_animation": "Camera push; departure haze, F560 light pulse, brown crash dust/vignette decay; actual door/mirror, hood, wheels and single plate airborne paths, landing/bounce and settling. Ground road parts at road Z0, separately from sidewalk height.",
       "risk_frames": [
         534,
         548,
-        570,
+        560,
+        572,
+        590,
         598,
+        606,
         622
       ],
       "interaction_ids": [
@@ -603,5 +606,5 @@
       ]
     }
   ],
-  "analysis_status": "SPEC_OBSERVED_AND_INFERRED_SEPARATED; environment not rendered or passed"
+  "analysis_status": "OBSERVED_AND_INFERRED_SEPARATED; updated after R04 actual canary and adjacent-frame audits; environment has not passed"
 }

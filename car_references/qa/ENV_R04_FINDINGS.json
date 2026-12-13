@@ -1,0 +1,186 @@
+{
+  "stage": "VIDEO_01_ENVIRONMENT_GRAPHICS",
+  "status": "FAIL_ROOT_CAUSE_REPAIRS_REQUIRED",
+  "source_commit": "c5622a0fa78ade473f697b9baf5f7dd24d5ff054",
+  "run_id": 49133805885,
+  "run_attempt": 1,
+  "reference_frames_zero_based": [
+    0,
+    28,
+    52,
+    82,
+    101,
+    114,
+    137,
+    144,
+    166,
+    195,
+    210,
+    225,
+    242,
+    258,
+    270,
+    285,
+    309,
+    329,
+    347,
+    386,
+    394,
+    410,
+    438,
+    466,
+    483,
+    515,
+    570,
+    598
+  ],
+  "technical_run_status": "All16jobs including14renderchunks completed successfully; all28frames downloaded.",
+  "coverage": "Selected graphics and transition frames only; not continuous motion or a complete film.",
+  "technical_evidence": {
+    "plan_source_and_png_hashes": "independently verified",
+    "frame144_two_native_component_recomposition": "pixel-exact",
+    "phone_exr": "three fully decoded finite float RGB images, packed identity receipts verified",
+    "title_mask": "actual masks386/394 verified; zero header coverage386 is geometry timing defect",
+    "blend_limitation": "25 packed/reopen receipt proofs; .blend artifact bytes not independently downloaded in this audit"
+  },
+  "excluded_from_environment_evaluation": [
+    "2D character pixels",
+    "later dialogue subtitles"
+  ],
+  "findings": [
+    {
+      "id": "ENV04-01",
+      "severity": "major",
+      "frames": [
+        0,
+        28,
+        52,
+        82,
+        114
+      ],
+      "observation_and_root_cause": "Lookout context is missing the large opening skyline; peripheral terrain floats, signs are occluded by their own boards, pole/tree placement does not match the observed low view.",
+      "repair_candidate": "Correct terrain boundary envelope and sign depth; native context fit tied to actual revised cameras."
+    },
+    {
+      "id": "ENV04-02",
+      "severity": "major",
+      "frames": [
+        101,
+        137,
+        347
+      ],
+      "observation_and_root_cause": "Lookout sky and ground chromaticity differ in unobstructed measured regions; phone white UI appears gray despite correct EXR pipeline.",
+      "repair_candidate": "Camera-only sky tint and physical pavement albedo adjustment; native white UI emission response, leaving EXR photograph untouched."
+    },
+    {
+      "id": "ENV04-03",
+      "severity": "major",
+      "frames": [
+        166
+      ],
+      "observation_and_root_cause": "Tracked-car road is sharp although source has travel streaks.",
+      "repair_candidate": "Native S08 analytical subframe car/camera/wheel animation with bounded shutter, independently reproducible per requested frame."
+    },
+    {
+      "id": "ENV04-04",
+      "severity": "major",
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "observation_and_root_cause": "Broad damaged paint improved, but windshield fractures and panel-attached trim need actual geometry; background lot is sparse and garage floor differs.",
+      "repair_candidate": "Surface-clipped glass curves and component-island attachment deformation with positive Jacobian checks; increase distant vegetation and adjust garage surface."
+    },
+    {
+      "id": "ENV04-05",
+      "severity": "major",
+      "frames": [
+        242
+      ],
+      "observation_and_root_cause": "Rim sector filtering discards connecting web geometry and smooth normals inflate hub/channel; finish reads as broad cream ring.",
+      "repair_candidate": "Recover clipped sector web faces, separate hard profile normals, neutral machining finish and narrow polished lip, preserving tires/brakes."
+    },
+    {
+      "id": "ENV04-06",
+      "severity": "major",
+      "frames": [
+        258
+      ],
+      "observation_and_root_cause": "Aligned bridge deck exposes car but imported repeating tunnel trusses and dark lighting do not match broad source portal.",
+      "repair_candidate": "Retain licensed roadbed; native full-depth source-fitted portal girders and physical fill; earlier turn timing."
+    },
+    {
+      "id": "ENV04-07",
+      "severity": "major",
+      "frames": [
+        270
+      ],
+      "observation_and_root_cause": "Blue-hour direction improves, but shop facades and right tower are too close and dominate sky.",
+      "repair_candidate": "Place full 3D architecture at observed angular scale using real depth; retain native windows, trim and illumination."
+    },
+    {
+      "id": "ENV04-08",
+      "severity": "major",
+      "frames": [
+        309,
+        329
+      ],
+      "observation_and_root_cause": "Coastal horizon is too high, palm composition is missing, ground too uniform; multiple sun sources produce redundant disks/reflections.",
+      "repair_candidate": "Joint camera/horizon fit preserving car envelope; native grounded palms and granular surface; one coherent moving native sun."
+    },
+    {
+      "id": "ENV04-09",
+      "severity": "critical",
+      "frames": [
+        386,
+        394,
+        400,
+        401
+      ],
+      "observation_and_root_cause": "Banknotes are tiny early and survive too late; SOLD is incorrectly tied to phone; existing mask works but actual geometry cannot cover title at386.",
+      "repair_candidate": "Reference-phased foreground note tracks, observed held frames, curved paper and independent native SOLD stencil; actual risk frames and continuous382\u2013402 clip required."
+    },
+    {
+      "id": "ENV04-10",
+      "severity": "major",
+      "frames": [
+        438
+      ],
+      "observation_and_root_cause": "Car-only camera fit implies implausibly short standing owner.",
+      "repair_candidate": "Joint camera/car/standing-locator fit at credible body height; actual occlusion/contact canary required."
+    },
+    {
+      "id": "ENV04-11",
+      "severity": "critical",
+      "frames": [
+        515,
+        522,
+        530
+      ],
+      "observation_and_root_cause": "Departure path/heading and distant traffic do not follow observed right-facing to left-facing slide.",
+      "repair_candidate": "Source-keyed shared vehicle/skid/smoke path, moving camera and continuous van/SUV trajectories."
+    },
+    {
+      "id": "ENV04-12",
+      "severity": "critical",
+      "frames": [
+        560,
+        570,
+        572,
+        598,
+        606
+      ],
+      "observation_and_root_cause": "Impact was placed10frames late, wheels sit above road, loose plate bounce differs, red debris incorrectly identified as bumper; dust/vignette missing.",
+      "repair_candidate": "Actual560impact timing; sidewalk-road grounding; source-derived door+mirror and plate trajectory; volumetric dust and native finishing verified through556\u2013622 clip."
+    }
+  ],
+  "acceptance": {
+    "TECHNICAL_SAMPLED_FRAME_PASS": true,
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "VIDEO_01_ENVIRONMENT_PASS": false,
+    "FINAL_PASS": false
+  },
+  "next_gate": "R05 affected graphics/interaction/transition canaries, then actual-speed motion clips. Video2 remains unstarted."
+}

@@ -21,6 +21,10 @@ def _emission(name, color):
     nodes=material.node_tree.nodes;nodes.clear()
     out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission')
     em.inputs['Color'].default_value=(*color[:3],1)
+    if name=='Phone UI white flat':
+        # Native emissive UI must remain white after the scene view transform.
+        # R04 strength1 produced visibly grey status/app/capture lettering.
+        em.inputs['Strength'].default_value=4.0
     material.node_tree.links.new(em.outputs[0],out.inputs['Surface'])
     return material
 

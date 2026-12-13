@@ -23,6 +23,56 @@ SIDEWALK_Z = .14
 SELLER_STAND = (2.1, -.3, SIDEWALK_Z)
 CRASH_ORIGIN = (2.1, 3.2, SIDEWALK_Z)
 
+# Source F508/F515/F522/F533 vehicle envelopes, fitted in the moving S23
+# camera.  These are authored trajectories, not a traffic simulation.
+SUV_APPROACH_KEYS = (
+    (500,(-.9,-45.2)),(508,(-1.435,-34.110)),
+    (512,(-.900,-28.444)),(515,(-1.105,-24.197)),
+    (518,(-1.257,-21.809)),(522,(-1.662,-19.112)),
+    (526,(-2.162,-16.645)),(530,(-2.405,-13.605)),
+    (533,(-2.813,-11.596)),
+)
+
+
+def sample_street_motion(keys, frame):
+    """Shape-preserving cubic keys; continuous motion without state or bake.
+
+    Harmonic-mean slopes keep a sampled turning point from overshooting the
+    adjacent observed positions.  Frame values remain reference-zero-based.
+    """
+    if frame <= keys[0][0]:
+        return tuple(keys[0][1])
+    if frame >= keys[-1][0]:
+        return tuple(keys[-1][1])
+    i=next(i for i in range(len(keys)-1) if keys[i][0]<=frame<=keys[i+1][0])
+    a,b=keys[i],keys[i+1];duration=b[0]-a[0];t=(frame-a[0])/duration
+    def slope(index,dimension):
+        if index==0:
+            return (keys[1][1][dimension]-keys[0][1][dimension])/(keys[1][0]-keys[0][0])
+        if index==len(keys)-1:
+            return (keys[-1][1][dimension]-keys[-2][1][dimension])/(keys[-1][0]-keys[-2][0])
+        before=keys[index][0]-keys[index-1][0];after=keys[index+1][0]-keys[index][0]
+        left=(keys[index][1][dimension]-keys[index-1][1][dimension])/before
+        right=(keys[index+1][1][dimension]-keys[index][1][dimension])/after
+        if left*right<=0:
+            return 0.
+        w1=2*after+before;w2=after+2*before
+        return (w1+w2)/(w1/left+w2/right)
+    return tuple((2*t**3-3*t*t+1)*a[1][d]+(t**3-2*t*t+t)*duration*slope(i,d)
+                 +(-2*t**3+3*t*t)*b[1][d]+(t**3-t*t)*duration*slope(i+1,d)
+                 for d in range(len(a[1])))
+
+
+def sampled_path_distance(keys, frame):
+    """Distance along the observed XY polyline, sufficient for wheel phase."""
+    total=0.
+    for a,b in zip(keys,keys[1:]):
+        if frame<=a[0]:
+            break
+        fraction=min(1.,(frame-a[0])/(b[0]-a[0]))
+        total+=math.hypot(b[1][0]-a[1][0],b[1][1]-a[1][1])*fraction
+    return total
+
 
 def _stucco(name, color, scale=55., bump=.012):
     material = C.mat(name, color, .82)
@@ -233,9 +283,12 @@ def _traffic(frame):
         root['adaptation']='source white windowed van; roof rack hidden; modest length fit'
         traffic.append(root.name)
     if 500 <= frame <= 533:
-        y=-49.0+.42*(frame-500)
-        root,objects=C.import_asset('suv',(-9.3,y,0),yaw=math.pi,
+        x,y=sample_street_motion(SUV_APPROACH_KEYS,frame)
+        root,objects=C.import_asset('suv',(x,y,0),yaw=math.pi,
                                      name='Sale distant approaching dark SUV')
+        root['reference_motion']='Approaches to foreground by F533; sampled native-frame envelope fit'
+        root['trajectory_reference_frames']=[key[0] for key in SUV_APPROACH_KEYS]
+        distance=sampled_path_distance(SUV_APPROACH_KEYS,frame)
         copied={}
         for ob in objects:
             if ob.type=='MESH':
@@ -253,7 +306,7 @@ def _traffic(frame):
                         copied[material.name]=clone
                     slot.material=copied[material.name]
             if ob.name.split('.')[0] in {'wheel_FL','wheel_FR','wheel_RL','wheel_RR'}:
-                ob.rotation_euler.x+=(frame-500)*.42/.33
+                ob.rotation_euler.x+=distance/.33
         traffic.append(root.name)
     return traffic
 

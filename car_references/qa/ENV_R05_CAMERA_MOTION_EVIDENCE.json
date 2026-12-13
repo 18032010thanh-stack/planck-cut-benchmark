@@ -1,0 +1,383 @@
+{
+  "video_id": "VIDEO_01",
+  "stage": "ENVIRONMENT_CANDIDATE",
+  "quality_pass": false,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "basis": "Actual R04 GitHub renders and adaptive exact reference frames; numerical projection of the verified source GLB, without local Blender execution.",
+  "pixel_coordinates": {
+    "resolution": [
+      1080,
+      1920
+    ],
+    "origin": "top_left",
+    "frame_basis": "zero_based"
+  },
+  "changes": [
+    {
+      "shot": "S01",
+      "evidence_frames": [
+        0
+      ],
+      "observed_problem": "R04 roof/lower door about146/167px below source.",
+      "camera": {
+        "location": [
+          3.7,
+          -0.12,
+          1.3
+        ],
+        "target": [
+          0,
+          -0.18,
+          0.97
+        ],
+        "lens_mm": 44
+      },
+      "inference": "Same side azimuth and scale; lower aim raises both boundaries. Existing small longitudinal camera motion retained."
+    },
+    {
+      "shot": "S03",
+      "evidence_frames": [
+        36,
+        45,
+        52,
+        60,
+        69
+      ],
+      "observed_problem": "R04 near front wheel+226px and front nose+331px too far right; static camera missed observed parallax.",
+      "camera_F52": {
+        "location": [
+          -3.611125,
+          -2.812084,
+          0.63468
+        ],
+        "target": [
+          0.243061,
+          -1.790778,
+          0.954339
+        ],
+        "lens_mm": 35,
+        "shift_y": 0.05
+      },
+      "numerical_projection_F52": {
+        "near_wheel": [
+          191,
+          1396
+        ],
+        "nose_max_x": 746,
+        "ground_horizon_y": 1206
+      },
+      "world_y_dolly_keys": [
+        [
+          36,
+          0.14
+        ],
+        [
+          45,
+          0.13
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          60,
+          -0.17
+        ],
+        [
+          69,
+          -0.32
+        ]
+      ],
+      "inference": "Shift constrains near-vertical source pole without tilting geometry. F69 visible foot(720,1450) backprojects to(1.2751,-2.3225,0); earlier feet remain hidden and inferred from head track at assumed1.8m."
+    },
+    {
+      "shot": "S08",
+      "evidence_frames": [
+        166
+      ],
+      "observed_problem": "Tracked car remains readable but source near-road surfaces have travel streaks; R04 road was perfectly sharp.",
+      "native_motion_blur": {
+        "engine": "CYCLES",
+        "shutter_frames": 0.35,
+        "shutter_seconds": 0.014583333333333332,
+        "position": "CENTER",
+        "keys": "absolute f-.175,f,f+.175; car root, tracking camera, wheel spin and steering",
+        "prior_state_required": false
+      },
+      "inference": "Shutter is an initial native candidate, not a recovered author setting.",
+      "official_api": "https://docs.blender.org/api/4.3/bpy.types.RenderSettings.html"
+    },
+    {
+      "shot": "S13",
+      "evidence_frames": [
+        249,
+        253,
+        258,
+        261
+      ],
+      "observed_problem": "Source turns to near-side-on earlier than R04; old puff positions followed current emitter.",
+      "change": "Yaw1.55*ease(u/.87); same translation and camera. Smoke positions use analytic birth-time vehicle/rear-emitter pose."
+    },
+    {
+      "shot": "S16",
+      "evidence_frames": [
+        309,
+        329
+      ],
+      "observed_problem": "Car-only camera fit put horizon nearY877, source visible shoreline/horizon about980–1000.",
+      "camera": {
+        "location": [
+          0.2,
+          5.5,
+          0.8
+        ],
+        "target": [
+          -0.05,
+          0,
+          0.845
+        ],
+        "lens_mm": 43
+      },
+      "numerical_projection": {
+        "horizon_y": 978.8,
+        "car_envelope": [
+          493,
+          711,
+          1647,
+          1413
+        ]
+      },
+      "inference": "Native lower camera, no background displacement card; common beach geometry fitted by root to this pose."
+    },
+    {
+      "shot": "S18_S19",
+      "evidence_frames": [
+        383,
+        384,
+        386,
+        388,
+        394,
+        400,
+        401
+      ],
+      "change": "New native money helper follows held burst poses, large early foreground notes, independent SOLD above bills; notes clear401. Existing title occlusion mask1901 preserved.",
+      "white_field": {
+        "opaque_frames": [
+          388,
+          392
+        ],
+        "opaque_emission_candidate": 16,
+        "reference_uncovered_median_rgb": [
+          253,
+          253,
+          253
+        ],
+        "transparent_frames": [
+          393,
+          395
+        ],
+        "transparent_emission": 1,
+        "opacity_by_frame": {
+          "393": 0.55,
+          "394": 0.2,
+          "395": 0.035
+        }
+      },
+      "inference": "Opaque and transparent field candidates require actual AgX display QA; only camera rays, no illumination of the environment."
+    },
+    {
+      "shot": "S20",
+      "evidence_frames": [
+        438
+      ],
+      "observed_problem": "Previous car-only camera required implausibly short standing owner to match the head.",
+      "camera": {
+        "location": [
+          3.20043,
+          -2.02993,
+          2.27669
+        ],
+        "target": [
+          0.97918,
+          -0.01349,
+          1.13828
+        ],
+        "lens_mm": 49.3356
+      },
+      "locator_fit": {
+        "ground_z": 0.14,
+        "body_height_assumed_m": 1.76,
+        "inferred_range_m": [
+          1.7,
+          1.85
+        ],
+        "stand": [
+          1.97916,
+          -0.34048,
+          0.14
+        ],
+        "head_top_projected": [
+          1094,
+          481
+        ],
+        "source_head_top_approx": [
+          1070,
+          485
+        ],
+        "hanging_hand_projected": [
+          801,
+          1624
+        ],
+        "source_hanging_hand_approx": [
+          850,
+          1630
+        ]
+      },
+      "inference": "Head/body height and hidden foot position are a structural hypothesis; no character drawing or accepted contact claim."
+    },
+    {
+      "shot": "S23",
+      "evidence_frames": [
+        500,
+        504,
+        508,
+        512,
+        515,
+        518,
+        522,
+        526,
+        530,
+        533
+      ],
+      "observed_motion": "Car faces right515, rear-on522, left526–533; camera tracks/pushes, dark SUV approaches foreground.",
+      "change": "Shape-preserving source-frame path/yaw keys, bounded analytic countersteering, moving camera, shared car/skid/rear-smoke birth history; SUV trajectory fits its sampled envelopes.",
+      "inference": "Direct authored trajectories; no rigid body simulation and no claimed recovered physical dynamics."
+    },
+    {
+      "shot": "S24",
+      "evidence_frames": [
+        534,
+        549,
+        558,
+        560,
+        564,
+        570,
+        571,
+        572,
+        582,
+        586,
+        590,
+        592,
+        594,
+        596,
+        598,
+        602,
+        606,
+        622
+      ],
+      "observed_semantics": {
+        "impact_flash_frame": 560,
+        "source_luma_559": 125.597,
+        "source_luma_560": 151.666,
+        "red_piece": "door with mirror, not bench or bumper",
+        "loose_wheels": 2,
+        "plate": "one loose plate, back590/592, edge594, rebound596/598, face-up602/606",
+        "plate_text": "LUGAN 3D, PARAGUAY blue band"
+      },
+      "change": "Licensed original door/mirror geometry replaces wrong bumper interpretation. Road/curb support uses actual worldX and geometry minima. Plate follows observed bounce/flip. No independent red bench exists in city geometry.",
+      "native_atmosphere": {
+        "methods": [
+          "finite tire smoke",
+          "bounded brown world volume behind seller",
+          "procedural camera-only edge vignette"
+        ],
+        "reference_pixels_used": false,
+        "impact_exposure_candidate_ev": 0.3
+      },
+      "inference": "Exact detached door physical side, flying orientations and elevated hedge support remain candidates until real-frame/motion QA."
+    },
+    {
+      "shot": "S11",
+      "evidence_frames": [
+        219,
+        225,
+        232
+      ],
+      "change": "Licensed CC0 Poly Haven Drill_01 hand prop integrated only219–232, with tip/grip/trigger/motor-rear locators.",
+      "numeric_projection_body_envelope": [
+        532,
+        1050,
+        606,
+        1150
+      ],
+      "inference": "Tool points to high wheel-arch/fender surface. Exact spindle direction, grip and contact remain candidate; no central-lug action claim."
+    },
+    {
+      "shot": "S19_S21",
+      "evidence_frames": [
+        401,
+        410,
+        466
+      ],
+      "change": "Root common.cabin_bounce_fill() adds native6W soft reflected daylight only for these cabin shots.",
+      "inference": "Readability correction; no roof/headliner geometry, transparency or occlusion changed."
+    }
+  ],
+  "verification": {
+    "syntax": "py_compile passed for owned modules and imported helper modules",
+    "pure_numeric": "Finite trajectory/shutter evaluations: S23 all34frames, S13 all13frames, S08 all43frames times3local samples. No Blender executed locally.",
+    "native_build_reopen": "Pending GitHub canary; render driver resets factory scene per frame/component, preventing stale scene ID properties."
+  },
+  "next_actual_speed_qa": [
+    {
+      "frames": [
+        249,
+        261
+      ],
+      "count": 13,
+      "purpose": "Bridge yaw completion and birth-history smoke"
+    },
+    {
+      "frames": [
+        500,
+        533
+      ],
+      "count": 34,
+      "purpose": "Departure two-phase drift, camera, SUV, skid/smoke continuity"
+    },
+    {
+      "frames": [
+        556,
+        622
+      ],
+      "count": 67,
+      "purpose": "Actual560flash, door/plate/two-wheel paths, dust clearing and ground contact"
+    },
+    {
+      "frames": [
+        144,
+        185
+      ],
+      "count": 42,
+      "purpose": "Tracked car versus native road motion blur and fade boundary"
+    }
+  ],
+  "outstanding_risks": [
+    "All revised graphics/shader/camera settings require actual R05 GitHub comparisons; no environment or motion PASS.",
+    "Passing white van still has a joint S22/S23 spatial-fit discrepancy. No unobserved per-shot teleport was introduced.",
+    "S03 preceding foot contacts hidden by car remain inferred; character pose integration must validate body/hood occlusion.",
+    "S20 standing mannequin fit preserves physical size, but face/hand/body silhouette and full contact await integration.",
+    "Detached door side/hedge support, thin plate orientations and depth-dependent dust need real motion clips.",
+    "The campus S15 camera was held stable as requested; current architectural improvement is not full acceptance."
+  ],
+  "owned_source_sha256": {
+    "environment.py": "269963c1a1b3f72bf2eca556d4609d33d4f085443007ee9827bcd2c8870882f1",
+    "location_city.py": "78828f16053e603f5223fd1ea37a0bef2fc5357b851a2c7b2ec39f8b16e7c153",
+    "crash_debris.py": "20b292ee32c5363a257238fb1a927db531b22746a87661ab339c9be22e418e1e"
+  },
+  "dependency_sha256": {
+    "hand_props.py": "9e68a3fc1ee2c0afd33b3f1da1a09a581e3c82d252c022e2678eb825d51a0caa",
+    "currency_motion.py": "6191673f80ffc02a4865d8ee11682ca3e5b5ff604997e95c379cd3881a3df184",
+    "location_lookout_context.py": "3ee0c76179ba78b6809e9c9bf0a8944cf2a9cee751c9b34084c67b1c7d2d6bc9"
+  }
+}

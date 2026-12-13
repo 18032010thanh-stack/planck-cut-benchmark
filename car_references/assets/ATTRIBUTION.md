@@ -36,3 +36,22 @@ verified scans. No pixels from the reference video are used as textures.
 Exact download URLs, byte sizes and SHA256 locks are in manifest.json.
 CURRENCY_SOURCE_RECORD.json and CURRENCY_COMMONS_IMAGEINFO.json preserve the
 source and copyright evidence. Actual material appearance awaits GitHub QA.
+
+## Cordless drill — Video 1 garage repair
+
+Drill 01 by Fernando Quinn / Poly Haven, **CC0 1.0**.
+Original model: https://polyhaven.com/a/Drill_01
+License and explicit asset redistribution permission: https://polyhaven.com/license
+Original files: https://api.polyhaven.com/files/Drill_01
+
+The original glTF, binary geometry and 1K photographic PBR maps are downloaded
+unchanged and locked individually in manifest.json. The source contains 2,926
+triangles and is approximately 0.185 m tall. The S11 adapter uses a uniform
+scale, fitted pose, structural hand/contact locators and a small shader hue
+adjustment toward the observed warm yellow. No video-reference pixels or
+new generated imagery are used. Mesh shape, original normal/roughness maps
+and rubber/metal detail are retained. Actual F225 import, contact, material
+and camera checks on GitHub remain pending; this is not ASSET_READY.
+
+DRILL_SOURCE_RECORD.json records provenance, rights and candidate boundaries.
+Source-page preview artwork is for analysis only and is not redistributed.

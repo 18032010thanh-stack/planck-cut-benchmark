@@ -199,6 +199,15 @@ def state_signature(scene):
     bpy.context.view_layer.update()
     objects = []
     for ob in sorted(scene.objects, key=lambda x: x.name):
+        # S08 now uses native subframe shutter samples. Its saved scene must
+        # preserve the curves as well as the central-frame transforms.
+        animation = []
+        action = ob.animation_data.action if ob.animation_data else None
+        if action:
+            for curve in sorted(action.fcurves, key=lambda item: (item.data_path, item.array_index)):
+                animation.append({'path': curve.data_path, 'index': curve.array_index,
+                                  'keys': [[round(float(point.co.x), 7), round(float(point.co.y), 7),
+                                            point.interpolation] for point in curve.keyframe_points]})
         objects.append({'name': ob.name, 'type': ob.type,
                         'matrix_world': [round(float(v), 6) for row in ob.matrix_world for v in row],
                         'hide_render': bool(ob.hide_render),
@@ -207,12 +216,16 @@ def state_signature(scene):
                         'vertices': len(ob.data.vertices) if ob.type == 'MESH' else None,
                         'polygons': len(ob.data.polygons) if ob.type == 'MESH' else None,
                         'splines': len(ob.data.splines) if ob.type == 'CURVE' else None,
-                        'materials': [slot.material.name if slot.material else None for slot in ob.material_slots]})
+                        'materials': [slot.material.name if slot.material else None for slot in ob.material_slots],
+                        'animation': animation})
     state = {'frame': scene.frame_current, 'range': [scene.frame_start, scene.frame_end],
              'camera': camera_state(scene), 'objects': objects,
              'resolution': [scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage],
              'fps': [scene.render.fps, scene.render.fps_base], 'engine': scene.render.engine,
              'samples': scene.cycles.samples, 'world': scene.world.name if scene.world else None,
+             'motion_blur': {'enabled': scene.render.use_motion_blur,
+                             'shutter_frames': scene.render.motion_blur_shutter,
+                             'position': scene.render.motion_blur_position},
              'object_index_layers': {layer.name: layer.use_pass_object_index for layer in scene.view_layers},
              'title_mask_producer': scene.get('native_title_occlusion_producer')}
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()

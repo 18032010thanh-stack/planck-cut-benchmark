@@ -1,0 +1,74 @@
+{
+  "source_file": "car_references/video01/vehicle.py",
+  "source_sha256": "4227bb03555c94dfca4a2bdefb84f38797d365591a67e0cef3326b64e2e8c36f",
+  "previous_source_sha256": "a63cbe144e748864600abef23c518901f16199ef922a1d37b2573f763357a2f8",
+  "mirror_only_patch_reversal_exact": true,
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "actual_source_shells": [
+    {
+      "physical_side": "driver",
+      "vertices": 130,
+      "faces": 174,
+      "source_car_local_bounds_m": [
+        [
+          0.762965977191925,
+          -0.6319917440414429,
+          0.9038611054420471
+        ],
+        [
+          0.9503449201583862,
+          -0.45067501068115234,
+          1.0180824995040894
+        ]
+      ],
+      "face_indices_sha256": "2e25841f72659f05818a79963a01a31cbfbe7de81bf04bbe74480ae1bd2a616c"
+    },
+    {
+      "physical_side": "passenger",
+      "vertices": 124,
+      "faces": 160,
+      "source_car_local_bounds_m": [
+        [
+          -0.9487018585205078,
+          -0.6308653354644775,
+          0.904115617275238
+        ],
+        [
+          -0.7628968954086304,
+          -0.4494193196296692,
+          1.0189045667648315
+        ]
+      ],
+      "face_indices_sha256": "340d24dc7e3ac3e9e4af144cad43e053d097c9e4e17a032a21bc4626b09f546c"
+    }
+  ],
+  "changed_faces_expected": 334,
+  "total_painted_body_faces": 8117,
+  "all_other_painted_faces_expected_unchanged": 7783,
+  "states_changed": [
+    "clean"
+  ],
+  "states_unchanged": [
+    "dirty",
+    "repair"
+  ],
+  "preservation": "Assignment to the original painted mirror-shell islands only. No coordinate, topology, normal, UV or other material socket changes. Runtime assertions enforce scope; real Blender canary remains pending.",
+  "crash_inheritance": "crash_debris builds clean vehicle then copies its mesh and material indices; selected driver door includes positive-X mirror island. No crash code edits.",
+  "reference_frames": [
+    0,
+    438
+  ],
+  "new_material": {
+    "base_color_linear": [
+      0.008,
+      0.009,
+      0.011,
+      1
+    ],
+    "metallic": 0,
+    "roughness": 0.28,
+    "coat_weight": 0.15,
+    "coat_roughness": 0.22
+  },
+  "qa_status": "NUMERIC_SOURCE_SCOPE_CHECKED_PENDING_GITHUB_CANARY"
+}

@@ -14,7 +14,7 @@ Nine environment sets are actually visible: lookout parking lot, sunset driving 
 
 Restored hero: red E46/M3-style two-door coupe, lowered stance, black multi-spoke wheels, low-profile tires, yellow brake calipers, front splitter and two thin support rods, wide wheel arches, paired circular halo headlamps with warm white/yellow fog lamps, black grille, black mirrors, fender side vent. Rear view needs tail lamps, plate, subtle trunk lip, four exhaust tips. Car paint has smooth curved reflections, not a flat red material. Windows have actual glass/depth but the driver's side window is open during dialogue.
 
-Dirty original: stock narrower body/front bumper, silver wheels, pale seats glimpsed inside, extensive beige dust/scratches and worn red paint. Close F211 shows the hood's near seam ajar/misaligned and a detached/jagged upper bumper edge below the near headlight; the headlight lens is still present. The missing black gap must be geometry/separation, not only a dark paint spot. F226 garage repair still has its near front wheel fitted. Owner kneels with a yellow/black cordless drill. Do not remove the wheel in this shot.
+Dirty original: stock narrower body/front bumper, silver wheels, pale seats glimpsed inside, extensive beige dust/scratches and worn red paint. Close F211 shows the hood's near seam ajar/misaligned and a detached/jagged upper bumper edge below the near headlight; the headlight lens is still present. The missing black gap must be geometry/separation, not only a dark paint spot. F226 garage repair still has its near front wheel fitted. Owner kneels with a yellow/black cordless pistol-grip drill/driver held near the upper front wheel arch/headlamp-fender edge, not the central wheel lug bolts (adjacent F219–232 evidence). Do not remove the wheel in this shot.
 
 Bare-metal repair: silver/stripped body at F234–246, near front wheel removed, open wheel arch with strut/brake hardware, gray block beneath sill. Upright separate silver multi-spoke wheel is gripped along its top and rolled left toward the arch. Native F237 and F245 prove the movement; it stays on the floor and is not visibly mounted by the end. This is a separate state from the dirty red garage shot.
 
@@ -34,7 +34,7 @@ Use the images in `cuts_1.jpg` and native frames for composition. The coordinate
 
 Lookout pavement is mottled gray-brown with perspective-correct joints, worn yellow bay markings and subtle reflected sunlight. Low rails/fence and foreground bushes sit at distinct distances from the towers. Dense broadleaf foliage, palm trunks/crowns, utility pole/cables, billboard support structure and layered mountains are visible; an empty plane plus distant tower boxes is insufficient. Sun-facing car panels carry large continuous highlights and darker reflected forms. Ground contact and tire shadows remain obvious.
 
-The sale street has red/gray curb paving, white/teal and pink/white tall buildings, street lamps, many palms at varying depths, distant vehicles, a white van passing during S22, and greenery/red bench at the final reaction. The white van is a background moving prop with its own world track; it must not slide with the camera. Departure smoke originates at the rear wheels and trails across the sidewalk foreground.
+The sale street has red/gray curb paving, white/teal and pink/white tall buildings, street lamps, many palms at varying depths, distant vehicles, a white van passing during S22, and greenery and the fallen red door/mirror at the final reaction (no separate bench is supported by adjacent frames). The white van is a background moving prop with its own world track; it must not slide with the camera. Departure smoke originates at the rear wheels and trails across the sidewalk foreground.
 
 Garage ceiling occupies much of both repair shots: rectangular cream fluorescent lights, dark supports/pipes, brown wall structures, warm stained floor and one small bright window. Rendering only the car and a plain wall will fail this framing.
 
@@ -46,9 +46,9 @@ Night bridge: massive dark steel diagonals/verticals, moon through upper-left ga
 - S12 detached wheel remains upright and grounded while moving left toward hub. Its rotation must follow translation rather than independently looping.
 - S16 changes daylight/time strongly while camera, car and seated-person position remain stable. Match sun/sky at F299,311,323,329. This change is part of the shot, not a series of unrelated backgrounds.
 - Smartphone S07/S18 needs a second render camera for the live view of the same recreated environment. That rendered view may feed the phone screen. The reference frame must never feed it. Phone/hand pose requires structural anchors now; final hand drawn later.
-- SOLD stamp and grayscale bill burst begin around F382–383, expand to foreground, wipe to white F388–392, then reveal cabin F393–402. Keep deterministic bill seed/curves for chunk rendering. Use newly drawn or licensed bill graphics; the task's source footage is comparison material, not a render texture.
+- SOLD stamp and grayscale bill burst first appear at F383 (F382 remains pre-burst), expand to foreground, wipe to white F388–392, then reveal cabin F393–402. Keep deterministic bill seed/curves for chunk rendering. Use newly drawn or licensed bill graphics; the task's source footage is comparison material, not a render texture.
 - Black transition frames retain the yellow title. Exact frames: 186–187,201,218,233,247–248,262–263,277–278,291–292,333–334. Do not mistake these for failed renders. Their neighboring shots also fade, as documented in JSON.
-- Heavy smoke and bright flare during the final reaction are visible effects; their decay timing must be matched. Do not hide wrong geometry behind arbitrary opaque smoke.
+- The final impact light pulse is at F560, not F570. Brown dust and dark corners are strong around F570 and persist more lightly at F598. Adjacent F571/F572 show a detached red door with pale inner surface and dark side mirror; preserve the actual part identity rather than substituting a bumper strip. Wheels must meet road Z0 despite the raised sidewalk origin. A single loose registration plate turns and bounces before settling; do not duplicate it. Match effect decay without hiding wrong geometry behind arbitrary opaque smoke.
 
 ## Interaction interface to export from the environment
 
@@ -62,7 +62,7 @@ Every record needs `shot_id`, `reference_frame_start/end`, `object_id`, `parent_
 | windshield_occlusion | Glass, mirror, A pillars, dash and near/far body layer masks |
 | front_bumper_owner_path | Owner foot path stays beyond bumper; no accidental car penetration |
 | photo_crouch, phone_hold, phone_camera, phone_shutter | Ground support, eye/phone directions, phone camera optical axis and fingertip target |
-| repair_kneel, repair_front_contact | Ground knee/foot supports and drill/tool contact near fitted front wheel |
+| repair_kneel, repair_front_contact | Ground knee/foot supports and drill tip contact near upper front arch/headlamp-fender edge; actual wheel remains fitted |
 | wheel_hub, wheel_grip_L/R, wheel_work_bend | Bare body hub/arch, separate wheel top grip, grounded wheel track and standing/bent body envelope |
 | beach_sit, rear_panel_touch | Ground seat contact beside rear bumper, hand at correct rear quarter-panel height |
 | graduation_stand | Pose clearance, planted foot and matching ground shadow |
@@ -75,7 +75,7 @@ Environment render must exclude temporary mannequins and character silhouettes. 
 
 Round 1 uses representative stills from each set and all three car states; inspect frame match, silhouette, material, foliage, signs, depth and background density. Round 2 uses real clips for parking, road tracking, detached wheel, night burnout, changing sunset, money transition and final departure/smoke. Round 3 watches complete 623-frame environment with reference synchronized and character regions excluded. A successful Actions run is only build/render evidence. All character-heavy frames still require verified empty scene plate and usable interaction anchors.
 
-Risk canaries should include F7,25,52,82,101,211,226,237,258,273,287,323,369,390,410,483,512,570. Batch after earlier canaries establish correct vehicle material, scale, renderer and camera axes.
+Risk canaries should include F7,25,52,82,101,211,226,237,258,273,287,323,369,390,410,483,512,560,572,598. Batch after earlier canaries establish correct vehicle material, scale, renderer and camera axes.
 
 ## Audio evidence boundary
 

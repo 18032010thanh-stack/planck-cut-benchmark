@@ -1,13 +1,14 @@
-"""Actual E46 debris in Video 1's off-screen-crash ending, F568-F622.
+"""Actual E46 debris in Video 1's off-screen-crash ending, F564-F622.
 
 No intact vehicle or rigid-body simulation is rendered here. Licensed original
-hood/nose, headlamp/grille, bumper and wheel geometry is extracted from the
+hood/nose, headlamp/grille, door/mirror and wheel geometry is extracted from the
 verified E46 build. A small license plate is authored because the source GLB
-does not contain one. Plate lettering is provisional: it is not confidently
-legible in the reference. No reference image is used as a texture.
+does not contain one. Its lettering is legible in native F504/F508; its later
+bounce and flip are established by F590-F606. No reference image is used as a
+texture.
 
-Observed timing: plate overhead F570; two wheels visible simultaneously F582;
-red panel above right F594; hood/grille piece low-right F598; pieces resting
+Observed timing: door overhead F571/F572; plate overhead F570; two wheels
+visible simultaneously F582; door rebounds F594; hood/grille low-right F598; pieces resting
 F606+. Paths below interpolate these actual poses deterministically. Spatial
 coordinates between samples and the elevated panel/hedge support are inferred
 and must pass the final-camera canary.
@@ -23,9 +24,10 @@ import bmesh
 from mathutils import Euler, Matrix, Vector
 
 from .vehicle import build_vehicle, ASSET_SHA256, SOURCE_URL, AUTHOR
+from .location_city import CURB_X, SIDEWALK_Z
 
 
-REFERENCE_FRAMES = (534, 546, 558, 570, 582, 594, 598, 606, 618)
+REFERENCE_FRAMES = (534, 553, 560, 564, 571, 572, 574, 582, 586, 594, 598, 606, 618)
 
 # (frame, local position, XYZ degrees). +X screen right, +Y farther away.
 POSES = {
@@ -54,22 +56,41 @@ POSES = {
         (606, (1.45,.30,.25), (0,3,-7)),
         (622, (1.45,.30,.25), (0,3,-7)),
     ],
-    'red_bumper_panel': [
-        (588, (1.65,1.4,2.1), (75,12,16)),
-        (594, (1.35,1.6,1.15), (26,-5,18)),
-        (598, (1.30,1.6,.83), (10,-9,13)),
-        (606, (1.30,1.6,.75), (8,-9,13)),
-        (622, (1.30,1.6,.75), (8,-9,13)),
+    'door_panel': [
+        (564, (1.20,-2.2,3.40), (25,50,-50)),
+        (568, (1.60,-1.8,3.80), (65,10,-50)),
+        (571, (1.20,-2.3,2.80), (15,20,-30)),
+        (572, (1.00,-2.0,2.60), (30,40,-45)),
+        (574, (-.20,-.2,2.70), (75,-15,-70)),
+        (578, (-.30,1.2,1.90), (95,-20,-85)),
+        (582, (.55,1.5,1.00), (80,-16,-78)),
+        (586, (1.25,1.6,.85), (10,-9,-77)),
+        (590, (1.30,1.6,.83), (10,-9,-77)),
+        (594, (1.35,1.6,1.15), (26,-5,-72)),
+        (598, (1.30,1.6,.83), (10,-9,-77)),
+        (606, (1.30,1.6,.75), (8,-9,-77)),
+        (622, (1.30,1.6,.75), (8,-9,-77)),
     ],
     'plate': [
         (568, (-.12,-1.2,3.9), (65,28,-32)),
         (570, (.05,-1.7,3.1), (55,15,-28)),
         (576, (.50,-1.0,2.1), (72,40,-8)),
-        (582, (.95,-.2,1.0), (78,65,5)),
-        (590, (.90,-.4,.35), (52,32,-6)),
-        (598, (.90,-.4,.10), (24,10,-12)),
-        (604, (.90,-.4,.009), (0,0,-12)),
-        (622, (.90,-.4,.009), (0,0,-12)),
+        (582, (.90,.867,.586), (80,20,-65)),
+        (586, (.90,-.269,.328), (180,8,-22)),
+        # F590/592 show the blank back, F594 an edge, F596/598 the
+        # inverted printed face in a rebound, then a face-up floor rest.
+        # This is one plate: its overlap with the arriving hood at F598
+        # is not evidence of a second plate attached to that assembly.
+        (590, (.90,-1.278,.121), (280,0,-12)),
+        (592, (.90,-1.175,.044), (300,0,-12)),
+        (594, (.90,-1.191,.162), (360,0,168)),
+        (596, (.90,-1.656,.401), (420,0,168)),
+        (598, (.90,-1.641,.477), (430,0,168)),
+        (600, (.90,-1.344,.327), (380,0,168)),
+        (602, (.90,-1.079,.151), (360,0,168)),
+        (604, (.90,-.95,.045), (360,0,168)),
+        (606, (.90,-.89,.009), (360,0,168)),
+        (622, (.90,-.89,.009), (360,0,168)),
     ],
 }
 
@@ -115,7 +136,9 @@ def _painted_island_faces(obj, kind):
                 and lo[2] > .49 and .85 < hi[2] < 1.03)
         bumper = (len(component) > 300 and lo[1] < -2.15
                   and hi[1] < -1.7 and hi[2] < .56)
-        if (kind == 'hood' and hood) or (kind == 'bumper' and bumper):
+        door = (lo[0]>.50 and lo[1]>-.87 and hi[1]<.65
+                and lo[2]>.25 and hi[2]<1.33)
+        if (kind == 'hood' and hood) or (kind == 'bumper' and bumper) or (kind=='door' and door):
             selected.update(component)
     return {p.index for p in mesh.polygons if all(vi in selected for vi in p.vertices)}
 
@@ -199,11 +222,12 @@ def _make_plate(parent):
     base = _plate_rect('V01 authored plate frame',.53,.115,0,border,piece)
     solid = base.modifiers.new('Thin plate edge','SOLIDIFY')
     solid.thickness = .003
+    _plate_rect('V01 authored plate blank back',.508,.095,-.004,white,piece)
     _plate_rect('V01 authored plate face',.508,.095,.002,white,piece)
     band = _plate_rect('V01 authored plate blue top band',.508,.019,.003,blue,piece)
     band.location.y = .038
-    data = bpy.data.curves.new('V01 provisional plate lettering','FONT')
-    data.body = 'LUCAN 3D'
+    data = bpy.data.curves.new('V01 observed plate lettering','FONT')
+    data.body = 'LUGAN 3D'
     data.align_x = 'CENTER'
     data.align_y = 'CENTER'
     data.size = .056
@@ -211,7 +235,7 @@ def _make_plate(parent):
     if font_path.is_file():
         data.font = bpy.data.fonts.load(str(font_path),check_existing=True)
     data.materials.append(black)
-    text = bpy.data.objects.new('V01 provisional plate text',data)
+    text = bpy.data.objects.new('V01 observed plate text',data)
     bpy.context.scene.collection.objects.link(text)
     text.parent = piece
     text.location = (0,-.010,.004)
@@ -219,8 +243,15 @@ def _make_plate(parent):
     if text.dimensions.x > .435:
         factor = .435/text.dimensions.x
         text.scale.x = factor
+    country=bpy.data.curves.new('V01 plate observed country band','FONT')
+    country.body='PARAGUAY';country.align_x='CENTER';country.align_y='CENTER';country.size=.010
+    if font_path.is_file():
+        country.font=bpy.data.fonts.load(str(font_path),check_existing=True)
+    country.materials.append(white)
+    label=bpy.data.objects.new('V01 plate PARAGUAY label',country)
+    bpy.context.scene.collection.objects.link(label);label.parent=piece;label.location=(0,.038,.005)
     piece['source'] = 'Authored geometry and text; original E46 GLB contains no plate'
-    piece['text_status'] = 'PROVISIONAL_LUCAN_3D; rear F515 clearer, possible thin I remains uncertain'
+    piece['text_status'] = 'OBSERVED_LUGAN_3D_AND_PARAGUAY; native rear F504/F508'
     return piece
 
 
@@ -247,12 +278,19 @@ def _floor_height(piece):
     return min((p.z for p in points),default=0)
 
 
+def _wheel_ground(world_x):
+    # Wheel tread overlaps the curb briefly; a short smooth drop models
+    # its departure from the sidewalk without holding it 14cm above road.
+    t=max(0.,min(1.,(world_x-(CURB_X-.12))/.24))
+    return SIDEWALK_Z*t*t*(3-2*t)
+
+
 def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
     """Return root/pieces/anchors/diagnostics, evaluated independently by frame.
 
     origin is the background crash/landing anchor from the city environment;
     its Z is the local pavement plane. +X is screen right for the S24 camera.
-    No pieces are created before F568. Dust/flash belong to the environment.
+    No pieces are created before F564. Dust/flash belong to the environment.
     """
     root = _empty('V01_CRASH_DEBRIS_ROOT')
     root.location = origin
@@ -264,22 +302,34 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'frame':int(frame),'origin':list(origin),'yaw':float(yaw),
                    'intact_car_rendered':False,'simulation':'none; deterministic source-frame poses',
                    'two_wheels_evidence':'Both visible simultaneously in native F582',
-                   'plate_text_status':'PROVISIONAL_LUCAN_3D; F515 supports blue horizontal top band and ending 3D',
-                   'red_panel_support':'Observed elevated strip at F606; hedge contact inferred',
+                   'red_piece_identification':'Door with side mirror observed in adjacent F571/F572; bumper interpretation superseded',
+                   'door_side':'Driver +X chosen from source geometry; exact source-film side remains inferred',
+                   'door_window':'Lowered/open treatment retained from clean car; no unsupported full glass pane added',
+                   'plate_text_status':'OBSERVED_LUGAN_3D_AND_PARAGUAY; F504/F508',
+                   'plate_motion_evidence':'One loose plate: back590/592, edge594, rebound596/598, face-up602/606',
+                   'red_panel_support':'Observed elevated door leaf at F606; hedge contact and exact resting angle inferred',
                    'pieces':{}}
-    if frame < 568:
+    if frame < 564:
         return {'root':root,'pieces':{},'anchors':{},'diagnostics':diagnostics}
 
     source = build_vehicle(state='clean')
     pieces = {name:_empty('V01_CRASH_'+name,root)
-              for name in ('front_assembly','red_bumper_panel','wheel_airborne','wheel_foreground')}
+              for name in ('front_assembly','door_panel','wheel_airborne','wheel_foreground')}
     for obj in source['objects']:
         if obj.type != 'MESH':
             continue
         source_part = obj.get('sourcePart','')
         if any(_source_name(m)=='Car_Paint_-_All_Colors' for m in obj.data.materials):
-            for kind,key in [('hood','front_assembly'),('bumper','red_bumper_panel')]:
+            for kind,key in [('hood','front_assembly'),('door','door_panel')]:
                 _fragment(obj,_painted_island_faces(obj,kind),'V01_CRASH_'+kind+'_source',pieces[key])
+        elif '/door-interior_' in source_part:
+            selected=set()
+            for poly in obj.data.polygons:
+                points=[obj.matrix_world @ obj.data.vertices[vi].co for vi in poly.vertices]
+                center=sum(points,Vector())/len(points)
+                if min(p.x for p in points)>.60 and -.86<center.y<.52 and center.z<.95:
+                    selected.add(poly.index)
+            _fragment(obj,selected,'V01_CRASH_original_inner_door',pieces['door_panel'])
         elif any(token in source_part for token in
                  ('/front-grill','/headlight','/angel-eyes','/glass-side-front','/front-bumper-grill')):
             selected = set()
@@ -320,8 +370,19 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
     for key,piece in pieces.items():
         position,rotation = _pose_at(key,frame)
         piece.rotation_euler = rotation
+        support=None
+        if key in {'wheel_airborne','wheel_foreground'}:
+            world_x=origin[0]+position.x*math.cos(yaw)-position.y*math.sin(yaw)
+            support=_wheel_ground(world_x)
+            blend=1. if key=='wheel_foreground' else max(0.,min(1.,(frame-588)/6))
+            blend=blend*blend*(3-2*blend)
+            position.z+=(support-origin[2])*blend
+            if key=='wheel_foreground' or frame>=594:
+                position.z=max(position.z,support-origin[2]-_floor_height(piece))
         if key=='front_assembly' and frame>=602:
             position.z = max(position.z,-_floor_height(piece)+.008)
+        if key=='plate' and frame>=590:
+            position.z=max(position.z,-_floor_height(piece)+.006)
         piece.location = position
         visible = frame >= POSES[key][0][0]
         if key=='wheel_foreground' and frame>590:
@@ -340,6 +401,10 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             'rotation_xyz_radians':list(rotation),'vertices':vertices,'faces':faces,
             'mesh_names':[obj.name for obj in meshes],'geometry_sha256':signature,
             'source_dimensions':list(piece.get('source_dimensions',(.53,.115,.003)))}
+        if support is not None:
+            diagnostics['pieces'][key]['ground_world_z']=support
+            diagnostics['pieces'][key]['minimum_geometry_world_z']=origin[2]+position.z+_floor_height(piece)
+            diagnostics['pieces'][key]['support_surface']='road' if support<.001 else 'sidewalk' if support>.139 else 'curb_transition'
     root['debris_diagnostics_json'] = json.dumps(diagnostics,sort_keys=True)
     bpy.context.view_layer.update()
     return {'root':root,'pieces':pieces,'anchors':anchors,'diagnostics':diagnostics}

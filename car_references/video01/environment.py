@@ -15,8 +15,10 @@ from mathutils import Quaternion, Vector
 
 from . import common
 from .vehicle import build_vehicle, set_detached_wheel_motion
-from .currency import build_banknote_material, NOTE_ASPECT_RATIO
+from .currency import build_banknote_material
+from .currency_motion import build_money_burst
 from .crash_debris import build_crash_debris
+from .location_city import sample_street_motion, sampled_path_distance
 
 FPS = 24
 FRAME_COUNT = 623
@@ -26,6 +28,20 @@ PHONE_ROAD_BLEND_WEIGHTS = {143:.10,144:.25,145:.44,146:.63,147:.80,148:.93}
 WHITE_CABIN_OPACITY = {393:.55,394:.20,395:.035}
 TITLE_OCCLUDER_PASS_INDEX = 1901
 BLACK_FRAMES = {186,187,201,218,233,247,248,262,263,277,278,291,292,333,334}
+DEPARTURE_POSE_KEYS = (
+    (500,(0.,-.72,0.)),(504,(.2192,-1.3768,-.2729)),
+    (508,(-.6306,-3.3320,-.7270)),(512,(-1.9169,-6.0627,-1.1207)),
+    (515,(-3.8609,-8.9626,-1.5097)),(518,(-6.5969,-11.5806,-1.2008)),
+    (522,(-9.0006,-15.3047,-.2184)),(526,(-9.3997,-20.8740,.6751)),
+    (530,(-8.8689,-27.4458,1.0997)),(533,(-6.3912,-28.8732,1.1074)),
+)
+S03_DOLLY_KEYS=((36,(.14,)),(45,(.13,)),(52,(0.,)),(60,(-.17,)),(69,(-.32,)))
+S03_OWNER_FOOT_KEYS=((36,(1.9489,-.8978,0.)),(45,(1.6988,-1.1509,0.)),
+                     (52,(1.6434,-1.4044,0.)),(60,(1.3485,-1.6967,0.)),
+                     (69,(1.2751,-2.3225,0.)))
+S03_OWNER_HEAD_KEYS=((36,(1.9489,-.8978,1.8)),(45,(1.6988,-1.1509,1.8)),
+                     (52,(1.6434,-1.4044,1.8)),(60,(1.3485,-1.6967,1.8)),
+                     (69,(1.6790,-1.7487,1.8)))
 SHOT_ROWS = [
     (1,0,14,'lookout','clean'), (2,15,35,'lookout','clean'),
     (3,36,69,'lookout','clean'), (4,70,94,'lookout','clean'),
@@ -86,13 +102,113 @@ def _camera(location, target, lens, roll=0., focus=None, shift_y=0.):
 
 def _departure_pose(progress):
     """One analytic path shared by the car, wheel traces and smoke births."""
-    travel=.72+35*progress*progress
-    return (-7.5*_ease(progress),-travel,0),-1.22*math.sin(progress*math.pi),travel
+    frame=500+33*_clamp(progress)
+    x,y,yaw=sample_street_motion(DEPARTURE_POSE_KEYS,frame)
+    return (x,y,0),yaw,.72+sampled_path_distance(DEPARTURE_POSE_KEYS,frame)
 
 
 def _departure_rear_emitter(progress):
     position,yaw,_=_departure_pose(progress)
     return _point_with_car((0,1.35,.07),position,yaw)
+
+
+def _departure_camera(progress):
+    # The static teal facade corner moves (513,634)->(640,713) in native
+    # F500->F533, while the foreground seller grows.  Keep the reviewed F515
+    # camera fixed and advance/pan/tilt continuously on either side of it.
+    delta=progress-15/33
+    location=(2.65,3.45-1.1*delta,2.30)
+    horizontal=math.hypot(6.85,17.45)
+    heading=math.atan2(-17.45,-6.85)+.0646*delta
+    pitch=math.atan2(-1.2,horizontal)+.0475*delta
+    target=_add(location,(horizontal*math.cos(heading),horizontal*math.sin(heading),
+                          horizontal*math.tan(pitch)))
+    return location,target
+
+
+def _departure_steering(progress,yaw):
+    before,_,_=_departure_pose(progress-.001)
+    after,_,_=_departure_pose(progress+.001)
+    heading=math.atan2(after[0]-before[0],-(after[1]-before[1]))
+    countersteer=(heading-yaw+math.pi)%math.tau-math.pi
+    return _clamp(countersteer,-.48,.48)
+
+
+def _bridge_vehicle_state(progress):
+    u=_clamp(progress)
+    position=(.85*_ease(u),2.-2.2*_ease(u/.70),0)
+    return position,1.55*_ease(u/.87),15*u,.28*math.sin(u*math.pi)
+
+
+def _bridge_rear_emitter(progress):
+    position,yaw,_,_=_bridge_vehicle_state(progress)
+    return _point_with_car((0,1.5,.1),position,yaw)
+
+
+def _sunset_road_state(frame):
+    """S08 continuous native trajectory, including crossfade overrides."""
+    u=(frame-144)/41
+    travel=19*u
+    position=(.25*math.sin(u*math.tau),8-travel,0)
+    yaw=.045*math.sin(u*math.tau+.4)
+    steer=.035*math.sin(u*math.tau+.7)
+    location=_add(position,(2.56,-7.97,1.14))
+    target=_add(position,(-.256,-.261,.878))
+    roll=-.060+.008*math.sin(u*math.tau+.5)
+    return position,yaw,travel/.3208,steer,location,target,roll
+
+
+def _s08_native_motion_blur(scene,cam,vehicle,frame):
+    """Three local shutter samples, rebuilt independently for every job.
+
+    Blender4.3 RenderSettings owns use_motion_blur, motion_blur_position,
+    and motion_blur_shutter.  The shutter is in frames, not seconds.
+    """
+    shutter=.35
+    scene.render.use_motion_blur=True
+    scene.render.motion_blur_position='CENTER'
+    scene.render.motion_blur_shutter=shutter
+    centre=_sunset_road_state(frame)
+    floor_offset=vehicle['root'].location.z-centre[0][2]
+    animated=[vehicle['root'],cam]
+    animated.extend(part for assembly in vehicle['wheels'].values()
+                    for part in (assembly['spin'],assembly['steer']))
+    cam.rotation_mode='QUATERNION'
+    for sample in (frame-shutter/2,frame,frame+shutter/2):
+        position,yaw,spin,steer,location,target,roll=_sunset_road_state(sample)
+        root=vehicle['root'];root.location=(position[0],position[1],position[2]+floor_offset)
+        root.rotation_euler.z=yaw
+        root.keyframe_insert(data_path='location',frame=sample)
+        root.keyframe_insert(data_path='rotation_euler',index=2,frame=sample)
+        cam.location=location
+        cam.rotation_quaternion=((Vector(target)-Vector(location)).to_track_quat('-Z','Y') @
+                                 Quaternion((0,0,1),roll))
+        cam.keyframe_insert(data_path='location',frame=sample)
+        cam.keyframe_insert(data_path='rotation_quaternion',frame=sample)
+        for name,assembly in vehicle['wheels'].items():
+            assembly['spin'].rotation_euler.x=spin
+            assembly['spin'].keyframe_insert(data_path='rotation_euler',index=0,frame=sample)
+            assembly['steer'].rotation_euler.z=steer if name.startswith('front') else 0.
+            assembly['steer'].keyframe_insert(data_path='rotation_euler',index=2,frame=sample)
+    for obj in animated:
+        if obj.animation_data and obj.animation_data.action:
+            for curve in obj.animation_data.action.fcurves:
+                for point in curve.keyframe_points:
+                    point.interpolation='LINEAR'
+    scene.frame_set(frame,subframe=0.)
+    bpy.context.view_layer.update()
+    return {
+        'enabled':True,'engine':'CYCLES','shot':'V01_S08',
+        'shutter_frames':shutter,'shutter_seconds':shutter/FPS,
+        'position':'CENTER','sample_frames':[frame-shutter/2,frame,frame+shutter/2],
+        'sample_source':'same analytic S08 car/camera/wheels, including native crossfade continuation',
+        'central_pose_preserved':True,'prior_frame_state_required':False,
+        'cross_shot_geometry_sampled':False,
+        'reference_basis':'F166 tracked car readable while near road has travel streaks',
+        'parameter_status':'CANDIDATE_NOT_RECOVERED_AUTHOR_SHUTTER',
+        'official_api':'https://docs.blender.org/api/4.3/bpy.types.RenderSettings.html',
+        'official_manual':'https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/motion_blur.html',
+    }
 
 
 def _shot(frame):
@@ -210,53 +326,81 @@ def _banknote_material():
     return build_banknote_material()
 
 
+def _crash_atmosphere(cam, frame, reaction):
+    """Native depth-dependent dust and the observed persistent edge darkening.
+
+    The source distinguishes white tire smoke crossing the foreground before
+    impact from warm crash dust behind the seller afterward.  A bounded world
+    volume provides the latter; the separate procedural camera vignette does
+    not substitute for any architecture or reference-image texture.
+    """
+    dust_keys=((534,(0.,)),(558,(0.,)),(560,(.30,)),(564,(.26,)),
+               (570,(.18,)),(582,(.08,)),(598,(.025,)),(622,(.005,)))
+    density=sample_street_motion(dust_keys,frame)[0]
+    volume_obj=None
+    if density>0:
+        material=bpy.data.materials.new('Observed warm crash atmosphere');material.use_nodes=True
+        nodes,links=material.node_tree.nodes,material.node_tree.links;nodes.clear()
+        output=nodes.new('ShaderNodeOutputMaterial')
+        volume=nodes.new('ShaderNodeVolumePrincipled')
+        volume.inputs['Color'].default_value=(.46,.34,.23,1)
+        volume.inputs['Anisotropy'].default_value=.15
+        if volume.inputs.get('Emission Strength'):
+            volume.inputs['Emission Strength'].default_value=.012*(density/.30)
+            volume.inputs['Emission Color'].default_value=(.23,.16,.095,1)
+        coords=nodes.new('ShaderNodeTexCoord')
+        noise=nodes.new('ShaderNodeTexNoise');noise.noise_dimensions='4D'
+        noise.inputs['Scale'].default_value=3.1;noise.inputs['Detail'].default_value=2.2
+        noise.inputs['W'].default_value=(frame-560)*.018
+        links.new(coords.outputs['Generated'],noise.inputs['Vector'])
+        varying=nodes.new('ShaderNodeMapRange')
+        varying.inputs['From Min'].default_value=.15;varying.inputs['From Max'].default_value=.85
+        varying.inputs['To Min'].default_value=density*.48
+        varying.inputs['To Max'].default_value=density
+        links.new(noise.outputs['Fac'],varying.inputs['Value'])
+        links.new(varying.outputs['Result'],volume.inputs['Density'])
+        links.new(volume.outputs['Volume'],output.inputs['Volume'])
+        # The front boundary is at the seller's world depth, keeping his
+        # silhouette crisp while increasingly obscuring more distant objects.
+        volume_obj=common.box('Crash brown dust volume',_add(reaction,(0,9,2.65)),
+                              (24,18,6),material)
+        volume_obj['reference_role']='depth_dependent_post_impact_brown_dust'
+        volume_obj['density_candidate']=density
+
+    # The dark top/bottom/side edges are already visible at F534 and persist
+    # after the volume clears.  They are not a late exposure-flash artifact.
+    vignette_keys=((534,(.84,)),(558,(.84,)),(560,(.92,)),(570,(.90,)),(622,(.84,)))
+    opacity=sample_street_motion(vignette_keys,frame)[0]
+    edge=_camera_plane(cam,'Crash procedural dark vignette',.46,(.001,.0008,.0005),1,1)
+    nodes,links=edge.data.materials[0].node_tree.nodes,edge.data.materials[0].node_tree.links
+    mix=next(node for node in nodes if node.bl_idname=='ShaderNodeMixShader')
+    coords=nodes.new('ShaderNodeTexCoord')
+    centered=nodes.new('ShaderNodeVectorMath');centered.operation='SUBTRACT'
+    centered.inputs[1].default_value=(.5,.5,0)
+    links.new(coords.outputs['Generated'],centered.inputs[0])
+    scaled=nodes.new('ShaderNodeVectorMath');scaled.operation='MULTIPLY'
+    scaled.inputs[1].default_value=(.95,1.20,0)
+    links.new(centered.outputs['Vector'],scaled.inputs[0])
+    distance=nodes.new('ShaderNodeVectorMath');distance.operation='LENGTH'
+    links.new(scaled.outputs['Vector'],distance.inputs[0])
+    radial=nodes.new('ShaderNodeMapRange');radial.interpolation_type='SMOOTHERSTEP'
+    radial.inputs['From Min'].default_value=.20;radial.inputs['From Max'].default_value=.64
+    radial.inputs['To Min'].default_value=0;radial.inputs['To Max'].default_value=opacity
+    links.new(distance.outputs['Value'],radial.inputs['Value'])
+    links.new(radial.outputs['Result'],mix.inputs[0])
+    edge['reference_composite_role']='observed_camera_edge_darkening_in_front_of_scene_below_title'
+    return {'reference_frames':[534,549,558,560,570,586,598,622],
+            'world_volume_object':volume_obj.name if volume_obj else None,
+            'density_candidate':density,'vignette_max_opacity_candidate':opacity,
+            'native_methods':['bounded_procedural_world_volume','procedural_camera_only_vignette'],
+            'foreground_smoke':'separate_existing_finite_native_tire_smoke',
+            'reference_pixels_used':False,
+            'status':'CANDIDATE_PENDING_SAME_FRAME_AND_MOTION_QA'}
+
+
 def _money_burst(cam, frame):
-    if not 383 <= frame <= 402:
-        return []
-    age=(frame-383)/19.
-    material=_banknote_material()
-    result=[]
-    for i in range(38):
-        # Per-note random streams keep each trajectory continuous when other
-        # notes become visible.  A shared stream with conditional skips made
-        # existing notes jump to different random positions at later frames.
-        rng=random.Random(382553+i*104729)
-        delay=rng.uniform(0,.24) if i>=5 else 0.
-        p=_clamp((age-delay)/max(.01,1-delay))
-        if age < delay:
-            continue
-        angle=rng.uniform(0,math.tau)
-        radial=(.04+.7*p)*rng.uniform(.35,1.1)
-        distance=_lerp(.49,.13,p)
-        width,height=common._view_dimensions(cam,distance)
-        u=.5+math.cos(angle)*radial*.67
-        v=.48+math.sin(angle)*radial*1.05+.18*p*p
-        scale=(.035+.17*p)*rng.uniform(.7,1.35)
-        note_w=scale*width;note_h=note_w/NOTE_ASPECT_RATIO
-        vertices=[];faces=[]
-        for j in range(5):
-            x=(j/4-.5)*note_w
-            bend=math.sin(j/4*math.pi)*note_w*.13*math.sin(i+age*4)
-            vertices.extend([(x,-note_h/2,bend),(x,note_h/2,bend)])
-        for j in range(4):
-            a=j*2;faces.append((a,a+2,a+3,a+1))
-        mesh=bpy.data.meshes.new('Money bill curled mesh');mesh.from_pydata(vertices,[],faces);mesh.update()
-        uv=mesh.uv_layers.new(name='Note UV')
-        for polygon in mesh.polygons:
-            for loop_index in polygon.loop_indices:
-                vertex=mesh.vertices[mesh.loops[loop_index].vertex_index].co
-                uv.data[loop_index].uv=(vertex.x/note_w+.5,vertex.y/note_h+.5)
-        mesh.materials.append(material)
-        ob=bpy.data.objects.new('Money burst bill',mesh);bpy.context.scene.collection.objects.link(ob)
-        ob.parent=cam;ob.location=((u-.5)*width,(.5-v)*height,-distance)
-        ob.rotation_euler=(rng.uniform(-.5,.5)*p,rng.uniform(-.5,.5)*p,rng.uniform(-math.pi,math.pi)+p*(i%5-2))
-        ob.visible_shadow=False
-        ob['deterministic_seed']=382553
-        ob['note_id']=i
-        ob['reference_composite_role']='foreground_above_title'
-        ob.pass_index=TITLE_OCCLUDER_PASS_INDEX
-        result.append(ob)
-    return result
+    return build_money_burst(cam,frame,material=_banknote_material(),
+                            pass_index=TITLE_OCCLUDER_PASS_INDEX)
 
 
 def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
@@ -284,6 +428,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     # still, and incoming S08 can be evaluated one frame before its cut.
     u=raw_progress if shot_override is not None else _clamp(raw_progress)
     scene=common.clear_scene(width,height,samples)
+    scene.render.use_motion_blur=False
     scene.frame_set(frame)
     scene['reference_sha256']=REFERENCE_SHA256
     scene['reference_frame']=frame
@@ -342,13 +487,30 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     extras={}
     smoke=[]
     if shot==1:
-        camera_location=(3.7,-.12+u*.18,1.30);target=(0,-.18+u*.18,1.20);lens=44
+        # R04 roof/lower-door were 146/167 native pixels too low.  The
+        # lower aim retains the side azimuth and car scale while correcting
+        # both observed boundaries together.
+        camera_location=(3.7,-.12+u*.18,1.30);target=(0,-.18+u*.18,.97);lens=44
     elif shot==2:
         position=(.30*(1-_ease(u)),.82*(1-_ease(u)),0)
         yaw=_lerp(-.17,-.07,_ease(u));spin=.82*_ease(u)/.3208;steer=-.10*(1-u)
         camera_location=(2.6,6.5,1.90);target=(0,.05,1.08);lens=35
     elif shot==3:
-        camera_location=(-3.15,-3.62,.77);target=(.05,-1.10,1.15);lens=35
+        # Fit the actual near-wheel centre/top/ground, lamp and nose; the old
+        # azimuth put that wheel +226px and the nose +331px too far right.
+        # Native shift keeps the source pole close to vertical and the ground
+        # horizon above the observed final foot contact, instead of forcing
+        # a false pole lean to accommodate a car-only upward camera fit.
+        dolly=sample_street_motion(S03_DOLLY_KEYS,frame)[0]
+        camera_location=(-3.611125,-2.812084+dolly,.634680)
+        target=(.243061,-1.790778+dolly,.954339);lens=35;shift_y=.05
+        receipt['S03_camera_motion_fit']={
+            'reference_frames':[36,45,52,60,69],
+            'world_y_dolly_keys':[[f,v[0]] for f,v in S03_DOLLY_KEYS],
+            'native_F52_near_wheel_pixels':[191,1396],
+            'native_F52_horizon_y':1206,
+            'vertical_structure_kept_vertical':True,
+            'status':'CANDIDATE_PENDING_GITHUB_CAMERA_AND_MOTION_QA'}
     elif shot==4:
         # R03 correction: front wheel centre/bottom and side vent are fitted
         # together, preserving the observed oblique wheel ellipse.
@@ -370,12 +532,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     elif shot==6:
         camera_location=(-1.60,-1.90,1.48);target=(-.10,-3.20,1.37);lens=57;focus=1.99
     elif shot==8:
-        travel=19*u
-        position=(.25*math.sin(u*math.pi*2),8-travel,0)
-        yaw=.045*math.sin(u*math.pi*2+.4);spin=travel/.3208
-        steer=.035*math.sin(u*math.pi*2+.7)
-        camera_location=_add(position,(2.56,-7.97,1.14));target=_add(position,(-.256,-.261,.878))
-        lens=38;roll=-.060+.008*math.sin(u*math.pi*2+.5)
+        position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
+        lens=38
     elif shot==9:
         camera_location=(3.992,-6.973,1.463);target=(.205,-1.122,.508);lens=38
     elif shot==10:
@@ -389,11 +547,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         # No mesh scaling or local Blender rendering is used to obtain fit.
         camera_location=(-3.249,-1.05,.60);target=(-.70,-1.640,.310);lens=35
     elif shot==13:
-        progress=_ease(u)
-        position=(.85*progress,2.0-2.2*_ease(u/.70),0)
-        yaw=1.55*progress;spin=15*u;steer=.28*math.sin(u*math.pi)
+        position,yaw,spin,steer=_bridge_vehicle_state(u)
         camera_location=(10.2,1.0,.22);target=(.2,0,.83);lens=35
-        smoke.append((_point_with_car((0,1.5,.1),position,yaw),u,max(.05,u)*1.0))
+        smoke.append((_bridge_rear_emitter(u),u,max(.05,u),_bridge_rear_emitter))
+        receipt['bridge_motion_fit']={
+            'turn_completion_progress':.87,'smoke_emission_birth_world_history':True,
+            'reference_motion_range':[249,261],
+            'status':'CANDIDATE_PENDING_ACTUAL_SPEED_GITHUB_CLIP_QA'}
     elif shot==14:
         position=(0,-.18*u,0);spin=.18*u/.3208
         camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
@@ -406,14 +566,30 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         target=(-.1804,-.3868,3.0857);lens=18;roll=.1994;shift_y=-.1909
     elif shot==16:
         position=(-.90,0,0)
-        camera_location=(.2,5.5,1.0);target=(-.05,0,.80);lens=43
+        # Lowering both eye and aim preserves the fitted rear-car envelope
+        # while restoring the observed shoreline/horizon near native Y980.
+        camera_location=(.2,5.5,.80);target=(-.05,0,.845);lens=43
     elif shot==19:
         # R02 was in front of the windshield.  At passenger x=-.5, the
         # source glass is around y=-.53,z=1.14.  This moves the camera into
         # the cabin instead of looking through reflective exterior glass.
         camera_location=(-.48,-.50,1.09);target=(.36,-.23,1.00);lens=24
     elif shot==20:
-        camera_location=(2.544,-1.7477,1.651);target=(.7145,.1494,.9784);lens=41
+        # Joint car + standing-owner fit.  The preceding car-only camera
+        # required an implausibly short owner to place the observed head.
+        camera_location=(3.20043,-2.02993,2.27669)
+        target=(.97918,-.01349,1.13828);lens=49.3356
+        receipt['standing_owner_scale_hypothesis']={
+            'ground_world_z':.14,'body_height_m':1.76,
+            'inferred_body_height_range_m':[1.70,1.85],
+            'head_top_world_z':1.90,
+            'reference_head_top_centre_pixels':[1070,485],
+            'reference_hanging_hand_pixels':[850,1630],
+            'head_top_projected_pixels':[1094,481],
+            'hanging_hand_projected_pixels':[801,1624],
+            'source_units':'metre scale inferred from verified E46; not recovered author units',
+            'status':'NUMERIC_MANNEQUIN_CANDIDATE_PENDING_RENDERED_CONTACT_QA',
+        }
     elif shot==21:
         # Lower inside-cabin close-up: owner seen through the far window,
         # roof/header above, steering rim at the right edge (F466 evidence).
@@ -428,30 +604,46 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         # straight forward move.  Directly authored yaw intentionally leads
         # the path during the tire-smoke moment; no physical sim is assumed.
         position,yaw,travel=_departure_pose(u)
-        spin=travel/.3208;steer=-.22*math.sin(u*math.pi)
-        camera_location=(2.65,3.45,2.30);target=(-4.2,-14,1.10);lens=32
+        spin=travel/.3208;steer=_departure_steering(u,yaw)
+        camera_location,target=_departure_camera(u);lens=32
         smoke.append((_departure_rear_emitter(u),u,.72,_departure_rear_emitter))
         smoke.append(((.5,-1.2,.07),u,.30*(1-.40*u)))
+        receipt['departure_motion_fit']={
+            'reference_frames':[key[0] for key in DEPARTURE_POSE_KEYS],
+            'observed_heading':'right-facing F515; rear-on F522; left-facing F526-F533',
+            'camera_basis':'static facade corner tracking plus foreground growth',
+            'steering_basis':'bounded trajectory/body-angle countersteer; candidate',
+            'status':'CANDIDATE_PENDING_ACTUAL_SPEED_GITHUB_CLIP_QA',
+        }
     elif shot==24:
         reaction=tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))
         camera_location=_add(reaction,(0,-3.70+.55*u,1.45));target=_add(reaction,(0,0,1.35));lens=43
-        # Departure haze builds before the actual crash flash around F570.
+        # Departure haze builds before the actual crash flash at F560.
         # Afterward dust and licensed detached mesh parts remain in the shot.
-        if frame<=558:
-            strength=_lerp(.20,1.12,_clamp((frame-534)/24))
+        if frame<=553:
+            strength=_lerp(.20,1.12,_clamp((frame-534)/19))
         else:
-            strength=_lerp(1.12,.14,_clamp((frame-558)/42))
+            strength=_lerp(1.12,.14,_clamp((frame-553)/47))
         if strength:
             smoke.append(((reaction[0]-1.4,reaction[1]-.9,.1),u,strength))
         if frame>=568:
             smoke.append((_add(tuple(location_data.get('crash_origin',(2.1,3.2,.14))),
                                (0,.5,.08)),_clamp((frame-568)/54),.55))
-        scene.view_settings.exposure=3.2*math.exp(-((frame-570)/2.15)**2)
+        # Measured source luma jumps at560, then decays; no flash at570.
+        scene.view_settings.exposure=.30*math.exp(-(frame-560)/3.5) if frame>=560 else 0.
+        receipt['crash_impact_reference_frame']=560
+        receipt['impact_exposure_status']='MODEST_CANDIDATE_ACCENT_PENDING_MOTION_QA'
 
     vehicle=build_vehicle(position,yaw,state,spin,steer) if state else None
     if vehicle:
         vehicle['root']['shot_id']=shot_id
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+    if shot==11 and vehicle:
+        from .hand_props import build_s11_drill
+        drill=build_s11_drill(frame,parent=vehicle['root'])
+        receipt['repair_drill']=drill['diagnostics']
+        extras.update(drill.get('anchors',{}))
+        receipt['pending_quality_items'].append('drill_high_wheel_arch_contact_and_grip_qa')
     if shot==12 and vehicle:
         # Reference removed wheel lies on the camera-near passenger side (-X).
         # Front points screen-right, so it rolls screen-left toward the arch.
@@ -463,8 +655,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         extras['wheel_grip_R']=_interaction('wheel_grip_R',(local_x,local_y+.13,.60),shot_id,start,end,vehicle['root'])
         extras['wheel_work_bend']=_interaction('wheel_work_bend',(-1.55,-2.1,0),shot_id,start,end)
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot in {1,3}:
+        from .location_lookout_context import build_lookout_context
+        receipt['lookout_shot_context']=build_lookout_context(shot,cam)
+    if shot==8 and vehicle:
+        receipt['native_motion_blur']=_s08_native_motion_blur(scene,cam,vehicle,frame)
     if shot in {19,21}:
         cam.data.clip_start=.006
+        receipt['cabin_lighting']=common.cabin_bounce_fill()
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]
@@ -485,20 +683,22 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']
+        receipt['crash_atmosphere']=_crash_atmosphere(cam,frame,reaction)
         extras.update({'crash_'+name:obj for name,obj in debris.get('anchors',{}).items()})
         receipt['pending_quality_items'].append('crash_flash_piece_trajectory_and_settling_qa')
 
     # Structural placement only: none of these empties render.
     for name,position_extra in [
-        ('front_bumper_owner_path',(-.1,-3.15,0)),
+        ('front_bumper_owner_path',sample_street_motion(S03_OWNER_FOOT_KEYS,frame)
+                                    if shot==3 else (-.1,-3.15,0)),
         ('photo_crouch',(-.10,-3.20,0) if shot==6 else (-2.25,-3.9,0)),
         ('repair_kneel',(-1.45,-1.35,0)),
         ('repair_front_contact',(-.81,-1.47,.43)),
         ('graduation_stand',tuple(location_data.get('graduation_stand',(2.4,-2,0)))),
         ('beach_sit',tuple(location_data.get('beach_sit',(1.6,2,0)))),
         ('rear_panel_touch',(.15,1.65,.75)),
-        ('seller_stand',tuple(location_data.get('seller_stand',(2.1,-.3,0)))),
-        ('seller_cash',tuple(location_data.get('seller_cash',(1.72,-.05,1.24)))),
+        ('seller_stand',(1.97916,-.34048,.14) if shot==20 else tuple(location_data.get('seller_stand',(2.1,-.3,0)))),
+        ('seller_cash',(1.82,-.40,1.19) if shot==20 else tuple(location_data.get('seller_cash',(1.72,-.05,1.24)))),
         ('seller_reaction_stand',tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))),
     ]:
         applies={
@@ -509,6 +709,19 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         }[name]
         if shot in applies:
             extras[name]=_interaction(name,position_extra,shot_id,start,end)
+    if shot==3:
+        extras['owner_s03_head_guide']=_interaction(
+            'owner_s03_head_guide',sample_street_motion(S03_OWNER_HEAD_KEYS,frame),
+            shot_id,start,end,role='observed_screen_head_track_at_inferred_height_1.8m')
+        extras['front_bumper_owner_path']['contact_inference']=(
+            'F69 visible foot (720,1450) backprojected to ground; prior feet are hidden '
+            'by car and inferred from 1.8m head guide, pending pose integration')
+    if shot==20:
+        extras['seller_head_top']=_interaction('seller_head_top',(1.97916,-.34048,1.90),shot_id,start,end,
+                                               role='inferred_1.76m_actor_head_top')
+        extras['seller_hanging_hand']=_interaction('seller_hanging_hand',(1.85916,-.49048,.86),shot_id,start,end)
+        extras['buyer_s20_forearm_contact']=_interaction('buyer_s20_forearm_contact',(.83,.05,.86),shot_id,start,end,
+                                                        parent=vehicle['root'],role='observed_driver_window_sill_contact')
     for name,local in [('driver_seat',(.37,.05,.50)),('passenger_seat',(-.37,.05,.50)),
                        ('steering_wheel',(.36,-.62,.88)),('driver_window',(.80,-.10,1.01)),
                        ('buyer_elbow_sill',(.83,-.10,.84))]:
@@ -529,6 +742,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
 
     if 383 <= frame <=402:
         bills=_money_burst(cam,frame)
+        if scene.get('money_motion_diagnostics_json'):
+            receipt['money_motion']=json.loads(scene['money_motion_diagnostics_json'])
         receipt['pending_quality_items'].append('licensed_banknote_burst_reference_motion_qa')
         if bills:
             # Finishing must subtract a native note mask from title alpha.
@@ -544,7 +759,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             }
             receipt['pending_quality_items'].append('currency_occludes_title_mask_qa')
         if 388 <= frame <=392:
-            _camera_plane(cam,'Money transition white field',.51,(1,1,1),1)
+            # Emission1 becomes mid-gray under AgX; source uncovered pixels
+            # are near253.  Raise only the opaque flash field, never the
+            # following transparent cabin field or any scene light.
+            _camera_plane(cam,'Money transition white field',.51,(1,1,1),16)
+            receipt['opaque_white_native_field']={
+                'range':[388,392],'emission_strength_candidate':16,
+                'reference_uncovered_median_rgb':[253,253,253],
+                'camera_rays_only':True,'currency_in_front':True,
+                'transparent_cabin_field_emission_unchanged':1,
+                'status':'CANDIDATE_PENDING_DISPLAY_TRANSFORM_QA'}
         elif frame in WHITE_CABIN_OPACITY:
             opacity=WHITE_CABIN_OPACITY[frame]
             _camera_plane(cam,'Money transition white field',.51,(1,1,1),1,opacity)
@@ -570,6 +794,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,
         'wheel_spin_radians':spin,'steer_radians':steer,'axes':'front=-Y,left=+X,up=+Z'} if vehicle else None
     receipt['camera']={'location':list(cam.location),'rotation_euler':list(cam.rotation_euler),
+        'rotation_mode':cam.rotation_mode,
+        'rotation_quaternion':list(cam.rotation_quaternion) if cam.rotation_mode=='QUATERNION' else None,
         'lens_mm':cam.data.lens,'sensor_fit':cam.data.sensor_fit,
         'sensor_height_mm':cam.data.sensor_height,
         'shift_x':cam.data.shift_x,'shift_y':cam.data.shift_y,

@@ -5,16 +5,16 @@
 - Repository: 18032010thanh-stack/planck-cut-benchmark.
 - Independent production branch: car-references-v1v2-20261213.
 - Dream House baseline: 36c87bd727e44c91f6d178616a97a6524497be0b on dream-house-dual-20261212; preserved.
-- Blender rendering is permitted only on free GitHub Actions. No local/cloud-workspace Blender renders have been run.
+- Blender rendering only on free GitHub Actions. No local/cloud-workspace Blender execution or render has been run.
 - No generated imagery, reference-frame textures, or old character beauty frames are scene inputs. Source/rights locks distinguish video use from public redistribution.
 
 ## Current actual state
 
-VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until direct rendered comparison.
-VIDEO_01_ENVIRONMENT: R03_REVIEWED / R04_ROOT_CAUSE_REPAIRS_PREPARING.
+VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until actual reference comparison.
+VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_SOURCE_FROZEN_CANARY_PENDING_DISPATCH.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
-VIDEO_01_ENV_QA_MOTION: NOT_STARTED.
+VIDEO_01_ENV_QA_MOTION: NOT_STARTED — continuous clips required.
 VIDEO_01_ENV_QA_FULL_COMPARISON: NOT_STARTED.
 VIDEO_02_SPECIFICATION: NOT_STARTED — ordered gate.
 VIDEO_02_ENVIRONMENT_PASS: FALSE.
@@ -24,36 +24,52 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 ## Latest completed evidence
 
-- R03 source a4cc3580c144210f3e32872891006dd2574eeb74; run49131641317/attempt1. Eighteen of19 requested frames rendered and were recovered.
-- F466 failed before Blender because an unrelated Microsoft apt source returned403. Recovery source023cb6bad710004a9b6f51dca3090b0898e29a40; run49132212415/attempt1 succeeded with unchanged visual source. Only that missing frame was recovered.
-- All19 actual frames are now available and reviewed. This is sampled graphics evidence, not a film/motion/visual pass.
-- Detailed issues and provenance: qa/ENV_R03_FINDINGS.json. Earlier R01/R02 evidence remains in their QA records and Git history.
-- Review boards have reference on the left and actual GitHub render on the right. Character regions are excluded during environment assessment.
+- R04 source c5622a0fa78ade473f697b9baf5f7dd24d5ff054; run49133805885/attempt1. All16jobs, including14two-frame render chunks, completed successfully.
+- All28 actual PNGs and receipts recovered. CRC, pixel decode, file/source/plan hashes verified. Three scene-linear phone EXRs fully decoded as finite32-bit RGB and matched packed-resource receipts. F144 recomposition from its own two native components and title is pixel-exact. F386/F394 native title-mask counts verified.
+- Twenty-five packed scene save/reopen records verified from receipts; the .blend artifact bytes have not yet been independently downloaded and rehashed. These files are frame snapshots, not a claim of a single baked full-film scene.
+- F386 mask covers zero title pixels because the old bills are too small; this is an actual geometry/timing defect despite successful mask export.
+- This is sampled technical evidence, NOT visual acceptance, continuous motion QA or a complete environment film.
+- Detailed findings: qa/ENV_R04_FINDINGS.json and qa/ENV_R04_TECHNICAL_AUDIT.json. Earlier R01–R03 and isolated F466 setup recovery remain in Git history and QA records.
+- Comparison boards use reference-left/render-right at identical absolute frames. Character regions and later dialogue subtitles are excluded from environment evaluation.
 
-## Active corrections and production capabilities
+## R05 affected corrections
 
-- Correct bridge deck height/longitudinal axis; reference-fitted vehicle turn and camera.
-- Reference-specific roadside signs, open parking landscape, low campus architecture, blue-hour shop street and sale-street depth.
-- Source-derived20-spoke recessed rims preserve tires/brakes/rear barrel. Dirty shader now uses broad wear and localized dirt; geometry damage remains separately reviewable.
-- Golden sky lighting removes the HDR source high sun; dry ground roughness respects measured map range. Sky camera color is separate from car illumination.
-- Phone captures own scene-linear FLOAT32 OpenEXR on GitHub, packs and validates it. Display PNG is review-only; no double AgX texture path.
-- Native sharp title, frame-specific two-scene crossfade, foreground banknote object-index mask, explicit white-field fade.
-- Deterministic finite smoke births/lifetimes and analytic emitter history replace modulo-wrapped puffs.
-- Camera/vehicle/contact metadata, asset provenance, packed scene save/reopen and independent frame/scene/receipt artifacts are implemented. Saved .blend files are explicit frame snapshots, not claims of a baked full animation.
+- Lookout: terrain boundary ground contact, sign lettering depth, observed opening skyline and low-view pole/foliage context; calibrated skyline of F101 preserved. Sky/pavement color changes derive from unobstructed source/render regions, not overall exposure guessing.
+- Vehicle: source-derived rim web geometry and hard profile normals; neutral machined channel/narrow lip; existing tire/brake/rear barrel geometry protected. Native clean rear LUGAN 3D/PARAGUAY plate. Black mirror housings match visible reference.
+- S11: actual Poly Haven CC0 cordless drill,2926triangles and1Kmaps, original download hashes checked; fitted tip/grip/trigger anchors near upper arch, not central wheel lug. Actual F225 import/material proof pending.
+- Damage: clipped glass-surface fracture curves, correct attached panel islands, positive deformation Jacobians and preserved unrelated geometry; broad R04 dirt shader retained.
+- Bridge: licensed roadbed retained; repeating imported truss bays replaced by dimensioned native full-depth portal girders. Physical car/road fill and earlier turn timing require native canary proof.
+- Neon: full shop and tower depth adjusted to observed angular scale. Campus R04 wide-angle geometry retained until an actual remaining defect warrants change.
+- Coast: lower camera restores horizon while preserving rear-car envelope; grounded source-matched palms and granular surface. Remove redundant HDR/Nishita sun disks and use one coherent moving native sun.
+- S08: actual native subframe car/camera/wheel samples add observed road-travel blur. State save/reopen validation now covers the shutter settings and animation curves.
+- Money: source-phased foreground banknotes, specific held poses, independent native SOLD stencil and disappearance by F401. Keep verified currency scans and object-index mask path. Opaque white and transparent cabin transition remain actual-frame QA targets.
+- Sale/crash: joint camera/car/credible standing-locator fit; small physical cabin bounce-light candidate for readable upper trim; keyed departure heading and camera motion, continuous van/SUV travel. Crash flash belongs at F560. Actual detached door/mirror replaces mistaken bumper; wheel/road contact, plate bounce, dust and vignette require motion proof.
 
-## Current request and immediate continuation
+## Render operation and next step
 
-- Request: v01_env_r04_root_cause_canary.
-- 28 selected real frames covering all24shots and transition risks;720x1280,Cycles CPU32,2frames/job,12parallel,40-minute job bound. Not yet a completed run.
-- Freeze contributors, compile/validate all source and manifest, commit exact source to this branch, run GitHub request and inspect early-risk results as artifacts appear.
-- Repair failed jobs independently after identifying cause. Do not rerun valid jobs or reuse any rejected-quality frame in a final output.
-- After graphics foundation improves, run actual-speed motion clips, then the complete623-frame environment with synchronized reference comparison. The three QA rounds are distinct checks, not three compulsory full rerenders.
+- Latest completed request: v01_env_r04_root_cause_canary,28frames at720x1280,Cycles CPU32.
+- Frozen request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source syntax and30-file asset manifest preflight passed; commit/dispatch is the immediate next action. No R05 result exists yet.
+- Actual R04 beauty measurements are mostly20–67seconds/frame, with difficult cabin frames88–97seconds; auxiliary phone passes about9–15seconds. Use measured timing for bounded chunks; no full623frame batch before the revised foundation has been checked.
+- Render only on GitHub, recover failed jobs/frames independently after diagnosis, and inspect early artifacts immediately. Do not reuse rejected-quality frames in the final output.
+- After graphics risks improve, verify continuous24FPS motion clips: S08 travel/crossfade, S13 bridge turn, money382–402, departure500–533, crash556–622. Then complete623-frame environment and synchronized full reference comparison.
+- Three QA rounds are graphics, motion and whole-film checks, not three compulsory full renders.
 
-## Ordered gates after this checkpoint
+## Audio and durable production
 
-1. Complete Video1 environment graphics, motion and full-film QA; save accepted source/assets/interactions/video and evidence. Only then mark VIDEO_01_ENVIRONMENT_PASS.
-2. Analyze/build/QA Video2 environment; then freeze both environment source and asset hashes.
-3. Video1 2D A or A+B characters, actual hard-pose/contact proof, then Video2 characters.
+- Original AAC-LC stereo44.1kHz packets are extracted identically to the provided reference. All1120 packet hashes and timestamps match; no decoding errors found.
+- Video is25.958333s; source audio26.006349s. Preserve the non-silent48.016ms audio tail; no shortest trimming, resampling or normalization when muxing final. Signal audit does not claim auditory listening or a transcript.
+- Source, manifests, attribution, preparation/build/verification code and interaction metadata are committed. Locked downloads remain reproducible. Final accepted scene/asset packages need durable GitHub storage beyond temporary Actions artifact retention.
+- Do not commit reference MP4s, extracted reference images/audio, obsolete failed frames, unneeded caches or raw logs to the public repository.
+
+## Pending observed hand props
+
+Small hand-held phone in S03/S04/S06 and persistent folded seller cash in S19/S20/S21 still require native placement/geometry. Existing smartphone/currency sources are being checked; hand-dependent final motion is deferred explicitly. These are not forgotten or claimed complete.
+
+## Ordered continuation
+
+1. Finish Video1 environment graphics, motion and full-film QA; save accepted source/assets/interactions/video and evidence. Only then VIDEO_01_ENVIRONMENT_PASS.
+2. Analyze/build/QA Video2 environment; freeze both environment source and asset hashes.
+3. Video1 2D A or A+B characters and actual hard-pose/contact proof, then Video2 characters.
 4. Three final QA rounds per film, four requested environment/final MP4s, synchronized comparisons, large boards, independent downloadable video/source/asset packages and functional Production Master.
 
-No similarity percentage has been fabricated. Workflow success, full frame coverage and a few good images are never visual acceptance. If two repairs fail to improve a defect, reconsider its method/root cause before another render.
+No similarity percentage is fabricated. Workflow success, frame coverage and a few good images never imply visual acceptance. If two repairs fail to improve a defect, reconsider its method/root cause before another render. Preview delivery is not an approval pause.
