@@ -3,16 +3,17 @@ from figure import kneel
 import figure
 def jackpot(f,notes):
  q=ease((f-249)/3)
- # A board wedged on the rubble provides a broad and continuous knee stop.
- board=prop(f,'salvaged floorboard',(1.039,5.771,.676),(1.039,5.771,.676),0,(.205,.145,.098),(.78,.39,.054))
- board.rotation_euler.z=-.39
- knee=V((1.04,5.77,.703));toe=knee+V((-.31,-.27,.027))
- sole=V((.31,5.38,.605))
- if f>=252:sole=knee+V((-.24,-.15,.078))
- rest=V((.85,5.12,.648))
+ # The support is an actual mesh in the R03 debris field. The optical axis stays
+ # unchanged, but the camera moves along the knee ray so hand and forearm lengths
+ # are consistent with the other shots at the apparent scale of the overhead pose.
+ board=m.scene.objects['V2 photographed splinter 25']
+ knee,_=nearest(board.name,V((1.028,5.846,.722)))
+ toe=nearest(board.name,knee+V((-.099,-.19,.05)))[0]
+ sole=nearest('V2 photographed splinter 207',V((.41,5.21,.72)))[0] if f<=251 else toe
  x,y=m.screen(knee);z=m.depth(knee)
  x0=169+64*q;y0=354+69*q
  t=-.27*(1-q);dx=x-(x0+(-31*cos(t)-548*sin(t))*.714);dy=y-(y0+(-31*sin(t)+548*cos(t))*.714)
+ rest=m.cast(x,y,z-.06)
  # Shot-specific three-quarter overhead drawing, planted on the measured board.
  cel=m.Cel(f,'Kneel',m.depth(rest))
  cel.mark(knee,142);cel.mark(toe,45)
@@ -26,7 +27,7 @@ def jackpot(f,notes):
   e=(156*i,169) if f>=252 else ((-112,238) if i==-1 else (167,162))
   for name,xy in [('shoulder',(i*84,150)),('elbow',e),('wrist',w)]:
    J[name+str(i)]=m.cast(x0+dx+xy[0]*.714,y0+dy+xy[1]*.714,m.depth(rest))
- memo(notes,f,'kneel + clasp' if f<252 else 'kneel + temples',board.name,[knee],-Z,'board over splinter 25',J)
+ memo(notes,f,'kneel + clasp' if f<252 else 'kneel + temples',board.name,[knee],-Z,board.name,J)
 def sweep(f,notes,origin,d,base=0):
  p=V(origin);p.z=base
  z=sin((f-263)*1.39)

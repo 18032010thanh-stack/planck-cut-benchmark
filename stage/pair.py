@@ -23,7 +23,12 @@ def speaker(f,notes):
  r=key(t,(0,0),(10,.31),(17,.52),(27,.91),(37,1),(46,.86))
  near=((-93,277),(mix(-17,71,z),mix(407,229,z)),'hang' if t<9 else 'open',.19+z*1.04)
  far=((109,251),(93+121*r,394-217*r),'hang' if t<16 else 'open',.18+.83*r)
- sidebody(x,h,s,1,True,.126-.211*z,action.say(f),near,far,[((-55,599),(-55,781)),((89,607),(86,781))],.036+.048*r,'squint' if t>17 else 'doubt')
+ # The guest rounds OO, spreads EE, closes lips before the /b/ and drops his jaw on house.
+ value=action.say(f)
+ if t in (0,1,12,18,34):value=.02
+ if 3<=t<=7 or 13<=t<=15 or 26<=t<=29:value=.26+.15*value
+ if t in (16,17,21,22,23,30,31,32,33,35):value=.52+.38*value
+ sidebody(x,h,s,1,True,.126-.211*z,value,near,far,[((-55,599),(-55,781)),((89,607),(86,781))],.036+.048*r,'squint' if t>17 else 'doubt')
  cel.done()
  memo(notes,f,'question','Host',[green,red],-Z,'V2 front sidewalk',{'guest':green,'host':red})
 def remote(f,notes):
@@ -106,7 +111,7 @@ def five(f,notes):
 def act(f,notes):
  if f<=413:return speaker(f,notes)
  if f<=432:
-  a=ease((f-414)/14);g=m.ground(288,729,.003);r=m.ground(46,827,.004)
+  a=ease((f-414)/14);g=m.ground(288,729,.003);r=m.ground(87,827,.004)
   player(f,'Guest',g,.318,-.45,'shrug' if f>422 else 'ask','squint',True,gesture=.34+a*.24,word=action.say(f),tilt=.127-.143*a)
   player(f,'Host',r,.39,0,'back','back',tilt=-.22)
   memo(notes,f,'reverse angle','sidewalk',[g,r],-Z,'V2 front sidewalk',{})

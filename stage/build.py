@@ -6,6 +6,7 @@ from figure import sleeve,sidebody,palm
 import figure,action,ink,bpy,json
 from mathutils import Vector as V
 action.phon=json.load(open('audio/jaw.json'))
+if os.path.isfile('stage/mix5/jaw5.json'):action.phon.update(json.load(open('stage/mix5/jaw5.json')))
 def syllable(f):
  # visual closures, spreading and rounded vowels, timed to delivery/line stems
  for a,b,shape in [(12,14,'closed'),(15,20,'ah'),(25,30,'oo'),(32,34,'closed'),(35,39,'ah'),(53,56,'oo'),(57,58,'closed'),(59,64,'ee'),(86,90,'ah'),(91,92,'closed'),(93,97,'ah'),(98,101,'ee'),(102,106,'ah'),(162,165,'ee'),(166,167,'closed'),(168,171,'ah'),(172,175,'ee'),(249,253,'ah'),(254,255,'closed'),(256,260,'ah'),(367,369,'closed'),(370,375,'oo'),(377,381,'oo'),(382,386,'ee'),(391,394,'oo'),(395,398,'ah'),(399,403,'oo'),(404,409,'ah'),(414,418,'oo'),(419,422,'ah'),(423,430,'ee')]:
@@ -31,6 +32,13 @@ def first(f):
 def stage(sc,k,start,end,skip=()):
  global shot,notes
  shot=int(k[1:]);notes=[]
+ if shot==11:
+  from structure import nearest
+  sc.frame_set(249);bpy.context.view_layer.update();m.camera(sc)
+  knee=nearest('V2 photographed splinter 25',V((1.028,5.846,.722)))[0]
+  pos=m.eye.lerp(knee,.38)
+  for h in range(249,263):
+   sc.camera.location=pos;sc.camera.keyframe_insert('location',frame=h)
  if shot==12 and start<=282:
   from warehouse import aisle
   sc.frame_set(263);bpy.context.view_layer.update();aisle(sc)
