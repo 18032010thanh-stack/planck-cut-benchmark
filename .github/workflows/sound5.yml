@@ -1,0 +1,27 @@
+name: Astra Stage | Recut dialogue
+on:
+  push:
+    branches: [astra-stage-599-r5]
+    paths: [stage/audio5.py]
+permissions:
+  contents: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            stage
+            audio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q numpy==2.2.5 scipy==1.15.2 imageio-ffmpeg
+      - run: python stage/audio5.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mix5
+          path: mix5
+          retention-days: 14
