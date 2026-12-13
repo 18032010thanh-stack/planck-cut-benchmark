@@ -1,0 +1,35 @@
+{
+  "schema": "dream-house.scoped-production-review/v1",
+  "reviewed": true,
+  "final_quality_gate": "OPEN",
+  "whole_video_similarity": "NOT_ASSIGNED",
+  "scope": [
+    "S05 complete foreground for controlled background motion-blur",
+    "S09 complete foreground for controlled background zoom-blur"
+  ],
+  "evidence": [
+    {
+      "scene": "S05",
+      "frame": 80,
+      "run_id": 49174693161,
+      "source_commit": "0276dbddcedd82e7e95aef57847033c7344e12c2",
+      "artifact_id": 16703076046,
+      "finding": "Reviewed native rear/profile action and frame crop have no new hard anatomy failure; source movement remains to be reviewed in complete sequence."
+    },
+    {
+      "scene": "S09",
+      "frame": 194,
+      "run_id": 49177844297,
+      "source_commit": "f9ddab7f009fdff3c03847d62164c2815fcb8a86",
+      "artifact_id": 16704077576,
+      "finding": "Actual corrected curved grit mouth improves source expression; no new hard anatomy blocker. Complete motion and background optical treatment remain open."
+    }
+  ],
+  "layer_safety": "S09 stage disables shadow rays; S05 actor is a close cropped rear silhouette with supports below frame. Both require native composite-versus-integrated comparison before delivery. No final alpha-layer approval is implied.",
+  "background_hold_policy": "Only complete exact camera/object/ray/material dependency evidence may authorize a held background. Nonstatic frames require fresh native renders.",
+  "pending": [
+    "Native clean/composite equivalence",
+    "Source motion and blur timing",
+    "Final audiovisual review"
+  ]
+}
