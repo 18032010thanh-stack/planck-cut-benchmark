@@ -145,7 +145,7 @@ def chain_transition_state(film, count, phase=0.0):
             'use_beam':q+1e-8>=(2.4 if film=='strawberry' else 2.5),
             'retain_outgoing_fiber_for_next_cut':3<=q<4,
             'visible_particle_radius_scale':.50+.50*ease((q-3)/3),
-            'particle_gloss_progress':ease((q-6.0)/1.2)}
+            'particle_gloss_progress':ease((q-4.0)/2.0)}
 
 
 def _build_chains_transition(film):
@@ -336,7 +336,7 @@ def _build_quark_zoom(film):
     h=build_micro('quarks',film)
     _remove(h,lambda o:o.get('micro_role')=='quark')
     material=_volume_material('VAR_%s_WARM_QUARK_ZOOM'%film,
-                              (.82,.62,.40),2.35,.72,noise_scale=1.65)
+                              (.82,.70,.58),2.35,.72,noise_scale=1.65)
     # Source S2400 is still a warm, dense close-up. By S2550 the same field
     # has faded into thin blue/brown mottling; retaining the entry material
     # throughout was the conspicuous beige block in actual R04 motion.
@@ -348,7 +348,7 @@ def _build_quark_zoom(film):
     warm_mid=palette.color_ramp.elements.new(.60);warm_mid.color=(.54,.34,.20,1)
     ls.new(noise.outputs['Fac'],palette.inputs[0])
     color=_node(ns,'ShaderNodeMixRGB','QUARK_ZOOM_COLOR_PROGRESS')
-    color.inputs[0].default_value=0; color.inputs[1].default_value=(.82,.62,.40,1)
+    color.inputs[0].default_value=0; color.inputs[1].default_value=(.82,.70,.58,1)
     ls.new(palette.outputs[0],color.inputs[2])
     ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Color'])
     ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Emission Color'])
@@ -445,15 +445,22 @@ def _build_cell_wall_early(film):
     red=_early_red_material(film)
     for ob in h['objects']:_replace_material(ob,red)
     cream=_principled('VAR_%s_BROAD_IVORY_CELL_WALL'%film,
-                      (.80,.79,.68),roughness=.26,emission=.018)
+                      (.52,.53,.47),roughness=.30,emission=.004)
     bs=next(n for n in cream.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
-    bs.inputs['Subsurface Weight'].default_value=.08
-    bs.inputs['Transmission Weight'].default_value=.05
-    bs.inputs['Coat Weight'].default_value=.24
+    # Actual S820/900/1014 show a milky wall, not a clipped-white solid.
+    # Keep every sheet coordinate and depth bias; change only its optics.
+    bs.inputs['IOR'].default_value=1.34
+    bs.inputs['Subsurface Weight'].default_value=.10
+    bs.inputs['Transmission Weight'].default_value=.30
+    bs.inputs['Coat Weight'].default_value=.16
     from micro_assets import add_early_wall_pores
     add_early_wall_pores(cream,film)
     tan=_principled('VAR_%s_TAN_MIDDLE_LAMELLA'%film,
-                    (.44,.37,.25),roughness=.33,emission=.012)
+                    (.44,.37,.25),roughness=.33,emission=.004)
+    tan_bs=next(n for n in tan.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+    tan_bs.inputs['IOR'].default_value=1.36
+    tan_bs.inputs['Transmission Weight'].default_value=.22
+    tan_bs.inputs['Coat Weight'].default_value=.16
     # The reference37 fit was measured on the opposite Y half. Source motion
     # proves Y37 retains negative Y; translating the field by -Y preserves
     # its fully recentered frame900 projection exactly.

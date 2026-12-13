@@ -100,9 +100,17 @@ def _carbon_shell_material(material, glass=0.0, visibility=1.0):
     control.outputs[0].default_value=glass
     visible=_node(ns,'ShaderNodeValue','CARBON_SHELL_VISIBILITY')
     visible.outputs[0].default_value=visibility
-    layer=_node(ns,'ShaderNodeLayerWeight','CARBON_SHELL_FRESNEL')
-    layer.inputs['Blend'].default_value=.36
-    rim=_math(ns,ls,'POWER',layer.outputs['Fresnel'],4.0)
+    # The visible shell is an illustration, with a transparent interior on
+    # both sides. Fresnel on the back face creates a wide total-internal-
+    # reflection band even when mixed with Transparent, visible in R06.
+    # An unsigned geometric facing term produces the intended thin rim on
+    # both front and back without changing the earlier opaque atom surface.
+    geometry=_node(ns,'ShaderNodeNewGeometry','CARBON_SHELL_GEOMETRY')
+    facing=_node(ns,'ShaderNodeVectorMath','CARBON_SHELL_FACING');facing.operation='DOT_PRODUCT'
+    ls.new(geometry.outputs['Normal'],facing.inputs[0]);ls.new(geometry.outputs['Incoming'],facing.inputs[1])
+    cosine=_math(ns,ls,'ABSOLUTE',facing.outputs['Value'])
+    rim=_math(ns,ls,'SUBTRACT',1.0,cosine)
+    rim=_math(ns,ls,'POWER',rim,4.0)
     rim=_math(ns,ls,'MULTIPLY',rim,.22)
     rim=_math(ns,ls,'ADD',rim,.0015)
     opaque=_math(ns,ls,'SUBTRACT',1.0,control.outputs[0])
@@ -330,27 +338,55 @@ def _flesh_material(stage, film):
         # Initialize on fresh microscopic chunks as well as fruit preparation.
         from strawberry_juice import calibrate_juice_material
         calibrate_juice_material(mat)
+    from cell_flesh import configure_cell_flesh
+    configure_cell_flesh(mat,film)
     return mat
 
 
 
-def _fiber_coordinate_warp(nodes, links, coordinate, prefix='FIBER'):
-    """Small continuous 2D flow; face orientation and base density are kept."""
+def _fiber_coordinate_warp(nodes, links, coordinate, prefix='FIBER',
+                           flow_coordinate=None, amplitude=.012):
+    """Continuous source-coordinate flow, optionally bent along3D strands.
+
+    Early ivory keeps its original subtle2D defaults. Full wall fibers use a
+   3D rest-position flow so their long cut sections undulate along the strand,
+    rather than merely jittering a field of independent circular dots.
+    """
     noise=_node(nodes,'ShaderNodeTexNoise',prefix+'_CONTINUOUS_FLOW')
-    noise.noise_dimensions='2D'
+    noise.noise_dimensions='3D' if flow_coordinate is not None else '2D'
     noise.inputs['Scale'].default_value=2.5
     noise.inputs['Detail'].default_value=2.0
     noise.inputs['Roughness'].default_value=.55
-    links.new(coordinate,noise.inputs['Vector'])
+    links.new(flow_coordinate if flow_coordinate is not None else coordinate,noise.inputs['Vector'])
     center=_node(nodes,'ShaderNodeVectorMath',prefix+'_CENTERED_FLOW')
     center.operation='SUBTRACT';center.inputs[1].default_value=(.5,.5,.5)
     links.new(noise.outputs['Color'],center.inputs[0])
     amount=_node(nodes,'ShaderNodeVectorMath',prefix+'_FLOW_AMPLITUDE')
-    amount.operation='SCALE';amount.inputs['Scale'].default_value=.012
+    amount.operation='SCALE';amount.inputs['Scale'].default_value=float(amplitude)
     links.new(center.outputs[0],amount.inputs[0])
     warped=_node(nodes,'ShaderNodeVectorMath',prefix+'_WARPED_FACE_COORDINATE')
     warped.operation='ADD';links.new(coordinate,warped.inputs[0]);links.new(amount.outputs[0],warped.inputs[1])
     return warped.outputs[0]
+
+
+def _fiber_reference_projection(nodes,links,coordinate,prefix='FIBER'):
+    """One continuous3D strand field, cut obliquely by the cube's faces.
+
+    The observed right/front X face has long diagonal ellipses, the left Y
+    face short sections, and the top moderate ovals. A strand direction
+   (.22,.81,-.54) gives intrinsic aspect ratios4.54,1.23,1.85 respectively.
+    This avoids three unrelated circular textures and preserves continuity
+    through native cuts and the stable source-coordinate attributes.
+    """
+    direction=Vector((.22,.81,-.54)).normalized()
+    first=Vector((0.,direction.z,-direction.y)).normalized()
+    second=direction.cross(first).normalized()
+    result=_node(nodes,'ShaderNodeCombineXYZ',prefix+'_STRAND_TRANSVERSE_POSITION')
+    for axis,vec in [('X',first),('Y',second)]:
+        dot=_node(nodes,'ShaderNodeVectorMath',prefix+'_TRANSVERSE_'+axis)
+        dot.operation='DOT_PRODUCT';dot.inputs[1].default_value=tuple(vec)
+        links.new(coordinate,dot.inputs[0]);links.new(dot.outputs['Value'],result.inputs[axis])
+    return result.outputs[0]
 
 
 def _face_tangent_position(nodes,links,coordinate,prefix):
@@ -379,7 +415,7 @@ def _face_tangent_position(nodes,links,coordinate,prefix):
 
 
 def add_early_wall_pores(material, film='watermelon'):
-    """Light pore emergence on broad ivory cream only, leaving substrate intact.
+    """Pale directional pore emergence on broad ivory, leaving substrate intact.
 
     The geometry owner supplies early_wall_reference_position, in authored
     S37/W46 unit-cube coordinates. Scale96 gives24 periods across the retained
@@ -392,16 +428,20 @@ def add_early_wall_pores(material, film='watermelon'):
     if p is None:raise ValueError('Early ivory pores require a Principled cream surface')
     position=_node(ns,'ShaderNodeAttribute','EARLY_WALL_REFERENCE_POSITION')
     position.attribute_name='early_wall_reference_position'
-    tangent=_face_tangent_position(ns,ls,position.outputs['Vector'],'EARLY_WALL_PORE')
-    tangent=_fiber_coordinate_warp(ns,ls,tangent,'EARLY_WALL_PORE')
+    # The late-early-wall reference shows pale directional sections.
+    # Share the mature wall strand axis so the stage boundary cannot rotate
+    # the fine structure; preserve the authored reference-coordinate domain.
+    tangent=_fiber_reference_projection(ns,ls,position.outputs['Vector'])
+    tangent=_fiber_coordinate_warp(ns,ls,tangent,'EARLY_WALL_PORE',
+                                   flow_coordinate=position.outputs['Vector'])
     vor=_node(ns,'ShaderNodeTexVoronoi','EARLY_WALL_PORE_SECTIONS')
     vor.voronoi_dimensions='2D';vor.feature='F1';vor.distance='EUCLIDEAN'
     vor.inputs['Scale'].default_value=96.0;vor.inputs['Randomness'].default_value=.50
     ls.new(tangent,vor.inputs['Vector'])
-    circles=_ramp(ns,ls,vor.outputs['Distance'],[(.24,(1,1,1,1)),(.31,(0,0,0,1))],'EARLY_WALL_SOFT_PORE_MASK')
+    circles=_ramp(ns,ls,vor.outputs['Distance'],[(.22,(1,1,1,1)),(.34,(0,0,0,1))],'EARLY_WALL_SOFT_PORE_MASK')
     visible=_node(ns,'ShaderNodeValue','EARLY_WALL_PORE_VISIBILITY');visible.outputs[0].default_value=0.0
-    strength=_math(ns,ls,'MULTIPLY',visible.outputs[0],.12,name='EARLY_WALL_MAX_COLOR_MODULATION')
-    tint=_math(ns,ls,'SUBTRACT',1.0,_math(ns,ls,'MULTIPLY',circles,strength))
+    strength=_math(ns,ls,'MULTIPLY',visible.outputs[0],.16,name='EARLY_WALL_MAX_COLOR_MODULATION')
+    tint=_math(ns,ls,'ADD',1.0,_math(ns,ls,'MULTIPLY',circles,strength))
     original=p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
     color=_node(ns,'ShaderNodeMixRGB','SUBTLE_PORES_ON_EXISTING_IVORY')
     color.blend_type='MULTIPLY';color.inputs[0].default_value=1.0
@@ -410,13 +450,14 @@ def add_early_wall_pores(material, film='watermelon'):
     ls.new(tint,color.inputs[2]);ls.new(color.outputs[0],p.inputs['Base Color'])
     original_normal=p.inputs['Normal'].links[0].from_socket if p.inputs['Normal'].links else None
     bump=_node(ns,'ShaderNodeBump','EARLY_WALL_FINE_PORE_RELIEF')
-    bump.inputs['Distance'].default_value=.0025
-    ls.new(_math(ns,ls,'MULTIPLY',visible.outputs[0],.055),bump.inputs['Strength'])
+    bump.inputs['Distance'].default_value=.0015
+    ls.new(_math(ns,ls,'MULTIPLY',visible.outputs[0],.026),bump.inputs['Strength'])
     ls.new(circles,bump.inputs['Height'])
     if original_normal:ls.new(original_normal,bump.inputs['Normal'])
     ls.new(bump.outputs[0],p.inputs['Normal'])
     material['early_wall_pores_film']=film;material['early_wall_reference_scale']=96.0
     return material
+
 
 
 def set_early_wall_pores(material,count,phase=0.0):
@@ -431,28 +472,12 @@ def set_early_wall_pores(material,count,phase=0.0):
 def _wall_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_FIBERS' % (film, stage))
     tex = _node(ns, 'ShaderNodeTexCoord')
-    # Fibers expose circular sections on each cut face. Sampling 3-D spherical
-    # Voronoi distances at an arbitrary cut coordinate can miss almost every
-    # sphere; this was the nearly blank ochre R03 wall. Project the two tangent
-    # coordinates of each face instead, while preserving their rest positions.
-    source=_node(ns,'ShaderNodeSeparateXYZ','FIBER_REST_AXES')
-    ls.new(tex.outputs['Generated'],source.inputs[0])
-    tangents=[]
-    for name,axes in [('Z',('X','Y')),('Y',('X','Z')),('X',('Y','Z'))]:
-        pair=_node(ns,'ShaderNodeCombineXYZ','FIBER_FACE_'+name)
-        ls.new(source.outputs[axes[0]],pair.inputs['X']);ls.new(source.outputs[axes[1]],pair.inputs['Y'])
-        tangents.append(pair.outputs[0])
-    geom=_node(ns,'ShaderNodeNewGeometry');normal=_node(ns,'ShaderNodeVectorTransform','FIBER_OBJECT_NORMAL')
-    normal.vector_type='NORMAL';normal.convert_from='WORLD';normal.convert_to='OBJECT'
-    ls.new(geom.outputs['Normal'],normal.inputs[0])
-    absolute=_node(ns,'ShaderNodeVectorMath');absolute.operation='ABSOLUTE';ls.new(normal.outputs[0],absolute.inputs[0])
-    components=_node(ns,'ShaderNodeSeparateXYZ');ls.new(absolute.outputs[0],components.inputs[0])
-    use_y=_math(ns,ls,'GREATER_THAN',components.outputs['Y'],components.outputs['Z'])
-    yz_max=_math(ns,ls,'MAXIMUM',components.outputs['Y'],components.outputs['Z'])
-    use_x=_math(ns,ls,'GREATER_THAN',components.outputs['X'],yz_max)
-    choose_y=_node(ns,'ShaderNodeMixRGB');ls.new(use_y,choose_y.inputs[0]);ls.new(tangents[0],choose_y.inputs[1]);ls.new(tangents[1],choose_y.inputs[2])
-    choose_x=_node(ns,'ShaderNodeMixRGB');ls.new(use_x,choose_x.inputs[0]);ls.new(choose_y.outputs[0],choose_x.inputs[1]);ls.new(tangents[2],choose_x.inputs[2])
-    coord=_fiber_coordinate_warp(ns,ls,choose_x.outputs[0])
+    # A2D Voronoi field perpendicular to the shared strand axis describes
+    # continuous cylinders, not 3D spheres. Every cut plane therefore exposes
+    # sections; the formerly blank3D-sphere failure cannot recur.
+    transverse=_fiber_reference_projection(ns,ls,tex.outputs['Generated'])
+    coord=_fiber_coordinate_warp(ns,ls,transverse,
+                                flow_coordinate=tex.outputs['Generated'],amplitude=.055)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
@@ -466,30 +491,34 @@ def _wall_material(stage, film):
         (0.25, (1,1,1,1)), (0.29, (0,0,0,1))], 'ELLIPTIC_PORE_MASK')
     mix = _node(ns, 'ShaderNodeMixRGB')
     ls.new(circles, mix.inputs[0])
-    mix.inputs[1].default_value = (0.285, 0.205, 0.080, 1)
-    mix.inputs[2].default_value = (0.66, 0.61, 0.45, 1)
+    # Actual R06 clean-face medians were too bright: W1140 luma144 vs115,
+    # S1200 luma145 vs104. Keep the source's subdued warm cut sections.
+    substrate=(.185,.115,.050,1) if stage=='cell_wall' else (.185,.105,.032,1)
+    pale=(.45,.39,.26,1) if stage=='cell_wall' else (.40,.31,.15,1)
+    mix.inputs[1].default_value = substrate
+    mix.inputs[2].default_value = pale
     pigment = mix.outputs[0]
     if stage == 'cellulose':
         small = _node(ns, 'ShaderNodeTexVoronoi', 'SUBFIBRIL_PORES')
         small.voronoi_dimensions='2D'
         small.feature = 'F1'
         small.distance = 'EUCLIDEAN'
-        small.inputs['Randomness'].default_value = 0.13
+        small.inputs['Randomness'].default_value = 0.26
         small.inputs['Scale'].default_value = 17.0
         ls.new(coord, small.inputs['Vector'])
         small_mask = _ramp(ns, ls, small.outputs['Distance'], [
             (0.22, (1,1,1,1)), (0.265, (0,0,0,1))])
         small_mix = _node(ns, 'ShaderNodeMixRGB')
         ls.new(small_mask, small_mix.inputs[0])
-        small_mix.inputs[1].default_value = (0.035, 0.065, 0.07, 1)
-        small_mix.inputs[2].default_value = (0.79, 0.75, 0.59, 1)
+        small_mix.inputs[1].default_value = (0.022, 0.036, 0.040, 1)
+        small_mix.inputs[2].default_value = (0.62, 0.64, 0.59, 1)
         # Pale circular fiber cross-sections come first. Their smaller bundled
         # pores become visible during further zoom, rather than dark polka dots
         # appearing at the entry to CELLULOSE FIBERS (the R02 error).
         reveal=_node(ns,'ShaderNodeValue','FIBER_PORE_VISIBILITY')
         reveal.outputs[0].default_value=0.0
         blend=_node(ns,'ShaderNodeMixRGB','FIBER_BUNDLE_REVEAL')
-        blend.inputs[1].default_value=(.66,.61,.45,1)
+        blend.inputs[1].default_value=pale
         ls.new(reveal.outputs[0],blend.inputs[0])
         ls.new(small_mix.outputs[0],blend.inputs[2])
         ls.new(blend.outputs[0], mix.inputs[2])
@@ -497,12 +526,29 @@ def _wall_material(stage, film):
     p = _node(ns, 'ShaderNodeBsdfPrincipled')
     ls.new(pigment, p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.3
-    p.inputs['Coat Weight'].default_value = 0.45
-    p.inputs['Coat Roughness'].default_value = 0.22
-    bump = _node(ns, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.16
-    bump.inputs['Distance'].default_value = 0.01
+    p.inputs['Coat Weight'].default_value = 0.55
+    p.inputs['Coat Roughness'].default_value = 0.16
+    broad=_node(ns,'ShaderNodeTexNoise','FIBER_MATRIX_UNDULATION')
+    broad.noise_dimensions='3D';broad.inputs['Scale'].default_value=8.
+    broad.inputs['Detail'].default_value=3.;broad.inputs['Roughness'].default_value=.65
+    ls.new(tex.outputs['Generated'],broad.inputs['Vector'])
+    relief=_node(ns,'ShaderNodeBump','FIBER_WAVY_GOLD_RELIEF')
+    relief.inputs['Strength'].default_value=.22;relief.inputs['Distance'].default_value=.007
+    ls.new(broad.outputs['Fac'],relief.inputs['Height'])
+    grain=_node(ns,'ShaderNodeTexNoise','FIBER_LONGITUDINAL_MICROGRAIN')
+    grain.noise_dimensions='2D';grain.inputs['Scale'].default_value=90.
+    grain.inputs['Detail'].default_value=2.5;grain.inputs['Roughness'].default_value=.6
+    ls.new(coord,grain.inputs['Vector'])
+    fine=_node(ns,'ShaderNodeBump','FIBER_FINE_GOLD_RELIEF')
+    fine.inputs['Strength'].default_value=.15;fine.inputs['Distance'].default_value=.0022
+    ls.new(grain.outputs['Fac'],fine.inputs['Height']);ls.new(relief.outputs[0],fine.inputs['Normal'])
+    rough=_math(ns,ls,'ADD',.26,_math(ns,ls,'MULTIPLY',broad.outputs['Fac'],.10))
+    ls.new(rough,p.inputs['Roughness'])
+    bump = _node(ns, 'ShaderNodeBump','FIBER_CUT_SECTION_RELIEF')
+    bump.inputs['Strength'].default_value = 0.085
+    bump.inputs['Distance'].default_value = 0.006
     ls.new(circles, bump.inputs['Height'])
+    ls.new(fine.outputs[0],bump.inputs['Normal'])
     ls.new(bump.outputs[0], p.inputs['Normal'])
     ls.new(p.outputs[0], out.inputs['Surface'])
     mat.diffuse_color = (0.55, 0.42, 0.2, 1)
@@ -559,7 +605,7 @@ def _fog_material(stage, film):
         mottled=_math(ns,ls,'MULTIPLY',mottled,envelope)
     color, density, emissive = {
         'atom': ((0.66,0.72,0.94,1), 2.1, 1.25),
-        'quarks': ((0.70,0.48,0.28,1), 1.8, 0.32),
+        'quarks': ((0.70,0.55,0.43,1), 1.8, 0.52),
         'unknown': ((0.12,0.12,0.29,1), 1.0, 0.26),
         'planck': ((0.24,0.47,0.57,1), 1.0, 0.4),
     }[stage]
@@ -677,8 +723,8 @@ def _cage(name, parent, radius=0.0032):
     return ob
 
 
-def _sphere_mesh(name, material):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=1)
+def _sphere_mesh(name, material, segments=24, rings=16):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1)
     template=bpy.context.object
     mesh=template.data
     mesh.name=name+'_MESH'
@@ -719,16 +765,20 @@ def build_micro(stage, film='watermelon'):
     elif stage=='molecules':
         objects.append(_cage(tag+'_EDGE',root))
         materials={
-            'C': _principled(tag+'_CARBON',(0.012,0.019,0.034),0.2,0.06,rim=True),
-            'O': _principled(tag+'_OXYGEN',(0.68,0.026,0.006),0.19,0.025,rim=True),
-            'H': _principled(tag+'_HYDROGEN',(0.75,0.81,0.86),0.23,0.02,rim=True),
+            'C': _principled(tag+'_CARBON',(0.007,0.012,0.022),0.14,0.06,rim=True),
+            'O': _principled(tag+'_OXYGEN',(0.40,0.014,0.006),0.15,0.025,rim=True),
+            'H': _principled(tag+'_HYDROGEN',(0.30,0.33,0.36),0.16,0.02,rim=True),
         }
         _carbon_shell_material(materials['C'])
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}
+        # Only the six carbons that reach the extreme close-up need a fine
+        # silhouette. Keep the other642 atom meshes at their existing density.
+        close_carbon=_sphere_mesh(tag+'_CLOSE_CARBON',materials['C'],segments=64,rings=40)
         from molecular_layout import molecular_layout
         for count, atom in enumerate(molecular_layout(film)):
             kind=atom['kind']
-            ob=_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,
+            shape=close_carbon if kind=='C' and atom['molecule_id']==13 else meshes[kind]
+            ob=_sphere(tag+'_%s_%03d'%(kind,count),shape,root,
                        atom['position'],atom['radius'],'atom_'+kind)
             ob['molecule_id']=atom['molecule_id'];ob['molecule_atom_id']=atom['atom_id']
             ob['molecule_neighbors']=atom['bonded_to']
@@ -744,9 +794,11 @@ def build_micro(stage, film='watermelon'):
         objects.append(_cube(tag+'_CLOUD',_fog_material(stage,film),root,'volume'))
         objects.append(_cage(tag+'_EDGE',root))
         if stage=='atom':
-            material=_carbon_shell_material(_principled(tag+'_CARBON_SHELL',(.012,.019,.034),.2,.06,rim=True),1.0)
-            mesh=_sphere_mesh(tag+'_CARBON_SHELL',material)
-            shell=_sphere(tag+'_CARBON_SHELL',mesh,root,(-.5,.5,.5),.912,'atom_C')
+            material=_carbon_shell_material(_principled(tag+'_CARBON_SHELL',(.007,.012,.022),.14,.06,rim=True),1.0)
+            mesh=_sphere_mesh(tag+'_CARBON_SHELL',material,segments=64,rings=40)
+            # The same carbon continues from the final molecular octant.
+            from molecular_layout import RADII
+            shell=_sphere(tag+'_CARBON_SHELL',mesh,root,(-.5,.5,.5),RADII['C']*8,'atom_C')
             shell['focus_carbon']=True;shell['atom_entry_shell']=True;objects.append(shell)
         if stage=='quarks':
             for i,(pos,color) in enumerate([

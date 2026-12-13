@@ -280,3 +280,32 @@ def build_macro_environment(film='watermelon'):
 if __name__ == '__main__':
     objects = build_macro_environment()
     print('MACRO_ENVIRONMENT_READY', len(objects), 'native procedural, no render')
+
+
+def update_macro_focus(objects, camera, film, opening_keys):
+    """Track the native table's optical focus with the moving reference camera.
+
+    Preserve the measured S60/W0 look exactly. A fixed camera-space focus
+    distance had erased all wood grain when the camera moved toward the fruit.
+    This shifts only the procedural optical envelope and distant ambient map;
+    the grain remains one fixed world-space material.
+    """
+    from mathutils import Vector, Euler
+    if not opening_keys:return
+    reference_frame=0 if film=='watermelon' else 60
+    key=min(opening_keys,key=lambda row:abs(row['frame']-reference_frame))['camera']
+    target=Vector((0.,0.,-1.08))
+    reference_depth=-(Euler(key['rotation_euler_xyz_radians'],'XYZ').to_matrix().transposed() @ (target-Vector(key['location']))).z
+    current_depth=-(camera.rotation_euler.to_matrix().transposed() @ (target-camera.location)).z
+    delta=current_depth-reference_depth
+    for ob in objects:
+        for material in ob.data.materials:
+            if not material or not material.use_nodes:continue
+            nodes=material.node_tree.nodes
+            focus=nodes.get('Distance from macro focus plane')
+            if focus:focus.inputs[1].default_value=(9.45 if film=='watermelon' else 8.3)+delta
+            far=nodes.get('Far tabletop ambient depth')
+            if far:
+                far.inputs['From Min'].default_value=(10.0 if film=='watermelon' else 8.7)+delta
+                far.inputs['From Max'].default_value=(17.5 if film=='watermelon' else 22.5)+delta
+            material['camera_following_focus_delta']=float(delta)

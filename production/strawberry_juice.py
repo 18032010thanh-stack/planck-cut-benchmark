@@ -52,6 +52,9 @@ def calibrate_juice_material(material):
     add=node('ShaderNodeVectorMath','R06_JUICE_REFERENCE_OFFSET');add.operation='ADD';add.inputs[1].default_value=(-1,.5,-1);ls.new(scale.outputs[0],add.inputs[0]);rest=add.outputs[0]
     pos=node('ShaderNodeSeparateXYZ','R06_JUICE_REFERENCE_XYZ');ls.new(rest,pos.inputs[0])
     pith=ns['PITH_VISIBILITY'].outputs[0]
+    early_attribute=node('ShaderNodeAttribute','R07_EARLY_PROFILE_WEIGHT');early_attribute.attribute_name='strawberry_early_profile_weight'
+    # Missing on microscopic cubes => late=1, independent of render-chunk history.
+    late_profile=math_node('SUBTRACT',1.,early_attribute.outputs['Fac'],'R07_LATE_PROFILE_WEIGHT')
     ls.new(rest,ns['PITH_RELATIVE_POSITION'].inputs[0])
     for socket,value in zip(ns['PITH_CENTER'].inputs,(-1.05,0.,.88)):socket.default_value=value
     for socket,value in zip(ns['PITH_RADII'].inputs,(1.15,1.5,1.5)):socket.default_value=value
@@ -64,6 +67,7 @@ def calibrate_juice_material(material):
     red=node('ShaderNodeMixRGB','R06_JUICE_RED_CHANNEL_CALIBRATION');red.blend_type='MULTIPLY';red.inputs[0].default_value=1;red.inputs[2].default_value=(1.17,1.,.72,1);ls.new(base,red.inputs[1])
     late=node('ShaderNodeMixRGB','R06_JUICE_SCOPED_CORAL');ls.new(pith,late.inputs[0]);ls.new(base,late.inputs[1]);ls.new(red.outputs[0],late.inputs[2])
     pink=node('ShaderNodeMixRGB','R06_JUICE_LONGITUDINAL_PINK');ls.new(math_node('MULTIPLY',left,pith),pink.inputs[0]);ls.new(late.outputs[0],pink.inputs[1]);pink.inputs[2].default_value=(.98,.205,.15,1)
+    pink_color=node('ShaderNodeMixRGB','R07_SOURCE_LEFT_FLESH_COLOR');ls.new(late_profile,pink_color.inputs[0]);pink_color.inputs[1].default_value=(.98,.205,.15,1);pink_color.inputs[2].default_value=(.98,.28,.205,1);ls.new(pink_color.outputs[0],pink.inputs[2])
     ls.new(pink.outputs[0],ns['PALE_VASCULAR_FLECKS'].inputs[1])
 
     # Nine native ellipsoids form the five principal vascular patch clusters.
@@ -86,10 +90,12 @@ def calibrate_juice_material(material):
         relative=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_RADII'%i);relative.operation='DIVIDE';relative.inputs[1].default_value=radii;ls.new(rotate.outputs[0],relative.inputs[0])
         length=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_DISTANCE'%i);length.operation='LENGTH';ls.new(relative.outputs[0],length.inputs[0])
         distance=length.outputs['Value'] if distance is None else math_node('MINIMUM',distance,length.outputs['Value'])
-    edge_noise=node('ShaderNodeTexNoise','R06_VASCULAR_PATCH_EDGE_VARIATION');edge_noise.inputs['Scale'].default_value=28.;edge_noise.inputs['Detail'].default_value=1.8;edge_noise.inputs['Roughness'].default_value=.58;ls.new(rest,edge_noise.inputs['Vector'])
-    perturbed=math_node('ADD',distance,math_node('MULTIPLY',math_node('SUBTRACT',edge_noise.outputs['Fac'],.5),.26))
+    edge_noise=node('ShaderNodeTexNoise','R06_VASCULAR_PATCH_EDGE_VARIATION');edge_noise.inputs['Scale'].default_value=38.;edge_noise.inputs['Detail'].default_value=2.8;edge_noise.inputs['Roughness'].default_value=.67;ls.new(rest,edge_noise.inputs['Vector'])
+    perturbed=math_node('ADD',distance,math_node('MULTIPLY',math_node('SUBTRACT',edge_noise.outputs['Fac'],.5),.70))
     patches=ramp(perturbed,[(.80,1.),(1.04,0.)],'R06_VASCULAR_PATCH_SOFT_EDGES')
-    ls.new(math_node('MULTIPLY',patches,ns['VASCULAR_FLECK_VISIBILITY'].outputs[0]),ns['PALE_VASCULAR_FLECKS'].inputs[0])
+    patch_grain=node('ShaderNodeTexNoise','R07_VASCULAR_TRANSLUCENCY');patch_grain.inputs['Scale'].default_value=76.;patch_grain.inputs['Detail'].default_value=2.;patch_grain.inputs['Roughness'].default_value=.62;ls.new(rest,patch_grain.inputs['Vector'])
+    patch_alpha=math_node('ADD',.55,math_node('MULTIPLY',patch_grain.outputs['Fac'],.45))
+    ls.new(math_node('MULTIPLY',math_node('MULTIPLY',patches,patch_alpha),ns['VASCULAR_FLECK_VISIBILITY'].outputs[0]),ns['PALE_VASCULAR_FLECKS'].inputs[0])
 
     # Source left face contains two long pale strands; its red front has no
     # angular radial sunburst. Keep the two strands in a shared 3D field.
@@ -105,13 +111,22 @@ def calibrate_juice_material(material):
     # The original upper cut is pale and glossy. This is a finite native
     # source-Z region; the newly exposed cut9 top is red/cellular as observed.
     upper=ramp(pos.outputs['Z'],[(.94,0.),(.985,1.)],'R06_ORIGINAL_UPPER_PITH_REGION')
-    dx=math_node('DIVIDE',math_node('SUBTRACT',pos.outputs['X'],1.),1.2)
-    dy=math_node('DIVIDE',math_node('ADD',pos.outputs['Y'],1.),.6)
+    dx=math_node('DIVIDE',math_node('SUBTRACT',pos.outputs['X'],1.),2.5)
+    dy=math_node('DIVIDE',math_node('ADD',pos.outputs['Y'],1.),.9)
     d2=math_node('ADD',math_node('MULTIPLY',dx,dx),math_node('MULTIPLY',dy,dy))
     corner=ramp(d2,[(0.,.18),(.85,1.)],'R06_UPPER_PINK_CORNER')
     pale=math_node('MULTIPLY',math_node('MULTIPLY',top,upper),math_node('MULTIPLY',pith,corner))
     upper_mix=node('ShaderNodeMixRGB','R06_PALE_ORIGINAL_UPPER_CUT');ls.new(pale,upper_mix.inputs[0]);ls.new(ns['CREAM_PITH_INSIDE_CUT_FACE'].outputs[0],upper_mix.inputs[1]);upper_mix.inputs[2].default_value=(.92,.79,.68,1)
     ls.new(upper_mix.outputs[0],ns['VISIBLE_CELL_BOUNDARIES'].inputs[1])
+    # Keep the source's saturated white glint, but give its surrounding wet
+    # flesh small roughness variation. The measured red-front median already
+    # agrees within5RGB levels; do not recolor the whole substrate.
+    wet=node('ShaderNodeTexNoise','R07_WET_CAP_ROUGHNESS');wet.inputs['Scale'].default_value=32.;wet.inputs['Detail'].default_value=2.;wet.inputs['Roughness'].default_value=.6;ls.new(rest,wet.inputs['Vector'])
+    surface=ns['FLESH_SURFACE'];old_rough=surface.inputs['Roughness'].links[0].from_socket
+    wet_rough=math_node('ADD',.19,math_node('MULTIPLY',wet.outputs['Fac'],.12))
+    rough=math_node('ADD',math_node('MULTIPLY',old_rough,math_node('SUBTRACT',1.,pith)),math_node('MULTIPLY',wet_rough,pith))
+    ls.new(rough,surface.inputs['Roughness']);ls.new(math_node('SUBTRACT',.23,math_node('MULTIPLY',.04,pith)),surface.inputs['Coat Roughness'])
+    material['R07_SOURCE185_CALIBRATION']='ragged/translucent vascular flecks, pink near-edge cap strip, lighter longitudinal face; base red unchanged'
     material['R06_JUICE_CAP_CALIBRATED']=True
     material['R06_JUICE_REFERENCE']='Source195 native cap field; finite upper plane, longitudinal pith, nine vascular lobes, two strands.'
 

@@ -34,7 +34,7 @@ Every diagnostic receipt states `DIAGNOSTIC_ONLY_NOT_PRODUCTION_QUALITY`, record
 
 ## R06 selected-quality critical motion
 
-A canary can also declare `motion_ranges`, which use its main native quality and resolution. These clips remain candidates for actual visual and temporal review. Risk frames covered by a clip are removed from standalone still groups, retained as clip PNG evidence, and rendered exactly once. The R06 request uses Cycles16 at1080×1920 and60fps:40 requested risk cases and eight20-frame windows produce192 unique native frames across19 jobs.
+A canary can also declare `motion_ranges`, which use its main native quality and resolution. These clips remain candidates for actual visual and temporal review. Risk frames covered by a clip are removed from standalone still groups, retained as clip PNG evidence, and rendered exactly once. The final R06 request uses Cycles16 at1080×1920 and60fps:40 requested risk cases and nine20-frame chunks produce211 unique native frames across20 jobs. The adjacent1470–1489 and1490–1509 chunks cover one40-frame molecular boundary window.
 
 Each bounded native motion job publishes its first frame immediately. The continuation checks the first receipt's source, pixel, video, manifest, commit, run, quality and runtime identities, verifies the PNG/native-receipt hashes, and imports that PNG. It then renders the remaining frames and encodes the complete contiguous clip. The combined receipt records the first frame's provenance, all per-frame hashes, and the19 newly rendered frames separately. No frame is rerendered merely to publish a preview. Production batches do not publish separate first-frame artifacts.
 
@@ -85,3 +85,10 @@ Run analogously for watermelon. The script rejects missing/overlapping coverage,
 ## Runtime provenance
 
 Blender4.3.2 Linux x64 official archive SHA256: `4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6`. Retrieved from `https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256`. The installer verifies exact bytes and reported version. Setup follows the supplied OPTIMIZED guide with Xvfb/Mesa for EEVEE; no quality downgrade is implicit.
+
+
+## Focused correction requests
+
+An optional `canary_frames` mapping selects an explicit subset of each film's broader `risk_frames` catalogue. Every selected frame must belong to that catalogue, occur once, and fit the source frame count. The catalogue remains authoritative for retained risk PNGs and later full-production review. Omitting the selector preserves the full catalogue pass. This permits a compact evidence-backed correction review after earlier whole-film risk passes without adding unrelated stills.
+
+The proposed R07 correction gate requests18 strawberry and8 watermelon stills, two per job, with immediate first previews. Separate same-source motion requests follow only after visual review. The request ID and selection do not enter pixel identity, so accepted motion clips can be reused with unchanged native source, pipeline dependencies, renderer settings, encode contract and runtime.

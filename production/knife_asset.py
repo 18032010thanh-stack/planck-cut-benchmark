@@ -6,6 +6,7 @@ angles are measured from S60, S900 and W150; these are not raster textures.
 import bpy
 from mathutils import Matrix
 from common import cube,mat
+from steel_knife_controller import blade_profile
 
 
 def build_knife():
@@ -30,7 +31,7 @@ def build_knife():
     camera_only=ns.new('ShaderNodeMath');camera_only.operation='MULTIPLY'
     ls.new(light_path.outputs['Is Camera Ray'],camera_only.inputs[0]);ls.new(strength.outputs[0],camera_only.inputs[1])
     ls.new(camera_only.outputs[0],p.inputs['Emission Strength'])
-    return cube('STEEL_CUTTING_BLADE',(8,.88,.027),material=material,bevel=.012)
+    return blade_profile('STEEL_CUTTING_BLADE',material)
 
 
 def fit_blade_screen_scale(cutter,camera,cut_axis,sweep):

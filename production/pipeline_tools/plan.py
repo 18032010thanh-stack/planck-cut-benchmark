@@ -116,8 +116,13 @@ def make_plan(manifest, project_root):
             for film, frames in films.items():
                 assert film in benchmarks and len(frames) == len(set(frames))
                 assert set(frames).issubset(benchmarks[film])
+        selected_stills = cfg.get('canary_frames', {})
+        assert set(selected_stills).issubset(cfg['films']), 'Unknown film in focused still selection'
         for film, item in cfg['films'].items():
-            frames = sorted(item['risk_frames'])
+            selected = selected_stills.get(film, item['risk_frames'])
+            assert selected and len(selected) == len(set(selected)), 'Empty or duplicated focused still selection'
+            assert set(selected).issubset(item['risk_frames']), 'Focused stills must belong to the risk catalogue'
+            frames = sorted(selected)
             priority = cfg.get('canary_priority_frames', {}).get(film, [])
             assert len(priority) == len(set(priority)) and set(priority).issubset(frames)
             if paired:

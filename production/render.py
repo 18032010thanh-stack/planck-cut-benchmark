@@ -12,13 +12,15 @@ sys.path.insert(0,str(ROOT))
 from common import empty,mat,emission,mesh,cube,light,look_at
 from hud import HUD,linear
 from fruit_strawberry import build_strawberry
-from environment import build_macro_environment
+from environment import build_macro_environment,update_macro_focus
 from watermelon import build_watermelon
 from micro_assets import build_micro,set_material_detail,set_flesh_progress,set_fiber_material_detail,set_volume_time,set_carbon_transition,set_early_wall_pores
 from particle_batching import merge_atom_meshes
 from background_controls import SOFT_LIGHTS,update_soft_lights,transition_colors
 from knife_asset import build_knife,fit_blade_screen_scale
+from steel_knife_controller import SteelKnifeController
 from late_beam_controller import LateBeamController
+from late_z_departure import apply_late_z_departure
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
 
 FALLBACK={
@@ -213,6 +215,7 @@ class Film:
    _,x,y,r,*_=keys[0];self.bokeh.append(self.bokeh_disc(i,x/1080,y/1920,r/1080))
   self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
   self.late_beam_controller=LateBeamController(self.film,self.cut_frames)
+  self.steel_knife_controller=SteelKnifeController(self.film,self.cut_frames)
  def background(self):
   m=bpy.data.materials.new('BACKGROUND_GRADIENT');m.use_nodes=True;n=m.node_tree.nodes;n.clear();t=n.new('ShaderNodeTexCoord');sep=n.new('ShaderNodeSeparateXYZ');r=n.new('ShaderNodeValToRGB');r.name='GRADIENT';r.color_ramp.elements[0].color=(.004,.001,.01,1);r.color_ramp.elements[1].color=(.003,.024,.065,1);e=n.new('ShaderNodeEmission');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links;l.new(t.outputs['Generated'],sep.inputs[0]);l.new(sep.outputs['Y'],r.inputs[0]);l.new(r.outputs[0],e.inputs[0]);l.new(e.outputs[0],out.inputs[0]);o=mesh('INFINITE_BACKGROUND',[(-15,-30,0),(15,-30,0),(15,30,0),(-15,30,0)],[(0,1,2,3)],m,self.cam);o.location=(0,0,-35);self.bg_ramp=r;return o
  def bokeh_disc(self,i,x,y,radius):
@@ -299,8 +302,12 @@ class Film:
    m=o.data;bpy.data.objects.remove(o,do_unlink=True)
    if m.users==0:bpy.data.meshes.remove(m)
   self.slices=[]
- def prepare(self,stage,count,final=False,force_cut=False):
-  key=(stage,count,final,force_cut)
+ def prepare(self,stage,count,final=False,force_cut=False,profile_frame=None):
+  profile_frame=getattr(self,'fruit_profile_frame',0) if profile_frame is None else profile_frame
+  profile_active=self.film=='strawberry' and stage=='fruit'
+  if profile_active:
+   from strawberry_profile import profile_weight,quarter_growth,prepare_profile,present_mesh,display_plane
+  key=(stage,count,final,force_cut,(profile_weight(profile_frame),quarter_growth(profile_frame)) if profile_active else None)
   if key==self.current_key:return
   self.delete_slices();self.current_key=key;h=self.source(stage)
   if stage=='cell_wall_early':
@@ -322,11 +329,10 @@ class Film:
    if replica_z is not None:
     signs=Vector(tuple(-.5 if micro_keep_negative(self.film,stage,count,axis) else .5 for axis in range(3)));signs.z=replica_z*.5
     m.transform(Matrix.Translation(signs)@Matrix.Scale(.5,4))
-   if self.film=='strawberry' and stage=='fruit' and count>=4:
-    from strawberry_juice import prepare_juice_cap
+   if profile_active and count>=3:
     tissue=self.source('tissue')
     cap=tissue['objects'][0].data.materials[0]
-    prepare_juice_cap(m,cap,self.fruit_planes)
+    prepare_profile(m,cap,count,profile_frame)
    if stage in ('tissue','cells') and m.attributes.get('source_generated'):
     # Keep one continuous material domain through Y+, X-, Z- octant cuts.
     # Per-mesh attributes also preserve the correct phase on older fragments.
@@ -383,6 +389,7 @@ class Film:
      bpy.data.meshes.remove(m);continue
    else:
     for ax in [1,0,2][:0 if final else previous%3]:self.clip(m,ax,0,micro_keep_negative(self.film,stage,count,ax))
+   if profile_active and count>=3:present_mesh(m,profile_frame)
    originals.append((src,m))
   points=[v.co.copy() for src,m in originals for v in m.vertices]
   if stage=='fruit' and previous==0 and h.get('framing_bounds'):
@@ -403,6 +410,10 @@ class Film:
   # Keep macro fruit compact initially; cubes occupy more of the portrait.
   if stage=='fruit' and previous==0:scale=1.0
   cut=self.fruit_planes[previous] if stage=='fruit' else (low[axis]+high[axis])*.5
+  if profile_active:
+   self.fruit_display_planes=[display_plane([1,0,2][i%3],v,profile_frame) for i,v in enumerate(self.fruit_planes)]
+   cut=self.fruit_display_planes[previous]
+   self.fruit_profile_frame_used=profile_frame
   self.axis=axis;self.separation_sign=1 if keep_negative else -1;self.half_size=((high[axis]-cut) if keep_negative else (cut-low[axis]))*scale*.5;self.source_scale=scale;self.base_center=center
   iswhole=(count==0 or final or stage_reset)
   cage_material=None
@@ -524,10 +535,11 @@ class Film:
   # Sequential rendering can reuse the last visible discarded mesh directly.
   if self.current_key and not self.current_key[2] and not self.current_key[3]:
    previous=(self.current_key[0],self.current_key[1])
-   if previous in wanted and previous not in self.history:self.capture_history(*previous)
+   if previous in wanted and previous not in self.history and not(self.film=='strawberry' and previous[0]=='fruit' and previous[1]>=3):self.capture_history(*previous)
   for key,age in wanted.items():
    if key not in self.history:
-    self.prepare(key[0],key[1],force_cut=True);self.capture_history(*key)
+    history_profile_frame=self.cut_frames.get(key[1]+1,frame) if self.film=='strawberry' and key[0]=='fruit' else None
+    self.prepare(key[0],key[1],force_cut=True,profile_frame=history_profile_frame);self.capture_history(*key)
    if key not in self.history:continue
    item=self.history[key];parent=item['parent'];axis=item['axis'];sign=item['sign'];zoom=history_handoff_zoom(self.film,item['count'])
    parent.scale=(zoom,)*3;parent.location=Vector(item['recenter'])*zoom+Vector((0,0,item['lift']));parent.rotation_euler=(0,0,0)
@@ -580,6 +592,7 @@ class Film:
   # The supplied teaser repeats the later native scene at source frame1520.
   # Evaluate its geometry, cutter, camera and old fragments at that time too.
   if self.film=='strawberry' and frame<2:frame=1520
+  self.fruit_profile_frame=frame
   t=frame/60;display_count,display_phase,entry=self.timeline.state(frame);threshold,label,stage,col=entry;final=t>=self.timeline.final_start
   count,phase,molecular_motion=molecular_motion_phase(self.film,display_count,display_phase)
   if molecular_motion:
@@ -660,7 +673,7 @@ class Film:
   elif t<26+shift:top=(0,61,77);bottom=(0,13,25)
   elif t<33+shift:top=(0,24,55);bottom=(0,0,6)
   elif t<43+shift:top=(31,9,42);bottom=(0,0,2)
-  elif not final:top=(10,4,19);bottom=(0,0,0)
+  elif not final:top=(0,0,4);bottom=(0,0,0)
   else:top=(19,8,31);bottom=(0,0,0)
   if self.film=='strawberry' and frame<2:top=(0,24,55);bottom=(0,0,6)
   observed_colors=transition_colors(self.film,frame)
@@ -698,9 +711,13 @@ class Film:
     self.cam.location=tuple((1-k)*a+k*b for a,b in zip(ca['location'],cb['location']))
     self.cam.rotation_euler=tuple((1-k)*a+k*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
     self.cam.data.lens=(1-k)*ca['focal_length_mm']+k*cb['focal_length_mm']
+  if macro:update_macro_focus(self.environment,self.cam,self.film,self.opening_keys)
   for root in [self.retain,self.discard]:root.location=(0,0,0);root.rotation_euler=(0,0,0);root.scale=(1,1,1)
   motion_stage='tissue' if self.film=='strawberry' and stage=='fruit' and count>=6 else stage
-  progress=smooth((phase-.06)/.50) if motion_stage=='fruit' else smooth(phase/(.78 if molecular_motion else .66))
+  # Zoom has its observed advanced clock; a new cut's recenter/separation
+  # starts on the displayed topology clock. Reusing the zoom phase here
+  # moved the retained carbon about134px at the S83->84 / W92->93 boundary.
+  progress=smooth((phase-.06)/.50) if motion_stage=='fruit' else smooth((display_phase if molecular_motion else phase)/(.78 if molecular_motion else .66))
   if count==(72 if self.film=='strawberry' else 81):progress=smooth(display_phase/.45)
   if not self.iswhole:
    zoom=molecular_zoom(phase) if molecular_motion else 1+(2**(1/3)-1)*progress
@@ -720,6 +737,12 @@ class Film:
   for history in self.history.values():
    if history.get('motion_stage',history['stage'])!='fruit' and history['axis']==2:
     age=history['age'];history['parent'].location+=screen_right*(.94*(age-1)*smooth((age-.8)/.15))
+  # Only two late Z owners have measured independent source pose paths.
+  if self.axis==2 and not self.iswhole:
+   apply_late_z_departure(self.discard,self.film,count,phase)
+  for history in self.history.values():
+   if history['axis']==2:
+    apply_late_z_departure(history['parent'],self.film,history['count'],history['age'])
   for ob in self.slices:
    if ob.get('secondary_nucleon'):
     q=count-(129 if self.film=='strawberry' else 138)
@@ -756,7 +779,9 @@ class Film:
    cutter.location=center+sweep*(leading_offset+2.4*(1-cutter_phase))
   if latebeam and not final:
    self.late_beam_controller.apply(self.late_beam,frame,display_count,self.retain,self.retained_box)
-  if cutter==self.knife:fit_blade_screen_scale(cutter,self.cam,cutaxis,sweep)
+  if cutter==self.knife:
+   fit_blade_screen_scale(cutter,self.cam,cutaxis,sweep)
+   self.steel_knife_controller.apply(cutter,frame,display_count,self,stage,progress)
   if count==0 and phase<.03:cutter.hide_render=True
   if final:
    self.retain.location=(0,0,0);self.retain.rotation_euler=(0,0,0);self.retain.scale=(1,1,1)

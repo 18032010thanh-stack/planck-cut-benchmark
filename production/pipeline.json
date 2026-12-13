@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R06-native-c16-risk-and-critical-motion",
+  "request_id": "R07-native-c16-focused-corrections",
   "fps": 60,
   "size": [
     1080,
@@ -14,8 +14,11 @@
       "risk_frames": [
         0,
         60,
+        108,
         120,
         150,
+        162,
+        168,
         180,
         195,
         240,
@@ -25,6 +28,7 @@
         1014,
         1200,
         1470,
+        1495,
         1500,
         1524,
         1630,
@@ -77,7 +81,7 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 20,
+    "max_parallel": 14,
     "max_qa_jobs": 20,
     "chunk_frames": 20,
     "chunk_timeout_seconds": 6300
@@ -89,67 +93,80 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Authorized R06 frozen native source gate:40 requested risk cases and nine20-frame full-resolution60fps Cycles16 critical-motion chunks. The adjacent S1470\u20131489 and1490\u20131509 chunks jointly cover the corrected72\u219273 boundary at1495; S1652\u20131671 includes six frames before83\u219284 at1658. Nine risk cases are supplied by motion coverage, leaving31 standalone stills and211 unique native frames. Publish every job first PNG immediately, verify provenance, and reuse it without rerendering in its contiguous clip. Source/quality/encode identity remains reusable only after actual visual and temporal acceptance. No full-production acceptance.",
-  "canary_batch_frames": 3,
+  "notes": "R07 focused native Cycles16 correction gate: 28 explicit stills in 14 jobs. Includes S2400/S2550 palette progression and S0/S1495 molecular-clock/first-topology-boundary pair. Preserves all original broad risk-catalogue cases with required additional anchors. No motion or full-production acceptance is implied. Actual still review precedes a separate same-source 48-frame motion request.",
+  "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
+      60,
+      108,
+      1658,
+      1524,
       120,
       150,
+      162,
+      168,
       180,
-      0
+      195,
+      240,
+      660,
+      820,
+      900,
+      1200,
+      1470,
+      2400,
+      2550,
+      0,
+      1495
     ],
     "watermelon": [
-      0,
+      1722,
+      480,
+      1500,
+      1140,
+      2700,
       3120,
-      150
+      780,
+      2400
     ]
   },
   "paired_benchmarks": false,
-  "motion_ranges": {
-    "strawberry": [
-      [
-        60,
-        79
-      ],
-      [
-        185,
-        204
-      ],
-      [
-        1470,
-        1489
-      ],
-      [
-        1490,
-        1509
-      ],
-      [
-        1652,
-        1671
-      ],
-      [
-        2550,
-        2569
-      ]
-    ],
-    "watermelon": [
-      [
-        480,
-        499
-      ],
-      [
-        1500,
-        1519
-      ],
-      [
-        3000,
-        3019
-      ]
-    ]
-  },
   "quality_selection": {
     "selected_profile": "CYCLES16",
     "reason": "Root selected from seven R05 same-host16/32 pairs and full-size visual review. R06 temporal acceptance remains pending.",
     "final_temporal_acceptance": false
+  },
+  "canary_frames": {
+    "strawberry": [
+      0,
+      60,
+      108,
+      120,
+      150,
+      162,
+      168,
+      180,
+      195,
+      240,
+      660,
+      820,
+      900,
+      1200,
+      1470,
+      1495,
+      1524,
+      1658,
+      2400,
+      2550
+    ],
+    "watermelon": [
+      480,
+      780,
+      1140,
+      1500,
+      1722,
+      2400,
+      2700,
+      3120
+    ]
   }
 }
