@@ -171,6 +171,10 @@ class Timeline:
     t=f/60;i=min(int(t),47);v=a[i]+(a[i+1]-a[i])*(t-i);c=min(int(v),a[-1])
     if c!=last:self.steps.append({'frame':f,'count':c});last=c
   self.endcount=333 if film=='strawberry' else 342
+  # Reference: last detached upper cube is visible through S2847/W2861,
+  # then only the retained full cube remains. HUD persists independently
+  # through S2873/W2887. Do not use the HUD clock to keep a fragment alive.
+  self.final_geometry_frame=2848 if film=='strawberry' else 2862
   self.final_start=47.9 if film=='strawberry' else 48.133333
  def state(self,frame):
   import bisect
@@ -673,8 +677,13 @@ class Film:
   # Evaluate its geometry, cutter, camera and old fragments at that time too.
   if self.film=='strawberry' and frame<2:frame=1520
   self.fruit_profile_frame=frame
-  t=frame/60;display_count,display_phase,entry=self.timeline.state(frame);threshold,label,stage,col=entry;final=t>=self.timeline.final_start
+  t=frame/60;display_count,display_phase,entry=self.timeline.state(frame);threshold,label,stage,col=entry;final=frame>=self.timeline.final_geometry_frame
   count,phase,molecular_motion=molecular_motion_phase(self.film,display_count,display_phase)
+  # The final topology owner lasts seven frames, not the following HUD
+  # hold interval. The observed display count/label clock is unchanged.
+  if count==self.timeline.endcount and not final:
+   cut_start=self.cut_frames[count]
+   phase=max(0.,min(1.,(frame-cut_start)/max(1,self.timeline.final_geometry_frame-cut_start)))
   if molecular_motion:
    stage=self.timeline.state(self.cut_frames[count])[2][2]
   transition_start=66 if self.film=='strawberry' else 75
@@ -960,7 +969,10 @@ class Film:
     for a,b in zip(keys,keys[1:]):
      before,after=a,b
      if frame<=b['frame']:break
-    q=(frame-before['frame'])/(after['frame']-before['frame']);ca,cb=before['camera'],after['camera']
+    # The held final cube already has the later framing while HUD remains.
+    # Preserve the previous camera path from the actual HUD-off boundary.
+    camera_frame=max(frame,round(self.timeline.final_start*60))
+    q=(camera_frame-before['frame'])/(after['frame']-before['frame']);ca,cb=before['camera'],after['camera']
     self.cam.location=tuple((1-q)*a+q*b for a,b in zip(ca['location'],cb['location']))
     self.cam.rotation_euler=tuple((1-q)*a+q*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
     self.cam.data.lens=(1-q)*ca['focal_length_mm']+q*cb['focal_length_mm']

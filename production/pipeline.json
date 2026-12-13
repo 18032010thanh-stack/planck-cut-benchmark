@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R21-native-nucleus-cut-owner-continuity",
+  "request_id": "R22-final-cube-exit-independent-HUD-clock",
   "fps": 60,
   "size": [
     1080,
@@ -117,6 +117,14 @@
         2640,
         2700,
         2841,
+        2843,
+        2845,
+        2846,
+        2847,
+        2848,
+        2849,
+        2850,
+        2857,
         2872,
         2873,
         2874,
@@ -226,6 +234,14 @@
         2640,
         2700,
         2855,
+        2857,
+        2859,
+        2860,
+        2861,
+        2862,
+        2863,
+        2864,
+        2871,
         2886,
         2887,
         2888,
@@ -254,7 +270,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 12,
+    "max_qa_jobs": 8,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -265,50 +281,38 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R21 targeted native nucleus owner handoff only. Actual R18 S2055 to S2056 erased the 12-particle nucleus and replaced it with two separated peach spheres. Exact user reference frames S2056-2072 and W2103-2119 retain and progressively separate the native cluster. Keep canonical native geometry through first Y/X/Z owners with two retained warm nucleons and intact departing cluster; do not change HUD/camera/cut clock. R20 late field code remains unchanged, but subsequent R21 regression is needed. No production approval.",
+  "notes": "Native R18 actual S2872-S2873 and W2886-W2887 show unwanted second upper cube. Exact user reference S2847/W2861 still has departing upper cube; S2848/W2862 no upper cube, stable single full cube. HUD unchanged until S2874/W2888. Use separate seven-frame final topology owner clock and earlier whole retained cube without changing HUD/counter or R19 optical material. R21 nucleus changes carried unchanged; no visual or full production approval.",
   "canary_batch_frames": 3,
   "canary_priority_frames": {
     "strawberry": [
-      2055,
-      2056,
-      2057,
-      2058,
-      2060,
-      2064,
-      2068,
-      2072,
-      2073,
-      2074,
-      2080,
-      2090,
-      2091,
-      2092,
-      2098,
-      2107,
-      2108,
-      2109,
-      2116
+      2841,
+      2843,
+      2845,
+      2846,
+      2847,
+      2848,
+      2849,
+      2850,
+      2857,
+      2872,
+      2873,
+      2874,
+      2875
     ],
     "watermelon": [
-      2102,
-      2103,
-      2104,
-      2105,
-      2107,
-      2111,
-      2115,
-      2119,
-      2120,
-      2121,
-      2125,
-      2136,
-      2137,
-      2138,
-      2144,
-      2152,
-      2153,
-      2154,
-      2161
+      2855,
+      2857,
+      2859,
+      2860,
+      2861,
+      2862,
+      2863,
+      2864,
+      2871,
+      2886,
+      2887,
+      2888,
+      2889
     ]
   },
   "paired_benchmarks": false,
@@ -319,83 +323,55 @@
   },
   "canary_frames": {
     "strawberry": [
-      2055,
-      2056,
-      2057,
-      2058,
-      2060,
-      2064,
-      2068,
-      2072,
-      2073,
-      2074,
-      2080,
-      2090,
-      2091,
-      2092,
-      2098,
-      2107,
-      2108,
-      2109,
-      2116
+      2841,
+      2843,
+      2845,
+      2846,
+      2847,
+      2848,
+      2849,
+      2850,
+      2857,
+      2872,
+      2873,
+      2874,
+      2875
     ],
     "watermelon": [
-      2102,
-      2103,
-      2104,
-      2105,
-      2107,
-      2111,
-      2115,
-      2119,
-      2120,
-      2121,
-      2125,
-      2136,
-      2137,
-      2138,
-      2144,
-      2152,
-      2153,
-      2154,
-      2161
+      2855,
+      2857,
+      2859,
+      2860,
+      2861,
+      2862,
+      2863,
+      2864,
+      2871,
+      2886,
+      2887,
+      2888,
+      2889
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        2055,
-        2058
+        2846,
+        2850
       ],
       [
-        2072,
-        2074
-      ],
-      [
-        2090,
-        2092
-      ],
-      [
-        2107,
-        2109
+        2872,
+        2875
       ]
     ],
     "watermelon": [
       [
-        2102,
-        2105
+        2860,
+        2864
       ],
       [
-        2119,
-        2121
-      ],
-      [
-        2136,
-        2138
-      ],
-      [
-        2152,
-        2154
+        2886,
+        2889
       ]
     ]
   },
@@ -403,102 +379,82 @@
     "reference_runs": [
       49166054938,
       49166866148,
-      49168421247
+      49168421247,
+      49170293633
     ],
-    "expected_unique_native_frames": 38,
-    "expected_jobs": 12,
-    "motion_native_frames": 26,
+    "expected_unique_native_frames": 26,
+    "expected_jobs": 8,
+    "motion_native_frames": 18,
     "native_motion_windows": {
       "strawberry": [
         [
-          2055,
-          2058
+          2846,
+          2850
         ],
         [
-          2072,
-          2074
-        ],
-        [
-          2090,
-          2092
-        ],
-        [
-          2107,
-          2109
+          2872,
+          2875
         ]
       ],
       "watermelon": [
         [
-          2102,
-          2105
+          2860,
+          2864
         ],
         [
-          2119,
-          2121
-        ],
-        [
-          2136,
-          2138
-        ],
-        [
-          2152,
-          2154
+          2886,
+          2889
         ]
       ]
     },
-    "source_observations": [
-      "S2056 count127 and W2103 count136: original cluster still visible; first Y division",
-      "S2064/W2111: peach pair remains, blue/peach cluster moves with discarded cube",
-      "S2073/W2120: X split preserves pair; earlier discarded cluster visible",
-      "S2091/W2137: Z split separates upper sphere",
-      "S2108/W2153: upper sphere persists as prior cut history while retained lower proceeds"
-    ],
+    "source_observations": {
+      "strawberry": {
+        "last_cut": 2841,
+        "upper_last_visible": 2847,
+        "whole_only_first": 2848,
+        "hud_off": 2874
+      },
+      "watermelon": {
+        "last_cut": 2855,
+        "upper_last_visible": 2861,
+        "whole_only_first": 2862,
+        "hud_off": 2888
+      }
+    },
     "new_identity_required": true,
     "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 4,
+  "qa_motion_chunk_frames": 5,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "2055": 21,
-      "2056": 21,
-      "2057": 21,
-      "2058": 21,
-      "2060": 21,
-      "2064": 21,
-      "2068": 21,
-      "2072": 21,
-      "2073": 21,
-      "2074": 21,
-      "2080": 21,
-      "2090": 21,
-      "2091": 21,
-      "2092": 21,
-      "2098": 21,
-      "2107": 21,
-      "2108": 21,
-      "2109": 21,
-      "2116": 21
+      "2841": 100,
+      "2843": 100,
+      "2845": 100,
+      "2846": 100,
+      "2847": 100,
+      "2848": 100,
+      "2849": 100,
+      "2850": 100,
+      "2857": 100,
+      "2872": 100,
+      "2873": 100,
+      "2874": 100,
+      "2875": 100
     },
     "watermelon": {
-      "2102": 21,
-      "2103": 21,
-      "2104": 21,
-      "2105": 21,
-      "2107": 21,
-      "2111": 21,
-      "2115": 21,
-      "2119": 21,
-      "2120": 21,
-      "2121": 21,
-      "2125": 21,
-      "2136": 21,
-      "2137": 21,
-      "2138": 21,
-      "2144": 21,
-      "2152": 21,
-      "2153": 21,
-      "2154": 21,
-      "2161": 21
+      "2855": 100,
+      "2857": 100,
+      "2859": 100,
+      "2860": 100,
+      "2861": 100,
+      "2862": 100,
+      "2863": 100,
+      "2864": 100,
+      "2871": 100,
+      "2886": 100,
+      "2887": 100,
+      "2888": 100,
+      "2889": 100
     }
   },
   "qa_balance_stills": true,
