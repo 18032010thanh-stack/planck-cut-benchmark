@@ -1,8 +1,9 @@
 """Archive the current native character library from real production scenes.
 
 Run with Blender4.3.2 and --python, followed by -- --output DIR
---dependency-template IMMUTABLE_PLAN. The template supplies the reviewed
-51-file closure and render quality; current bytes determine archive identity.
+--dependency-template IMMUTABLE_PLAN. The template supplies the exact reviewed
+dependency closure, source identity and render quality. Current bytes must
+match that immutable plan; a stale fixed dependency count is never accepted.
 This helper never invokes a renderer and never changes production source.
 """
 import argparse
@@ -21,6 +22,7 @@ sys.path.insert(0,str(ROOT/'infra'))
 import build_v3
 import film_actors
 from reuse_policy import quality
+from foundation_v3 import dependency_paths,audit_local_imports
 
 
 def sha(path):
@@ -38,23 +40,31 @@ def main():
     template_path=Path(args.dependency_template).resolve()
     template=json.loads(template_path.read_text())
     dependency_names=sorted(template['variant_dependency_hashes']['V2'])
-    assert len(dependency_names)==51,'Reviewed dependency closure changed'
+    required_names,dependency_manifest,_=dependency_paths(ROOT)
+    assert dependency_names==sorted(required_names),'Immutable plan differs from the complete current dependency closure'
+    import_records=audit_local_imports(ROOT,dependency_manifest)
     dependencies={name:sha(ROOT/name) for name in dependency_names}
+    assert dependencies==template['variant_dependency_hashes']['V2'],'Archive source differs from the immutable final plan'
     render_quality=quality(template['request'],'V2')
     identity=hashlib.sha256(json.dumps({'files':dependencies,'quality':render_quality},sort_keys=True).encode()).hexdigest()
+    assert identity==template['variant_source_ids']['V2'],'Native archive identity differs from immutable plan identity'
     sources={name:hashlib.sha256(raw).hexdigest() for name,raw in build_v3.SOURCE_SNAPSHOT.items()}
     required={'V2/foundation/art_v3/highfive_final_step.py',
               'V2/foundation/art_v3/pose_support.py',
               'V2/foundation/art_v3/pose_support.json',
               'V2/foundation/art_v3/character_bible.json'}
-    assert required<=set(sources)
+    required|={name for name in dependency_names if name.startswith('V2/foundation/art_v3/')}
+    assert required<=set(sources),'An authored character dependency is missing from the embedded source snapshot'
+    assert all(sources[name]==dependencies[name] for name in sources),'Embedded source snapshot differs from the locked dependency bytes'
     settings=SimpleNamespace(samples=render_quality['samples'],width=1080,height=1920)
     manifest_path=out/'CHARACTER_LIBRARY_MANIFEST.json'
     manifest={'schema':1,'status':'NATIVE_LIBRARY_ARCHIVE_IN_PROGRESS_NOT_A_RENDER',
               'source_variant_id':identity,'dependency_template_plan':str(template_path),
               'dependency_template_plan_sha256':sha(template_path),
-              'identity_note':'Template supplies closure/quality; identity is recomputed from CURRENT source bytes, not copied from its prior run.',
+              'identity_note':'Exact immutable plan closure/quality/source hashes verified; recomputed current identity equals the plan identity.',
               'dependency_hashes':dependencies,'quality':render_quality,
+              'dependency_count':len(dependencies),'local_imports_verified':len(import_records),
+              'required_embedded_character_sources':sorted(required),
               'embedded_source_hashes':sources,'archive_method':'Actual build_shot contexts, then character collections/actions/camera only',
               'rendered':False,'items':[],
               'reuse_limit':'Baked poses retain their original shot camera and physical contact guides. Loading a library does not retarget supports to another car or beam. Rebuild the actual shot or author a new contact drawing for changed geometry.'}
@@ -103,7 +113,7 @@ def main():
                  'actual_scene_name':scene.name,'frame_range':entry['frame_range'],
                  'camera_object':scene.camera.name,
                  'external_binding_target_names':sorted(external),
-                 'rebuild_entry':'build_v3.build_shot(shot,args), with locked assets and the matching51 source dependencies',
+                 'rebuild_entry':'build_v3.build_shot(shot,args), with locked assets and the exact dependency/source manifest embedded in this archive',
                  'reuse_limit':manifest['reuse_limit'],'actor_frame_records':metadata.get('actor_frame_records',[]),
                  'embedded_source_hashes':sources,'native_action_count':len(actions)}
         context_text=bpy.data.texts.new('R03_CHARACTER_LIBRARY_CONTEXT.json')
@@ -116,7 +126,7 @@ def main():
         bpy.data.libraries.write(str(file),collections|actions|texts|{scene.camera},fake_user=True,compress=True)
         with bpy.data.libraries.load(str(file),link=False) as (available,unused):
             assert len(available.collections)==len(collections)
-            assert 'SOURCE_V2/foundation/art_v3/highfive_final_step.py' in available.texts
+            assert {'SOURCE_'+name for name in required}<=set(available.texts),'Saved library omitted required authored character source'
             loaded_counts={'collections':len(available.collections),'objects':len(available.objects),
                            'actions':len(available.actions),'texts':len(available.texts),'cameras':len(available.cameras)}
         entry.update({'status':'NATIVE_DATABLOCKS_SAVED_AND_HEADER_READBACK_PASS',

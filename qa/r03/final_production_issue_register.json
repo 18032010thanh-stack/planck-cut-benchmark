@@ -108,6 +108,18 @@
       ],
       "observation": "known asset-specific silhouettes, atmospheric/crop/light differences",
       "disposition": "full23scene review; escalate only concrete material defect"
+    },
+    {
+      "id": "MINOR-366-FLOOR-PROPS",
+      "severity": "P2_PENDING_SEQUENCE_REVIEW",
+      "frames": [
+        [
+          366,
+          366
+        ]
+      ],
+      "observation": "Source366 is one-frame machinery/old-floor flashback between fully white364–365 and exterior cut367; actual366 has cleanfloor and simplified remaining window machinery. Actor clearance and restored flash chroma pass on actual current c00 image.",
+      "disposition": "Judge full357–367 actual transition before escalating; no isolated render/source change."
     }
   ],
   "production_ready_ranges": [
@@ -152,13 +164,26 @@
     {
       "id": "S04-END-GESTURE",
       "frames": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
         67,
         68
       ],
       "source_run_id": 49093945263,
-      "status": "OBSERVED_TIMING_DISCREPANCY_PENDING_FULL54_68_CLIP",
-      "observation": "Source lowers raised hand and shifts head/torso right at68 while native67–68 is nearly static; source broad grin versus smaller native speech opening. Two-eye face and connected palms remain coherent.",
-      "action": "Evaluate complete54–68 motion and consolidate with fullfilmQA; no isolated source patch or micro-render yet."
+      "status": "CONFIRMED_ENTRY_EXPRESSION_TERMINAL_GROUP",
+      "observation": "All15source/native frames inspected: source has cheek-hand54–55, grin54–59, small speech60–63, closed-downturned64–66, grin67–68 and lowered inward hand/body shift68; native omits several phases. Held body/arm56–67 remains coherent.",
+      "action": "One unified authored action-phase patch in separate worktree, no source integration or micro-render; full source closure and outside-range/shutter preservation checks underway."
     },
     {
       "id": "S08-EXPRESSION-PHASE",
@@ -204,10 +229,26 @@
         35
       ],
       "source_run_id": 49093945263,
-      "status": "CONFIRMED_BY_CHARACTER_AUDIT_PENDING_ROOT_FULLCLIP_REVIEW",
+      "status": "CONFIRMED_BY_CHARACTER_AND_ROOT_EXACT_COMPARISON",
       "observation": "Source reopens weighted eyes and teeth grin33–35 after closed31–32; actual holds closed eyes and downturned closed mouth through35. Body/crossed hands coherent.",
       "root_cause": "hero_cross24 cached eyelids and _cross_expression closed-mouth key coverage31–35",
       "action": "Include in coherent terminal-state repair after first whole-film QA; no isolated render."
     }
-  ]
+  ],
+  "current_actual_c00_evidence": {
+    "frame": 366,
+    "run_id": 49094850530,
+    "png_sha256": "6fdc6521339b2580feda1c7e6e5cb012b612ff51c6e3c7fb5c105a73c3b9bbe6",
+    "finished_mp4_sha256": "75d36aff92a1252f902be91cd81ab15f8cd5b27b45858703696becb84bb3056b",
+    "scoped_pass": [
+      "grounded engine base without actor obstruction",
+      "readable knee/feet/hand gesture",
+      "flash retains red/yellow chroma"
+    ],
+    "not_claimed": [
+      "machine contact",
+      "full cleanup timing match",
+      "whole scene or whole film PASS"
+    ]
+  }
 }

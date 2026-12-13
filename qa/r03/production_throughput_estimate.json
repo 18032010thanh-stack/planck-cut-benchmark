@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "as_of_utc": "2026-12-13T10:06:57.129Z",
+  "ready_api_snapshot_sha256": "ebda9ec59aa5f9421e47c92ad63d25dc25bbd32fd2f1d19291cce5a91ec75eff",
+  "ready_completed_render_jobs": 25,
+  "ready_in_progress": 13,
+  "ready_queued": 33,
+  "ready_completed_mean_minutes": 12.84,
+  "ready_completed_median_minutes": 13.35,
+  "corrected_queued_jobs": 26,
+  "corrected_estimated_runner_hours": 7.6176020172019445,
+  "frame_render_median_seconds_by_shot": {
+    "S01": 65.1795116035,
+    "S02": 147.091939895,
+    "S03": 105.22590806849999,
+    "S04": 122.05108632499997,
+    "S05": 133.360079789,
+    "S06": 130.419546976,
+    "S07": 118.86011221599999,
+    "S08": 125.73658042400001,
+    "S09": 89.61463248100002,
+    "S10": 192.59794518900003,
+    "S11": 220.126705999,
+    "S12": 222.495916406,
+    "S13": 166.92684356400002,
+    "S14": 78.04928271200004,
+    "S15": 121.464401514,
+    "S16": 84.22484276900002,
+    "S17": 112.85900560099999,
+    "S18": 181.871818535,
+    "S19": 160.739422892,
+    "S20": 179.56169047199995,
+    "S21": 149.45647720800002,
+    "S22": 144.4086216025001,
+    "S23": 157.96469064500002
+  },
+  "simulations": [
+    {
+      "effective_concurrent_workers": 14,
+      "duration_multiplier": 1.0,
+      "native_remaining_minutes": 83.6,
+      "native_estimated_utc": "2026-12-13T11:30:30.420335+00:00",
+      "candidate_with_15min_assembly_utc": "2026-12-13T11:45:30.420335+00:00"
+    },
+    {
+      "effective_concurrent_workers": 14,
+      "duration_multiplier": 1.2,
+      "native_remaining_minutes": 100.3,
+      "native_estimated_utc": "2026-12-13T11:47:13.078602+00:00",
+      "candidate_with_15min_assembly_utc": "2026-12-13T12:02:13.078602+00:00"
+    },
+    {
+      "effective_concurrent_workers": 20,
+      "duration_multiplier": 1.0,
+      "native_remaining_minutes": 58.5,
+      "native_estimated_utc": "2026-12-13T11:05:28.677385+00:00",
+      "candidate_with_15min_assembly_utc": "2026-12-13T11:20:28.677385+00:00"
+    },
+    {
+      "effective_concurrent_workers": 20,
+      "duration_multiplier": 1.2,
+      "native_remaining_minutes": 70.2,
+      "native_estimated_utc": "2026-12-13T11:17:10.987062+00:00",
+      "candidate_with_15min_assembly_utc": "2026-12-13T11:32:10.987062+00:00"
+    }
+  ],
+  "method": "Measured current ready frame timings plus latest actual affected-scene timings;65seconds per job setup. Ready queued jobs scheduled before full corrected queue;14\u201320 effective existing slots;20percent duration sensitivity. No additional compute requested.",
+  "limits": [
+    "Estimates are not completion promises; hosted queue order/capacity can change.",
+    "Existing in-progress jobs get a3minute residual floor if already over median.",
+    "15minutes assembly/finishing allowance is an assumption, not a measured current-run result.",
+    "Three full QA rounds and any material final repair time are excluded."
+  ]
+}

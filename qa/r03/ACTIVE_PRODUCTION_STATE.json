@@ -2,8 +2,8 @@
   "state": "ACTIVE_CONTINUE_TO_FINAL_NOT_COMPLETED",
   "repo": "18032010thanh-stack/planck-cut-benchmark",
   "branch": "dream-house-dual-20261212",
-  "current_commit": "8e69f7c0b3e824784ed55511f44cab95e5d440e1",
-  "current_tree": "52172bb22f4ab0658cd04ef2c7e8f3d3cfdd8654",
+  "current_commit": "ec860fed5b28228bbae712807e7c6ec56c29c14e",
+  "current_tree": "63679db0862ae0d6d7ad2d72ec77707c48105aa7",
   "current_native_source": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
   "target": {
     "scenes": 23,
@@ -44,7 +44,7 @@
     "owner": "workflow_audit",
     "local": "r03_full01",
     "plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",
-    "plan_status": "VERIFIED; assetpreparationqueued"
+    "plan_status": "VERIFIED; native rendering in progress; first corrected366 verified"
   },
   "known_findings": {
     "native_only_corrections": "69 rear head, engine base185–313/366, exterior fresh arms303–305, full actor grounding312–314; actual new pictures pending",
@@ -80,10 +80,53 @@
     "RootonlyremoteGitwriter; no approval prompts"
   ],
   "verified_collection_snapshot": {
-    "new_ready": 107,
+    "new_ready": 157,
     "approved_reused": 81,
-    "available": 188,
+    "new_corrected": 1,
+    "available": 239,
     "auxiliary": 29,
-    "visual_status": "Only explicitly reviewed scenes/anchors passed; this count is artifact verification, not globalQA."
+    "visual_status": "Only explicitly reviewed scenes/anchors passed; artifact counts are not whole-film acceptance."
+  },
+  "consolidated_action_patch": {
+    "state": "SEPARATE_WORKTREE_NATIVE_VALIDATION_NO_DISPATCH",
+    "path": "r03_terminal_worktree",
+    "provisional_frames": [
+      10,
+      11,
+      33,
+      34,
+      35,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "count": 21,
+    "draft_new_module": "V2/foundation/art_v3/terminal_actions.py",
+    "main_source_unchanged": true,
+    "spec": "audit/R03_TERMINAL_ACTION_CORRECTION_SPEC.md",
+    "further_actual_review_pending": true
+  },
+  "preservation": {
+    "status": "PREPARED_NOT_ACTIVATED",
+    "workflow": ".github/workflows/dream-house-preserve.yml",
+    "active_archive_request_exists": false,
+    "asset_files": 71,
+    "support_files": 44,
+    "asset_bytes": 184347492,
+    "rights_manifest": "audit/R03_ASSET_PRESERVATION_MANIFEST.json",
+    "publication_requires": "Exact final video/source identity and three concrete full-film PASS verdict records; technical original AAC identity kept separate from unsupported listening."
   }
 }

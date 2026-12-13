@@ -259,7 +259,7 @@
       "checks": [
         "Two-eye/eyelid face; nose-mouth axis consistent; crossed arms and biceps grip; coordinated speech timing."
       ],
-      "production_status": "PARTIAL_VERIFIED_NATIVE_OR_EXPLICITLY_APPROVED_REUSE",
+      "production_status": "COMPLETE_PROVENANCE_TERMINAL_REVIEWED_FULL_SEQUENCE_PENDING",
       "verified_frames": [
         12,
         13,
@@ -286,9 +286,34 @@
         34,
         35
       ],
-      "directly_observed_frames": [],
-      "motion_windows_observed": [],
-      "material_findings": [],
+      "directly_observed_frames": [
+        33,
+        34,
+        35
+      ],
+      "motion_windows_observed": [
+        {
+          "frames": [
+            33,
+            35
+          ],
+          "fps": 24,
+          "source_ref": "sediment://file_000000009374820b939446bb7c22a427",
+          "frames_observed": 3,
+          "method": "Video Tool all3 native terminal frames; exact source31–35 inspected; root independently confirmed30–35"
+        }
+      ],
+      "material_findings": [
+        {
+          "scope": [
+            33,
+            35
+          ],
+          "category": "MISSING_TERMINAL_WEIGHTED_EYES_AND_GRIN",
+          "observation": "Source31–32 closed lids/downturned mouth matches. Source33–35 has weighted half-open eyelids and broad teeth grin; candidate holds closed lids/downturned mouth.",
+          "decision": "One consolidated full-film action correction; preserve31–32 and established front head/crossed arms."
+        }
+      ],
       "residuals": [],
       "provenance_coverage_complete": true
     },
@@ -411,7 +436,7 @@
       "checks": [
         "F60 correct two eyes, coherent left3/4 gaze, open palm follows speech without wrist break."
       ],
-      "production_status": "PARTIAL_VERIFIED_NATIVE_OR_EXPLICITLY_APPROVED_REUSE",
+      "production_status": "COMPLETE_NATIVE_SEQUENCE_REVIEWED_ENTRY_MOUTH_TERMINAL_EXCEPTIONS",
       "verified_frames": [
         54,
         55,
@@ -430,20 +455,61 @@
         68
       ],
       "directly_observed_frames": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
         67,
         68
       ],
-      "motion_windows_observed": [],
+      "motion_windows_observed": [
+        {
+          "frames": [
+            54,
+            68
+          ],
+          "fps": 24,
+          "source_ref": "sediment://file_00000000bec0820b82576064d3c488c6",
+          "frames_observed": 15,
+          "method": "Video Tool all15 native frames and all15 exact source frames in3-frame windows; earlier oversized truncated output was not counted."
+        }
+      ],
       "material_findings": [
         {
           "scope": [
-            67,
+            54,
+            55
+          ],
+          "category": "ENTRY_HAND_BEHIND_HEAD",
+          "observation": "Source curled hand is in front of cheek/chin. Candidate54 hides hand behind head;55 raises palm too high. Held arm56–67 remains coherent.",
+          "decision": "Fresh connected cheek-level sleeve/forearm/hand, no rigid old-arm rotation."
+        },
+        {
+          "scope": [
+            54,
             68
           ],
-          "category": "END_GESTURE_TIMING_DISCREPANCY_PENDING_FULL_SHOT",
-          "observation": "Source68 lowers the raised hand and shifts torso/head right; native67/68 remain almost static. The actual speech opening is also smaller than the broad source grin.",
-          "decision": "No art edit yet. Inspect complete54–68 production motion before judging scope/severity; do not claim motionPASS.",
-          "source_inspection_cause_from_root": "_part_action has54=-76,55=-28,56/60=0,68=4; weak terminal displacement and reused open-mouth ranges54–55,58–62,65–68. Full54–68 actual still required."
+          "category": "INCOMPLETE_MOUTH_PHASE_SCHEDULE",
+          "observation": "Exact source grin54–59, small speech60–63, closed downturned64–66, grin67–68. Candidate only small opening and closed smile with coarse mismatching keys.",
+          "decision": "Use same established face axis; add consistent teeth-grin/closed-downturned groups. Conservative affected interval54–68."
+        },
+        {
+          "scope": [
+            68,
+            68
+          ],
+          "category": "MISSING_TERMINAL_PALM_LOWER_AND_BODY_SHIFT",
+          "observation": "Source68 lowers/insets palm and shifts head/torso right; candidate retains high palm with weak4-degree change.",
+          "decision": "Fresh independent terminal sleeve/forearm/palm; retain valid head construction."
         }
       ],
       "residuals": [
@@ -568,7 +634,20 @@
         95,
         96,
         97,
-        100
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        117
       ],
       "directly_observed_frames": [],
       "motion_windows_observed": [],
@@ -596,7 +675,29 @@
       ],
       "production_status": "PARTIAL_VERIFIED_NATIVE_OR_EXPLICITLY_APPROVED_REUSE",
       "verified_frames": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
         135,
+        136,
+        137,
+        138,
+        139,
+        140,
         141,
         142,
         143,
@@ -616,7 +717,7 @@
       "motion_windows_observed": [],
       "material_findings": [],
       "residuals": [],
-      "provenance_coverage_complete": false
+      "provenance_coverage_complete": true
     },
     {
       "shot": "S08",
@@ -647,7 +748,13 @@
         158,
         159,
         160,
-        161
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
       ],
       "directly_observed_frames": [],
       "motion_windows_observed": [],
@@ -976,7 +1083,14 @@
       ],
       "production_status": "PARTIAL_VERIFIED_NATIVE_OR_EXPLICITLY_APPROVED_REUSE",
       "verified_frames": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
         321,
+        334,
         335
       ],
       "directly_observed_frames": [],
@@ -1095,7 +1209,7 @@
       "checks": [
         "336–345 beam support,335/336 shot boundary;339–340 intentional absence;341–342 pelvis on beam and legs below;346–358 repairs;359–365 run/slip/fall;366 right-front-knee raised palm gesture without false engine-contact claim."
       ],
-      "production_status": "PARTIAL_VERIFIED_NATIVE_OR_EXPLICITLY_APPROVED_REUSE",
+      "production_status": "PARTIAL_ACTUAL_REVIEWED_CORRECTED366_CHARACTER_SCOPED_PASS",
       "verified_frames": [
         336,
         337,
@@ -1106,13 +1220,18 @@
         342,
         343,
         344,
-        345
+        345,
+        364,
+        365
       ],
-      "directly_observed_frames": [],
+      "directly_observed_frames": [
+        366
+      ],
       "motion_windows_observed": [],
       "material_findings": [],
       "residuals": [],
-      "provenance_coverage_complete": false
+      "provenance_coverage_complete": false,
+      "corrected_actual_receipt": "qa/r03/full_corrected_character_actual.json"
     },
     {
       "shot": "S14",
@@ -1529,7 +1648,7 @@
   ],
   "ready_plan": "r03_ready01/plan/render_plan.json",
   "ready_plan_sha256": "d7fc105c314ba869e57517ff559ac468d17ff66751568d23df41b5d43a90d550",
-  "verified_new_ready_frames": 107,
+  "verified_new_ready_frames": 157,
   "verified_approved_reuse_frames": 81,
   "full_candidate_plan": "/workspace/scratch/231011631f2a/r03_full01/plan/render_plan.json",
   "full_candidate_plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",

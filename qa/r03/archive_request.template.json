@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "authorized": false,
+  "approved_by": "PENDING_ROOT_FINAL_REVIEW",
+  "purpose": "DREAM_HOUSE_V2_FINAL_PRESERVATION",
+  "publication": "FINAL_RELEASE",
+  "repository": "18032010thanh-stack/planck-cut-benchmark",
+  "native_source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "native_render_commit": "8e69f7c0b3e824784ed55511f44cab95e5d440e1",
+  "postproduction_commit": "8e69f7c0b3e824784ed55511f44cab95e5d440e1",
+  "qa_checkpoint_commit": "PENDING_COMMITTED_THREE_ROUND_FINAL_VERDICTS",
+  "plan_artifact": {
+    "artifact_id": 16667738672,
+    "run_id": 49094850530,
+    "bytes": 32076,
+    "sha256": "5c191c426054abb811b8348d74717cdc79bd9d3a18ec85fbb78c38cdeb8f482e",
+    "plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106"
+  },
+  "delivery_artifact": {
+    "artifact_id": 0,
+    "run_id": 49094850530,
+    "bytes": 0,
+    "sha256": "PENDING_VERIFIED_FINAL_DELIVERY_ARCHIVE"
+  },
+  "final_video": {
+    "path": "DREAM_HOUSE_V2_PREVIEW.mp4",
+    "release_name": "DREAM_HOUSE_V2_FINAL.mp4",
+    "bytes": 0,
+    "sha256": "PENDING_ACTUAL_FINAL_MOVIE_SHA256"
+  },
+  "qa_verdicts": [
+    {
+      "round": 1,
+      "path": "qa/r03/final_round1.json",
+      "sha256": "PENDING_ACTUAL_FULL_FILM_VERDICT"
+    },
+    {
+      "round": 2,
+      "path": "qa/r03/final_round2.json",
+      "sha256": "PENDING_ACTUAL_FULL_FILM_VERDICT"
+    },
+    {
+      "round": 3,
+      "path": "qa/r03/final_round3.json",
+      "sha256": "PENDING_ACTUAL_FULL_FILM_VERDICT"
+    }
+  ],
+  "technical_verification": {
+    "path": "qa/r03/final_technical_delivery.json",
+    "sha256": "PENDING_ACTUAL_DELIVERY_VERIFICATION"
+  },
+  "rights_manifest": {
+    "path": "audit/R03_ASSET_PRESERVATION_MANIFEST.json",
+    "sha256": "dc0d2a08582112f21e02215d91a12661a07eb475bb2a289d8092c8aa9ab38f80"
+  },
+  "rights_reuse_proof": null,
+  "postproduction_source_hashes": {
+    "infra/finish_delivery.py": "c039b9bf534959b24406837dee17fa5072e52cc81994acde999f164ac8c49e32",
+    "shared/finish_video.py": "5224d199f145994e4ef781a9170efd067a1d74756413d32c8ad1e1b425af0c8e",
+    "shared/tools/post_effects.py": "9563e2cff94807dbbc388aecc50fefded10ce0e9179ae15df444e868c2639a0c",
+    "shared/reference_effects.json": "243003011d7e9167a65696127cf025b07c478d034c767d1378163863c519dde7",
+    "shared/reference_spec.json": "664e81710fb8ee19fb0e67a5de8fda74e754ebfcf4a036fa428cdbf5d4027b7f",
+    "shared/fonts/LuckiestGuy-Regular.ttf": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "shared/fonts/Montserrat_700Bold.ttf": "7fa93d7daa5c2f881a6727229c211782de6b76008fbd6346b3d7664e8fc83f43"
+  },
+  "preservation_helper_hashes": {
+    "infra/preserve_delivery.py": "0461da561d9cdc2531fedeba4447be732afedc1e4faa6653784f978051d4b02f",
+    "qa/r03/archive_character_library.py": "0fde5cebafb5d2527d99fce7ab911bd98ac770fde2fd2641e66820cdfeb0e89d",
+    ".github/workflows/dream-house-preserve.yml": "b11f566ffb4929e39e003e232c3b146b7cbe27857cf8f0a1ab4ffe1104a65a9c"
+  },
+  "release": {
+    "tag": "dream-house-v2-r03-final-pending",
+    "title": "Dream House V2 R03 — verified final and native source archive"
+  },
+  "template_note": "NOT AN ACTIVE REQUEST. Current candidate plan fields are examples tied to realc00 data, not final approval. Replace all source/plan/video/QA bindings after the actual final passes. This file must not be copied unchanged into infra/archive_request.json."
+}
