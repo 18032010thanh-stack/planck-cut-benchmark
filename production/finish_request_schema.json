@@ -4,176 +4,632 @@
   "title": "Dream House exact native finishing request",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "authorized", "id", "project", "fps", "frame_count", "size", "sources", "frames", "fonts", "audio"],
+  "required": [
+    "schema",
+    "authorized",
+    "id",
+    "project",
+    "fps",
+    "frame_count",
+    "size",
+    "sources",
+    "frames",
+    "fonts",
+    "audio"
+  ],
   "properties": {
-    "schema": {"const": "dream-house.finish/v1"},
-    "authorized": {"const": true},
-    "id": {"type": "string", "pattern": "^[a-z0-9-]{6,80}$"},
-    "project": {"const": "dream-house"},
-    "mode": {"enum": ["render", "join"], "default": "render"},
-    "fps": {"const": 24},
-    "frame_count": {"const": 599},
-    "size": {"const": [1080, 1920]},
-    "chunk_frames": {"type": "integer", "minimum": 40, "maximum": 80, "default": 60},
-    "parallel": {"type": "integer", "minimum": 1, "maximum": 20, "default": 8},
-    "render_ranges": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/framePair"}},
-    "proof_frames": {"type": "array", "items": {"$ref": "#/$defs/frameNumber"}, "uniqueItems": true},
-    "join_selection": {"$ref": "#/$defs/filePin"},
-    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
-    "frames": {"type": "array", "minItems": 599, "maxItems": 599, "items": {"$ref": "#/$defs/frame"}},
-    "fonts": {
-      "type": "object", "additionalProperties": false, "required": ["title", "caption"],
-      "properties": {"title": {"$ref": "#/$defs/filePin"}, "caption": {"$ref": "#/$defs/filePin"}}
+    "schema": {
+      "const": "dream-house.finish/v1"
     },
-    "title": {
-      "type": "object", "additionalProperties": false,
-      "properties": {
-        "text": {"type": "string", "default": "GUY'S DREAM HOUSE:"},
-        "hidden_frames": {"type": "array", "items": {"$ref": "#/$defs/frameNumber"}, "uniqueItems": true, "default": [364, 365]},
-        "font_size": {"type": "integer", "minimum": 1, "default": 65},
-        "location": {"$ref": "#/$defs/vector2", "default": [0.5, 0.831]},
-        "scale": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0.25, "maximum": 4}, "default": [1, 1]},
-        "box_margin": {"type": "number", "minimum": 0, "default": 0.012},
-        "box_color": {"$ref": "#/$defs/rgba", "default": [1, 0.985, 0.009, 1]}
+    "authorized": {
+      "const": true
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{6,80}$"
+    },
+    "project": {
+      "const": "dream-house"
+    },
+    "mode": {
+      "enum": [
+        "render",
+        "join"
+      ],
+      "default": "render"
+    },
+    "fps": {
+      "const": 24
+    },
+    "frame_count": {
+      "const": 599
+    },
+    "size": {
+      "const": [
+        1080,
+        1920
+      ]
+    },
+    "chunk_frames": {
+      "type": "integer",
+      "minimum": 40,
+      "maximum": 80,
+      "default": 60
+    },
+    "parallel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 8
+    },
+    "render_ranges": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/framePair"
       }
     },
-    "caption_font_size": {"type": "integer", "minimum": 1, "default": 48},
-    "caption_location": {"$ref": "#/$defs/vector2", "default": [0.5, 0.333]},
-    "caption_outline_width": {"type": "number", "minimum": 0, "default": 0.104},
+    "proof_frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frameNumber"
+      },
+      "uniqueItems": true
+    },
+    "join_selection": {
+      "$ref": "#/$defs/filePin"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 599,
+      "maxItems": 599,
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "caption"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/filePin"
+        },
+        "caption": {
+          "$ref": "#/$defs/filePin"
+        }
+      }
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "default": "GUY'S DREAM HOUSE:"
+        },
+        "hidden_frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/frameNumber"
+          },
+          "uniqueItems": true,
+          "default": [
+            364,
+            365
+          ]
+        },
+        "font_size": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 65
+        },
+        "location": {
+          "$ref": "#/$defs/vector2",
+          "default": [
+            0.5,
+            0.831
+          ]
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 4
+          },
+          "default": [
+            1,
+            1
+          ]
+        },
+        "box_margin": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.012
+        },
+        "box_color": {
+          "$ref": "#/$defs/rgba",
+          "default": [
+            1,
+            0.985,
+            0.009,
+            1
+          ]
+        }
+      }
+    },
+    "caption_font_size": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 48
+    },
+    "caption_location": {
+      "$ref": "#/$defs/vector2",
+      "default": [
+        0.5,
+        0.333
+      ]
+    },
+    "caption_outline_width": {
+      "type": "number",
+      "minimum": 0,
+      "default": 0.104
+    },
     "captions": {
       "type": "array",
       "items": {
-        "type": "array", "minItems": 3, "maxItems": 3,
-        "prefixItems": [{"$ref": "#/$defs/frameNumber"}, {"$ref": "#/$defs/frameNumber"}, {"type": "string", "minLength": 1}]
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/frameNumber"
+          },
+          {
+            "$ref": "#/$defs/frameNumber"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ]
       }
     },
     "effects": {
-      "type": "object", "additionalProperties": false,
+      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "s07_color_ramp": {"$ref": "#/$defs/s07ColorRamp"},
+        "s07_color_ramp": {
+          "$ref": "#/$defs/s07ColorRamp"
+        },
         "dissolve": {
-          "type": "object", "additionalProperties": false,
-          "required": ["start", "end", "actor_fade", "background_fade"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "actor_fade",
+            "background_fade"
+          ],
           "properties": {
-            "start": {"const": 141}, "end": {"const": 161},
-            "actor_fade": {"$ref": "#/$defs/framePair"}, "background_fade": {"$ref": "#/$defs/framePair"}
+            "start": {
+              "const": 141
+            },
+            "end": {
+              "const": 161
+            },
+            "actor_fade": {
+              "$ref": "#/$defs/framePair"
+            },
+            "background_fade": {
+              "$ref": "#/$defs/framePair"
+            }
           }
         },
         "fall_flash": {
-          "type": "object", "additionalProperties": false,
-          "required": ["start", "end", "strengths", "color_linear"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "end",
+            "strengths",
+            "color_linear"
+          ],
           "properties": {
-            "start": {"const": 359}, "end": {"const": 367},
-            "strengths": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/opacity"}},
-            "color_linear": {"$ref": "#/$defs/rgba"}
+            "start": {
+              "const": 359
+            },
+            "end": {
+              "const": 367
+            },
+            "strengths": {
+              "type": "array",
+              "minItems": 9,
+              "maxItems": 9,
+              "items": {
+                "$ref": "#/$defs/opacity"
+              }
+            },
+            "color_linear": {
+              "$ref": "#/$defs/rgba"
+            }
           }
         },
         "highfive": {
-          "type": "object", "additionalProperties": false,
-          "required": ["threshold", "gray_srgb", "center", "profiles"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "threshold",
+            "gray_srgb",
+            "center",
+            "profiles"
+          ],
           "properties": {
-            "threshold": {"$ref": "#/$defs/opacity"}, "gray_srgb": {"$ref": "#/$defs/opacity"},
-            "center": {"$ref": "#/$defs/vector2"},
-            "polygon": {"type": "array", "minItems": 6, "items": {"$ref": "#/$defs/vector2"}},
-            "evidence_status": {"type": "string"},
-            "profiles": {
-              "type": "array", "minItems": 1,
+            "threshold": {
+              "$ref": "#/$defs/opacity"
+            },
+            "gray_srgb": {
+              "$ref": "#/$defs/opacity"
+            },
+            "center": {
+              "$ref": "#/$defs/vector2"
+            },
+            "polygon": {
+              "type": "array",
+              "minItems": 6,
               "items": {
-                "type": "object", "additionalProperties": false,
-                "required": ["frames", "scale", "burst", "threshold_operation"],
+                "$ref": "#/$defs/vector2"
+              }
+            },
+            "evidence_status": {
+              "type": "string"
+            },
+            "profiles": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "frames",
+                  "scale",
+                  "burst",
+                  "threshold_operation"
+                ],
                 "properties": {
-                  "frames": {"$ref": "#/$defs/framePair"}, "scale": {"$ref": "#/$defs/vector2"},
-                  "burst": {"enum": ["black", "gray"]},
-                  "threshold_operation": {"enum": ["LESS_THAN", "GREATER_THAN"]},
-                  "posterize_strength": {"$ref": "#/$defs/opacity"}, "burst_alpha": {"$ref": "#/$defs/opacity"}
+                  "frames": {
+                    "$ref": "#/$defs/framePair"
+                  },
+                  "scale": {
+                    "$ref": "#/$defs/vector2"
+                  },
+                  "burst": {
+                    "enum": [
+                      "black",
+                      "gray"
+                    ]
+                  },
+                  "threshold_operation": {
+                    "enum": [
+                      "LESS_THAN",
+                      "GREATER_THAN"
+                    ]
+                  },
+                  "posterize_strength": {
+                    "$ref": "#/$defs/opacity"
+                  },
+                  "burst_alpha": {
+                    "$ref": "#/$defs/opacity"
+                  },
+                  "preserve_actor": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "polygon": {
+                    "type": "array",
+                    "minItems": 6,
+                    "items": {
+                      "$ref": "#/$defs/vector2"
+                    }
+                  },
+                  "polygons": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 3,
+                      "items": {
+                        "$ref": "#/$defs/vector2"
+                      }
+                    }
+                  }
                 }
               }
+            },
+            "semantic_matte": {
+              "type": "boolean",
+              "default": false
             }
           }
         }
       }
     },
     "audio": {
-      "type": "object", "additionalProperties": false, "required": ["mode", "stems"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "stems"
+      ],
       "properties": {
-        "mode": {"const": "mix5_stem_remix"},
+        "mode": {
+          "const": "mix5_stem_remix"
+        },
         "stems": {
-          "type": "object", "additionalProperties": false, "required": ["score", "sfx", "voices", "foley"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "sfx",
+            "voices",
+            "foley"
+          ],
           "properties": {
-            "score": {"$ref": "#/$defs/filePin"}, "sfx": {"$ref": "#/$defs/filePin"},
-            "voices": {"$ref": "#/$defs/filePin"}, "foley": {"$ref": "#/$defs/filePin"}
+            "score": {
+              "$ref": "#/$defs/filePin"
+            },
+            "sfx": {
+              "$ref": "#/$defs/filePin"
+            },
+            "voices": {
+              "$ref": "#/$defs/filePin"
+            },
+            "foley": {
+              "$ref": "#/$defs/filePin"
+            }
           }
         },
-        "reference_mix": {"$ref": "#/$defs/filePin"},
+        "reference_mix": {
+          "$ref": "#/$defs/filePin"
+        },
         "foley_remove": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["frame", "samples"],
-            "properties": {"frame": {"$ref": "#/$defs/frameNumber"}, "samples": {"type": "integer", "minimum": 1}}
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frame",
+              "samples"
+            ],
+            "properties": {
+              "frame": {
+                "$ref": "#/$defs/frameNumber"
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
           },
-          "default": [{"frame": 353, "samples": 7104}, {"frame": 357, "samples": 7104}]
+          "default": [
+            {
+              "frame": 353,
+              "samples": 7104
+            },
+            {
+              "frame": 357,
+              "samples": 7104
+            }
+          ]
         },
         "foley_shift": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["from_frame", "to_frame", "samples"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from_frame",
+              "to_frame",
+              "samples"
+            ],
             "properties": {
-              "from_frame": {"$ref": "#/$defs/frameNumber"}, "to_frame": {"$ref": "#/$defs/frameNumber"},
-              "samples": {"type": "integer", "minimum": 1}
+              "from_frame": {
+                "$ref": "#/$defs/frameNumber"
+              },
+              "to_frame": {
+                "$ref": "#/$defs/frameNumber"
+              },
+              "samples": {
+                "type": "integer",
+                "minimum": 1
+              }
             }
           },
-          "default": [{"from_frame": 590, "to_frame": 589, "samples": 14304}]
+          "default": [
+            {
+              "from_frame": 590,
+              "to_frame": 589,
+              "samples": 14304
+            }
+          ]
         },
         "sfx_gain_regions": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["frames", "gain"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frames",
+              "gain"
+            ],
             "properties": {
-              "frames": {"$ref": "#/$defs/framePair"}, "gain": {"$ref": "#/$defs/opacity"},
-              "fade_samples": {"type": "integer", "minimum": 0, "default": 240}
+              "frames": {
+                "$ref": "#/$defs/framePair"
+              },
+              "gain": {
+                "$ref": "#/$defs/opacity"
+              },
+              "fade_samples": {
+                "type": "integer",
+                "minimum": 0,
+                "default": 240
+              }
             }
           }
         }
       }
     },
     "encoding": {
-      "type": "object", "additionalProperties": false,
+      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "crf": {"type": "integer", "minimum": 0, "maximum": 20, "default": 14},
-        "preset": {"enum": ["veryfast", "faster", "fast", "medium", "slow", "slower"], "default": "medium"},
-        "audio_bitrate": {"type": "string", "pattern": "^[1-9][0-9]{1,2}k$", "default": "240k"}
+        "crf": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 14
+        },
+        "preset": {
+          "enum": [
+            "veryfast",
+            "faster",
+            "fast",
+            "medium",
+            "slow",
+            "slower"
+          ],
+          "default": "medium"
+        },
+        "audio_bitrate": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{1,2}k$",
+          "default": "240k"
+        }
       }
     }
   },
   "$defs": {
     "s07ColorRamp": {
-      "type": "object", "additionalProperties": false,
-      "required": ["scene", "output_frames", "measured_frames", "hold_curve_frame", "color_space", "interpolation", "mask", "strength", "curves", "measurement_sha256", "evidence_status"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene",
+        "output_frames",
+        "measured_frames",
+        "hold_curve_frame",
+        "color_space",
+        "interpolation",
+        "mask",
+        "strength",
+        "curves",
+        "measurement_sha256",
+        "evidence_status"
+      ],
       "description": "Measured native S07 RGB curves before actor/title/dissolve. F0150 curve is held through F0161; only the active per-frame curve enters the reusable image closure.",
       "properties": {
-        "scene": {"const": "S07"}, "output_frames": {"const": [118, 161]},
-        "measured_frames": {"const": [118, 150]}, "hold_curve_frame": {"const": 150},
-        "color_space": {"const": "SCENE_LINEAR_FROM_SRGB"}, "interpolation": {"const": "PIECEWISE_LINEAR"},
-        "measurement_sha256": {"$ref": "#/$defs/sha256"}, "evidence_status": {"type": "string", "minLength": 1},
-        "strength": {"$ref": "#/$defs/opacity"},
+        "scene": {
+          "const": "S07"
+        },
+        "output_frames": {
+          "const": [
+            118,
+            161
+          ]
+        },
+        "measured_frames": {
+          "const": [
+            118,
+            150
+          ]
+        },
+        "hold_curve_frame": {
+          "const": 150
+        },
+        "color_space": {
+          "const": "SCENE_LINEAR_FROM_SRGB"
+        },
+        "interpolation": {
+          "const": "PIECEWISE_LINEAR"
+        },
+        "measurement_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
+          "$ref": "#/$defs/opacity"
+        },
         "mask": {
-          "type": "object", "additionalProperties": false, "required": ["type", "blue_excess", "value"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "blue_excess",
+            "value"
+          ],
           "properties": {
-            "type": {"const": "BLUE_SKY_VALUE"},
-            "blue_excess": {"$ref": "#/$defs/normalizedPair"}, "value": {"$ref": "#/$defs/normalizedPair"}
+            "type": {
+              "const": "BLUE_SKY_VALUE"
+            },
+            "blue_excess": {
+              "$ref": "#/$defs/normalizedPair"
+            },
+            "value": {
+              "$ref": "#/$defs/normalizedPair"
+            }
           }
         },
         "curves": {
-          "type": "array", "minItems": 33, "maxItems": 33,
+          "type": "array",
+          "minItems": 33,
+          "maxItems": 33,
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["frame", "RGB"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frame",
+              "RGB"
+            ],
             "properties": {
-              "frame": {"type": "integer", "minimum": 118, "maximum": 150},
+              "frame": {
+                "type": "integer",
+                "minimum": 118,
+                "maximum": 150
+              },
               "RGB": {
-                "type": "object", "additionalProperties": false, "required": ["R", "G", "B"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "R",
+                  "G",
+                  "B"
+                ],
                 "properties": {
-                  "R": {"$ref": "#/$defs/measuredCurve"}, "G": {"$ref": "#/$defs/measuredCurve"},
-                  "B": {"$ref": "#/$defs/measuredCurve"}
+                  "R": {
+                    "$ref": "#/$defs/measuredCurve"
+                  },
+                  "G": {
+                    "$ref": "#/$defs/measuredCurve"
+                  },
+                  "B": {
+                    "$ref": "#/$defs/measuredCurve"
+                  }
                 }
               }
             }
@@ -181,70 +637,336 @@
         }
       }
     },
-    "normalizedPair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/opacity"}},
+    "normalizedPair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/opacity"
+      }
+    },
     "measuredCurve": {
-      "type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/normalizedPair"},
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/normalizedPair"
+      },
       "description": "Monotonic piecewise-linear anchors: [0,0], measured clear sky, measured bright cloud, [1,1]. Runtime validates increasing input coordinates and exact per-frame coverage."
     },
-    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "frameNumber": {"type": "integer", "minimum": 1, "maximum": 599},
-    "opacity": {"type": "number", "minimum": 0, "maximum": 1},
-    "vector2": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
-    "rgba": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/opacity"}},
-    "framePair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/frameNumber"}},
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "frameNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 599
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "vector2": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "rgba": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/opacity"
+      }
+    },
+    "framePair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/frameNumber"
+      }
+    },
     "filePin": {
-      "type": "object", "additionalProperties": false, "required": ["path", "sha256"],
-      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/sha256"}}
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
     },
     "source": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "artifact_id", "artifact_name", "run_id", "run_attempt", "source_commit", "zip_sha256", "receipts", "receipt_format"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "artifact_id",
+        "artifact_name",
+        "run_id",
+        "run_attempt",
+        "source_commit",
+        "zip_sha256",
+        "receipts",
+        "receipt_format"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,100}$"},
-        "artifact_id": {"type": "integer", "minimum": 1}, "artifact_name": {"type": "string", "minLength": 1},
-        "run_id": {"type": "integer", "minimum": 1}, "run_attempt": {"type": "integer", "minimum": 1},
-        "source_commit": {"$ref": "#/$defs/commit"}, "zip_sha256": {"$ref": "#/$defs/sha256"},
-        "receipts": {"type": "string", "minLength": 1}, "receipt_format": {"enum": ["native-v1", "legacy-r5-row"]},
-        "legacy_kind": {"enum": ["nonactor", "background"]},
-        "unchanged_state_evidence": {"$ref": "#/$defs/filePin"},
-        "state_track": {"$ref": "#/$defs/filePin"}
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "artifact_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "zip_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "receipts": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receipt_format": {
+          "enum": [
+            "native-v1",
+            "legacy-r5-row"
+          ]
+        },
+        "legacy_kind": {
+          "enum": [
+            "nonactor",
+            "background"
+          ]
+        },
+        "unchanged_state_evidence": {
+          "$ref": "#/$defs/filePin"
+        },
+        "state_track": {
+          "$ref": "#/$defs/filePin"
+        }
       },
       "allOf": [
-        {"if": {"properties": {"receipt_format": {"const": "legacy-r5-row"}}}, "then": {"required": ["legacy_kind"]}},
-        {"if": {"properties": {"legacy_kind": {"const": "background"}}, "required": ["legacy_kind"]}, "then": {"required": ["unchanged_state_evidence"]}}
+        {
+          "if": {
+            "properties": {
+              "receipt_format": {
+                "const": "legacy-r5-row"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "legacy_kind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "legacy_kind": {
+                "const": "background"
+              }
+            },
+            "required": [
+              "legacy_kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "unchanged_state_evidence"
+            ]
+          }
+        }
       ]
     },
     "binding": {
-      "type": "object", "additionalProperties": false,
-      "required": ["source", "scene", "frame", "pass", "png_sha256"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "scene",
+        "frame",
+        "pass",
+        "png_sha256"
+      ],
       "properties": {
-        "source": {"type": "string"}, "scene": {"type": "string", "pattern": "^S[0-9]{2}$"},
-        "frame": {"$ref": "#/$defs/frameNumber"}, "pass": {"enum": ["integrated", "background", "foreground", "character"]},
-        "png_sha256": {"$ref": "#/$defs/sha256"}, "dependency_sha256": {"$ref": "#/$defs/sha256"}
+        "source": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string",
+          "pattern": "^S[0-9]{2}$"
+        },
+        "frame": {
+          "$ref": "#/$defs/frameNumber"
+        },
+        "pass": {
+          "enum": [
+            "integrated",
+            "background",
+            "foreground",
+            "character",
+            "matte"
+          ]
+        },
+        "png_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dependency_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
       },
       "description": "native-v1 requires dependency_sha256; legacy nonactor rows have no manufactured dependency closure."
     },
     "frame": {
-      "type": "object", "additionalProperties": false, "required": ["frame", "recipe"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "recipe"
+      ],
       "properties": {
-        "frame": {"$ref": "#/$defs/frameNumber"}, "recipe": {"enum": ["integrated", "layers", "dissolve"]},
-        "native": {"$ref": "#/$defs/binding"}, "background": {"$ref": "#/$defs/binding"},
-        "foreground": {"$ref": "#/$defs/binding"}, "previous": {"$ref": "#/$defs/binding"},
-        "foreground_alpha": {"$ref": "#/$defs/opacity"}, "background_mix": {"$ref": "#/$defs/opacity"},
+        "frame": {
+          "$ref": "#/$defs/frameNumber"
+        },
+        "recipe": {
+          "enum": [
+            "integrated",
+            "layers",
+            "dissolve"
+          ]
+        },
+        "native": {
+          "$ref": "#/$defs/binding"
+        },
+        "background": {
+          "$ref": "#/$defs/binding"
+        },
+        "foreground": {
+          "$ref": "#/$defs/binding"
+        },
+        "previous": {
+          "$ref": "#/$defs/binding"
+        },
+        "foreground_alpha": {
+          "$ref": "#/$defs/opacity"
+        },
+        "background_mix": {
+          "$ref": "#/$defs/opacity"
+        },
         "blur": {
-          "type": "object", "additionalProperties": false, "required": ["type", "amount"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amount"
+          ],
           "properties": {
-            "type": {"enum": ["radial", "directional"]}, "amount": {"$ref": "#/$defs/opacity"},
-            "angle": {"type": "number"}, "center": {"$ref": "#/$defs/vector2"},
-            "iterations": {"type": "integer", "minimum": 1, "maximum": 8, "default": 4}
+            "type": {
+              "enum": [
+                "radial",
+                "directional"
+              ]
+            },
+            "amount": {
+              "$ref": "#/$defs/opacity"
+            },
+            "angle": {
+              "type": "number"
+            },
+            "center": {
+              "$ref": "#/$defs/vector2"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "default": 4
+            }
           }
+        },
+        "matte": {
+          "$ref": "#/$defs/binding"
         }
       },
       "allOf": [
-        {"if": {"properties": {"recipe": {"const": "integrated"}}}, "then": {"required": ["native"]}},
-        {"if": {"properties": {"recipe": {"const": "layers"}}}, "then": {"required": ["background", "foreground"]}},
-        {"if": {"properties": {"recipe": {"const": "dissolve"}}}, "then": {"required": ["previous", "background", "foreground"]}}
+        {
+          "if": {
+            "properties": {
+              "recipe": {
+                "const": "integrated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "native"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recipe": {
+                "const": "layers"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "background",
+              "foreground"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recipe": {
+                "const": "dissolve"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "previous",
+              "background",
+              "foreground"
+            ]
+          }
+        }
       ]
     }
   }

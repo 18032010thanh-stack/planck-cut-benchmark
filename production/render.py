@@ -162,6 +162,9 @@ def render_job():
     if (ROOT / 'production/environment.py').exists():
         from production.environment import prepare_environment
         prepare_environment(scene, scene_id)
+    if scene_id == 'S13':
+        from production.environment_s13_daylight import prepare_s13_daylight
+        prepare_s13_daylight(scene, scene_id)
     if scene_id in ('S10', 'S12'):
         from production.environment_workshop import prepare_workshop_roof
         prepare_workshop_roof(scene, scene_id)
@@ -172,7 +175,20 @@ def render_job():
     if mode != 'background' and scene_id not in ('S07', 'S10', 'S18', 'S20', 'S21', 'S22'):
         from build import stage
         stage(scene, scene_id, first, last, ())
+    matte_basis = {}
+    if mode == 'matte':
+        for frame in job['frames']:
+            scene.frame_set(frame)
+            bpy.context.view_layer.update()
+            meshink.camera(scene)
+            matte_basis[frame] = dict(camera_sha256=canonical_sha256(camera_snapshot(scene)),
+                                      pose_sha256=canonical_sha256(object_snapshot(scene, True)),
+                                      state_sha256=canonical_sha256(object_snapshot(scene, False)))
+        from production.semantic_matte import prepare_semantic_matte
+        prepare_semantic_matte(scene, scene_id)
     pass_name = 'background' if mode == 'background' else 'integrated'
+    if mode == 'matte':
+        pass_name = 'matte'
     if mode == 'foreground':
         pass_name = 'foreground'
         # Collection membership disables every light path, including reflections.
@@ -198,25 +214,40 @@ def render_job():
         deps['production/environment_composition.py'] = file_hash(ROOT / 'production/environment_composition.py')
     if scene_id in ('S10', 'S12'):
         deps['production/environment_workshop.py'] = file_hash(ROOT / 'production/environment_workshop.py')
+    if scene_id == 'S13':
+        deps['production/environment_s13_daylight.py'] = file_hash(ROOT / 'production/environment_s13_daylight.py')
+    if mode == 'matte':
+        deps['production/semantic_matte.py'] = file_hash(ROOT / 'production/semantic_matte.py')
+    if mode == 'background':
+        deps['production/background_evidence.py'] = file_hash(ROOT / 'production/background_evidence.py')
     render_settings = dict(blender=bpy.app.version_string, build_hash=bpy.app.build_hash.decode(),
                            engine='CYCLES', device='CPU', samples=scene.cycles.samples,
-                           denoise=scene.cycles.use_denoising, adaptive_threshold=.075,
-                           adaptive_min_samples=4, seed=0, resolution=[1080, 1920], fps=24,
+                           denoise=scene.cycles.use_denoising, adaptive_threshold=scene.cycles.adaptive_threshold,
+                           adaptive_min_samples=scene.cycles.adaptive_min_samples,
+                           use_adaptive_sampling=scene.cycles.use_adaptive_sampling, seed=0, resolution=[1080, 1920], fps=24,
                            view=scene.view_settings.view_transform, look=scene.view_settings.look,
                            exposure=scene.view_settings.exposure, gamma=scene.view_settings.gamma,
                            transparent=scene.render.film_transparent, pass_name=pass_name)
     receipts = []
     expected = []
     if mode == 'background':
+        from production.background_evidence import audit_background_appearance
         track = []
         for f in range(first, last+1):
             scene.frame_set(f)
             bpy.context.view_layer.update()
+            state = object_snapshot(scene, False)
             track.append(dict(frame=f, camera_sha256=canonical_sha256(camera_snapshot(scene)),
-                              state_sha256=canonical_sha256(object_snapshot(scene, False))))
+                              state_sha256=canonical_sha256(state), object_names=[o['name'] for o in state]))
+        appearance = audit_background_appearance(scene, frame_range=[first, last], state_track=track,
+            source_scene_sha256=manifest[scene_id]['sha'], source_commit=os.environ['GITHUB_SHA'],
+            source_scripts_disabled=True)
+        appearance_path = 'metadata/background_appearance_audit.json'
+        write_json(out / appearance_path, appearance)
         write_json(out / 'metadata/background_state_track.json', dict(
-            scope='Camera, transforms, ray visibility and light energy; visual hold still requires review',
-            source_commit=os.environ['GITHUB_SHA'], scene_sha256=manifest[scene_id]['sha'], track=track))
+            scope='Full integer-frame camera/state track plus static appearance audit; native visual review required',
+            source_commit=os.environ['GITHUB_SHA'], scene_sha256=manifest[scene_id]['sha'], track=track,
+            appearance_evidence=dict(path=appearance_path, sha256=file_hash(out / appearance_path))))
     write_json(out / 'metadata/job.json', dict(job=job, request=request['id'],
                request_sha256=file_hash(ROOT / 'production/request.json'),
                source_commit=os.environ['GITHUB_SHA'], environment=environment,
@@ -237,10 +268,12 @@ def render_job():
                       environment_commit=environment['workflow_run']['head_sha'], artifact_id=manifest[scene_id]['pack'],
                       scene_sha256=manifest[scene_id]['sha'], pose_sha256=canonical_sha256(pose),
                       camera_sha256=canonical_sha256(camera), state_sha256=canonical_sha256(state),
-                      render_sha256=canonical_sha256(render_settings), library_version='0.2-candidate',
-                      action_version='dream-house-r6-candidate', dependencies=deps,
+                      render_sha256=canonical_sha256(render_settings), library_version='none' if mode == 'background' else '0.2-candidate',
+                      action_version='none' if mode == 'background' else 'dream-house-r6-candidate', dependencies=deps,
                       run_id=int(os.environ['GITHUB_RUN_ID']), run_attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
                       path=relative, visual_gate='NOT_REVIEWED')
+        if mode == 'matte':
+            record['semantic_matte_basis'] = matte_basis[frame]
         record['dependency_sha256'] = dependency_sha256(record)
         identity = {k: record[k] for k in ('scene', 'frame', 'pass', 'dependency_sha256')}
         identity['source_allowlist'] = [record['source_commit']]

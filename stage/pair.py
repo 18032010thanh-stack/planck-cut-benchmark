@@ -134,25 +134,29 @@ def remote(f,notes):
  notes[-1]['shutter_z']=m.scene.objects['V2 rolling shutter control'].matrix_world.translation.z
 def five(f,notes):
  # One shared target in world space. Lead sole and trailing sole transfer load on alternate beats.
- t=ease(f-588);a=ease((f-591)/7);wind=ease((f-582)/6)
- recoil=sin(pi*ease((f-589)/8))
+ # Source exposures: the impact body is held on 589–591, then 592–594;
+ # 595–596 is another held drawing. The burst changes independently of the
+ # actor on 594. Keep the real output frame for object IDs and provenance.
+ sample=589 if 589<=f<=591 else 592 if 592<=f<=594 else 595 if 595<=f<=596 else f
+ t=ease(sample-588);a=ease((sample-591)/7);wind=ease((sample-582)/6)
+ recoil=sin(pi*ease((sample-589)/8))
  hit=m.cast(270+34*a,451+8*a+4*recoil,2.726)
  J={}
  for d,g,home,other in [(1,False,165,247),(-1,True,370,352)]:
   name='Guest' if g else 'Host'
-  s=.36;u=ease((f-590)/6)
+  s=.36;u=ease((sample-590)/6)
   if not g:
    # Front step and pelvis travel together; the loaded rear sole stays put.
    # Then the rear foot advances while the front sole supports the clasp.
    # The 5 px pelvis dip is a knee bend, not a longer shin/thigh.
-   front=ease((f-588)/5);rear=ease((f-593)/6)
+   front=ease((sample-588)/5);rear=ease((sample-593)/6)
    x=home+39*front+43*rear
    lead=home+39+51*front;heel=home-12+69*rear
    h1=14*sin(pi*front);h2=11*sin(pi*rear)
    floor_y=lead_y=heel_y=707
-   dip=key(f,(588,0),(591,3),(593,5),(596,4),(599,0))
+   dip=key(sample,(588,0),(591,3),(593,5),(596,4),(599,0))
   else:
-   front=ease((f-589)/4);rear=ease((f-594)/5)
+   front=ease((sample-589)/4);rear=ease((sample-594)/5)
    travel=front
    x=mix(home,other,travel)
    lead=home-39-15*front;heel=home+32-19*rear
@@ -205,6 +209,7 @@ def five(f,notes):
   p('M-38 10 L-3 35 -10 43 -46 20Z',K,3)
   pop();cel.done()
  memo(notes,f,'windup' if f<589 else 'slap' if f==589 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
+ notes[-1]['actor_exposure']={'pose_sample':sample,'hold':[589,591] if 589<=f<=591 else [592,594] if 592<=f<=594 else [595,596] if 595<=f<=596 else [f,f], 'source':'measured source actor holds; burst and output frame remain independent'}
 def act(f,notes):
  if f<=413:return speaker(f,notes)
  if f<=432:return reverse(f,notes)

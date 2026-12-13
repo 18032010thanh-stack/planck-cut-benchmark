@@ -84,8 +84,11 @@ def build(selection_path):
     rows = []
     for plan in config['positions']:
         row = {'frame': plan['frame'], 'recipe': plan['recipe']}
-        for name in {'integrated': ('native',), 'layers': ('background', 'foreground'),
-                     'dissolve': ('previous', 'background', 'foreground')}[plan['recipe']]:
+        roles = list({'integrated': ('native',), 'layers': ('background', 'foreground'),
+                     'dissolve': ('previous', 'background', 'foreground')}[plan['recipe']])
+        if 'matte' in plan:
+            roles.append('matte')
+        for name in roles:
             key = tuple(plan[name])
             require(key in bindings, 'Unbound finishing input: ' + str(key))
             row[name] = bindings[key]
@@ -106,7 +109,7 @@ def build(selection_path):
             result[name] = optical[name]
     if 'captions' in config:
         result['captions'] = config['captions']
-    used = {row[name]['source'] for row in rows for name in ('native', 'background', 'foreground', 'previous') if name in row}
+    used = {row[name]['source'] for row in rows for name in ('native', 'background', 'foreground', 'previous', 'matte') if name in row}
     result['sources'] = [s for s in result['sources'] if s['id'] in used]
     return result
 

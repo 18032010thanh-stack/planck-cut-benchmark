@@ -1,0 +1,24 @@
+{
+  "stage": "canary",
+  "visual_gate": "NOT_REVIEWED",
+  "scope": "S13 direct window caustics; exact native S23 labels and held impact poses; portrait layer equivalence; complete S14 actor motion diagnostic",
+  "rationale": "Prior native proofs exposed floor/cloth posterization polarity, exposure drift and missing window illumination. Appearance audit supports testing background reuse without changing native camera or frame positions.",
+  "preserved_source": "R4 f9ddab7f009fdff3c03847d62164c2815fcb8a86 actor art and motion except measured S23 holds",
+  "known_pending": [
+    "Actual R4 native visual review",
+    "S12 F290 actor/car occlusion and F315 rear-stance semantic repair",
+    "Full audiovisual final QA"
+  ],
+  "s14_sequence": {
+    "frames": [
+      367,
+      413
+    ],
+    "purpose": "Review all speech/gesture exposures and alpha compositing; no final visual approval"
+  },
+  "checks": {
+    "semantic_helper": "8111034301546607e750f228321619859835f716d01289e904e8d17380b27566",
+    "static_appearance_helper": "eba4bd8a15057e1999a76a2bcbbcedd3d0285cedeabf899803059ff860e880d6",
+    "s13_daylight_helper": "9c0687116169bc4f452c459ebd762f395d7b78581202ad227b506508a78e0532"
+  }
+}

@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: production
       - id: plan
-        run: python production/plan.py
+        run: python3 production/plan.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: production-lock-${{ github.run_id }}-${{ github.run_attempt }}

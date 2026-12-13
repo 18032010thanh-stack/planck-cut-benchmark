@@ -1,132 +1,223 @@
 {
-  "id": "dream-house-r6-physical-art-canary-04",
+  "id": "dream-house-r6-light-layers-impact-canary-05",
   "project": "dream-house",
   "stage": "canary",
   "authorized": true,
   "parallel": 20,
   "jobs": [
     {
-      "id": "s01-native-r4",
-      "scene": "S01",
-      "frames": [
-        6
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s02-native-r4",
+      "id": "s02-clean-r5",
       "scene": "S02",
       "frames": [
         20
       ],
-      "mode": "integrated"
+      "mode": "background"
     },
     {
-      "id": "s03-native-r4",
-      "scene": "S03",
+      "id": "s02-actor-r5",
+      "scene": "S02",
       "frames": [
-        41
+        12,
+        20,
+        35
       ],
-      "mode": "integrated"
+      "mode": "foreground"
     },
     {
-      "id": "s04-native-r4",
+      "id": "s04-clean-r5",
       "scene": "S04",
       "frames": [
         60
       ],
-      "mode": "integrated"
+      "mode": "background"
     },
     {
-      "id": "s06-native-r4",
+      "id": "s04-actor-r5",
+      "scene": "S04",
+      "frames": [
+        54,
+        60,
+        68
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s06-clean-r5",
       "scene": "S06",
       "frames": [
         100
       ],
-      "mode": "integrated"
+      "mode": "background"
     },
     {
-      "id": "s08-native-r4",
+      "id": "s06-actor-r5",
+      "scene": "S06",
+      "frames": [
+        86,
+        100,
+        117
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s08-clean-r5",
       "scene": "S08",
       "frames": [
+        141,
+        161,
         175
       ],
-      "mode": "integrated"
+      "mode": "background"
     },
     {
-      "id": "s09-native-r4",
-      "scene": "S09",
+      "id": "s08-actor-r5",
+      "scene": "S08",
       "frames": [
-        194
+        141,
+        151,
+        175
       ],
-      "mode": "integrated"
+      "mode": "foreground"
     },
     {
-      "id": "s10-native-r4",
-      "scene": "S10",
-      "frames": [
-        224
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s11-native-r4",
-      "scene": "S11",
-      "frames": [
-        249,
-        251,
-        255
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s12-native-r4",
-      "scene": "S12",
-      "frames": [
-        317,
-        320,
-        322,
-        325,
-        327
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s13-native-r4",
-      "scene": "S13",
-      "frames": [
-        359,
-        362,
-        363,
-        366
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s14-native-r4",
+      "id": "s14-clean-r5",
       "scene": "S14",
       "frames": [
+        395
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s14-actor-sequence-r5",
+      "scene": "S14",
+      "frames": [
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
         395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
         413
       ],
-      "mode": "integrated"
+      "mode": "foreground"
     },
     {
-      "id": "s16-native-r4",
-      "scene": "S16",
+      "id": "s05-blur-background-r5",
+      "scene": "S05",
       "frames": [
-        440,
-        445
+        72,
+        80
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s05-blur-actor-r5",
+      "scene": "S05",
+      "frames": [
+        72,
+        80
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s09-blur-background-r5",
+      "scene": "S09",
+      "frames": [
+        188,
+        194
+      ],
+      "mode": "background"
+    },
+    {
+      "id": "s09-blur-actor-r5",
+      "scene": "S09",
+      "frames": [
+        188,
+        194
+      ],
+      "mode": "foreground"
+    },
+    {
+      "id": "s13-direct-window-r5",
+      "scene": "S13",
+      "frames": [
+        352,
+        357
       ],
       "mode": "integrated"
     },
     {
-      "id": "s19-native-r4",
-      "scene": "S19",
+      "id": "s23-impact-a-r5",
+      "scene": "S23",
       "frames": [
-        516
+        589,
+        590,
+        592
       ],
       "mode": "integrated"
+    },
+    {
+      "id": "s23-impact-b-r5",
+      "scene": "S23",
+      "frames": [
+        594,
+        596,
+        597
+      ],
+      "mode": "integrated"
+    },
+    {
+      "id": "s23-semantic-r5",
+      "scene": "S23",
+      "frames": [
+        589,
+        590,
+        592,
+        594,
+        596,
+        597
+      ],
+      "mode": "matte"
     }
   ]
 }

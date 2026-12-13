@@ -61,6 +61,8 @@ def validate_effects(request):
         finish.finite(strength, 'Flash strength', 0, 1)
     vector(flash['color_linear'], 4, 'Flash color', 0, 1)
     impact = config['highfive']
+    finish.require(type(impact.get('semantic_matte', False)) is bool,
+                   'semantic_matte must be a boolean')
     finish.finite(impact['threshold'], 'Impact threshold', 0, 1)
     finish.finite(impact['gray_srgb'], 'Impact gray', 0, 1)
     vector(impact['center'], 2, 'Impact center')
@@ -74,6 +76,23 @@ def validate_effects(request):
                        and profile['threshold_operation'] in ('LESS_THAN', 'GREATER_THAN'), 'Invalid impact operation')
         for name in ('posterize_strength', 'burst_alpha'):
             finish.finite(profile.get(name, 1.), name, 0, 1)
+        finish.require(type(profile.get('preserve_actor', False)) is bool,
+                       'preserve_actor must be a boolean')
+        if profile.get('preserve_actor', False):
+            finish.require(impact.get('semantic_matte', False),
+                           'Preserving actor ink requires its native semantic matte')
+        if 'polygon' in profile:
+            finish.require(isinstance(profile['polygon'], list) and len(profile['polygon']) >= 6,
+                           'Invalid per-exposure impact polygon')
+            for point in profile['polygon']:
+                vector(point, 2, 'Per-exposure impact polygon point')
+        if 'polygons' in profile:
+            finish.require('polygon' not in profile and isinstance(profile['polygons'], list) and profile['polygons'],
+                           'Use one nonempty impact polygon-set definition')
+            for polygon in profile['polygons']:
+                finish.require(isinstance(polygon, list) and len(polygon) >= 3, 'Impact component needs three vertices')
+                for point in polygon:
+                    vector(point, 2, 'Impact component vertex')
     finish.require(sorted(coverage) == list(range(589, 598)), 'Impact profiles must cover F0589-F0597 exactly once')
     if 'polygon' in impact:
         finish.require(isinstance(impact['polygon'], list) and len(impact['polygon']) >= 6, 'Invalid impact polygon')
@@ -124,7 +143,7 @@ def validate_request(request):
     for row in rows:
         kind = row.get('recipe', 'integrated')
         roles = finish.frame_bindings(row)
-        finish.require(set(row) <= {'frame', 'recipe', 'native', 'background', 'foreground', 'previous',
+        finish.require(set(row) <= {'frame', 'recipe', 'native', 'background', 'foreground', 'previous', 'matte',
                                     'blur', 'foreground_alpha', 'background_mix'}, 'Unknown frame recipe property')
         if 141 <= row['frame'] <= 161:
             finish.require(kind == 'dissolve', 'S07/S08 canaries require the real dissolve bindings')
@@ -150,6 +169,9 @@ def validate_request(request):
             elif role == 'foreground':
                 finish.require(frame == row['frame'] and pass_name in ('foreground', 'character'),
                                'An actor layer must use its own actual output-frame exposure')
+            elif role == 'matte':
+                finish.require(kind == 'integrated' and (scene, frame, pass_name) == ('S23', row['frame'], 'matte')
+                               and 589 <= frame <= 597, 'Matte must match its native high-five exposure')
             elif role == 'background':
                 finish.require(pass_name == 'background', 'Background must be a clean native background pass')
             elif role == 'previous':
@@ -173,6 +195,8 @@ def validate_request(request):
         for name in ('foreground_alpha', 'background_mix'):
             if name in row:
                 finish.finite(row[name], name, 0, 1)
+        if 589 <= row['frame'] <= 597 and finish.effects(request)['highfive'].get('semantic_matte', False):
+            finish.require('matte' in row, 'Semantic treatment requires a real native matte')
     finish.require(used == set(sources), 'Declare exactly the source artifacts used by the selected positions')
     finish.require(set(request.get('fonts', {})) == {'title', 'caption'}, 'Pin both existing title and caption fonts')
     for entry in request['fonts'].values():
@@ -232,6 +256,7 @@ def resolve_rows(request, sources, prepared):
             if role == 'background':
                 finish.validate_background_hold(binding, source, folder, index, row['frame'])
             ledger.append(dict(role=role, **evidence))
+        finish.validate_semantic_matte(row, prepared)
         resolved[row['frame']] = images, ledger
     return resolved
 

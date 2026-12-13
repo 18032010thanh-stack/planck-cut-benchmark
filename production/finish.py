@@ -196,7 +196,10 @@ def frame_bindings(row):
     names = {'integrated': ('native',), 'layers': ('background', 'foreground'),
              'dissolve': ('previous', 'background', 'foreground')}
     require(kind in names, 'Unknown finishing recipe')
-    return [(name, row[name]) for name in names[kind]]
+    roles = list(names[kind])
+    if 'matte' in row:
+        roles.append('matte')
+    return [(name, row[name]) for name in roles]
 
 
 def validate_request(request):
@@ -251,6 +254,7 @@ def validate_request(request):
     for value in flash['color_linear']:
         finite(value, 'Flash color', 0, 1)
     impact = config['highfive']
+    require(type(impact.get('semantic_matte', False)) is bool, 'Semantic matte switch must be boolean')
     finite(impact['threshold'], 'Impact threshold', 0, 1)
     finite(impact['gray_srgb'], 'Impact gray level', 0, 1)
     require(len(impact['center']) == 2, 'Impact center requires reference x/y')
@@ -268,6 +272,24 @@ def validate_request(request):
                 'Invalid high-five ink/threshold operation')
         for key in ('posterize_strength', 'burst_alpha'):
             finite(profile.get(key, 1.), key, 0, 1)
+        require(type(profile.get('preserve_actor', False)) is bool, 'Actor preservation switch must be boolean')
+        if profile.get('preserve_actor', False):
+            require(impact.get('semantic_matte', False), 'Actor preservation requires native semantic coverage')
+        if 'polygon' in profile:
+            require(isinstance(profile['polygon'], list) and len(profile['polygon']) >= 6, 'Profile needs six polygon points')
+            for point in profile['polygon']:
+                require(len(point) == 2, 'Profile polygon needs x/y pairs')
+                for value in point:
+                    finite(value, 'Profile polygon point')
+        if 'polygons' in profile:
+            require('polygon' not in profile and isinstance(profile['polygons'], list) and profile['polygons'],
+                    'Use one nonempty native polygon-set definition')
+            for polygon in profile['polygons']:
+                require(isinstance(polygon, list) and len(polygon) >= 3, 'Impact component needs three vertices')
+                for point in polygon:
+                    require(isinstance(point, list) and len(point) == 2, 'Impact component needs x/y vertices')
+                    for value in point:
+                        finite(value, 'Impact component point')
     require(sorted(effect_frames) == list(range(589, 598)), 'High-five profiles must cover F0589-F0597 exactly once')
     if 'polygon' in impact:
         require(isinstance(impact['polygon'], list) and len(impact['polygon']) >= 6, 'Impact polygon needs six or more points')
@@ -292,6 +314,9 @@ def validate_request(request):
                 require(key[1] == row['frame'], 'Foreground exposure belongs to a different output frame')
             if name == 'native':
                 require(key[1] == row['frame'] and key[2] == 'integrated', 'Integrated exposure must match the output frame')
+            if name == 'matte':
+                require(row.get('recipe') == 'integrated' and key == ('S23', row['frame'], 'matte')
+                        and 589 <= row['frame'] <= 597, 'Semantic matte is limited to the actual impact exposure')
             if name == 'background':
                 require(key[2] == 'background', 'Background binding is not a clean native pass')
                 if key[1] != row['frame'] and source['receipt_format'] == 'native-v1':
@@ -316,6 +341,8 @@ def validate_request(request):
         for key in ('foreground_alpha', 'background_mix'):
             if key in row:
                 finite(row[key], key, 0, 1)
+        if 589 <= row['frame'] <= 597 and config['highfive'].get('semantic_matte', False):
+            require('matte' in row, 'Semantic high-five treatment requires its own native geometry matte')
     caption_frames = set()
     for a, b, text in request.get('captions', CAPTIONS):
         require(type(a) is int and type(b) is int and 1 <= a <= b <= COUNT
@@ -462,9 +489,36 @@ def validate_background_hold(binding, source, folder, index, output_frame):
     track = {row['frame']: row for row in data['track']}
     require(len(track) == len(data['track']), 'Duplicate frame in background state track')
     require(binding['frame'] in track and output_frame in track, 'Background hold lies outside measured state track')
+    proof = data.get('appearance_evidence', {})
+    require(proof.get('path') and proof.get('sha256'), 'Background hold lacks a static appearance dependency audit')
+    audit_path = source_file(folder, proof['path'])
+    require(sha(audit_path) == proof['sha256'], 'Background appearance audit bytes changed')
+    audit = read(audit_path)
+    require(audit['source_commit'] == source['source_commit']
+            and audit['source_scene_sha256'] == record['scene_sha256'], 'Appearance audit belongs to another source')
+    require(audit['appearance_dependency_status'] == 'NO_UNTRACKED_TIME_DEPENDENCIES_FOUND'
+            and not audit['unproven'], 'Background contains unproven time-dependent appearance')
+    require(audit['state_track']['complete']
+            and audit['state_track']['track_sha256'] == canonical_sha256(data['track']),
+            'Appearance audit does not cover the complete exact state track')
+    require(any(run['frames'][0] <= min(binding['frame'], output_frame)
+                and max(binding['frame'], output_frame) <= run['frames'][1]
+                for run in audit['metadata_hold_candidates']), 'Background changes during held interval')
     for name in ('camera_sha256', 'state_sha256'):
         require(track[binding['frame']][name] == record[name] == track[output_frame][name],
                 f'Held background {name} changes at output F{output_frame:04d}')
+
+
+def validate_semantic_matte(row, prepared):
+    if 'matte' not in row:
+        return
+    def record(binding):
+        return prepared[binding['source']][1][frame_key(binding)]
+    picture, matte = record(row['native']), record(row['matte'])
+    require(picture['scene_sha256'] == matte['scene_sha256'], 'Matte belongs to a different scene input')
+    basis = matte.get('semantic_matte_basis', {})
+    for field in ('camera_sha256', 'pose_sha256', 'state_sha256'):
+        require(basis.get(field) == picture[field], 'Matte differs from picture geometry/state: ' + field)
 
 
 def frame_finish_specification(row, request):
@@ -486,6 +540,8 @@ def frame_finish_specification(row, request):
         active['highfive'] = dict(threshold=highfive['threshold'], gray_srgb=highfive['gray_srgb'],
             center=highfive['center'], polygon=highfive.get('polygon', burst_polygon()),
             profile={key: value for key, value in impact.items() if key != 'frames'})
+        if highfive.get('semantic_matte', False):
+            active['highfive']['semantic_matte'] = True
     settings = request.get('title', {})
     title, caption, fonts = None, None, {}
     text = settings.get('text', "GUY'S DREAM HOUSE:")
@@ -600,7 +656,8 @@ def highfive_profile(config, frame):
 def render_burst(config, profile, directory):
     import bpy
     definition = dict(center=config['center'], scale=profile['scale'], burst=profile['burst'],
-                      gray_srgb=config['gray_srgb'], polygon=config.get('polygon', burst_polygon()))
+                      gray_srgb=config['gray_srgb'], polygons=profile.get('polygons',
+                          [profile.get('polygon', config.get('polygon', burst_polygon()))]))
     key = canonical_sha256(definition)
     path = directory / (key + '.png')
     if path.exists():
@@ -608,10 +665,13 @@ def render_burst(config, profile, directory):
     scene = blender_scene('Native vector impact burst', transparent=True)
     cx, cy = definition['center']
     sx, sy = definition['scale']
-    vertices = [(2 * (cx + x * sx), 2 * (960 - cy - y * sy), 0.)
-                for x, y in definition['polygon']]
+    vertices, faces = [], []
+    for polygon in definition['polygons']:
+        start = len(vertices)
+        vertices.extend((2 * (cx + x * sx), 2 * (960 - cy - y * sy), 0.) for x, y in polygon)
+        faces.append(tuple(range(start, len(vertices))))
     mesh = bpy.data.meshes.new('Impact.VectorPolygon')
-    mesh.from_pydata(vertices, [], [tuple(range(len(vertices)))])
+    mesh.from_pydata(vertices, [], faces)
     mesh.update()
     obj = bpy.data.objects.new('Impact.VectorPolygon', mesh)
     scene.collection.objects.link(obj)
@@ -746,7 +806,19 @@ def compose_frame(scene, row, images, config, burst, destination):
         connect(shade, 0, threshold.outputs[0])
         shade.inputs[1].default_value = srgb_linear(config['highfive']['gray_srgb'])
         film = mix(film, shade.outputs[0], float(impact.get('posterize_strength', 1.)))
+        if config['highfive'].get('semantic_matte', False):
+            require('matte' in images, 'Missing native semantic matte')
+            channels = node('SeparateColor')
+            channels.mode = 'RGB'
+            connect(channels, 0, read_image(images['matte'], 'sRGB'))
+            pale = srgb_linear(config['highfive']['gray_srgb'])
+            floor_value, cloth_value = (0., pale) if impact['burst'] == 'gray' else (pale, 0.)
+            film = mix(film, (floor_value, floor_value, floor_value, 1.), channels.outputs[0])
+            film = mix(film, (cloth_value, cloth_value, cloth_value, 1.), channels.outputs[1])
+        before_burst = film
         film = mix(film, read_image(burst), float(impact.get('burst_alpha', 1.)), over=True)
+        if config['highfive'].get('semantic_matte', False) and impact.get('preserve_actor', False):
+            film = mix(film, before_burst, channels.outputs[2])
     connect(node('Composite'), 0, film)
     scene.frame_set(frame)
     scene.render.filepath = str(destination)
@@ -863,6 +935,7 @@ def render(request_path, start, end, output):
                     folder, index = prepared[binding['source']]
                     validate_background_hold(binding, sources[binding['source']], folder, index, row['frame'])
                 ledger.append(dict(role=name, **evidence))
+            validate_semantic_matte(row, prepared)
             bindings_by_frame[row['frame']] = ledger
             compose_frame(scene, row, images, config, burst_paths.get(row['frame']), clean / f'F{row["frame"]:04d}.png')
         title_and_captions(request, start, end, clean, graded)
