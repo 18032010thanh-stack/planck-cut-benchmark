@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R22-final-cube-exit-independent-HUD-clock",
+  "request_id": "R23-native-wall-alternating-lamellar-fiber-field",
   "fps": 60,
   "size": [
     1080,
@@ -29,7 +29,15 @@
         820,
         900,
         1014,
+        1033,
+        1048,
+        1068,
+        1069,
         1070,
+        1071,
+        1092,
+        1120,
+        1150,
         1176,
         1186,
         1194,
@@ -151,7 +159,15 @@
         480,
         780,
         1116,
+        1130,
+        1138,
+        1139,
         1140,
+        1141,
+        1160,
+        1180,
+        1200,
+        1230,
         1264,
         1285,
         1288,
@@ -281,38 +297,34 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Native R18 actual S2872-S2873 and W2886-W2887 show unwanted second upper cube. Exact user reference S2847/W2861 still has departing upper cube; S2848/W2862 no upper cube, stable single full cube. HUD unchanged until S2874/W2888. Use separate seven-frame final topology owner clock and earlier whole retained cube without changing HUD/counter or R19 optical material. R21 nucleus changes carried unchanged; no visual or full production approval.",
+  "notes": "R18 matched full-res source frames S1070 and W1140 show the wall has rows of both small round and elongated pale sections, with alternating orientation and warm/olive patches; prior single-axis strong warp produces larger irregular merged patterns. R23 uses two native 3D strand families with common lamellae and continuous owner octant coordinates, preserves cellulose, cameras, blade, animation and earlier corrections. Physical density and color values are first hypotheses to be assessed from native Cycles renders; no visual approval.",
   "canary_batch_frames": 3,
   "canary_priority_frames": {
     "strawberry": [
-      2841,
-      2843,
-      2845,
-      2846,
-      2847,
-      2848,
-      2849,
-      2850,
-      2857,
-      2872,
-      2873,
-      2874,
-      2875
+      1014,
+      1033,
+      1048,
+      1068,
+      1069,
+      1070,
+      1071,
+      1092,
+      1120,
+      1150,
+      1176
     ],
     "watermelon": [
-      2855,
-      2857,
-      2859,
-      2860,
-      2861,
-      2862,
-      2863,
-      2864,
-      2871,
-      2886,
-      2887,
-      2888,
-      2889
+      1116,
+      1130,
+      1138,
+      1139,
+      1140,
+      1141,
+      1160,
+      1180,
+      1200,
+      1230,
+      1264
     ]
   },
   "paired_benchmarks": false,
@@ -323,55 +335,43 @@
   },
   "canary_frames": {
     "strawberry": [
-      2841,
-      2843,
-      2845,
-      2846,
-      2847,
-      2848,
-      2849,
-      2850,
-      2857,
-      2872,
-      2873,
-      2874,
-      2875
+      1014,
+      1033,
+      1048,
+      1068,
+      1069,
+      1070,
+      1071,
+      1092,
+      1120,
+      1150,
+      1176
     ],
     "watermelon": [
-      2855,
-      2857,
-      2859,
-      2860,
-      2861,
-      2862,
-      2863,
-      2864,
-      2871,
-      2886,
-      2887,
-      2888,
-      2889
+      1116,
+      1130,
+      1138,
+      1139,
+      1140,
+      1141,
+      1160,
+      1180,
+      1200,
+      1230,
+      1264
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        2846,
-        2850
-      ],
-      [
-        2872,
-        2875
+        1068,
+        1071
       ]
     ],
     "watermelon": [
       [
-        2860,
-        2864
-      ],
-      [
-        2886,
-        2889
+        1138,
+        1141
       ]
     ]
   },
@@ -380,81 +380,61 @@
       49166054938,
       49166866148,
       49168421247,
-      49170293633
+      49170293633,
+      49170604220
     ],
-    "expected_unique_native_frames": 26,
+    "expected_unique_native_frames": 22,
     "expected_jobs": 8,
-    "motion_native_frames": 18,
+    "motion_native_frames": 8,
     "native_motion_windows": {
       "strawberry": [
         [
-          2846,
-          2850
-        ],
-        [
-          2872,
-          2875
+          1068,
+          1071
         ]
       ],
       "watermelon": [
         [
-          2860,
-          2864
-        ],
-        [
-          2886,
-          2889
+          1138,
+          1141
         ]
       ]
     },
-    "source_observations": {
-      "strawberry": {
-        "last_cut": 2841,
-        "upper_last_visible": 2847,
-        "whole_only_first": 2848,
-        "hud_off": 2874
-      },
-      "watermelon": {
-        "last_cut": 2855,
-        "upper_last_visible": 2861,
-        "whole_only_first": 2862,
-        "hud_off": 2888
-      }
-    },
+    "source_observations": [
+      "S1070 and W1140 show organized alternating circular/elongated cross sections in layers on opposite faces, with regional contrast and warmth",
+      "S1070 ROI x730-1000 y360-650 source median 134/124/94, R18 161/140/103. Component proxy source 39, R18 10 (ROI thresholded high-pass); not a direct physical pore count",
+      "W1140 x740-990 y900-1200 source median134/113/80, R18 146/129/98"
+    ],
     "new_identity_required": true,
     "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 5,
+  "qa_motion_chunk_frames": 4,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "2841": 100,
-      "2843": 100,
-      "2845": 100,
-      "2846": 100,
-      "2847": 100,
-      "2848": 100,
-      "2849": 100,
-      "2850": 100,
-      "2857": 100,
-      "2872": 100,
-      "2873": 100,
-      "2874": 100,
-      "2875": 100
+      "1014": 45,
+      "1033": 45,
+      "1048": 45,
+      "1068": 45,
+      "1069": 45,
+      "1070": 45,
+      "1071": 45,
+      "1092": 45,
+      "1120": 45,
+      "1150": 45,
+      "1176": 45
     },
     "watermelon": {
-      "2855": 100,
-      "2857": 100,
-      "2859": 100,
-      "2860": 100,
-      "2861": 100,
-      "2862": 100,
-      "2863": 100,
-      "2864": 100,
-      "2871": 100,
-      "2886": 100,
-      "2887": 100,
-      "2888": 100,
-      "2889": 100
+      "1116": 45,
+      "1130": 45,
+      "1138": 45,
+      "1139": 45,
+      "1140": 45,
+      "1141": 45,
+      "1160": 45,
+      "1180": 45,
+      "1200": 45,
+      "1230": 45,
+      "1264": 45
     }
   },
   "qa_balance_stills": true,

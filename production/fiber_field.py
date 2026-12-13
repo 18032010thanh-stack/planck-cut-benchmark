@@ -87,3 +87,29 @@ def field_progress(material, film, count, phase, pure=False):
             patch=nodes.get('R14_BUNDLE_PATCH_FIELD')
             if patch:patch.inputs['Scale'].default_value=2.4*2.**(q/3.)
     return True
+
+
+def wall_domain(film,count,keep_negative):
+    """Absolute native wall octant; preserve material through completed cut cycles."""
+    start=45 if film=='strawberry' else 54
+    anchor=((start-1)//3)*3
+    end=((max(1,int(count))-1)//3)*3
+    origin=[0.,0.,0.]; extent=1.
+    for cycle in range(anchor,end,3):
+        for axis,ordinal in ((1,1),(0,2),(2,3)):
+            if not keep_negative(film,'cell_wall',cycle+ordinal,axis):
+                origin[axis]+=extent*.5
+        extent*=.5
+    return tuple(origin),extent
+
+
+def attach_wall_domain(mesh,film,count,keep_negative):
+    if not mesh.vertices or not mesh.attributes.get('source_generated'):
+        return False
+    if not any(m and m.get('R23_NATIVE_WALL_LAMELLAE') for m in mesh.materials):
+        return False
+    origin,extent=wall_domain(film,count,keep_negative)
+    source=mesh.attributes['source_generated']
+    target=mesh.attributes.get('wall_material_position') or mesh.attributes.new('wall_material_position','FLOAT_VECTOR','POINT')
+    target.data.foreach_set('vector',[origin[i]+extent*point.vector[i] for point in source.data for i in range(3)])
+    return True

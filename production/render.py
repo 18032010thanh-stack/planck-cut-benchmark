@@ -27,7 +27,7 @@ from fragment_pose_controller import apply_fragment_pose
 from calibrated_camera_gauge import preserve_measured_projection
 from fragment_visibility_controller import apply_fragment_visibility,fragment_history_deadline
 from fiber_cage_visibility import apply_fiber_cage_visibility
-from fiber_field import attach_fiber_domain, field_progress
+from fiber_field import attach_fiber_domain, field_progress, attach_wall_domain
 from cellulose_departure import apply_first_cellulose_departure
 from molecular_beam_fit import apply_measured_molecular_beam
 from molecular_reprojection import apply_molecular_camera,apply_upper_molecular_fragment
@@ -380,6 +380,8 @@ class Film:
     values=[]
     for point in source.data:values.extend(origin+extent*point.vector)
     attribute.data.foreach_set('vector',values)
+   if stage=='cell_wall':
+    attach_wall_domain(m,self.film,count,micro_keep_negative)
    if stage in ('cellulose','chains_transition'):
     attach_fiber_domain(m,self.film,count,micro_keep_negative)
    particle=round_particle(src);atom_particle=src.get('micro_role','').startswith('atom_')

@@ -489,27 +489,36 @@ def _wall_material(stage, film):
     # continuous cylinders, not 3D spheres. Every cut plane therefore exposes
     # sections; the formerly blank3D-sphere failure cannot recur.
     field=tex.outputs['Generated']
+    if stage=='cell_wall':
+        wall_attr=_node(ns,'ShaderNodeAttribute','R23_WALL_REST_COORDINATE')
+        wall_attr.attribute_name='wall_material_position'
+        field=wall_attr.outputs['Vector']
+        mat['R23_NATIVE_WALL_LAMELLAE']=True
     if stage=='cellulose':
         attr=_node(ns,'ShaderNodeAttribute','R10_FIBER_POSITION')
         attr.attribute_name='fiber_material_position'
         field=attr.outputs['Vector']
         mat['R10_NATIVE_FIBER_FIELD']=True
     transverse=_fiber_reference_projection(ns,ls,field,
-        direction_xyz=(.72,.40,-.56) if stage=='cellulose' else (.22,.81,-.54))
+        direction_xyz=(.72,.40,-.56) if stage=='cellulose' else (.30,.82,-.48))
     coord=_fiber_coordinate_warp(ns,ls,transverse,
-                                flow_coordinate=field,amplitude=.085)
+                                flow_coordinate=field,amplitude=.085 if stage=='cellulose' else .0035)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
     big.voronoi_dimensions='2D'
     big.feature = 'F1'
     big.distance = 'EUCLIDEAN'
-    big.inputs['Randomness'].default_value = 0.68
+    big.inputs['Randomness'].default_value = 0.68 if stage=='cellulose' else .24
     ls.new(coord, big.inputs['Vector'])
     # Source S1200 contains about twice the native spatial periods. Mature
     # wall requires denser connected strands, while retaining one3D axis.
-    density = 1.6 if stage == 'cell_wall' else 2.0
+    density = 1.0 if stage == 'cell_wall' else 2.0
     spatial_scale=scale.outputs[0]
+    if stage=='cell_wall':
+        physical_wall=_node(ns,'ShaderNodeValue','R23_WALL_PHYSICAL_FREQUENCY')
+        physical_wall.outputs[0].default_value=110.
+        spatial_scale=physical_wall.outputs[0]
     if stage=='cellulose':
         physical=_node(ns,'ShaderNodeValue','R10_FIBER_FIELD_SCALE')
         physical.outputs[0].default_value=6.
@@ -522,12 +531,37 @@ def _wall_material(stage, film):
     variation.inputs['Detail'].default_value=2.0
     variation.inputs['Roughness'].default_value=.65
     ls.new(field,variation.inputs['Vector'])
-    widening = _math(ns,ls,'MULTIPLY',variation.outputs['Fac'],.08)
+    widening = _math(ns,ls,'MULTIPLY',variation.outputs['Fac'],.025 if stage=='cell_wall' else .08)
     distance = _math(ns,ls,'SUBTRACT',big.outputs['Distance'],widening,
                      name='FIBER_CONTINUOUS_SECTION_DISTANCE')
-    inner,outer = (.34,.46) if stage == 'cell_wall' else (.28,.36)
+    inner,outer = (.26,.35) if stage == 'cell_wall' else (.28,.36)
     circles = _ramp(ns, ls, distance, [
         (inner, (1,1,1,1)), (outer, (0,0,0,1))], 'ELLIPTIC_PORE_MASK')
+    if stage=='cell_wall':
+        # Alternate two strand families in one native lamellar stack.
+        # Their common plane normal is derived from the two strand axes;
+        # both families are three-dimensional and survive arbitrary cuts.
+        alternate=(.84,.26,-.48)
+        other=_fiber_reference_projection(ns,ls,field,'R23_WALL_ALTERNATE',alternate)
+        other=_fiber_coordinate_warp(ns,ls,other,'R23_WALL_ALTERNATE',flow_coordinate=field,amplitude=.0035)
+        sections=_node(ns,'ShaderNodeTexVoronoi','R23_WALL_SECOND_FAMILY')
+        sections.voronoi_dimensions='2D';sections.feature='F1';sections.distance='EUCLIDEAN'
+        sections.inputs['Randomness'].default_value=.24
+        ls.new(other,sections.inputs['Vector'])
+        ls.new(_math(ns,ls,'MULTIPLY',effective,1.08),sections.inputs['Scale'])
+        secondary=_ramp(ns,ls,sections.outputs['Distance'],[
+            (.26,(1,1,1,1)),(.35,(0,0,0,1))],'R23_WALL_SECOND_MASK')
+        layer_normal=Vector((.30,.82,-.48)).cross(Vector(alternate)).normalized()
+        bands=_node(ns,'ShaderNodeVectorMath','R23_WALL_LAYER_COORD')
+        bands.operation='DOT_PRODUCT';bands.inputs[1].default_value=tuple(layer_normal)
+        ls.new(field,bands.inputs[0])
+        cycle=_math(ns,ls,'MULTIPLY',bands.outputs['Value'],18.)
+        fraction=_math(ns,ls,'FRACT',cycle)
+        layer=_ramp(ns,ls,fraction,[(.04,(0,0,0,1)),(.10,(1,1,1,1)),(.46,(1,1,1,1)),(.53,(0,0,0,1))],
+                    'R23_ALTERNATING_LAMELLAE')
+        stacked=_node(ns,'ShaderNodeMixRGB','R23_NATIVE_LAYER_SECTIONS')
+        ls.new(layer,stacked.inputs[0]);ls.new(circles,stacked.inputs[1]);ls.new(secondary,stacked.inputs[2])
+        circles=stacked.outputs[0]
     mix = _node(ns, 'ShaderNodeMixRGB')
     ls.new(circles, mix.inputs[0])
     # R07 actual W1140 median was already close, but its pale/base contrast
@@ -539,6 +573,21 @@ def _wall_material(stage, film):
     mix.inputs[1].default_value = substrate
     mix.inputs[2].default_value = pale
     pigment = mix.outputs[0]
+    if stage=='cell_wall':
+        # Warm translucent-looking bundles alternate with higher-contrast
+        # olive/ivory cross-sections, as observed on S1070/W1140. All
+        # variation is in the same fixed material domain, not screen space.
+        patch_noise=_node(ns,'ShaderNodeTexNoise','R23_WALL_REGION_FIELD')
+        patch_noise.noise_dimensions='3D';patch_noise.inputs['Scale'].default_value=5.0
+        patch_noise.inputs['Detail'].default_value=1.5
+        ls.new(field,patch_noise.inputs['Vector'])
+        patch=_ramp(ns,ls,patch_noise.outputs['Fac'],[(.37,(0,0,0,1)),(.62,(1,1,1,1))],'R23_WALL_WARM_REGION')
+        for name,slot,a,b in [
+            ('R23_WALL_MATRIX',1,(.125,.126,.073,1),(.198,.125,.048,1)),
+            ('R23_WALL_PALE_SECTION',2,(.385,.365,.278,1),(.315,.229,.122,1))]:
+            palette=_node(ns,'ShaderNodeMixRGB',name)
+            ls.new(patch,palette.inputs[0]);palette.inputs[1].default_value=a;palette.inputs[2].default_value=b
+            ls.new(palette.outputs[0],mix.inputs[slot])
     if stage == 'cellulose':
         small = _node(ns, 'ShaderNodeTexVoronoi', 'SUBFIBRIL_PORES')
         small.voronoi_dimensions='2D'
