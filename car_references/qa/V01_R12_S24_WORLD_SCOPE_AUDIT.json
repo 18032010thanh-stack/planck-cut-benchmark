@@ -1,0 +1,53 @@
+{
+  "schema": "V01_R12_S24_WORLD_SCOPE_COLLISION_READ_ONLY_AUDIT",
+  "status": "SOURCE_SCOPE_AUDIT_ONLY_NATIVE_GUARDS_PENDING",
+  "world_module_sha256": "91bc34750b2fe01f78e9887e2672eb7ac7e5334b4186742081f281ce63215446",
+  "camera_module_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+  "crash_debris_module_sha256": "07b16c2e01b547e5222965887e1c7cda6e762e4270f49dece4f8a9e91f0f0cde",
+  "scope": [
+    "Only frame534..622; early out before bpy import outside range",
+    "Exact root-coordinate/recipe matching forfour palms, named broadleaf/tower, specific support prefixes atY28/51, lowoffice windows, blue group, near pavement material and garden soil",
+    "No C.common/location_city/env/source edits by this agent",
+    "All unlisted existing objects retain transform/data/render-visibility/material identities via runtime guard"
+  ],
+  "hide_restore": {
+    "hidden_objects": "Existing two signal-mast groups, three right-light pieces, five low-office window bands, right apartment meshes and the superseded back-PWA meshes. No hedge, curb, sidewalk, road, actor or debris mesh is hidden.",
+    "driver": "Actual R12A blender_driver.build_native_scene calls bpy.ops.wm.read_factory_settings(use_empty=True) for every frame, including loop and crossfade rebuild. Source frames19..23 therefore rebuild their original world.",
+    "scene_marker": "Actual S24 support object identity is checked; a stale scene ID-property alone does not skip reconstruction.",
+    "hidden_source_collision_use": "Current crash supports are analytic road/curb/sidewalk envelopes. Its BVH ray check selects only front-assembly children and skips hide_render. No generic city-collision query or rigid-body simulation consumes hidden legacy context."
+  },
+  "surface_preservation": {
+    "road_z": 0.0,
+    "gutter_z": 0.007,
+    "curb_sidewalk_z": 0.14,
+    "all_original_road_curb_sidewalk_meshes_preserved": true,
+    "hedge_meshes_and_support_preserved": true,
+    "only_old_surface_elevation_change": "Existing garden top .14\u2192.144m atX3.9..12.1,Y4..30; new parcel beginsY30; new planters beginY53.7."
+  },
+  "collision_impact_check": {
+    "wheel_bounds": [
+      {
+        "id": "wheel_airborne",
+        "conservative_arbitrary_rotation_max_world_x": 2.6722423345079855,
+        "clearance_to_changed_garden_x39": 1.2277576654920144
+      },
+      {
+        "id": "wheel_foreground",
+        "conservative_arbitrary_rotation_max_world_x": 1.8593918438873347,
+        "clearance_to_changed_garden_x39": 2.040608156112665
+      }
+    ],
+    "same_debris_source_as_recorded_native_geometry_audit": true,
+    "minimum_hood_world_z_from_same_source_numeric_receipt": 0.1480000002515643,
+    "minimum_hood_clearance_above_candidate_soil": 0.004000000251564301,
+    "plate_floor_guard_world_min_z": 0.146,
+    "plate_guard_clearance_above_candidate_soil_m": 0.002,
+    "door_panel_support": "Elevated exact hedge support(3.53,4.8,.89) and all hedge meshes unchanged; late panel pose unchanged.",
+    "timing_paths_ids_floor_guards_changed": false
+  },
+  "limits": [
+    "The existing hood minimum is from the recorded pure source-geometry audit, not a new rendered collision pass.",
+    "Native basal-vertex support rays and protected-scene guards execute only on GitHub.",
+    "Later final actor contacts and dynamic occlusion still need native verification."
+  ]
+}

@@ -783,6 +783,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot in {9,10}:
         from .mall_lighting_refinement import refine_mall_lighting
         receipt['mall_lighting_refinement']=refine_mall_lighting(shot)
+    if shot in {11,12}:
+        from .garage_emitter_reconciliation import reconcile_garage_emitters
+        receipt['garage_emitter_contribution']=reconcile_garage_emitters(frame,shot)
     if shot==13:
         from .bridge_lighting_refinement import refine_bridge_lighting
         receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
