@@ -1,0 +1,35 @@
+{
+  "schema": "dream-house.scoped-production-review/v1",
+  "reviewed": true,
+  "final_quality_gate": "OPEN",
+  "whole_video_similarity": "NOT_ASSIGNED",
+  "scope": [
+    "S17 full shutter interaction sequence",
+    "S19 full interior two-car sequence"
+  ],
+  "evidence": [
+    {
+      "scene": "S17",
+      "frame": 461,
+      "run_id": 49174693161,
+      "source_commit": "0276dbddcedd82e7e95aef57847033c7344e12c2",
+      "artifact_id": 16702144542,
+      "finding": "Independent native/source review found intended rear-facing edge crop and no new hard actor failure; full sequence still requires motion and audiovisual QA."
+    },
+    {
+      "scene": "S19",
+      "frame": 516,
+      "run_id": 49177844297,
+      "source_commit": "f9ddab7f009fdff3c03847d62164c2815fcb8a86",
+      "artifact_id": 16703362703,
+      "finding": "Both actors are correctly present between cars with grounded feet and readable arm/body silhouettes. Existing car model, ceiling/camera framing and material differences remain; this is permission for full sequence evidence, not a similarity pass."
+    }
+  ],
+  "source_compatibility": "Current remote 8ba86b1bad9b6787654f32a40a80dac2545ada82 changes S23 holds and derived passes only; S17/S19 visible actor and environment behavior is unchanged from their cited canary sources.",
+  "reuse_policy": "Do not rerender the two completed exact canary positions; bind them explicitly by native receipt in final assembly.",
+  "pending": [
+    "Full-sequence visual/motion review",
+    "Final typography/audio/continuity review",
+    "Whole-video similarity assessment with disclosed asset differences"
+  ]
+}
