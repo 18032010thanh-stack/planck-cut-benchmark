@@ -55,6 +55,15 @@ def prepare_motion(scene, shot, anchor_spec):
         inverse=Quaternion(delta.axis,-delta.angle*ratio)
         keys.append({'frame':154,'position':c0-(before['position']-c0)*ratio,
                      'orientation':inverse@identity['orientation']})
+        # S08's transition uses own warehouse plates155–161. Continue the
+        # last observed native S07 motion for those seven frames instead of
+        # freezing the backdrop at154. Frames1–154 keep exactly their keys.
+        keys.sort(key=lambda k:k['frame'])
+        a,b=keys[-2],keys[-1];fraction=7/(b['frame']-a['frame'])
+        delta=b['orientation']@a['orientation'].conjugated()
+        continuation=Quaternion(delta.axis,delta.angle*fraction)@b['orientation']
+        keys.append({'frame':161,'position':b['position']+(b['position']-a['position'])*fraction,
+                     'orientation':continuation})
     scene['camera_motion_evidence']=json.dumps({'shot':shot,'anchor_frame':row['anchor_frame'],
         'depth_method':'median actual-scene ray depth at measured reference feature locations',
         'median_depth_m':metric_depth,'valid_geometry_samples':len(depths),

@@ -18,8 +18,8 @@ PALETTE={
  'hair':'3B2117','hair_shade':'321B13','hair_lit':'43261B',
  'red':'C9250D','red_lit':'D12B12','red_shade':'B90000','red_deep':'AC0800',
  'white':'F8F8F6','tooth_shade':'E5E7E5','grey':'656565','grey_lit':'777777',
- 'green':'4F7D22','green_lit':'6B923A','green_shade':'3C641A','tan':'CE8B48',
- 'tan_lit':'D79B67','tan_shade':'BD7A45',
+ 'green':'4F7D22','green_lit':'6B923A','green_shade':'3C641A','tan':'BC8160',
+ 'tan_lit':'C68A62','tan_shade':'AC7557',
  'shoe':'D6D6D1','shoe_shade':'B7B7B3','friend_hair':'2C160C',
 }
 

@@ -410,7 +410,12 @@ def context(frame):
         for i in range(45):box('modern right paling fence',(2.7+i*.12,-1.5,.65),(.095,.055,1.30),fence,.008)
         for x in [-4.4,-1.5,1.4]:box('modern broad garden paver',(x,-1.45,.06),(2.2,1.4,.025),sidewalk)
     from street_v3 import source_house,tune_foliage
-    for x,y,h,slug in [(10,-7,10.5,'silver-birch'),(-11,8,9,'plane-tree'),(9,13,11,'silver-birch'),(-7,16,10,'silver-birch'),(-16,19,10.2,'silver-birch'),(16,19,9.4,'plane-tree')]:
+    # The nearest tree occupies the far sidewalk's planted edge, not an
+    # isolated grass plane beyond the frame. Its trunk and shadow tie the
+    # road to the house plots; the two deeper layers provide real parallax.
+    soil=mat('street tree planting soil',(.045,.040,.023),.99,noise=.25)
+    box('right street tree planting cutout',(8.0,-3.2,.07),(1.35,1.55,.045),soil,.035)
+    for x,y,h,slug in [(8.0,-3.2,10.5,'silver-birch'),(-10,4,9,'plane-tree'),(11,9,10.0,'silver-birch'),(-7,16,10,'silver-birch'),(-16,19,10.2,'silver-birch'),(17,19,9.4,'plane-tree')]:
         p=V2/'assets/decoded'/f'{slug}.glb'
         if p.exists():
             root=tree(p,(x,y,0),h,slug);root.rotation_euler.z=.31*x;tune_foliage(list(root.children_recursive))
@@ -418,7 +423,7 @@ def context(frame):
     # share a grounded plot, remain behind the main facade and are not rebuilt.
     backdrop=mat('distant desaturated city blocks',(.40,.44,.43),.9)
     box('continuous far house plots',(0,27,-.10),(100,65,.12),grass)
-    for slug,loc,height,angle in [('red-cottage',(-13,16,0),5.5,.03),('modern-house',(15,23,0),6.6,-.12),('red-cottage',(-24,28,0),6.2,.14)]:
+    for slug,loc,height,angle in [('red-cottage',(-13,9,0),5.5,.03),('modern-house',(16,12,0),6.6,-.12),('red-cottage',(-24,28,0),6.2,.14)]:
         root,objects=source_house(slug,loc,height,angle);tag(root,False)
         for ob in objects:tag(ob,False)
     if frame==7:

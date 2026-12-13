@@ -107,8 +107,14 @@ def build_surroundings(exterior=False):
         box('V2 utility pole crossarm',(x,y,z),(1.35,.10,.13),wood,.015)
         for dx in [-.5,0,.5]:rod('V2 ceramic wire insulator',(x+dx,y,z),(x+dx,y,z+.16),.04,steel,12)
     for i in range(4):
-        dx=(i-1.5)*.28;cable('V2 overhead power cable '+str(i),[(-16+dx,-9,10.5),(-3+dx,.3,7.8),(x+dx,y,7.25),(15+dx,18,7.8)],black,.012)
-    px,py=8.1455,-2.4352;rod('V2 near streetlight mast',(px,py,0),(px,py,7.2),.055,steel,16)
+        # World-space poles run along the street beside the warehouse.
+        # R02's first span travelled almost sideways across the view and
+        # projected as a flat line at roof height. This near span recedes
+        # toward the measured utility-pole head, as the source does.
+        dx=(i-1.5)*.28;cable('V2 overhead power cable '+str(i),[(4.0+dx,-6,8.0),(4.5+dx,-2,7.6),(x+dx,y,7.25),(8.3+dx,18,7.8)],black,.012)
+    # Retain a real streetlight on the side verge without the unobserved
+    # enormous foreground arm which dominated the top-right of R02 S07.
+    px,py=10.8,8.0;rod('V2 near streetlight mast',(px,py,0),(px,py,7.2),.055,steel,16)
     cable('V2 streetlight curved arm',[(px,py,6.9),(px,py,7.25),(px-.55,py,7.45),(px-1.1,py,7.5)],steel,.055)
     box('V2 streetlight lamp head',(px-1.15,py,7.47),(.42,.20,.12),steel,.04)
     curb_red=material('V2 faded red curb paint',(.25,.045,.034),.9)

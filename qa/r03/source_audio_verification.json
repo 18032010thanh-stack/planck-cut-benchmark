@@ -1,0 +1,47 @@
+{
+  "status": "SUPPLIED_AUDIO_IDENTITY_AND_TIMING_VERIFIED",
+  "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "audio_path": "shared/audio/REFERENCE_AUDIO.m4a",
+  "audio_sha256": "920991e756ad45972bc2e731214ac6e107052752cef38a8fc9be766b1db50202",
+  "audio_bytes": 405547,
+  "packet_payload_hash": "SHA256=f7ba047c93d30e948f44305e006c7c5c7c10b0d03634a3d75e1b64ed61e38edd",
+  "timing": {
+    "all_packet_pts_dts_duration_and_sizes_identical": true,
+    "priming_side_data_identical": true,
+    "packet_count": 1077,
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "time_base": "1/44100",
+      "start_pts": 0,
+      "duration_ts": 1102848
+    },
+    "packet_timing_sha256": "57f764481f0a47154f656a7a45313f98e6f088a8627dc522ab2a2e2855d6faf3"
+  },
+  "reference_streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "nb_read_frames": "599",
+      "avg_frame_rate": "24/1",
+      "duration": "24.958333",
+      "sample_rate": null,
+      "channels": null
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "nb_read_frames": "1077",
+      "avg_frame_rate": "0/0",
+      "duration": "25.007891",
+      "sample_rate": "44100",
+      "channels": 2
+    }
+  ],
+  "limitation": "Identity and timing verification only; final rendered MP4 and direct listening remain required."
+}

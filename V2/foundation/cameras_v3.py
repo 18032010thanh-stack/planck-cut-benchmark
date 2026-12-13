@@ -13,8 +13,8 @@ import camera_motion_v3
 
 SHOTS = [
     ('S01',1,11),('S02',12,35),('S03',36,53),('S04',54,68),
-    ('S05',69,85),('S06',86,117),('S07',118,154),('S08',155,185),
-    ('S09',186,199),('S10',200,248),('S11',249,262),('S12',263,335),
+    ('S05',69,85),('S06',86,117),('S07',118,154),('S08',155,184),
+    ('S09',185,199),('S10',200,248),('S11',249,262),('S12',263,335),
     ('S13',336,366),('S14',367,413),('S15',414,432),('S16',433,445),
     ('S17',446,475),('S18',476,505),('S19',506,531),('S20',532,548),
     ('S21',549,564),('S22',565,581),('S23',582,599)]
@@ -36,7 +36,7 @@ def camera_spec(shot, frame):
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
                     roll=c['yaw_pitch_roll_radians'][2],status='Six measured building corners')
     if shot=='S09':
-        t=(frame-186)/13
+        t=(frame-185)/14
         y=-1.7+4.9*min(1,t/.62)
         return dict(position=(-2.65,y,1.65),target=(3.35,y-10,1.92),lens=26,
                     status='Observed outward-facing entry: camera retreats under raised shutter, road/trees remain behind actor')
@@ -45,8 +45,8 @@ def camera_spec(shot, frame):
         return dict(position=(-.2,1.6+.35*t,1.9),target=(.5,13,1.0),lens=22,
                     status='F220 actual ruin probe, small source-observed forward drift')
     if shot=='S11':
-        return dict(position=(.3,9.0,4.6),target=(-3.9,.2,.65),lens=25,
-                    status='F255 reference faces the shutter/left-wall corner from inside; reverse ruin direction corrected, native ground contact and R02 visual check required')
+        return dict(position=(1.5,8.0,3.5),target=(-3.7,.5,.8),lens=25,
+                    status='R03 shutter/left-wall view: seven actor sample rays clear of near-camera vines; actual visual comparison required')
     if shot in {'S12','S13'}:
         c=LAYOUT_DATA['shots']['S13_F358']
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
@@ -59,13 +59,13 @@ def camera_spec(shot, frame):
         return dict(position=(1.65,-.40,2.30),target=(3.2,-4.3,.25),lens=22,
                     status='F423 outward-open door foreground: camera below door top, road yaw corrected, original drawing anchors retained')
     if shot=='S16':
-        return dict(position=(2.05601328,-1.35063249,1.00341310),
-                    target=(-6.90400429,3.08786648,1.13687412),lens=22,roll=.02823811,
-                    status='F440 shutter right-edge/base line fit; close-up preserves facade side and source remote screen anchors')
+        return dict(position=(1.40,-1.35,1.00341310),
+                    target=(-6.60,4.65,1.13687412),lens=22,roll=.02823811,
+                    status='R03 physical facade coverage: left-edge rays now hit shutter; original remote anchors retained, actual render QA required')
     if shot=='S17':
         t=(frame-446)/29
-        return dict(position=(-1.2,-16.2+.4*t,.65),target=(-1.2,1.0,.65),lens=80,
-                    status='F461 native projection-calibrated distant reveal camera: preserve common car layout while restoring car/aperture ratio and front-pavement actor contact')
+        return dict(position=(-1.2,-5.5+.14*t,.65),target=(-1.2,1.0,.65),lens=27,
+                    status='R03 physical closer reveal: comparable facade angle without a foreground road strip; same real car layout, actual render QA required')
     if shot=='S18':
         t=(frame-489)/29
         return dict(position=(2.05,4.5+.22*t,1.75),target=(-2.8,18.5,2.10),lens=20.5,

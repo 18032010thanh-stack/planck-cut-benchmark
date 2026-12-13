@@ -21,21 +21,24 @@ def setup_lighting(state='clean',frame=358):
         if state in {'clean','reveal'}:
             # Rectangular window-light proxies are inside the apertures so
             # closed glass/steel does not incorrectly occlude the broad sky fill.
-            for yy in [3,7,11]:area('V2 broad window aperture fill',(3.85,yy,3.0),(-2,yy+1,1.4),85,3.5,color=(1,.985,.96))
-            area('V2 front indirect daylight fill',(0,.5,3.7),(0,12,1.7),90,5.5,color=(1,.99,.975))
+            for yy in [3,7,11]:area('V2 broad window aperture fill',(3.85,yy,3.0),(-2,yy+1,1.4),115,3.5,color=(1,.985,.96))
+            area('V2 front indirect daylight fill',(0,.5,3.7),(0,12,1.7),140,5.5,color=(1,.99,.975))
             # Every physical pendant has an illumination counterpart. Broad
             # reflected fills reveal dark gym/cloth without blowing the floor.
             for yy,xx in [(3.5,-1.9),(3.5,1.9),(10.35,-2.2),(17.3,-1.9),(17.3,1.9)]:
-                lamp=area('V2 pendant illumination',(xx,yy,4.02),(xx,yy,0),45,2,color=(1,.985,.96))
+                lamp=area('V2 pendant illumination',(xx,yy,4.02),(xx,yy,0),70,2,color=(1,.985,.96))
                 lamp.data.shape='RECTANGLE';lamp.data.size=2.1;lamp.data.size_y=.22
-            area('V4 rear soft reflected daylight',(0,13.1,3.75),(0,17.0,1.1),120,6.0,color=(1,.985,.96))
+            area('V4 rear soft reflected daylight',(0,13.1,3.75),(0,17.0,1.1),180,6.0,color=(1,.985,.96))
             # The R01 upward bounce and separate car reflection card produced
             # a white ceiling, chrome-looking paint and a round rear-wall spot.
             # Physical pendants and window fills now carry those reflections.
             if state=='reveal':area('V4 reveal distant sky fill',(-2,-8,7),(0,0,2.5),260,8)
     sun=bpy.data.lights.new('V2 directional afternoon sunlight','SUN');sun.energy=1.6 if state=='ruin' else 1.9 if state=='exterior' else .65;sun.angle=.045;o=bpy.data.objects.new(sun.name,sun);s.collection.objects.link(o);o.rotation_euler=Vector((-9,7,-10)).to_track_quat('-Z','Y').to_euler()
     if state=='ruin':
-        m=bpy.data.materials.new('V2 airborne dust volume');m.use_nodes=True;nd=m.node_tree.nodes;nd.clear();out=nd.new('ShaderNodeOutputMaterial');v=nd.new('ShaderNodeVolumePrincipled');v.inputs['Density'].default_value=.010;v.inputs['Color'].default_value=(.7,.66,.56,1);v.inputs['Anisotropy'].default_value=.30;m.node_tree.links.new(v.outputs['Volume'],out.inputs['Volume']);box('V2 restrained physical warehouse dust',(0,9,2.4),(7.9,17.8,4.7),m)
+        m=bpy.data.materials.new('V2 airborne dust volume');m.use_nodes=True;nd=m.node_tree.nodes;nd.clear();out=nd.new('ShaderNodeOutputMaterial');v=nd.new('ShaderNodeVolumePrincipled');v.inputs['Density'].default_value=.014;v.inputs['Color'].default_value=(.7,.66,.56,1);v.inputs['Anisotropy'].default_value=.42;m.node_tree.links.new(v.outputs['Volume'],out.inputs['Volume']);box('V2 restrained physical warehouse dust',(0,9,2.4),(7.9,17.8,4.7),m)
+        # Physical light through the authored opening creates the source's
+        # dusty shaft without a bright overlay or fake image plane.
+        area('R03 light through damaged roof aperture',(-.9,7.8,5.25),(-.5,9.3,.4),360,1.05,color=(1,.96,.87))
     return world
 
 def setup_park_fill():

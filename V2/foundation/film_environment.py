@@ -76,8 +76,11 @@ def build_park(shot='S02'):
     box('V2 park distant path',(0,8,.007),(80,2.5,.025),mats['pavement'])
     box('V2 park quiet road',(0,13,-.01),(90,5,.06),mats['asphalt'])
     plants=[]
-    for i,(x,y,h) in enumerate([(-3.1,9.0,12),(4.2,13.5,13),(-7,9,11),(6,11,12),(-10,18,13),(0,23,11),(12,19,12)]):
-        root,obs=import_asset('plane-tree' if i<5 else 'silver-birch',(x,y,0),target_height=h,rotation=.7*i)
+    for i,(x,y,h) in enumerate([(-3.1,9.0,10.5),(4.2,13.5,12),(-7,9,10),(6,11,10.5),(-10,18,11.5),(0,23,11),(12,19,11)]):
+        # Reuse the two licensed species in uneven depth layers. Five dense
+        # identical plane-tree crowns made every reverse look like the same
+        # dark hedge; birch gaps now admit the observed warm sky and branches.
+        root,obs=import_asset('plane-tree' if i in (0,2) else 'silver-birch',(x,y,0),target_height=h,rotation=.7*i)
         plants+=obs
     building=material('V2 park distant gray masonry',(.27,.29,.27),.9)
     trim=material('V2 park distant stone trim',(.43,.44,.40),.87)
@@ -193,11 +196,14 @@ def stage_cleanup_props(ruin):
     adjusted; later held-state cuts have explicit native keys below.
     """
     poses={
-        'lathe':(1.88747,9.19152,-1.56339,.97541,.005),
+        # The lathe's long bed follows the wall, with the controls facing the
+        # working aisle. R02 fitted only its screen rectangle and turned the
+        # whole bed end-on, hiding the kneeling operator behind its headstock.
+        'lathe':(1.70,11.70,-.12,.85,.005),
         'cover':(1.48910,8.19227,-.11034,1.04773,0),
         'engine':(2.30165,7.11397,-.31705,.792995,-.137),
         'flywheel':(.36959,10.27197,-.10377,.89843,-.047),
-        'window_equipment':(2.60960,8.17675,-.46360,1.097,.025),
+        'window_equipment':(3.02,9.90,-.14,.88,.025),
     }
     # The separately removable side wheel follows the original engine
     # transform, while retaining its independent frame311 visibility event.
@@ -206,11 +212,15 @@ def stage_cleanup_props(ruin):
     for name,(x,y,yaw,scale,z) in poses.items():
         root=ruin['cleanup_roots'][name]
         root.location=(x,y,z);root.rotation_euler.z=yaw;root.scale*=scale
-        root['staging_evidence']='qa/takeover/s12_layout_fit_candidate.json; numerical hypothesis, actual R02 required'
+        root['staging_evidence']='R03 structure-aware source layout; true machine long axis and work-side access preserved; GitHub visual verification required'
     bpy.context.view_layer.update();side.matrix_world=engine.matrix_world@relative
 
 def build_cleanup(shot):
-    scene=bpy.context.scene;mats=shell_materials();shell=build_shell(exterior=shot=='S09',material_set=mats)
+    scene=bpy.context.scene;mats=shell_materials()
+    # The reverse S11 camera sees the FRONT of the room. Omitting the facade
+    # created a literal hole to the sky behind the kneeling hero in R02.
+    # Build the same actual wall and closed shutter, never a backdrop plane.
+    shell=build_shell(exterior=shot in {'S09','S11'},material_set=mats)
     clean_copies=[]
     # Preserve the intact geometry/materials as an explicit state. Copies are
     # never visible simultaneously with the ruined shell surfaces.
@@ -220,11 +230,12 @@ def build_cleanup(shot):
         duplicate.name='RESTORED '+ob.name;clean_copies.append(duplicate)
     ruin=build_ruin(shell)
     stage_cleanup_props(ruin)
-    if shot=='S09':
-        surroundings=build_surroundings(True)
-        soften_foliage([o for root in surroundings for o in descendants(root)])
+    if shot in {'S09','S11'}:
+        if shot=='S09':
+            surroundings=build_surroundings(True)
+            soften_foliage([o for root in surroundings for o in descendants(root)])
         shutter=bpy.data.objects.get('V2 rolling shutter control')
-        if shutter:shutter.location.z=3.2
+        if shutter:shutter.location.z=3.2 if shot=='S09' else 0.0
         weathered=photographic_material('damaged_concrete_floor_03','V2 exposed entry worn masonry',2.2,.95,.025,tint=(.85,.88,.78),gray_range=(.18,.48),gray_input=(.015,.43))
         aged_shutter=photographic_material('damaged_concrete_floor_03','V2 abandoned shutter stained metal',1.6,.73,.012,gray_range=(.08,.24),gray_input=(.02,.50))
         for ob in shell['objects']:
@@ -291,19 +302,25 @@ def build_cleanup(shot):
         native_visibility([terrain],[(1,True),(282,True),(283,False),(599,False)])
     for index,root in enumerate(ruin['wrecks']):
         if index==0:
-            # Correct the source-facing long axis; keep floor contact after
-            # debris removal. Uniform scale preserves the licensed car shape.
-            x,y,yaw,scale,z=(-1.909128, 6.228943, 0.541886, 1.16, 0.026)
-            root.scale*=scale
-            start=Vector((x,y,z));finish=Vector((-2.65,3.30,.025))
+            # The near wreck is seen from its side/rear quarter, with its
+            # front pointing toward the left/front exit. A rectangle-only
+            # fit in R02 rotated its hood toward camera and enlarged it.
+            # Keep the licensed dimensions and stage its true long axis.
+            x,y,yaw,z=(-1.50,6.80,-1.12,.026)
+            start=Vector((x,y,z));finish=Vector((-2.65,3.20,.025))
             end=305
             move_keys(root,[(1,start),(299,start),(300,finish),(305,finish)])
-            angle_rows=[(1,yaw),(299,yaw),(300,0),(305,0)]
+            angle_rows=[(1,yaw),(299,yaw),(300,.03),(305,.03)]
+            root['r03_visible_long_axis']='Oblique transverse through299; aligned with front shutter exit300–305'
         else:
-            start=root.location.copy();end=307
-            mid=Vector((-1.35233,7.74766,.025));last=Vector((-3.75,4.9,.025))
+            start=root.location.copy();start.x=-1.55;end=307
+            # The sourced sedan uses front -Y. Its rear (+Y) must face the
+            # worker on screen-right while the car is pushed toward the left.
+            initial_yaw=-1.45
+            mid=Vector((-1.45,10.30,.025));last=Vector((-2.50,4.90,.025))
             move_keys(root,[(1,start),(299,start),(300,mid),(305,mid),(306,last),(307,last)])
-            angle_rows=[(1,root.rotation_euler.z),(299,root.rotation_euler.z),(300,3.20595),(305,3.20595),(306,3.65),(307,3.65)]
+            angle_rows=[(1,initial_yaw),(299,initial_yaw),(300,-1.45),(305,-1.45),(306,.15),(307,.15)]
+            root['r03_visible_long_axis']='Transverse side view300–305; foreground departing remnant306–307; absent308'
         for frame,angle in angle_rows:
             root.rotation_euler.z=angle;root.keyframe_insert('rotation_euler',frame=frame)
         for fc in root.animation_data.action.fcurves:

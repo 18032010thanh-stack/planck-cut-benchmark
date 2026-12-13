@@ -1,0 +1,2800 @@
+{
+  "validation": {
+    "status": "BUILD_ONLY_PASS_NO_RENDER",
+    "shots": [
+      {
+        "shot": "S04",
+        "range": [
+          54,
+          68
+        ],
+        "complete_native_actor_key_records": 15,
+        "build_wall_seconds": 0.899563804999616
+      },
+      {
+        "shot": "S13",
+        "range": [
+          336,
+          366
+        ],
+        "complete_native_actor_key_records": 31,
+        "build_wall_seconds": 12.80224744499992
+      }
+    ],
+    "source_snapshot_count": 30,
+    "new_ab_inputs_present": [
+      "V2/foundation/art_v3/poses_ab.py",
+      "V2/foundation/art_v3/pose_support.py",
+      "V2/foundation/art_v3/pose_support.json",
+      "V2/foundation/art_v3/hands.py",
+      "V2/foundation/art_v3/character_bible.json"
+    ],
+    "current_source_changed_after_build": [],
+    "png_count": 0,
+    "rendered_frames": [],
+    "receipt_sha256": "13b20020ff5bc032bc7f4625fbaeb514fac491a5ef9d72bb8a3a604fc6c9e8e8",
+    "runtime_archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "purpose": "Dependency/import/animation-key construction only; graphics and motion review still require GitHub render output"
+  },
+  "native_build_receipt": {
+    "schema": 1,
+    "started_utc": "2026-12-13T08:22:29.400961+00:00",
+    "scope": "SINGLE_V2_FOUNDATION",
+    "frames_requested": [
+      60,
+      338
+    ],
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "samples": 32,
+    "source_hashes": {
+      "V2/foundation/build_v3.py": "ca2fbdfc1ba01db72f3a050eb43a42b7caa6704bbf3c634f3b36e1835ad06d6b",
+      "V2/foundation/cameras_v3.py": "3c298ec67f7d49b847ddafd71396e86a9bf2228082d7dac563579abb60740f40",
+      "V2/foundation/camera_motion_v3.py": "dd651187876904a73f0e5b253ad3da7771dade2bb2220e62593d599aeb6ef14b",
+      "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+      "V2/foundation/opening_motion_v3.py": "136da6b541c14f3f9ba4462fc4b730cd160739ef17b96b733c88bb9622ae7f6c",
+      "V2/foundation/film_environment.py": "7eadc8b623bc53fdc1eb5fb14c7369733fc192ef4266fa02c586b0a7373e487f",
+      "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+      "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+      "V2/foundation/scene_lighting.py": "e01624becf7d18df36b3e57f2061b7e573a7890d01bf2056a588e90307e93448",
+      "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+      "V2/foundation/ruin_v3.py": "c7671dc3fc984ad9b46886c7844e446e8c21846607bd16b73272c925ddcc60c1",
+      "V2/foundation/exteriors_v3.py": "c7f6a0b750a256fa571d9c3bff4c10fddc987e820f4a1e9eb18c0df1df20f9b6",
+      "V2/foundation/interiors_v3.py": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+      "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+      "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+      "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+      "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+      "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+      "V2/foundation/art_v3/poses.py": "333647e50e983fc9892bfdb778686f68a9af935152ee189983ae0a55934dc54f",
+      "V2/foundation/art_v3/film_actors.py": "dc6b4eb861bb6342e57d65f2641b19e5933a1bbd7e471df14423263de770cc7e",
+      "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+      "V2/foundation/art_v3/views.py": "850834393ad82342df39333afab4b38f54342df074c05093a116c8dece3e986e",
+      "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+      "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+      "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+      "V2/foundation/art_v3/poses_ab.py": "455b65f8f86354c2d9c7c341571925effc9dc36c1e22a11c1c4090432d548b2f",
+      "V2/foundation/art_v3/pose_support.py": "ed346022f7a85f92d25375cc78f992b769e9e65e32c5a0bc0ffedeb93fdc2e2f",
+      "V2/foundation/art_v3/pose_support.json": "74bac0fae23d3688b4b3003e5c8d6ba350ff83fb7e9ed62dd26e8dcc8968f41f",
+      "V2/foundation/art_v3/hands.py": "c6c67d1d9d41caffd608ee6089ce343c7c5b0eff7bf1b48e91b28122556e0206",
+      "V2/foundation/art_v3/character_bible.json": "aa93b3e0c2dfea5a6c03b8178166607a08f2b89ea538282f741d8f17149d140e"
+    },
+    "shots": [
+      {
+        "shot": "S04",
+        "range": [
+          54,
+          68
+        ],
+        "environment_state": "PARK_NEW_FOUNDATION",
+        "camera_hypothesis": {
+          "position": [
+            0,
+            -7.5,
+            1.65
+          ],
+          "target": [
+            0,
+            2,
+            2.6
+          ],
+          "lens": 42,
+          "focus": 3.15,
+          "aperture": 1.4,
+          "status": "New park background; drawn actors use measured screen anchors"
+        },
+        "camera_motion_evidence": null,
+        "actor_frame_records": [
+          {
+            "frame": 54,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 55,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 56,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 57,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 58,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 59,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 60,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 61,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 62,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 63,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 64,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 65,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 66,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 67,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 68,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S04_DISMISS",
+                "drawing_root": "V2 ART3 HERO DISMISS CONTROLS",
+                "depth_m": 3.1500000953674316,
+                "source_canvas_bbox": null,
+                "target_canvas_bbox": null,
+                "native_curves": 47,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": null,
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": false,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          }
+        ],
+        "render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 32,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 32,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "quality_status": "TECHNICAL_BUILD_ONLY_NOT_VISUAL_PASS",
+        "build_wall_seconds": 0.899563804999616
+      },
+      {
+        "shot": "S13",
+        "range": [
+          336,
+          366
+        ],
+        "environment_state": "RUIN_TO_RENOVATED_NATIVE_STATES",
+        "camera_hypothesis": {
+          "position": [
+            -0.0929857246805167,
+            1.9208396364096305,
+            1.584876239510243
+          ],
+          "target": [
+            0.21385802616561866,
+            11.915373657410766,
+            1.461845285610216
+          ],
+          "lens": 15.73616958797578,
+          "roll": -0.003152198729845608,
+          "status": "Six measured interior corners; shared cleanup/repair camera"
+        },
+        "camera_motion_evidence": null,
+        "actor_frame_records": [
+          {
+            "frame": 336,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_BEAM",
+                "drawing_root": "V2 ART3 AB BEAMDANGLE 336 CONTROLS",
+                "depth_m": 7.5596013457398215,
+                "source_canvas_bbox": [
+                  65.99999923204626,
+                  6.000039785479373,
+                  158.00000791232551,
+                  383.99997902586966
+                ],
+                "target_canvas_bbox": [
+                  168.0,
+                  255.0,
+                  60.0,
+                  112.0
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  81,
+                  147,
+                  211,
+                  147
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.5027825832366943,
+                    9.567421913146973,
+                    4.798940181732178
+                  ],
+                  [
+                    -0.8200430274009705,
+                    9.546486854553223,
+                    4.801093101501465
+                  ]
+                ],
+                "airborne": true,
+                "contact_world_anchor": [
+                  -1.147426724433899,
+                  9.541068077087402,
+                  3.5443642139434814
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "suspended legs",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.1662274599075317,
+                    9.555161476135254,
+                    4.642382621765137
+                  ],
+                  "elbow_far": [
+                    -1.4602141380310059,
+                    9.563658714294434,
+                    4.599423885345459
+                  ],
+                  "elbow_near": [
+                    -0.8667413592338562,
+                    9.54539680480957,
+                    4.596041202545166
+                  ],
+                  "foot_far": [
+                    -1.3418322801589966,
+                    9.547417640686035,
+                    3.575275182723999
+                  ],
+                  "foot_near": [
+                    -0.9846778512001038,
+                    9.536336898803711,
+                    3.5658934116363525
+                  ],
+                  "head": [
+                    -1.1679322719573975,
+                    9.56278133392334,
+                    5.2570905685424805
+                  ],
+                  "hip": [
+                    -1.1651346683502197,
+                    9.550277709960938,
+                    4.2483391761779785
+                  ],
+                  "knee_far": [
+                    -1.274549126625061,
+                    9.549752235412598,
+                    3.9327564239501953
+                  ],
+                  "knee_near": [
+                    -1.0644171237945557,
+                    9.543049812316895,
+                    3.9124033451080322
+                  ],
+                  "neck": [
+                    -1.1672037839889526,
+                    9.559524536132812,
+                    4.994394779205322
+                  ],
+                  "shoulder_far": [
+                    -1.340179443359375,
+                    9.56334114074707,
+                    4.8730082511901855
+                  ],
+                  "shoulder_near": [
+                    -0.9883059859275818,
+                    9.552552223205566,
+                    4.874117851257324
+                  ],
+                  "wrist_far": [
+                    -1.5027825832366943,
+                    9.567421913146973,
+                    4.798940181732178
+                  ],
+                  "wrist_near": [
+                    -0.8200430274009705,
+                    9.546486854553223,
+                    4.801093101501465
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "both hands supported on top of front beam",
+                "support_world_anchor": [
+                  -1.1666646003723145,
+                  9.55711555480957,
+                  4.799999713897705
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 337,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_BEAM",
+                "drawing_root": "V2 ART3 AB BEAMDANGLE 336 CONTROLS",
+                "depth_m": 7.5596013457398215,
+                "source_canvas_bbox": [
+                  65.99999923204626,
+                  6.000039785479373,
+                  158.00000791232551,
+                  383.99997902586966
+                ],
+                "target_canvas_bbox": [
+                  168,
+                  255,
+                  60,
+                  112
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  81,
+                  147,
+                  211,
+                  147
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.5027825832366943,
+                    9.567421913146973,
+                    4.798940181732178
+                  ],
+                  [
+                    -0.8200430274009705,
+                    9.546486854553223,
+                    4.801093101501465
+                  ]
+                ],
+                "airborne": true,
+                "contact_world_anchor": [
+                  -1.147426724433899,
+                  9.541068077087402,
+                  3.5443642139434814
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "suspended legs",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.1662274599075317,
+                    9.555161476135254,
+                    4.642382621765137
+                  ],
+                  "elbow_far": [
+                    -1.4602141380310059,
+                    9.563658714294434,
+                    4.599423885345459
+                  ],
+                  "elbow_near": [
+                    -0.8667413592338562,
+                    9.54539680480957,
+                    4.596041202545166
+                  ],
+                  "foot_far": [
+                    -1.3418322801589966,
+                    9.547417640686035,
+                    3.575275182723999
+                  ],
+                  "foot_near": [
+                    -0.9846778512001038,
+                    9.536336898803711,
+                    3.5658934116363525
+                  ],
+                  "head": [
+                    -1.1679322719573975,
+                    9.56278133392334,
+                    5.2570905685424805
+                  ],
+                  "hip": [
+                    -1.1651346683502197,
+                    9.550277709960938,
+                    4.2483391761779785
+                  ],
+                  "knee_far": [
+                    -1.274549126625061,
+                    9.549752235412598,
+                    3.9327564239501953
+                  ],
+                  "knee_near": [
+                    -1.0644171237945557,
+                    9.543049812316895,
+                    3.9124033451080322
+                  ],
+                  "neck": [
+                    -1.1672037839889526,
+                    9.559524536132812,
+                    4.994394779205322
+                  ],
+                  "shoulder_far": [
+                    -1.340179443359375,
+                    9.56334114074707,
+                    4.8730082511901855
+                  ],
+                  "shoulder_near": [
+                    -0.9883059859275818,
+                    9.552552223205566,
+                    4.874117851257324
+                  ],
+                  "wrist_far": [
+                    -1.5027825832366943,
+                    9.567421913146973,
+                    4.798940181732178
+                  ],
+                  "wrist_near": [
+                    -0.8200430274009705,
+                    9.546486854553223,
+                    4.801093101501465
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "both hands supported on top of front beam",
+                "support_world_anchor": [
+                  -1.1666646003723145,
+                  9.55711555480957,
+                  4.799999713897705
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 338,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_BEAM_CROUCH",
+                "drawing_root": "V2 ART3 AB BEAMCROUCH 338 CONTROLS",
+                "depth_m": 7.065958125472154,
+                "source_canvas_bbox": [
+                  90.0000058614701,
+                  0.6801293912781716,
+                  127.99999565539221,
+                  285.3198924537955
+                ],
+                "target_canvas_bbox": [
+                  202,
+                  211,
+                  45,
+                  74
+                ],
+                "native_curves": 34,
+                "grip_canvas_anchors": [
+                  175,
+                  204,
+                  207,
+                  209
+                ],
+                "grip_world_anchors": [
+                  [
+                    -0.5603899359703064,
+                    9.048739433288574,
+                    5.137141704559326
+                  ],
+                  [
+                    -0.42064541578292847,
+                    9.04418659210205,
+                    5.115747928619385
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.5070274472236633,
+                  9.042749404907227,
+                  4.783592700958252
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "seat and planted foot on beam",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -0.7661079168319702,
+                    9.057519912719727,
+                    5.337369918823242
+                  ],
+                  "elbow_far": [
+                    -0.7134115695953369,
+                    9.0545072555542,
+                    5.223997116088867
+                  ],
+                  "elbow_near": [
+                    -0.6129046678543091,
+                    9.050941467285156,
+                    5.185011863708496
+                  ],
+                  "foot_far": [
+                    -0.49838200211524963,
+                    9.042860984802246,
+                    4.814188003540039
+                  ],
+                  "foot_near": [
+                    -0.4285278916358948,
+                    9.040664672851562,
+                    4.810041427612305
+                  ],
+                  "head": [
+                    -0.7412130832672119,
+                    9.062508583068848,
+                    5.8047051429748535
+                  ],
+                  "hip": [
+                    -0.8435781598091125,
+                    9.055004119873047,
+                    4.939739227294922
+                  ],
+                  "knee_far": [
+                    -0.5210312008857727,
+                    9.047210693359375,
+                    5.111064434051514
+                  ],
+                  "knee_near": [
+                    -0.5776445865631104,
+                    9.048355102539062,
+                    5.062850475311279
+                  ],
+                  "neck": [
+                    -0.7405712008476257,
+                    9.059639930725098,
+                    5.5732622146606445
+                  ],
+                  "shoulder_far": [
+                    -0.8188527822494507,
+                    9.060750007629395,
+                    5.468210220336914
+                  ],
+                  "shoulder_near": [
+                    -0.6834491491317749,
+                    9.056221961975098,
+                    5.438068866729736
+                  ],
+                  "wrist_far": [
+                    -0.5603899359703064,
+                    9.048739433288574,
+                    5.137141704559326
+                  ],
+                  "wrist_near": [
+                    -0.42064541578292847,
+                    9.04418659210205,
+                    5.115747928619385
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "seat supported on beam upper surface",
+                "support_world_anchor": [
+                  -0.843190610408783,
+                  9.053272247314453,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 339,
+            "actors": []
+          },
+          {
+            "frame": 340,
+            "actors": []
+          },
+          {
+            "frame": 341,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REAR_ROOF",
+                "drawing_root": "V2 ART3 AB BEAMCROUCH 341 CONTROLS",
+                "depth_m": 14.153512039025731,
+                "source_canvas_bbox": [
+                  90.0000058614701,
+                  0.6801293912781716,
+                  127.99999565539221,
+                  285.3198924537955
+                ],
+                "target_canvas_bbox": [
+                  204,
+                  342,
+                  35,
+                  38
+                ],
+                "native_curves": 34,
+                "grip_canvas_anchors": [
+                  175,
+                  204,
+                  207,
+                  209
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.2098331451416016,
+                    16.160226821899414,
+                    5.146782875061035
+                  ],
+                  [
+                    -1.0660923719406128,
+                    16.15554428100586,
+                    5.124777317047119
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.154944658279419,
+                  16.15406608581543,
+                  4.78312349319458
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "seat and planted foot on beam",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.421433925628662,
+                    16.16925811767578,
+                    5.352736949920654
+                  ],
+                  "elbow_far": [
+                    -1.3672306537628174,
+                    16.16615867614746,
+                    5.236121654510498
+                  ],
+                  "elbow_near": [
+                    -1.2638496160507202,
+                    16.162492752075195,
+                    5.196022033691406
+                  ],
+                  "foot_far": [
+                    -1.1460520029067993,
+                    16.1541805267334,
+                    4.81459379196167
+                  ],
+                  "foot_near": [
+                    -1.0742002725601196,
+                    16.15192222595215,
+                    4.810328483581543
+                  ],
+                  "head": [
+                    -1.3958271741867065,
+                    16.17439079284668,
+                    5.833436012268066
+                  ],
+                  "hip": [
+                    -1.5011193752288818,
+                    16.166671752929688,
+                    4.943735122680664
+                  ],
+                  "knee_far": [
+                    -1.1693488359451294,
+                    16.158655166625977,
+                    5.119960308074951
+                  ],
+                  "knee_near": [
+                    -1.2275811433792114,
+                    16.159832000732422,
+                    5.070366859436035
+                  ],
+                  "neck": [
+                    -1.3951668739318848,
+                    16.17144012451172,
+                    5.595374584197998
+                  ],
+                  "shoulder_far": [
+                    -1.475687026977539,
+                    16.17258071899414,
+                    5.487318515777588
+                  ],
+                  "shoulder_near": [
+                    -1.3364113569259644,
+                    16.167922973632812,
+                    5.456315517425537
+                  ],
+                  "wrist_far": [
+                    -1.2098331451416016,
+                    16.160226821899414,
+                    5.146782875061035
+                  ],
+                  "wrist_near": [
+                    -1.0660923719406128,
+                    16.15554428100586,
+                    5.124777317047119
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "seat supported on beam upper surface",
+                "support_world_anchor": [
+                  -1.500720739364624,
+                  16.164888381958008,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 342,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REAR_ROOF",
+                "drawing_root": "V2 ART3 AB BEAMCROUCH 341 CONTROLS",
+                "depth_m": 14.153512039025731,
+                "source_canvas_bbox": [
+                  90.0000058614701,
+                  0.6801293912781716,
+                  127.99999565539221,
+                  285.3198924537955
+                ],
+                "target_canvas_bbox": [
+                  204,
+                  342,
+                  35,
+                  38
+                ],
+                "native_curves": 34,
+                "grip_canvas_anchors": [
+                  175,
+                  204,
+                  207,
+                  209
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.2098331451416016,
+                    16.160226821899414,
+                    5.146782875061035
+                  ],
+                  [
+                    -1.0660923719406128,
+                    16.15554428100586,
+                    5.124777317047119
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.154944658279419,
+                  16.15406608581543,
+                  4.78312349319458
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "seat and planted foot on beam",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.421433925628662,
+                    16.16925811767578,
+                    5.352736949920654
+                  ],
+                  "elbow_far": [
+                    -1.3672306537628174,
+                    16.16615867614746,
+                    5.236121654510498
+                  ],
+                  "elbow_near": [
+                    -1.2638496160507202,
+                    16.162492752075195,
+                    5.196022033691406
+                  ],
+                  "foot_far": [
+                    -1.1460520029067993,
+                    16.1541805267334,
+                    4.81459379196167
+                  ],
+                  "foot_near": [
+                    -1.0742002725601196,
+                    16.15192222595215,
+                    4.810328483581543
+                  ],
+                  "head": [
+                    -1.3958271741867065,
+                    16.17439079284668,
+                    5.833436012268066
+                  ],
+                  "hip": [
+                    -1.5011193752288818,
+                    16.166671752929688,
+                    4.943735122680664
+                  ],
+                  "knee_far": [
+                    -1.1693488359451294,
+                    16.158655166625977,
+                    5.119960308074951
+                  ],
+                  "knee_near": [
+                    -1.2275811433792114,
+                    16.159832000732422,
+                    5.070366859436035
+                  ],
+                  "neck": [
+                    -1.3951668739318848,
+                    16.17144012451172,
+                    5.595374584197998
+                  ],
+                  "shoulder_far": [
+                    -1.475687026977539,
+                    16.17258071899414,
+                    5.487318515777588
+                  ],
+                  "shoulder_near": [
+                    -1.3364113569259644,
+                    16.167922973632812,
+                    5.456315517425537
+                  ],
+                  "wrist_far": [
+                    -1.2098331451416016,
+                    16.160226821899414,
+                    5.146782875061035
+                  ],
+                  "wrist_near": [
+                    -1.0660923719406128,
+                    16.15554428100586,
+                    5.124777317047119
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "seat supported on beam upper surface",
+                "support_world_anchor": [
+                  -1.500720739364624,
+                  16.164888381958008,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 343,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_HANG",
+                "drawing_root": "V2 ART3 HERO WORK HANG 343 CONTROLS",
+                "depth_m": 13.457936215622082,
+                "source_canvas_bbox": [
+                  29.999997228217495,
+                  -3.9999510663200795,
+                  149.22222881271776,
+                  376.23435879755397
+                ],
+                "target_canvas_bbox": [
+                  202,
+                  373,
+                  37,
+                  67
+                ],
+                "native_curves": 27,
+                "grip_canvas_anchors": [
+                  109.0,
+                  4.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.2511272430419922,
+                    15.46126937866211,
+                    4.800000190734863
+                  ]
+                ],
+                "airborne": true,
+                "contact_world_anchor": [
+                  -1.3823342323303223,
+                  15.439563751220703,
+                  2.7094388008117676
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "raised hand on roof beam",
+                "support_world_anchor": [
+                  -1.2511272430419922,
+                  15.46126937866211,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 344,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_HANG",
+                "drawing_root": "V2 ART3 HERO WORK HANG 343 CONTROLS",
+                "depth_m": 13.457936215622082,
+                "source_canvas_bbox": [
+                  29.999997228217495,
+                  -3.9999510663200795,
+                  149.22222881271776,
+                  376.23435879755397
+                ],
+                "target_canvas_bbox": [
+                  202.0,
+                  373.0,
+                  37.0,
+                  67.0
+                ],
+                "native_curves": 27,
+                "grip_canvas_anchors": [
+                  109.0,
+                  4.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.2511272430419922,
+                    15.46126937866211,
+                    4.800000190734863
+                  ]
+                ],
+                "airborne": true,
+                "contact_world_anchor": [
+                  -1.3823342323303223,
+                  15.439563751220703,
+                  2.7094388008117676
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "raised hand on roof beam",
+                "support_world_anchor": [
+                  -1.2511272430419922,
+                  15.46126937866211,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 345,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_HANG",
+                "drawing_root": "V2 ART3 HERO WORK HANG 343 CONTROLS",
+                "depth_m": 13.457936215622082,
+                "source_canvas_bbox": [
+                  29.999997228217495,
+                  -3.9999510663200795,
+                  149.22222881271776,
+                  376.23435879755397
+                ],
+                "target_canvas_bbox": [
+                  202,
+                  373,
+                  37,
+                  67
+                ],
+                "native_curves": 27,
+                "grip_canvas_anchors": [
+                  109.0,
+                  4.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -1.2511272430419922,
+                    15.46126937866211,
+                    4.800000190734863
+                  ]
+                ],
+                "airborne": true,
+                "contact_world_anchor": [
+                  -1.3823342323303223,
+                  15.439563751220703,
+                  2.7094388008117676
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "raised hand on roof beam",
+                "support_world_anchor": [
+                  -1.2511272430419922,
+                  15.46126937866211,
+                  4.800000190734863
+                ]
+              }
+            ]
+          },
+          {
+            "frame": 346,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR_KNEEL",
+                "drawing_root": "V2 ART3 AB REPAIRKNEEL 346 CONTROLS",
+                "depth_m": 9.91343705145298,
+                "source_canvas_bbox": [
+                  60.130857803905826,
+                  10.000048830690332,
+                  194.85351351364062,
+                  348.4999622720783
+                ],
+                "target_canvas_bbox": [
+                  220,
+                  487,
+                  28,
+                  55
+                ],
+                "native_curves": 33,
+                "grip_canvas_anchors": [
+                  185,
+                  243,
+                  214,
+                  247
+                ],
+                "grip_world_anchors": [
+                  [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.6257266402244568,
+                  11.8366060256958,
+                  0.005000052973628044
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "one rear knee and front planted foot",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -0.6351442337036133,
+                    11.845614433288574,
+                    0.713305652141571
+                  ],
+                  "elbow_far": [
+                    -0.7094276547431946,
+                    11.846790313720703,
+                    0.6235973834991455
+                  ],
+                  "elbow_near": [
+                    -0.45227307081222534,
+                    11.838813781738281,
+                    0.6169520020484924
+                  ],
+                  "foot_far": [
+                    -0.8903653621673584,
+                    11.844949722290039,
+                    0.02280592918395996
+                  ],
+                  "foot_near": [
+                    -0.33158546686172485,
+                    11.828734397888184,
+                    0.0991295725107193
+                  ],
+                  "head": [
+                    -0.6511774659156799,
+                    11.851107597351074,
+                    1.1196156740188599
+                  ],
+                  "hip": [
+                    -0.6603824496269226,
+                    11.84262466430664,
+                    0.40752342343330383
+                  ],
+                  "knee_far": [
+                    -0.8463805317878723,
+                    11.8468599319458,
+                    0.2876383662223816
+                  ],
+                  "knee_near": [
+                    -0.5364128947257996,
+                    11.834418296813965,
+                    0.05001864954829216
+                  ],
+                  "neck": [
+                    -0.6283217668533325,
+                    11.848204612731934,
+                    0.9407399296760559
+                  ],
+                  "shoulder_far": [
+                    -0.7771057486534119,
+                    11.851527214050293,
+                    0.8396125435829163
+                  ],
+                  "shoulder_near": [
+                    -0.5161522030830383,
+                    11.84311294555664,
+                    0.8068828582763672
+                  ],
+                  "wrist_far": [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  "wrist_near": [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 347,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR_KNEEL",
+                "drawing_root": "V2 ART3 AB REPAIRKNEEL 346 CONTROLS",
+                "depth_m": 9.91343705145298,
+                "source_canvas_bbox": [
+                  60.130857803905826,
+                  10.000048830690332,
+                  194.85351351364062,
+                  348.4999622720783
+                ],
+                "target_canvas_bbox": [
+                  220.0,
+                  487.0,
+                  28.0,
+                  55.0
+                ],
+                "native_curves": 33,
+                "grip_canvas_anchors": [
+                  185,
+                  243,
+                  214,
+                  247
+                ],
+                "grip_world_anchors": [
+                  [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.6257266402244568,
+                  11.8366060256958,
+                  0.005000052973628044
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "one rear knee and front planted foot",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -0.6351442337036133,
+                    11.845614433288574,
+                    0.713305652141571
+                  ],
+                  "elbow_far": [
+                    -0.7094276547431946,
+                    11.846790313720703,
+                    0.6235973834991455
+                  ],
+                  "elbow_near": [
+                    -0.45227307081222534,
+                    11.838813781738281,
+                    0.6169520020484924
+                  ],
+                  "foot_far": [
+                    -0.8903653621673584,
+                    11.844949722290039,
+                    0.02280592918395996
+                  ],
+                  "foot_near": [
+                    -0.33158546686172485,
+                    11.828734397888184,
+                    0.0991295725107193
+                  ],
+                  "head": [
+                    -0.6511774659156799,
+                    11.851107597351074,
+                    1.1196156740188599
+                  ],
+                  "hip": [
+                    -0.6603824496269226,
+                    11.84262466430664,
+                    0.40752342343330383
+                  ],
+                  "knee_far": [
+                    -0.8463805317878723,
+                    11.8468599319458,
+                    0.2876383662223816
+                  ],
+                  "knee_near": [
+                    -0.5364128947257996,
+                    11.834418296813965,
+                    0.05001864954829216
+                  ],
+                  "neck": [
+                    -0.6283217668533325,
+                    11.848204612731934,
+                    0.9407399296760559
+                  ],
+                  "shoulder_far": [
+                    -0.7771057486534119,
+                    11.851527214050293,
+                    0.8396125435829163
+                  ],
+                  "shoulder_near": [
+                    -0.5161522030830383,
+                    11.84311294555664,
+                    0.8068828582763672
+                  ],
+                  "wrist_far": [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  "wrist_near": [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 348,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR_KNEEL",
+                "drawing_root": "V2 ART3 AB REPAIRKNEEL 346 CONTROLS",
+                "depth_m": 9.91343705145298,
+                "source_canvas_bbox": [
+                  60.130857803905826,
+                  10.000048830690332,
+                  194.85351351364062,
+                  348.4999622720783
+                ],
+                "target_canvas_bbox": [
+                  220,
+                  487,
+                  28,
+                  55
+                ],
+                "native_curves": 33,
+                "grip_canvas_anchors": [
+                  185,
+                  243,
+                  214,
+                  247
+                ],
+                "grip_world_anchors": [
+                  [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.6257266402244568,
+                  11.8366060256958,
+                  0.005000052973628044
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "one rear knee and front planted foot",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -0.6351442337036133,
+                    11.845614433288574,
+                    0.713305652141571
+                  ],
+                  "elbow_far": [
+                    -0.7094276547431946,
+                    11.846790313720703,
+                    0.6235973834991455
+                  ],
+                  "elbow_near": [
+                    -0.45227307081222534,
+                    11.838813781738281,
+                    0.6169520020484924
+                  ],
+                  "foot_far": [
+                    -0.8903653621673584,
+                    11.844949722290039,
+                    0.02280592918395996
+                  ],
+                  "foot_near": [
+                    -0.33158546686172485,
+                    11.828734397888184,
+                    0.0991295725107193
+                  ],
+                  "head": [
+                    -0.6511774659156799,
+                    11.851107597351074,
+                    1.1196156740188599
+                  ],
+                  "hip": [
+                    -0.6603824496269226,
+                    11.84262466430664,
+                    0.40752342343330383
+                  ],
+                  "knee_far": [
+                    -0.8463805317878723,
+                    11.8468599319458,
+                    0.2876383662223816
+                  ],
+                  "knee_near": [
+                    -0.5364128947257996,
+                    11.834418296813965,
+                    0.05001864954829216
+                  ],
+                  "neck": [
+                    -0.6283217668533325,
+                    11.848204612731934,
+                    0.9407399296760559
+                  ],
+                  "shoulder_far": [
+                    -0.7771057486534119,
+                    11.851527214050293,
+                    0.8396125435829163
+                  ],
+                  "shoulder_near": [
+                    -0.5161522030830383,
+                    11.84311294555664,
+                    0.8068828582763672
+                  ],
+                  "wrist_far": [
+                    -0.5337305068969727,
+                    11.838971138000488,
+                    0.42656320333480835
+                  ],
+                  "wrist_near": [
+                    -0.42561838030815125,
+                    11.835472106933594,
+                    0.41199180483818054
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 349,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REPAIR 349 CONTROLS",
+                "depth_m": 15.339142966538994,
+                "source_canvas_bbox": [
+                  27.00000632492325,
+                  3.0000965240270148,
+                  142.9999898733984,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  269,
+                  467,
+                  27,
+                  51
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  40.0,
+                  36.0,
+                  158.0,
+                  36.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    0.5422636866569519,
+                    17.250377655029297,
+                    1.707474708557129
+                  ],
+                  [
+                    1.1297767162322998,
+                    17.232362747192383,
+                    1.7093274593353271
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  0.860660195350647,
+                  17.21964454650879,
+                  0.005000202916562557
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 350,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REPAIR 349 CONTROLS",
+                "depth_m": 15.339142966538994,
+                "source_canvas_bbox": [
+                  27.00000632492325,
+                  3.0000965240270148,
+                  142.9999898733984,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  269.0,
+                  467.0,
+                  27.0,
+                  51.0
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  40.0,
+                  36.0,
+                  158.0,
+                  36.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    0.5422636866569519,
+                    17.250377655029297,
+                    1.707474708557129
+                  ],
+                  [
+                    1.1297767162322998,
+                    17.232362747192383,
+                    1.7093274593353271
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  0.860660195350647,
+                  17.21964454650879,
+                  0.005000202916562557
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 351,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REPAIR 349 CONTROLS",
+                "depth_m": 15.339142966538994,
+                "source_canvas_bbox": [
+                  27.00000632492325,
+                  3.0000965240270148,
+                  142.9999898733984,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  269,
+                  467,
+                  27,
+                  51
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  40.0,
+                  36.0,
+                  158.0,
+                  36.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    0.5422636866569519,
+                    17.250377655029297,
+                    1.707474708557129
+                  ],
+                  [
+                    1.1297767162322998,
+                    17.232362747192383,
+                    1.7093274593353271
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  0.860660195350647,
+                  17.21964454650879,
+                  0.005000202916562557
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 352,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_FLOOR_REPAIR",
+                "drawing_root": "V2 ART3 AB FRONTKNEEL 352 CONTROLS",
+                "depth_m": 9.689120388004554,
+                "source_canvas_bbox": [
+                  54.00000385764133,
+                  5.959607742327421,
+                  173.5390616310271,
+                  322.7689369593685
+                ],
+                "target_canvas_bbox": [
+                  158,
+                  486,
+                  35,
+                  58
+                ],
+                "native_curves": 41,
+                "grip_canvas_anchors": [
+                  81,
+                  225,
+                  171,
+                  236
+                ],
+                "grip_world_anchors": [
+                  [
+                    -2.2215802669525146,
+                    11.666156768798828,
+                    0.4107411801815033
+                  ],
+                  [
+                    -1.8482128381729126,
+                    11.654146194458008,
+                    0.3662818670272827
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.955036997795105,
+                  11.652978897094727,
+                  0.00500014703720808
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "rear knee and front planted foot behind tub",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.981749176979065,
+                    11.661917686462402,
+                    0.6645738482475281
+                  ],
+                  "elbow_far": [
+                    -2.2055439949035645,
+                    11.668115615844727,
+                    0.6099336743354797
+                  ],
+                  "elbow_near": [
+                    -1.7699123620986938,
+                    11.65394115447998,
+                    0.5449269413948059
+                  ],
+                  "foot_far": [
+                    -2.2370641231536865,
+                    11.661728858947754,
+                    0.012408382259309292
+                  ],
+                  "foot_near": [
+                    -1.652492880821228,
+                    11.644570350646973,
+                    0.07648360729217529
+                  ],
+                  "head": [
+                    -2.0327341556549072,
+                    11.66889476776123,
+                    1.1041849851608276
+                  ],
+                  "hip": [
+                    -1.9642287492752075,
+                    11.657243728637695,
+                    0.3285769522190094
+                  ],
+                  "knee_far": [
+                    -2.1298258304595947,
+                    11.66104507446289,
+                    0.2243349254131317
+                  ],
+                  "knee_near": [
+                    -1.8473154306411743,
+                    11.650135040283203,
+                    0.04267895594239235
+                  ],
+                  "neck": [
+                    -1.9947543144226074,
+                    11.66481876373291,
+                    0.8678235411643982
+                  ],
+                  "shoulder_far": [
+                    -2.143843412399292,
+                    11.668471336364746,
+                    0.7926751375198364
+                  ],
+                  "shoulder_near": [
+                    -1.8286278247833252,
+                    11.658653259277344,
+                    0.7812228798866272
+                  ],
+                  "wrist_far": [
+                    -2.2215802669525146,
+                    11.666156768798828,
+                    0.4107411801815033
+                  ],
+                  "wrist_near": [
+                    -1.8482128381729126,
+                    11.654146194458008,
+                    0.3662818670272827
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 353,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_FLOOR_REPAIR",
+                "drawing_root": "V2 ART3 AB FRONTKNEEL 352 CONTROLS",
+                "depth_m": 9.689120388004554,
+                "source_canvas_bbox": [
+                  54.00000385764133,
+                  5.959607742327421,
+                  173.5390616310271,
+                  322.7689369593685
+                ],
+                "target_canvas_bbox": [
+                  158,
+                  486,
+                  35,
+                  58
+                ],
+                "native_curves": 41,
+                "grip_canvas_anchors": [
+                  81,
+                  225,
+                  171,
+                  236
+                ],
+                "grip_world_anchors": [
+                  [
+                    -2.2215802669525146,
+                    11.666156768798828,
+                    0.4107411801815033
+                  ],
+                  [
+                    -1.8482128381729126,
+                    11.654146194458008,
+                    0.3662818670272827
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.955036997795105,
+                  11.652978897094727,
+                  0.00500014703720808
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "rear knee and front planted foot behind tub",
+                "construction_world_landmarks": {
+                  "chest": [
+                    -1.981749176979065,
+                    11.661917686462402,
+                    0.6645738482475281
+                  ],
+                  "elbow_far": [
+                    -2.2055439949035645,
+                    11.668115615844727,
+                    0.6099336743354797
+                  ],
+                  "elbow_near": [
+                    -1.7699123620986938,
+                    11.65394115447998,
+                    0.5449269413948059
+                  ],
+                  "foot_far": [
+                    -2.2370641231536865,
+                    11.661728858947754,
+                    0.012408382259309292
+                  ],
+                  "foot_near": [
+                    -1.652492880821228,
+                    11.644570350646973,
+                    0.07648360729217529
+                  ],
+                  "head": [
+                    -2.0327341556549072,
+                    11.66889476776123,
+                    1.1041849851608276
+                  ],
+                  "hip": [
+                    -1.9642287492752075,
+                    11.657243728637695,
+                    0.3285769522190094
+                  ],
+                  "knee_far": [
+                    -2.1298258304595947,
+                    11.66104507446289,
+                    0.2243349254131317
+                  ],
+                  "knee_near": [
+                    -1.8473154306411743,
+                    11.650135040283203,
+                    0.04267895594239235
+                  ],
+                  "neck": [
+                    -1.9947543144226074,
+                    11.66481876373291,
+                    0.8678235411643982
+                  ],
+                  "shoulder_far": [
+                    -2.143843412399292,
+                    11.668471336364746,
+                    0.7926751375198364
+                  ],
+                  "shoulder_near": [
+                    -1.8286278247833252,
+                    11.658653259277344,
+                    0.7812228798866272
+                  ],
+                  "wrist_far": [
+                    -2.2215802669525146,
+                    11.666156768798828,
+                    0.4107411801815033
+                  ],
+                  "wrist_near": [
+                    -1.8482128381729126,
+                    11.654146194458008,
+                    0.3662818670272827
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 354,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_LEFT_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REARRAISE 354 CONTROLS",
+                "depth_m": 10.578779689292878,
+                "source_canvas_bbox": [
+                  -1.0000093497115472,
+                  3.0000965240270148,
+                  202.00000418565526,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  139,
+                  461,
+                  33,
+                  76
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  11.0,
+                  95.0,
+                  191.0,
+                  95.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -3.108956813812256,
+                    12.596364974975586,
+                    1.4521909952163696
+                  ],
+                  [
+                    -2.187901020050049,
+                    12.568123817443848,
+                    1.4550954103469849
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -2.6341772079467773,
+                  12.563974380493164,
+                  0.005000041797757149
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 355,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_LEFT_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REARRAISE 354 CONTROLS",
+                "depth_m": 10.578779689292878,
+                "source_canvas_bbox": [
+                  -1.0000093497115472,
+                  3.0000965240270148,
+                  202.00000418565526,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  139.0,
+                  461.0,
+                  33.0,
+                  76.0
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  11.0,
+                  95.0,
+                  191.0,
+                  95.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -3.108956813812256,
+                    12.596364974975586,
+                    1.4521909952163696
+                  ],
+                  [
+                    -2.187901020050049,
+                    12.568123817443848,
+                    1.4550954103469849
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -2.6341772079467773,
+                  12.563974380493164,
+                  0.005000041797757149
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 356,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_LEFT_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REARRAISE 354 CONTROLS",
+                "depth_m": 10.578779689292878,
+                "source_canvas_bbox": [
+                  -1.0000093497115472,
+                  3.0000965240270148,
+                  202.00000418565526,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  139,
+                  461,
+                  33,
+                  76
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  11.0,
+                  95.0,
+                  191.0,
+                  95.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -3.108956813812256,
+                    12.596364974975586,
+                    1.4521909952163696
+                  ],
+                  [
+                    -2.187901020050049,
+                    12.568123817443848,
+                    1.4550954103469849
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -2.6341772079467773,
+                  12.563974380493164,
+                  0.005000041797757149
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 357,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_CENTER_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REPAIR 357 CONTROLS",
+                "depth_m": 12.15350661811089,
+                "source_canvas_bbox": [
+                  27.00000632492325,
+                  3.0000965240270148,
+                  142.9999898733984,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  177,
+                  461,
+                  23,
+                  68
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  40.0,
+                  36.0,
+                  158.0,
+                  36.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -2.388120651245117,
+                    14.15414810180664,
+                    1.8035392761230469
+                  ],
+                  [
+                    -1.767456293106079,
+                    14.135116577148438,
+                    1.8054964542388916
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -2.051758050918579,
+                  14.121682167053223,
+                  0.0050001926720142365
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 358,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_CENTER_REPAIR",
+                "drawing_root": "V2 ART3 HERO WORK REPAIR 357 CONTROLS",
+                "depth_m": 12.383630547604357,
+                "source_canvas_bbox": [
+                  27.00000632492325,
+                  3.0000965240270148,
+                  142.9999898733984,
+                  374.249917276633
+                ],
+                "target_canvas_bbox": [
+                  178,
+                  467,
+                  21,
+                  61
+                ],
+                "native_curves": 26,
+                "grip_canvas_anchors": [
+                  40.0,
+                  36.0,
+                  158.0,
+                  36.0
+                ],
+                "grip_world_anchors": [
+                  [
+                    -2.3988630771636963,
+                    14.38282585144043,
+                    1.64894437789917
+                  ],
+                  [
+                    -1.8315483331680298,
+                    14.365429878234863,
+                    1.6507333517074585
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -2.0914127826690674,
+                  14.353150367736816,
+                  0.004999864846467972
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 359,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_RUN",
+                "drawing_root": "V2 ART3 HERO WORK RUNRIGHT 359 CONTROLS",
+                "depth_m": 7.670428195630613,
+                "source_canvas_bbox": [
+                  -8.99999567890552,
+                  15.671397211911199,
+                  202.99999056634402,
+                  362.32864210564685
+                ],
+                "target_canvas_bbox": [
+                  121,
+                  463,
+                  82,
+                  98
+                ],
+                "native_curves": 30,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.4486758708953857,
+                  9.617636680603027,
+                  0.00500005017966032
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 360,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_RUN",
+                "drawing_root": "V2 ART3 HERO WORK RUNRIGHT 359 CONTROLS",
+                "depth_m": 7.670428195630613,
+                "source_canvas_bbox": [
+                  -8.99999567890552,
+                  15.671397211911199,
+                  202.99999056634402,
+                  362.32864210564685
+                ],
+                "target_canvas_bbox": [
+                  121.0,
+                  463.0,
+                  82.0,
+                  98.0
+                ],
+                "native_curves": 30,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.4486758708953857,
+                  9.617636680603027,
+                  0.00500005017966032
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 361,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_RUN",
+                "drawing_root": "V2 ART3 HERO WORK RUNRIGHT 359 CONTROLS",
+                "depth_m": 7.670428195630613,
+                "source_canvas_bbox": [
+                  -8.99999567890552,
+                  15.671397211911199,
+                  202.99999056634402,
+                  362.32864210564685
+                ],
+                "target_canvas_bbox": [
+                  121,
+                  463,
+                  82,
+                  98
+                ],
+                "native_curves": 30,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -1.4486758708953857,
+                  9.617636680603027,
+                  0.00500005017966032
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 362,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_SLIP",
+                "drawing_root": "V2 ART3 HERO WORK SLIP 362 CONTROLS",
+                "depth_m": 6.5409487634941685,
+                "source_canvas_bbox": [
+                  19.888889720513077,
+                  11.754602583870735,
+                  190.1111095865413,
+                  370.24542989828427
+                ],
+                "target_canvas_bbox": [
+                  166,
+                  471,
+                  82,
+                  105
+                ],
+                "native_curves": 30,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.8826794028282166,
+                  8.470161437988281,
+                  0.005000053904950619
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "sole",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 363,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_FALL",
+                "drawing_root": "V2 ART3 HERO WORK FALLFLAT 363 CONTROLS",
+                "depth_m": 5.8545431357410305,
+                "source_canvas_bbox": [
+                  11.999988285996153,
+                  9.000078330615509,
+                  367.00000410617895,
+                  108.9999923921751
+                ],
+                "target_canvas_bbox": [
+                  206,
+                  557,
+                  111,
+                  31
+                ],
+                "native_curves": 21,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.2874707281589508,
+                  7.765108108520508,
+                  0.004999690689146519
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "fallen forearm/floor contact",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 364,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_FALL",
+                "drawing_root": "V2 ART3 HERO WORK FALLFLAT 363 CONTROLS",
+                "depth_m": 5.8545431357410305,
+                "source_canvas_bbox": [
+                  11.999988285996153,
+                  9.000078330615509,
+                  367.00000410617895,
+                  108.9999923921751
+                ],
+                "target_canvas_bbox": [
+                  206.0,
+                  557.0,
+                  111.0,
+                  31.0
+                ],
+                "native_curves": 21,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.2874707281589508,
+                  7.765108108520508,
+                  0.004999690689146519
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "fallen forearm/floor contact",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 365,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_FALL",
+                "drawing_root": "V2 ART3 HERO WORK FALLFLAT 363 CONTROLS",
+                "depth_m": 5.8545431357410305,
+                "source_canvas_bbox": [
+                  11.999988285996153,
+                  9.000078330615509,
+                  367.00000410617895,
+                  108.9999923921751
+                ],
+                "target_canvas_bbox": [
+                  206,
+                  557,
+                  111,
+                  31
+                ],
+                "native_curves": 21,
+                "grip_canvas_anchors": [],
+                "grip_world_anchors": [],
+                "airborne": false,
+                "contact_world_anchor": [
+                  -0.2874707281589508,
+                  7.765108108520508,
+                  0.004999690689146519
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "fallen forearm/floor contact",
+                "construction_world_landmarks": {},
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          },
+          {
+            "frame": 366,
+            "actors": [
+              {
+                "actor": "hero",
+                "state": "S13_MACHINE_KNEEL",
+                "drawing_root": "V2 ART3 AB KNEELWORK 366 CONTROLS",
+                "depth_m": 6.282089481985692,
+                "source_canvas_bbox": [
+                  60.130857803905826,
+                  10.000048830690332,
+                  194.85351351364062,
+                  348.4999622720783
+                ],
+                "target_canvas_bbox": [
+                  242,
+                  495,
+                  58,
+                  86
+                ],
+                "native_curves": 33,
+                "grip_canvas_anchors": [
+                  185,
+                  243,
+                  214,
+                  247
+                ],
+                "grip_world_anchors": [
+                  [
+                    0.21908169984817505,
+                    8.182477951049805,
+                    0.4227133095264435
+                  ],
+                  [
+                    0.3262065351009369,
+                    8.179011344909668,
+                    0.4082750380039215
+                  ]
+                ],
+                "airborne": false,
+                "contact_world_anchor": [
+                  0.12792573869228363,
+                  8.180134773254395,
+                  0.005000116303563118
+                ],
+                "surface_contact": null,
+                "ground_contact_kind": "one rear knee and front planted foot",
+                "construction_world_landmarks": {
+                  "chest": [
+                    0.11859416961669922,
+                    8.18906021118164,
+                    0.7068370580673218
+                  ],
+                  "elbow_far": [
+                    0.04498914256691933,
+                    8.190225601196289,
+                    0.6179481148719788
+                  ],
+                  "elbow_near": [
+                    0.2997952401638031,
+                    8.18232250213623,
+                    0.6113635301589966
+                  ],
+                  "foot_far": [
+                    -0.13429619371891022,
+                    8.18840217590332,
+                    0.022643379867076874
+                  ],
+                  "foot_near": [
+                    0.41938069462776184,
+                    8.172334671020508,
+                    0.09827002882957458
+                  ],
+                  "head": [
+                    0.10270731896162033,
+                    8.194503784179688,
+                    1.1094366312026978
+                  ],
+                  "hip": [
+                    0.09358640760183334,
+                    8.186098098754883,
+                    0.40384742617607117
+                  ],
+                  "knee_far": [
+                    -0.09071305394172668,
+                    8.19029426574707,
+                    0.2850572168827057
+                  ],
+                  "knee_near": [
+                    0.2164238840341568,
+                    8.177967071533203,
+                    0.04960757493972778
+                  ],
+                  "neck": [
+                    0.1253543198108673,
+                    8.19162654876709,
+                    0.9321944117546082
+                  ],
+                  "shoulder_far": [
+                    -0.022070905193686485,
+                    8.19491958618164,
+                    0.8319905996322632
+                  ],
+                  "shoulder_near": [
+                    0.23649948835372925,
+                    8.1865816116333,
+                    0.7995596528053284
+                  ],
+                  "wrist_far": [
+                    0.21908169984817505,
+                    8.182477951049805,
+                    0.4227133095264435
+                  ],
+                  "wrist_near": [
+                    0.3262065351009369,
+                    8.179011344909668,
+                    0.4082750380039215
+                  ]
+                },
+                "proportions_preserved": true,
+                "support_contact_kind": "",
+                "support_world_anchor": null
+              }
+            ]
+          }
+        ],
+        "render_profile": {
+          "engine": "CYCLES",
+          "device": "CPU",
+          "samples_max": 32,
+          "adaptive_threshold": 0.03,
+          "adaptive_min_samples": 8,
+          "denoise": true,
+          "denoiser": "OPENIMAGEDENOISE",
+          "denoising_prefilter": "ACCURATE",
+          "threads": 4,
+          "persistent_data": true,
+          "max_bounces": 12,
+          "diffuse_bounces": 4,
+          "glossy_bounces": 4,
+          "transmission_bounces": 12,
+          "transparent_max_bounces": 16,
+          "seed": 120126,
+          "animated_seed": false
+        },
+        "quality_status": "TECHNICAL_BUILD_ONLY_NOT_VISUAL_PASS",
+        "build_wall_seconds": 12.80224744499992
+      }
+    ],
+    "rendered_frames": [],
+    "status": "TECHNICAL_PASS_VISUAL_NOT_REVIEWED",
+    "ended_utc": "2026-12-13T08:22:43.108385+00:00"
+  }
+}

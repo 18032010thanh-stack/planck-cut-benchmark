@@ -17,6 +17,7 @@ from motion import highfive_582_599,constant_visibility,ground_depth,surface_dep
 from expressions import front_185_199
 from expressions_dialogue import apply_observed_dialogue
 from views import apply_turn_motion
+from pose_support import world_landmarks
 
 _SYSTEMS={}
 
@@ -106,9 +107,9 @@ WORK_BOXES={
  'S13_FALL':[(363,(206,557,111,31)),(365,(206,557,111,31))],
  'S13_MACHINE_KNEEL':[(366,(242,495,58,86))]}
 
-S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'beamcrouch'}
+S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'kneelwork'}
 
-S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelwork', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'sidepush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelwork', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
+S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'sidepush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelwork', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
 S12_PROP_CUES={'S12_BROOM_FRONT_A': 'broom', 'S12_BROOM_LOW_A': 'broom', 'S12_BROOM_BACK_HIGH': 'broom', 'S12_BROOM_BACK_LOW': 'broom', 'S12_BROOM_FAR_FRONT': 'broom', 'S12_BROOM_FAR_LOW': 'broom', 'S12_BROOM_FRONT_B': 'broom', 'S12_BROOM_LOW_B': 'broom', 'S12_JUMP_READY': 'broom; lower body occluded by wreck', 'S12_JUMP': 'broom', 'S12_LAND_HIGH': 'broom', 'S12_LAND_LOW': 'broom', 'S12_REAR_RAISE': 'wreck; lower body occluded', 'S12_REAR_FAR_WRECK': 'wreck; lower body occluded', 'S12_KNEEL_NEAR_WRECK': 'near wreck/wheel', 'S12_PUSH_MID_WRECK': 'blue wreck', 'S12_PUSH_NEAR_WRECK': 'rose wreck; left hands clipped', 'S12_WORK_PIPE_A': 'left pipe bank', 'S12_PUSH_FLYWHEEL': 'center flywheel', 'S12_KNEEL_TUB': 'metal tub; lower body partly hidden', 'S12_KNEEL_CENTER': 'center floor equipment', 'S12_REAR_STAND': 'transition stand', 'S12_KNEEL_LATHE': 'lathe', 'S12_KNEEL_WINDOW': 'narrow window equipment', 'S12_WORK_PIPE_B': 'left pipe equipment', 'S12_WORK_PIPE_C': 'center pipe equipment', 'S12_WALL_LEFT': 'left wall', 'S12_WALL_RIGHT': 'right wall; actor mostly outside right crop', 'S12_WALL_LEAN': 'left wall'}
 
 def actor_state(frame):
@@ -229,14 +230,13 @@ def _build_state(scene,key,start,end):
     elif key=='S09_FRONT':arts,_=front_185_199(scene);native_visibility=True
     elif key=='S11_KNEEL':arts=[jackpot_kneel(scene,depth,255)]
     elif key in WORK_BOXES:
-        mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beam','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
-        if key in S12_POSE_MODES or key in S13_FINISH_MODES:
-            d=worker_pose(scene,depth,mode,f,bbox=(0,0,200,380))
-            d.root['design_canvas_bbox']=_authored_actor_bounds(d)
-            d.root['reference_prop_cue']=S12_PROP_CUES.get(key,'S13 exact repair/slip/flash transition')
-            d.root['work_motion_basis']='Exact discrete source pose interval; no synthesized travel or idle gait'
-            if mode=='jump':d.root['airborne_ground_proxy']=[270,600]
-        else:d=worker_pose(scene,depth,mode,f)
+        mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beamdangle','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
+        d=worker_pose(scene,depth,mode,f,bbox=(0,0,200,380))
+        d.root['design_canvas_bbox']=_authored_actor_bounds(d)
+        d.root['preserve_drawn_proportions']=True
+        d.root['reference_prop_cue']=S12_PROP_CUES.get(key,'S13 exact repair/slip/flash transition')
+        d.root['work_motion_basis']='Exact discrete source pose interval; no synthesized travel or idle gait'
+        if mode=='jump':d.root['airborne_ground_proxy']=[270,600]
         arts=[d]
         # Source holds the stride drawing359–361 and changes to the slip362.
         # Do not synthesize an unrelated periodic gait over these two frames.
@@ -266,15 +266,22 @@ def _screen_matrix(d,camera,scene,depth,source_box=None,target_box=None,offset=(
     sx,sy=scale;tx,ty=offset
     if source_box is not None and target_box is not None:
         ax,ay,aw,ah=source_box;bx,by,bw,bh=target_box;sx=bw/aw;sy=bh/ah
+        if d.root.get('preserve_drawn_proportions'):
+            # Height and center are observed placement guides. Width is not
+            # permission to squash the anatomy. Contours keep one uniform scale.
+            sx=sy;bx=bx+(bw-aw*sx)/2
         tx+=bx-ax*sx+270*(sx-1);ty+=by-ay*sy+480*(sy-1)
     mat=(camera.matrix_world@Matrix.Translation((0,0,-depth))@
          Matrix.Scale(u/d.unit,4)@Matrix.Translation((tx*d.unit,-ty*d.unit,0))@
          Matrix.Diagonal((sx,sy,1,1)))
     return mat
 
-def _remap_point(p,source_box,target_box):
+def _remap_point(p,source_box,target_box,preserve=False):
     if source_box is None or target_box is None:return tuple(p)
     ax,ay,aw,ah=source_box;bx,by,bw,bh=target_box
+    if preserve:
+        scale=bh/ah
+        return bx+bw/2+(p[0]-ax-aw/2)*scale,by+(p[1]-ay)*scale
     return bx+(p[0]-ax)*bw/aw,by+(p[1]-ay)*bh/ah
 
 def _pose_placement(d,key,f,override):
@@ -323,7 +330,7 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         support=d.root.get('support_canvas_anchor')
         contact_anchor=support if support is not None else sole
         if depth is None and contact_anchor is not None and (support is not None or not d.root.get('airborne',False)):
-            anchor=_remap_point(contact_anchor,src,dst)
+            anchor=_remap_point(contact_anchor,src,dst,bool(d.root.get('preserve_drawn_proportions')))
             anchor=(270+(anchor[0]-270)*scale[0]+offset[0],480+(anchor[1]-480)*scale[1]+offset[1])
             if ov.get('ground_surface_object'):
                 depth,surface_contact=surface_depth(scene,anchor,str(ov['ground_surface_object']),float(ov.get('ground_clearance',.005)))
@@ -334,6 +341,31 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
             depth=ground_depth(scene,d.root['airborne_ground_proxy'],float(ov.get('ground_z',.005)))
         if depth is None:depth=float(scene.camera.data.dof.focus_distance or d.depth)
         if depth<=0:raise ValueError('Character depth must be positive')
+        if support is not None and 'support_beam_y' in ov:
+            # A horizontal support plane alone can put a hand between beams.
+            # Resolve the intended physical beam, then project that actual
+            # support back through the camera. Placement moves as one drawing;
+            # its head, limbs and contours are never deformed to reach it.
+            desired_y=float(ov['support_beam_y'])
+            candidates=[]
+            for ob in scene.objects:
+                if ob.type=='MESH' and 'structural concrete beam' in ob.name:
+                    corners=[ob.matrix_world@Vector(v) for v in ob.bound_box]
+                    center_y=(min(v.y for v in corners)+max(v.y for v in corners))/2
+                    candidates.append((abs(center_y-desired_y),ob,corners,center_y))
+            if not candidates:raise ValueError('Required physical beam missing')
+            _,beam,corners,beam_y=min(candidates,key=lambda r:r[0])
+            before=_screen_matrix(d,scene.camera,scene,depth,src,dst,offset,scale)
+            local_support=Vector(((support[0]-270)*d.unit,(480-support[1])*d.unit,0))
+            support_world=before@local_support
+            support_world.y=beam_y
+            support_world.z=max(v.z for v in corners)
+            support_world.x=max(min(v.x for v in corners)+.12,min(max(v.x for v in corners)-.12,support_world.x))
+            projected=world_to_camera_view(scene,scene.camera,support_world)
+            old_anchor=_remap_point(support,src,dst,bool(d.root.get('preserve_drawn_proportions')))
+            offset=(projected.x*540-old_anchor[0],(1-projected.y)*960-old_anchor[1])
+            depth=-(scene.camera.matrix_world.inverted()@support_world).z
+            d.root['physical_support_object']=beam.name
         # The high-five uses its already-baked per-frame sole calibration and
         # foreground palm ordering. Preserve that verified matrix unless the
         # integrator explicitly requests new placement for the rebuilt scene.
@@ -352,7 +384,10 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
                         'source_canvas_bbox':src,'target_canvas_bbox':dst,'native_curves':len(d.layers),
                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
                         'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
+                        'construction_world_landmarks':world_landmarks(d),
+                        'proportions_preserved':bool(d.root.get('preserve_drawn_proportions')),
                         'support_contact_kind':d.root.get('support_contact_kind',''),
+                        'physical_support_object':d.root.get('physical_support_object',''),
                         'support_world_anchor':list(d.root.matrix_world@Vector(((support[0]-270)*d.unit,(480-support[1])*d.unit,0))) if support is not None else None})
     if bake:
         for d in arts:
@@ -376,7 +411,7 @@ def save_art_library(scene,path,source_texts=None):
     collections={d.collection for arts in _SYSTEMS.get(scene.as_pointer(),{}).values()for d in arts}
     if not collections:raise RuntimeError('No film actors installed')
     texts=set()
-    for filename in ['drawing.py','motion.py','expressions.py','expressions_dialogue.py','poses.py','views.py','film_actors.py']:
+    for filename in ['drawing.py','motion.py','expressions.py','expressions_dialogue.py','poses.py','views.py','film_actors.py','hands.py','poses_ab.py','pose_support.py','pose_support.json','character_bible.json']:
         name='ART_V3_'+filename;txt=bpy.data.texts.get(name)or bpy.data.texts.new(name)
         txt.clear();txt.write(source_texts[filename]if source_texts and filename in source_texts else (Path(__file__).parent/filename).read_text());texts.add(txt)
     bpy.data.libraries.write(str(Path(path).resolve()),collections|texts,fake_user=True,compress=True)

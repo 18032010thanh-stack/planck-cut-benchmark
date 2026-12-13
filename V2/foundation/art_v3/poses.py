@@ -9,6 +9,7 @@ import bpy
 from drawing import Drawing,hero_cross24,hero_grimace194,hero_profile588,friend_profile588
 from motion import transform_path
 from views import hero_turn
+from hands import palm_up,relaxed_hand
 
 _HEAD_CACHE={}
 
@@ -40,7 +41,9 @@ def head(d,kind,bbox,expression='original',group='head',layer=30,view=None):
         nm=row['name']
         if expression!='original' and any(s in nm for s in ['brow','eyelid','nose','grin','teeth','tooth','mouth','lip','eye','cheek pressure']):continue
         path=transform_path(row['path'],fn);lay=layer+row['layer']*.1
-        if row['ink']:d.stroke(nm,path,lay,row['width']*math.sqrt(abs(sx*sy)),group,pivot)
+        if row['ink']:
+            weight=1.16 if kind=='front' and expression=='happy' and any(t in nm for t in ('face','jaw','hair','ear')) else 1.0
+            d.stroke(nm,path,lay,row['width']*math.sqrt(abs(sx*sy))*weight,group,pivot)
         else:d.shape(nm,path,row['color'],lay,group,pivot)
     if expression!='original':face(d,bbox,expression,group,layer+5)
     return d.groups[group]
@@ -74,8 +77,8 @@ def face(d,bbox,expression,group='head',layer=35):
             sh('half right eye','M 111 164 C 130 160 151 162 171 167 C 171 171 164 171 160 171 C 153 179 130 178 120 172 Z','ink',1)
     sh('small smiling nose','M 85 199 C 95 205 103 205 113 199 C 105 209 94 208 85 199 Z','ink',2)
     if expression in {'happy','shrug'}:
-        sh('warm open grin','M 63 211 C 79 210 91 217 106 216 C 120 216 134 208 145 213 C 154 223 146 236 132 239 C 112 247 82 243 70 236 C 61 230 58 218 63 211 Z','ink',3)
-        sh('grin white teeth','M 67 215 C 84 216 96 220 109 220 C 122 219 134 214 142 216 C 147 221 139 225 136 228 C 141 228 143 226 144 225 C 140 235 124 237 108 237 C 90 237 75 235 69 229 L 76 230 C 69 225 66 219 67 215 Z','white',4)
+        sh('warm open grin','M 59 214 C 75 213 89 219 101 218 C 116 218 130 212 140 215 C 147 223 140 234 127 238 C 110 244 81 241 68 235 C 60 230 56 220 59 214 Z','ink',3)
+        sh('grin white teeth','M 65 218 C 80 219 91 223 103 222 C 116 221 129 216 137 219 C 140 223 134 226 131 229 C 124 234 111 235 99 234 C 83 233 71 230 67 226 L 73 227 C 68 223 65 220 65 218 Z','white',4)
     elif expression=='speak':
         sh('small asymmetric speech mouth','M 74 217 C 87 212 105 215 128 223 C 115 235 96 240 84 232 Z','ink',3)
         sh('speech top tooth','M 82 218 C 95 216 109 220 117 223 C 104 224 94 222 82 218 Z','white',4)
@@ -118,9 +121,7 @@ def medium_hero(scene,depth,pose='perfect',frame=170):
         s('dismiss side red plane','M 362 597 C 378 621 383 653 382 685 L 386 980 L 358 985 L 346 739 C 345 673 355 630 362 597 Z','red_shade',5)
         s('dismiss bent raised sleeve','M 192 586 C 161 592 144 599 130 619 L 139 551 C 117 540 91 540 73 551 L 42 626 C 32 646 32 668 47 679 C 75 691 125 680 152 675 L 193 650 Z','red_shade',6,7)
         s('dismiss raised sleeve light','M 74 559 C 91 568 108 572 127 570 L 120 626 C 115 650 94 663 69 665 C 47 664 47 650 55 630 Z','red',7)
-        s('dismiss open palm','M 73 555 C 59 548 47 538 41 524 L 31 493 L 31 480 L 43 479 L 48 499 L 57 518 L 59 504 L 52 488 C 51 483 57 480 61 484 L 76 501 L 83 519 L 86 504 C 87 498 94 499 97 505 L 101 527 C 108 535 117 548 119 559 C 105 571 88 567 73 555 Z','skin',10,4)
-        line('dismiss middle crease','M 48 500 C 49 517 57 533 66 541',12,2)
-        line('dismiss finger crease','M 76 513 C 71 524 75 538 84 543',12,1.5)
+        palm_up(d,'dismiss open palm',(25,478,100,90),view='near',layer=10,ink=4)
         collar(d,(202,542,164,104));head(d,'threequarter',hb,'speak')
     elif pose=='shrug':
         hb=(214,335,165,215)
@@ -131,12 +132,8 @@ def medium_hero(scene,depth,pose='perfect',frame=170):
         s('shrug left sleeve light','M 207 571 C 191 599 175 627 167 647 C 149 626 133 601 120 585 L 90 615 C 111 644 133 673 154 683 C 169 690 186 678 203 659 Z','red',7)
         s('shrug right continuous sleeve','M 363 552 C 385 565 399 591 413 621 L 443 586 L 480 619 C 476 654 466 684 452 705 C 432 730 409 721 395 700 L 363 651 Z','red_shade',8,7)
         s('shrug right sleeve light','M 383 573 C 394 588 402 612 416 636 L 443 603 L 466 622 C 464 648 453 670 445 686 C 435 701 421 695 410 683 L 387 636 Z','red',9)
-        s('shrug left open hand','M 82 611 C 73 602 68 590 61 579 L 48 561 C 46 556 49 552 53 554 L 69 568 L 62 555 C 60 550 65 548 69 551 L 86 571 L 94 582 L 96 567 C 97 560 105 559 108 566 L 108 585 C 111 597 108 609 101 618 C 94 621 87 617 82 611 Z','skin',12,3.2)
-        line('shrug left fingers','M 57 564 L 73 579',13,1.3)
-        line('shrug left cupped palm','M 81 584 C 88 585 93 592 94 600',13,1.2)
-        s('shrug right open hand','M 444 626 C 438 617 439 604 443 592 L 449 574 C 451 567 458 567 461 573 L 459 587 L 474 569 L 485 554 C 489 549 494 552 492 558 L 479 581 L 493 567 C 497 564 502 568 499 573 L 481 596 C 473 607 469 622 459 633 C 453 637 447 634 444 626 Z','skin',12,3.2)
-        line('shrug right fingers','M 484 579 L 472 595',13,1.3)
-        line('shrug right cupped palm','M 455 609 C 458 601 463 596 468 596',13,1.2)
+        palm_up(d,'shrug left open hand',(43,547,72,83),view='near',layer=12,ink=4.1)
+        palm_up(d,'shrug right open hand',(435,549,72,89),view='far',mirror=True,layer=12,ink=4.1)
         collar(d,(235,540,130,83));head(d,'threequarter',hb,'shrug')
     else:
         hb=(176,304,176,230)
@@ -147,10 +144,8 @@ def medium_hero(scene,depth,pose='perfect',frame=170):
         s('perfect right sleeve light','M 392 700 C 410 725 418 769 426 808 L 438 838 C 426 851 409 857 393 852 L 377 748 Z','red',2)
         s('perfect long hoodie','M 179 547 C 206 534 232 530 262 531 C 292 529 326 532 355 546 L 373 584 C 366 620 355 651 354 690 L 352 878 C 325 912 213 913 172 883 L 176 681 L 159 593 Z','red_shade',4,7)
         s('perfect broad red light','M 180 551 C 202 540 231 535 261 537 L 286 603 C 264 693 251 804 245 899 C 216 898 190 892 177 882 L 180 679 L 165 594 Z','red',5)
-        s('perfect left hanging fingers','M 88 855 L 135 858 L 140 889 L 125 894 L 118 879 C 113 894 116 914 123 925 L 112 939 C 93 923 88 895 88 855 Z','skin',10,3.5)
-        line('perfect left finger joint','M 105 877 C 103 901 111 919 117 927',11,1.5)
-        s('perfect right hanging fingers','M 386 859 L 439 854 C 441 891 430 922 410 942 L 398 930 C 413 910 414 898 411 881 L 401 898 L 387 892 Z','skin',10,3.5)
-        line('perfect right finger joint','M 429 876 C 430 900 416 924 407 934',11,1.4)
+        relaxed_hand(d,'perfect left hanging fingers',(80,854,62,83),layer=10,ink=4.6)
+        relaxed_hand(d,'perfect right hanging fingers',(383,855,63,84),mirror=True,layer=10,ink=4.6)
         collar(d,(182,511,164,92));head(d,'front',hb,'happy')
     omit_joint_closing_ink(d,['dismiss bent raised sleeve','shrug left continuous bent sleeve','shrug right continuous sleeve'])
     d.root['head_canvas_bbox']=hb;d.root['authored_layer_count']=len(d.layers);return d
@@ -226,18 +221,25 @@ def rear_hero(scene,depth,frame=45,small=True,work=False):
     s('rear left shoe','M 182 1230 L 240 1235 L 242 1253 C 221 1263 190 1263 174 1256 Z','shoe',3,4)
     s('rear right shoe','M 297 1238 L 354 1234 L 366 1253 C 349 1267 317 1267 298 1256 Z','shoe',3,4)
     s('rear neck','M 238 508 L 320 505 L 319 559 L 242 560 Z','skin',4,4)
-    s('rear hanging sleeve','M 332 553 C 360 560 378 590 385 635 L 409 868 C 398 889 373 900 352 885 L 328 682 Z','red_shade',5,6)
+    if not small:
+        s('rear hanging sleeve','M 332 553 C 360 560 378 590 385 635 L 409 868 C 398 889 373 900 352 885 L 328 682 Z','red_shade',5,6)
     s('rear torso cloth','M 204 549 C 238 536 291 536 329 549 C 357 576 367 618 364 665 L 350 891 C 314 917 245 917 192 897 L 188 671 L 173 605 Z','red_shade',6,7)
     s('rear broad light','M 206 556 C 240 545 276 544 311 550 L 322 891 C 287 906 236 904 199 892 L 196 671 L 182 605 Z','red',7)
     s('rear hair and nape','M 198 387 L 231 332 C 261 320 303 326 333 339 L 359 384 L 348 486 C 320 515 277 525 235 507 L 209 479 Z','hair',15,5)
     s('rear crown side plane','M 306 331 L 333 340 L 357 385 L 346 485 C 324 505 302 512 277 511 L 286 397 Z','hair_shade',16)
     s('rear lower head','M 210 476 C 245 500 301 503 348 482 L 345 522 C 318 545 274 553 238 537 L 214 516 Z','skin',17,4)
     s('rear visible ear','M 342 486 C 353 481 358 488 356 501 C 354 514 348 522 340 522 Z','skin',18,3)
-    s('rear hood','M 199 548 C 225 539 248 543 271 550 C 294 550 320 544 342 539 L 354 574 C 318 606 253 613 212 591 Z','red',19,5)
+    # The back shape below the nape is the folded hood. It drapes down the
+    # upper back; crossed forearms stay in front of the chest and cannot form
+    # a belt across the back. The visible sleeve is a shoulder-to-elbow view.
+    s('rear hood','M 199 548 C 224 536 244 540 268 548 C 292 550 319 544 340 539 L 346 557 C 334 580 312 601 289 613 C 271 622 246 616 228 606 C 212 594 203 572 199 548 Z','red',19,4.5)
+    s('rear hood folded underside','M 205 564 C 220 579 241 588 260 591 C 287 594 313 578 339 551 L 344 558 C 328 584 311 601 289 613 C 270 622 247 615 228 606 C 217 595 209 579 205 564 Z','red_shade',19.4)
+    line('rear hood lower seam','M 216 589 C 235 612 260 620 283 614 C 307 604 329 581 343 560',19.8,2.3)
     if small:
-        s('rear crossed near sleeve','M 205 573 C 188 581 186 609 206 627 L 337 674 C 362 682 385 663 389 644 C 391 626 381 612 362 610 L 287 594 L 253 577 Z','red',20,6)
-        s('rear crossed shade','M 204 612 C 248 634 303 654 346 663 C 363 669 378 656 384 644 C 378 674 358 681 337 673 L 207 628 Z','red_shade',21)
-        s('rear gripping fingers','M 326 596 C 334 584 349 581 358 591 L 370 605 C 372 612 366 616 361 610 L 353 601 L 355 614 L 341 609 Z','skin',22,3)
+        s('rear crossed near sleeve','M 319 553 C 343 561 367 581 384 605 C 394 619 397 635 385 645 C 375 653 363 644 348 635 L 326 617 L 306 579 Z','red',20,6)
+        s('rear crossed sleeve light','M 324 559 C 345 569 364 588 378 608 C 388 623 389 633 383 638 L 356 623 L 335 606 L 316 580 Z','red_lit',21)
+        line('rear crossed elbow crease','M 351 618 C 361 620 370 624 376 632',22,1.8)
+        d.root['rear_action_construction']='Crossed forearms in front of chest; visible near upper arm and elbow only; hood hangs from nape across upper back.'
     else:
         s('rear left side sleeve','M 201 565 C 176 578 169 608 166 647 L 163 853 C 177 880 204 884 224 866 L 231 644 Z','red',20,6)
         s('rear relaxed hand','M 372 882 L 399 878 L 393 909 L 372 917 L 362 904 Z','skin',21,3)
@@ -321,21 +323,24 @@ def friend_head(d,bbox,expression='talk',layer=35):
     x,y,w,h=bbox;fn=lambda a,b:(x+a*w/160,y+b*h/190);pivot=(x+w/2,y+h)
     def s(n,p,c,l=0,ink=0):return d.shape(n,transform_path(p,fn),c,layer+l,'friend head',pivot,outline=ink*w/160)
     def ln(n,p,l=0,width=2):return d.stroke(n,transform_path(p,fn),layer+l,width*w/160,'friend head',pivot)
-    s('friend connected neck','M 46 143 L 132 139 L 131 177 L 96 189 L 51 177 Z','tan',0,4)
-    s('friend cheek jaw','M 15 65 C 17 42 34 27 63 27 L 139 32 L 149 69 L 142 104 C 145 108 153 111 153 116 C 152 123 146 127 140 128 C 134 151 120 163 102 170 C 88 176 67 171 54 160 C 38 152 28 139 25 130 L 14 131 C 3 132 0 119 3 110 L 16 109 Z','tan',1,4)
+    s('friend connected neck','M 44 141 L 130 154 L 128 182 L 98 190 L 49 172 Z','tan',0,4)
+    s('friend cheek jaw','M 16 68 C 20 42 41 29 66 29 L 139 37 L 148 73 L 144 103 C 141 114 143 125 148 130 L 152 134 C 154 140 150 143 144 140 L 143 151 C 145 166 139 178 132 183 C 120 187 108 181 96 176 L 58 160 C 39 151 28 144 23 134 L 14 134 L 6 130 L 6 111 L 16 111 Z','tan',1,4)
     s('friend rounded haircut','M 14 90 C 10 68 7 45 15 28 C 28 4 54 3 81 5 C 111 7 138 8 149 25 C 157 39 154 64 150 78 L 140 84 L 135 65 C 114 70 92 66 70 60 C 54 57 48 68 43 78 C 36 87 24 87 14 87 Z','friend_hair',2,5)
-    s('friend near cheek soft plane','M 22 75 C 37 64 54 66 68 73 L 66 116 C 70 137 89 153 108 159 L 100 168 C 85 172 68 169 54 160 C 38 151 28 137 25 128 L 19 119 Z','tan_lit',1.2)
-    s('friend far jaw soft plane','M 121 134 C 130 132 136 133 140 135 C 133 150 119 161 104 168 L 99 164 C 112 156 118 147 121 134 Z','tan_shade',1.3)
+    s('friend near cheek soft plane','M 20 81 C 28 74 38 72 45 73 L 44 118 C 45 132 54 145 66 155 L 58 157 C 39 148 29 139 25 129 L 18 128 L 17 113 Z','tan_lit',1.2)
+    s('friend far jaw soft plane','M 137 137 L 145 141 L 142 154 C 143 168 138 178 132 181 C 119 184 106 177 95 172 L 101 170 C 116 177 128 177 131 168 Z','tan_shade',1.3)
     s('friend hair warm plane','M 35 15 C 61 7 105 13 126 19 C 98 16 82 22 68 35 L 46 62 L 41 75 C 35 81 26 83 17 82 C 13 55 15 24 35 15 Z','hair',3)
-    s('friend talking left brow','M 66 99 C 81 94 98 98 112 106 L 111 113 C 95 109 81 106 66 106 Z','ink',4)
-    s('friend far talking brow','M 139 108 L 147 105 L 146 111 L 140 114 Z','ink',4)
-    s('friend pinched near eye','M 66 115 C 81 111 100 115 111 121 C 97 120 90 122 83 125 L 67 124 L 76 119 Z','ink',5)
-    s('friend far closed eye','M 140 118 L 147 117 L 146 123 L 140 124 Z','ink',5)
-    s('friend near pupil turned right','M 97 117 C 103 117 109 120 109 124 C 104 129 97 127 95 124 Z','ink',5.2)
-    ln('friend small nose','M 132 105 C 131 112 136 117 144 117',6,1.1)
-    ln('friend nostril','M 141 124 L 147 122',6.1,1.1)
-    s('friend speaking grin','M 84 143 C 100 141 115 148 134 143 C 138 158 126 167 109 164 C 96 162 86 154 84 148 Z','ink',7)
-    s('friend speaking tooth','M 88 146 C 102 146 118 151 132 147 C 129 156 111 158 98 152 Z','white',8)
+    s('friend talking left brow','M 72 102 C 87 96 104 102 126 109 L 126 116 C 106 112 89 107 72 109 Z','ink',4)
+    s('friend far talking brow','M 145 104 L 150 106 L 149 111 L 145 110 Z','ink',4)
+    s('friend pinched near eye','M 74 119 C 87 112 109 116 125 123 C 128 128 123 131 116 130 L 114 130 C 114 134 119 137 125 140 C 113 136 99 135 85 138 L 92 133 C 83 134 77 132 77 129 L 72 129 C 71 125 71 122 74 119 Z','ink',5)
+    s('friend far closed eye','M 145 120 L 150 122 L 150 128 L 146 127 Z','ink',5)
+    ln('friend small nose','M 140 103 C 138 113 137 125 145 132',6,1.1)
+    ln('friend nostril','M 144 139 C 148 142 150 140 151 138',6.1,1.1)
+    s('friend speaking grin','M 93 147 C 109 144 124 152 141 147 C 145 161 136 172 119 170 C 106 168 96 159 93 153 Z','ink',7)
+    s('friend speaking tooth','M 97 150 C 110 150 124 155 139 151 C 138 161 125 166 111 160 L 103 157 L 111 158 C 104 155 100 153 97 150 Z','white',8)
+    ln('friend near ear upper fold','M 17 112 L 27 113',6,1.4)
+    ln('friend near ear lower fold','M 16 130 L 26 130',6,1.4)
+    d.root['friend_head_view']='right_threequarter'
+    d.root['friend_gaze_target']='hero'
     return d.groups['friend head']
 
 def friend_dialogue(scene,depth,frame=391,reverse=False):
@@ -443,6 +448,8 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
     The canonical work canvas is200×380. Placement is deliberately separate
     from these contour designs, so room-camera changes do not redesign limbs.
     """
+    from poses_ab import SUPPORTED,authored_pose
+    if pose in SUPPORTED:return authored_pose(scene,depth,pose,frame)
     defaults={'sweep':(361,451,77,170),'frontsweep':(280,448,116,270),
               'lowsweep':(430,444,104,234),'jumpready':(70,445,72,165),'jump':(225,381,75,89),
               'land':(244,477,70,125),'pushback':(432,507,57,130),'wallpush':(18,459,47,105),

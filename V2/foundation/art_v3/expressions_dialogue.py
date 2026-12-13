@@ -10,6 +10,7 @@ import bpy
 from mathutils import Vector
 from motion import constant_visibility,curve_family,transform_path
 from expressions import keyed_curve_shape
+from hands import palm_up
 
 PERFECT_MOUTHS=[(155,164,'teeth'),(165,166,'closed'),(167,170,'teeth'),
  (171,173,'pinched'),(174,176,'oval'),(177,178,'small'),(179,184,'teeth')]
@@ -57,7 +58,11 @@ def _open_sleeve_ink(d,stem,label,intervals):
 
 def _mouths(d,bbox,rows,prefix='dialogue',group='friend head',kind='friend'):
     x,y,w,h=bbox;den=(200,280)if kind=='hero'else(160,190)
-    fn=lambda a,b:(x+a*w/den[0],y+b*h/den[1]);pivot=(x+w/2,y+h)
+    # Front speech follows the face centre (100), not the old asymmetric
+    # 3/4 mouth centre (107).  Each contour is designed for this front view;
+    # modest local mouth closure is articulation, not a head/view transform.
+    fn=(lambda a,b:(x+(100+(a-107)*.94)*w/den[0],y+(224+(b-224)*.78)*h/den[1])) if kind=='hero' else (lambda a,b:(x+(a+7)*w/den[0],y+(b+3)*h/den[1]))
+    pivot=(x+w/2,y+h)
     sh,ln=_draw_tools(d,fn,group,pivot,abs(w)/den[0])
     variants={}
     states=sorted({k for a,b,k in rows})
@@ -145,15 +150,15 @@ def _dialogue_arms(d):
         keyed_curve_shape(d,ob,'ObservedHandTowardHip369',[(367,0),(368,0),(369,.7),(370,1)],warp=lambda x,y:(x+24*max(0,min(1,(y-675)/190)),y-4*max(0,min(1,(y-675)/190))))
     before=len(d.layers)
     s('dialogue raised far sleeve','M 147 555 C 171 558 187 579 191 609 L 177 640 L 149 629 L 143 590 Z','green_shade',3,6)
-    s('dialogue raised far palmup arm','M 158 620 L 181 625 C 194 613 208 606 225 601 L 239 587 L 245 575 C 249 571 253 574 252 579 L 248 590 L 259 585 L 266 575 C 269 571 274 574 272 579 L 264 594 L 274 586 C 279 583 282 587 279 592 L 269 602 L 278 598 C 284 597 286 602 282 606 L 267 615 L 275 614 C 280 615 280 620 275 622 L 259 625 C 248 624 241 615 233 617 C 214 637 195 648 179 649 L 160 644 Z','tan',4,4)
-    ln('dialogue far palm crease','M 244 601 C 254 595 262 592 270 591',4.6,1.4)
+    s('dialogue raised far palmup arm','M 158 620 L 181 625 C 195 613 213 606 233 603 L 248 615 L 246 631 C 234 629 224 632 215 638 C 201 647 188 651 179 649 L 160 644 Z','tan',4,4)
+    palm_up(d,'dialogue far open palm',(209,560,70,66),view='far',color='tan',layer=5,group='dialogue gestures',pivot=(105,670),ink=4.4)
     far=d.layers[before:];_show(far,[(393,413)])
     for ob in far:
         keyed_curve_shape(d,ob,'FarHandLift393',[(393,1),(394,.65),(395,0),(413,0)],warp=lambda x,y:(x,y+60*max(0,min(1,(x-180)/90))))
     before=len(d.layers)
     s('dialogue raised near sleeve','M 57 555 C 31 567 10 590 -5 617 L -30 676 C -25 693 -7 703 11 699 L 48 657 L 79 588 Z','green',7,6)
-    s('dialogue raised near forearm','M -18 685 C 12 683 40 667 65 652 L 84 641 L 93 628 C 96 622 101 624 100 630 L 97 638 L 108 632 C 113 629 117 633 114 638 L 105 647 L 115 641 C 120 639 123 643 119 647 L 109 655 L 118 651 C 123 650 125 655 121 659 L 106 665 L 116 663 C 121 663 122 668 117 671 L 101 676 C 86 678 79 671 71 673 C 45 698 15 717 -12 722 L -31 712 Z','tan',9,4.5)
-    ln('dialogue near palm crease','M 86 655 C 94 650 102 648 110 648',10,1.4)
+    s('dialogue raised near forearm','M -18 685 C 12 683 40 667 65 652 L 83 644 L 101 664 L 83 681 C 59 704 22 724 -12 722 L -31 712 Z','tan',9,4.5)
+    palm_up(d,'dialogue near open palm',(65,605,66,70),view='near',mirror=True,color='tan',layer=10,group='dialogue gestures',pivot=(105,670),ink=4.5)
     near=d.layers[before:];_show(near,[(395,412)])
     before=len(d.layers)
     s('dialogue profile extended near sleeve','M 57 555 C 38 563 26 586 28 611 L 43 659 C 58 669 75 663 85 651 L 96 605 L 91 578 Z','green',7,6)

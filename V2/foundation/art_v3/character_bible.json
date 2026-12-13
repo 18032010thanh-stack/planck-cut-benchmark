@@ -1,0 +1,167 @@
+{
+  "revision": "R03_A_CANDIDATE_1",
+  "status": "AUTHORED_AND_GEOMETRY_VALIDATED_VISUAL_QA_PENDING",
+  "scope": "One V2 film, 599 frames / 24 fps; 2D final characters in a 3D Blender environment",
+  "method": {
+    "A": "Authored cubic Bezier silhouettes and flat fills with separate ink curves",
+    "B": "Pose landmarks and simple structural support only; hidden from final",
+    "excluded": [
+      "3D final character / NPR",
+      "AI-generated image",
+      "Reference frame as render texture"
+    ]
+  },
+  "construction_canvas": [
+    540,
+    960
+  ],
+  "preserved_baselines": [
+    "hero_cross24 original artwork",
+    "front_185_199 shape-key sequence",
+    "S23 purpose-drawn profile shapes and native timing",
+    "existing film cuts and holds"
+  ],
+  "hero": {
+    "identity": {
+      "hair": "angular brown crown, angular widow peak, short sideburn",
+      "clothing": "red hoodie with hood attached behind nape; grey loose trousers; pale shoes",
+      "skin": "drawing.py existing skin palette"
+    },
+    "proportions": {
+      "nominal_head_units": 1,
+      "full_body_head_heights": 4.7,
+      "shoulder_width_head_width": 1.15,
+      "hand_length_head_height": 0.31,
+      "notes": "Cartoon construction targets for new compatible poses, not rigid rescales of existing drawings. Foreshortening and exact source views override a generic standing ratio."
+    },
+    "required_views": {
+      "front": "F175 happy, F185–199 grimace / worry",
+      "left_threequarter": "F60 dismissal, F100 tense shrug, F395 listener, F440 remote",
+      "right_threequarter_high": "F255 kneeling jackpot",
+      "rear_threequarter": "S01 / S03 / S05 houses",
+      "rear_high": "F423 doorway reverse",
+      "profile_right": "S23 high-five",
+      "work_views": "Separate action contours with structural support authored by the A+B pose module"
+    },
+    "face": {
+      "turn_canvas": [
+        200,
+        280
+      ],
+      "left3_nose_axis": 58,
+      "left3_mouth_axis": 82,
+      "front_mouth_axis": 100,
+      "left3_near_eye": "screen right",
+      "gaze": "Explicit target independent from head view; counterpart / working object / reward as action requires",
+      "rules": [
+        "Exactly two eye silhouettes on 3/4 faces; a profile shows only visible eye structure",
+        "No detached black lash under near eye",
+        "Far eye narrower; nose, mouth and chin share the same turn construction",
+        "Speech uses observed holds and mouth changes, not an idle cycle"
+      ]
+    },
+    "hood": {
+      "rear": "One continuous drooping fabric shape below nape, lower fold on upper back",
+      "crossed_arms_rear": "Forearms lie in front of torso; only near upper arm/elbow visible from back. No forearm band on back and no extra hanging sleeve."
+    }
+  },
+  "friend": {
+    "identity": {
+      "hair": "rounded dark high hairstyle, restrained side plane",
+      "clothing": "green short sleeve polo, grey trousers, pale shoes",
+      "skin": "Warm brown; palette calibrated against reference F395 with the existing Standard/Medium High Contrast view transform"
+    },
+    "views": [
+      "right_threequarter dialogue",
+      "high reverse threequarter",
+      "frontal question F428–432",
+      "frontal distant F506–531",
+      "left profile high-five"
+    ],
+    "face": {
+      "construction_canvas": [
+        160,
+        190
+      ],
+      "right3_near_eye": "screen left / broad visible cheek",
+      "gaze": "Hero during dialogue",
+      "jaw": "Chin extends diagonally toward nose side, with a clear lower lip and neck attachment",
+      "eye_rule": "Near lid and pupil form one connected contour; tiny far lid remains beside bridge"
+    }
+  },
+  "hand_library": {
+    "module": "hands.py",
+    "views": [
+      "near palm up",
+      "foreshortened far palm up",
+      "relaxed hanging hand"
+    ],
+    "construction": [
+      "wrist join",
+      "palm body",
+      "thumb web",
+      "grouped knuckles and visible finger folds"
+    ],
+    "first_usage": [
+      60,
+      100,
+      175,
+      395
+    ],
+    "reuse_limits": "Reuse only for compatible action/view. Draw new grip silhouettes for broom, machinery, beam, remote and high-five."
+  },
+  "line_weight": {
+    "units": "canvas units before shot placement",
+    "outer_body": {
+      "typical": 6,
+      "range": [
+        4,
+        7
+      ]
+    },
+    "outer_head": {
+      "typical": 4.8,
+      "range": [
+        3,
+        5.8
+      ]
+    },
+    "hand_outer_relative_to_head": 0.65,
+    "interior_fold_relative_to_hand_outer": 0.35,
+    "notes": "Stroke widths follow drawing scale. Happy front head uses 1.16 outline emphasis relative to prior template. Do not uniformly thicken all details."
+  },
+  "qa_required": {
+    "A_risk_frames": [
+      36,
+      60,
+      100,
+      175,
+      395,
+      423,
+      440,
+      588
+    ],
+    "geometry": [
+      "closed fill paths",
+      "finite Bezier handles",
+      "native visibility actions",
+      "no unexpected detached eye shape",
+      "hood behind nape, arms in front of torso"
+    ],
+    "visual": [
+      "source-aligned camera/frame comparisons",
+      "face/gaze coherent",
+      "hand-to-wrist continuity",
+      "consistent recognition at playback size"
+    ],
+    "motion": [
+      "F54–68 dismissal",
+      "F89–117 shrug",
+      "F162–184 speech",
+      "F391–399 dialogue gesture",
+      "F414–432 reverse",
+      "F582–599 high-five"
+    ]
+  },
+  "rights": "Source/reference images are private comparison evidence only. This JSON contains independent structural observations and authored geometry references; no source raster is included."
+}

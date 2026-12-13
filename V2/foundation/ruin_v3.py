@@ -258,7 +258,9 @@ def near_wreck_nsx(location):
     paint=photographic_material('damaged_concrete_floor_03','V2 NSX faded rose paint with dark oxidation',.46,.91,.009)
     n=paint.node_tree.nodes;l=paint.node_tree.links;p=n.get('Principled BSDF')
     coords=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise')
-    noise.inputs['Scale'].default_value=6.5;noise.inputs['Detail'].default_value=4.2;noise.inputs['Roughness'].default_value=.78
+    # Oxidation forms broad paint islands on a car panel. The R02 high
+    # frequency remap of concrete albedo read as pink granite at video size.
+    noise.inputs['Scale'].default_value=2.4;noise.inputs['Detail'].default_value=2.5;noise.inputs['Roughness'].default_value=.68
     l.new(coords.outputs['Generated'],noise.inputs['Vector'])
     image=next(nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and '_diff_' in nd.image.name)
     lum=n.new('ShaderNodeRGBToBW');l.new(image.outputs['Color'],lum.inputs[0])
@@ -266,16 +268,16 @@ def near_wreck_nsx(location):
     # that observed range before mixing; otherwise all paint becomes one rose.
     photo_range=n.new('ShaderNodeMapRange');photo_range.inputs['From Min'].default_value=.075;photo_range.inputs['From Max'].default_value=.135
     l.new(lum.outputs[0],photo_range.inputs['Value'])
-    combine=n.new('ShaderNodeMixRGB');combine.blend_type='MIX';combine.inputs[0].default_value=.38
+    combine=n.new('ShaderNodeMixRGB');combine.blend_type='MIX';combine.inputs[0].default_value=.82
     l.new(photo_range.outputs['Result'],combine.inputs[1]);l.new(noise.outputs['Fac'],combine.inputs[2])
     ramp=n.new('ShaderNodeValToRGB');ramp.name='Rose paint chalking and rust islands'
     ramp.color_ramp.elements.remove(ramp.color_ramp.elements[1])
-    for i,(position,color) in enumerate([(.22,(.008,.006,.004,1)),(.39,(.032,.017,.010,1)),(.46,(.085,.037,.024,1)),(.54,(.28,.13,.11,1)),(.70,(.48,.29,.25,1))]):
+    for i,(position,color) in enumerate([(.22,(.017,.010,.006,1)),(.39,(.048,.025,.015,1)),(.48,(.090,.045,.035,1)),(.64,(.17,.10,.082,1)),(.82,(.24,.19,.16,1))]):
         el=ramp.color_ramp.elements[0] if i==0 else ramp.color_ramp.elements.new(position)
         el.position=position;el.color=color
     l.new(combine.outputs[0],ramp.inputs[0]);l.new(ramp.outputs['Color'],p.inputs['Base Color'])
     p.inputs['Metallic'].default_value=.12;p.inputs['Coat Weight'].default_value=0
-    paint['derivation']='Photographic damage maps and authored oxidation mask on source flat-paint faces; source car UVs unchanged.'
+    paint['derivation']='Original photographic roughness/normal damage retained, broad low-frequency paint oxidation with restrained faded burgundy/copper/grey palette; source car UVs unchanged.'
     metal=material('V2 near wreck oxidized dark wheel metal',(.026,.023,.020),.79,.35)
     dark=material('V2 near wreck dusty cabin surfaces',(.025,.022,.019),.94)
     removed=[];max_dent=0.;original_counts={}

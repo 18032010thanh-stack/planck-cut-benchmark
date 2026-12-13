@@ -33,7 +33,12 @@ SOURCE_NAMES=[
     'V2/foundation/art_v3/film_actors.py','V2/foundation/art_v3/expressions_dialogue.py',
     'V2/foundation/art_v3/views.py','shared/tools/render_profile.py',
     'shared/measurements/warehouse_layout.json',
-    'V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json']
+    'V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json',
+    'V2/foundation/art_v3/poses_ab.py',
+    'V2/foundation/art_v3/pose_support.py',
+    'V2/foundation/art_v3/pose_support.json',
+    'V2/foundation/art_v3/hands.py',
+    'V2/foundation/art_v3/character_bible.json']
 SOURCE_SNAPSHOT={name:(PROJECT/name).read_bytes() for name in SOURCE_NAMES}
 
 def configure(scene, args):
@@ -56,12 +61,14 @@ def character_placement(frame):
     # override that would erase the accepted attack/recoil root trajectories.
     if 36<=frame<=53:
         return opening_actor_placement('S03',frame)
-    if 186<=frame<=199:
+    if 185<=frame<=199:
         return {'hero':{'depth_m':1.85}}
-    if 335<=frame<=342:
-        return {'hero':{'ground_z':4.78}}
+    if 335<=frame<=338:
+        return {'hero':{'ground_z':4.8,'support_beam_y':9.25}}
+    if 341<=frame<=342:
+        return {'hero':{'ground_z':4.8,'support_beam_y':14.5}}
     if 343<=frame<=345:
-        return {'hero':{'ground_z':4.78}}
+        return {'hero':{'ground_z':4.8,'support_beam_y':14.5}}
     if 249<=frame<=282:
         return {'hero':{'ground_surface_object':'V2 continuous layered debris terrain','ground_clearance':.005}}
     return None

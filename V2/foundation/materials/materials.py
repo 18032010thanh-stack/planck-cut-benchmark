@@ -54,12 +54,34 @@ def dirty_warehouse_floor():
     # Using a .015–.43 ramp compressed every chip into mid-grey in R01 F318.
     m=photographic_material('damaged_concrete_floor_03','V4 dirty exposed pre-renovation concrete',2.4,.94,.016,
                             tint=(1,.91,.81),gray_range=(.18,.54),gray_input=(.055,.17))
-    return macro_surface_variation(m,.38,.62,(.78,.98))
+    macro_surface_variation(m,.38,.62,(.78,.98))
+    # Real room-space wear: pale swept central route, accumulated dark dirt
+    # along both walls and the far end. The previous undirected small noise
+    # looked uniformly grey despite having a detailed photographic texture.
+    n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    original=p.inputs['Base Color'].links[0].from_socket
+    tc=n.new('ShaderNodeTexCoord');tc.object=bpy.data.objects.get('V2 world material coordinates')
+    xyz=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Object'],xyz.inputs[0])
+    absolute=n.new('ShaderNodeMath');absolute.operation='ABSOLUTE';l.new(xyz.outputs['X'],absolute.inputs[0])
+    edges=n.new('ShaderNodeMapRange');edges.clamp=True
+    edges.inputs['From Min'].default_value=1.2;edges.inputs['From Max'].default_value=3.85
+    edges.inputs['To Min'].default_value=1.14;edges.inputs['To Max'].default_value=.40
+    l.new(absolute.outputs[0],edges.inputs['Value'])
+    rear=n.new('ShaderNodeMapRange');rear.clamp=True
+    rear.inputs['From Min'].default_value=10.0;rear.inputs['From Max'].default_value=18.0
+    rear.inputs['To Min'].default_value=1.0;rear.inputs['To Max'].default_value=.63
+    l.new(xyz.outputs['Y'],rear.inputs['Value'])
+    weight=n.new('ShaderNodeMath');weight.operation='MULTIPLY'
+    l.new(edges.outputs['Result'],weight.inputs[0]);l.new(rear.outputs['Result'],weight.inputs[1])
+    col=n.new('ShaderNodeMixRGB');col.blend_type='MULTIPLY';col.inputs[0].default_value=1
+    l.new(original,col.inputs[1]);l.new(weight.outputs[0],col.inputs[2]);l.new(col.outputs[0],p.inputs['Base Color'])
+    m['r03_spatial_wear']='Photographic worn floor; warm pale central path and dark wall/rear margins in actual world coordinates.'
+    return m
 
 def shell_materials():
-    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.92,.0025,tint=(1,.985,.95),gray_range=(.22,.37),gray_input=(.025,.50)),
-            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.58,.0015,tint=(1,.995,.975),gray_range=(.26,.42),gray_input=(.04,.60)),
-            'ceiling':photographic_material('concrete_floor_02','V2 balanced neutral concrete ceiling',2.6,.94,.003,tint=(1,.985,.955),gray_range=(.075,.12),gray_input=(.025,.50)),
+    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.92,.0025,tint=(1,.985,.95),gray_range=(.26,.43),gray_input=(.025,.50)),
+            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.58,.0015,tint=(1,.995,.975),gray_range=(.32,.48),gray_input=(.04,.60)),
+            'ceiling':photographic_material('concrete_floor_02','V2 balanced neutral concrete ceiling',2.6,.94,.003,tint=(1,.965,.91),gray_range=(.19,.29),gray_input=(.025,.50)),
             'pavement':photographic_material('concrete_floor_02','V2 exterior weathered pavement',2.7,.9,.02,gray_range=(.15,.38)),
             'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.78,.004,gray_range=(.018,.070))}
     macro_surface_variation(result['asphalt'],.22,.62,(.30,.78))
