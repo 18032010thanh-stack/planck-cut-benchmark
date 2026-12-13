@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R05-native-cycles-quality",
+  "request_id": "R06-native-c16-risk-and-critical-motion",
   "fps": 60,
   "size": [
     1080,
@@ -13,7 +13,6 @@
       "total_frames": 3246,
       "risk_frames": [
         0,
-        2,
         60,
         120,
         150,
@@ -28,6 +27,8 @@
         1470,
         1500,
         1524,
+        1630,
+        1644,
         1650,
         1658,
         1800,
@@ -48,6 +49,7 @@
         780,
         1140,
         1500,
+        1714,
         1722,
         1800,
         2100,
@@ -66,7 +68,7 @@
   },
   "quality": {
     "engine": "CYCLES",
-    "samples": 32,
+    "samples": 16,
     "resolution_percentage": 100
   },
   "frame_independent": true,
@@ -77,7 +79,7 @@
   "limits": {
     "max_parallel": 20,
     "max_qa_jobs": 20,
-    "chunk_frames": 180,
+    "chunk_frames": 20,
     "chunk_timeout_seconds": 6300
   },
   "encode": {
@@ -87,38 +89,67 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Authorized R05 frozen native source quality check:38 Cycles32 risk cases plus7 same-host Cycles16 comparisons. Adaptive defaults unchanged. No production acceptance; actual quality and subsequent selected-profile motion evidence are required.",
-  "canary_batch_frames": 4,
-  "benchmark_profiles": [
-    {
-      "id": "cycles16",
-      "engine": "CYCLES",
-      "samples": 16,
-      "resolution_percentage": 100
-    }
-  ],
-  "benchmark_frames": {
-    "strawberry": [
-      0,
-      60,
-      1470,
-      1800,
-      2700
-    ],
-    "watermelon": [
-      0,
-      3120
-    ]
-  },
+  "notes": "Authorized R06 frozen native source gate:40 requested risk cases and nine20-frame full-resolution60fps Cycles16 critical-motion chunks. The adjacent S1470\u20131489 and1490\u20131509 chunks jointly cover the corrected72\u219273 boundary at1495; S1652\u20131671 includes six frames before83\u219284 at1658. Nine risk cases are supplied by motion coverage, leaving31 standalone stills and211 unique native frames. Publish every job first PNG immediately, verify provenance, and reuse it without rerendering in its contiguous clip. Source/quality/encode identity remains reusable only after actual visual and temporal acceptance. No full-production acceptance.",
+  "canary_batch_frames": 3,
   "canary_priority_frames": {
     "strawberry": [
-      60,
+      120,
+      150,
+      180,
       0
     ],
     "watermelon": [
       0,
-      3120
+      3120,
+      150
     ]
   },
-  "paired_benchmarks": true
+  "paired_benchmarks": false,
+  "motion_ranges": {
+    "strawberry": [
+      [
+        60,
+        79
+      ],
+      [
+        185,
+        204
+      ],
+      [
+        1470,
+        1489
+      ],
+      [
+        1490,
+        1509
+      ],
+      [
+        1652,
+        1671
+      ],
+      [
+        2550,
+        2569
+      ]
+    ],
+    "watermelon": [
+      [
+        480,
+        499
+      ],
+      [
+        1500,
+        1519
+      ],
+      [
+        3000,
+        3019
+      ]
+    ]
+  },
+  "quality_selection": {
+    "selected_profile": "CYCLES16",
+    "reason": "Root selected from seven R05 same-host16/32 pairs and full-size visual review. R06 temporal acceptance remains pending.",
+    "final_temporal_acceptance": false
+  }
 }

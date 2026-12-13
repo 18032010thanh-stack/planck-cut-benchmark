@@ -343,8 +343,9 @@ def _build_quark_zoom(film):
     ns=material.node_tree.nodes;ls=material.node_tree.links
     noise=ns['VARIANT_CLOUD_STRUCTURE']
     palette=_node(ns,'ShaderNodeValToRGB','QUARK_LATE_CLOUD_PALETTE')
-    palette.color_ramp.elements[0].position=.25;palette.color_ramp.elements[0].color=(.27,.14,.08,1)
-    palette.color_ramp.elements[1].position=.75;palette.color_ramp.elements[1].color=(.15,.19,.33,1)
+    palette.color_ramp.elements[0].position=.25;palette.color_ramp.elements[0].color=(.42,.22,.10,1)
+    palette.color_ramp.elements[1].position=.80;palette.color_ramp.elements[1].color=(.13,.17,.30,1)
+    warm_mid=palette.color_ramp.elements.new(.60);warm_mid.color=(.54,.34,.20,1)
     ls.new(noise.outputs['Fac'],palette.inputs[0])
     color=_node(ns,'ShaderNodeMixRGB','QUARK_ZOOM_COLOR_PROGRESS')
     color.inputs[0].default_value=0; color.inputs[1].default_value=(.82,.62,.40,1)
@@ -366,7 +367,7 @@ def set_quark_zoom_progress(handle,count,phase=0.0):
     ns=handle['volume_material'].node_tree.nodes
     ns['QUARK_ZOOM_COLOR_PROGRESS'].inputs[0].default_value=q
     ns['VARIANT_DENSITY'].outputs[0].default_value=2.35*(1-q)+.8*q
-    ns['VARIANT_EMISSION'].outputs[0].default_value=.72*(1-q)+.20*q
+    ns['VARIANT_EMISSION'].outputs[0].default_value=.72*(1-q)+.24*q
     ns['VARIANT_CLOUD_STRUCTURE'].inputs['Scale'].default_value=1.65*(1-q)+5.5*q
 
 

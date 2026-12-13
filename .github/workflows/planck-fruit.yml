@@ -58,12 +58,12 @@ jobs:
         timeout-minutes: 15
         run: bash production/pipeline_tools/setup_blender.sh
       - name: Render first actual preview immediately
-        if: matrix.batch_kind == 'stills'
+        if: matrix.early_preview
         env:
           BATCH_ID: ${{ matrix.batch_id }}
         run: python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --only-first --out first-frame-output
       - name: Publish first preview before remaining risk frames
-        if: always() && matrix.batch_kind == 'stills'
+        if: always() && matrix.early_preview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fruit-first-${{ matrix.batch_id }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -75,9 +75,12 @@ jobs:
         env:
           BATCH_ID: ${{ matrix.batch_id }}
           BATCH_KIND: ${{ matrix.batch_kind }}
+          EARLY_PREVIEW: ${{ matrix.early_preview }}
         run: |
           if [ "$BATCH_KIND" = stills ]; then
             python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --skip-first --out batch-output
+          elif [ "$EARLY_PREVIEW" = true ]; then
+            python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --skip-first --resume-from first-frame-output --out batch-output
           else
             python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --out batch-output
           fi

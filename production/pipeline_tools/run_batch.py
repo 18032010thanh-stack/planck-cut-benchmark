@@ -51,6 +51,35 @@ def frame_files(directory):
     return found
 
 
+def import_first_frame(root, receipt, film, first, frames_dir):
+    """Continue one motion job after its verified immediate PNG publication."""
+    prior_path = root / 'batch_receipt.json'
+    prior = json.loads(prior_path.read_text())
+    assert prior['status'] == 'TECHNICAL_PASS', 'First-frame render did not pass'
+    for key in ('pixel_key', 'video_key', 'source_key', 'quality', 'manifest_sha256',
+                'commit', 'run_id', 'run_attempt', 'runtime_identity'):
+        assert prior.get(key) == receipt.get(key), f'First-frame identity differs: {key}'
+    assert prior['batch']['id'] == receipt['batch']['id'], 'First frame belongs to another batch'
+    matches = [t for t in prior['tasks'] if t['film'] == film]
+    assert len(matches) == 1
+    task = matches[0]
+    assert task['status'] == 'TECHNICAL_PASS' and task['expected_frames'] == [first]
+    assert len(task['frames']) == 1 and task['frames'][0]['frame'] == first
+    paths = frame_files(root / film / 'frames')
+    assert set(paths) == {first}, 'Immediate preview coverage differs'
+    png = paths[first]
+    assert sha(png) == task['frames'][0]['sha256'] and png_size(png) == receipt['output_size']
+    native_path = root / film / task['native_scene_receipt']['path']
+    assert sha(native_path) == task['native_scene_receipt']['sha256']
+    native = json.loads(native_path.read_text())
+    assert native['film'] == film and [f['frame'] for f in native['frames']] == [first]
+    assert native['native_geometry'] is True and native['reference_raster_playback'] is False
+    shutil.copy2(png, frames_dir / png.name)
+    return native, {'source_receipt': str(prior_path), 'source_receipt_sha256': sha(prior_path),
+                    'frame': first, 'png_sha256': sha(png),
+                    'native_receipt_sha256': sha(native_path), 'rerendered': False}
+
+
 def series_children(batch, only_first=False, skip_first=False):
     """Run sample comparisons on the same hosted machine with separate receipts."""
     assert batch['kind'] == 'stills' and len(batch['tasks']) == 1
@@ -107,6 +136,8 @@ def main():
     subset = ap.add_mutually_exclusive_group()
     subset.add_argument('--only-first', action='store_true')
     subset.add_argument('--skip-first', action='store_true')
+    ap.add_argument('--resume-from', type=Path,
+                    help='Verified first-frame output from this same native motion job')
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     plan = json.loads(a.plan.read_text())
@@ -153,9 +184,20 @@ def main():
     for task in batch['tasks']:
         film = task['film']
         expected = task.get('frames') or list(range(task['start'], task['end'] + 1))
-        if a.only_first or a.skip_first:
-            assert batch['kind'] == 'stills', 'First-frame publishing is for canary stills only'
+        render_expected = list(expected)
+        imported_native = None
+        resume_motion = a.skip_first and batch['kind'] == 'range'
+        if batch['kind'] == 'stills' and (a.only_first or a.skip_first):
             expected = expected[:1] if a.only_first else expected[1:]
+            render_expected = list(expected)
+        elif a.only_first:
+            assert batch.get('early_preview') and not diagnostic and cfg['stage'] != 'production'
+            expected = expected[:1]
+            render_expected = list(expected)
+        elif resume_motion:
+            assert batch.get('early_preview') and not diagnostic and cfg['stage'] != 'production'
+            assert a.resume_from and len(expected) > 1, 'Motion continuation requires its first-frame evidence'
+            render_expected = expected[1:]
         if not expected:
             receipt['skipped_reason'] = 'No remaining frames after immediate first-frame upload'
             continue
@@ -165,6 +207,10 @@ def main():
         log_path = task_dir / 'blender.log'
         record = {'film': film, 'expected_frames': expected, 'status': 'STARTED', 'frames': []}
         receipt['tasks'].append(record)
+        if resume_motion:
+            imported_native, record['first_frame_import'] = import_first_frame(
+                a.resume_from, receipt, film, expected[0], frames_dir)
+            record['rendered_current_invocation'] = render_expected
         cpu_threads = str(os.cpu_count() or 4)
         args = ['xvfb-run', '-a', '-s', '-screen 0 1280x1024x24', 'blender', '-b', '-noaudio',
                 '--threads', cpu_threads, '--python-exit-code', '2', '--python', 'production/render.py', '--',
@@ -173,9 +219,9 @@ def main():
                 '--samples', str(cfg['quality']['samples']),
                 '--resolution-percentage', str(cfg['quality']['resolution_percentage'])]
         if 'frames' in task:
-            args.extend(['--frames', ','.join(map(str, expected))])
+            args.extend(['--frames', ','.join(map(str, render_expected))])
         else:
-            args.extend(['--start', str(task['start']), '--end', str(task['end'])])
+            args.extend(['--start', str(render_expected[0]), '--end', str(render_expected[-1])])
         record['render_argv'] = args
         env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE='1', GALLIUM_DRIVER='llvmpipe',
                    LP_NUM_THREADS=cpu_threads, OMP_NUM_THREADS=cpu_threads, PYTHONUNBUFFERED='1',
@@ -220,14 +266,24 @@ def main():
             assert not record['missing_frames'] and not record['extra_frames'], 'Incomplete or unexpected coverage'
             native_source = frames_dir / 'native_render_receipt.json'
             native = json.loads(native_source.read_text())
-            assert native['film'] == film and [f['frame'] for f in native['frames']] == expected
+            assert native['film'] == film and [f['frame'] for f in native['frames']] == render_expected
             assert native['native_geometry'] is True and native['reference_raster_playback'] is False
             assert native['samples'] == cfg['quality']['samples'] and native['blender'] == cfg['runtime']['version']
             assert native['engine'] == ('eevee' if cfg['quality']['engine'] == 'BLENDER_EEVEE_NEXT' else 'cycles')
             native_copy = task_dir / 'native_render_receipt.json'
-            shutil.copy2(native_source, native_copy)
+            if imported_native is not None:
+                for key in ('film', 'engine', 'samples', 'blender', 'native_geometry', 'reference_raster_playback'):
+                    assert imported_native[key] == native[key], f'Imported native identity differs: {key}'
+                native['frames'] = imported_native['frames'] + native['frames']
+                native['total_seconds'] = sum(f['seconds'] for f in native['frames'])
+                native['continuation'] = {'first_frame_source': record['first_frame_import'],
+                                          'remaining_native_sha256': sha(native_source)}
+                assert [f['frame'] for f in native['frames']] == expected
+                write(native_copy, native)
+            else:
+                shutil.copy2(native_source, native_copy)
             record['native_scene_receipt'] = {'path': native_copy.name, 'sha256': sha(native_copy)}
-            if batch['kind'] == 'range':
+            if batch['kind'] == 'range' and not a.only_first:
                 output_cfg = copy.deepcopy(cfg)
                 output_cfg['size'] = output_size
                 record['video'] = encode(paths, task_dir, output_cfg, expected)

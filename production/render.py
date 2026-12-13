@@ -18,6 +18,7 @@ from micro_assets import build_micro,set_material_detail,set_flesh_progress,set_
 from particle_batching import merge_atom_meshes
 from background_controls import SOFT_LIGHTS,update_soft_lights,transition_colors
 from knife_asset import build_knife,fit_blade_screen_scale
+from late_beam_controller import LateBeamController
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
 
 FALLBACK={
@@ -29,6 +30,9 @@ STAGES={
 
 def smooth(x):x=max(0,min(1,x));return x*x*(3-2*x)
 def fruit_keep_negative(film,index,axis):
+ # Use the directly observed source side for this particular fruit cut.
+ observed=OBSERVED_CUT_SIGNS.get(film,{}).get({0:'x',1:'y',2:'z'}[axis],{}).get(str(index+1))
+ if observed is not None:return bool(observed)
  # The watermelon initially leaves rind facing the camera; the strawberry
  # exposes flesh. Both subsequently retain the inner octant of the fruit.
  if film=='strawberry' and index==8:return True
@@ -38,9 +42,9 @@ def micro_keep_negative(film,stage,count,axis):
  # Source S73 / W82 molecular cubes retain the negative Y side; W55's
  # cell-wall cut retains positive Y. Keep these observed stages separate.
  molecular_start=72 if film=='strawberry' else 81
- if axis==2:
-  observed=OBSERVED_CUT_SIGNS.get(film,{}).get('z',{}).get(str(count))
-  if observed is not None:return bool(observed)
+ owner_cut=((max(1,int(count))-1)//3)*3+{1:1,0:2,2:3}[axis]
+ observed=OBSERVED_CUT_SIGNS.get(film,{}).get({0:'x',1:'y',2:'z'}[axis],{}).get(str(owner_cut))
+ if observed is not None:return bool(observed)
  if stage=='cell_wall_early':
   canonical=count-(9 if film=='watermelon' else 0)
   if axis==1:
@@ -57,18 +61,37 @@ def micro_keep_negative(film,stage,count,axis):
   observed=({7:True,10:False,25:False} if film=='strawberry' else {10:False,13:True,31:True})
   if y_cut in observed:return observed[y_cut]
  return axis!=1
+def molecular_domain_transform(film,count):
+ # Preserve the selected material octant through complete molecular cycles.
+ # The count72/81 field is the canonical unit field for the following Y cut.
+ start=72 if film=='strawberry' else 81
+ cycles=max(0,(int(count)-start-1)//3)
+ offset=Vector((0.,0.,0.));growth=1.
+ for cycle in range(cycles):
+  owner=start+cycle*3
+  signs=Vector(tuple(-1. if micro_keep_negative(film,'molecules',owner+{0:2,1:1,2:3}[axis],axis) else 1. for axis in range(3)))
+  offset=offset*2-signs;growth*=2
+ return growth,offset
+
 def cell_material_domain(film,previous):
+ # Source-aligned field after S9/W18: late fruit and first cell cube share
+ # the identical region. Extend it through actual retained XYZ halves.
  offset=9 if film=='watermelon' else 0;cycle=(previous-offset)//3
- extent=2.0**(4-cycle)
- if cycle<0:return extent,Vector((0,1-extent,0))
- origin_x=0.;origin_y=-15.;span=16.
- for c in range(cycle):
-  y_cut=offset+3*c+1
-  if not micro_keep_negative(film,'cells',y_cut,1):origin_y+=span*.5
-  x_cut=offset+3*c+2
-  if not micro_keep_negative(film,'cells',x_cut,0):origin_x+=span*.5
-  span*=.5
- return extent,Vector((origin_x,origin_y,0))
+ if cycle<0:
+  extent=2.0**(4-cycle);return extent,Vector((0,1-extent,0))
+ origin=Vector((2.,-3.,0.));extent=2.
+ if cycle<3:
+  for c in range(2,cycle-1,-1):
+   parent_extent=extent*2
+   for axis,ordinal in ((1,1),(0,2),(2,3)):
+    if not micro_keep_negative(film,'cells',offset+3*c+ordinal,axis):origin[axis]-=parent_extent*.5
+   extent=parent_extent
+ else:
+  for c in range(3,cycle):
+   for axis,ordinal in ((1,1),(0,2),(2,3)):
+    if not micro_keep_negative(film,'cells',offset+3*c+ordinal,axis):origin[axis]+=extent*.5
+   extent*=.5
+ return extent,origin
 def molecular_motion_phase(film,count,phase):
  # Begin the advance at the observed fiber-to-molecule Z cut as well.
  start,stop=(69,84) if film=='strawberry' else (78,93)
@@ -83,6 +106,12 @@ def molecular_motion_phase(film,count,phase):
  return count,phase,False
 def molecular_zoom(phase):
  return 2**((phase+.069184880551*math.sin(math.pi*phase)**2+.040277914047*math.sin(2*math.pi*phase))/3)
+def history_handoff_zoom(film,count):
+ # Freeze a departing fragment at the zoom it reached when the next counter
+ # began. Molecular motion continues past phase1 because its transform clock
+ # leads the displayed topology; the ordinary cube zoom would shrink it.
+ _,boundary_phase,molecular=molecular_motion_phase(film,int(count)+1,0.0)
+ return molecular_zoom(1.0+boundary_phase) if molecular else 2**(1/3)
 def departing_distance(stage,axis,age):
  if stage=='fruit':return 1.35+1.25*age+.65*max(0,age-1)**2
  return .20+(.40 if axis==2 else .75)*age
@@ -183,6 +212,7 @@ class Film:
   for i,keys in enumerate(SOFT_LIGHTS[self.film]):
    _,x,y,r,*_=keys[0];self.bokeh.append(self.bokeh_disc(i,x/1080,y/1920,r/1080))
   self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
+  self.late_beam_controller=LateBeamController(self.film,self.cut_frames)
  def background(self):
   m=bpy.data.materials.new('BACKGROUND_GRADIENT');m.use_nodes=True;n=m.node_tree.nodes;n.clear();t=n.new('ShaderNodeTexCoord');sep=n.new('ShaderNodeSeparateXYZ');r=n.new('ShaderNodeValToRGB');r.name='GRADIENT';r.color_ramp.elements[0].color=(.004,.001,.01,1);r.color_ramp.elements[1].color=(.003,.024,.065,1);e=n.new('ShaderNodeEmission');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links;l.new(t.outputs['Generated'],sep.inputs[0]);l.new(sep.outputs['Y'],r.inputs[0]);l.new(r.outputs[0],e.inputs[0]);l.new(e.outputs[0],out.inputs[0]);o=mesh('INFINITE_BACKGROUND',[(-15,-30,0),(15,-30,0),(15,30,0),(-15,30,0)],[(0,1,2,3)],m,self.cam);o.location=(0,0,-35);self.bg_ramp=r;return o
  def bokeh_disc(self,i,x,y,radius):
@@ -277,14 +307,21 @@ class Film:
    from micro_variants import prepare_early_wall_source
    prepare_early_wall_source(h,count)
   molecule_start=72 if self.film=='strawberry' else 81
-  stage_reset=stage in ('molecules','chains_transition') and count==molecule_start and not force_cut
+  stage_reset=False  # Source S72/W81 visibly performs the normal Z split.
   previous=0 if stage_reset else max(0,count-1);axis=[1,0,2][previous%3]
   keep_negative=micro_keep_negative(self.film,stage,count,axis) if stage!='fruit' else fruit_keep_negative(self.film,previous,axis)
   originals=[]
+  instances=[]
   for src in h['objects']:
+   first_molecular_z=stage in ('molecules','chains_transition') and count==molecule_start and str(src.get('micro_role','')).startswith('atom_')
+   for replica_z in (-1.,1.) if first_molecular_z else (None,):instances.append((src,replica_z))
+  for src,replica_z in instances:
    if src.get('late_carbon_cloud') and count<(81 if self.film=='strawberry' else 90):continue
    if src.get('atom_entry_shell') and count>(84 if self.film=='strawberry' else 93):continue
    m=self.baked_mesh(src,stage)
+   if replica_z is not None:
+    signs=Vector(tuple(-.5 if micro_keep_negative(self.film,stage,count,axis) else .5 for axis in range(3)));signs.z=replica_z*.5
+    m.transform(Matrix.Translation(signs)@Matrix.Scale(.5,4))
    if self.film=='strawberry' and stage=='fruit' and count>=4:
     from strawberry_juice import prepare_juice_cap
     tissue=self.source('tissue')
@@ -300,13 +337,13 @@ class Film:
     attribute.data.foreach_set('vector',values)
    particle=round_particle(src);atom_particle=src.get('micro_role','').startswith('atom_')
    if stage in ('molecules','chains_transition') and atom_particle:
-    growth=2**max(0,(count-molecule_start-1)//3)
-    m.transform(Matrix.Scale(growth,4))
+    growth,domain_offset=molecular_domain_transform(self.film,count)
+    m.transform(Matrix.Translation(domain_offset)@Matrix.Scale(growth,4))
    if stage=='chains_transition' and atom_particle and count<(70 if self.film=='strawberry' else 79):
     lo=Vector((-1,-1,-1));hi=Vector((1,1,1))
     for ax in [1,0,2][:previous%3]:
-     if ax==1:lo[ax]=0
-     else:hi[ax]=0
+     if micro_keep_negative(self.film,stage,count,ax):hi[ax]=0
+     else:lo[ax]=0
     middle=(hi[axis]+lo[axis])/2
     if keep_negative:hi[axis]=middle
     else:lo[axis]=middle
@@ -492,7 +529,7 @@ class Film:
    if key not in self.history:
     self.prepare(key[0],key[1],force_cut=True);self.capture_history(*key)
    if key not in self.history:continue
-   item=self.history[key];parent=item['parent'];axis=item['axis'];sign=item['sign'];zoom=2**(1/3)
+   item=self.history[key];parent=item['parent'];axis=item['axis'];sign=item['sign'];zoom=history_handoff_zoom(self.film,item['count'])
    parent.scale=(zoom,)*3;parent.location=Vector(item['recenter'])*zoom+Vector((0,0,item['lift']));parent.rotation_euler=(0,0,0)
    parent.location[axis]+=sign*departing_distance(item.get('motion_stage',item['stage']),axis,age)
    parent.location.z+=departing_lift(item.get('motion_stage',item['stage']),axis,sign)
@@ -664,6 +701,7 @@ class Film:
   for root in [self.retain,self.discard]:root.location=(0,0,0);root.rotation_euler=(0,0,0);root.scale=(1,1,1)
   motion_stage='tissue' if self.film=='strawberry' and stage=='fruit' and count>=6 else stage
   progress=smooth((phase-.06)/.50) if motion_stage=='fruit' else smooth(phase/(.78 if molecular_motion else .66))
+  if count==(72 if self.film=='strawberry' else 81):progress=smooth(display_phase/.45)
   if not self.iswhole:
    zoom=molecular_zoom(phase) if molecular_motion else 1+(2**(1/3)-1)*progress
    self.retain.scale=(zoom,)*3;self.discard.scale=(zoom,)*3
@@ -716,6 +754,8 @@ class Film:
    if molecular_motion and count!=display_count:
     center=self.retain.location-self.recenter_vector*self.retain.scale.x*progress
    cutter.location=center+sweep*(leading_offset+2.4*(1-cutter_phase))
+  if latebeam and not final:
+   self.late_beam_controller.apply(self.late_beam,frame,display_count,self.retain,self.retained_box)
   if cutter==self.knife:fit_blade_screen_scale(cutter,self.cam,cutaxis,sweep)
   if count==0 and phase<.03:cutter.hide_render=True
   if final:

@@ -1,0 +1,164 @@
+{
+  "status": "BOUNDED_SOURCE_TIMED_NATIVE_TRANSFORM_KEYS",
+  "source_ref": "sediment://file_000000001774820ba6131dc9d4b535a5",
+  "coordinate_gauge": "Measured beam lines intersected with zero normal plane using unchanged R05/R06 cameras. This matches the optical anchors, without claiming unique physical depth.",
+  "films": {
+    "strawberry": {
+      "151": {
+        "start_frame": 2393.0,
+        "activation_frame": 2394.0,
+        "edge_origin": [
+          0,
+          0,
+          0
+        ],
+        "hold_note": "Displayed150 lasts13frames; ordinary neighbouring cuts last8. Beam activation is delayed into this held interval.",
+        "knots": [
+          [
+            2395,
+            1.44
+          ],
+          [
+            2396,
+            1.06
+          ],
+          [
+            2397,
+            0.75
+          ],
+          [
+            2398,
+            0.38
+          ],
+          [
+            2399,
+            -0.04
+          ],
+          [
+            2400,
+            -0.5917666734845471
+          ],
+          [
+            2401,
+            -1.26
+          ],
+          [
+            2402,
+            -2.77
+          ],
+          [
+            2403,
+            -4.93
+          ]
+        ],
+        "confidence": "2400 exterior RANSAC;2401\u20132403 exterior scan0.01 units;2395\u20132399 optical interior/partly occluded diagnostic samples. Validate in rendered motion."
+      },
+      "176": {
+        "edge_origin": [
+          0,
+          0,
+          0
+        ],
+        "knots": [
+          [
+            2550,
+            1.4432200242681186
+          ],
+          [
+            2551,
+            0.39064659763281145
+          ],
+          [
+            2552,
+            -1.1072017265591836
+          ]
+        ],
+        "confidence": "Source bright-edge fits, RMS below5pixels."
+      },
+      "177": {
+        "edge_origin": [
+          0,
+          0,
+          0
+        ],
+        "knots": [
+          [
+            2555,
+            -0.8895378036744535
+          ],
+          [
+            2556,
+            -0.08950345813883231
+          ],
+          [
+            2557,
+            0.9320160554671165
+          ]
+        ],
+        "confidence": "Source bright-edge fits;positive-worldY Z-pass and visible2557finite tip."
+      },
+      "178": {
+        "edge_origin": [
+          0,
+          0,
+          0
+        ],
+        "knots": [
+          [
+            2560,
+            1.3012279377070592
+          ],
+          [
+            2561,
+            0.42141173222386497
+          ],
+          [
+            2562,
+            -0.8490905608108013
+          ],
+          [
+            2563,
+            -3.255827545240982
+          ]
+        ],
+        "confidence": "Source bright-edge fits across displayed177\u2192178 boundary. Zero-normal-plane coordinate gauge is intentional for optical matching."
+      }
+    },
+    "watermelon": {}
+  },
+  "fallback_duration_profiles": {
+    "note": "General continuous proposal. Interpolate quadratic coefficients by ordinary pass duration between observed5-frame and2-frame profiles; clamp outside that range. Two adjacent source samples validate each new2-frame profile. No isolated2700-frame override.",
+    "X": {
+      "slow_duration": 5,
+      "slow_coefficients": [
+        2.29,
+        -5.3
+      ],
+      "fast_duration": 2,
+      "fast_coefficients": [
+        2.1853420438872124,
+        -5.289664882576306
+      ],
+      "fast_source": [
+        "watermelon2700",
+        "watermelon2701"
+      ]
+    },
+    "Z": {
+      "slow_duration": 5,
+      "slow_coefficients": [
+        -1.5,
+        3.8
+      ],
+      "fast_duration": 2,
+      "fast_coefficients": [
+        -1.5561026824095625,
+        3.368083430353728
+      ],
+      "fast_source": [
+        "strawberry2699",
+        "strawberry2700"
+      ]
+    }
+  }
+}

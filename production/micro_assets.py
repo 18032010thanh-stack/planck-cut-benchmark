@@ -102,8 +102,9 @@ def _carbon_shell_material(material, glass=0.0, visibility=1.0):
     visible.outputs[0].default_value=visibility
     layer=_node(ns,'ShaderNodeLayerWeight','CARBON_SHELL_FRESNEL')
     layer.inputs['Blend'].default_value=.36
-    rim=_math(ns,ls,'MULTIPLY',layer.outputs['Fresnel'],.85)
-    rim=_math(ns,ls,'ADD',rim,.025)
+    rim=_math(ns,ls,'POWER',layer.outputs['Fresnel'],4.0)
+    rim=_math(ns,ls,'MULTIPLY',rim,.22)
+    rim=_math(ns,ls,'ADD',rim,.0015)
     opaque=_math(ns,ls,'SUBTRACT',1.0,control.outputs[0])
     shell=_math(ns,ls,'MULTIPLY',rim,control.outputs[0])
     alpha=_math(ns,ls,'ADD',opaque,shell)
@@ -138,7 +139,15 @@ def _nucleon_material(name, warm=True):
     color=_node(ns,'ShaderNodeMixRGB','PASTEL_WITH_PALE_EDGE')
     ls.new(rim,color.inputs[0]);color.inputs[1].default_value=target+(1,)
     color.inputs[2].default_value=(1,1,1,1)
-    ls.new(color.outputs[0],p.inputs['Emission Color'])
+    # Subtle contact shading separates the touching native nucleons while
+    # retaining the measured pastel center colors.
+    ao=_node(ns,'ShaderNodeAmbientOcclusion','NUCLEON_CONTACT_SHADE')
+    ao.inputs['Distance'].default_value=.34
+    shade=_math(ns,ls,'MULTIPLY',ao.outputs['AO'],.18)
+    shade=_math(ns,ls,'ADD',shade,.82)
+    shaded=_node(ns,'ShaderNodeMixRGB','PASTEL_CONTACT_COLOR');shaded.blend_type='MULTIPLY';shaded.inputs[0].default_value=1.0
+    ls.new(color.outputs[0],shaded.inputs[1]);ls.new(shade,shaded.inputs[2])
+    ls.new(shaded.outputs[0],p.inputs['Emission Color'])
     out=_node(ns,'ShaderNodeOutputMaterial');ls.new(p.outputs[0],out.inputs['Surface'])
     mat.diffuse_color=target+(1,)
     mat['R04_source_pixel_target']='warm246,212,192' if warm else 'cool208,216,232'
@@ -317,6 +326,10 @@ def _flesh_material(stage, film):
     out = _node(ns, 'ShaderNodeOutputMaterial')
     ls.new(p.outputs[0], out.inputs['Surface'])
     mat.diffuse_color = bright + (1,)
+    if film == 'strawberry':
+        # Initialize on fresh microscopic chunks as well as fruit preparation.
+        from strawberry_juice import calibrate_juice_material
+        calibrate_juice_material(mat)
     return mat
 
 
@@ -516,7 +529,21 @@ def _fog_material(stage, film):
     noise.inputs['Detail'].default_value = 3
     noise.inputs['Roughness'].default_value = 0.67
     ls.new(coord, noise.inputs['Vector'])
-    mottled = _math(ns, ls, 'MULTIPLY', noise.outputs['Fac'], falloff)
+    pattern=noise.outputs['Fac']
+    if stage in ('atom','unknown'):
+        sparse=_math(ns,ls,'SUBTRACT',pattern,.40 if stage=='atom' else .42)
+        sparse=_math(ns,ls,'MAXIMUM',sparse,0)
+        sparse=_math(ns,ls,'MULTIPLY',sparse,4.0)
+        sparse=_math(ns,ls,'POWER',sparse,2.0)
+        if stage=='atom':
+            blend=_node(ns,'ShaderNodeMixRGB','ATOM_CLOUD_LUMPINESS')
+            blend.inputs[0].default_value=1.0
+            ls.new(pattern,blend.inputs[1]);ls.new(sparse,blend.inputs[2]);pattern=blend.outputs[0]
+        else:
+            pattern=sparse
+            noise.noise_dimensions='4D'
+            ls.new(_math(ns,ls,'MULTIPLY',clock.outputs[0],.12),noise.inputs['W'])
+    mottled = _math(ns, ls, 'MULTIPLY', pattern, falloff)
     if stage=='atom':
         # Both EEVEE and Cycles R03 made an even bright central column.
         # Source W1800 has an upper cloud and a substantially darker lower
@@ -532,9 +559,9 @@ def _fog_material(stage, film):
         mottled=_math(ns,ls,'MULTIPLY',mottled,envelope)
     color, density, emissive = {
         'atom': ((0.66,0.72,0.94,1), 2.1, 1.25),
-        'quarks': ((0.62,0.35,0.16,1), 1.8, 0.24),
-        'unknown': ((0.12,0.12,0.29,1), 0.8, 0.2),
-        'planck': ((0.30,0.47,0.72,1), 1.0, 0.4),
+        'quarks': ((0.70,0.48,0.28,1), 1.8, 0.32),
+        'unknown': ((0.12,0.12,0.29,1), 1.0, 0.26),
+        'planck': ((0.24,0.47,0.57,1), 1.0, 0.4),
     }[stage]
     out = _node(ns, 'ShaderNodeOutputMaterial')
     volume = _node(ns, 'ShaderNodeVolumePrincipled', 'ATOM_CLOUD_VOLUME' if stage=='atom' else None)
@@ -570,11 +597,11 @@ def _fog_material(stage, film):
         ls.new(add.outputs[0], vor.inputs['Vector'])
         edge = _ramp(ns, ls, vor.outputs['Distance'], [
             (0.0, (1,1,1,1)), (0.016, (0.65,0.65,0.65,1)),
-            (0.035, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
-        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.55)
+            (0.040, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
+        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.40)
         base = _math(ns, ls, 'MULTIPLY', mottled, 0.30)
         d = _math(ns, ls, 'ADD', base, edge_strength)
-        e = _math(ns, ls, 'MULTIPLY', edge, 1.10)
+        e = _math(ns, ls, 'MULTIPLY', edge, .95)
         e = _math(ns, ls, 'ADD', e, 0.015)
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
@@ -698,30 +725,16 @@ def build_micro(stage, film='watermelon'):
         }
         _carbon_shell_material(materials['C'])
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}
-        rng=random.Random(342)
-        count=0
-        for x in range(9):
-            for y in range(9):
-                for z in range(9):
-                    # Dense space-filling atoms, blue rim against the navy field.
-                    selector=(x+5*y+3*z+x//3+2*(z//2))%12
-                    kind='H' if selector<4 else ('O' if selector<7 else 'C')
-                    focus=(x,y,z)==(4,4,4)
-                    if focus:kind='C'
-                    radius={'C':0.205,'O':0.187,'H':0.13}[kind]*(5/9)*rng.uniform(.96,1.04)
-                    pos=[(i-4)*.212+rng.uniform(-.018,.018) for i in (x,y,z)]
-                    # Correlated offsets make irregular neighboring molecular
-                    # rows without the visible cubic checkerboard of R02.
-                    pos[0]+=.026*math.sin(y*1.41+z*.83)
-                    pos[1]+=.026*math.sin(z*1.17+x*.61)
-                    pos[2]+=.024*math.sin(x*1.31+y*.77)
-                    # The selected atom must survive the observed -Y, -X, +Z
-                    # late cuts. At 8x growth its center is (-.5,-.5,+.5).
-                    if focus:pos=[-.0625,-.0625,.0625];radius=.114
-                    ob=_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,pos,radius,'atom_'+kind)
-                    if focus:ob['focus_carbon']=True
-                    objects.append(ob)
-                    count+=1
+        from molecular_layout import molecular_layout
+        for count, atom in enumerate(molecular_layout(film)):
+            kind=atom['kind']
+            ob=_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,
+                       atom['position'],atom['radius'],'atom_'+kind)
+            ob['molecule_id']=atom['molecule_id'];ob['molecule_atom_id']=atom['atom_id']
+            ob['molecule_neighbors']=atom['bonded_to']
+            if atom['focus']:ob['focus_carbon']=True
+            objects.append(ob)
+        root['molecular_layout']='27 independently posed native ring clusters; 6C/6O/12H each'
         cloud_mat=_fog_material('atom',film)
         cloud_mat.name=tag+'_LATE_CARBON_CLOUD';cloud_mat['late_carbon_cloud']=True
         cloud_mat.node_tree.nodes['CARBON_CLOUD_ALPHA'].outputs[0].default_value=0.0
@@ -733,7 +746,7 @@ def build_micro(stage, film='watermelon'):
         if stage=='atom':
             material=_carbon_shell_material(_principled(tag+'_CARBON_SHELL',(.012,.019,.034),.2,.06,rim=True),1.0)
             mesh=_sphere_mesh(tag+'_CARBON_SHELL',material)
-            shell=_sphere(tag+'_CARBON_SHELL',mesh,root,(-.5,-.5,.5),.912,'atom_C')
+            shell=_sphere(tag+'_CARBON_SHELL',mesh,root,(-.5,.5,.5),.912,'atom_C')
             shell['focus_carbon']=True;shell['atom_entry_shell']=True;objects.append(shell)
         if stage=='quarks':
             for i,(pos,color) in enumerate([
@@ -776,9 +789,9 @@ def carbon_transition_state(film,count,phase=0.0):
     return {'glass':ease((q+6.0)/2.0),
             'molecular_cloud':ease((q+3.0)/2.0),
             'entry_shell':1.0-ease(q/.85),
-            'pale_atom_progress':ease(q/5.0),
-            'atom_center_z':.5+.18*middle-.08*mature,
-            'atom_width_z':.55-.10*middle+.15*mature}
+            'pale_atom_progress':ease((q-2.0)/8.0),
+            'atom_center_z':.5+.28*middle-.23*mature,
+            'atom_width_z':.55-.28*middle+.43*mature}
 
 
 def set_carbon_transition(handle,count,phase=0.0):
@@ -809,8 +822,10 @@ def set_carbon_transition(handle,count,phase=0.0):
             ns['ATOM_CLOUD_CENTER'].inputs[1].default_value=(.5,.5,center)
             ns['ATOM_CLOUD_CENTER_HEIGHT'].inputs[1].default_value=center
             ns['ATOM_CLOUD_HEIGHT_WIDTH'].inputs[1].default_value=width
-            ns['ATOM_CLOUD_EMISSION'].inputs[1].default_value=.45+.80*mix
-            color=tuple(a+(b-a)*mix for a,b in zip((.18,.32,.65,1),(.66,.72,.94,1)))
+            ns['ATOM_CLOUD_EMISSION'].inputs[1].default_value=.45+.75*mix
+            lumpiness=ns.get('ATOM_CLOUD_LUMPINESS')
+            if lumpiness:lumpiness.inputs[0].default_value=1.0-mix
+            color=tuple(a+(b-a)*mix for a,b in zip((.18,.32,.65,1),(.75,.77,.82,1)))
             volume=ns['ATOM_CLOUD_VOLUME']
             volume.inputs['Color'].default_value=color;volume.inputs['Emission Color'].default_value=color
 

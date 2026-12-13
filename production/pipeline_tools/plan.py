@@ -82,6 +82,19 @@ def make_plan(manifest, project_root):
     if cfg['stage'] == 'canary':
         per_job = cfg.get('canary_batch_frames', 10)
         assert 1 <= per_job <= 10
+        motion_batches = []
+        motion_covered = {film: set() for film in cfg['films']}
+        for film, ranges in cfg.get('motion_ranges', {}).items():
+            assert film in cfg['films']
+            for start, end in ranges:
+                assert 0 <= start < end < cfg['films'][film]['total_frames'] and end - start + 1 <= 180
+                frames = set(range(start, end + 1))
+                assert not motion_covered[film].intersection(frames), 'Overlapping native motion clips'
+                motion_covered[film].update(frames)
+                motion_batches.append({'id': f'motion-{film}-{start:06d}-{end:06d}', 'kind': 'range',
+                                       'motion_gate_candidate': True, 'profile_id': 'main',
+                                       'quality': cfg['quality'],
+                                       'tasks': [{'film': film, 'start': start, 'end': end}]})
         paired = cfg.get('paired_benchmarks', False)
         profiles = [{'profile_id': 'main', 'quality': cfg['quality']}]
         for profile in cfg.get('benchmark_profiles', []):
@@ -111,6 +124,10 @@ def make_plan(manifest, project_root):
                 # The main profile is already rendered in the paired job.
                 frames = [f for f in frames if f not in benchmarks.get(film, [])]
                 priority = [f for f in priority if f in frames]
+            # Selected-quality motion clips already contain these exact risk
+            # frames and retain their PNGs; avoid rendering them twice.
+            frames = [f for f in frames if f not in motion_covered[film]]
+            priority = [f for f in priority if f in frames]
             frames = priority + [frame for frame in frames if frame not in priority]
             for i in range(0, len(frames), per_job):
                 batches.append({'id': f'canary-main-{film}-{i // per_job:02d}', 'kind': 'stills',
@@ -145,6 +162,9 @@ def make_plan(manifest, project_root):
             batches = preferred + [b for b in benchmark if b not in preferred] + leading + remaining
         else:
             batches = leading + benchmark + remaining
+        # Publish the first actual frame from each critical motion window as
+        # soon as it exists, before the longer contiguous clip is finished.
+        batches = batches[:len(leading)] + motion_batches + batches[len(leading):]
         diagnostic_quality = {'engine': 'BLENDER_EEVEE_NEXT', 'samples': 8, 'resolution_percentage': 50}
         for film, ranges in cfg.get('diagnostic_ranges', {}).items():
             assert film in cfg['films']
@@ -193,6 +213,9 @@ def make_plan(manifest, project_root):
         batch.setdefault('profile_id', 'main')
         batch.setdefault('quality', cfg['quality'])
         batch.setdefault('diagnostic_only', False)
+        batch['early_preview'] = (batch['kind'] == 'stills' or
+                                  (batch['kind'] == 'range' and not batch['diagnostic_only'] and
+                                   (batch.get('motion_gate_candidate') or cfg['stage'] == 'motion')))
         check_quality(batch['quality'], diagnostic=batch['diagnostic_only'])
         batch['output_size'] = [x * batch['quality']['resolution_percentage'] // 100 for x in cfg['size']]
         assign_identity(batch)
@@ -216,7 +239,8 @@ def main():
     a.out.write_text(json.dumps(plan, indent=2) + '\n')
     if a.github_output:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-            print('matrix=' + json.dumps({'include': [{'batch_id': x['id'], 'batch_kind': x['kind']} for x in plan['batches']]}, separators=(',', ':')), file=f)
+            print('matrix=' + json.dumps({'include': [{'batch_id': x['id'], 'batch_kind': x['kind'],
+                                                      'early_preview': x['early_preview']} for x in plan['batches']]}, separators=(',', ':')), file=f)
             print('parallel=' + str(min(len(plan['batches']), plan['config']['limits']['max_parallel'])), file=f)
             print('stage=' + plan['config']['stage'], file=f)
     print(json.dumps({'stage': plan['config']['stage'], 'batches': len(plan['batches']), 'pixel_key': plan['pixel_key']}))
