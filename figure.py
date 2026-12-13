@@ -1,0 +1,138 @@
+"""Actor staging on a 540 x 960 layout. Joint targets are camera-plane distances."""
+from edit import mouth
+from ink import *
+def shadow(x,y,w,skew=0):
+    push(x,y,skew,w,w)
+    for i in range(9):el(0,0,1.03-i*.075,.181-i*.013,'1b101815')
+    pop()
+def prof(g,open_,mood):
+    sk=BR if g else SK;sh=BS if g else SH
+    p('M-78 -45 Q-89 39 -51 58 L26 100 Q66 118 70 92 L72 67 80 61 77 41 Q94 37 83 29 L74 21 79 -61Z',sk,7)
+    p('M-69 -21 L-39 7 -25 42 48 94 Q57 100 63 87 L71 -43Z',sh)
+    p('M-78 -6 Q-93 -85 -62 -99 Q-28 -119 43 -102 Q89 -91 82 -47 L75 -32 Q12 -41 -6 -45 L-24 -17 -62 -12 -65 14Z' if g else 'M-76 10 L-88 -71 -47 -113 38 -110 82 -82 78 -40 15 -47 -6 -30 -53 -31 -55 12Z','21100b' if g else '351b15',7)
+    p('M-43 10 C-84 -20 -101 38 -57 45 L-41 46',sk,5)
+    push(45,2,.094,-.97,.96);eye(-1,mood,0,0,0);pop()
+    p('M47 41 Q57 46 79 42',None,2)
+    if open_>.12 or mood=='smile':
+        push(44,61,.11,.86,.45+open_)
+        p('M-27 -8 Q-13 -12 31 -9 L34 9 Q2 29 -24 9Z','331018',5)
+        p('M-24 -6 L29 -7 29 0 Q-17 7 -24 -6Z',W)
+        if open_<.35:p('M-18 4 L27 5 Q8 21 -18 4Z',W)
+        pop()
+    else:p('M20 59 Q41 73 72 60',None,3)
+    p('M42 83 Q52 85 66 79',None,2)
+def palm(x,y,a,side,g,kind='open',s=1):
+    push(x,y,a,side*s,s);sk=BR if g else SK
+    if kind=='open':
+        p('M-16 8 Q-34 -3 -37 -31 L-43 -66 Q-40 -76 -33 -69 L-22 -46 -30 -83 Q-26 -94 -19 -86 L-6 -52 -11 -90 Q-8 -100 1 -92 L9 -51 10 -78 Q13 -88 22 -81 L23 -29 37 -46 Q47 -52 46 -40 L31 -12 15 8Z',sk,3.6)
+        p('M23 -29 Q11 -22 12 -13 M-23 -34 L-12 -30',None,2)
+    elif kind=='catch':
+        p('M-16 4 Q-40 -12 -35 -44 L-31 -60 -22 -59 -19 -72 Q-13 -79 -7 -71 L-7 -58 6 -60 12 -38 20 -31 24 -51 Q33 -56 36 -42 Q38 -14 18 5Z',sk,4)
+        p('M-30 -58 L-20 -34 M-10 -56 L-5 -32 M7 -40 L13 -26 M21 -30 Q9 -27 5 -14',None,2.5)
+    else:hand(0,0,0,kind,1,g)
+    pop()
+def sleeve(a,e,b,side,g,kind='open',rot=0):
+    arm(a,e,b,side,g,None,rot)
+    if kind:
+        if not g:el(*b,28,13,K)
+        palm(*b,rot,-side,g,kind)
+def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile'):
+    push(x,y,0,flip*s,s)
+    for i,(k,b) in enumerate(legs):leg((-28+i*56,410),k,b,1)
+    push(0,412,slant);push(0,-412)
+    sleeve((28,154),*far[:2],1,g,*far[2:])
+    p('M-61 126 Q-9 94 49 113 Q92 136 82 218 L68 408 Q35 466 -83 434 Q-102 343 -98 218 Q-100 158 -61 126Z',G if g else R,9)
+    p('M-82 319 Q-68 364 -83 419 L-38 428 -25 332 -45 199Z',GL if g else L)
+    p('M-66 127 Q-8 145 49 119 L31 168 7 142 -16 162Z',GL,4) if g else p('M-18 94 Q-95 58 -112 117 L-56 172 -57 133 Q-29 152 56 151 L66 113Z',L,6)
+    p('M-18 55 L-28 95 28 126 42 73Z',BR if g else SK,4)
+    push(4,2,tilt);prof(g,op,mood);pop()
+    sleeve((-36,164),*near[:2],-1,g,*near[2:])
+    pop();pop();pop()
+def kneel(f):
+    q=ease((f-249)/3)
+    x=213+23*q;y=355+56*q;s=.741
+    shadow(248,766,179,-.08)
+    legs=[((-14,521),(-69,494)),((174,448),(157,608-148*q))]
+    if f<=251:
+        actor(x,y,s,f,'cross','shut',.17,turn=.38,tilt=-.21,lean=-.11,legs=legs)
+        return
+    push(x,y,0,s)
+    # foreshortened knee is the support; feet recede behind it
+    leg((32,325),(150,390),(104,398),1)
+    leg((-45,310),(-32,516),(-91,439),-1)
+    p('M-90 313 L-84 393 34 362 80 324Z','6f6c6d',4)
+    p('M-111 131 Q-49 77 63 101 L101 160 80 330 Q-4 387 -91 344Z',L,8)
+    p('M-5 136 L91 124 74 320 Q42 351 -32 357Z',R)
+    p('M-105 100 L-64 65 55 78 61 116 3 177Z',R,6)
+    push(6,0,.092*sin(f*.55));face('shut' if f<255 else 'beam',.1 if f>257 else .4,.25,0,0,3);pop()
+    u=(1-ease((f-252)/3))*42
+    for i in [-1,1]:
+        sleeve((84*i,150),(165*i,176),(i*(90+u),40-u),i,False,'open',-i*(.64+u*.004))
+    pop()
+def worker(f,x,y,s,kind,flip=1):
+    # local ground y=830. Torsion rotates shoulder line about the hip.
+    push(x,y,0,s*flip,s)
+    phase=f*1.43
+    shadow(0,824,216)
+    feet=[((-103,615),(-146,785)),((76,608),(116,785))]
+    if kind in ('sweep','mop'):
+        z=.83*sin(phase)
+        tip=(144*z,794);top=(-155-z*74,51)
+        def point(t):return (mix(top[0],tip[0],t),mix(top[1],tip[1],t))
+        wrists=(point(.15),point(.44))
+        actor(0,0,1,f,'idle','mad',turn=-.54,tilt=-.1,legs=feet,arms=[((-149,239),wrists[0],None,0),((109,329),wrists[1],None,0)])
+        line(top,tip,18,K);line(top,tip,12,'b3824a')
+        push(*tip,-.12*z)
+        p('M-104 12 L-88 -45 89 -43 110 18Z','544535',6)
+        for j in range(-90,100,13):line((j,-34),(j+4,18),4,'a89671')
+        line((-95,-41),(92,-41),22,'352f27');pop()
+        for j,w in enumerate(wrists):sleeve(((-1)**(j+1)*88,163),[(-148,243),(114,324)][j],w,j*2-1,False,'grip',-.2)
+    elif kind in ('push','tool','drag'):
+        # target wrists are fixed in the coordinate system of the load
+        a=-.45 if kind=='push' else -.19
+        near=((130,276),(282,294),'open',1.33);far=((178,224),(300,232),'open',1.31)
+        if kind=='tool':
+            near=((146,274),(192,159),'grip',.32);far=((174,156),(212,100),'grip',.2)
+        if kind=='drag':near=((140,238),(239,144),'grip',.44)
+        sidebody(0,0,1,1,False,.23,0,near,far,[((-99,627),(-210,780)),((113,611),(69,780))],a,'mad')
+    elif kind=='climb':
+        z=sin(phase)
+        actor(0,0,1,f,'back','back',tilt=.065*z,legs=[((-116,524),(-137,692)),((174,416),(144,620))],arms=[((-156,34),(-174,-165+35*z),'grip',0),((134,29),(99,-206-28*z),'grip',0)])
+    elif kind=='run':
+        sidebody(0,0,1,1,False,.1,0,((-185,252),(-326,156),'grip',-1),((205,195),(302,24),'grip',.32),[((-103,607),(-339,518)),((248,520),(272,770))],.32,'mad')
+    elif kind=='reach':
+        actor(0,0,1,f,'back','back',lean=.27,tilt=.19,arms=[((-183,37),(-244,-112),'grip',0),((132,194),(120,362),'grip',pi)])
+        line((-146,-213),(-345,-544),27,'392d2c');line((-146,-213),(-345,-544),14,'bf9e66')
+        line((-398,-512),(-291,-577),53,'222124')
+    elif kind=='low':
+        sidebody(0,156,1,1,False,.24,0,((132,307),(234,373),'grip',pi/2),((126,274),(235,322),'grip',1.4),[((-72,587),(-212,551)),((149,422),(114,615))],.28,'mad')
+    else:actor(0,0,1,f,'back','back',phase=phase,lean=.07*sin(phase))
+    pop()
+def redmontage(f):
+    # Exposure chart (frame, x head pivot, height, scale, technique, direction)
+    cues=[(263,341,459,.284,'sweep',1),(266,356,455,.301,'sweep',-1),(268,404,456,.195,'mop',-1),(271,385,457,.19,'back',1),(273,285,464,.105,'push',1),(276,305,461,.103,'mop',1),(279,452,456,.213,'sweep',1),(281,464,467,.232,'mop',1),(284,98,452,.135,'reach',-1),(286,253,397,.144,'climb',1),(288,251,377,.142,'climb',1),(290,268,477,.182,'reach',1),(292,278,481,.192,'reach',1),(294,88,460,.123,'tool',-1),(296,274,462,.102,'low',1),(298,457,490,.196,'low',-1),(300,271,467,.137,'push',-1),(303,116,443,.279,'push',-1),(306,205,461,.099,'push',-1),(308,323,461,.144,'push',-1),(310,362,470,.123,'low',1),(312,387,488,.132,'low',-1),(314,375,490,.133,'low',1),(315,158,470,.146,'drag',-1),(317,370,491,.138,'low',1),(320,412,486,.154,'low',1),(322,192,463,.088,'tool',1),(325,226,466,.081,'mop',1),(327,35,464,.117,'tool',-1),(330,554,448,.433,'tool',-1),(332,48,462,.113,'drag',1),(335,189,378,.125,'climb',1),(337,217,339,.123,'low',1),(339,220,374,.087,'tool',1),(343,224,369,.13,'climb',1),(346,235,478,.093,'low',1),(349,282,465,.092,'reach',-1),(352,171,483,.078,'low',1),(354,155,466,.085,'tool',1),(357,187,463,.092,'mop',1),(359,132,466,.144,'run',1),(361,158,471,.128,'low',1),(364,157,472,.141,'low',1)]
+    a,x,y,s,k,d=[q for q in cues if q[0]<=f][-1]
+    if f in (361,362,363,364):return
+    worker(f,x+(f-a)*(9 if k=='run' else 1)*d,y+1.7*sin(f),s,k,d)
+def duo(f):
+    t=f-367
+    z=key(t,(0,0),(8,.123),(15,.43),(22,.79),(29,1),(37,.79),(45,.55))
+    actor(414+t*.53,478,.64+.0016*t,f,'lean','smug',turn=-.79,tilt=-.09,blink=.99 if t in (11,12,31) else 0,lean=.04)
+    r=key(t,(0,0),(10,.36),(17,.52),(27,.91),(37,1),(46,.86))
+    near=((-136,280),(mix(-80,69,z),mix(415,224,z)),'hang' if t<9 else 'open',.19+z*.95)
+    far=((115,244),(134+93*r,378-191*r),'hang' if t<16 else 'open',.18+.65*r)
+    sidebody(104+t*.502,473+4*sin(t*.42),.694,1,True,.106-.2*z,mouth(t),near,far,[((-57,602),(-50,782)),((94,602),(91,779))],.03+.064*r,'squint' if t>17 else 'doubt')
+def finale(f):
+    t=ease((f-587)/6);a=ease((f-591)/8);xx=165+62*a;xx2=371-26*a
+    s=.366; yy=407
+    shadow(xx,713,52);shadow(xx2,712,52)
+    for x,d,g in [(xx,1,False),(xx2,-1,True)]:
+        contact=(276,468-33*sin(pi*t))
+        end=((contact[0]-x)*d/s-24,(contact[1]-yy)/s+14)
+        z=ease((f-582)/5)
+        start=(94 if g else -100,24 if g else 63)
+        b=(mix(start[0],end[0],t),mix(start[1]+18*(1-z),end[1],t))
+        near=((mix(122 if g else -188,67,t),mix(94,272,t)),b,'open' if t<.7 else 'grip',t*.51-.42)
+        far=((90,286),(193-136*a,386),'hang',-.22)
+        if g:near,far=((32,242),(88,399),'hang',.21),near
+        sidebody(x,yy+sin(f*.43)*2,s,d,g,.073,0,near,far,[((-43,595),(-94,787)),((97,606),(114,770))],0,'smile')
