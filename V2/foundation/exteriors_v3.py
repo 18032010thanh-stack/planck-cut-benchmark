@@ -374,13 +374,14 @@ def tree(path,location,height,name):
     return root
 
 def context(frame):
-    from materials.materials import photographic_material
+    from materials.materials import photographic_material,macro_surface_variation
     sidewalk=photographic_material('concrete_floor_02','EX3 measured foreground concrete',3.0,.92,.005,
                                    gray_range=(.13,.27),gray_input=(.04,.60))
+    macro_surface_variation(sidewalk,.34,.82,(.77,.96))
     asphalt=photographic_material('concrete_floor_02','EX3 photographed road aggregate',.9,.94,.004,
                                   gray_range=(.018,.070))
     grass=mat('small trimmed grey green lawns',(.27,.32,.23),.97,noise=.17)
-    curb=mat('street red edge paint',(.38,.16,.16),.89)
+    curb=mat('street red edge paint',(.27,.12,.115),.94)
     yellow=mat('road faded double yellow',(.54,.44,.14),.90)
     # Context is diagnostic only; root owns the shared final street module.
     box('diagnostic house ground plot',(0,5,-.06),(35,20,.12),grass)
@@ -400,11 +401,24 @@ def context(frame):
     box('diagnostic far red curb',(0,far,.035),(70,.12,.17),curb,.01)
     for yy in [far-.17,far-.27]:box('diagnostic gutter seam',(0,yy,-.02),(70,.028,.02),sidewalk)
     # Front paths and low property fence vary per house, matching observed style.
-    if frame==7:
+    if frame in {7,45}:
         for x in [1.7,5.1]:box('cottage walkway',(x,-2.25,.055),(1.9,1.5,.025),sidewalk)
         fence=mat('cottage weathered timber fence',(.43,.44,.39),.97,noise=.22,wood=True)
-        for x in list(range(-12,-4))+list(range(5,13)):
-            for dx in [i*.12 for i in range(8)]:box('cottage side fence plank',(x+dx,2,1.0),(.10,.06,2),fence)
+        if frame==7:
+            for x in list(range(-12,-4))+list(range(5,13)):
+                for dx in [i*.12 for i in range(8)]:box('cottage side fence plank',(x+dx,2,1.0),(.10,.06,2),fence)
+        else:
+            # S03 retains one physical street while cottage becomes mansion.
+            # Its first frames previously had no cottage context at all: a
+            # lawn plane reached the sky to the right of the smaller house.
+            # The drive is covered naturally by the landed mansion footprint;
+            # the rear fence stays behind both houses, without keyed scenery.
+            box('shared old side driveway',(5.1,2.8,.054),(1.9,9.3,.026),sidewalk,.012)
+            for i in range(240):
+                x=-14.5+i*.122
+                box('shared rear property fence plank',(x,7.8,.86),(.112,.065,1.72),fence,.004)
+            for x in range(-14,15,2):
+                box('shared rear property fence post',(x,7.84,.91),(.105,.13,1.82),fence,.008)
     elif frame==80:
         fence=mat('modern low old timber fence',(.44,.42,.39),.96,noise=.22,wood=True)
         for i in range(45):box('modern right paling fence',(2.7+i*.12,-1.5,.65),(.095,.055,1.30),fence,.008)
@@ -415,7 +429,11 @@ def context(frame):
     # road to the house plots; the two deeper layers provide real parallax.
     soil=mat('street tree planting soil',(.045,.040,.023),.99,noise=.25)
     box('right street tree planting cutout',(8.0,-3.2,.07),(1.35,1.55,.045),soil,.035)
-    for x,y,h,slug in [(8.0,-3.2,10.5,'silver-birch'),(-10,4,9,'plane-tree'),(11,9,10.0,'silver-birch'),(-7,16,10,'silver-birch'),(-16,19,10.2,'silver-birch'),(17,19,9.4,'plane-tree')]:
+    near_shadow_tree=(8.0,-21.5,10.2,'silver-birch') if frame in {7,45} else (-16,19,10.2,'silver-birch')
+    middle_right=(7.8,9.6,10.0,'silver-birch') if frame in {7,45} else (11,9,10.0,'silver-birch')
+    if frame in {7,45}:
+        box('near pavement tree planting cutout',(8.0,-21.5,.07),(1.45,1.55,.045),soil,.035)
+    for x,y,h,slug in [(8.0,-3.2,10.5,'silver-birch'),(-10,4,9,'plane-tree'),middle_right,(-7,16,10,'silver-birch'),near_shadow_tree,(17,19,9.4,'plane-tree')]:
         p=V2/'assets/decoded'/f'{slug}.glb'
         if p.exists():
             root=tree(p,(x,y,0),h,slug);root.rotation_euler.z=.31*x;tune_foliage(list(root.children_recursive))
@@ -423,7 +441,9 @@ def context(frame):
     # share a grounded plot, remain behind the main facade and are not rebuilt.
     backdrop=mat('distant desaturated city blocks',(.40,.44,.43),.9)
     box('continuous far house plots',(0,27,-.10),(100,65,.12),grass)
-    for slug,loc,height,angle in [('red-cottage',(-13,9,0),5.5,.03),('modern-house',(16,12,0),6.6,-.12),('red-cottage',(-24,28,0),6.2,.14)]:
+    right_house=(10.5,13.5,0) if frame in {7,45} else (16,12,0)
+    right_height=6.0 if frame in {7,45} else 6.6
+    for slug,loc,height,angle in [('red-cottage',(-13,9,0),5.5,.03),('modern-house',right_house,right_height,-.12),('red-cottage',(-24,28,0),6.2,.14)]:
         root,objects=source_house(slug,loc,height,angle);tag(root,False)
         for ob in objects:tag(ob,False)
     if frame==7:

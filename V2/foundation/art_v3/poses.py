@@ -134,7 +134,7 @@ def medium_hero(scene,depth,pose='perfect',frame=170):
         s('shrug right sleeve light','M 383 573 C 394 588 402 612 416 636 L 443 603 L 466 622 C 464 648 453 670 445 686 C 435 701 421 695 410 683 L 387 636 Z','red',9)
         palm_up(d,'shrug left open hand',(43,547,72,83),view='near',layer=12,ink=4.1)
         palm_up(d,'shrug right open hand',(435,549,72,89),view='far',mirror=True,layer=12,ink=4.1)
-        collar(d,(235,540,130,83));head(d,'threequarter',hb,'shrug')
+        collar(d,(235,540,130,83));head(d,'threequarter',hb,'shrug',view='left3_strong')
     else:
         hb=(176,304,176,230)
         s('perfect trousers','M 173 876 L 350 876 L 370 1030 L 155 1030 Z','grey',0,6)
@@ -239,6 +239,9 @@ def rear_hero(scene,depth,frame=45,small=True,work=False):
         s('rear crossed near sleeve','M 319 553 C 343 561 367 581 384 605 C 394 619 397 635 385 645 C 375 653 363 644 348 635 L 326 617 L 306 579 Z','red',20,6)
         s('rear crossed sleeve light','M 324 559 C 345 569 364 588 378 608 C 388 623 389 633 383 638 L 356 623 L 335 606 L 316 580 Z','red_lit',21)
         line('rear crossed elbow crease','M 351 618 C 361 620 370 624 376 632',22,1.8)
+        # The closed fill needs this edge for tessellation, but the sleeve
+        # joins the shoulder here. Its closure is not a visible cloth seam.
+        omit_joint_closing_ink(d,['rear crossed near sleeve'])
         d.root['rear_action_construction']='Crossed forearms in front of chest; visible near upper arm and elbow only; hood hangs from nape across upper back.'
     else:
         s('rear left side sleeve','M 201 565 C 176 578 169 608 166 647 L 163 853 C 177 880 204 884 224 866 L 231 644 Z','red',20,6)
@@ -576,11 +579,29 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
         s('low sweep near bent trouser','M 108 227 L 143 222 L 148 267 L 137 294 L 163 353 C 155 364 139 371 126 361 L 99 306 L 94 282 Z','grey',2,5,'work legs')
         s('low sweep far shoe','M 30 324 C 43 336 59 340 73 337 L 80 351 C 63 364 36 359 19 347 L 20 334 Z','shoe',3,3,'work legs')
         s('low sweep near shoe','M 126 353 C 137 364 153 362 165 354 L 174 371 C 160 385 136 383 120 371 Z','shoe',3,3,'work legs')
-        s('low sweep connected neck','M 64 70 L 106 76 L 112 111 L 77 121 L 56 99 Z','skin',4,3)
+        s('low sweep connected neck','M 62 87 L 99 76 L 108 99 L 91 114 L 69 110 L 55 97 Z','skin',4,3)
         s('low sweep bent continuous torso','M 45 98 C 66 87 94 84 114 94 C 135 113 142 145 144 176 L 146 228 C 129 242 102 248 82 237 L 62 165 L 37 124 Z','red_shade',5,5)
         s('low sweep chest light','M 48 102 C 66 93 82 93 94 100 C 105 124 110 165 108 198 L 111 239 L 84 236 L 66 164 L 42 124 Z','red',6)
-        s('low sweep curved hood','M 44 95 C 59 86 82 87 106 92 L 119 111 C 98 131 76 135 57 121 Z','red',8,3)
-        p=fn(20,1);hg=head(d,'threequarter',(p[0],p[1],h*.215,h*.28),'calm',view='left3_high');hg.rotation_euler.z=math.radians(11)
+        s('low sweep curved hood','M 49 96 C 69 103 84 100 105 86 L 123 96 L 119 115 C 103 128 80 134 61 119 Z','red',8,3)
+        # Source F281 looks down at the broom. Crown, tilted facial axis,
+        # foreshortened chin and neck are a new drawing, not a rotated head.
+        s('low sweep down-view near ear','M 99 50 C 108 44 114 52 110 63 L 104 73 L 99 68 Z','skin',16,2.3,'head')
+        s('low sweep down-view face','M 23 40 C 36 35 56 32 77 33 L 99 42 L 107 58 C 106 75 94 86 79 93 L 60 103 C 51 105 43 99 38 91 L 28 72 L 20 53 Z','skin',17,3.5,'head')
+        s('low sweep down-view face plane','M 25 43 L 47 43 L 58 47 L 53 75 L 62 97 L 55 101 C 45 95 39 90 36 79 L 27 58 Z','skin_lit',18,0,'head')
+        s('low sweep down-view jaw plane','M 97 71 L 85 79 L 75 95 L 63 101 L 70 95 C 84 85 92 78 97 71 Z','skin_shade',19,0,'head')
+        s('low sweep lowered crown','M 10 29 L 18 12 L 61 0 L 91 5 L 111 26 L 108 52 L 97 60 L 89 51 L 89 37 L 72 42 L 58 45 L 46 41 L 25 47 L 17 43 Z','hair',20,3.8,'head')
+        s('low sweep crown side plane','M 91 5 L 111 26 L 108 52 L 97 60 L 89 51 L 89 37 Z','hair_shade',21,0,'head')
+        s('low sweep far working brow','M 30 56 L 40 54 L 45 56 L 45 59 L 32 59 Z','ink',23,0,'head')
+        s('low sweep near working brow','M 52 54 L 82 48 L 91 52 L 79 53 L 55 58 Z','ink',23,0,'head')
+        s('low sweep far downward eye','M 31 62 L 43 60 L 46 64 L 45 71 L 36 72 L 33 68 Z','ink',24,0,'head')
+        s('low sweep near downward eye','M 55 61 L 82 56 L 89 60 L 84 67 L 62 69 L 57 66 Z','ink',24,0,'head')
+        line('low sweep working nose bridge','M 45 59 L 42 70 L 44 77',25,1.4,'head')
+        line('low sweep nose underside','M 44 78 C 49 79 53 78 57 76',25,1.3,'head')
+        line('low sweep closed working mouth','M 49 85 C 58 89 69 86 78 80',25,1.6,'head')
+        line('low sweep lower lip','M 58 93 L 66 92',25,.6,'head')
+        d.root['head_view']='left3_down_work'
+        d.root['head_view_method']='Independently drawn pitched crown, eye line, jaw, neck and hood; no head group rotation.'
+        d.root['gaze_target']='broom shaft between working hands; authored downward eyes'
         s('low sweep far upper sleeve','M 51 113 C 34 118 24 133 20 152 L 35 177 L 50 165 L 42 151 L 67 133 Z','red_shade',9,4,'work arms')
         s('low sweep far grip','M 32 164 C 23 161 21 168 24 176 L 36 187 L 46 183 L 47 173 Z','skin',14,2.5,'work arms')
         s('low sweep near continuous sleeve','M 114 107 C 132 112 142 135 141 156 L 130 213 L 109 216 L 113 168 L 103 135 Z','red',10,4,'work arms')

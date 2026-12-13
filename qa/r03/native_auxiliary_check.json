@@ -1,0 +1,1311 @@
+{
+  "status": "NATIVE_AUXILIARY_CONFIGURATION_VALID_RENDER_QA_PENDING",
+  "image_render_called": false,
+  "pngs_created": 0,
+  "packed_scenes_created": 0,
+  "method": "Production auxiliary scene setup; nested render/file callback replaced only with native inspection",
+  "runtime_version": "4.3.2",
+  "checked_function_sha256": "0431ecab7c3b87fe6b6231f868d562436befc701f6941f0168c98131f2a07bde",
+  "checker_sha256": "3b07334d5d82c62d14a4e716380b1f44f3b65c9221175b8427c35049cc579346",
+  "source_hashes": {
+    "V2/foundation/build_v3.py": "c9d0565febc1a23e2891fbc748b3d5278e59ed058dc0f4e2b9b11a6a7a80f2b7",
+    "V2/foundation/cameras_v3.py": "66a121e43ea5e86777335670ea05d311c061b92ed1fa182169e552e7cc8fe9b4",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "136da6b541c14f3f9ba4462fc4b730cd160739ef17b96b733c88bb9622ae7f6c",
+    "V2/foundation/film_environment.py": "7eadc8b623bc53fdc1eb5fb14c7369733fc192ef4266fa02c586b0a7373e487f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "e01624becf7d18df36b3e57f2061b7e573a7890d01bf2056a588e90307e93448",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "c7671dc3fc984ad9b46886c7844e446e8c21846607bd16b73272c925ddcc60c1",
+    "V2/foundation/exteriors_v3.py": "c7f6a0b750a256fa571d9c3bff4c10fddc987e820f4a1e9eb18c0df1df20f9b6",
+    "V2/foundation/interiors_v3.py": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+    "V2/foundation/art_v3/poses.py": "333647e50e983fc9892bfdb778686f68a9af935152ee189983ae0a55934dc54f",
+    "V2/foundation/art_v3/film_actors.py": "ef8662d5f5fa6a86dff6883ddce19f33b8cd3121163ff0c342fd175f3561c28f",
+    "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+    "V2/foundation/art_v3/views.py": "850834393ad82342df39333afab4b38f54342df074c05093a116c8dece3e986e",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "8dc20266eea8291bedec3b009392b8f8c0706efa6459909f7323708125015487",
+    "V2/foundation/art_v3/pose_support.py": "ed346022f7a85f92d25375cc78f992b769e9e65e32c5a0bc0ffedeb93fdc2e2f",
+    "V2/foundation/art_v3/pose_support.json": "24969726b42c0c6ef784e9dd0f6206880028749f522fe9fb24105628a7143174",
+    "V2/foundation/art_v3/hands.py": "c6c67d1d9d41caffd608ee6089ce343c7c5b0eff7bf1b48e91b28122556e0206",
+    "V2/foundation/art_v3/character_bible.json": "aa93b3e0c2dfea5a6c03b8178166607a08f2b89ea538282f741d8f17149d140e"
+  },
+  "source_files_changed_during_check": [],
+  "expected_auxiliary_images": 29,
+  "native_states_checked": 29,
+  "warehouse_adjacent_camera_matrix_max_deltas": [
+    0.01623249053955078,
+    0.016233444213867188,
+    0.01623249053955078,
+    0.01623249053955078,
+    0.016233444213867188,
+    0.01623249053955078
+  ],
+  "F185_camera_and_shared_schedule_match": true,
+  "records": [
+    {
+      "frame": 141,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0141.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 142,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0142.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 143,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0143.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 144,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0144.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 145,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0145.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 146,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0146.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 147,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0147.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 148,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0148.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 149,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0149.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 150,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0150.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 151,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0151.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 152,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0152.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 153,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0153.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 154,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0154.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 155,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0155.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 156,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0156.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 157,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0157.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 158,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0158.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 159,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0159.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 160,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0160.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 161,
+      "kind": "own native RGBA artwork",
+      "intended_image_name": "frame_0161.png",
+      "film_transparent": true,
+      "visible_geometry_count": 47,
+      "visible_artwork_count": 47,
+      "visible_geometry_types": [
+        "CURVE"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 155,
+      "kind": "own clean park without characters",
+      "intended_image_name": "park_plate_0155.png",
+      "film_transparent": false,
+      "visible_geometry_count": 93,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.09950385242700577,
+          -0.9950371980667114,
+          -7.5
+        ],
+        [
+          0.0,
+          0.9950371980667114,
+          -0.09950385242700577,
+          1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 42.0,
+      "camera_name": "V2 camera S08",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 155,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0155.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455924987792969,
+          0.027185913175344467,
+          0.5331363081932068,
+          9.173850059509277
+        ],
+        [
+          0.5338265895843506,
+          -0.04006320238113403,
+          -0.8446443676948547,
+          -10.059062004089355
+        ],
+        [
+          -0.0016032829880714417,
+          0.9988272190093994,
+          -0.048389703035354614,
+          1.6478328704833984
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 156,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0156.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455744385719299,
+          0.027797771617770195,
+          0.533133327960968,
+          9.16292953491211
+        ],
+        [
+          0.533855140209198,
+          -0.041033271700143814,
+          -0.8445797562599182,
+          -10.042829513549805
+        ],
+        [
+          -0.0016012307023629546,
+          0.9987710118293762,
+          -0.04953666776418686,
+          1.6474332809448242
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 157,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0157.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455564975738525,
+          0.02840958908200264,
+          0.5331295728683472,
+          9.152009010314941
+        ],
+        [
+          0.5338835716247559,
+          -0.042003292590379715,
+          -0.8445140719413757,
+          -10.026596069335938
+        ],
+        [
+          -0.0015991020482033491,
+          0.998713493347168,
+          -0.05068356916308403,
+          1.647033929824829
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 158,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0158.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455385565757751,
+          0.029021456837654114,
+          0.5331250429153442,
+          9.141088485717773
+        ],
+        [
+          0.5339120030403137,
+          -0.042973339557647705,
+          -0.8444473147392273,
+          -10.010363578796387
+        ],
+        [
+          -0.001596927409991622,
+          0.9986546039581299,
+          -0.05183051899075508,
+          1.6466344594955444
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 159,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0159.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455206155776978,
+          0.02963324822485447,
+          0.5331198573112488,
+          9.130167961120605
+        ],
+        [
+          0.5339404344558716,
+          -0.04394293576478958,
+          -0.8443794250488281,
+          -9.994131088256836
+        ],
+        [
+          -0.0015948534710332751,
+          0.9985944628715515,
+          -0.05297704413533211,
+          1.6462349891662598
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 160,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0160.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8455026149749756,
+          0.030245160683989525,
+          0.5331140756607056,
+          9.119247436523438
+        ],
+        [
+          0.5339689254760742,
+          -0.04491293430328369,
+          -0.8443103432655334,
+          -9.977897644042969
+        ],
+        [
+          -0.001592586049810052,
+          0.9985329508781433,
+          -0.054123975336551666,
+          1.645835518836975
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    },
+    {
+      "frame": 161,
+      "kind": "own continuing warehouse camera",
+      "intended_image_name": "frame_0161.png",
+      "film_transparent": false,
+      "visible_geometry_count": 376,
+      "visible_artwork_count": 0,
+      "visible_geometry_types": [
+        "CURVE",
+        "MESH"
+      ],
+      "visible_alternative_mouth_states": [],
+      "visible_support_helpers": [],
+      "camera_matrix": [
+        [
+          0.8454846739768982,
+          0.030856773257255554,
+          0.5331074595451355,
+          9.10832691192627
+        ],
+        [
+          0.5339972972869873,
+          -0.04588219150900841,
+          -0.8442403078079224,
+          -9.961665153503418
+        ],
+        [
+          -0.0015903946477919817,
+          0.9984701871871948,
+          -0.05527012422680855,
+          1.6454360485076904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_lens_mm": 21.605213165283203,
+      "camera_name": "V2 camera S07",
+      "render_engine": "CYCLES",
+      "denoiser": "OPENIMAGEDENOISE"
+    }
+  ],
+  "limitation": "Native configuration check only. No pixels, alpha raster coverage, face appearance or finished fade were assessed."
+}

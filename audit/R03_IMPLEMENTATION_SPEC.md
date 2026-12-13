@@ -29,11 +29,11 @@ comparison inputs, not redistributable repository artwork.
 | F299/314/318/321/346/366 | One symmetric folded-leg drawing repurposed as many different actions | `poses_ab.py`, `pose_support.json`: rear 3/4 kneel with raised front knee, planted foot, rear knee and folded shin | Palette, curve engine, separately authored head library | Anatomy/readability, foot/knee support, machine occlusion and grip |
 | F300/305 | Upright pose and elbows give no pushing weight | A+B braced legs, tilted torso, forward extended arms and palms | Exact car-removal timestamps | Hands meet car, force direction and center of weight credible |
 | F311 | Generic knee pose looks standing behind tall tub | A+B front kneel, angled face and hands over tub | Native tub and event timeline | Head/arms readable, lower body hidden by actual tub geometry |
-| F335–338 / F341–345 | Feet treated as beam support even when legs should hang; reused standing/crouch | Explicit hand-supported dangle and seat-supported crouch; hidden construction joints, exported contacts | Beam geometry and roof events | Hand/seat at beam height; legs below beam or folded above; no floating |
+| F335–338 / F341–345 | Feet treated as beam support even when legs should hang; reused standing/crouch | Explicit hand-supported dangle, seat-supported profile crouch and independently drawn rear beam seat; hidden construction joints, exported contacts | Beam geometry and roof events | Hand/seat at beam height; legs below beam or folded above; no floating |
 | F220/255/300 | Latest asset overrides reverse car body direction; S11 shell built without facade | `film_environment.py`, `ruin_v3.py`: corrected car yaw, existing real facade/shutter and event-preserving staging | Licensed wrecks, shell, machinery | Side/rear car orientation, shutter continuity, no fake holdout |
 | Ruin floor, trees and roof light | Uniform saturated debris and flat material/lighting response | Warm pale floor center, dark dirt at perimeter, bark/debris variation and controlled light | Existing textured materials, physical assets | Dirty but readable plane, no pink uniform noise; vegetation depth |
 | S14–23 premium room | Ceiling very dark; weak broad fill and hotspot contrast | `materials.py`, `scene_lighting.py`: pale structural material and larger diffuse support | Existing room layout, furniture, cloth, conduits, glass | Bright pale concrete, visible black services, soft grounded shadows |
-| F461 | Long-lens camera across road includes asphalt in reveal | `cameras_v3.py`: closer viewpoint and corresponding shorter lens | Actual apron/road/car layout | Source-like facade and paved foreground without invented road cover |
+| F461 | Long-lens frame included the wrong street geometry; risk01 closer camera then made cars too small | Restore distant camera/car scale; correct the actual concrete forecourt and street furniture | Actual facade, hero cars and door timing | Source-like car-to-door size, broad physical paved foreground, no red blockers or extra lane markings |
 
 ## A and A+B method selection
 
@@ -94,3 +94,28 @@ downloads remain hash pinned; model/material manifests and source licenses
 remain unchanged. Reference photographs never become rendered textures or
 public repository assets. Existing source/animation that already works is
 retained unless a verified new defect requires a targeted change.
+
+## Actual risk01 findings and second candidate
+
+Run49087063837 produced18 native frames from commitb456903. Direct review
+records are `qa/r03/round1_actual_graphics.json` and the independent character
+review. The technical success did not pass the complete film. Targeted changes
+address the remaining shoulder closing line, mild/strong/downward head views,
+compact push silhouettes and independent arm contacts, physical machine base,
+roof endpoint9.25, near beam section.55m with unchanged upper support, and rear
+seated F341. A near-camera reveal hypothesis was rejected using the actual
+image. Large foreground gym equipment is moved along the actual wall so both
+characters remain readable; daylight emitter proxies must not appear as
+white discs through intact glazing.
+
+Risk02 requests48 native pictures covering23 scenes and the18 consecutive
+high-five frames. Risk03 requests44 beauty pictures covering141–161,299–310
+and335–345, with29 native auxiliary images. The existing48-beauty limit is
+retained. A narrowly declared auxiliary probe is necessary to inspect the
+finished dissolve before opening full production; it does not grant a phase
+or quality pass. Exact-source overlap is reused only with frozen plan proof.
+
+Full production is one native-quality candidate. After three substantive
+reviews and all required corrections, the same verified final encode may be
+promoted without duplicate rendering or lossy re-encoding. Every acceptance
+record must identify the source revision, frame coverage and actual evidence.

@@ -1,0 +1,160 @@
+{
+  "request_id": "v2-r03-ab-risk-03",
+  "authorized": true,
+  "dependency_profile": "foundation_v3",
+  "stage": "probe",
+  "variants": [
+    "V2"
+  ],
+  "total_frames": 599,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "frames": [
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345
+  ],
+  "chunk_frames": 2,
+  "probe_frames_per_job": 2,
+  "max_parallel": 20,
+  "threads": 4,
+  "render_timeout_minutes": 60,
+  "save_blend_once": true,
+  "auxiliary_render": true,
+  "foundation_scope": "R03 A+B actual consecutive product evidence: native warehouse-to-park transition141\u2013161 with all29 own auxiliary images, pushing/removal299\u2013310, and beam/roof interaction335\u2013345. The 44 expected beauty frames remain below the existing48-frame guard. No quality PASS is inferred.",
+  "evidence_targets": [
+    "Review all21 finished dissolve pictures141\u2013161 with21 native RGBA hero images, one clean park image and seven continuing warehouse camera images.",
+    "Review every pushing/removal picture299\u2013310 at24FPS, reusing only exact-source Risk02 overlap.",
+    "Review every beam/roof picture335\u2013345 at24FPS with actual support/occlusion and coherent redrawn 2D anatomy."
+  ],
+  "variant_config": {
+    "V2": {
+      "builder": "V2/foundation/build_v3.py",
+      "prepare_commands": [
+        [
+          "python",
+          "infra/prepare_foundation_v3.py",
+          "--workers",
+          "4"
+        ]
+      ],
+      "extra_arguments": []
+    }
+  },
+  "reuse_run_ids": [
+    "__RISK02_RUN_ID__"
+  ],
+  "notes": "UNRESOLVED DRAFT. Resolve __RISK02_RUN_ID__ only from the immutable Risk02 plan, verify exact current dependency/quality identity, then use36 newly rendered pictures plus8 exact-source reused pictures. The narrowly scoped auxiliary allowance is implemented in foundation_v3.py and must remain unchanged after Risk02 source freeze. This request changes no visual PASS state.",
+  "chunk_by_shot": true,
+  "priority_frames": [
+    155,
+    335,
+    341,
+    300,
+    305,
+    308,
+    141
+  ],
+  "render_frames": {
+    "V2": [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      301,
+      302,
+      303,
+      304,
+      306,
+      307,
+      309,
+      310,
+      335,
+      336,
+      337,
+      339,
+      340,
+      344,
+      345
+    ]
+  },
+  "auxiliary_probe": {
+    "mode": "NATIVE_DISSOLVE_141_161",
+    "expected_images": 29,
+    "reason": "The user requires actual finished motion validation before full599 production. The current native dissolve must be checked with its exact29 own-render plates while the existing44-beauty-frame request stays within the48 guard.",
+    "families": {
+      "hero_plates": [
+        141,
+        161
+      ],
+      "park_plate": [
+        155,
+        155
+      ],
+      "warehouse_plates": [
+        155,
+        161
+      ]
+    }
+  }
+}

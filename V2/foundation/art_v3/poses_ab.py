@@ -7,7 +7,7 @@ Each design keeps its own proportions at placement: no width/height fitting.
 from drawing import Drawing
 from pose_support import attach,check_construction
 
-SUPPORTED={'kneelrear','kneelwork','repairkneel','frontkneel','sidepush','pushstand','beamdangle','beamcrouch'}
+SUPPORTED={'kneelrear','kneelwork','kneelright','repairkneel','frontkneel','sidepush','flywheelpush','pushstand','beamdangle','beamcrouch','beamsit'}
 
 def authored_pose(scene,depth,pose,frame):
     from poses import head,omit_joint_closing_ink
@@ -39,14 +39,24 @@ def authored_pose(scene,depth,pose,frame):
         s('AB rear-view nape','M 123 72 C 143 80 171 81 190 72 L 186 99 C 171 110 146 111 128 99 Z','skin',15,2.8)
         s('AB rear-view hood drape','M 115 116 L 129 109 C 142 113 152 115 160 115 L 179 108 L 191 123 C 180 143 165 153 149 151 C 133 146 121 133 115 116 Z','red',18,3.7)
         s('AB rear-view hood inside fold','M 128 114 C 142 120 161 122 180 113 L 178 125 C 162 131 143 128 130 122 Z','red_shade',19,0)
-    elif pose in {'kneelwork','repairkneel'}:
+    elif pose in {'kneelwork','kneelright','repairkneel'}:
         # Front thigh travels forward to one raised knee. The other thigh
         # drops to the floor and its shin folds back; the heel shows its sole.
-        s('AB forward bent thigh','M 126 230 C 104 235 79 252 76 274 C 75 290 82 312 81 340 L 109 343 L 117 292 C 139 285 160 274 172 253 Z','grey',1,4.6,'work legs')
-        s('AB forward planted shoe','M 78 329 C 87 336 101 337 111 333 L 115 351 C 104 360 76 361 61 354 C 57 346 67 337 78 329 Z','shoe',3,3.6,'work legs')
-        s('AB rear knee and folded shin','M 155 235 L 192 239 C 196 264 200 291 195 317 L 223 313 L 231 341 C 215 351 190 358 171 351 C 157 346 151 334 154 317 L 158 286 L 137 268 Z','grey',2,4.6,'work legs')
-        s('AB raised rear shoe sole','M 226 304 C 236 303 247 318 254 333 C 257 342 253 350 245 352 C 235 351 226 342 218 327 C 213 317 217 308 226 304 Z','shoe',4,3.8,'work legs')
-        ln('AB rear sole inset','M 228 311 C 237 315 245 328 249 340',5,1.5,'work legs')
+        if pose=='kneelright':
+            # F320–321: rightward work, right front knee, left trailing shin.
+            # These contours are independently drawn. The torso and both
+            # working wrists below are unchanged; no reflected leg card is used.
+            s('AB rightward forward bent thigh','M 149 234 C 169 231 192 242 208 259 C 221 272 221 288 216 305 L 215 340 L 192 341 L 185 298 C 168 291 151 280 139 263 Z','grey',1,4.6,'work legs')
+            s('AB rightward forward planted shoe','M 191 330 C 200 334 210 335 218 330 L 234 337 C 244 337 253 342 257 350 L 253 356 C 232 362 210 361 193 355 Z','shoe',3,3.6,'work legs')
+            s('AB rightward grounded knee and left folded shin','M 125 235 L 159 242 C 165 264 171 291 169 317 L 164 338 C 153 351 136 355 118 351 L 86 343 L 83 316 L 121 322 L 119 286 L 112 264 Z','grey',2,4.6,'work legs')
+            s('AB rightward left upturned sole','M 83 298 C 73 298 67 310 64 324 L 57 341 C 57 350 65 357 76 359 C 85 358 93 348 98 337 L 108 313 C 108 305 97 300 83 298 Z','shoe',4,3.8,'work legs')
+            ln('AB rightward rear sole inset','M 83 306 C 76 308 73 318 71 327 L 65 342 C 65 348 70 351 76 352',5,1.5,'work legs')
+        else:
+            s('AB forward bent thigh','M 126 230 C 104 235 79 252 76 274 C 75 290 82 312 81 340 L 109 343 L 117 292 C 139 285 160 274 172 253 Z','grey',1,4.6,'work legs')
+            s('AB forward planted shoe','M 78 329 C 87 336 101 337 111 333 L 115 351 C 104 360 76 361 61 354 C 57 346 67 337 78 329 Z','shoe',3,3.6,'work legs')
+            s('AB rear knee and folded shin','M 155 235 L 192 239 C 196 264 200 291 195 317 L 223 313 L 231 341 C 215 351 190 358 171 351 C 157 346 151 334 154 317 L 158 286 L 137 268 Z','grey',2,4.6,'work legs')
+            s('AB raised rear shoe sole','M 226 304 C 236 303 247 318 254 333 C 257 342 253 350 245 352 C 235 351 226 342 218 327 C 213 317 217 308 226 304 Z','shoe',4,3.8,'work legs')
+            ln('AB rear sole inset','M 228 311 C 237 315 245 328 249 340',5,1.5,'work legs')
         s('AB rear turned torso','M 116 117 C 131 107 158 110 178 119 C 193 140 196 168 192 194 L 190 244 C 171 259 146 261 125 249 L 112 190 L 104 143 Z','red',6,4.7)
         s('AB near torso shade','M 172 123 C 184 139 184 174 179 201 L 178 250 L 190 243 L 194 192 L 189 146 Z','red_shade',7,0)
         s('AB bent far sleeve','M 118 130 C 103 141 106 170 119 192 L 170 244 L 187 230 L 147 183 L 139 143 Z','red_shade',8,4.2,'work arms')
@@ -75,24 +85,62 @@ def authored_pose(scene,depth,pose,frame):
         s('AB front kneel neck','M 112 94 L 150 94 L 154 121 L 133 134 L 112 119 Z','skin',10,2.5)
         s('AB front hood folds','M 99 114 L 113 110 L 133 126 L 152 110 L 172 118 L 162 139 L 136 148 L 109 134 Z','red',11,3.2)
         head(d,'threequarter',(79,4,96,120),'calm',view='left3_high')
-    elif pose in {'sidepush','pushstand'}:
-        s('AB push far braced leg','M 149 238 L 178 254 L 156 307 L 133 367 L 106 366 L 116 305 Z','grey',1,4.8,'work legs')
+    elif pose=='flywheelpush':
+        # F308–309 keeps the narrow feet but bows toward the flywheel. The
+        # longer reach is drawn in the forearms and connected neck/shoulder
+        # construction, not obtained by stretching the complete character.
+        s('AB flywheel far supporting leg','M 92 205 L 117 214 L 111 290 L 96 367 L 75 367 L 79 291 Z','grey',1,4.6,'work legs')
+        s('AB flywheel near supporting leg','M 111 215 L 138 207 L 144 286 L 134 367 L 111 374 L 108 304 L 101 248 Z','grey',2,4.6,'work legs')
+        s('AB flywheel far planted shoe','M 74 359 L 96 361 L 97 380 C 88 389 64 388 58 380 L 60 368 Z','shoe',3,3.5,'work legs')
+        s('AB flywheel near planted shoe','M 110 364 L 133 358 L 147 372 L 146 384 C 136 390 114 389 106 381 Z','shoe',4,3.5,'work legs')
+        s('AB flywheel compact working torso','M 77 104 C 92 103 112 107 121 121 L 138 164 L 140 210 C 124 224 105 226 86 217 L 80 185 L 71 146 L 63 117 Z','red',6,4.6)
+        s('AB flywheel oblique side cloth','M 115 116 L 125 130 L 140 165 L 140 210 L 123 219 L 122 175 L 105 135 Z','red_shade',7,0)
+        s('AB flywheel far reaching arm','M 82 110 C 64 110 43 131 30 136 L -44 133 L -47 156 L 25 162 C 49 158 69 142 95 130 Z','red_shade',8,4,'work arms')
+        s('AB flywheel far pressing palm','M -43 133 C -50 130 -55 137 -54 143 L -54 156 L -48 163 L -39 160 L -34 148 Z','skin',13,2.6,'work arms')
+        s('AB flywheel near reaching arm','M 106 118 C 119 130 117 145 104 157 L 65 170 C 37 173 -6 170 -41 166 L -44 144 L 39 142 L 74 130 L 92 118 Z','red',10,4,'work arms')
+        s('AB flywheel near pressing palm','M -41 144 C -49 142 -53 149 -50 157 L -49 164 L -41 171 L -29 168 L -25 157 Z','skin',14,2.6,'work arms')
+        ln('AB flywheel pressing finger fold','M -44 150 L -43 160 L -34 163',15,1.2,'work arms')
+        s('AB flywheel bowed connected neck','M 61 91 L 88 89 L 113 118 L 91 132 L 68 112 Z','skin',9,2.5)
+        s('AB flywheel shoulder hood','M 75 107 L 91 113 L 110 104 L 129 120 C 121 139 102 145 87 132 L 68 121 Z','red',11,3.3)
+        head(d,'profile',(92,5,-105,106.45833333333333),'original')
+    elif pose=='sidepush':
+        # Distant F300–302 action is a compact left profile. Its shoulders,
+        # hips, feet and forearms are drawn in this projection; the wider
+        # three-quarter push below cannot be squeezed to obtain this view.
+        s('AB profile push far supporting leg','M 90 236 L 118 246 L 111 298 L 96 367 L 75 367 L 79 299 Z','grey',1,4.6,'work legs')
+        s('AB profile push near supporting leg','M 111 247 L 139 236 L 144 290 L 134 367 L 111 374 L 108 313 L 101 278 Z','grey',2,4.6,'work legs')
+        s('AB profile push far planted shoe','M 74 359 L 96 361 L 97 380 C 88 389 64 388 58 380 L 60 368 Z','shoe',3,3.5,'work legs')
+        s('AB profile push near planted shoe','M 110 364 L 133 358 L 147 372 L 146 384 C 136 390 114 389 106 381 Z','shoe',4,3.5,'work legs')
+        s('AB compact profile push torso','M 77 104 C 92 103 112 109 121 124 L 139 175 L 140 240 C 124 254 104 258 85 248 L 80 211 L 71 160 L 63 122 Z','red',6,4.6)
+        s('AB compact profile side cloth','M 115 119 L 124 133 L 140 178 L 140 240 L 123 249 L 122 197 L 105 141 Z','red_shade',7,0)
+        s('AB compact profile far push arm','M 82 117 C 64 115 47 137 30 142 L 9 141 L 5 167 L 40 171 C 61 164 77 147 95 136 Z','red_shade',8,4,'work arms')
+        s('AB compact profile far contact palm','M 10 140 C 4 140 -1 145 0 149 L 1 163 L 7 169 L 18 167 L 21 155 Z','skin',13,2.6,'work arms')
+        s('AB compact profile near push arm','M 106 125 C 119 137 117 151 105 160 L 76 175 C 55 178 27 176 10 173 L 10 151 L 62 149 L 87 135 L 92 125 Z','red',10,4,'work arms')
+        s('AB compact profile near contact palm','M 13 151 C 5 150 5 157 6 163 L 7 168 L 13 176 L 26 174 L 30 164 Z','skin',14,2.6,'work arms')
+        ln('AB compact profile contact finger fold','M 13 158 L 13 168 L 20 170',15,1.2,'work arms')
+        s('AB compact profile connected neck','M 81 73 L 111 73 L 118 110 L 96 123 L 83 103 Z','skin',9,2.5)
+        s('AB compact profile hood drape','M 76 105 L 91 112 L 112 103 L 129 122 C 119 141 102 145 87 131 L 69 119 Z','red',11,3.3)
+        # Accepted profile head, uniformly sized (72:73 source construction).
+        head(d,'profile',(132,5,-78,79.08333333333333),'original')
+    elif pose=='pushstand':
+        # Close F303–305 has both shoes below the hips. The far shin is a
+        # separate contour that keeps this narrow bracing stance.
+        s('AB push far braced leg','M 149 238 L 178 254 L 179 305 L 199 365 L 174 375 L 154 319 L 141 286 Z','grey',1,4.8,'work legs')
         s('AB push near braced leg','M 174 246 L 206 235 L 222 293 L 251 364 L 226 376 L 189 312 L 165 285 Z','grey',2,4.8,'work legs')
-        s('AB push far planted shoe','M 103 357 L 134 361 L 137 378 C 127 389 94 389 83 380 L 85 369 Z','shoe',3,3.5,'work legs')
+        s('AB push far planted shoe','M 176 359 L 199 360 L 211 374 L 210 383 C 199 391 177 388 167 382 L 164 370 Z','shoe',3,3.5,'work legs')
         s('AB push near planted shoe','M 224 361 L 249 356 L 268 372 L 267 383 C 254 389 229 386 219 378 Z','shoe',3,3.5,'work legs')
         s('AB push forward tilted torso','M 107 112 C 124 105 147 111 166 127 L 187 177 L 209 239 C 194 259 168 267 149 253 L 124 204 L 94 146 Z','red',6,4.8)
         s('AB push oblique side shade','M 153 124 L 168 131 L 188 178 L 207 240 L 188 252 L 163 186 Z','red_shade',7,0)
-        s('AB push continuous far arm','M 113 122 C 98 126 85 142 72 152 L 20 157 L 14 179 L 75 182 C 94 178 112 160 128 146 Z','red_shade',8,4.1,'work arms')
-        s('AB push far flat palm','M 18 157 C 9 150 5 155 4 162 L 1 177 L 8 184 L 18 182 L 24 173 Z','skin',13,2.7,'work arms')
-        s('AB push continuous near arm','M 150 130 C 164 143 161 164 147 181 L 112 214 C 95 225 61 229 37 225 L 28 204 L 86 194 L 119 159 L 126 140 Z','red',10,4.1,'work arms')
-        s('AB push near flat palm','M 31 203 C 24 197 17 199 15 207 L 12 219 L 19 226 L 37 226 L 41 216 Z','skin',14,2.7,'work arms')
-        ln('AB push finger separation','M 20 206 L 21 217 L 28 220',15,1.2,'work arms')
+        s('AB push continuous far arm','M 113 122 C 99 126 86 142 72 158 L 18 184 L 14 207 L 32 213 L 90 200 C 111 187 120 166 128 146 Z','red_shade',8,4.1,'work arms')
+        s('AB push far flat palm','M 18 183 C 9 181 5 188 4 194 L 1 206 L 8 209 L 18 206 L 24 200 Z','skin',13,2.7,'work arms')
+        s('AB push continuous near arm','M 150 130 C 169 139 174 158 162 177 L 122 214 L 106 214 L 92 201 L 128 165 L 126 140 Z','red',10,4.1,'work arms')
+        s('AB push near flat palm','M 103 198 C 97 198 93 203 97 209 L 108 217 L 120 214 L 124 207 L 116 200 Z','skin',14,2.7,'work arms')
+        ln('AB push finger separation','M 102 204 L 108 211 L 117 210',15,1.2,'work arms')
         s('AB push connected neck','M 102 82 L 138 80 L 149 116 L 125 129 L 104 108 Z','skin',9,2.6)
         s('AB push hood drape','M 105 107 L 123 116 L 145 104 L 163 125 C 155 144 137 151 121 139 L 99 118 Z','red',11,3.4)
         # Separate downward profile/three-quarter design; the head does not
         # rotate independently after its neck and hood have been drawn.
-        if pose=='pushstand':head(d,'threequarter',(70,4,90,116),'calm',view='left3_high')
-        else:head(d,'profile',(145,8,-82,101),'original')
+        head(d,'threequarter',(70,4,90,116),'calm',view='left3_high')
     elif pose=='beamdangle':
         s('AB dangling far leg','M 116 242 L 147 252 L 139 312 L 124 370 L 101 371 L 109 311 Z','grey',1,4.2,'work legs')
         s('AB dangling near leg','M 146 249 L 176 242 L 176 306 L 192 373 L 167 378 L 153 317 Z','grey',2,4.2,'work legs')
@@ -107,6 +155,27 @@ def authored_pose(scene,depth,pose,frame):
         s('AB hanging back head','M 113 31 L 126 10 L 158 6 L 178 26 L 180 68 C 163 84 135 85 118 71 Z','hair',14,3.3)
         s('AB hanging nape skin','M 119 67 C 140 75 162 76 178 67 L 174 95 C 160 106 139 106 124 94 Z','skin',15,2.6)
         s('AB hanging hood','M 113 111 L 126 105 L 146 116 L 167 106 L 179 115 C 170 140 153 147 139 141 L 116 126 Z','red',17,3.5)
+    elif pose=='beamsit':
+        # F341–342 is a rear view seated on the distant beam, with shins
+        # hanging below its front edge. The older profile crouch describes
+        # a different load-bearing structure and cannot represent this pose.
+        s('AB rear seat foreshortened far thigh','M 115 225 C 133 224 148 230 153 244 L 143 275 L 122 274 L 111 250 Z','grey',1,4,'work legs')
+        s('AB rear seat far hanging shin','M 122 263 L 143 266 L 143 318 L 136 367 L 115 365 L 117 314 Z','grey',2,4,'work legs')
+        s('AB rear seat foreshortened near thigh','M 151 230 L 179 226 C 190 234 192 250 185 265 L 170 280 L 148 269 L 141 251 Z','grey',3,4,'work legs')
+        s('AB rear seat near hanging shin','M 153 267 L 176 269 L 180 315 L 181 368 L 158 371 L 151 317 Z','grey',4,4,'work legs')
+        s('AB rear seat far shoe','M 113 358 L 137 360 L 138 379 C 129 388 111 387 105 379 L 107 369 Z','shoe',5,3.3,'work legs')
+        s('AB rear seat near shoe','M 157 361 L 179 358 L 192 372 L 192 383 C 180 390 163 388 155 380 Z','shoe',6,3.3,'work legs')
+        s('AB rear seat back torso','M 111 116 C 132 107 160 108 181 118 L 189 159 L 183 201 L 181 238 C 161 253 134 255 114 242 L 107 202 L 103 156 Z','red',7,4.5)
+        s('AB rear seat side cloth','M 172 120 L 183 127 L 189 159 L 182 238 L 169 246 L 169 198 L 175 157 Z','red_shade',8,0)
+        s('AB rear seat far balancing sleeve','M 113 127 C 97 133 95 155 99 178 L 105 224 L 122 230 L 122 208 L 118 169 L 127 144 Z','red_shade',9,3.8,'work arms')
+        s('AB rear seat far supporting hand','M 105 220 L 120 223 L 124 234 L 121 245 L 108 247 L 102 239 Z','skin',13,2.5,'work arms')
+        s('AB rear seat near balancing sleeve','M 179 128 C 195 135 201 155 198 178 L 193 224 L 176 232 L 173 215 L 181 174 L 166 146 Z','red',10,3.8,'work arms')
+        s('AB rear seat near supporting hand','M 177 222 L 192 220 L 196 231 L 192 244 L 178 247 L 172 240 Z','skin',14,2.5,'work arms')
+        s('AB rear seat connected nape','M 128 90 L 171 90 L 174 118 L 153 131 L 127 116 Z','skin',11,2.7)
+        s('AB rear seat crown','M 111 41 L 122 20 L 149 10 L 176 16 L 193 34 L 189 74 C 170 87 141 87 119 75 Z','hair',15,3.6)
+        s('AB rear seat visible nape','M 121 71 C 142 80 169 81 188 71 L 184 98 C 169 109 145 110 126 98 Z','skin',16,2.8)
+        s('AB rear seat draped hood','M 113 114 L 127 107 C 141 112 151 115 158 114 L 177 107 L 190 121 C 178 142 163 152 148 150 C 132 145 119 132 113 114 Z','red',18,3.7)
+        s('AB rear seat hood inner fold','M 126 113 C 140 119 159 121 179 112 L 176 124 C 160 130 141 127 128 121 Z','red_shade',19,0)
     elif pose=='beamcrouch':
         s('AB seated far folded thigh','M 97 230 C 118 218 149 204 177 196 C 190 195 197 206 195 220 L 190 263 L 172 270 L 166 229 L 126 262 L 100 265 Z','grey',1,4,'work legs')
         s('AB seated near bent leg','M 106 237 C 127 223 145 211 163 209 C 177 208 186 216 186 232 L 196 269 L 179 280 L 163 246 L 133 272 L 109 280 L 94 264 Z','grey',2,4,'work legs')

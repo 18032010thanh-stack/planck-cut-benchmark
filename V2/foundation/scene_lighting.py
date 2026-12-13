@@ -39,6 +39,14 @@ def setup_lighting(state='clean',frame=358):
         # Physical light through the authored opening creates the source's
         # dusty shaft without a bright overlay or fake image plane.
         area('R03 light through damaged roof aperture',(-.9,7.8,5.25),(-.5,9.3,.4),360,1.05,color=(1,.96,.87))
+    # These area lights represent broad illumination entering an aperture,
+    # not visible luminous disks outside a real window. ActualF574 showed
+    # their bright shapes through glazing/reflection. Keep all diffuse energy
+    # and physical pendant lamps, but exclude these proxies from those rays.
+    for ob in s.objects:
+        if ob.type=='LIGHT' and ob.data.type=='AREA' and 'pendant illumination' not in ob.name:
+            ob.visible_camera=False;ob.visible_glossy=False;ob.visible_transmission=False
+            ob['r03_daylight_proxy_visibility']='Diffuse illumination retained; camera/glossy/transmission rays excluded.'
     return world
 
 def setup_park_fill():

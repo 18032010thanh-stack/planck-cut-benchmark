@@ -56,6 +56,21 @@ At discovery, `film_actors.STATES` correctly began `S09_FRONT` at F185, but both
 
 The finding is based on decoded source frames, not a guessed scene boundary. No camera/schedule file was changed by this auditor.
 
+## Root corrections and native verification
+
+Root subsequently implemented both corrections in the working R03 source: the S07 tail now has a continuation key at F161, and the camera/shared schedules agree on S08 ending F184 and S09 beginning F185. `qa/r03/native_auxiliary_check.json` records the subsequent native check; `qa/r03/check_auxiliary_native.py` is its reproducible checker.
+
+The checker uses the actual production auxiliary setup and replaces only the nested render/file callback with inspection. It generated no PNGs or `.blend` files and called no image renderer. All 29 intended states were evaluated:
+
+- All 21 isolated hero states contain exactly 47 visible authored curve objects, no environment geometry, and transparent-film configuration. No alternative speech mouth state is accidentally shown during this teeth/grin interval.
+- The clean park state contains 93 visible environment objects and no authored character objects.
+- All seven warehouse states contain 376 visible environment objects and no authored character objects.
+- Hero and park camera matrices agree. All six adjacent warehouse-tail intervals have nonzero camera-matrix change, about 0.01623 in their largest component, so the old hold is absent.
+- The camera shot resolver and the shared schedule place F185 in S09, with complete once-only coverage of frames 1–599.
+- No source bytes changed during this native check; the report captures all source hashes.
+
+These results establish native setup and timing consistency. Alpha pixels, facial appearance, visible fade motion and final compositing still require the actual GitHub renders and finished MP4.
+
 ## Full-delivery acceptance
 
 Retain the current finisher's strict requirements: all 599 picture frames, all 29 own-render auxiliary plates, exact native dimensions/FPS, source-bound provenance, verified fonts, matching AAC payload and timing, and successful complete-file decoding. The preview flag labels a candidate; it does not itself reduce resolution. A full native preview that passes final QA can supply the exact picture master for final finishing, avoiding a redundant 599-frame render.

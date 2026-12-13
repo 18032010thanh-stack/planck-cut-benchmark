@@ -1,0 +1,108 @@
+{
+  "reviewer": "character_audit",
+  "review_date": "2026-12-13",
+  "run_id": 49087063837,
+  "render_revision": "b456903",
+  "scope": "Independent observed-still review. No motion or final-film pass. Source-derived crop enlargements used only for visual analysis.",
+  "rows": [
+    {
+      "frame": 299,
+      "time_seconds": 12.416666666666666,
+      "render_sha256": "0ea96c3649bb2e2fb5f96873b56ba0544af22a57c5f53fa86f413273b7f58411",
+      "artifact_id": 16664119178,
+      "status": "PARTIAL_PASS_KNEE_READ_REMAINS_WEAK",
+      "observed": "Rear crown/nape and centered upturned sole are now closer than R02. The forward leg silhouette is almost vertical with a fully exposed white toe, so the raised knee reads weakly compared with the reference bent thigh beside the pelvis.",
+      "decision": "Retain the dedicated rear projection. Further refinement should clarify the bent front thigh rather than moving the rear sole or compressing the whole drawing."
+    },
+    {
+      "frame": 311,
+      "time_seconds": 12.916666666666666,
+      "render_sha256": "7323146f12e6fb6b46ce0afc6f8809d0cd76de1680f89b885ac6d53184fb8f50",
+      "artifact_id": 16665081395,
+      "status": "BODY_FRONT_VIEW_IMPROVED_GAZE_DIFFERENCE_REMAINS",
+      "observed": "The native body is now a front working projection, improving on R02 profile. Reference head tips toward the tub and hands; actual head remains upright with a camera-facing expression. Lower limb topology is substantially occluded by the tub in this view.",
+      "decision": "Judge head pitch and working gaze in the focused motion sample. No lower-leg visual pass can be inferred through the tub."
+    },
+    {
+      "frame": 321,
+      "time_seconds": 13.333333333333334,
+      "render_sha256": "be85a6cdb2163f7eb12ef4633902a9e55b2cd7a537c7ca65ff33fa453284dc17",
+      "artifact_id": 16664987317,
+      "status": "ACTION_DIRECTION_FAIL",
+      "observed": "Reference looks right and has a raised front knee toward the machine at screen right, while the rear shin/sole trails left. Actual R03 looks right but puts the raised front knee on the left and the trailing upturned sole on the right. The machine is also absent from this actual frame, a separate environment issue.",
+      "decision": "The kneelwork family needs a direction-consistent newly authored lower-body projection. Do not fix by nonuniform scaling or by trusting construction landmark labels alone."
+    },
+    {
+      "frame": 335,
+      "time_seconds": 13.916666666666666,
+      "render_sha256": "0934ab5a9ccc7f2865e3040dfc024a6936f5703b750b117a8a4468ffdfa99ac2",
+      "artifact_id": 16665027795,
+      "status": "BEAM_OCCLUSION_PARTIAL",
+      "observed": "Reference has the torso largely obscured by the nearer beam and grey hanging legs below. Actual R03 has visible red lower torso below the beam. Legs are articulated and uncompressed, but the occlusion and placement are not yet a source match.",
+      "decision": "Check the physical beam support and overlap in the revised camera/environment; keep the natural hanging leg drawing."
+    },
+    {
+      "frame": 341,
+      "time_seconds": 14.166666666666666,
+      "render_sha256": "d6d37ceddf5760735a206217ca82d7d5da6aa97fd9c5bd6724e17ebbbe536244",
+      "artifact_id": 16664578795,
+      "status": "POSE_FAIL_CANDIDATE_REPLACEMENT_PENDING",
+      "observed": "First-risk R03 shows a small side crouch where the reference shows a rear seated body with head and torso above the beam and shins hanging below.",
+      "decision": "Root has authored a new beamsit variant. Its joint/contour structure is plausible, but actual risk02 must show both seat support and dangling shins across the near beam edge."
+    }
+  ],
+  "beamsit_candidate_native_review": {
+    "status": "CONSTRUCTION_COHERENT_VISUAL_PENDING",
+    "support_canvas": [
+      147,
+      247
+    ],
+    "hip_canvas": [
+      147,
+      242
+    ],
+    "head_top_canvas": 10,
+    "sole_canvas": [
+      145,
+      383
+    ],
+    "target_height_pixels_540_canvas": 45,
+    "estimated_head_to_beam_pixels": 28,
+    "estimated_beam_to_sole_pixels": 16,
+    "near_edge_review": "support_world.y=min(beam_y)+0.012 currently places the support 12 mm inside the near face. Confirm in actual render that hanging shins clear the beam front edge; support metadata alone cannot prove the visible depth overlap."
+  },
+  "post_review_correction": {
+    "mode": "kneelright",
+    "scope_frames": [
+      320,
+      321
+    ],
+    "status": "IMPLEMENTED_NATIVE_GEOMETRY_PASS_ACTUAL_RENDER_PENDING",
+    "retained": "All kneelwork upper-body paths, layers, ink, head and wrist contacts are byte-for-byte equal as native source properties.",
+    "change": "Independently authored right-front leg and left-trailing shin/sole; no mirror transform.",
+    "receipt": "qa/r03/kneelright_geometry.json"
+  },
+  "full_candidate_followup": [
+    {
+      "frame": 314,
+      "evidence_kind": "Reference still plus current pose mapping; current R03 actual frame not yet inspected",
+      "reference_observation": "Low kneel/crouch with the front knee toward screen right and both feet close to the floor.",
+      "current_mapping": "S12_KNEEL_CENTER -> kneelwork",
+      "required_check": "Inspect actual full-run F312\u2013314. Do not infer coverage from the new F321 rightward kneel. Record leg direction and floor support before deciding a bounded recovery render."
+    },
+    {
+      "frame": 318,
+      "evidence_kind": "Reference still plus current pose mapping",
+      "reference_observation": "Rear kneel with the upturned trailing sole on screen right.",
+      "current_mapping": "S12_KNEEL_LATHE -> kneelwork",
+      "required_check": "Keep current family pending actual check; do not propagate kneelright indiscriminately."
+    },
+    {
+      "frame": 366,
+      "evidence_kind": "Reference still plus current pose mapping; current R03 actual frame not yet inspected",
+      "reference_observation": "Rightward kneel, raised front knee on screen right, trailing sole on screen left, with both hands working at chest height. A flash partly obscures the frame.",
+      "current_mapping": "S13_MACHINE_KNEEL -> kneelwork",
+      "required_check": "Inspect underlying actual F366 pose and final composed frame; the F321 lower-body correction does not validate the different raised-arm action."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "status": "TECHNICAL_POLICY_VALIDATION_ONLY",
+  "module_sha256": "2c32c7d568c033854143829f87a331d76c9b63151b285a65a2d8b3e7921ece37",
+  "guard_files_before": {
+    "shared/production_scope.json": "f01e1f65fbd34bf79d6810206737cc131e6e07a58fb0d81a388d6c11f4ec2f43",
+    "shared/quality_gate.json": "b3de27bf25ebbbef375f47e4f5827f5617115798f88baf2079eb8f2dce4769e1"
+  },
+  "guard_files_after": {
+    "shared/production_scope.json": "f01e1f65fbd34bf79d6810206737cc131e6e07a58fb0d81a388d6c11f4ec2f43",
+    "shared/quality_gate.json": "b3de27bf25ebbbef375f47e4f5827f5617115798f88baf2079eb8f2dce4769e1"
+  },
+  "foundation_stage_only": true,
+  "foundation_cap": 48,
+  "quality_state": {
+    "graphics": "FAIL",
+    "motion": "FAIL",
+    "full_preview": "FAIL_OLD_PREVIEW_NEW_FOUNDATION_NOT_YET_FULL"
+  },
+  "cases": [
+    {
+      "case": "valid44_beauty_plus_exact29_native_auxiliary",
+      "accepted": true,
+      "dependency_files": 50,
+      "scope_mode": "V2_FOUNDATION_PROBE"
+    },
+    {
+      "case": "missing155_requested",
+      "accepted": false,
+      "error": "Native dissolve probes must request beauty141\u2013161 and newly render155 to create all29 auxiliary images"
+    },
+    {
+      "case": "missing155_newly_rendered",
+      "accepted": false,
+      "error": "Native dissolve probes must request beauty141\u2013161 and newly render155 to create all29 auxiliary images"
+    },
+    {
+      "case": "wrong_auxiliary_count",
+      "accepted": false,
+      "error": "Auxiliary probes must declare exactly the 21 hero, 1 park and 7 warehouse images"
+    },
+    {
+      "case": "wrong_auxiliary_family",
+      "accepted": false,
+      "error": "Auxiliary probes must declare exactly the 21 hero, 1 park and 7 warehouse images"
+    },
+    {
+      "case": "missing_reason",
+      "accepted": false,
+      "error": "Auxiliary probes require a concrete reason and actual visual/motion evidence targets"
+    },
+    {
+      "case": "missing_visual_motion_targets",
+      "accepted": false,
+      "error": "Specify the actual visual/motion evidence targets for this bounded probe"
+    },
+    {
+      "case": "49_beauty_frames_still_refused",
+      "accepted": false,
+      "error": "Foundation request needs an explicit bounded frame list, at most48 unique frames"
+    },
+    {
+      "case": "ordinary48_risk02_unchanged",
+      "accepted": true,
+      "dependency_files": 50,
+      "scope_mode": "V2_FOUNDATION_PROBE"
+    },
+    {
+      "case": "full_preview_without_phase_and_pass_still_refused",
+      "accepted": false,
+      "error": "Foundation overhaul is active: full preview/final requests are blocked until the visual phase gate changes"
+    }
+  ],
+  "rendered_images": 0,
+  "visual_pass_claimed": false
+}

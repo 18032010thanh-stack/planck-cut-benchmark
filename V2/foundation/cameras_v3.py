@@ -45,8 +45,8 @@ def camera_spec(shot, frame):
         return dict(position=(-.2,1.6+.35*t,1.9),target=(.5,13,1.0),lens=22,
                     status='F220 actual ruin probe, small source-observed forward drift')
     if shot=='S11':
-        return dict(position=(1.5,8.0,3.5),target=(-3.7,.5,.8),lens=25,
-                    status='R03 shutter/left-wall view: seven actor sample rays clear of near-camera vines; actual visual comparison required')
+        return dict(position=(1.5,8.0,4.45),target=(-1.5,.5,-1.15),lens=25,
+                    status='R03 taller reverse view: physical facade/car staging, six actor rays clear; exact-frame visual comparison required')
     if shot in {'S12','S13'}:
         c=LAYOUT_DATA['shots']['S13_F358']
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
@@ -64,8 +64,8 @@ def camera_spec(shot, frame):
                     status='R03 physical facade coverage: left-edge rays now hit shutter; original remote anchors retained, actual render QA required')
     if shot=='S17':
         t=(frame-446)/29
-        return dict(position=(-1.2,-5.5+.14*t,.65),target=(-1.2,1.0,.65),lens=27,
-                    status='R03 physical closer reveal: comparable facade angle without a foreground road strip; same real car layout, actual render QA required')
+        return dict(position=(-1.2,-16.2+.14*t,.65),target=(-1.2,1.0,.65),lens=80,
+                    status='R03 risk review correction: preserve facade-to-car scale with distant reveal camera; broad real forecourt replaces foreground street artifacts')
     if shot=='S18':
         t=(frame-489)/29
         return dict(position=(2.05,4.5+.22*t,1.75),target=(-2.8,18.5,2.10),lens=20.5,

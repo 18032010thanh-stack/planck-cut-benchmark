@@ -66,7 +66,7 @@ def character_placement(frame):
     if 335<=frame<=338:
         return {'hero':{'ground_z':4.8,'support_beam_y':9.25}}
     if 341<=frame<=342:
-        return {'hero':{'ground_z':4.8,'support_beam_y':14.5}}
+        return {'hero':{'ground_z':4.8,'support_beam_y':14.5,'support_beam_edge':'near'}}
     if 343<=frame<=345:
         return {'hero':{'ground_z':4.8,'support_beam_y':14.5}}
     if 249<=frame<=282:

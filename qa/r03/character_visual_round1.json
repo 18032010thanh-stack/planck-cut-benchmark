@@ -1,0 +1,79 @@
+{
+  "reviewer": "character_audit",
+  "review_date": "2026-12-13",
+  "inspection": "Direct visual inspection of actual GitHub native frames and exact source/reference pairs; cropped heads used only for analysis. No local renders.",
+  "run_id": 49087063837,
+  "render_revision": "b456903",
+  "scope": "Still-image review only; no whole-film or motion PASS",
+  "round": 1,
+  "rows": [
+    {
+      "frame": 36,
+      "time_seconds": 1.4583333333333333,
+      "render_sha256": "e585568313e58ac18f5cd7fa790896ebcc290f77fd30eda08fd72b4185bba858",
+      "artifact_id": 16664778355,
+      "status": "REPAIR_REQUIRED",
+      "observed": "Hood reads as a folded garment and the extra hanging sleeve is absent. A closed diagonal shoulder edge makes the near sleeve look detached.",
+      "decision": "Candidate2 opens only sleeve shoulder ink; filled geometry and hood seam retained."
+    },
+    {
+      "frame": 60,
+      "time_seconds": 2.4583333333333335,
+      "render_sha256": "16be7fec0d146e84c5e4a468689eccd29b8d787b0e4fcc69bd9aa1af5babb8dc",
+      "artifact_id": 16665225728,
+      "status": "PARTIAL_PASS_VIEW_REPAIR_REQUIRED",
+      "observed": "Exactly two connected eyes; smaller asymmetric speech mouth is a material improvement. Crown/face remain narrow and the light boundary still makes a round cheek patch.",
+      "decision": "Candidate2 has a separately authored fuller mild turn and planar cheek boundary; nose/mouth share the mild turn axis."
+    },
+    {
+      "frame": 100,
+      "time_seconds": 4.125,
+      "render_sha256": "744e5ff295356686e142a83b4d7be2959c919dd3b1103db3ba954ceb7e6c35ef",
+      "artifact_id": 16664479358,
+      "status": "VIEW_FAIL_EXPRESSION_AND_HANDS_IMPROVED",
+      "observed": "Tense tooth shape and grouped palms are closer. The face still reads too frontal; far eye is too inset, nose bridge too weak and mouth sits too far toward the near cheek.",
+      "decision": "Candidate2 adds independent strong left-threequarter crown/temple/jaw, far-side compression, angular bridge and aligned mouth."
+    },
+    {
+      "frame": 175,
+      "time_seconds": 7.25,
+      "render_sha256": "9521391119132f182917698eb64b73cd07ca00abdaca3a61828e6c95dfc25d41",
+      "artifact_id": 16664148945,
+      "status": "TARGETED_REPAIR_PASS_REFERENCE_DIFFERENCES_REMAIN",
+      "observed": "Mouth now remains centred below the nose and the outer head ink is stronger. Source has more articulated eyelids; the current simplified eyes and mouth opening differ.",
+      "decision": "Retain the successful mouth-axis/outline changes; no additional redesign in candidate2."
+    },
+    {
+      "frame": 281,
+      "time_seconds": 11.666666666666666,
+      "render_sha256": "9e2ee39eff5a6b0b1543f13f4e2418eb61c7492bc9bd19bac0dae655076efb40",
+      "artifact_id": 16664539197,
+      "status": "PROPORTION_PASS_GAZE_FAIL",
+      "observed": "Uniform placement removes the stretched narrow character. The head remains upright and smiling toward the camera while the source looks down at the broom.",
+      "decision": "Candidate2 draws a new pitched crown/face/neck/hood with no rigid head rotation; legs, body stance, shaft and grip anchors retained."
+    },
+    {
+      "frame": 395,
+      "time_seconds": 16.416666666666668,
+      "render_sha256": "270bb03cf234066e97da88c4536efdc552bf596119da47fead34b1bd80c355d9",
+      "artifact_id": 16665137016,
+      "status": "MATERIAL_IMPROVEMENT_RETAIN",
+      "observed": "Diagonal jaw/chin now agrees better with the rightward nose; brown skin is closer than R02 orange. Hand silhouettes no longer have the repeated pointed spokes. Brow and gesture details still differ from source.",
+      "decision": "Retain current dialogue construction for motion review, no wholesale redraw."
+    },
+    {
+      "frame": 588,
+      "time_seconds": 24.458333333333332,
+      "render_sha256": "93f92c7038ab825c436b3b35d03f2ba5aabf286d0743c79c2acd700d40407a8c",
+      "artifact_id": 16664313403,
+      "status": "WINDUP_STILL_CONSTRUCTION_PASS_MOTION_UNVERIFIED",
+      "observed": "Wind-up head/arm silhouettes remain coherent and match the existing authored state. Source contact is F589. Foreground gym rack obscures feet in the actual environment.",
+      "decision": "Retain native timing; require impact-disabled contact/recoil clip. Environment owner handles foot occlusion."
+    }
+  ],
+  "candidate2_source_sha256": {
+    "V2/foundation/art_v3/views.py": "ee783ac58295a3bfec9d3a13780c70a2125677eb689341f635b25669aa6670f5",
+    "V2/foundation/art_v3/poses.py": "eb4b7b881cf8e96bbd93d671cf48747f1f10a98cd5fcd8e85281d0af64c4ad24",
+    "V2/foundation/art_v3/character_bible.json": "ec4caefa3357a9bd0109e3e701ec57f0da18bf1de080c585571564ab4d06e5ed"
+  }
+}

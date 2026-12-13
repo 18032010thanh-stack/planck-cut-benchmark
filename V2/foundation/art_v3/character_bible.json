@@ -1,6 +1,6 @@
 {
-  "revision": "R03_A_CANDIDATE_1",
-  "status": "AUTHORED_AND_GEOMETRY_VALIDATED_VISUAL_QA_PENDING",
+  "revision": "R03_A_CANDIDATE_2",
+  "status": "ROUND1_ACTUAL_VISUAL_REVIEW_COMPLETE_MATERIAL_REPAIRS_PENDING_RERENDER",
   "scope": "One V2 film, 599 frames / 24 fps; 2D final characters in a 3D Blender environment",
   "method": {
     "A": "Authored cubic Bezier silhouettes and flat fills with separate ink curves",
@@ -35,13 +35,16 @@
       "notes": "Cartoon construction targets for new compatible poses, not rigid rescales of existing drawings. Foreshortening and exact source views override a generic standing ratio."
     },
     "required_views": {
-      "front": "F175 happy, F185–199 grimace / worry",
-      "left_threequarter": "F60 dismissal, F100 tense shrug, F395 listener, F440 remote",
+      "front": "F175 happy, F185\u2013199 grimace / worry",
+      "left_threequarter": "F395 listener and F440 remote; compatible calibrated turn",
       "right_threequarter_high": "F255 kneeling jackpot",
       "rear_threequarter": "S01 / S03 / S05 houses",
       "rear_high": "F423 doorway reverse",
       "profile_right": "S23 high-five",
-      "work_views": "Separate action contours with structural support authored by the A+B pose module"
+      "work_views": "Separate action contours with structural support authored by the A+B pose module",
+      "left_threequarter_mild": "F60 dismissal; fuller crown and authored mild turn",
+      "left_threequarter_strong": "F100 tense shrug; compressed far side and independent jaw/nose construction",
+      "left_threequarter_down_work": "F281\u2013283 low sweeping; pitched crown, low gaze, connected neck and hood"
     },
     "face": {
       "turn_canvas": [
@@ -52,13 +55,27 @@
       "left3_mouth_axis": 82,
       "front_mouth_axis": 100,
       "left3_near_eye": "screen right",
-      "gaze": "Explicit target independent from head view; counterpart / working object / reward as action requires",
+      "gaze": "Eye shapes are authored for the intended counterpart or work target. Metadata records that target; a world-target gaze solver is not implemented.",
       "rules": [
         "Exactly two eye silhouettes on 3/4 faces; a profile shows only visible eye structure",
         "No detached black lash under near eye",
         "Far eye narrower; nose, mouth and chin share the same turn construction",
         "Speech uses observed holds and mouth changes, not an idle cycle"
-      ]
+      ],
+      "authored_view_axes": {
+        "left3_mild": {
+          "nose": 73,
+          "mouth": 74
+        },
+        "left3_strong": {
+          "nose_bridge": 45,
+          "mouth": 68
+        },
+        "left3_other": {
+          "nose": 58,
+          "mouth": 82
+        }
+      }
     },
     "hood": {
       "rear": "One continuous drooping fabric shape below nape, lower fold on upper back",
@@ -74,8 +91,8 @@
     "views": [
       "right_threequarter dialogue",
       "high reverse threequarter",
-      "frontal question F428–432",
-      "frontal distant F506–531",
+      "frontal question F428\u2013432",
+      "frontal distant F506\u2013531",
       "left profile high-five"
     ],
     "face": {
@@ -155,12 +172,12 @@
       "consistent recognition at playback size"
     ],
     "motion": [
-      "F54–68 dismissal",
-      "F89–117 shrug",
-      "F162–184 speech",
-      "F391–399 dialogue gesture",
-      "F414–432 reverse",
-      "F582–599 high-five"
+      "F54\u201368 dismissal",
+      "F89\u2013117 shrug",
+      "F162\u2013184 speech",
+      "F391\u2013399 dialogue gesture",
+      "F414\u2013432 reverse",
+      "F582\u2013599 high-five"
     ]
   },
   "rights": "Source/reference images are private comparison evidence only. This JSON contains independent structural observations and authored geometry references; no source raster is included."

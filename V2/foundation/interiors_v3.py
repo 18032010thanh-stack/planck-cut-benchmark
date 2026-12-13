@@ -404,5 +404,28 @@ def build_gym(col=None):
     root['orientation']='Cage opens -Y; round dumbbell rack at left; bench extends foreground; floor mat included.'
     return {'root':root,'objects':objects(root),'anchors':{'cage':rack,'bench':bench,'dumbbell_rack':dumb,'wall_pullup':wallbracket},'source_models':['power-rack','weight-bench','dumbbell-rack']}
 
+def stage_highfive_foreground(gym):
+    """Keep the final action lane clear using physical equipment placement.
+
+    Risk01 placed the lens immediately behind the dumbbell stand: its upright
+    hid the friend's feet. Move the intact stand along the gym wall, with all
+    its weights, and keep the two loose weights low on the actual rubber mat.
+    The source meshes, floor level and the character matrices remain intact.
+    """
+    delta=Vector((-.30,-1.00,0))
+    gym['anchors']['dumbbell_rack'].location+=delta
+    for ob in bpy.context.scene.objects:
+        if ob.type=='EMPTY' and ob.name.startswith('V3 rack dumbbell '):
+            ob.location+=delta
+    bpy.context.view_layer.update()
+    for i,location in enumerate([(-1.87840724,15.57412243,.09),
+                                 (-2.16338968,15.46470642,.09)]):
+        ob=bpy.data.objects.get('V3 loose floor dumbbell '+str(i))
+        if ob:
+            matrix=ob.matrix_world.copy();matrix.translation=location;ob.matrix_world=matrix
+            ob['r03_staging']='Low loose weight on rubber mat; clear high-five feet and foreground action lane'
+    gym['anchors']['dumbbell_rack']['r03_staging']='Intact loaded rack shifted along wall by(-.30,-1.00,0); checked against wall and action projection'
+    return gym
+
 def build_interiors():
     return {'bed':build_bed(),'desk':build_desk(),'gym':build_gym()}

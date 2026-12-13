@@ -1,0 +1,32 @@
+{
+  "status": "POSTPROCESS_PIPELINE_SMOKE_ONLY_NOT_MOTION_QA",
+  "helper_sha256": "79da2b59883486cfea0c0e422a4f888ef40c0864e40300fb2c92eb6ff4afd4d6",
+  "actual_input": {
+    "run_id": "49087063837",
+    "frame": 588,
+    "source_id": "b57d890e5207689aed061ee20525431ac017a8e2a690adbe806dabe3d0e6d44c",
+    "png_sha256": "93f92c7038ab825c436b3b35d03f2ba5aabf286d0743c79c2acd700d40407a8c"
+  },
+  "output": {
+    "sha256": "36f899d41f6faa1e25990f751027239373142ee00c1fae48b3f2b4798e2a8ce6",
+    "bytes": 137385,
+    "native_dimensions": [
+      1080,
+      1920
+    ],
+    "fps": 24,
+    "decoded_frame_count": 1
+  },
+  "validation": [
+    "Actual GitHub PNG hash/identity verified.",
+    "Production title/ASS pipeline and exact global-frame offset encoded and fully decoded.",
+    "Missing582\u2013599 sequence correctly refused; no padding or duplicate-frame substitution."
+  ],
+  "pending": [
+    "Actual complete high-five effect/motion inspection after Risk02.",
+    "Actual native29-plate dissolve inspection after Risk03."
+  ],
+  "blender_invoked": false,
+  "reference_picture_opened": false,
+  "visual_pass_claimed": false
+}

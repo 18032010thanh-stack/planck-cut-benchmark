@@ -95,7 +95,7 @@ WORK_BOXES={
  'S12_WALL_LEAN':[(332,(37, 467, 37, 101)),(334,(37, 467, 37, 101))],
  'S13_BEAM':[(335,(168,255,60,112)),(337,(168,255,60,112))],
  'S13_BEAM_CROUCH':[(338,(202,211,45,74))],
- 'S13_REAR_ROOF':[(341,(204,342,35,38)),(342,(204,342,35,38))],
+ 'S13_REAR_ROOF':[(341,(204,342,35,45)),(342,(204,342,35,45))],
  'S13_HANG':[(343,(202,373,37,67)),(345,(202,373,37,67))],
  'S13_REPAIR_KNEEL':[(346,(220,487,28,55)),(348,(220,487,28,55))],
  'S13_REPAIR':[(349,(269,467,27,51)),(351,(269,467,27,51))],
@@ -109,7 +109,7 @@ WORK_BOXES={
 
 S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'kneelwork'}
 
-S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'sidepush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelwork', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
+S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'flywheelpush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelright', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
 S12_PROP_CUES={'S12_BROOM_FRONT_A': 'broom', 'S12_BROOM_LOW_A': 'broom', 'S12_BROOM_BACK_HIGH': 'broom', 'S12_BROOM_BACK_LOW': 'broom', 'S12_BROOM_FAR_FRONT': 'broom', 'S12_BROOM_FAR_LOW': 'broom', 'S12_BROOM_FRONT_B': 'broom', 'S12_BROOM_LOW_B': 'broom', 'S12_JUMP_READY': 'broom; lower body occluded by wreck', 'S12_JUMP': 'broom', 'S12_LAND_HIGH': 'broom', 'S12_LAND_LOW': 'broom', 'S12_REAR_RAISE': 'wreck; lower body occluded', 'S12_REAR_FAR_WRECK': 'wreck; lower body occluded', 'S12_KNEEL_NEAR_WRECK': 'near wreck/wheel', 'S12_PUSH_MID_WRECK': 'blue wreck', 'S12_PUSH_NEAR_WRECK': 'rose wreck; left hands clipped', 'S12_WORK_PIPE_A': 'left pipe bank', 'S12_PUSH_FLYWHEEL': 'center flywheel', 'S12_KNEEL_TUB': 'metal tub; lower body partly hidden', 'S12_KNEEL_CENTER': 'center floor equipment', 'S12_REAR_STAND': 'transition stand', 'S12_KNEEL_LATHE': 'lathe', 'S12_KNEEL_WINDOW': 'narrow window equipment', 'S12_WORK_PIPE_B': 'left pipe equipment', 'S12_WORK_PIPE_C': 'center pipe equipment', 'S12_WALL_LEFT': 'left wall', 'S12_WALL_RIGHT': 'right wall; actor mostly outside right crop', 'S12_WALL_LEAN': 'left wall'}
 
 def actor_state(frame):
@@ -230,7 +230,7 @@ def _build_state(scene,key,start,end):
     elif key=='S09_FRONT':arts,_=front_185_199(scene);native_visibility=True
     elif key=='S11_KNEEL':arts=[jackpot_kneel(scene,depth,255)]
     elif key in WORK_BOXES:
-        mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beamdangle','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
+        mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beamdangle','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamsit','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
         d=worker_pose(scene,depth,mode,f,bbox=(0,0,200,380))
         d.root['design_canvas_bbox']=_authored_actor_bounds(d)
         d.root['preserve_drawn_proportions']=True
@@ -358,7 +358,10 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
             before=_screen_matrix(d,scene.camera,scene,depth,src,dst,offset,scale)
             local_support=Vector(((support[0]-270)*d.unit,(480-support[1])*d.unit,0))
             support_world=before@local_support
-            support_world.y=beam_y
+            # A seated actor rests on the near top edge so the hanging shins
+            # can clear the front face. A crouch still uses the beam centre.
+            support_world.y=(min(v.y for v in corners)+.012
+                             if ov.get('support_beam_edge')=='near' else beam_y)
             support_world.z=max(v.z for v in corners)
             support_world.x=max(min(v.x for v in corners)+.12,min(max(v.x for v in corners)-.12,support_world.x))
             projected=world_to_camera_view(scene,scene.camera,support_world)

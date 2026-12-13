@@ -1,0 +1,38 @@
+diff --git a/infra/foundation_v3.py b/infra/foundation_v3.py
+index 197d472..41cf3d9 100644
+--- a/infra/foundation_v3.py
++++ b/infra/foundation_v3.py
+@@ -112,10 +112,29 @@ def dependencies_for_foundation(source_hashes, request, variant, root=Path('.'))
+     if config.get('builder') != 'V2/foundation/build_v3.py':
+         raise ValueError('foundation_v3 requires the new coherent-scene adapter')
+     if request.get('auxiliary_render') and request.get('stage') == 'probe':
+-        raise ValueError('Bounded foundation probes cannot add the 29 transition plates; review the actual foundation before full preview/production')
+-    # build_v3 now owns native Bezier hero/park/warehouse passes. Full previews
+-    # and finals reach this point only after scope_policy validates the current
+-    # source-bound graphics/motion gate. No legacy character pipeline is used.
++        auxiliary = request.get('auxiliary_probe', {})
++        families = {'hero_plates': [141, 161], 'park_plate': [155, 155],
++                    'warehouse_plates': [155, 161]}
++        if (not isinstance(auxiliary, dict)
++                or auxiliary.get('mode') != 'NATIVE_DISSOLVE_141_161'
++                or auxiliary.get('expected_images') != 29
++                or auxiliary.get('families') != families):
++            raise ValueError('Auxiliary probes must declare exactly the 21 hero, 1 park and 7 warehouse images')
++        reason = auxiliary.get('reason')
++        evidence = request.get('evidence_targets')
++        if (not isinstance(reason, str) or len(reason.strip()) < 60
++                or not isinstance(evidence, list) or not evidence
++                or any(not isinstance(item, str) or len(item.strip()) < 20 for item in evidence)):
++            raise ValueError('Auxiliary probes require a concrete reason and actual visual/motion evidence targets')
++        frames = request.get('frames', [])
++        rendered = request.get('render_frames', {}).get('V2', frames)
++        if not set(range(141, 162)).issubset(frames) or 155 not in rendered:
++            raise ValueError('Native dissolve probes must request beauty141–161 and newly render155 to create all29 auxiliary images')
++    # The user requires real motion/effect evidence before full599 production.
++    # scope_policy retains the48-beauty-frame probe cap; the explicit exception
++    # above admits only build_v3's existing29 native dissolve images. It changes
++    # neither the phase nor source-bound graphics/motion/full-preview gates.
++    # No legacy character pipeline is used.
+     commands = config.get('prepare_commands', [])
+     if not commands or any(c[:2] != ['python', 'infra/prepare_foundation_v3.py'] for c in commands):
+         raise ValueError('Use only the foundation preparation entry point; no legacy face or builder fallback')

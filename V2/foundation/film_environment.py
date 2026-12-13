@@ -6,15 +6,15 @@ separate from successful construction.
 """
 import bpy, math
 from mathutils import Vector
-from architecture_v3 import build_shell, box, rod, material
-from materials.materials import shell_materials, photographic_material
+from architecture_v3 import build_shell, box, rod, material, area
+from materials.materials import shell_materials, photographic_material, macro_surface_variation
 from scene_lighting import setup_lighting, setup_park_fill
 from street_v3 import build_surroundings, tune_foliage
 from asset_import import import_asset
 from exteriors_v3 import build_opening_house, environment
-from ruin_v3 import build_ruin
+from ruin_v3 import build_ruin,oxidized_metal
 from hero_cars import build_gtr, build_nsx
-from interiors_v3 import build_bed, build_desk, build_gym
+from interiors_v3 import build_bed, build_desk, build_gym,stage_highfive_foreground
 from opening_motion_v3 import build_opening_sequence
 
 def native_visibility(objects, rows):
@@ -203,7 +203,7 @@ def stage_cleanup_props(ruin):
         'cover':(1.48910,8.19227,-.11034,1.04773,0),
         'engine':(2.30165,7.11397,-.31705,.792995,-.137),
         'flywheel':(.36959,10.27197,-.10377,.89843,-.047),
-        'window_equipment':(3.02,9.90,-.14,.88,.025),
+        'window_equipment':(2.60960,8.17675,-.14,.88,.025),
     }
     # The separately removable side wheel follows the original engine
     # transform, while retaining its independent frame311 visibility event.
@@ -214,6 +214,68 @@ def stage_cleanup_props(ruin):
         root.location=(x,y,z);root.rotation_euler.z=yaw;root.scale*=scale
         root['staging_evidence']='R03 structure-aware source layout; true machine long axis and work-side access preserved; GitHub visual verification required'
     bpy.context.view_layer.update();side.matrix_world=engine.matrix_world@relative
+    complete_window_machine_base(ruin)
+
+def complete_window_machine_base(ruin):
+    """Observed raised cast base and low drive housing of the window machine.
+
+    F321 has a tall vintage machine over a substantial black cast base. The
+    retained licensed pillar-drill component has only an11cm foot; moving that
+    foot cannot produce the observed low working surface. Keep its head/column
+    and author the missing mechanical housing, tied to the same removal event.
+    All coordinates below are metres in the shared workshop layout.
+    """
+    root=ruin['cleanup_roots']['window_equipment'];before=set(bpy.data.objects)
+    cast=oxidized_metal('R03 window machine aged black cast base',cast=True)
+    box('R03 window machine cast lower cabinet',(2.46,7.92,.325),(.72,1.16,.65),cast,.035)
+    box('R03 window machine stepped casting lid',(2.46,8.015,.675),(.77,.98,.10),cast,.028)
+    box('R03 window machine low plinth',(2.46,7.92,.055),(.78,1.22,.11),cast,.018)
+    # The source has a round low drive housing projecting toward the worker.
+    # Its front cylindrical surface is atY7.37/Z.40, adjacent to the grounded
+    # hands in the real F320/321 pose, rather than a fabricated floating grip.
+    rod('R03 window machine low drive casing',(1.78,7.52,.40),(2.18,7.52,.40),.15,cast,32)
+    for x in [1.79,2.12]:
+        rod('R03 window machine drive casing band',(x-.012,7.52,.40),(x+.012,7.52,.40),.158,cast,32)
+    rod('R03 window machine shaft collar',(1.73,7.52,.40),(1.79,7.52,.40),.072,cast,24)
+    # Short real bracing restores the source's open upright framework while
+    # preserving the imported column, drill head, UVs and mechanical details.
+    for x in [2.39,2.72]:
+        rod('R03 window machine upright side rail',(x,8.22,.70),(x,8.22,2.36),.026,cast,12)
+    for i in range(5):
+        z=.73+i*.31
+        rod('R03 window machine diagonal brace',(2.39,8.22,z),(2.72,8.22,z+.30),.014,cast,10)
+        rod('R03 window machine cross brace',(2.72,8.22,z),(2.39,8.22,z+.30),.014,cast,10)
+    parts=list(set(bpy.data.objects)-before);bpy.context.view_layer.update()
+    for ob in parts:
+        matrix=ob.matrix_world.copy();ob.parent=root;ob.matrix_world=matrix
+        ob['cleanup_group']='window_equipment';ob['first_absent_source_frame']=322;ob['last_visible_source_frame']=321
+        ob['geometry_origin']='Authored source-observed cast machine base/drive housing over retained licensed drill component'
+    ruin['cleanup_groups']['window_equipment'].extend(parts)
+    ruin['machine_parts'].extend(parts)
+    root['r03_work_surface_world_m']=[1.86,7.37,.40]
+    root['r03_base_evidence']='F321 source close inspection: stepped cast cabinet and low side drive housing, not a thin floor plate.'
+
+def stage_reveal_forecourt(surroundings):
+    """Physical long concrete approach for the source's telephoto door reveal."""
+    scene=bpy.context.scene;apron=bpy.data.objects.get('V2 front sidewalk')
+    if apron:
+        apron.scale.y=17.5/3.7;apron.location.y=-8.75
+        apron['r03_reveal_staging']='Continuous17.5m concrete forecourt; roadway begins behind the reveal camera.'
+    road_names=('V2 front road','V2 double yellow road marking','V2 road curb',
+                'V2 faded red curb segment','V2 street edge white paint',
+                'V2 opposite sidewalk','V2 opposite curb')
+    for ob in scene.objects:
+        if any(ob.name.startswith(name) for name in road_names):ob.location.y-=13.8
+        if any(t in ob.name for t in ['pavement contraction joint','pavement transverse joint']):
+            ob.hide_render=True;ob.hide_viewport=True
+    for root in surroundings:
+        if root.location.y<-14:
+            # One existing verge tree stays on the outside edge of the long
+            # forecourt; its real crown casts the source's diagonal shadow.
+            if abs(root.location.x-9)<.1 and abs(root.location.y+21)<.1:root.location.y=-17.2
+            else:root.location.y-=13.8
+    joint=material('R03 forecourt narrow expansion seam',(.075,.073,.065),.97)
+    box('R03 forecourt one transverse expansion seam',(0,-10.8,.002),(16,.012,.003),joint)
 
 def build_cleanup(shot):
     scene=bpy.context.scene;mats=shell_materials()
@@ -221,6 +283,15 @@ def build_cleanup(shot):
     # created a literal hole to the sky behind the kneeling hero in R02.
     # Build the same actual wall and closed shutter, never a backdrop plane.
     shell=build_shell(exterior=shot in {'S09','S11'},material_set=mats)
+    # The near cross-beam is visibly about80px deep in F335/338/341. Its
+    # original .30m vertical section projected only49px under the accepted
+    # camera. Increase only this beam's depth in Z; keep the measured upper
+    # corners, Y9.25 center and .30m fore/aft section unchanged. Old/restored
+    # copies therefore describe the same real structure and support remains4.8.
+    for ob in shell['objects']:
+        if ob.type=='MESH' and 'structural concrete beam' in ob.name and abs(ob.location.y-9.25)<.01:
+            ob.scale.z*=.55/.30;ob.location.z=4.8-.55/2
+            ob['r03_section_evidence']='Near cross-beam .55m vertical/.30m fore-aft; topZ4.8 and camera preserved; projected center span77.6px versus source approximately80px.'
     clean_copies=[]
     # Preserve the intact geometry/materials as an explicit state. Copies are
     # never visible simultaneously with the ruined shell surfaces.
@@ -245,6 +316,12 @@ def build_cleanup(shot):
             if 'shutter' in ob.name:
                 ob.data.materials.clear();ob.data.materials.append(aged_shutter)
     setup_lighting('ruin' if shot!='S13' else 'clean',220)
+    if shot=='S11':
+        # The now-real closed shutter correctly blocks the old doorway proxy.
+        # Supply observed daylight at the nearest actual right-wall aperture;
+        # this is local incident light, not an exposure lift or an emissive wall.
+        fill=area('R03 S11 near window incident sky',(3.82,2.85,3.20),(-1.6,3.0,1.05),600,3.0,color=(1,.98,.91))
+        fill.visible_camera=False;fill.visible_glossy=False;fill.visible_transmission=False
     if shot=='S09':
         dust=bpy.data.objects.get('V2 restrained physical warehouse dust')
         if dust:bpy.data.objects.remove(dust,do_unlink=True)
@@ -264,9 +341,10 @@ def build_cleanup(shot):
         switch=int(clean.get('source_restore_frame',restored_frame(clean.name)))
         native_visibility([clean],[(1,False),(switch-1,False),(switch,True),(599,True)])
         if 'continuous clean ceiling' in clean.name:
-            # The front slab extends toward the rear, leaving the source's
-            # bright open strip visible at F340 before closing by F344.
-            for frame,amount in [(339,.70),(342,.70),(343,1.0),(599,1.0)]:
+            # The completed front bay ends on the actualY9.25 cross-beam.
+            # A .70fraction ended atY12.6: it fabricated a second middle slab
+            # and occluded the rear worker's head in actualF341.
+            for frame,amount in [(339,9.25/18),(342,9.25/18),(343,1.0),(599,1.0)]:
                 clean.scale.y=amount;clean.location.y=9.0*amount
                 clean.keyframe_insert('scale',frame=frame);clean.keyframe_insert('location',frame=frame)
             for fc in clean.animation_data.action.fcurves:
@@ -306,21 +384,21 @@ def build_cleanup(shot):
             # front pointing toward the left/front exit. A rectangle-only
             # fit in R02 rotated its hood toward camera and enlarged it.
             # Keep the licensed dimensions and stage its true long axis.
-            x,y,yaw,z=(-1.50,6.80,-1.12,.026)
-            start=Vector((x,y,z));finish=Vector((-2.65,3.20,.025))
+            x,y,yaw,z=(-2.30,2.80,3.10,.12) if shot=='S11' else (-1.50,6.80,-1.12,.026)
+            start=Vector((x,y,z));finish=Vector((-2.25,2.80,.025))
             end=305
             move_keys(root,[(1,start),(299,start),(300,finish),(305,finish)])
-            angle_rows=[(1,yaw),(299,yaw),(300,.03),(305,.03)]
-            root['r03_visible_long_axis']='Oblique transverse through299; aligned with front shutter exit300–305'
+            angle_rows=[(1,yaw),(299,yaw),(300,-.025),(305,-.025)]
+            root['r03_visible_long_axis']='Oblique through299; two-hand rear contact on front-exiting car300–305. S11 reverse staging alone faces the nose toward its camera.'
         else:
             start=root.location.copy();start.x=-1.55;end=307
             # The sourced sedan uses front -Y. Its rear (+Y) must face the
             # worker on screen-right while the car is pushed toward the left.
             initial_yaw=-1.45
-            mid=Vector((-1.45,10.30,.025));last=Vector((-2.50,4.90,.025))
+            mid=Vector((-1.45,8.55,.025));last=Vector((-2.50,4.90,.025))
             move_keys(root,[(1,start),(299,start),(300,mid),(305,mid),(306,last),(307,last)])
-            angle_rows=[(1,initial_yaw),(299,initial_yaw),(300,-1.45),(305,-1.45),(306,.15),(307,.15)]
-            root['r03_visible_long_axis']='Transverse side view300–305; foreground departing remnant306–307; absent308'
+            angle_rows=[(1,initial_yaw),(299,initial_yaw),(300,-.75),(305,-.75),(306,.15),(307,.15)]
+            root['r03_visible_long_axis']='Diagonal toward front-left exit300–305; source-profile hands meet rear quarter within9mm, complete body stays inside left wall; foreground remnant306–307 and absent308 preserved.'
         for frame,angle in angle_rows:
             root.rotation_euler.z=angle;root.keyframe_insert('rotation_euler',frame=frame)
         for fc in root.animation_data.action.fcurves:
@@ -351,11 +429,21 @@ def build_environment(shot, frame):
     if shot in {'S01','S03','S05'}:
         result=build_opening_sequence(shot,frame)
         environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=True)
-        # Shared photographed road surface; original house geometry is retained.
-        mats=shell_materials()
+        # The first actual R03 F36 showed that all existing tree shadows fell
+        # behind the house plots. The physical near-pavement birch now shades
+        # the visible road/apron under this opening-only sun direction.
+        sun=bpy.data.objects.get('EX3 afternoon sun')
+        if sun:
+            sun.rotation_euler=Vector((-4,5,-10)).to_track_quat('-Z','Y').to_euler();sun.data.angle=.09
+        # Weathered grey asphalt for this residential street. Keep the
+        # original photographic aggregate and metre-space wear; no painted
+        # shadow mask or global exposure lift is used.
+        road=photographic_material('concrete_floor_02','V4 opening weathered grey road',.65,.9,.003,
+                                  gray_range=(.052,.130),gray_input=(.035,.55))
+        macro_surface_variation(road,.19,.78,(.70,.94))
         for ob in bpy.context.scene.objects:
             if ob.type=='MESH' and 'street roadway' in ob.name:
-                ob.data.materials.clear();ob.data.materials.append(mats['asphalt'])
+                ob.data.materials.clear();ob.data.materials.append(road)
         return {'state':'OPENING_HOUSE_NEW_FOUNDATION','house':result}
     if shot in {'S02','S04','S06','S08'}:
         return build_park(shot)
@@ -364,9 +452,11 @@ def build_environment(shot, frame):
     mats=shell_materials();shell=build_shell(exterior=True,material_set=mats)
     surroundings=build_surroundings(True)
     soften_foliage([o for root in surroundings for o in descendants(root)])
+    if shot=='S17':stage_reveal_forecourt(surroundings)
     is_exterior=shot in {'S07','S14','S15','S16','S17'}
     setup_lighting('reveal' if shot=='S17' else 'exterior' if is_exterior else 'clean',frame)
     contents=build_finished_contents() if shot!='S07' else {}
+    if shot=='S23':stage_highfive_foreground(contents['gym'])
     shutter_animation()
     if shot in {'S14','S15','S16'}:personnel_door_open()
     return {'state':'FINISHED_WAREHOUSE' if contents else 'EXTERIOR_WAREHOUSE',

@@ -1,0 +1,4111 @@
+{
+  "status": "NATIVE_CONTACT_INSPECTION_ONLY_NOT_VISUAL_PASS",
+  "rendered": false,
+  "blender_version": "4.3.2",
+  "source_hashes": {
+    "V2/foundation/build_v3.py": "c9d0565febc1a23e2891fbc748b3d5278e59ed058dc0f4e2b9b11a6a7a80f2b7",
+    "V2/foundation/cameras_v3.py": "66a121e43ea5e86777335670ea05d311c061b92ed1fa182169e552e7cc8fe9b4",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "136da6b541c14f3f9ba4462fc4b730cd160739ef17b96b733c88bb9622ae7f6c",
+    "V2/foundation/film_environment.py": "7eadc8b623bc53fdc1eb5fb14c7369733fc192ef4266fa02c586b0a7373e487f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "e01624becf7d18df36b3e57f2061b7e573a7890d01bf2056a588e90307e93448",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "c7671dc3fc984ad9b46886c7844e446e8c21846607bd16b73272c925ddcc60c1",
+    "V2/foundation/exteriors_v3.py": "c7f6a0b750a256fa571d9c3bff4c10fddc987e820f4a1e9eb18c0df1df20f9b6",
+    "V2/foundation/interiors_v3.py": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+    "V2/foundation/art_v3/poses.py": "333647e50e983fc9892bfdb778686f68a9af935152ee189983ae0a55934dc54f",
+    "V2/foundation/art_v3/film_actors.py": "ef8662d5f5fa6a86dff6883ddce19f33b8cd3121163ff0c342fd175f3561c28f",
+    "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+    "V2/foundation/art_v3/views.py": "850834393ad82342df39333afab4b38f54342df074c05093a116c8dece3e986e",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "971f43cc59de9622894f283bb9d6949fa7b43bf508929412057de7951ae42197",
+    "V2/foundation/art_v3/pose_support.py": "ed346022f7a85f92d25375cc78f992b769e9e65e32c5a0bc0ffedeb93fdc2e2f",
+    "V2/foundation/art_v3/pose_support.json": "95e05c4b2e6fda845c0a87aad093efdadf70da36c3230e62cdcae4bc13b9a15d",
+    "V2/foundation/art_v3/hands.py": "c6c67d1d9d41caffd608ee6089ce343c7c5b0eff7bf1b48e91b28122556e0206",
+    "V2/foundation/art_v3/character_bible.json": "aa93b3e0c2dfea5a6c03b8178166607a08f2b89ea538282f741d8f17149d140e"
+  },
+  "frame299_target_note": "Historical state label says near_wreck; engine is provisional intended near-machine. All visible prop roots are compared without renaming scene data.",
+  "frames": [
+    {
+      "frame": 299,
+      "shot": "S12",
+      "timestamp_seconds": 12.416666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S12_KNEEL_NEAR_WRECK",
+            "drawing_root": "V2 ART3 AB KNEELREAR 298 CONTROLS",
+            "depth_m": 4.375162017294368,
+            "source_canvas_bbox": [
+              83.0000059129649,
+              10.000048830690332,
+              137.0000001265029,
+              349.0292790161069
+            ],
+            "target_canvas_bbox": [
+              435,
+              508,
+              48,
+              120
+            ],
+            "native_curves": 29,
+            "grip_canvas_anchors": [
+              139,
+              221,
+              207,
+              233
+            ],
+            "grip_world_anchors": [
+              [
+                1.9690017700195312,
+                6.221598148345947,
+                0.4889101982116699
+              ],
+              [
+                2.2127609252929688,
+                6.213594436645508,
+                0.44666624069213867
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              1.9631779193878174,
+              6.2158203125,
+              0.004999971482902765
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "one rear knee and front planted foot; upturned rear sole below pelvis",
+            "construction_world_landmarks": {
+              "chest": [
+                2.0366005897521973,
+                6.221643447875977,
+                0.6611737608909607
+              ],
+              "elbow_far": [
+                1.882643461227417,
+                6.225878715515137,
+                0.6212600469589233
+              ],
+              "elbow_near": [
+                2.226635456085205,
+                6.215198516845703,
+                0.611591637134552
+              ],
+              "foot_far": [
+                1.8484243154525757,
+                6.219779968261719,
+                0.040481943637132645
+              ],
+              "foot_near": [
+                2.034548282623291,
+                6.214911460876465,
+                0.10917218029499054
+              ],
+              "head": [
+                2.0246787071228027,
+                6.22721529006958,
+                1.0840935707092285
+              ],
+              "hip": [
+                2.026597261428833,
+                6.2186408042907715,
+                0.3923134207725525
+              ],
+              "knee_far": [
+                1.8657028675079346,
+                6.222074031829834,
+                0.26993703842163086
+              ],
+              "knee_near": [
+                2.0956175327301025,
+                6.212332725524902,
+                0.05201457068324089
+              ],
+              "neck": [
+                2.039537191390991,
+                6.224421501159668,
+                0.8941680192947388
+              ],
+              "shoulder_far": [
+                1.9000710248947144,
+                6.227506160736084,
+                0.7969498634338379
+              ],
+              "shoulder_near": [
+                2.179610013961792,
+                6.218626022338867,
+                0.7727406620979309
+              ],
+              "wrist_far": [
+                1.9690017700195312,
+                6.221598148345947,
+                0.4889101982116699
+              ],
+              "wrist_near": [
+                2.2127609252929688,
+                6.213594436645508,
+                0.44666624069213867
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "",
+            "physical_support_object": "",
+            "support_world_anchor": null
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    0.7531331181526184,
+                    7.012678623199463,
+                    0.45399558544158936
+                  ],
+                  "distance_m": 1.4509872198104858,
+                  "nearest_pixel_1080": [
+                    652.2684717178345,
+                    1135.0919723510742
+                  ],
+                  "nearest_pixel_gap": 258.44702009872816,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    0.5621034502983093,
+                    10.932595252990723,
+                    0.5955555438995361
+                  ],
+                  "distance_m": 4.917746543884277,
+                  "nearest_pixel_1080": [
+                    574.86159324646,
+                    1041.6475296020508
+                  ],
+                  "nearest_pixel_gap": 355.2255176139336,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cooling rib.002",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    2.042494773864746,
+                    6.577232360839844,
+                    0.48891016840934753
+                  ],
+                  "distance_m": 0.36314859986305237,
+                  "nearest_pixel_1080": [
+                    892.5796365737915,
+                    1145.145034790039
+                  ],
+                  "nearest_pixel_gap": 23.178982134152506,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "V2 near engine block",
+                  "grip_ray_mesh_world_m": [
+                    2.193743944168091,
+                    6.6903510093688965,
+                    0.369457483291626
+                  ],
+                  "mesh_depth_minus_grip_m": 0.5333916543424317
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    1.878766655921936,
+                    7.522939682006836,
+                    0.48195576667785645
+                  ],
+                  "distance_m": 1.3044847249984741,
+                  "nearest_pixel_1080": [
+                    805.6427192687988,
+                    1113.6870002746582
+                  ],
+                  "nearest_pixel_gap": 114.07638383757947,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    2.36092209815979,
+                    11.159027099609375,
+                    0.7395057082176208
+                  ],
+                  "distance_m": 4.95929479598999,
+                  "nearest_pixel_1080": [
+                    735.1572275161743,
+                    1026.4299201965332
+                  ],
+                  "nearest_pixel_gap": 220.2158477742334,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    1.9690017700195312,
+                    6.221598148345947,
+                    0.4889101982116699
+                  ],
+                  "query_pixel_1080": [
+                    909.4047474861145,
+                    1161.0880851745605
+                  ],
+                  "nearest_world_m": [
+                    2.643697500228882,
+                    9.379217147827148,
+                    0.110528863966465
+                  ],
+                  "distance_m": 3.2509913444519043,
+                  "nearest_pixel_1080": [
+                    817.9048132896423,
+                    1114.3131637573242
+                  ],
+                  "nearest_pixel_gap": 102.76249914996895,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "engine"
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    0.7657027244567871,
+                    7.0319976806640625,
+                    0.4539898931980133
+                  ],
+                  "distance_m": 1.6624724864959717,
+                  "nearest_pixel_1080": [
+                    653.790442943573,
+                    1134.389820098877
+                  ],
+                  "nearest_pixel_gap": 304.3856077173836,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    0.6569194793701172,
+                    10.962018966674805,
+                    0.6227868795394897
+                  ],
+                  "distance_m": 4.999919891357422,
+                  "nearest_pixel_1080": [
+                    583.4314441680908,
+                    1038.830966949463
+                  ],
+                  "nearest_pixel_gap": 394.9192764798083,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cooling rib.004",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    2.3280603885650635,
+                    6.4835333824157715,
+                    0.44666624069213867
+                  ],
+                  "distance_m": 0.29353195428848267,
+                  "nearest_pixel_1080": [
+                    951.0060667991638,
+                    1156.4841842651367
+                  ],
+                  "nearest_pixel_gap": 13.851080672704947,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "V2 near engine block",
+                  "grip_ray_mesh_world_m": [
+                    2.4276201725006104,
+                    6.613611698150635,
+                    0.3406029939651489
+                  ],
+                  "mesh_depth_minus_grip_m": 0.4662914433002916
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    1.878766655921936,
+                    7.522939682006836,
+                    0.48195576667785645
+                  ],
+                  "distance_m": 1.3517330884933472,
+                  "nearest_pixel_1080": [
+                    805.6427192687988,
+                    1113.6870002746582
+                  ],
+                  "nearest_pixel_gap": 160.47907483815789,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    2.36092209815979,
+                    11.159027099609375,
+                    0.7395057082176208
+                  ],
+                  "distance_m": 4.956310272216797,
+                  "nearest_pixel_1080": [
+                    735.1572275161743,
+                    1026.4299201965332
+                  ],
+                  "nearest_pixel_gap": 263.18561402392925,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    2.2127609252929688,
+                    6.213594436645508,
+                    0.44666624069213867
+                  ],
+                  "query_pixel_1080": [
+                    956.1629247665405,
+                    1169.3395042419434
+                  ],
+                  "nearest_world_m": [
+                    2.658571720123291,
+                    9.377120971679688,
+                    0.110528863966465
+                  ],
+                  "distance_m": 3.212419033050537,
+                  "nearest_pixel_1080": [
+                    819.6238946914673,
+                    1114.354133605957
+                  ],
+                  "nearest_pixel_gap": 147.19476117653966,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "engine"
+            }
+          ],
+          "intended_prop": "engine",
+          "ground_anchor_z": 0.004999971482902765,
+          "joint_pixel_1080": {
+            "chest": [
+              922.4695730209351,
+              1128.0822372436523
+            ],
+            "elbow_far": [
+              892.9018235206604,
+              1135.646095275879
+            ],
+            "elbow_near": [
+              958.9135193824768,
+              1137.7089500427246
+            ],
+            "foot_far": [
+              886.0256266593933,
+              1247.0407104492188
+            ],
+            "foot_near": [
+              921.7818760871887,
+              1233.9759063720703
+            ],
+            "head": [
+              920.4067397117615,
+              1046.9429397583008
+            ],
+            "hip": [
+              920.4066753387451,
+              1179.6538352966309
+            ],
+            "knee_far": [
+              889.4637894630432,
+              1203.0329704284668
+            ],
+            "knee_near": [
+              933.471565246582,
+              1244.977912902832
+            ],
+            "neck": [
+              923.1571412086487,
+              1083.3868789672852
+            ],
+            "shoulder_far": [
+              896.3399863243103,
+              1101.9526290893555
+            ],
+            "shoulder_near": [
+              949.9744248390198,
+              1106.766014099121
+            ],
+            "wrist_far": [
+              909.4047474861145,
+              1161.0880851745605
+            ],
+            "wrist_near": [
+              956.1629247665405,
+              1169.3395042419434
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 300,
+      "shot": "S12",
+      "timestamp_seconds": 12.458333333333334,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S12_PUSH_MID_WRECK",
+            "drawing_root": "V2 ART3 AB SIDEPUSH 300 CONTROLS",
+            "depth_m": 7.229144043197707,
+            "source_canvas_bbox": [
+              -0.10348516899716742,
+              3.269241169486122,
+              147.10348493950468,
+              384.527644186046
+            ],
+            "target_canvas_bbox": [
+              235,
+              466,
+              39,
+              101
+            ],
+            "native_curves": 35,
+            "grip_canvas_anchors": [
+              10,
+              155,
+              17,
+              165
+            ],
+            "grip_world_anchors": [
+              [
+                -0.4237896800041199,
+                9.15749454498291,
+                1.048836588859558
+              ],
+              [
+                -0.3920046091079712,
+                9.155962944030762,
+                1.0036907196044922
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              0.004251469857990742,
+              9.13150405883789,
+              0.00500012980774045
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "two planted feet with narrow profile projection",
+            "construction_world_landmarks": {
+              "chest": [
+                -0.012090073898434639,
+                9.14431381225586,
+                1.004888653755188
+              ],
+              "elbow_far": [
+                -0.2565215826034546,
+                9.15269947052002,
+                1.0765116214752197
+              ],
+              "elbow_near": [
+                -0.1342179924249649,
+                9.148114204406738,
+                1.0090281963348389
+              ],
+              "foot_far": [
+                -0.1134290024638176,
+                9.135501861572266,
+                0.03630134463310242
+              ],
+              "foot_near": [
+                0.10820041596889496,
+                9.128650665283203,
+                0.032475631684064865
+              ],
+              "head": [
+                -0.045255396515131,
+                9.15201473236084,
+                1.547737956047058
+              ],
+              "hip": [
+                0.04321236163377762,
+                9.13805103302002,
+                0.6340445280075073
+              ],
+              "knee_far": [
+                -0.03752026706933975,
+                9.137518882751465,
+                0.38946080207824707
+              ],
+              "knee_near": [
+                0.10722165554761887,
+                9.133025169372559,
+                0.38539257645606995
+              ],
+              "neck": [
+                -0.026449007913470268,
+                9.148262977600098,
+                1.2898941040039062
+              ],
+              "shoulder_far": [
+                -0.10307292640209198,
+                9.149442672729492,
+                1.1946356296539307
+              ],
+              "shoulder_near": [
+                0.01013487670570612,
+                9.14535903930664,
+                1.1452217102050781
+              ],
+              "wrist_far": [
+                -0.4237896800041199,
+                9.15749454498291,
+                1.048836588859558
+              ],
+              "wrist_near": [
+                -0.3920046091079712,
+                9.155962944030762,
+                1.0036907196044922
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "",
+            "physical_support_object": "",
+            "support_world_anchor": null
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    -1.9889209270477295,
+                    5.386614799499512,
+                    0.555389404296875
+                  ],
+                  "distance_m": 4.1125006675720215,
+                  "nearest_pixel_1080": [
+                    47.864986807107925,
+                    1200.8976745605469
+                  ],
+                  "nearest_pixel_gap": 467.7709336922686,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "door_RL_mesh",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    -0.4788753390312195,
+                    9.870623588562012,
+                    0.8578213453292847
+                  ],
+                  "distance_m": 0.7403203845024109,
+                  "nearest_pixel_1080": [
+                    473.2565438747406,
+                    1026.295108795166
+                  ],
+                  "nearest_pixel_gap": 14.786148607582463,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "body",
+                  "grip_ray_mesh_world_m": [
+                    -0.4639897048473358,
+                    10.036908149719238,
+                    0.9836958646774292
+                  ],
+                  "mesh_depth_minus_grip_m": 0.8827393091371327
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    1.8345534801483154,
+                    7.788852214813232,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 2.7823853492736816,
+                  "nearest_pixel_1080": [
+                    786.1186408996582,
+                    1150.008373260498
+                  ],
+                  "nearest_pixel_gap": 339.8617001168925,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim.003",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    1.0851922035217285,
+                    8.848421096801758,
+                    0.4892900884151459
+                  ],
+                  "distance_m": 1.6387938261032104,
+                  "nearest_pixel_1080": [
+                    655.7601928710938,
+                    1081.9047546386719
+                  ],
+                  "nearest_pixel_gap": 193.2884024820385,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    0.5195309519767761,
+                    11.381060600280762,
+                    0.7892512083053589
+                  ],
+                  "distance_m": 2.4292972087860107,
+                  "nearest_pixel_1080": [
+                    568.2995367050171,
+                    1020.1781845092773
+                  ],
+                  "nearest_pixel_gap": 93.01669498906762,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    -0.4237896800041199,
+                    9.15749454498291,
+                    1.048836588859558
+                  ],
+                  "query_pixel_1080": [
+                    475.6693732738495,
+                    1011.7071533203125
+                  ],
+                  "nearest_world_m": [
+                    2.6975409984588623,
+                    9.354113578796387,
+                    1.2363077402114868
+                  ],
+                  "distance_m": 3.1331310272216797,
+                  "nearest_pixel_1080": [
+                    825.7719683647156,
+                    989.4839286804199
+                  ],
+                  "nearest_pixel_gap": 350.80721030610823,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "rear_wreck"
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    -1.9889209270477295,
+                    5.386614799499512,
+                    0.555389404296875
+                  ],
+                  "distance_m": 4.118143081665039,
+                  "nearest_pixel_1080": [
+                    47.864986807107925,
+                    1200.8976745605469
+                  ],
+                  "nearest_pixel_gap": 469.0515126374526,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "door_RL_mesh",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    -0.44039487838745117,
+                    9.865906715393066,
+                    0.826634407043457
+                  ],
+                  "distance_m": 0.7332876324653625,
+                  "nearest_pixel_1080": [
+                    477.30074644088745,
+                    1029.63529586792
+                  ],
+                  "nearest_pixel_gap": 12.838955422159735,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "body",
+                  "grip_ray_mesh_world_m": [
+                    -0.4279496967792511,
+                    10.025696754455566,
+                    0.9338263869285583
+                  ],
+                  "mesh_depth_minus_grip_m": 0.8732761476069619
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    1.8345534801483154,
+                    7.788852214813232,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 2.74186372756958,
+                  "nearest_pixel_1080": [
+                    786.1186408996582,
+                    1150.008373260498
+                  ],
+                  "nearest_pixel_gap": 334.38127890636594,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim.003",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    1.0851922035217285,
+                    8.848421096801758,
+                    0.4892900884151459
+                  ],
+                  "distance_m": 1.594145655632019,
+                  "nearest_pixel_1080": [
+                    655.7601928710938,
+                    1081.9047546386719
+                  ],
+                  "nearest_pixel_gap": 187.98808427132408,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    0.5195309519767761,
+                    11.381060600280762,
+                    0.7892512083053589
+                  ],
+                  "distance_m": 2.4141128063201904,
+                  "nearest_pixel_1080": [
+                    568.2995367050171,
+                    1020.1781845092773
+                  ],
+                  "nearest_pixel_gap": 89.01110060441711,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    -0.3920046091079712,
+                    9.155962944030762,
+                    1.0036907196044922
+                  ],
+                  "query_pixel_1080": [
+                    479.34661746025085,
+                    1016.960391998291
+                  ],
+                  "nearest_world_m": [
+                    2.6975409984588623,
+                    9.354113578796387,
+                    1.2363077402114868
+                  ],
+                  "distance_m": 3.1046202182769775,
+                  "nearest_pixel_1080": [
+                    825.7719683647156,
+                    989.4839286804199
+                  ],
+                  "nearest_pixel_gap": 347.51328001349793,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "rear_wreck"
+            }
+          ],
+          "intended_prop": "rear_wreck",
+          "ground_anchor_z": 0.00500012980774045,
+          "joint_pixel_1080": {
+            "chest": [
+              523.4734833240509,
+              1016.960391998291
+            ],
+            "elbow_far": [
+              495.1062262058258,
+              1008.5552787780762
+            ],
+            "elbow_near": [
+              509.28985476493835,
+              1016.4350509643555
+            ],
+            "foot_far": [
+              511.3911187648773,
+              1129.3788528442383
+            ],
+            "foot_near": [
+              537.1317958831787,
+              1129.9041366577148
+            ],
+            "head": [
+              519.7962391376495,
+              953.9220428466797
+            ],
+            "hip": [
+              529.777307510376,
+              1060.0365829467773
+            ],
+            "knee_far": [
+              520.3215551376343,
+              1088.4038543701172
+            ],
+            "knee_near": [
+              537.1317958831787,
+              1088.9291954040527
+            ],
+            "neck": [
+              521.8975031375885,
+              983.8652229309082
+            ],
+            "shoulder_far": [
+              512.9670989513397,
+              994.8969841003418
+            ],
+            "shoulder_near": [
+              526.1000633239746,
+              1000.6754493713379
+            ],
+            "wrist_far": [
+              475.6693732738495,
+              1011.7071533203125
+            ],
+            "wrist_near": [
+              479.34661746025085,
+              1016.960391998291
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 305,
+      "shot": "S12",
+      "timestamp_seconds": 12.666666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S12_PUSH_NEAR_WRECK",
+            "drawing_root": "V2 ART3 AB PUSHSTAND 303 CONTROLS",
+            "depth_m": 2.9162312188562503,
+            "source_canvas_bbox": [
+              1.0000269341218768,
+              5.894306657708171,
+              266.99997648357964,
+              381.8869680542975
+            ],
+            "target_canvas_bbox": [
+              -12,
+              473,
+              164,
+              231
+            ],
+            "native_curves": 42,
+            "grip_canvas_anchors": [
+              14,
+              171,
+              31,
+              213
+            ],
+            "grip_world_anchors": [
+              [
+                -1.897260308265686,
+                4.885599613189697,
+                0.8976651430130005
+              ],
+              [
+                -1.825341820716858,
+                4.881221294403076,
+                0.7213494181632996
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              -1.054437279701233,
+              4.848735332489014,
+              0.004999947268515825
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "two braced feet",
+            "construction_world_landmarks": {
+              "chest": [
+                -1.3343373537063599,
+                4.868804931640625,
+                0.9372707009315491
+              ],
+              "elbow_far": [
+                -1.6830319166183472,
+                4.879289627075195,
+                0.9193577170372009
+              ],
+              "elbow_near": [
+                -1.5145093202590942,
+                4.872104167938232,
+                0.7559566497802734
+              ],
+              "foot_far": [
+                -1.1679414510726929,
+                4.852474689483643,
+                0.02565898559987545
+              ],
+              "foot_near": [
+                -0.9410496354103088,
+                4.845517635345459,
+                0.026374462991952896
+              ],
+              "head": [
+                -1.4868459701538086,
+                4.879017353057861,
+                1.3865530490875244
+              ],
+              "hip": [
+                -1.1946204900741577,
+                4.859812259674072,
+                0.5552025437355042
+              ],
+              "knee_far": [
+                -1.2359846830368042,
+                4.858182907104492,
+                0.3196820318698883
+              ],
+              "knee_near": [
+                -1.042636513710022,
+                4.8519439697265625,
+                0.2950713634490967
+              ],
+              "neck": [
+                -1.410550832748413,
+                4.8737287521362305,
+                1.1472002267837524
+              ],
+              "shoulder_far": [
+                -1.469199776649475,
+                4.874751091003418,
+                1.0839643478393555
+              ],
+              "shoulder_near": [
+                -1.2884100675582886,
+                4.868690013885498,
+                1.0425004959106445
+              ],
+              "wrist_far": [
+                -1.897260308265686,
+                4.885599613189697,
+                0.8976651430130005
+              ],
+              "wrist_near": [
+                -1.825341820716858,
+                4.881221294403076,
+                0.7213494181632996
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "",
+            "physical_support_object": "",
+            "support_world_anchor": null
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    -1.946035623550415,
+                    4.880842685699463,
+                    0.8439705967903137
+                  ],
+                  "distance_m": 0.07269638031721115,
+                  "nearest_pixel_1080": [
+                    -20.891101732850075,
+                    1161.5578651428223
+                  ],
+                  "nearest_pixel_gap": 21.875329828129388,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "Object_4",
+                  "grip_ray_mesh_world_m": [
+                    -1.9779796600341797,
+                    5.01823616027832,
+                    0.8669208884239197
+                  ],
+                  "mesh_depth_minus_grip_m": 0.1582823169327825
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    -2.4020919799804688,
+                    9.606368064880371,
+                    0.7374172210693359
+                  ],
+                  "distance_m": 4.750388145446777,
+                  "nearest_pixel_1080": [
+                    259.5933133363724,
+                    1042.1250343322754
+                  ],
+                  "nearest_pixel_gap": 284.8837464953424,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    1.503089189529419,
+                    6.741405963897705,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 3.9411416053771973,
+                  "nearest_pixel_1080": [
+                    787.9709100723267,
+                    1193.2022094726562
+                  ],
+                  "nearest_pixel_gap": 795.1672086294519,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    0.9623713493347168,
+                    7.624467372894287,
+                    0.4819558262825012
+                  ],
+                  "distance_m": 3.981419801712036,
+                  "nearest_pixel_1080": [
+                    668.0226731300354,
+                    1111.1702156066895
+                  ],
+                  "nearest_pixel_gap": 674.6876777250254,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    0.5195309519767761,
+                    11.381060600280762,
+                    0.7892512083053589
+                  ],
+                  "distance_m": 6.931352615356445,
+                  "nearest_pixel_1080": [
+                    568.2995367050171,
+                    1020.1781845092773
+                  ],
+                  "nearest_pixel_gap": 587.6495926948799,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    -1.897260308265686,
+                    4.885599613189697,
+                    0.8976651430130005
+                  ],
+                  "query_pixel_1080": [
+                    -5.778678171336651,
+                    1145.741901397705
+                  ],
+                  "nearest_world_m": [
+                    2.6999263763427734,
+                    9.345320701599121,
+                    1.2363077402114868
+                  ],
+                  "distance_m": 6.41388463973999,
+                  "nearest_pixel_1080": [
+                    826.4001202583313,
+                    989.5310211181641
+                  ],
+                  "nearest_pixel_gap": 846.713287762484,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "near_wreck"
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "Object_4",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    -1.8487365245819092,
+                    4.877546787261963,
+                    0.7104732394218445
+                  ],
+                  "distance_m": 0.026059651747345924,
+                  "nearest_pixel_1080": [
+                    7.303042262792587,
+                    1200.0273513793945
+                  ],
+                  "nearest_pixel_gap": 8.25177475858091,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "Object_4",
+                  "grip_ray_mesh_world_m": [
+                    -1.8545212745666504,
+                    4.931085586547852,
+                    0.7068043351173401
+                  ],
+                  "mesh_depth_minus_grip_m": 0.059576679162738344
+                },
+                "rear_wreck": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    -2.3463051319122314,
+                    9.612512588500977,
+                    0.7370014786720276
+                  ],
+                  "distance_m": 4.759912014007568,
+                  "nearest_pixel_1080": [
+                    265.9956443309784,
+                    1042.0948219299316
+                  ],
+                  "nearest_pixel_gap": 294.89442577406976,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    1.503089189529419,
+                    6.741405963897705,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 3.852302074432373,
+                  "nearest_pixel_1080": [
+                    787.9709100723267,
+                    1193.2022094726562
+                  ],
+                  "nearest_pixel_gap": 773.1905462576644,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub folded rim",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    0.9623713493347168,
+                    7.624467372894287,
+                    0.4819558262825012
+                  ],
+                  "distance_m": 3.9184248447418213,
+                  "nearest_pixel_1080": [
+                    668.0226731300354,
+                    1111.1702156066895
+                  ],
+                  "nearest_pixel_gap": 658.7914752555419,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    0.5195309519767761,
+                    11.381060600280762,
+                    0.752036988735199
+                  ],
+                  "distance_m": 6.909940719604492,
+                  "nearest_pixel_1080": [
+                    568.2877564430237,
+                    1023.468189239502
+                  ],
+                  "nearest_pixel_gap": 579.9316024892836,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    -1.825341820716858,
+                    4.881221294403076,
+                    0.7213494181632996
+                  ],
+                  "query_pixel_1080": [
+                    14.787623472511768,
+                    1196.5527534484863
+                  ],
+                  "nearest_world_m": [
+                    2.634213447570801,
+                    9.384781837463379,
+                    0.110528863966465
+                  ],
+                  "distance_m": 6.367321968078613,
+                  "nearest_pixel_1080": [
+                    816.6401410102844,
+                    1114.1950607299805
+                  ],
+                  "nearest_pixel_gap": 806.0708712213709,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "near_wreck"
+            }
+          ],
+          "intended_prop": "near_wreck",
+          "ground_anchor_z": 0.004999947268515825,
+          "joint_pixel_1080": {
+            "chest": [
+              156.33207499980927,
+              1134.8539352416992
+            ],
+            "elbow_far": [
+              55.92019557952881,
+              1139.6930122375488
+            ],
+            "elbow_near": [
+              104.31134730577469,
+              1186.874599456787
+            ],
+            "foot_far": [
+              203.5135692358017,
+              1397.376594543457
+            ],
+            "foot_near": [
+              268.8417845964432,
+              1397.376594543457
+            ],
+            "head": [
+              112.77981877326965,
+              1005.4072380065918
+            ],
+            "hip": [
+              196.25485181808472,
+              1244.9440383911133
+            ],
+            "knee_far": [
+              184.15705382823944,
+              1312.6918601989746
+            ],
+            "knee_near": [
+              239.8070114850998,
+              1319.9505043029785
+            ],
+            "neck": [
+              134.55597907304764,
+              1074.3648147583008
+            ],
+            "shoulder_far": [
+              117.61906832456589,
+              1092.5114822387695
+            ],
+            "shoulder_near": [
+              169.63966727256775,
+              1104.609317779541
+            ],
+            "wrist_far": [
+              -5.778678171336651,
+              1145.741901397705
+            ],
+            "wrist_near": [
+              14.787623472511768,
+              1196.5527534484863
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 311,
+      "shot": "S12",
+      "timestamp_seconds": 12.916666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S12_KNEEL_TUB",
+            "drawing_root": "V2 ART3 AB FRONTKNEEL 310 CONTROLS",
+            "depth_m": 7.009912291222392,
+            "source_canvas_bbox": [
+              54.00000385764133,
+              5.959607742327421,
+              173.5390616310271,
+              322.7689369593685
+            ],
+            "target_canvas_bbox": [
+              326,
+              496,
+              44,
+              75
+            ],
+            "native_curves": 41,
+            "grip_canvas_anchors": [
+              81,
+              225,
+              171,
+              236
+            ],
+            "grip_world_anchors": [
+              [
+                1.1956813335418701,
+                8.880248069763184,
+                0.3845863938331604
+              ],
+              [
+                1.544980764389038,
+                8.869011878967285,
+                0.342992901802063
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              1.4450427293777466,
+              8.867919921875,
+              0.00500008137896657
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "rear knee and front planted foot behind tub",
+            "construction_world_landmarks": {
+              "chest": [
+                1.4200525283813477,
+                8.876282691955566,
+                0.6220564246177673
+              ],
+              "elbow_far": [
+                1.210683822631836,
+                8.882081031799316,
+                0.5709385275840759
+              ],
+              "elbow_near": [
+                1.6182339191436768,
+                8.868820190429688,
+                0.5101221203804016
+              ],
+              "foot_far": [
+                1.1811954975128174,
+                8.876105308532715,
+                0.011930747888982296
+              ],
+              "foot_near": [
+                1.7280844449996948,
+                8.860053062438965,
+                0.07187560200691223
+              ],
+              "head": [
+                1.3723540306091309,
+                8.88280963897705,
+                1.0333293676376343
+              ],
+              "hip": [
+                1.436443567276001,
+                8.871910095214844,
+                0.30771851539611816
+              ],
+              "knee_far": [
+                1.2815210819244385,
+                8.875465393066406,
+                0.2101961076259613
+              ],
+              "knee_near": [
+                1.5458203554153442,
+                8.865259170532227,
+                0.040250014513731
+              ],
+              "neck": [
+                1.4078856706619263,
+                8.878996849060059,
+                0.8122043013572693
+              ],
+              "shoulder_far": [
+                1.2684069871902466,
+                8.882413864135742,
+                0.7419000864028931
+              ],
+              "shoulder_near": [
+                1.5633033514022827,
+                8.873228073120117,
+                0.731186032295227
+              ],
+              "wrist_far": [
+                1.1956813335418701,
+                8.880248069763184,
+                0.3845863938331604
+              ],
+              "wrist_near": [
+                1.544980764389038,
+                8.869011878967285,
+                0.342992901802063
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "",
+            "physical_support_object": "",
+            "support_world_anchor": null
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    1.1956813335418701,
+                    8.880248069763184,
+                    0.3845863938331604
+                  ],
+                  "query_pixel_1080": [
+                    668.2233238220215,
+                    1093.7943077087402
+                  ],
+                  "nearest_world_m": [
+                    1.8543286323547363,
+                    7.81187105178833,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 1.272919774055481,
+                  "nearest_pixel_1080": [
+                    787.8261351585388,
+                    1149.2237663269043
+                  ],
+                  "nearest_pixel_gap": 131.82282564981423,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub tapered thin sides",
+                  "query_world_m": [
+                    1.1956813335418701,
+                    8.880248069763184,
+                    0.3845863938331604
+                  ],
+                  "query_pixel_1080": [
+                    668.2233238220215,
+                    1093.7943077087402
+                  ],
+                  "nearest_world_m": [
+                    1.189249873161316,
+                    8.822196960449219,
+                    0.3943207561969757
+                  ],
+                  "distance_m": 0.05921193212270737,
+                  "nearest_pixel_1080": [
+                    668.7417840957642,
+                    1093.8266944885254
+                  ],
+                  "nearest_pixel_gap": 0.5194708451435773,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "V4 cleanup tub tapered thin sides",
+                  "grip_ray_mesh_world_m": [
+                    1.1838165521621704,
+                    8.81617259979248,
+                    0.3956373929977417
+                  ],
+                  "mesh_depth_minus_grip_m": -0.06609567581920128
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    1.1956813335418701,
+                    8.880248069763184,
+                    0.3845863938331604
+                  ],
+                  "query_pixel_1080": [
+                    668.2233238220215,
+                    1093.7943077087402
+                  ],
+                  "nearest_world_m": [
+                    1.4832165241241455,
+                    11.264860153198242,
+                    0.7395057082176208
+                  ],
+                  "distance_m": 2.4279658794403076,
+                  "nearest_pixel_1080": [
+                    654.8837542533875,
+                    1025.5380821228027
+                  ],
+                  "nearest_pixel_gap": 69.54751215906157,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    1.1956813335418701,
+                    8.880248069763184,
+                    0.3845863938331604
+                  ],
+                  "query_pixel_1080": [
+                    668.2233238220215,
+                    1093.7943077087402
+                  ],
+                  "nearest_world_m": [
+                    2.634213447570801,
+                    9.384781837463379,
+                    0.110528863966465
+                  ],
+                  "distance_m": 1.5488823652267456,
+                  "nearest_pixel_1080": [
+                    816.6401410102844,
+                    1114.1950607299805
+                  ],
+                  "nearest_pixel_gap": 149.81235712760113,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "cover"
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V2 near engine cast base",
+                  "query_world_m": [
+                    1.544980764389038,
+                    8.869011878967285,
+                    0.342992901802063
+                  ],
+                  "query_pixel_1080": [
+                    710.0489187240601,
+                    1098.9063835144043
+                  ],
+                  "nearest_world_m": [
+                    1.8543286323547363,
+                    7.81187105178833,
+                    0.1722680628299713
+                  ],
+                  "distance_m": 1.1146254539489746,
+                  "nearest_pixel_1080": [
+                    787.8261351585388,
+                    1149.2237663269043
+                  ],
+                  "nearest_pixel_gap": 92.63441266287288,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "cover": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 cleanup tub tapered thin sides",
+                  "query_world_m": [
+                    1.544980764389038,
+                    8.869011878967285,
+                    0.342992901802063
+                  ],
+                  "query_pixel_1080": [
+                    710.0489187240601,
+                    1098.9063835144043
+                  ],
+                  "nearest_world_m": [
+                    1.5348820686340332,
+                    8.777860641479492,
+                    0.3582777976989746
+                  ],
+                  "distance_m": 0.0929739773273468,
+                  "nearest_pixel_1080": [
+                    711.4206433296204,
+                    1099.0251159667969
+                  ],
+                  "nearest_pixel_gap": 1.376853582902236,
+                  "grip_ray_hits_mesh": true,
+                  "grip_ray_first_mesh": "V4 cleanup tub tapered thin sides",
+                  "grip_ray_mesh_world_m": [
+                    1.5222790241241455,
+                    8.772711753845215,
+                    0.3602050542831421
+                  ],
+                  "mesh_depth_minus_grip_m": -0.10042541064550381
+                },
+                "lathe": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "body.001",
+                  "query_world_m": [
+                    1.544980764389038,
+                    8.869011878967285,
+                    0.342992901802063
+                  ],
+                  "query_pixel_1080": [
+                    710.0489187240601,
+                    1098.9063835144043
+                  ],
+                  "nearest_world_m": [
+                    1.828845500946045,
+                    11.223184585571289,
+                    0.7395057082176208
+                  ],
+                  "distance_m": 2.404148578643799,
+                  "nearest_pixel_1080": [
+                    686.3331270217896,
+                    1025.8874702453613
+                  ],
+                  "nearest_pixel_gap": 76.77369647905135,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    1.544980764389038,
+                    8.869011878967285,
+                    0.342992901802063
+                  ],
+                  "query_pixel_1080": [
+                    710.0489187240601,
+                    1098.9063835144043
+                  ],
+                  "nearest_world_m": [
+                    2.634213447570801,
+                    9.384781837463379,
+                    0.110528863966465
+                  ],
+                  "distance_m": 1.227389931678772,
+                  "nearest_pixel_1080": [
+                    816.6401410102844,
+                    1114.1950607299805
+                  ],
+                  "nearest_pixel_gap": 107.68208913033482,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "cover"
+            }
+          ],
+          "intended_prop": "cover",
+          "ground_anchor_z": 0.00500008137896657,
+          "joint_pixel_1080": {
+            "chest": [
+              695.1775932312012,
+              1065.4458618164062
+            ],
+            "elbow_far": [
+              670.0822877883911,
+              1071.4873695373535
+            ],
+            "elbow_near": [
+              718.8787722587585,
+              1078.923053741455
+            ],
+            "foot_far": [
+              666.3644242286682,
+              1138.4082984924316
+            ],
+            "foot_near": [
+              731.8911981582642,
+              1131.4374160766602
+            ],
+            "head": [
+              689.6008944511414,
+              1016.1846542358398
+            ],
+            "hip": [
+              697.0365571975708,
+              1103.0889129638672
+            ],
+            "knee_far": [
+              678.447368144989,
+              1114.7071266174316
+            ],
+            "knee_near": [
+              710.0489187240601,
+              1135.155200958252
+            ],
+            "neck": [
+              693.7834668159485,
+              1042.6742362976074
+            ],
+            "shoulder_far": [
+              677.05317735672,
+              1051.0393524169922
+            ],
+            "shoulder_near": [
+              712.3725914955139,
+              1052.4334716796875
+            ],
+            "wrist_far": [
+              668.2233238220215,
+              1093.7943077087402
+            ],
+            "wrist_near": [
+              710.0489187240601,
+              1098.9063835144043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 321,
+      "shot": "S12",
+      "timestamp_seconds": 13.333333333333334,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S12_KNEEL_WINDOW",
+            "drawing_root": "V2 ART3 AB KNEELWORK 320 CONTROLS",
+            "depth_m": 5.520819964653824,
+            "source_canvas_bbox": [
+              60.130857803905826,
+              10.000048830690332,
+              194.85351351364062,
+              348.4999622720783
+            ],
+            "target_canvas_bbox": [
+              365,
+              502,
+              59,
+              94
+            ],
+            "native_curves": 33,
+            "grip_canvas_anchors": [
+              185,
+              243,
+              214,
+              247
+            ],
+            "grip_world_anchors": [
+              [
+                1.8140389919281006,
+                7.3716230392456055,
+                0.40624260902404785
+              ],
+              [
+                1.9169398546218872,
+                7.368292808532715,
+                0.39237356185913086
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              1.7264772653579712,
+              7.3693718910217285,
+              0.004999926313757896
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "one rear knee and front planted foot",
+            "construction_world_landmarks": {
+              "chest": [
+                1.7175136804580688,
+                7.377945899963379,
+                0.6791632771492004
+              ],
+              "elbow_far": [
+                1.6468108892440796,
+                7.37906551361084,
+                0.5937792062759399
+              ],
+              "elbow_near": [
+                1.891569972038269,
+                7.37147331237793,
+                0.5874542593955994
+              ],
+              "foot_far": [
+                1.4745948314666748,
+                7.377313613891602,
+                0.021947508677840233
+              ],
+              "foot_near": [
+                2.0064401626586914,
+                7.361879825592041,
+                0.09459216892719269
+              ],
+              "head": [
+                1.7022532224655151,
+                7.383174896240234,
+                1.0658881664276123
+              ],
+              "hip": [
+                1.6934919357299805,
+                7.375100612640381,
+                0.3881205916404724
+              ],
+              "knee_far": [
+                1.5164594650268555,
+                7.379131317138672,
+                0.27401432394981384
+              ],
+              "knee_near": [
+                1.8114858865737915,
+                7.3672895431518555,
+                0.047848522663116455
+              ],
+              "neck": [
+                1.724007248878479,
+                7.380411148071289,
+                0.895634651184082
+              ],
+              "shoulder_far": [
+                1.582395076751709,
+                7.38357400894165,
+                0.7993819713592529
+              ],
+              "shoulder_near": [
+                1.8307700157165527,
+                7.375565052032471,
+                0.7682297825813293
+              ],
+              "wrist_far": [
+                1.8140389919281006,
+                7.3716230392456055,
+                0.40624260902404785
+              ],
+              "wrist_near": [
+                1.9169398546218872,
+                7.368292808532715,
+                0.39237356185913086
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "",
+            "physical_support_object": "",
+            "support_world_anchor": null
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    1.8140389919281006,
+                    7.3716230392456055,
+                    0.40624260902404785
+                  ],
+                  "query_pixel_1080": [
+                    803.8039040565491,
+                    1129.6929359436035
+                  ],
+                  "nearest_world_m": [
+                    2.643697500228882,
+                    9.379217147827148,
+                    0.110528863966465
+                  ],
+                  "distance_m": 2.192307949066162,
+                  "nearest_pixel_1080": [
+                    817.9048132896423,
+                    1114.3131637573242
+                  ],
+                  "nearest_pixel_gap": 20.865594496725585,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "window_equipment"
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": true,
+                  "nearest_mesh": "V4 window_equipment sourced body.002",
+                  "query_world_m": [
+                    1.9169398546218872,
+                    7.368292808532715,
+                    0.39237356185913086
+                  ],
+                  "query_pixel_1080": [
+                    819.4480919837952,
+                    1131.8507766723633
+                  ],
+                  "nearest_world_m": [
+                    2.643697500228882,
+                    9.379217147827148,
+                    0.110528863966465
+                  ],
+                  "distance_m": 2.156717300415039,
+                  "nearest_pixel_1080": [
+                    817.9048132896423,
+                    1114.3131637573242
+                  ],
+                  "nearest_pixel_gap": 17.605384854798572,
+                  "grip_ray_hits_mesh": false,
+                  "grip_ray_first_mesh": null,
+                  "grip_ray_mesh_world_m": null,
+                  "mesh_depth_minus_grip_m": null
+                }
+              },
+              "nearest_visible_prop": "window_equipment"
+            }
+          ],
+          "intended_prop": "window_equipment",
+          "ground_anchor_z": 0.004999926313757896,
+          "joint_pixel_1080": {
+            "chest": [
+              789.2386078834534,
+              1088.1549453735352
+            ],
+            "elbow_far": [
+              778.4494972229004,
+              1101.1018753051758
+            ],
+            "elbow_near": [
+              815.6719064712524,
+              1102.1807670593262
+            ],
+            "foot_far": [
+              752.0162630081177,
+              1187.9540634155273
+            ],
+            "foot_near": [
+              832.9344320297241,
+              1177.1649742126465
+            ],
+            "head": [
+              787.0807600021362,
+              1029.3543434143066
+            ],
+            "hip": [
+              785.4624223709106,
+              1132.390251159668
+            ],
+            "knee_far": [
+              758.4896779060364,
+              1149.6527481079102
+            ],
+            "knee_near": [
+              803.2644581794739,
+              1184.1778564453125
+            ],
+            "neck": [
+              790.3174996376038,
+              1055.248203277588
+            ],
+            "shoulder_far": [
+              768.7393426895142,
+              1069.8134422302246
+            ],
+            "shoulder_near": [
+              806.5011978149414,
+              1074.6685409545898
+            ],
+            "wrist_far": [
+              803.8039040565491,
+              1129.6929359436035
+            ],
+            "wrist_near": [
+              819.4480919837952,
+              1131.8507766723633
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 335,
+      "shot": "S12",
+      "timestamp_seconds": 13.916666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S13_BEAM",
+            "drawing_root": "V2 ART3 AB BEAMDANGLE 335 CONTROLS",
+            "depth_m": 7.252654075622559,
+            "source_canvas_bbox": [
+              65.99999923204626,
+              6.000039785479373,
+              158.00000791232551,
+              383.99997902586966
+            ],
+            "target_canvas_bbox": [
+              168,
+              255,
+              60,
+              112
+            ],
+            "native_curves": 26,
+            "grip_canvas_anchors": [
+              81,
+              147,
+              211,
+              147
+            ],
+            "grip_world_anchors": [
+              [
+                -1.4891349077224731,
+                9.2598876953125,
+                4.798983573913574
+              ],
+              [
+                -0.8341169953346252,
+                9.239803314208984,
+                4.801048755645752
+              ]
+            ],
+            "airborne": true,
+            "contact_world_anchor": [
+              -1.148207664489746,
+              9.234604835510254,
+              3.5953478813171387
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "suspended legs",
+            "construction_world_landmarks": {
+              "chest": [
+                -1.1662451028823853,
+                9.248126029968262,
+                4.648782730102539
+              ],
+              "elbow_far": [
+                -1.4482948780059814,
+                9.256278038024902,
+                4.607568264007568
+              ],
+              "elbow_near": [
+                -0.8789191842079163,
+                9.238758087158203,
+                4.604322910308838
+              ],
+              "foot_far": [
+                -1.3347197771072388,
+                9.24069595336914,
+                3.6250035762786865
+              ],
+              "foot_near": [
+                -0.9920670390129089,
+                9.23006534576416,
+                3.6160027980804443
+              ],
+              "head": [
+                -1.167880654335022,
+                9.255435943603516,
+                5.238531112670898
+              ],
+              "hip": [
+                -1.1651966571807861,
+                9.243440628051758,
+                4.27073860168457
+              ],
+              "knee_far": [
+                -1.2701685428619385,
+                9.242936134338379,
+                3.9679698944091797
+              ],
+              "knee_near": [
+                -1.0685687065124512,
+                9.236506462097168,
+                3.9484431743621826
+              ],
+              "neck": [
+                -1.1671817302703857,
+                9.252311706542969,
+                4.986502170562744
+              ],
+              "shoulder_far": [
+                -1.3331340551376343,
+                9.255973815917969,
+                4.870044231414795
+              ],
+              "shoulder_near": [
+                -0.995547890663147,
+                9.245622634887695,
+                4.871108531951904
+              ],
+              "wrist_far": [
+                -1.4891349077224731,
+                9.2598876953125,
+                4.798983573913574
+              ],
+              "wrist_near": [
+                -0.8341169953346252,
+                9.239803314208984,
+                4.801048755645752
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "both hands supported on top of front beam",
+            "physical_support_object": "V2 structural concrete beam.002",
+            "support_world_anchor": [
+              -1.166664481163025,
+              9.25,
+              4.800000190734863
+            ]
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            }
+          ],
+          "intended_prop": null,
+          "beam_support": {
+            "visible_mesh": true,
+            "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+            "query_world_m": [
+              -1.166664481163025,
+              9.25,
+              4.800000190734863
+            ],
+            "query_pixel_1080": [
+              390.9948778152466,
+              577.12646484375
+            ],
+            "nearest_world_m": [
+              -1.1666643619537354,
+              9.25,
+              4.800000190734863
+            ],
+            "distance_m": 1.1920928955078125e-07,
+            "nearest_pixel_1080": [
+              390.9948778152466,
+              577.12646484375
+            ],
+            "nearest_pixel_gap": 0.0,
+            "grip_ray_hits_mesh": true,
+            "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+            "grip_ray_mesh_world_m": [
+              -1.1446902751922607,
+              9.09999942779541,
+              4.734198570251465
+            ],
+            "mesh_depth_minus_grip_m": -0.16526597572735824,
+            "object": "RESTORED V2 structural concrete beam.002",
+            "named_original_is_visible": false
+          },
+          "beam_grips": [
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -1.4891349077224731,
+                9.2598876953125,
+                4.798983573913574
+              ],
+              "query_pixel_1080": [
+                353.6615216732025,
+                577.12646484375
+              ],
+              "nearest_world_m": [
+                -1.4891347885131836,
+                9.2598876953125,
+                4.800000190734863
+              ],
+              "distance_m": 0.0010166168212890625,
+              "nearest_pixel_1080": [
+                353.6615860462189,
+                577.0081329345703
+              ],
+              "nearest_pixel_gap": 0.11833192668927117,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+              "grip_ray_mesh_world_m": [
+                -1.4587185382843018,
+                9.09999942779541,
+                4.728961944580078
+              ],
+              "mesh_depth_minus_grip_m": -0.17717883321133954
+            },
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.8341169953346252,
+                9.239803314208984,
+                4.801048755645752
+              ],
+              "query_pixel_1080": [
+                429.494833946228,
+                577.126579284668
+              ],
+              "nearest_world_m": [
+                -0.8341169357299805,
+                9.239803314208984,
+                4.800000190734863
+              ],
+              "distance_m": 0.0010485649108886719,
+              "nearest_pixel_1080": [
+                429.49467301368713,
+                577.2484588623047
+              ],
+              "nearest_pixel_gap": 0.12187968388614925,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+              "grip_ray_mesh_world_m": [
+                -0.8199602961540222,
+                9.100000381469727,
+                4.739615440368652
+              ],
+              "mesh_depth_minus_grip_m": -0.15336039724903827
+            }
+          ],
+          "roof_beam_joint_rays": {
+            "chest": {
+              "visible_mesh": true,
+              "nearest_mesh": "V4 near damaged roof retained F334 F335",
+              "query_world_m": [
+                -1.1662451028823853,
+                9.248126029968262,
+                4.648782730102539
+              ],
+              "query_pixel_1080": [
+                390.9948456287384,
+                594.6265411376953
+              ],
+              "nearest_world_m": [
+                -1.1662156581878662,
+                9.248116493225098,
+                4.769999980926514
+              ],
+              "distance_m": 0.12121725082397461,
+              "nearest_pixel_1080": [
+                391.01171135902405,
+                580.5221557617188
+              ],
+              "nearest_pixel_gap": 14.104395459817468,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+              "grip_ray_mesh_world_m": [
+                -1.1445485353469849,
+                9.100000381469727,
+                4.586843967437744
+              ],
+              "mesh_depth_minus_grip_m": -0.16201383365487843
+            },
+            "head": {
+              "visible_mesh": true,
+              "nearest_mesh": "V4 near damaged roof retained F334 F335",
+              "query_world_m": [
+                -1.167880654335022,
+                9.255435943603516,
+                5.238531112670898
+              ],
+              "query_pixel_1080": [
+                390.9948778152466,
+                526.3766098022461
+              ],
+              "nearest_world_m": [
+                -1.167880654335022,
+                9.25,
+                4.929999828338623
+              ],
+              "distance_m": 0.3085791766643524,
+              "nearest_pixel_1080": [
+                390.86793422698975,
+                561.9941711425781
+              ],
+              "nearest_pixel_gap": 35.617787557720575,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "V4 near damaged roof retained F334 F335",
+              "grip_ray_mesh_world_m": [
+                -1.031375527381897,
+                8.323987007141113,
+                4.774538993835449
+              ],
+              "mesh_depth_minus_grip_m": -1.049533424866782
+            },
+            "hip": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -1.1651966571807861,
+                9.243440628051758,
+                4.27073860168457
+              ],
+              "query_pixel_1080": [
+                390.9948778152466,
+                638.3765029907227
+              ],
+              "nearest_world_m": [
+                -1.1652307510375977,
+                9.243439674377441,
+                4.5
+              ],
+              "distance_m": 0.2292613983154297,
+              "nearest_pixel_1080": [
+                391.01653933525085,
+                611.7134857177734
+              ],
+              "nearest_pixel_gap": 26.66302607205411,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "wrist_far": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -1.4891349077224731,
+                9.2598876953125,
+                4.798983573913574
+              ],
+              "query_pixel_1080": [
+                353.6615216732025,
+                577.12646484375
+              ],
+              "nearest_world_m": [
+                -1.4891347885131836,
+                9.2598876953125,
+                4.800000190734863
+              ],
+              "distance_m": 0.0010166168212890625,
+              "nearest_pixel_1080": [
+                353.6615860462189,
+                577.0081329345703
+              ],
+              "nearest_pixel_gap": 0.11833192668927117,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+              "grip_ray_mesh_world_m": [
+                -1.4587185382843018,
+                9.09999942779541,
+                4.728961944580078
+              ],
+              "mesh_depth_minus_grip_m": -0.17717883321133954
+            },
+            "wrist_near": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.8341169953346252,
+                9.239803314208984,
+                4.801048755645752
+              ],
+              "query_pixel_1080": [
+                429.494833946228,
+                577.126579284668
+              ],
+              "nearest_world_m": [
+                -0.8341169357299805,
+                9.239803314208984,
+                4.800000190734863
+              ],
+              "distance_m": 0.0010485649108886719,
+              "nearest_pixel_1080": [
+                429.49467301368713,
+                577.2484588623047
+              ],
+              "nearest_pixel_gap": 0.12187968388614925,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+              "grip_ray_mesh_world_m": [
+                -0.8199602961540222,
+                9.100000381469727,
+                4.739615440368652
+              ],
+              "mesh_depth_minus_grip_m": -0.15336039724903827
+            }
+          },
+          "ground_anchor_z": 3.5953478813171387,
+          "joint_pixel_1080": {
+            "chest": [
+              390.9948456287384,
+              594.6265411376953
+            ],
+            "elbow_far": [
+              358.32817912101746,
+              599.293212890625
+            ],
+            "elbow_near": [
+              424.2448604106903,
+              599.8765182495117
+            ],
+            "foot_far": [
+              371.1615192890167,
+              713.0431365966797
+            ],
+            "foot_near": [
+              410.8281719684601,
+              714.2098617553711
+            ],
+            "head": [
+              390.9948778152466,
+              526.3766098022461
+            ],
+            "hip": [
+              390.9948778152466,
+              638.3765029907227
+            ],
+            "knee_far": [
+              378.7448537349701,
+              673.3765411376953
+            ],
+            "knee_near": [
+              402.078173160553,
+              675.7098770141602
+            ],
+            "neck": [
+              390.9948456287384,
+              555.5431365966797
+            ],
+            "shoulder_far": [
+              371.7448675632477,
+              568.959846496582
+            ],
+            "shoulder_near": [
+              410.8281719684601,
+              568.959846496582
+            ],
+            "wrist_far": [
+              353.6615216732025,
+              577.12646484375
+            ],
+            "wrist_near": [
+              429.494833946228,
+              577.126579284668
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 338,
+      "shot": "S13",
+      "timestamp_seconds": 14.041666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S13_BEAM_CROUCH",
+            "drawing_root": "V2 ART3 AB BEAMCROUCH 338 CONTROLS",
+            "depth_m": 7.262579917907715,
+            "source_canvas_bbox": [
+              90.0000058614701,
+              0.6801293912781716,
+              127.99999565539221,
+              285.3198924537955
+            ],
+            "target_canvas_bbox": [
+              202,
+              211,
+              45,
+              74
+            ],
+            "native_curves": 34,
+            "grip_canvas_anchors": [
+              175,
+              204,
+              207,
+              209
+            ],
+            "grip_world_anchors": [
+              [
+                -0.5525205731391907,
+                9.245342254638672,
+                5.1465229988098145
+              ],
+              [
+                -0.4088873565196991,
+                9.240662574768066,
+                5.1245341300964355
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              -0.4976731836795807,
+              9.239185333251953,
+              4.783135890960693
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "seat and planted foot on beam",
+            "construction_world_landmarks": {
+              "chest": [
+                -0.7639630436897278,
+                9.25436782836914,
+                5.352323055267334
+              ],
+              "elbow_far": [
+                -0.7098002433776855,
+                9.251270294189453,
+                5.235795021057129
+              ],
+              "elbow_near": [
+                -0.6064966320991516,
+                9.247605323791504,
+                5.195725440979004
+              ],
+              "foot_far": [
+                -0.48878714442253113,
+                9.239299774169922,
+                4.814582347869873
+              ],
+              "foot_near": [
+                -0.41698920726776123,
+                9.237043380737305,
+                4.8103203773498535
+              ],
+              "head": [
+                -0.7383754253387451,
+                9.25949478149414,
+                5.832662105560303
+              ],
+              "hip": [
+                -0.8435889482498169,
+                9.251781463623047,
+                4.94362735748291
+              ],
+              "knee_far": [
+                -0.5120665431022644,
+                9.243770599365234,
+                5.119720458984375
+              ],
+              "knee_near": [
+                -0.5702553391456604,
+                9.24494743347168,
+                5.070164203643799
+              ],
+              "neck": [
+                -0.7377156615257263,
+                9.256546020507812,
+                5.594779014587402
+              ],
+              "shoulder_far": [
+                -0.8181755542755127,
+                9.25768756866455,
+                5.486804008483887
+              ],
+              "shoulder_near": [
+                -0.6790040135383606,
+                9.253032684326172,
+                5.45582389831543
+              ],
+              "wrist_far": [
+                -0.5525205731391907,
+                9.245342254638672,
+                5.1465229988098145
+              ],
+              "wrist_near": [
+                -0.4088873565196991,
+                9.240662574768066,
+                5.1245341300964355
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "seat supported on beam upper surface",
+            "physical_support_object": "V2 structural concrete beam.002",
+            "support_world_anchor": [
+              -0.843190610408783,
+              9.250000953674316,
+              4.799999713897705
+            ]
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            }
+          ],
+          "intended_prop": null,
+          "beam_support": {
+            "visible_mesh": true,
+            "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+            "query_world_m": [
+              -0.843190610408783,
+              9.250000953674316,
+              4.799999713897705
+            ],
+            "query_pixel_1080": [
+              428.5613286495209,
+              577.7536010742188
+            ],
+            "nearest_world_m": [
+              -0.8431904315948486,
+              9.250000953674316,
+              4.800000190734863
+            ],
+            "distance_m": 5.092622927804769e-07,
+            "nearest_pixel_1080": [
+              428.56136083602905,
+              577.7534866333008
+            ],
+            "nearest_pixel_gap": 0.00011888101200052258,
+            "grip_ray_hits_mesh": true,
+            "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.002",
+            "grip_ray_mesh_world_m": [
+              -0.8278366923332214,
+              9.100000381469727,
+              4.734198570251465
+            ],
+            "mesh_depth_minus_grip_m": -0.16451688320709223,
+            "object": "RESTORED V2 structural concrete beam.002",
+            "named_original_is_visible": false
+          },
+          "beam_grips": [
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.5525205731391907,
+                9.245342254638672,
+                5.1465229988098145
+              ],
+              "query_pixel_1080": [
+                462.2778868675232,
+                537.8124618530273
+              ],
+              "nearest_world_m": [
+                -0.5525205135345459,
+                9.245342254638672,
+                4.800000190734863
+              ],
+              "distance_m": 0.34652280807495117,
+              "nearest_pixel_1080": [
+                462.1973240375519,
+                578.0774688720703
+              ],
+              "nearest_pixel_gap": 40.265087614621585,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.4088873565196991,
+                9.240662574768066,
+                5.1245341300964355
+              ],
+              "query_pixel_1080": [
+                478.8767910003662,
+                540.4060363769531
+              ],
+              "nearest_world_m": [
+                -0.4088873863220215,
+                9.240662574768066,
+                4.800000190734863
+              ],
+              "distance_m": 0.32453393936157227,
+              "nearest_pixel_1080": [
+                478.79223704338074,
+                578.1159210205078
+              ],
+              "nearest_pixel_gap": 37.70997943783374,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            }
+          ],
+          "roof_beam_joint_rays": {
+            "chest": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.7639630436897278,
+                9.25436782836914,
+                5.352323055267334
+              ],
+              "query_pixel_1080": [
+                437.8982162475586,
+                513.951530456543
+              ],
+              "nearest_world_m": [
+                -0.7639632225036621,
+                9.25436782836914,
+                4.800000190734863
+              ],
+              "distance_m": 0.5523228645324707,
+              "nearest_pixel_1080": [
+                437.7926445007324,
+                578.1298828125
+              ],
+              "nearest_pixel_gap": 64.17843918730887,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "head": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.7383754253387451,
+                9.25949478149414,
+                5.832662105560303
+              ],
+              "query_pixel_1080": [
+                441.01049065589905,
+                458.4488296508789
+              ],
+              "nearest_world_m": [
+                -0.7383754253387451,
+                9.25949478149414,
+                4.800000190734863
+              ],
+              "distance_m": 1.0326619148254395,
+              "nearest_pixel_1080": [
+                440.80790877342224,
+                578.4409332275391
+              ],
+              "nearest_pixel_gap": 119.9922745853709,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "hip": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.8435889482498169,
+                9.251781463623047,
+                4.94362735748291
+              ],
+              "query_pixel_1080": [
+                428.5613286495209,
+                561.1546325683594
+              ],
+              "nearest_world_m": [
+                -0.8435890674591064,
+                9.251781463623047,
+                4.800000190734863
+              ],
+              "distance_m": 0.14362716674804688,
+              "nearest_pixel_1080": [
+                428.53612661361694,
+                577.8437805175781
+              ],
+              "nearest_pixel_gap": 16.68916697781906,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "wrist_far": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.5525205731391907,
+                9.245342254638672,
+                5.1465229988098145
+              ],
+              "query_pixel_1080": [
+                462.2778868675232,
+                537.8124618530273
+              ],
+              "nearest_world_m": [
+                -0.5525205135345459,
+                9.245342254638672,
+                4.800000190734863
+              ],
+              "distance_m": 0.34652280807495117,
+              "nearest_pixel_1080": [
+                462.1973240375519,
+                578.0774688720703
+              ],
+              "nearest_pixel_gap": 40.265087614621585,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "wrist_near": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.002",
+              "query_world_m": [
+                -0.4088873565196991,
+                9.240662574768066,
+                5.1245341300964355
+              ],
+              "query_pixel_1080": [
+                478.8767910003662,
+                540.4060363769531
+              ],
+              "nearest_world_m": [
+                -0.4088873863220215,
+                9.240662574768066,
+                4.800000190734863
+              ],
+              "distance_m": 0.32453393936157227,
+              "nearest_pixel_1080": [
+                478.79223704338074,
+                578.1159210205078
+              ],
+              "nearest_pixel_gap": 37.70997943783374,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            }
+          },
+          "ground_anchor_z": 4.783135890960693,
+          "joint_pixel_1080": {
+            "chest": [
+              437.8982162475586,
+              513.951530456543
+            ],
+            "elbow_far": [
+              444.12282943725586,
+              527.4381637573242
+            ],
+            "elbow_near": [
+              456.0532736778259,
+              532.1064376831055
+            ],
+            "foot_far": [
+              469.5399034023285,
+              576.1974334716797
+            ],
+            "foot_near": [
+              477.83935546875,
+              576.7160797119141
+            ],
+            "head": [
+              441.01049065589905,
+              458.4488296508789
+            ],
+            "hip": [
+              428.5613286495209,
+              561.1546325683594
+            ],
+            "knee_far": [
+              466.94631457328796,
+              540.9246826171875
+            ],
+            "knee_near": [
+              460.20301580429077,
+              546.6305923461914
+            ],
+            "neck": [
+              441.0105228424072,
+              485.94085693359375
+            ],
+            "shoulder_far": [
+              431.6736352443695,
+              498.3899688720703
+            ],
+            "shoulder_near": [
+              447.7538216114044,
+              502.0209503173828
+            ],
+            "wrist_far": [
+              462.2778868675232,
+              537.8124618530273
+            ],
+            "wrist_near": [
+              478.8767910003662,
+              540.4060363769531
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 341,
+      "shot": "S13",
+      "timestamp_seconds": 14.166666666666666,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S13_REAR_ROOF",
+            "drawing_root": "V2 ART3 AB BEAMCROUCH 341 CONTROLS",
+            "depth_m": 12.489534378051758,
+            "source_canvas_bbox": [
+              90.0000058614701,
+              0.6801293912781716,
+              127.99999565539221,
+              285.3198924537955
+            ],
+            "target_canvas_bbox": [
+              204,
+              342,
+              35,
+              38
+            ],
+            "native_curves": 34,
+            "grip_canvas_anchors": [
+              175,
+              204,
+              207,
+              209
+            ],
+            "grip_world_anchors": [
+              [
+                -1.244031548500061,
+                14.49588680267334,
+                5.106013298034668
+              ],
+              [
+                -1.117189884185791,
+                14.491753578186035,
+                5.086595058441162
+              ]
+            ],
+            "airborne": false,
+            "contact_world_anchor": [
+              -1.1955960988998413,
+              14.490449905395508,
+              4.7851080894470215
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "seat and planted foot on beam",
+            "construction_world_landmarks": {
+              "chest": [
+                -1.4307552576065063,
+                14.503856658935547,
+                5.287754058837891
+              ],
+              "elbow_far": [
+                -1.3829243183135986,
+                14.501121520996094,
+                5.184849262237549
+              ],
+              "elbow_near": [
+                -1.2916975021362305,
+                14.497884750366211,
+                5.149463653564453
+              ],
+              "foot_far": [
+                -1.187748908996582,
+                14.49055004119873,
+                4.812878608703613
+              ],
+              "foot_near": [
+                -1.1243445873260498,
+                14.488557815551758,
+                4.809114456176758
+              ],
+              "head": [
+                -1.4081588983535767,
+                14.508384704589844,
+                5.711939334869385
+              ],
+              "hip": [
+                -1.5010724067687988,
+                14.501572608947754,
+                4.926836967468262
+              ],
+              "knee_far": [
+                -1.2083067893981934,
+                14.494498252868652,
+                5.082344055175781
+              ],
+              "knee_near": [
+                -1.2596930265426636,
+                14.495537757873535,
+                5.038581371307373
+              ],
+              "neck": [
+                -1.407576322555542,
+                14.505780220031738,
+                5.501865863800049
+              ],
+              "shoulder_far": [
+                -1.4786299467086792,
+                14.50678825378418,
+                5.406513690948486
+              ],
+              "shoulder_near": [
+                -1.3557283878326416,
+                14.502677917480469,
+                5.379155158996582
+              ],
+              "wrist_far": [
+                -1.244031548500061,
+                14.49588680267334,
+                5.106013298034668
+              ],
+              "wrist_near": [
+                -1.117189884185791,
+                14.491753578186035,
+                5.086595058441162
+              ]
+            },
+            "proportions_preserved": true,
+            "support_contact_kind": "seat supported on beam upper surface",
+            "physical_support_object": "V2 structural concrete beam.003",
+            "support_world_anchor": [
+              -1.5007206201553345,
+              14.500000953674316,
+              4.8000006675720215
+            ]
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            },
+            {
+              "index": 1,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            }
+          ],
+          "intended_prop": null,
+          "beam_support": {
+            "visible_mesh": true,
+            "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+            "query_world_m": [
+              -1.5007206201553345,
+              14.500000953674316,
+              4.8000006675720215
+            ],
+            "query_pixel_1080": [
+              420.22383213043213,
+              733.231315612793
+            ],
+            "nearest_world_m": [
+              -1.500720500946045,
+              14.500000953674316,
+              4.800000190734863
+            ],
+            "distance_m": 4.915124804938387e-07,
+            "nearest_pixel_1080": [
+              420.22383213043213,
+              733.231315612793
+            ],
+            "nearest_pixel_gap": 0.0,
+            "grip_ray_hits_mesh": true,
+            "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.003",
+            "grip_ray_mesh_world_m": [
+              -1.4839341640472412,
+              14.350001335144043,
+              4.761661529541016
+            ],
+            "mesh_depth_minus_grip_m": -0.15572938102543787,
+            "object": "RESTORED V2 structural concrete beam.003",
+            "named_original_is_visible": false
+          },
+          "beam_grips": [
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.244031548500061,
+                14.49588680267334,
+                5.106013298034668
+              ],
+              "query_pixel_1080": [
+                437.53772735595703,
+                712.7209854125977
+              ],
+              "nearest_world_m": [
+                -1.2440311908721924,
+                14.49588680267334,
+                4.800000190734863
+              ],
+              "distance_m": 0.3060131072998047,
+              "nearest_pixel_1080": [
+                437.50383496284485,
+                733.3509063720703
+              ],
+              "nearest_pixel_gap": 20.629948799946163,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.117189884185791,
+                14.491753578186035,
+                5.086595058441162
+              ],
+              "query_pixel_1080": [
+                446.061487197876,
+                714.052848815918
+              ],
+              "nearest_world_m": [
+                -1.117189884185791,
+                14.491753578186035,
+                4.800000190734863
+              ],
+              "distance_m": 0.28659486770629883,
+              "nearest_pixel_1080": [
+                446.02733731269836,
+                733.3736801147461
+              ],
+              "nearest_pixel_gap": 19.32086147904472,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            }
+          ],
+          "roof_beam_joint_rays": {
+            "chest": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.4307552576065063,
+                14.503856658935547,
+                5.287754058837891
+              ],
+              "query_pixel_1080": [
+                425.01843094825745,
+                700.4680252075195
+              ],
+              "nearest_world_m": [
+                -1.4307551383972168,
+                14.503856658935547,
+                4.800000190734863
+              ],
+              "distance_m": 0.48775386810302734,
+              "nearest_pixel_1080": [
+                424.9704086780548,
+                733.3499908447266
+              ],
+              "nearest_pixel_gap": 32.88200070410709,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "head": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.4081588983535767,
+                14.508384704589844,
+                5.711939334869385
+              ],
+              "query_pixel_1080": [
+                426.61665201187134,
+                671.9667434692383
+              ],
+              "nearest_world_m": [
+                -1.408158779144287,
+                14.508384704589844,
+                4.800000190734863
+              ],
+              "distance_m": 0.9119391441345215,
+              "nearest_pixel_1080": [
+                426.52546763420105,
+                733.4450912475586
+              ],
+              "nearest_pixel_gap": 61.47841540038937,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 continuous clean ceiling",
+              "grip_ray_mesh_world_m": [
+                -1.1175507307052612,
+                11.726967811584473,
+                4.799999237060547
+              ],
+              "mesh_depth_minus_grip_m": -2.9414917971507517
+            },
+            "hip": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.5010724067687988,
+                14.501572608947754,
+                4.926836967468262
+              ],
+              "query_pixel_1080": [
+                420.22383213043213,
+                724.7075271606445
+              ],
+              "nearest_world_m": [
+                -1.5010724067687988,
+                14.501572608947754,
+                4.800000190734863
+              ],
+              "distance_m": 0.12683677673339844,
+              "nearest_pixel_1080": [
+                420.211923122406,
+                733.2583236694336
+              ],
+              "nearest_pixel_gap": 8.55080480184125,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "wrist_far": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.244031548500061,
+                14.49588680267334,
+                5.106013298034668
+              ],
+              "query_pixel_1080": [
+                437.53772735595703,
+                712.7209854125977
+              ],
+              "nearest_world_m": [
+                -1.2440311908721924,
+                14.49588680267334,
+                4.800000190734863
+              ],
+              "distance_m": 0.3060131072998047,
+              "nearest_pixel_1080": [
+                437.50383496284485,
+                733.3509063720703
+              ],
+              "nearest_pixel_gap": 20.629948799946163,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            },
+            "wrist_near": {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.117189884185791,
+                14.491753578186035,
+                5.086595058441162
+              ],
+              "query_pixel_1080": [
+                446.061487197876,
+                714.052848815918
+              ],
+              "nearest_world_m": [
+                -1.117189884185791,
+                14.491753578186035,
+                4.800000190734863
+              ],
+              "distance_m": 0.28659486770629883,
+              "nearest_pixel_1080": [
+                446.02733731269836,
+                733.3736801147461
+              ],
+              "nearest_pixel_gap": 19.32086147904472,
+              "grip_ray_hits_mesh": false,
+              "grip_ray_first_mesh": null,
+              "grip_ray_mesh_world_m": null,
+              "mesh_depth_minus_grip_m": null
+            }
+          },
+          "ground_anchor_z": 4.7851080894470215,
+          "joint_pixel_1080": {
+            "chest": [
+              425.01843094825745,
+              700.4680252075195
+            ],
+            "elbow_far": [
+              428.21487307548523,
+              707.3936462402344
+            ],
+            "elbow_near": [
+              434.3413174152374,
+              709.7909545898438
+            ],
+            "foot_far": [
+              441.26688838005066,
+              732.4321746826172
+            ],
+            "foot_near": [
+              445.52873611450195,
+              732.6985931396484
+            ],
+            "head": [
+              426.61665201187134,
+              671.9667434692383
+            ],
+            "hip": [
+              420.22383213043213,
+              724.7075271606445
+            ],
+            "knee_far": [
+              439.9350428581238,
+              714.3191528320312
+            ],
+            "knee_near": [
+              436.47225737571716,
+              717.2492980957031
+            ],
+            "neck": [
+              426.61665201187134,
+              686.0841751098633
+            ],
+            "shoulder_far": [
+              421.82202100753784,
+              692.4770736694336
+            ],
+            "shoulder_near": [
+              430.07943749427795,
+              694.3416595458984
+            ],
+            "wrist_far": [
+              437.53772735595703,
+              712.7209854125977
+            ],
+            "wrist_near": [
+              446.061487197876,
+              714.052848815918
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frame": 343,
+      "shot": "S13",
+      "timestamp_seconds": 14.25,
+      "camera": {
+        "position_m": [
+          -0.09298572689294815,
+          1.9208396673202515,
+          1.584876298904419
+        ],
+        "lens_mm": 15.736169815063477
+      },
+      "actors": [
+        {
+          "record": {
+            "actor": "hero",
+            "state": "S13_HANG",
+            "drawing_root": "V2 ART3 HERO WORK HANG 343 CONTROLS",
+            "depth_m": 12.497193336486816,
+            "source_canvas_bbox": [
+              29.999997228217495,
+              -3.9999510663200795,
+              149.22222881271776,
+              376.23435879755397
+            ],
+            "target_canvas_bbox": [
+              202,
+              373,
+              37,
+              67
+            ],
+            "native_curves": 27,
+            "grip_canvas_anchors": [
+              109.0,
+              4.0
+            ],
+            "grip_world_anchors": [
+              [
+                -1.251127004623413,
+                14.500001907348633,
+                4.799999237060547
+              ]
+            ],
+            "airborne": true,
+            "contact_world_anchor": [
+              -1.3729674816131592,
+              14.47984504699707,
+              2.858680486679077
+            ],
+            "surface_contact": null,
+            "ground_contact_kind": "sole",
+            "construction_world_landmarks": {},
+            "proportions_preserved": true,
+            "support_contact_kind": "raised hand on roof beam",
+            "physical_support_object": "V2 structural concrete beam.003",
+            "support_world_anchor": [
+              -1.251127004623413,
+              14.500001907348633,
+              4.799999237060547
+            ]
+          },
+          "grips": [
+            {
+              "index": 0,
+              "prop_distances": {
+                "near_wreck": {
+                  "visible_mesh": false
+                },
+                "rear_wreck": {
+                  "visible_mesh": false
+                },
+                "engine": {
+                  "visible_mesh": false
+                },
+                "cover": {
+                  "visible_mesh": false
+                },
+                "lathe": {
+                  "visible_mesh": false
+                },
+                "window_equipment": {
+                  "visible_mesh": false
+                }
+              },
+              "nearest_visible_prop": null
+            }
+          ],
+          "intended_prop": null,
+          "beam_support": {
+            "visible_mesh": true,
+            "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+            "query_world_m": [
+              -1.251127004623413,
+              14.500001907348633,
+              4.799999237060547
+            ],
+            "query_pixel_1080": [
+              437.05103516578674,
+              733.4169387817383
+            ],
+            "nearest_world_m": [
+              -1.251127004623413,
+              14.500001907348633,
+              4.800000190734863
+            ],
+            "distance_m": 9.5367431640625e-07,
+            "nearest_pixel_1080": [
+              437.05103516578674,
+              733.4168243408203
+            ],
+            "nearest_pixel_gap": 0.00011444091796875,
+            "grip_ray_hits_mesh": true,
+            "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.003",
+            "grip_ray_mesh_world_m": [
+              -1.2373167276382446,
+              14.350000381469727,
+              4.761660099029541
+            ],
+            "mesh_depth_minus_grip_m": -0.1554388056720395,
+            "object": "RESTORED V2 structural concrete beam.003",
+            "named_original_is_visible": false
+          },
+          "beam_grips": [
+            {
+              "visible_mesh": true,
+              "nearest_mesh": "RESTORED V2 structural concrete beam.003",
+              "query_world_m": [
+                -1.251127004623413,
+                14.500001907348633,
+                4.799999237060547
+              ],
+              "query_pixel_1080": [
+                437.05103516578674,
+                733.4169387817383
+              ],
+              "nearest_world_m": [
+                -1.251127004623413,
+                14.500001907348633,
+                4.800000190734863
+              ],
+              "distance_m": 9.5367431640625e-07,
+              "nearest_pixel_1080": [
+                437.05103516578674,
+                733.4168243408203
+              ],
+              "nearest_pixel_gap": 0.00011444091796875,
+              "grip_ray_hits_mesh": true,
+              "grip_ray_first_mesh": "RESTORED V2 structural concrete beam.003",
+              "grip_ray_mesh_world_m": [
+                -1.2373167276382446,
+                14.350000381469727,
+                4.761660099029541
+              ],
+              "mesh_depth_minus_grip_m": -0.1554388056720395
+            }
+          ],
+          "roof_beam_joint_rays": {},
+          "ground_anchor_z": 2.858680486679077,
+          "joint_pixel_1080": {}
+        }
+      ]
+    }
+  ],
+  "inspection_seconds": 37.134437620000426
+}

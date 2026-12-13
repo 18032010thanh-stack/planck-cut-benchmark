@@ -1,0 +1,960 @@
+{
+  "status": "NUMERICAL_STAGING_HYPOTHESES_NOT_VISUAL_PASS",
+  "rendered": false,
+  "source_hashes": {
+    "V2/foundation/build_v3.py": "c9d0565febc1a23e2891fbc748b3d5278e59ed058dc0f4e2b9b11a6a7a80f2b7",
+    "V2/foundation/cameras_v3.py": "66a121e43ea5e86777335670ea05d311c061b92ed1fa182169e552e7cc8fe9b4",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "136da6b541c14f3f9ba4462fc4b730cd160739ef17b96b733c88bb9622ae7f6c",
+    "V2/foundation/film_environment.py": "7eadc8b623bc53fdc1eb5fb14c7369733fc192ef4266fa02c586b0a7373e487f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "e01624becf7d18df36b3e57f2061b7e573a7890d01bf2056a588e90307e93448",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "c7671dc3fc984ad9b46886c7844e446e8c21846607bd16b73272c925ddcc60c1",
+    "V2/foundation/exteriors_v3.py": "c7f6a0b750a256fa571d9c3bff4c10fddc987e820f4a1e9eb18c0df1df20f9b6",
+    "V2/foundation/interiors_v3.py": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+    "V2/foundation/art_v3/poses.py": "333647e50e983fc9892bfdb778686f68a9af935152ee189983ae0a55934dc54f",
+    "V2/foundation/art_v3/film_actors.py": "ef8662d5f5fa6a86dff6883ddce19f33b8cd3121163ff0c342fd175f3561c28f",
+    "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+    "V2/foundation/art_v3/views.py": "850834393ad82342df39333afab4b38f54342df074c05093a116c8dece3e986e",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "971f43cc59de9622894f283bb9d6949fa7b43bf508929412057de7951ae42197",
+    "V2/foundation/art_v3/pose_support.py": "ed346022f7a85f92d25375cc78f992b769e9e65e32c5a0bc0ffedeb93fdc2e2f",
+    "V2/foundation/art_v3/pose_support.json": "95e05c4b2e6fda845c0a87aad093efdadf70da36c3230e62cdcae4bc13b9a15d",
+    "V2/foundation/art_v3/hands.py": "c6c67d1d9d41caffd608ee6089ce343c7c5b0eff7bf1b48e91b28122556e0206",
+    "V2/foundation/art_v3/character_bible.json": "aa93b3e0c2dfea5a6c03b8178166607a08f2b89ea538282f741d8f17149d140e"
+  },
+  "F321": {
+    "actor": {
+      "actor": "hero",
+      "state": "S12_KNEEL_WINDOW",
+      "drawing_root": "V2 ART3 AB KNEELWORK 321 CONTROLS",
+      "depth_m": 5.520819964653824,
+      "source_canvas_bbox": [
+        60.130857803905826,
+        10.000048830690332,
+        194.85351351364062,
+        348.4999622720783
+      ],
+      "target_canvas_bbox": [
+        365,
+        502,
+        59,
+        94
+      ],
+      "native_curves": 33,
+      "grip_canvas_anchors": [
+        185,
+        243,
+        214,
+        247
+      ],
+      "grip_world_anchors": [
+        [
+          1.8140389919281006,
+          7.3716230392456055,
+          0.40624260902404785
+        ],
+        [
+          1.9169398546218872,
+          7.368292808532715,
+          0.39237356185913086
+        ]
+      ],
+      "airborne": false,
+      "contact_world_anchor": [
+        1.7264772653579712,
+        7.3693718910217285,
+        0.004999926313757896
+      ],
+      "surface_contact": null,
+      "ground_contact_kind": "one rear knee and front planted foot",
+      "construction_world_landmarks": {
+        "chest": [
+          1.7175136804580688,
+          7.377945899963379,
+          0.6791632771492004
+        ],
+        "elbow_far": [
+          1.6468108892440796,
+          7.37906551361084,
+          0.5937792062759399
+        ],
+        "elbow_near": [
+          1.891569972038269,
+          7.37147331237793,
+          0.5874542593955994
+        ],
+        "foot_far": [
+          1.4745948314666748,
+          7.377313613891602,
+          0.021947508677840233
+        ],
+        "foot_near": [
+          2.0064401626586914,
+          7.361879825592041,
+          0.09459216892719269
+        ],
+        "head": [
+          1.7022532224655151,
+          7.383174896240234,
+          1.0658881664276123
+        ],
+        "hip": [
+          1.6934919357299805,
+          7.375100612640381,
+          0.3881205916404724
+        ],
+        "knee_far": [
+          1.5164594650268555,
+          7.379131317138672,
+          0.27401432394981384
+        ],
+        "knee_near": [
+          1.8114858865737915,
+          7.3672895431518555,
+          0.047848522663116455
+        ],
+        "neck": [
+          1.724007248878479,
+          7.380411148071289,
+          0.895634651184082
+        ],
+        "shoulder_far": [
+          1.582395076751709,
+          7.38357400894165,
+          0.7993819713592529
+        ],
+        "shoulder_near": [
+          1.8307700157165527,
+          7.375565052032471,
+          0.7682297825813293
+        ],
+        "wrist_far": [
+          1.8140389919281006,
+          7.3716230392456055,
+          0.40624260902404785
+        ],
+        "wrist_near": [
+          1.9169398546218872,
+          7.368292808532715,
+          0.39237356185913086
+        ]
+      },
+      "proportions_preserved": true,
+      "support_contact_kind": "",
+      "physical_support_object": "",
+      "support_world_anchor": null
+    },
+    "candidates": [
+      {
+        "candidate": "current",
+        "location": [
+          3.0199999809265137,
+          9.899999618530273,
+          0.02500000037252903
+        ],
+        "scale": [
+          1.428428292274475,
+          1.428428292274475,
+          1.428428292274475
+        ],
+        "yaw": -0.14000000059604645,
+        "projected_bounds_px": [
+          797.8439927101135,
+          854.1167449951172,
+          888.3449864387512,
+          1125.2005004882812
+        ],
+        "contacts": [
+          {
+            "distance_m": 2.192307949066162,
+            "mesh": "V4 window_equipment sourced body.002",
+            "query_world": [
+              1.8140389919281006,
+              7.3716230392456055,
+              0.40624260902404785
+            ],
+            "point_world": [
+              2.643697500228882,
+              9.379217147827148,
+              0.110528863966465
+            ],
+            "query_pixel": [
+              803.8039040565491,
+              1129.6929359436035
+            ],
+            "point_pixel": [
+              817.9048132896423,
+              1114.3131637573242
+            ],
+            "pixel_gap": 20.865594496725585,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          {
+            "distance_m": 2.156717300415039,
+            "mesh": "V4 window_equipment sourced body.002",
+            "query_world": [
+              1.9169398546218872,
+              7.368292808532715,
+              0.39237356185913086
+            ],
+            "point_world": [
+              2.643697500228882,
+              9.379217147827148,
+              0.110528863966465
+            ],
+            "query_pixel": [
+              819.4480919837952,
+              1131.8507766723633
+            ],
+            "point_pixel": [
+              817.9048132896423,
+              1114.3131637573242
+            ],
+            "pixel_gap": 17.605384854798572,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          }
+        ]
+      },
+      {
+        "candidate": "prior_XY_keep_current_yaw_scale",
+        "location": [
+          2.609600067138672,
+          8.176750183105469,
+          0.02500000037252903
+        ],
+        "scale": [
+          1.428428292274475,
+          1.428428292274475,
+          1.428428292274475
+        ],
+        "yaw": -0.14000000059604645,
+        "projected_bounds_px": [
+          819.9691915512085,
+          826.878547668457,
+          941.116955280304,
+          1177.8060722351074
+        ],
+        "contacts": [
+          {
+            "distance_m": 0.5805853009223938,
+            "mesh": "V4 window_equipment sourced body.002",
+            "query_world": [
+              1.8140389919281006,
+              7.3716230392456055,
+              0.40624260902404785
+            ],
+            "point_world": [
+              2.2258403301239014,
+              7.663058280944824,
+              0.1189023032784462
+            ],
+            "query_pixel": [
+              803.8039040565491,
+              1129.6929359436035
+            ],
+            "point_pixel": [
+              847.7420282363892,
+              1161.7590522766113
+            ],
+            "pixel_gap": 54.39480281355047,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          {
+            "distance_m": 0.5070431232452393,
+            "mesh": "V4 window_equipment sourced body.002",
+            "query_world": [
+              1.9169398546218872,
+              7.368292808532715,
+              0.39237356185913086
+            ],
+            "point_world": [
+              2.2258403301239014,
+              7.663058280944824,
+              0.1189023032784462
+            ],
+            "query_pixel": [
+              819.4480919837952,
+              1131.8507766723633
+            ],
+            "point_pixel": [
+              847.7420282363892,
+              1161.7590522766113
+            ],
+            "pixel_gap": 41.171006525047595,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          }
+        ]
+      }
+    ]
+  },
+  "F341": {
+    "actor": {
+      "actor": "hero",
+      "state": "S13_REAR_ROOF",
+      "drawing_root": "V2 ART3 AB BEAMCROUCH 341 CONTROLS",
+      "depth_m": 12.489534378051758,
+      "source_canvas_bbox": [
+        90.0000058614701,
+        0.6801293912781716,
+        127.99999565539221,
+        285.3198924537955
+      ],
+      "target_canvas_bbox": [
+        204,
+        342,
+        35,
+        38
+      ],
+      "native_curves": 34,
+      "grip_canvas_anchors": [
+        175,
+        204,
+        207,
+        209
+      ],
+      "grip_world_anchors": [
+        [
+          -1.244031548500061,
+          14.49588680267334,
+          5.106013298034668
+        ],
+        [
+          -1.117189884185791,
+          14.491753578186035,
+          5.086595058441162
+        ]
+      ],
+      "airborne": false,
+      "contact_world_anchor": [
+        -1.1955960988998413,
+        14.490449905395508,
+        4.7851080894470215
+      ],
+      "surface_contact": null,
+      "ground_contact_kind": "seat and planted foot on beam",
+      "construction_world_landmarks": {
+        "chest": [
+          -1.4307552576065063,
+          14.503856658935547,
+          5.287754058837891
+        ],
+        "elbow_far": [
+          -1.3829243183135986,
+          14.501121520996094,
+          5.184849262237549
+        ],
+        "elbow_near": [
+          -1.2916975021362305,
+          14.497884750366211,
+          5.149463653564453
+        ],
+        "foot_far": [
+          -1.187748908996582,
+          14.49055004119873,
+          4.812878608703613
+        ],
+        "foot_near": [
+          -1.1243445873260498,
+          14.488557815551758,
+          4.809114456176758
+        ],
+        "head": [
+          -1.4081588983535767,
+          14.508384704589844,
+          5.711939334869385
+        ],
+        "hip": [
+          -1.5010724067687988,
+          14.501572608947754,
+          4.926836967468262
+        ],
+        "knee_far": [
+          -1.2083067893981934,
+          14.494498252868652,
+          5.082344055175781
+        ],
+        "knee_near": [
+          -1.2596930265426636,
+          14.495537757873535,
+          5.038581371307373
+        ],
+        "neck": [
+          -1.407576322555542,
+          14.505780220031738,
+          5.501865863800049
+        ],
+        "shoulder_far": [
+          -1.4786299467086792,
+          14.50678825378418,
+          5.406513690948486
+        ],
+        "shoulder_near": [
+          -1.3557283878326416,
+          14.502677917480469,
+          5.379155158996582
+        ],
+        "wrist_far": [
+          -1.244031548500061,
+          14.49588680267334,
+          5.106013298034668
+        ],
+        "wrist_near": [
+          -1.117189884185791,
+          14.491753578186035,
+          5.086595058441162
+        ]
+      },
+      "proportions_preserved": true,
+      "support_contact_kind": "seat supported on beam upper surface",
+      "physical_support_object": "V2 structural concrete beam.003",
+      "support_world_anchor": [
+        -1.5007206201553345,
+        14.500000953674316,
+        4.8000006675720215
+      ]
+    },
+    "ceiling_candidates": [
+      {
+        "candidate": "current_70_percent",
+        "end_y": 12.6,
+        "underside_edge_px": [
+          [
+            202.95682311058044,
+            691.9460678100586
+          ],
+          [
+            522.3085570335388,
+            695.914421081543
+          ],
+          [
+            834.3742632865906,
+            699.7921371459961
+          ]
+        ],
+        "joint_queries": {
+          "chest": {
+            "distance_m": 1.9192702770233154,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.4307552576065063,
+              14.503856658935547,
+              5.287754058837891
+            ],
+            "point_world": [
+              -1.4307546615600586,
+              12.600000381469727,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              425.01843094825745,
+              700.4680252075195
+            ],
+            "point_pixel": [
+              408.95408034324646,
+              675.0146484375
+            ],
+            "pixel_gap": 30.098799799282475,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "head": {
+            "distance_m": 2.021002769470215,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.4081588983535767,
+              14.508384704589844,
+              5.711939334869385
+            ],
+            "point_world": [
+              -1.408158540725708,
+              12.596924781799316,
+              5.055606365203857
+            ],
+            "query_pixel": [
+              426.61665201187134,
+              671.9667434692383
+            ],
+            "point_pixel": [
+              410.7235014438629,
+              674.1142272949219
+            ],
+            "pixel_gap": 16.037578425652644,
+            "ray_mesh": "RESTORED V2 continuous clean ceiling",
+            "ray_depth_minus_grip_m": -2.9414917971507517
+          },
+          "hip": {
+            "distance_m": 1.9015722274780273,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.5010724067687988,
+              14.501572608947754,
+              4.926836967468262
+            ],
+            "point_world": [
+              -1.5010721683502197,
+              12.600000381469727,
+              4.926836967468262
+            ],
+            "query_pixel": [
+              420.22383213043213,
+              724.7075271606445
+            ],
+            "point_pixel": [
+              403.3452594280243,
+              684.3447875976562
+            ],
+            "pixel_gap": 43.749708130455986,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "neck": {
+            "distance_m": 1.9597764015197754,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.407576322555542,
+              14.505780220031738,
+              5.501865863800049
+            ],
+            "point_world": [
+              -1.407576084136963,
+              12.600000381469727,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              426.61665201187134,
+              686.0841751098633
+            ],
+            "point_pixel": [
+              410.7988500595093,
+              675.0389099121094
+            ],
+            "pixel_gap": 19.29250481126965,
+            "ray_mesh": "RESTORED V2 continuous clean ceiling",
+            "ray_depth_minus_grip_m": -2.3734538792899222
+          },
+          "wrist_far": {
+            "distance_m": 1.8968679904937744,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.244031548500061,
+              14.49588680267334,
+              5.106013298034668
+            ],
+            "point_world": [
+              -1.2440314292907715,
+              12.600000381469727,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              437.53772735595703,
+              712.7209854125977
+            ],
+            "point_pixel": [
+              423.8082504272461,
+              675.2097702026367
+            ],
+            "pixel_gap": 39.9448345003958,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "wrist_near": {
+            "distance_m": 1.8922104835510254,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.117189884185791,
+              14.491753578186035,
+              5.086595058441162
+            ],
+            "point_world": [
+              -1.117189884185791,
+              12.600000381469727,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              446.061487197876,
+              714.052848815918
+            ],
+            "point_pixel": [
+              433.88954758644104,
+              675.3421783447266
+            ],
+            "pixel_gap": 40.57920800402084,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          }
+        }
+      },
+      {
+        "candidate": "ends_on_near_structural_beam",
+        "end_y": 9.25,
+        "underside_edge_px": [
+          [
+            57.49884322285652,
+            571.5609741210938
+          ],
+          [
+            526.0038900375366,
+            579.3795776367188
+          ],
+          [
+            978.9910125732422,
+            586.9392013549805
+          ]
+        ],
+        "joint_queries": {
+          "chest": {
+            "distance_m": 5.259461879730225,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.4307552576065063,
+              14.503856658935547,
+              5.287754058837891
+            ],
+            "point_world": [
+              -1.4307546615600586,
+              9.25,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              425.01843094825745,
+              700.4680252075195
+            ],
+            "point_pixel": [
+              360.26323199272156,
+              548.0617904663086
+            ],
+            "pixel_gap": 165.5925607621433,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "head": {
+            "distance_m": 5.300511360168457,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.4081588983535767,
+              14.508384704589844,
+              5.711939334869385
+            ],
+            "point_world": [
+              -1.408158779144287,
+              9.25,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              426.61665201187134,
+              671.9667434692383
+            ],
+            "point_pixel": [
+              362.89769768714905,
+              548.1084823608398
+            ],
+            "pixel_gap": 139.2873791304591,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "hip": {
+            "distance_m": 5.251572608947754,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.5010724067687988,
+              14.501572608947754,
+              4.926836967468262
+            ],
+            "point_world": [
+              -1.5010721683502197,
+              9.25,
+              4.926836967468262
+            ],
+            "query_pixel": [
+              420.22383213043213,
+              724.7075271606445
+            ],
+            "point_pixel": [
+              352.05615520477295,
+              561.6938781738281
+            ],
+            "pixel_gap": 176.69261991786198,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "neck": {
+            "distance_m": 5.275599956512451,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.407576322555542,
+              14.505780220031738,
+              5.501865863800049
+            ],
+            "point_world": [
+              -1.407576084136963,
+              9.25,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              426.61665201187134,
+              686.0841751098633
+            ],
+            "point_pixel": [
+              362.9656112194061,
+              548.1097412109375
+            ],
+            "pixel_gap": 151.94867358319752,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "wrist_far": {
+            "distance_m": 5.246241569519043,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.244031548500061,
+              14.49588680267334,
+              5.106013298034668
+            ],
+            "point_world": [
+              -1.2440314292907715,
+              9.25,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              437.53772735595703,
+              712.7209854125977
+            ],
+            "point_pixel": [
+              382.0183503627777,
+              548.4474563598633
+            ],
+            "pixel_gap": 173.40182689104037,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          },
+          "wrist_near": {
+            "distance_m": 5.241918563842773,
+            "mesh": "RESTORED V2 continuous clean ceiling",
+            "query_world": [
+              -1.117189884185791,
+              14.491753578186035,
+              5.086595058441162
+            ],
+            "point_world": [
+              -1.117189884185791,
+              9.25,
+              5.044999599456787
+            ],
+            "query_pixel": [
+              446.061487197876,
+              714.052848815918
+            ],
+            "point_pixel": [
+              396.7770552635193,
+              548.7090682983398
+            ],
+            "pixel_gap": 172.53266643432278,
+            "ray_mesh": null,
+            "ray_depth_minus_grip_m": null
+          }
+        }
+      }
+    ],
+    "beam_section_projections": [
+      {
+        "height_m": 0.3,
+        "fore_aft_m": 0.3,
+        "center_x_vertical_span_px": 49.25067901611328,
+        "center_x_edges_px": [
+          [
+            526.2504386901855,
+            571.6046905517578
+          ],
+          [
+            526.146411895752,
+            607.0547103881836
+          ],
+          [
+            525.7672870159149,
+            586.8411254882812
+          ],
+          [
+            525.66770195961,
+            620.8553695678711
+          ]
+        ]
+      },
+      {
+        "height_m": 0.3,
+        "fore_aft_m": 0.6,
+        "center_x_vertical_span_px": 63.85082244873047,
+        "center_x_edges_px": [
+          [
+            526.5075445175171,
+            563.49609375
+          ],
+          [
+            526.4011681079865,
+            599.710578918457
+          ],
+          [
+            525.540018081665,
+            594.0078735351562
+          ],
+          [
+            525.4425251483917,
+            627.3469161987305
+          ]
+        ]
+      },
+      {
+        "height_m": 0.45,
+        "fore_aft_m": 0.3,
+        "center_x_vertical_span_px": 66.24504089355469,
+        "center_x_edges_px": [
+          [
+            526.2504386901855,
+            571.6046905517578
+          ],
+          [
+            526.0944628715515,
+            624.7660446166992
+          ],
+          [
+            525.7672870159149,
+            586.8411254882812
+          ],
+          [
+            525.6179416179657,
+            637.8497314453125
+          ]
+        ]
+      },
+      {
+        "height_m": 0.45,
+        "fore_aft_m": 0.6,
+        "center_x_vertical_span_px": 80.5081558227539,
+        "center_x_edges_px": [
+          [
+            526.5075445175171,
+            563.49609375
+          ],
+          [
+            526.3480281829834,
+            617.8034591674805
+          ],
+          [
+            525.540018081665,
+            594.0078735351562
+          ],
+          [
+            525.3937947750092,
+            644.0042495727539
+          ]
+        ]
+      },
+      {
+        "height_m": 0.55,
+        "fore_aft_m": 0.3,
+        "center_x_vertical_span_px": 77.56999969482422,
+        "center_x_edges_px": [
+          [
+            526.2504386901855,
+            571.6046905517578
+          ],
+          [
+            526.0598301887512,
+            636.5684509277344
+          ],
+          [
+            525.7672870159149,
+            586.8411254882812
+          ],
+          [
+            525.5847895145416,
+            649.174690246582
+          ]
+        ]
+      },
+      {
+        "height_m": 0.55,
+        "fore_aft_m": 0.6,
+        "center_x_vertical_span_px": 91.60858154296875,
+        "center_x_edges_px": [
+          [
+            526.5075445175171,
+            563.49609375
+          ],
+          [
+            526.3126230239868,
+            629.8599243164062
+          ],
+          [
+            525.540018081665,
+            594.0078735351562
+          ],
+          [
+            525.361350774765,
+            655.1046752929688
+          ]
+        ]
+      },
+      {
+        "height_m": 0.6,
+        "fore_aft_m": 0.3,
+        "center_x_vertical_span_px": 83.23116302490234,
+        "center_x_edges_px": [
+          [
+            526.2504386901855,
+            571.6046905517578
+          ],
+          [
+            526.0425138473511,
+            642.4681091308594
+          ],
+          [
+            525.7672870159149,
+            586.8411254882812
+          ],
+          [
+            525.5682134628296,
+            654.8358535766602
+          ]
+        ]
+      },
+      {
+        "height_m": 0.6,
+        "fore_aft_m": 0.6,
+        "center_x_vertical_span_px": 97.15747833251953,
+        "center_x_edges_px": [
+          [
+            526.5075445175171,
+            563.49609375
+          ],
+          [
+            526.2949204444885,
+            635.8867263793945
+          ],
+          [
+            525.540018081665,
+            594.0078735351562
+          ],
+          [
+            525.345128774643,
+            660.6535720825195
+          ]
+        ]
+      }
+    ]
+  }
+}
