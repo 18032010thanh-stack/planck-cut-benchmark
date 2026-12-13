@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R02-native-risk-stills",
+  "request_id": "R03-native-risk-stills-and-cpu-benchmark",
   "fps": 60,
   "size": [
     1080,
@@ -12,6 +12,8 @@
     "strawberry": {
       "total_frames": 3246,
       "risk_frames": [
+        0,
+        2,
         60,
         240,
         660,
@@ -21,7 +23,8 @@
         1800,
         2100,
         2400,
-        3000
+        3000,
+        3120
       ]
     },
     "watermelon": {
@@ -36,7 +39,8 @@
         1800,
         2100,
         2400,
-        3000
+        3000,
+        3120
       ]
     }
   },
@@ -68,5 +72,38 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "0-based source frame numbering. Exact totals confirmed by ffprobe. Canary only until rendered visual review is confirmed. Audio and reference footage stay outside the public repository."
+  "notes": "0-based source frame numbering. Exact totals confirmed by ffprobe. Canary only until rendered visual review is confirmed. Audio and reference footage stay outside the public repository.",
+  "canary_batch_frames": 2,
+  "benchmark_profiles": [
+    {
+      "id": "cycles32",
+      "engine": "CYCLES",
+      "samples": 32,
+      "resolution_percentage": 100
+    },
+    {
+      "id": "cycles64",
+      "engine": "CYCLES",
+      "samples": 64,
+      "resolution_percentage": 100
+    }
+  ],
+  "benchmark_frames": {
+    "strawberry": [
+      60,
+      1800
+    ],
+    "watermelon": [
+      0,
+      1800
+    ]
+  },
+  "canary_priority_frames": {
+    "strawberry": [
+      60
+    ],
+    "watermelon": [
+      0
+    ]
+  }
 }

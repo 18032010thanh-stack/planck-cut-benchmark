@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Freeze a manifest and emit deterministic independent frame batches; never render."""
 import argparse
+import copy
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_quality(q):
+    assert q['engine'] in ('BLENDER_EEVEE_NEXT', 'CYCLES')
+    assert isinstance(q['samples'], int) and 1 <= q['samples'] <= 4096
+    assert q['resolution_percentage'] == 100, 'Do not silently reduce native resolution'
 
 
 def make_plan(manifest, project_root):
@@ -20,6 +28,7 @@ def make_plan(manifest, project_root):
     assert 1 <= cfg['limits']['max_parallel'] <= 20
     assert cfg['runtime']['version'] == '4.3.2'
     assert len(cfg['runtime']['sha256']) == 64
+    check_quality(cfg['quality'])
     assert (project_root / 'production/render.py').is_file(), 'Missing actual Blender scene entry'
     for film, item in cfg['films'].items():
         assert film in ('strawberry', 'watermelon')
@@ -49,9 +58,36 @@ def make_plan(manifest, project_root):
     pixel_key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     batches = []
     if cfg['stage'] == 'canary':
+        per_job = cfg.get('canary_batch_frames', 10)
+        assert 1 <= per_job <= 10
         for film, item in cfg['films'].items():
-            batches.append({'id': 'canary-' + film, 'kind': 'stills', 'tasks': [
-                {'film': film, 'frames': sorted(item['risk_frames'])}]})
+            frames = sorted(item['risk_frames'])
+            priority = cfg.get('canary_priority_frames', {}).get(film, [])
+            assert len(priority) == len(set(priority)) and set(priority).issubset(frames)
+            frames = priority + [frame for frame in frames if frame not in priority]
+            for i in range(0, len(frames), per_job):
+                batches.append({'id': f'canary-main-{film}-{i // per_job:02d}', 'kind': 'stills',
+                                'profile_id': 'main', 'quality': cfg['quality'],
+                                'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
+        for profile in cfg.get('benchmark_profiles', []):
+            assert re.fullmatch('[a-z0-9_-]{1,30}', profile['id']) and profile['id'] != 'main'
+            q = {key: profile[key] for key in ('engine', 'samples', 'resolution_percentage')}
+            check_quality(q)
+            for film, frames in cfg['benchmark_frames'].items():
+                frames = sorted(frames)
+                assert frames and len(frames) == len(set(frames))
+                assert 0 <= min(frames) <= max(frames) < cfg['films'][film]['total_frames']
+                for i in range(0, len(frames), per_job):
+                    batches.append({'id': f"bench-{profile['id']}-{film}-{i // per_job:02d}",
+                                    'kind': 'stills', 'profile_id': profile['id'], 'quality': q,
+                                    'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
+        assert len(batches) <= 20, 'Risk/benchmark pass must stay within the authorized 20-job bound'
+        # Make the first macro references and engine comparisons visible early even
+        # when account-wide runner availability is lower than this job limit.
+        leading = [b for b in batches if b['profile_id'] == 'main' and b['id'].endswith('-00')]
+        benchmark = [b for b in batches if b['profile_id'] != 'main']
+        remaining = [b for b in batches if b not in leading and b not in benchmark]
+        batches = leading + benchmark + remaining
     else:
         chunk = cfg['limits']['chunk_frames']
         assert isinstance(chunk, int) and 1 <= chunk <= 900
@@ -71,7 +107,17 @@ def make_plan(manifest, project_root):
                     batches.append({'id': f'{film}-{first:06d}-{last:06d}', 'kind': 'range',
                                     'tasks': [{'film': film, 'start': first, 'end': last}]})
     assert 1 <= len(batches) <= 256, 'Split batches into explicit waves if necessary'
+    assert len({b['id'] for b in batches}) == len(batches), 'Duplicate batch/profile identifier'
     video_key = hashlib.sha256(json.dumps({'pixel_key': pixel_key, 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()
+    for batch in batches:
+        batch.setdefault('profile_id', 'main')
+        batch.setdefault('quality', cfg['quality'])
+        batch_identity = copy.deepcopy(identity)
+        batch_identity['quality'] = batch['quality']
+        if batch['quality']['engine'] != cfg['quality']['engine']:
+            batch_identity['runtime']['backend'] = 'Cycles-CPU' if batch['quality']['engine'] == 'CYCLES' else 'EEVEE_NEXT-Mesa-llvmpipe'
+        batch['pixel_key'] = hashlib.sha256(json.dumps(batch_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        batch['video_key'] = hashlib.sha256(json.dumps({'pixel_key': batch['pixel_key'], 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()
     return {'schema': 'planck-fruit-plan/1', 'config': cfg, 'identity': identity, 'video_key': video_key,
             'pixel_key': pixel_key, 'manifest_sha256': digest(manifest), 'batches': batches,
             'commit': os.environ.get('GITHUB_SHA'), 'run_id': os.environ.get('GITHUB_RUN_ID'),
@@ -89,7 +135,7 @@ def main():
     if a.github_output:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
             print('matrix=' + json.dumps({'include': [{'batch_id': x['id']} for x in plan['batches']]}, separators=(',', ':')), file=f)
-            print('parallel=' + str(2 if plan['config']['stage'] == 'canary' else plan['config']['limits']['max_parallel']), file=f)
+            print('parallel=' + str(min(len(plan['batches']), plan['config']['limits']['max_parallel'])), file=f)
             print('stage=' + plan['config']['stage'], file=f)
     print(json.dumps({'stage': plan['config']['stage'], 'batches': len(plan['batches']), 'pixel_key': plan['pixel_key']}))
 

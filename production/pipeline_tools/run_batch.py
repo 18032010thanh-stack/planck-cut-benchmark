@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Render a locked batch on GitHub, retain failure evidence, validate then encode."""
 import argparse
+import copy
 import hashlib
 import json
 import math
 import os
 import re
+import resource
 import shutil
 import signal
 import struct
@@ -91,18 +93,23 @@ def main():
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     plan = json.loads(a.plan.read_text())
-    cfg = plan['config']
+    cfg = copy.deepcopy(plan['config'])
     assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Actual visuals may render on GitHub only'
     assert cfg['authorized'] is True
     batch = next(x for x in plan['batches'] if x['id'] == a.batch)
+    cfg['quality'] = batch.get('quality', cfg['quality'])
     for name, expected in plan['identity']['dependencies'].items():
         assert sha(Path(name)) == expected, f'Changed dependency after freeze: {name}'
-    receipt = {'schema': 'planck-fruit-batch/1', 'batch': batch, 'pixel_key': plan['pixel_key'], 'video_key': plan['video_key'],
+    receipt = {'schema': 'planck-fruit-batch/1', 'batch': batch,
+               'pixel_key': batch.get('pixel_key', plan['pixel_key']),
+               'video_key': batch.get('video_key', plan['video_key']),
+               'profile_id': batch.get('profile_id', 'main'), 'quality': cfg['quality'],
                'manifest_sha256': plan['manifest_sha256'], 'commit': os.environ.get('GITHUB_SHA'),
                'run_id': os.environ.get('GITHUB_RUN_ID'), 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
                'status': 'STARTED', 'visual_status': 'NOT_REVIEWED', 'tasks': []}
     receipt['runtime_evidence'] = {p.name: p.read_text() for p in Path('pipeline-evidence').glob('*.txt')}
-    runtime_pixels = {k: v for k, v in receipt['runtime_evidence'].items() if k != 'runtime-download-source.txt'}
+    runtime_pixels = {k: v for k, v in receipt['runtime_evidence'].items()
+                      if k in ('blender-version.txt', 'runtime-sha256.txt', 'mesa-version.txt')}
     receipt['runtime_identity'] = hashlib.sha256(json.dumps(runtime_pixels, sort_keys=True).encode()).hexdigest()
     receipt_path = a.out / 'batch_receipt.json'
     write(receipt_path, receipt)
@@ -114,6 +121,9 @@ def main():
         if a.only_first or a.skip_first:
             assert batch['kind'] == 'stills', 'First-frame publishing is for canary stills only'
             expected = expected[:1] if a.only_first else expected[1:]
+        if not expected:
+            receipt['skipped_reason'] = 'No remaining frames after immediate first-frame upload'
+            continue
         task_dir = a.out / film
         frames_dir = task_dir / 'frames'
         frames_dir.mkdir(parents=True, exist_ok=True)
@@ -137,6 +147,7 @@ def main():
                    PLANCK_PIPELINE=str(Path('production/pipeline.json').resolve()))
         samples = []
         task_start = time.monotonic()
+        cpu_before = resource.getrusage(resource.RUSAGE_CHILDREN)
         previous_save = task_start
         process = None
         try:
@@ -198,6 +209,12 @@ def main():
             print(f'::error::{film}: {exc}', flush=True)
         finally:
             record['wall_seconds'] = round(time.monotonic() - task_start, 3)
+            cpu_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+            cpu_seconds = ((cpu_after.ru_utime - cpu_before.ru_utime) +
+                           (cpu_after.ru_stime - cpu_before.ru_stime))
+            record['child_cpu_seconds'] = round(cpu_seconds, 3)
+            record['mean_busy_cpu_cores'] = round(cpu_seconds / max(.001, record['wall_seconds']), 3)
+            record['cpu_threads_requested'] = int(cpu_threads)
             record['saved_frame_intervals_seconds'] = [round(x, 3) for x in samples]
             if samples:
                 record['startup_plus_first_frame_seconds'] = round(samples[0], 3)
@@ -206,7 +223,7 @@ def main():
                     record['following_frame_p75_seconds'] = round(remaining[math.ceil(.75 * len(remaining)) - 1], 3)
             write(receipt_path, receipt)
     receipt['wall_seconds'] = round(time.monotonic() - started, 3)
-    receipt['status'] = 'TECHNICAL_PASS' if all_good else 'FAILED'
+    receipt['status'] = ('TECHNICAL_PASS' if receipt['tasks'] else 'NO_FRAMES_REQUESTED') if all_good else 'FAILED'
     write(receipt_path, receipt)
     sys.exit(0 if all_good else 1)
 

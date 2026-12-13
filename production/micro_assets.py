@@ -95,10 +95,16 @@ def _flesh_material(stage, film):
     noise.inputs['Detail'].default_value = 3.4
     noise.inputs['Roughness'].default_value = 0.6
     ls.new(coord, noise.inputs['Vector'])
-    base = (0.68, 0.055, 0.035, 1) if film == 'watermelon' else (0.68, 0.025, 0.045, 1)
+    # Actual R02 frames were pink; source tissue is coral, and mature cells
+    # are considerably darker/more translucent-looking maroon.
+    if stage=='cells':
+        base=(.320,.052,.038,1) if film=='watermelon' else (.287,.042,.031,1)
+    else:
+        base=(.68,.075,.035,1) if film=='watermelon' else (.70,.067,.026,1)
+    low,high=(.91,1.09) if stage=='cells' else (.80,1.14)
     flesh = _ramp(ns, ls, noise.outputs['Fac'], [
-        (0.1, (base[0]*0.75, base[1]*0.6, base[2]*0.6, 1)),
-        (0.9, (base[0]*1.2, base[1]*1.5, base[2]*1.5, 1))])
+        (0.1, (base[0]*low, base[1]*low, base[2]*low, 1)),
+        (0.9, (base[0]*high, base[1]*high, base[2]*high, 1))])
     if stage == 'cells':
         vor = _node(ns, 'ShaderNodeTexVoronoi', 'CELL_BOUNDARIES')
         vor.distance = 'EUCLIDEAN'
@@ -117,15 +123,15 @@ def _flesh_material(stage, film):
     out = _node(ns, 'ShaderNodeOutputMaterial')
     p = _node(ns, 'ShaderNodeBsdfPrincipled')
     ls.new(flesh, p.inputs['Base Color'])
-    p.inputs['Roughness'].default_value = 0.23
+    p.inputs['Roughness'].default_value = 0.28 if stage=='cells' else .25
     p.inputs['IOR'].default_value = 1.43
-    p.inputs['Subsurface Weight'].default_value = 0.04
+    p.inputs['Subsurface Weight'].default_value = 0.075
     p.inputs['Subsurface Radius'].default_value = (0.25, 0.12, 0.08)
-    p.inputs['Coat Weight'].default_value = 0.5
-    p.inputs['Coat Roughness'].default_value = 0.15
+    p.inputs['Coat Weight'].default_value = 0.30 if stage=='cells' else .38
+    p.inputs['Coat Roughness'].default_value = 0.23
     bump = _node(ns, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.12
-    bump.inputs['Distance'].default_value = 0.008
+    bump.inputs['Strength'].default_value = 0.05 if stage=='cells' else .10
+    bump.inputs['Distance'].default_value = 0.002 if stage=='cells' else .006
     ls.new(noise.outputs['Fac'], bump.inputs['Height'])
     ls.new(bump.outputs[0], p.inputs['Normal'])
     ls.new(p.outputs[0], out.inputs['Surface'])
@@ -149,8 +155,8 @@ def _wall_material(stage, film):
         (0.25, (1,1,1,1)), (0.29, (0,0,0,1))], 'ELLIPTIC_PORE_MASK')
     mix = _node(ns, 'ShaderNodeMixRGB')
     ls.new(circles, mix.inputs[0])
-    mix.inputs[1].default_value = (0.38, 0.28, 0.085, 1)
-    mix.inputs[2].default_value = (0.73, 0.66, 0.42, 1)
+    mix.inputs[1].default_value = (0.285, 0.205, 0.080, 1)
+    mix.inputs[2].default_value = (0.66, 0.61, 0.45, 1)
     pigment = mix.outputs[0]
     if stage == 'cellulose':
         small = _node(ns, 'ShaderNodeTexVoronoi', 'SUBFIBRIL_PORES')
@@ -165,7 +171,16 @@ def _wall_material(stage, film):
         ls.new(small_mask, small_mix.inputs[0])
         small_mix.inputs[1].default_value = (0.035, 0.065, 0.07, 1)
         small_mix.inputs[2].default_value = (0.79, 0.75, 0.59, 1)
-        ls.new(small_mix.outputs[0], mix.inputs[2])
+        # Pale circular fiber cross-sections come first. Their smaller bundled
+        # pores become visible during further zoom, rather than dark polka dots
+        # appearing at the entry to CELLULOSE FIBERS (the R02 error).
+        reveal=_node(ns,'ShaderNodeValue','FIBER_PORE_VISIBILITY')
+        reveal.outputs[0].default_value=0.0
+        blend=_node(ns,'ShaderNodeMixRGB','FIBER_BUNDLE_REVEAL')
+        blend.inputs[1].default_value=(.66,.61,.45,1)
+        ls.new(reveal.outputs[0],blend.inputs[0])
+        ls.new(small_mix.outputs[0],blend.inputs[2])
+        ls.new(blend.outputs[0], mix.inputs[2])
     out = _node(ns, 'ShaderNodeOutputMaterial')
     p = _node(ns, 'ShaderNodeBsdfPrincipled')
     ls.new(pigment, p.inputs['Base Color'])
@@ -202,7 +217,7 @@ def _fog_material(stage, film):
     ls.new(coord, noise.inputs['Vector'])
     mottled = _math(ns, ls, 'MULTIPLY', noise.outputs['Fac'], falloff)
     color, density, emissive = {
-        'atom': ((0.36,0.48,0.8,1), 2.0, 0.42),
+        'atom': ((0.66,0.76,0.94,1), 2.1, 1.8),
         'quarks': ((0.62,0.35,0.16,1), 1.8, 0.24),
         'unknown': ((0.12,0.12,0.29,1), 0.8, 0.2),
         'planck': ((0.22,0.49,0.71,1), 1.0, 0.4),
@@ -230,13 +245,13 @@ def _fog_material(stage, film):
         vor.inputs['Scale'].default_value = 9.0
         ls.new(add.outputs[0], vor.inputs['Vector'])
         edge = _ramp(ns, ls, vor.outputs['Distance'], [
-            (0.0, (1,1,1,1)), (0.023, (0.55,0.55,0.55,1)),
-            (0.055, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
-        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.1)
-        base = _math(ns, ls, 'MULTIPLY', mottled, 0.6)
+            (0.0, (1,1,1,1)), (0.016, (0.65,0.65,0.65,1)),
+            (0.040, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
+        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.35)
+        base = _math(ns, ls, 'MULTIPLY', mottled, 0.30)
         d = _math(ns, ls, 'ADD', base, edge_strength)
-        e = _math(ns, ls, 'MULTIPLY', edge, 0.65)
-        e = _math(ns, ls, 'ADD', e, 0.08)
+        e = _math(ns, ls, 'MULTIPLY', edge, 0.90)
+        e = _math(ns, ls, 'ADD', e, 0.025)
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
         e = _math(ns, ls, 'MULTIPLY', mottled, emissive)
@@ -343,14 +358,19 @@ def build_micro(stage, film='watermelon'):
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}
         rng=random.Random(342)
         count=0
-        for x in range(5):
-            for y in range(5):
-                for z in range(5):
+        for x in range(9):
+            for y in range(9):
+                for z in range(9):
                     # Dense space-filling atoms, blue rim against the navy field.
-                    selector=(x+2*y+3*z)%7
-                    kind='H' if selector<2 else ('O' if selector<4 else 'C')
-                    radius={'C':0.205,'O':0.187,'H':0.13}[kind]
-                    pos=[(i-2)*0.375+rng.uniform(-0.028,0.028) for i in (x,y,z)]
+                    selector=(x+5*y+3*z+x//3+2*(z//2))%12
+                    kind='H' if selector<4 else ('O' if selector<7 else 'C')
+                    radius={'C':0.205,'O':0.187,'H':0.13}[kind]*(5/9)*rng.uniform(.96,1.04)
+                    pos=[(i-4)*.212+rng.uniform(-.018,.018) for i in (x,y,z)]
+                    # Correlated offsets make irregular neighboring molecular
+                    # rows without the visible cubic checkerboard of R02.
+                    pos[0]+=.026*math.sin(y*1.41+z*.83)
+                    pos[1]+=.026*math.sin(z*1.17+x*.61)
+                    pos[2]+=.024*math.sin(x*1.31+y*.77)
                     objects.append(_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,pos,radius,'atom_'+kind))
                     count+=1
     elif stage in ('atom','quarks','unknown','planck'):
@@ -392,3 +412,7 @@ def set_material_detail(handle, scale):
             n=mat.node_tree.nodes.get('MICRO_SCALE')
             if n:
                 n.outputs[0].default_value=float(scale)
+            pores=mat.node_tree.nodes.get('FIBER_PORE_VISIBILITY')
+            if pores:
+                p=max(0.0,min(1.0,(3.4-float(scale))/1.8))
+                pores.outputs[0].default_value=p*p*(3-2*p)

@@ -24,7 +24,135 @@ from micro_assets import (build_micro, _material, _node, _math, _cube,
                           _principled, _sphere, _sphere_mesh)
 
 
-VARIANTS=('proton','empty','quark_zoom','cell_wall_early')
+VARIANTS=('proton','empty','quark_zoom','cell_wall_early','chains_transition')
+
+
+def _chain_alpha_material(material, initial=1.0):
+    """Wrap an existing native surface with independently controllable opacity."""
+    ns=material.node_tree.nodes;ls=material.node_tree.links
+    if ns.get('CHAIN_ALPHA'):
+        ns['CHAIN_ALPHA'].outputs[0].default_value=float(initial)
+        return material
+    output=next(n for n in ns if n.type=='OUTPUT_MATERIAL')
+    socket=output.inputs['Surface']
+    source=socket.links[0].from_socket if socket.links else None
+    if source is None:return material
+    transparent=_node(ns,'ShaderNodeBsdfTransparent','CHAIN_TRANSPARENT')
+    value=_node(ns,'ShaderNodeValue','CHAIN_ALPHA')
+    value.outputs[0].default_value=float(initial)
+    mix=_node(ns,'ShaderNodeMixShader','CHAIN_APPEARANCE')
+    ls.new(value.outputs[0],mix.inputs[0])
+    ls.new(transparent.outputs[0],mix.inputs[1])
+    ls.new(source,mix.inputs[2])
+    ls.new(mix.outputs[0],socket)
+    material.surface_render_method='DITHERED'
+    return material
+
+
+def clone_chain_material(material, half):
+    """Copy a transition material once per prepared half; cache in the caller.
+
+    Both halves must have separate materials because the outgoing fiber block
+    remains nearly opaque while the retained block reveals its molecular fill.
+    Calling this per rendered frame is unnecessary; set_chain_opacity changes
+    the existing copy in place afterwards.
+    """
+    copy=material.copy()
+    copy.name=material.name+'_'+str(half).upper()
+    copy['chain_half']=str(half)
+    return copy
+
+
+def set_chain_opacity(material, value):
+    """Update one cloned fiber/atom material without rebuilding geometry."""
+    if material and material.use_nodes:
+        node=material.node_tree.nodes.get('CHAIN_ALPHA')
+        if node:node.outputs[0].default_value=max(0.0,min(1.0,float(value)))
+
+
+def chain_transition_state(film, count, phase=0.0):
+    """Observed common transition, strawberry offset by nine cuts.
+
+    q=0: W75 / S66, opaque fiber.  q~1.7: faint spheres show through the
+    lower/front retained region. q=3: W78 / S69, the key upper fiber discard
+    and lower molecular retained block. q=4..6: molecular blocks retain faint
+    fiber faces. q>=7.2: clear molecular view. Opacities are visual estimates
+    awaiting native image comparison, not measured physical transparencies.
+    """
+    start=66 if film=='strawberry' else 75
+    q=float(count)-start+max(0,min(1,float(phase)))
+    def ease(v):
+        v=max(0.0,min(1.0,v));return v*v*(3-2*v)
+    reveal=ease((q-1.55)/1.45)
+    if q<3:
+        retained={'fiber':1.0-.68*reveal,'atoms':.90*reveal}
+        discarded={'fiber':1.0-.08*reveal,'atoms':.08*reveal}
+    elif q<4:
+        u=ease(q-3)
+        retained={'fiber':.32-.10*u,'atoms':.90+.10*u}
+        discarded={'fiber':1.0-.10*u,'atoms':.06+.10*u}
+    else:
+        fade=1.0-ease((q-4)/3.2)
+        retained={'fiber':.22*fade,'atoms':1.0}
+        discarded={'fiber':.26*fade,'atoms':1.0}
+    return {'relative_cut':q,'retained':retained,'discarded':discarded,
+            'fiber_detail':max(1.2,2.25*2**(-max(0,q)/6)),
+            'fit_atoms_to_retained':q<4,
+            'terminal_fiber_cut':int(count)==start+3,
+            'use_beam':q>=3.35,
+            'retain_outgoing_fiber_for_next_cut':3<=q<4,
+            'visible_particle_radius_scale':.74 if q<3 else 1.0}
+
+
+def _build_chains_transition(film):
+    """Fiber surfaces plus a genuine native molecular interior and wire cage.
+
+    Integration contract: inspect chain_component on the source object before
+    baking. Preserve that tag on sliced copies. At the terminal fiber cut,
+    map the complete particle lattice into the retained box before clipping;
+    simple pre-clipping would leave only one eighth of the atoms. Clone materials
+    separately for retained/discarded halves and use chain_transition_state.
+    All objects still obey the common unit-cube source bounds.
+    """
+    handle=build_micro('cellulose',film)
+    atom_handle=build_micro('molecules',film)
+    fiber_objects=[];atom_objects=[];wire_objects=[]
+    for ob in handle['objects']:
+        component='wireframe' if ob.get('micro_role')=='wireframe' else 'fiber'
+        ob['chain_component']=component
+        if component=='fiber':
+            fiber_objects.append(ob)
+            for material in ob.data.materials:
+                _chain_alpha_material(material,1.0)
+                material['chain_component']='fiber'
+                scale=material.node_tree.nodes.get('MICRO_SCALE')
+                if scale:scale.outputs[0].default_value=2.25
+                pores=material.node_tree.nodes.get('FIBER_PORE_VISIBILITY')
+                if pores:pores.outputs[0].default_value=.70
+        else:wire_objects.append(ob)
+    # Keep one cage. Atom surfaces share only three native materials/meshes.
+    for ob in list(atom_handle['objects']):
+        if ob.get('micro_role')=='wireframe':
+            data=ob.data;bpy.data.objects.remove(ob,do_unlink=True)
+            if data.users==0:bpy.data.meshes.remove(data)
+            continue
+        ob.parent=handle['root'];ob['chain_component']='atoms'
+        ob['chain_fit_retained']=True
+        atom_objects.append(ob)
+        for material in ob.data.materials:
+            _chain_alpha_material(material,0.0)
+            material['chain_component']='atoms'
+    bpy.data.objects.remove(atom_handle['root'],do_unlink=True)
+    handle['objects'].extend(atom_objects)
+    handle['fiber_objects']=fiber_objects;handle['atom_objects']=atom_objects
+    handle['wire_objects']=wire_objects
+    handle['transition_start_count']=66 if film=='strawberry' else 75
+    handle['terminal_fiber_cut_count']=69 if film=='strawberry' else 78
+    handle['transition_end_count']=75 if film=='strawberry' else 84
+    handle['requires_half_material_copies']=True
+    handle['requires_retained_particle_remap']=True
+    handle['observed_transition']='Upper fiber discard / lower molecular retained block; residual translucent fiber faces fade through next cycle.'
+    return _tag(handle,'chains_transition')
 
 
 def _tag(handle, asset):
@@ -107,7 +235,7 @@ def _build_proton(film):
     # nucleus cluster. Slightly offset toward retained octants, as in source.
     mesh=_sphere_mesh('VAR_%s_SINGLE_PROTON'%film,material)
     ob=_sphere('VAR_%s_SINGLE_PEACH_SPHERE'%film,mesh,h['root'],
-               (-.18,-.15,-.08),.56,'single_nucleon')
+               (-.6430873,-.7094593,.1292948),.3982261,'single_nucleon')
     ob.data.materials.append(material)
     h['objects'].append(ob)
     h['single_sphere']=ob
@@ -267,6 +395,7 @@ def build_variant(asset,film='watermelon'):
     if asset=='empty':return _build_empty(film)
     if asset=='quark_zoom':return _build_quark_zoom(film)
     if asset=='cell_wall_early':return _build_cell_wall_early(film)
+    if asset=='chains_transition':return _build_chains_transition(film)
     return build_micro(asset,film)
 
 
@@ -284,5 +413,10 @@ if __name__=='__main__':
             if asset=='cell_wall_early':
                 assert len(h['wall_objects'])==3
                 assert all(len(o.data.polygons)>=4 for o in h['wall_objects'])
+            if asset=='chains_transition':
+                assert len(h['fiber_objects'])==1
+                assert len(h['atom_objects'])==729
+                assert len(h['wire_objects'])==1
+                assert all(o.get('chain_component') for o in h['objects'])
             print('VARIANT_NATIVE_READY',film,asset,len(h['objects']),
                   sum(len(o.data.vertices) for o in h['objects']))

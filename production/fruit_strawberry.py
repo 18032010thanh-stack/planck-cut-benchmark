@@ -64,22 +64,34 @@ def _principled(m, color, roughness, metallic=0):
     return bs
 
 
+def _rest_coordinates(m):
+    """Coordinates authored before renderer mesh baking, slicing and scaling.
+
+    bmesh's vertex interpolation preserves this FLOAT_VECTOR point attribute
+    on cut intersections. Object/Generated coordinates would instead drift
+    after the parent controller recenters and magnifies a retained piece.
+    """
+    tex = _node(m, 'ShaderNodeAttribute', 'STRAWBERRY_REST_POSITION')
+    tex.attribute_name = 'strawberry_rest_position'
+    return tex
+
+
 def make_skin_material():
     m = _mat('S_Strawberry_Skin_Glossy_Red')
     if len(m.node_tree.nodes) > 2:
         return m
-    bs = _principled(m, (.65, .019, .007, 1), .22)
+    bs = _principled(m, (.66, .024, .008, 1), .21)
     bs.inputs['Coat Weight'].default_value = .48
-    bs.inputs['Coat Roughness'].default_value = .12
+    bs.inputs['Coat Roughness'].default_value = .17
     bs.inputs['Subsurface Weight'].default_value = .075
     bs.inputs['Subsurface Radius'].default_value = (1.0, .22, .13)
-    tex = _node(m, 'ShaderNodeTexCoord')
+    tex = _rest_coordinates(m)
     noise = _node(m, 'ShaderNodeTexNoise', 'Subtle uneven ripeness')
     noise.inputs['Scale'].default_value = 3.6
     noise.inputs['Detail'].default_value = 3.0
     noise.inputs['Roughness'].default_value = .65
-    _link(m, tex, 'Object', noise, 'Vector')
-    ramp = _ramp(m, [(.12, (.25, .0035, .001, 1)), (.42, (.61, .013, .003, 1)), (.72, (.91, .044, .009, 1)), (.93, (1.0, .12, .026, 1))])
+    _link(m, tex, 'Vector', noise, 'Vector')
+    ramp = _ramp(m, [(.12, (.49, .012, .004, 1)), (.42, (.62, .023, .006, 1)), (.72, (.76, .039, .009, 1)), (.93, (.84, .055, .014, 1))])
     _link(m, noise, 'Fac', ramp, 'Fac')
     attribute = _node(m, 'ShaderNodeAttribute', 'Dimple halo mask')
     attribute.attribute_name = 'seed_halo'
@@ -92,7 +104,7 @@ def make_skin_material():
     micro = _node(m, 'ShaderNodeTexNoise', 'Skin micropores')
     micro.inputs['Scale'].default_value = 150
     micro.inputs['Detail'].default_value = 2
-    _link(m, tex, 'Object', micro, 'Vector')
+    _link(m, tex, 'Vector', micro, 'Vector')
     bump = _node(m, 'ShaderNodeBump')
     bump.inputs['Strength'].default_value = .19
     bump.inputs['Distance'].default_value = .007
@@ -105,39 +117,41 @@ def make_flesh_material():
     m = _mat('S_Strawberry_Cut_Flesh_Fibres_Core')
     if len(m.node_tree.nodes) > 2:
         return m
-    bs = _principled(m, (.94, .12, .07, 1), .27)
-    bs.inputs['Coat Weight'].default_value = .32
-    bs.inputs['Coat Roughness'].default_value = .16
-    bs.inputs['Subsurface Weight'].default_value = .12
-    bs.inputs['Subsurface Radius'].default_value = (1, .35, .18)
-    tex = _node(m, 'ShaderNodeTexCoord')
+    bs = _principled(m, (.69, .066, .044, 1), .28)
+    bs.inputs['Coat Weight'].default_value = .24
+    bs.inputs['Coat Roughness'].default_value = .22
+    bs.inputs['Subsurface Weight'].default_value = .035
+    bs.inputs['Subsurface Radius'].default_value = (.35, .10, .05)
+    tex = _rest_coordinates(m)
     sep = _node(m, 'ShaderNodeSeparateXYZ')
-    _link(m, tex, 'Object', sep, 'Vector')
+    _link(m, tex, 'Vector', sep, 'Vector')
     # Ellipsoidal white central pith, consistent on every planar cut.
     xx = _math(m, 'MULTIPLY', (sep, 'X'), (sep, 'X'))
     yy = _math(m, 'MULTIPLY', (sep, 'Y'), (sep, 'Y'))
     xy = _math(m, 'ADD', (xx, 0), (yy, 0))
-    xy = _math(m, 'MULTIPLY', (xy, 0), 16)
-    zz = _math(m, 'SUBTRACT', (sep, 'Z'), .42)
+    # The source's first transverse cap has an oval cream pith about one
+    # third of its height; the original R02 coefficient16 made it only21%.
+    xy = _math(m, 'MULTIPLY', (xy, 0), 6.6)
+    zz = _math(m, 'SUBTRACT', (sep, 'Z'), .25)
     zz = _math(m, 'MULTIPLY', (zz, 0), (zz, 0))
     rr = _math(m, 'ADD', (xy, 0), (zz, 0))
     rr = _math(m, 'SQRT', (rr, 0))
-    core = _ramp(m, [(.76, (1, 1, 1, 1)), (.90, (.6, .6, .6, 1)), (1.07, (0, 0, 0, 1))])
+    core = _ramp(m, [(.84, (1, 1, 1, 1)), (.95, (.82, .82, .82, 1)), (1.0, (0, 0, 0, 1))])
     _link(m, rr, 0, core, 'Fac')
     noise = _node(m, 'ShaderNodeTexNoise', 'Juice mottling')
-    noise.inputs['Scale'].default_value = 12
+    noise.inputs['Scale'].default_value = 7.5
     noise.inputs['Detail'].default_value = 3
-    _link(m, tex, 'Object', noise, 'Vector')
-    red = _ramp(m, [(.17, (.66, .024, .015, 1)), (.51, (.98, .12, .075, 1)), (.85, (1, .25, .16, 1))])
+    _link(m, tex, 'Vector', noise, 'Vector')
+    red = _ramp(m, [(.17, (.59, .048, .033, 1)), (.51, (.69, .066, .044, 1)), (.85, (.76, .082, .056, 1))])
     _link(m, noise, 'Fac', red, 'Fac')
     cells = _node(m, 'ShaderNodeTexVoronoi', 'Fine wet tissue cells')
     cells.feature = 'DISTANCE_TO_EDGE'
-    cells.inputs['Scale'].default_value = 56
-    _link(m, tex, 'Object', cells, 'Vector')
+    cells.inputs['Scale'].default_value = 110
+    _link(m, tex, 'Vector', cells, 'Vector')
     cellr = _ramp(m, [(0.0, (.92, .53, .38, 1)), (.022, (.98, .25, .17, 1)), (.055, (.80, .065, .037, 1))])
     _link(m, cells, 'Distance', cellr, 'Fac')
     tissue = _node(m, 'ShaderNodeMixRGB')
-    tissue.inputs[0].default_value = .20
+    tissue.inputs[0].default_value = .035
     _link(m, red, 'Color', tissue, 1)
     _link(m, cellr, 'Color', tissue, 2)
     # Radial vascular fibres are selected in the current cut plane, so a
@@ -146,15 +160,22 @@ def make_flesh_material():
     tr = _node(m, 'ShaderNodeVectorTransform')
     tr.vector_type = 'NORMAL'; tr.convert_from = 'WORLD'; tr.convert_to = 'OBJECT'
     _link(m, geo, 'Normal', tr, 'Vector')
+    # The corrected production pose bakes +90 degrees around X into mesh
+    # coordinates. Bring cut normals back to the authored rest-position frame.
+    inverse_bake = _node(m, 'ShaderNodeVectorRotate', 'INVERSE_X90_FRUIT_BAKE')
+    inverse_bake.rotation_type = 'AXIS_ANGLE'
+    inverse_bake.inputs['Axis'].default_value = (1, 0, 0)
+    inverse_bake.inputs['Angle'].default_value = -math.pi / 2
+    _link(m, tr, 'Vector', inverse_bake, 'Vector')
     ab = _node(m, 'ShaderNodeVectorMath'); ab.operation = 'ABSOLUTE'
-    _link(m, tr, 'Vector', ab, 0)
+    _link(m, inverse_bake, 'Vector', ab, 0)
     ns = _node(m, 'ShaderNodeSeparateXYZ'); _link(m, ab, 'Vector', ns, 'Vector')
     use_y = _math(m, 'GREATER_THAN', (ns, 'X'), (ns, 'Y'))
     inverse = _math(m, 'SUBTRACT', 1, (use_y, 0))
     hx = _math(m, 'MULTIPLY', (sep, 'X'), (inverse, 0))
     hy = _math(m, 'MULTIPLY', (sep, 'Y'), (use_y, 0))
     hh = _math(m, 'ADD', (hx, 0), (hy, 0))
-    vz = _math(m, 'SUBTRACT', (sep, 'Z'), .30)
+    vz = _math(m, 'SUBTRACT', (sep, 'Z'), .25)
     angle_side = _math(m, 'ARCTAN2', (vz, 0), (hh, 0))
     angle_top = _math(m, 'ARCTAN2', (sep, 'Y'), (sep, 'X'))
     major = _math(m, 'MAXIMUM', (ns, 'X'), (ns, 'Y'))
@@ -163,23 +184,25 @@ def make_flesh_material():
     ascale = _math(m, 'MULTIPLY', (angle_side, 0), (not_top, 0))
     bscale = _math(m, 'MULTIPLY', (angle_top, 0), (top, 0))
     angle = _math(m, 'ADD', (ascale, 0), (bscale, 0))
-    angle = _math(m, 'MULTIPLY', (angle, 0), 19.0)
+    angle = _math(m, 'MULTIPLY', (angle, 0), 13.0)
+    waviness = _math(m, 'MULTIPLY', (noise, 'Fac'), .22)
+    angle = _math(m, 'ADD', (angle, 0), (waviness, 0))
     ray = _math(m, 'SINE', (angle, 0))
     ray = _math(m, 'ABSOLUTE', (ray, 0))
-    ray = _math(m, 'LESS_THAN', (ray, 0), .026)
-    ray = _math(m, 'MULTIPLY', (ray, 0), .55)
+    ray = _math(m, 'LESS_THAN', (ray, 0), .035)
+    ray = _math(m, 'MULTIPLY', (ray, 0), .70)
     fibred = _node(m, 'ShaderNodeMixRGB', 'Fine pale radial vascular strands')
     _link(m, ray, 0, fibred, 0)
     _link(m, tissue, 0, fibred, 1)
-    fibred.inputs[2].default_value = (1.0, .68, .48, 1)
+    fibred.inputs[2].default_value = (.96, .72, .56, 1)
     mix = _node(m, 'ShaderNodeMixRGB', 'Cream pith into red flesh')
     _link(m, core, 'Color', mix, 0)
     _link(m, fibred, 0, mix, 1)
-    mix.inputs[2].default_value = (.96, .72, .55, 1)
+    mix.inputs[2].default_value = (.92, .79, .68, 1)
     _link(m, mix, 0, bs, 'Base Color')
     bump = _node(m, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .20
-    bump.inputs['Distance'].default_value = .004
+    bump.inputs['Strength'].default_value = .08
+    bump.inputs['Distance'].default_value = .0015
     _link(m, cells, 'Distance', bump, 'Height')
     _link(m, bump, 'Normal', bs, 'Normal')
     return m
@@ -204,6 +227,8 @@ def _normal(theta, phi):
 def _mesh_obj(name, verts, faces, material, root=None, smooth=True):
     mesh = bpy.data.meshes.new(name + '_Mesh')
     mesh.from_pydata(verts, [], faces)
+    rest = mesh.attributes.new('strawberry_rest_position', 'FLOAT_VECTOR', 'POINT')
+    rest.data.foreach_set('vector', [component for point in verts for component in point])
     mesh.materials.append(material)
     mesh.update()
     obj = bpy.data.objects.new(name, mesh)
@@ -251,8 +276,8 @@ def build_strawberry():
             p = _surface(theta, phi)
             nrm = _normal(theta, phi)
             nearest, _, d = kd.find(p)
-            dimple = -.033 * math.exp(-(d / .044) ** 2)
-            rim = .0065 * math.exp(-((d - .060) / .018) ** 2)
+            dimple = -.036 * math.exp(-(d / .049) ** 2)
+            rim = .011 * math.exp(-((d - .062) / .019) ** 2)
             p += nrm * (dimple + rim)
             verts.append(tuple(p))
             halos.append(.24 * math.exp(-((d - .043) / .027) ** 2))
@@ -267,22 +292,22 @@ def build_strawberry():
         attr.data[i].value = value
     # Achenes are one mesh, separate connected islands, convenient for bisection.
     seedmat = _mat('S_Achenes_Warm_Yellow')
-    sbs = _principled(seedmat, (.72, .44, .12, 1), .31)
-    sbs.inputs['Coat Weight'].default_value = .20
+    sbs = _principled(seedmat, (.83, .59, .23, 1), .29)
+    sbs.inputs['Coat Weight'].default_value = .14
     sv, sf = [], []
     for p, nrm, th, ph, scale in seeds:
         tangent = (_surface(th+.005, ph)-_surface(th-.005, ph)).normalized()
         across = tangent.cross(nrm).normalized()
-        center = p - nrm * .010
+        center = p - nrm * .022
         start = len(sv)
         for lat in range(7):
             aa = math.pi * lat / 6
             for lon in range(10):
                 bb = 2 * math.pi * lon / 10
                 taper = .79 + .21 * math.sin(aa)
-                q = center + tangent * (math.cos(aa)*.034*scale)
-                q += across * (math.sin(aa)*math.cos(bb)*.015*scale*taper)
-                q += nrm * (math.sin(aa)*math.sin(bb)*.0105*scale)
+                q = center + tangent * (math.cos(aa)*.0265*scale)
+                q += across * (math.sin(aa)*math.cos(bb)*.0185*scale*taper)
+                q += nrm * (math.sin(aa)*math.sin(bb)*.010*scale)
                 sv.append(tuple(q))
         for lat in range(6):
             for lon in range(10):
@@ -315,15 +340,20 @@ def build_strawberry():
     calyx.data.materials.append(flesh)
     solid = calyx.modifiers.new('Leaf thickness', 'SOLIDIFY'); solid.thickness=.008
     sub = calyx.modifiers.new('Soft leaf form', 'SUBSURF'); sub.levels=1; sub.render_levels=1
-    # Short bent green stem, native connected tube.
+    # Source opening has a long, almost screen-horizontal green cylinder.
+    # Native +Y lean becomes +Z after the agreed +X90 bake, countering the
+    # camera's downward view while the authored +Z axis projects screen-left.
     stemv, stemf = [], []
+    stem_axis = Vector((.025, .18, .70)).normalized()
+    stem_u = stem_axis.cross(Vector((0, 1, 0))).normalized()
+    stem_v = stem_axis.cross(stem_u).normalized()
     for k in range(9):
         u=k/8
-        x=.13*u*u; y=.055*math.sin(u*math.pi); z=1.17+.45*u
-        rad=.05*(1-.37*u)
+        center = Vector((.025*u, .18*u, 1.17+.70*u))
+        rad=.075*(1-.03*u)
         for j in range(10):
             ph=j*2*math.pi/10
-            stemv.append((x+rad*math.cos(ph),y+rad*math.sin(ph),z))
+            stemv.append(tuple(center+rad*(stem_u*math.cos(ph)+stem_v*math.sin(ph))))
     for k in range(8):
         for j in range(10):
             a=k*10+j;b=k*10+(j+1)%10;stemf.append((a,b,b+10,a+10))
@@ -332,8 +362,13 @@ def build_strawberry():
     stem.data.materials.append(flesh)
     return {'root': root, 'objects': [body, achenes, calyx, stem],
             'body':body, 'flesh_material':flesh,
-            'bounds':((-1.04,-1.04,-1.40),(1.04,1.04,1.62)),
+            'bounds':((-1.04,-1.04,-1.40),(1.04,1.04,1.90)),
             'body_bounds':((-1.04,-1.04,-1.40),(1.04,1.04,1.20)),
+            # Actual native mesh union before the R03 stem extension. Root
+            # preserves this framing for previous==0, so camera and first
+            # slicing plane remain identical to the verified two-key fit.
+            'framing_bounds':((-0.9894347190856934,-1.0087015628814697,-1.399999976158142),
+                              (1.0184288024902344,0.9968276619911194,1.6200000047683716)),
             'seed_count':len(seeds)}
 
 

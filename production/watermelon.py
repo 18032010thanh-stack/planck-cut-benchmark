@@ -3,10 +3,57 @@ import bpy,math,random
 from common import empty,mat,sphere
 
 def skin():
- m=mat('W_Green_Striped_Rind',(.18,.35,.025,1),.24);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');p.inputs['Coat Weight'].default_value=.4;p.inputs['Coat Roughness'].default_value=.15
- tc=n.new('ShaderNodeTexCoord');s=n.new('ShaderNodeSeparateXYZ');l.new(tc.outputs['Object'],s.inputs[0]);a=n.new('ShaderNodeMath');a.operation='ARCTAN2';l.new(s.outputs['Y'],a.inputs[0]);l.new(s.outputs['Z'],a.inputs[1]);mul=n.new('ShaderNodeMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=9;l.new(a.outputs[0],mul.inputs[0])
- no=n.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=6;no.inputs['Detail'].default_value=4;l.new(tc.outputs['Object'],no.inputs[0]);nm=n.new('ShaderNodeMath');nm.operation='MULTIPLY';nm.inputs[1].default_value=2.4;l.new(no.outputs['Fac'],nm.inputs[0]);add=n.new('ShaderNodeMath');add.operation='ADD';l.new(mul.outputs[0],add.inputs[0]);l.new(nm.outputs[0],add.inputs[1]);sin=n.new('ShaderNodeMath');sin.operation='SINE';l.new(add.outputs[0],sin.inputs[0]);r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.04;r.color_ramp.elements[0].color=(.023,.073,.006,1);r.color_ramp.elements[1].position=.2;r.color_ramp.elements[1].color=(.4,.54,.057,1);l.new(sin.outputs[0],r.inputs[0]);l.new(r.outputs[0],p.inputs['Base Color'])
- micro=n.new('ShaderNodeTexNoise');micro.inputs['Scale'].default_value=190;micro.inputs['Detail'].default_value=3;l.new(tc.outputs['Object'],micro.inputs[0]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.13;b.inputs['Distance'].default_value=.0035;l.new(micro.outputs['Fac'],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal']);return m
+ """Muted olive rind, irregular light-green bands and restrained soft gloss.
+
+ R03 values respond to the actual GitHub R02 image: its light stripes were
+ strongly yellow-green and its dark stripes nearly black.  The supplied
+ reference has a quieter olive palette with visible warm red/blue components.
+ Stable source coordinates are supplied by the controller during slicing.
+ """
+ m=mat('W_Green_Striped_Rind',(.24,.29,.075,1),.31)
+ n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+ p.inputs['IOR'].default_value=1.43
+ p.inputs['Coat Weight'].default_value=.22
+ p.inputs['Coat Roughness'].default_value=.27
+ tc=n.new('ShaderNodeTexCoord');s=n.new('ShaderNodeSeparateXYZ')
+ l.new(tc.outputs['Object'],s.inputs[0])
+ angle=n.new('ShaderNodeMath');angle.operation='ARCTAN2';angle.name='Longitude around fruit long axis'
+ l.new(s.outputs['Y'],angle.inputs[0]);l.new(s.outputs['Z'],angle.inputs[1])
+ longitude=n.new('ShaderNodeMath');longitude.operation='MULTIPLY';longitude.inputs[1].default_value=9
+ l.new(angle.outputs[0],longitude.inputs[0])
+ coarse=n.new('ShaderNodeTexNoise');coarse.name='Irregular natural stripe boundaries'
+ coarse.inputs['Scale'].default_value=6;coarse.inputs['Detail'].default_value=3;coarse.inputs['Roughness'].default_value=.69
+ l.new(tc.outputs['Object'],coarse.inputs['Vector'])
+ coarse_amp=n.new('ShaderNodeMath');coarse_amp.operation='MULTIPLY';coarse_amp.inputs[1].default_value=2.35
+ l.new(coarse.outputs['Fac'],coarse_amp.inputs[0])
+ fine=n.new('ShaderNodeTexNoise');fine.name='Fine serrated rind boundary'
+ fine.inputs['Scale'].default_value=34;fine.inputs['Detail'].default_value=2;fine.inputs['Roughness'].default_value=.67
+ l.new(tc.outputs['Object'],fine.inputs['Vector'])
+ fine_amp=n.new('ShaderNodeMath');fine_amp.operation='MULTIPLY';fine_amp.inputs[1].default_value=.58
+ l.new(fine.outputs['Fac'],fine_amp.inputs[0])
+ bend=n.new('ShaderNodeMath');bend.operation='ADD';l.new(coarse_amp.outputs[0],bend.inputs[0]);l.new(fine_amp.outputs[0],bend.inputs[1])
+ add=n.new('ShaderNodeMath');add.operation='ADD';l.new(longitude.outputs[0],add.inputs[0]);l.new(bend.outputs[0],add.inputs[1])
+ sine=n.new('ShaderNodeMath');sine.operation='SINE';l.new(add.outputs[0],sine.inputs[0])
+ norm=n.new('ShaderNodeMath');norm.operation='MULTIPLY_ADD';norm.inputs[1].default_value=.5;norm.inputs[2].default_value=.5
+ l.new(sine.outputs[0],norm.inputs[0])
+ ramp=n.new('ShaderNodeValToRGB');ramp.name='Muted olive and pale green reference bands'
+ ramp.color_ramp.interpolation='EASE'
+ ramp.color_ramp.elements[0].position=.385;ramp.color_ramp.elements[0].color=(.045,.074,.012,1)
+ ramp.color_ramp.elements[1].position=.435;ramp.color_ramp.elements[1].color=(.330,.380,.100,1)
+ l.new(norm.outputs[0],ramp.inputs['Fac'])
+ micro=n.new('ShaderNodeTexNoise');micro.name='Natural tiny rind mottling'
+ micro.inputs['Scale'].default_value=190;micro.inputs['Detail'].default_value=2;micro.inputs['Roughness'].default_value=.6
+ l.new(tc.outputs['Object'],micro.inputs['Vector'])
+ speckle=n.new('ShaderNodeValToRGB');speckle.name='Subtle rind flecks'
+ speckle.color_ramp.elements[0].position=.2;speckle.color_ramp.elements[0].color=(.76,.79,.73,1)
+ speckle.color_ramp.elements[1].position=.8;speckle.color_ramp.elements[1].color=(1,1,1,1)
+ l.new(micro.outputs['Fac'],speckle.inputs['Fac'])
+ mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.6
+ l.new(ramp.outputs['Color'],mix.inputs[1]);l.new(speckle.outputs['Color'],mix.inputs[2]);l.new(mix.outputs['Color'],p.inputs['Base Color'])
+ bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.09;bump.inputs['Distance'].default_value=.002
+ l.new(micro.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
+ m['revision']='R03 actual-image QA: muted olive color, broad gloss, fine natural band edges'
+ return m
 
 def flesh():
  m=mat('W_Red_Wet_Flesh_White_Pith',(.65,.045,.025,1),.27);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');p.inputs['Subsurface Weight'].default_value=.11;p.inputs['Coat Weight'].default_value=.28

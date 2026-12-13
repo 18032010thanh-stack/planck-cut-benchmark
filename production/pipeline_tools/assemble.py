@@ -74,7 +74,9 @@ def main():
         cmd += ['-map', '0:v:0', '-an']
     cfg = plan['config']
     expected = cfg['films'][a.film]['total_frames']
-    cmd += ['-c:v', 'copy', '-t', format(expected / cfg['fps'], '.10f'), '-movflags', '+faststart', str(a.out)]
+    # The input chunks already have exact checked video coverage. Preserve the
+    # entire supplied audio track, including its short original tail after video.
+    cmd += ['-c:v', 'copy', '-movflags', '+faststart', str(a.out)]
     subprocess.run(cmd, check=True, timeout=600)
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-show_streams',
                                                '-show_format', '-of', 'json', str(a.out)]))
@@ -89,6 +91,7 @@ def main():
               'frames': expected, 'fps': cfg['fps'], 'video_duration_seconds': expected / cfg['fps'],
               'chunks': [{k: str(v) if isinstance(v, Path) else v for k, v in x.items() if k != 'frames'} for x in chunks],
               'audio_source_sha256': sha(a.audio_source) if a.audio_source else None,
+              'audio_policy': 'Copy the complete supplied track without truncating its original tail' if a.audio_source else 'No audio supplied',
               'file_sha256': sha(a.out), 'bytes': a.out.stat().st_size, 'probe': probe, 'mux_argv': cmd}
     a.out.with_suffix('.receipt.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'film': a.film, 'frames': expected, 'technical_status': 'PASS',

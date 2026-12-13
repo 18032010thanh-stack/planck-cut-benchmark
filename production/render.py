@@ -11,7 +11,8 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from common import empty,mat,emission,mesh,cube,light,look_at
 from hud import HUD,linear
-from fruit_strawberry import build_strawberry,build_macro_environment
+from fruit_strawberry import build_strawberry
+from environment import build_macro_environment
 from watermelon import build_watermelon
 from micro_assets import build_micro,set_material_detail
 
@@ -23,6 +24,9 @@ STAGES={
 'strawberry':[(0,'A STRAWBERRY','fruit','#ff6060'),(6,'JUICY FLESH','tissue','#ff6060'),(18,'SMALLER THAN A SEED','cells','#ff6060'),(21,'PLANT CELLS','cells','#ffd65a'),(30,'THINNER THAN A HAIR','cells','#ffd65a'),(33,'THE CELL WALL','cells','#ffd65a'),(45,'INSIDE THE WALL','cell_wall','#ffd65a'),(54,'CELLULOSE FIBERS','cellulose','#ffd65a'),(63,'CHAINS OF SUGAR','molecules','#74d6f6'),(72,'SUGAR MOLECULES','molecules','#74d6f6'),(84,'ONE CARBON ATOM','atom','#74d6f6'),(99,'ALMOST EMPTY SPACE','atom','#74d6f6'),(126,'THE NUCLEUS','nucleus','#c0a9ff'),(132,'ONE PROTON','nucleus','#c0a9ff'),(135,'QUARKS AND GLUONS','quarks','#c0a9ff'),(147,'ZOOMING INTO A QUARK','quarks','#c0a9ff'),(177,"NOBODY KNOWS\nWHAT'S DOWN HERE",'unknown','#c0a9ff'),(294,'QUANTUM FOAM?','planck','#78e4ff')]}
 
 def smooth(x):x=max(0,min(1,x));return x*x*(3-2*x)
+def round_particle(ob):
+ role=ob.get('micro_role','')
+ return role.startswith('atom_') or role in ('nucleon','single_nucleon','emerging_nucleon')
 def size_text(film,count):
  # Each displayed size changes only after all three orthogonal axes are cut.
  m=(.04 if film=='strawberry' else .32)/2**(int(count)//3)
@@ -72,13 +76,15 @@ class Timeline:
    if tag=='cell_wall' and c<(45 if self.film=='strawberry' else 54):asset='cell_wall_early'
    if tag=='nucleus':
     nucleus_start=126 if self.film=='strawberry' else 135
-    asset='proton' if c>=nucleus_start+3 else 'nucleus'
+    asset='proton' if c>=nucleus_start+1 else 'nucleus'
    stage=(current_label['count'],current_label['label'],asset,current_label['color'])
   return c,p,stage
 
 class Film:
  def __init__(self,args):
   self.args=args;self.film=args.film;self.timeline=Timeline(args.film);self.sources={};self.slices=[];self.current_key=None;self.camera_fit=json.loads((ROOT/'camera_fit.json').read_text())['camera'] if (ROOT/'camera_fit.json').exists() else None;self.camera_keys=json.loads((ROOT/'camera_keyframes.json').read_text())['frames'] if (ROOT/'camera_keyframes.json').exists() else []
+  if self.film=='strawberry' and (ROOT/'camera_strawberry.json').exists():
+   self.camera_keys=[self.camera_keys[0]]+json.loads((ROOT/'camera_strawberry.json').read_text())['frames']
   bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
   s=bpy.context.scene;s.render.engine='BLENDER_EEVEE_NEXT' if args.engine=='eevee' else 'CYCLES';s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=args.resolution_percentage;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='8';s.render.image_settings.compression=15;s.render.fps=60;s.render.fps_base=1;s.render.film_transparent=False;s.render.use_file_extension=True;s.render.use_compositing=False;s.render.use_sequencer=False
   s.view_settings.view_transform='Standard';s.view_settings.look='None';s.view_settings.exposure=0;s.view_settings.gamma=1
@@ -94,22 +100,35 @@ class Film:
   self.fill=light('Right_Reflection',(4.7,-1.2,3.4),400,(.78,.9,1),3.0)
   self.rim=light('Rear_Rim',(-2,4,3),800,(.66,.84,1),3)
   self.front=light('Small_Glossy_Reflection',(1,-5,5.2),95,(1,1,1),.65)
-  self.environment=build_macro_environment()
+  self.environment=build_macro_environment(self.film)
+  self.opening_keys=json.loads((ROOT/'opening_camera.json').read_text()).get(self.film,{}).get('camera_keys',[]) if (ROOT/'opening_camera.json').exists() else []
   self.bg=self.background()
   self.bokeh=[]
-  for i,(x,y,r) in enumerate([(.28,.11,.045),(.56,.04,.04),(.80,.10,.04),(.62,.23,.025)]):self.bokeh.append(self.bokeh_disc(i,x,y,r))
-  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF')
+  for i,(x,y,r) in enumerate([(636/1080,109/1920,57/1080),(840/1080,110/1920,52/1080),(499/1080,250/1920,65/1080),(599/1080,403/1920,58/1080)]):self.bokeh.append(self.bokeh_disc(i,x,y,r))
+  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.ghost=empty('PREVIOUS_DISCARDED_HALF');self.ghost_slices=[];self.ghost_key=None
  def background(self):
   m=bpy.data.materials.new('BACKGROUND_GRADIENT');m.use_nodes=True;n=m.node_tree.nodes;n.clear();t=n.new('ShaderNodeTexCoord');sep=n.new('ShaderNodeSeparateXYZ');r=n.new('ShaderNodeValToRGB');r.name='GRADIENT';r.color_ramp.elements[0].color=(.004,.001,.01,1);r.color_ramp.elements[1].color=(.003,.024,.065,1);e=n.new('ShaderNodeEmission');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links;l.new(t.outputs['Generated'],sep.inputs[0]);l.new(sep.outputs['Y'],r.inputs[0]);l.new(r.outputs[0],e.inputs[0]);l.new(e.outputs[0],out.inputs[0]);o=mesh('INFINITE_BACKGROUND',[(-15,-30,0),(15,-30,0),(15,30,0),(-15,30,0)],[(0,1,2,3)],m,self.cam);o.location=(0,0,-35);self.bg_ramp=r;return o
  def bokeh_disc(self,i,x,y,radius):
-  # Smooth radial emission disk is a physical out-of-focus practical-light shape.
-  m=bpy.data.materials.new('BOKEH_%d'%i);m.use_nodes=True;n=m.node_tree.nodes;n.clear();tc=n.new('ShaderNodeTexCoord');v=n.new('ShaderNodeVectorMath');v.operation='DISTANCE';v.inputs[1].default_value=(.5,.5,0);r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.37;r.color_ramp.elements[0].color=(.68,.59,.44,1);r.color_ramp.elements[1].position=.5;r.color_ramp.elements[1].color=(.038,.023,.012,1);e=n.new('ShaderNodeEmission');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links;l.new(tc.outputs['Generated'],v.inputs[0]);l.new(v.outputs['Value'],r.inputs[0]);l.new(r.outputs[0],e.inputs[0]);l.new(e.outputs[0],out.inputs[0]);o=mesh('BOKEH_%d'%i,[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],m,self.cam);o.location=((x-.5)*17.4,(.5-y)*30.9,-29);o.scale=(radius*17.4,radius*17.4,1);return o
+  m=bpy.data.materials.new('BOKEH_%d'%i);m.use_nodes=True;n=m.node_tree.nodes;n.clear()
+  tc=n.new('ShaderNodeTexCoord');v=n.new('ShaderNodeVectorMath');v.operation='DISTANCE';v.inputs[1].default_value=(.5,.5,0)
+  r=n.new('ShaderNodeValToRGB');r.color_ramp.interpolation='EASE';r.color_ramp.elements[0].position=.30;r.color_ramp.elements[0].color=(1,1,1,1);r.color_ramp.elements[1].position=.5;r.color_ramp.elements[1].color=(0,0,0,1)
+  e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(.68,.62,.53,1)
+  tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links
+  l.new(tc.outputs['Generated'],v.inputs[0]);l.new(v.outputs['Value'],r.inputs[0]);l.new(r.outputs[0],mix.inputs[0]);l.new(tr.outputs[0],mix.inputs[1]);l.new(e.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],out.inputs[0]);m.surface_render_method='DITHERED'
+  o=mesh('BOKEH_%d'%i,[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],m,self.cam)
+  o['screen_x']=x;o['screen_y']=y;o['screen_radius']=radius
+  return o
  def make_knife(self):
   m=mat('BRUSHED_STEEL_KNIFE',(.55,.58,.61,1),.22,.86);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');tex=n.new('ShaderNodeTexCoord');mp=n.new('ShaderNodeVectorMath');mp.operation='MULTIPLY';mp.inputs[1].default_value=(2,500,130);no=n.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=6;no.inputs['Detail'].default_value=2;l.new(tex.outputs['Generated'],mp.inputs[0]);l.new(mp.outputs[0],no.inputs[0]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.28;b.inputs['Distance'].default_value=.003;l.new(no.outputs['Fac'],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal']);o=cube('STEEL_CUTTING_BLADE',(8,.88,.027),material=m,bevel=.012);return o
  def make_beam(self):return cube('LIGHT_CUTTER',(8,.055,.022),material=emission('CYAN_CUTTER',(.55,.88,.87),1.15),bevel=.004)
+ def make_late_beam(self):
+  m=bpy.data.materials.new('LATE_PURPLE_SOFT_LIGHT_CUTTER');m.use_nodes=True;ns=m.node_tree.nodes;ns.clear();ls=m.node_tree.links
+  tc=ns.new('ShaderNodeTexCoord');sep=ns.new('ShaderNodeSeparateXYZ');ramp=ns.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].position=.02;ramp.color_ramp.elements[0].color=(0,0,0,1);ramp.color_ramp.elements[1].position=1;ramp.color_ramp.elements[1].color=(.9,.9,.9,1);e=ramp.color_ramp.elements.new(.80);e.color=(.12,.12,.12,1)
+  emit=ns.new('ShaderNodeEmission');emit.inputs[0].default_value=(.78,.72,.96,1);tr=ns.new('ShaderNodeBsdfTransparent');mix=ns.new('ShaderNodeMixShader');out=ns.new('ShaderNodeOutputMaterial');ls.new(tc.outputs['Generated'],sep.inputs[0]);ls.new(sep.outputs['Y'],ramp.inputs[0]);ls.new(ramp.outputs[0],mix.inputs[0]);ls.new(tr.outputs[0],mix.inputs[1]);ls.new(emit.outputs[0],mix.inputs[2]);ls.new(mix.outputs[0],out.inputs[0]);m.surface_render_method='DITHERED'
+  return cube('SOFT_LATE_CUTTER',(8,.34,.005),material=m)
  def source(self,stage):
   if stage not in self.sources:
-   if stage in ('proton','empty','quark_zoom','cell_wall_early'):
+   if stage in ('proton','empty','quark_zoom','cell_wall_early','chains_transition'):
     from micro_variants import build_variant
     h=build_variant(stage,self.film)
    else:h=(build_strawberry() if self.film=='strawberry' else build_watermelon()) if stage=='fruit' else build_micro(stage,self.film)
@@ -141,8 +160,9 @@ class Film:
     values=[]
     for v in coords:values.extend(tuple((v[i]-lo[i])/max(1e-8,hi[i]-lo[i]) for i in range(3)) if generated else tuple(v))
     a.data.foreach_set('vector',values)
-  m.transform(ob.matrix_local)
-  if stage=='fruit'  and self.film=='strawberry':m.transform(Matrix.Rotation(math.pi/2,4,'Y'))
+  m.transform(ob.matrix_basis)
+  if stage=='fruit':
+   m.transform(Matrix.Rotation(math.pi/2,4,'X' if self.film=='strawberry' else 'Z'))
   return m
  def clip(self,m,axis,pos,keep_negative=True):
   bm=bmesh.new();bm.from_mesh(m)
@@ -159,23 +179,44 @@ class Film:
    m=o.data;bpy.data.objects.remove(o,do_unlink=True)
    if m.users==0:bpy.data.meshes.remove(m)
   self.slices=[]
- def prepare(self,stage,count,final=False):
-  key=(stage, count if stage in ('fruit','molecules') else (count-1)%3,final)
+ def prepare(self,stage,count,final=False,force_cut=False):
+  key=(stage, count if stage in ('fruit','molecules','chains_transition') else (count-1)%3,final,force_cut)
   if key==self.current_key:return
   self.delete_slices();self.current_key=key;h=self.source(stage)
   molecule_start=72 if self.film=='strawberry' else 81
-  stage_reset=stage=='molecules' and count==molecule_start
-  previous=0 if stage_reset else max(0,count-1);axis=([1,0,2][previous%3] if stage=='fruit' and self.film=='watermelon' else previous%3)
-  keep_negative=(axis!=1) if stage!='fruit' else ((previous<3)!=(axis==(0 if self.film=='watermelon' else 1)))
+  stage_reset=stage in ('molecules','chains_transition') and count==molecule_start and not force_cut
+  previous=0 if stage_reset else max(0,count-1);axis=[1,0,2][previous%3]
+  keep_negative=(axis!=1) if stage!='fruit' else ((previous<3)!=(axis==1))
   originals=[]
   for src in h['objects']:
    m=self.baked_mesh(src,stage)
-   if stage=='molecules' and src.get('micro_role','').startswith('atom_'):
+   particle=round_particle(src);atom_particle=src.get('micro_role','').startswith('atom_')
+   if stage in ('molecules','chains_transition') and atom_particle:
     growth=2**max(0,(count-molecule_start-1)//3)
     m.transform(Matrix.Scale(growth,4))
-   if stage in ('nucleus','proton','empty') and src.get('micro_role') in ('nucleon','proton','nucleus','particle','single_nucleon','emerging_nucleon'):
+   if stage=='chains_transition' and atom_particle and count<(70 if self.film=='strawberry' else 79):
     lo=Vector((-1,-1,-1));hi=Vector((1,1,1))
-    for ax in range(previous%3):
+    for ax in [1,0,2][:previous%3]:
+     if ax==1:lo[ax]=0
+     else:hi[ax]=0
+    middle=(hi[axis]+lo[axis])/2
+    if keep_negative:hi[axis]=middle
+    else:lo[axis]=middle
+    center=Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3)))
+    mapped=(lo+hi)/2+Vector(tuple(center[i]*(hi[i]-lo[i])/2 for i in range(3)));radius_scale=min(hi-lo)/2
+    for v in m.vertices:v.co=mapped+(v.co-center)*radius_scale
+   if particle:
+    center=Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3)))
+    m['particle_center']=tuple(center)
+   if stage in ('nucleus','proton','empty') and src.get('micro_role') in ('nucleon','proton','nucleus','particle','single_nucleon','emerging_nucleon'):
+    if stage=='nucleus':
+     for v in m.vertices:v.co=v.co*1.13539397+Vector((.14704356,-.11534128,-.33329836))
+    if stage=='proton':
+     growth=2**max(0,(count-(127 if self.film=='strawberry' else 136))//3)
+     center=Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3)))
+     for v in m.vertices:v.co=center+(v.co-center)*growth
+    lo=Vector((-1,-1,-1));hi=Vector((1,1,1))
+    for ax in [1,0,2][:previous%3]:
      if ax==1:lo[ax]=0
      else:hi[ax]=0
     middle=(hi[axis]+lo[axis])/2
@@ -183,21 +224,30 @@ class Film:
     else:lo[axis]=middle
     sz=min(hi-lo)/2;ctr=(lo+hi)/2
     m.transform(Matrix.Translation(ctr)@Matrix.Scale(sz,4))
+    m['particle_center']=tuple(Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3))))
    if stage=='fruit':
     # Successive planes move toward the center after the first octant.
     for k in range(min(previous,8)):
      if not m.vertices:break
-     ax=[1,0,2][k%3] if self.film=='watermelon' else k%3
+     ax=[1,0,2][k%3]
      # Body is the geometric authority for identical planes across seed meshes.
-     bnd=self.fruit_planes[k];self.clip(m,ax,bnd,(k<3)!=(ax==(0 if self.film=='watermelon' else 1)))
+     bnd=self.fruit_planes[k];self.clip(m,ax,bnd,(k<3)!=(ax==1))
+   elif particle:
+    center=Vector(m['particle_center'])
+    if (atom_particle and any(abs(v)>1 for v in center)) or any((center[ax]>0 if ax!=1 else center[ax]<0) for ax in [1,0,2][:0 if final else previous%3]):
+     bpy.data.meshes.remove(m);continue
    else:
-    for ax in range(0 if final else previous%3):self.clip(m,ax,0,ax!=1)
+    for ax in [1,0,2][:0 if final else previous%3]:self.clip(m,ax,0,ax!=1)
    originals.append((src,m))
   points=[v.co.copy() for src,m in originals for v in m.vertices]
+  if stage=='fruit' and previous==0 and h.get('framing_bounds'):
+   import itertools
+   rotation=Matrix.Rotation(math.pi/2,4,'X' if self.film=='strawberry' else 'Z')
+   points=[rotation@Vector(p) for p in itertools.product(*zip(*h['framing_bounds']))]
   if stage!='fruit':
    lowbox=[-1.,-1.,-1.];highbox=[1.,1.,1.]
    if not final:
-    for ax in range(previous%3):
+    for ax in [1,0,2][:previous%3]:
      if ax==1:lowbox[ax]=0.
      else:highbox[ax]=0.
    points=[Vector(lowbox),Vector(highbox)]
@@ -215,14 +265,29 @@ class Film:
     cage_material=m.materials[0] if m.materials else None;bpy.data.meshes.remove(m);continue
    halves=[(self.retain,keep_negative),(self.discard,not keep_negative)] if not iswhole else [(self.retain,keep_negative)]
    for parent,negative in halves:
+    if round_particle(src) and not iswhole:
+     particle_center=Vector(m['particle_center'])
+     if (particle_center[axis]<=cut)!=negative:continue
     part=m.copy()
-    if not iswhole:self.clip(part,axis,cut,negative)
+    if not iswhole and not round_particle(src):self.clip(part,axis,cut,negative)
     if not part.vertices:bpy.data.meshes.remove(part);continue
     part.transform(Matrix.Translation(-center));part.transform(Matrix.Diagonal((scale,scale,scale,1)))
     o=bpy.data.objects.new(src.name+('_keep' if negative else '_remove'),part);bpy.context.collection.objects.link(o);o.parent=parent;self.slices.append(o)
+    if stage=='chains_transition' and src.get('chain_component') in ('fiber','atoms'):
+     from micro_variants import clone_chain_material
+     half='retained' if parent==self.retain else 'discarded'
+     o['chain_component']=src['chain_component'];o['chain_half']=half
+     for mi,material in enumerate(part.materials):
+      mk=(material.name,half)
+      if mk not in self.chain_materials:self.chain_materials[mk]=clone_chain_material(material,half)
+      part.materials[mi]=self.chain_materials[mk]
     for mod in src.modifiers:
      if mod.type=='BEVEL':
       md=o.modifiers.new(mod.name,'BEVEL');md.width=mod.width*scale;md.segments=mod.segments
+    if stage=='proton' and src.get('micro_role')=='single_nucleon' and parent==self.retain:
+     companion=part.copy();mid=Vector(tuple((min(v.co[i] for v in companion.vertices)+max(v.co[i] for v in companion.vertices))/2 for i in range(3)))
+     for v in companion.vertices:v.co=mid+(v.co-mid)*.957234221
+     upper=bpy.data.objects.new('DEPARTING_WHOLE_NUCLEON',companion);bpy.context.collection.objects.link(upper);upper.parent=self.retain;upper['secondary_nucleon']=True;self.slices.append(upper)
    bpy.data.meshes.remove(m)
   if cage_material:
    for parent,negative in ([(self.retain,keep_negative)] if iswhole else [(self.retain,keep_negative),(self.discard,not keep_negative)]):
@@ -233,6 +298,29 @@ class Film:
     lo=(lo-center)*scale;hi=(hi-center)*scale
     self.slices.append(self.make_cage(lo,hi,cage_material,parent))
   self.iswhole=iswhole
+  retained_low=low.copy();retained_high=high.copy()
+  if not iswhole:
+   if keep_negative:retained_high[axis]=cut
+   else:retained_low[axis]=cut
+  self.retained_box=((retained_low-center)*scale,(retained_high-center)*scale)
+ def prepare_previous_fragment(self,stage,count,phase,final):
+  active=not final and stage!='fruit' and count>=12 and count<280 and count%3==1 and phase<.80
+  if not active:
+   for ob in self.ghost_slices:ob.hide_render=True
+   return
+  key=(stage,count-1)
+  if key!=self.ghost_key:
+   for ob in self.ghost_slices:
+    data=ob.data;bpy.data.objects.remove(ob,do_unlink=True)
+    if data.users==0:bpy.data.meshes.remove(data)
+   self.ghost_slices=[]
+   self.prepare(stage,count-1,force_cut=True)
+   for ob in list(self.slices):
+    if ob.parent==self.discard:
+     ob.parent=self.ghost;self.ghost_slices.append(ob);self.slices.remove(ob)
+   self.ghost_key=key;self.current_key=None
+  self.ghost.scale=(2**(1/3),)*3;self.ghost.location=(0,0,1.15+4.5*phase**1.5);self.ghost.rotation_euler=(0,.05*phase,0)
+  for ob in self.ghost_slices:ob.hide_render=False
  def make_cage(self,lo,hi,material,parent):
   import itertools
   corners=[Vector(q) for q in itertools.product(*[(lo[i],hi[i]) for i in range(3)])];verts=[];faces=[]
@@ -247,13 +335,28 @@ class Film:
  def init_fruit_planes(self):
   h=self.source('fruit');body=h['body'];m=self.baked_mesh(body,'fruit');self.fruit_planes=[]
   for k in range(8):
-   ax=[1,0,2][k%3] if self.film=='watermelon' else k%3;v=[p.co[ax] for p in m.vertices];p=(min(v)+max(v))*.5;self.fruit_planes.append(p);self.clip(m,ax,p,(k<3)!=(ax==(0 if self.film=='watermelon' else 1)))
+   ax=[1,0,2][k%3];v=[p.co[ax] for p in m.vertices];p=(min(v)+max(v))*.5;self.fruit_planes.append(p);self.clip(m,ax,p,(k<3)!=(ax==1))
   bpy.data.meshes.remove(m)
  def update(self,frame):
   t=frame/60;count,phase,entry=self.timeline.state(frame);threshold,label,stage,col=entry;final=t>=self.timeline.final_start
+  transition_start=66 if self.film=='strawberry' else 75
+  if transition_start<=count<transition_start+9:stage='chains_transition'
   if self.film=='strawberry' and frame<2:stage='molecules';label='SUGAR MOLECULES';col='#74d6f6';phase=.7
   if final:stage='planck'
+  if stage=='empty':
+   from micro_variants import set_variant_progress
+   start,end=(1843,2026) if self.film=='strawberry' else (1898,2074)
+   set_variant_progress(self.source(stage),(frame-start)/max(1,end-start))
+   self.current_key=None
+  self.prepare_previous_fragment(stage,count,phase,final)
   self.prepare(stage,count,final)
+  if stage=='chains_transition':
+   from micro_variants import chain_transition_state,set_chain_opacity
+   transition=chain_transition_state(self.film,count,phase)
+   for (_,half),material in self.chain_materials.items():
+    component=material.get('chain_component','fiber');set_chain_opacity(material,transition[half][component])
+    node=material.node_tree.nodes.get('MICRO_SCALE')
+    if node:node.outputs[0].default_value=transition['fiber_detail']
   if stage in ('cells','cell_wall','cellulose'):
    h=self.sources[stage]
    if stage=='cells':
@@ -283,8 +386,8 @@ class Film:
   self.bg_ramp.color_ramp.elements[0].color=linrgb(bottom);self.bg_ramp.color_ramp.elements[1].color=linrgb(top)
   # Cameras recovered from the reference's actual cube edges.
   if self.camera_keys:
-   ct=t+(1.6 if self.film=='strawberry' else 0)
-   if self.film=='strawberry' and frame<2:ct=26.95
+   ct=t
+   if self.film=='strawberry' and frame<2:ct=25.28
    ks=[(r['time_s'],r['camera']) for r in self.camera_keys]
    if self.camera_fit:ks.append((50,self.camera_fit))
    before=ks[0];after=ks[-1]
@@ -297,10 +400,17 @@ class Film:
    self.cam.rotation_euler=tuple((1-u)*a+u*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
    self.cam.data.lens=(1-u)*ca['focal_length_mm']+u*cb['focal_length_mm']
   if stage=='fruit':
-   u=smooth(t/2.7);angle=math.radians(58+8*u);distance=10-3.8*u;elevation=math.radians(29)
-   self.cam.location=(distance*math.cos(elevation)*math.sin(angle),-distance*math.cos(elevation)*math.cos(angle),distance*math.sin(elevation));self.cam.data.lens=85;look_at(self.cam,(0,0,-.135))
+   u=smooth(t/2.7);angle=math.radians(60.53165765000904+5.5*u);distance=9.80983455607697-3.61*u;elevation=math.radians(25.928860690461725+3.1*u)
+   self.cam.location=(distance*math.cos(elevation)*math.sin(angle),-distance*math.cos(elevation)*math.cos(angle),distance*math.sin(elevation));self.cam.data.lens=85;look_at(self.cam,(-.03480886962*(1-u),0,-.19946452492+.06446*u))
+   if self.opening_keys:
+    if frame<=60:
+     ca,cb=(row['camera'] for row in self.opening_keys[:2]);k=smooth((frame-2)/58)
+    else:
+     ca=self.opening_keys[-1]['camera'];cb={'location':tuple(self.cam.location),'rotation_euler_xyz_radians':tuple(self.cam.rotation_euler),'focal_length_mm':85};k=smooth((frame-60)/(162-60))
+    self.cam.location=tuple((1-k)*a+k*b for a,b in zip(ca['location'],cb['location']))
+    self.cam.rotation_euler=tuple((1-k)*a+k*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
   for root in [self.retain,self.discard]:root.location=(0,0,0);root.rotation_euler=(0,0,0);root.scale=(1,1,1)
-  progress=smooth(phase/.66)
+  progress=smooth((phase-.06)/.50) if stage=='fruit' else smooth(phase/.66)
   if not self.iswhole:
    zoom=1+(2**(1/3)-1)*progress
    self.retain.scale=(zoom,)*3;self.discard.scale=(zoom,)*3
@@ -308,26 +418,42 @@ class Film:
    self.discard.location[self.axis]=self.separation_sign*(self.half_size*zoom*progress+(1.35+1.25*phase)*progress)
    self.discard.location.z+=.55*progress if self.axis==2 else -.28*progress
    self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*.19*progress
+  for ob in self.slices:
+   if ob.get('secondary_nucleon'):
+    q=count-(129 if self.film=='strawberry' else 138)
+    delta=Vector((-.378241991,.385789615,.944523035+.4*(phase-.5294117647)+max(0,q)*2.5))
+    ob.location=delta/self.retain.scale.x
   # Position the whole cut system above the tabletop without contact float.
   if macro:
-   verts=[o.matrix_local@v.co for o in self.slices if o.parent==self.retain for v in o.data.vertices]
+   verts=[o.matrix_basis@v.co for o in self.slices if o.parent==self.retain for v in o.data.vertices]
    if verts:
     zmin=min(v.z for v in verts)*self.retain.scale.z+self.retain.location.z;dz=-1.074-zmin
     self.retain.location.z+=dz;self.discard.location.z+=dz
-  usebeam=stage in ('molecules','atom','empty','nucleus','proton','quarks','quark_zoom','unknown','planck')
-  self.knife.hide_render=usebeam or final;self.beam.hide_render=not usebeam or final
-  cutter=self.beam if usebeam else self.knife
+  usebeam=stage in ('molecules','atom','empty','nucleus','proton','quarks','quark_zoom','unknown','planck') or (stage=='chains_transition' and transition['use_beam'])
+  latebeam=stage in ('empty','nucleus','proton','quarks','quark_zoom','unknown','planck')
+  self.knife.hide_render=usebeam or final;self.beam.hide_render=not usebeam or final or latebeam;self.late_beam.hide_render=not latebeam or final
+  cutter=self.late_beam if latebeam else self.beam if usebeam else self.knife
   # Local blade Z is the slicing normal. Local Y follows the sweep direction.
-  cutaxis=[1,0,2][count%3] if stage=='fruit' and self.film=='watermelon' else count%3;norm=Vector((0,0,0));norm[cutaxis]=1;sweep=Vector((0,0,0));sweep[(cutaxis+1)%3]=1;long=sweep.cross(norm)
+  previous_pass=count>0 and phase<.35
+  cutaxis=self.axis if previous_pass else [1,0,2][count%3]
+  norm=Vector((0,0,0));norm[cutaxis]=1;sweep=Vector((0,0,0));sweepaxis=2 if cutaxis!=2 else 0;sweep[sweepaxis]=1;long=sweep.cross(norm)
   cutter.rotation_euler=Matrix((long,sweep,norm)).transposed().to_4x4().to_euler()
-  sweep_phase=max(0,min(1,(phase-.12)/.88)) if count else phase
-  sweep_pos=3.4-7.7*sweep_phase;cutter.location=sweep*sweep_pos+self.retain.location
-  if phase<.08 and count:cutter.hide_render=True
+  low,high=self.retained_box;low=low*self.retain.scale.x+self.retain.location;high=high*self.retain.scale.x+self.retain.location
+  if previous_pass:
+   center=self.retain.location.copy();center[self.axis]-=self.separation_sign*self.half_size*self.retain.scale.x*progress
+   cutter.location=center+sweep*(.44-4.0*phase/.35)
+  else:
+   center=(low+high)/2
+   cutter.location=center+sweep*(.44+4.2*(1-phase)/(1 if count==0 else .55))
+  if (count>0 and .35<=phase<.45) or (count==0 and phase<.03):cutter.hide_render=True
   if final:
    self.retain.location=(0,0,0);self.retain.rotation_euler=(0,0,0);self.retain.scale=(1,1,1)
    if self.camera_fit:
     self.cam.location=self.camera_fit['location'];self.cam.rotation_euler=self.camera_fit['rotation_euler_xyz_radians'];self.cam.data.lens=self.camera_fit['focal_length_mm']
   bw=35*self.cam.data.sensor_width/self.cam.data.lens;self.bg.scale=(bw/30,bw*1920/1080/60,1)
+  for o in self.bokeh:
+   w=29*self.cam.data.sensor_width/self.cam.data.lens
+   o.location=((o['screen_x']-.5)*w,(.5-o['screen_y'])*w*1920/1080,-29);o.scale=(o['screen_radius']*w,o['screen_radius']*w,1)
   self.hud.update(t,count,label,size_text(self.film,count),col,self.film,self.timeline.final_start)
   bpy.context.scene.frame_set(frame);bpy.context.view_layer.update()
   return {'frame':frame,'time':t,'count':count,'phase':phase,'label':label,'stage':stage,'objects':len(self.slices)}

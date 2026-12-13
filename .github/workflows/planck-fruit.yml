@@ -9,7 +9,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: planck-fruit-${{ github.ref }}
+  group: planck-fruit-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:

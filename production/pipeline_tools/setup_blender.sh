@@ -16,7 +16,7 @@ version="${spec[0]}"
 archive_hash="${spec[1]}"
 archive_url="${spec[2]}"
 mkdir -p pipeline-evidence
-packages=(xvfb xauth libgl1 libgl1-mesa-dri libegl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libxxf86vm1 ffmpeg fonts-dejavu-core)
+packages=(xvfb xauth libgl1 libgl1-mesa-dri libegl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libxxf86vm1 ffmpeg fonts-dejavu-core mesa-utils)
 missing=()
 for package in "${packages[@]}"; do
   if ! dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null | grep -qx installed; then missing+=("$package"); fi
@@ -62,3 +62,8 @@ if [[ -n "${GITHUB_PATH:-}" ]]; then echo "$runtime_dir" >> "$GITHUB_PATH"; fi
 "$runtime_dir/blender" --version > pipeline-evidence/blender-version.txt
 printf '%s\n' "$archive_hash" > pipeline-evidence/runtime-sha256.txt
 dpkg-query -W libgl1-mesa-dri libegl1 > pipeline-evidence/mesa-version.txt
+lscpu > pipeline-evidence/cpu-info.txt
+cat /sys/fs/cgroup/cpu.max > pipeline-evidence/cpu-quota.txt 2>/dev/null || true
+if ! LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a glxinfo -B > pipeline-evidence/opengl-info.txt 2>&1; then
+  printf '::warning::OpenGL diagnostic unavailable; the actual Blender render remains the decisive check\n'
+fi

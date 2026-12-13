@@ -10,11 +10,19 @@ or `--start 0 --end 179`, inclusive, 0-based. Scene time is frame/60. Output mus
 
 The exact native totals are 3246 strawberry frames (0..3245) and 3224 watermelon frames (0..3223). User footage and audio must stay outside this public source repository.
 
+## R03 quality and performance comparison
+
+`canary_batch_frames: 2` splits the 24 base risk stills across 13 jobs. Optional `benchmark_profiles` adds explicit engine/sample profiles, using `benchmark_frames` for the same source frames. The prepared R03 request compares main EEVEE 64 with Cycles CPU 32 and 64 on macro and atom frames from each film: 17 jobs / 32 total native-resolution stills. Each profile has its own pixel/video identity and cannot supply frames to another profile's assembly. Production quality changes require actual A/B inspection; a faster profile alone is not an acceptance criterion.
+
+Concurrency includes immutable commit SHA, permitting a new authorized revision's bounded QA pass to proceed while an earlier canary completes. It does not cancel earlier runs. Root must keep the combined active matrix within the intended account workload.
+
+Actual R02 first-frame logs measured 132.456 seconds for strawberry and 146.394 seconds for watermelon at 64 EEVEE samples, using 4 CPU threads. Rendering samples after the first sample accounts for most of this time. The later tissue/cell stills took 89–130 seconds; sparse late-stage stills took 43–55 seconds. These measured frames do not establish the cost of every animation frame. R03 receipts record child CPU time and mean busy cores; CPU model/quota and OpenGL renderer diagnostics are also retained. A diagnostic-only command failure does not block an actual render. Mirror URL and machine-description strings are evidence, not pixel identity; exact Blender and Mesa package versions remain in runtime identity.
+
 ## Request file
 
 `production/pipeline.json` is the sole push-trigger path. Source changes can be pushed without running jobs; changing request_id in this file makes the next intentional request observable. The isolated branch is `planck-fruit-dual-20261213`. Existing main, other branches, workflows and runs remain untouched.
 
-`stage=canary` starts two runners, one per film, ten exact risk frames per film. Each runner publishes its first rendered frame before the remaining nine. Full canary artifacts and first-frame artifacts have separate names. `stage=motion` requires explicit short ranges, e.g. `ranges: {"strawberry": [[120,239]], "watermelon": [[60,179]]}`. `stage=production` requires `motion_gate.accepted=true` plus actual evidence paths/IDs, and `frame_independent=true` established by the author. Empty `ranges` gives all frames. Explicit `ranges` can recover only missing ranges. Max parallel is capped at20, not a promise of20 available slots.
+`stage=canary` groups each film's exact risk frames according to `canary_batch_frames` and adds any requested benchmark profiles. Each runner publishes its first rendered frame before its remaining frames. Full canary artifacts and first-frame artifacts have separate names. `stage=motion` requires explicit short ranges, e.g. `ranges: {"strawberry": [[120,239]], "watermelon": [[60,179]]}`. `stage=production` requires `motion_gate.accepted=true` plus actual evidence paths/IDs, and `frame_independent=true` established by the author. Empty `ranges` gives all frames. Explicit `ranges` can recover only missing ranges. Max parallel is capped at 20, not a promise of 20 available slots.
 
 Quality and source are frozen in render-plan.json. An identity excludes request/run/attempt and includes all production source dependencies, native timing, engine/settings and pinned Blender. Artifacts include run ID and run_attempt. Actual Blender/Mesa versions are recorded, and assembly refuses mixed runtime identities. No technical receipt claims visual acceptance.
 
@@ -28,7 +36,7 @@ Initial branch head is `aeb8b4803423c107da1d17b6d967bfdd04de4b81`, initial tree 
 
 ## Watch and retrieve
 
-Use connector fetch_commit_workflow_runs with exact committed SHA and event=push. Then fetch_workflow_run_jobs and fetch_workflow_run_artifacts at meaningful checkpoints. First artifacts are `fruit-first-canary-FILM-RUN-ATTEMPT`, followed by `fruit-canary-FILM-RUN-ATTEMPT`. Plan artifact is `fruit-plan-RUN-ATTEMPT`. Matrix ranges use `fruit-FILM-START-END-RUN-ATTEMPT`.
+Use connector fetch_commit_workflow_runs with exact committed SHA and event=push. Then fetch_workflow_run_jobs and fetch_workflow_run_artifacts at meaningful checkpoints. First artifacts are `fruit-first-BATCH_ID-RUN-ATTEMPT`, followed by `fruit-BATCH_ID-RUN-ATTEMPT`. Plan artifact is `fruit-plan-RUN-ATTEMPT`. Each batch ID includes its profile, film and group or frame range.
 
 Call connector download_workflow_artifact using the real artifact ID; write its complete returned JSON to a temporary receipt file, then:
 
@@ -44,7 +52,7 @@ For final assembly after every full-range chunk is downloaded:
 
 `python3 production/pipeline_tools/assemble.py --plan render-plan.json --film strawberry --cache artifacts --out delivery/STRAWBERRY_FINAL.mp4 --audio-source /private/path/reference.mp4`
 
-Run analogously for watermelon. The script rejects missing/overlapping coverage, mismatched quality/runtime, changed videos, and contradictory duplicates. It stream-copies the common encoded video chunks and original user-supplied audio, clamps to video duration, then fully decodes and counts frames. Visual status stays NOT_REVIEWED until actual full-video inspection is recorded.
+Run analogously for watermelon. The script rejects missing/overlapping coverage, mismatched quality/runtime, changed videos, and contradictory duplicates. It stream-copies the common encoded video chunks and the complete original user-supplied audio, preserving the original short audio tail, then fully decodes and counts frames. Visual status stays NOT_REVIEWED until actual full-video inspection is recorded.
 
 ## Runtime provenance
 

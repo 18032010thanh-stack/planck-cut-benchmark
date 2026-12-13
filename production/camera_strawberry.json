@@ -1,0 +1,70 @@
+{
+  "film": "strawberry",
+  "fps": 60,
+  "method": "Source visible cage corners fitted to native post-cut geometry. No stage-time offset. Each key is source absolute time.",
+  "frames": [
+    {
+      "film": "strawberry",
+      "frame": 1800,
+      "time_s": 30,
+      "camera": {
+        "location": [
+          4.665523149740517,
+          -3.080811540305551,
+          3.0409273490514743
+        ],
+        "rotation_euler_xyz_radians": [
+          1.06342617791808,
+          -0.00016539511895076388,
+          0.9873935051631139
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_corner_coordinate_px": 1.2464552946776555,
+        "max_coordinate_error_px": 2.1337270866531526,
+        "corners_used": 7
+      },
+      "source": "analysis/reference_frames/strawberry/frame_001800.png",
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 0.0002215976777506512,
+        "source_corner_coordinate_rms_px": 1.2464553695490375,
+        "rendered": false
+      }
+    },
+    {
+      "film": "strawberry",
+      "frame": 2100,
+      "time_s": 35,
+      "camera": {
+        "location": [
+          4.8915527901597295,
+          -2.8747371705170366,
+          2.962201213965861
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0662331330014714,
+          -0.0005290781300531365,
+          1.0394868949455651
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_corner_coordinate_px": 0.7370205087223625,
+        "max_coordinate_error_px": 1.7011662701773957,
+        "corners_used": 6
+      },
+      "source": "analysis/reference_frames/strawberry/frame_002100.png",
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 0.00015931518464640249,
+        "source_corner_coordinate_rms_px": 0.7370289080599093,
+        "rendered": false
+      }
+    }
+  ],
+  "early_fallback": "Use existing watermelon8s effective camera until source-specific early fit available. Not claimed measured from strawberry.",
+  "final_fallback": "Existing final cube camera remains valid; append at50s in controller.",
+  "status": "Two source-specific native camera fits, validated in Blender4.3.2 without rendering"
+}
