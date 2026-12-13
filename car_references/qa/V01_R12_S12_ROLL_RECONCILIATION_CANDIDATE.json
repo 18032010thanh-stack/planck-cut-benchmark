@@ -1,0 +1,2194 @@
+{
+  "schema": "V01_R12_S12_ROLL_RECONCILIATION_CANDIDATE",
+  "status": "NUMERIC_CANDIDATE_PENDING_GITHUB_NATIVE_IMAGE_AND_REAL_SPEED_MOTION_QA",
+  "scope": {
+    "edited_module": "car_references/video01/repair_contacts.py",
+    "affected_frames": [
+      234,
+      246
+    ],
+    "untouched": [
+      "source tire/rim mesh, materials and dimensions",
+      "held WHEEL_KEYS frame/XY/grip-angle observations",
+      "camera lens, shift, position and target",
+      "floor correction using the exact lowest original tire vertex",
+      "anchor IDs and S11 drill helper",
+      "all scenes outside S12"
+    ]
+  },
+  "reference_inspection": {
+    "source_ref": "sediment://file_00000000db708206a40e5162d00c23dd",
+    "source_frames_inspected": [
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "sampling": "Video Tool research_fps_grid;24fps F234-240 then interleaved12fps windows F241-246",
+    "resolution_width_px": 540,
+    "windows_seconds": [
+      [
+        9.75,
+        9.875
+      ],
+      [
+        9.875,
+        10.041666667
+      ],
+      [
+        10.041666667,
+        10.291666667
+      ],
+      [
+        10.083333333333334,
+        10.291666666666668
+      ]
+    ],
+    "render_evidence": "R07 frame_000234.png and frame_000242.png viewed directly; no candidate Blender image yet",
+    "observed": [
+      "Wheel remains upright on the floor and moves screen-left toward the empty arch.",
+      "F237 repeats F236; F240 repeats F239; wheel holds F241-246 while the owner straightens.",
+      "The cap rotates much less than the rolling distance would require; copying the cap phase preserves a slide.",
+      "The wheel is not mounted during this shot."
+    ],
+    "inferred": [
+      "Distance-derived negative X spin reconciles rotation with the preserved XY ground trajectory.",
+      "Yaw follows the incoming XY tangent; initial F234 uses the first outgoing tangent. The 8.1-10.6 degree yaw is a physical correction, not a measured source angle.",
+      "Yaw-aware grip rays preserve the observed angle from the tire top while remaining on the actual tread surface. Final anatomical hands remain deferred."
+    ]
+  },
+  "root_cause": {
+    "old_phase_change_rad": 0.700079284,
+    "old_arc_fraction_of_ground_travel": 0.525990552476919,
+    "fixed_yaw_axial_displacement_m": 0.072781386,
+    "explanation": "The old fit independently matched cap orientation and wheel location. Fixed yaw also left movement along the axle. Neither numerical grounding nor surface grip rays establishes no-slip."
+  },
+  "method": {
+    "phase": "phase(frame) = phase(F234) - cumulative held-key XY arc length / 0.320332 m",
+    "yaw": "yaw(key) = -atan2(delta_X, delta_Y), using the incoming nonzero step and first outgoing step for entry",
+    "holds": "No interpolation. Every held interval preserves location, phase and yaw; final hold remains F241-246.",
+    "ideal_no_slip_check": "For each adjacent frame, delta_center + cross(spin_axis * delta_phase, [0,0,-radius]) must equal zero in the ground plane. No-spin held frames must have zero displacement.",
+    "source_mesh_probe": "Locked GLB mesh38/material20 tire (1431 vertices,1605 triangles), mesh4/material4 paint body (8117 triangles). Honor bufferView byteStride and accessor byteOffset; source axes x,-z,y. Apply Rz(yaw) Rx(spin), then exact lowest-tire-vertex floor correction.",
+    "tread_probe": "Vectorized Moller-Trumbore rays using the production _tread_ray helper against original tire triangles; far axial +0.045m, near axial -0.045m, top axial0.",
+    "projection_probe": "Original S12 camera, vertical36mm gate,1080x1920. Reconstructed old cap/top/bottom features match the earlier native feature ledger within2.3e-13px, validating the probe basis.",
+    "clearance_probe": "Minimum distance between enclosing tire/paint triangle AABBs is a conservative surface-clearance lower bound. Positive values prove separation for these two source regions; complete refined assembly still needs native QA.",
+    "tire_model_limit": "No-slip residual is an ideal circular tire check at the locked nominal radius. Native polygon support and real-speed appearance require GitHub motion QA."
+  },
+  "verification": {
+    "schema": "V01_R12_S12_ROLL_NUMERIC",
+    "source_file_sha256": "b9f75563c65df9336252148aba946dc9873e9ed12137b8275f0738f48b4fcf6f",
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "frames": 13,
+    "held_states": 6,
+    "tire_vertices": 1431,
+    "tire_triangles": 1605,
+    "paint_triangles": 8117,
+    "syntax": "PASS",
+    "preserved_location_grip_camera_and_key_states": "PASS",
+    "determinism": "PASS",
+    "held_frames": "PASS",
+    "range_guards": "PASS",
+    "ground_travel_m": 0.4263532798188969,
+    "legacy_circumference_travel_m": 0.224257797202288,
+    "new_circumference_travel_m": 0.42635327981889687,
+    "ideal_no_slip_max_step_residual_m": 7.044344449510712e-17,
+    "legacy_max_step_contact_residual_m": 0.05623285753197635,
+    "legacy_total_contact_residual_m": 0.20929666383365605,
+    "new_total_contact_residual_m": 2.1111276802934676e-16,
+    "yaw_degrees": [
+      -10.53631598616759,
+      -10.53631598616759,
+      -9.527050083701324,
+      -8.111210156042489,
+      -10.498163416329074,
+      -10.567729521243814
+    ],
+    "spin_radians": [
+      -0.593264551,
+      -0.8570862355271252,
+      -1.124798850049538,
+      -1.4000889578009672,
+      -1.6645408426809243,
+      -1.9242376658274192
+    ],
+    "source_tire_floor_max_abs_error_m": 0.0,
+    "source_tire_to_paintbody_aabb_distance_lower_bounds_m": [
+      0.050662011478785435,
+      0.03603261551430503,
+      0.035876346239566294,
+      0.03270205340306225,
+      0.01878085099934199,
+      0.01858417964833747
+    ],
+    "tread_ray_hits": 18,
+    "tread_ray_distance_min_max_m": [
+      0.08006355102191309,
+      0.08153148702894085
+    ],
+    "tire_bound_max_x_change_px": 10.757339786052398,
+    "tire_bound_max_y_change_px": 0.32254048626543863,
+    "hand_contact_max_pixel_displacement": 8.528822186905087,
+    "cap_center_max_pixel_displacement": 15.35830648898771,
+    "blender_executed": false,
+    "rendered_locally": false,
+    "native_visual_motion_pass": false,
+    "source_world_floor_m": 0.0,
+    "source_paint_node_world_transform": "identity",
+    "coordinate_check": "Verified all45 GLB node transforms; original source floor0 and paint-node identity justify the car-root/source comparison."
+  },
+  "visual_tradeoff": {
+    "maximum_tire_silhouette_x_change_px": 10.757339786052398,
+    "maximum_tire_silhouette_y_change_px": 0.32254048626543863,
+    "maximum_hand_contact_shift_px": 8.528822186905087,
+    "maximum_cap_center_shift_px": 15.35830648898771,
+    "interpretation": "1080x1920 projection. Silhouette bounds move up to10.76px horizontally and0.33px vertically; hands shift up to8.53px inside the observed tread-contact area. Cap centre moves11.6-15.4px left; this exceeds the old cap-fit uncertainty and is an explicit candidate tradeoff for physical rolling. Preserve source path and camera for the native comparison; no visual pass is claimed."
+  },
+  "held_state_comparison": [
+    {
+      "frame": 234,
+      "old": {
+        "frame": 234,
+        "spin": -0.593264551,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.087781386,
+          -1.999664972,
+          0.32032920114055474
+        ],
+        "cap_px": [
+          913.9993472506274,
+          991.7363663790821
+        ],
+        "tire_bounds_px": [
+          [
+            614.6130785726373,
+            729.6301975493601
+          ],
+          [
+            1151.920894922922,
+            1247.3848905178895
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1436,
+            "point": [
+              -1.0427813860000001,
+              -1.948834190032885,
+              0.6353059753566831
+            ],
+            "distance": 0.0812800658403929,
+            "normal": [
+              0.0,
+              0.19922359460151692,
+              0.9799540598181379
+            ],
+            "barycentric": [
+              0.6813152592984985,
+              0.2939538727295162,
+              0.024730867971985464
+            ],
+            "pixel": [
+              834.061678194166,
+              735.8374189125346
+            ]
+          },
+          {
+            "triangle": 1375,
+            "point": [
+              -1.132781386,
+              -2.0847542329671875,
+              0.6277791003030836
+            ],
+            "distance": 0.08132475427195808,
+            "normal": [
+              0.02146836156375889,
+              -0.2861828896240966,
+              0.9579344774764973
+            ],
+            "barycentric": [
+              0.34758822771804254,
+              0.5539159730212886,
+              0.09849579926066888
+            ],
+            "pixel": [
+              962.9304481398857,
+              741.1931129173953
+            ]
+          },
+          {
+            "triangle": 5,
+            "point": [
+              -1.087781386,
+              -1.999664972,
+              0.6405976501186417
+            ],
+            "distance": 0.08006355102191304,
+            "normal": [
+              0.0,
+              -0.044852970697116246,
+              0.9989935990884244
+            ],
+            "barycentric": [
+              0.043000642606372624,
+              0.8798094617307783,
+              0.07718989566284903
+            ],
+            "pixel": [
+              885.306585261952,
+              731.2453084864366
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 234,
+        "spin": -0.593264551,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.087781386,
+          -1.999664972,
+          0.32032920114055474
+        ],
+        "cap_px": [
+          913.9993472506274,
+          991.7363663790821
+        ],
+        "tire_bounds_px": [
+          [
+            614.6130785726373,
+            729.6301975493601
+          ],
+          [
+            1151.920894922922,
+            1247.3848905178895
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1436,
+            "point": [
+              -1.0427813860000001,
+              -1.948834190032885,
+              0.6353059753566831
+            ],
+            "distance": 0.0812800658403929,
+            "normal": [
+              0.0,
+              0.19922359460151692,
+              0.9799540598181379
+            ],
+            "barycentric": [
+              0.6813152592984985,
+              0.2939538727295162,
+              0.024730867971985464
+            ],
+            "pixel": [
+              834.061678194166,
+              735.8374189125346
+            ]
+          },
+          {
+            "triangle": 1375,
+            "point": [
+              -1.132781386,
+              -2.0847542329671875,
+              0.6277791003030836
+            ],
+            "distance": 0.08132475427195808,
+            "normal": [
+              0.02146836156375889,
+              -0.2861828896240966,
+              0.9579344774764973
+            ],
+            "barycentric": [
+              0.34758822771804254,
+              0.5539159730212886,
+              0.09849579926066888
+            ],
+            "pixel": [
+              962.9304481398857,
+              741.1931129173953
+            ]
+          },
+          {
+            "triangle": 5,
+            "point": [
+              -1.087781386,
+              -1.999664972,
+              0.6405976501186417
+            ],
+            "distance": 0.08006355102191304,
+            "normal": [
+              0.0,
+              -0.044852970697116246,
+              0.9989935990884244
+            ],
+            "barycentric": [
+              0.043000642606372624,
+              0.8798094617307783,
+              0.07718989566284903
+            ],
+            "pixel": [
+              885.306585261952,
+              731.2453084864366
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 234,
+        "spin": -0.593264551,
+        "yaw_degrees": -10.53631598616759,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.087781386,
+          -1.999664972,
+          0.32032920114055474
+        ],
+        "cap_px": [
+          899.2463627714365,
+          991.9950788464208
+        ],
+        "tire_bounds_px": [
+          [
+            623.476331071472,
+            729.5922013424896
+          ],
+          [
+            1157.7426145338643,
+            1247.6152588939901
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1436,
+            "point": [
+              -1.034245270705129,
+              -1.957919879419881,
+              0.6353059753566831
+            ],
+            "distance": 0.0812800658403929,
+            "normal": [
+              0.036429769265951185,
+              0.19586452603056884,
+              0.9799540598181377
+            ],
+            "barycentric": [
+              0.6813152592985039,
+              0.2939538727295169,
+              0.024730867971979233
+            ],
+            "pixel": [
+              838.1317760276738,
+              735.9588063513336
+            ]
+          },
+          {
+            "triangle": 1375,
+            "point": [
+              -1.1475819625293515,
+              -2.0750909183228625,
+              0.6277791003030837
+            ],
+            "distance": 0.08132475427195807,
+            "normal": [
+              -0.031224645790437662,
+              -0.2852832949141822,
+              0.9579344774764972
+            ],
+            "barycentric": [
+              0.3475882277180381,
+              0.5539159730212891,
+              0.09849579926067276
+            ],
+            "pixel": [
+              961.1392537040049,
+              741.0306897605792
+            ]
+          },
+          {
+            "triangle": 5,
+            "point": [
+              -1.087781386,
+              -1.999664972,
+              0.6405976501186417
+            ],
+            "distance": 0.08006355102191309,
+            "normal": [
+              -0.008201756306308162,
+              -0.04409671386677593,
+              0.9989935990884243
+            ],
+            "barycentric": [
+              0.04300064260637637,
+              0.8798094617307768,
+              0.07718989566284684
+            ],
+            "pixel": [
+              885.306585261952,
+              731.2453084864366
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "cap_delta_px": [
+        -14.7529844791909,
+        0.2587124673386825
+      ],
+      "bounds_delta_px": [
+        [
+          8.863252498834754,
+          -0.03799620687050265
+        ],
+        [
+          5.821719610942409,
+          0.23036837610061411
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          4.070097833507816,
+          0.12138743879893354
+        ],
+        [
+          -1.7911944358808114,
+          -0.16242315681608943
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 235,
+      "old": {
+        "frame": 235,
+        "spin": -0.724063934,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.0723279,
+          -1.916579359,
+          0.32011467419432177
+        ],
+        "cap_px": [
+          846.0007869608069,
+          992.2832504736167
+        ],
+        "tire_bounds_px": [
+          [
+            550.5101189205694,
+            729.8960736052909
+          ],
+          [
+            1085.1865267818162,
+            1248.4735566052427
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1518,
+            "point": [
+              -1.0273279,
+              -1.891010515305029,
+              0.6390430934555371
+            ],
+            "distance": 0.08038028117299417,
+            "normal": [
+              0.0,
+              0.08582339226204914,
+              0.996310365970682
+            ],
+            "barycentric": [
+              0.5603300584158594,
+              0.4149385702371767,
+              0.024731371346964025
+            ],
+            "pixel": [
+              787.3790083426691,
+              732.934551668451
+            ]
+          },
+          {
+            "triangle": 1378,
+            "point": [
+              -1.1173278999999998,
+              -2.014182195301997,
+              0.6248116944463109
+            ],
+            "distance": 0.0803842108145837,
+            "normal": [
+              0.0,
+              -0.3019841955524882,
+              0.9533129316423421
+            ],
+            "barycentric": [
+              0.5328555099993587,
+              0.3686482485894344,
+              0.09849624141120682
+            ],
+            "pixel": [
+              905.4662276106017,
+              743.566952360134
+            ]
+          },
+          {
+            "triangle": 1348,
+            "point": [
+              -1.0723279,
+              -1.916579359,
+              0.6400847911294019
+            ],
+            "distance": 0.08036188306492,
+            "normal": [
+              2.2361884976106485e-06,
+              -0.012247718903958902,
+              0.9999249938753652
+            ],
+            "barycentric": [
+              0.3753443766054689,
+              0.5044643316913723,
+              0.12019129170315884
+            ],
+            "pixel": [
+              819.1576883335302,
+              731.6023908682399
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 235,
+        "spin": -0.8570862355271252,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.0723279,
+          -1.916579359,
+          0.3202196603254895
+        ],
+        "cap_px": [
+          846.0023716752178,
+          992.198602014417
+        ],
+        "tire_bounds_px": [
+          [
+            550.4421584467327,
+            729.7905097517116
+          ],
+          [
+            1086.0127715962735,
+            1248.2389479357075
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1439,
+            "point": [
+              -1.0273279,
+              -1.8911025135687025,
+              0.6380005556251915
+            ],
+            "distance": 0.08153148702894089,
+            "normal": [
+              0.0,
+              0.07162668492512872,
+              0.9974315104339928
+            ],
+            "barycentric": [
+              0.4578003392408102,
+              0.517468247061449,
+              0.024731413697740776
+            ],
+            "pixel": [
+              787.4343013237458,
+              733.7513360897519
+            ]
+          },
+          {
+            "triangle": 1380,
+            "point": [
+              -1.1173278999999998,
+              -2.0142524866142906,
+              0.6251361163461184
+            ],
+            "distance": 0.08015379179379238,
+            "normal": [
+              0.0,
+              -0.2685839113409093,
+              0.9632562912168384
+            ],
+            "barycentric": [
+              0.7892150694839788,
+              0.11228830147968213,
+              0.09849662903633905
+            ],
+            "pixel": [
+              905.5240024867126,
+              743.3066845597656
+            ]
+          },
+          {
+            "triangle": 6,
+            "point": [
+              -1.0723279,
+              -1.916579359,
+              0.6393064489402136
+            ],
+            "distance": 0.08124521138527595,
+            "normal": [
+              0.04304429598352885,
+              -0.02645878288507604,
+              0.9987227450056011
+            ],
+            "barycentric": [
+              0.3053298546023112,
+              0.5744780138025304,
+              0.1201921315951584
+            ],
+            "pixel": [
+              819.1472701843202,
+              732.222121904761
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 235,
+        "spin": -0.8570862355271252,
+        "yaw_degrees": -10.53631598616759,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.0723279,
+          -1.916579359,
+          0.3202196603254895
+        ],
+        "cap_px": [
+          831.1480861324048,
+          992.4582620449025
+        ],
+        "tire_bounds_px": [
+          [
+            560.9279003349382,
+            729.7252831421871
+          ],
+          [
+            1090.0183721454773,
+            1248.4905550439707
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1439,
+            "point": [
+              -1.0234279728023814,
+              -1.899760715380557,
+              0.6380005556251916
+            ],
+            "distance": 0.08153148702894085,
+            "normal": [
+              0.013097563119100179,
+              0.07041900193630138,
+              0.9974315104339928
+            ],
+            "barycentric": [
+              0.4578003392408134,
+              0.5174682470614492,
+              0.024731413697737344
+            ],
+            "pixel": [
+              792.6866236192567,
+              733.8238737064777
+            ]
+          },
+          {
+            "triangle": 1380,
+            "point": [
+              -1.1344295461358123,
+              -2.004376997949916,
+              0.6251361163461184
+            ],
+            "distance": 0.08015379179379242,
+            "normal": [
+              -0.04911290722500205,
+              -0.2640553725548685,
+              0.963256291216838
+            ],
+            "barycentric": [
+              0.7892150694839817,
+              0.11228830147967761,
+              0.09849662903634065
+            ],
+            "pixel": [
+              903.9303806055569,
+              743.1391921561334
+            ]
+          },
+          {
+            "triangle": 6,
+            "point": [
+              -1.0723279,
+              -1.916579359,
+              0.6393064489402136
+            ],
+            "distance": 0.08124521138527596,
+            "normal": [
+              0.037480315976164545,
+              -0.0338836911035986,
+              0.998722745005601
+            ],
+            "barycentric": [
+              0.30532985460231105,
+              0.5744780138025315,
+              0.12019213159515744
+            ],
+            "pixel": [
+              819.1472701843202,
+              732.222121904761
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "cap_delta_px": [
+        -14.852700828402021,
+        0.175011571285836
+      ],
+      "bounds_delta_px": [
+        [
+          10.417781414368733,
+          -0.17079046310379908
+        ],
+        [
+          4.831845363661159,
+          0.016998438728023757
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          5.307615276587626,
+          0.8893220380266484
+        ],
+        [
+          -1.5358470050447295,
+          -0.4277602040006059
+        ],
+        [
+          -0.010418149210067895,
+          0.6197310365211024
+        ]
+      ]
+    },
+    {
+      "frame": 236,
+      "old": {
+        "frame": 236,
+        "spin": -0.818222826,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.058133996,
+          -1.832005238,
+          0.32015948559946006
+        ],
+        "cap_px": [
+          776.9995578179156,
+          992.7822405595587
+        ],
+        "tire_bounds_px": [
+          [
+            485.1260933184311,
+            729.7453369402375
+          ],
+          [
+            1019.427711268488,
+            1249.558524244513
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1439,
+            "point": [
+              -1.013133996,
+              -1.8383895083696355,
+              0.6393304411437446
+            ],
+            "distance": 0.08109719962384379,
+            "normal": [
+              0.0,
+              0.03281876838494824,
+              0.999461319132309
+            ],
+            "barycentric": [
+              0.7684158578697532,
+              0.206852728432506,
+              0.02473141369774078
+            ],
+            "pixel": [
+              744.8877877419993,
+              732.7351412939456
+            ]
+          },
+          {
+            "triangle": 1382,
+            "point": [
+              -1.103133996,
+              -1.9448492581340848,
+              0.6199553549501086
+            ],
+            "distance": 0.08000195745054936,
+            "normal": [
+              0.0,
+              -0.39765711260983766,
+              0.917534097889995
+            ],
+            "barycentric": [
+              0.9015033699063101,
+              0.0972223689787594,
+              0.0012742611149305814
+            ],
+            "pixel": [
+              849.263625483638,
+              747.4514500781389
+            ]
+          },
+          {
+            "triangle": 6,
+            "point": [
+              -1.058133996,
+              -1.832005238,
+              0.6398166774329128
+            ],
+            "distance": 0.08067480816654732,
+            "normal": [
+              0.04304429598352921,
+              -0.0652428054854081,
+              0.9969406025013102
+            ],
+            "barycentric": [
+              0.10748021198168745,
+              0.7723276564231542,
+              0.1201921315951584
+            ],
+            "pixel": [
+              752.0245826916612,
+              731.7439368791688
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 236,
+        "spin": -1.124798850049538,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.058133996,
+          -1.832005238,
+          0.32000954883027394
+        ],
+        "cap_px": [
+          776.9978008561666,
+          992.9034097219752
+        ],
+        "tire_bounds_px": [
+          [
+            485.2487006320476,
+            729.9834046029549
+          ],
+          [
+            1018.6246181828859,
+            1249.6702292044606
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1512,
+            "point": [
+              -1.013133996,
+              -1.8384045316493591,
+              0.6399315682028728
+            ],
+            "distance": 0.0803459855577244,
+            "normal": [
+              0.0,
+              -0.0042099967522609034,
+              0.9999911379244047
+            ],
+            "barycentric": [
+              0.635969539463521,
+              0.33929733440734255,
+              0.024733126129136494
+            ],
+            "pixel": [
+              744.9046617215231,
+              732.2647240963807
+            ]
+          },
+          {
+            "triangle": 1391,
+            "point": [
+              -1.103133996,
+              -1.9447907907454711,
+              0.6196500862317662
+            ],
+            "distance": 0.08016792868287595,
+            "normal": [
+              0.0,
+              -0.386564640368854,
+              0.9222623156220243
+            ],
+            "barycentric": [
+              0.1241603446190751,
+              0.7773429446144117,
+              0.09849671076651323
+            ],
+            "pixel": [
+              849.215423668354,
+              747.6964634672405
+            ]
+          },
+          {
+            "triangle": 1343,
+            "point": [
+              -1.058133996,
+              -1.832005238,
+              0.6399585094471086
+            ],
+            "distance": 0.08038303938316536,
+            "normal": [
+              0.0,
+              -0.0042099967522609034,
+              0.9999911379244047
+            ],
+            "barycentric": [
+              0.45713446161155696,
+              0.4226717418747824,
+              0.12019379651366065
+            ],
+            "pixel": [
+              752.0260279007473,
+              731.6307481898499
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 236,
+        "spin": -1.124798850049538,
+        "yaw_degrees": -9.527050083701324,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.058133996,
+          -1.832005238,
+          0.32000954883027394
+        ],
+        "cap_px": [
+          763.4940104970569,
+          993.1547628367886
+        ],
+        "tire_bounds_px": [
+          [
+            495.8834331044835,
+            729.9794443908223
+          ],
+          [
+            1021.9342299802934,
+            1249.630979300724
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1512,
+            "point": [
+              -1.0148138230618269,
+              -1.8457643650005584,
+              0.6399315682028728
+            ],
+            "distance": 0.0803459855577244,
+            "normal": [
+              -0.0006968101427668667,
+              -0.004151930668855723,
+              0.9999911379244047
+            ],
+            "barycentric": [
+              0.6359695394635188,
+              0.33929733440735027,
+              0.02473312612913108
+            ],
+            "pixel": [
+              750.7639104531503,
+              732.2650304276721
+            ]
+          },
+          {
+            "triangle": 1391,
+            "point": [
+              -1.121180837322758,
+              -1.9357871088027778,
+              0.6196500862317662
+            ],
+            "distance": 0.08016792868287595,
+            "normal": [
+              -0.06398156057944414,
+              -0.38123297481896834,
+              0.9222623156220245
+            ],
+            "barycentric": [
+              0.12416034461907689,
+              0.7773429446144078,
+              0.09849671076651532
+            ],
+            "pixel": [
+              848.1050554097787,
+              747.5603162724657
+            ]
+          },
+          {
+            "triangle": 1343,
+            "point": [
+              -1.058133996,
+              -1.832005238,
+              0.6399585094471086
+            ],
+            "distance": 0.08038303938316536,
+            "normal": [
+              -0.0006968101427668752,
+              -0.004151930668855693,
+              0.9999911379244047
+            ],
+            "barycentric": [
+              0.4571344616115538,
+              0.42267174187478623,
+              0.12019379651365993
+            ],
+            "pixel": [
+              752.0260279007473,
+              731.6307481898499
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "cap_delta_px": [
+        -13.505547320858682,
+        0.37252227722990483
+      ],
+      "bounds_delta_px": [
+        [
+          10.757339786052398,
+          0.23410745058481552
+        ],
+        [
+          2.50651871180537,
+          0.0724550562110835
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          5.87612271115097,
+          -0.4701108662735578
+        ],
+        [
+          -1.1585700738592095,
+          0.10886619432676525
+        ],
+        [
+          0.0014452090861141187,
+          -0.11318868931891757
+        ]
+      ]
+    },
+    {
+      "frame": 238,
+      "old": {
+        "frame": 238,
+        "spin": -1.003843841,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.045691648,
+          -1.744703196,
+          0.3202538633272441
+        ],
+        "cap_px": [
+          705.9999523879255,
+          993.4821995694804
+        ],
+        "tire_bounds_px": [
+          [
+            417.5447628015258,
+            729.4822163853785
+          ],
+          [
+            951.0176671756848,
+            1251.0878299871533
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1443,
+            "point": [
+              -1.000691648,
+              -1.744703196,
+              0.6391211838655274
+            ],
+            "distance": 0.0814646794617168,
+            "normal": [
+              0.0,
+              0.022092914558023386,
+              0.9997559217760763
+            ],
+            "barycentric": [
+              0.5874556660160041,
+              0.3878119143087291,
+              0.024732419675266855
+            ],
+            "pixel": [
+              672.3495167641902,
+              732.7814466270191
+            ]
+          },
+          {
+            "triangle": 1391,
+            "point": [
+              -1.090691648,
+              -1.8925535774313542,
+              0.6042479120125573
+            ],
+            "distance": 0.08015649347572981,
+            "normal": [
+              0.0,
+              -0.4950207857343482,
+              0.8688811320836404
+            ],
+            "barycentric": [
+              0.11442693583582664,
+              0.7870763533976601,
+              0.09849671076651323
+            ],
+            "pixel": [
+              806.1663549963027,
+              760.0542502792322
+            ]
+          },
+          {
+            "triangle": 1345,
+            "point": [
+              -1.045691648,
+              -1.744703196,
+              0.6403165859956803
+            ],
+            "distance": 0.08026927733156383,
+            "normal": [
+              0.0,
+              -0.02699015338298074,
+              0.9996356994527371
+            ],
+            "barycentric": [
+              0.10502379043348607,
+              0.7747837030045757,
+              0.12019250656193826
+            ],
+            "pixel": [
+              682.9414252154497,
+              731.2392973600066
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 238,
+        "spin": -1.4000889578009672,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.045691648,
+          -1.744703196,
+          0.3202267591337551
+        ],
+        "cap_px": [
+          705.9997291727224,
+          993.5041768799609
+        ],
+        "tire_bounds_px": [
+          [
+            417.57195772521004,
+            729.5238517634707
+          ],
+          [
+            951.0196720962664,
+            1251.120658624197
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1506,
+            "point": [
+              -1.000691648,
+              -1.744703196,
+              0.6402607852308342
+            ],
+            "distance": 0.08029797390292095,
+            "normal": [
+              -3.387784728886892e-06,
+              -0.023448057232524556,
+              0.9997250565033083
+            ],
+            "barycentric": [
+              0.2613294891520823,
+              0.7139340445749927,
+              0.024736466272925
+            ],
+            "pixel": [
+              672.356653078542,
+              731.8861168223677
+            ]
+          },
+          {
+            "triangle": 1405,
+            "point": [
+              -1.090691648,
+              -1.8925346958117335,
+              0.6041845396163764
+            ],
+            "distance": 0.08019738232611733,
+            "normal": [
+              0.0,
+              -0.49194198005261053,
+              0.8706279849981375
+            ],
+            "barycentric": [
+              0.15056173143251456,
+              0.7509414760706624,
+              0.09849679249682304
+            ],
+            "pixel": [
+              806.1513810828325,
+              760.1050425759355
+            ]
+          },
+          {
+            "triangle": 1335,
+            "point": [
+              -1.045691648,
+              -1.744703196,
+              0.6391209558937032
+            ],
+            "distance": 0.0814378032400519,
+            "normal": [
+              0.0,
+              0.025637350203241264,
+              0.9996713091184304
+            ],
+            "barycentric": [
+              0.5100050626543818,
+              0.3698002917150925,
+              0.12019464563052572
+            ],
+            "pixel": [
+              682.9331850782737,
+              732.1965974419992
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 238,
+        "spin": -1.4000889578009672,
+        "yaw_degrees": -8.111210156042489,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.045691648,
+          -1.744703196,
+          0.3202267591337551
+        ],
+        "cap_px": [
+          694.4297364651562,
+          993.7378067061225
+        ],
+        "tire_bounds_px": [
+          [
+            427.5721107653605,
+            729.5040839062639
+          ],
+          [
+            952.3232018127346,
+            1250.94341092263
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1506,
+            "point": [
+              -1.0011418248113406,
+              -1.7510524679156758,
+              0.6402607852308342
+            ],
+            "distance": 0.08029797390292093,
+            "normal": [
+              -0.003311755921651225,
+              -0.023213006530224397,
+              0.9997250565033085
+            ],
+            "barycentric": [
+              0.2613294891520787,
+              0.7139340445749994,
+              0.024736466272921847
+            ],
+            "pixel": [
+              677.1989362624283,
+              731.8994969471242
+            ]
+          },
+          {
+            "triangle": 1405,
+            "point": [
+              -1.1110997465221462,
+              -1.8847065280471473,
+              0.6041845396163764
+            ],
+            "distance": 0.08019738232611733,
+            "normal": [
+              -0.06941051995755741,
+              -0.4870206273427269,
+              0.8706279849981381
+            ],
+            "barycentric": [
+              0.150561731432516,
+              0.75094147607066,
+              0.09849679249682401
+            ],
+            "pixel": [
+              806.2567409968983,
+              760.0730696797642
+            ]
+          },
+          {
+            "triangle": 1335,
+            "point": [
+              -1.045691648,
+              -1.744703196,
+              0.6391209558937032
+            ],
+            "distance": 0.08143780324005191,
+            "normal": [
+              0.0036173001697288347,
+              0.025380875968447434,
+              0.9996713091184304
+            ],
+            "barycentric": [
+              0.510005062654382,
+              0.36980029171509177,
+              0.12019464563052629
+            ],
+            "pixel": [
+              682.9331850782737,
+              732.1965974419992
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "cap_delta_px": [
+        -11.570215922769307,
+        0.2556071366420838
+      ],
+      "bounds_delta_px": [
+        [
+          10.0273479638347,
+          0.021867520885393787
+        ],
+        [
+          1.3055346370498455,
+          -0.14441906452339026
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          4.849419498238149,
+          -0.8819496798948876
+        ],
+        [
+          0.09038600059557211,
+          0.018819400532038344
+        ],
+        [
+          -0.008240137176017015,
+          0.957300081992571
+        ]
+      ]
+    },
+    {
+      "frame": 239,
+      "old": {
+        "frame": 239,
+        "spin": -1.150175739,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.030256709,
+          -1.661408817,
+          0.32020724603580886
+        ],
+        "cap_px": [
+          636.9985584534562,
+          993.906348531704
+        ],
+        "tire_bounds_px": [
+          [
+            352.29351211764185,
+            729.5585642286221
+          ],
+          [
+            883.8686112433659,
+            1251.8167209018732
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1511,
+            "point": [
+              -0.9852567090000001,
+              -1.6837873087331743,
+              0.63937764962057
+            ],
+            "distance": 0.08037802922184106,
+            "normal": [
+              0.0,
+              -0.07693652174002275,
+              0.9970359931429491
+            ],
+            "barycentric": [
+              0.4286576076035214,
+              0.5466085322206,
+              0.024733860175878582
+            ],
+            "pixel": [
+              623.3374674522722,
+              732.5970978456165
+            ]
+          },
+          {
+            "triangle": 1398,
+            "point": [
+              -1.075256709,
+              -1.8088002460418864,
+              0.6033197295470795
+            ],
+            "distance": 0.08115037196522588,
+            "normal": [
+              0.021466857737634452,
+              -0.49572233544942007,
+              0.8682157221309947
+            ],
+            "barycentric": [
+              0.2536063185107351,
+              0.6478969707227517,
+              0.09849671076651322
+            ],
+            "pixel": [
+              738.7235207832595,
+              760.7937640722542
+            ]
+          },
+          {
+            "triangle": 1343,
+            "point": [
+              -1.030256709,
+              -1.661408817,
+              0.6402250584422883
+            ],
+            "distance": 0.08031418759352058,
+            "normal": [
+              0.0,
+              0.021165299206949987,
+              0.9997759899644921
+            ],
+            "barycentric": [
+              0.7154460099398032,
+              0.1643601935465361,
+              0.12019379651366066
+            ],
+            "pixel": [
+              615.8439137515978,
+              731.2601194893133
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 239,
+        "spin": -1.6645408426809243,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.030256709,
+          -1.661408817,
+          0.32032894188030736
+        ],
+        "cap_px": [
+          636.9991450658937,
+          993.8075083689014
+        ],
+        "tire_bounds_px": [
+          [
+            352.2650606485178,
+            729.3276308368717
+          ],
+          [
+            883.6826098514532,
+            1251.6524865798142
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1499,
+            "point": [
+              -0.9852567090000001,
+              -1.6837897958216317,
+              0.6395348172491443
+            ],
+            "distance": 0.08034247035410721,
+            "normal": [
+              0.0,
+              -0.05349085622740803,
+              0.9985683393238836
+            ],
+            "barycentric": [
+              0.6677584118474649,
+              0.3075050795201843,
+              0.024736508632350735
+            ],
+            "pixel": [
+              623.3399543364935,
+              732.4736976290711
+            ]
+          },
+          {
+            "triangle": 1410,
+            "point": [
+              -1.075256709,
+              -1.8092376304986573,
+              0.6042815624376097
+            ],
+            "distance": 0.08020319963711474,
+            "normal": [
+              1.4234461137379795e-06,
+              -0.43155675213633726,
+              0.9020857884278578
+            ],
+            "barycentric": [
+              0.8439557928532041,
+              0.05754741464997277,
+              0.09849679249682304
+            ],
+            "pixel": [
+              739.0641941327001,
+              760.0216529058195
+            ]
+          },
+          {
+            "triangle": 1326,
+            "point": [
+              -1.030256709,
+              -1.661408817,
+              0.6393069734743674
+            ],
+            "distance": 0.08135396840594,
+            "normal": [
+              0.04304242538393736,
+              -0.004428658334591692,
+              0.9990634297192665
+            ],
+            "barycentric": [
+              0.4173935602167351,
+              0.46241048354131226,
+              0.12019595624195258
+            ],
+            "pixel": [
+              615.8405509968679,
+              731.9964040173462
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 239,
+        "spin": -1.6645408426809243,
+        "yaw_degrees": -10.498163416329074,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.030256709,
+          -1.661408817,
+          0.32032894188030736
+        ],
+        "cap_px": [
+          621.8512700040706,
+          994.070628500026
+        ],
+        "tire_bounds_px": [
+          [
+            358.0887736496665,
+            729.2811361028862
+          ],
+          [
+            883.2599940743066,
+            1251.9825349174528
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1499,
+            "point": [
+              -0.9900878793548397,
+              -1.6916143353360988,
+              0.6395348172491443
+            ],
+            "distance": 0.08034247035410723,
+            "normal": [
+              -0.009746248381056716,
+              -0.05259545933287389,
+              0.9985683393238836
+            ],
+            "barycentric": [
+              0.667758411847462,
+              0.3075050795201844,
+              0.024736508632353715
+            ],
+            "pixel": [
+              630.2399350782229,
+              732.434754714665
+            ]
+          },
+          {
+            "triangle": 1410,
+            "point": [
+              -1.1014384449592614,
+              -1.7985639064653451,
+              0.6042815624376097
+            ],
+            "distance": 0.08020319963711472,
+            "normal": [
+              -0.07862997017956855,
+              -0.42433307448989754,
+              0.9020857884278585
+            ],
+            "barycentric": [
+              0.8439557928532028,
+              0.057547414649972685,
+              0.0984967924968245
+            ],
+            "pixel": [
+              737.891842785312,
+              759.9792119269856
+            ]
+          },
+          {
+            "triangle": 1326,
+            "point": [
+              -1.030256709,
+              -1.661408817,
+              0.6393069734743674
+            ],
+            "distance": 0.08135396840593997,
+            "normal": [
+              0.04151500810352545,
+              -0.012197028315969978,
+              0.9990634297192665
+            ],
+            "barycentric": [
+              0.41739356021673607,
+              0.46241048354131137,
+              0.1201959562419525
+            ],
+            "pixel": [
+              615.8405509968679,
+              731.9964040173462
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 26,
+          "triangle_pairs": 0,
+          "intersections": 0,
+          "examples": []
+        }
+      },
+      "cap_delta_px": [
+        -15.147288449385655,
+        0.16427996832203462
+      ],
+      "bounds_delta_px": [
+        [
+          5.795261532024654,
+          -0.27742812573592346
+        ],
+        [
+          -0.6086171690592437,
+          0.16581401557959907
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          6.902467625950635,
+          -0.16234313095151265
+        ],
+        [
+          -0.8316779979475086,
+          -0.8145521452686353
+        ],
+        [
+          -0.0033627547298920035,
+          0.7362845280329111
+        ]
+      ]
+    },
+    {
+      "frame": 241,
+      "old": {
+        "frame": 241,
+        "spin": -1.293343835,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.015,
+          -1.579630603,
+          0.32028532221963646
+        ],
+        "cap_px": [
+          569.0075188775515,
+          994.2130432567124
+        ],
+        "tire_bounds_px": [
+          [
+            288.18534125760067,
+            729.3207842692627
+          ],
+          [
+            818.078688501183,
+            1252.628606860967
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1502,
+            "point": [
+              -0.9699999999999999,
+              -1.6742144684012787,
+              0.6260492458485089
+            ],
+            "distance": 0.08027312324890896,
+            "normal": [
+              0.0,
+              -0.3207737267933341,
+              0.9471558563399771
+            ],
+            "barycentric": [
+              0.20507512291767355,
+              0.7701883684499757,
+              0.02473650863235073
+            ],
+            "pixel": [
+              612.9513144166525,
+              743.1657811308377
+            ]
+          },
+          {
+            "triangle": 1407,
+            "point": [
+              -1.0599999999999998,
+              -1.780965491221687,
+              0.5692583712739355
+            ],
+            "distance": 0.08013937614580567,
+            "normal": [
+              1.500218421165949e-06,
+              -0.6588130786611747,
+              0.7523066711007781
+            ],
+            "barycentric": [
+              0.001923247052203314,
+              0.8995799604509737,
+              0.09849679249682303
+            ],
+            "pixel": [
+              713.4058762766015,
+              788.0034986990748
+            ]
+          },
+          {
+            "triangle": 1338,
+            "point": [
+              -1.015,
+              -1.579630603,
+              0.6401260835157434
+            ],
+            "distance": 0.08049123870389309,
+            "normal": [
+              0.0,
+              -0.08101607426947624,
+              0.9967127949966142
+            ],
+            "barycentric": [
+              0.8798062034863393,
+              0.03282816229182485,
+              0.08736563422183583
+            ],
+            "pixel": [
+              549.7360199839628,
+              731.2893544666126
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "scalar": {
+        "frame": 241,
+        "spin": -1.9242376658274192,
+        "yaw_degrees": 0.0,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.015,
+          -1.579630603,
+          0.32008537645626967
+        ],
+        "cap_px": [
+          569.007230192106,
+          994.3756930894222
+        ],
+        "tire_bounds_px": [
+          [
+            288.13036361985814,
+            729.7209313003204
+          ],
+          [
+            818.0923211537978,
+            1252.769781491186
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1485,
+            "point": [
+              -0.9699999999999999,
+              -1.6739044122693483,
+              0.6248469729013033
+            ],
+            "distance": 0.0813223108338573,
+            "normal": [
+              0.04426968849739733,
+              -0.32729860384837084,
+              0.9438833712907811
+            ],
+            "barycentric": [
+              0.3160419051330589,
+              0.6592215862345904,
+              0.024736508632350735
+            ],
+            "pixel": [
+              612.715475362364,
+              744.1028943358057
+            ]
+          },
+          {
+            "triangle": 1425,
+            "point": [
+              -1.0599999999999998,
+              -1.7803956349735193,
+              0.5683537346898069
+            ],
+            "distance": 0.08104564613672555,
+            "normal": [
+              0.021468017186977023,
+              -0.664090385452614,
+              0.7473440199716982
+            ],
+            "barycentric": [
+              0.21449956364354406,
+              0.6870031555309659,
+              0.09849728082549002
+            ],
+            "pixel": [
+              712.9674288903643,
+              788.726092596654
+            ]
+          },
+          {
+            "triangle": 1319,
+            "point": [
+              -1.015,
+              -1.579630603,
+              0.6396146628663597
+            ],
+            "distance": 0.08080271358990995,
+            "normal": [
+              0.04304520943018073,
+              0.05882792675227202,
+              0.997339653768535
+            ],
+            "barycentric": [
+              0.7395141236813116,
+              0.1402891502035296,
+              0.12019672611515872
+            ],
+            "pixel": [
+              549.7357791403028,
+              731.7001485832299
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 0,
+          "triangle_pairs": 0,
+          "intersections": 0
+        }
+      },
+      "tangent": {
+        "frame": 241,
+        "spin": -1.9242376658274192,
+        "yaw_degrees": -10.567729521243814,
+        "ground_min_z": 0.0,
+        "centre": [
+          -1.015,
+          -1.579630603,
+          0.32008537645626967
+        ],
+        "cap_px": [
+          553.6551606539374,
+          994.6404484315864
+        ],
+        "tire_bounds_px": [
+          [
+            288.89049910347035,
+            729.6433247555282
+          ],
+          [
+            815.5863147194816,
+            1252.863439850138
+          ]
+        ],
+        "contacts": [
+          {
+            "triangle": 1485,
+            "point": [
+              -0.9880528544391205,
+              -1.6805583120806793,
+              0.6248469729013034
+            ],
+            "distance": 0.08132231083385727,
+            "normal": [
+              -0.01650699189242794,
+              -0.3298661859291027,
+              0.9438833712907808
+            ],
+            "barycentric": [
+              0.3160419051330586,
+              0.6592215862345919,
+              0.024736508632349483
+            ],
+            "pixel": [
+              621.4421403983852,
+              743.9699465639285
+            ]
+          },
+          {
+            "triangle": 1425,
+            "point": [
+              -1.0960565924076053,
+              -1.7687375222033848,
+              0.5683537346898069
+            ],
+            "distance": 0.0810456461367255,
+            "normal": [
+              -0.10068875983618412,
+              -0.65676380035382,
+              0.7473440199716987
+            ],
+            "barycentric": [
+              0.21449956364354178,
+              0.6870031555309644,
+              0.09849728082549386
+            ],
+            "pixel": [
+              713.2495890333037,
+              789.147651247096
+            ]
+          },
+          {
+            "triangle": 1319,
+            "point": [
+              -1.015,
+              -1.579630603,
+              0.6396146628663597
+            ],
+            "distance": 0.08080271358990994,
+            "normal": [
+              0.053104017851331196,
+              0.04993574179787791,
+              0.997339653768535
+            ],
+            "barycentric": [
+              0.7395141236813125,
+              0.14028915020352792,
+              0.12019672611515954
+            ],
+            "pixel": [
+              549.7357791403028,
+              731.7001485832299
+            ]
+          }
+        ],
+        "collision": {
+          "body_candidates": 76,
+          "triangle_pairs": 0,
+          "intersections": 0,
+          "examples": []
+        }
+      },
+      "cap_delta_px": [
+        -15.352358223614146,
+        0.42740517487402485
+      ],
+      "bounds_delta_px": [
+        [
+          0.7051578458696781,
+          0.32254048626543863
+        ],
+        [
+          -2.492373781701417,
+          0.23483298917108186
+        ]
+      ],
+      "contact_deltas_px": [
+        [
+          8.490825981732655,
+          0.8041654330908159
+        ],
+        [
+          -0.15628724329781107,
+          1.1441525480211112
+        ],
+        [
+          -0.00024084365998078283,
+          0.4107941166172395
+        ]
+      ]
+    }
+  ],
+  "github_canaries": {
+    "frames": [
+      237,
+      242,
+      246
+    ],
+    "required_motion_clip_inclusive": [
+      234,
+      246
+    ],
+    "fps": 24,
+    "checks": [
+      "Original floor contact and toe/hand-support interfaces remain coherent.",
+      "No body/fixed-brake/suspension intersection after the complete native build.",
+      "Tangent yaw preserves wheel silhouette, arch clearance and tread contact under real lighting.",
+      "No phase drift on F237/F240 and no spin or yaw drift during F241-246 hold.",
+      "Review entry cut F234 and end cut F246 at actual speed; cap phase intentionally differs from the source to eliminate slide.",
+      "No ENVIRONMENT_PASS from numeric checks or individual stills."
+    ]
+  },
+  "provenance": {
+    "qa_created_local_date": "2026-12-14 Asia/Bangkok",
+    "no_local_blender_render": true,
+    "no_ai_images": true,
+    "no_reference_pixels_in_render": true,
+    "existing_asset_license": "CC-BY-4.0; pinned E46 manifest attribution unchanged"
+  },
+  "reproduction_scratch_paths": [
+    "/workspace/scratch/59542b6d7087/s12_numeric/probe.py",
+    "/workspace/scratch/59542b6d7087/s12_numeric/verify.py"
+  ]
+}

@@ -13,7 +13,7 @@ import json
 import math
 from pathlib import Path
 
-SCHEMA='V01_INTERACTION_REGISTRY_R01'
+SCHEMA='V01_INTERACTION_REGISTRY_R12_NATIVE_COVERAGE'
 REFERENCE_SHA='f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
 SPEC_PATH=Path(__file__).resolve().parents[1]/'spec/VIDEO_01_SHOTS.json'
 STATUS='STRUCTURAL_METADATA_ONLY_NOT_CHARACTER_CONTACT_OR_VISUAL_PASS'
@@ -336,7 +336,7 @@ def _known_gaps(shot,frame,receipt=None):
         else:
             gap('S16_REAR_QUARTER_CONTACT','Legacy rear_panel_touch(.15,1.65,.75) is too central for the outer-quarter contact. Surface-constrained replacement awaits numeric/source review; do not bind final hand.','CHARACTER_CONTACT_APPROVAL')
     if shot in (1,2,8,13,14,19,20,21,22,23):
-        gap('CABIN_CONTACT_ENVELOPE','Seat/eye/rim locators are candidate points, not a validated hip/torso/head clearance volume. Identity anchor rotation is not a measured seat or rim surface normal.','CHARACTER_CONTACT_APPROVAL')
+        gap('CABIN_CONTACT_ENVELOPE','The native surface candidates, when exported, are separate from actor locators. Hip/torso/head clearance, anatomical assignment, hand wrap and temporal contact remain unvalidated. Never substitute locator rotation for a surface normal.','CHARACTER_CONTACT_APPROVAL')
     if shot in (7,17,18):
         gap('FRONT_PHONE_HAND_WRAP','Generic phone_hold remains an approximate camera-space guide. Shutter can be bound to real geometry, but near/far finger edge contacts still require physical phone pose fitting.','CHARACTER_CONTACT_APPROVAL')
     return gaps
@@ -384,11 +384,32 @@ def build_interaction_registry(receipt,scene=None):
           'frame_start':max(records[k]['frame_start'] for k in grips),
           'frame_end_inclusive':min(records[k]['frame_end_inclusive'] for k in grips),'status':STATUS}
     surfaces=_native_surfaces(scene)
+    # Required group coverage is event-aware. An intentionally absent prop is
+    # not missing; an empty required group cannot be labelled a live binding.
+    active_depth_groups=[name for name in depth_groups if not (
+        (shot==3 and name=='handheld_phone' and frame<63) or
+        (shot==17 and name=='phone_front' and frame<355) or
+        (shot==18 and name=='money_notes' and frame<383) or
+        (shot==19 and name=='money_notes' and frame>400) or
+        (shot==24 and name=='crash_debris' and frame<564))]
+    coverage={name:{'native_object_count':len(surfaces[name]),
+                    'render_enabled_object_count':sum(not row['native_hide_render'] for row in surfaces[name]),
+                    'required_at_this_frame':name in active_depth_groups}
+              for name in depth_groups}
+    missing_surface_groups=[name for name in active_depth_groups
+                            if coverage[name]['render_enabled_object_count']==0]
+    if scene is not None and missing_surface_groups:
+        issues.append({'id':'REQUIRED_NATIVE_OCCLUSION_SURFACE_MISSING',
+                       'surface_groups':missing_surface_groups,
+                       'detail':'No render-enabled native surface was resolved for these active groups; no mask or binding was invented.'})
+    from .cabin_surface_bindings import build_cabin_surface_bindings
+    cabin_surfaces=build_cabin_surface_bindings(scene,records,shot,frame)
     if shot==14:
         groups['windshield_occlusion']={'interaction_id':'windshield_occlusion',
           'surface_groups':['vehicle_glazing','vehicle_shell','vehicle_interior','steering_rim'],
           'frame_start':start,'frame_end_inclusive':end,'role':DEPTH_RULES['windshield'],
-          'binding_state':'LIVE_OBJECT_BINDINGS' if scene is not None else 'REQUIRES_LIVE_SCENE_BINDINGS',
+          'binding_state':('LIVE_OBJECT_BINDINGS' if not missing_surface_groups else 'INCOMPLETE_NATIVE_OBJECT_BINDINGS')
+                          if scene is not None else 'REQUIRES_LIVE_SCENE_BINDINGS',
           'status':STATUS}
     # Inactive memory/prop anchors are retained as reusable data, but not
     # silently interpreted as an active person in an establishing shot.
@@ -424,7 +445,10 @@ def build_interaction_registry(receipt,scene=None):
       'required_interactions':active_required,'source_spec_interaction_ids':source['interaction_ids'],
       'anchors':[records[k] for k in sorted(records)],
       'canonical_groups':[groups[k] for k in sorted(groups)],
-      'occlusion':{'required_surface_groups':depth_groups,
+      'cabin_native_surface_candidates':cabin_surfaces,
+      'occlusion':{'required_surface_groups':active_depth_groups,
+          'shot_surface_groups':depth_groups,'native_surface_coverage':coverage,
+          'missing_required_surface_groups':missing_surface_groups,
           'native_bindings':{k:surfaces[k] for k in depth_groups},
           'rules':[DEPTH_RULES[k] for k in (
              ('cabin',) if shot in (1,2,8,13,19,20,21,22,23) else ()) +

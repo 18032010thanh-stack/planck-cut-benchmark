@@ -18,9 +18,15 @@ TIRE_RADIUS=.320332
 # Actual source holds are retained. A smoothstep through F246 was wrong:
 # the wheel enters fast, advances in held increments, then remains in place
 # while the owner straightens. The final hold starts at the 10.041667s sample.
-# XY is a rigid grounded fit with camera/frustum constants above. Spin comes
-# from the visible BBS cap orientation; the source does not show no-slip spin.
-# Row: frame, X, Y, spin, far-hand/near-hand angle from tire top toward -Y.
+# XY is the existing rigid grounded fit with the camera/frustum constants
+# above. The recorded BBS cap phases are observations, not a rolling law:
+# their 0.70008-rad turn covered only 0.22426 m while the tire moved 0.42635 m.
+# R12 keeps the initial phase and derives subsequent turn from ground-path
+# length; the upright wheel's horizontal axle is perpendicular to travel.
+# This 8.1-10.6-degree heading is a physical inference, not a measured source
+# pose. It cancels the old fixed-yaw axial drift while preserving the source
+# held cadence, path, grip angles and final hold. Native motion QA is pending.
+# Row: frame, X, Y, observed cap phase, far/near hand angle from top toward -Y.
 WHEEL_KEYS=(
     (234,-1.087781386,-1.999664972,-.593264551,-.16,.27),
     (235,-1.072327900,-1.916579359,-.724063934,-.08,.31),
@@ -32,14 +38,57 @@ WHEEL_KEYS=(
 
 
 def repair_wheel_state(frame):
-    """Deterministic absolute-frame state, including source pose holds."""
+    """Deterministic held state with spin tied to travelled ground distance.
+
+    Positive Y travel requires negative X-axis spin. Do not interpolate
+    through held frames or reset the phase at a key: either would change the
+    source cadence. At each moving key the yaw follows the incoming path
+    tangent; the entry pose uses the first outgoing tangent. Reorientation
+    about the upright axis adds no velocity at an ideal point contact.
+    The ideal circular-tire receipt is not native/faceted-mesh motion QA.
+    """
     if not 234<=frame<=246:
         raise ValueError('S12 wheel motion exists only at F234-F246')
-    row=max((row for row in WHEEL_KEYS if row[0]<=frame),key=lambda row:row[0])
+    key_index=max(i for i,row in enumerate(WHEEL_KEYS) if row[0]<=frame)
+    row=WHEEL_KEYS[key_index]
+    distance=sum(math.hypot(b[1]-a[1],b[2]-a[2])
+                 for a,b in zip(WHEEL_KEYS[:key_index],WHEEL_KEYS[1:key_index+1]))
+    spin=WHEEL_KEYS[0][3]-distance/TIRE_RADIUS
+    a,b=(WHEEL_KEYS[key_index-1],row) if key_index else WHEEL_KEYS[:2]
+    dx,dy=b[1]-a[1],b[2]-a[2]
+    yaw=-math.atan2(dx,dy)
+    increment=math.hypot(dx,dy) if key_index else 0.
+    rolling_direction=(-math.sin(yaw),math.cos(yaw),0.)
+    no_slip_residual=(math.hypot(dx-increment*rolling_direction[0],
+                                dy-increment*rolling_direction[1]) if key_index else 0.)
     return {'key_frame':row[0],'location':(row[1],row[2],TIRE_RADIUS),
-            'wheel_spin':row[3],'yaw':0.,'grip_angles':row[4:6],
+            'wheel_spin':spin,'yaw':yaw,'grip_angles':row[4:6],
+            'observed_cap_spin_radians':row[3],
+            'rolling':{'ground_path_distance_m':distance,'radius_m':TIRE_RADIUS,
+                'phase_origin_radians':WHEEL_KEYS[0][3],
+                'scalar_arc_residual_m':TIRE_RADIUS*abs(spin-WHEEL_KEYS[0][3])-distance,
+                'incoming_increment_m':increment,
+                'rolling_direction_car_local':rolling_direction,
+                'ideal_contact_planar_residual_m':no_slip_residual,
+                'heading_basis':'Incoming XY path tangent; entry uses first outgoing tangent',
+                'native_contact_slip_verified':False,
+                'status':'PATH_TANGENT_AND_ARC_LENGTH_RECONCILED_NATIVE_QA_PENDING'},
             'camera_lens_mm':S12_LENS_MM,'camera_shift_y':S12_SHIFT_Y,
             'status':'CANDIDATE_PENDING_NATIVE_GITHUB_MOTION_AND_FULL_SCENE_QA'}
+
+
+def _tread_ray(centre,axial,angle,yaw):
+    """A hand ray in the steered upright tread frame, independent of spin.
+
+    The hand's observed top-to-side angle is preserved. Rotating its radial
+    and axial basis with the wheel heading keeps the same physical grip on
+    the original mesh without attaching the hand to a spinning material point.
+    """
+    c,s=math.cos(yaw),math.sin(yaw)
+    radial=(s*math.sin(angle),-c*math.sin(angle),math.cos(angle))
+    axis=(c,s,0.)
+    origin=tuple(centre[i]+axis[i]*axial+radial[i]*(TIRE_RADIUS+.08) for i in range(3))
+    return origin,tuple(-value for value in radial)
 
 
 def _anchor(name,position,parent,start,end,role):
@@ -70,7 +119,7 @@ def apply_s12_repair_motion(frame,vehicle,ground_world_z=0.):
 
     state=repair_wheel_state(frame)
     set_detached_wheel_motion(vehicle,location=state['location'],
-                              wheel_spin=state['wheel_spin'],yaw=0.)
+                              wheel_spin=state['wheel_spin'],yaw=state['yaw'])
     root=vehicle['root'];wheel=vehicle['detached_wheel'];mesh=wheel.data
     tire_slots={i for i,slot in enumerate(wheel.material_slots)
                 if slot.material and slot.material.name.startswith('tire-low')}
@@ -89,12 +138,13 @@ def apply_s12_repair_motion(frame,vehicle,ground_world_z=0.):
     centre=Vector(wheel.location)
 
     def contact(axial,angle):
-        radial=Vector((0,-math.sin(angle),math.cos(angle)))
-        origin=centre+Vector((axial,0,0))+radial*(TIRE_RADIUS+.08)
-        point,normal,index,distance=tree.ray_cast(origin,-radial,.20)
+        origin,direction=_tread_ray(centre,axial,angle,state['yaw'])
+        origin,direction=Vector(origin),Vector(direction)
+        point,normal,index,distance=tree.ray_cast(origin,direction,.20)
         if point is None:raise RuntimeError('S12 proposed hand ray missed source tire')
         return point,{'tire_polygon_index':faces[index].index,'normal_car_local':list(normal),
                       'ray_origin_car_local':list(origin),'ray_distance_m':distance,
+                      'ray_direction_car_local':list(direction),
                       'position_car_local':list(point),'surface':'original licensed tire'}
 
     far,far_record=contact(.045,state['grip_angles'][0])
@@ -111,8 +161,10 @@ def apply_s12_repair_motion(frame,vehicle,ground_world_z=0.):
         'wheel_ground_contact':_anchor('wheel_ground_contact',ground,root,234,246,
             'Exact lowest original tire vertex on garage floor'),
         'wheel_axis':_anchor('wheel_axis',centre,root,234,246,
-            'Rigid wheel spin axis; remains upright'),
+            'Rigid wheel centre; horizontal spin axle is perpendicular to the path tangent'),
     }
+    anchors['wheel_axis'].rotation_euler.z=state['yaw']
+    anchors['wheel_axis']['spin_axis_car_local']=(math.cos(state['yaw']),math.sin(state['yaw']),0.)
     # Only the final visible shoe has a trustworthy ground observation. The
     # previous (-1.55,-2.1,0) projects outside the reference shoe at F242.
     # New point is the visible sole midpoint (972,1251), not inferred anatomy.
@@ -124,19 +176,23 @@ def apply_s12_repair_motion(frame,vehicle,ground_world_z=0.):
         'source_frames':[234,235,236,237,238,239,240,241,242,244,246],
         'source_timestamps_seconds':[234/24,236/24,241/24,242/24,246/24],
         'sampling':'Video Tool research_fps_grid; native F237/F242/F245 cross-check',
-        'motion':'Held increments; final wheel hold while owner straightens; no completed mounting',
+        'motion':'Held increments with distance-derived spin and tangent yaw; final hold while owner straightens; no completed mounting',
         'source_surface_preserved':True,'wheel_geometry_modified':False,
         'source_tire_vertices':len(ids),'wheel_location_car_local':list(wheel.location),
         'spin_radians':state['wheel_spin'],'source_cap_angle_uncertainty_degrees':5,
+        'source_cap_spin_radians':state['observed_cap_spin_radians'],
+        'yaw_radians':state['yaw'],
+        'heading_inference':'Physical path tangent; source cap phase is retained as observation, not a no-slip law',
+        'rolling_reconciliation':state['rolling'],
         'ground_min_z_world':ground.z+root.matrix_world.translation.z,
         'floor_correction_m':ground_car_z-floor_before,
         'far_hand':far_record,'near_hand':near_record,'top':top_record,
         'hands':'Actual tire surface positions; final 2D hand shape/timing explicitly deferred',
         'camera_candidate':{'lens_mm':S12_LENS_MM,'shift_y':S12_SHIFT_Y,
             'position_rotation_unchanged':True,'full_car_and_garage_review_required':True},
-        'collision_check':'Pure NumPy source triangle tests: zero paint-body/tire intersections at all held states',
+        'collision_check':'Earlier zero paint-body/tire intersection tests used cap-fit phases; R12 distance-derived phases require native clearance QA',
         'rejected_fit':'35mm shift .005406801 low pixel residual caused body/tire intersections; not used',
-        'status':'PENDING_GITHUB_F234_F236_F242_AND_F234_F246_CONTINUOUS_CLIP',
+        'status':'PENDING_GITHUB_F237_F242_F246_AND_F234_F246_CONTINUOUS_CLIP',
     }
     wheel['repair_motion_diagnostics_json']=json.dumps(diagnostics,sort_keys=True)
     refresh_vehicle_diagnostics(vehicle)

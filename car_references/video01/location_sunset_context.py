@@ -1,9 +1,10 @@
 """Fixed world context and coupled S08 road/vehicle trajectory candidate.
 
-Measured from native F150/F156/F166/F176/F181 plus adaptive153/161/171/178/185.
-The old world-Y road vanished near x1274; the reference pair vanishes nearx895.
-Rotate the road AND vehicle travel/heading by10.03deg, while keeping the camera
-position offset in world axes. Rotating all three would leave the error intact.
+R12 solves the rigid car and camera together against the same source frames,
+using locked E46 optical centres, body bounds and both road paint lines. The
+constant car-relative camera offset in R07 kept the car nearly the same size
+and displaced its nose right while the source approaches and exposes a side.
+The world remains static. No focal animation or vehicle deformation is used.
 
 Facades, palms and white/yellow bridge rail are static 3D objects at real depth.
 No reference pixels, background cards or camera-parented scenery are used.
@@ -59,7 +60,7 @@ def world_to_road(point):
     return (c*x+s*y,-s*x+c*y,z)
 
 
-def sunset_road_state(frame,camera_drift=True):
+def _r11_sunset_road_state(frame,camera_drift=True):
     """Same tuple contract as environment._sunset_road_state, including subframes.
 
     The world-axis camera offset is deliberately NOT rotated with the road.
@@ -75,6 +76,178 @@ def sunset_road_state(frame,camera_drift=True):
     target=(position[0]+CAMERA_AIM_XY[0],position[1]+CAMERA_AIM_XY[1],position[2]+aim_z)
     roll=-.060+.008*math.sin(u*math.tau+.5)
     return position,yaw,travel/.3208,steer,location,target,roll
+
+
+# R12 direct pose keys: frame, camera offset XYZ (world axes), car yaw,
+# road-local lateral position, camera heading/pitch/optical-axis roll.
+# Source coordinates are observations; world dimensions/poses are inferred.
+# F144/F185 extend the adjacent fitted motion under the observed transitions;
+# they are not additional claimed measurements. Camera height is regularized
+# near 1.13m so compressed road paint cannot inject artificial camera bob.
+S08_UNCONSTRAINED_POSE_KEYS = (
+    (144, (3.110940764,-8.568786237,1.126712751,.059002957,.222266850,1.938957685,-.050322792,-.018990669)),
+    (152, (2.931677508,-8.270589169,1.126712751,.067982239,.052823100,1.928817531,-.038012616,-.025146173)),
+    (156, (2.842045880,-8.121490635,1.131406246,.072471880,-.031898775,1.923747454,-.031857528,-.028223925)),
+    (160, (2.759882513,-7.969903921,1.128840169,.075214310,-.108757723,1.922390333,-.028646032,-.035925695)),
+    (166, (2.660497876,-7.677710482,1.130275402,.083822916,-.169048018,1.920930198,-.029601757,-.046406702)),
+    (171, (2.574610831,-7.460575116,1.130306694,.091657429,-.146117793,1.917042915,-.027522032,-.049757803)),
+    (176, (2.505289218,-7.223982122,1.129227418,.101635071,-.071851173,1.920492894,-.024877441,-.056270575)),
+    (181, (2.396586075,-6.996717568,1.128701749,.105898245,.046901943,1.915054898,-.017761754,-.052673780)),
+    (185, (2.309623561,-6.814905925,1.128701749,.109308784,.141904436,1.910704501,-.012069204,-.049796344)),
+)
+_S08_UNCONSTRAINED_CHANNELS = tuple(tuple((frame,values[index]) for frame,values in S08_UNCONSTRAINED_POSE_KEYS)
+                                    for index in range(8))
+
+
+def _tracking_lateral(frame):
+    return _sample(_S08_UNCONSTRAINED_CHANNELS[4],frame)
+
+
+def _unconstrained_path_distance(frame):
+    """Deterministic path arc length for rolling wheels; no previous state."""
+    # Five point Gauss integration per key interval. The only varying path
+    # component is the smooth lateral curve; forward speed remains 19m/41f.
+    nodes=(0.,-.5384693101056831,.5384693101056831,-.9061798459386640,.9061798459386640)
+    weights=(.5688888888888889,.4786286704993665,.4786286704993665,.2369268850561891,.2369268850561891)
+    limit=max(FRAME_RANGE[0],min(FRAME_RANGE[1],frame));total=0.
+    for left,right in zip(S08_UNCONSTRAINED_POSE_KEYS,S08_UNCONSTRAINED_POSE_KEYS[1:]):
+        a=left[0];b=min(right[0],limit)
+        if b<=a:break
+        half=(b-a)/2.;middle=(a+b)/2.
+        for node,weight in zip(nodes,weights):
+            t=middle+half*node;epsilon=1.e-4
+            lateral_velocity=(_tracking_lateral(t+epsilon)-_tracking_lateral(t-epsilon))/(2*epsilon)
+            total+=half*weight*math.hypot(19./41.,lateral_velocity)
+        if b>=limit:break
+    # Keep the centered shutter moving at the shot endpoints instead of
+    # freezing the first/last half shutter sample.
+    if frame<144:total+=(frame-144)*19./41.
+    if frame>185:total+=(frame-185)*19./41.
+    return total
+
+
+def _s08_unconstrained_state(frame,camera_drift=True):
+    """Audit-only independent pose fit; production uses the no-slip solve below.
+
+    The tuple/API and 38mm portrait lens are unchanged. No mesh scale, body
+    shape, material, lighting, output timing or transition is changed here.
+    Short shot yaw is an observed pose fit, not a recovered driving model;
+    steering/body/road agreement still requires native motion review.
+    """
+    values=[_sample(channel,frame) for channel in _S08_UNCONSTRAINED_CHANNELS]
+    x,y,z,yaw,lateral,heading,pitch,roll=values
+    travel=19.*(frame-144)/41.
+    position=road_to_world((lateral,8.-travel,0.))
+    location=(position[0]+x,position[1]+y,position[2]+z)
+    if not camera_drift:
+        heading,pitch,roll=(S08_UNCONSTRAINED_POSE_KEYS[4][1][index] for index in (5,6,7))
+    direction=(math.cos(pitch)*math.cos(heading),math.cos(pitch)*math.sin(heading),math.sin(pitch))
+    target=tuple(a+8.*b for a,b in zip(location,direction))
+    u=(frame-144)/41.;steer=.035*math.sin(u*math.tau+.7)
+    return position,yaw,_unconstrained_path_distance(frame)/.3208,steer,location,target,roll
+
+
+
+# R12 production solve: preserve rigid optics/road evidence, while imposing
+# zero rear-axle lateral velocity. The independent pose fit above remains
+# an audit baseline only: its 3..7 degree rear slip was not supported by the
+# reference. The small extra image residual of this physical solve is an
+# explicit 80/20 decision, not an excuse to warp the licensed E46.
+S08_REAR_CENTER = (-.0015037953853607178,1.2492440342903137,0.)
+S08_FRONT_CENTERS = ((.7402719259262085,-1.4547739028930664,0.),
+                     (-.7258506417274475,-1.4835588932037354,0.))
+S08_REAR_SPEED_M_PER_FRAME = 19./41.
+S08_YAW_COEFFICIENTS = (0.1299911920473795, 0.10743445706398706, -0.030684982730115166, 0.006726889130488328)
+S08_ANCHOR_FRAME = 166.
+S08_ANCHOR_ROAD_X = -0.256451530426342
+# camera world-axis offset XYZ, heading, pitch, optical-axis roll. F144/185
+# are adjacent-motion extensions under transitions, not measured new poses.
+S08_CAMERA_KEYS = (
+    (144,(2.634874625758, -8.591400666053, 1.110794072412, 1.896237546643, -0.05025908291, -0.021333602559)),
+    (152,(2.729179006105, -8.259515445031, 1.124114505372, 1.910766056727, -0.038307762618, -0.025954434074)),
+    (156,(2.776331196279, -8.09357283452, 1.130774721852, 1.918030311768, -0.032332102473, -0.028264849832)),
+    (160,(2.769948422435, -7.898277631777, 1.128388687495, 1.923496495622, -0.02950376035, -0.035306221252)),
+    (166,(2.754152286737, -7.567097325828, 1.128376080569, 1.929801386277, -0.03042226978, -0.043010418016)),
+    (171,(2.757185866554, -7.355795029869, 1.128913002767, 1.93437656136, -0.027720315955, -0.042140374457)),
+    (176,(2.787891628279, -7.153522328898, 1.130956566746, 1.947768953396, -0.024366658654, -0.045275881712)),
+    (181,(2.77259760589, -6.958414970782, 1.135164789784, 1.951823501702, -0.016445720273, -0.031085634326)),
+    (185,(2.76036238798, -6.802329084289, 1.138531368215, 1.955067140347, -0.010108969569, -0.019733436418)),
+)
+_S08_CAMERA_CHANNELS = tuple(tuple((frame,values[index]) for frame,values in S08_CAMERA_KEYS)
+                            for index in range(6))
+
+
+def _physical_yaw(frame,derivative=False):
+    t=(frame-S08_ANCHOR_FRAME)/20.;a,b,c,d=S08_YAW_COEFFICIENTS
+    return (b+2*c*t+3*d*t*t)/20. if derivative else a+t*(b+t*(c+t*d))
+
+
+def _rotate_xy(point,yaw):
+    c,s=math.cos(yaw),math.sin(yaw)
+    return (c*point[0]-s*point[1],s*point[0]+c*point[1],point[2])
+
+
+def _rear_trajectory(frame):
+    """Exact rigid rear-axle kinematics, integrated deterministically per call."""
+    nodes=(0.,-.5384693101056831,.5384693101056831,-.9061798459386640,.9061798459386640)
+    weights=(.5688888888888889,.4786286704993665,.4786286704993665,.2369268850561891,.2369268850561891)
+    start,stop=sorted((float(frame),S08_ANCHOR_FRAME));sign=1. if frame>=S08_ANCHOR_FRAME else -1.
+    cuts=[start]+[f for f,_ in S08_CAMERA_KEYS if start<f<stop]+[stop]
+    integral=[0.,0.]
+    for left,right in zip(cuts,cuts[1:]):
+        half=(right-left)/2.;mid=(right+left)/2.
+        for node,weight in zip(nodes,weights):
+            yaw=_physical_yaw(mid+half*node)
+            integral[0]+=half*weight*math.sin(yaw)
+            integral[1]-=half*weight*math.cos(yaw)
+    anchor=road_to_world((S08_ANCHOR_ROAD_X,8.-19.*(S08_ANCHOR_FRAME-144.)/41.,0.))
+    offset=_rotate_xy(S08_REAR_CENTER,_physical_yaw(S08_ANCHOR_FRAME))
+    return tuple(anchor[i]+offset[i]+(sign*S08_REAR_SPEED_M_PER_FRAME*integral[i] if i<2 else 0.)
+                 for i in range(3))
+
+
+def _physical_position(frame):
+    rear=_rear_trajectory(frame);offset=_rotate_xy(S08_REAR_CENTER,_physical_yaw(frame))
+    return tuple(a-b for a,b in zip(rear,offset))
+
+
+def physical_wheel_state(frame):
+    """Front steering from the same rear speed/yaw rate and native wheelbase.
+
+    Native API accepts one front angle and one wheel-spin value. The returned
+    steer is the mean of the two Ackermann angles; spin follows rear-centre
+    path length. Exact left/right values remain in the QA receipt for review.
+    """
+    rate=_physical_yaw(frame,True);speed=S08_REAR_SPEED_M_PER_FRAME
+    angles=[]
+    for point in S08_FRONT_CENTERS:
+        dx,dy=point[0]-S08_REAR_CENTER[0],point[1]-S08_REAR_CENTER[1]
+        angles.append(math.atan2(-rate*dy,speed-rate*dx))
+    return {'front_steer_radians':tuple(angles),'mean_steer_radians':sum(angles)/2.,
+            'rear_speed_m_per_s':speed*FPS,'yaw_rate_rad_per_s':rate*FPS,
+            'rear_path_curvature_per_m':rate/speed,
+            'rear_distance_m':speed*(frame-FRAME_RANGE[0]),
+            'wheelbase_m':sum(S08_REAR_CENTER[1]-p[1] for p in S08_FRONT_CENTERS)/2.}
+
+
+# Redundant pose fields are a human-readable calibration receipt, not
+# independent root animation channels. Production position/yaw come only
+# from the constrained rear trajectory above.
+S08_TRACKING_KEYS = tuple((frame,tuple(values[:3])+(_physical_yaw(frame),world_to_road(_physical_position(frame))[0])+tuple(values[3:]))
+                         for frame,values in S08_CAMERA_KEYS)
+_S08_CHANNELS = tuple(tuple((frame,values[index]) for frame,values in S08_TRACKING_KEYS)
+                      for index in range(8))
+
+
+def sunset_road_state(frame,camera_drift=True):
+    """Joint evidence fit with zero rear slip, fixed world and a rigid E46."""
+    x,y,z,heading,pitch,roll=(_sample(channel,frame) for channel in _S08_CAMERA_CHANNELS)
+    position=_physical_position(frame);yaw=_physical_yaw(frame);wheels=physical_wheel_state(frame)
+    location=(position[0]+x,position[1]+y,position[2]+z)
+    if not camera_drift:heading,pitch,roll=S08_CAMERA_KEYS[4][1][3:]
+    direction=(math.cos(pitch)*math.cos(heading),math.cos(pitch)*math.sin(heading),math.sin(pitch))
+    target=tuple(a+8.*b for a,b in zip(location,direction))
+    return position,yaw,wheels['rear_distance_m']/.3208,wheels['mean_steer_radians'],location,target,roll
 
 
 def _dot(a,b):return sum(x*y for x,y in zip(a,b))
@@ -459,8 +632,18 @@ def build_sunset_context():
     root['camera_parented']=False;root['geometry_frame_independent']=True
     diagnostics={'road_yaw_rad':ROAD_YAW,'road_heading_degrees':math.degrees(ROAD_YAW),
                  'yellow_line_x':list(YELLOW_LINE_X),'yellow_line_width_m':YELLOW_LINE_WIDTH,
-                 'camera_offset_world_axes':list(CAMERA_OFFSET),'camera_offset_rotated':False,
-                 'camera_aim_z_candidate_keys':list(AIM_Z_KEYS),'lateral_car_keys':list(LATERAL_KEYS),
+                 'camera_offset_world_axes':list(S08_TRACKING_KEYS[4][1][:3]),'camera_offset_rotated':False,
+                 'tracking_revision':'R12_JOINT_RIGID_NO_SLIP_CAMERA_ROAD_CANDIDATE',
+                 'rear_axle_constraint':'zero lateral velocity, constant rear speed, cubic yaw',
+                 'rear_speed_m_per_s':S08_REAR_SPEED_M_PER_FRAME*FPS,
+                 'yaw_polynomial_coefficients':list(S08_YAW_COEFFICIENTS),
+                 'front_steering_model':'mean native-wheelbase Ackermann angle from yaw rate and rear speed',
+                 'tracking_pose_keys':[(f,list(v)) for f,v in S08_TRACKING_KEYS],
+                 'tracking_key_columns':['camera_x','camera_y','camera_z','car_yaw','road_lateral','heading','pitch','roll'],
+                 'tracking_native_canaries':[156,166,181],
+                 'tracking_body_and_lens_unchanged':True,
+                 'r11_camera_aim_z_keys_for_history':list(AIM_Z_KEYS),
+                 'lateral_car_keys':list(_S08_CHANNELS[4]),
                  'facades':records,'palms':palm_records,
                  'facade_appearance_revision':{
                      'cause':'Actual R06B repeated black-square grids, blank exposed sides and bright flat blocks',
@@ -468,7 +651,8 @@ def build_sunset_context():
                      'source_reference_frames':[150,166],
                      'material_reuse':'Existing locked CC0 concrete_floor_02 maps, restrained mineral tint; Tevy office asset retained',
                      'new_assets':False,'interiors_built':False,
-                     'road_camera_motion_building_mass_specs_unchanged':True,
+                     'building_mass_specs_unchanged':True,
+                     'road_camera_motion_revision':'R12 joint pose; static facade anchors reproject at the shared F166 calibration',
                      'status':'PENDING_ACTUAL_NATIVE_F150_F166_F181_VISUAL_AND_MOTION_QA'},
                  'rail_reference_native_F166':{'x0_top_y':974,'x0_mid_y':1007,'x0_base_y':1050},
                  'rail_road_local_x':-6.5,'yellow_curb_road_local_x':-2.91,

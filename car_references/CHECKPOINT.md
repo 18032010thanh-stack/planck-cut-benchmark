@@ -190,3 +190,9 @@ Root integration coordinates disjoint camera/world, smoke and campus work. Prese
 ## R12A — integrated candidate frozen for GitHub canary
 
 A bounded 12-frame 720×1280 Cycles32 canary covers S15 campus, S18 curl, S19/S21 cabin, S23 smoke and S24 preimpact. Source changes and explicit non-PASS status are recorded in `qa/V01_R12A_INTEGRATION_PREFLIGHT.json`. Six two-frame chunks use up to eight free standard Ubuntu runners. S08 camera/road work is independent and will follow when ready; it is excluded from this candidate. V01 remains NOT PASSED, no V02 environment or final actor work has begun.
+
+## R12B physical motion and contact canary — 2026-12-14 UTC+7
+
+R12A run49168579622 is rendering independently. R12B changes S08 rigid camera/car motion using rear-axle no-slip and curvature-derived steering; S12 rolls by actual travel with tangent yaw and yaw-aware native tread grips. Geometry/scale and source shot cadence are preserved. Six selected frames156/166/181/237/242/246 at720x1280,32samples test these changes.
+
+The interaction registry now exports actual evaluated seat/rim/sill triangle candidates separately from actor locators and checks event-aware required occlusion groups. None of this approves character contact, visual similarity or environment quality. Whole-range motion and multiple QA rounds are still required. V02 and final characters remain blocked by V01 environment gates.

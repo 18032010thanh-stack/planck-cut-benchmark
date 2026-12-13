@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_PREFLIGHT_ONLY_NATIVE_CANARIES_PENDING",
+  "request": {
+    "request_id": "v01_env_r12b_physical_sunset_tire_contacts_canary",
+    "stage": "env_canary",
+    "frames": [
+      156,
+      166,
+      181,
+      237,
+      242,
+      246
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          156,
+          166
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          181,
+          237
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          242,
+          246
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "files_sha256": {
+    "car_references/video01/location_sunset_context.py": "a7426f1fe59ed35822a8957766b77c13dac6e5f7a54810447dd06377f3bbd9ad",
+    "car_references/qa/audit_v01_s08_joint_numeric.py": "13420c3991d7139bfe4d36e5d002958f61a43a563ec73f4f74a30c4f7893d726",
+    "car_references/qa/V01_R12_S08_JOINT_CAMERA_ROAD_CANDIDATE.json": "69e65290e8e29bda2f28b061b3ac1006667a8d4bf91204c0d89ba2df7f8fb154",
+    "car_references/qa/V01_R12_S08_PHYSICAL_SOLVE_NOTE.md": "37e9fc581f62234512e333c1a280fd373063e2e275830af8d6960c35f2864fed",
+    "car_references/video01/repair_contacts.py": "b9f75563c65df9336252148aba946dc9873e9ed12137b8275f0738f48b4fcf6f",
+    "car_references/qa/V01_R12_S12_ROLL_RECONCILIATION_CANDIDATE.json": "b6205e186a2b6591f144f6b61472dbf694d3696b28d1711b3b394a7ba98e0765",
+    "car_references/video01/cabin_surface_bindings.py": "fc5e5f15659509b53d11c6afb226b9f255f7015672132ac18a87ea838e6b8205",
+    "car_references/video01/interaction_registry.py": "bf187c0dc5209557765e3b1d67f84005c58d94bd112d02526b87b8575481bf2d",
+    "car_references/qa/V01_R12_CABIN_NATIVE_SURFACES_CANDIDATE.json": "ae12ae97b77507afbe066e5e4e60bc4276baf490fc8a2fa1bba37f844f1363f3",
+    "car_references/qa/V01_R12_S09_S17_RECOVERED_R07_REVIEW.md": "27f876e3abe1479f02b2fba20460c96d9336926566995ed3789917e4d7117bc5",
+    "car_references/render_request.json": "9917fff7c966f275609277ef3345e26e29cc7f420ab8e793891e618b997dc2cd",
+    "car_references/CHECKPOINT.md": "2b12b13332b2757edd4931c476f2fd3891b72a633504fe44946e9f5168cd4c10"
+  },
+  "preserved": [
+    "No actor drawing/render",
+    "No reference image or AI image in production",
+    "No local Blender render",
+    "Other scene geometry/materials untouched"
+  ],
+  "verification": [
+    "Python AST for changed modules",
+    "JSON parsing",
+    "S08 physical source numeric receipt",
+    "S12 source tire triangle intersection/ray and held cadence receipt",
+    "Cabin actual source triangle/barycentric candidate receipt"
+  ]
+}
