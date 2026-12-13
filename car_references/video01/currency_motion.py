@@ -256,6 +256,11 @@ def evaluate_money_tracks(frame):
 
 def _unit_paper(curl, phase, twist, profile='soft_curve'):
     """Integrate a bent center line so curling preserves its paper arc length."""
+    if profile=='hero2_front_wave':
+        if abs(phase)>1e-12 or abs(twist)>1e-12:
+            raise RuntimeError('R12 pair requires intrinsic curve, zero added twist/phase')
+        from .currency_hero_wave import unit_paper
+        return unit_paper(curl)
     sections=24
     points=[(0.,0.)]
     for j in range(sections):
@@ -499,7 +504,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'configured_track_count':len(_track_rows()),'visible_note_objects':len(objects),
                  'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
                  'hero2_refinement':next((p.get('hero2_refinement') for p in poses if p['id']==2),None),
-                 'paper_form_basis':'Broad planar/creased source silhouettes; recovered isolated ID2 two-bend, inverted reverse descent; other37 exact and all held poses/UVs preserved',
+                 'paper_form_basis':'Two complete A/B isometric paper sheets on IDs2/16; other36 exact; source particle identity/UV unresolved.',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',

@@ -1,0 +1,81 @@
+name: Car native structure and bounded asset audit
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/native_audit_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: car-native-audit-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: plan
+        run: python car_references/infra/plan.py --request car_references/native_audit_request.json
+      - name: Acquire exactly one specified CC0 higher-resolution source
+        id: asset_probe
+        continue-on-error: true
+        run: python car_references/infra/probe_cloud_layers_4k.py
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          key: ${{ steps.plan.outputs.asset_cache_key }}
+          restore-keys: car-refs-assets-v1-
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
+            car_references/assets/**/*.conversion.json
+      - name: Install the selected native construction dependencies
+        env:
+          CAR_JOB_ID: v01-000-000052-000390
+        run: python car_references/infra/setup_dependencies.py
+      - run: bash car_references/infra/setup_blender.sh
+      - name: Verify locked native inputs
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - name: Evaluate native scene guards without rendering images
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_GL_VERSION_OVERRIDE: '4.5'
+        run: blender --background --disable-autoexec --threads 4 --python-exit-code 1 --python car_references/infra/native_structure_audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-native-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            car_native_audit
+            car_render_plan.json
+            car_output/receipts
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+      - name: Report any independent asset acquisition failure
+        if: always() && steps.asset_probe.outcome == 'failure'
+        run: exit 1

@@ -68,6 +68,20 @@
       "run_id": 49173772206
     },
     {
+      "frame": 546,
+      "sha256": "0d45d7168479ed14acbcd0d9b323098d5ea7f0d73449746ad422e19a0a5b615f",
+      "render_seconds": 239.009,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 558,
+      "sha256": "9c924741948eceee7502b46e404e066db348a72950318c942d3f0eb617a45cdf",
+      "render_seconds": 243.561,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
       "frame": 560,
       "sha256": "4375d1926262ba15dd6f4703ae835221d9d690adddcb466e015dba9f4e31634b",
       "render_seconds": 28.096,
@@ -96,15 +110,12 @@
       "run_id": 49173772206
     }
   ],
-  "not_yet_reviewed_frames": [
-    546,
-    558
-  ],
+  "not_yet_reviewed_frames": [],
   "integrity": {
     "artifact_digest_and_ZIP_CRC_verified": true,
     "PNG_SHA_matches_frame_and_job_receipts": true,
     "source_commit_run_frame_fps_resolution_samples_verified": true,
-    "beauty_seconds_of_reviewed_frames": 1115.529
+    "beauty_seconds_of_reviewed_frames": 1598.099
   },
   "actual_findings": [
     {
@@ -155,6 +166,16 @@
       "observed": "F560 native scattering is a broader pale/white wash than the browner source. At578 the native background has already cleared more sharply, and foreground tyre/plate orientations differ. The new fixed camera gives stable street depth but does not close world/detail/material or debris contact/orientation quality.",
       "qualification": "Do not infer missing source objects from the region occluded by the source actor. A door shown airborne in a still is not itself proof of a bad ballistic path; landing/hedge support and the entire path need native sequence inspection.",
       "required": "H diagnostic534\u2013622; inspect plate/tyre orientation, contact/settling and dust clearance, with I world candidate reviewed separately."
+    },
+    {
+      "scope": "S24 F546/F558 newly retrieved actual native frames",
+      "frames": [
+        546,
+        558
+      ],
+      "finding": "Pre-impact haze exists and the source/native camera remains fixed with gradual optical change. The native fog is still a smooth white low veil rather than the reference uneven warmer dusty lobes. Native sidewalk is cooler and more uniform; foreground palm, hedge and roadside mast shapes/positions differ. I contains an independent world correction that this G render does not include.",
+      "status": "RESIDUALS_NOT_PASSED",
+      "motion_limit": "Two stills cannot establish the clearing direction/timing or future actor-depth compositing; continuous534\u2013559 remains required."
     }
   ],
   "comparison_board": {

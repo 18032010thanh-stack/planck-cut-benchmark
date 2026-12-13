@@ -265,3 +265,14 @@ M adds three nonrendering S11 floor witnesses, preserving legacyrepair_kneel and
 ActualF sky pixels expose a shader/compositor cause: scene-linear camera-sky values above the inherited FogGlow threshold receive additive glow on top of a palette already fitted to displayed source brightness. M isolates that contribution only inS16. Cloud morphology is a separate issue, being researched as persistent high filaments plus a low advecting layer; it is not solved by this threshold change.
 
 Currency pair research, higher-level cloud construction and S23 car/ground research remain excluded while active. Preserve the latest frozen modules and queued immutable runs. Download only new frame/receipt scopes; retain all valid frames and use explicit source/profile provenance before assembling a changed-scope video. Do not publish private reference frames/audio or comparison boards as runtime assets.
+
+
+## R12N native construction gate and two-paper candidate — 14 December 2026
+
+Parent M is6e792c479d4ae400fc797bb0dfec3539fd674717. N preserves the unchanged L beauty request and adds one separate standard-runner construction-only audit at52/226/300/356/383/387/390. It builds native Blender scenes and invokes evaluated geometry/contact/glare guards, with zero beauty or auxiliary rendering. A failed shared clean-front guard blocks its dependent scopes; independent garage support still executes. Native receipts cannot be promoted to image, motion or environment PASS.
+
+The same bounded job acquires exactly one official CC0CloudLayers4K input and verifies official cached byte length/MD5 plus Radiance dimensions, then records SHA256. Production asset manifest remains unchanged until that evidence is reviewed. No additional asset collection is authorized by this request.
+
+The currency candidate uses two complete isometric rectangular meshes atID2/16 instead of mixing source landmarks from different sheets into a single folded note. Every other36track, UV, pose hold, SOLD timing and clearing event is retained. Re-running the physical-phone positive-depth similarity against this new geometry preserved all projected vertices and the studio response. Engraving alignment remains an explicit large residual; actual386/387/390/392 and383–400motion are still required.
+
+All14Gcanaries are now downloaded, provenance-verified and directly viewed. The additional546/558stills expose smooth white haze and world/material mismatches; they do not certify temporal smoke or future actor compositing. H whole623-frame diagnostic and I/J/K/L native canaries remain separately pinned. No V01 environment approval, no V02 environment production, no final actors and no completed current three-roundQA claim. Private source-containing comparison rasters are explicitly excluded from this public repository.

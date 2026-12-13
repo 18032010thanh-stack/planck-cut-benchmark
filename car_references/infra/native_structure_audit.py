@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""GitHub Blender construction audit. Never invokes a beauty/auxiliary render.
+
+The regular immutable render pipeline remains separate. These receipts only
+establish that specified native builders and evaluated geometry guards execute;
+they cannot be assembled as frames or promoted to visual/motion acceptance.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import traceback
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(json.dumps(data, indent=2)+'\n')
+    temporary.replace(path)
+
+
+def main():
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        raise RuntimeError('Native Blender construction audit is GitHub Actions only')
+    import bpy
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root))
+    plan = json.loads((root/'car_render_plan.json').read_text())
+    request = plan['request']
+    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    if commit != plan['git_sha'] or commit != os.environ['GITHUB_SHA']:
+        raise RuntimeError('Native audit checkout/plan/source mismatch')
+    if request.get('audit_mode') != 'BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER':
+        raise RuntimeError('Explicit construction-only request required')
+    frames = request['frames']
+    if frames != [52, 226, 300, 356, 383, 387, 390]:
+        raise RuntimeError('This audit request must match its reviewed seven native guards')
+    for name, digest in plan['source_hashes'].items():
+        if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
+            raise RuntimeError('Audited source changed after planning: '+name)
+    from car_references.video01.environment import build_scene
+    output = root/'car_native_audit/receipts'
+    summary = {'schema': 'V01_R12N_NATIVE_CONSTRUCTION_AUDIT_01',
+               'git_sha': commit, 'run_id': os.environ['GITHUB_RUN_ID'],
+               'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'plan_id': plan['plan_id'],
+               'blender_version': bpy.app.version_string,
+               'frames': [], 'beauty_render_count': 0, 'auxiliary_render_count': 0,
+               'saved_scene_reopen_checked': False, 'visual_pass': False,
+               'motion_pass': False, 'environment_pass': False,
+               'status': 'IN_PROGRESS_BUILD_ONLY'}
+    write_json(output/'native_audit_summary.json', summary)
+    failed_front = False
+    for frame in frames:
+        row = {'frame': frame, 'status': 'NOT_BUILT'}
+        if failed_front and frame != 226:
+            row.update(status='BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE',
+                       detail='First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency.')
+            summary['frames'].append(row)
+            write_json(output/'native_audit_summary.json', summary)
+            continue
+        started = time.monotonic()
+        try:
+            receipt = build_scene(frame, request['width'], request['height'], request['samples'])
+            scene = bpy.context.scene
+            if scene.frame_current != frame or receipt['frame'] != frame:
+                raise RuntimeError('Native construction frame mismatch')
+            if receipt.get('characters_included') or scene.get('characters_included'):
+                raise RuntimeError('Construction audit must preserve environment-only phase')
+            if frame == 52:
+                front = receipt.get('front_intake_geometry', {})
+                if (not front.get('all_original_source_mesh_data_preserved') or
+                        not front.get('body_evaluated_preservation') or
+                        not front.get('grille_evaluated_preservation') or
+                        not front.get('component_normal_records')):
+                    raise RuntimeError('Actual clean-front evaluated-mesh and normal guards did not execute')
+            if frame == 226 and not receipt.get('garage_support_guides', {}).get('applied'):
+                raise RuntimeError('Actual garage support native guard did not execute')
+            if frame == 300:
+                glare = receipt.get('coastal_atmosphere', {}).get('glare_isolation', {})
+                if (not glare.get('applied') or not glare.get('scene_local_only') or
+                        glare['threshold_after'] <= glare['radiance_bound']['camera_sky_value_upper']):
+                    raise RuntimeError('Actual S16 radiance/glare isolation guard did not execute')
+            if frame in (356, 383, 387):
+                photo = receipt.get('handheld_phone', {}).get('S17_S18_rigid_photo_phone', {})
+                if set(photo.get('native_contacts', {})) != {'phone_hold', 'phone_shutter'}:
+                    raise RuntimeError('Actual rigid-phone native surface bindings absent')
+                registry = receipt['interaction_registry']
+                if registry['missing_required_anchor_ids'] or registry['occlusion']['missing_required_surface_groups']:
+                    raise RuntimeError('Rigid phone registry has missing active bindings')
+            if frame in (383, 387) and not receipt.get('photo_phone_currency_layering', {}).get('applied'):
+                raise RuntimeError('Actual paper/phone depth compatibility guard did not execute')
+            if frame == 390 and (receipt.get('handheld_phone') or scene.get('auxiliary_camera')):
+                raise RuntimeError('Physical photo phone must be absent after387')
+            if frame == 390:
+                pair = {int(obj['note_id']): obj for obj in scene.objects
+                        if obj.get('note_id') in (2, 16)}
+                if set(pair) != {2, 16}:
+                    raise RuntimeError('Both native full rectangular currency sheets must exist')
+                for note_id, obj in pair.items():
+                    if (len(obj.data.vertices) != 637 or len(obj.data.polygons) != 576 or
+                            obj.get('persistent_paper_profile') != 'hero2_front_wave' or
+                            len(obj.data.uv_layers) != 1):
+                        raise RuntimeError('Native currency pair geometry/profile differs: '+str(note_id))
+            provenance = {'git_sha': commit, 'run_id': os.environ['GITHUB_RUN_ID'],
+                          'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                          'plan_id': plan['plan_id'], 'frame': frame,
+                          'rendered_pixels_exist': False, 'mode': request['audit_mode']}
+            record = {'source': provenance, 'builder_metadata': receipt,
+                      'native_object_count': len(scene.objects),
+                      'native_dependency_graph_evaluated': True,
+                      'status': 'CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS'}
+            bpy.context.view_layer.update()
+            bpy.context.evaluated_depsgraph_get()
+            target = output/f'native_F{frame:06d}.json'
+            write_json(target, record)
+            row.update(status=record['status'], receipt=target.name,
+                       receipt_sha256=hashlib.sha256(target.read_bytes()).hexdigest())
+        except Exception as error:
+            row.update(status='NATIVE_CONSTRUCTION_FAILED', error=str(error),
+                       traceback=traceback.format_exc(limit=8))
+            if frame == 52:
+                failed_front = True
+        row['wall_seconds'] = round(time.monotonic()-started, 3)
+        summary['frames'].append(row)
+        write_json(output/'native_audit_summary.json', summary)
+        print('CAR_NATIVE_AUDIT', frame, row['status'], row['wall_seconds'], flush=True)
+    failures = [row for row in summary['frames'] if row['status'] != 'CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS']
+    summary['status'] = 'FAILED_OR_BLOCKED' if failures else 'ALL_CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS'
+    write_json(output/'native_audit_summary.json', summary)
+    if failures:
+        raise RuntimeError('Native structure audit has failed or blocked scopes; inspect preserved receipts')
+
+
+if __name__ == '__main__':
+    main()
