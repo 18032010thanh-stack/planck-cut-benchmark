@@ -154,8 +154,8 @@ def vines(f,notes):
   top=p+V((.1*sin(f),-.021,.91))
   prop(f,'vine rake',top,tip,.022,(.39,.191,.072))
   prop(f,'vine rake head',tip-X*.182,tip+X*.182,.038,(.08,.078,.069))
-  g=[top.lerp(tip,t) for t in (.144,.33)]
-  hip=p+Z*.91;ch=hip+Z*.504+Y*.101
+  g=[top.lerp(tip,t) for t in (.139,.274)]
+  hip=p+Z*.91;ch=hip+Z*.504+Y*.059
   world_pose(f,notes,'rake vines',name,hip,ch,[p-X*.224,p+X*.204],g,1,'back',-.13,force=top-tip)
   notes[-1]['tip']=v(tip)
 def finish_work(f,notes):
@@ -220,3 +220,19 @@ def montage(f,notes):
  if f==299:return tools(f,notes)
  if f<=326:return tools(f,notes)
  return finish_work(f,notes)
+def aisle(sc):
+ # Depress the loose material only in the swept aisle. The worker stands on actual concrete.
+ import numpy as np
+ for o in list(sc.objects):
+  if o.type!='MESH' or not o.name.startswith(('V2 continuous layered','V2 dense layered','V2 tangled rotted','V2 photographed splinter')):continue
+  if o.data.users>1:o.data=o.data.copy()
+  n=len(o.data.vertices)
+  a=np.empty(3*n,dtype=np.float32);o.data.vertices.foreach_get('co',a)
+  transform=np.array(o.matrix_world);inv=np.linalg.inv(transform)
+  w=a.reshape((-1,3))@transform[:3,:3].T+transform[:3,3]
+  x,y,z=w.T
+  q=np.minimum.reduce([x+.71,2.32-x,y-3.85,10.84-y])
+  t=np.clip(q/.31,0.,1.)
+  w[:,2]=z*(1-t)-t*.022
+  b=np.ascontiguousarray((w-transform[:3,3])@inv[:3,:3].T,dtype=np.float32)
+  o.data.vertices.foreach_set('co',b.ravel());o.data.update()

@@ -31,6 +31,9 @@ def first(f):
 def stage(sc,k,start,end,skip=()):
  global shot,notes
  shot=int(k[1:]);notes=[]
+ if shot==12 and start<=282:
+  from warehouse import aisle
+  sc.frame_set(263);bpy.context.view_layer.update();aisle(sc)
  for fr in range(start,end+1):
   if fr in skip:continue
   sc.frame_set(fr);bpy.context.view_layer.update();m.camera(sc)

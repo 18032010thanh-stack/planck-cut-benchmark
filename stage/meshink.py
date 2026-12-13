@@ -8,7 +8,8 @@ import bpy,numpy as np,ink,figure
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 from shapely.geometry import LineString,Polygon
-from shapely import get_parts
+from shapely import get_parts,delaunay_triangles,intersection,prepare
+from shapely.geometry import MultiPoint
 import mapbox_earcut
 import cairocffi as cr
 def camera(sc):
@@ -39,7 +40,7 @@ def material(hex):
 class Cel:
  def __init__(self,fr,name,z,group=None):
   self.fr=fr;self.name=name;self.z=float(z);self.group=group
-  self.vertices=[];self.faces=[];self.colors=[];self.indices=[];self.n=0;self.zones=[]
+  self.vertices=[];self.faces=[];self.colors=[];self.indices=[];self.n=0;self.zones=[];self.surface=None
   # Only store the parametric path. All fill/stroke geometry is evaluated by Blender.
   ink.ctx=cr.Context(cr.RecordingSurface(cr.CONTENT_COLOR_ALPHA,None));ink.ctx.set_tolerance(.22)
   ink.paint=self.record
@@ -61,26 +62,44 @@ class Cel:
    if code in (0,3):add(code==3);coords=[]
    if code in (0,1):coords.append(m.transform_point(*v))
   add(False);ctx.new_path()
+ def prepare_surface(self):
+  # Perspective-correct depth is affine in inverse Z. Clip every material to exactly
+  # the same support triangles BEFORE triangulating its fill and stroke.
+  self.surface=[]
+  if not self.zones:return
+  controls={(-1024.,-1024.):self.z,(1600.,-1024.):self.z,(-1024.,2048.):self.z,(1600.,2048.):self.z}
+  for x,y,d,r in self.zones:controls[(float(x),float(y))]=d
+  if max(controls.values())-min(controls.values())<.0001:return
+  for tri in get_parts(delaunay_triangles(MultiPoint(list(controls)))):
+   xy=list(tri.exterior.coords)[:3];M=np.array([[x,y,1] for x,y in xy]);vals=[1/controls[p] for p in xy]
+   if abs(np.linalg.det(M))<1.e-8:continue
+   prepare(tri)
+   self.surface.append((tri,np.linalg.solve(M,vals)))
  def insert(self,g,color):
   self.n+=1
   if color not in self.colors:self.colors.append(color)
   mid=self.colors.index(color)
+  if self.surface is None:self.prepare_surface()
+  if not self.surface:self.fragment(g,mid,None);return
+  for tri,co in self.surface:
+   if tri.intersects(g):
+    self.fragment(g if tri.covers(g) else intersection(tri,g),mid,co)
+ def fragment(self,g,mid,co):
   for poly in get_parts(g):
-   if poly.is_empty or poly.area<.0003:continue
+   if poly.is_empty or poly.geom_type!='Polygon' or poly.area<.000003:continue
    a=[np.asarray(q.coords)[:-1] for q in [poly.exterior,*poly.interiors]]
    pts=np.concatenate(a)
    tri=mapbox_earcut.triangulate_float64(pts,np.cumsum([len(i) for i in a],dtype=np.uint32)).reshape((-1,3))
    if not len(tri):continue
    self.faces.extend((tri+len(self.vertices)).tolist());self.indices.extend([mid]*len(tri))
-   self.vertices.extend((x,y,self.n) for x,y in pts.tolist())
+   if co is None:self.vertices.extend((x,y,self.n,self.z) for x,y in pts.tolist())
+   else:
+    zs=1/(pts@co[:2]+co[2])
+    self.vertices.extend((x,y,self.n,d) for (x,y),d in zip(pts.tolist(),zs.tolist()))
  def done(self,shadow=True):
   if not self.vertices:return
-  a=np.asarray(self.vertices);x,y,n=a.T
-  z=np.full(len(x),self.z)
-  for u,v,d,r in self.zones:
-   q=np.clip(1-(np.hypot(x-u,y-v)-r*.39)/(.61*r),0,1)
-   z=z+(d-z)*(q*q*(3-2*q))
-  z*=1-0.000009*n
+  a=np.asarray(self.vertices);x,y,n,z=a.T
+  z*=1-0.000021*n
   pts=np.stack([(x-270)*z*unit,(480-y)*z*unit,-z],axis=1)
   mesh=bpy.data.meshes.new(self.name)
   mesh.from_pydata(pts.tolist(),[],self.faces)

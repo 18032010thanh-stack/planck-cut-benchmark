@@ -77,7 +77,12 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  memo(notes,f,label,objectname,grips,force,support,J)
  s=1/(m.depth(chest)*m.unit*520)
  cel=m.Cel(f,label,m.depth(hip))
- for pt in [chest,facecenter,*K1,*feet,*E,*grips]:cel.mark(pt,115*s)
+ for pt in [hip,chest,facecenter,*K1,*feet,*E,*grips]:cel.mark(pt,115*s)
+ if label=='broom stroke' or mode=='press':
+  # Finger pads curl around the near half of a 42 mm shaft.
+  for wrist,cp in zip(W,grips):
+   for q in (wrist,cp,cp+(cp-wrist)*.73):
+    cel.zones.append((*P(q),m.depth(q)-.030,0))
  def bar(a,b,ra,rb,c):
   x=P(a);y=P(b)
   if math.dist(x,y)<.1:return
@@ -118,7 +123,7 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  p('M-85 -20 Q-112 -78 -44 -91 L68 -70 79 -31 Q13 35 -39 31Z',L,6)
  if look=='back':p('M-75 -26 Q4 16 69 -34 Q44 37 0 58 Q-62 28 -75 -26Z',R,5)
  pop();pop()
- bar(chest+Z*.061,facecenter,31,38,SK if look!='back' else R)
+ bar(chest+Z*.061,facecenter-Z*.068,31,38,SK if look!='back' else R)
  push(*P(facecenter),bend,d*s,s)
  if look=='side':prof(False,0,'mad')
  else:ink.face('back' if look=='back' else 'mad',.04,.28,0,0,0)
