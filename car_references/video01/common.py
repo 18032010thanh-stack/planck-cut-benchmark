@@ -1,0 +1,615 @@
+"""Native 3D locations and photographic materials for Selling Your First Car.
+
+Geometry is reconstructed from the attached reference's scene requirements.
+Downloaded sources are locked in assets/manifest.json.  No reference pixels,
+old beauty frames, or generated images are inputs to a Blender material.
+Asset placement/material routines adapt the useful Dream House V2 approach,
+with source-specific provenance instead of its generic CC0 import label.
+"""
+from pathlib import Path
+import json
+import math
+import random
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets'
+REPO = ROOT.parent
+_templates = {}
+_palm_templates = {}
+_manifest = None
+
+
+def clear_scene(width, height, samples):
+    global _templates, _palm_templates
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.delete(use_global=False)
+    _templates = {}; _palm_templates = {}
+    for group in [bpy.data.meshes, bpy.data.curves, bpy.data.materials,
+                  bpy.data.cameras, bpy.data.lights, bpy.data.images]:
+        for item in list(group):
+            if item.users == 0 and not getattr(item, 'packed_file', None):
+                group.remove(item)
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = True
+    scene.cycles.max_bounces = 6
+    scene.cycles.transparent_max_bounces = 24
+    scene.render.resolution_x = width
+    scene.render.resolution_y = height
+    scene.render.resolution_percentage = 100
+    scene.render.fps = 24
+    scene.frame_start = 0
+    scene.frame_end = 622
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGB'
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = 'AgX'
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+    scene.view_settings.exposure = 0
+    scene.view_settings.gamma = 1
+    scene.use_nodes = True
+    tree = scene.node_tree
+    tree.nodes.clear()
+    layers = tree.nodes.new('CompositorNodeRLayers')
+    exposure = tree.nodes.new('CompositorNodeExposure'); exposure.name = 'Reference fade'
+    glare = tree.nodes.new('CompositorNodeGlare'); glare.glare_type = 'FOG_GLOW'
+    glare.quality = 'HIGH'; glare.threshold = 1.7; glare.size = 7
+    out = tree.nodes.new('CompositorNodeComposite')
+    tree.links.new(layers.outputs['Image'], exposure.inputs['Image'])
+    tree.links.new(exposure.outputs['Image'], glare.inputs['Image'])
+    tree.links.new(glare.outputs['Image'], out.inputs['Image'])
+    scene['production_stage'] = 'VIDEO01_ENVIRONMENT_CANDIDATE'
+    scene['no_reference_pixels_in_materials'] = True
+    return scene
+
+
+def mat(name, color, rough=.6, metal=0, emission=0):
+    existing = bpy.data.materials.get(name)
+    if existing: return existing
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    p = m.node_tree.nodes.get('Principled BSDF')
+    p.inputs['Base Color'].default_value = (*color[:3], 1)
+    p.inputs['Roughness'].default_value = rough
+    p.inputs['Metallic'].default_value = metal
+    if emission:
+        p.inputs['Emission Color'].default_value = (*color[:3], 1)
+        p.inputs['Emission Strength'].default_value = emission
+    return m
+
+
+def box(name, loc, size, material=None, bevel=0, rotation=0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    ob = bpy.context.object; ob.name = name
+    ob.dimensions = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.rotation_euler.z = rotation
+    if material: ob.data.materials.append(material)
+    if bevel:
+        modifier = ob.modifiers.new('Physically rounded edges', 'BEVEL')
+        modifier.width = bevel; modifier.segments = 2
+        modifier = ob.modifiers.new('Weighted corner normals', 'WEIGHTED_NORMAL')
+    return ob
+
+
+def cylinder(name, loc, radius, depth, material, vertices=32):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=loc)
+    ob = bpy.context.object; ob.name = name; ob.data.materials.append(material)
+    for face in ob.data.polygons: face.use_smooth = True
+    return ob
+
+
+def rod(name, a, b, radius, material, vertices=12):
+    a = Vector(a); b = Vector(b)
+    ob = cylinder(name, (a + b)/2, radius, (b-a).length, material, vertices)
+    ob.rotation_euler = (b-a).to_track_quat('Z', 'Y').to_euler()
+    return ob
+
+
+def path_curve(name, points, radius, material):
+    data = bpy.data.curves.new(name, 'CURVE'); data.dimensions = '3D'
+    data.resolution_u = 12; data.bevel_depth = radius; data.bevel_resolution = 2
+    spline = data.splines.new('BEZIER'); spline.bezier_points.add(len(points)-1)
+    for p, value in zip(spline.bezier_points, points):
+        p.co = value; p.handle_left_type = p.handle_right_type = 'AUTO'
+    ob = bpy.data.objects.new(name, data); bpy.context.scene.collection.objects.link(ob)
+    data.materials.append(material)
+    return ob
+
+
+def locator(name, location, parent=None):
+    ob = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(ob)
+    ob.location = location; ob.parent = parent
+    ob.empty_display_type = 'PLAIN_AXES'; ob.empty_display_size = .14
+    ob.hide_render = True; ob['role'] = 'future_character_contact'
+    return ob
+
+
+def _entry(slug):
+    global _manifest
+    if _manifest is None:
+        _manifest = {a['id']: a for a in json.loads((ASSETS/'manifest.json').read_text())['assets']}
+    return _manifest[slug]
+
+
+def import_asset(slug, location=(0,0,0), height=None, scale=1, yaw=0, name=None):
+    """Import a single asset; repeat instances share geometry and materials."""
+    entry = _entry(slug)
+    if slug not in _templates:
+        path = REPO / entry['path']
+        decoded = path.parent/'decoded'/path.name
+        if entry.get('decode'): path = decoded
+        if not path.exists(): raise FileNotFoundError(path)
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(path))
+        objects = list(set(bpy.data.objects)-before)
+        root = bpy.data.objects.new('SOURCE_'+slug, None)
+        bpy.context.scene.collection.objects.link(root)
+        for ob in objects:
+            if ob.parent not in objects: ob.parent = root
+            ob.animation_data_clear()
+            ob['asset_id'] = slug; ob['asset_source'] = entry['source_page']
+            ob['asset_license'] = entry['license']; ob['asset_sha256'] = entry['sha256']
+        bpy.context.view_layer.update()
+        points = [ob.matrix_world@Vector(c) for ob in objects if ob.type == 'MESH' for c in ob.bound_box]
+        low = Vector([min(v[i] for v in points) for i in range(3)])
+        high = Vector([max(v[i] for v in points) for i in range(3)])
+        origin = Vector(((low.x+high.x)/2, (low.y+high.y)/2, low.z))
+        for ob in objects:
+            if ob.parent == root: ob.location -= origin
+        _templates[slug] = (root, objects, high-low)
+    else:
+        original, originals, dimensions = _templates[slug]
+        root = bpy.data.objects.new('INSTANCE_'+slug, None)
+        bpy.context.scene.collection.objects.link(root)
+        mapping = {original: root}; objects = []
+        for old in originals:
+            new = old.copy(); bpy.context.scene.collection.objects.link(new)
+            mapping[old] = new; objects.append(new)
+        for old, new in zip(originals, objects): new.parent = mapping.get(old.parent, root)
+    _, _, dimensions = _templates[slug]
+    root.name = name or ('V01 '+slug)
+    factor = height/dimensions.z if height else scale
+    root.scale = (factor,)*3; root.location = location; root.rotation_euler.z = yaw
+    root['asset_id'] = slug; root['source_page'] = entry['source_page']; root['license'] = entry['license']
+    root['native_dimensions'] = list(dimensions)
+    return root, objects
+
+
+def foliage_materials(objects):
+    """Retain alpha and leaf texture; avoid baked vertex AO being lit twice."""
+    for ob in objects:
+        if ob.type != 'MESH': continue
+        for m in ob.data.materials:
+            if not m or not m.use_nodes or m.get('car_leaf_adjusted'): continue
+            p = m.node_tree.nodes.get('Principled BSDF')
+            if p is None: continue
+            leaf = p.inputs['Alpha'].is_linked or any(v in m.name.lower() for v in ['leaf','foliage','frond'])
+            if not leaf: continue
+            p.inputs['Roughness'].default_value = .8
+            if 'Transmission Weight' in p.inputs: p.inputs['Transmission Weight'].default_value = .05
+            m['car_leaf_adjusted'] = True
+
+
+def palm(location, height=15, yaw=0, variety='PWA'):
+    """Reuse the exact separate Washington/date/royal/coconut source meshes."""
+    if not _palm_templates:
+        entry = _entry('nature-palm-kit'); before=set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(REPO/entry['path']))
+        imported=list(set(bpy.data.objects)-before)
+        for key in ['PCO','PDT','PRY','PWA']:
+            objects=[ob for ob in imported if ob.name.startswith(key)]
+            if not objects: continue
+            bpy.context.view_layer.update()
+            coords=[ob.matrix_world@Vector(v) for ob in objects if ob.type=='MESH' for v in ob.bound_box]
+            low=Vector([min(v[i] for v in coords) for i in range(3)])
+            high=Vector([max(v[i] for v in coords) for i in range(3)])
+            pivot=Vector(((low.x+high.x)/2,(low.y+high.y)/2,low.z))
+            snapshots=[]
+            for ob in objects:
+                world=ob.matrix_world.copy(); world.translation-=pivot
+                snapshots.append((ob.data,world,ob.name))
+            _palm_templates[key]=(snapshots,high.z-low.z)
+        for ob in imported: bpy.data.objects.remove(ob,do_unlink=True)
+    snapshots,native_height=_palm_templates[variety]
+    root=locator('V01 palm '+variety,location);root.hide_render=False
+    root.rotation_euler.z=yaw;root.scale=(height/native_height,)*3
+    objs=[]
+    for mesh,matrix,name in snapshots:
+        ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob)
+        ob.parent=root;ob.matrix_parent_inverse.identity();ob.matrix_basis=matrix;objs.append(ob)
+        ob['asset_id']='nature-palm-kit';ob['asset_license']='CC0-1.0'
+    foliage_materials(objs)
+    return root
+
+
+def photo_material(asset, name, tile=2.5, dark=False):
+    existing=bpy.data.materials.get(name)
+    if existing:return existing
+    m=mat(name,(.22,.22,.21),.85)
+    nodes=m.node_tree.nodes;links=m.node_tree.links;p=nodes.get('Principled BSDF')
+    tc=nodes.new('ShaderNodeTexCoord'); anchor=bpy.data.objects.get('World texture coordinates')
+    if anchor is None:anchor=locator('World texture coordinates',(0,0,0))
+    tc.object=anchor
+    scale=nodes.new('ShaderNodeVectorMath');scale.operation='SCALE';scale.inputs[3].default_value=1/tile
+    links.new(tc.outputs['Object'],scale.inputs[0])
+    for suffix,socket in [('diff','Base Color'),('rough','Roughness'),('disp',None)]:
+        path=ASSETS/'maps'/asset/(asset+'_'+suffix+'_2k.jpg')
+        if not path.exists():raise FileNotFoundError(path)
+        tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(path),check_existing=True)
+        tex.projection='BOX';tex.projection_blend=.12;links.new(scale.outputs[0],tex.inputs['Vector'])
+        if suffix!='diff':tex.image.colorspace_settings.name='Non-Color'
+        if suffix=='diff' and dark:
+            ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.022,.020,.018,1)
+            ramp.color_ramp.elements[1].color=(.19,.17,.145,1)
+            ramp.color_ramp.elements[0].position=.02;ramp.color_ramp.elements[1].position=.4
+            links.new(tex.outputs['Color'],ramp.inputs[0]);links.new(ramp.outputs['Color'],p.inputs[socket])
+        elif socket:links.new(tex.outputs['Color'],p.inputs[socket])
+        else:
+            bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.35
+            bump.inputs['Distance'].default_value=.008 if dark else .004
+            links.new(tex.outputs['Color'],bump.inputs['Height']);links.new(bump.outputs[0],p.inputs['Normal'])
+    m['asset_source']='https://polyhaven.com/a/'+asset;m['asset_license']='CC0-1.0'
+    return m
+
+
+def text3d(name, value, location, size, material, rotation=(math.pi/2,0,0), align='CENTER', font=None):
+    data=bpy.data.curves.new(name,'FONT');data.body=value;data.size=size;data.align_x=align
+    data.align_y='CENTER';data.extrude=.001
+    if font and Path(font).exists():data.font=bpy.data.fonts.load(str(font),check_existing=True)
+    ob=bpy.data.objects.new(name,data);bpy.context.scene.collection.objects.link(ob)
+    ob.location=location;ob.rotation_euler=rotation;data.materials.append(material)
+    return ob
+
+
+def camera(loc, target, lens=40, roll=0, focus=None):
+    data=bpy.data.cameras.new('Reference camera');ob=bpy.data.objects.new('Reference camera',data)
+    bpy.context.scene.collection.objects.link(ob);ob.location=loc
+    direction=Vector(target)-Vector(loc);ob.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
+    ob.rotation_euler.rotate_axis('Z',roll)
+    data.lens=lens;data.sensor_width=36;data.sensor_fit='HORIZONTAL';data.clip_start=.025;data.clip_end=2500
+    if focus is not None:
+        data.dof.use_dof=True;data.dof.focus_distance=float(focus);data.dof.aperture_fstop=4
+    bpy.context.scene.camera=ob
+    return ob
+
+
+def setup_lighting(mode='golden', progress=0):
+    scene=bpy.context.scene
+    old=bpy.data.worlds.get('Car reference world')
+    world=old or bpy.data.worlds.new('Car reference world');world.use_nodes=True;scene.world=world
+    n=world.node_tree.nodes;l=world.node_tree.links;n.clear()
+    out=n.new('ShaderNodeOutputWorld');bg=n.new('ShaderNodeBackground');l.new(bg.outputs[0],out.inputs[0])
+    if mode in ['night','neon','night_bridge']:
+        bg.inputs[0].default_value=(.008,.016,.045,1);bg.inputs[1].default_value=.22
+        color=(.34,.46,1);energy=.22;angle=10
+    elif mode=='garage':
+        bg.inputs[0].default_value=(.22,.20,.145,1);bg.inputs[1].default_value=.3
+        color=(1,.88,.64);energy=.15;angle=32
+    else:
+        sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=True
+        if mode in ['sunset','beach']:
+            elevation=11-16*progress if mode=='beach' else 9
+            color=(1,.51,.21);energy=max(.25,1.75-1.4*progress);angle=elevation
+            sky.air_density=1.3;sky.dust_density=2.4
+        elif mode in ['overcast','mall_lot']:
+            elevation=38;color=(1,.94,.8);energy=1.4;angle=elevation
+            sky.air_density=2.3;sky.dust_density=3
+        else:
+            elevation=17 if mode=='golden' else 38;color=(1,.79,.55);energy=2.7;angle=elevation
+            sky.air_density=1.15;sky.dust_density=1.3
+        sky.sun_elevation=math.radians(max(-4,elevation));sky.sun_rotation=math.radians(130)
+        sky.sun_intensity=.65;sky.altitude=50
+        # Inherit the photographed cloud source already verified in V2.
+        # Nishita supplies sun-height colour, while the HDRI retains actual
+        # cloud structure needed by this reference. This is a licensed sky,
+        # never a reference-video frame or a generated image.
+        hdr=ASSETS/'sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr'
+        if hdr.exists():
+            env=n.new('ShaderNodeTexEnvironment');env.image=bpy.data.images.load(str(hdr),check_existing=True)
+            coords=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping')
+            mapping.inputs['Rotation'].default_value.z=1.25
+            l.new(coords.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs['Vector'],env.inputs['Vector'])
+            tint=n.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
+            tint.inputs[2].default_value=(*(color if mode in ['sunset','beach'] else (1,.93,.82)),1)
+            l.new(env.outputs[0],tint.inputs[1])
+            mix=n.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.22
+            l.new(tint.outputs[0],mix.inputs[1]);l.new(sky.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],bg.inputs[0])
+        else:l.new(sky.outputs[0],bg.inputs[0])
+        bg.inputs[1].default_value=.42
+    sun_data=bpy.data.lights.new('Directional sunlight','SUN');sun_data.energy=energy
+    sun_data.color=color;sun_data.angle=math.radians(2.0 if mode=='golden' else 1.0)
+    sun=bpy.data.objects.new(sun_data.name,sun_data);scene.collection.objects.link(sun)
+    ray=Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
+    sun.rotation_euler=ray.to_track_quat('-Z','Y').to_euler()
+    return world
+
+
+def area_light(name, loc, target, energy, size, color=(1,1,1), size_y=None):
+    data=bpy.data.lights.new(name,'AREA');data.energy=energy;data.color=color;data.shape='RECTANGLE'
+    data.size=size;data.size_y=size if size_y is None else size_y
+    ob=bpy.data.objects.new(name,data);bpy.context.scene.collection.objects.link(ob);ob.location=loc
+    ob.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+    return ob
+
+
+def ground(width=180,length=300):
+    return box('V01 continuous paved ground',(0,20,-.09),(width,length,.16),
+               photo_material('concrete_floor_02','V01 worn asphalt',1.6,True))
+
+
+def hills():
+    material=mat('Distant dry scrub hills',(.15,.135,.085),1)
+    rng=random.Random(416)
+    # Camera-visible terrain profile, native mesh instead of an image card.
+    for center in [(-170,-180),(80,-190),(180,-80)]:
+        vertices=[];faces=[];count=22
+        for j in range(count):
+            for i in range(count):
+                x=(i/(count-1)-.5)*260;y=(j/(count-1)-.5)*120
+                z=max(0,45*(1-(x/150)**2)*(1-(y/75)**2))+rng.uniform(-4,4)
+                vertices.append((center[0]+x,center[1]+y,z-7))
+        for j in range(count-1):
+            for i in range(count-1):
+                a=j*count+i;faces.append((a,a+1,a+count+1,a+count))
+        mesh=bpy.data.meshes.new('Observed distant hillside');mesh.from_pydata(vertices,[],faces);mesh.materials.append(material)
+        ob=bpy.data.objects.new('Observed distant hillside',mesh);bpy.context.scene.collection.objects.link(ob)
+        for face in mesh.polygons:face.use_smooth=True
+
+
+def skyline():
+    # Actual modular buildings for rectangular background masses.
+    for x,y,h in [(-82,135,54),(-65,155,65),(-25,180,80),(9,190,58),(48,172,67),(-120,80,45)]:
+        import_asset('office-tower',(x,y,0),height=h,yaw=.22)
+    glass=mat('Downtown charcoal glass',(.035,.055,.06),.22,.6)
+    concrete=mat('Downtown stone bands',(.25,.24,.22),.75,.1)
+    # Three cylindrical towers have reference-specific silhouettes; no kit
+    # is deformed into them.  Rings and mullions are physical mesh surfaces.
+    for x,y,h,r in [(-43,138,88,8.2),(-18,156,102,8.5),(5,150,92,7.8)]:
+        cylinder('Downtown circular tower',(x,y,h/2),r,h,glass,48)
+        for z in range(3,int(h),3):cylinder('Downtown floor band',(x,y,z),r+.13,.28,concrete,48)
+        for j in range(24):
+            a=math.tau*j/24
+            box('Downtown vertical mullion',(x+(r+.08)*math.cos(a),y+(r+.08)*math.sin(a),h/2),(.12,.12,h),concrete)
+        cylinder('Downtown rooftop crown',(x,y,h+.7),r*.88,1.4,concrete,48)
+
+
+def parking_lines(xmin=-15,xmax=16,ymin=-16,ymax=28):
+    yellow=mat('Worn yellow parking paint',(.57,.35,.055),.9)
+    for x in range(xmin,xmax,3):box('Yellow parking bay line',(x,(ymin+ymax)/2,.004),(.09,ymax-ymin,.006),yellow)
+    for y in range(ymin,ymax+1,6):box('Yellow parking cross line',((xmin+xmax)/2,y,.006),(xmax-xmin,.08,.006),yellow)
+
+
+def fence(a,b,height=1.1):
+    metal=mat('Weathered perimeter steel',(.23,.24,.23),.62,.6)
+    a=Vector(a);b=Vector(b);delta=b-a
+    for i in range(int(delta.length/3)+1):
+        pos=a+delta*(i/max(1,int(delta.length/3)))
+        rod('Fence post',pos,pos+Vector((0,0,height)),.028,metal)
+    for z in [.3,height]:rod('Fence rail',a+Vector((0,0,z)),b+Vector((0,0,z)),.022,metal)
+
+
+def lookout():
+    ground(140,150);parking_lines();hills();skyline()
+    fence((-26,-25,0),(-26,34,0));fence((-26,34,0),(35,34,0))
+    for pos,h,var in [((10,5,0),15,'PWA'),((18,-9,0),18,'PRY'),((-13,8,0),17,'PWA'),((25,18,0),16,'PDT'),((-20,-24,0),14,'PWA')]:palm(pos,h,.6,var)
+    root,objs=import_asset('plane-tree',(10,10,0),height=11);foliage_materials(objs)
+    root,objs=import_asset('plane-tree',(-17,-16,0),height=9);foliage_materials(objs)
+    for loc,yaw in [((-10,5,0),0),((22,-5,0),.1),((26,-28,0),0)]:import_asset('utility-pole',loc,height=10,yaw=yaw)
+    metal=mat('Sign frame steel',(.10,.10,.08),.65,.5)
+    for x,y,label,col in [(15,-5,'PARK\nHERE',(.02,.12,.25)),(22,-6,'MILK',(.25,.12,.075))]:
+        rod('Sign pole',(x,y,0),(x,y,9),.12,metal)
+        sign=box(label+' sign panel',(x,y,8.2),(3.0,.15,2.4),mat(label+' board',col,.7),.04)
+        text3d(label,label,(x,y-.09,8.2),.65,mat('Sign cream type',(.85,.72,.42),.6))
+    import_asset('billboard-tower',(27,7,0),height=13,yaw=math.pi/2)
+    import_asset('roadside-motel',(40,-29,0),height=8,yaw=math.pi/2)
+    return {'ground_z':0,'seller_photo':(2,-4,0),'car_origin':(0,0,0)}
+
+
+def street(city=True,neon=False):
+    ground(100,380)
+    pavement=photo_material('concrete_floor_02','Pale sidewalk',2.8)
+    paint=mat('Centerline yellow',(.65,.4,.055),.85)
+    curb=mat('Faded red curb',(.32,.085,.065),.8)
+    for x in [-.15,.15]:box('Double yellow center line',(x,-20,.006),(.09,340,.008),paint)
+    for x in [-8.2,7.0]:
+        box('Raised sidewalk',(x,0,.08),(4.5,360,.16),pavement)
+        box('Red-painted curb',(x+(-2.27 if x>0 else 2.27),0,.12),(.16,360,.24),curb,.015)
+        for y in range(-160,181,3):box('Pavement contraction joint',(x,y,.166),(4.45,.012,.006),mat('Pavement joint',(.12,.11,.10),.95))
+    for side in [-1,1]:
+        for i,y in enumerate(range(-68,110,18)):
+            palm((side*8.0,y,.17),15+(i%3)*2,.35*i,'PWA' if i%3 else 'PRY')
+            if i%2==0:import_asset('street-lamp',(side*5.5,y+4,0),height=8,yaw=side*math.pi/2)
+    for side in [-1,1]:
+        for i,y in enumerate(range(-60,120,40)):
+            slug='office-tower' if i%2 else 'korean-apartment-tower'
+            import_asset(slug,(side*(23 if i%2 else 28),y,0),height=39+i*3,yaw=side*math.pi/2)
+    # Pink and white sale-location facade: layered plaster over an actual
+    # sourced apartment block, keeping real window/balcony geometry.
+    root,objects=import_asset('korean-apartment-tower',(-26,-1,0),height=48,yaw=math.pi/2)
+    if neon:
+        colors=[(.02,1,.15),(.03,.5,1),(1,.02,.55),(1,.75,.08)]
+        for side in [-1,1]:
+            for i,y in enumerate(range(-8,62,9)):
+                color=colors[(i+(side>0))%4]
+                box('Neon storefront panel',(side*10,y,4.3),(1.2,3.8,3.0),mat('Neon '+str(color),color,.35,emission=3))
+                area_light('Neon reflected light',(side*8.2,y,3.6),(0,y,1),150,3,color)
+    return {'ground_z':0,'seller_stand':(2.1,-.3,0),'seller_reaction_stand':(6.0,2.0,.17)}
+
+
+def mall():
+    ground(240,220)
+    white=mat('Faded white parking markings',(.60,.58,.51),.9)
+    for x in range(-42,43,3):box('Mall parking bay',(x,0,.005),(.08,42,.006),white)
+    for y in [-21,-8,8,21]:box('Mall cross marking',(0,y,.006),(90,.08,.006),white)
+    import_asset('roadside-motel',(0,47,0),height=11,yaw=math.pi)
+    wall=mat('Shopping frontage warm plaster',(.43,.42,.32),.9)
+    box('Long shopping mall facade',(0,51,6),(105,9,12),wall,.1)
+    text3d('Mall MEGA sign','MEGA',(0,46.42,10.0),2.4,mat('Mall dark green signs',(.06,.16,.07),.65))
+    for i,x in enumerate(range(-42,43,12)):
+        box('Storefront glazing',(x,46.4,4.5),(10,.06,4.2),mat('Mall glazing',(.06,.10,.10),.2,.35))
+        text3d('Mall store sign', ['SHOP','MARKET','PHOTO','SPORT'][i%4],(x,46.3,7.9),.75,mat('Store lettering',(.4,.16,.07),.7))
+    for x,y in [(-25,-12),(25,7),(-33,18),(35,-26)]:import_asset('street-lamp',(x,y,0),height=14)
+    return {'ground_z':0}
+
+
+def garage():
+    floor=photo_material('damaged_concrete_floor_03','Garage stained floor',2.6)
+    plaster=photo_material('concrete_floor_02','Garage aged plaster',2.5,True)
+    box('Garage floor',(0,1,-.1),(13,15,.2),floor)
+    for loc,size in [((-6.4,1,2.25),(.25,15,4.5)),((6.4,1,2.25),(.25,15,4.5)),((0,8.4,2.25),(13,.25,4.5)),((0,1,4.6),(13,15,.18))]:box('Garage shell',loc,size,plaster)
+    beam=mat('Garage dark beams',(.07,.055,.038),.78)
+    for y in [-4,0,4,8]:box('Overhead structure',(0,y,4.3),(12.6,.18,.26),beam)
+    glow=mat('Warm fluorescent diffuser',(1,.83,.50),.4,emission=3.2)
+    for x,y in [(-3,-3),(2,-3),(-3,3),(2,3)]:
+        box('Fluorescent ceiling fixture',(x,y,4.35),(.36,2.6,.08),glow,.02)
+        area_light('Garage practical',(x,y,4.23),(x,y,0),210,2.5,(1,.83,.58),.35)
+    window=mat('Garage window daylight',(.8,.88,1),.2,emission=2)
+    box('Small garage rear window',(3.8,8.24,2.65),(2.0,.02,1.2),window)
+    for x in [3.1,3.8,4.5]:box('Window mullion',(x,8.20,2.65),(.04,.045,1.2),beam)
+    area_light('Rear window fill',(3.8,8,2.65),(0,0,1),120,2,(.75,.82,1))
+    return {'ground_z':0,'repair_kneel':(1.45,-1.2,0)}
+
+
+def bridge():
+    ground(40,140)
+    root,objects=import_asset('steel-truss-bridge',(0,0,-6.0),height=13,yaw=math.pi/2)
+    # Position asset deck by its actual top surface during QA; this initial
+    # offset remains a candidate, and all car contact stays on explicit road.
+    box('Bridge continuous driving deck',(0,0,-.06),(8.8,70,.12),photo_material('concrete_floor_02','Bridge worn deck',1.8,True))
+    moon=mat('Moon diffuse glow',(.6,.7,1),1,.0,1.7)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=3,location=(-35,100,48));bpy.context.object.data.materials.append(moon)
+    return {'ground_z':0}
+
+
+def beach():
+    sand=mat('Warm fine sand',(.46,.37,.25),.94)
+    n=sand.node_tree.nodes;l=sand.node_tree.links;p=n.get('Principled BSDF')
+    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=120
+    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.22;bump.inputs['Distance'].default_value=.012
+    l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
+    box('Sandy beach',(0,5,-.1),(300,200,.2),sand)
+    water=mat('Ocean at horizon',(.065,.14,.18),.18,.25)
+    box('Ocean beyond beach',(0,-350,-.15),(2000,500,.1),water)
+    for loc,h,var,yaw in [((-8,-14,0),15,'PWA',.3),((6,-13,0),16,'PCO',2.0),((-16,-25,0),13,'PWA',0)]:palm(loc,h,yaw,var)
+    return {'ground_z':0,'beach_sit':(1.6,2.0,0)}
+
+
+def campus():
+    ground(140,150)
+    import_asset('office-tower',(-16,30,0),height=24,yaw=0)
+    cream=mat('Campus pale stone',(.6,.57,.48),.78)
+    box('Campus low portico',(8,17,3),(22,8,6),cream,.06)
+    for x in [0,6,12,18]:box('Campus recessed glass',(x,12.94,3.1),(3.8,.05,4.0),mat('Campus window glass',(.10,.16,.17),.2,.4))
+    for loc in [(-10,8,0),(13,7,0),(22,24,0)]:palm(loc,16,.2,'PWA')
+    return {'ground_z':0,'graduation_stand':(2.4,-2,0)}
+
+
+def build_location(env_name):
+    builders={'lookout':lookout,'sunset_road':lambda:street(False), 'mall_lot':mall,
+              'garage':garage,'night_bridge':bridge,'neon_street':lambda:street(True,True),
+              'campus':campus,'beach':beach,'city_sale':street}
+    return builders[env_name]()
+
+
+def add_smoke(origin, age=0, strength=1):
+    """Frame-independent finite tire smoke, no unbaked solver state."""
+    rng=random.Random(553)
+    for i in range(18):
+        phase=(i/18+age*.35)%1
+        r=.35+phase*1.7
+        x=origin[0]+rng.uniform(-1,1)*(1+phase*2)
+        y=origin[1]+phase*7+rng.uniform(-.8,.8)
+        z=origin[2]+.3+phase*.8+rng.uniform(-.15,.2)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1,location=(x,y,z))
+        ob=bpy.context.object;ob.name='Deterministic rear tire smoke';ob.scale=(r,r*.85,r*.65)
+        material=bpy.data.materials.new('Tire smoke density');material.use_nodes=True
+        nodes=material.node_tree.nodes;links=material.node_tree.links;nodes.clear()
+        out=nodes.new('ShaderNodeOutputMaterial');volume=nodes.new('ShaderNodeVolumePrincipled')
+        volume.inputs['Density'].default_value=max(0,strength*(1-phase)*.42)
+        volume.inputs['Color'].default_value=(.75,.75,.73,1)
+        volume.inputs['Anisotropy'].default_value=.15
+        links.new(volume.outputs['Volume'],out.inputs['Volume']);ob.data.materials.append(material)
+
+
+def set_fade(value):
+    value=max(.00001,min(1,value))
+    bpy.context.scene.node_tree.nodes['Reference fade'].inputs['Exposure'].default_value=math.log2(value)
+    bpy.context.scene['reference_transition_luminance_factor']=value
+
+
+def _view_dimensions(cam, distance):
+    points=cam.data.view_frame(scene=bpy.context.scene)
+    xs=[p.x*distance/-p.z for p in points];ys=[p.y*distance/-p.z for p in points]
+    return max(xs)-min(xs),max(ys)-min(ys)
+
+
+def _overlay_rect(cam,name,u,v,w,h,material,distance=.12):
+    width,height=_view_dimensions(cam,distance)
+    ob=box(name,(0,0,0),(w*width,h*height,.0001),material)
+    ob.parent=cam;ob.location=((u-.5)*width,(.5-v)*height,-distance)
+    ob.rotation_euler=(0,0,0);ob.visible_shadow=False
+    return ob
+
+
+def add_title(cam, value):
+    # Actual typography can be finished in a dedicated native overlay view
+    # layer, avoiding DOF interaction with the underlying reference camera.
+    scene=bpy.context.scene;scene['title_text']=value
+    if cam.data.dof.use_dof:
+        scene['title_requires_sharp_overlay']=True
+        return None
+    yellow=mat('Reference title yellow',(1,1,.005),.7,emission=1)
+    black=mat('Reference title black',(.001,.001,.001),1)
+    _overlay_rect(cam,'Title yellow band',.5,.168,.74,.042,yellow)
+    width,height=_view_dimensions(cam,.119)
+    font=REPO/'shared/fonts/LuckiestGuy-Regular.ttf'
+    if not font.exists():
+        fonts=list((REPO/'shared/fonts').glob('*.ttf'));font=fonts[0] if fonts else None
+    ob=text3d('Reference title',value,(0,0,0),.035*height,black,rotation=(0,0,0),font=font)
+    ob.parent=cam;ob.location=(0,(.5-.169)*height,-.119);ob.visible_shadow=False
+    bpy.context.view_layer.update()
+    if ob.dimensions.x>0:ob.scale=(.70*width/ob.dimensions.x,)*3
+    return ob
+
+
+def add_phone(cam, source_camera=None, progress=0, sold=False):
+    """A physical phone and a Blender-rendered screen, never reference pixels.
+
+    render_job prepares the same-frame auxiliary camera before the main view.
+    All UI text and geometry are authored natively below.
+    """
+    dist=.55;width,height=_view_dimensions(cam,dist)
+    u=.5;v=.51-.015*math.sin(progress*math.pi);w=.56;h=.59
+    bezel=mat('Phone black anodized body',(.008,.008,.009),.25,.5)
+    body=_overlay_rect(cam,'Phone body',u,v,w+.027,h+.027,bezel,dist)
+    bevel=body.modifiers.new('Phone rounded corners','BEVEL');bevel.width=.012;bevel.segments=6
+    screen_mat=bpy.data.materials.new('Same-frame Blender phone capture');screen_mat.use_nodes=True
+    nodes=screen_mat.node_tree.nodes;links=screen_mat.node_tree.links;nodes.clear()
+    out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');texture=nodes.new('ShaderNodeTexImage')
+    texture.name='Auxiliary screen render'
+    image=bpy.data.images.new('V01_PENDING_AUXILIARY_CAPTURE',360,640)
+    image.generated_color=(.0,.0,.0,1);texture.image=image
+    links.new(texture.outputs['Color'],em.inputs['Color']);links.new(em.outputs[0],out.inputs[0])
+    screen=_overlay_rect(cam,'Phone live camera screen',u,v,w,h,screen_mat,dist-.002)
+    # The cube's native UVs supply a correct front rectangle; rendered screen
+    # will be replaced before the main render by the infrastructure helper.
+    if source_camera is None:
+        data=cam.data.copy();source_camera=bpy.data.objects.new('V01 phone capture camera',data)
+        bpy.context.scene.collection.objects.link(source_camera);source_camera.matrix_world=cam.matrix_world.copy()
+        source_camera.data.lens=cam.data.lens*.91;source_camera.data.dof.use_dof=False
+    scene=bpy.context.scene;scene['auxiliary_camera']=source_camera.name
+    scene['auxiliary_image']=image.name;scene['auxiliary_exclude_prefixes']=json.dumps(['Phone','Reference title','Title yellow'])
+    for label,uu,vv,sz in [('SellRaze',.51,.265,.038),('Capture item',.5,.59,.016),('Photo',.46,.778,.012),('Video',.56,.778,.012)]:
+        dd=dist-.004;ww,hh=_view_dimensions(cam,dd)
+        ob=text3d('Phone UI '+label,label,(0,0,0),sz*hh,mat('Phone UI white',(1,1,1),1,emission=1),rotation=(0,0,0))
+        ob.parent=cam;ob.location=((uu-.5)*ww,(.5-vv)*hh,-dd);ob.visible_shadow=False
+    _overlay_rect(cam,'Phone top notch',.5,.223,.18,.019,bezel,dist-.005)
+    if sold:
+        dd=dist-.006;ww,hh=_view_dimensions(cam,dd)
+        ob=text3d('Phone SOLD stamp','SOLD',(0,0,0),.06*hh,mat('Sold red',(1,.008,.008),1,emission=1),rotation=(0,0,-.13))
+        ob.parent=cam;ob.location=(0,0,-dd);ob.visible_shadow=False
+    return {'body':body,'screen':screen,'camera':source_camera}

@@ -1,0 +1,53 @@
+{
+  "asset_id": "video01_e46_hero",
+  "title": "BMW M3 E46",
+  "author": "Márcio Meireles / MMC Works",
+  "source_url": "https://sketchfab.com/3d-models/bmw-m3-e46-f1b00ff37d504629b10031da32bc7497",
+  "official_api_url": "https://api.sketchfab.com/v3/models/f1b00ff37d504629b10031da32bc7497",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "public_redistribution": "Allowed under CC BY 4.0 with attribution, license link, change notice. Mirror repository code license separately excludes attributed third-party models; no game code reused.",
+  "download_url": "https://raw.githubusercontent.com/RRG314/WorldExplorer3D/1a8b9384b07585e6bbb114b644e53f6026104bb8/app/assets/models/vehicles/racing-fleet/road-bmw-m3-e46.glb",
+  "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "bytes": 3056732,
+  "format": "glTF 2.0 binary; no required decoder extensions",
+  "counts": {
+    "triangles": 101181,
+    "meshes": 41,
+    "nodes": 45,
+    "materials": 37
+  },
+  "dimensions_m": {
+    "length": 4.493,
+    "mirror_width": 1.9006898684883853,
+    "height": 1.3690595307716498
+  },
+  "axes": "native glTF +Z front,+Y up converts on Blender import to front=-Y,up=+Z,physical driver left=+X",
+  "left_hand_drive_evidence": "Native steering wheel and original four gauge faces centered x approximately +0.345m.",
+  "source_wheel_name_warning": "Native front-right/rear-right are physical driver left (+X); aliases in vehicle.py correct this.",
+  "original_source_quality": "Original author Blender practice model; source says rough interior/simple materials/high poly. Mirror reduces original 846922 tris to 101181, retains original steering/seats/suspension/brakes/gauges.",
+  "adaptations": [
+    "Glossy red body and graphite rims for clean state",
+    "Driver front glass island removed for window dialogue views",
+    "Cream procedural dirt and original hood/bumper displacement at passenger front for dirty state",
+    "Bare silver body/rims, passenger front tire/rim detached, source disc/hub/suspension retained for repair state",
+    "Passenger door aperture exposed in repair state; open aperture observed F237/F245, removed leaf inferred",
+    "Model-local interaction empties and deterministic wheel spin/steering helpers"
+  ],
+  "qa_status": "SOURCE_VERIFIED_IMPORT_PENDING_GITHUB_CANARY; NOT ASSET_READY",
+  "pending": [
+    "Actual Blender import and save/reopen on GitHub",
+    "Exterior actual reference camera quality",
+    "Rim silhouette and wheel rotation axes",
+    "Original rough interior in close driver window view",
+    "Glass transparency, panel separation, rotor visibility and repair doorway edges",
+    "Per-scene seating/hand/door anchor validation"
+  ],
+  "evidence_files": [
+    "f1b00ff37d504629b10031da32bc7497.json",
+    "f1b00ff37d504629b10031da32bc7497.jpg",
+    "road-bmw-m3-e46-LICENSE.txt",
+    "asset-manifest.json",
+    "e46_gltf_metadata.json"
+  ]
+}

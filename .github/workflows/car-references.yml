@@ -1,0 +1,157 @@
+name: Car reference videos isolated production
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/render_request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: car-references-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      timeout: ${{ steps.plan.outputs.timeout }}
+      asset_cache_key: ${{ steps.plan.outputs.asset_cache_key }}
+      has_assets: ${{ steps.plan.outputs.has_assets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: plan
+        run: python car_references/infra/plan.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: car-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_render_plan.json
+          if-no-files-found: error
+          retention-days: 90
+
+  prepare_assets:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: car-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: needs.plan.outputs.has_assets == 'true'
+        with:
+          key: ${{ needs.plan.outputs.asset_cache_key }}
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.conversion.json
+      - name: Prepare only the selected locked assets
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-assets-receipts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_output/receipts
+          if-no-files-found: warn
+          retention-days: 90
+
+  render:
+    needs: [plan, prepare_assets]
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout) }}
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: car-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - name: Install CPU rendering libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
+      - run: bash infra/setup_blender.sh
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: needs.plan.outputs.has_assets == 'true'
+        with:
+          key: ${{ needs.plan.outputs.asset_cache_key }}
+          path: |
+            car_references/assets/**/*.glb
+            car_references/assets/**/*.gltf
+            car_references/assets/**/*.bin
+            car_references/assets/**/*.obj
+            car_references/assets/**/*.mtl
+            car_references/assets/**/*.blend
+            car_references/assets/**/*.jpg
+            car_references/assets/**/*.jpeg
+            car_references/assets/**/*.png
+            car_references/assets/**/*.hdr
+            car_references/assets/**/*.exr
+            car_references/assets/**/*.npz
+            car_references/assets/**/*.zip
+            car_references/assets/**/*.conversion.json
+      - name: Verify asset cache or recover selected missing inputs
+        run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
+      - name: Render explicit frame chunk and verify saved scene
+        env:
+          CAR_JOB_ID: ${{ matrix.id }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          MESA_GL_VERSION_OVERRIDE: '4.5'
+        run: python car_references/infra/render_job.py --job "$CAR_JOB_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-frames-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: car_output/frames
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-scenes-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: car_output/scenes
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-receipts-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.id }}
+          path: car_output/receipts
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0

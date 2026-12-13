@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Validate one explicit render request and make bounded GitHub job chunks."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+STAGES = {"env_canary", "env_motion", "env_full"}
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def relative_path(value: str, prefix: str = "car_references") -> Path:
+    if not isinstance(value, str) or Path(value).is_absolute():
+        raise ValueError("Expected a repository-relative path")
+    result = (ROOT / value).resolve()
+    if not result.is_relative_to((ROOT / prefix).resolve()):
+        raise ValueError(f"Path leaves {prefix}: {value}")
+    return result
+
+
+def integer(value, name: str, minimum: int, maximum: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or not minimum <= value <= maximum:
+        raise ValueError(f"{name} must be an integer in {minimum}..{maximum}")
+    return value
+
+
+def validate_request(request: dict) -> dict:
+    if not isinstance(request, dict):
+        raise ValueError("Request must be a JSON object")
+    request = dict(request)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", request.get("request_id", "")):
+        raise ValueError("request_id must be a short filename-safe identifier")
+    if request.get("stage") not in STAGES:
+        raise ValueError(f"stage must be one of {sorted(STAGES)}")
+    frames = request.get("frames")
+    if not isinstance(frames, list) or not frames:
+        raise ValueError("frames must be a nonempty explicit list of zero-based reference frames")
+    for frame in frames:
+        integer(frame, "frame", 0, 999999)
+    if frames != sorted(set(frames)):
+        raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
+    integer(request.get("width"), "width", 16, 7680)
+    integer(request.get("height"), "height", 16, 7680)
+    integer(request.get("samples"), "samples", 1, 4096)
+    integer(request.get("max_parallel"), "max_parallel", 1, 20)
+    if not isinstance(request.get("save_blend"), bool):
+        raise ValueError("save_blend must be boolean")
+    request["threads"] = integer(request.get("threads", 4), "threads", 1, 8)
+    request["render_timeout_minutes"] = integer(
+        request.get("render_timeout_minutes", 40), "render_timeout_minutes", 5, 350
+    )
+    if request["stage"] == "env_full" and "chunk_size" not in request:
+        raise ValueError("env_full requires an explicitly calibrated chunk_size")
+    limit = 8 if request["stage"] == "env_canary" else 32 if request["stage"] == "env_motion" else 256
+    default = 6 if request["stage"] == "env_canary" else 8
+    request["chunk_size"] = integer(request.get("chunk_size", default), "chunk_size", 1, limit)
+    if "frame_count" in request:
+        integer(request["frame_count"], "frame_count", 1, 1000000)
+        if frames[-1] >= request["frame_count"]:
+            raise ValueError("Requested frame lies outside frame_count")
+    return request
+
+
+def make_plan(request_path: Path) -> dict:
+    request = validate_request(json.loads(request_path.read_text()))
+    manifest_path = relative_path(request["asset_manifest"], "car_references/assets")
+    manifest = json.loads(manifest_path.read_text())
+    from prepare_assets import validate_manifest
+    validate_manifest(manifest, ROOT)
+    git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if os.environ.get("GITHUB_SHA") and git_sha != os.environ["GITHUB_SHA"]:
+        raise ValueError("Checked-out commit differs from GITHUB_SHA")
+    source_paths = sorted(
+        path for path in (ROOT / "car_references").rglob("*")
+        if path.is_file() and path.suffix in {".py", ".json", ".md"}
+        and "__pycache__" not in path.parts and "assets" not in path.relative_to(ROOT / "car_references").parts
+    )
+    source_paths += [ROOT / "infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path]
+    source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
+    decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
+    decoder_paths += sorted((ROOT / "shared/tools/vendor").glob("*"))
+    asset_key_payload = {
+        "manifest_sha256": sha256(manifest_path),
+        "preparation_source": {str(p.relative_to(ROOT)): sha256(p) for p in decoder_paths if p.is_file()},
+    }
+    asset_digest = hashlib.sha256(json.dumps(asset_key_payload, sort_keys=True).encode()).hexdigest()
+    jobs = []
+    for number, offset in enumerate(range(0, len(request["frames"]), request["chunk_size"])):
+        frames = request["frames"][offset:offset + request["chunk_size"]]
+        jobs.append({"id": f"v01-{number:03d}-{frames[0]:06d}-{frames[-1]:06d}", "frames": frames})
+    if len(jobs) > 256:
+        raise ValueError("Request exceeds GitHub's 256-job matrix; use explicit independent batches")
+    plan = {
+        "schema": 1, "request": request, "request_path": str(request_path.relative_to(ROOT)),
+        "request_sha256": sha256(request_path), "git_sha": git_sha,
+        "source_hashes": source_hashes, "asset_manifest_sha256": sha256(manifest_path),
+        "asset_cache_key": f"car-refs-assets-v1-{asset_digest}",
+        "asset_count": len(manifest["assets"]), "jobs": jobs,
+        "builder_module": "car_references.video01.environment",
+        "quality_gate": "EXPLICIT_RENDER_REQUEST_ONLY_NO_VISUAL_ACCEPTANCE",
+    }
+    plan["plan_id"] = hashlib.sha256(json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return plan
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--request", default="car_references/render_request.json")
+    parser.add_argument("--output", default="car_render_plan.json")
+    args = parser.parse_args()
+    plan = make_plan(relative_path(args.request))
+    output = ROOT / args.output
+    output.write_text(json.dumps(plan, indent=2) + "\n")
+    outputs = {
+        "matrix": json.dumps({"include": [{"id": job["id"]} for job in plan["jobs"]]}, separators=(",", ":")),
+        "parallel": str(plan["request"]["max_parallel"]),
+        "timeout": str(plan["request"]["render_timeout_minutes"]),
+        "asset_cache_key": plan["asset_cache_key"],
+        "has_assets": str(bool(plan["asset_count"])).lower(),
+        "request_id": plan["request"]["request_id"],
+    }
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+            for key, value in outputs.items():
+                stream.write(f"{key}={value}\n")
+    print(json.dumps({"request_id": outputs["request_id"], "plan_id": plan["plan_id"],
+                      "jobs": len(plan["jobs"]), "frames": len(plan["request"]["frames"]),
+                      "assets": plan["asset_count"], "stage": plan["request"]["stage"]}))
+
+
+if __name__ == "__main__":
+    main()
