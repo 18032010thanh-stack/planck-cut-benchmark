@@ -11,7 +11,7 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until actual reference comparison.
-VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_CANARY_DISPATCHED.
+VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_CANARY_RUNNING_WITH_ISOLATED_MONEY_RECOVERY.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED — continuous clips required.
@@ -48,7 +48,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 ## Render operation and next step
 
 - Latest completed request: v01_env_r04_root_cause_canary,28frames at720x1280,Cycles CPU32.
-- Active request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source commit1ebc4badcd81b0b4366c2b117ac2fb22b752d05f; GitHub run49137133288/attempt1 dispatched. Source syntax and30-file asset manifest preflight passed. No R05 artifact has been accepted or visually reviewed yet.
+- Active request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source commit1ebc4badcd81b0b4366c2b117ac2fb22b752d05f; GitHub run49137133288/attempt1 dispatched. Source syntax and30-file asset manifest preflight passed. First six native frames0/28/52/242/258/270 recovered and reviewed; graphics still fail. One currency job failed before output due tessellation index handling; isolated money recovery is being dispatched after source correction.
 - Actual R04 beauty measurements are mostly20–67seconds/frame, with difficult cabin frames88–97seconds; auxiliary phone passes about9–15seconds. Use measured timing for bounded chunks; no full623frame batch before the revised foundation has been checked.
 - Render only on GitHub, recover failed jobs/frames independently after diagnosis, and inspect early artifacts immediately. Do not reuse rejected-quality frames in the final output.
 - After graphics risks improve, verify continuous24FPS motion clips: S08 travel/crossfade, S13 bridge turn, money382–402, departure500–533, crash556–622. Then complete623-frame environment and synchronized full reference comparison.
@@ -60,6 +60,10 @@ VIDEO_02_FINAL_PASS: FALSE.
 - Video is25.958333s; source audio26.006349s. Preserve the non-silent48.016ms audio tail; no shortest trimming, resampling or normalization when muxing final. Signal audit does not claim auditory listening or a transcript.
 - Source, manifests, attribution, preparation/build/verification code and interaction metadata are committed. Locked downloads remain reproducible. Final accepted scene/asset packages need durable GitHub storage beyond temporary Actions artifact retention.
 - Do not commit reference MP4s, extracted reference images/audio, obsolete failed frames, unneeded caches or raw logs to the public repository.
+
+## Active isolated recovery
+
+R05 money helper treated integer tessellation indices as coordinate vectors. Fixed helper SHA25621d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96 also removes the old Phone UI SOLD text, which previously survived the border-only hiding rule. Requestv01_env_r05_money_recovery selects only383/384/386/388/394/400/401 at the same render profile. Other R05 jobs continue unchanged. See qa/ENV_R05_MONEY_RECOVERY.json. No recovery result exists yet.
 
 ## Pending observed hand props
 

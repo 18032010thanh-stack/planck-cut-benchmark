@@ -1,0 +1,31 @@
+{
+  "status": "DETERMINISTIC_CAUSE_FIXED_AWAITING_ISOLATED_GITHUB_PROOF",
+  "failed_source": "1ebc4badcd81b0b4366c2b117ac2fb22b752d05f",
+  "failed_run_id": 49137133288,
+  "first_failed_job_id": 151154655843,
+  "first_failed_frames": [
+    394,
+    400,
+    401
+  ],
+  "error": "TypeError: int object is not iterable in _build_sold; mathutils tessellation returned integer polygon indices",
+  "fix": "Validate three integer indices against the input polygon; dereference polygon vertices explicitly before building stencil triangles.",
+  "additional_confirmed_fix": "Hide Phone UI SOLD text and Phone SOLD stamp border, including numbered Blender duplicates.",
+  "fixed_helper_sha256": "21d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96",
+  "recovery_frames": [
+    383,
+    384,
+    386,
+    388,
+    394,
+    400,
+    401
+  ],
+  "unchanged": "Other R05 visual source; continuing primary run jobs are not cancelled or rerendered.",
+  "acceptance": {
+    "TECHNICAL_PASS": false,
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "FINAL_PASS": false
+  }
+}

@@ -267,7 +267,13 @@ def _build_sold(cam, frame, gate):
         polygon=[Vector(((.20+letter*.90+x*.78-1.95)*size,(y+.25-.75)*size,0)) for x,y in points]
         triangles=tessellate_polygon([polygon])
         for tri in triangles:
-            start=len(vertices);vertices.extend(tuple(v) for v in tri);faces.append((start,start+1,start+2))
+            if len(tri)!=3 or any(type(index) is not int for index in tri):
+                raise RuntimeError('SOLD tessellation must return three integer vertex indices')
+            if any(index<0 or index>=len(polygon) for index in tri):
+                raise RuntimeError('SOLD tessellation index is outside the original polygon')
+            start=len(vertices)
+            vertices.extend(tuple(polygon[index]) for index in tri)
+            faces.append((start,start+1,start+2))
     # Flat rounded border: opaque strips, not a beveled tube.
     outside=[];inside=[]
     for cx,cy,start in [(1.80,.60,0),(-1.80,.60,90),(-1.80,-.60,180),(1.80,-.60,270)]:
@@ -298,8 +304,9 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
     if abs(ASPECT_RATIO-NOTE_ASPECT_RATIO)>1e-12:
         raise RuntimeError('Paper geometry/material physical aspect ratios disagree')
     frame=int(frame);scene=bpy.context.scene;gate=_camera_gate(cam)
+    legacy_sold_names=('Phone UI SOLD','Phone SOLD stamp border')
     for obj in scene.objects:
-        if obj.name.startswith('Phone SOLD'):
+        if any(obj.name==name or obj.name.startswith(name+'.') for name in legacy_sold_names):
             obj.hide_render=True
     poses=evaluate_money_tracks(frame)
     if poses:
