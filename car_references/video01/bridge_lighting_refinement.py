@@ -11,7 +11,7 @@ import json
 import math
 from pathlib import Path
 
-REVISION = 'V01_S13_MOON_KEY_DIFFUSE_AMBIENT_R12A'
+REVISION = 'V01_S13_MOON_DIFFUSE_FOREGROUND_FOOTPRINT_R12I'
 MOON_UNIFORM_SCALE = .8746948013533604
 MOON_EMISSION_TINT = (1.0747379315453787,.831253687077048,.4374761071517536)
 
@@ -70,9 +70,13 @@ def refine_bridge_lighting(vehicle, frame, shot):
         raise RuntimeError('Observed bridge moon fill is missing')
     old_fill = {'position': list(light.location), 'energy': light.data.energy,
                 'size_m':[light.data.size,light.data.size_y]}
-    light.location = (-2., -1., 7.)
+    # Actual R12D F253/256/258 proved that moving this diffuse fill toX-2
+    # removed much of the near-deck illumination. The reflection defect was
+    # its glossy visibility, not its original camera-side footprint. Restore
+    # that existing footprint while retaining diffuse-only light transport.
+    light.location = (7., -1., 7.)
     light.rotation_euler = (Vector((0.,0.,.4))-light.location).to_track_quat('-Z','Y').to_euler()
-    light.data.energy = 780.
+    light.data.energy = 1350.
     light.data.color = (.85,.82,.70)
     # The broad rectangle approximates indirect diffuse sky/road bounce, not
     # a real luminous8m roof panel. Preserve actual world/material reflections.
@@ -161,6 +165,13 @@ def refine_bridge_lighting(vehicle, frame, shot):
               'old_directional_key':old_key,'moon_key':{'source_direction_world':list(direction),
                   'energy':key.data.energy,'color':list(key.data.color),'angle_degrees':2.4},
               'warm_indirect_fill_watts':[warm_before,warm.data.energy],
+              'foreground_fill_correction':{
+                  'native_failure_run':49171029282,'native_failure_frames':[253,256,258],
+                  'r12d_position':[-2.,-1.,7.],'r12d_watts':780.,
+                  'restored_original_position_and_power':True,
+                  'glossy_transmission_volume_contributions_still_disabled':True,
+                  'remaining_far_wall_geometry_and_illumination_issue':True,
+                  'status':'PENDING_NATIVE_F253_F258_AND_FULL_S13'},
               'moon_source_mesh_vertices_unchanged':True,'moon_center_unchanged':True,
               'moon_uniform_scale':MOON_UNIFORM_SCALE,'moon_emission':1.7,
               'moon_emission_tint':MOON_EMISSION_TINT,'moon_halo':halo_record,

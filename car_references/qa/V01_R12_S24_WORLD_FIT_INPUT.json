@@ -1,0 +1,381 @@
+{
+  "schema": "V01_R12_S24_WORLD_SOURCE_INPUT",
+  "status": "OBSERVATIONS_AND_CONSTRUCTION_INFERENCES_NOT_NATIVE_ACCEPTANCE",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_video_tool_window": {
+    "start": 22.25,
+    "end": 25.958333333333332,
+    "fps": 3,
+    "all_pages_consumed": true,
+    "audio_not_requested": true
+  },
+  "actual_native_R12A": [
+    {
+      "frame": 534,
+      "width": 720,
+      "height": 1280,
+      "file": "evidence/r12a/car-frames-49168579622-1-v01-004-000530-000534/frame_000534.png",
+      "sha256": "cba77a5c06ae85f668cf6ae5652f7d4e07830e8e79d811c8a1ed30c8cc46ae56"
+    },
+    {
+      "frame": 546,
+      "width": 720,
+      "height": 1280,
+      "file": "evidence/r12a/car-frames-49168579622-1-v01-005-000546-000558/frame_000546.png",
+      "sha256": "10b6d389b94aab6ec3dd236880360fab9f3de5f939f8db57cfebc363f9e610bf"
+    },
+    {
+      "frame": 558,
+      "width": 720,
+      "height": 1280,
+      "file": "evidence/r12a/car-frames-49168579622-1-v01-005-000546-000558/frame_000558.png",
+      "sha256": "261381a6315c1bbaafb790dfe0d7b19006ec163507f77edc255aa9f1ade4657b"
+    }
+  ],
+  "coordinate_convention": "Source/analytic pins use1080x1920; actual R12A canaries720x1280 are a lower-resolution render, not1080final.",
+  "camera_checkpoint": {
+    "module": "video01/reaction_context_refinement.py",
+    "sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "not_changed_here": true
+  },
+  "geometry_evidence": [
+    {
+      "component": "red_signal",
+      "observation": "Visible narrow black body with two small warm/red regions at image-left; source tracking center306,674 at534 and334.5,709.5 at606. Native existing head sits on the far end of an arm outside the crop.",
+      "model": "Real .38x.28x1.20m body, circular lenses/hoods, rigid backside bracket to an opposite-curb mast; depth28.7m is inferred."
+    },
+    {
+      "component": "near_beam",
+      "observation": "Substantial rectangular cream beam sits well below a square post cap. Existing thin round pipe touches near the cap.",
+      "source606_approximate_pixels": {
+        "post_top": [
+          448,
+          475
+        ],
+        "beam_center": [
+          448,
+          538
+        ]
+      },
+      "uncertainty": "Near mast has a different zoom/parallax residual; first-frame upper edge remains about12px high under dominant fixed camera. No per-frame geometry warp."
+    },
+    {
+      "component": "right_light",
+      "source606_NCC_elbow": [
+        765,
+        688
+      ],
+      "source606_base_low_confidence": [
+        765,
+        1038
+      ],
+      "source606_tip_manual": [
+        869,
+        583
+      ],
+      "model": "Grounded square .24m post and .18m angled beam, actual same-depth geometry; pose updated, no camera change."
+    },
+    {
+      "component": "palms",
+      "observation": "Long bare foreground shaft with crown above crop; broad pinnate background crown rather than a low hanging Washingtonia skirt. Two far fan palms stand in front of the low building.",
+      "retained_source": "Existing locked CC0 palm kit; mature PWA geometry V2 forthree instances, native PRYforpinnate crown.",
+      "constraints": "Uniform crown scale and rigid translation; only source bare-shaft length changes; nativeUV/alpha/material retained."
+    },
+    {
+      "component": "broadleaf",
+      "observation": "Source low bush/tree occupies right middle image, with visible airy branches. Existing near plane-tree canopy fills the top-right and extends far above/right of the frame.",
+      "source606_alpha_envelope_manual": {
+        "left": 650,
+        "top": 500,
+        "bottom": 920,
+        "right": "cropped/unknown"
+      },
+      "inferred": "Same native leaves/branches move rigidly; shorter bare bole and root behind existing hedge; hidden root is not a measured source point."
+    },
+    {
+      "component": "architecture",
+      "observation": "Keep verified flat left tower and corrected low-office body/parapet. Add service louvers/door and sparse fine window bands on pale stepped right facade; existing near Korean-apartment asset is too large/close.",
+      "inferred": "Closed exterior wings and relocated uniformly scaled far-blue block with separated footprints. No interiors."
+    },
+    {
+      "component": "pavement",
+      "observation": "Source walk is warmer pink/tan and mottled. Existing grayish tone loses this warm pigment under native daylight.",
+      "candidate": "Local copied photo material ramp; existing licensed concrete image, world coordinates, bump, roughness and all support geometry retained.",
+      "uncertainty": "No new native photometric pass; judge together with source-matched dust/light."
+    }
+  ],
+  "untouched_contracts": {
+    "supports": {
+      "seller_stand": [
+        2.1,
+        -0.3,
+        0.14
+      ],
+      "crash_origin": [
+        2.1,
+        3.2,
+        0.14
+      ],
+      "red_panel_hedge_support": [
+        3.53,
+        4.8,
+        0.89
+      ]
+    },
+    "hedge_all_meshes": true,
+    "left_tower": true,
+    "low_office_body_parapet": true,
+    "camera": true,
+    "light_world_compositor": true,
+    "smoke_flash_debris_state": true,
+    "S19_S23_not_in_hook": true
+  },
+  "inferred_layout": {
+    "palms": [
+      {
+        "id": "left_planter_palm",
+        "old_root": [
+          -5.8,
+          43.0,
+          0.14
+        ],
+        "root": [
+          -5.74514262,
+          54.5,
+          0.3
+        ],
+        "variety": "PWA",
+        "scale": 0.74211007,
+        "shaft_length": 8.26799212,
+        "attachment": 8.3,
+        "yaw": 2.10020026,
+        "ground_top": 0.3,
+        "source_crown_bbox_606": [
+          158,
+          540,
+          286,
+          705
+        ],
+        "source_bbox_confidence": "upper edge partly behind beam; approximate"
+      },
+      {
+        "id": "right_planter_palm",
+        "old_root": [
+          -6.4,
+          61.0,
+          0.14
+        ],
+        "root": [
+          -3.64845907,
+          54.5,
+          0.3
+        ],
+        "variety": "PWA",
+        "scale": 0.73143417,
+        "shaft_length": 9.09395502,
+        "attachment": 8.3,
+        "yaw": 2.09095048,
+        "ground_top": 0.3,
+        "source_crown_bbox_606": [
+          244,
+          508,
+          370,
+          671
+        ],
+        "source_bbox_confidence": "upper edge partly behind beam; approximate"
+      },
+      {
+        "id": "near_long_bare_shaft",
+        "old_root": [
+          4.5,
+          22.0,
+          0.14
+        ],
+        "root": [
+          4.95,
+          25.0,
+          0.14
+        ],
+        "variety": "PWA",
+        "scale": 1.55,
+        "shaft_length": 15.8,
+        "attachment": 8.3,
+        "yaw": 0.0,
+        "ground_top": 0.144,
+        "source_crown_bbox_606": null,
+        "source_bbox_confidence": "near crown mostly above crop; native crown and longer bare shaft"
+      },
+      {
+        "id": "back_pinnate_crown",
+        "old_root": [
+          4.8,
+          38.0,
+          0.14
+        ],
+        "root": [
+          6.34598457,
+          42.0,
+          0.14
+        ],
+        "variety": "PRY",
+        "scale": 1.0586364,
+        "shaft_length": 11.21466607,
+        "attachment": 14.0,
+        "yaw": -0.73375952,
+        "ground_top": 0.144,
+        "source_crown_bbox_606": [
+          540,
+          120,
+          970,
+          490
+        ],
+        "source_bbox_confidence": "pinnate silhouette around near shaft/title; partly occluded"
+      }
+    ],
+    "broadleaf": {
+      "old_root": [
+        7.4,
+        12.0,
+        0.14
+      ],
+      "root": [
+        7.90851351,
+        36.86556836,
+        0.14
+      ],
+      "scale": 0.45486859,
+      "bare_bole_m": 0.77941226,
+      "attachment_native_z": 6.0,
+      "yaw": 0.4,
+      "source_visible_crown_606": {
+        "left": 650.0,
+        "top": 500.0,
+        "bottom": 920.0
+      },
+      "source_hidden_root_inferred": true,
+      "ground_top": 0.144
+    },
+    "mast": {
+      "x": 0.84,
+      "y": 28.0,
+      "post_top": 7.26,
+      "base_z": 0.0,
+      "post_width": 0.43,
+      "arm_center_z": 6.4,
+      "arm_left_x": -14.5,
+      "arm_thickness": 0.36
+    },
+    "signal": {
+      "y": 28.7,
+      "center_pixel_606": [
+        334.5,
+        709.5
+      ],
+      "housing_size": [
+        0.38,
+        0.28,
+        1.2
+      ],
+      "opposite_post_x": -17.55,
+      "post_ground_z": 0.14
+    },
+    "right_light": {
+      "root": [
+        4.27,
+        18.6,
+        0.14
+      ],
+      "elbow": [
+        4.27,
+        18.6,
+        3.52
+      ],
+      "tip": [
+        5.3,
+        18.6,
+        4.56
+      ],
+      "post_width": 0.24,
+      "arm_width": 0.18
+    },
+    "pavement": {
+      "low": [
+        0.3,
+        0.215,
+        0.174,
+        1.0
+      ],
+      "high": [
+        0.59,
+        0.425,
+        0.35,
+        1.0
+      ],
+      "preserved_tile_m": 3.5,
+      "preserved_bump_m": 0.008,
+      "source": "Existing CC0 concrete_floor_02 photo maps; copied material only"
+    },
+    "architecture": {
+      "low_wing": {
+        "x_bounds": [
+          5.5,
+          14.5
+        ],
+        "y_bounds": [
+          135.0,
+          160.0
+        ],
+        "top_z": 32.14
+      },
+      "tall_wing": {
+        "x_bounds": [
+          14.5,
+          52.5
+        ],
+        "y_bounds": [
+          143.0,
+          175.0
+        ],
+        "top_z": 44.14
+      },
+      "blue_old_front_left": [
+        5.8,
+        142.0,
+        0.14
+      ],
+      "blue_new_front_left": [
+        2.1,
+        180.0,
+        0.14
+      ],
+      "blue_uniform_scale": 1.25,
+      "base_z": 0.14
+    },
+    "supports": {
+      "seller_stand": [
+        2.1,
+        -0.3,
+        0.14
+      ],
+      "crash_origin": [
+        2.1,
+        3.2,
+        0.14
+      ],
+      "red_panel_hedge_support": [
+        3.53,
+        4.8,
+        0.89
+      ]
+    },
+    "signal_center_world": [
+      -0.7815268406186018,
+      28.7,
+      4.1118727643898065
+    ],
+    "layout_sha256": "c54e63b88889ed05e23e437027f96624e91ce4a99bbed7c87b36f662bb5a4263",
+    "status": "CANDIDATE_PENDING_GITHUB_534_558_609_AND_CONTINUOUS_QA"
+  },
+  "source_image_pixels_as_material": false,
+  "local_Blender_render": false
+}

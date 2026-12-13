@@ -768,6 +768,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['repair_state_refinement']=repair_state['diagnostics']
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==24:
+        from .reaction_world_details import refine_reaction_world
+        receipt['reaction_world_details']=refine_reaction_world(frame,cam)
     if shot==16:
         from .beach_camera_refinement import refine_beach_context
         receipt['beach_camera_refinement']=refine_beach_context(frame,cam)
@@ -783,6 +786,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==13:
         from .bridge_lighting_refinement import refine_bridge_lighting
         receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
+        from .bridge_context_refinement import refine_bridge_context
+        receipt['bridge_context_refinement']=refine_bridge_context(frame)
     if shot==8:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)

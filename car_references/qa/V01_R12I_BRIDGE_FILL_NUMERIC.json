@@ -1,0 +1,83 @@
+{
+  "schema": "V01_R12I_S13_DIFFUSE_FILL_FOOTPRINT",
+  "status": "UNSHADOWED_NUMERIC_ILLUMINANCE_ONLY_NATIVE_REQUIRED",
+  "source_reference_frames": [
+    253,
+    256,
+    258
+  ],
+  "actual_native_run": 49171029282,
+  "actual_native_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+  "root_cause": "R12D moved the diffuse fill from original camera-sideX7 toX-2 and reduced1350W to780W, losing foreground irradiance while correctly removing glossy rectangle contribution.",
+  "candidate": "Restore originalX7/Y-1/Z7,1350W footprint; retain diffuse-only contribution and current warm-neutral color.",
+  "samples": [
+    {
+      "uv": [
+        0.5,
+        0.7
+      ],
+      "deck_point_m": [
+        8.671617066373795,
+        0.8471617066373796,
+        0.0
+      ],
+      "old_diffuse_relative": 0.662291742383571,
+      "candidate_diffuse_relative": 4.395199900364076,
+      "unoccluded_rectangular_fill_ratio": 6.636350144644509
+    },
+    {
+      "uv": [
+        0.2,
+        0.62
+      ],
+      "deck_point_m": [
+        6.744921434019382,
+        0.04161160169115974,
+        0.0
+      ],
+      "old_diffuse_relative": 1.0249191543330893,
+      "candidate_diffuse_relative": 5.456628232632843,
+      "unoccluded_rectangular_fill_ratio": 5.323959660197246
+    },
+    {
+      "uv": [
+        0.5,
+        0.9
+      ],
+      "deck_point_m": [
+        9.560265581021184,
+        0.9360265581021185,
+        2.7755575615628914e-17
+      ],
+      "old_diffuse_relative": 0.5472904690387482,
+      "candidate_diffuse_relative": 3.496292976416211,
+      "unoccluded_rectangular_fill_ratio": 6.38836810470506
+    },
+    {
+      "uv": [
+        0.9,
+        0.7
+      ],
+      "deck_point_m": [
+        8.636617832692059,
+        1.197154043454749,
+        0.0
+      ],
+      "old_diffuse_relative": 0.6589686685743034,
+      "candidate_diffuse_relative": 4.292986183844961,
+      "unoccluded_rectangular_fill_ratio": 6.514704550571354
+    }
+  ],
+  "limitations": [
+    "No occluders, shadowing, material BRDF, other lights, tone transform or rendered pixels in this irradiance integration.",
+    "Far wall geometry/illumination and moon/cloud morphology remain separate unresolved issues."
+  ],
+  "native_canaries": [
+    253,
+    258
+  ],
+  "required_motion": [
+    249,
+    261
+  ]
+}
