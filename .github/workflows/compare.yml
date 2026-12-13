@@ -29,10 +29,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          if ! test -f delivery/Astra.mp4; then gh run download 49130471075 -n master -D delivery; fi
+          if ! test -f delivery/Astra.mp4; then
+            for i in $(seq 1 35); do
+              if gh run download "$(head -1 compare.queue)" -n master -D delivery; then break; fi
+              sleep 6
+            done
+            test -s delivery/Astra.mp4
+          fi
           gh run download 49116913302 -n f553-official-movie-recovery -D baseline
           for i in $(seq 1 80); do
-            if gh api "repos/$GITHUB_REPOSITORY/contents/input.sealed?ref=astra-transit-$GITHUB_RUN_ID" -H 'Accept: application/vnd.github.raw+json' > input.sealed 2>/dev/null; then break; fi
+            if git fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "refs/heads/astra-transit-$GITHUB_RUN_ID" 2>/dev/null; then
+              git show FETCH_HEAD:input.sealed > input.sealed
+              break
+            fi
             sleep 5
           done
           python envelope.py open "$RUNNER_TEMP/key" recipient.pub input.sealed original.mp4
