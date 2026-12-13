@@ -31,6 +31,7 @@ from fiber_field import attach_fiber_domain, field_progress
 from cellulose_departure import apply_first_cellulose_departure
 from molecular_beam_fit import apply_measured_molecular_beam
 from molecular_reprojection import apply_molecular_camera,apply_upper_molecular_fragment
+from molecular_native_evidence import tag_particle,update_pure_molecule_sizes,coverage_scale,project_molecular_particles
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -377,6 +378,9 @@ class Film:
    if particle:
     center=Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3)))
     m['particle_center']=tuple(center)
+    if stage in ('molecules','chains_transition') and src.get('molecule_id') is not None:
+     # Mesh metadata survives the subsequent copy and local normalization.
+     m['r16_molecule_id']=int(src['molecule_id'])*24+int(src['molecule_atom_id'])+1+(1000 if replica_z==-1. else 2000 if replica_z==1. else 0)
    if stage in ('nucleus','proton','empty') and src.get('micro_role') in ('nucleon','proton','nucleus','particle','single_nucleon','emerging_nucleon'):
     if stage=='nucleus':
      for v in m.vertices:v.co=v.co*1.13539397+Vector((.14704356,-.11534128,-.33329836))
@@ -451,6 +455,8 @@ class Film:
     if not part.vertices:bpy.data.meshes.remove(part);continue
     part.transform(Matrix.Translation(-center));part.transform(Matrix.Diagonal((scale,scale,scale,1)))
     o=bpy.data.objects.new(src.name+('_keep' if negative else '_remove'),part);bpy.context.collection.objects.link(o);o.parent=parent;o['micro_role']=src.get('micro_role','');self.slices.append(o)
+    if 'r16_molecule_id' in m:
+     tag_particle(o,int(m['r16_molecule_id']),count,(Vector(m['particle_center'])-center)*scale,stage=='molecules')
     if src.get('micro_role')=='volume':
      o.color=tuple((center[i]+1.)*.5 for i in range(3))+(1./scale,)
      o['uncut_volume_center']=tuple(center);o['uncut_volume_inverse_scale']=1./scale
@@ -591,7 +597,7 @@ class Film:
    if centers is None or offsets is None:continue
    owner_count=int(ob['chain_count']);start=self.cut_frames.get(owner_count,frame);end=self.cut_frames.get(owner_count+1,start+1)
    phase=max(0,min(1,(frame-start)/max(1,end-start)))
-   radius=chain_transition_state(self.film,owner_count,phase)['visible_particle_radius_scale']
+   radius=chain_transition_state(self.film,owner_count,phase)['visible_particle_radius_scale']*coverage_scale(self.film,owner_count,phase,ob.get('micro_role',''))
    if abs(ob.get('last_chain_radius',-1)-radius)<1e-7:continue
    n=len(data.vertices)*3;c=np.empty(n,dtype=np.float32);d=np.empty(n,dtype=np.float32)
    centers.data.foreach_get('vector',c);offsets.data.foreach_get('vector',d)
@@ -654,6 +660,7 @@ class Film:
     for material in {m for o in handle['wall_objects'] for m in o.data.materials if m}:
      set_early_wall_pores(material,display_count,display_phase)
   self.update_chain_particle_sizes(frame)
+  update_pure_molecule_sizes(self,frame)
   if stage=='chains_transition':
    from micro_variants import chain_transition_state
    transition=chain_transition_state(self.film,display_count,display_phase)
@@ -921,9 +928,12 @@ def main():
  argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
  ap=argparse.ArgumentParser();ap.add_argument('--film',required=True,choices=['strawberry','watermelon']);ap.add_argument('--frames',default='');ap.add_argument('--start',type=int,default=0);ap.add_argument('--end',type=int,default=0);ap.add_argument('--output',default='renders');ap.add_argument('--engine',default='eevee');ap.add_argument('--samples',type=int,default=24);ap.add_argument('--resolution-percentage',type=int,default=100);ap.add_argument('--validate-only',action='store_true');ap.add_argument('--save-blend',action='store_true');a=ap.parse_args(argv)
  frames=[int(x) for x in a.frames.split(',') if x.strip()] if a.frames else list(range(a.start,a.end+1))
+ manifest=Path(os.environ.get('PLANCK_PIPELINE',str(ROOT/'pipeline.json')))
+ evidence_frames=set(json.loads(manifest.read_text()).get('projection_evidence_frames',{}).get(a.film,[])) if manifest.exists() else set()
  out=Path(a.output);out.mkdir(parents=True,exist_ok=True);film=Film(a);film.init_fruit_planes();receipt={'film':a.film,'engine':a.engine,'samples':a.samples,'blender':bpy.app.version_string,'native_geometry':True,'reference_raster_playback':False,'frames':[]};begin=time.time()
  for f in frames:
   ts=time.time();state=film.update(f);file=out/f'frame_{f:06d}.png';bpy.context.scene.render.filepath=str(file)
+  if f in evidence_frames:state['molecular_projection']=project_molecular_particles(film)
   if not a.validate_only:bpy.ops.render.render(write_still=True)
   state['seconds']=round(time.time()-ts,3);state['vertices']=sum(len(o.data.vertices) for o in film.slices);state['history_vertices']=sum(len(o.data.vertices) for o in film.ghost_slices);receipt['frames'].append(state);print('FRAME_RECEIPT '+json.dumps(state),flush=True)
   if a.save_blend and f==frames[0]:bpy.ops.wm.save_as_mainfile(filepath=str(out/f'{a.film}_native_scene.blend'))

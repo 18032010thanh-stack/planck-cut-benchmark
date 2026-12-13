@@ -54,10 +54,10 @@ def apply_upper_molecular_fragment(parent,camera,film,owner,frame):
     """
     if film=='strawberry':
         if int(owner)!=75:return False
-        first,knots,last=1525,((1534,(505.,620.)),(1539,(475.,420.)),(1547,(430.,-350.))),1548
+        first,knots,last=1525,((1534,(505.,620.)),(1539,(475.,520.)),(1544,(460.,410.)),(1545,(455.,380.))),1546
     else:
         if int(owner)!=84:return False
-        first,knots,last=1596,((1605,(505.,620.)),(1609,(475.,420.)),(1616,(430.,-350.))),1617
+        first,knots,last=1596,((1605,(505.,620.)),(1609,(475.,520.)),(1614,(460.,410.)),(1615,(455.,380.))),1616
     if not first<frame<last:return False
     from mathutils import Vector
     # Z cut follows two orthogonal cuts of the canonical unit field.

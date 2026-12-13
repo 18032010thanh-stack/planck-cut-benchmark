@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R15-source-multiframe-native-molecule-landmarks",
+  "request_id": "R16-molecular-native-id-projection-density-and-history",
   "fps": 60,
   "size": [
     1080,
@@ -52,6 +52,8 @@
         1539,
         1540,
         1544,
+        1545,
+        1546,
         1548,
         1555,
         1585,
@@ -98,6 +100,8 @@
         1609,
         1610,
         1614,
+        1615,
+        1616,
         1617,
         1621,
         1624,
@@ -149,39 +153,29 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R14 completed15/15. R15 replaces parameter-only iteration with sparse canonical 3D landmark fit from W1609/W1617; paired S1539/S1548 cage correction measured separately. Analytic projected cage RMS W1617 68.56->2.36px; S1548 56.48->1.68px; 12 fitted particle landmarks 198.02->13.63px with corrected camera, all same first future discard owner, focus unchanged. Upper fragment anchors approximate. Native render confirmation pending; do not bypass production gate.",
+  "notes": "R15 visual audit: W1609 ROI blue background 14.45% source/30.65% R15, red23.43%/16.81%, pale26.39%/19.77%, near-white3.15%/4.83%. Bounded early particle radius correction, soft physical glints, exact source S75/W84 last-visible frame, native particle-ID projection evidence for actual occlusion-aware followup. No production acceptance.",
   "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      1198,
-      1470,
       1495,
-      1506,
-      1525,
-      1530,
       1534,
       1539,
-      1540,
       1544,
+      1545,
+      1546,
       1548,
-      1555,
       1585,
       1630,
       1652
     ],
     "watermelon": [
-      1285,
-      1543,
       1567,
-      1581,
-      1596,
-      1601,
       1605,
       1609,
-      1610,
       1614,
+      1615,
+      1616,
       1617,
-      1624,
       1653,
       1695,
       1716
@@ -195,35 +189,25 @@
   },
   "canary_frames": {
     "strawberry": [
-      1198,
-      1470,
       1495,
-      1506,
-      1525,
-      1530,
       1534,
       1539,
-      1540,
       1544,
+      1545,
+      1546,
       1548,
-      1555,
       1585,
       1630,
       1652
     ],
     "watermelon": [
-      1285,
-      1543,
       1567,
-      1581,
-      1596,
-      1601,
       1605,
       1609,
-      1610,
       1614,
+      1615,
+      1616,
       1617,
-      1624,
       1653,
       1695,
       1716
@@ -232,21 +216,13 @@
   "motion_ranges": {
     "strawberry": [
       [
-        1538,
-        1541
-      ],
-      [
-        1547,
-        1548
+        1544,
+        1547
       ]
     ],
     "watermelon": [
       [
-        1608,
-        1611
-      ],
-      [
-        1616,
+        1614,
         1617
       ]
     ]
@@ -255,79 +231,104 @@
     "native_motion_windows": {
       "strawberry": [
         [
-          1538,
-          1541
-        ],
-        [
-          1547,
-          1548
+          1544,
+          1547
         ]
       ],
       "watermelon": [
         [
-          1608,
-          1611
-        ],
-        [
-          1616,
+          1614,
           1617
         ]
       ]
     },
-    "requested_still_count": 30,
-    "motion_native_frames": 12,
-    "expected_unique_native_frames": 36,
-    "expected_jobs": 18,
+    "requested_still_count": 20,
+    "motion_native_frames": 8,
+    "expected_unique_native_frames": 21,
+    "expected_jobs": 11,
     "cost_reference_runs": [
-      49135505880,
-      49134667802,
-      49132889186
+      49136788036
     ],
-    "analytic_landmark_fit": "production/molecular_reprojection.json",
+    "native_particle_projection": true,
+    "source_roi_measurement": {
+      "watermelon_1609": {
+        "box": [
+          100,
+          400,
+          980,
+          1500
+        ],
+        "reference_pct": {
+          "blue_background": 14.45,
+          "red": 23.43,
+          "pale": 26.39,
+          "near_white": 3.15
+        },
+        "r15_pct": {
+          "blue_background": 30.65,
+          "red": 16.81,
+          "pale": 19.77,
+          "near_white": 4.83
+        }
+      }
+    },
     "no_full_production_authorization": true,
     "new_identity_required": true
   },
   "qa_motion_chunk_frames": 2,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "1176": 83.92,
-      "1186": 122.59,
-      "1194": 161.92,
-      "1196": 133.15,
-      "1197": 129.67,
-      "1198": 97.11,
-      "1199": 95.65,
-      "1200": 112.1,
-      "1201": 113.5,
-      "1202": 104.98,
-      "1233": 82.84,
-      "1279": 65.13,
-      "1324": 93.87,
-      "1370": 72.43,
-      "1490": 170.19,
-      "1494": 149.89,
-      "1498": 76.17,
-      "1502": 76.85,
-      "1506": 44.98,
-      "1652": 111.2,
-      "1656": 140.56,
-      "1660": 131.45
+      "1495": 203.943,
+      "1534": 52.192,
+      "1539": 65.383,
+      "1544": 48.61,
+      "1545": 48.61,
+      "1546": 48.61,
+      "1547": 38.226,
+      "1548": 39.456,
+      "1585": 78.454,
+      "1630": 148.209,
+      "1652": 182.06
     },
     "watermelon": {
-      "1264": 135.01,
-      "1285": 107.16,
-      "1286": 107.35,
-      "1287": 108.27,
-      "1288": 112.71,
-      "1289": 161.96,
-      "1290": 167.87,
-      "1291": 134.14,
-      "1292": 134.43,
-      "1318": 56.49,
-      "1362": 66.69,
-      "1405": 89.51,
-      "1448": 78.34
+      "1567": 162.464,
+      "1605": 51.1,
+      "1609": 54.178,
+      "1614": 45.823,
+      "1615": 45.823,
+      "1616": 45.397,
+      "1617": 40.218,
+      "1653": 97.611,
+      "1695": 309.138,
+      "1716": 90.788
     }
   },
-  "qa_balance_stills": true
+  "qa_balance_stills": true,
+  "projection_evidence_frames": {
+    "strawberry": [
+      1495,
+      1534,
+      1539,
+      1544,
+      1545,
+      1546,
+      1547,
+      1548,
+      1585,
+      1630,
+      1652
+    ],
+    "watermelon": [
+      1567,
+      1605,
+      1609,
+      1614,
+      1615,
+      1616,
+      1617,
+      1653,
+      1695,
+      1716
+    ]
+  }
 }

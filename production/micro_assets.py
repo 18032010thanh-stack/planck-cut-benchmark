@@ -929,14 +929,23 @@ def build_micro(stage, film='watermelon'):
             'H': _principled(tag+'_HYDROGEN',(0.25,0.27,0.29),0.25,0.02,rim=True),
         }
         _carbon_shell_material(materials['C'])
+        # R15 source ROI: near-white glints cover 4.83% versus 3.15% in
+        # W1609. Reduce the actual specular/coat contribution, not exposure.
+        for kind in ('C','O'):
+            surface=next(n for n in materials[kind].node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+            surface.inputs['Roughness'].default_value=.25 if kind=='C' else .24
+            surface.inputs['Specular IOR Level'].default_value=.27
+            surface.inputs['Coat Weight'].default_value=.08
+            surface.inputs['Coat Roughness'].default_value=.36
         # Expose the red/black lobes beneath the pale hydrogen shell. Native
         # sphere geometry and rigid bond poses are retained, not remapped.
         hn=materials['H'].node_tree.nodes;hl=materials['H'].node_tree.links
         ho=next(n for n in hn if n.type=='OUTPUT_MATERIAL')
         hs=ho.inputs['Surface'].links[0].from_socket
         hp=next(n for n in hn if n.type=='BSDF_PRINCIPLED')
-        hp.inputs['Coat Weight'].default_value=.12
-        hp.inputs['Specular IOR Level'].default_value=.33
+        hp.inputs['Coat Weight'].default_value=.06
+        hp.inputs['Specular IOR Level'].default_value=.24
+        hp.inputs['Roughness'].default_value=.29
         ht=_node(hn,'ShaderNodeBsdfTransparent','R14_PALE_SHELL_CLEAR')
         ht.inputs['Color'].default_value=(.88,.91,.95,1)
         hm=_node(hn,'ShaderNodeMixShader','R14_PALE_SHELL_MIX')

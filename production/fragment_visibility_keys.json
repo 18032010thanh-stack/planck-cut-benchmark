@@ -152,6 +152,30 @@
       "evidence_receipt": "analysis/R09_history_lifetime_source_check/source_findings.json",
       "evidence_receipt_sha256": "5dc38705d298fb27cd6b3a7120b3e802f3e35c7253be0539b0bc7f7023510608",
       "rule_scope": "Exact source lower Z54 fragment remains on-screen1139 and is absent1140 while the current Y55 persists. One-frame-earlier override of inferred history default."
+    },
+    {
+      "film": "strawberry",
+      "owner_count": 75,
+      "cut_start_frame": 1525,
+      "cut_end_frame": 1540,
+      "last_visible_source_frame": 1545,
+      "visible_until_frame_exclusive": 1546,
+      "axis": "Z",
+      "visibility_mode": "source_observed_hard_cutoff",
+      "evidence": "Direct consecutive source crop comparison: upper fragment present through last_visible_source_frame, absent on next exact frame.",
+      "rule_scope": "Only observed upper molecular fragment owner."
+    },
+    {
+      "film": "watermelon",
+      "owner_count": 84,
+      "cut_start_frame": 1596,
+      "cut_end_frame": 1610,
+      "last_visible_source_frame": 1615,
+      "visible_until_frame_exclusive": 1616,
+      "axis": "Z",
+      "visibility_mode": "source_observed_hard_cutoff",
+      "evidence": "Direct consecutive source crop comparison: upper fragment present through last_visible_source_frame, absent on next exact frame.",
+      "rule_scope": "Only observed upper molecular fragment owner."
     }
   ],
   "unmeasured_owner_policy": "inferred floor1.5ownerinterval cutoff for history construction; current half unaffected; actual QA required",
