@@ -1,0 +1,243 @@
+"""Native Blender worker. Runs only in GitHub Actions; never reads reference pixels.
+
+The full shot is rebuilt before selecting output frames. Thus a shard cannot skip
+preparation or cumulatively author different animation from a neighbouring shard.
+All historical assets are selected by artifact ID and verified scene byte hash.
+"""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'stage'), str(ROOT)]
+from provenance import SCHEMA, canonical_sha256, dependency_sha256, validate_record
+
+
+def file_hash(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1048576), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write_json(path, value):
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False))
+    tmp.replace(path)
+
+
+def api(endpoint):
+    return json.loads(subprocess.check_output(['gh', 'api', endpoint], text=True))
+
+
+def scene_asset(scene_id, manifest):
+    info = manifest[scene_id]
+    repo = os.environ['GITHUB_REPOSITORY']
+    artifact_id = info['pack']
+    meta = api(f'repos/{repo}/actions/artifacts/{artifact_id}')
+    assert not meta['expired'], ('expired environment', artifact_id)
+    assert meta['workflow_run']['id'] == info['run']
+    archive = Path('production-cache') / f'{artifact_id}.zip'
+    archive.parent.mkdir(exist_ok=True)
+    if not archive.exists():
+        temporary = archive.with_suffix('.part')
+        with temporary.open('wb') as stream:
+            subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{artifact_id}/zip'],
+                           stdout=stream, check=True, timeout=300)
+        temporary.replace(archive)
+    actual_archive_hash = file_hash(archive)
+    if meta.get('digest'):
+        assert meta['digest'] == 'sha256:' + actual_archive_hash
+    local = archive.parent / info['file']
+    with zipfile.ZipFile(archive) as bundle:
+        matching = [name for name in bundle.namelist() if Path(name).name == info['file']]
+        assert len(matching) == 1
+        import shutil
+        with bundle.open(matching[0]) as source, local.open('wb') as destination:
+            shutil.copyfileobj(source, destination)
+    assert file_hash(local) == info['sha'], ('scene checksum', scene_id)
+    return local, meta, actual_archive_hash
+
+
+def matrix_values(matrix):
+    return [[float(v) for v in row] for row in matrix]
+
+
+def camera_snapshot(scene):
+    camera = scene.camera
+    data = camera.data
+    return dict(name=camera.name, matrix_world=matrix_values(camera.matrix_world),
+                projection=data.type, lens=data.lens, sensor_width=data.sensor_width,
+                sensor_height=data.sensor_height, sensor_fit=data.sensor_fit,
+                shift_x=data.shift_x, shift_y=data.shift_y, ortho_scale=data.ortho_scale,
+                clip_start=data.clip_start, clip_end=data.clip_end,
+                resolution=[scene.render.resolution_x, scene.render.resolution_y],
+                pixel_aspect=[scene.render.pixel_aspect_x, scene.render.pixel_aspect_y])
+
+
+def object_snapshot(scene, actor):
+    result = []
+    for obj in sorted(scene.objects, key=lambda o: o.name):
+        is_actor = obj.name.startswith(('Astra.', 'Anchor.', 'Master.')) or 'drawing' in obj
+        if is_actor != actor:
+            continue
+        if obj.hide_render:
+            continue
+        row = dict(name=obj.name, type=obj.type, matrix_world=matrix_values(obj.matrix_world),
+                   ray_visibility={k: bool(getattr(obj, 'visible_' + k, True))
+                                   for k in ('camera', 'diffuse', 'glossy', 'transmission', 'shadow', 'volume_scatter')})
+        if obj.type == 'LIGHT':
+            row['light'] = [obj.data.type, obj.data.energy, list(obj.data.color)]
+        if actor and obj.type == 'MESH':
+            import numpy as np
+            coords = np.empty(len(obj.data.vertices) * 3, dtype=np.float32)
+            obj.data.vertices.foreach_get('co', coords)
+            row['vertices_sha256'] = hashlib.sha256(coords.tobytes()).hexdigest()
+            row['polygons'] = len(obj.data.polygons)
+        result.append(row)
+    return result
+
+
+def source_dependencies(scene_id):
+    files = ['ink.py', 'figure.py', 'action.py', 'audio/jaw.json',
+             'stage/meshink.py', 'stage/build.py', 'stage/structure.py',
+             'stage/mix5/jaw5.json', 'production/render.py', 'production/requirements.txt']
+    if scene_id in ('S11', 'S12', 'S13'):
+        files.append('stage/warehouse.py')
+    if int(scene_id[1:]) >= 14:
+        files.append('stage/pair.py')
+    files.extend(str(p.relative_to(ROOT)) for directory in ('motion_master', 'character_profiles')
+                 for p in sorted((ROOT / directory).rglob('*'))
+                 if p.is_file() and p.suffix in ('.py', '.json'))
+    return {name: file_hash(ROOT / name) for name in sorted(set(files)) if (ROOT / name).is_file()}
+
+
+def render_job():
+    assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Blender rendering is GitHub-only.'
+    import bpy
+    from PIL import Image
+    import meshink
+    request = json.loads((ROOT / 'production/request.json').read_text())
+    assert request['authorized'] is True
+    jobs = [j for j in request['jobs'] if j['id'] == os.environ['RENDER_JOB_ID']]
+    assert len(jobs) == 1
+    job = jobs[0]
+    scene_id = job['scene']
+    manifest = json.loads((ROOT / 'MANIFEST.json').read_text())
+    out = ROOT / 'production-output'
+    for folder in ('frames', 'proof', 'metadata'):
+        (out / folder).mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    local, environment, archive_hash = scene_asset(scene_id, manifest)
+    bpy.ops.wm.open_mainfile(filepath=str(local.resolve()), load_ui=False, use_scripts=False)
+    scene = bpy.context.scene
+    actors = [o.name for o in scene.objects if 'art_actor_id' in o or 'drawing' in o]
+    assert not actors, ('actor in environment input', actors[:10])
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.samples = 10
+    scene.cycles.use_denoising = True
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_min_samples = 4
+    scene.cycles.adaptive_threshold = .075
+    scene.cycles.seed = 0
+    scene.render.resolution_x = 1080
+    scene.render.resolution_y = 1920
+    scene.render.resolution_percentage = 100
+    scene.render.fps = 24
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGB'
+    scene.render.image_settings.compression = 15
+    scene.render.use_persistent_data = True
+    if (ROOT / 'production/environment.py').exists():
+        from production.environment import prepare_environment
+        prepare_environment(scene, scene_id)
+    first, last = manifest[scene_id]['frames']
+    if scene_id == 'S08':
+        first = 141
+    if scene_id not in ('S07', 'S10', 'S18', 'S20', 'S21', 'S22'):
+        from build import stage
+        stage(scene, scene_id, first, last, ())
+    pass_name = 'integrated'
+    if job.get('mode') == 'foreground':
+        pass_name = 'foreground'
+        # Collection membership disables every light path, including reflections.
+        actor_collection = bpy.data.collections.new('MASTER_ACTOR_ONLY')
+        scene.collection.children.link(actor_collection)
+        for obj in list(scene.objects):
+            is_actor = obj.name.startswith(('Astra.', 'Master.', 'Anchor.')) or 'drawing' in obj
+            if is_actor:
+                for col in list(obj.users_collection):
+                    col.objects.unlink(obj)
+                actor_collection.objects.link(obj)
+            elif obj != scene.camera:
+                bpy.data.objects.remove(obj, do_unlink=True)
+        scene.render.film_transparent = True
+        scene.render.image_settings.color_mode = 'RGBA'
+        scene.cycles.use_denoising = False
+    deps = source_dependencies(scene_id)
+    if (ROOT / 'production/environment.py').exists():
+        deps['production/environment.py'] = file_hash(ROOT / 'production/environment.py')
+    render_settings = dict(blender=bpy.app.version_string, build_hash=bpy.app.build_hash.decode(),
+                           engine='CYCLES', device='CPU', samples=scene.cycles.samples,
+                           denoise=scene.cycles.use_denoising, adaptive_threshold=.075,
+                           adaptive_min_samples=4, seed=0, resolution=[1080, 1920], fps=24,
+                           view=scene.view_settings.view_transform, look=scene.view_settings.look,
+                           exposure=scene.view_settings.exposure, gamma=scene.view_settings.gamma,
+                           transparent=scene.render.film_transparent, pass_name=pass_name)
+    receipts = []
+    expected = []
+    write_json(out / 'metadata/job.json', dict(job=job, request=request['id'],
+               source_commit=os.environ['GITHUB_SHA'], environment=environment,
+               environment_archive_sha256=archive_hash, preparation_seconds=time.monotonic()-started,
+               full_shot_authoring=[first, last], render_settings=render_settings))
+    for frame in job['frames']:
+        now = time.monotonic()
+        scene.frame_set(frame)
+        bpy.context.view_layer.update()
+        meshink.camera(scene)
+        camera = camera_snapshot(scene)
+        pose = object_snapshot(scene, True)
+        state = object_snapshot(scene, False)
+        relative = f'frames/{scene_id}_F{frame:04d}_{pass_name}.png'
+        target = out / relative
+        record = dict(schema=SCHEMA, scene=scene_id, frame=frame, **{'pass': pass_name},
+                      source_commit=os.environ['GITHUB_SHA'], scene_source='artifact', archive_commit=None,
+                      environment_commit=environment['workflow_run']['head_sha'], artifact_id=manifest[scene_id]['pack'],
+                      scene_sha256=manifest[scene_id]['sha'], pose_sha256=canonical_sha256(pose),
+                      camera_sha256=canonical_sha256(camera), state_sha256=canonical_sha256(state),
+                      render_sha256=canonical_sha256(render_settings), library_version='0.2-candidate',
+                      action_version='dream-house-r6-candidate', dependencies=deps,
+                      run_id=int(os.environ['GITHUB_RUN_ID']), run_attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
+                      path=relative, visual_gate='NOT_REVIEWED')
+        record['dependency_sha256'] = dependency_sha256(record)
+        identity = {k: record[k] for k in ('scene', 'frame', 'pass', 'dependency_sha256')}
+        identity['source_allowlist'] = [record['source_commit']]
+        expected.append(identity)
+        write_json(out / 'metadata/expected.json', expected)
+        write_json(out / f'metadata/{scene_id}_F{frame:04d}.json', dict(camera=camera, pose=pose, state=state))
+        scene.render.filepath = str(target)
+        bpy.ops.render.render(write_still=True)
+        record['png_sha256'] = file_hash(target)
+        record['bytes'] = target.stat().st_size
+        record['render_seconds'] = time.monotonic() - now
+        validate_record(record, identity, out)
+        receipts.append(record)
+        write_json(out / 'metadata/receipts.json', receipts)
+        Image.open(target).convert('RGB').resize((540, 960)).save(out / f'proof/{scene_id}_F{frame:04d}.jpg', quality=95)
+        print('FRAME_COMPLETED', scene_id, frame, round(record['render_seconds'], 2), flush=True)
+    if job.get('save_scene'):
+        scene.frame_set(first)
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / f'{scene_id}_CHARACTER_MASTER_CANDIDATE.blend'), compress=True)
+    print('JOB_COMPLETED', job['id'], len(receipts), round(time.monotonic()-started, 2), flush=True)
+
+
+if __name__ == '__main__':
+    render_job()
