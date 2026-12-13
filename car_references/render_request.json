@@ -1,26 +1,36 @@
 {
-  "request_id": "v01_env_r06d_smoke_sampling_native_proof",
+  "request_id": "v01_env_r06e_native_sparse_vdb_515_530",
   "stage": "env_canary",
   "frames": [
-    515
+    515,
+    530
   ],
   "frame_count": 623,
-  "width": 720,
-  "height": 1280,
-  "samples": 32,
-  "max_parallel": 1,
+  "width": 432,
+  "height": 768,
+  "samples": 16,
+  "max_parallel": 2,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 35,
+  "render_timeout_minutes": 25,
   "chunks": [
     {
       "frames": [
         515
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 25,
       "frame_reservation_seconds": [
-        1200
+        900
+      ]
+    },
+    {
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        900
       ]
     }
   ],

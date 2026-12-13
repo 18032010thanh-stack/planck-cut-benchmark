@@ -1,0 +1,124 @@
+{
+  "schema": "V01_CITY_DISTANCE_DIRECT_BOX_NATIVE_F402",
+  "status": "SCOPED_IMPLEMENTATION_AND_NATIVE_PERFORMANCE_VERIFIED_NOT_ENVIRONMENT_QUALITY_PASS",
+  "frame": 402,
+  "fps": 24,
+  "native_source": {
+    "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+    "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49151403564",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "baseline_source": {
+    "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+    "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49148254448",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "module": "car_references/video01/city_distance_refinement.py",
+  "current_module_sha256": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+  "native_png_sha256": "ed1350447afa7254a52bc8bcbe0340b125eeee6a4a464a70331e5a9ed33c30d6",
+  "baseline_png_sha256": "768b015ad0bc7f6337fc884cfc96bd40ae3860047e11771f621a002e2c4ec0d6",
+  "png_hashes_match_receipts": true,
+  "matching_inputs": {
+    "camera": true,
+    "resolution_samples_engine_device_fps": true,
+    "quality": [
+      720,
+      1280,
+      32,
+      "CYCLES",
+      "CPU",
+      24
+    ],
+    "object_count": [
+      1555,
+      1555
+    ],
+    "layout_sha256_equal": true,
+    "protected_existing_transform_sha256_equal": true
+  },
+  "native_direct_box_guards": {
+    "method": "ONE_NATIVE_UNIT_CUBE_THEN_LOCAL_DIRECT_DATA_COPIES",
+    "plain_boxes": 423,
+    "unchanged_common_box_fallbacks": 10,
+    "avoided_primitive_and_transform_operators": 846,
+    "native_template_operators": 1,
+    "native_template_topology_uv_sha256": "07dae8084c19df2928f68a3aea9c9f50cd706e5846a87d56999027555c05dd80",
+    "every_plain_box_float32_coordinate_readback_exact": true,
+    "every_plain_box_native_topology_uv_material_match": true,
+    "maximum_world_matrix_error": 0.0,
+    "maximum_local_bound_error": 0.0,
+    "native_auto_texture_space": true,
+    "template_capture_seconds": 0.0314,
+    "direct_data_box_seconds": 0.0288,
+    "unchanged_fallback_box_seconds": 0.828,
+    "source_object_count_geometry_uvs_names_materials_preserved": true,
+    "cross_frame_cache": false,
+    "rendered_equivalence_and_speedup_pending": true
+  },
+  "timing_seconds": {
+    "baseline_render": 69.953,
+    "native_render": 56.907,
+    "baseline_total": 175.905,
+    "native_total": 90.05,
+    "baseline_total_minus_render": 105.952,
+    "native_total_minus_render": 33.143,
+    "non_render_reduction_seconds": 72.809,
+    "non_render_reduction_percent": 68.7189,
+    "native_city_distance_total_build": 0.9894,
+    "baseline_402_snapshot_saved": false,
+    "native_402_snapshot_saved": true
+  },
+  "packed_reopen": {
+    "status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+    "packed_images_before": 9,
+    "packed_images_after": 9,
+    "unpacked_before": [],
+    "unpacked_after": [],
+    "state_sha256": "35362209bfd0ad9b9255feee71ff6a9bf89c0a2a76ca3ff73ecba085f8e9b945"
+  },
+  "actual_image_comparison": {
+    "method": "Decode final PNG asRGB, compare sameframe/size. Exclude native title bounds expanded2pixels because overlay module intentionally differs. Visual side-by-side inspection performed.",
+    "excluded_xyxy_pixels": [
+      91,
+      186,
+      630,
+      251
+    ],
+    "pixels_compared": 886565,
+    "exact_rgb_pixel_count": 873500,
+    "exact_rgb_pixel_percent": 98.526335,
+    "mean_absolute_difference_rgb_8bit": [
+      0.00929768,
+      0.00873822,
+      0.00618003
+    ],
+    "p99_max_channel_difference_8bit": 1.0,
+    "maximum_channel_difference_8bit": 21,
+    "pixels_max_channel_gt4": 297,
+    "pixels_max_channel_gt10": 27,
+    "larger_residual_location": "All27 pixels above10 lie in the small high-frequency exterior hedge patchx44..141,y627..643. No coherent cabin/road/building silhouette or material change observed.",
+    "bit_identical": false,
+    "title_module_sha256_baseline": "95c60a0d419a5687d3eac60b763b7df25a2dad824059c5d062afb43f89fac482",
+    "title_module_sha256_native": "6e084a54f6e3ef0d829c84635d456dd98e3fa7f150ea309eeb5c550a1d32c41f"
+  },
+  "decision": "Keep the scoped direct-data box method and its runtime invariant guards for the full-film diagnostic. Do not add another benchmark or still canary solely for this optimization.",
+  "limits": [
+    "One frame on separate GitHub jobs; rendering-time variation is not attributed solely to the box construction change.",
+    "F402 is an interior viewpoint: its image cannot visually prove every distant exterior box; topology/UV/material/transform guards are the direct evidence for those copies. Full-film exterior frames will supply visual coverage.",
+    "The native receipt originally says rendered_equivalence_and_speedup_pending because it predates this independent review; source and receipt were not mutated.",
+    "This confirms a production-method optimization, not environment visual quality, motion quality, similarity percentage, or final acceptance."
+  ],
+  "evidence_paths": [
+    "renders/v01_r06c_recovery/receipts_16691281391/frame_records.json",
+    "renders/v01_r06d_recovery/receipts_16692077572/frame_records.json",
+    "renders/v01_r06c_recovery/frames/frame_000402.png",
+    "renders/v01_r06d_recovery/frames/frame_000402.png",
+    "research/video1/D_RECOVERY_F402_DIRECT_CITY_COMPARE.jpg"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+  "run_id": 49151403564,
+  "run_attempt": 1,
+  "status": "RUNTIME_RECOVERED_GRAPHICS_NOT_PASS",
+  "frames": [
+    82,
+    114,
+    258,
+    402
+  ],
+  "runtime": {
+    "phone82_114_normal_encoding": {
+      "maximum_unselected_error": 0.0,
+      "normal_setter_called": false,
+      "geometry_uv_and_contact_preservation_guards": "PASSED"
+    },
+    "bridge258_camera_evaluated_guard": "PASSED",
+    "city402_directbox_guards": "423 actual boxes exact coordinates,topology,UV,materials,world matrix and bounds; native helper0.9894s"
+  },
+  "actual_visual_review": {
+    "82": [
+      "New blue sky is closer to reference than prior gray sky; world-fixed ridge and context remain coarse and overly clean.",
+      "IMPORTANT: expected owner phone not visibly exposed in native frame although actual mesh exists. Current phone top worldZ.59369m and centerZ.48359m; occlusion/camera/depth require review. No contact PASS.",
+      "Hero car hood/reflection, wheel and fender framing remain different."
+    ],
+    "114": [
+      "Bronze phone rear color and larger lens groups appear closer; body/case contour retained.",
+      "Phone now clearly visible; its floating appearance in environment is intentional missing hand, not a phase error.",
+      "Background signs and sky still differ in shape/cloud placement."
+    ],
+    "258": [
+      "Car front darker and warm fog lamps visible; camera unchanged by lighting helper.",
+      "Moon remains much brighter/harder than source and needs cloud haze; roof reflection and frame lighting are stronger than reference.",
+      "Smoke morphology and steering/wheel contacts require full249..261 motion."
+    ],
+    "402": [
+      "Full original-source city/interior remains present after direct-data construction; no apparent new structural loss.",
+      "Existing interior massing, pale roof lining and material differences persist; no missing actors counted."
+    ]
+  },
+  "next": "Full623-motion diagnostic; unresolvedS04phone exposure must be fixed before ENVIRONMENT_PASS. No further isolated appearance patch blocks this diagnostic.",
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false
+}

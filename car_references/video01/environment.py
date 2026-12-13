@@ -19,6 +19,7 @@ from .currency import build_banknote_material
 from .currency_motion import build_money_burst
 from .crash_debris import build_crash_debris
 from .location_city import sample_street_motion, sampled_path_distance
+from .interaction_registry import build_interaction_registry
 
 FPS = 24
 FRAME_COUNT = 623
@@ -497,6 +498,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         common.add_title(cam,TITLE)
         receipt.update({'intentional_black_transition':True,'interactions':[],
                         'environment':'black_transition_title_retained','car_state':None})
+        receipt['interaction_registry']=build_interaction_registry(receipt,scene)
+        scene['interaction_registry_manifest']=json.dumps(receipt['interaction_registry'])
         return receipt
 
     if environment=='sunset_road':
@@ -842,7 +845,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 new_puffs,u,_bridge_rear_emitter,camera=cam,
                 tire_emitters_at_phase=_bridge_rear_tire_emitters)
     if shot==23:
-        from .departure_smoke_refinement import refine_departure_smoke
+        from .departure_smoke_vdb import refine_departure_smoke
         from .approach_car_refinement import refine_approaching_car
         from .city_facade_refinement import refine_city_facade
         receipt['departure_smoke_refinement']=refine_departure_smoke(
@@ -1014,4 +1017,6 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     receipt['palm_geometry']=[json.loads(obj['pwa_geometry_diagnostics_json'])
         for obj in scene.objects if obj.get('pwa_geometry_diagnostics_json')]
     scene['interaction_manifest']=json.dumps(receipt['interactions'])
+    receipt['interaction_registry']=build_interaction_registry(receipt,scene)
+    scene['interaction_registry_manifest']=json.dumps(receipt['interaction_registry'])
     return receipt

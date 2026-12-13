@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": "GitHub-only S23 OpenVDB converter dependency selection and packed-resource verification",
+  "dependency_selection": "S23 frames500..533 only, via immutable plan and explicit matrix job ID",
+  "system_python": "/usr/bin/python3 CPython3.12 on ubuntu24.04; separate from Blender private Python",
+  "packages": [
+    "python3-openvdb",
+    "python3-numpy"
+  ],
+  "apt_sources": "Existing signed official Ubuntu-only job-local source list, signature checks retained",
+  "packed_resource_contract": [
+    "File-backed volumes must be packed",
+    "Packed VDB SHA must match source_vdb_sha256 when declared",
+    "VolumeGrids.load/is_loaded/error_message verified before save and after reopen",
+    "Authored tire-wake volume must retain exactly one density grid"
+  ],
+  "pure_selection_boundary_check": {
+    "phone82_114": false,
+    "smoke515": true,
+    "smoke533": true,
+    "crash534_572": false
+  },
+  "pinned_API_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_volume.cc",
+  "source_sha256": {
+    "car_references/infra/render_job.py": "5e60c695df3ca7f6a35ef3161f6fb95aaad56d7cc84386459483c5904f0d45d9",
+    "car_references/infra/setup_dependencies.py": "1afd931ed780db9c1840a57904b2866a2aec061a9862d4ab00cf5310a7c6a089"
+  },
+  "native_status": "PENDING_REAL_GITHUB_515_530",
+  "local_apt_or_blender_executed": false
+}

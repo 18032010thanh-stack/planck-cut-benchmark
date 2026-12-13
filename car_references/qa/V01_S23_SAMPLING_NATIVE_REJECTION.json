@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "SAMPLING_REPAIR_REJECTED_FOR_PRODUCTION_REPLICATION",
+  "source_sha": "9407aa445ae8f9a243faa97dcf6a8c598f6e3b08",
+  "run_id": 49151740166,
+  "run_attempt": 1,
+  "frame": 515,
+  "profile": [
+    720,
+    1280,
+    32,
+    4
+  ],
+  "actual_render_seconds": 384.773,
+  "actual_total_seconds": 423.655,
+  "prior_D_render_seconds": 94.129,
+  "actual_image": "frame_000515.png",
+  "observation": "White tyre wake still nearly invisible; smaller material step did not supply a useful visual improvement.",
+  "native_settings_proof": {
+    "effective_world_step_m": 0.04,
+    "material_step_rate": 0.06851307701161993,
+    "homogeneous_volume": false,
+    "density_changed": false
+  },
+  "road_roi_xyxy": [
+    150,
+    720,
+    650,
+    1200
+  ],
+  "road_roi_native_delta_vs_D": {
+    "mean_rgb": [
+      -0.045725,
+      -0.0403,
+      -0.03659583
+    ],
+    "p99_absolute_channel_difference_255": 2,
+    "maximum_absolute_channel_difference_255": 15,
+    "caveat": "New direct city method also present; metric is not a visual-similarity percentage."
+  },
+  "decision": "Change representation to deterministic world-space sparse3D density with explicit native VolumeInfo wiring. Keep tyre history, camera, light, geometry and viewport quality fixed; no fluid simulation. Validate515/530 in actual432x768/16 GitHub renders matching full diagnostic before proliferation.",
+  "technical_frames_pass": true,
+  "visual_pass": false,
+  "performance_usable": false,
+  "environment_pass": false
+}

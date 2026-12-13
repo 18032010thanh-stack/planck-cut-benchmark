@@ -316,6 +316,7 @@ def check_resources():
     external = []
     images = 0
     linear_phone_images = []
+    packed_volumes = []
     for image in bpy.data.images:
         if image.source in ('FILE', 'TILED', 'SEQUENCE', 'MOVIE') and image.filepath:
             if image.packed_file or len(image.packed_files):
@@ -330,6 +331,26 @@ def check_resources():
                 raise RuntimeError('Packed/reopened phone EXR bytes differ from their source identity')
             linear_phone_images.append({'image': image.name, 'colorspace': image.colorspace_settings.name,
                                         'packed_exr_sha256': packed_hash, 'is_float': True})
+    for volume in bpy.data.volumes:
+        if not volume.filepath:
+            continue
+        if not volume.packed_file:
+            external.append(('volume', volume.name, volume.filepath))
+            continue
+        volume_hash = hashlib.sha256(bytes(volume.packed_file.data)).hexdigest()
+        expected_hash = volume.get('source_vdb_sha256')
+        if expected_hash and volume_hash != expected_hash:
+            raise RuntimeError('Packed/reopened volume bytes differ from source VDB: ' + volume.name)
+        if not volume.grids.is_loaded and not volume.grids.load():
+            raise RuntimeError('Packed/reopened volume grid load failed: ' + volume.name)
+        if volume.grids.error_message:
+            raise RuntimeError('Packed/reopened volume grid error: ' + volume.grids.error_message)
+        grid_names = sorted(grid.name for grid in volume.grids)
+        if expected_hash and grid_names != ['density']:
+            raise RuntimeError('Authored tire-wake VDB lost its exact density grid: ' + volume.name)
+        packed_volumes.append({'volume': volume.name, 'packed_vdb_sha256': volume_hash,
+                               'source_vdb_sha256': expected_hash, 'grids': grid_names,
+                               'grids_loaded': bool(volume.grids.is_loaded)})
     for font in bpy.data.fonts:
         if font.filepath and font.filepath != '<builtin>' and not font.packed_file:
             external.append(('font', font.name, font.filepath))
@@ -338,7 +359,7 @@ def check_resources():
     if bpy.data.sounds:
         raise RuntimeError('Environment snapshot unexpectedly contains audio')
     return {'packed_images': images, 'unpacked_external_resources': [], 'linked_libraries': 0,
-            'scene_linear_phone_images': linear_phone_images}
+            'scene_linear_phone_images': linear_phone_images, 'packed_volumes': packed_volumes}
 
 def render_auxiliary(scene, frame, component_shot=None):
     """Capture scene-linear phone pixels; apply the view transform only in beauty."""

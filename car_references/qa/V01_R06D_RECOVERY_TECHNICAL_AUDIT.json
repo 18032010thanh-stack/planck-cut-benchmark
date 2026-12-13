@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "source_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+  "run_id": 49151403564,
+  "run_attempt": 1,
+  "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+  "request_id": "v01_env_r06d_guard_recovery_and_city_build_proof",
+  "status": "TECHNICAL_FRAMES_PASS_ONLY",
+  "expected_frames": [
+    82,
+    114,
+    258,
+    402
+  ],
+  "verified_frame_count": 4,
+  "verified_frames": [
+    82,
+    114,
+    258,
+    402
+  ],
+  "pending_frames": [],
+  "jobs": [
+    {
+      "id": "v01-002-000402-000402",
+      "receipt_sha256": "a69a07a899181e8d8150048df2e7098051c129362dcdf82fc2e9671efc6ed02f",
+      "frames": [
+        402
+      ],
+      "reported_scene_files": 1
+    },
+    {
+      "id": "v01-000-000082-000114",
+      "receipt_sha256": "6c1e1db787c746ef637e6a832a1de60a25812033e703f0d0e828ca76f86c54d7",
+      "frames": [
+        82,
+        114
+      ],
+      "reported_scene_files": 2
+    },
+    {
+      "id": "v01-001-000258-000258",
+      "receipt_sha256": "d405f1863d786a9c8ca873b1dd828a8f738918cc00cd218f46f91808b9f1816f",
+      "frames": [
+        258
+      ],
+      "reported_scene_files": 1
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 82,
+      "file": "frame_000082.png",
+      "sha256": "be9a7852c420d2e4d93778f25ceeb663ff624531395b21c3f8864b0c19fc96c1",
+      "bytes": 1127342,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 40.919
+    },
+    {
+      "frame_zero_based": 114,
+      "file": "frame_000114.png",
+      "sha256": "e90dde6b0520a358710e31afc387d24d72e33a46ff0d62a89b93f45f6864fe89",
+      "bytes": 927155,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 34.942
+    },
+    {
+      "frame_zero_based": 258,
+      "file": "frame_000258.png",
+      "sha256": "820d06169f4ebf528f134682238435367675e3807fe36f1cc2e9d5e8e0a21752",
+      "bytes": 708285,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 109.901
+    },
+    {
+      "frame_zero_based": 402,
+      "file": "frame_000402.png",
+      "sha256": "ed1350447afa7254a52bc8bcbe0340b125eeee6a4a464a70331e5a9ed33c30d6",
+      "bytes": 814098,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 56.907
+    }
+  ],
+  "checks": [
+    "Immutable plan hash",
+    "Explicit source/run/attempt identity",
+    "Planned successful job frames",
+    "PNG SHA256 against job receipt and frame record",
+    "PNG full decode/dimensions/quality"
+  ],
+  "limitations": [
+    "Packed-scene save/reopen is receipt evidence; scene ZIP bytes not independently audited here",
+    "No visual/motion/full-film/final acceptance follows from this audit"
+  ]
+}

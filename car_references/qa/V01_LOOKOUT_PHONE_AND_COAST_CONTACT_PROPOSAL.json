@@ -1,0 +1,1187 @@
+{
+  "schema": "V01_S04_S05_PHONE_S16_SURFACE_PROPOSAL_R01",
+  "status": "RESEARCH_ONLY_NO_PRODUCTION_MUTATION_NO_PASS",
+  "registry_preserved_sha256": "95d77b92a6cc4c43f2fee96b1cd8ecb0a483c8175824a873f67bd0830cb6b8f9",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "scope": "S04 occlusion and S05 omitted phone; bounded S16 surface/ground guide proposal. S06 remains unchanged.",
+  "observations": {
+    "S04": "F72/F82/F92 show bronze rear, three cameras at upper-left in screen projection, hand wraps lower-left/right edge; phone outline is clear above hood.",
+    "S05": "F95/F101/F107 show the front camera screen, not the bronze rear. The displayed capture contains the car and skyline. Pale notch/front rim; lower-right screen/body partially hidden by hand/cuff.",
+    "S16": "F309/F329 show screen-right palm/fingers resting on outer rear-quarter shoulder, held with small pose shift."
+  },
+  "S04": {
+    "diagnosis": "Current camera used an inner wheel/axle point as visible wheel-face target and allows the hood to rise across a phone whose 2D corner fit was already correct. This is a joint camera/occlusion defect, not a missing phone or material issue.",
+    "current_plane_visibility_samples": "72:31/153 blocked;82:101/153 blocked;92:6/153 blocked by locked native paint body. Sampling is not a perceptual quality percentage.",
+    "current_hood_y_at_x590": 1080.988376595635,
+    "observed_hood_y_at_x590_approx": 1172,
+    "camera_candidate": {
+      "location": [
+        -2.4528421243235576,
+        0.558077757571624,
+        1.031289372798817
+      ],
+      "target": [
+        -0.4325314610079567,
+        -1.6586526001712874,
+        1.098007771717401
+      ],
+      "lens_mm": 36.43851585839887,
+      "shift_y": 0.01314007110279023,
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36
+    },
+    "candidate_hood_y_at_x590": 1163.630608995227,
+    "candidate_phone_records": [
+      {
+        "frame": 72,
+        "position": [
+          1.0794777455592957,
+          -3.4674986116459263,
+          0.969307988065784
+        ],
+        "rotation": [
+          [
+            0.8038249803426868,
+            -0.4586645087156307,
+            -0.37880373469876
+          ],
+          [
+            0.5034442822241597,
+            0.8637351411936998,
+            0.022482450108924492
+          ],
+          [
+            0.31687419534080075,
+            -0.2087785293361099,
+            0.9252039072633511
+          ]
+        ],
+        "scale": 1.6,
+        "face": "rear",
+        "physical_size_m": [
+          0.11614400000000001,
+          0.016464000000000003,
+          0.24
+        ],
+        "reference_quad": [
+          [
+            568,
+            1004
+          ],
+          [
+            608,
+            1018
+          ],
+          [
+            584,
+            1098
+          ],
+          [
+            545,
+            1085
+          ]
+        ],
+        "projected_quad": [
+          [
+            568.1021808875877,
+            1004.3140783878004
+          ],
+          [
+            607.9113543874298,
+            1017.7044815866084
+          ],
+          [
+            584.129721724264,
+            1098.2641553017543
+          ],
+          [
+            544.85644074284,
+            1084.7172201408878
+          ]
+        ],
+        "rms_pixels": 0.22120544833357644,
+        "rear_normal_world": [
+          -0.4586645087156307,
+          0.8637351411936998,
+          -0.2087785293361099
+        ],
+        "root_depth_m": 5.351955181890264,
+        "anchors": {
+          "top": {
+            "world_m": [
+              1.0340212973954443,
+              -3.4648007176328552,
+              1.0803324569373862
+            ],
+            "projected_pixels": [
+              588.4617876021558,
+              1010.5458614591278
+            ]
+          },
+          "grip_left": {
+            "world_m": [
+              1.1361727843443616,
+              -3.440211636823811,
+              0.9538117439331847
+            ],
+            "projected_pixels": [
+              554.7107549078395,
+              1056.5073372461297
+            ]
+          },
+          "grip_right": {
+            "world_m": [
+              1.0462922825810053,
+              -3.4948424870491026,
+              0.925257136486591
+            ],
+            "projected_pixels": [
+              592.2742833217613,
+              1066.9936819542822
+            ]
+          },
+          "screen_center": {
+            "world_m": [
+              1.0823398120936811,
+              -3.472888318926975,
+              0.9706107660888413
+            ],
+            "projected_pixels": [
+              577.1582749344408,
+              1050.4740035670357
+            ]
+          },
+          "rear_center": {
+            "world_m": [
+              1.0766156790249102,
+              -3.462108904364878,
+              0.9680052100427267
+            ],
+            "projected_pixels": [
+              576.1392257304931,
+              1051.4703232855848
+            ]
+          }
+        },
+        "body_occlusion_samples": {
+          "samples": 153,
+          "blocked": 0
+        }
+      },
+      {
+        "frame": 82,
+        "position": [
+          0.9921424482999129,
+          -3.4350761215351646,
+          0.848225884436331
+        ],
+        "rotation": [
+          [
+            0.6836830094915131,
+            -0.712795891154425,
+            0.15652335316494181
+          ],
+          [
+            0.7247918536715634,
+            0.638177093880072,
+            -0.25962812963568704
+          ],
+          [
+            0.08517224538525936,
+            0.2909501923012861,
+            0.952939491371765
+          ]
+        ],
+        "scale": 1.6,
+        "face": "rear",
+        "physical_size_m": [
+          0.11614400000000001,
+          0.016464000000000003,
+          0.24
+        ],
+        "reference_quad": [
+          [
+            575,
+            1051
+          ],
+          [
+            616,
+            1055
+          ],
+          [
+            613,
+            1140
+          ],
+          [
+            569,
+            1137
+          ]
+        ],
+        "projected_quad": [
+          [
+            574.3718771208706,
+            1051.2120495115182
+          ],
+          [
+            616.6034049140202,
+            1054.8015617640815
+          ],
+          [
+            612.4406233741665,
+            1140.2447309071558
+          ],
+          [
+            569.5837813373239,
+            1136.7419388956423
+          ]
+        ],
+        "rms_pixels": 0.4504400876081042,
+        "rear_normal_world": [
+          -0.712795891154425,
+          0.638177093880072,
+          0.2909501923012861
+        ],
+        "root_depth_m": 5.266490263713276,
+        "anchors": {
+          "top": {
+            "world_m": [
+              1.010925250679706,
+              -3.466231497091447,
+              0.9625786234009428
+            ],
+            "projected_pixels": [
+              595.2248987001747,
+              1053.6380618672454
+            ]
+          },
+          "grip_left": {
+            "world_m": [
+              1.0232549452719217,
+              -3.3859979928571513,
+              0.819548544642844
+            ],
+            "projected_pixels": [
+              572.4177191686613,
+              1106.8507510924542
+            ]
+          },
+          "grip_right": {
+            "world_m": [
+              0.9498719832995007,
+              -3.4665169665662856,
+              0.816380617089707
+            ],
+            "projected_pixels": [
+              612.4295145768791,
+              1107.8722360164509
+            ]
+          },
+          "screen_center": {
+            "world_m": [
+              0.9965902946607166,
+              -3.439058346600976,
+              0.846410355236371
+            ],
+            "projected_pixels": [
+              592.7218454848011,
+              1096.6222819101047
+            ]
+          },
+          "rear_center": {
+            "world_m": [
+              0.9876946019391093,
+              -3.431093896469353,
+              0.8500414136362909
+            ],
+            "projected_pixels": [
+              593.287006562026,
+              1095.4333810729781
+            ]
+          }
+        },
+        "body_occlusion_samples": {
+          "samples": 153,
+          "blocked": 0
+        }
+      },
+      {
+        "frame": 92,
+        "position": [
+          0.7690779305844238,
+          -3.042362609072454,
+          1.038800847968084
+        ],
+        "rotation": [
+          [
+            0.9805741364243943,
+            -0.1680111717098511,
+            -0.10122553608766834
+          ],
+          [
+            0.15565827881934047,
+            0.9805426243561504,
+            -0.1196104596419297
+          ],
+          [
+            0.11935184628045499,
+            0.10153033045073864,
+            0.9876470669161178
+          ]
+        ],
+        "scale": 1.6,
+        "face": "rear",
+        "physical_size_m": [
+          0.11614400000000001,
+          0.016464000000000003,
+          0.24
+        ],
+        "reference_quad": [
+          [
+            544,
+            975
+          ],
+          [
+            584,
+            980
+          ],
+          [
+            568,
+            1076
+          ],
+          [
+            530,
+            1070
+          ]
+        ],
+        "projected_quad": [
+          [
+            544.4517334472608,
+            975.0516417884137
+          ],
+          [
+            583.5337206639342,
+            979.9588205388479
+          ],
+          [
+            568.4901798502308,
+            1076.0836688674315
+          ],
+          [
+            529.5239921137799,
+            1069.905323531134
+          ]
+        ],
+        "rms_pixels": 0.3370211520434775,
+        "rear_normal_world": [
+          -0.1680111717098511,
+          0.9805426243561504,
+          0.10153033045073864
+        ],
+        "root_depth_m": 4.830328686286913,
+        "anchors": {
+          "top": {
+            "world_m": [
+              0.7569308662539036,
+              -3.056715864229486,
+              1.157318495998018
+            ],
+            "projected_pixels": [
+              565.1663902521284,
+              977.7947398080212
+            ]
+          },
+          "grip_left": {
+            "world_m": [
+              0.8258498935388289,
+              -3.028900076425801,
+              1.010609635914654
+            ],
+            "projected_pixels": [
+              537.1768132039062,
+              1036.7342923317885
+            ]
+          },
+          "grip_right": {
+            "world_m": [
+              0.7185155840648937,
+              -3.0466012041030535,
+              1.0039450962676035
+            ],
+            "projected_pixels": [
+              574.0984565402165,
+              1039.5363615787292
+            ]
+          },
+          "screen_center": {
+            "world_m": [
+              0.7701263202958932,
+              -3.0484811950484363,
+              1.0381672987060713
+            ],
+            "projected_pixels": [
+              559.0167566434333,
+              1025.6946312303187
+            ]
+          },
+          "rear_center": {
+            "world_m": [
+              0.7680295408729543,
+              -3.036244023096472,
+              1.0394343972300966
+            ],
+            "projected_pixels": [
+              556.3620263522466,
+              1025.1781877403369
+            ]
+          }
+        },
+        "body_occlusion_samples": {
+          "samples": 153,
+          "blocked": 0
+        }
+      }
+    ],
+    "candidate_phone_occlusion": "0/153 plane sample rays blocked at all three measured key poses, by exact original paint mesh. Glass/hand/actor still await native proof.",
+    "actor_envelope_F82_inferred": {
+      "head_top": {
+        "source_pixels_approx": [
+          533,
+          839
+        ],
+        "world_m": [
+          1.1018906316760089,
+          -3.3140935883993587,
+          1.5445889500613554
+        ]
+      },
+      "eye_mid": {
+        "source_pixels_approx": [
+          546,
+          927
+        ],
+        "world_m": [
+          1.0794253408820724,
+          -3.3417440707232013,
+          1.3061720023250858
+        ]
+      },
+      "chin": {
+        "source_pixels_approx": [
+          574,
+          987
+        ],
+        "world_m": [
+          1.0257797286573647,
+          -3.3955288467693343,
+          1.1436149925049022
+        ]
+      },
+      "shoulder_phone_side": {
+        "source_pixels_approx": [
+          497,
+          1015
+        ],
+        "world_m": [
+          1.1811403223830066,
+          -3.256217626762598,
+          1.0677550545888164
+        ]
+      },
+      "phone_hand": {
+        "source_pixels_approx": [
+          578,
+          1109
+        ],
+        "world_m": [
+          1.0227208936952197,
+          -3.4082649027192127,
+          0.8130824058705284
+        ]
+      }
+    },
+    "existing_actor_guide_invalidated": {
+      "current_world_m": [
+        -0.1,
+        -3.15,
+        0
+      ],
+      "reason": "Old placeholder not jointly fit with physical phone/car. Rebuild after camera choice; do not copy into character stage."
+    },
+    "shared_context_projection_impact": {
+      "PARK": {
+        "world_m": [
+          31.592,
+          -20.037,
+          6.8
+        ],
+        "current_pixels": [
+          175.00277056621377,
+          540.0016273510206
+        ],
+        "candidate_pixels": [
+          -33.237097825665955,
+          735.4713042788551
+        ],
+        "delta_pixels": [
+          -208.23986839187972,
+          195.46967692783448
+        ]
+      },
+      "MILK_M": {
+        "world_m": [
+          20.076,
+          -26.504,
+          9.1
+        ],
+        "current_pixels": [
+          851.2220489580296,
+          366.7994878140307
+        ],
+        "candidate_pixels": [
+          626.7684147108957,
+          584.7379523909609
+        ],
+        "delta_pixels": [
+          -224.4536342471339,
+          217.9384645769302
+        ]
+      },
+      "MILK_K": {
+        "world_m": [
+          20.076,
+          -26.504,
+          5.26
+        ],
+        "current_pixels": [
+          848.8803662890716,
+          592.9273204267353
+        ],
+        "candidate_pixels": [
+          626.9785540406078,
+          795.347387381023
+        ],
+        "delta_pixels": [
+          -221.90181224846378,
+          202.4200669542878
+        ]
+      },
+      "Dairy": {
+        "world_m": [
+          18.47072695039457,
+          -27.83074426725962,
+          7.529538478853446
+        ],
+        "current_pixels": [
+          973.9869609226125,
+          456.01287347656717
+        ],
+        "candidate_pixels": [
+          741.9080357795563,
+          669.7256542950461
+        ],
+        "delta_pixels": [
+          -232.07892514305627,
+          213.7127808184789
+        ]
+      }
+    },
+    "merge_prerequisite": "Do not change S04 camera alone. Refit/revalidate shared S04/S06 background under the new S04 camera, retaining the verified S06 composition/bronze phone. Static F82 fit also needs adjacent72/92 camera-motion proof; current shot camera is frozen although source signs/car move.",
+    "minimum_next_native_check": [
+      72,
+      82,
+      92,
+      114
+    ]
+  },
+  "S05": {
+    "current_failure": "No build_handheld_phone shot5 branch or physical screen/capture anchors exist. Current crouch guide projects outside frame at approximately(-486,1209).",
+    "reference_quad_confidence": "Top and side edges measured; hidden lower-right corner has roughly4px inference uncertainty.",
+    "fit_diagnostic": {
+      "S05_same_size_candidate": {
+        "F101_world_m": [
+          0.1302317946531349,
+          -3.8122691560870443,
+          0.8609765305535177
+        ],
+        "physical_phone_height_m": 0.24,
+        "floor_foot_world_m": [
+          1.1387161770302532,
+          -5.590784401717876,
+          0.0
+        ],
+        "horizontal_phone_to_foot_distance_m": 2.0445432811363657,
+        "root_depth_m": 5.772464328267943,
+        "same_depth_head_top_height_m": 1.3890891790282596,
+        "projection_rms_px": 0.7098542078961741
+      },
+      "S05_15cm_metric_diagnostic_not_selected": {
+        "F101_world_m": [
+          1.3001448599808432,
+          -5.663918204302501,
+          0.8081103322660156
+        ],
+        "physical_phone_height_m": 0.15,
+        "floor_foot_world_m": [
+          1.1387161770302532,
+          -5.590784401717876,
+          0.0
+        ],
+        "horizontal_phone_to_foot_distance_m": 0.17722238221976644,
+        "root_depth_m": 3.6077902265635897,
+        "same_depth_head_top_height_m": 1.1381807393726977,
+        "projection_rms_px": 0.7098542087999098
+      }
+    },
+    "recommended_bounded_candidate": {
+      "physical_phone_height_m": 0.15,
+      "uniform_source_scale": 1.0,
+      "poses": [
+        {
+          "frame": 95,
+          "position": [
+            1.325863039508397,
+            -5.694256697828855,
+            0.8376344214539043
+          ],
+          "rotation": [
+            [
+              0.8521124810406185,
+              -0.4913287009681496,
+              -0.1802787487746465
+            ],
+            [
+              0.5225454321431193,
+              0.7795236110493754,
+              0.3453827024662683
+            ],
+            [
+              -0.029164893299344942,
+              -0.3885087481917141,
+              0.9209833666127446
+            ]
+          ],
+          "scale": 1.0,
+          "face": "screen",
+          "physical_size_m": [
+            0.07259,
+            0.01029,
+            0.15
+          ],
+          "reference_quad": [
+            [
+              184,
+              856
+            ],
+            [
+              228,
+              858
+            ],
+            [
+              226,
+              941
+            ],
+            [
+              180,
+              940
+            ]
+          ],
+          "projected_quad": [
+            [
+              183.68285325177175,
+              856.1938395996202
+            ],
+            [
+              228.31469629894372,
+              857.8040987114747
+            ],
+            [
+              225.69378107922336,
+              941.1998748256391
+            ],
+            [
+              180.30862403212717,
+              939.8021826174077
+            ]
+          ],
+          "rms_pixels": 0.2606883697864696,
+          "rear_normal_world": [
+            -0.4913287009681496,
+            0.7795236110493754,
+            -0.3885087481917141
+          ],
+          "root_depth_m": 3.56987326510984,
+          "anchors": {
+            "top": {
+              "world_m": [
+                1.3123421333502985,
+                -5.668352995143885,
+                0.9067081739498601
+              ],
+              "projected_pixels": [
+                206.02701409636916,
+                858.0320909149261
+              ]
+            },
+            "grip_left": {
+              "world_m": [
+                1.3585553319863362,
+                -5.683698810784723,
+                0.8161869266421503
+              ],
+              "projected_pixels": [
+                225.18214778690628,
+                912.4855619638984
+              ]
+            },
+            "grip_right": {
+              "world_m": [
+                1.2998905682804756,
+                -5.7178503693605895,
+                0.8218540728529568
+              ],
+              "projected_pixels": [
+                183.05584402699958,
+                908.8717306170907
+              ]
+            },
+            "screen_center": {
+              "world_m": [
+                1.3277792214421729,
+                -5.697296839911948,
+                0.839149605571852
+              ],
+              "projected_pixels": [
+                204.544389144148,
+                898.4044488827088
+              ]
+            },
+            "rear_center": {
+              "world_m": [
+                1.3239468575746212,
+                -5.691216555745763,
+                0.8361192373359566
+              ],
+              "projected_pixels": [
+                204.54082139738523,
+                900.4037390926526
+              ]
+            }
+          },
+          "body_occlusion_samples": {
+            "samples": 153,
+            "blocked": 0
+          },
+          "owner_envelope": {
+            "head_top_pixel": [
+              55,
+              718
+            ],
+            "head_top_same_depth_m": [
+              1.102549162743582,
+              -5.7929310177054045,
+              1.1337857657240777
+            ],
+            "right_foot_floor_pixel": [
+              143,
+              1393
+            ],
+            "right_foot_floor_m": [
+              1.1387161770302532,
+              -5.590784401717876,
+              0.0
+            ],
+            "current_crouch_locator_m": [
+              -2.25,
+              -3.9,
+              0
+            ],
+            "phone_to_current_crouch_distance_m": 4.087515749086523,
+            "same_depth_head_height_m": 1.1337857657240777
+          }
+        },
+        {
+          "frame": 101,
+          "position": [
+            1.3001448599808432,
+            -5.663918204302501,
+            0.8081103322660156
+          ],
+          "rotation": [
+            [
+              0.9545691771138844,
+              -0.2972940497697859,
+              0.02034536988116897
+            ],
+            [
+              0.297182488429174,
+              0.9547839856973651,
+              0.00837312527660427
+            ],
+            [
+              -0.021914713668341076,
+              -0.001946439655861841,
+              0.9997579490544203
+            ]
+          ],
+          "scale": 1.0,
+          "face": "screen",
+          "physical_size_m": [
+            0.07259,
+            0.01029,
+            0.15
+          ],
+          "reference_quad": [
+            [
+              181,
+              872
+            ],
+            [
+              222,
+              873
+            ],
+            [
+              222,
+              964
+            ],
+            [
+              177,
+              963
+            ]
+          ],
+          "projected_quad": [
+            [
+              180.015940433605,
+              872.1345680947301
+            ],
+            [
+              223.05405228522062,
+              872.8849142946927
+            ],
+            [
+              220.9860900738487,
+              963.9644307520848
+            ],
+            [
+              177.9438448902613,
+              963.0164180849112
+            ]
+          ],
+          "rms_pixels": 0.7098542087999098,
+          "rear_normal_world": [
+            -0.2972940497697859,
+            0.9547839856973651,
+            -0.001946439655861841
+          ],
+          "root_depth_m": 3.6077902265635897,
+          "anchors": {
+            "top": {
+              "world_m": [
+                1.3016707627219308,
+                -5.663290219906756,
+                0.8830921784450971
+              ],
+              "projected_pixels": [
+                202.12906517909374,
+                872.6201356617382
+              ]
+            },
+            "grip_left": {
+              "world_m": [
+                1.3320039668404446,
+                -5.653520816459146,
+                0.7853695839022669
+              ],
+              "projected_pixels": [
+                221.02776039704224,
+                931.8043345510181
+              ]
+            },
+            "grip_right": {
+              "world_m": [
+                1.267174644276225,
+                -5.673695733171223,
+                0.7908588162279316
+              ],
+              "projected_pixels": [
+                180.8111258915427,
+                928.5617169254749
+              ]
+            },
+            "screen_center": {
+              "world_m": [
+                1.3013043067749452,
+                -5.667641861846721,
+                0.8081179233806735
+              ],
+              "projected_pixels": [
+                200.47600019863535,
+                917.9949900337241
+              ]
+            },
+            "rear_center": {
+              "world_m": [
+                1.298985413186741,
+                -5.660194546758281,
+                0.8081027411513577
+              ],
+              "projected_pixels": [
+                201.71331751002037,
+                918.1189772680405
+              ]
+            }
+          },
+          "body_occlusion_samples": {
+            "samples": 153,
+            "blocked": 0
+          },
+          "owner_envelope": {
+            "head_top_pixel": [
+              55,
+              718
+            ],
+            "head_top_same_depth_m": [
+              1.0797402828273452,
+              -5.7615228801354865,
+              1.1381807393726977
+            ],
+            "right_foot_floor_pixel": [
+              143,
+              1393
+            ],
+            "right_foot_floor_m": [
+              1.1387161770302532,
+              -5.590784401717876,
+              0.0
+            ],
+            "current_crouch_locator_m": [
+              -2.25,
+              -3.9,
+              0
+            ],
+            "phone_to_current_crouch_distance_m": 4.045735812856946,
+            "same_depth_head_height_m": 1.1381807393726977
+          }
+        },
+        {
+          "frame": 107,
+          "position": [
+            1.3107081144364032,
+            -5.680516214931395,
+            0.809777474491113
+          ],
+          "rotation": [
+            [
+              0.9592019059547742,
+              -0.2794301236373833,
+              0.04301755010138358
+            ],
+            [
+              0.28072647905760756,
+              0.9593881114380615,
+              -0.02769649052186841
+            ],
+            [
+              -0.03353129237961128,
+              0.03864269187448016,
+              0.9986903397930946
+            ]
+          ],
+          "scale": 1.0,
+          "face": "screen",
+          "physical_size_m": [
+            0.07259,
+            0.01029,
+            0.15
+          ],
+          "reference_quad": [
+            [
+              181,
+              870
+            ],
+            [
+              222,
+              872
+            ],
+            [
+              222,
+              963
+            ],
+            [
+              177,
+              962
+            ]
+          ],
+          "projected_quad": [
+            [
+              179.99019062521296,
+              870.3981100863465
+            ],
+            [
+              223.08072584088455,
+              871.6301280102739
+            ],
+            [
+              220.97345887278158,
+              963.2165766143747
+            ],
+            [
+              177.9553685007491,
+              961.7555316703028
+            ]
+          ],
+          "rms_pixels": 0.7546659938684442,
+          "rear_normal_world": [
+            -0.2794301236373833,
+            0.9593881114380615,
+            0.03864269187448016
+          ],
+          "root_depth_m": 3.5883671320536314,
+          "anchors": {
+            "top": {
+              "world_m": [
+                1.313934430694007,
+                -5.682593451720535,
+                0.8846792499755951
+              ],
+              "projected_pixels": [
+                202.17182904074986,
+                871.029736884799
+              ]
+            },
+            "grip_left": {
+              "world_m": [
+                1.3422348780748163,
+                -5.6698824977962365,
+                0.7866855444206954
+              ],
+              "projected_pixels": [
+                221.07898792964284,
+                930.7907660970957
+              ]
+            },
+            "grip_right": {
+              "world_m": [
+                1.2771812186702973,
+                -5.689082684334241,
+                0.7929604336616813
+              ],
+              "projected_pixels": [
+                180.85851311455048,
+                927.067028914675
+              ]
+            },
+            "screen_center": {
+              "world_m": [
+                1.311797891918589,
+                -5.684257828566004,
+                0.8096267679928025
+              ],
+              "projected_pixels": [
+                200.47114875619553,
+                916.7849737459906
+              ]
+            },
+            "rear_center": {
+              "world_m": [
+                1.3096183369542174,
+                -5.676774601296787,
+                0.8099281809894235
+              ],
+              "projected_pixels": [
+                201.79970080293765,
+                916.7192049140325
+              ]
+            }
+          },
+          "body_occlusion_samples": {
+            "samples": 153,
+            "blocked": 0
+          },
+          "owner_envelope": {
+            "head_top_pixel": [
+              55,
+              718
+            ],
+            "head_top_same_depth_m": [
+              1.091424210370425,
+              -5.777611807122593,
+              1.1359293989363062
+            ],
+            "right_foot_floor_pixel": [
+              143,
+              1393
+            ],
+            "right_foot_floor_m": [
+              1.1387161770302532,
+              -5.590784401717876,
+              0.0
+            ],
+            "current_crouch_locator_m": [
+              -2.25,
+              -3.9,
+              0
+            ],
+            "phone_to_current_crouch_distance_m": 4.062587823794099,
+            "same_depth_head_height_m": 1.1359293989363062
+          }
+        }
+      ],
+      "why": "Under the unchanged S05 camera, native15cm dimensions put the phone about0.177m horizontally from the observed planted-foot ray, with a1.138m inferred crouched head top. The inherited1.6 scale puts it2.045m away.",
+      "unresolved": "The existing S06 phone is uniformly1.6. Do not silently treat a15cm S05/24cm S06 disparity as a globally accepted prop scale. This is a concrete per-shot metric discrepancy for the upcoming character/prop integration; S06 was intentionally not changed in this proposal."
+    },
+    "right_foot_floor_candidate_m": [
+      1.1387161770302532,
+      -5.590784401717876,
+      0.0
+    ],
+    "screen_requirements": [
+      "Use same locked Tevy body; local screen=-Y and rear=+Y.",
+      "Bind a real auxiliary Blender camera image to the existing native screen UV; no original-video pixels.",
+      "Rear optical axis of F10115cm candidate is(-.297294,.954784,-.001946), aimed at car from world(1.300143,-5.663922,.808112).",
+      "Render only the small camera UI/photo visible in this shot using existing native phone/auxiliary pipeline. No invented SOLD or money before observed events.",
+      "World-space grip, thumb/front-screen and rear-lens anchors; no camera parenting.",
+      "Keep the outer phone silhouette rigid. Manual pose keys95/101/107 move down16px after95, then hold near101/107; exact in-between held cadence still needs24fps proof."
+    ],
+    "minimum_next_native_check": [
+      95,
+      101,
+      107
+    ]
+  },
+  "S16": {
+    "proposal_file": "S16_REAR_PANEL_SURFACE_PROPOSAL.json",
+    "old_seated_root_projection_px": [
+      -502.5143,
+      1514.249
+    ],
+    "new_ground_root_candidate_m": [
+      0.4915706694,
+      1.6637610744,
+      0.0
+    ],
+    "new_outer_panel_contact_world_m": [
+      -0.0461461132,
+      1.4191132858,
+      0.6837168456
+    ],
+    "new_outer_panel_contact_car_local_m": [
+      0.8538538868,
+      1.4191132858,
+      0.6837168456
+    ],
+    "native_source_triangle": 5479,
+    "outward_normal": [
+      0.8425687695,
+      0.1656492504,
+      0.5124823846
+    ],
+    "reason": "Existing touch localX1.05 lies outside the native outer panel. The proposed point is an exact barycentric location within an observed palm/finger footprint and does not move car/camera.",
+    "pending": "Parent review and native locator/depth proof; do not update existing guides silently."
+  },
+  "production_files_modified": [],
+  "required_before_environment_pass": [
+    "S04 physically visible source-matching phone with corrected hood/car projection and stable shared background",
+    "S05 actual screen-facing phone and usable crouch/contact metric",
+    "S16 seated-root and outer-panel contact correction verified against native surfaces"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source_sha": "9407aa445ae8f9a243faa97dcf6a8c598f6e3b08",
+  "run_id": 49151740166,
+  "run_attempt": 1,
+  "plan_id": "c118aeb7b57c76ba4d257962de1ba540ed20d4d481af9094f86a7df19b3d66c1",
+  "request_id": "v01_env_r06d_smoke_sampling_native_proof",
+  "status": "TECHNICAL_FRAMES_PASS_ONLY",
+  "expected_frames": [
+    515
+  ],
+  "verified_frame_count": 1,
+  "verified_frames": [
+    515
+  ],
+  "pending_frames": [],
+  "jobs": [
+    {
+      "id": "v01-000-000515-000515",
+      "receipt_sha256": "735915d5d070af36f4812982f4fe933095d67b6231820b2ab851cfcaa8094490",
+      "frames": [
+        515
+      ],
+      "reported_scene_files": 1
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 515,
+      "file": "frame_000515.png",
+      "sha256": "fbcd84d980048680e3652573cc131ce162c4aa4d15fe3e319131290ac73ed4a7",
+      "bytes": 1300218,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 384.773
+    }
+  ],
+  "checks": [
+    "Immutable plan hash",
+    "Explicit source/run/attempt identity",
+    "Planned successful job frames",
+    "PNG SHA256 against job receipt and frame record",
+    "PNG full decode/dimensions/quality"
+  ],
+  "limitations": [
+    "Packed-scene save/reopen is receipt evidence; scene ZIP bytes not independently audited here",
+    "No visual/motion/full-film/final acceptance follows from this audit"
+  ]
+}

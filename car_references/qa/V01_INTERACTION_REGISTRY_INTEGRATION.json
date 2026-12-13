@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "Metadata integration only; no image/geometry/camera/material code changed",
+  "integration_points": [
+    "black transition before early return",
+    "normal scene after native interactions, camera and palm receipts"
+  ],
+  "scene_properties": [
+    "interaction_registry_manifest"
+  ],
+  "known_S04_phone_occlusion_gate": "ENVIRONMENT_PASS",
+  "source_hashes": {
+    "car_references/video01/environment.py": "4d7b9bc0e7f61da7393fa49cf7e56a6b300f2f56b371721dafea0c86b90ac1ee",
+    "car_references/video01/interaction_registry.py": "95d77b92a6cc4c43f2fee96b1cd8ecb0a483c8175824a873f67bd0830cb6b8f9"
+  },
+  "validation": "AST parse and previously audited24 saved native receipts; live Blender surface bindings pending first routine GitHub batch",
+  "no_local_blender": true,
+  "visual_pass": false,
+  "outgoing_hand_interval_fix": "S07 outgoing actor and phone remain active through same-frame144..151 crossfade",
+  "scope_note": "Environment separately imports new VDB smoke helper; registry integration itself remains metadata-only."
+}

@@ -1,0 +1,362 @@
+{
+  "schema": "V01_R06D_S24_BOUNDED_NATIVE_REVIEW",
+  "status": "FRAME_INTEGRITY_VERIFIED_VISUAL_RESIDUALS_MOTION_NOT_YET_EVALUATED",
+  "scope": "Read-only actual D572/606 versus same-frame C and source. No local Blender, no source edits, no similarity score or environment pass.",
+  "expected_D_source": {
+    "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+    "run_id": "49150495294",
+    "run_attempt": "1"
+  },
+  "receipt_paths": {
+    "C": "renders/v01_r06c/receipts_16690882977/frame_records.json",
+    "D": "renders/v01_r06d/receipts_16691887696/frame_records.json"
+  },
+  "frames": [
+    {
+      "frame": 572,
+      "time_seconds": 23.833333333333332,
+      "png": "renders/v01_r06d/frames/frame_000572.png",
+      "sha256": "ca561eb8c1f390b77caf5939c76940b00ebca5248d5f481f9f81aa4277917927",
+      "sha256_matches_receipt": true,
+      "source_identity_matches_expected": true,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "camera_equals_C": true,
+      "complete_debris_metadata_equals_C": true,
+      "timing_seconds": {
+        "C_render": 161.997,
+        "D_render": 116.997,
+        "C_total": 259.857,
+        "D_total": 221.017,
+        "D_non_render_delta": 104.02
+      },
+      "snapshot": {
+        "file": "VIDEO_01_ENV_V01_S24_F000572.blend",
+        "sha256": "13934c13673778662bd423c6b7ab08568d6e47af1b373d84bc83b304c67fe1ee",
+        "bytes": 42820750,
+        "state_sha256": "6c00ec359ef660753fde514619968fb3ea49feda973ea35b0b072f09efa61d07",
+        "resources_before_save": {
+          "packed_images": 7,
+          "unpacked_external_resources": [],
+          "linked_libraries": 0,
+          "scene_linear_phone_images": []
+        },
+        "resources_after_reopen": {
+          "packed_images": 7,
+          "unpacked_external_resources": [],
+          "linked_libraries": 0,
+          "scene_linear_phone_images": []
+        },
+        "status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+        "finishing": "Native title overlay and FFmpeg RGB composition required"
+      },
+      "atmosphere": {
+        "version": "V01_S24_POST_IMPACT_ATMOSPHERE_V2_C_IMAGE_REPAIR",
+        "module_sha256": "d77c8401851c8de47136a89a84353631532ecd85e10cb136e185425220913cf1",
+        "density": 0.175,
+        "power_watts": 171.0,
+        "medium_color": [
+          0.52,
+          0.42,
+          0.31,
+          1.0
+        ],
+        "volume_count": 1,
+        "actor_anchor_density": 0.0
+      },
+      "front_plate_occluded_rays": null,
+      "front_ground_min_z": 2.5624772453308107,
+      "wheel_ground_min_z": 3.200997873544693
+    },
+    {
+      "frame": 606,
+      "time_seconds": 25.25,
+      "png": "renders/v01_r06d/frames/frame_000606.png",
+      "sha256": "4b94601723e39d6ef2930af1a6fa06ed43e9c3ee43afa9cdbfe11989fc4ed8ae",
+      "sha256_matches_receipt": true,
+      "source_identity_matches_expected": true,
+      "size": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "camera_equals_C": true,
+      "complete_debris_metadata_equals_C": true,
+      "timing_seconds": {
+        "C_render": 181.015,
+        "D_render": 132.5,
+        "C_total": 289.313,
+        "D_total": 232.111,
+        "D_non_render_delta": 99.611
+      },
+      "snapshot": null,
+      "atmosphere": {
+        "version": "V01_S24_POST_IMPACT_ATMOSPHERE_V2_C_IMAGE_REPAIR",
+        "module_sha256": "d77c8401851c8de47136a89a84353631532ecd85e10cb136e185425220913cf1",
+        "density": 0.037,
+        "power_watts": 6.3,
+        "medium_color": [
+          0.52,
+          0.42,
+          0.31,
+          1.0
+        ],
+        "volume_count": 1,
+        "actor_anchor_density": 0.0
+      },
+      "front_plate_occluded_rays": 0,
+      "front_ground_min_z": 0.14800003856420518,
+      "wheel_ground_min_z": 6.824135780347795e-06
+    }
+  ],
+  "change_attribution": "D keeps C camera and debris state exactly. Only S24 medium color changed .86/.80/.69 to .52/.42/.31 and scatter-light power was multiplied by .18; density schedule/near boundary/noise remained unchanged.",
+  "observations": [
+    {
+      "id": "S24_D572_WHITE_BLOWOUT_REDUCED",
+      "severity": "IMPROVEMENT",
+      "frames": [
+        572
+      ],
+      "finding": "D replaces the severe C white wash with a brown transparent veil and restores street depth. The left unoccluded background screen patch is close in mean color to source. This does not certify haze spatial shape or motion."
+    },
+    {
+      "id": "S24_D572_RIGHT_LIGHT_FIELD",
+      "severity": "HIGH_VISUAL_RESIDUAL",
+      "frames": [
+        572
+      ],
+      "finding": "Reference has a brighter warm glow to the right of the actor. D is darker there and exposes a crisp hedge/wall boundary; the source door/mirror at the upper right is also more veiled than the D black mirror. The current clear-actor near boundary can leave nearby flying debris clearer than the reference; evaluate the temporal field before changing it.",
+      "inference": "The difference is spatial light/depth distribution, not a justification for raising whole-frame exposure."
+    },
+    {
+      "id": "S24_D606_LATE_HAZE_AND_GROUND",
+      "severity": "HIGH_VISUAL_RESIDUAL",
+      "frames": [
+        606
+      ],
+      "finding": "D606 remains almost as clear as C, with a neutral gray, regular-tiled sidewalk, crisp object shadows and black curb slot. Source retains a warmer brown/pink veil, mottled pavement and softer contrast. Darkening the early medium alone did not repair the late tail."
+    },
+    {
+      "id": "S24_DEBRIS_SUPPORT_AND_PLATE",
+      "severity": "MEDIUM_HIGH_VISUAL_RESIDUAL",
+      "frames": [
+        572,
+        606
+      ],
+      "finding": "The narrowed original hood/kidney fragment is present and no longer covers the final plate. However, the upper right door retains an exposed bright body panel/black underside against the hedge; its support and landing must be judged through adjacent frames because the source is partly actor-occluded. The native final plate is thin and its lettering loses much more contrast than source; it is not justified to call this plate visibility PASS from nine hood-only rays."
+    },
+    {
+      "id": "S24_WHEEL_GROUND_AND_SHADOW",
+      "severity": "MEDIUM_VISUAL_RESIDUAL",
+      "frames": [
+        606
+      ],
+      "finding": "Wheel ground contact is numerically valid. D wheel is about 13 reference pixels higher at its top/ground contact than the visible source crop and carries a harder long left shadow. This is not motion evidence; verify trajectory, orientation/spin and contact through the full settle."
+    },
+    {
+      "id": "S24_FIXED_CONTEXT",
+      "severity": "HIGH_VISUAL_RESIDUAL",
+      "frames": [
+        606
+      ],
+      "finding": "The native distant corridor remains simpler than the reference; palm crowns/skirt masses and clean near facades differ visibly. These are fixed-context residuals, not corrected by D haze. Do not add arbitrary distant clutter to conceal them."
+    }
+  ],
+  "screen_patch_evidence": {
+    "method": "Reference exact1080 image; native720 images resampled to1080 with Lanczos only for matched screen rectangles. These contain differing scene geometry and are neither albedo estimates nor similarity scores. Actor/title excluded.",
+    "regions": [
+      {
+        "frame": 572,
+        "region": "left_unoccluded_background",
+        "reference_1080_rect": [
+          40,
+          470,
+          290,
+          850
+        ],
+        "reference_mean_srgb_8bit": [
+          146.7,
+          121.15,
+          100.36
+        ],
+        "C_mean_srgb_8bit": [
+          197.16,
+          185.27,
+          170.67
+        ],
+        "D_mean_srgb_8bit": [
+          145.37,
+          124.05,
+          99.32
+        ]
+      },
+      {
+        "frame": 572,
+        "region": "right_unoccluded_haze",
+        "reference_1080_rect": [
+          850,
+          650,
+          1030,
+          920
+        ],
+        "reference_mean_srgb_8bit": [
+          191.85,
+          167.92,
+          147.4
+        ],
+        "C_mean_srgb_8bit": [
+          236.61,
+          228.69,
+          219.64
+        ],
+        "D_mean_srgb_8bit": [
+          164.79,
+          140.47,
+          113.51
+        ]
+      },
+      {
+        "frame": 606,
+        "region": "left_road_below_wheel",
+        "reference_1080_rect": [
+          40,
+          1430,
+          180,
+          1630
+        ],
+        "reference_mean_srgb_8bit": [
+          84.4,
+          62.62,
+          55.68
+        ],
+        "C_mean_srgb_8bit": [
+          66.54,
+          61.57,
+          54.65
+        ],
+        "D_mean_srgb_8bit": [
+          64.32,
+          59.45,
+          52.83
+        ]
+      },
+      {
+        "frame": 606,
+        "region": "right_plate_ground",
+        "reference_1080_rect": [
+          820,
+          1420,
+          1030,
+          1580
+        ],
+        "reference_mean_srgb_8bit": [
+          92.01,
+          71.36,
+          69.0
+        ],
+        "C_mean_srgb_8bit": [
+          94.14,
+          83.62,
+          75.23
+        ],
+        "D_mean_srgb_8bit": [
+          91.45,
+          81.04,
+          72.96
+        ]
+      }
+    ]
+  },
+  "plate_projection_evidence": {
+    "provenance": "Existing reference-corner observations and native projection in V01_S24_DOOR_TOWER_R05_DIAGNOSIS.json; C/D plate transforms unchanged.",
+    "source_corner_pixels_approximate": [
+      [
+        961,
+        1367
+      ],
+      [
+        855,
+        1347
+      ],
+      [
+        831,
+        1360
+      ],
+      [
+        937,
+        1380
+      ]
+    ],
+    "candidate_corner_pixels": [
+      [
+        965.76,
+        1376.524
+      ],
+      [
+        856.265,
+        1345.437
+      ],
+      [
+        826.724,
+        1349.015
+      ],
+      [
+        935.106,
+        1380.609
+      ]
+    ],
+    "source_perpendicular_short_axis_pixels": 17.224,
+    "candidate_perpendicular_short_axis_pixels": 11.51,
+    "limitation": "Approximate source corners; at native720 the lettering is only a few pixels tall. Final-resolution proof is required before deciding whether projection, material contrast, or both need correction."
+  },
+  "next_full_motion_ranges": [
+    {
+      "frames": [
+        534,
+        559
+      ],
+      "purpose": "Approach smoke before impact and distinction between foreground tire haze and post-impact brown field."
+    },
+    {
+      "frames": [
+        560,
+        574
+      ],
+      "purpose": "Flash timing, white-to-brown change, door and mirror sweep, plate entrance, upper foreground depth/actor exclusion."
+    },
+    {
+      "frames": [
+        575,
+        590
+      ],
+      "purpose": "Two separate wheel entrances and occlusion, brown-light decay, door fall/support continuity."
+    },
+    {
+      "frames": [
+        590,
+        606
+      ],
+      "purpose": "Plate back/edge/rebound/face-up progression, hood orientation/landing598..602, no piece teleporting or plate obstruction."
+    },
+    {
+      "frames": [
+        606,
+        622
+      ],
+      "purpose": "Residual warm haze, settle/hold, final framing, stable world shadows and actor/debris layering."
+    }
+  ],
+  "decision": "Proceed to the full623-frame diagnostic after known deterministic/runtime blockers are resolved. These two stills reveal visual work still needed but do not justify delaying that diagnostic for another isolated still patch. VIDEO_01_ENVIRONMENT_PASS remains false.",
+  "timing_limit": "D render times are lower than C for these two same-settings frames, but different runs and adaptive sampling preclude treating that as a measured general speedup. Non-render overhead is still around100seconds/frame; separate exact-result build optimization is pending native evidence.",
+  "artifacts": [
+    "research/video1/R06D_CRASH_REFERENCE_C_D.jpg",
+    "research/video1/R06D_CRASH_DETAIL_CROPS.jpg"
+  ]
+}

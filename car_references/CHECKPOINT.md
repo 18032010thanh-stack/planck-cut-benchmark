@@ -21,6 +21,17 @@ CHARACTER_STAGE: NOT_STARTED.
 VIDEO_01_FINAL_PASS: FALSE.
 VIDEO_02_FINAL_PASS: FALSE.
 
+## Current execution focus
+
+- Current stage remains Video1 environment only; no environment or final acceptance. Existing DreamHouse branch is preserved. Current remote source `9407aa445ae8f9a243faa97dcf6a8c598f6e3b08` is a rejected smoke sampling proof, not a usable render-quality baseline.
+- Recovery run49151403564/source7757f38eba92b1a630347ac69d67d968d616c9f5 completed all4frames82/114/258/402 with exact artifact verification. Phone-normal and evaluated-camera guards now pass. Direct-city method has native423-box invariants and F402 image equivalence evidence; total90.050s/render56.907s, outside-render33.143s versus105.952s previously.
+- Smoke sampling run49151740166/source9407aa445ae8f9a243faa97dcf6a8c598f6e3b08 completed F515 with actual384.773s render/423.655s total; still nearly invisible. More samples along the ray produced no useful visible gain. Do not expand this atlas method or claim its previous94s cost is usable. Rejection: `qa/V01_S23_SAMPLING_NATIVE_REJECTION.json`.
+- A bounded sparse3D-density/OpenVDB replacement is being implemented in a separate helper. Native515/530 at432x768/Cycles16 will test actual appearance/runtime/packed reopen, matching the first full-motion diagnostic profile. Fixed world lattice, real tyre trajectories, explicit Density wiring, no fluid simulation or reference texture. Dependency preparation selects only S23 jobs; no system installation/Blender run occurred locally.
+- First coherent full623-frame diagnostic proposal is prepared, not dispatched:24shots,24FPS,432x768/Cycles16,8parallel, currently94cost-bounded jobs before new smoke measurements. This is not the1080x1920 environment delivery. Complete-film motion review comes before further isolated note/paint adjustments.
+- Native interaction registry is integrated locally for normal and deliberate-black frames, with IDs, world/parent axes, active ranges, real shutter-surface centre, explicit unknowns and scene persistence. Source-only/offline24-shot audit passed; live binding awaits next routine GitHub build. S07 outgoing hand interval correctly extends through151.
+- Concrete open integration defects: S04 phone exists but is obscured by the hood; S05 source-visible phone is absent; S16 rear-quarter hand guide is too central. Numerical phone/camera/support proposals are under review, without changing S06. These must be resolved before environment readiness.
+- D native reviews identify remaining graphics: smooth oval wear on hood; incorrect faces/footprints for money IDs12/10 and support26/36/24/35; late crash haze too clear; background/road/silhouette differences. No missing actors are counted against this environment stage. Continuous footage must validate phone transition, bridge, money holds, departure and debris events.
+
 ## Completed R06B evidence
 
 - Source `ea5cc7c1586baa4715459dcd297b5446faf51124`, run `49143039566`, attempt1; request `v01_env_r06b_joint_context_material_canary`.
@@ -122,3 +133,9 @@ Integrated candidates, all needing native visual/motion confirmation:
 - D S23 atlas pixels and packed EXRs are valid but visible smoke is nearly absent in all3 actual frames. Pinned Cycles4.3.2 procedural-volume fallback step was0.584/0.975/1.474m at515/522/530, coarser than the thin density field. A material-specific0.040m step candidate preserves all34field hashes, density,color,geometry,camera and global renderer. Actual nativeF515 is required to determine whether sampling explains the loss; no quality/speedup claim.
 - Request`v01_env_r06d_smoke_sampling_native_proof` renders onlyF515 at720x1280/32samples on GitHub; no unchanged deterministic retry. Frozen helperSHA`ab75422f1b04605ab5ed6f3a82fdce0f7f649de4f46a16bc79bb2f5b6caeeb4d`,QA`V01_DEPARTURE_SMOKE_D_SAMPLING_REPAIR.json`.
 - Next production action after runtime guards pass: coherent623-frame432x768/Cycles16 full-motion diagnostic, all24shots at24fps with exact original audio. This diagnostic is not the near-final1080x1920 environment deliverable. Full-motion review precedes more isolated detail patches.
+
+## R06E sparse-density proof prepared
+
+- Request`v01_env_r06e_native_sparse_vdb_515_530` uses actualframes515/530,432x768/Cycles16/4CPU,2parallel,25min timeout and900s frame reservation. This matches the planned full-motion diagnostic profile, not final deliverable quality.
+- New helperSHA`43a8d68123644c80c0ae9f4a315b75bc228cb2423331b9599061df3bfc93107a`; converterSHA`57208f26e8432f557efcddaaa68a55cecf9885457c85aeeeeb97e0798bb0d534`. All34tyre histories unchanged,0.040m world-fixed voxel phase. Field gain4.6 is a declared optical target inference; actual visual/performance approval remains pending.
+- Updated driver checks packed Volume bytes and source hash, actual grid load and exact density grid before saving and after reopening. New registry is read-only scene metadata; actual scene binding is included in this canary.

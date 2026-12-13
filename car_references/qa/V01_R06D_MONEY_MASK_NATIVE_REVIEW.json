@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "NATIVE_MASK_TECHNICAL_PASS_BUT_MONEY_GRAPHICS_AND_MOTION_PENDING",
+  "source_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+  "run_id": 49150495294,
+  "run_attempt": 1,
+  "frames_reviewed": [
+    394,
+    400
+  ],
+  "review_basis": "Actual same-frame reference/C/D board viewed; no missing actor counted as environment failure",
+  "mask_evidence": {
+    "mask_kind": "CRYPTOMATTE_OBJECT_COVERAGE",
+    "crypto_depth": 16,
+    "crypto_accurate": true,
+    "provenance": "OWN_NATIVE_CRYPTOMATTE_OBJECT_COVERAGE_FROM_SAME_GITHUB_BEAUTY_RENDER",
+    "sha256": "1abd881081249e993cc7f7d113ed55ce70730e257f0786a49d5ce1579cb9ed98",
+    "nonzero_pixels": 398974,
+    "partial_coverage_pixels": 90225,
+    "title_bounds_nonzero_pixels": 20668,
+    "additional_scene_renders": 0
+  },
+  "observed_improvement": [
+    "C speckled yellow title leakage on upper-right note removed in D; soft partial coverage remains where actual semi-transparent geometry overlaps.",
+    "F400 title still clean and complete."
+  ],
+  "remaining_graphics": [
+    "Dominant note faces, handedness/curls and central opening differ from reference at394.",
+    "D400 lower notes cluster toward the steering wheel/center instead of source broad pale diagonal lower-left tail.",
+    "Car interior upper lining and windscreen pillar differ in massing/lighting; no character absence is scored."
+  ],
+  "motion_review_windows": [
+    [
+      382,
+      402
+    ],
+    [
+      393,
+      423
+    ]
+  ],
+  "next": "Inspect first coherent623-frame diagnostic before further isolated note-pose patch; preserve exact hold/clear timing and fixed note IDs.",
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false
+}

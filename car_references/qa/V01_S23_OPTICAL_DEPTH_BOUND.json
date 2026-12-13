@@ -1,0 +1,340 @@
+{
+  "status": "NUMERIC_OPTICAL_BOUND_NOT_NATIVE_RENDER_OR_VISUAL_PASS",
+  "frame": 515,
+  "module_sha256": "ab75422f1b04605ab5ed6f3a82fdce0f7f649de4f46a16bc79bb2f5b6caeeb4d",
+  "receipt": "renders/v01_r06d/receipts_16691274281/frame_records.json",
+  "camera": {
+    "name": "Reference camera",
+    "matrix_world": [
+      -0.9308487,
+      -0.0233427,
+      0.3646585,
+      2.6500001,
+      0.3654048,
+      -0.0594642,
+      0.9289474,
+      3.45,
+      -1e-07,
+      0.9979575,
+      0.0638817,
+      2.3,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "lens": 32.0,
+    "type": "PERSP",
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "ortho_scale": 6.0,
+    "clip_start": 0.025,
+    "clip_end": 2500.0
+  },
+  "vertical_sensor_mm": 36.0,
+  "field_float_rgba_sha256": "5e9b54ff0fd6b19c4e1b4baaf1a48e067d0cdcc64644e0a620a9d66e3a37bf1e",
+  "field_matches_native_D": true,
+  "density_changed_by_sampling_repair": false,
+  "method": {
+    "rays": "ActualD515 perspective camera at720x1280; native field reconstructed and hash matched. Ground-limited AABB path; all opaque objects ignored, making extinction upper bound conservative.",
+    "unwarped": "Exact packed-field bilinear samples, noXYwarp, holes=1. This is not an upper bound on warped density at an individual ray.",
+    "upper_envelope": "Allow arbitraryXYwarp in[-.09,+.09]m independently at each sample. Bilinear samples bounded by enclosing atlasR/G/B local extrema; choose closest admissibleGaussian centre and largest sigma. Set holes=1; actual smoothstep holes in[0,1] can only reduce this bound.",
+    "procedural_noise": "ExactBlender4Dnoise values NOT evaluated; no invented average/noise multiplier.",
+    "extinction": "PinnedCyclesprincipled_volume computes(color+absorption)*density; withcolor.94..96 and nonnegative absorptioncolor, coefficient<=density. Cube scale is applied. Thus exp(-integral density_upper) is a lower bound on unscattered direct transmittance, subject to stated quadrature tolerance.",
+    "quadrature": "Midpoint0.01m grid search; peak and selected reference-region rays repeated down to0.0025m. Upper envelope is numeric, not an exact symbolic integral.",
+    "grid_rays": 1360,
+    "positive_bound_rays": 864,
+    "refined_rays": 845,
+    "upper_envelope_kernel_pixels": [
+      11,
+      11
+    ]
+  },
+  "max_upper_envelope": {
+    "pixel720": [
+      324.0,
+      776.0
+    ],
+    "pixel1080": [
+      486.0,
+      1164.0
+    ],
+    "tau_unwarped_no_holes": 0.43084021837232045,
+    "tau_warp_and_holes_upper_envelope": 0.6922804916019989,
+    "T_direct_lower_bound": 0.5004335323206736,
+    "path_m": 4.681891321385182,
+    "samples": 469
+  },
+  "max_unwarped_no_holes": {
+    "pixel720": [
+      294.0,
+      803.0
+    ],
+    "pixel1080": [
+      441.0,
+      1204.5
+    ],
+    "tau_unwarped_no_holes": 0.5730297635408151,
+    "tau_warp_and_holes_upper_envelope": 0.6498280458936371,
+    "T_direct_lower_bound": 0.5221355523944627,
+    "path_m": 4.163391247479576,
+    "samples": 417
+  },
+  "peak_quadrature_convergence": [
+    {
+      "pixel720": [
+        324.0,
+        776.0
+      ],
+      "pixel1080": [
+        486.0,
+        1164.0
+      ],
+      "tau_unwarped_no_holes": 0.4308564038379689,
+      "tau_warp_and_holes_upper_envelope": 0.6923051687650351,
+      "T_direct_lower_bound": 0.500421183193179,
+      "path_m": 4.681891321385182,
+      "samples": 235
+    },
+    {
+      "pixel720": [
+        324.0,
+        776.0
+      ],
+      "pixel1080": [
+        486.0,
+        1164.0
+      ],
+      "tau_unwarped_no_holes": 0.43084021837232045,
+      "tau_warp_and_holes_upper_envelope": 0.6922804916019989,
+      "T_direct_lower_bound": 0.5004335323206736,
+      "path_m": 4.681891321385182,
+      "samples": 469
+    },
+    {
+      "pixel720": [
+        324.0,
+        776.0
+      ],
+      "pixel1080": [
+        486.0,
+        1164.0
+      ],
+      "tau_unwarped_no_holes": 0.43083939184428144,
+      "tau_warp_and_holes_upper_envelope": 0.69225807867352,
+      "T_direct_lower_bound": 0.5004447486273366,
+      "path_m": 4.681891321385182,
+      "samples": 937
+    },
+    {
+      "pixel720": [
+        324.0,
+        776.0
+      ],
+      "pixel1080": [
+        486.0,
+        1164.0
+      ],
+      "tau_unwarped_no_holes": 0.43083917677117006,
+      "tau_warp_and_holes_upper_envelope": 0.6922905563032739,
+      "T_direct_lower_bound": 0.5004284956320092,
+      "path_m": 4.681891321385182,
+      "samples": 1873
+    }
+  ],
+  "selected_foreground_rays": [
+    {
+      "pixel720": [
+        300.0,
+        900.0
+      ],
+      "pixel1080": [
+        450.0,
+        1350.0
+      ],
+      "tau_unwarped_no_holes": 0.20481093408013779,
+      "tau_warp_and_holes_upper_envelope": 0.5239919917538601,
+      "T_direct_lower_bound": 0.5921519576871228,
+      "path_m": 2.994502898489505,
+      "samples": 1198
+    },
+    {
+      "pixel720": [
+        400.0,
+        900.0
+      ],
+      "pixel1080": [
+        600.0,
+        1350.0
+      ],
+      "tau_unwarped_no_holes": 1.681756125668376e-08,
+      "tau_warp_and_holes_upper_envelope": 0.3276988596262751,
+      "T_direct_lower_bound": 0.7205799827608012,
+      "path_m": 2.9923094351308936,
+      "samples": 1197
+    },
+    {
+      "pixel720": [
+        500.0,
+        900.0
+      ],
+      "pixel1080": [
+        750.0,
+        1350.0
+      ],
+      "tau_unwarped_no_holes": 0.15802864538180303,
+      "tau_warp_and_holes_upper_envelope": 0.4913223008176745,
+      "T_direct_lower_bound": 0.6118168531487992,
+      "path_m": 3.01199239372935,
+      "samples": 1205
+    },
+    {
+      "pixel720": [
+        600.0,
+        900.0
+      ],
+      "pixel1080": [
+        900.0,
+        1350.0
+      ],
+      "tau_unwarped_no_holes": 9.565427388367242e-05,
+      "tau_warp_and_holes_upper_envelope": 0.003508175179277457,
+      "T_direct_lower_bound": 0.9964979712775502,
+      "path_m": 3.0531286999194283,
+      "samples": 1222
+    },
+    {
+      "pixel720": [
+        300.0,
+        1050.0
+      ],
+      "pixel1080": [
+        450.0,
+        1575.0
+      ],
+      "tau_unwarped_no_holes": 0.34328150578868905,
+      "tau_warp_and_holes_upper_envelope": 0.411250727298664,
+      "T_direct_lower_bound": 0.6628207235156404,
+      "path_m": 2.1388103442363975,
+      "samples": 856
+    },
+    {
+      "pixel720": [
+        400.0,
+        1050.0
+      ],
+      "pixel1080": [
+        600.0,
+        1575.0
+      ],
+      "tau_unwarped_no_holes": 0.008241185380014353,
+      "tau_warp_and_holes_upper_envelope": 0.10004131462737197,
+      "T_direct_lower_bound": 0.9048000357874234,
+      "path_m": 2.137351110808544,
+      "samples": 855
+    },
+    {
+      "pixel720": [
+        500.0,
+        1050.0
+      ],
+      "pixel1080": [
+        750.0,
+        1575.0
+      ],
+      "tau_unwarped_no_holes": 0.0018835480784560312,
+      "tau_warp_and_holes_upper_envelope": 0.1983200347000365,
+      "T_direct_lower_bound": 0.820107348325528,
+      "path_m": 2.1504482677337275,
+      "samples": 861
+    },
+    {
+      "pixel720": [
+        600.0,
+        1050.0
+      ],
+      "pixel1080": [
+        900.0,
+        1575.0
+      ],
+      "tau_unwarped_no_holes": 0.31237382144079556,
+      "tau_warp_and_holes_upper_envelope": 0.42103889952321527,
+      "T_direct_lower_bound": 0.6563645686437926,
+      "path_m": 2.177839210046548,
+      "samples": 872
+    },
+    {
+      "pixel720": [
+        300.0,
+        1200.0
+      ],
+      "pixel1080": [
+        450.0,
+        1800.0
+      ],
+      "tau_unwarped_no_holes": 0.05637035921251069,
+      "tau_warp_and_holes_upper_envelope": 0.28235231407264055,
+      "T_direct_lower_bound": 0.7540079901060965,
+      "path_m": 1.7109009204706846,
+      "samples": 685
+    },
+    {
+      "pixel720": [
+        400.0,
+        1200.0
+      ],
+      "pixel1080": [
+        600.0,
+        1800.0
+      ],
+      "tau_unwarped_no_holes": 0.2015373095867411,
+      "tau_warp_and_holes_upper_envelope": 0.3472578589045755,
+      "T_direct_lower_bound": 0.7066230957062096,
+      "path_m": 1.7098390505004621,
+      "samples": 684
+    },
+    {
+      "pixel720": [
+        500.0,
+        1200.0
+      ],
+      "pixel1080": [
+        750.0,
+        1800.0
+      ],
+      "tau_unwarped_no_holes": 0.23267932497676888,
+      "tau_warp_and_holes_upper_envelope": 0.39947321920686885,
+      "T_direct_lower_bound": 0.6706732507837125,
+      "path_m": 1.6475633783584782,
+      "samples": 660
+    },
+    {
+      "pixel720": [
+        600.0,
+        1200.0
+      ],
+      "pixel1080": [
+        900.0,
+        1800.0
+      ],
+      "tau_unwarped_no_holes": 0.19043179860637358,
+      "tau_warp_and_holes_upper_envelope": 0.38299984168440504,
+      "T_direct_lower_bound": 0.681813007227614,
+      "path_m": 1.5487232687396357,
+      "samples": 620
+    }
+  ],
+  "coarse_positive_tau_quantiles": {
+    "0.1": 0.005798026026441746,
+    "0.5": 0.3249294988445691,
+    "0.9": 0.48440449305905475,
+    "1.0": 0.6769325261499651
+  },
+  "interpretation": [
+    "Sampling repair changes numerical traversal, not density mass or opticaldepth.",
+    "Even a tighter native sample cannot exceed this existing field extinction envelope; noise holes ordinarily reduce opticaldepth further.",
+    "Transmittance does not predict renderedwhite brightness by itself: actual in-scattering,light visibility,color and surfaceocclusion matter. No targetdensity inferred from a single composited referenceframe."
+  ],
+  "production_source_modified": false,
+  "local_blender_executed": false
+}

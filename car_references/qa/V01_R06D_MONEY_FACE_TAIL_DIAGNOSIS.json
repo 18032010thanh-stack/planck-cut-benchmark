@@ -1,0 +1,442 @@
+{
+  "schema": "V01_MONEY_FACE_AND_TAIL_ROOT_CAUSE_READ_ONLY",
+  "status": "CONFIRMED_NATIVE_FACE_SELECTION_AND_TRACK_RESIDUAL_PROPOSAL_ONLY",
+  "scope": "Source383..400 via existing dense audit plus adjacent386/390/393/394/396/398/399/400. Actual D394/400. No geometry, animation, shader, or environment edits; no local Blender.",
+  "actual_native": [
+    {
+      "frame": 394,
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "png_sha256": "d9caea2d44490050e291f138ad39c2f14a73bb38b832b7f3170ab4db030fbc3f",
+      "png_hash_verified": true,
+      "pose_frame": 393,
+      "opacity": 1.0
+    },
+    {
+      "frame": 400,
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "png_sha256": "bf9c321253e9607995244b5a8e163bcae9d97d3f782a3899fcd6b815abcf00ee",
+      "png_hash_verified": true,
+      "pose_frame": 399,
+      "opacity": 0.30000000000000004
+    }
+  ],
+  "source_files": {
+    "currency_motion.py": "3dac23deb8923d77f00d89283e98f5fe4e3f7dc4ec01c5f0580a9421c73e5584",
+    "currency.py": "913a1b5a93149894ca73d773ab6a271818f342df8805250c298d108363e0172f"
+  },
+  "face_mapping": {
+    "mesh_local_axes": "Long edge +X / texture U, short edge +Y / texture V, base quad normal +Z.",
+    "positive_normal_face": "reverse ONE/eagle/pyramid scan",
+    "backfacing_face": "Washington obverse scan",
+    "back_uv": "U=1-U, V unchanged",
+    "global_mapping_fault_found": false,
+    "evidence": "currency.build_banknote_material(reverse_on_front=True) and analytic quad normal dot camera direction. Actual D Washington face agrees with that binding.",
+    "projection_validation": {
+      "camera_gate": "environment._camera sets VERTICAL36mm sensor; 52mm before393,24mm from393.",
+      "max_uv_bounds_difference_vs_native_receipt": 4.935332535149772e-06,
+      "interpretation": "Difference below half of the five-decimal receipt rounding unit; native note IDs are bound to their actual projected footprints."
+    }
+  },
+  "confirmed_findings": [
+    {
+      "id": "DOMINANT_NATIVE_12_SIDE",
+      "priority": "HIGH",
+      "native_object": "Money burst bill 12 upper_left_dark",
+      "reference_frames": [
+        386,
+        390,
+        393,
+        394,
+        396,
+        398,
+        399,
+        400
+      ],
+      "native_frames": [
+        394,
+        400
+      ],
+      "observed": "D394 dominant center-left diagonal Washington sheet is object12. All48 quads expose the Backfacing obverse at each checked pose386/390/393/394/396/398/399/400. It remains a broad almost-flat portrait card atD400.",
+      "cause": "Authored orientation usesRx near pi while the global material intentionally places reverse on the positive normal. Track name upper_left_dark does not enforce its face identity.",
+      "source_context": "Source390 and393/394 upper/central crossings show several dark reverse faces with ONE/engraving. Source398/399/400 still has distinct reverse faces and edge-on tails. Exact one-to-one note identity across dense overlap remains inferred; the source region is not simply one same-sized flat card."
+    },
+    {
+      "id": "FOOTPRINT_AND_FOLD_SEPARATE_FROM_FACE",
+      "priority": "HIGH",
+      "native_objects": [
+        "Money burst bill 12 upper_left_dark",
+        "Money burst bill 10 middle_downward",
+        "Money burst bill 26 support_12_upper_left_dark",
+        "Money burst bill 36 support_22_upper_left_dark",
+        "Money burst bill 24 support_10_middle_downward",
+        "Money burst bill 35 support_21_middle_downward"
+      ],
+      "reference_frames": [
+        390,
+        393,
+        394,
+        396,
+        398,
+        399,
+        400
+      ],
+      "observed": "The native large face and its related sheets form a dominant plane and repeated lower-left rectangular cluster. Source central overlaps are smaller, angular/creased and differently occluded; source late diagonal/edge-on crossings extend toward the bottom instead of persisting as the same horizontal portrait stack.",
+      "cause": "Object12 profile flat uses curl.08 (only about4.6degrees total centerline bend); object10 end_fold bends only its last quarter. Supporting sheets inherit parent track corrections while retaining fixed random offsets/spins, so a mistaken parent silhouette propagates.",
+      "limitation": "Swapping face images alone cannot correct silhouette, overlap, normal orientation or late coverage."
+    },
+    {
+      "id": "TAIL_IS_CONTINUING_TRACK_NOT_NEW_RANDOM_FRAME",
+      "priority": "HIGH",
+      "reference_frames": [
+        398,
+        399,
+        400
+      ],
+      "native_frames": [
+        400
+      ],
+      "observed": "D400 repeats the authored399 paper pose with alpha.30 as intended. Object12 footprintu[-.3214,.4026],v[.6554,.8304] and object10u[-.3167,.4440],v[.7691,.9144] explain the horizontal lower-left portrait concentration. Object11 is mostly at/below the bottom,v[.9608,1.1296]; its name does not explain the mid-lower cluster by itself.",
+      "cause": "The visible diagonal mismatch is a tail pose/profile/face issue, not a missed400hold or stale frame.",
+      "preserve": "All six validated pose holds, absolute opacity, SOLD timing, title masks and clear401 remain unchanged pending full-motion review."
+    },
+    {
+      "id": "GLOBAL_REVERSE_OR_DARKEN_WOULD_BE_WRONG",
+      "priority": "METHOD_GUARD",
+      "reference_frames": [
+        386,
+        390,
+        393,
+        394
+      ],
+      "observed": "Reference includes visible Washington obverse notes, especially lower in386/390, alongside large bright reverse faces and dark reverse planes. Native upper_reverse00 and upper_middle_wave02 already present reverse faces.",
+      "decision": "Do not force every note to ONE, invert the global Backfacing map, darken the whole material, or alter cabin lighting to disguise these selected pose defects."
+    },
+    {
+      "id": "SHADOW_CONSTRAINT",
+      "priority": "SECONDARY_RECHECK",
+      "source_code_fact": "Every flying note currently has visible_shadow=False and visible_diffuse=False. Native mutual/self cast-shadow contribution is intentionally disabled.",
+      "inference": "If selected reverse/crease corrections still cannot reproduce the dark layered planes, the available shading model may be insufficient. Darkness cannot be guaranteed by merely changing scan.",
+      "decision": "Do not introduce another pass now. First assess the complete already-planned native sequence and corrected hero geometry; any later paper-only lighting/shadow change needs its own bounded evidence and must preserve background lighting."
+    }
+  ],
+  "bounded_proposal_after_full_motion": [
+    {
+      "step": 1,
+      "action": "Bind a small set of visible hero identities to observed face, outline, crease and occlusion targets at386/390/393/396/398/399, treating hidden intervals as inferred. Start with12 and10, then their four named supports; independently inspect left_diagonal_tail04 against the left reverse face at398/399. Do not refit all38 or add particles."
+    },
+    {
+      "step": 2,
+      "action": "Represent the initial physical side per note explicitly. If a back-facing note is the verified reverse hero, use the existing two-sided material with reverse_on_front=False for that note family, retaining both real sides and the Backfacing UV flip. Assign one persistent side choice across the track; never switch material per frame to force an image. Choose this only after binding the source hero; otherwise refit orientation."
+    },
+    {
+      "step": 3,
+      "action": "Refit the selected planar/creased silhouette and long-axis direction jointly across adjacent frames. Correct large false open-face coverage and propagate only position continuity to supports; give the few visible supports their own constrained tail poses/exits where source warrants. Preserve one UV layout, topology and identity per note."
+    },
+    {
+      "step": 4,
+      "action": "Use the scheduled full-film382..402 segment to judge the existing continuous motion before editing. Then make one coherent money correction and review its whole short segment at24fps. No additional many-frame still canary requested by this audit."
+    }
+  ],
+  "analytic_selected_records": [
+    {
+      "frame": 394,
+      "id": 3,
+      "name": "upright_fold",
+      "pose_frame": 393,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        1.25,
+        0.08,
+        1.48
+      ],
+      "projected_bounds_uv": [
+        0.51335,
+        0.134409,
+        0.570577,
+        0.318526
+      ],
+      "quads": 48,
+      "front_reverse_quads": 48,
+      "back_obverse_quads": 0,
+      "normal_dot_view_range": [
+        0.256003,
+        0.320272
+      ]
+    },
+    {
+      "frame": 394,
+      "id": 4,
+      "name": "left_diagonal_tail",
+      "pose_frame": 393,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        2.3075,
+        0.6375,
+        -0.01
+      ],
+      "projected_bounds_uv": [
+        -0.283713,
+        0.049945,
+        0.440525,
+        0.220554
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.247515,
+        -0.211951
+      ]
+    },
+    {
+      "frame": 394,
+      "id": 10,
+      "name": "middle_downward",
+      "pose_frame": 393,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "end_fold",
+      "rotation_xyz_radians": [
+        3.05,
+        0.2,
+        0.15
+      ],
+      "projected_bounds_uv": [
+        0.325811,
+        0.306342,
+        0.897829,
+        0.48839
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.992274,
+        -0.320066
+      ]
+    },
+    {
+      "frame": 394,
+      "id": 11,
+      "name": "bottom_left_edge",
+      "pose_frame": 393,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        0.65,
+        0.6,
+        -0.3
+      ],
+      "projected_bounds_uv": [
+        -0.360911,
+        1.102854,
+        0.473901,
+        1.254875
+      ],
+      "quads": 48,
+      "front_reverse_quads": 40,
+      "back_obverse_quads": 8,
+      "normal_dot_view_range": [
+        -0.013888,
+        0.073615
+      ]
+    },
+    {
+      "frame": 394,
+      "id": 12,
+      "name": "upper_left_dark",
+      "pose_frame": 393,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        2.96,
+        0.18,
+        -0.55
+      ],
+      "projected_bounds_uv": [
+        -0.0513,
+        0.162471,
+        0.696399,
+        0.510238
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.968556,
+        -0.863831
+      ]
+    },
+    {
+      "frame": 400,
+      "id": 3,
+      "name": "upright_fold",
+      "pose_frame": 399,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        1.25,
+        0.08,
+        1.46
+      ],
+      "projected_bounds_uv": [
+        0.546902,
+        0.58829,
+        0.627161,
+        0.856574
+      ],
+      "quads": 48,
+      "front_reverse_quads": 48,
+      "back_obverse_quads": 0,
+      "normal_dot_view_range": [
+        0.188525,
+        0.248081
+      ]
+    },
+    {
+      "frame": 400,
+      "id": 4,
+      "name": "left_diagonal_tail",
+      "pose_frame": 399,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        4.1825,
+        1.0125,
+        0.71
+      ],
+      "projected_bounds_uv": [
+        -0.145582,
+        0.600427,
+        0.156528,
+        0.788049
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.564502,
+        -0.396039
+      ]
+    },
+    {
+      "frame": 400,
+      "id": 10,
+      "name": "middle_downward",
+      "pose_frame": 399,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "end_fold",
+      "rotation_xyz_radians": [
+        1.65,
+        0.1,
+        -0.08
+      ],
+      "projected_bounds_uv": [
+        -0.316707,
+        0.76911,
+        0.444035,
+        0.914414
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.518109,
+        -0.318855
+      ]
+    },
+    {
+      "frame": 400,
+      "id": 11,
+      "name": "bottom_left_edge",
+      "pose_frame": 399,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        1.32,
+        0.12,
+        -0.2
+      ],
+      "projected_bounds_uv": [
+        -0.365428,
+        0.960831,
+        0.712328,
+        1.12958
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.460294,
+        -0.349994
+      ]
+    },
+    {
+      "frame": 400,
+      "id": 12,
+      "name": "upper_left_dark",
+      "pose_frame": 399,
+      "lens_mm": 24,
+      "vertical_sensor_height_mm": 36,
+      "profile": "flat",
+      "rotation_xyz_radians": [
+        2.66,
+        0.12,
+        -0.08
+      ],
+      "projected_bounds_uv": [
+        -0.321413,
+        0.655352,
+        0.40259,
+        0.830379
+      ],
+      "quads": 48,
+      "front_reverse_quads": 0,
+      "back_obverse_quads": 48,
+      "normal_dot_view_range": [
+        -0.998848,
+        -0.873
+      ]
+    }
+  ],
+  "no_acceptance_claims": {
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "FINAL_PASS": false,
+    "exact_reference_bill_count_known": false,
+    "exact_note_to_note_identity_known": false
+  },
+  "evidence_files": [
+    "car_references/qa/V01_R06_MONEY_MOTION_VISUAL_AUDIT.json",
+    "car_references/qa/V01_R06_MONEY_MOTION_PATCH_PROOF.json",
+    "research/video1/R06C_MONEY_READ_ONLY_REVIEW.json",
+    "research/video1/R06D_MONEY_COMPARE.jpg",
+    "research/video1/money_face_audit/REFERENCE_FACE_AND_TAIL_CONTINUITY.jpg",
+    "research/video1/money_face_audit/D_NOTE_ID_PROJECTION.jpg",
+    "research/video1/money_face_audit/ANALYTIC_FACE_ORIENTATION.json"
+  ]
+}

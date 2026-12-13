@@ -1,0 +1,158 @@
+{
+  "schema": "V01_DIRTY_D_NATIVE_VISUAL_QA",
+  "status": "VISIBLE_PROGRESS_WITH_UNRESOLVED_GRAPHICS; MOTION_UNREVIEWED; NO_VISUAL_PASS",
+  "provenance": {
+    "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+    "run_id": "49150495294",
+    "run_attempt": "1",
+    "receipt_artifact_id": 16691762234,
+    "helper_sha256": "96c39431f14b62a66bcd9b9298eb521fc3586428aceb4d396988c8e4da418488",
+    "verified_frame_records": [
+      {
+        "frame": 195,
+        "timestamp": 8.125,
+        "image_sha256": "d3229107e5bfe4fd8fdee667dd35c7fbb98a0141581dd006c39fd7f52652c1ac",
+        "source_reference_image": "research/video1/frames/F0195.png",
+        "prior_C_image": "renders/v01_r06c/frames/frame_000195.png",
+        "D_image": "renders/v01_r06d/frames/frame_000195.png",
+        "native_size": [
+          720,
+          1280
+        ],
+        "samples": 32,
+        "render_seconds": 54.371,
+        "revision": "V01_DIRTY_PAINT_RED_GAPS_LOCAL_HOOD_R02",
+        "one_paint_slot_and_geometry_uv_scope_proven": true
+      },
+      {
+        "frame": 210,
+        "timestamp": 8.75,
+        "image_sha256": "99cf1790bd0d0a002c41641363e5d0400228b102c40e2f75879b933af3366cc1",
+        "source_reference_image": "research/video1/frames/F0210.png",
+        "prior_C_image": "renders/v01_r06c/frames/frame_000210.png",
+        "D_image": "renders/v01_r06d/frames/frame_000210.png",
+        "native_size": [
+          720,
+          1280
+        ],
+        "samples": 32,
+        "render_seconds": 91.296,
+        "revision": "V01_DIRTY_PAINT_RED_GAPS_LOCAL_HOOD_R02",
+        "one_paint_slot_and_geometry_uv_scope_proven": true
+      },
+      {
+        "frame": 225,
+        "timestamp": 9.375,
+        "image_sha256": "4d6d7b2bc8aa84ba30078184981528b1ebcf329d42568c03308ea019ba7f1ac7",
+        "source_reference_image": "research/video1/frames/F0225.png",
+        "prior_C_image": "renders/v01_r06c/frames/frame_000225.png",
+        "D_image": "renders/v01_r06d/frames/frame_000225.png",
+        "native_size": [
+          720,
+          1280
+        ],
+        "samples": 32,
+        "render_seconds": 99.953,
+        "revision": "V01_DIRTY_PAINT_RED_GAPS_LOCAL_HOOD_R02",
+        "one_paint_slot_and_geometry_uv_scope_proven": true
+      }
+    ]
+  },
+  "comparison_board": "research/video1/dirty_paint_r02/D_REFERENCE_C_COMPARE.jpg",
+  "excluded": "Missing characters and their shadows are excluded from environment comparison. Existing hood/bumper model and camera residuals are not counted as changes caused by this paint helper.",
+  "improvements": [
+    {
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "finding": "Clear surviving red paint regions now separate the pale wear; C had a pale peach film over nearly the whole visible body. This is a visible material improvement."
+    },
+    {
+      "frames": [
+        195,
+        225
+      ],
+      "finding": "Long narrow vertical weathering now reads on the doors, closer to the source than the prior dense uniform pale coating."
+    },
+    {
+      "frames": [
+        210
+      ],
+      "finding": "A localized pale hood region exists at the intended general hood location instead of tinting all panels equally. Its current appearance remains wrong; placement alone is not a pass."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "HOOD_CORE_SHAPE_AND_INTERIOR",
+      "priority": "Highest paint graphics residual",
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "observed_native": "A smooth feathered oval with a nearly blank cream interior, conspicuous even at the two low views.",
+      "observed_reference": "F210 has asymmetric worn bands, sharp red interruptions, gray/dark scrape structure and uneven abrasion inside and around the pale area. At195/225 the localized core reads less as a separate oval.",
+      "likely_code_cause": "A regular ellipse with only small edge noise and at most .12 pore breakup preserves a uniform interior; bounded directional minimum .40 still exposes the patch at low views. This is a code-supported inference, not proof of the original author material.",
+      "next_scope": "Retain observed hood location and restored red gaps. After continuous evidence, adjust only boundary/interior breakup and low-view response; avoid another whole-car pale layer."
+    },
+    {
+      "id": "UNIFORM_FLECK_DENSITY",
+      "priority": "Subsequent paint graphics residual",
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "observed_native": "High-contrast pale flecks cover broad fender/bumper/door regions with similar scale and density.",
+      "observed_reference": "Wear is grouped into scraping tracks, varied broad worn regions and thinner directional scratches, with dirtier muted lower bumper and larger uninterrupted red areas.",
+      "next_scope": "Target spatial density and longer grouped abrasion, not global hue or lighting changes."
+    },
+    {
+      "id": "RED_VALUE_AND_LOWER_GRIME",
+      "priority": "Secondary, evaluate with accepted lighting",
+      "frames": [
+        195,
+        210
+      ],
+      "observed_native": "Bright warm/orange-red with clean high-contrast flecks.",
+      "observed_reference": "Deeper red between muted cream/gray wear; lower bumper is browner/duller.",
+      "next_scope": "Do not globally darken other materials or compensate for unrelated world/exposure differences."
+    }
+  ],
+  "full623_diagnostic_recommendation": {
+    "decision": "No newly demonstrated dirty-paint runtime, contact or frame-order blocker. These actual samples support proceeding with the complete low-resolution motion diagnostic after the separate phone/bridge/city runtime recoveries succeed. They do not authorize environment acceptance or final1080 reuse.",
+    "dirty_windows": [
+      {
+        "range": [
+          188,
+          200
+        ],
+        "check": "Material is attached to body during wide view; judge low-angle oval prominence."
+      },
+      {
+        "range": [
+          202,
+          217
+        ],
+        "check": "Hood patch remains attached during camera movement; no sliding grain or abrupt view-incidence brightness changes. Fixed scene coordinates are code evidence only until the clip is inspected."
+      },
+      {
+        "range": [
+          219,
+          246
+        ],
+        "check": "Dirty repair view and cut to bare-metal/wheel scene; ensure state change occurs on the source cut and inspect existing held-wheel/contact keys separately."
+      }
+    ],
+    "whole_film_priority": "Watch623frames at24fps once, then exact high-risk windows already recorded in FULL_ENV_RENDER_INDEPENDENCE_REVIEW.json:143\u2013152,234\u2013246,249\u2013261,354\u2013359,382\u2013402,499\u2013533,558\u2013606,614\u2013622. Do not delay the first complete diagnostic for another isolated paint micro-iteration."
+  },
+  "limitations": [
+    "Only three still frames were reviewed; no paint motion or view-response approval.",
+    "720x1280 at32samples is canary evidence, not the required1080 environment delivery.",
+    "No quantitative visual-similarity percentage was assigned."
+  ],
+  "source_edits": false,
+  "local_blender_executed": false
+}

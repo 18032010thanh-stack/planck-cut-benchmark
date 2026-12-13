@@ -9,21 +9,47 @@ import subprocess
 import tempfile
 
 
-def available():
+def requires_openvdb(plan_path=Path('car_render_plan.json'),job_id=None):
+    """Only the actual S23 frame jobs need the system OpenVDB converter."""
+    job_id=job_id or os.environ.get('CAR_JOB_ID')
+    if not job_id:
+        raise RuntimeError('Explicit render job ID required for dependency selection')
+    plan=json.loads(Path(plan_path).read_text())
+    jobs=[job for job in plan['jobs'] if job['id']==job_id]
+    if len(jobs)!=1:
+        raise RuntimeError('Render job not found uniquely in immutable plan')
+    return any(500<=int(frame)<=533 for frame in jobs[0]['frames'])
+
+
+def available(openvdb=False):
     result={'ffmpeg':bool(shutil.which('ffmpeg'))}
     for library in ('libEGL.so.1','libOpenGL.so.0'):
         try:
             ctypes.CDLL(library);result[library]=True
         except OSError:result[library]=False
+    if openvdb:
+        # Ubuntu's CPython extension must stay with Ubuntu's Python ABI;
+        # never load it into the private Blender Python runtime.
+        try:
+            probe=subprocess.run(['/usr/bin/python3','-c',
+                'import sys,numpy,pyopenvdb; assert sys.version_info[:2]==(3,12); '
+                'assert hasattr(pyopenvdb.FloatGrid,"copyFromArray"); '
+                'assert hasattr(pyopenvdb,"createLinearTransform")'],
+                capture_output=True,text=True,timeout=20)
+            result['system_python3_openvdb_numpy']=probe.returncode==0
+        except (OSError,subprocess.TimeoutExpired):
+            result['system_python3_openvdb_numpy']=False
     return result
 
 
 def main():
     if os.environ.get('GITHUB_ACTIONS')!='true':
         raise RuntimeError('System package installation is restricted to the GitHub runner')
-    before=available()
+    openvdb=requires_openvdb()
+    before=available(openvdb)
     if all(before.values()):
-        print(json.dumps({'status':'ALREADY_PRESENT','dependencies':before}));return
+        print(json.dumps({'status':'ALREADY_PRESENT','dependencies':before,
+                          'openvdb_required_for_selected_frames':openvdb}));return
     release=dict(line.split('=',1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)
     if release.get('ID','').strip('"')!='ubuntu' or release.get('VERSION_CODENAME','').strip('"')!='noble':
         raise RuntimeError('Expected pinned ubuntu-24.04 runner before dependency installation')
@@ -43,11 +69,14 @@ def main():
                           f'Signed-By: {keyring}\n')
         options=['-o','Dir::Etc::sourcelist='+str(source),'-o','Dir::Etc::sourceparts=-']
         subprocess.run(['sudo','apt-get',*options,'update','-qq'],check=True)
+        packages=['libegl1','libopengl0','ffmpeg']
+        if openvdb:packages+=['python3-openvdb','python3-numpy']
         subprocess.run(['sudo','apt-get',*options,'install','-y','--no-install-recommends',
-                        'libegl1','libopengl0','ffmpeg'],check=True)
-    after=available()
+                        *packages],check=True)
+    after=available(openvdb)
     if not all(after.values()):raise RuntimeError('Dependencies still missing: '+json.dumps(after))
-    print(json.dumps({'status':'UBUNTU_RENDER_DEPENDENCIES_VERIFIED','before':before,'after':after}))
+    print(json.dumps({'status':'UBUNTU_RENDER_DEPENDENCIES_VERIFIED','before':before,'after':after,
+                      'openvdb_required_for_selected_frames':openvdb}))
 
 
 if __name__=='__main__':main()

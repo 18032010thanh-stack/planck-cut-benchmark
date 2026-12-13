@@ -1,0 +1,492 @@
+{
+  "schema": "V01_INTERACTION_METADATA_COVERAGE_AUDIT_R01",
+  "status": "METADATA_IMPLEMENTED; CONTACT_GEOMETRY_AND_NATIVE_LIVE_BINDINGS_NOT_ACCEPTED",
+  "module_sha256": "bb4c8d43a01e2a4440eb672c19dfc4ee217c93b30624cba4922a5ae39ad5521a",
+  "integration": {
+    "import": "from .interaction_registry import build_interaction_registry",
+    "call": "receipt['interaction_registry'] = build_interaction_registry(receipt, scene)",
+    "order": "After receipt interactions are exported and transforms updated. Root may save returned JSON in scene for persistence. No helper mutation of native scene.",
+    "schedule": "After already frozen/full-diagnostic dispatch; do not alter an active immutable render source."
+  },
+  "baseline_findings": [
+    {
+      "id": "SEMANTIC_EXPORT_LOSS",
+      "detail": "Existing exporter preserves XYZ/matrices/frame bounds but drops role, normal/tangent, inference and actor/occlusion purpose."
+    },
+    {
+      "id": "COORDINATE_LABEL_AMBIGUITY",
+      "detail": "Some historical phone anchors say vehicle_local despite parent Reference camera; parent ID/matrix is authoritative. Current exporter also uses broad parent_local without axis convention."
+    },
+    {
+      "id": "ALIASES",
+      "detail": "Seat/steering/window exported twice under model and semantic IDs. Physical handheld phone grips do not satisfy spec phone_hold; S10 visible right-foot guide lacks admire_stand alias."
+    },
+    {
+      "id": "FRAME_ACTIVITY",
+      "detail": "S17 phone exists355..357 but old hold metadata spans335..357. S24 debris origins span534..622 irrespective of actual piece visibility. Same-frame outgoing S07 extends144..151 through crossfade."
+    },
+    {
+      "id": "SHUTTER_TARGET",
+      "detail": "Existing phone_shutter is generic camera-local(0,-.14,-.54), not actual UI disk. New live binding reads the real shutter polygon centre and viewer-facing plane normal, including phone rise/layout."
+    },
+    {
+      "id": "OCCLUSION_BINDING",
+      "detail": "No windshield/cabin/prop object groups were exported. New scene bindings use actual native objects/material source IDs and depth/transmission rules, never a flat whole-car mask."
+    }
+  ],
+  "bounded_fixes": [
+    "24 observed action/pose and required-binding rules",
+    "Canonical anchor aliases with original export IDs retained",
+    "Actual parent ID and axis conventions, current world/local matrices and positions",
+    "Explicit known support normals and native tire-intersection normals; unknown surface normals stay unestablished",
+    "Source-native event ranges, active-actor/anchor state and debris orientation note",
+    "Live source surface groups and actual UI shutter target",
+    "Explicit unresolved contacts instead of invented coordinates or readiness labels"
+  ],
+  "coverage": [
+    {
+      "shot": "V01_S01",
+      "native_frame": 0,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690717290/frame_records.json",
+      "native_image_sha256": "f645cffcae0b085c04f72ce55167a858687a457b1c89ca9d98f0058c5e317098",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel",
+        "driver_window"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S02",
+      "native_frame": 28,
+      "receipt": "renders/v01_r06b/receipts_16689391280/frame_records.json",
+      "native_image_sha256": "fbcb720c3ef77aa24e4353ac548bcab2e468f8425a394f6d55b7070ee0d20026",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S03",
+      "native_frame": 52,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690717290/frame_records.json",
+      "native_image_sha256": "125683c749c16a34c15d9a9a239298c0b156b14c0919f5462816aed1a4a5489c",
+      "canonical_anchor_count": 15,
+      "required_interactions": [
+        "front_bumper_owner_path",
+        "owner_s03_head_guide"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S04",
+      "native_frame": 82,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690717290/frame_records.json",
+      "native_image_sha256": "064455014aa4c0df14b5153f24a4cbc762c9a39922ec698008fb067f6ab80364",
+      "canonical_anchor_count": 20,
+      "required_interactions": [
+        "front_bumper_owner_path",
+        "phone_hold"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "S04_PHONE_OCCLUDED_BY_HOOD"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S05",
+      "native_frame": 101,
+      "receipt": "renders/v01_front_anchor/receipts_101/frame_records.json",
+      "native_image_sha256": "4d590245497a04b4f045ab36121ef7b2f53e9621cf5e15cab3318d3e9eec5c58",
+      "canonical_anchor_count": 14,
+      "required_interactions": [
+        "photo_crouch",
+        "phone_hold",
+        "phone_camera"
+      ],
+      "missing_bindings": [
+        "phone_hold",
+        "phone_camera"
+      ],
+      "unresolved_ids": [
+        "S05_VISIBLE_PHONE_MISSING",
+        "REQUIRED_INTERACTION_BINDING_MISSING"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S06",
+      "native_frame": 114,
+      "receipt": "renders/v01_r06c/receipts_16690695901/frame_records.json",
+      "native_image_sha256": "00e7dedc655f988cba63aa2f6cbe7be4445ce061fd7073c1943ba733e2cf9577",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "photo_crouch",
+        "owner_s06_head_top",
+        "owner_s06_eye_midpoint",
+        "owner_s06_left_shoulder",
+        "owner_s06_right_shoulder",
+        "phone_hold"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S07",
+      "native_frame": 137,
+      "receipt": "renders/v01_r05/receipts_2/frame_records.json",
+      "native_image_sha256": "2103b0523dfd3e2630c49a16de0c50dad1e29594edfc283ab877d5f782299f12",
+      "canonical_anchor_count": 17,
+      "required_interactions": [
+        "phone_hold",
+        "phone_camera",
+        "phone_shutter"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "FRONT_PHONE_HAND_WRAP"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S08",
+      "native_frame": 150,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689724555/frame_records.json",
+      "native_image_sha256": "e66e1563d44b820642460631aea40a806f5c0f829e705cffd1626c82e7d9f4f1",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S09",
+      "native_frame": 195,
+      "receipt": "renders/v01_r06d_success/receipts_16691762234/frame_records.json",
+      "native_image_sha256": "d3229107e5bfe4fd8fdee667dd35c7fbb98a0141581dd006c39fd7f52652c1ac",
+      "canonical_anchor_count": 13,
+      "required_interactions": [],
+      "missing_bindings": [],
+      "unresolved_ids": [],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S10",
+      "native_frame": 210,
+      "receipt": "renders/v01_r06d_success/receipts_16691762234/frame_records.json",
+      "native_image_sha256": "99cf1790bd0d0a002c41641363e5d0400228b102c40e2f75879b933af3366cc1",
+      "canonical_anchor_count": 26,
+      "required_interactions": [
+        "admire_stand",
+        "owner_s10_head_top",
+        "owner_s10_left_temple",
+        "owner_s10_right_temple"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S11",
+      "native_frame": 225,
+      "receipt": "renders/v01_r06d_success/receipts_16691762234/frame_records.json",
+      "native_image_sha256": "4d6d7b2bc8aa84ba30078184981528b1ebcf329d42568c03308ea019ba7f1ac7",
+      "canonical_anchor_count": 19,
+      "required_interactions": [
+        "repair_kneel",
+        "repair_front_contact",
+        "drill_tip",
+        "drill_grip",
+        "drill_trigger"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "S11_KNEE_AND_SHOE_SUPPORTS"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S12",
+      "native_frame": 234,
+      "receipt": "renders/v01_r06d_success/receipts_16692295247/frame_records.json",
+      "native_image_sha256": "5b7f5baf645283648183348aaecf5ee5709a4ea88c247ef251bcbbf4fe81035b",
+      "canonical_anchor_count": 19,
+      "required_interactions": [
+        "wheel_hub",
+        "wheel_grip_L",
+        "wheel_grip_R",
+        "wheel_axis",
+        "wheel_ground_contact"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "S12_EARLY_FOOT_DEPTH"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S13",
+      "native_frame": 255,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689724555/frame_records.json",
+      "native_image_sha256": "0274a286d2d5120c11142354e66a3267a3d817df77f57cf4cec8f113b33a960a",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S14",
+      "native_frame": 270,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690821961/frame_records.json",
+      "native_image_sha256": "cc8b4bbb2df6d30a3ce90e9889d9c9e4e29e2adf6471e98bfce13b85e8cc7595",
+      "canonical_anchor_count": 13,
+      "required_interactions": [
+        "driver_seat",
+        "passenger_seat",
+        "steering_wheel",
+        "windshield_occlusion"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S15",
+      "native_frame": 285,
+      "receipt": "renders/v01_r04/receipts_7/frame_records.json",
+      "native_image_sha256": "d859667e0046ddd8a66095a3544749df7c684a3d382014505d7a7807cf0f4c31",
+      "canonical_anchor_count": 14,
+      "required_interactions": [
+        "graduation_stand"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "S15_AIRBORNE_POSE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S16",
+      "native_frame": 329,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690821961/frame_records.json",
+      "native_image_sha256": "ae1958b4f5e7c8012a1537ba597b627c10d0cc4519e0d8ca9343ced6964053d3",
+      "canonical_anchor_count": 15,
+      "required_interactions": [
+        "beach_sit",
+        "rear_panel_touch"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "S16_REAR_QUARTER_CONTACT"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S17",
+      "native_frame": 347,
+      "receipt": "renders/v01_r04/receipts_9/frame_records.json",
+      "native_image_sha256": "31de3ad80e84c2d4dccb6654b2778072de38ad50abc9738e8be4cb5b34f545ec",
+      "canonical_anchor_count": 14,
+      "required_interactions": [],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "FRONT_PHONE_HAND_WRAP"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S18",
+      "native_frame": 386,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689944144/frame_records.json",
+      "native_image_sha256": "e9777bbec38ec122f0cd51ea30e1cd3682ded2756638992598b60c31f3ce9eaa",
+      "canonical_anchor_count": 17,
+      "required_interactions": [
+        "phone_hold",
+        "phone_shutter",
+        "phone_camera"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "FRONT_PHONE_HAND_WRAP"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S19",
+      "native_frame": 394,
+      "receipt": "renders/v01_r06d_success/receipts_16691902001/frame_records.json",
+      "native_image_sha256": "d9caea2d44490050e291f138ad39c2f14a73bb38b832b7f3170ab4db030fbc3f",
+      "canonical_anchor_count": 21,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel",
+        "driver_window",
+        "buyer_elbow_sill",
+        "seller_stand",
+        "seller_cash"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S20",
+      "native_frame": 438,
+      "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+      "native_image_sha256": "8ecea7830d1d9872972f9bc9610f0614dfc75790f2d51e554c517e28229031b6",
+      "canonical_anchor_count": 24,
+      "required_interactions": [
+        "driver_seat",
+        "buyer_elbow_sill",
+        "seller_stand",
+        "seller_head_top",
+        "seller_cash"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S21",
+      "native_frame": 466,
+      "receipt": "renders/v01_r06b/receipts_16689830632/frame_records.json",
+      "native_image_sha256": "083b29f7e0982b0604e3fdb08126823f3f56d69c53233057c6525ca27e75c76b",
+      "canonical_anchor_count": 21,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel",
+        "driver_window",
+        "seller_stand",
+        "seller_cash"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S22",
+      "native_frame": 483,
+      "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+      "native_image_sha256": "d8c906b5adcb7a49fa7fcc2eba8147fe04a9af8bcead4f4c19bebf9c5618d977",
+      "canonical_anchor_count": 14,
+      "required_interactions": [
+        "driver_seat",
+        "buyer_elbow_sill",
+        "steering_wheel"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S23",
+      "native_frame": 530,
+      "receipt": "renders/v01_r06d_success/receipts_16691706687/frame_records.json",
+      "native_image_sha256": "33a679d3a5a16f32efb6cc052ec556d515d51e5b9003efe477a7b83f556e49ad",
+      "canonical_anchor_count": 14,
+      "required_interactions": [
+        "seller_stand",
+        "driver_seat",
+        "steering_wheel"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [
+        "CABIN_CONTACT_ENVELOPE"
+      ],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    },
+    {
+      "shot": "V01_S24",
+      "native_frame": 572,
+      "receipt": "renders/v01_r06d_success/receipts_16691887696/frame_records.json",
+      "native_image_sha256": "ca561eb8c1f390b77caf5939c76940b00ebca5248d5f481f9f81aa4277917927",
+      "canonical_anchor_count": 6,
+      "required_interactions": [
+        "seller_reaction_stand"
+      ],
+      "missing_bindings": [],
+      "unresolved_ids": [],
+      "input_receipt_unchanged": true,
+      "finite_json": true
+    }
+  ],
+  "scope_validation": {
+    "all24_shots_have_representative_actual_receipts": true,
+    "offline_input_receipts_unchanged": true,
+    "all_available_anchor_positions_finite": true,
+    "production_attribute_write_nodes": [],
+    "syntax": "PASS",
+    "local_blender_executed": false,
+    "native_live_scene_binding": "PENDING_NEXT_GITHUB_BUILD",
+    "geometry_cameras_materials_changed": false
+  },
+  "highest_priority_unresolved": [
+    "S04: native D82 phone hidden by hood although reference phone is visible; physical pose/occlusion repair required.",
+    "S05: source-visible raised phone is absent; fit physical phone and hands/capture targets from95/101/107.",
+    "S16: existing rear_panel_touch is near centreline, while hand reaches outer rear quarter; source-mesh surface target required.",
+    "S11: kneel root does not separately define supporting knee and shoe.",
+    "S12: real tread grips and hub exist; earlier foot/body depth before241 remains unresolved.",
+    "Cabin shots: seat/eye/rim points exist, but whole character clearance and near/far hand/door/wheel layers await actual pose integration.",
+    "S15: ground guide cannot be treated as a planted foot during the visible airborne pose."
+  ],
+  "no_pass_claim": "Complete metadata is not character readiness, motion acceptance, environmental visual acceptance or asset readiness."
+}
