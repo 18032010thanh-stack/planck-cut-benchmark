@@ -8,11 +8,12 @@ seen=set()
 for f in sets[int(sys.argv[1])]:
  k,v=next((k,v) for k,v in paths.items() if v['frames'][0]<=f<=v['frames'][1])
  aid=v['pack']
- if not Path(str(aid)).exists():
+ local=Path('environments')/v['file']
+ if not local.is_file() and not Path(str(aid)).exists():
   os.environ['PACK']=subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{aid}','--jq','.name'],text=True).strip()
   subprocess.run(['gh','run','download',str(v['run']),'--name',os.environ['PACK'],'--dir',str(aid)],check=True)
  if k not in seen:
-  file=next(Path(str(aid)).rglob(v['file']))
+  file=local if local.is_file() else next(Path(str(aid)).rglob(v['file']))
   assert hashlib.sha256(file.read_bytes()).hexdigest()==v['sha']
   bpy.ops.wm.open_mainfile(filepath=str(file.resolve()),load_ui=False,use_scripts=False)
   s=bpy.context.scene;assert not any('art_actor_id' in ob for ob in s.objects)

@@ -21,8 +21,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! test -f delivery/Astra.mp4; then
-            gh run download "$(cat native.queue)" -n movie -D picture
+          if test -s native.queue; then
+            gh run download "$(head -1 native.queue)" -n movie -D picture
             python finish.py picture/Astra.mp4
           fi
       - uses: actions/upload-artifact@v4
