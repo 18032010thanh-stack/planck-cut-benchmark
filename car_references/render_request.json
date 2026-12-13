@@ -1,49 +1,26 @@
 {
-  "request_id": "v01_env_r06d_guard_recovery_and_city_build_proof",
+  "request_id": "v01_env_r06d_smoke_sampling_native_proof",
   "stage": "env_canary",
   "frames": [
-    82,
-    114,
-    258,
-    402
+    515
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 3,
+  "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 2,
+  "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 30,
+  "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        82,
-        114
+        515
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        210,
-        210
-      ]
-    },
-    {
-      "frames": [
-        258
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        300
-      ]
-    },
-    {
-      "frames": [
-        402
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        400
+        1200
       ]
     }
   ],

@@ -19,7 +19,7 @@ import tempfile
 import time
 
 
-VERSION = 'V01_S23_TWO_CONTACT_WAKE_R01'
+VERSION = 'V01_S23_TWO_CONTACT_WAKE_R02_FIXED_WORLD_STEP'
 FIRST_FRAME, LAST_FRAME = 500, 533
 FPS = 24.
 REAR_TIRE_CONTACTS = ((.737874031, 1.249244094, .012),
@@ -35,6 +35,11 @@ PEAK_DENSITY = .62
 GEOMETRY_BOTTOM_Z = .006
 WARP_MAX_M = .09
 SMOKE_COLOR = (.94, .95, .96, 1.)
+# A two-dimensional packed atlas is not a voxel grid to Cycles. Its mesh
+# fallback is 0.1 * average(world bounds), which grows to1.47m in D/F530.
+# Sample the same density field at a bounded world spacing instead; do not
+# compensate missed samples by increasing density or changing the render seed.
+WORLD_VOLUME_STEP_M = .040
 
 
 def _smooth(value):
@@ -208,6 +213,40 @@ def density_at_points(points, state, noise_factor=1.):
     return density*np.exp(-.5*dz*dz)*ground*float(noise_factor)*inside
 
 
+def volume_sampling_plan(state, global_step_rate=1., max_steps=1024):
+    """Pinned Cycles4.3.2 mesh-volume step calculation, without Blender.
+
+    intern/cycles/scene/object.cpp::Object::compute_volume_step_size uses
+    0.1*average(bounds.size()) when no3D voxel attributes define a step.
+    A float Image Texture cannot supply those voxel dimensions. The material
+    factor below cancels that dependency while retaining the scene profile.
+    """
+    lo,hi=state['xy_bounds_world_m'];zlo,zhi=state['world_z_bounds_m']
+    dimensions=(hi[0]-lo[0],hi[1]-lo[1],zhi-zlo)
+    if (any(not math.isfinite(v) or v<=0 for v in dimensions)
+            or not math.isfinite(global_step_rate) or global_step_rate<=0):
+        raise ValueError('Invalid departure volume dimensions or scene step rate')
+    fallback_step=.1*sum(dimensions)/3.
+    material_rate=WORLD_VOLUME_STEP_M/(fallback_step*global_step_rate)
+    if not .001<=material_rate<=1000.:
+        raise RuntimeError('Required departure material step rate leaves Blender limits')
+    diagonal=math.sqrt(sum(v*v for v in dimensions))
+    full_diagonal_steps=int(math.ceil(diagonal/WORLD_VOLUME_STEP_M))
+    if full_diagonal_steps>=int(max_steps):
+        raise RuntimeError('Departure domain can exceed the unchanged volume step limit')
+    return {'method':'BOUNDED_WORLD_STEP_FOR_MESH_VOLUME_WITH_2D_DATA_ATLAS',
+            'world_bounds_dimensions_m':list(dimensions),
+            'cycles_procedural_fallback_step_m':fallback_step,
+            'legacy_effective_step_m':fallback_step*global_step_rate,
+            'global_step_rate_unchanged':global_step_rate,
+            'material_step_rate':material_rate,
+            'effective_world_step_m':WORLD_VOLUME_STEP_M,
+            'world_diagonal_m':diagonal,'full_diagonal_steps':full_diagonal_steps,
+            'scene_max_steps_unchanged':int(max_steps),
+            'homogeneous_volume':False,'density_coefficients_changed':False,
+            'appearance_and_runtime_status':'PENDING_ACTUAL_GITHUB_F515_PROOF'}
+
+
 def _math(nodes, links, operation, a, b=None, name=None):
     node=nodes.new('ShaderNodeMath');node.operation=operation
     if name:node.name=name
@@ -281,6 +320,11 @@ def _make_medium(state, image):
     import bpy
     from . import common
     material=bpy.data.materials.new('S23 thin white two-tire wake');material.use_nodes=True
+    scene=bpy.context.scene
+    sampling=volume_sampling_plan(state,scene.cycles.volume_step_rate,
+                                  scene.cycles.volume_max_steps)
+    material.cycles.homogeneous_volume=False
+    material.cycles.volume_step_rate=sampling['material_step_rate']
     nodes,links=material.node_tree.nodes,material.node_tree.links;nodes.clear()
     output=nodes.new('ShaderNodeOutputMaterial')
     volume=nodes.new('ShaderNodeVolumePrincipled')
@@ -340,7 +384,8 @@ def _make_medium(state, image):
     medium['departure_smoke_refinement']=VERSION
     medium['reference_role']='world_depth_white_tire_wake_from_two_contact_histories'
     medium['field_image']=image.name
-    return medium,len(nodes)
+    medium['volume_sampling_proof_json']=json.dumps(sampling,sort_keys=True)
+    return medium,len(nodes),sampling
 
 
 def _settings(scene,camera):
@@ -386,7 +431,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
     retired_names=[obj.name for obj in retired]
     field,field_proof=bake_departure_field(state)
     image,packed_proof=_pack_field(field,state)
-    medium,node_count=_make_medium(state,image)
+    medium,node_count,sampling=_make_medium(state,image)
     for obj in retired:
         mesh=obj.data;materials=list(mesh.materials)
         bpy.data.objects.remove(obj,do_unlink=True)
@@ -407,6 +452,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'state':state,'field':{**field_proof,**packed_proof},
         'native_volume_object':medium.name,'native_volume_objects_after':1,
+        'volume_sampling':sampling,
         'native_shader_nodes':node_count,'retired_puff_count':len(retired),
         'retired_object_ids':retired_names,
         'legacy_diagnostics_superseded':copy.deepcopy(legacy_diagnostics),

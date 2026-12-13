@@ -1,0 +1,432 @@
+{
+  "status": "CONFIRMED_SAMPLING_DEFECT_REPAIRED_NATIVE_VISIBILITY_PROOF_PENDING",
+  "module": "car_references/video01/departure_smoke_refinement.py",
+  "module_sha256": "ab75422f1b04605ab5ed6f3a82fdce0f7f649de4f46a16bc79bb2f5b6caeeb4d",
+  "before_module_sha256": "9914b68f03e5bfd22e74b3d3805f9f68de6a011250ab4acf4d86145d780c93e8",
+  "actual_D_failure": "Visible smoke is effectively absent in native515/522/530, despite technical validation. Those frames do not pass appearance or prove a usable speedup.",
+  "eliminated_causes": [
+    {
+      "case": "Empty/corrupt field or scalar channel roundtrip",
+      "evidence": "All3 actualD EXR reload errors0; local analytic replays match native float RGBA hashes exactly. Density R\u2248.527max, Gheight/Bsigma positive, alpha1."
+    },
+    {
+      "case": "Flat image ignores supplied XY or Geometry.Position is a different coordinate",
+      "evidence": "Pinned Cycles geometry.h uses sd->P; image.h flat branch reads co.x/co.y. Shader maps worldXY to atlasUV directly. No source-level mismatch found."
+    },
+    {
+      "case": "Missing default density attribute zeroes a mesh volume",
+      "evidence": "Pinned closure.h multiplies by an attribute only when find_attribute succeeds; default primitive density remains1."
+    }
+  ],
+  "confirmed_defect": "The2D Image Texture does not define a3D voxel step. Pinned Cycles Object::compute_volume_step_size falls back to0.1*average(world bounds size). Long wake domains produced0.584/0.975/1.474m default steps, exceeding the0.045m texture scale and0.105m minimum vertical sigma. Helper left material step at default1.",
+  "causal_limit": "This is a demonstrated sampling defect. Its sufficiency to explain the disappearance remains unproven until native repaired515; do not describe the mathematical audit as a visual pass.",
+  "repair": "Derive only this material step rate so effective world spacing is0.040m. Explicit heterogeneous mode. Add native receipt of fallback/effective step/rate/traversal headroom.",
+  "preservation": {
+    "all34_S23_states_identical": true,
+    "all34_S23_bake_hashes_identical": true,
+    "density_color_noise_geometry_camera_lighting_unchanged": true,
+    "global_render_profile_unchanged": true,
+    "sample_count_unchanged": true,
+    "volume_max_steps_unchanged": 1024,
+    "maximum_domain_diagonal_steps": 847,
+    "local_blender_executed": false
+  },
+  "actual_D_diagnostics": [
+    {
+      "frame": 515,
+      "record_source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_D_render_seconds": 94.129,
+      "field_exact_hash_reproduced": "5e9b54ff0fd6b19c4e1b4baaf1a48e067d0cdcc64644e0a620a9d66e3a37bf1e",
+      "native_exr_roundtrip_error": 0.0,
+      "native_packed_exr_sha256": "2e19dbd420d3d33227a3ed4b25f57790d4c429d08364a6e926de74f47397a8ea",
+      "max_baked_density": 0.5277045763476075,
+      "active_pixel_fraction": 0.1982421875,
+      "sampling_repair": {
+        "method": "BOUNDED_WORLD_STEP_FOR_MESH_VOLUME_WITH_2D_DATA_ATLAS",
+        "world_bounds_dimensions_m": [
+          5.223431996858352,
+          11.440377490594138,
+          0.8510949999999995
+        ],
+        "cycles_procedural_fallback_step_m": 0.5838301495817497,
+        "legacy_effective_step_m": 0.5838301495817497,
+        "global_step_rate_unchanged": 1.0,
+        "material_step_rate": 0.06851307701161993,
+        "effective_world_step_m": 0.04,
+        "world_diagonal_m": 12.60519105972304,
+        "full_diagonal_steps": 316,
+        "scene_max_steps_unchanged": 1024,
+        "homogeneous_volume": false,
+        "density_coefficients_changed": false,
+        "appearance_and_runtime_status": "PENDING_ACTUAL_GITHUB_F515_PROOF"
+      }
+    },
+    {
+      "frame": 522,
+      "record_source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_D_render_seconds": 92.86,
+      "field_exact_hash_reproduced": "8ec22122849009acb928f8fa32a81d59ad8504190212817a13db0a52b34934b6",
+      "native_exr_roundtrip_error": 0.0,
+      "native_packed_exr_sha256": "311e60f12d9b05f406e7ffc23dff590135f423fcbc635fa0dcb3ebe77cbe5692",
+      "max_baked_density": 0.5272628945217617,
+      "active_pixel_fraction": 0.12177309782608696,
+      "sampling_repair": {
+        "method": "BOUNDED_WORLD_STEP_FOR_MESH_VOLUME_WITH_2D_DATA_ATLAS",
+        "world_bounds_dimensions_m": [
+          12.111439724054437,
+          16.15658220938549,
+          0.9826366666666663
+        ],
+        "cycles_procedural_fallback_step_m": 0.9750219533368866,
+        "legacy_effective_step_m": 0.9750219533368866,
+        "global_step_rate_unchanged": 1.0,
+        "material_step_rate": 0.04102471730313884,
+        "effective_world_step_m": 0.04,
+        "world_diagonal_m": 20.21602571468273,
+        "full_diagonal_steps": 506,
+        "scene_max_steps_unchanged": 1024,
+        "homogeneous_volume": false,
+        "density_coefficients_changed": false,
+        "appearance_and_runtime_status": "PENDING_ACTUAL_GITHUB_F515_PROOF"
+      }
+    },
+    {
+      "frame": 530,
+      "record_source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_D_render_seconds": 90.462,
+      "field_exact_hash_reproduced": "6a5badb6553f47182e7a09bb9e4d30b16a4a6a428ee6541a25468fa9f377d558",
+      "native_exr_roundtrip_error": 0.0,
+      "native_packed_exr_sha256": "a4e8cd498b286a36b3884c1cba1617e897ee30a8a9da2a29554a433f269c88f2",
+      "max_baked_density": 0.5273578936530152,
+      "active_pixel_fraction": 0.10914493264411028,
+      "sampling_repair": {
+        "method": "BOUNDED_WORLD_STEP_FOR_MESH_VOLUME_WITH_2D_DATA_ATLAS",
+        "world_bounds_dimensions_m": [
+          13.532306829605217,
+          29.544194965333986,
+          1.1329699999999994
+        ],
+        "cycles_procedural_fallback_step_m": 1.473649059831307,
+        "legacy_effective_step_m": 1.473649059831307,
+        "global_step_rate_unchanged": 1.0,
+        "material_step_rate": 0.027143504576713075,
+        "effective_world_step_m": 0.04,
+        "world_diagonal_m": 32.515633244658574,
+        "full_diagonal_steps": 813,
+        "scene_max_steps_unchanged": 1024,
+        "homogeneous_volume": false,
+        "density_coefficients_changed": false,
+        "appearance_and_runtime_status": "PENDING_ACTUAL_GITHUB_F515_PROOF"
+      }
+    }
+  ],
+  "all_S23_sampling_checks": [
+    {
+      "frame": 500,
+      "field_sha256": "a19f373c24b3616b44edf6950998dfbc0286300e8bdcbf52334309a51283af90",
+      "fallback_step_m": 0.1349449663085799,
+      "material_step_rate": 0.2964171328075449,
+      "full_diagonal_steps": 69
+    },
+    {
+      "frame": 501,
+      "field_sha256": "638dcc6f77662f9a0d84c132a5cb0d6164a49b5a0d53d37db863c2673e13892e",
+      "fallback_step_m": 0.14885755664154357,
+      "material_step_rate": 0.2687132645628599,
+      "full_diagonal_steps": 75
+    },
+    {
+      "frame": 502,
+      "field_sha256": "9f04594a84fa069ba9ac6498b804ec54d888df83c690ce0b63150f8c41c96e02",
+      "fallback_step_m": 0.1624283646787806,
+      "material_step_rate": 0.24626240668681398,
+      "full_diagonal_steps": 81
+    },
+    {
+      "frame": 503,
+      "field_sha256": "e3bdb23f42d2577413eb6e1e77afae85ec0a593f377a30f622acbe9b1582dc77",
+      "fallback_step_m": 0.17643488939239707,
+      "material_step_rate": 0.22671252912477344,
+      "full_diagonal_steps": 88
+    },
+    {
+      "frame": 504,
+      "field_sha256": "2ee685e5ecde5d57d334f9c5f542618911bd9b6f00451b0e3ccec7a44092e0e8",
+      "fallback_step_m": 0.1916527091650162,
+      "material_step_rate": 0.20871085086284552,
+      "full_diagonal_steps": 94
+    },
+    {
+      "frame": 505,
+      "field_sha256": "4856eafda4b5d60f5a4aca42bd78570668a983cce54b7ed3bddc8832a3e65938",
+      "fallback_step_m": 0.20883709326380773,
+      "material_step_rate": 0.19153685475535276,
+      "full_diagonal_steps": 102
+    },
+    {
+      "frame": 506,
+      "field_sha256": "3f2c77a6c0c47ef48b0a889844c95f60b6734b8cb2b0d0817032bc1e55740dae",
+      "fallback_step_m": 0.2314267206392321,
+      "material_step_rate": 0.17284088842254067,
+      "full_diagonal_steps": 112
+    },
+    {
+      "frame": 507,
+      "field_sha256": "50640bd952cf66d4e9fa0fecb8e1dded39b6b9f58d114a0012e6fcc1c868bc82",
+      "fallback_step_m": 0.2572290837099093,
+      "material_step_rate": 0.15550341129042036,
+      "full_diagonal_steps": 126
+    },
+    {
+      "frame": 508,
+      "field_sha256": "b5fd2212348fab572c459c778094650e38ac77322a1de6ba05a6f83d57989fe1",
+      "fallback_step_m": 0.28355780862624186,
+      "material_step_rate": 0.14106470985154243,
+      "full_diagonal_steps": 142
+    },
+    {
+      "frame": 509,
+      "field_sha256": "85b8e5998b4458d75b7420b285c4ad9f0ee028c0a2d1369ffcd42176a58c6143",
+      "fallback_step_m": 0.30987643031280276,
+      "material_step_rate": 0.12908371236761138,
+      "full_diagonal_steps": 158
+    },
+    {
+      "frame": 510,
+      "field_sha256": "787dd5d1510eab977394bb3fd6e3b7f248f1573f7b1bf10e070b9b50cefad4a8",
+      "fallback_step_m": 0.3377955523643745,
+      "material_step_rate": 0.11841482139129134,
+      "full_diagonal_steps": 175
+    },
+    {
+      "frame": 511,
+      "field_sha256": "c2d3dcd3a04d16eab4e954fa7839b3610992fb0a03a76e5f1c7bcb1b1dde0f36",
+      "fallback_step_m": 0.37133122701671845,
+      "material_step_rate": 0.10772053921066832,
+      "full_diagonal_steps": 196
+    },
+    {
+      "frame": 512,
+      "field_sha256": "53cb3ad769841a200f772b9daae44043337d13168c3d234a2ebc9b96a47fb2b2",
+      "fallback_step_m": 0.4127990335530764,
+      "material_step_rate": 0.09689945166709536,
+      "full_diagonal_steps": 220
+    },
+    {
+      "frame": 513,
+      "field_sha256": "38885e2a68dcc538af1acfb1aca78bbfc6ab834853152af2d206eecfbc3949c6",
+      "fallback_step_m": 0.4637742859535994,
+      "material_step_rate": 0.08624885253772349,
+      "full_diagonal_steps": 250
+    },
+    {
+      "frame": 514,
+      "field_sha256": "2bfa5c21650504b301df34390dfcd3bf3626a57bda9aa3f6fc26020a12cecb03",
+      "fallback_step_m": 0.523612043200328,
+      "material_step_rate": 0.07639243695679562,
+      "full_diagonal_steps": 284
+    },
+    {
+      "frame": 515,
+      "field_sha256": "5e9b54ff0fd6b19c4e1b4baaf1a48e067d0cdcc64644e0a620a9d66e3a37bf1e",
+      "fallback_step_m": 0.5838301495817497,
+      "material_step_rate": 0.06851307701161993,
+      "full_diagonal_steps": 316
+    },
+    {
+      "frame": 516,
+      "field_sha256": "23201d889ac3bb4155196d79148150df65a6673643b9784dbc2b8ceb78255931",
+      "fallback_step_m": 0.6436641730041436,
+      "material_step_rate": 0.06214420761265906,
+      "full_diagonal_steps": 345
+    },
+    {
+      "frame": 517,
+      "field_sha256": "6871215608fbe0c3933cf930be991fab77f55c5294de7212f153d201876811dc",
+      "fallback_step_m": 0.7050412177477424,
+      "material_step_rate": 0.05673427168950518,
+      "full_diagonal_steps": 373
+    },
+    {
+      "frame": 518,
+      "field_sha256": "2c2fe91323232a862141f7e5073d97088bbc23b41d55bda7b9d180f47bccd74c",
+      "fallback_step_m": 0.7630056119011227,
+      "material_step_rate": 0.05242425399773281,
+      "full_diagonal_steps": 401
+    },
+    {
+      "frame": 519,
+      "field_sha256": "3dd4e50aabb67bc466cb41d6fbb6d2fa978bbd895635979b9e5a6aef86b3d3c6",
+      "fallback_step_m": 0.8175593899192363,
+      "material_step_rate": 0.048926109213853514,
+      "full_diagonal_steps": 428
+    },
+    {
+      "frame": 520,
+      "field_sha256": "51ccb8a643422cc349238cb85e7398ab47258b01958b197ea63e2ffbd72e1dd3",
+      "fallback_step_m": 0.8718894700021771,
+      "material_step_rate": 0.045877374800615635,
+      "full_diagonal_steps": 454
+    },
+    {
+      "frame": 521,
+      "field_sha256": "658b0c1528b730d641ae04293132533fa0fa27d0608945e8580d687688d72136",
+      "fallback_step_m": 0.925059282367677,
+      "material_step_rate": 0.04324047200263807,
+      "full_diagonal_steps": 480
+    },
+    {
+      "frame": 522,
+      "field_sha256": "8ec22122849009acb928f8fa32a81d59ad8504190212817a13db0a52b34934b6",
+      "fallback_step_m": 0.9750219533368866,
+      "material_step_rate": 0.04102471730313884,
+      "full_diagonal_steps": 506
+    },
+    {
+      "frame": 523,
+      "field_sha256": "150a1160f8fb0d41d9c566b911afb55b1bd9e1a28f8215bd5e595867f8bc60a2",
+      "fallback_step_m": 1.0272805699647054,
+      "material_step_rate": 0.0389377558278692,
+      "full_diagonal_steps": 534
+    },
+    {
+      "frame": 524,
+      "field_sha256": "2e5713f34408474ee18745c09f3f52937555394bffa115fbaa3010e6eabfa424",
+      "fallback_step_m": 1.0955447326303946,
+      "material_step_rate": 0.03651151688161587,
+      "full_diagonal_steps": 573
+    },
+    {
+      "frame": 525,
+      "field_sha256": "dea79c3b54a3d7514282550926863c8bbe2e1c32b69e7e6981e5adb45c2f708f",
+      "fallback_step_m": 1.1640439112605285,
+      "material_step_rate": 0.03436296484441425,
+      "full_diagonal_steps": 614
+    },
+    {
+      "frame": 526,
+      "field_sha256": "c931d3252408b56fef0c66bb88598e326c1030d4064224f5ae97f27a6f60b6d6",
+      "fallback_step_m": 1.2281622129112186,
+      "material_step_rate": 0.03256898769518772,
+      "full_diagonal_steps": 653
+    },
+    {
+      "frame": 527,
+      "field_sha256": "d72c1844956d67ae7529c27f40f971f6acf8c6fdc87f4c56a63204c649ca8a39",
+      "fallback_step_m": 1.2950694636125755,
+      "material_step_rate": 0.030886374147391787,
+      "full_diagonal_steps": 695
+    },
+    {
+      "frame": 528,
+      "field_sha256": "4613ae552a8109956c42a2061701ec02fc5a7999092149c393697167b4ec5813",
+      "fallback_step_m": 1.3676114659147496,
+      "material_step_rate": 0.02924807300679169,
+      "full_diagonal_steps": 743
+    },
+    {
+      "frame": 529,
+      "field_sha256": "7f76107eee7a87cf7f5b797d9587ef5cbc225a5fb17f7a6b56fd281d266a1022",
+      "fallback_step_m": 1.4319605709698904,
+      "material_step_rate": 0.0279337300278508,
+      "full_diagonal_steps": 786
+    },
+    {
+      "frame": 530,
+      "field_sha256": "6a5badb6553f47182e7a09bb9e4d30b16a4a6a428ee6541a25468fa9f377d558",
+      "fallback_step_m": 1.473649059831307,
+      "material_step_rate": 0.027143504576713075,
+      "full_diagonal_steps": 813
+    },
+    {
+      "frame": 531,
+      "field_sha256": "dcc9b4f672545e3461f8bed2f488619a5815256c463f784d5230ac6874c69d6d",
+      "fallback_step_m": 1.494638865079246,
+      "material_step_rate": 0.02676231759695289,
+      "full_diagonal_steps": 827
+    },
+    {
+      "frame": 532,
+      "field_sha256": "32789508ccfbdf6a5061a7b0e9b43bd5988cf2751b555996ace15db07574944e",
+      "fallback_step_m": 1.510141579085661,
+      "material_step_rate": 0.026487582723348783,
+      "full_diagonal_steps": 837
+    },
+    {
+      "frame": 533,
+      "field_sha256": "4300df4c08b00ca33e3cae91ebe4d6b92528a9f0ef554c180a5cce73dbdd3eda",
+      "fallback_step_m": 1.5256347109082595,
+      "material_step_rate": 0.02621859591552339,
+      "full_diagonal_steps": 847
+    }
+  ],
+  "coarse_optical_audit": {
+    "method": "204 camera rays per actualD frame; analytic image bilinear lookup, unwarped and noise multiplier1, ground-limited integration at0.025m. This is an upper-envelope diagnostic, not rendered transmittance.",
+    "max_tau": {
+      "515": 0.5462253825068396,
+      "522": 0.6722910151485021,
+      "530": 0.8253291704627771
+    },
+    "meaning": "The reconstructed field has nonzero optical support in actual camera rays. It is not empty merely because no smoke appears inD."
+  },
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/scene/object.cpp",
+      "sha256": "2c728fa37ee78556d87723e0f56db896795575c2df4a09940b0ade8a5141e7b7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/image.h",
+      "sha256": "f7f20ff4bd5e3694bab0ae7d5e5bb946ec50f340c709a1567e8af64fe0156112"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/geometry.h",
+      "sha256": "3e38d8470c52dfbdf75be427e4c3bf421240ada2b2c0895faf6eb5f256630d03"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/closure.h",
+      "sha256": "93145680838ce15e7ff2bd8f96d879b81dcfaf9da05f9044b5f87267c632be7a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/blender/addon/properties.py",
+      "sha256": "412e647aff369ffbec469e80ffb44adb1a241d738a1c81d8477f484c952dc5a6"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/volumes.html",
+      "claim": "Step spacing can lose volume detail; global step rate and maximum steps are distinct controls."
+    }
+  ],
+  "native_gate": {
+    "first_frame": 515,
+    "then_frames_if_visible": [
+      522,
+      530
+    ],
+    "requirements": [
+      "Actual wake visible along both tire histories and grounded behind car.",
+      "No rectangular domain boundary or camera fog.",
+      "Observe shape/color against source; current density strength remains a candidate.",
+      "Record actual time/peakRSS without claiming quality from a lower runtime."
+    ]
+  }
+}
