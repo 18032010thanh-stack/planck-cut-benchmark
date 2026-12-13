@@ -116,18 +116,24 @@ def _carbon_shell_material(material, glass=0.0, visibility=1.0):
     facing=_node(ns,'ShaderNodeVectorMath','CARBON_SHELL_FACING');facing.operation='DOT_PRODUCT'
     ls.new(geometry.outputs['Normal'],facing.inputs[0]);ls.new(geometry.outputs['Incoming'],facing.inputs[1])
     cosine=_math(ns,ls,'ABSOLUTE',facing.outputs['Value'])
-    rim=_math(ns,ls,'SUBTRACT',1.0,cosine)
-    rim=_math(ns,ls,'POWER',rim,4.5)
-    rim=_math(ns,ls,'MULTIPLY',rim,.105)
-    rim=_math(ns,ls,'ADD',rim,.0015)
-    opaque=_math(ns,ls,'SUBTRACT',1.0,control.outputs[0])
-    shell=_math(ns,ls,'MULTIPLY',rim,control.outputs[0])
-    alpha=_math(ns,ls,'ADD',opaque,shell)
-    alpha=_math(ns,ls,'MULTIPLY',alpha,visible.outputs[0])
+    edge=_math(ns,ls,'SUBTRACT',1.0,cosine)
+    # Native front/back thin shells; measured R16 W1695/1716 have far too
+    # narrow and dark a contour. Keep the initial opaque BSDF untouched.
+    rim=_math(ns,ls,'POWER',edge,2.05)
+    alpha=_math(ns,ls,'ADD',.003,_math(ns,ls,'MULTIPLY',rim,.58))
     transparent=_node(ns,'ShaderNodeBsdfTransparent','CARBON_TRANSPARENT_INTERIOR')
+    blue=_node(ns,'ShaderNodeEmission','R17_BLUE_SHELL_EMISSION')
+    tint=_ramp(ns,ls,edge,[(0.,(.035,.065,.125,1)),(.45,(.095,.19,.37,1)),(1.,(.37,.52,.76,1))],'R17_SHELL_FACING_PALETTE')
+    ls.new(tint,blue.inputs['Color']);blue.inputs['Strength'].default_value=.83
+    shell=_node(ns,'ShaderNodeMixShader','R17_NATIVE_BLUE_SHELL')
+    ls.new(alpha,shell.inputs[0]);ls.new(transparent.outputs[0],shell.inputs[1])
+    ls.new(blue.outputs[0],shell.inputs[2])
     mix=_node(ns,'ShaderNodeMixShader','OPAQUE_TO_CARBON_SHELL')
-    ls.new(alpha,mix.inputs[0]);ls.new(transparent.outputs[0],mix.inputs[1])
-    ls.new(surface,mix.inputs[2]);ls.new(mix.outputs[0],out.inputs['Surface'])
+    ls.new(control.outputs[0],mix.inputs[0]);ls.new(surface,mix.inputs[1])
+    ls.new(shell.outputs[0],mix.inputs[2])
+    final=_node(ns,'ShaderNodeMixShader','R17_ENTRY_SHELL_VISIBILITY')
+    ls.new(visible.outputs[0],final.inputs[0]);ls.new(transparent.outputs[0],final.inputs[1])
+    ls.new(mix.outputs[0],final.inputs[2]);ls.new(final.outputs[0],out.inputs['Surface'])
     if hasattr(material,'surface_render_method'):material.surface_render_method='DITHERED'
     material['late_carbon_control']=True
     return material
@@ -957,9 +963,24 @@ def build_micro(stage, film='watermelon'):
         # silhouette. Keep the other642 atom meshes at their existing density.
         close_carbon=_sphere_mesh(tag+'_CLOSE_CARBON',materials['C'],segments=64,rings=40)
         from molecular_layout import molecular_layout
+        from molecular_reprojection import _owner
+        # The selected upper octant is already a blue-shell illustration by
+        # W90/S81, while the lower rejected octant remains colored. R16
+        # retained three opaque H/O lobes. Keep their element, fixed center,
+        # and discard owner; use a separate optical variant only in the
+        # terminal selected material domain, not across all H/O spheres.
+        selected_meshes={}
         for count, atom in enumerate(molecular_layout(film)):
             kind=atom['kind']
             shape=close_carbon if kind=='C' and atom['molecule_id']==13 else meshes[kind]
+            if kind in ('H','O') and _owner(atom['position'])>=91:
+                if kind not in selected_meshes:
+                    selected=materials[kind].copy()
+                    selected.name=tag+'_'+kind+'_TERMINAL_SELECTED_SHELL'
+                    selected['r17_late_selected_shell']=True
+                    _carbon_shell_material(selected)
+                    selected_meshes[kind]=_sphere_mesh(tag+'_'+kind+'_TERMINAL_SHELL',selected,segments=48,rings=32)
+                shape=selected_meshes[kind]
             ob=_sphere(tag+'_%s_%03d'%(kind,count),shape,root,
                        atom['position'],atom['radius'],'atom_'+kind)
             ob['molecule_id']=atom['molecule_id'];ob['molecule_atom_id']=atom['atom_id']
@@ -1021,6 +1042,7 @@ def carbon_transition_state(film,count,phase=0.0):
         x=max(0.0,min(1.0,x));return x*x*(3-2*x)
     middle=ease(q/4.0);mature=ease((q-4.0)/6.0)
     return {'glass':ease((q+6.0)/2.0),
+            'selected_shell':ease(q+4.0),
             'molecular_cloud':ease((q+3.0)/2.0),
             'entry_shell':1.0-ease(q/.85),
             'pale_atom_progress':ease((q-2.0)/8.0),
@@ -1043,7 +1065,7 @@ def set_carbon_transition(handle,count,phase=0.0):
             if not material or material in seen or not material.use_nodes:continue
             seen.add(material);ns=material.node_tree.nodes
             control=ns.get('CARBON_GLASS_PROGRESS')
-            if control:control.outputs[0].default_value=state['glass']
+            if control:control.outputs[0].default_value=state['selected_shell'] if material.get('r17_late_selected_shell') else state['glass']
             visible=ns.get('CARBON_SHELL_VISIBILITY')
             if visible:visible.outputs[0].default_value=state['entry_shell'] if handle['stage']=='atom' else 1.0
             alpha=ns.get('CARBON_CLOUD_ALPHA')

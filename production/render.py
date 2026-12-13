@@ -32,6 +32,7 @@ from cellulose_departure import apply_first_cellulose_departure
 from molecular_beam_fit import apply_measured_molecular_beam
 from molecular_reprojection import apply_molecular_camera,apply_upper_molecular_fragment
 from molecular_native_evidence import tag_particle,update_pure_molecule_sizes,coverage_scale,project_molecular_particles
+from molecular_fragment_alignment import align_observed_molecular_fragment
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -827,6 +828,8 @@ class Film:
     apply_upper_molecular_fragment(self.discard,self.cam,self.film,count,frame)
    if apply_fragment_pose(self.discard,self.film,count,frame):
     preserve_measured_projection(self.discard,self.cam,self.film,frame,'fragment',count)
+   if stage in ('chains_transition','molecules'):
+    align_observed_molecular_fragment(self.discard,self.cam,self.film,count,frame)
    apply_fragment_visibility([ob for ob in self.slices if ob.parent==self.discard],self.film,count,frame)
   for history in self.history.values():
    if history['stage']=='cellulose' and history['axis']==2:
@@ -835,6 +838,8 @@ class Film:
     apply_upper_molecular_fragment(history['parent'],self.cam,self.film,history['count'],frame)
    if apply_fragment_pose(history['parent'],self.film,history['count'],frame):
     preserve_measured_projection(history['parent'],self.cam,self.film,frame,'fragment',history['count'])
+   if history['stage'] in ('chains_transition','molecules'):
+    align_observed_molecular_fragment(history['parent'],self.cam,self.film,history['count'],frame)
    apply_fragment_visibility(history['objects'],self.film,history['count'],frame)
   apply_fiber_cage_visibility(self.slices,self.film,count,stage)
   for history in self.history.values():
@@ -872,6 +877,11 @@ class Film:
   cutter_phase=display_phase if molecular_motion else phase
   cutter_count=display_count if molecular_motion else count
   previous_pass=cutter_count>0 and cutter_phase<(.45 if molecular_motion else .30)
+  # Source cyan component fits give exact switch to the next X stroke.
+  # Keep the default for every other owner; these two films share the
+  # corresponding optical transition but not the exact frame index.
+  observed_switch=({'strawberry':{76:1546,82:1636},'watermelon':{85:1616,91:1701}}[self.film]).get(cutter_count)
+  if usebeam and observed_switch is not None:previous_pass=frame<observed_switch
   cutaxis=([1,0,2][(cutter_count-1)%3] if molecular_motion else self.axis) if previous_pass else [1,0,2][cutter_count%3]
   norm=Vector((0,0,0));norm[cutaxis]=1;sweep=Vector((0,0,0));sweepaxis=2 if cutaxis!=2 else 1;sweep[sweepaxis]=1 if cutaxis!=2 else -1;long=sweep.cross(norm)
   cutter.rotation_euler=Matrix((long,sweep,norm)).transposed().to_4x4().to_euler()
