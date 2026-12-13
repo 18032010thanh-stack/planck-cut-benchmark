@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "source_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+  "run_id": 49143039566,
+  "run_attempt": 1,
+  "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+  "expected_frames": [
+    0,
+    28,
+    52,
+    69,
+    82,
+    101,
+    114,
+    150,
+    166,
+    181,
+    210,
+    258,
+    270,
+    300,
+    309,
+    329,
+    410,
+    438,
+    466,
+    483,
+    515,
+    522,
+    530,
+    560,
+    572,
+    598,
+    606
+  ],
+  "verified_frame_count": 12,
+  "verified_frames": [
+    69,
+    82,
+    101,
+    114,
+    150,
+    166,
+    181,
+    210,
+    258,
+    270,
+    300,
+    309
+  ],
+  "pending_frames": [
+    0,
+    28,
+    52,
+    329,
+    410,
+    438,
+    466,
+    483,
+    515,
+    522,
+    530,
+    560,
+    572,
+    598,
+    606
+  ],
+  "status": "PARTIAL_TECHNICAL_PASS_ONLY",
+  "checks": [
+    "PNG SHA256 against both job receipt and frame record",
+    "PNG full decode and720x1280 dimensions",
+    "source SHA,plan ID,run ID,attempt identity",
+    "job expected frames andmissing-frame list"
+  ],
+  "limitations": [
+    "Blender scene ZIP bytes not separately downloaded; save/reopen evidence resides in job receipts",
+    "Visual and motion approval are separate; current native comparisons fail important visual criteria"
+  ],
+  "jobs": [
+    {
+      "job_id": "v01-001-000069-000101",
+      "expected_frames": [
+        69,
+        82,
+        101
+      ],
+      "receipt_path": "receipts_1/job_receipt.json",
+      "scene_files_reported": 3,
+      "scene_zip_independently_downloaded": false
+    },
+    {
+      "job_id": "v01-004-000270-000309",
+      "expected_frames": [
+        270,
+        300,
+        309
+      ],
+      "receipt_path": "receipts_16688878428/job_receipt.json",
+      "scene_files_reported": 2,
+      "scene_zip_independently_downloaded": false
+    },
+    {
+      "job_id": "v01-003-000181-000258",
+      "expected_frames": [
+        181,
+        210,
+        258
+      ],
+      "receipt_path": "receipts_16688936629/job_receipt.json",
+      "scene_files_reported": 3,
+      "scene_zip_independently_downloaded": false
+    },
+    {
+      "job_id": "v01-002-000114-000166",
+      "expected_frames": [
+        114,
+        150,
+        166
+      ],
+      "receipt_path": "receipts_2/job_receipt.json",
+      "scene_files_reported": 2,
+      "scene_zip_independently_downloaded": false
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 69,
+      "file": "frame_000069.png",
+      "sha256": "793ba11404909c002e32306497bcff1fc5cd7aa26fc808a1b1ae38e72d0563ab",
+      "bytes": 1160553,
+      "render_seconds": 53.06,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 82,
+      "file": "frame_000082.png",
+      "sha256": "033ac5407abed2826d80ea5d73f94449b721b384300de68179cef99a7689198e",
+      "bytes": 1171091,
+      "render_seconds": 53.214,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 101,
+      "file": "frame_000101.png",
+      "sha256": "92246ff44eb078ccbe65771bdd2ed80f4a34b6dd1d1fd20c1d007cfda3e8108f",
+      "bytes": 1109042,
+      "render_seconds": 43.197,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 114,
+      "file": "frame_000114.png",
+      "sha256": "e57d82d999fc64895a3929dd1bc39fae8634744008678c5b11290c148279c515",
+      "bytes": 946728,
+      "render_seconds": 32.854,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 150,
+      "file": "frame_000150.png",
+      "sha256": "92517ab1f7d307d06c3e749f18f212f2c98ad0588b5e45732c145b4ee711b540",
+      "bytes": 1110333,
+      "render_seconds": 40.114,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 166,
+      "file": "frame_000166.png",
+      "sha256": "3cd9718024f0f1463d8a54053397b6fdeb7ec09b67ad09f9c0e41b23aa603ba2",
+      "bytes": 1114069,
+      "render_seconds": 38.777,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 181,
+      "file": "frame_000181.png",
+      "sha256": "e5d13d4505e4d75f25a00a3f2d04a8ecb3ee0269ce7bb81d6d54a9fe5824034d",
+      "bytes": 1104346,
+      "render_seconds": 41.784,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 210,
+      "file": "frame_000210.png",
+      "sha256": "46c27e646a0dd5485cf3fc15ab0df1d46446d7a72486f8f627fd28400ce0c79c",
+      "bytes": 1296433,
+      "render_seconds": 50.464,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 258,
+      "file": "frame_000258.png",
+      "sha256": "c245d49522ccbba7b51dfcbaa82580c9af56e176700de57aad79832a55c1ca48",
+      "bytes": 701739,
+      "render_seconds": 79.402,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 270,
+      "file": "frame_000270.png",
+      "sha256": "277b21d362bc7f53da26c447e69320571d42540d240384fb3c34274158b1330e",
+      "bytes": 1562234,
+      "render_seconds": 55.478,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 300,
+      "file": "frame_000300.png",
+      "sha256": "860db75c1e8f8cd1f33653d86fc3f8970b8c63cedfbbc47ee6fbd7c82d308db4",
+      "bytes": 1106627,
+      "render_seconds": 38.716,
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "frame_zero_based": 309,
+      "file": "frame_000309.png",
+      "sha256": "7ea9314cee213e8e8c80e7712934d28dabbc6747c1b16660cb42c7c43da55c6a",
+      "bytes": 1095946,
+      "render_seconds": 38.494,
+      "width": 720,
+      "height": 1280
+    }
+  ]
+}

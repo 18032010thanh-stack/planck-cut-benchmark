@@ -1690,43 +1690,83 @@ CLEAN_HALO_SOURCE_FITS = [{'center': [0.5871567111874195, -1.9078349434335353, 0
 
 
 def _clean_intake_position(point):
-    """Bounded reference mouth profile inside the original bumper island.
+    """Preserve the original source mouth while recovering a clean baseline.
 
-    R06 F270 improved the stock U-shaped mouth but its opening remained
-    34 native pixels too wide and 40--49 pixels below the observed opening.
-    Raise/narrow the aperture while preserving the original bumper envelope.
-    A monotone height map avoids folding the short upper-bumper transition.
+    Actual R06B revealed folded long/slender source triangles and discontinuous
+    transported corner normals. A positive continuous-map Jacobian did not
+    prove that its coarse secant triangles remained sound. The broad nonlinear
+    map is withdrawn. Reference-specific mouth shape remains explicitly
+    pending a localized refinement after native shaded baseline verification.
     """
-    x,y,z=point
-    def smooth(a):
-        a=max(0.,min(1.,a));return a*a*(3.-2.*a)
-    wx=1.-smooth((abs(x)-.34)/.36)
-    wy=1.-smooth((y+2.08)/.08)
-    wz=smooth((z-.180)/.025)*(1.-smooth((z-.420)/.060))
-    if not wx*wy:return (x,y,z)
-    target_x=.92*x/(.548+1.2*z)
-    # A shape-preserving cubic in physical height keeps dz'/dz positive,
-    # including the narrow top bridge. Source bottom/top and side extremes
-    # remain fixed. These keys derive from the observed F270 aperture, not
-    # from a global car or camera scale change.
-    keys=((.158,.158),(.180,.180),(.205,.225),(.240,.343),
-          (.420,.484),(.5238024,.5238024))
-    target_z=z
-    if keys[0][0]<z<keys[-1][0]:
-        h=[b[0]-a[0] for a,b in zip(keys,keys[1:])]
-        delta=[(b[1]-a[1])/dt for a,b,dt in zip(keys,keys[1:],h)]
-        slopes=[delta[0]]
-        for i in range(1,len(keys)-1):
-            w1=2*h[i]+h[i-1];w2=h[i]+2*h[i-1]
-            slopes.append((w1+w2)/(w1/delta[i-1]+w2/delta[i]))
-        slopes.append(delta[-1])
-        for i,(a,b) in enumerate(zip(keys,keys[1:])):
-            if a[0]<=z<=b[0]:
-                t=(z-a[0])/h[i]
-                target_z=((2*t**3-3*t*t+1)*a[1]+(t**3-2*t*t+t)*h[i]*slopes[i]
-                          +(-2*t**3+3*t*t)*b[1]+(t**3-t*t)*h[i]*slopes[i+1])
-                break
-    return (x+(target_x-x)*wx*wy*wz,y,z+(target_z-z)*wx*wy)
+    return tuple(point)
+
+
+def _connected_crease_corner_normals(points,triangles,crease_degrees=35.):
+    """Angle-weighted normals on connected smooth fans of the actual mesh.
+
+    Every corner in a smooth fan receives the identical direction. This avoids
+    the previous per-triangle affine transport, which produced up to sixty
+    degrees of shading discontinuity along geometrically smooth shared edges.
+    Coincident source positions are welded only for this normal calculation;
+    no geometry, topology, UV, material, silhouette or hard edge is changed.
+    """
+    import numpy as np
+    positions=np.asarray(points,dtype=float);faces=np.asarray(triangles,dtype=int)
+    p=positions[faces]
+    cross=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+    lengths=np.linalg.norm(cross,axis=1)
+    if np.any(lengths<1e-14):raise RuntimeError('Bumper source contains a degenerate face')
+    face_normals=cross/lengths[:,None]
+    weights=np.zeros((len(faces),3))
+    for corner in range(3):
+        a=p[:,(corner-1)%3]-p[:,corner];b=p[:,(corner+1)%3]-p[:,corner]
+        denominator=np.linalg.norm(a,axis=1)*np.linalg.norm(b,axis=1)
+        weights[:,corner]=np.arccos(np.clip(np.einsum('ij,ij->i',a,b)/denominator,-1,1))
+    weld={};welded=[]
+    for point in positions:
+        key=tuple(np.round(point,6));weld.setdefault(key,len(weld));welded.append(weld[key])
+    parents=list(range(len(faces)*3))
+    def find(i):
+        while parents[i]!=i:parents[i]=parents[parents[i]];i=parents[i]
+        return i
+    def union(a,b):
+        aa,bb=find(a),find(b)
+        if aa!=bb:parents[max(aa,bb)]=min(aa,bb)
+    edges={}
+    for fi,face in enumerate(faces):
+        for corner in range(3):
+            nxt=(corner+1)%3;a,b=welded[face[corner]],welded[face[nxt]]
+            edges.setdefault(tuple(sorted((a,b))),[]).append((fi,{a:fi*3+corner,b:fi*3+nxt}))
+    cosine=math.cos(math.radians(crease_degrees));smooth=[];sharp=0;nonmanifold=0
+    for edge,rows in edges.items():
+        if len(rows)>2:nonmanifold+=1;continue
+        if len(rows)!=2:continue
+        (fa,ca),(fb,cb)=rows
+        if float(face_normals[fa]@face_normals[fb])>=cosine:
+            for vertex in edge:union(ca[vertex],cb[vertex]);smooth.append((ca[vertex],cb[vertex]))
+        else:sharp+=1
+    sums={}
+    for fi in range(len(faces)):
+        for corner in range(3):
+            fan=find(fi*3+corner)
+            sums.setdefault(fan,np.zeros(3))
+            sums[fan]+=face_normals[fi]*weights[fi,corner]
+    directions={fan:normal/np.linalg.norm(normal) for fan,normal in sums.items()}
+    result=np.array([directions[find(i)] for i in range(len(faces)*3)]).reshape((-1,3,3))
+    dots=np.einsum('ijk,ik->ij',result,face_normals)
+    if np.any(dots<-.01):raise RuntimeError('Connected bumper normal fan opposes a source face')
+    flattened=result.reshape((-1,3))
+    max_gap=max((float(np.linalg.norm(flattened[a]-flattened[b])) for a,b in smooth),default=0.)
+    return result.tolist(),{
+        'method':'Connected crease-fan angle-weighted normals from actual source geometry',
+        'crease_degrees':crease_degrees,'faces':len(faces),'smooth_fan_count':len(sums),
+        'smooth_edge_endpoint_pairs':len(smooth),'hard_edges_retained':sharp,
+        'nonmanifold_edges_not_smoothed':nonmanifold,
+        'max_smooth_edge_normal_vector_gap':max_gap,
+        'reported_normal_space':'Calculated target corner directions before native Blender encoding',
+        'opposed_corners':int(np.sum(dots<0)),
+        'corner_face_angle_p95_degrees':float(np.percentile(np.degrees(np.arccos(np.clip(dots,-1,1))),95)),
+        'geometry_topology_unchanged':True}
 
 
 def _clean_intake_jacobian(point):
@@ -1739,7 +1779,7 @@ def _clean_intake_jacobian(point):
 
 
 def _adapt_clean_front_intake(obj):
-    """Change only the source 553-vertex bumper island, with normal transport."""
+    """Restore the source bumper and correct only its connected corner normals."""
     mesh=obj.data;mesh.update()
     original=[v.co.copy() for v in mesh.vertices]
     normals=[Vector(n.vector) for n in mesh.corner_normals]
@@ -1775,26 +1815,17 @@ def _adapt_clean_front_intake(obj):
         jacobian=_clean_intake_jacobian(point);determinants.append(jacobian.determinant())
         if jacobian.determinant()<=.1:raise RuntimeError('Clean intake map folded the source surface')
         mesh.vertices[i].co=inverse@target;changed.add(i)
-    # Transport each source corner normal through its actual triangle's affine
-    # edge map. A nonlinear map's derivative at an isolated vertex is not the
-    # secant map of a long narrow source triangle and can oppose that face.
-    # This keeps all unrelated body/hood/fender normals untouched.
-    for poly in mesh.polygons:
-        vertices=list(poly.vertices)
-        if not any(i in changed for i in vertices):continue
-        if len(vertices)!=3:raise RuntimeError('Expected original triangulated bumper faces')
-        old_points=[original[i] for i in vertices]
-        new_points=[mesh.vertices[i].co.copy() for i in vertices]
-        old_edges=[old_points[1]-old_points[0],old_points[2]-old_points[0]]
-        new_edges=[new_points[1]-new_points[0],new_points[2]-new_points[0]]
-        old_cross=old_edges[0].cross(old_edges[1]);new_cross=new_edges[0].cross(new_edges[1])
-        if old_cross.length<1e-12 or new_cross.length<1e-12:continue
-        old_basis=Matrix((*old_edges,old_cross.normalized())).transposed()
-        new_basis=Matrix((*new_edges,new_cross.normalized())).transposed()
-        normal_map=new_basis.inverted().transposed()@old_basis.transposed()
-        for li in poly.loop_indices:normals[li]=(normal_map@normals[li]).normalized()
+    bumper_faces=[poly for poly in mesh.polygons if set(poly.vertices)<=chosen]
+    if len(bumper_faces)!=771:raise RuntimeError('Source bumper face count changed')
+    new_normals,normal_record=_connected_crease_corner_normals(
+        [tuple(v.co) for v in mesh.vertices],[tuple(poly.vertices) for poly in bumper_faces])
+    for poly,values in zip(bumper_faces,new_normals):
+        poly.use_smooth=True
+        for li,value in zip(poly.loop_indices,values):normals[li]=Vector(value)
     mesh.update();mesh.normals_split_custom_set(normals);mesh.update()
     actual_normals=[Vector(n.vector) for n in mesh.corner_normals]
+    normal_record['native_encoding_max_vector_error']=max(
+        (actual_normals[li]-normals[li]).length for poly in bumper_faces for li in poly.loop_indices)
     opposed_after=0;unaffected_normal_error=0.
     for poly in mesh.polygons:
         if any(i in chosen for i in poly.vertices):
@@ -1840,71 +1871,41 @@ def _adapt_clean_front_intake(obj):
             'source_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in before)).hexdigest(),
             'adapted_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in after)).hexdigest(),
             'unchanged_other_geometry_sha256':before_rest,'topology_sha256':topology,
-            'minimum_map_jacobian_determinant':min(determinants),'stay_top_anchors':stay_anchors,
+            'minimum_map_jacobian_determinant':min(determinants,default=1.),'stay_top_anchors':stay_anchors,
             'bumper_lower_edge_profile':lower_profile,
             'opposed_faces_before':opposed_before,'opposed_faces_after':opposed_after,
             'unaffected_panel_normal_max_vector_error':unaffected_normal_error,
-            'normal_method':'Exact triangle affine tangent-map inverse transpose on changed bumper corners only; hood/fender normals retained',
+            'normal_method':normal_record['method'],'connected_normal_repair':normal_record,
+            'reference_mouth_adaptation':'PENDING localized refinement; broad nonlinear warp withdrawn after actual R06B folds',
+            'source_bumper_geometry_restored':True,'other_B_components_preserved':True,
             'source_author':AUTHOR,'source_license':'CC-BY-4.0',
-            'status':'CANDIDATE_PENDING_ACTUAL_F101_F258_F270_GITHUB_QA'}
+            'status':'SOURCE_SHAPE_BASELINE_PENDING_NATIVE_F69_F101_F270_SHADED_QA'}
     obj['clean_intake_derivation']=json.dumps(record,sort_keys=True)
     return record
 
 
 def _align_clean_intake_grille(imported):
-    """Keep the original fine grille attached behind the raised source opening."""
+    """Retain the original grille with the restored, unwarped source mouth."""
     obj=next((ob for ob in imported if ob.type=='MESH' and
               '/front-bumper-grill_' in ob.get('sourcePart','')),None)
     if obj is None:raise RuntimeError('Missing source lower intake grille')
-    mesh=obj.data;mesh.update();matrix=obj.matrix_world;inverse=matrix.inverted()
-    original=[v.co.copy() for v in mesh.vertices]
-    normals=[Vector(n.vector) for n in mesh.corner_normals]
-    chosen={i for i,p in enumerate(original)
-            if abs((q:=matrix@p).x)<.39 and -2.16<q.y<-2.06 and .21<q.z<.44}
-    selected=[p for p in mesh.polygons if any(i in chosen for i in p.vertices)]
-    if len(chosen)!=9752 or len(selected)!=5644 or any(not set(p.vertices)<=chosen for p in selected):
+    mesh=obj.data;mesh.update();matrix=obj.matrix_world
+    chosen={i for i,v in enumerate(mesh.vertices)
+            if abs((q:=matrix@v.co).x)<.39 and -2.16<q.y<-2.06 and .21<q.z<.44}
+    faces=[poly for poly in mesh.polygons if any(i in chosen for i in poly.vertices)]
+    if len(chosen)!=9752 or len(faces)!=5644 or any(not set(p.vertices)<=chosen for p in faces):
         raise RuntimeError('Source lower grille isolation differs from audited locked asset')
-    before=[matrix@original[i] for i in sorted(chosen)]
-    old_opposed=0
-    for poly in selected:
-        avg=sum((normals[i] for i in poly.loop_indices),Vector())
-        old_opposed+=int(avg.length>1e-8 and avg.normalized().dot(poly.normal)<-.25)
-    for i in chosen:
-        p=matrix@original[i]
-        # The frame is recessed in Y; its attachment follows the front
-        # aperture's X/Z map, not the paint map's depth falloff.
-        x,_,z=_clean_intake_position((p.x,-2.22,p.z))
-        mesh.vertices[i].co=inverse@Vector((x,p.y,z))
-    for poly in selected:
-        if len(poly.vertices)!=3:raise RuntimeError('Expected original triangulated fine grille')
-        old=[original[i] for i in poly.vertices];new=[mesh.vertices[i].co for i in poly.vertices]
-        oe=[old[1]-old[0],old[2]-old[0]];ne=[new[1]-new[0],new[2]-new[0]]
-        oc=oe[0].cross(oe[1]);nc=ne[0].cross(ne[1])
-        if min(oc.length,nc.length)<1e-12:continue
-        ob=Matrix((*oe,oc.normalized())).transposed();nb=Matrix((*ne,nc.normalized())).transposed()
-        normal_map=nb.inverted().transposed()@ob.transposed()
-        for li in poly.loop_indices:normals[li]=(normal_map@normals[li]).normalized()
-    mesh.update();mesh.normals_split_custom_set(normals);mesh.update()
-    actual=[Vector(n.vector) for n in mesh.corner_normals];new_opposed=0
-    for poly in selected:
-        avg=sum((actual[i] for i in poly.loop_indices),Vector())
-        new_opposed+=int(avg.length>1e-8 and avg.normalized().dot(poly.normal)<-.25)
-    if new_opposed>old_opposed:raise RuntimeError('Intake grille map introduced opposed normals')
-    rest=[i for i in range(len(original)) if i not in chosen]
-    if any((mesh.vertices[i].co-original[i]).length>1e-9 for i in rest):
-        raise RuntimeError('Intake grille map changed unrelated plastic geometry')
-    after=[matrix@mesh.vertices[i].co for i in sorted(chosen)]
-    bounds=lambda points:[[min(p[k] for p in points) for k in range(3)],
-                          [max(p[k] for p in points) for k in range(3)]]
-    record={'source_vertices':len(chosen),'source_faces':len(selected),
-            'source_bounds':bounds(before),'adapted_bounds':bounds(after),
-            'opposed_normals_before':old_opposed,'opposed_normals_after':new_opposed,
-            'source_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in before)).hexdigest(),
-            'adapted_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in after)).hexdigest(),
-            'source_topology_materials_and_other_geometry_unchanged':True,
-            'attachment':'Original recessed Y retained; same aperture X/Z map at physical front surface',
+    points=[matrix@mesh.vertices[i].co for i in sorted(chosen)]
+    bounds=[[min(p[k] for p in points) for k in range(3)],
+            [max(p[k] for p in points) for k in range(3)]]
+    digest=hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in points)).hexdigest()
+    record={'source_vertices':len(chosen),'source_faces':len(faces),
+            'source_bounds':bounds,'adapted_bounds':bounds,
+            'source_component_sha256':digest,'adapted_component_sha256':digest,
+            'source_topology_materials_normals_and_other_geometry_unchanged':True,
+            'attachment':'Original source geometry and native normals; no nonlinear map applied',
             'source_license':'CC-BY-4.0','source_author':AUTHOR,
-            'status':'CANDIDATE_PENDING_ACTUAL_FRONT_QA'}
+            'status':'SOURCE_SHAPE_BASELINE_PENDING_NATIVE_FRONT_QA'}
     obj['clean_intake_grille_derivation']=json.dumps(record,sort_keys=True)
     return record
 

@@ -1,0 +1,55 @@
+{
+  "status": "RECOVERED_SOURCE_GEOMETRY_CANDIDATE_REQUIRES_NATIVE_SHADED_QA",
+  "vehicle_sha256": "eddf2f513979d14ca38c5e34364c8fe46c04b5261469825658725949005cb46b",
+  "baseline_R06B_sha256": "4461cd0065b93c0f9435b4d712d9de57eee069422d98f25235ae46e001ff55c6",
+  "changed_existing_functions": [
+    "_clean_intake_position",
+    "_adapt_clean_front_intake",
+    "_align_clean_intake_grille"
+  ],
+  "new_function": [
+    "_connected_crease_corner_normals"
+  ],
+  "normal_proof": {
+    "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+    "crease_degrees": 35.0,
+    "faces": 771,
+    "smooth_fan_count": 571,
+    "smooth_edge_endpoint_pairs": 1922,
+    "hard_edges_retained": 147,
+    "nonmanifold_edges_not_smoothed": 0,
+    "max_smooth_edge_normal_vector_gap": 0.0,
+    "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+    "opposed_corners": 0,
+    "corner_face_angle_p95_degrees": 25.28227980197966,
+    "geometry_topology_unchanged": true,
+    "source_bumper_vertices": 553,
+    "source_bumper_triangles": 771,
+    "new_source_geometry_displacement": 0,
+    "new_source_degenerate_or_folded_triangles": 0
+  },
+  "actual_R06B_failure_evidence": {
+    "frames": [
+      69,
+      101,
+      150,
+      166
+    ],
+    "original_bad_corner_normals_p95_deg": 51.035,
+    "B_smooth_corner_pairs_jump_over15deg": 270,
+    "B_max_smooth_normal_jump_deg": 60.18,
+    "source_edge_400_401_dihedral_deg": 6.602,
+    "B_edge_400_401_dihedral_deg": 148.07,
+    "cause": "Broad nonlinear map folds long/slender source secant triangles; independent per-face normal transport breaks smooth shading continuity"
+  },
+  "repair": "Exact original licensed source bumper and recessed grille restored; only bumper corner normals replaced with connected angle-weighted crease fans",
+  "preserved": "B thin-sheet Fresnel compensation, surface-bound halos, headlamp bowls, snug source-profile splitter, rims, glass, headliner, dirty state, repair state, all other body panels and materials",
+  "reference_shape_difference": "PENDING: original source U-shaped central mouth differs from reference rectangle. No VISUAL_PASS claimed. Native baseline verification precedes any localized opening refinement.",
+  "rejected_method": "Bounded adaptive-source refinement did not reliably resolve extreme sliver triangles; abandoned before production or any render",
+  "next_native_canary": [
+    69,
+    101,
+    270
+  ],
+  "no_local_Blender": true
+}
