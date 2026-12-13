@@ -69,6 +69,60 @@ def validate_partition(request, scope, decision):
     return decision
 
 
+def validate_full_candidate(request, scope, decision):
+    candidate = request.get('full_candidate')
+    if candidate is None:
+        return None
+    if not isinstance(candidate, dict) or request.get('production_partition'):
+        raise ValueError('A full candidate is distinct from a partial production partition')
+    if (request.get('stage') != 'preview'
+            or request.get('dependency_profile') != 'foundation_v3'
+            or [request.get(k) for k in ('total_frames', 'fps', 'width', 'height', 'samples')]
+               != [599, 24, 1080, 1920, 32]):
+        raise ValueError('Full candidate production retains the exact native599/24/1080x1920/32 profile')
+    identifier = candidate.get('id')
+    authorization = scope.get('full_candidate_authorizations', {}).get(identifier, {})
+    if authorization.get('authorized') is not True:
+        raise ValueError('This full candidate lacks explicit current user authorization')
+    if len(authorization.get('user_instruction', '').strip()) < 60:
+        raise ValueError('Record the latest instruction authorizing full candidate production')
+    for key in ('new_frame_ranges', 'reused_frame_ranges'):
+        if candidate.get(key) != authorization.get(key):
+            raise ValueError('Candidate coverage differs from the authorized production split')
+    new = partition_frames(candidate['new_frame_ranges'], request['total_frames'])
+    reused = partition_frames(candidate['reused_frame_ranges'], request['total_frames'])
+    whole = set(range(1, request['total_frames'] + 1))
+    if new & reused or new | reused != whole:
+        raise ValueError('New and reused candidate coverage must form all599 frames exactly once')
+    if request.get('frames') != sorted(whole) or request.get('render_frames', {}).get('V2') != sorted(new):
+        raise ValueError('Full candidate must request599 and render exactly the authorized corrective scope')
+    approved_ranges = set()
+    for entry in request.get('approved_reuse', []):
+        approved_ranges.update(partition_frames(entry['frame_ranges'], request['total_frames']))
+    if approved_ranges != reused or request.get('reuse_run_ids', []):
+        raise ValueError('Candidate reuse must name the exact reviewed leaf-origin frame ranges')
+    if candidate.get('final_qa_status') != 'PENDING_THREE_ROUNDS':
+        raise ValueError('Producing the candidate cannot grant visual/audio/final PASS')
+    source_id = authorization.get('source_id')
+    if not isinstance(source_id, str) or not re.fullmatch('[a-f0-9]{64}', source_id):
+        raise ValueError('Full candidate authorization must bind the frozen native scene')
+    evidence = authorization.get('evidence', [])
+    if not evidence:
+        raise ValueError('Full candidate requires current source/native and reviewed prior evidence')
+    for item in evidence:
+        path = Path(item['path'])
+        if path.is_absolute() or '..' in path.parts or not path.is_file():
+            raise ValueError('Candidate evidence must be a present repository file')
+        if hashlib.sha256(path.read_bytes()).hexdigest() != item.get('sha256'):
+            raise ValueError('Candidate evidence changed after review')
+    decision.update({'mode': 'V2_FULL_CANDIDATE_PRODUCTION', 'candidate_id': identifier,
+                     'frame_count': 599, 'new_frame_count': len(new),
+                     'reused_frame_count': len(reused), 'global_final_video_ready': False,
+                     'final_qa_status': 'PENDING_THREE_ROUNDS',
+                     'required_source_ids': {'V2': source_id}, 'evidence': evidence})
+    return decision
+
+
 def validate_production_scope(request, scope_path=Path('shared/production_scope.json'), operation='render'):
     if operation in {'read_only_archive', 'read_only_assembly'}:
         return {'mode': operation, 'new_render_jobs_authorized': False}
@@ -88,6 +142,9 @@ def validate_production_scope(request, scope_path=Path('shared/production_scope.
                 'new_render_jobs_authorized': True}
     if type(scope.get('foundation_stage_only')) is not bool:
         raise ValueError('Foundation phase must be explicitly true or false')
+    candidate_decision = validate_full_candidate(request, scope, decision)
+    if candidate_decision is not None:
+        return candidate_decision
     partition_decision = validate_partition(request, scope, decision)
     if partition_decision is not None:
         return partition_decision

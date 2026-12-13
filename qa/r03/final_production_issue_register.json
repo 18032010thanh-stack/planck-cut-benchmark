@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "phase": "PRODUCTION_CANDIDATE_PRE_RENDER",
+  "policy": "Actual final video must pass graphics, motion and full-view/effects/audio review before final promotion",
+  "remaining_material_issues": [
+    {
+      "id": "CHAR-69",
+      "severity": "P1",
+      "frames": [
+        [
+          69,
+          69
+        ]
+      ],
+      "actual_failed_evidence": "Risk04 F69; character_visual_round3.json",
+      "root_cause": "oversized rear skull after generic fitting",
+      "source_fix": "fresh authored rear-up head",
+      "native": "PASS",
+      "actual_production": "PENDING"
+    },
+    {
+      "id": "ENV-BASE",
+      "severity": "P1",
+      "frames": [
+        [
+          185,
+          313
+        ],
+        [
+          366,
+          366
+        ]
+      ],
+      "actual_failed_evidence": "Risk04 F299; round3_environment_actual.json",
+      "root_cause": "physical engine plinth obscured soles",
+      "source_fix": "grounded base footprint/height correction",
+      "native": "PASS",
+      "actual_production": "PENDING"
+    },
+    {
+      "id": "CHAR-PUSH",
+      "severity": "P1",
+      "frames": [
+        [
+          303,
+          305
+        ]
+      ],
+      "actual_failed_evidence": "Risk04 F305; character_visual_round3.json",
+      "root_cause": "hidden recessed contact and illegible forearms",
+      "source_fix": "fresh sleeves/palms plus exterior surface binding",
+      "native": "PASS",
+      "actual_production": "PENDING"
+    },
+    {
+      "id": "ENV-WORK",
+      "severity": "P1",
+      "frames": [
+        [
+          312,
+          314
+        ]
+      ],
+      "actual_failed_evidence": "Risk04 F314; round3_environment_actual.json",
+      "root_cause": "wheel/stand crosses full work silhouette",
+      "source_fix": "uniform grounded actor placement8authoringpx lower",
+      "native": "PASS",
+      "actual_production": "PENDING"
+    },
+    {
+      "id": "POST-FLASH",
+      "severity": "P1",
+      "frames": [
+        [
+          357,
+          367
+        ]
+      ],
+      "actual_failed_evidence": "old finished366 loss of chroma",
+      "root_cause": "repeated YUV chroma blending",
+      "source_fix": "RGB flash composition",
+      "native": "NOT_APPLICABLE",
+      "actual_targeted": "PASS",
+      "actual_full599": "PENDING"
+    }
+  ],
+  "bounded_residuals": [
+    {
+      "id": "MINOR-321-HAND",
+      "severity": "P2",
+      "frames": [
+        [
+          320,
+          321
+        ]
+      ],
+      "observation": "near palm less visible than source behind casing",
+      "disposition": "judge full motion; no speculative source edit"
+    },
+    {
+      "id": "MINOR-ASSET-CROP-LIGHT",
+      "severity": "P2",
+      "frames": [
+        [
+          1,
+          599
+        ]
+      ],
+      "observation": "known asset-specific silhouettes, atmospheric/crop/light differences",
+      "disposition": "full23scene review; escalate only concrete material defect"
+    }
+  ],
+  "production_ready_ranges": [
+    [
+      1,
+      68
+    ],
+    [
+      70,
+      184
+    ],
+    [
+      315,
+      365
+    ],
+    [
+      367,
+      599
+    ]
+  ],
+  "corrected_render_ranges": [
+    [
+      69,
+      69
+    ],
+    [
+      185,
+      314
+    ],
+    [
+      366,
+      366
+    ]
+  ],
+  "three_final_qa_rounds": {
+    "graphics": "PENDING",
+    "motion_interaction_camera_pacing": "PENDING",
+    "whole_film_effects_lighting_audio": "PENDING"
+  },
+  "not_a_final_acceptance_record": true,
+  "pending_full_clip_observations": [
+    {
+      "id": "S04-END-GESTURE",
+      "frames": [
+        67,
+        68
+      ],
+      "source_run_id": 49093945263,
+      "status": "OBSERVED_TIMING_DISCREPANCY_PENDING_FULL54_68_CLIP",
+      "observation": "Source lowers raised hand and shifts head/torso right at68 while native67\u201368 is nearly static; source broad grin versus smaller native speech opening. Two-eye face and connected palms remain coherent.",
+      "action": "Evaluate complete54\u201368 motion and consolidate with fullfilmQA; no isolated source patch or micro-render yet."
+    },
+    {
+      "id": "S08-EXPRESSION-PHASE",
+      "frames": [
+        151,
+        152,
+        153
+      ],
+      "status": "REVIEW_IN_FULL_S08",
+      "observation": "Check blink/mouth phase against exact reference; current dissolve/hand layers passed targeted review.",
+      "action": "Do not infer final motionPASS from6transitionanchors."
+    }
+  ]
+}

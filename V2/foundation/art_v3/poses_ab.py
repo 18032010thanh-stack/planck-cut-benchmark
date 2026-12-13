@@ -177,11 +177,16 @@ def authored_pose(scene,depth,pose,frame):
         s('AB push near planted shoe','M 224 361 L 249 356 L 268 372 L 267 383 C 254 389 229 386 219 378 Z','shoe',3,3.5,'work legs')
         s('AB push forward tilted torso','M 107 112 C 124 105 147 111 166 127 L 187 177 L 209 239 C 194 259 168 267 149 253 L 124 204 L 94 146 Z','red',6,4.8)
         s('AB push oblique side shade','M 153 124 L 168 131 L 188 178 L 207 240 L 188 252 L 163 186 Z','red_shade',7,0)
-        s('AB push continuous far arm','M 113 122 C 99 126 86 142 72 158 L 18 184 L 14 207 L 32 213 L 90 200 C 111 187 120 166 128 146 Z','red_shade',8,4.1,'work arms')
-        s('AB push far flat palm','M 18 183 C 9 181 5 188 4 194 L 1 206 L 8 209 L 18 206 L 24 200 Z','skin',13,2.7,'work arms')
-        s('AB push continuous near arm','M 150 130 C 169 139 174 158 162 177 L 122 214 L 106 214 L 92 201 L 128 165 L 126 140 Z','red',10,4.1,'work arms')
-        s('AB push near flat palm','M 103 198 C 97 198 93 203 97 209 L 108 217 L 120 214 L 124 207 L 116 200 Z','skin',14,2.7,'work arms')
-        ln('AB push finger separation','M 102 204 L 108 211 L 117 210',15,1.2,'work arms')
+        # Actual F305 revealed that the old grip aimed at a recessed car
+        # panel behind the outer body lip. These are fresh diagonal sleeve
+        # and pressed-palm drawings. The native support binder places their
+        # flat artwork at the real exterior contact depth without changing
+        # the screen projection, torso, feet, or the intact car.
+        s('AB exterior push far continuous sleeve','M 110 145 C 94 151 74 158 50 169 L 25 188 L 19 204 L 12 201 L 14 184 L 35 155 C 59 144 81 133 99 132 Z','red_shade',8,4.1,'push exterior far arm')
+        s('AB exterior push far pressed palm','M 18 189 C 12 186 6 189 4 195 L 1 201 C 1 205 5 208 9 208 L 18 204 L 22 197 Z','skin',13,2.7,'push exterior far arm')
+        s('AB exterior push near continuous sleeve','M 164 145 C 172 150 172 161 166 173 C 153 189 135 204 121 213 L 109 216 L 98 206 C 117 191 136 176 145 160 L 149 148 Z','red',10,4.1,'push exterior near arm')
+        s('AB exterior push near pressed palm','M 104 200 C 99 199 95 202 96 206 L 103 213 C 107 217 114 217 119 214 L 123 208 L 118 202 L 111 201 Z','skin',14,2.7,'push exterior near arm')
+        ln('AB exterior push near finger fold','M 102 204 L 109 211 L 118 210',15,1.2,'push exterior near arm')
         s('AB push bowed connected neck','M 132 99 L 161 91 L 172 123 L 147 140 L 126 126 Z','skin',9,2.6)
         s('AB push bowed hood drape','M 108 116 L 126 127 L 155 113 L 174 130 C 164 149 149 155 130 145 L 104 126 Z','red',11,3.4)
         # F303–305 looks down at the car contact, not toward the viewer.

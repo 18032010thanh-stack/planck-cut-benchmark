@@ -1,0 +1,251 @@
+{
+  "status": "PASS_TARGETED_FLASH_CHROMA_FIX_WITH_NONFLASH_ROUNDTRIP_SCOPE",
+  "render_run_id": 49091680447,
+  "native_source_variant": "d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2",
+  "native_frame": 366,
+  "native_sha256": "255bbcf218614a77f96cacc39925a5bbf8ff9e24565634ba40337b5223328324",
+  "current_native_target_c73_untouched": true,
+  "post_source_file": "shared/tools/post_effects.py",
+  "post_source_sha256": "9563e2cff94807dbbc388aecc50fefded10ce0e9179ae15df444e868c2639a0c",
+  "actual_finished_mp4_sha256": "6ec0ad9d10425314ffb3e922989a0b779f5649407e8eb2bc80768dc0f671267c",
+  "measured_alpha": 0.6666666666666666,
+  "native_red_median": [
+    214.0,
+    29.0,
+    7.0
+  ],
+  "expected_RGB_whiteblend_red_median": [
+    239.33333333333331,
+    177.66666666666666,
+    170.33333333333334
+  ],
+  "red_mask_pixel_count": 2506,
+  "observations": {
+    "source": {
+      "path": "/workspace/scratch/231011631f2a/deliverables/REFERENCE_F0366.png",
+      "sha256": "666c52ad0fe243e319df0c59f5a898ef327f9efe60747d8d1c52b4984172d1f5",
+      "title_background_patch_median": [
+        253.0,
+        254.0,
+        176.0
+      ]
+    },
+    "before": {
+      "path": "/workspace/scratch/231011631f2a/r03_motion_review_risk04/finished/before_flash_chroma_fix/V2_F0366_F0366_FINISHED_DIAGNOSTIC.png",
+      "sha256": "af93af07477bdcd6ab34ddfac6a8bef8b3765f74c168868a7f03130510b8f26d",
+      "title_background_patch_median": [
+        242.0,
+        242.0,
+        237.0
+      ],
+      "native_hero_red_pixel_mask_median": [
+        194.0,
+        193.0,
+        191.0
+      ]
+    },
+    "after": {
+      "path": "/workspace/scratch/231011631f2a/r03_motion_review_risk04/finished/V2_F0366_F0366_FINISHED_DIAGNOSTIC.png",
+      "sha256": "c847de18f2e4156ae83c028855bd03d8c1fea9a68991fa7c91cbe7595206d88f",
+      "title_background_patch_median": [
+        251.0,
+        251.0,
+        167.0
+      ],
+      "native_hero_red_pixel_mask_median": [
+        236.0,
+        174.0,
+        169.0
+      ]
+    }
+  },
+  "probe": {
+    "baseline": {
+      "returncode": 0,
+      "filter": "drawbox=x=0:y=0:w=iw:h=ih:color=0xfcfcfc@0.666666667:t=fill",
+      "hero_red_median": [
+        195.0,
+        193.0,
+        191.0
+      ],
+      "title_patch_median": [
+        242.0,
+        242.0,
+        237.0
+      ],
+      "hero_error_mae": 26.084996009577015,
+      "global_error_mae": 2.544394290123457,
+      "output": "/workspace/scratch/231011631f2a/r03_flash_chroma_probe/baseline.png"
+    },
+    "rgb": {
+      "returncode": 0,
+      "filter": "format=rgb24,drawbox=x=0:y=0:w=iw:h=ih:color=0xfcfcfc@0.666666667:t=fill",
+      "hero_red_median": [
+        239.0,
+        177.0,
+        170.0
+      ],
+      "title_patch_median": [
+        252.0,
+        252.0,
+        168.0
+      ],
+      "hero_error_mae": 1.6476013124057822,
+      "global_error_mae": 0.7491388567386831,
+      "output": "/workspace/scratch/231011631f2a/r03_flash_chroma_probe/rgb.png"
+    },
+    "yuv444": {
+      "returncode": 0,
+      "filter": "format=yuv444p,drawbox=x=0:y=0:w=iw:h=ih:color=0xfcfcfc@0.666666667:t=fill",
+      "hero_red_median": [
+        238.0,
+        177.0,
+        168.0
+      ],
+      "title_patch_median": [
+        252.0,
+        252.0,
+        166.0
+      ],
+      "hero_error_mae": 1.9780970116165655,
+      "global_error_mae": 1.0477159957990396,
+      "output": "/workspace/scratch/231011631f2a/r03_flash_chroma_probe/yuv444.png"
+    },
+    "lutyuv": {
+      "returncode": 0,
+      "filter": "lutyuv=y='val*(1-0.666666667)+(16+219*252/255)*0.666666667':u='val*(1-0.666666667)+128*0.666666667':v='val*(1-0.666666667)+128*0.666666667'",
+      "hero_red_median": [
+        237.0,
+        177.0,
+        167.0
+      ],
+      "title_patch_median": [
+        249.0,
+        251.0,
+        165.0
+      ],
+      "hero_error_mae": 2.9347344151813433,
+      "global_error_mae": 1.9655357831790123,
+      "output": "/workspace/scratch/231011631f2a/r03_flash_chroma_probe/lutyuv.png"
+    }
+  },
+  "nonflash_roundtrip": {
+    "161": {
+      "source_sha256": "06f1c3614ac7954b6bc91dc2f6adec229fbd60dca0730d39a20ea600a194bb13",
+      "mean_absolute_channel_difference": 1.0495542373971194,
+      "p99_channel_difference": 2.0,
+      "max_channel_difference": 50,
+      "pixels_with_any_difference_fraction": 0.9296088927469136,
+      "title_background_before": [
+        253.0,
+        253.0,
+        0.0
+      ],
+      "title_background_after": [
+        252.0,
+        252.0,
+        0.0
+      ]
+    },
+    "599": {
+      "source_sha256": "a2f94804fa8b26c4efceed644f111ed0d4be3633f45143f713b1b19dc0721a8c",
+      "mean_absolute_channel_difference": 1.1197812178497943,
+      "p99_channel_difference": 3.0,
+      "max_channel_difference": 50,
+      "pixels_with_any_difference_fraction": 0.9278833912037037,
+      "title_background_before": [
+        253.0,
+        253.0,
+        0.0
+      ],
+      "title_background_after": [
+        252.0,
+        252.0,
+        0.0
+      ]
+    },
+    "all_other_function_ASTs_unchanged": true,
+    "new_post_sha256": "9563e2cff94807dbbc388aecc50fefded10ce0e9179ae15df444e868c2639a0c",
+    "scope_note": "Full final finishing has an RGB conversion before the conditional flash chain; this can cause small RGB/YUV rounding on nonflash frames after final420 encoding. Effect timing, geometry and PIL processing remain unchanged. Diagnostics whose selected ranges contain no renovationflash return emptyfilter and are bitwise unaffected by this function."
+  },
+  "bounded_effects_regression": {
+    "status": "SYNTHETIC_TECHNICAL_PASS_NOT_VISUAL_QA",
+    "checks": {
+      "599_frames": 599,
+      "hero_frame140": [
+        32,
+        64,
+        96
+      ],
+      "hero_frame141": [
+        49,
+        60,
+        88
+      ],
+      "hero_frame150": [
+        200,
+        20,
+        20
+      ],
+      "background_frame151": [
+        32,
+        64,
+        96
+      ],
+      "background_frame156": [
+        24,
+        112,
+        64
+      ],
+      "background_frame161": [
+        16,
+        160,
+        32
+      ],
+      "title_before_flash356": [
+        0,
+        0,
+        0
+      ],
+      "title_flash360": [
+        108,
+        108,
+        108
+      ],
+      "whole_frame364_corner": [
+        252,
+        252,
+        252
+      ],
+      "title_white364": [
+        252,
+        252,
+        252
+      ],
+      "title_after_flash368": [
+        0,
+        0,
+        0
+      ],
+      "title_during_impact589": [
+        0,
+        0,
+        0
+      ],
+      "normal_return598": [
+        32,
+        64,
+        96
+      ]
+    },
+    "source_sha256": "699742a0a07e5851b1fba418d5870bc7bfab9728f3cebb6c69a51f6fc04a280b",
+    "output_sha256": "2cfae19100884b15fde7800534a276e901ff14e9fe08576cae96e08fefeb4314",
+    "duration_seconds": 24.958333333333332,
+    "fps": 24,
+    "elapsed_seconds": 1.0829567190003218,
+    "note": "Generated geometric test plates only, not production V1/V2 asset evidence. Audio identity is separately checked by finish_video.py."
+  },
+  "visual_review": "Corrected actual F366 retains pale-yellow title, pale-red hoodie and brown machinery under the intended global white wash; scene/hand/leg silhouettes remain visible. Failed prior output had nearly neutral title and hoodie. This checks one finished frame, not the whole final flash sequence.",
+  "closure_scope": "No foundation render dependency changed; native variant remains valid. Post-production closure changed and final video must be encoded with the new post hash. Full-final RGB conversion may slightly alter nonflash encoded chroma edges; timing and all other function ASTs are unchanged. Diagnostics whose excerpt has no renovationflash return the emptyfilter and are unaffected.",
+  "comparison": "/workspace/scratch/231011631f2a/deliverables/R03_FLASH_CHROMA_F0366_COMPARE.jpg"
+}

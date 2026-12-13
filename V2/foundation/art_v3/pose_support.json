@@ -392,8 +392,8 @@
           127
         ],
         "elbow_far": [
-          80,
-          178
+          48,
+          160
         ],
         "wrist_far": [
           14,
@@ -404,8 +404,8 @@
           137
         ],
         "elbow_near": [
-          153,
-          176
+          148,
+          178
         ],
         "wrist_near": [
           109,
@@ -428,7 +428,29 @@
           379
         ]
       },
-      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts. R03 actual F305 exposed the calm head looking outward. The downward head library is now used at uniform1.2 scale with a newly connected neck/hood; torso, arm grips and both feet are unchanged."
+      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts. R03 actual F305 exposed the calm head looking outward. The downward head library is now used at uniform1.2 scale with a newly connected neck/hood; torso, arm grips and both feet are unchanged. Final corrective production batch: fresh continuous diagonal sleeves and pressed palms303\u2013305 replace the recessed-panel grip. Hidden 3D shoulder/elbow/wrist guides bind both wrists to the visible intact Object_4 outer panel; each new native 2D arm receives one uniform perspective compensation, preserving its drawn projection. Torso, head, feet, sole and screen grip anchors remain unchanged.",
+      "exterior_contact": {
+        "frames": [
+          303,
+          305
+        ],
+        "object": "Object_4",
+        "clearance_m": 0.003,
+        "arms": [
+          {
+            "group": "push exterior far arm",
+            "shoulder": "shoulder_far",
+            "elbow": "elbow_far",
+            "wrist": "wrist_far"
+          },
+          {
+            "group": "push exterior near arm",
+            "shoulder": "shoulder_near",
+            "elbow": "elbow_near",
+            "wrist": "wrist_near"
+          }
+        ]
+      }
     },
     "beamdangle": {
       "view": "rear view, weight suspended below front beam",

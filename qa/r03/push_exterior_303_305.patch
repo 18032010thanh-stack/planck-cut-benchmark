@@ -1,0 +1,231 @@
+--- a/V2/foundation/art_v3/poses_ab.py
++++ b/V2/foundation/art_v3/poses_ab.py
+@@ -177,11 +177,16 @@
+         s('AB push near planted shoe','M 224 361 L 249 356 L 268 372 L 267 383 C 254 389 229 386 219 378 Z','shoe',3,3.5,'work legs')
+         s('AB push forward tilted torso','M 107 112 C 124 105 147 111 166 127 L 187 177 L 209 239 C 194 259 168 267 149 253 L 124 204 L 94 146 Z','red',6,4.8)
+         s('AB push oblique side shade','M 153 124 L 168 131 L 188 178 L 207 240 L 188 252 L 163 186 Z','red_shade',7,0)
+-        s('AB push continuous far arm','M 113 122 C 99 126 86 142 72 158 L 18 184 L 14 207 L 32 213 L 90 200 C 111 187 120 166 128 146 Z','red_shade',8,4.1,'work arms')
+-        s('AB push far flat palm','M 18 183 C 9 181 5 188 4 194 L 1 206 L 8 209 L 18 206 L 24 200 Z','skin',13,2.7,'work arms')
+-        s('AB push continuous near arm','M 150 130 C 169 139 174 158 162 177 L 122 214 L 106 214 L 92 201 L 128 165 L 126 140 Z','red',10,4.1,'work arms')
+-        s('AB push near flat palm','M 103 198 C 97 198 93 203 97 209 L 108 217 L 120 214 L 124 207 L 116 200 Z','skin',14,2.7,'work arms')
+-        ln('AB push finger separation','M 102 204 L 108 211 L 117 210',15,1.2,'work arms')
++        # Actual F305 revealed that the old grip aimed at a recessed car
++        # panel behind the outer body lip. These are fresh diagonal sleeve
++        # and pressed-palm drawings. The native support binder places their
++        # flat artwork at the real exterior contact depth without changing
++        # the screen projection, torso, feet, or the intact car.
++        s('AB exterior push far continuous sleeve','M 110 145 C 94 151 74 158 50 169 L 25 188 L 19 204 L 12 201 L 14 184 L 35 155 C 59 144 81 133 99 132 Z','red_shade',8,4.1,'push exterior far arm')
++        s('AB exterior push far pressed palm','M 18 189 C 12 186 6 189 4 195 L 1 201 C 1 205 5 208 9 208 L 18 204 L 22 197 Z','skin',13,2.7,'push exterior far arm')
++        s('AB exterior push near continuous sleeve','M 164 145 C 172 150 172 161 166 173 C 153 189 135 204 121 213 L 109 216 L 98 206 C 117 191 136 176 145 160 L 149 148 Z','red',10,4.1,'push exterior near arm')
++        s('AB exterior push near pressed palm','M 104 200 C 99 199 95 202 96 206 L 103 213 C 107 217 114 217 119 214 L 123 208 L 118 202 L 111 201 Z','skin',14,2.7,'push exterior near arm')
++        ln('AB exterior push near finger fold','M 102 204 L 109 211 L 118 210',15,1.2,'push exterior near arm')
+         s('AB push bowed connected neck','M 132 99 L 161 91 L 172 123 L 147 140 L 126 126 Z','skin',9,2.6)
+         s('AB push bowed hood drape','M 108 116 L 126 127 L 155 113 L 174 130 C 164 149 149 155 130 145 L 104 126 Z','red',11,3.4)
+         # F303–305 looks down at the car contact, not toward the viewer.
+--- a/V2/foundation/art_v3/pose_support.py
++++ b/V2/foundation/art_v3/pose_support.py
+@@ -9,7 +9,7 @@
+ import json
+ from pathlib import Path
+ import bpy
+-from mathutils import Vector
++from mathutils import Matrix,Vector
+ 
+ DATA=json.loads(Path(__file__).with_suffix('.json').read_text())
+ 
+@@ -38,7 +38,106 @@
+ def world_landmarks(d):
+     if 'construction_landmarks' not in d.root:return {}
+     data=json.loads(d.root['construction_landmarks'])
+-    return {name:list(d.root.matrix_world@Vector(((p[0]-270)*d.unit,(480-p[1])*d.unit,0))) for name,p in data.items()}
++    bound={o.get('joint_id'):o for o in d.collection.objects
++           if o.get('support_only') and o.get('depth_bound_to_exterior')}
++    def bound_world(ob):
++        # Hidden construction is excluded from viewport evaluation, so its
++        # cached matrix_world can be stale. Evaluate the saved native location
++        # curves explicitly, then use the same current body root transform.
++        local=ob.location.copy();frame=d.scene.frame_current+d.scene.frame_subframe
++        action=ob.animation_data.action if ob.animation_data else None
++        if action:
++            for fc in action.fcurves:
++                if fc.data_path=='location':local[fc.array_index]=fc.evaluate(frame)
++        return d.root.matrix_world@local
++    return {name:list(bound_world(bound[name])) if name in bound else
++            list(d.root.matrix_world@Vector(((p[0]-270)*d.unit,(480-p[1])*d.unit,0)))
++            for name,p in data.items()}
++
++def bind_exterior_push_arms(d,scene,frame,bake=True):
++    """Bind newly authored flat sleeves to the visible car exterior.
++
++    A camera-facing drawing is allowed to reach in depth. The source drawing
++    remains 2D: each new arm is a flat native fill/ink group, with a single
++    uniform perspective compensation. Its projection is unchanged. This is
++    not an old limb rotated or stretched into a new pose; the authored paths
++    and hidden shoulder/elbow/wrist construction define the actual action.
++    Only F303–305 declares this physical exterior-contact requirement.
++    """
++    spec=DATA['poses'].get(d.root.get('pose_support_id',''),{})
++    binding=spec.get('exterior_contact')
++    if not binding:return None
++    if not binding['frames'][0]<=int(frame)<=binding['frames'][1]:
++        raise ValueError('Exterior push arm evaluated outside authored interval')
++    car=scene.objects.get(binding['object'])
++    if car is None or car.type!='MESH':
++        raise ValueError('Required intact outer car mesh missing: '+binding['object'])
++    bpy.context.view_layer.update()
++    camera=scene.camera;cm=camera.matrix_world.copy();ci=cm.inverted()
++    origin=cm.translation.copy();root_matrix=d.root.matrix_world.copy()
++    root_inverse=root_matrix.inverted();depsgraph=bpy.context.evaluated_depsgraph_get()
++    evaluated=car.evaluated_get(depsgraph);car_matrix=evaluated.matrix_world.copy()
++    car_inverse=car_matrix.inverted();clearance=float(binding['clearance_m'])
++    contacts=[];world_grips=[]
++    joints=spec['joints']
++    hidden={o.get('joint_id'):o for o in d.collection.objects if o.get('support_only')}
++    def base_joint(name):
++        p=joints[name]
++        return root_matrix@Vector(((p[0]-270)*d.unit,(480-p[1])*d.unit,0))
++    for arm in binding['arms']:
++        group=d.groups[arm['group']]
++        if 'exterior_authored_basis' not in group:
++            group['exterior_authored_basis']=[v for row in group.matrix_basis for v in row]
++        values=list(group['exterior_authored_basis'])
++        basis=Matrix([values[i:i+4] for i in range(0,16,4)])
++        original_wrist=base_joint(arm['wrist'])
++        direction=(original_wrist-origin).normalized()
++        local_origin=car_inverse@origin
++        local_direction=(car_inverse.to_3x3()@direction).normalized()
++        hit,point,normal,face=evaluated.ray_cast(local_origin,local_direction)
++        if not hit:raise ValueError('Authored wrist misses visible car exterior: '+arm['wrist'])
++        exterior=car_matrix@point
++        wrist=exterior-direction*clearance
++        ratio=(ci@wrist).z/(ci@original_wrist).z
++        if not .75<ratio<1.025:
++            raise ValueError('Exterior depth exceeds this authored reach: '+str(ratio))
++        # Homothety about the camera preserves every authored contour's
++        # perspective projection, including its line thickness. It is one
++        # uniform XYZ scale, never a width/height deformation of a limb.
++        desired_world=cm@Matrix.Scale(ratio,4)@ci@root_matrix@basis
++        group.rotation_mode='QUATERNION';group.matrix_basis=root_inverse@desired_world
++        group['exterior_contact_mesh']=car.name
++        group['exterior_projection_scale']=ratio
++        group['fresh_authored_depth_binding']=True
++        if bake:
++            for prop in ['location','rotation_quaternion','scale']:
++                group.keyframe_insert(data_path=prop,frame=int(frame))
++            for fc in group.animation_data.action.fcurves:
++                for key in fc.keyframe_points:key.interpolation='LINEAR'
++        # B is a hidden spatial guide. Its elbow reaches partway forward
++        # while its wrist terminates at the actual visible outer panel.
++        shoulder=base_joint(arm['shoulder']);elbow=base_joint(arm['elbow'])
++        before=(elbow-shoulder).length;after=(original_wrist-elbow).length
++        reach=before/max(before+after,1e-9)
++        elbow_ratio=1-(1-ratio)*reach
++        elbow=cm@(Matrix.Scale(elbow_ratio,4)@(ci@elbow))
++        for name,target in [(arm['wrist'],wrist),(arm['elbow'],elbow)]:
++            ob=hidden[name];ob.location=root_inverse@target
++            ob['depth_bound_to_exterior']=True;ob['physical_contact_mesh']=car.name
++            if bake:
++                ob.keyframe_insert(data_path='location',frame=int(frame))
++                for fc in ob.animation_data.action.fcurves:
++                    for key in fc.keyframe_points:key.interpolation='LINEAR'
++        world_grips.append(list(wrist))
++        contacts.append({'joint':arm['wrist'],'group':arm['group'],'object':car.name,
++                         'surface_world':list(exterior),'wrist_world':list(wrist),
++                         'shoulder_world':list(shoulder),'elbow_world':list(elbow),
++                         'clearance_m':clearance,'uniform_projection_scale':ratio,
++                         'old_recess_depth_gap_m':(original_wrist-exterior).length,
++                         'method':'fresh flat native artwork bound to visible outer panel'})
++    bpy.context.view_layer.update()
++    return {'frames':binding['frames'],'contacts':contacts,'grip_world_anchors':world_grips,
++            'final_art':'native flat 2D curves; hidden construction not rendered'}
+ 
+ def check_construction(d):
+     """Check actual authored landmarks, rather than mirroring contour code."""
+--- a/V2/foundation/art_v3/pose_support.json
++++ b/V2/foundation/art_v3/pose_support.json
+@@ -392,8 +392,8 @@
+           127
+         ],
+         "elbow_far": [
+-          80,
+-          178
++          48,
++          160
+         ],
+         "wrist_far": [
+           14,
+@@ -404,8 +404,8 @@
+           137
+         ],
+         "elbow_near": [
+-          153,
+-          176
++          148,
++          178
+         ],
+         "wrist_near": [
+           109,
+@@ -428,7 +428,29 @@
+           379
+         ]
+       },
+-      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts. R03 actual F305 exposed the calm head looking outward. The downward head library is now used at uniform1.2 scale with a newly connected neck/hood; torso, arm grips and both feet are unchanged."
++      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts. R03 actual F305 exposed the calm head looking outward. The downward head library is now used at uniform1.2 scale with a newly connected neck/hood; torso, arm grips and both feet are unchanged. Final corrective production batch: fresh continuous diagonal sleeves and pressed palms303\u2013305 replace the recessed-panel grip. Hidden 3D shoulder/elbow/wrist guides bind both wrists to the visible intact Object_4 outer panel; each new native 2D arm receives one uniform perspective compensation, preserving its drawn projection. Torso, head, feet, sole and screen grip anchors remain unchanged.",
++      "exterior_contact": {
++        "frames": [
++          303,
++          305
++        ],
++        "object": "Object_4",
++        "clearance_m": 0.003,
++        "arms": [
++          {
++            "group": "push exterior far arm",
++            "shoulder": "shoulder_far",
++            "elbow": "elbow_far",
++            "wrist": "wrist_far"
++          },
++          {
++            "group": "push exterior near arm",
++            "shoulder": "shoulder_near",
++            "elbow": "elbow_near",
++            "wrist": "wrist_near"
++          }
++        ]
++      }
+     },
+     "beamdangle": {
+       "view": "rear view, weight suspended below front beam",
+--- a/V2/foundation/art_v3/film_actors.py
++++ b/V2/foundation/art_v3/film_actors.py
+@@ -17,7 +17,7 @@
+ from expressions import front_185_199
+ from expressions_dialogue import apply_observed_dialogue
+ from views import apply_turn_motion
+-from pose_support import world_landmarks
++from pose_support import world_landmarks,bind_exterior_push_arms
+ 
+ _SYSTEMS={}
+ 
+@@ -376,10 +376,13 @@
+             d.root.rotation_mode='QUATERNION';d.root.matrix_world=_screen_matrix(d,scene.camera,scene,depth,src,dst,offset,scale)
+         if bake:
+             for prop in ['location','rotation_quaternion','scale']:d.root.keyframe_insert(data_path=prop,frame=int(frame))
++        exterior_binding=(bind_exterior_push_arms(d,scene,frame,bake)
++                          if key=='S12_PUSH_NEAR_WRECK' else None)
+         grips=list(d.root.get('grip_canvas_anchors',[]));world_grips=[]
+         for i in range(0,len(grips),2):
+             local=Vector(((grips[i]-270)*d.unit,(480-grips[i+1])*d.unit,0))
+             world_grips.append(list(d.root.matrix_world@local))
++        if exterior_binding:world_grips=exterior_binding['grip_world_anchors']
+         contact_world=None
+         if sole is not None:
+             contact_world=list(d.root.matrix_world@Vector(((sole[0]-270)*d.unit,(480-sole[1])*d.unit,0)))
+@@ -388,6 +391,7 @@
+                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
+                         'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
+                         'construction_world_landmarks':world_landmarks(d),
++                        'exterior_contact_binding':exterior_binding,
+                         'proportions_preserved':bool(d.root.get('preserve_drawn_proportions')),
+                         'support_contact_kind':d.root.get('support_contact_kind',''),
+                         'physical_support_object':d.root.get('physical_support_object',''),

@@ -17,7 +17,7 @@ from motion import highfive_582_599,constant_visibility,ground_depth,surface_dep
 from expressions import front_185_199
 from expressions_dialogue import apply_observed_dialogue
 from views import apply_turn_motion
-from pose_support import world_landmarks
+from pose_support import world_landmarks,bind_exterior_push_arms
 
 _SYSTEMS={}
 
@@ -376,10 +376,13 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
             d.root.rotation_mode='QUATERNION';d.root.matrix_world=_screen_matrix(d,scene.camera,scene,depth,src,dst,offset,scale)
         if bake:
             for prop in ['location','rotation_quaternion','scale']:d.root.keyframe_insert(data_path=prop,frame=int(frame))
+        exterior_binding=(bind_exterior_push_arms(d,scene,frame,bake)
+                          if key=='S12_PUSH_NEAR_WRECK' else None)
         grips=list(d.root.get('grip_canvas_anchors',[]));world_grips=[]
         for i in range(0,len(grips),2):
             local=Vector(((grips[i]-270)*d.unit,(480-grips[i+1])*d.unit,0))
             world_grips.append(list(d.root.matrix_world@local))
+        if exterior_binding:world_grips=exterior_binding['grip_world_anchors']
         contact_world=None
         if sole is not None:
             contact_world=list(d.root.matrix_world@Vector(((sole[0]-270)*d.unit,(480-sole[1])*d.unit,0)))
@@ -388,6 +391,7 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
                         'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
                         'construction_world_landmarks':world_landmarks(d),
+                        'exterior_contact_binding':exterior_binding,
                         'proportions_preserved':bool(d.root.get('preserve_drawn_proportions')),
                         'support_contact_kind':d.root.get('support_contact_kind',''),
                         'physical_support_object':d.root.get('physical_support_object',''),

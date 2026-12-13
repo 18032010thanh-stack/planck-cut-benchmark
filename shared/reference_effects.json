@@ -7,7 +7,7 @@
   "source_pixels_in_output": false,
   "measurement": "Reference RGB decoded at270x480 for scalar measurements; frame contacts visually inspected. No reference bitmap is used by the renderer or postprocessor.",
   "dissolve": {
-    "observed": "Hero alone fades over warehouse141–150. Park replaces warehouse152–161; hero remains opaque. Title remains opaque throughout.",
+    "observed": "Hero alone fades over warehouse141\u2013150. Park replaces warehouse152\u2013161; hero remains opaque. Title remains opaque throughout.",
     "hero_alpha": {
       "141": 0.1,
       "142": 0.2,
@@ -79,17 +79,17 @@
       0.89865,
       1.0
     ],
-    "estimation_notes": "Hero red-chroma ROI native-scaled[113,300,151,360], normalized frame140→150. Background least-squares fit excludes title and central actor; residual151=.04473 includes camera drift. Reconstructed intended ramps are linear ten-frame fades.",
+    "estimation_notes": "Hero red-chroma ROI native-scaled[113,300,151,360], normalized frame140\u2192150. Background least-squares fit excludes title and central actor; residual151=.04473 includes camera drift. Reconstructed intended ramps are linear ten-frame fades.",
     "required_passes": [
       "hero_plates/frame_0141.png through frame_0161.png RGBA, isolated actor with S08 camera",
       "park_plate_0155.png RGB/RGBA, identical camera and actor hidden",
       "warehouse_plates/frame_0155.png through frame_0161.png, continued S07 camera"
     ],
-    "implementation": "Use own main warehouse frames141–154 and own continued S07 camera plates155–161, blend to own clean park plate, then composite own isolated hero141–161. The same timeline/alpha data applies to both independent variants.",
-    "remaining_difference": "Outgoing camera movement after154 is held for seven frames because main shot switches to S08 at155. An optional independently rendered warehouse tail can remove this limitation."
+    "implementation": "Use own main warehouse frames141\u2013154 and own continued S07 camera plates155\u2013161, blend to own clean park plate, then composite own isolated hero141\u2013161. The same timeline/alpha data applies to both independent variants.",
+    "remaining_difference": "The former seven-frame outgoing-camera hold was resolved in R03: independently rendered warehouse plates155\u2013161 continue the observed S07 camera. Exact original shader/asset pixels are not claimed. Current-source hero/park/warehouse plates remain mandatory."
   },
   "renovation_flash": {
-    "observed": "Global pale-white wash includes title/captions357–367; solidwhite364–365, exterior scene begins367, clear368.",
+    "observed": "Global pale-white wash includes title/captions357\u2013367; solidwhite364\u2013365, exterior scene begins367, clear368.",
     "target_rgb": [
       252,
       252,
@@ -112,7 +112,7 @@
     "order": "after title and captions"
   },
   "impact": {
-    "observed": "Scene-only black/gray anime impact589–597 with expanding radial wedges; normal scene returns598. Title remains full-color and unflashed. Gray plateau RGB~210. Repeated pairs589/590,592/593,595/596.",
+    "observed": "Scene-only black/gray anime impact589\u2013597 with expanding radial wedges; normal scene returns598. Title remains full-color and unflashed. Gray plateau RGB~210. Repeated pairs589/590,592/593,595/596.",
     "threshold": 78,
     "vertical_bias": 145,
     "light_value": 210,

@@ -198,9 +198,15 @@ def flash_filters(spec):
     """After typography, wash all pixels, including title/captions, at measured frames."""
     value = spec['renovation_flash']['target_rgb'][0]
     color = f'0x{value:02x}{value:02x}{value:02x}'
-    return ','.join(
+    filters = ','.join(
         f"drawbox=x=0:y=0:w=iw:h=ih:color={color}@{alpha:.9f}:t=fill:enable='eq(n,{int(frame)-1})'"
         for frame, alpha in spec['renovation_flash']['alpha'].items() if alpha > 0)
+    # The preceding overlay/ASS chain normally supplies YUV420. drawbox blends
+    # a shared chroma sample once for each covered luma pixel in that format:
+    # a 2/3 white wash nearly removes all colour instead of retaining 1/3.
+    # Packed RGB gives each pixel one blend, preserving the measured alpha and
+    # pale yellow title/red hoodie. Empty excerpt ranges need no conversion.
+    return 'format=rgb24,' + filters if filters else ''
 
 
 def stream_frames(picture_master, sink, processor, frame_count=599, fps=24):

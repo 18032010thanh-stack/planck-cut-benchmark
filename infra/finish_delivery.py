@@ -61,6 +61,17 @@ def main():
     finish['run_id'] = plan.get('run_id')
     finish['original_reference_sha256'] = audio_manifest['source_sha256']
     finish['source_audio_manifest_sha256'] = sha(audio_manifest_path)
+    finish['postproduction_source_hashes'] = {
+        path: sha(path) for path in (
+            'infra/finish_delivery.py',
+            'shared/finish_video.py',
+            'shared/tools/post_effects.py',
+            'shared/reference_effects.json',
+            'shared/reference_spec.json',
+            'shared/fonts/LuckiestGuy-Regular.ttf',
+            'shared/fonts/Montserrat_700Bold.ttf',
+        )
+    }
     finish['visual_review'] = 'PENDING_DIRECT_THREE_ROUND_QA'
     output.with_suffix('.receipt.json').write_text(json.dumps(finish, indent=2) + '\n')
     report['finished_video'] = {'path': output.name, 'sha256': sha(output),

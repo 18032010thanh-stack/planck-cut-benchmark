@@ -87,5 +87,76 @@
       ],
       "final_quality_status": "GLOBAL_FINAL_QA_PENDING"
     }
+  },
+  "full_candidate_authorizations": {
+    "r03-full-candidate-c00a-01": {
+      "authorized": true,
+      "source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+      "new_frame_ranges": [
+        [
+          69,
+          69
+        ],
+        [
+          185,
+          314
+        ],
+        [
+          366,
+          366
+        ]
+      ],
+      "reused_frame_ranges": [
+        [
+          1,
+          68
+        ],
+        [
+          70,
+          184
+        ],
+        [
+          315,
+          365
+        ],
+        [
+          367,
+          599
+        ]
+      ],
+      "user_instruction": "Latest user phase change conveyed by root: independent passed scenes must be produced immediately and remaining corrections proceed in parallel, with no more microprobes or waiting for an invented global foundation PASS. Produce one complete599-frame native candidate from132 corrected-source pictures plus467 verified ready pictures, then perform three full visual/motion/effect/audio QA rounds before final promotion.",
+      "evidence": [
+        {
+          "path": "qa/r03/final_candidate_evidence/think69_rear_view_integrated.json",
+          "sha256": "6e01468c57ebeb6a7a57916511811675ea86a9e0f5866f88f55e867e8c83de30"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/think69_rear_view_native.json",
+          "sha256": "22a9eb2553f573a30bf200ad7240b5cdd8691d7299b9d9ac5266d5c06d42accc"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/push_exterior_303_305_native.json",
+          "sha256": "d177a03431d28d3fe18bd3c347480ffb0e846ab6b502e002bb4e56ea2c54192b"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/last_batch_body_clearance_candidates.json",
+          "sha256": "5792445619ef3f152cf5de51eee3a569ea4360a486a362d8e90892872e223cf9"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/round3_actual_root.json",
+          "sha256": "3e87c4b938aa3ec3f9d8b8c79fad1499f10bfd0b2ddd590b142a26bdad5c0ab2"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/render_artifact_verification_risk04.json",
+          "sha256": "249b62b7877828f13dd340ab32ce578a3aedd3d8a3e1cd709f1ed1dd92415475"
+        },
+        {
+          "path": "qa/r03/final_candidate_evidence/final_candidate_native_snapshot.json",
+          "sha256": "b720a64fa9d8968fcf21d0647f9c22096fe4810f989637fcd69023c64637255a"
+        }
+      ],
+      "new_corrections_actual_visual_status": "PENDING_PRODUCTION_IMAGES",
+      "final_qa_status": "PENDING_THREE_ROUNDS"
+    }
   }
 }

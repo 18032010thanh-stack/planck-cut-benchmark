@@ -1,0 +1,49 @@
+--- a/V2/foundation/art_v3/poses.py
++++ b/V2/foundation/art_v3/poses.py
+@@ -210,8 +210,36 @@
+             x,y=d.root[name];d.root[name]=[bx+(x-ax)*sx,by+(y-ay)*sy]
+     if 'grip_canvas_anchors' in d.root:
+         old=list(d.root['grip_canvas_anchors']);d.root['grip_canvas_anchors']=[v for i in range(0,len(old),2) for v in (bx+(old[i]-ax)*sx,by+(old[i+1]-ay)*sy)]
+     return d
++
++def _rear_think_head69(d):
++    """Authored raised rear/right head for the one-frame thinking action.
++
++    These final-canvas contours are drawn after the legacy body placement.
++    They are not a compressed/mirrored copy of the ordinary rear head. The
++    lower, tilted hairline exposes the rear skull and a narrower neck, while
++    the existing hand, sleeve, torso, hood and trajectory remain untouched.
++    """
++    replaced={'rear neck','rear hair and nape','rear crown side plane',
++              'rear lower head','rear visible ear'}
++    for ob in list(d.layers):
++        if ob.get('shape_label') in replaced:
++            d.layers.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
++    group='S05 thinking rear head69';pivot=(104.5,630)
++    def sh(n,p,c,l,ink=0):return d.shape('S05 think69 '+n,p,c,l,group,pivot,outline=ink)
++    def st(n,p,l,width):return d.stroke('S05 think69 '+n,p,l,width,group,pivot)
++    sh('narrow connected neck','M 90 678 L 132 677 L 140 716 L 119 722 L 78 716 L 82 693 Z','skin',4,3)
++    sh('raised rear crown','M 43 584 L 56 557 C 78 549 101 549 126 550 L 148 557 L 166 576 L 165 622 C 135 633 100 638 60 638 L 49 625 Z','hair',15,3.4)
++    sh('near crown side plane','M 43 584 L 56 557 L 80 553 L 86 578 L 83 619 L 60 638 L 49 625 Z','hair_shade',16)
++    sh('rear skull and nape','M 60 637 C 100 637 135 632 165 621 L 170 643 C 174 652 175 665 169 678 L 160 690 L 128 694 L 98 688 C 79 686 57 685 51 668 L 50 651 Z','skin',17,3.3)
++    sh('side ear','M 164 634 C 171 631 174 639 173 650 L 170 665 L 165 668 L 162 658 Z','skin',18,1.7)
++    st('ear folded inner','M 168 639 C 171 641 169 648 166 650',18.2,.85)
++    d.root['head_view']='rear_right_raised_think69'
++    d.root['head_view_method']='Independent raised rear/right crown, sloped hairline, skull/nape and narrow neck in final canvas units; no rotation, mirroring, warp or nonuniform scale'
++    d.root['head_gaze_target']='villa above the street while near fingers touch the side of the cheek'
++    d.root['head_support_canvas']=[104.5,600,113,680,110,708,167,665]
++
+ 
+ def rear_hero(scene,depth,frame=45,small=True,work=False):
+     d=new_drawing(scene,'HERO REAR '+str(frame),frame,depth);s,line=tools(d)
+     # Head and shoulder volumes are drawn for a rear three-quarter view. The
+@@ -297,8 +325,9 @@
+     box=(15,548,177,495)if small else(-113,344,250,784)
+     # Same nominal API box as the inherited S03 camera pullback; actual legs
+     # extend out of this medium-shot crop and their true sole remains defined.
+     remap_drawing(d,(182,325,191,674),box)
++    if small and frame==69:_rear_think_head69(d)
+     d.root['authored_layer_count']=len(d.layers);return d
+ 
+ def rear_high_view(scene,depth,frame=423):
+     """S15: high rear three-quarter, leaning at the doorway's foreground pier.

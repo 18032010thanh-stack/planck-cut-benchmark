@@ -1,0 +1,97 @@
+{
+  "status": "FULL_CANDIDATE_GUARD_VALIDATION_PASS_NO_RENDER",
+  "source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "decision": {
+    "scope_file": "shared/production_scope.json",
+    "scope_sha256": "9f4cc4409b3f03a2c1b7b25fdd27f4267101df687cd7fda159b8ec620a6cee1d",
+    "active_variants": [
+      "V2"
+    ],
+    "custom_geometry_allowed": true,
+    "new_render_jobs_authorized": true,
+    "mode": "V2_FULL_CANDIDATE_PRODUCTION",
+    "candidate_id": "r03-full-candidate-c00a-01",
+    "frame_count": 599,
+    "new_frame_count": 132,
+    "reused_frame_count": 467,
+    "global_final_video_ready": false,
+    "final_qa_status": "PENDING_THREE_ROUNDS",
+    "required_source_ids": {
+      "V2": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9"
+    },
+    "evidence": [
+      {
+        "path": "qa/r03/final_candidate_evidence/think69_rear_view_integrated.json",
+        "sha256": "6e01468c57ebeb6a7a57916511811675ea86a9e0f5866f88f55e867e8c83de30"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/think69_rear_view_native.json",
+        "sha256": "22a9eb2553f573a30bf200ad7240b5cdd8691d7299b9d9ac5266d5c06d42accc"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/push_exterior_303_305_native.json",
+        "sha256": "d177a03431d28d3fe18bd3c347480ffb0e846ab6b502e002bb4e56ea2c54192b"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/last_batch_body_clearance_candidates.json",
+        "sha256": "5792445619ef3f152cf5de51eee3a569ea4360a486a362d8e90892872e223cf9"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/round3_actual_root.json",
+        "sha256": "3e87c4b938aa3ec3f9d8b8c79fad1499f10bfd0b2ddd590b142a26bdad5c0ab2"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/render_artifact_verification_risk04.json",
+        "sha256": "249b62b7877828f13dd340ab32ce578a3aedd3d8a3e1cd709f1ed1dd92415475"
+      },
+      {
+        "path": "qa/r03/final_candidate_evidence/final_candidate_native_snapshot.json",
+        "sha256": "b720a64fa9d8968fcf21d0647f9c22096fe4810f989637fcd69023c64637255a"
+      }
+    ]
+  },
+  "negative_cases": [
+    {
+      "case": "wrong_id",
+      "rejected": true,
+      "reason": "This full candidate lacks explicit current user authorization"
+    },
+    {
+      "case": "claim_final",
+      "rejected": true,
+      "reason": "Full candidate production retains the exact native599/24/1080x1920/32 profile"
+    },
+    {
+      "case": "fake_QA_PASS",
+      "rejected": true,
+      "reason": "Producing the candidate cannot grant visual/audio/final PASS"
+    },
+    {
+      "case": "lower_samples",
+      "rejected": true,
+      "reason": "Full candidate production retains the exact native599/24/1080x1920/32 profile"
+    },
+    {
+      "case": "missing_new_frame",
+      "rejected": true,
+      "reason": "Full candidate must request599 and render exactly the authorized corrective scope"
+    },
+    {
+      "case": "missing_reuse_proof",
+      "rejected": true,
+      "reason": "Candidate reuse must name the exact reviewed leaf-origin frame ranges"
+    },
+    {
+      "case": "mix_partition",
+      "rejected": true,
+      "reason": "A full candidate is distinct from a partial production partition"
+    },
+    {
+      "case": "wrong_scene_source",
+      "rejected": true,
+      "reason": "Visual gate belongs to a different scene/source revision; do not carry approval forward silently"
+    }
+  ],
+  "global_graphics_audio_final_PASS_created": false,
+  "native_render_invoked": false
+}

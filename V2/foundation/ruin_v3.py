@@ -526,7 +526,11 @@ def build_ruin(shell):
     # The near reference machine has a rounded cast housing, ribbed base,
     # four circular controls and a side handwheel: distinct functional forms.
     machine_parts=[];before=set(bpy.data.objects)
-    box('V2 near engine cast base',(2.25,8.8,.31),(1.65,1.45,.26),steel,.05)
+    # A low cast foot supports the body without protruding into the operator's
+    # kneeling floor area. BottomZ .18 is unchanged; topZ .325 exactly meets
+    # the block underside. The old .26m slab hid both shoe contours atF299.
+    # Keep the block, cooling ribs, grips and rigid engine stage unchanged.
+    box('V2 near engine cast base',(2.25,8.85,.2525),(1.45,1.18,.145),steel,.025)
     box('V2 near engine block',(2.25,8.85,.75),(1.25,1.10,.85),steel,.12)
     rod('V2 near engine rounded upper housing',(1.66,8.85,1.23),(2.84,8.85,1.23),.35,steel,40)
     for i in range(6):box('V2 near engine cooling rib',(1.74+i*.20,8.18,.70),(.045,.15,.74),steel,.012)

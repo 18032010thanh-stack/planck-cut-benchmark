@@ -66,6 +66,11 @@ def character_placement(frame):
         return opening_actor_placement('S05',frame)
     if 185<=frame<=199:
         return {'hero':{'depth_m':1.85}}
+    if 312<=frame<=314:
+        # Keep the entire kneel drawing uniform and grounded in front of the
+        # stationary flywheel. Source-sized offset clears head/knee contours;
+        # the same prop and its verified308/309 contacts remain unchanged.
+        return {'hero':{'offset_px':(0,8)}}
     if 335<=frame<=338:
         return {'hero':{'ground_z':4.8,'support_beam_y':9.25}}
     if 341<=frame<=342:

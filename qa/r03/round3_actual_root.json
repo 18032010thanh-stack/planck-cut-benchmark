@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "reviewer": "root",
+  "review_type": "TARGETED_ACTUAL_RISK04_REVIEW_NOT_FINAL_GATE",
+  "run_id": 49091680447,
+  "source_id": "d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2",
+  "observations": [
+    {
+      "frame": 540,
+      "result": "TARGETED_COMPOSITION_PASS",
+      "evidence": "DREAM_HOUSE_V2_R03_QA3_F0540.jpg",
+      "findings": "Car foreground lower-left and chair right restored. Rack, bench and bed remain legible; no silhouette clipping or scene deformation.",
+      "residual": "Car front crop narrower and overhead wall light stronger than exact reference."
+    },
+    {
+      "frame": 366,
+      "result": "TARGETED_POSE_PASS_POST_PENDING",
+      "evidence": "DREAM_HOUSE_V2_R03_QA3_F0366.jpg",
+      "findings": "Right front knee, trailing left lower leg, raised near hand and chest-level gesture correct relative to prior standing pose. Environment raw geometry coherent.",
+      "qualification": "Source pose under strong flash cannot establish hand-machine contact; no machine-contact PASS claimed. Finished flash chroma defect separately under correction."
+    },
+    {
+      "frame": 599,
+      "result": "TARGETED_FINAL_STEP_MOTION_PASS",
+      "evidence": "r03_motion_review_risk04/finished/V2_F0582_F0599_FINISHED_DIAGNOSTIC.mp4",
+      "findings": "Actual 598 to599 changes torso, knees, planted shoes and hand position together. Both palms remain joined, neck and wrist contours connected. Final one-frame step matches source event order.",
+      "reuse": "582-598 retain original Risk02 receipts; immutable Risk04 diagnostic plan with audited unchanged-range proof."
+    },
+    {
+      "frames": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "result": "TARGETED_S05_MOTION_PASS",
+      "evidence": "r03_motion_review_risk04/finished/V2_F0069_F0085_FINISHED_DIAGNOSTIC.mp4",
+      "findings": "Inspected all17 actual frames. Cheek gesture only69, then cross-arm rear stance with visible fingers. Actor translates without height/width warping. Fast pan and blurred left shift79 correspond to source; body steadies80-85. No frozen THINK pose through entire shot.",
+      "residual": "Source hood/shoulder contour, building fine details, foliage shadows and paving reflectance remain approximation differences."
+    },
+    {
+      "frame": 220,
+      "result": "TARGETED_CAR_ORIENTATION_PASS",
+      "findings": "Native wreck now seen in source-like longitudinal orientation; rubble uses distinct broken material rather than smooth repeated balls. No new clipping from rigid engine move.",
+      "residual": "Main engine more cropped at right, room less hazy and vehicle silhouettes remain asset approximations."
+    },
+    {
+      "frame": 299,
+      "result": "FAIL_SOLE_OCCLUSION",
+      "findings": "New bent-front-knee projection improves pose, but engine plinth hides the middle of the visible rear sole and both low feet, leaving a detached white fragment below. Wrist distance22/24mm is insufficient evidence of full body clearance.",
+      "action": "Physically resize grounded engine base to fit casting, preserve body/ribs/grips, and verify shoe/head contour samples against actual mesh before another actual picture."
+    },
+    {
+      "frame": 305,
+      "result": "TARGETED_DOWNWARD_HEAD_PASS",
+      "findings": "Downward left three-quarter facial axis now coherent, connected neck and supported braced legs. Car-side grip is partially offscreen as in source.",
+      "residual": "Source head tilt and expression differ slightly; foreground car contour not identical.",
+      "overall_interaction_result": "FAIL_SLEEVES_HIDDEN_BY_OUTER_CAR_PANEL",
+      "qualification": "Targeted head PASS does not approve full action. Actual Risk04 sleeves were largely hidden; fresh diagonal sleeves/palms and exterior-depth binding now await production review."
+    },
+    {
+      "frame": 314,
+      "result": "FAIL_WORK_SILHOUETTE_OCCLUSION",
+      "findings": "Stationary wheel stand crosses front wrist/knee and wheel edge crosses head contour. Single head-center ray did not capture full contour occlusion.",
+      "action": "Preserve validated flywheel308/309 contacts and stationary prop; solve source-grounded floor-work actor placement312-314 instead of per-frame prop teleport."
+    },
+    {
+      "frame": 321,
+      "result": "TARGETED_CAST_MATERIAL_AND_POSE_PASS",
+      "findings": "Dark cast-metal low housing, rightward kneel, trailing foot and hands at casing read correctly. The19/16mm measured mesh distances agree with image contact.",
+      "residual": "Housing broader/blockier and environment cooler/cleaner than reference.",
+      "qualification": "Near relaxed hand is less visible behind the casing than reference. Center-distance evidence does not establish all hand contours visible; assess residual in full context."
+    },
+    {
+      "frame": 366,
+      "result": "TARGETED_FINISHED_FLASH_PASS",
+      "findings": "Root viewed corrected actual finished366: pale yellow title, pale red hoodie, brown machinery and caption all remain visible under white wash.",
+      "post_source_sha256": "9563e2cff94807dbbc388aecc50fefded10ce0e9179ae15df444e868c2639a0c",
+      "evidence": "qa/r03/flash_chroma_native_validation.json",
+      "qualification": "All nonflash pixels not asserted identical; RGB/YUV roundtrip is documented separately. Full599 effects/motion integration still pending."
+    },
+    {
+      "frames": [
+        141,
+        147,
+        152,
+        153,
+        156,
+        161
+      ],
+      "result": "DISSOLVE_ENVIRONMENT_TIMING_TARGETED_PASS_OLD_HAND_SOURCE",
+      "findings": "Direct source vs GitHub old3a comparison shows hero fades in first, environment fades to park second, fully park at161; no reference image pixels used. Warehouse camera continues beyond154.",
+      "evidence": "r03_motion_review_risk03/finished/V2_F0141_F0161_FINISHED_DIAGNOSTIC.mp4",
+      "qualification": "Old3a RELAXED fingers are superseded. This does not approve corrected-hand auxiliary sequence; Risk04 full native aux still pending."
+    },
+    {
+      "frames": [
+        141,
+        147,
+        151,
+        152,
+        156,
+        161
+      ],
+      "result": "CURRENT_RISK04_DISSOLVE_TARGETED_PASS",
+      "evidence": "r03_motion_review_risk04/finished/V2_F0141_F0161_FINISHED_DIAGNOSTIC.mp4",
+      "video_sha256": "88e7913f24185da630308c04498cccfbc22e441c4bd2c3191a33116bc4b3a51b",
+      "findings": "Current isolated hero first fades over the continuing warehouse camera, then park fades in behind opaque hero; clean relaxed palms remain complete. Title remains opaque and full park is established161. Native source/time anchors compared directly.",
+      "qualification": "This is transition/hand-layer acceptance, not a full599-frame review; expression-phase details remain in fullS08motion review."
+    }
+  ],
+  "final_599_frame_review": "PENDING_FULL_CANDIDATE",
+  "foundation_gate": "Historical global quality gate not promoted;69/299/303-305/312-314 corrections native-checked, actual full-production QA pending.",
+  "production_phase": "User explicitly authorized independent ready-range production plus corrected132-frame integration; historical targeted findings remain bound to their original source."
+}
