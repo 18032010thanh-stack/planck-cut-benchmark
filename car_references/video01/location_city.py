@@ -187,14 +187,44 @@ def _near_wall():
         C.box('Sale owner-side square pier', (5.34,yy,top/2), (.28,.55,top), cream, .012)
 
 
+def _reaction_white_tower():
+    """The observed flat white slab in S24, without invented tiered floors.
+
+    Its vertical right edge and one narrow seam are measured in F606. Depth
+    and unseen side extents are inferred; the complete closed volume remains
+    fixed in the shared street, rather than following the camera.
+    """
+    yaw=.13449522494792854
+    corner=(-13.264688481115247,110.,.14)
+    center=(-31.049794689874844,114.65725210216719,40.14)
+    seam_center=(-19.119437101551,109.17750829892596,40.14)
+    white=_stucco('Sale reaction flat white tower plaster',(.70,.69,.65),38,.008)
+    recessed=_stucco('Sale reaction tower narrow recess',(.40,.39,.35),38,.005)
+    body=C.box('Sale reaction observed flat white tower',center,(34,14,80),white,.008)
+    body.rotation_euler.z=yaw
+    seam=C.box('Sale reaction tower single vertical seam',seam_center,(.20,.07,80),recessed)
+    seam.rotation_euler.z=yaw
+    body['reference_role']='S24 flat white left tower; source F598/F606, no projecting floor stack'
+    body['native_geometry_status']='CANDIDATE_PENDING_SAME_FRAME_GITHUB_QA'
+    return {
+        'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA',
+        'reference_frames':[598,606],
+        'observed_shape':'flat white slab, narrow vertical seam, top outside frame',
+        'superseded_shape':'generic office-tower projecting repeated floors',
+        'source_pin_native_pixels':{'right_edge_at_y520':[228,520],'seam_at_y520':[106,520]},
+        'world_front_right_corner':list(corner),'world_center':list(center),
+        'dimensions_m':[34,14,80],'yaw_radians':yaw,
+        'depth_and_unseen_extent':'inferred; fixed world closed architecture',
+    }
+
+
 def _tower_exteriors():
-    """Sourced detailed volumes plus source-specific visible teal plinth."""
+    """Sourced departure towers and source-specific reaction architecture."""
     C.import_asset('office-tower', (-31,-45,.14), height=56, yaw=math.pi/2,
                    name='Sale departure white window-grid tower')
     C.import_asset('korean-apartment-tower', (-44,-72,.14), height=71,
                    name='Sale departure distant vertical apartment tower')
-    C.import_asset('office-tower', (-18,110,.14), height=80, yaw=math.pi/2,
-                   name='Sale reaction distant white tower')
+    reaction_tower=_reaction_white_tower()
     C.import_asset('korean-apartment-tower', (12.7,53,.14), height=49, yaw=math.pi/2,
                    name='Sale reaction right light tower')
     white = _stucco('Sale white boundary wall', (.67,.69,.65), 34, .016)
@@ -210,6 +240,7 @@ def _tower_exteriors():
     glazing = C.mat('Sale distant shaded low windows', (.23,.28,.28), .46)
     for x in (-18,-14,-10,-6,-2):
         C.box('Sale far intersection window', (x,57.42,1.65), (2.6,.05,1.25), glazing)
+    return reaction_tower
 
 
 def _signal_mast(x, y, height, arm_x, front=True):
@@ -330,7 +361,7 @@ def build_city_sale():
     _road_and_walk()
     _pink_facade()
     _near_wall()
-    _tower_exteriors()
+    reaction_tower=_tower_exteriors()
     _palms_and_garden()
     traffic=_traffic(frame)
     bpy.context.scene['city_sale_geometry_status']='CANDIDATE_PENDING_GITHUB_CAMERA_QA'
@@ -345,6 +376,7 @@ def build_city_sale():
         'curb_x':CURB_X,
         'sidewalk_top_z':SIDEWALK_Z,
         'traffic_objects':traffic,
+        'reaction_tower_diagnostics':reaction_tower,
         'reference_evidence_frames':[410,438,475,483,515,534,598],
         'quality_status':'CANDIDATE_PENDING_GITHUB_CAMERA_QA',
     }

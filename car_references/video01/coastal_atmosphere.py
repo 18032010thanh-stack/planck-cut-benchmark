@@ -47,35 +47,46 @@ def setup_coastal_atmosphere(common,progress):
     bpy.context.scene.world=world;n=world.node_tree.nodes;l=world.node_tree.links;n.clear()
     output=n.new('ShaderNodeOutputWorld');coords=n.new('ShaderNodeTexCoord')
     split=n.new('ShaderNodeSeparateXYZ');l.new(coords.outputs['Generated'],split.inputs[0])
-    # Source-visible yellow -> orange/purple progression. Cloud shape comes
-    # from the verified photograph; the directional grades are native nodes.
-    warm=_ramp(n,[(0.,(2.5,1.55,.64)),(.12,(1.7,1.03,.36)),
-                  (.40,(.78,.49,.18)),(1.,(.42,.29,.13))])
-    dusk=_ramp(n,[(0.,(.34,.015,.15)),(.035,(1.7,.19,.009)),
-                  (.14,(.65,.28,.19)),(.30,(.24,.25,.44)),(1.,(.10,.15,.32))])
-    l.new(split.outputs['Z'],warm.inputs[0]);l.new(split.outputs['Z'],dusk.inputs[0])
-    mixing=n.new('ShaderNodeMixRGB');mixing.inputs[0].default_value=max(0,min(1,(progress-.55)/.37))
-    l.new(warm.outputs[0],mixing.inputs[1]);l.new(dusk.outputs[0],mixing.inputs[2])
-    hdr=common.ASSETS/'sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr'
-    env=n.new('ShaderNodeTexEnvironment');env.image=bpy.data.images.load(str(hdr),check_existing=True)
-    mapping=n.new('ShaderNodeMapping');mapping.inputs['Rotation'].default_value.z=1.25+.08*progress
-    l.new(coords.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs['Vector'],env.inputs['Vector'])
-    cap=n.new('ShaderNodeVectorMath');cap.operation='MINIMUM';cap.inputs[1].default_value=(1.2,1.2,1.2)
-    l.new(env.outputs['Color'],cap.inputs[0])
-    bw=n.new('ShaderNodeRGBToBW');l.new(cap.outputs[0],bw.inputs['Color'])
-    # Keep actual clouds bright, rather than multiplying every cloud by dark
-    # brown. This does not manufacture a reference-shaped cloud mask.
-    clouds=n.new('ShaderNodeMapRange');clouds.clamp=True
-    clouds.inputs['From Min'].default_value=.15;clouds.inputs['From Max'].default_value=.85
-    clouds.inputs['To Min'].default_value=0;clouds.inputs['To Max'].default_value=.55
-    l.new(bw.outputs[0],clouds.inputs['Value'])
-    cloud_color=n.new('ShaderNodeMixRGB');cloud_color.inputs[2].default_value=(2.8,2.25,1.55,1)
-    l.new(clouds.outputs['Result'],cloud_color.inputs[0]);l.new(mixing.outputs[0],cloud_color.inputs[1])
-    if progress>.55:
-        k=min(1,(progress-.55)/.37)
-        cloud_color.inputs[2].default_value=(2.8*(1-k)+.37*k,2.25*(1-k)+.35*k,1.55*(1-k)+.48*k,1)
+    # Sparse colour parameters use the exact pinned AgX display transform.
+    # Cloud detail modulates radiance instead of mixing a neutral bright
+    # colour into the whole low sky, which erased the orange/magenta bands.
+    from .coastal_palette import palette_for_frame
+    native_palette=palette_for_frame(state['frame'])
+    altitude=_ramp(n,native_palette)
+    l.new(split.outputs['Z'],altitude.inputs[0])
+    cloud_masks=[]
+    for filename,rotation in [
+        ('kloofendal_48d_partly_cloudy_puresky_2k.hdr',1.25+.08*progress),
+        ('belfast_sunset_puresky_2k.hdr',1.25+.10*progress)]:
+        env=n.new('ShaderNodeTexEnvironment')
+        env.image=bpy.data.images.load(str(common.ASSETS/'sky'/filename),check_existing=True)
+        mapping=n.new('ShaderNodeMapping');mapping.inputs['Rotation'].default_value.z=rotation
+        l.new(coords.outputs['Generated'],mapping.inputs['Vector'])
+        l.new(mapping.outputs['Vector'],env.inputs['Vector'])
+        hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV'
+        l.new(env.outputs['Color'],hsv.inputs[0])
+        mask=n.new('ShaderNodeMapRange');mask.clamp=True
+        mask.inputs['From Min'].default_value=.12
+        mask.inputs['From Max'].default_value=.53
+        mask.inputs['To Min'].default_value=1
+        mask.inputs['To Max'].default_value=0
+        l.new(hsv.outputs[1],mask.inputs['Value']);cloud_masks.append(mask)
+    cloud_mix=n.new('ShaderNodeMixRGB')
+    dusk_mix=max(0,min(1,(progress-.55)/.30))
+    cloud_mix.inputs[0].default_value=dusk_mix
+    l.new(cloud_masks[0].outputs['Result'],cloud_mix.inputs[1])
+    l.new(cloud_masks[1].outputs['Result'],cloud_mix.inputs[2])
+    cloud_value=n.new('ShaderNodeRGBToBW');l.new(cloud_mix.outputs[0],cloud_value.inputs[0])
+    radiance=n.new('ShaderNodeMapRange');radiance.clamp=True
+    radiance.inputs['To Min'].default_value=.67+.16*dusk_mix
+    radiance.inputs['To Max'].default_value=1.27-.12*dusk_mix
+    l.new(cloud_value.outputs[0],radiance.inputs['Value'])
+    shaped=n.new('ShaderNodeMixRGB');shaped.blend_type='MULTIPLY'
+    shaped.inputs[0].default_value=1
+    l.new(altitude.outputs[0],shaped.inputs[1]);l.new(radiance.outputs['Result'],shaped.inputs[2])
     camera_bg=n.new('ShaderNodeBackground');camera_bg.name='S16 camera sky'
-    camera_bg.inputs['Strength'].default_value=.72;l.new(cloud_color.outputs[0],camera_bg.inputs['Color'])
+    camera_bg.inputs['Strength'].default_value=1
+    l.new(shaped.outputs[0],camera_bg.inputs['Color'])
     # The physical atmosphere and SUN share the actual solar vector. Previous
     # R05 Nishita azimuth was unrelated, and its -4deg sky went nearly black.
     sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=False
@@ -96,11 +107,16 @@ def setup_coastal_atmosphere(common,progress):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5.2,location=state['position'])
     disc=bpy.context.object;disc.name='S16 single observed moving solar disc';disc.visible_shadow=False
     disc.data.materials.append(common.mat('S16 warm solar emission',(1,.74,.38),1,emission=60))
-    proof={'schema':'S16_COHERENT_SUN_R06','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    proof={'schema':'S16_COHERENT_SUN_SPARSE_COLOR_R06B','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'measured_centres_native_px':SOLAR_OBSERVATIONS,'fitted_native_pixel':state['solar_pixel_candidate'],
         'world_solar_position':list(state['position']),'elevation_degrees':math.degrees(state['elevation']),
         'azimuth_degrees':math.degrees(state['azimuth']),'sun_strength':sun.energy,
         'dusk_ambient_mix':night_mix,'single_sun_disk':True,'camera_and_car_unchanged':True,
-        'reference_pixels_used':False,'status':'CANDIDATE_PENDING_F300_F309_F329_AND_CONTINUOUS_QA'}
+        'reference_pixels_used':False,'reference_textures_used':False,
+        'palette_source':'Sparse observed RGB, numeric Blender4.3.2 AgX inversion',
+        'palette_keys':[300,309,316,324,329],'cloud_mask':'HSV saturation, bounded luminance modulation',
+        'late_cloud_asset':'Belfast Sunset Pure Sky / CC0',
+        'previous_failure_removed':'neutral HDR-brightness cloud mix washing out dusk chroma',
+        'status':'CANDIDATE_PENDING_F300_F309_F329_AND_CONTINUOUS_QA'}
     bpy.context.scene['coastal_atmosphere_diagnostics_json']=json.dumps(proof,sort_keys=True)
     return world

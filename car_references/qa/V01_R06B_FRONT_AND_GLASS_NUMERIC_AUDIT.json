@@ -1,0 +1,292 @@
+{
+  "status": "NUMERIC_CANDIDATE_REQUIRES_GITHUB_CANARY",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "baseline_vehicle_sha256": "90d996d72d663233699e2a37c51516579159ee34d4da06426a972ae08007d0c3",
+  "vehicle_sha256": "4461cd0065b93c0f9435b4d712d9de57eee069422d98f25235ae46e001ff55c6",
+  "changed_existing_functions": [
+    "_thin_glass",
+    "_clean_intake_position",
+    "_adapt_clean_front_intake",
+    "_clean_front_optics",
+    "_clean_splitter",
+    "build_vehicle"
+  ],
+  "new_functions": [
+    "_align_clean_intake_grille"
+  ],
+  "body": {
+    "vertices": 553,
+    "faces": 771,
+    "changed_vertices": 374,
+    "bounds_before": [
+      [
+        -0.8430304527282715,
+        -2.246054172515869,
+        0.15864373743534088
+      ],
+      [
+        0.8425669074058533,
+        -1.7889964580535889,
+        0.5238023996353149
+      ]
+    ],
+    "bounds_after": [
+      [
+        -0.8430304527282715,
+        -2.246054172515869,
+        0.15864373743534088
+      ],
+      [
+        0.8425669074058533,
+        -1.7889964580535889,
+        0.5238023996353149
+      ]
+    ],
+    "minimum_jacobian": 0.3447478740396468,
+    "jacobian_samples": 3637,
+    "max_displacement_m": 0.1138239450467916,
+    "opposed_before": 0,
+    "opposed_after": 0,
+    "face_area_ratio_range": [
+      0.2670992059185095,
+      4.42838991033496
+    ]
+  },
+  "grille": {
+    "vertices": 9752,
+    "faces": 5644,
+    "minimum_sampled_jacobian": 0.4321927676220844,
+    "bounds_before": [
+      [
+        -0.34609633684158325,
+        -2.146012544631958,
+        0.23888486623764038
+      ],
+      [
+        0.346096396446228,
+        -2.076181173324585,
+        0.40297240018844604
+      ]
+    ],
+    "bounds_after": [
+      [
+        -0.341144211859602,
+        -2.146012544631958,
+        0.34118253171502677
+      ],
+      [
+        0.34114430011654456,
+        -2.076181173324585,
+        0.47563658070876613
+      ]
+    ],
+    "opposed_before": 3,
+    "opposed_after": 3,
+    "face_area_ratio_range": [
+      0.4370481360272976,
+      2.0744900042092227
+    ]
+  },
+  "halo_surface_binding": [
+    {
+      "source_component": 0,
+      "radius": 0.0505,
+      "surface_samples": 0,
+      "surface_offset_range": null,
+      "clearance_range": null
+    },
+    {
+      "source_component": 0,
+      "radius": 0.033,
+      "surface_samples": 192,
+      "surface_offset_range": [
+        0.016767667837247372,
+        0.03235153207730875
+      ],
+      "clearance_range": [
+        0.0003499999999999254,
+        0.00035000000000009595
+      ]
+    },
+    {
+      "source_component": 1,
+      "radius": 0.0505,
+      "surface_samples": 0,
+      "surface_offset_range": null,
+      "clearance_range": null
+    },
+    {
+      "source_component": 1,
+      "radius": 0.033,
+      "surface_samples": 192,
+      "surface_offset_range": [
+        0.01649794556113617,
+        0.03492228073341524
+      ],
+      "clearance_range": [
+        0.000349999999999914,
+        0.00035000000000011845
+      ]
+    },
+    {
+      "source_component": 2,
+      "radius": 0.0485,
+      "surface_samples": 0,
+      "surface_offset_range": null,
+      "clearance_range": null
+    },
+    {
+      "source_component": 3,
+      "radius": 0.0485,
+      "surface_samples": 0,
+      "surface_offset_range": null,
+      "clearance_range": null
+    }
+  ],
+  "halo_opposed_quads": 0,
+  "splitter": {
+    "source_edge_ids": [
+      853,
+      658,
+      687,
+      719,
+      708,
+      388,
+      407,
+      404,
+      381,
+      356,
+      357
+    ],
+    "profile_points": [
+      [
+        -0.7708795666694641,
+        -1.8418209552764893,
+        0.16029740869998932
+      ],
+      [
+        -0.728864848613739,
+        -1.9809248447418213,
+        0.1686648279428482
+      ],
+      [
+        -0.634456992149353,
+        -2.0753333568573,
+        0.17716381737624037
+      ],
+      [
+        -0.47167814835821215,
+        -2.1483561992645264,
+        0.19111563026438
+      ],
+      [
+        -0.20101912511385997,
+        -2.180469512939453,
+        0.18824207805942178
+      ],
+      [
+        5.529876297620604e-08,
+        -2.18987774848938,
+        0.18828566211812964
+      ],
+      [
+        0.35342136960024323,
+        -2.1598751544952393,
+        0.18092926400143772
+      ],
+      [
+        0.5536373853683472,
+        -2.1082406044006348,
+        0.17912276607557073
+      ],
+      [
+        0.6301190853118896,
+        -2.049593687057495,
+        0.16469576788554435
+      ],
+      [
+        0.7257160544395447,
+        -1.9736864566802979,
+        0.16309884190559387
+      ],
+      [
+        0.7756897211074829,
+        -1.8423058986663818,
+        0.16359326243400574
+      ]
+    ],
+    "max_source_anchor_recovery_error_m": 5.997735067278121e-07,
+    "overhang_m": 0.035,
+    "overlap_m": 0.025,
+    "thickness_m": 0.012,
+    "mesh_vertices": 44,
+    "mesh_faces": 42,
+    "nonmanifold_edges": 0,
+    "bounds": [
+      [
+        -0.8043846307110826,
+        -2.224853628584905,
+        0.1472974086999893
+      ],
+      [
+        0.8084030888562291,
+        -1.8334178313810252,
+        0.19011563026438
+      ]
+    ]
+  },
+  "thin_sheet_fresnel": [
+    {
+      "abs_incidence_cos": 1,
+      "front": 0.033735943356934604,
+      "back": 0.033735943356934604,
+      "uncorrected_back": 0.03373594335693459
+    },
+    {
+      "abs_incidence_cos": 0.7142740621490551,
+      "front": 0.042708212264623714,
+      "back": 0.042708212264623714,
+      "uncorrected_back": 1.0
+    },
+    {
+      "abs_incidence_cos": 0.6251158623335915,
+      "front": 0.0528726336080359,
+      "back": 0.0528726336080359,
+      "uncorrected_back": 1.0
+    },
+    {
+      "abs_incidence_cos": 0.326271879592414,
+      "front": 0.17388202586676996,
+      "back": 0.17388202586676996,
+      "uncorrected_back": 1.0
+    },
+    {
+      "abs_incidence_cos": 0.20709819782326672,
+      "front": 0.3171861368631699,
+      "back": 0.3171861368631699,
+      "uncorrected_back": 1.0
+    },
+    {
+      "abs_incidence_cos": 0.02,
+      "front": 0.8892886033014425,
+      "back": 0.8892886033014425,
+      "uncorrected_back": 1.0
+    },
+    {
+      "abs_incidence_cos": 0.0001,
+      "front": 0.9994092442307432,
+      "back": 0.9994092442307432,
+      "uncorrected_back": 1.0
+    }
+  ],
+  "preserved": "Exterior body envelope, wheels/rims/contacts, headliner, dirty weathering/damage geometry, repair state geometry, all source licensing, camera transforms. Shared glass has corrected backface behavior on every state.",
+  "actual_canary_required": [
+    52,
+    69,
+    101,
+    258,
+    270,
+    410,
+    466
+  ]
+}

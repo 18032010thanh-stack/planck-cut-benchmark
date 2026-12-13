@@ -483,6 +483,9 @@ def setup_lighting(mode='golden', progress=0):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=10,location=(-549,869,101))
         disc=bpy.context.object;disc.name='Driving memory low sunset disc';disc.visible_shadow=False
         disc.data.materials.append(mat('Driving memory sun luminous disc',(1,.65,.24),1,emission=75))
+    if mode=='golden':
+        from .golden_camera_sky import refine_golden_camera_sky
+        refine_golden_camera_sky(world,bg,ASSETS)
     return world
 
 

@@ -1,8 +1,8 @@
-"""Shot-specific, full-3D surroundings for the observed S01 and S03 cuts.
+"""Shot-specific, full-3D surroundings for the observed lookout cuts.
 
 The original film does not establish every off-camera spatial connection.
-These two layouts are therefore explicit cut-dependent inferences, fitted to
-the supplied F0000/F0052 silhouettes. All objects remain fixed in world space
+The layouts are explicit cut-dependent inferences, fitted to the supplied
+silhouettes. S04/S06 share one fixed roadside layout. All objects remain in world space
 as the production camera moves. No image plane or reference texture is used.
 Other shots, including the calibrated F101 downtown, are not changed.
 """
@@ -20,6 +20,22 @@ ANCHOR_CAMERAS = {
     # S03 remains a fixed F52 anchor. Update only together with its camera fit.
     3: {'frame':52,'location':(-3.611125,-2.812084,.634680),'target':(.243061,-1.790778,.954339),
         'lens':35.,'sensor_height':36.,'shift_y':.050},
+    2: {'frame':28,'location':(2.6,6.5,1.90),'target':(0,.05,1.08),
+        'lens':35.,'sensor_height':36.,'shift_y':0.},
+    4: {'frame':82,'location':(-2.371,.177,1.209),'target':(-.459,-1.492,1.039),
+        'lens':37.,'sensor_height':36.,'shift_y':0.},
+}
+
+# Top silhouettes measured on the supplied frames, with deliberately extended
+# endpoints outside the crop. Depth/elevation are metre-scale inferences;
+# these are mesh ridges, not camera-facing panels or reference textures.
+RIDGE_PROFILES = {
+    2: [(-.35,.383),(0.,.365),(.13,.355),(.245,.349),(.303,.340),
+        (.355,.341),(.405,.349),(.45,.352),(.505,.363),(.57,.371),
+        (.625,.383),(.70,.389),(.77,.398),(.86,.410),(1.,.423),(1.35,.450)],
+    4: [(-.30,.236),(0.,.266),(.08,.280),(.275,.301),(.46,.328),
+        (.52,.338),(.555,.338),(.58,.335),(.65,.345),(.76,.352),
+        (.90,.366),(1.,.378),(1.30,.408)],
 }
 
 
@@ -190,24 +206,252 @@ def _s03(common):
     return records
 
 
+def _interpolate_profile(points,u):
+    for (a,x),(b,y) in zip(points,points[1:]):
+        if u<=b:return x+(y-x)*max(0.,min(1.,(u-a)/(b-a)))
+    return points[-1][1]
+
+
+def _ground_level(shot,distance):
+    # The road/houses descend behind the raised parking terrace. A flat
+    # 1100m slab previously concealed this depth and left an empty plain.
+    edge=24. if shot==2 else 7.2
+    return -.01-.065*max(0.,distance-edge)
+
+
+def _native_ridge(common,shot):
+    import bpy
+    origin,right,_,_,forward=anchor_basis(shot)
+    profile=RIDGE_PROFILES[shot];distance=900. if shot==2 else 850.
+    material=common.mat('Lookout dry brown ridge',(.15,.085,.038),.96)
+    nodes,links=material.node_tree.nodes,material.node_tree.links
+    if not material.get('lookout_ridge_noise'):
+        noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=4.1
+        noise.inputs['Detail'].default_value=3.;noise.inputs['Roughness'].default_value=.65
+        ramp=nodes.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].color=(.070,.040,.019,1)
+        ramp.color_ramp.elements[1].color=(.23,.145,.064,1)
+        links.new(noise.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+        material['lookout_ridge_noise']=True
+    columns=81;rows=49;vertices=[];faces=[]
+    shape=[(70.,0.),(140.,.02),(260.,.10),(420.,.31),(610.,.62),(distance,1.),(1250.,.72)]
+    for row in range(rows):
+        d=70.+(1250.-70.)*row/(rows-1)
+        if row==round((distance-70)/(1250.-70)*(rows-1)):d=distance
+        blend=_interpolate_profile(shape,d)
+        base=_ground_level(shot,d)
+        for col in range(columns):
+            u=profile[0][0]+(profile[-1][0]-profile[0][0])*col/(columns-1)
+            v=_interpolate_profile(profile,u)
+            p=placement_from_top(shot,u,v,distance,base_z=-200.)
+            peak=p['base'][2]+p['height']
+            lateral=_dot(tuple(p['base'][i]-origin[i] for i in range(3)),right)*d/distance
+            height=base+blend*(peak-_ground_level(shot,distance))
+            # Real channels on the facing slope; zero at the observed crest.
+            valley=math.sin(lateral*.041+d*.009)**2
+            envelope=math.sin(math.pi*min(1.,max(0.,(d-70)/(distance-70))))**2 if d<=distance else 0.
+            height-=min(8.,max(0.,peak-base)*.11)*valley*envelope
+            vertices.append(_point((origin[0],origin[1],0),right,forward,lateral,d,height))
+    for row in range(rows-1):
+        for col in range(columns-1):
+            i=row*columns+col;faces.append((i,i+1,i+columns+1,i+columns))
+    obj=_mesh(common,f'S{shot:02d} context measured brown ridgeline',vertices,faces,[0]*len(faces),[material])
+    for face in obj.data.polygons:face.use_smooth=True
+    obj['lookout_context_scope']='S04_S06_SHARED' if shot==4 else 'S02_ONLY'
+    obj['observed_ridge_top_uv']=json.dumps(profile)
+    return {'name':obj.name,'anchor_frame':ANCHOR_CAMERAS[shot]['frame'],
+            'observed_top_uv':profile,'crest_distance_m':distance,
+            'terrain_depth_m':[70.,1250.],'native_vertices':len(vertices),
+            'native_faces':len(faces),'inference':'Depth and slope channels inferred; crest silhouette measured.'}
+
+
+def _local_box(common,shot,name,x,d,z,size,material,bevel=0):
+    origin,right,_,_,forward=anchor_basis(shot)
+    center=_point((origin[0],origin[1],0),right,forward,x,d,z)
+    return common.box(name,center,size,material,bevel,rotation=math.atan2(right[1],right[0]))
+
+
+def _terrace_and_road(common,shot):
+    import bpy
+    origin,right,_,_,forward=anchor_basis(shot)
+    old=bpy.data.objects.get('V01 continuous paved ground')
+    if old is None or not old.data.materials:raise RuntimeError('Lookout context requires its actual paved-ground material')
+    paving=old.data.materials[0];old.hide_render=True
+    edge=24. if shot==2 else 7.2
+    hidden_paint=[]
+    from mathutils import Vector
+    for paint in bpy.context.scene.objects:
+        if not paint.name.startswith('Yellow parking'):continue
+        depths=[_dot(tuple((paint.matrix_world@Vector(corner))[i]-origin[i] for i in range(3)),forward)
+                for corner in paint.bound_box]
+        if max(depths)>edge:
+            paint.hide_render=True;hidden_paint.append(paint.name)
+    _local_box(common,shot,f'S{shot:02d} context bounded parking terrace',0,(edge-80)/2,-.09,
+               (220.,edge+80.,.16),paving)
+    road=common.mat('Lookout asphalt cross street',(.055,.050,.042),.72)
+    shoulder=common.mat('Lookout dusty roadside shoulder',(.19,.155,.105),.94)
+    curb=common.mat('Lookout old pale curb',(.43,.39,.29),.91)
+    yellow=common.mat('Lookout curb faded yellow',(.61,.37,.057),.86)
+    start,end=(26.,34.) if shot==2 else (10.4,17.8)
+    vertices=[];faces=[];indices=[]
+    for a,b,index in [(edge,start,0),(start,end,1),(end,75.,2)]:
+        points=[_point((origin[0],origin[1],0),right,forward,x,d,_ground_level(shot,d))
+                for x,d in [(-110,a),(110,a),(110,b),(-110,b)]]
+        _append_quad(vertices,faces,indices,points,index)
+    obj=_mesh(common,f'S{shot:02d} context descending apron road and shoulder',vertices,faces,indices,[paving,road,shoulder])
+    obj['lookout_context_scope']='S04_S06_SHARED' if shot==4 else 'S02_ONLY'
+    for d in [edge-.05,start-.08,end+.08]:
+        _local_box(common,shot,f'S{shot:02d} context roadside curb',0,d,_ground_level(shot,d)+.07,
+                   (70.,.19,.14),curb,.015)
+    # Alternating painted curb sections occur behind the owner/parking bays.
+    for x in range(-21,25,3):
+        _local_box(common,shot,f'S{shot:02d} context yellow curb segment',x,edge-.15,.075,(1.30,.045,.09),yellow)
+    for x in range(-36,37,6):
+        _local_box(common,shot,f'S{shot:02d} context road centre dash',x,(start+end)/2,
+                   _ground_level(shot,(start+end)/2)+.004,(2.8,.065,.008),yellow)
+    return {'parking_edge_distance_m':edge,'cross_street_distance_m':[start,end],
+            'road_width_m':end-start,'background_grade':-.065,
+            'previous_flat_ground_hidden':old.name,'surface_material_retained':paving.name,
+            'old_paint_outside_terrace_hidden':hidden_paint}
+
+
+def _picket_fence(common,shot,distance,xmin,xmax,height=1.30):
+    origin,right,_,_,forward=anchor_basis(shot)
+    steel=common.mat('Lookout thin weathered iron pickets',(.105,.087,.057),.74,.23)
+    concrete=common.mat('Lookout low fence footing',(.48,.44,.34),.95)
+    base=_ground_level(shot,distance)
+    _local_box(common,shot,f'S{shot:02d} context fence white footing',(xmin+xmax)/2,distance,base+.10,
+               (xmax-xmin,.20,.20),concrete)
+    count=max(1,round((xmax-xmin)/.19))
+    for i in range(count+1):
+        x=xmin+(xmax-xmin)*i/count
+        a=_point((origin[0],origin[1],0),right,forward,x,distance,base+.15)
+        common.rod(f'S{shot:02d} context fence picket',a,_add(a,(0,0,height)),.014 if i%10 else .031,steel,vertices=6)
+    for z in [.30,height-.05]:
+        a=_point((origin[0],origin[1],0),right,forward,xmin,distance,base+z)
+        b=_point((origin[0],origin[1],0),right,forward,xmax,distance,base+z)
+        common.rod(f'S{shot:02d} context fence horizontal rail',a,b,.019,steel,vertices=6)
+    return {'distance_m':distance,'lateral_extent_m':[xmin,xmax],
+            'base_z':base,'picket_height_m':height,'pickets':count+1}
+
+
+def _bungalow(common,shot,name,u,v,distance,width_uv,flat=False):
+    _,right,_,_,forward=anchor_basis(shot)
+    p=placement_from_top(shot,u,v,distance,width_uv,base_z=_ground_level(shot,distance))
+    width=p['width'];depth=width*.67;height=p['height'];body=max(.55,height-(.38 if not flat else .10))
+    plaster=common.mat('Lookout low house warm white plaster',(.54,.49,.39),.95)
+    roof=common.mat('Lookout low house gray roof',(.12,.125,.115),.91)
+    glass=common.mat('Lookout low house recessed windows',(.021,.030,.029),.53,.04)
+    vertices=[];faces=[];indices=[]
+    _append_box(vertices,faces,indices,p['base'],right,forward,(width,depth,body),0)
+    if flat:
+        _append_box(vertices,faces,indices,_add(p['base'],(0,0,body)),right,forward,(width+.12,depth+.12,.10),1)
+    else:
+        corners=[_point(p['base'],right,forward,x,y,body) for x,y in
+                 [(-width/2,-depth/2),(width/2,-depth/2),(width/2,depth/2),(-width/2,depth/2)]]
+        ridge=[_point(p['base'],right,forward,x,0,height) for x in (-width*.30,width*.30)]
+        start=len(vertices);vertices.extend(corners+ridge)
+        for f in [(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)]:faces.append(tuple(start+i for i in f));indices.append(1)
+    for x in [-width*.33,-width*.08,width*.22,width*.39]:
+        w=min(.58,width*.09);low=.45;high=min(body-.20,1.35)
+        if high<=low:continue
+        _append_quad(vertices,faces,indices,[_point(p['base'],right,forward,x-w/2,-depth/2-.008,low),
+             _point(p['base'],right,forward,x+w/2,-depth/2-.008,low),
+             _point(p['base'],right,forward,x+w/2,-depth/2-.008,high),
+             _point(p['base'],right,forward,x-w/2,-depth/2-.008,high)],2)
+    obj=_mesh(common,f'S{shot:02d} context '+name,vertices,faces,indices,[plaster,roof,glass])
+    obj['lookout_context_scope']='S04_S06_SHARED' if shot==4 else 'S02_ONLY'
+    return {'name':obj.name,**p,'depth_m':depth,'native_faces':len(faces),'interior_built':False}
+
+
+def _vegetation(common,shot,specs):
+    _,right,_,_,_=anchor_basis(shot);yaw=math.atan2(right[1],right[0]);records=[]
+    for asset,name,u,v,distance in specs:
+        p=placement_from_top(shot,u,v,distance,base_z=_ground_level(shot,distance))
+        if asset=='PWA':
+            root=common.palm(p['base'],p['height'],yaw+.31,'PWA')
+            objects=list(root.children_recursive)
+        else:
+            root,objects=common.import_asset('plane-tree',p['base'],height=p['height'],yaw=yaw+.22)
+            common.foliage_materials(objects)
+        root.name=f'S{shot:02d} context '+name;root.hide_render=False
+        for ob in objects:ob.hide_render=False
+        root['lookout_context_scope']='S04_S06_SHARED' if shot==4 else 'S02_ONLY'
+        records.append({'name':root.name,'asset':asset,**p})
+    return records
+
+
+def _roadside_context(common,shot):
+    # S06 deliberately reuses the F82 world layout, rather than moving the
+    # ridge or signs to conceal an unresolved portrait-camera discrepancy.
+    records=[{'terrain':_native_ridge(common,shot)},
+             {'parking_and_road':_terrace_and_road(common,shot)}]
+    if shot==4:
+        records.append({'fence':_picket_fence(common,4,17.,1.0,9.0,1.30)})
+        for i,(u,v,d,w) in enumerate([(-.025,.475,72.,.18),(.16,.470,74.,.16),(.335,.474,79.,.13)]):
+            records.append(_bungalow(common,4,'low white roadside home %d'%i,u,v,d,w))
+        records.append(_bungalow(common,4,'cropped right shop',1.09,.365,34.,.25,True))
+        records.extend(_vegetation(common,4,[('PWA','palm behind PARK sign',.185,.187,39.),
+            ('PWA','short palm by white houses',.342,.433,58.),
+            ('plane-tree','broadleaf behind owner',.450,.395,45.),
+            ('plane-tree','right roadside foliage',.850,.400,61.),
+            ('plane-tree','cropped right foliage',1.080,.385,48.)]))
+        # Observed bare timber post and two-transformer utility pole. Their
+        # native parts avoid the unrelated long yellow guy wire of the old kit.
+        wood=common.mat('S04 context aged utility wood',(.105,.066,.029),.93)
+        transformer=common.mat('S04 context gray utility cans',(.27,.28,.25),.78,.13)
+        _,right,_,_,forward=anchor_basis(4)
+        p=placement_from_top(4,.465,.278,17.,base_z=_ground_level(4,17.))
+        common.rod('S04 context bare timber post',p['base'],_add(p['base'],(0,0,p['height'])),.135,wood,vertices=8)
+        records.append({'bare_post':p})
+        p=placement_from_top(4,.710,.132,32.,base_z=_ground_level(4,32.))
+        common.rod('S04 context utility pole',p['base'],_add(p['base'],(0,0,p['height'])),.115,wood,vertices=10)
+        for drop,length in [(.20,1.55),(.55,1.42)]:
+            z=p['height']-drop
+            common.rod('S04 context utility crossarm',_point(p['base'],right,forward,-length/2,0,z),
+                       _point(p['base'],right,forward,length/2,0,z),.052,wood,vertices=8)
+        for x in [-.30,.30]:
+            common.cylinder('S04 context utility transformer',_point(p['base'],right,forward,x,-.04,p['height']-1.04),.20,.78,transformer,16)
+        records.append({'utility_pole':p})
+        # Existing native signboards retain their calibrated world coordinates;
+        # extend their timber supports to the newly visible descending ground.
+        for name,x,y,width in [('PARK',31.592,-20.037,.37),('Dairy',20.426,-26.204,.40)]:
+            origin,_,_,_,fwd=anchor_basis(4);d=_dot((x-origin[0],y-origin[1],0),fwd)
+            z=_ground_level(4,d)
+            common.box('S04 context '+name+' lower sign support',(x,y,z/2),(width,width,-z),wood)
+    else:
+        records.append({'fence':_picket_fence(common,2,35.,-11.,.5,1.10)})
+        records.append({'fence':_picket_fence(common,2,24.,3.7,13.,1.45)})
+        records.append(_bungalow(common,2,'cropped auto-accessory shop',-.025,.357,30.,.20,True))
+        for i,(u,v,d,w) in enumerate([(.68,.431,88.,.08),(.82,.432,92.,.075),(.97,.439,100.,.10)]):
+            records.append(_bungalow(common,2,'lower roadside block %d'%i,u,v,d,w,True))
+        records.extend(_vegetation(common,2,[('plane-tree','left roadside broadleaf',.065,.307,41.)]))
+    return records
+
+
 def build_lookout_context(shot,camera):
     """Apply only after the actual native camera exists; no effect on F101."""
     import bpy
     from . import common
     if isinstance(shot,str):shot=int(shot.rsplit('S',1)[-1])
-    if shot not in (1,3):return {'applied':False,'shot':shot}
+    if shot not in (1,2,3,4,6):return {'applied':False,'shot':shot}
+    layout_shot=4 if shot==6 else shot
     hidden=[]
-    remove_assets={'office-tower'} if shot==1 else {'plane-tree','nature-palm-kit','utility-pole'}
+    remove_assets=({'office-tower'} if shot==1 else
+                   {'plane-tree','nature-palm-kit','utility-pole'} if shot==3 else
+                   {'plane-tree','nature-palm-kit','utility-pole','roadside-motel','office-tower'})
     # Hide only imported old context. New copies explicitly clear the copied
     # hide flag, so an existing template remains safe to reuse in this scene.
     for obj in bpy.context.scene.objects:
-        if obj.get('asset_id') in remove_assets:
+        replace_old_terrain=shot in (2,4,6) and obj.name.startswith(('Observed distant hillside','Fence post','Fence rail'))
+        if obj.get('asset_id') in remove_assets or replace_old_terrain:
             obj.hide_render=True;hidden.append(obj.name)
-    records=_s01(common) if shot==1 else _s03(common)
+    records=_s01(common) if shot==1 else _s03(common) if shot==3 else _roadside_context(common,layout_shot)
     result={'applied':True,'shot':shot,'status':'CANDIDATE_PENDING_ACTUAL_GITHUB_CONTEXT_QA',
-            'reference_sha256':REFERENCE_SHA256,'anchor_camera':ANCHOR_CAMERAS[shot],
+            'reference_sha256':REFERENCE_SHA256,'anchor_camera':ANCHOR_CAMERAS[layout_shot],
+            'layout_anchor_shot':layout_shot,'shared_world_layout_shots':[4,6] if layout_shot==4 else [shot],
             'world_space_fixed':True,'camera_parented_objects':False,
-            'layout_inference':'Cut-dependent surroundings; unobserved spatial continuity is not established by reference.',
+            'layout_inference':'S04/S06 share fixed roadside geometry. Other cuts are inferred separately where their off-camera spatial continuity is not established.',
             'hidden_previous_context_objects':hidden,'placements':records,
             'preserved_scope':'Other shots including F101 skyline are unchanged',
             'actual_camera_lens':camera.data.lens,'actual_camera_shift_y':camera.data.shift_y}

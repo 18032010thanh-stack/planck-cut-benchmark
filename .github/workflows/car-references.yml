@@ -56,6 +56,10 @@ jobs:
         if: needs.plan.outputs.has_assets == 'true'
         with:
           key: ${{ needs.plan.outputs.asset_cache_key }}
+          # Seed a changed manifest from the last prepared asset set. The
+          # preparation step rechecks every locked hash and fetches only
+          # missing/changed bytes; cached files are never accepted on name.
+          restore-keys: car-refs-assets-v1-
           path: |
             car_references/assets/**/*.glb
             car_references/assets/**/*.gltf

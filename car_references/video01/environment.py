@@ -147,15 +147,8 @@ def _bridge_rear_emitter(progress):
 
 def _sunset_road_state(frame):
     """S08 continuous native trajectory, including crossfade overrides."""
-    u=(frame-144)/41
-    travel=19*u
-    position=(.25*math.sin(u*math.tau),8-travel,0)
-    yaw=.045*math.sin(u*math.tau+.4)
-    steer=.035*math.sin(u*math.tau+.7)
-    location=_add(position,(2.56,-7.97,1.14))
-    target=_add(position,(-.256,-.261,.878))
-    roll=-.060+.008*math.sin(u*math.tau+.5)
-    return position,yaw,travel/.3208,steer,location,target,roll
+    from .location_sunset_context import sunset_road_state
+    return sunset_road_state(frame,camera_drift=True)
 
 
 def _s08_native_motion_blur(scene,cam,vehicle,frame):
@@ -340,6 +333,14 @@ def _crash_atmosphere(cam, frame, reaction):
     dust_keys=((534,(0.,)),(558,(0.,)),(560,(.30,)),(564,(.26,)),
                (570,(.18,)),(582,(.08,)),(598,(.025,)),(622,(.005,)))
     density=sample_street_motion(dust_keys,frame)[0]
+    flash_opacity=sample_street_motion(((534,(0.,)),(559,(0.,)),(560,(.91,)),
+        (562,(.72,)),(566,(.20,)),(570,(0.,)),(622,(0.,))),frame)[0]
+    if flash_opacity>0:
+        # The actual impact briefly veils the seller too. The later world
+        # dust remains behind him; a camera scattering field is only the
+        # measured short impact flash, below the independent vignette/title.
+        _camera_plane(cam,'Crash brief pale impact scattering',.50,
+                      (.80,.65,.50),1.6,flash_opacity)
     volume_obj=None
     if density>0:
         material=bpy.data.materials.new('Observed warm crash atmosphere');material.use_nodes=True
@@ -394,6 +395,7 @@ def _crash_atmosphere(cam, frame, reaction):
     edge['reference_composite_role']='observed_camera_edge_darkening_in_front_of_scene_below_title'
     return {'reference_frames':[534,549,558,560,570,586,598,622],
             'world_volume_object':volume_obj.name if volume_obj else None,
+            'brief_impact_scattering_opacity':flash_opacity,
             'density_candidate':density,'vignette_max_opacity_candidate':opacity,
             'native_methods':['bounded_procedural_world_volume','procedural_camera_only_vignette'],
             'foreground_smoke':'separate_existing_finite_native_tire_smoke',
@@ -487,17 +489,29 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                         'environment':'black_transition_title_retained','car_state':None})
         return receipt
 
-    location_data=common.build_location(environment) or {}
+    if environment=='sunset_road':
+        from .location_sunset_context import build_sunset_context
+        location_data=build_sunset_context()
+        receipt['sunset_world_context']=location_data['s08_context_diagnostics']
+    else:
+        location_data=common.build_location(environment) or {}
     if 'lookout_material' in location_data:
         receipt['lookout_material']=location_data['lookout_material']
     if 'native_neon_architecture' in location_data:
         receipt['native_neon_architecture']=location_data['native_neon_architecture']
+    if shot==24 and 'reaction_tower_diagnostics' in location_data:
+        receipt['reaction_tower_diagnostics']=location_data['reaction_tower_diagnostics']
+    if shot==13:
+        from .bridge_refinement import refine_bridge_deck
+        receipt['bridge_deck_refinement']=refine_bridge_deck()
     mode={'garage':'garage','night_bridge':'night_bridge','neon_street':'neon',
           'mall_lot':'overcast','sunset_road':'sunset','beach':'beach',
           'campus':'day','city_sale':'day'}.get(environment,'golden')
     common.setup_lighting(mode,progress=u if environment=='beach' else 0)
     if scene.get('coastal_atmosphere_diagnostics_json'):
         receipt['coastal_atmosphere']=json.loads(scene['coastal_atmosphere_diagnostics_json'])
+    if scene.get('golden_camera_sky_diagnostics_json'):
+        receipt['golden_camera_sky']=json.loads(scene['golden_camera_sky_diagnostics_json'])
     position=(0.,0.,0.);yaw=0.;spin=0.;steer=0.
     camera_location=(0,-7,1.0);target=(0,0,1.3);lens=40.;roll=0.;focus=None;shift_y=0.
     extras={}
@@ -546,14 +560,22 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         elif shot==17 and frame>=355:
             lens=_lerp(41,52,_clamp((frame-354)/4))
     elif shot==6:
-        camera_location=(-1.60,-1.90,1.48);target=(-.10,-3.20,1.37);lens=57;focus=1.99
+        from .lookout_portrait import S06_CAMERA
+        camera_location=S06_CAMERA['location'];target=S06_CAMERA['target']
+        lens=S06_CAMERA['lens_mm'];shift_y=S06_CAMERA['shift_y']
+        focus=S06_CAMERA['focus_distance_m']
+        receipt['S06_joint_camera_phone_fit']=dict(S06_CAMERA)
     elif shot==8:
         position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
         lens=38
     elif shot==9:
         camera_location=(3.992,-6.973,1.463);target=(.205,-1.122,.508);lens=38
     elif shot==10:
-        camera_location=(-1.65,-3.3,1.4);target=(-.12,-1.26,.98);lens=34
+        from .location_mall_context import camera_pose as mall_camera_pose
+        mall_pose=mall_camera_pose(frame)
+        camera_location=mall_pose['location'];target=mall_pose['target']
+        lens=mall_pose['lens'];roll=mall_pose['roll'];shift_y=mall_pose['shift_y']
+        receipt['mall_joint_camera_fit']=mall_pose
     elif shot==11:
         camera_location=(-5.1,-6.1,1.52);target=(.2,-.15,.92);lens=35
     elif shot==12:
@@ -637,8 +659,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         position,yaw,travel=_departure_pose(u)
         spin=travel/.3208;steer=_departure_steering(u,yaw)
         camera_location,target=_departure_camera(u);lens=32
-        smoke.append((_departure_rear_emitter(u),u,.72,_departure_rear_emitter))
-        smoke.append(((.5,-1.2,.07),u,.30*(1-.40*u)))
+        smoke.append((_departure_rear_emitter(u),u,.72*6.,_departure_rear_emitter))
+        smoke.append(((.5,-1.2,.07),u,.30*4.*(1-.40*u)))
         receipt['departure_motion_fit']={
             'reference_frames':[key[0] for key in DEPARTURE_POSE_KEYS],
             'observed_heading':'right-facing F515; rear-on F522; left-facing F526-F533',
@@ -686,6 +708,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         extras['wheel_grip_R']=_interaction('wheel_grip_R',(local_x,local_y+.13,.60),shot_id,start,end,vehicle['root'])
         extras['wheel_work_bend']=_interaction('wheel_work_bend',(-1.55,-2.1,0),shot_id,start,end)
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==6:
+        from .lookout_portrait import S06_CAMERA,S06_ACTOR_GUIDES
+        cam.data.dof.aperture_fstop=S06_CAMERA['aperture_fstop_candidate']
+        for name,guide in S06_ACTOR_GUIDES.items():
+            extras['owner_s06_'+name]=_interaction(
+                'owner_s06_'+name,guide['world_m'],shot_id,start,end,
+                role='observed_pose_at_inferred_crouch_depth')
     if shot==14:
         cam.data.dof.aperture_fstop=2.8
         cam.data.dof.aperture_blades=7
@@ -693,9 +722,20 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'focus_distance_m':5.4,'aperture_fstop':2.8,'blades':7,
             'basis':'Sharp car and defocused real facade lights in F270',
             'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA'}
-    if shot in {1,3}:
+    if shot in {1,2,3,4,6}:
         from .location_lookout_context import build_lookout_context
         receipt['lookout_shot_context']=build_lookout_context(shot,cam)
+    if shot==10:
+        from .location_mall_context import build_mall_context
+        mall_context=build_mall_context(shot,cam,frame)
+        receipt['mall_native_context']=mall_context
+        for anchor in mall_context['interaction_locators']:
+            obj=bpy.data.objects[anchor['object_id']]
+            obj['reference_frame_start']=anchor['range'][0]
+            obj['reference_frame_end']=anchor['range'][1]
+            obj['coordinate_space']='world'
+            extras['owner_s10_'+anchor['role']]=obj
+        receipt['pending_quality_items'].append('S10_photographic_poster_asset_and_joint_camera_pose_qa')
     if shot==8 and vehicle:
         receipt['native_motion_blur']=_s08_native_motion_blur(scene,cam,vehicle,frame)
     if shot in {19,21}:
@@ -704,11 +744,22 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]
-        before_smoke=set(bpy.data.objects) if shot==13 else None
+        before_smoke=set(bpy.data.objects) if shot in {13,23} else None
         if len(emission)==4:
             common.add_smoke(origin,age,strength,origin_at_phase=emission[3])
         else:
             common.add_smoke(origin,age,strength)
+        if shot==23:
+            new_puffs=[obj for obj in bpy.data.objects
+                       if obj not in before_smoke and 'birth_phase' in obj]
+            for obj in new_puffs:
+                obj.scale=tuple(v*2.2 for v in obj.scale)
+                obj['reference_smoke_radius_scale']=2.2
+            receipt.setdefault('departure_smoke_native_streams',[]).append({
+                'origin_world':list(origin),'radius_scale':2.2,'strength':strength,
+                'emitter_history':len(emission)==4,'native_puff_count':len(new_puffs),
+                'basis':'Actual R05 F515/F522/F530 foreground plume was optically too thin',
+                'status':'CANDIDATE_PENDING_CONTINUOUS_DEPARTURE_QA'})
         if shot==13:
             # R05 F258's visible puffs were small/low and optically thin;
             # most older large puffs were already outside the right edge.
@@ -737,8 +788,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 'source_run_frame':'R05 / F258; camera unchanged',
                 'puffs':puff_records,
                 'status':'CANDIDATE_REQUIRES_F258_AND_249_261_MOTION_QA'}
+            from .bridge_refinement import refine_bridge_smoke
+            new_puffs=[obj for obj in bpy.data.objects
+                       if obj not in before_smoke and 'birth_phase' in obj]
+            receipt['bridge_smoke_native_parameters']['legacy_before_refinement']=True
+            receipt['bridge_smoke_refinement']=refine_bridge_smoke(
+                new_puffs,u,_bridge_rear_emitter,camera=cam)
     if shot==23:
-        rubber=common.mat('Reference departure skid rubber',(.018,.019,.018),.95)
+        from .tire_traces import build_tire_trace
         for x in [-.74,.74]:
             points=[]
             for i in range(18):
@@ -746,7 +803,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 path,path_yaw,_=_departure_pose(t)
                 points.append(_point_with_car((x,1.25,.008),path,path_yaw))
             if u>0:
-                common.path_curve('Departure tire trace',points,.027,rubber)
+                build_tire_trace('Departure tire trace '+str(x),points,.18)
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']
@@ -775,6 +832,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'seller_cash':{19,20,21},'seller_reaction_stand':{24},
         }[name]
         if shot in applies:
+            if name=='photo_crouch' and shot==6:
+                from .lookout_portrait import S06_CROUCH_FLOOR
+                position_extra=S06_CROUCH_FLOOR
             extras[name]=_interaction(name,position_extra,shot_id,start,end)
     if shot==3:
         extras['owner_s03_head_guide']=_interaction(

@@ -64,3 +64,12 @@ US Government banknote designs, public domain under the source pages' PD-USGov-m
 - [Reverse](https://commons.wikimedia.org/wiki/File:US_$100_1990_Federal_Reserve_Note_Reverse.jpg): `401f878677744fc77bae6650eb323dba1ff57196001a1a29dc9029f6e21fd7e9`; 621×263 pixels.
 
 Derivatives: native physical paper bundle and pale central strap, muted image saturation, full original obverse/reverse images mapped to the two physical note faces. No reference-video pixels are used as materials. Whole bundle scene scale, thickness and hand depth remain inferred candidates until actual GitHub/contact QA. Source file history and license evidence are retained in CASH_SOURCE_RECORD.json.
+
+## Belfast Sunset (Pure Sky) — coastal late-cloud structure
+
+- Photography: Dimitrios Savva; processing: Greg Zaal; sky edits: Jarod Guest.
+- Source: https://polyhaven.com/a/belfast_sunset_puresky
+- License: CC0-1.0; asset use and redistribution permitted: https://polyhaven.com/license
+- Original 2048×1024 Radiance HDR, 4,563,204 bytes; SHA256 `273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3`.
+- Downloaded bytes also match the official API MD5 `4bb56d6163ef1c7ec762e4a7ef8ede81`.
+- Used only as independently photographed cloud structure; sparse native colour nodes control the observed time lapse. Native image QA remains pending.

@@ -1,0 +1,219 @@
+{
+  "status": "NEEDS_TIMING_AND_PAPER_COMPOSITION_FIXES",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "FINAL_PASS": false,
+  "scope": "Video1 environment money/white/cabin transition; no actor rendering required for this audit",
+  "artifact": {
+    "path": "deliverables/V01_ENV_MONEY_MOTION_R06_COMPARISON.mp4",
+    "sha256": "47627d2a806bb766ec409aaedfa869859c987e58973121679f09f287c2ca8a15",
+    "comparison_order": "REFERENCE_LEFT_NATIVE_RIGHT",
+    "source_ref": "sediment://file_00000000eda0820ba82dfa7d74ab167c",
+    "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+    "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+    "request_id": "v01_env_r06_money_motion",
+    "absolute_frames_inclusive": [
+      382,
+      402
+    ],
+    "fps": 24,
+    "duration_seconds": 0.875,
+    "audio": "INTENTIONALLY_SILENT"
+  },
+  "inspection": {
+    "method": "video-understanding video_view, continuous 24fps samples, all21 frames; F396/F397 additionally inspected at full1440x1280 comparison resolution",
+    "primary_window_seconds": [
+      0,
+      0.875
+    ],
+    "sampling_resolution_short_side": 720,
+    "audio_evaluation": false,
+    "no_local_resampling": true,
+    "time_mapping": "absolute_reference_frame = 382 + round(clip_time_seconds * 24)",
+    "excluded": [
+      "missing actors and their drawings",
+      "known old thin-sheet cabin-glass material defect awaiting corrected canary",
+      "phone/city/vehicle appearance outside transition action"
+    ]
+  },
+  "observed_aligned_events": [
+    {
+      "frames": [
+        382
+      ],
+      "clip_time": 0.0,
+      "observation": "Both show the ordinary phone capture state with no burst."
+    },
+    {
+      "frames": [
+        383
+      ],
+      "clip_time": 0.041666666666666664,
+      "observation": "Compact currency burst and SOLD first appear on the same frame."
+    },
+    {
+      "frames": [
+        384,
+        385
+      ],
+      "clip_time": 0.08333333333333333,
+      "observation": "Both make the intended large one-frame expansion at384 and hold the paper pose at385; the expansion is reference-supported, not an unexplained pop."
+    },
+    {
+      "frames": [
+        386
+      ],
+      "clip_time": 0.16666666666666666,
+      "observation": "Both contain large cropped foreground notes by386; native no longer has the old slow small-particle growth failure."
+    },
+    {
+      "frames": [
+        388,
+        392
+      ],
+      "clip_time": [
+        0.25,
+        0.4166666666666667
+      ],
+      "observation": "Both have the white background interval and suppress the title during it; native white is visibly near white, not the earlier gray-field failure."
+    },
+    {
+      "frames": [
+        393
+      ],
+      "clip_time": 0.4583333333333333,
+      "observation": "Cabin and title return at the correct absolute frame, with a short white fade."
+    },
+    {
+      "frames": [
+        401,
+        402
+      ],
+      "clip_time": [
+        0.7916666666666666,
+        0.8333333333333334
+      ],
+      "observation": "Flying notes have cleared in both images. The visible fixed cash bundle in the empty native cabin is a distinct story prop, not a residual burst note."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MONEY_TIMING_HELD_POSES",
+      "severity": "HIGH",
+      "confidence": "OBSERVED_ALL_ADJACENT_FRAMES",
+      "frames": [
+        [
+          387,
+          388
+        ],
+        [
+          393,
+          394
+        ],
+        [
+          399,
+          400
+        ]
+      ],
+      "observation": "Reference repeats the paper geometry pose across all three pairs while the background, stamp or paper opacity can change. Native advances paper geometry in each pair. Other repeated pairs384/385,390/391,396/397 are already reproduced.",
+      "source_code_corroboration": {
+        "file": "car_references/video01/currency_motion.py",
+        "current_POSE_HOLDS": {
+          "385": 384,
+          "391": 390,
+          "397": 396
+        }
+      },
+      "minimum_fix": "Add388:387,394:393,400:399 to the paper-pose mapping; keep absolute-frame opacity and SOLD independent. Preserve the existing holds."
+    },
+    {
+      "id": "PHONE_WHITE_ONSET",
+      "severity": "MEDIUM",
+      "confidence": "OBSERVED",
+      "frames": [
+        387,
+        388
+      ],
+      "observation": "At387 the reference phone/ground are already substantially bleached toward white, but native is still the fully colored normal phone scene. Both become white at388. The native consequently makes a harder one-frame background jump.",
+      "source_code_corroboration": {
+        "file": "car_references/video01/environment.py",
+        "current_white_range": [
+          388,
+          392
+        ]
+      },
+      "minimum_fix": "Introduce the observed partial phone-to-white field at387 behind currency/SOLD. Keep388..392 opaque and preserve the native note/title ordering."
+    },
+    {
+      "id": "SOLD_FADE_TAIL",
+      "severity": "MEDIUM",
+      "confidence": "OBSERVED_FULL_RESOLUTION_RECHECK",
+      "frames": [
+        396,
+        397,
+        398
+      ],
+      "observation": "Reference red SOLD outline/letters remain visibly translucent at396 and faintly visible at397; they are clear by398. Native has no SOLD from396.",
+      "source_code_corroboration": {
+        "file": "car_references/video01/currency_motion.py",
+        "_build_sold_last_visible_frame": 395,
+        "_build_sold_opacity_zero_frame": 396
+      },
+      "minimum_fix": "Extend the fading stamp through397, clear398. Refit tail opacity to the observed red overlay; do not invent exact numeric alpha from appearance alone."
+    },
+    {
+      "id": "PAPER_COMPOSITION_AND_FORM",
+      "severity": "HIGH",
+      "confidence": "OBSERVED",
+      "frames": [
+        384,
+        386,
+        388,
+        389,
+        390,
+        392,
+        394,
+        398,
+        399,
+        400
+      ],
+      "observation": "Native notes form a smooth repeating curled top cluster plus sparse lower/edge notes, leaving a large central gap around SOLD, particularly388..391. Reference has substantially more overlapping folded and edge-on silhouettes, including large diagonal cards crossing the middle behind SOLD. Native tail398..400 also thins more quickly and contains fewer broad foreground crossings than reference. Exact source note count is obscured and is not asserted.",
+      "minimum_fix": "Refit visible hero-paper tracks and their ordering against selected actual frames384/386/390/394/399. Mix broad planar/folded notes with varied edge-on bends; place the observed central crossings and maintain their reference pose holds. Avoid indiscriminately increasing random particle count."
+    },
+    {
+      "id": "PAPER_LIGHTING_AT_CABIN_SWITCH",
+      "severity": "RECHECK_AFTER_TRACK_FIX",
+      "confidence": "OBSERVED_CHANGE_CAUSE_INFERRED",
+      "frames": [
+        392,
+        393,
+        394
+      ],
+      "observation": "Some native foreground notes become markedly darker as the cabin arrives, while the reference paper remains a coherent foreground effect across the scene change. This may be caused by the environment light switch and/or note rotation; it is separate from the known windscreen defect.",
+      "minimum_fix": "Check the same identified note material/normal/light contribution across392→393 after pose-hold corrections; do not change cabin/roof/camera to fix paper appearance."
+    }
+  ],
+  "layering_checks": {
+    "currency_above_title": "Observed functioning where foreground notes cross the yellow header at384..387; not a blanket acceptance of every note boundary.",
+    "SOLD_above_currency": "Observed consistent foreground red stamp over crossing notes, including392; retain independent native stamp layer.",
+    "white_behind_currency": "Observed functioning388..392; bills are not erased with the phone/background.",
+    "cut_does_not_reset_burst": "Native burst continues into cabin393 rather than restarting from a compact pose.",
+    "unexplained_single_frame_geometry_pop": "No separate isolated disappearance was proven from this clip; missed holds and trajectory/composition mismatches are the demonstrated problems."
+  },
+  "recommended_next_verification": {
+    "render_scope": "Changed currency/transition frames only, then reassemble382..402 from the same source revision/accepted unchanged frames with provenance checks.",
+    "minimum_changed_frames": [
+      387,
+      388,
+      393,
+      394,
+      396,
+      397,
+      399,
+      400
+    ],
+    "whole_strip_required": true,
+    "technical_clip_validity_is_not_motion_acceptance": true,
+    "no_similarity_percentage_assigned": true
+  }
+}

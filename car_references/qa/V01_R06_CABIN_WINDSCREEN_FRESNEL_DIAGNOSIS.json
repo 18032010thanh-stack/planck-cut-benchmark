@@ -1,0 +1,151 @@
+{
+  "status": "NUMERIC_MATERIAL_ROOT_CAUSE; NATIVE_FIX_REQUIRES_GITHUB_QA",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "actual_render_evidence": "R06 frame410/frame466 and R06_CABIN_VAN_COMPARISON.jpg",
+  "primary_source": {
+    "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/fresnel.h",
+    "version": "Blender4.3.2",
+    "function": "svm_node_fresnel",
+    "behavior": "SD_BACKFACING inverts the supplied IOR before dielectric Fresnel evaluation"
+  },
+  "current_material": "vehicle._thin_glass: transparent sheet mixed with metallic reflection, Fresnel IOR1.45",
+  "root_cause": "Air-in-cabin backface rays are wrongly evaluated as glass-to-air exit rays for a single thin sheet, causing total internal reflection.",
+  "glass_to_air_critical_cosine": 0.7241379310344828,
+  "bounded_fix": "Feed frontface IOR1.45 and backface IOR1/1.45 so the kernel inversion cancels; keep all geometry, cameras, tint and roughness.",
+  "geometric_vs_shading_normal_limit": "Incidences use source triangle normals; smooth normals may vary. The actual images show the same broad opaque reflection, and every tested geometric incidence is in the TIR regime.",
+  "rays": [
+    {
+      "frame": 410,
+      "native_pixel": [
+        800,
+        80
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 206,
+      "distance_m": 0.23184924136867152,
+      "world_hit": [
+        -0.27730540571122186,
+        -0.4750520665028607,
+        1.1997568803472407
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.326271879592414,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.17388202586676996
+    },
+    {
+      "frame": 410,
+      "native_pixel": [
+        900,
+        200
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 208,
+      "distance_m": 0.25822295169283577,
+      "world_hit": [
+        -0.2446470505659874,
+        -0.48810673871679483,
+        1.1955776127297884
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.32263004474885565,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.1769776402686945
+    },
+    {
+      "frame": 410,
+      "native_pixel": [
+        700,
+        300
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 208,
+      "distance_m": 0.3697052365134879,
+      "world_hit": [
+        -0.14192522685262415,
+        -0.43421336023667695,
+        1.2243857421585163
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.22534298741749575,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.2884588991542337
+    },
+    {
+      "frame": 410,
+      "native_pixel": [
+        900,
+        500
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 173,
+      "distance_m": 0.519937245084991,
+      "world_hit": [
+        0.0251285432779651,
+        -0.47737532028661145,
+        1.2111115909412369
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.20709819782326672,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.3171861368631699
+    },
+    {
+      "frame": 466,
+      "native_pixel": [
+        900,
+        150
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 171,
+      "distance_m": 0.6371547419104474,
+      "world_hit": [
+        0.10662883069242945,
+        -0.3320839816410701,
+        1.2742759690499508
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.7142740621490551,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.042708212264623714
+    },
+    {
+      "frame": 466,
+      "native_pixel": [
+        900,
+        450
+      ],
+      "source_mesh": "Object_129",
+      "source_triangle": 168,
+      "distance_m": 0.7493415521528403,
+      "world_hit": [
+        0.2607797740796587,
+        -0.36666824114262453,
+        1.2508522505268653
+      ],
+      "geometric_backfacing": true,
+      "absolute_geometric_incidence_cosine": 0.6251158623335915,
+      "uncorrected_backface_effective_ior_ratio": 0.6896551724137931,
+      "uncorrected_reflectance": 1.0,
+      "symmetric_sheet_effective_ior_ratio": 1.45,
+      "symmetric_sheet_reflectance": 0.0528726336080359
+    }
+  ],
+  "face_on_reflectance_after_fix": 0.033735943356934604,
+  "grazing_cosine_0_02_reflectance_after_fix": 0.8892886033014425,
+  "not_a_roof_transparency_claim": true,
+  "pending": [
+    "Native F410/F466 with corrected sheet material",
+    "Then reassess actual visor/mirror forms before any camera or headliner edit"
+  ]
+}

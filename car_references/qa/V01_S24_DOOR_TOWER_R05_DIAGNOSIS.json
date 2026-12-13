@@ -1,0 +1,561 @@
+{
+  "status": "NUMERIC_PROJECTION_AND_SELECTION_ONLY; NOT_VISUAL_OR_MOTION_PASS",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "baseline_files": {
+    "crash_debris.py": "20b292ee32c5363a257238fb1a927db531b22746a87661ab339c9be22e418e1e",
+    "location_city.py": "c78d83ec5f1ef1b68e92ad282635f5e51b30097ad70e8f27c266968b4ea871fe"
+  },
+  "roof_chip_correction": {
+    "before_vertices": 596,
+    "after_vertices": 593,
+    "before_faces": 808,
+    "after_faces": 807,
+    "removed_component": "isolated original painted roof triangle at Z1.2751..1.2835",
+    "retained_source_vertex_positions_unchanged": true,
+    "fixed_animation_pivot": [
+      0.735553652,
+      -0.101176113,
+      0.776070788
+    ],
+    "retained_vertices_world_displacement_at_unchanged_pose_m": 3.5939373699278576e-10
+  },
+  "reference_observations": {
+    "F571": "Pale edge enters near (911,75), continuing down/right outside crop; mirror outside right boundary.",
+    "F572": "Mirror envelope approximately (863,104)..(965,238); red panel and pale diagonal edge; not evidence of entirely beige inner trim.",
+    "F574": "Hazy foreshortened panel approximately (150,380)..(455,520); bounds lower-confidence because title and dust occlude edges.",
+    "F606": "Shallow elevated red strip extends from behind actor to hedge near x965; exact hidden left boundary is not measured."
+  },
+  "native_R05_projection_before": {
+    "F572_mirror_bbox": [
+      845.499,
+      336.491,
+      953.027,
+      414.247
+    ],
+    "F606_skin_bbox": [
+      718.62,
+      1017.27,
+      1062.707,
+      1248.722
+    ]
+  },
+  "candidate_native_projection": {
+    "571": {
+      "position_local": [
+        1.349773,
+        -2.923887,
+        2.339807
+      ],
+      "rotation_xyz_degrees": [
+        210.387283,
+        44.652738,
+        156.211235
+      ],
+      "painted_skin_native_bbox": [
+        923.274,
+        75.471,
+        1480.245,
+        598.704
+      ],
+      "mirror_native_bbox": [
+        1144.939,
+        300.44,
+        1250.071,
+        424.723
+      ]
+    },
+    "572": {
+      "position_local": [
+        0.899773,
+        -2.923887,
+        2.639807
+      ],
+      "rotation_xyz_degrees": [
+        210.387283,
+        44.652738,
+        156.211235
+      ],
+      "painted_skin_native_bbox": [
+        659.936,
+        -104.357,
+        1241.77,
+        440.074
+      ],
+      "mirror_native_bbox": [
+        864.052,
+        105.386,
+        964.065,
+        236.459
+      ]
+    },
+    "574": {
+      "position_local": [
+        -0.470953,
+        -0.2,
+        2.677159
+      ],
+      "rotation_xyz_degrees": [
+        166.427097,
+        53.146119,
+        158.951973
+      ],
+      "painted_skin_native_bbox": [
+        149.999,
+        379.997,
+        455.001,
+        520.004
+      ],
+      "mirror_native_bbox": [
+        344.076,
+        510.462,
+        400.161,
+        573.836
+      ]
+    },
+    "586": {
+      "position_local": [
+        0.9,
+        1.6,
+        0.85
+      ],
+      "rotation_xyz_degrees": [
+        188,
+        245,
+        103
+      ],
+      "painted_skin_native_bbox": [
+        605.223,
+        1009.467,
+        959.405,
+        1122.14
+      ],
+      "mirror_native_bbox": [
+        634.869,
+        987.271,
+        685.513,
+        1036.294
+      ]
+    },
+    "594": {
+      "position_local": [
+        0.9,
+        1.6,
+        0.95
+      ],
+      "rotation_xyz_degrees": [
+        188,
+        245,
+        103
+      ],
+      "painted_skin_native_bbox": [
+        605.646,
+        982.655,
+        962.097,
+        1093.099
+      ],
+      "mirror_native_bbox": [
+        635.469,
+        959.447,
+        686.434,
+        1008.85
+      ]
+    },
+    "598": {
+      "position_local": [
+        0.9,
+        1.6,
+        0.83
+      ],
+      "rotation_xyz_degrees": [
+        188,
+        245,
+        103
+      ],
+      "painted_skin_native_bbox": [
+        605.819,
+        1014.249,
+        963.192,
+        1128.735
+      ],
+      "mirror_native_bbox": [
+        635.713,
+        992.071,
+        686.808,
+        1041.511
+      ]
+    },
+    "606": {
+      "position_local": [
+        0.9,
+        1.6,
+        0.75
+      ],
+      "rotation_xyz_degrees": [
+        188,
+        245,
+        103
+      ],
+      "painted_skin_native_bbox": [
+        606.204,
+        1035.243,
+        965.647,
+        1153.015
+      ],
+      "mirror_native_bbox": [
+        636.259,
+        1013.691,
+        687.648,
+        1063.35
+      ]
+    }
+  },
+  "support_inference": {
+    "hedge_front_world_x": 3.53,
+    "support_locator": [
+      3.53,
+      4.8,
+      0.89
+    ],
+    "description": "Right end enters foliage envelope; hidden inner trim is occluded by hedge. This is authored contact, not rigid-body proof."
+  },
+  "tower": {
+    "unchanged_S24_camera": true,
+    "shape": "native closed vertical white slab and one narrow seam",
+    "target_edge_at_y520": [
+      228,
+      520
+    ],
+    "target_seam_at_y520": [
+      106,
+      520
+    ],
+    "world_front_right_corner": [
+      -13.264688481115247,
+      110,
+      0.14
+    ],
+    "world_center": [
+      -31.049794689874844,
+      114.65725210216719,
+      40.14
+    ],
+    "world_seam_center": [
+      -19.119437101551,
+      109.17750829892596,
+      40.14
+    ],
+    "dimensions": [
+      34,
+      14,
+      80
+    ],
+    "yaw": 0.13449522494792854,
+    "projected_right_edge": {
+      "world": [
+        -13.264688481115247,
+        110.0,
+        19.774558954294854
+      ],
+      "pixel": [
+        227.99999999999994,
+        520.0
+      ]
+    },
+    "projected_seam": {
+      "world": [
+        -19.119437101551,
+        109.17750829892596,
+        19.642840338463948
+      ],
+      "pixel": [
+        105.96782553684227,
+        520.0
+      ]
+    },
+    "inferred": "depth and unseen extents; no footage texture or arbitrary floor stack"
+  },
+  "plate": {
+    "status": "CANDIDATE_PENDING_NATIVE_QA",
+    "dimensions_unchanged_m": [
+      0.53,
+      0.115
+    ],
+    "reference_final_corner_pixels_approximate": [
+      [
+        961,
+        1367
+      ],
+      [
+        855,
+        1347
+      ],
+      [
+        831,
+        1360
+      ],
+      [
+        937,
+        1380
+      ]
+    ],
+    "candidate_frames": {
+      "596": {
+        "position_local": [
+          0.9,
+          -1.656,
+          0.401
+        ],
+        "rotation_xyz_degrees": [
+          300,
+          0,
+          168
+        ],
+        "projected_corners": [
+          [
+            1058.141,
+            1334.993
+          ],
+          [
+            821.522,
+            1325.701
+          ],
+          [
+            819.137,
+            1373.978
+          ],
+          [
+            1058.171,
+            1384.409
+          ]
+        ],
+        "projected_bbox": [
+          819.137,
+          1325.701,
+          1058.171,
+          1384.409
+        ],
+        "printed_normal_toward_camera_dot": 0.94682
+      },
+      "598": {
+        "position_local": [
+          0.9,
+          -1.641,
+          0.477
+        ],
+        "rotation_xyz_degrees": [
+          290,
+          0,
+          168
+        ],
+        "projected_corners": [
+          [
+            1058.177,
+            1299.868
+          ],
+          [
+            821.159,
+            1291.291
+          ],
+          [
+            819.462,
+            1341.475
+          ],
+          [
+            1058.074,
+            1351.192
+          ]
+        ],
+        "projected_bbox": [
+          819.462,
+          1291.291,
+          1058.177,
+          1351.192
+        ],
+        "printed_normal_toward_camera_dot": 0.985736
+      },
+      "600": {
+        "position_local": [
+          0.9,
+          -1.344,
+          0.327
+        ],
+        "rotation_xyz_degrees": [
+          340,
+          0,
+          145
+        ],
+        "projected_corners": [
+          [
+            1030.475,
+            1361.181
+          ],
+          [
+            828.594,
+            1335.944
+          ],
+          [
+            807.644,
+            1359.077
+          ],
+          [
+            1011.658,
+            1386.063
+          ]
+        ],
+        "projected_bbox": [
+          807.644,
+          1335.944,
+          1030.475,
+          1386.063
+        ],
+        "printed_normal_toward_camera_dot": 0.489638
+      },
+      "602": {
+        "position_local": [
+          1.043995,
+          -0.128061,
+          0.01
+        ],
+        "rotation_xyz_degrees": [
+          360,
+          0,
+          119.343641
+        ],
+        "projected_corners": [
+          [
+            972.844,
+            1398.741
+          ],
+          [
+            858.328,
+            1364.921
+          ],
+          [
+            827.566,
+            1368.803
+          ],
+          [
+            940.876,
+            1403.199
+          ]
+        ],
+        "projected_bbox": [
+          827.566,
+          1364.921,
+          972.844,
+          1403.199
+        ],
+        "printed_normal_toward_camera_dot": 0.209278,
+        "minimum_blank_back_world_z": 0.146
+      },
+      "604": {
+        "position_local": [
+          1.061926,
+          0.047075,
+          0.01
+        ],
+        "rotation_xyz_degrees": [
+          360,
+          0,
+          119.343641
+        ],
+        "projected_corners": [
+          [
+            968.436,
+            1386.022
+          ],
+          [
+            856.827,
+            1353.785
+          ],
+          [
+            826.763,
+            1357.491
+          ],
+          [
+            937.219,
+            1390.263
+          ]
+        ],
+        "projected_bbox": [
+          826.763,
+          1353.785,
+          968.436,
+          1390.263
+        ],
+        "printed_normal_toward_camera_dot": 0.204525,
+        "minimum_blank_back_world_z": 0.146
+      },
+      "606": {
+        "position_local": [
+          1.077554,
+          0.185448,
+          0.01
+        ],
+        "rotation_xyz_degrees": [
+          360,
+          0,
+          119.343641
+        ],
+        "projected_corners": [
+          [
+            965.76,
+            1376.524
+          ],
+          [
+            856.265,
+            1345.437
+          ],
+          [
+            826.724,
+            1349.015
+          ],
+          [
+            935.106,
+            1380.609
+          ]
+        ],
+        "projected_bbox": [
+          826.724,
+          1345.437,
+          965.76,
+          1380.609
+        ],
+        "printed_normal_toward_camera_dot": 0.200981,
+        "minimum_blank_back_world_z": 0.146
+      }
+    },
+    "final_corner_residual_xy_pixels": [
+      [
+        4.76,
+        9.524
+      ],
+      [
+        1.265,
+        -1.563
+      ],
+      [
+        -4.276,
+        -10.985
+      ],
+      [
+        -1.894,
+        0.609
+      ]
+    ],
+    "max_final_corner_component_residual_pixels": 10.985,
+    "ground_plane_world_z": 0.14,
+    "minimum_blank_back_world_z": 0.146,
+    "ground_fit_method": "XY and yaw only at F606; plate remains horizontal, no elevation fit",
+    "rebound_positions_596_598_600_preserved": true,
+    "side_fix": "Rx300/290/340 replaces420/430/380 so printed face points toward camera",
+    "remaining_uncertainty": "Approximate source corners and source camera/plate-aspect differences leave about11px corner residual."
+  },
+  "pending": [
+    "Native F572/F598/F606 image QA",
+    "Actual-speed F568..586 and F590..610 motion/contact QA",
+    "Printed plate and source corner residual verification",
+    "Full final actor occlusion integration"
+  ]
+}

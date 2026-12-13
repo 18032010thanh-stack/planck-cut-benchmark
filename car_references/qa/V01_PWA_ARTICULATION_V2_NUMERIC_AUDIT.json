@@ -1,0 +1,115 @@
+{
+  "status": "NUMERIC_GEOMETRY_VALID_NOT_RENDERED_OR_VISUALLY_ACCEPTED",
+  "source_kit_sha256": "28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df",
+  "module_sha256": "04e007803ef0204c548d5e18fe2da7b792d20b666e9b8c3b9935515de146b93b",
+  "syntax_valid": true,
+  "method": "Actual locked glTF geometry decoded in Python, pure deformation arithmetic extracted from production module; no bpy or Blender execution. Input mesh source bytes untouched.",
+  "parts": [
+    {
+      "role": "foliage",
+      "original_islands": 30,
+      "derived_islands": 30,
+      "source_bounds": [
+        [
+          35.356102,
+          -2.2846742,
+          6.9644108
+        ],
+        [
+          40.4979782,
+          2.9702289,
+          11.1258545
+        ]
+      ],
+      "derived_bounds": [
+        [
+          35.9812408,
+          -1.6290227,
+          6.1307869
+        ],
+        [
+          39.7162911,
+          2.2372742,
+          11.1258545
+        ]
+      ],
+      "source_extent_xyz": [
+        5.1418762,
+        5.2549031,
+        4.1614437
+      ],
+      "derived_extent_xyz": [
+        3.7350502,
+        3.8662969,
+        4.9950676
+      ],
+      "source_vertices": 630,
+      "derived_vertices": 6630,
+      "derived_triangles": 11520,
+      "minimum_triangle_area": 0.00024278285174621046,
+      "maximum_original_uv_sample_error": 0.0,
+      "maximum_petiole_attachment_error": 0.0,
+      "finite_positions": true,
+      "clamped_vertices": 0
+    },
+    {
+      "role": "skirt",
+      "original_islands": 18,
+      "derived_islands": 18,
+      "source_bounds": [
+        [
+          36.9426537,
+          -0.6183071,
+          4.6456828
+        ],
+        [
+          38.72118,
+          1.1460395,
+          8.3000002
+        ]
+      ],
+      "derived_bounds": [
+        [
+          36.9558654,
+          -0.7215627,
+          4.6456828
+        ],
+        [
+          38.8224422,
+          1.16109,
+          8.3000002
+        ]
+      ],
+      "source_extent_xyz": [
+        1.7785263,
+        1.7643465,
+        3.6543174
+      ],
+      "derived_extent_xyz": [
+        1.8665768,
+        1.8826527,
+        3.6543174
+      ],
+      "source_vertices": 216,
+      "derived_vertices": 3978,
+      "derived_triangles": 6912,
+      "minimum_triangle_area": 0.002648127406327552,
+      "maximum_original_uv_sample_error": 0.0,
+      "maximum_petiole_attachment_error": 0.0,
+      "finite_positions": true,
+      "clamped_vertices": 0
+    }
+  ],
+  "actual_R06_V1_visual_status": "FAIL: repeated flat saucer layers and disconnected skirt in actual F309/F329",
+  "required_native_canary_frames": [
+    69,
+    270,
+    309,
+    329,
+    483
+  ],
+  "limitations": [
+    "No lighting, alpha rendering, source import/reopen or native visual QA is established by this numeric audit.",
+    "Foliage lower bounds may extend into the dead skirt while the original highest spear and trunk/root height remain fixed."
+  ]
+}

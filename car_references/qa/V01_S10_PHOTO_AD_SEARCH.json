@@ -1,0 +1,132 @@
+{
+  "status": "UNRESOLVED_PHOTOGRAPHIC_ASSET_AFTER_BOUNDED_SEARCH",
+  "scope": "S10 background printed shopping-mall advertisement; not final actor development",
+  "evidence": {
+    "reference_frame": 210,
+    "reference_crop": "research/video1/s10_fit/PHOTO_AD_LAYOUT_REFERENCE.jpg",
+    "crop_purpose": "ANALYSIS_ONLY_NEVER_PRODUCTION_TEXTURE",
+    "observed_layout": "Two larger adult head-and-shoulder portraits at image left; one four-person family group at right, with father in blue, two smaller children, and taller pale-clothed mother on the far right.",
+    "native_head_centres_approx": [
+      [
+        382,
+        244
+      ],
+      [
+        465,
+        242
+      ],
+      [
+        621,
+        210
+      ],
+      [
+        690,
+        235
+      ],
+      [
+        761,
+        232
+      ],
+      [
+        820,
+        186
+      ]
+    ],
+    "native_head_width_range_px": [
+      28,
+      31
+    ],
+    "native_head_height_range_px": [
+      35,
+      43
+    ],
+    "lower_poster_occlusion": "Yellow source title conceals much of the lower-middle photograph; visible top silhouettes and torso heights still matter.",
+    "correction": "Not six equal-height adult fashion models."
+  },
+  "constraints": {
+    "reference_pixels_as_texture": false,
+    "ai_generated_imagery": false,
+    "public_repository_redistribution_required": true,
+    "search_bounded": true,
+    "sources_checked": [
+      "existing Dream asset inventory (no matching photograph)",
+      "Wikimedia Commons",
+      "PublicDomainPictures",
+      "Skalgubbar license"
+    ],
+    "candidate_acceptance": "An actual photo must improve the observed two-plus-four composition, relative head heights, clothing masses and pale background; correct search keyword and free license alone are insufficient."
+  },
+  "candidates": [
+    {
+      "name": "Family Photos May 2014-0089 (14202670584).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Family_Photos_May_2014-0089_(14202670584).jpg",
+      "creator": "Crossroadsphototeam",
+      "date": "2014-05-11",
+      "license": "CC-BY-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "license_verified": "Commons file page and Flickr review dated 2018-10-31",
+      "image_viewed": true,
+      "decision": "REJECTED_VISUAL_MISMATCH",
+      "reason": "Portrait-oriented two-high/two-low arrangement, held baby, cap, near-white/red clothing and dark backdrop differ from the horizontal seated family with school-age children in the observed ad. Reordering/collaging would not preserve the reference family silhouette."
+    },
+    {
+      "name": "Happy Family Photo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Happy_Family_Photo.jpg",
+      "creator": "Vera Kratochvil",
+      "date": "2012-08-07",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": "Commons file page, original PublicDomainPictures link 11150",
+      "image_viewed": true,
+      "decision": "REJECTED_VISUAL_MISMATCH",
+      "reason": "Suitable pale background and real photography, but only three people with an infant; parents look inward in profile. It cannot reproduce the required four-person frontal/right group without inventing another pose."
+    },
+    {
+      "name": "Family Portrait / Family Portrait Photo",
+      "urls": [
+        "https://www.publicdomainpictures.net/en/view-image.php?image=383563&picture=family-portrait",
+        "https://www.publicdomainpictures.net/en/view-image.php?image=383571&picture=family-portrait-photo"
+      ],
+      "creator": "Victoria Borodinova",
+      "license_from_primary_search": "CC0 Public Domain; 383563 lists Canon EOS 600D acquisition metadata",
+      "image_viewed": false,
+      "decision": "NOT_VERIFIED_FOR_PRODUCTION",
+      "reason": "Primary page/image retrieval returned HTTP 403 and web open inaccessible. Search text is not visual fit evidence. No image guessed or downloaded through alternate access."
+    },
+    {
+      "name": "Skalgubbar cutout collection",
+      "url": "https://skalgubbar.se/read-me/",
+      "decision": "REJECTED_LICENSE_SCOPE",
+      "reason": "License is limited to visualizing unbuilt architectural spaces and excludes use as standalone pictures/product advertisements. The requested printed photo-ad and public asset redistribution are not an established permitted match."
+    },
+    {
+      "name": "Family-492891_640.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Family-492891_640.jpg",
+      "license": "CC0",
+      "decision": "REJECTED_VISUAL_MISMATCH",
+      "reason": "Family shadows, not portrait photography."
+    },
+    {
+      "name": "Fertel Family photo.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fertel_Family_photo.jpg",
+      "license": "CC-BY-SA-4.0",
+      "decision": "REJECTED_COMPOSITION",
+      "reason": "Five adult family portrait description does not match four-person adult-and-child arrangement."
+    },
+    {
+      "name": "Group shot of the models (IMG 7787a) (5464017198).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Group_shot_of_the_models_(IMG_7787a)_(5464017198).jpg",
+      "license": "CC-BY-2.0",
+      "decision": "REJECTED_COMPOSITION",
+      "reason": "Adult swim/resortwear fashion group, wrong age distribution, clothing and setting."
+    }
+  ],
+  "production_action": {
+    "new_asset_added": false,
+    "source_helper_unchanged": "car_references/video01/location_mall_context.py",
+    "poster_status_remains": "NATIVE_PRINT_LAYOUT_PROXY_PHOTOGRAPHIC_ASSET_UNRESOLVED",
+    "visual_pass": false,
+    "do_not_accept_placeholder_as_final": true,
+    "next_useful_action": "Evaluate the whole native S10 canary and preserve the unresolved printed-photo gap explicitly; reopen asset search only with a specific promising redistributable photo source, not another broad query loop."
+  }
+}

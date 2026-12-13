@@ -1,0 +1,504 @@
+{
+  "status": "NUMERIC_CANDIDATE_NOT_NATIVE_RENDER_QA",
+  "frame": 210,
+  "camera": {
+    "location": [
+      -2.2157961453098807,
+      -3.046693841008389,
+      1.422628593861769
+    ],
+    "target": [
+      0.32569970736021814,
+      -1.6340162777277414,
+      0.684291995104712
+    ],
+    "lens": 40.444480967621345,
+    "shift_y": -0.011364135037383337,
+    "roll": 0.002683701404852647,
+    "pitch_degrees": -14.247570787138297,
+    "horizon_y_native": 390.46009766632085
+  },
+  "fit_cost": 5.9437199720294345,
+  "pins": [
+    {
+      "name": "near_lamp_outer_low",
+      "world": [
+        -0.759712,
+        -1.843715,
+        0.591579
+      ],
+      "observed_xy": [
+        155,
+        1309
+      ],
+      "sigma_px": 22,
+      "projected_xy": [
+        168.77782846680827,
+        1312.1137408003306
+      ],
+      "error_px": 14.125294298967212
+    },
+    {
+      "name": "near_lamp_outer_top",
+      "world": [
+        -0.694292,
+        -1.885149,
+        0.696607
+      ],
+      "observed_xy": [
+        280,
+        1199
+      ],
+      "sigma_px": 24,
+      "projected_xy": [
+        243.7564643364277,
+        1191.684490764525
+      ],
+      "error_px": 36.97445811328351
+    },
+    {
+      "name": "near_lamp_inner_top",
+      "world": [
+        -0.359451,
+        -2.06678,
+        0.678446
+      ],
+      "observed_xy": [
+        548,
+        1130
+      ],
+      "sigma_px": 18,
+      "projected_xy": [
+        583.6193682249566,
+        1137.537691628275
+      ],
+      "error_px": 36.40818847221069
+    },
+    {
+      "name": "near_lamp_inner_low",
+      "world": [
+        -0.324411,
+        -2.085779,
+        0.583001
+      ],
+      "observed_xy": [
+        607,
+        1216
+      ],
+      "sigma_px": 20,
+      "projected_xy": [
+        614.6199843895131,
+        1216.9400180500143
+      ],
+      "error_px": 7.677746806894313
+    },
+    {
+      "name": "near_kidney_center",
+      "world": [
+        -0.16,
+        -2.0525108608617595,
+        0.6603653792639138
+      ],
+      "observed_xy": [
+        697,
+        1106
+      ],
+      "sigma_px": 16,
+      "projected_xy": [
+        656.37222479248,
+        1098.3907420961873
+      ],
+      "error_px": 41.33421009478123
+    },
+    {
+      "name": "far_kidney_center",
+      "world": [
+        0.16,
+        -2.0579761391382405,
+        0.6345571207360862
+      ],
+      "observed_xy": [
+        775,
+        1031
+      ],
+      "sigma_px": 16,
+      "projected_xy": [
+        773.8454350167804,
+        1047.4124134142935
+      ],
+      "error_px": 16.452973420696882
+    },
+    {
+      "name": "hood_badge",
+      "world": [
+        -0.005,
+        -2.0195137739130433,
+        0.7921849565217391
+      ],
+      "observed_xy": [
+        698,
+        974
+      ],
+      "sigma_px": 25,
+      "projected_xy": [
+        691.3536544370138,
+        949.4574250161188
+      ],
+      "error_px": 25.426598203103328
+    },
+    {
+      "name": "hood_vent",
+      "world": [
+        0.0,
+        -1.2038065217391305,
+        0.9306358695652175
+      ],
+      "observed_xy": [
+        108,
+        771
+      ],
+      "sigma_px": 50,
+      "projected_xy": [
+        138.34921668773933,
+        771.4169644798056
+      ],
+      "error_px": 30.35208086666835
+    },
+    {
+      "name": "far_windscreen_cowl",
+      "world": [
+        0.71,
+        -0.8445,
+        0.8846
+      ],
+      "observed_xy": [
+        230,
+        705
+      ],
+      "sigma_px": 50,
+      "projected_xy": [
+        242.9545733957225,
+        717.886809567747
+      ],
+      "error_px": 18.272679953978766
+    }
+  ],
+  "owner_pose_check": {
+    "method": "Observed 2D joints intersect one vertical world plane through the visible grounded right shoe; a structural locator fit, not final anatomy.",
+    "world_vertical_plane_depth_m": 3.8195046338529552,
+    "observed_bent_pose_height_m": 1.4393787983165087,
+    "inferred_standing_height_range_m": [
+      1.65,
+      1.85
+    ],
+    "note": "Bent knees and forward torso lower crown. Source pose/visible shoe are observed; 3D depth and plane are inferred. No hand/car contact occurs. Hidden left foot and knee depth must be solved in character stage.",
+    "locators": {
+      "right_foot_bottom": {
+        "source_xy": [
+          992,
+          1173
+        ],
+        "world_xyz": [
+          1.5357451682041288,
+          -1.9342398888861048,
+          0.0
+        ]
+      },
+      "right_ankle": {
+        "source_xy": [
+          967,
+          1090
+        ],
+        "world_xyz": [
+          1.5088480026698625,
+          -1.8858501951366213,
+          0.16364128281621992
+        ]
+      },
+      "right_knee": {
+        "source_xy": [
+          947,
+          960
+        ],
+        "world_xyz": [
+          1.4848204101199456,
+          -1.8426230438017854,
+          0.41360716253633356
+        ]
+      },
+      "pelvis": {
+        "source_xy": [
+          865,
+          833
+        ],
+        "world_xyz": [
+          1.4072992416248757,
+          -1.703157582364976,
+          0.650202825749412
+        ]
+      },
+      "chest": {
+        "source_xy": [
+          834,
+          696
+        ],
+        "world_xyz": [
+          1.3757718236303065,
+          -1.6464377730034445,
+          0.8980048046562764
+        ]
+      },
+      "neck": {
+        "source_xy": [
+          779,
+          602
+        ],
+        "world_xyz": [
+          1.325911600040567,
+          -1.5567360924782372,
+          1.0634272952106296
+        ]
+      },
+      "head_top": {
+        "source_xy": [
+          772,
+          381
+        ],
+        "world_xyz": [
+          1.3146254863010634,
+          -1.5364316634936788,
+          1.4393787983165087
+        ]
+      },
+      "head_center": {
+        "source_xy": [
+          764,
+          492
+        ],
+        "world_xyz": [
+          1.3105145678865426,
+          -1.5290358625177598,
+          1.252822624770926
+        ]
+      },
+      "left_temple": {
+        "source_xy": [
+          683,
+          525
+        ],
+        "world_xyz": [
+          1.2427339958488903,
+          -1.4070943471975523,
+          1.1961016786236114
+        ]
+      },
+      "right_temple": {
+        "source_xy": [
+          806,
+          491
+        ],
+        "world_xyz": [
+          1.3459000531801752,
+          -1.5926965777836257,
+          1.2547153689232693
+        ]
+      },
+      "left_elbow": {
+        "source_xy": [
+          651,
+          651
+        ],
+        "world_xyz": [
+          1.2172757239988452,
+          -1.3612933137523977,
+          0.9768961043447324
+        ]
+      },
+      "right_elbow": {
+        "source_xy": [
+          942,
+          598
+        ],
+        "world_xyz": [
+          1.4648877418436141,
+          -1.8067629189766252,
+          1.0711616506995985
+        ]
+      }
+    },
+    "status": "NUMERIC_MANNEQUIN_CANDIDATE_PENDING_NATIVE_CONTACT_QA"
+  },
+  "facade": {
+    "ground_ray_pixels": [
+      540,
+      448
+    ],
+    "world_front_center": [
+      47.07018287435852,
+      24.387058444975015,
+      0.0
+    ],
+    "horizontal_distance_m": 56.40671384176125,
+    "world_yaw": -1.063476730138041,
+    "ground_z": 0,
+    "note": "Inferred dimensions fitted to supplied image. This is a full closed facade shell, not a photo-plane environment."
+  },
+  "camera_motion": {
+    "method": "Native pose fits observed relative patch displacement with fixed lens, shift and roll. No source pixels enter the scene.",
+    "keys": [
+      {
+        "frame": 202,
+        "location": [
+          -2.228178462241899,
+          -3.0664793888908397,
+          1.418875152108682
+        ],
+        "target": [
+          0.3014601050716128,
+          -1.6357094623971602,
+          0.6746801936459726
+        ],
+        "landmark_motion_residual_px": [
+          1.1219542317672748,
+          0.6882357566332424,
+          0.4861973971531344,
+          11.353324925626985,
+          1.8114788695139157,
+          1.7482709306123987
+        ]
+      },
+      {
+        "frame": 206,
+        "location": [
+          -2.2258392829566715,
+          -3.060886938295114,
+          1.4210829485643768
+        ],
+        "target": [
+          0.3071800716159725,
+          -1.6352526438091637,
+          0.6785334163808787
+        ],
+        "landmark_motion_residual_px": [
+          0.5366710266983873,
+          0.536052402453166,
+          0.46780436103363776,
+          0.6535817828197465,
+          1.371997826473148,
+          1.2829089284151363
+        ]
+      },
+      {
+        "frame": 210,
+        "location": [
+          -2.2157961453098807,
+          -3.046693841008389,
+          1.422628593861769
+        ],
+        "target": [
+          0.32569970736021814,
+          -1.6340162777277414,
+          0.684291995104712
+        ],
+        "landmark_motion_residual_px": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "frame": 214,
+        "location": [
+          -2.2037911910817916,
+          -3.0293427537070214,
+          1.4213987430374666
+        ],
+        "target": [
+          0.3487582684945796,
+          -1.6317088557598063,
+          0.6926252914592361
+        ],
+        "landmark_motion_residual_px": [
+          0.5253260734010053,
+          0.537969193898902,
+          0.1877953591194682,
+          7.211079072786229,
+          2.36947592437455,
+          2.234754734290043
+        ]
+      },
+      {
+        "frame": 217,
+        "location": [
+          -2.1978258046340065,
+          -3.0200449421717144,
+          1.4268298653805322
+        ],
+        "target": [
+          0.35893895498668593,
+          -1.631138010946258,
+          0.6961510711380625
+        ],
+        "landmark_motion_residual_px": [
+          0.8359298571101599,
+          0.09227104387369257,
+          0.917886846909905,
+          10.896510692107311,
+          2.181543111478541,
+          2.2157432760689053
+        ]
+      }
+    ],
+    "range": [
+      202,
+      217
+    ],
+    "cubic_coefficients_high_to_low": [
+      [
+        -0.0084917787,
+        -0.0096670898,
+        0.0062390636,
+        -0.0159257196,
+        -0.0015652782,
+        -0.0037254909
+      ],
+      [
+        0.003191192,
+        0.0042032922,
+        0.0023878501,
+        0.0047727383,
+        0.0004293598,
+        0.0011015232
+      ],
+      [
+        0.0241558676,
+        0.0339172032,
+        -0.0010795575,
+        0.0454704677,
+        0.0038996364,
+        0.0149394153
+      ],
+      [
+        -2.2157961453,
+        -3.046693841,
+        1.4226285939,
+        0.3256997074,
+        -1.6340162777,
+        0.6842919951
+      ]
+    ],
+    "F210_exact_anchor": true
+  },
+  "poster_asset_audit": {
+    "inherited_image_sources": [
+      "Dream House asset manifests",
+      "billboard-tower GLB color atlas"
+    ],
+    "result": "No reusable suitable people photograph. Candidate external photos reviewed were rejected for pose/head scale/composition. None added to production assets.",
+    "native_layout_proxy": true,
+    "status": "PHOTOGRAPHIC_POSTER_ASSET_UNRESOLVED"
+  }
+}

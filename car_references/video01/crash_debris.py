@@ -29,6 +29,11 @@ from .location_city import CURB_X, SIDEWALK_Z
 
 REFERENCE_FRAMES = (534, 553, 560, 564, 571, 572, 574, 582, 586, 594, 598, 606, 618)
 
+# Keep the established animation pivot after removing an unrelated, isolated
+# three-vertex roof chip from the door selection.  This is a rig pivot, not
+# the new door bounding-box centre; changing it would move every keyed pose.
+DOOR_ANIMATION_PIVOT = (.735553652, -.101176113, .776070788)
+
 # (frame, local position, XYZ degrees). +X screen right, +Y farther away.
 POSES = {
     'wheel_airborne': [
@@ -59,17 +64,23 @@ POSES = {
     'door_panel': [
         (564, (1.20,-2.2,3.40), (25,50,-50)),
         (568, (1.60,-1.8,3.80), (65,10,-50)),
-        (571, (1.20,-2.3,2.80), (15,20,-30)),
-        (572, (1.00,-2.0,2.60), (30,40,-45)),
-        (574, (-.20,-.2,2.70), (75,-15,-70)),
-        (578, (-.30,1.2,1.90), (95,-20,-85)),
-        (582, (.55,1.5,1.00), (80,-16,-78)),
-        (586, (1.25,1.6,.85), (10,-9,-77)),
-        (590, (1.30,1.6,.83), (10,-9,-77)),
-        (594, (1.35,1.6,1.15), (26,-5,-72)),
-        (598, (1.30,1.6,.83), (10,-9,-77)),
-        (606, (1.30,1.6,.75), (8,-9,-77)),
-        (622, (1.30,1.6,.75), (8,-9,-77)),
+        # F571 shows a pale edge entering at (about 911,75), with the
+        # mirror outside the right crop. F572 reveals that same mirror at
+        # (909,174) and a steep diagonal edge. These are one rigid source
+        # door, not a beige replacement or a compressed planar proxy.
+        (571, (1.349773,-2.923887,2.339807), (210.387283,44.652738,156.211235)),
+        (572, (.899773,-2.923887,2.639807), (210.387283,44.652738,156.211235)),
+        (574, (-.470953,-.2,2.677159), (166.427097,53.146119,158.951973)),
+        (578, (-.30,1.2,1.90), (275,200,95)),
+        (582, (.55,1.5,1.00), (260,196,102)),
+        # Equivalent unwrapped XYZ angles keep the airborne interpolation
+        # continuous into the shallow, foliage-supported resting pose.
+        (586, (.90,1.6,.85), (188,245,103)),
+        (590, (.90,1.6,.83), (188,245,103)),
+        (594, (.90,1.6,.95), (188,245,103)),
+        (598, (.90,1.6,.83), (188,245,103)),
+        (606, (.90,1.6,.75), (188,245,103)),
+        (622, (.90,1.6,.75), (188,245,103)),
     ],
     'plate': [
         (568, (-.12,-1.2,3.9), (65,28,-32)),
@@ -84,13 +95,17 @@ POSES = {
         (590, (.90,-1.278,.121), (280,0,-12)),
         (592, (.90,-1.175,.044), (300,0,-12)),
         (594, (.90,-1.191,.162), (360,0,168)),
-        (596, (.90,-1.656,.401), (420,0,168)),
-        (598, (.90,-1.641,.477), (430,0,168)),
-        (600, (.90,-1.344,.327), (380,0,168)),
-        (602, (.90,-1.079,.151), (360,0,168)),
-        (604, (.90,-.95,.045), (360,0,168)),
-        (606, (.90,-.89,.009), (360,0,168)),
-        (622, (.90,-.89,.009), (360,0,168)),
+        # Printed face is visible, inverted, throughout this rebound.
+        # The old 420/430-degree X turn pointed it away from the camera.
+        (596, (.90,-1.656,.401), (300,0,168)),
+        (598, (.90,-1.641,.477), (290,0,168)),
+        (600, (.90,-1.344,.327), (340,0,145)),
+        # F602+ is a floor slide, not a raised plate. These XY coordinates
+        # are fitted on the same Z=.14 sidewalk, with .006m underside gap.
+        (602, (1.043995,-.128061,.010), (360,0,119.343641)),
+        (604, (1.061926,.047075,.010), (360,0,119.343641)),
+        (606, (1.077554,.185448,.010), (360,0,119.343641)),
+        (622, (1.077554,.185448,.010), (360,0,119.343641)),
     ],
 }
 
@@ -136,8 +151,10 @@ def _painted_island_faces(obj, kind):
                 and lo[2] > .49 and .85 < hi[2] < 1.03)
         bumper = (len(component) > 300 and lo[1] < -2.15
                   and hi[1] < -1.7 and hi[2] < .56)
+        # Actual door/mirror islands end at Z1.0181. The previous Z1.33
+        # limit also selected one isolated roof-corner triangle at Z1.2835.
         door = (lo[0]>.50 and lo[1]>-.87 and hi[1]<.65
-                and lo[2]>.25 and hi[2]<1.33)
+                and lo[2]>.25 and hi[2]<1.10)
         if (kind == 'hood' and hood) or (kind == 'bumper' and bumper) or (kind=='door' and door):
             selected.update(component)
     return {p.index for p in mesh.polygons if all(vi in selected for vi in p.vertices)}
@@ -176,18 +193,21 @@ def _fragment(obj, faces, name, parent):
     return result
 
 
-def _recenter(piece):
+def _recenter(piece, pivot=None):
     meshes = [obj for obj in piece.children if obj.type == 'MESH']
     points = [v.co.copy() for obj in meshes for v in obj.data.vertices]
     if not points:
         raise RuntimeError('Missing actual source geometry for ' + piece.name)
     lo = Vector([min(p[k] for p in points) for k in range(3)])
     hi = Vector([max(p[k] for p in points) for k in range(3)])
-    center = (lo + hi) * .5
+    bbox_center = (lo + hi) * .5
+    center = Vector(pivot) if pivot is not None else bbox_center
     for obj in meshes:
         obj.data.transform(Matrix.Translation(-center))
         obj.data.update()
     piece['original_source_center'] = list(center)
+    piece['source_bbox_center'] = list(bbox_center)
+    piece['animation_pivot_preserved'] = pivot is not None
     piece['source_dimensions'] = list(hi-lo)
 
 
@@ -307,7 +327,13 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'door_window':'Lowered/open treatment retained from clean car; no unsupported full glass pane added',
                    'plate_text_status':'OBSERVED_LUGAN_3D_AND_PARAGUAY; F504/F508',
                    'plate_motion_evidence':'One loose plate: back590/592, edge594, rebound596/598, face-up602/606',
-                   'red_panel_support':'Observed elevated door leaf at F606; hedge contact and exact resting angle inferred',
+                   'plate_face_correction':'Printed normal toward camera at596/598; same rebound positions, no plate recoloring',
+                   'plate_floor_fit':'F602+ XY/yaw fit on native sidewalk; plate dimensions .53x.115m unchanged; observed corner residual up to11px remains',
+                   'red_panel_support':'Shallow door leaf at F606; rear tip enters existing hedge envelope at X3.53. Foliage support is inferred, not a rigid-body result',
+                   'door_pose_evidence':'F571 pale edge; F572 mirror and diagonal edge; F574 foreshortened panel; F586-F606 shallow red leaf. Entire inner face color is not established',
+                   'door_geometry_correction':'Excluded only isolated 3-vertex roof chip above Z1.10; original door/mirror/inner-trim vertices remain unchanged',
+                   'door_animation_pivot_car_local':list(DOOR_ANIMATION_PIVOT),
+                   'door_pose_status':'R05_SOURCE_VERTEX_FIT_CANDIDATE_PENDING_NATIVE_IMAGE_AND_ACTUAL_SPEED_QA',
                    'pieces':{}}
     if frame < 564:
         return {'root':root,'pieces':{},'anchors':{},'diagnostics':diagnostics}
@@ -346,8 +372,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                                          or slot.material.get('vehicle_component')=='rim')}
         selected = {p.index for p in obj.data.polygons if p.material_index in rolling}
         _fragment(obj,selected,'V01_CRASH_'+key+'_source',pieces[key])
-    for piece in pieces.values():
-        _recenter(piece)
+    for key,piece in pieces.items():
+        _recenter(piece,DOOR_ANIMATION_PIVOT if key=='door_panel' else None)
     pieces['plate'] = _make_plate(root)
 
     # Broken light assemblies remain physical reflective lenses, not glowing.

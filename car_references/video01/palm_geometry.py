@@ -4,7 +4,8 @@ Call ``refine_pwa_geometry(root, objects)`` on the new instances returned by
 the PWA branch of common.palm, after its object matrices are established.
 Only those objects' mesh datablocks are replaced.  Original kit meshes,
 trunk geometry, atlas images, material nodes and root transforms stay intact.
-The authored density/curvature is a candidate for the real F270/F309 views.
+The articulated fronds are a candidate for the real F69/F270/F309/F329/F483
+views.  The previous widened, duplicated crown failed the actual R06 views.
 """
 import hashlib
 import json
@@ -17,23 +18,31 @@ from mathutils import Vector
 
 
 KIT_SHA256 = '28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df'
-VERSION = 'PWA_SOURCE_FAN_CUP_V1'
+VERSION = 'PWA_ARTICULATED_FAN_SKIRT_V2'
 RECIPE = {
     'version': VERSION,
-    'fan_blade_width_multiplier': 2.05,
-    'fan_centerline_horizontal_multiplier': .90,
-    'fan_cup_fraction_of_half_width': .18,
+    'replaces': 'PWA_SOURCE_FAN_CUP_V1',
+    'previous_actual_qa': 'R06 F309/F329 VISUAL_FAIL: repeated flat saucer layers and disconnected skirt',
+    'root_cause': 'Whole-frond length was mistaken for fan-blade length; widening already broad blades and duplicating unchanged horizontal planes amplified the wrong silhouette.',
+    'fan_blade_width_multiplier_range': [1.04, 1.16],
+    'fan_centerline_horizontal_multiplier': .84,
+    'fan_articulation': 'Keep each original attachment; bend the broad blade down after the narrow petiole, with native radial folds and unequal drooping edges.',
+    'fan_hinge_source_row_fraction': 1/3,
+    'fan_blade_bend_degrees_range': [35., 53.],
     'fan_original_islands': 30,
-    'fan_added_islands': 15,
-    'skirt_width_multiplier': 1.35,
-    'skirt_cup_fraction_of_half_width': .12,
+    'fan_added_islands': 0,
+    'original_top_spear_preserved': True,
+    'skirt_width_multiplier': 1.16,
+    'skirt_petiole_length_fraction': .10,
+    'skirt_articulation': 'Compress only the long narrow petiole segment, then bow the dead fan outward and taper its hanging tip toward the trunk.',
     'skirt_original_islands': 18,
-    'skirt_added_islands': 18,
-    'transverse_columns': 7,
-    'uv_rule': 'Piecewise-linear interpolation of every original UV layer between each source row left/centre/right vertex',
+    'skirt_added_islands': 0,
+    'longitudinal_rows': 13,
+    'transverse_columns': 17,
+    'uv_rule': 'Piecewise-linear interpolation of every original UV layer; every original row and left/centre/right UV sample is retained',
     'source_atlas_material_and_trunk': 'Unmodified',
-    'vertical_bounds': 'Original per-mesh bounds; no change to the palm-root transform',
-    'status': 'CANDIDATE_PENDING_F270_F309_GITHUB_CAMERA_QA',
+    'vertical_bounds': 'Original overall tree height retained by the original spear; articulated green tips may overlap the dead skirt. No per-vertex height clipping.',
+    'status': 'CANDIDATE_PENDING_F69_F270_F309_F329_F483_GITHUB_CAMERA_QA',
 }
 
 
@@ -117,8 +126,27 @@ def _source_islands(mesh, matrix):
     return result, active_name
 
 
-def _card_geometry(island, role, z_bounds, axis_xy, copy_number=0):
-    """Pure source-card widening/cupping; original UV sample positions survive."""
+def _rotate(vector, axis, radians):
+    c, s = math.cos(radians), math.sin(radians)
+    return _add(_add(_mul(vector, c), _mul(_cross(axis, vector), s)),
+                _mul(axis, _dot(axis, vector)*(1-c)))
+
+
+def _row_at(rows, fraction):
+    fraction = max(0., min(1., fraction))*(len(rows)-1)
+    i = min(len(rows)-2, int(fraction)); t = fraction-i
+    return {'co': [_add(_mul(a, 1-t), _mul(b, t)) for a, b in zip(rows[i]['co'], rows[i+1]['co'])],
+            'uv': {name: [tuple(a[j]*(1-t)+b[j]*t for j in range(2))
+                          for a, b in zip(rows[i]['uv'][name], rows[i+1]['uv'][name])]
+                   for name in rows[i]['uv']}}
+
+
+def _card_geometry(island, role, z_bounds, axis_xy, island_index=0, is_spear=False):
+    """Articulate source-textured anatomy without moving petiole attachments.
+
+    This is pure geometry/UV arithmetic.  It does not create new leaf images,
+    choose a camera-facing orientation, or clamp broad fans to flat Z planes.
+    """
     rows = list(island['rows'])
     if role == 'foliage':
         # The actual kit petiole is the narrower endpoint. This is independent
@@ -130,57 +158,83 @@ def _card_geometry(island, role, z_bounds, axis_xy, copy_number=0):
         rows.reverse()
     centres = [_mean(row['co']) for row in rows]
     petiole = centres[0]
+    direction = _sub(centres[-1], petiole)
+    frond_length = math.sqrt(_dot(direction, direction))
+    radial = _unit((direction[0], direction[1], 0.))
+    bend_axis = _cross((0., 0., 1.), radial)
+    hinge_fraction = 1/3
+    hinge = _mean(_row_at(rows, hinge_fraction)['co'])
+    # The highest source fan is the emerging spear. Its coordinates preserve
+    # the established tree top without flattening any other frond tip.
+    keep_spear = role == 'foliage' and is_spear
+    elevation = math.degrees(math.atan2(direction[2], math.hypot(*direction[:2])))
+    bend = math.radians(35.+18.*math.exp(-((elevation-20.)/35.)**2))
+    width_factor = 1.10+.06*math.sin(island_index*2.399963)
+    source_normal = island['normal']
+    rows_count, columns_count = 13, 17
     vertices, uvs = [], {name: [] for name in rows[0]['uv']}
-    for row_index, row in enumerate(rows):
-        t = row_index / (len(rows)-1)
-        centre = centres[row_index]
-        tangent = _unit(_sub(centres[min(row_index+1, len(rows)-1)], centres[max(0, row_index-1)]))
-        lateral = _unit(_sub(row['co'][2], row['co'][0]))
-        normal = _unit(_cross(lateral, tangent))
-        if _dot(normal, island['normal']) < 0: normal = _mul(normal, -1)
-        blade = _smooth((t-.32)/.30) if role == 'foliage' else _smooth(t/.25)
-        multiplier = 1 + ((2.05 if role == 'foliage' else 1.35)-1)*blade
+    for row_index in range(rows_count):
+        t = row_index/(rows_count-1)
+        row = _row_at(rows, t)
+        source_centre = _mean(row['co'])
+        blade = max(0., min(1., (t-hinge_fraction)/(1-hinge_fraction)))
+        angle = bend*_smooth(blade)
         if role == 'foliage':
-            relative = _sub(centre, petiole)
-            centre = _add(petiole, (relative[0]*.90, relative[1]*.90, relative[2]))
+            relative = _sub(source_centre, petiole)
+            hinge_relative = _sub(hinge, petiole)
+            compressed = (relative[0]*.84, relative[1]*.84, relative[2])
+            hinge_compressed = (hinge_relative[0]*.84, hinge_relative[1]*.84, hinge_relative[2])
+            centre = _add(petiole, _add(hinge_compressed,
+                          _rotate(_sub(compressed, hinge_compressed), bend_axis, angle)))
+            multiplier = 1+(width_factor-1)*_smooth(blade/.35)
+            normal = _rotate(source_normal, bend_axis, angle)
+        else:
+            # The original dead-frond image has a narrow petiole in its first
+            # third. Shortening that part of the geometry brings its broad
+            # fan up to the crown, rather than leaving a naked stem gap.
+            distance_fraction = .10*t/hinge_fraction if t<=hinge_fraction else .10+.90*blade
+            centre = _mean(_row_at(rows, distance_fraction)['co'])
+            root_radius = math.hypot(petiole[0]-axis_xy[0], petiole[1]-axis_xy[1])
+            crown_spread = .58*(.92+.08*math.sin(island_index*2.399963))
+            radius = root_radius+crown_spread*math.sin(math.pi*t)**.80+.12*t
+            trunk_radial = _unit((petiole[0]-axis_xy[0], petiole[1]-axis_xy[1], 0.))
+            centre = (axis_xy[0]+trunk_radial[0]*radius,
+                      axis_xy[1]+trunk_radial[1]*radius, centre[2])
+            multiplier = (1+.16*_smooth(t/.25))*(1-.38*_smooth((t-.65)/.35))
+            normal = source_normal
         half_width = .5*math.sqrt(_dot(_sub(row['co'][2], row['co'][0]), _sub(row['co'][2], row['co'][0])))
-        for column in range(7):
-            s = column/3 - 1
+        for column in range(columns_count):
+            s = 2*column/(columns_count-1)-1
             segment = 0 if s <= 0 else 1
             blend = s+1 if s <= 0 else s
             source = tuple(row['co'][segment][i]*(1-blend) + row['co'][segment+1][i]*blend for i in range(3))
-            offset = _sub(source, centres[row_index])
+            offset = _sub(source, source_centre)
+            if role == 'foliage':offset = _rotate(offset, bend_axis, angle)
             point = _add(centre, _mul(offset, multiplier))
-            cup = (.18 if role == 'foliage' else .12)*half_width*multiplier*s*s*blade*math.sin(math.pi*t)
-            point = _add(point, _mul(normal, cup))
-            if copy_number:
-                # Fill existing gaps with a second, shorter layered frond.
-                # The rotation is around the native trunk axis, not camera.
-                angle = .31 if role == 'foliage' else math.radians(10)
-                x, y = point[0]-axis_xy[0], point[1]-axis_xy[1]
-                point = (axis_xy[0]+math.cos(angle)*x-math.sin(angle)*y,
-                         axis_xy[1]+math.sin(angle)*x+math.cos(angle)*y,
-                         petiole[2]+(point[2]-petiole[2])*(.94 if role == 'foliage' else .92))
-            # Widening must not change the established native tree height.
-            point = (point[0], point[1], min(z_bounds[1], max(z_bounds[0], point[2])))
+            if role == 'foliage':
+                fold = .10*half_width*math.sin(s*math.pi*4)*math.sin(math.pi*blade)
+                point = _add(point, _mul(normal, fold))
+                # Unequal outer wings sag into the skirt. Texture alpha still
+                # supplies the source fan's real serrated outline and holes.
+                sag = .075*frond_length*blade**2*abs(s)**1.5*(1+.20*math.sin(island_index*1.71+s*4.3))
+                point = _add(point, (0.,0.,-sag))
+            else:
+                fold = .075*half_width*math.sin(s*math.pi*4)*math.sin(math.pi*t)
+                point = _add(point, _mul(normal, fold))
+            if keep_spear or row_index==0:point=source
             vertices.append(point)
             for name, values in row['uv'].items():
                 uvs[name].append(tuple(values[segment][i]*(1-blend)+values[segment+1][i]*blend for i in range(2)))
     faces = []
     reverse = False
-    for row_index in range(len(rows)-1):
-        for column in range(6):
-            a = row_index*7+column
-            face = (a, a+1, a+8, a+7)
+    for row_index in range(rows_count-1):
+        for column in range(columns_count-1):
+            a = row_index*columns_count+column
+            face = (a, a+1, a+1+columns_count, a+columns_count)
             if not faces:
                 normal = _cross(_sub(vertices[face[1]], vertices[face[0]]),
                                 _sub(vertices[face[2]], vertices[face[0]]))
-                # A copied frond rotates the reference front normal too.
                 reference = island['normal']
-                if copy_number:
-                    angle = .31 if role == 'foliage' else math.radians(10)
-                    reference = (math.cos(angle)*reference[0]-math.sin(angle)*reference[1],
-                                 math.sin(angle)*reference[0]+math.cos(angle)*reference[1], reference[2])
                 reverse = _dot(normal, reference) < 0
             faces.append(tuple(reversed(face)) if reverse else face)
     return vertices, faces, uvs
@@ -197,14 +251,14 @@ def _refine_mesh(obj, palm_root, role, axis_xy):
     expected = 30 if role == 'foliage' else 18
     if len(islands) != expected:
         raise RuntimeError(f'Locked PWA {role} expected {expected} islands, found {len(islands)}')
-    additions = (list(range(18)) if role == 'skirt' else
-                 [3+round(i*23/14) for i in range(15)])
-    plan = [(i, 0) for i in range(len(islands))] + [(i, 1) for i in additions]
+    plan = list(range(len(islands)))
+    spear_index = max(plan, key=lambda i: max(v[2] for row in islands[i]['rows'] for v in row['co']))
     vertices, faces, face_materials = [], [], []
     uvs = {layer.name: [] for layer in source.uv_layers}
-    for island_index, copy_number in plan:
+    for island_index in plan:
         island = islands[island_index]
-        co, polygons, layer_values = _card_geometry(island, role, z_bounds, axis_xy, copy_number)
+        co, polygons, layer_values = _card_geometry(island, role, z_bounds, axis_xy, island_index,
+                                                   is_spear=role=='foliage' and island_index==spear_index)
         offset = len(vertices)
         vertices.extend(tuple(from_root @ Vector(v)) for v in co)
         faces.extend(tuple(index+offset for index in face) for face in polygons)
@@ -225,8 +279,10 @@ def _refine_mesh(obj, palm_root, role, axis_xy):
         raise RuntimeError('Original PWA mesh changed during a derived-only operation')
     after = [tuple(to_root @ v.co) for v in mesh.vertices]
     after_z = [min(v[2] for v in after), max(v[2] for v in after)]
-    if max(abs(after_z[i]-z_bounds[i]) for i in range(2)) > 1e-4:
-        raise RuntimeError('PWA refinement changed an established vertical bound')
+    if role=='foliage' and abs(after_z[1]-z_bounds[1])>1e-4:
+        raise RuntimeError('PWA articulation changed the established spear/tree top')
+    if role=='skirt' and max(abs(after_z[i]-z_bounds[i]) for i in range(2))>1e-4:
+        raise RuntimeError('PWA skirt articulation changed an established vertical bound')
     return {'role': role, 'object': obj.name, 'source_mesh': source.name,
             'source_geometry_uv_sha256': before_hash, 'derived_geometry_uv_sha256': _mesh_signature(mesh),
             'source_islands': len(islands), 'derived_islands': len(plan),
@@ -274,7 +330,7 @@ def refine_pwa_geometry(palm_root, objects=None):
              'palm_root': palm_root.name, 'root_matrix_unchanged': before_transform,
              'native_trunk_axis_xy': list(axis_xy), 'trunk_geometry_uv_sha256': trunk_hash,
              'trunk_unchanged': True, 'parts': changes,
-             'reference_frames_for_qa': [270, 309], 'reference_pixels_used': False}
+             'reference_frames_for_qa': [69, 270, 309, 329, 483], 'reference_pixels_used': False}
     palm_root['pwa_geometry_recipe'] = VERSION
     palm_root['pwa_geometry_diagnostics_json'] = json.dumps(proof, sort_keys=True, allow_nan=False)
     return proof

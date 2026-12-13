@@ -99,8 +99,14 @@ def _verified_paths():
     return paths
 
 
-def _diffuse_derivative(path):
-    recipe_hash = hashlib.sha256(_json(RECIPE).encode()).hexdigest()
+def _diffuse_derivative(path, factor=4):
+    if factor not in (4,16):
+        raise ValueError('Only verified integral area filters4 and16 are used')
+    recipe=dict(RECIPE)
+    recipe['version']='LOOKOUT_CONCRETE_LINEAR_AREA%d_V2'%factor
+    recipe['output_size']=[2048//factor,2048//factor]
+    recipe['filter']='Exact %dx%d equal-area average in linear Rec.709 RGB'%(factor,factor)
+    recipe_hash = hashlib.sha256(_json(recipe).encode()).hexdigest()
     key = (SOURCE_HASHES['diff'], recipe_hash, bpy.app.version_string)
     cached = _DERIVATIVE_CACHE.get(key)
     if cached is None:
@@ -114,11 +120,11 @@ def _diffuse_derivative(path):
                 raise RuntimeError('The source byte JPEG must retain its sRGB interpretation')
             pixels = array('f', [0.0]) * len(source.pixels)
             source.pixels.foreach_get(pixels)
-            png, rgb = _filter_png(pixels, 2048, 2048, source.channels)
+            png, rgb = _filter_png(pixels, 2048, 2048, source.channels,factor=factor)
             if sys.byteorder != 'little':
                 pixels.byteswap()
             proof = {
-                'recipe': RECIPE,
+                'recipe': recipe,
                 'recipe_sha256': recipe_hash,
                 'source_diffuse_sha256': SOURCE_HASHES['diff'],
                 'decoded_source_f32le_sha256': hashlib.sha256(pixels.tobytes()).hexdigest(),
@@ -142,10 +148,10 @@ def _diffuse_derivative(path):
     if not output.exists() or hashlib.sha256(output.read_bytes()).hexdigest() != proof['output_png_sha256']:
         output.write_bytes(png)
     image = bpy.data.images.load(str(output), check_existing=True)
-    image.name = 'V01 lookout concrete diffuse 512 linear-area-filtered'
+    image.name = 'V01 concrete diffuse %d linear-area-filtered'%(2048//factor)
     image.colorspace_settings.name = 'sRGB'
-    if list(image.size) != [512, 512]:
-        raise RuntimeError('Derived lookout diffuse did not decode at 512x512')
+    if list(image.size) != recipe['output_size']:
+        raise RuntimeError('Derived concrete diffuse did not decode at its locked derivative size')
     image.pack()
     if not image.packed_file or hashlib.sha256(image.packed_file.data).hexdigest() != proof['output_png_sha256']:
         raise RuntimeError('Derived lookout diffuse packed bytes differ from its generated PNG')
@@ -159,7 +165,7 @@ def apply_lookout_material(ground_object):
     if ground_object is None or ground_object.type != 'MESH':
         raise TypeError('apply_lookout_material requires the actual lookout ground mesh')
     paths = _verified_paths()
-    diffuse, derivative = _diffuse_derivative(paths['diff'])
+    diffuse, derivative = _diffuse_derivative(paths['diff'],factor=16)
     anchor = bpy.data.objects.get('World texture coordinates')
     if anchor is None:
         anchor = bpy.data.objects.new('World texture coordinates', None)
@@ -176,6 +182,7 @@ def apply_lookout_material(ground_object):
     shader = nodes.new('ShaderNodeBsdfPrincipled')
     shader.inputs['Metallic'].default_value = 0
     shader.inputs['Coat Weight'].default_value = 0
+    shader.inputs['Specular IOR Level'].default_value = .18
     output = nodes.new('ShaderNodeOutputMaterial')
     links.new(shader.outputs['BSDF'], output.inputs['Surface'])
     coords = nodes.new('ShaderNodeTexCoord'); coords.object = anchor
@@ -193,15 +200,24 @@ def apply_lookout_material(ground_object):
         tex.interpolation = 'Linear'; tex.extension = 'REPEAT'
         links.new(scale.outputs['Vector'], tex.inputs['Vector'])
         textures[suffix] = tex
-    links.new(textures['diff'].outputs['Color'], shader.inputs['Base Color'])
-    clamp = nodes.new('ShaderNodeClamp'); clamp.clamp_type = 'MINMAX'
-    clamp.inputs['Min'].default_value = .45; clamp.inputs['Max'].default_value = .70
-    links.new(textures['rough'].outputs['Color'], clamp.inputs['Value'])
-    links.new(clamp.outputs['Result'], shader.inputs['Roughness'])
+    tint=nodes.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY'
+    tint.inputs[0].default_value=1;tint.inputs[2].default_value=(2.4,1.6,1.15,1)
+    links.new(textures['diff'].outputs['Color'],tint.inputs[1])
+    cap=nodes.new('ShaderNodeVectorMath');cap.operation='MINIMUM'
+    cap.inputs[1].default_value=(.75,.65,.55)
+    links.new(tint.outputs[0],cap.inputs[0]);links.new(cap.outputs[0],shader.inputs['Base Color'])
+    # R06's unfiltered roughness/displacement retained fine gravel and its
+    # grazing reflection dominated F101. Use the same broad licensed signal
+    # for microstructure; the diffuse grade is bounded, not an exposure shift.
+    rough=nodes.new('ShaderNodeMapRange');rough.clamp=True
+    rough.inputs['From Min'].default_value=.02;rough.inputs['From Max'].default_value=.4
+    rough.inputs['To Min'].default_value=.69;rough.inputs['To Max'].default_value=.75
+    links.new(textures['diff'].outputs['Color'],rough.inputs['Value'])
+    links.new(rough.outputs['Result'],shader.inputs['Roughness'])
     bump = nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .15
-    bump.inputs['Distance'].default_value = .0015
-    links.new(textures['disp'].outputs['Color'], bump.inputs['Height'])
+    bump.inputs['Strength'].default_value = .07
+    bump.inputs['Distance'].default_value = .0006
+    links.new(textures['diff'].outputs['Color'], bump.inputs['Height'])
     links.new(bump.outputs['Normal'], shader.inputs['Normal'])
 
     if ground_object.data.users > 1:
@@ -213,7 +229,7 @@ def apply_lookout_material(ground_object):
     material['asset_source'] = 'https://polyhaven.com/a/concrete_floor_02'
     material['asset_license'] = 'CC0-1.0'
     proof = {
-        'schema': 'LOOKOUT_MATERIAL_CANDIDATE_V1',
+        'schema': 'LOOKOUT_MATERIAL_BROAD_DRY_WARM_CANDIDATE_V2',
         'status': 'CANDIDATE_PENDING_GITHUB_IMAGE_QA',
         'ground_object': ground_object.name,
         'material': material.name,
@@ -221,9 +237,12 @@ def apply_lookout_material(ground_object):
         'source_hashes': SOURCE_HASHES,
         'derivative': derivative,
         'mapping': {'coordinates': 'World identity Empty / Object', 'tile_m': 3.8, 'projection': 'BOX'},
-        'base_color': 'Licensed diffuse RGB; no orange ramp or exposure adjustment',
-        'roughness': {'source_space': 'Non-Color', 'clamp': [.45, .70]},
-        'bump': {'strength': .15, 'distance_m': .0015},
+        'base_color': 'Licensed broad diffuse multiplied by2.4/1.6/1.15, capped at.75/.65/.55; exposure unchanged',
+        'roughness': {'source': 'Same area-filtered broad licensed diffuse', 'range': [.69, .75]},
+        'specular_ior_level':.18,
+        'bump': {'strength': .07, 'distance_m': .0006,'source':'Broad filtered diffuse'},
+        'previous_R06_status':'VISUAL_FAIL: fine neutral gray floor and excessive grazing reflection',
+        'actual_evidence':'qa/V01_LOOKOUT_R06_ACTUAL_MATERIAL.json',
         'car_lights_exposure_changed': False,
         'slab_joints_added': False,
     }
