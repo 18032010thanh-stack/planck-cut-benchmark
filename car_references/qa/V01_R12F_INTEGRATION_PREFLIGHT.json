@@ -1,0 +1,82 @@
+{
+  "status": "SOURCE_PREFLIGHT_ONLY_NATIVE_MOTION_QA_PENDING",
+  "parent_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
+  "request": {
+    "request_id": "v01_env_r12f_coastal_camera_palms_cloud_structure_canary",
+    "stage": "env_canary",
+    "frames": [
+      279,
+      285,
+      290,
+      300,
+      309,
+      329
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          279,
+          285
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          290,
+          300
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          309,
+          329
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "source_hashes": {
+    "car_references/assets/manifest.json": "9fdb0c7db2cc3564834461d6d595967180ae98f0f2e8bf73d8106fe15b171fe7",
+    "car_references/video01/environment.py": "0d56ca1f5a66b5277d51bf2202ee3403ae571512bcd3d30209652654c6d6797b",
+    "car_references/video01/location_campus.py": "fd57f253d791d59c530428cb1531a53038bb7166eed6569ce5aea3fe4e0d9a66",
+    "car_references/video01/coastal_atmosphere.py": "4bf7f8eb3a01d2b16e9644ac439b8314de007834cdf2f5a826ff6f6456209efd",
+    "car_references/video01/cloud_structure_refinement.py": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d",
+    "car_references/infra/render_job.py": "834d717d51a569092f11416b80a215dd2e7357ba3f5fc77dcd87f1b2403e526c",
+    "car_references/video01/beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "car_references/qa/V01_R12_S16_CAMERA_FIT_INPUT.json": "5385d600b03257a9d0afd1d263e79f8e4ad8391697b587be23cdf74fc6b7997b",
+    "car_references/qa/V01_R12_S16_CAMERA_PALM_NOTE.md": "1a52e1cefa2d469a403a9d856296b5647825ca71e73ce2365458ac168b41ab72",
+    "car_references/qa/V01_R12_S16_CAMERA_PALM_NUMERIC.json": "7ffe5c6ae95ff4454650e4313538c8596e197691f9d2336160712590c0489f84",
+    "car_references/qa/V01_R12_S16_SOURCE_PATCH_TRACKS.json": "7f4a01e4fee28629f0cbc9db50dd939e2cdbf858fb435610e17b344ce896ddfe",
+    "car_references/qa/audit_v01_s16_camera_numeric.py": "d4b03d48bef8c3c3d0d24d1ba8951d5793340f00547aaf027fbc3d24622f91fe",
+    "car_references/qa/native_s16_pwa_projection.py": "58d262b3484906e32ba9f3ead3220ecdca78f500ee12ce91e58fa7e026897747",
+    "car_references/qa/V01_R12F_SKY_STRUCTURE_PREFLIGHT.json": "c608c0dc447340c7292d154d40eb8950e4c9f3bf5fadd638adf36f36806911a5",
+    "car_references/render_request.json": "212df61b4ddbd4e714b9846cc27c32ac9d32bd8233544c0efd69f0ec357f037a",
+    "car_references/CHECKPOINT.md": "a2cf8f0db582359b77b20956313d53aeadc02a84e6c1a455febab646bc9f5523"
+  },
+  "no_local_blender": true,
+  "visual_pass": false,
+  "environment_pass": false
+}

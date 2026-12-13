@@ -747,6 +747,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     expected_native_images = (('Yaris licensed atlas DRL region R02',)
         if metadata.get('approaching_compact_car', {}).get('schema') == 'V01_APPROACH_YARIS_MATERIAL_R02'
         else ())
+    expected_native_images += tuple(metadata.get('coastal_atmosphere', {}).get('expected_native_generated_images', []))
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
     if transition:
         scene['car_reference_transition_recipe'] = json.dumps(transition, sort_keys=True)

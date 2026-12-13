@@ -423,7 +423,7 @@ def build_campus():
             'campus_diagnostics': record}
 
 
-CAMPUS_APPEARANCE_REVISION = 'V01_S15_CAMPUS_APPEARANCE_R12A'
+CAMPUS_APPEARANCE_REVISION = 'V01_S15_CAMPUS_APPEARANCE_R12F'
 
 
 def campus_appearance_profile(frame):
@@ -453,12 +453,12 @@ def campus_appearance_profile(frame):
             [1.0, [.038, .077, .095]],
         ],
         'cloud_color': [.72, .68, .49],
-        'cloud_rotation_z': 1.25,
-        'cloud_vertical_scale': .72,
-        'solar_halo_power': 26.0,
-        'solar_halo_color': [2.4, 1.6, .45],
-        'solar_core_power': 420.0,
-        'solar_core_color': [6.0, 4.2, 1.2],
+        'cloud_rotation_z': -.55,
+        'cloud_vertical_scale': 1.20,
+        'solar_halo_power': 95.0,
+        'solar_halo_color': [1.6, 1.15, .40],
+        'solar_core_power': 1800.0,
+        'solar_core_color': [4.8, 3.4, 1.3],
         'status': 'CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290',
     }
 
@@ -500,7 +500,11 @@ def refine_campus_appearance(frame):
     environments = [n for n in nodes if n.type == 'TEX_ENVIRONMENT' and n.image]
     if len(environments) != 1:
         raise RuntimeError('S15 expected the one existing licensed cloud source')
-    source_image = environments[0].image
+    from . import common as C
+    cloud_path=C.ASSETS/'sky/cloud_layers_2k.hdr'
+    if hashlib.sha256(cloud_path.read_bytes()).hexdigest()!='66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275':
+        raise RuntimeError('S15 broken-cloud source hash changed')
+    source_image=bpy.data.images.load(str(cloud_path),check_existing=True)
     suns = [o for o in scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
     if len(suns) != 1:
         raise RuntimeError('S15 appearance retains exactly one native SUN')
@@ -556,27 +560,31 @@ def refine_campus_appearance(frame):
     cloud_env.name = 'S15 existing licensed cloud image'
     cloud_env.image = source_image
     links.new(mapping.outputs['Vector'], cloud_env.inputs['Vector'])
-    cap = nodes.new('ShaderNodeVectorMath')
-    cap.name = 'S15 exclude photographed solar peak from visible cloud mask'
-    cap.operation = 'MINIMUM'
-    cap.inputs[1].default_value = (1.2, 1.2, 1.2)
-    links.new(cloud_env.outputs['Color'], cap.inputs[0])
     hsv = nodes.new('ShaderNodeSeparateColor')
     hsv.mode = 'HSV'
-    links.new(cap.outputs['Vector'], hsv.inputs[0])
+    # HSV uses original unclipped colour: per-channel caps create false
+    # low-saturation cloud area around bright sky. This branch is camera-only.
+    links.new(cloud_env.outputs['Color'], hsv.inputs[0])
     mask = nodes.new('ShaderNodeMapRange')
     mask.name = 'S15 licensed low-saturation cloud coverage'
     mask.clamp = True
     mask.interpolation_type = 'SMOOTHSTEP'
-    mask.inputs['From Min'].default_value = .18
-    mask.inputs['From Max'].default_value = .52
+    mask.inputs['From Min'].default_value = .22
+    mask.inputs['From Max'].default_value = .57
     mask.inputs['To Min'].default_value = .76
     mask.inputs['To Max'].default_value = 0.
     links.new(hsv.outputs[1], mask.inputs['Value'])
     cloud_mix = nodes.new('ShaderNodeMixRGB')
     cloud_mix.name = 'S15 sunlit cream clouds over clear atmosphere'
     cloud_mix.inputs[2].default_value = (*profile['cloud_color'], 1.)
-    links.new(mask.outputs['Result'], cloud_mix.inputs[0])
+    horizon=nodes.new('ShaderNodeMapRange');horizon.clamp=True
+    horizon.inputs['From Min'].default_value=.10
+    horizon.inputs['From Max'].default_value=.20
+    links.new(altitude.outputs['Z'],horizon.inputs['Value'])
+    sky_mask=nodes.new('ShaderNodeMath');sky_mask.operation='MULTIPLY'
+    links.new(mask.outputs['Result'],sky_mask.inputs[0])
+    links.new(horizon.outputs['Result'],sky_mask.inputs[1])
+    links.new(sky_mask.outputs[0], cloud_mix.inputs[0])
     links.new(clear.outputs['Color'], cloud_mix.inputs[1])
 
     dot = nodes.new('ShaderNodeVectorMath')
@@ -626,7 +634,10 @@ def refine_campus_appearance(frame):
         'camera_car_geometry_materials_and_exposure_preserved': True,
         'physical_environment_solar_cap_retained': True,
         'reference_pixels_or_ai_used': False,
-        'new_image_resources': 0,
+        'new_image_resources': 1,
+        'cloud_source_sha256': '66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275',
+        'cloud_source_license': 'CC0-1.0',
+        'cloud_source_land_suppressed_below_world_z': .10,
         'cloud_source_image': source_image.name,
         'reference_frames_inspected': list(range(279, 291)),
         'source_scope': 'Supplied video F279--290 plus actual R10 board09; source camera/key settings remain inferred.',

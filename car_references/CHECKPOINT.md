@@ -24,7 +24,15 @@
 
 The current work is still V1 environment. Missing actors and dialogue subtitles are excluded from environment image evaluation.
 
-## Active checkpoint — R12E native corrections
+## Active checkpoint — R12F coastal/campus environment candidates
+
+- Parent source53cba86b5f1e12f71c0412df697f2fd89f4ce9f5; R12E run49171571580 is queued. R12A all12 native frames are now retrieved and integrity checked; smoke has improved structure but remains P1 in S23 foreground coverage and S24 left-side clearance at558. No environment QA round or acceptance is claimed.
+- S16 uses a rigid28.02847mm camera, observed small dolly, unchanged E46 root/contact triangle and fixed-world native palm crowns with proportioned source trunks. Source tire/model residual remains disclosed. Preserve the sky RGB palette while remapping its angular knots for the changed lens/pitch; solar disc and physical SUN use the same measured pixel ray, Nishita RNA azimuth corrected.
+- CloudLayers CC0/Greg Zaal7MB is a targeted licensed structure candidate for broken early clouds. Its photographed land is suppressed below the sky angular band. Late Belfast detail uses a packed byte scalar derivative of the original HDR local log-luminance, excluding the broad illumination field; native save/reopen pixel integrity is mandatory.
+- S15 new cloud structure and narrower same-key sun halo address actual R12A broad cream blobs/oversized halo. Physical illumination, surface colours and exposure remain fixed. Road/facade colour mismatch is still open and must be judged separately.
+- R12F canary279/285/290/300/309/329 at720×1280,Cycles32,4CPU in3 bounded jobs. Camera/sky/palms remain candidates until native stills and all40 S16 frames at24FPS. V01 environment remains first; no V02 implementation or characters.
+
+## Previous checkpoint — R12E native corrections
 
 - Parent source d9c3174f09a5155bc0b7c9efccef4510b1c3b2be. R12D run49171029282 is queued; R12A run49168579622 has delivered real F279/F285/F290/F390. All are candidates, no environment pass.
 - R12A F290 confirms two independent front-car defects: unrepaired underlamp trim normals and mismatching intake geometry. R12E changes only exact four original trim/washer normal islands (300 vertices,592 triangles); geometry, UV, materials and contact triangles stay fixed. Intake remains separate pending work.

@@ -30,15 +30,14 @@ def solar_state(progress):
     # car and horizon. The partly hidden later sun is not a measured centre.
     t=frame-309
     pixel=(569.3+9.76*t,697.7+13.72*t)
-    cam=Vector((.2,5.5,.8));forward=(Vector((-.05,0,.845))-cam).normalized()
-    right=forward.cross(Vector((0,0,1))).normalized();up=right.cross(forward)
-    focal=1920*43/36
-    ray=forward+right*((pixel[0]-540)/focal)+up*((960-pixel[1])/focal)
+    from .beach_camera_refinement import camera_basis,pixel_ray
+    basis=camera_basis(frame);cam=Vector(basis['origin'])
+    ray=Vector(pixel_ray(pixel,frame));direction=ray.normalized()
     position=cam+ray*620
-    horizontal=math.hypot(position.x,position.y)
     return {'frame':frame,'solar_pixel_candidate':pixel,'position':position,
-            'elevation':math.atan2(position.z,horizontal),
-            'azimuth':math.atan2(position.y,position.x)}
+            'source_direction':direction,'elevation':math.asin(direction.z),
+            'azimuth':math.atan2(direction.y,direction.x)}
+
 
 
 def _ramp(nodes,values):
@@ -59,44 +58,47 @@ def setup_coastal_atmosphere(common,progress):
     # Cloud detail modulates radiance instead of mixing a neutral bright
     # colour into the whole low sky, which erased the orange/magenta bands.
     from .coastal_palette import palette_for_frame
-    native_palette=palette_for_frame(state['frame'])
+    from .cloud_structure_refinement import remap_palette_altitudes,build_late_cloud_image,LATE_IMAGE_NAME
+    native_palette=remap_palette_altitudes(palette_for_frame(state['frame']))
     altitude=_ramp(n,native_palette)
     l.new(split.outputs['Z'],altitude.inputs[0])
     cloud_masks=[]
+    late_image,late_proof=build_late_cloud_image(common.ASSETS)
     for filename,rotation in [
-        ('kloofendal_48d_partly_cloudy_puresky_2k.hdr',1.25+.08*progress),
-        ('belfast_sunset_puresky_2k.hdr',1.25+.10*progress)]:
+        ('cloud_layers_2k.hdr',2.10+.12*progress),
+        ('belfast_detail',1.25+.10*progress)]:
         env=n.new('ShaderNodeTexEnvironment')
-        env.image=bpy.data.images.load(str(common.ASSETS/'sky'/filename),check_existing=True)
+        env.image=(late_image if filename=='belfast_detail' else
+                   bpy.data.images.load(str(common.ASSETS/'sky'/filename),check_existing=True))
         mapping=n.new('ShaderNodeMapping');mapping.inputs['Rotation'].default_value.z=rotation
         l.new(coords.outputs['Generated'],mapping.inputs['Vector'])
         l.new(mapping.outputs['Vector'],env.inputs['Vector'])
         mask=n.new('ShaderNodeMapRange');mask.clamp=True
-        if filename.startswith('belfast'):
+        if filename=='belfast_detail':
             gray=n.new('ShaderNodeRGBToBW');l.new(env.outputs['Color'],gray.inputs[0])
-            base=_ramp(n,[(z,(level,level,level)) for z,level in LATE_CLOUD_LUMA_BASE])
-            l.new(split.outputs['Z'],base.inputs[0])
-            ratio=n.new('ShaderNodeMath');ratio.operation='DIVIDE'
-            l.new(gray.outputs[0],ratio.inputs[0]);l.new(base.outputs[0],ratio.inputs[1])
-            mask.inputs['From Min'].default_value=.75
-            mask.inputs['From Max'].default_value=1.25
-            mask.inputs['To Min'].default_value=0
-            mask.inputs['To Max'].default_value=1
-            l.new(ratio.outputs[0],mask.inputs['Value'])
+            l.new(gray.outputs[0],mask.inputs['Value'])
         else:
             hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV'
             l.new(env.outputs['Color'],hsv.inputs[0])
-            mask.inputs['From Min'].default_value=.12
-            mask.inputs['From Max'].default_value=.53
+            mask.inputs['From Min'].default_value=.22
+            mask.inputs['From Max'].default_value=.57
             mask.inputs['To Min'].default_value=1
             mask.inputs['To Max'].default_value=0
             l.new(hsv.outputs[1],mask.inputs['Value'])
-        cloud_masks.append(mask)
+        horizon=n.new('ShaderNodeMapRange');horizon.clamp=True
+        horizon.inputs['From Min'].default_value=.10
+        horizon.inputs['From Max'].default_value=.20
+        l.new(split.outputs['Z'],horizon.inputs['Value'])
+        # CloudLayers has photographed land near its horizon; it is never
+        # used as scene scenery. Fade to neutral sky before that angular band.
+        safe=n.new('ShaderNodeMixRGB');safe.inputs[1].default_value=(.5,.5,.5,1)
+        l.new(horizon.outputs['Result'],safe.inputs[0]);l.new(mask.outputs['Result'],safe.inputs[2])
+        cloud_masks.append(safe)
     cloud_mix=n.new('ShaderNodeMixRGB')
     dusk_mix=max(0,min(1,(progress-.55)/.30))
     cloud_mix.inputs[0].default_value=dusk_mix
-    l.new(cloud_masks[0].outputs['Result'],cloud_mix.inputs[1])
-    l.new(cloud_masks[1].outputs['Result'],cloud_mix.inputs[2])
+    l.new(cloud_masks[0].outputs['Color'],cloud_mix.inputs[1])
+    l.new(cloud_masks[1].outputs['Color'],cloud_mix.inputs[2])
     cloud_value=n.new('ShaderNodeRGBToBW');l.new(cloud_mix.outputs[0],cloud_value.inputs[0])
     radiance=n.new('ShaderNodeMapRange');radiance.clamp=True
     radiance.inputs['To Min'].default_value=.67-.02*dusk_mix
@@ -111,7 +113,7 @@ def setup_coastal_atmosphere(common,progress):
     # The physical atmosphere and SUN share the actual solar vector. Previous
     # R05 Nishita azimuth was unrelated, and its -4deg sky went nearly black.
     sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=False
-    sky.sun_elevation=max(math.radians(-4),state['elevation']);sky.sun_rotation=state['azimuth']
+    sky.sun_elevation=max(math.radians(-4),state['elevation']);sky.sun_rotation=(math.pi/2-state['azimuth'])%math.tau
     sky.air_density=1.3;sky.dust_density=2.4;sky.altitude=50
     illumination=n.new('ShaderNodeMixRGB')
     night_mix=max(0,min(1,(progress-.65)/.25));illumination.inputs[0].default_value=night_mix
@@ -124,20 +126,26 @@ def setup_coastal_atmosphere(common,progress):
     sun.energy=2.1*(1-max(0,min(1,(progress-.25)/.65)))**1.25 if state['elevation']>0 else 0
     sun.color=(1,.67-.24*progress,.28-.13*progress);sun.angle=math.radians(1.1)
     obj=bpy.data.objects.new(sun.name,sun);bpy.context.scene.collection.objects.link(obj)
-    obj.rotation_euler=(-state['position']).to_track_quat('-Z','Y').to_euler()
+    obj.rotation_euler=(-state['source_direction']).to_track_quat('-Z','Y').to_euler()
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5.2,location=state['position'])
     disc=bpy.context.object;disc.name='S16 single observed moving solar disc';disc.visible_shadow=False
     disc.data.materials.append(common.mat('S16 warm solar emission',(1,.74,.38),1,emission=60))
-    proof={'schema':'S16_COHERENT_SUN_SPARSE_COLOR_R06B','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    proof={'schema':'S16_COHERENT_SUN_SPARSE_COLOR_R12F','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'measured_centres_native_px':SOLAR_OBSERVATIONS,'fitted_native_pixel':state['solar_pixel_candidate'],
         'world_solar_position':list(state['position']),'elevation_degrees':math.degrees(state['elevation']),
         'azimuth_degrees':math.degrees(state['azimuth']),'sun_strength':sun.energy,
-        'dusk_ambient_mix':night_mix,'single_sun_disk':True,'camera_and_car_unchanged':True,
+        'dusk_ambient_mix':night_mix,'single_sun_disk':True,'car_unchanged':True,'camera_basis':'beach_camera_refinement R12 rigid camera',
         'reference_pixels_used':False,'reference_textures_used':False,
         'palette_source':'Sparse observed RGB, numeric Blender4.3.2 AgX inversion',
         'palette_keys':[300,309,316,324,329],
-        'cloud_mask':'Early HSV saturation; late licensed HDR luminance divided by sparse altitude base',
-        'late_cloud_failure_repaired':'Saturation mask had only0.05 spread across upper-sky cloud detail; native contrast candidate remains unapproved',
+        'cloud_mask':'Early licensed CloudLayers HSV; late licensed Belfast local log-luminance detail',
+        'cloud_detail_provenance':late_proof,
+        'expected_native_generated_images':[LATE_IMAGE_NAME],
+        'palette_RGB_values_preserved':True,
+        'palette_altitudes_remapped_for_fixed_new_lens_and_pitch':native_palette,
+        'nishita_RNA_rotation_radians':sky.sun_rotation,
+        'source_direction':list(state['source_direction']),
+        'late_cloud_failure_addressed':'Latitude-only division retained broad photographed illumination; new local detail candidate requires native QA',
         'late_cloud_asset':'Belfast Sunset Pure Sky / CC0',
         'previous_failure_removed':'neutral HDR-brightness cloud mix washing out dusk chroma',
         'status':'CANDIDATE_PENDING_F300_F309_F329_AND_CONTINUOUS_QA'}

@@ -1,0 +1,671 @@
+{
+  "schema": "V01_S16_R12_RIGID_CAMERA_PALM_NUMERIC_CANDIDATE",
+  "status": "CANDIDATE_ONLY_PENDING_NATIVE_RENDER_AND_CONTINUOUS_MOTION",
+  "fingerprints": {
+    "car_references/video01/beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "car_references/qa/V01_R12_S16_CAMERA_FIT_INPUT.json": "5385d600b03257a9d0afd1d263e79f8e4ad8391697b587be23cdf74fc6b7997b",
+    "car_references/qa/audit_v01_s16_camera_numeric.py": "d4b03d48bef8c3c3d0d24d1ba8951d5793340f00547aaf027fbc3d24622f91fe",
+    "car_references/qa/native_s16_pwa_projection.py": "58d262b3484906e32ba9f3ead3220ecdca78f500ee12ce91e58fa7e026897747",
+    "car_references/qa/audit_v01_s02_physical_numeric.py": "65a2a2892d32ad93c48aaa212e3efd0362397cc95a4bad3e5a79e99316e6464b"
+  },
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "e46_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "camera_pose_309": {
+    "location": [
+      -0.2979885597091763,
+      4.112947451114591,
+      0.8867314844235408
+    ],
+    "target": [
+      0.4839389410192741,
+      -2.842371339546543,
+      0.7765956415716435
+    ],
+    "lens": 28.028469949527675,
+    "roll": 0.0,
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "focus": null,
+    "sensor_fit": "VERTICAL",
+    "sensor_height": 36.0,
+    "frame_zero_based": 309.0,
+    "revision": "V01_S16_R12_RIGID_CAMERA_NATIVE_PALMS_R01",
+    "status": "CANDIDATE_PENDING_GITHUB_F300_F309_F329_AND_ALL_40_FRAMES",
+    "car_root_world_preserved": [
+      -0.9,
+      0.0,
+      0.0
+    ]
+  },
+  "car_features_at309": {
+    "r11": {
+      "lamp_bbox": [
+        669.6299682281272,
+        919.4322452535296,
+        946.3987904814705,
+        1051.0780504900263
+      ],
+      "mirror_bbox": [
+        492.86108272500826,
+        895.6973333254106,
+        563.6907759775347,
+        939.3610959100415
+      ],
+      "window_top_left": [
+        736.9385584494107,
+        735.9372850417021
+      ],
+      "roof_top_y_at_x1000": 711.2940046032586,
+      "plate_left_top": [
+        1006.6761238523416,
+        969.2384712791094
+      ],
+      "plate_left_bottom": [
+        1006.8116707362949,
+        1050.737757105572
+      ],
+      "rear_tire_low_bounds": [
+        561.7672876818027,
+        713.6387052452885,
+        1413.3828064268685
+      ],
+      "contact": [
+        574.0000000000002,
+        1044.0
+      ],
+      "seat": [
+        260.00000000000017,
+        1460.0
+      ],
+      "horizon_y": 978.7442824272186
+    },
+    "candidate": {
+      "lamp_bbox": [
+        614.2195890210888,
+        935.165481997083,
+        905.9970797400329,
+        1085.462374103047
+      ],
+      "mirror_bbox": [
+        595.1384298890832,
+        894.0251174043337,
+        655.9176679557381,
+        930.9657184465768
+      ],
+      "window_top_left": [
+        752.6376333556593,
+        745.2949158821968
+      ],
+      "roof_top_y_at_x1000": 718.1244289061566,
+      "plate_left_top": [
+        977.84136323905,
+        993.5149416872293
+      ],
+      "plate_left_bottom": [
+        977.408167590447,
+        1087.4716451923807
+      ],
+      "rear_tire_low_bounds": [
+        565.5104912958743,
+        706.9742935752329,
+        1407.9403535201436
+      ],
+      "contact": [
+        567.9781561172866,
+        1048.559620864489
+      ],
+      "seat": [
+        238.7548972271648,
+        1459.28993837701
+      ],
+      "horizon_y": 936.4775518694443
+    }
+  },
+  "observations_at309": {
+    "lamp_bbox": [
+      625,
+      944,
+      889,
+      1082
+    ],
+    "mirror_bbox": [
+      606,
+      898,
+      653,
+      938
+    ],
+    "window_top_left": [
+      745,
+      739
+    ],
+    "roof_top_y_at_x1000": 709.0,
+    "plate_left_top": [
+      993,
+      997
+    ],
+    "plate_left_bottom": [
+      993,
+      1083
+    ],
+    "rear_tire_low_bounds": [
+      490,
+      692,
+      1409
+    ],
+    "contact": [
+      574,
+      1044
+    ],
+    "seat": [
+      260,
+      1460
+    ],
+    "horizon_y": 936.0
+  },
+  "residuals_at309": {
+    "r11": {
+      "lamp_bbox": [
+        44.629968228127154,
+        -24.567754746470428,
+        57.39879048147054,
+        -30.92194950997373
+      ],
+      "mirror_bbox": [
+        -113.13891727499174,
+        -2.3026666745894318,
+        -89.30922402246529,
+        1.361095910041513
+      ],
+      "window_top_left": [
+        -8.06144155058928,
+        -3.0627149582978745
+      ],
+      "roof_top_y_at_x1000": 2.2940046032585997,
+      "plate_left_top": [
+        13.676123852341561,
+        -27.761528720890624
+      ],
+      "plate_left_bottom": [
+        13.8116707362949,
+        -32.26224289442803
+      ],
+      "rear_tire_low_bounds": [
+        71.76728768180271,
+        21.63870524528852,
+        4.382806426868456
+      ],
+      "contact": [
+        2.2737367544323206e-13,
+        0.0
+      ],
+      "seat": [
+        1.7053025658242404e-13,
+        0.0
+      ],
+      "horizon_y": 42.74428242721865
+    },
+    "candidate": {
+      "lamp_bbox": [
+        -10.780410978911164,
+        -8.83451800291698,
+        16.99707974003286,
+        3.4623741030470683
+      ],
+      "mirror_bbox": [
+        -10.861570110916773,
+        -3.9748825956662586,
+        2.917667955738125,
+        -7.03428155342317
+      ],
+      "window_top_left": [
+        7.637633355659318,
+        6.294915882196847
+      ],
+      "roof_top_y_at_x1000": 9.124428906156595,
+      "plate_left_top": [
+        -15.158636760950003,
+        -3.4850583127706614
+      ],
+      "plate_left_bottom": [
+        -15.591832409553035,
+        4.47164519238072
+      ],
+      "rear_tire_low_bounds": [
+        75.51049129587432,
+        14.974293575232878,
+        -1.059646479856383
+      ],
+      "contact": [
+        -6.02184388271337,
+        4.559620864489034
+      ],
+      "seat": [
+        -21.245102772835196,
+        -0.710061622989997
+      ],
+      "horizon_y": 0.4775518694442553
+    }
+  },
+  "fit_summary": {
+    "r11": {
+      "stable_car_feature_coordinate_rms_px": 44.64593048021572,
+      "horizon_error_px": 42.74428242721865,
+      "rear_tire_lower_left_bound_error_px": 71.76728768180271
+    },
+    "candidate": {
+      "stable_car_feature_coordinate_rms_px": 9.567888600744775,
+      "horizon_error_px": 0.4775518694442553,
+      "rear_tire_lower_left_bound_error_px": 75.51049129587432
+    }
+  },
+  "validation": {
+    "ray_projection_roundtrip_max_error_px": 2.2737367544323206e-13,
+    "dolly_rms_coordinate_error_px": 0.5879965336058771,
+    "dolly_accepted_correspondences": 28,
+    "dolly_rejected_ambiguous_correspondences": 2,
+    "dolly_total_distance_293_332_m": 0.13241392333151564,
+    "camera_speed_m_per_s": 0.0814854912809327,
+    "fixed_lens_mm": 28.028469949527675,
+    "fixed_car_origin": [
+      -0.9,
+      0.0,
+      0.0
+    ],
+    "vehicle_yaw": 0,
+    "vehicle_scale": 1,
+    "native_contact_triangle_preserved": 5479
+  },
+  "contact_projections": {
+    "293": {
+      "panel": [
+        567.4279327754138,
+        1046.8179917756106,
+        2.7622889626258695
+      ],
+      "seated_base": [
+        245.0732668603976,
+        1448.8177403038053,
+        2.5900252354455797
+      ]
+    },
+    "300": {
+      "panel": [
+        567.6659694483711,
+        1047.5714523475144,
+        2.7385223610022638
+      ],
+      "seated_base": [
+        242.34189517310938,
+        1453.3447729057568,
+        2.5662586338219744
+      ]
+    },
+    "309": {
+      "panel": [
+        567.9781561172866,
+        1048.5596208644893,
+        2.707965301771914
+      ],
+      "seated_base": [
+        238.7548972271647,
+        1459.28993837701,
+        2.535701574591625
+      ]
+    },
+    "329": {
+      "panel": [
+        568.6977777577268,
+        1050.8374485875208,
+        2.6400607257044704
+      ],
+      "seated_base": [
+        230.46575472135243,
+        1473.028536657382,
+        2.467796998524181
+      ]
+    },
+    "332": {
+      "panel": [
+        568.8089262193608,
+        1051.189268256434,
+        2.6298750392943533
+      ],
+      "seated_base": [
+        229.1828753904917,
+        1475.154807710935,
+        2.4576113121140644
+      ]
+    }
+  },
+  "palms": {
+    "source_asset_sha256": "28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df",
+    "source_asset_license": "CC0-1.0",
+    "existing_pwa_geometry_module_sha256": "04e007803ef0204c548d5e18fe2da7b792d20b666e9b8c3b9935515de146b93b",
+    "alpha_sampling": "Licensed atlas alpha>=128 at exact existing V2 geometry samples; not a raster silhouette.",
+    "rows": [
+      {
+        "id": "left_upright",
+        "old_alpha_crown_bbox_309": [
+          -32.1665294870312,
+          555.4340187960449,
+          112.74715167824428,
+          802.5564602396391
+        ],
+        "new_alpha_crown_bbox_by_frame": {
+          "293": [
+            -0.1808574160330636,
+            477.27087587423546,
+            110.23744649663229,
+            660.164792182946
+          ],
+          "300": [
+            -0.31339058234948425,
+            477.15240507315025,
+            110.1335959295269,
+            660.0927178850495
+          ],
+          "309": [
+            -0.48388595781773347,
+            477.0000000000005,
+            109.99999999999352,
+            660.0000000000025
+          ],
+          "329": [
+            -0.8631500723764702,
+            476.66097736348127,
+            109.70282265042482,
+            659.7937548644271
+          ],
+          "332": [
+            -0.9200856025494204,
+            476.61008291498536,
+            109.65821061587434,
+            659.7627936327611
+          ]
+        },
+        "observed_crown_bbox": [
+          -20,
+          477,
+          110,
+          660
+        ],
+        "old_residuals_vs_annotated_bbox": [
+          -12.166529487031198,
+          78.43401879604494,
+          2.747151678244279,
+          142.55646023963914
+        ],
+        "new_residuals_vs_annotated_bbox": [
+          19.516114042182267,
+          5.115907697472721e-13,
+          -6.480149750132114e-12,
+          2.5011104298755527e-12
+        ],
+        "crop_limits": "Left edge of left upright and right edge of near leaning extend outside frame; near right bound is a lower-limit1080, not measured1150.",
+        "root_world_m": [
+          42.719040993348706,
+          -89.70346281740355,
+          -0.0
+        ],
+        "shaft_length_m": 25.570211747540895,
+        "uniform_crown_scale": 1.9162409035632233,
+        "above_ground_max_alpha_height_m": 30.639996009436892,
+        "basal_ring_z_range_m": [
+          0.0,
+          0.0
+        ],
+        "crown_center_projection_displacement_293_to_332_px": [
+          -0.6583170302185408,
+          -0.5335532368752638
+        ],
+        "native_crown_topology_material_uv_unchanged_by_recipe": true
+      },
+      {
+        "id": "middle_upright",
+        "old_alpha_crown_bbox_309": [
+          216.03746961079537,
+          678.8929467155629,
+          320.00502129582895,
+          853.1748761085831
+        ],
+        "new_alpha_crown_bbox_by_frame": {
+          "293": [
+            223.31583496556817,
+            639.379128198028,
+            302.7707720814926,
+            767.878119248945
+          ],
+          "300": [
+            223.2552600750975,
+            639.318373256531,
+            302.72593066597966,
+            767.8419426462902
+          ],
+          "309": [
+            223.17734401404306,
+            639.2402259192843,
+            302.66825250237645,
+            767.7954098474733
+          ],
+          "329": [
+            223.00405989447705,
+            639.0664287327359,
+            302.53997835541793,
+            767.6919228975931
+          ],
+          "332": [
+            222.9780509262307,
+            639.0403429093694,
+            302.5207252729454,
+            767.6763902427165
+          ]
+        },
+        "observed_crown_bbox": [
+          219,
+          643,
+          311,
+          764
+        ],
+        "old_residuals_vs_annotated_bbox": [
+          -2.9625303892046304,
+          35.89294671556286,
+          9.005021295828953,
+          89.17487610858313
+        ],
+        "new_residuals_vs_annotated_bbox": [
+          4.177344014043058,
+          -3.759774080715715,
+          -8.331747497623553,
+          3.795409847473252
+        ],
+        "crop_limits": "Left edge of left upright and right edge of near leaning extend outside frame; near right bound is a lower-limit1080, not measured1150.",
+        "root_world_m": [
+          36.64187536037596,
+          -118.51695285371353,
+          -0.0
+        ],
+        "shaft_length_m": 21.0733333678647,
+        "uniform_crown_scale": 1.7928896079852923,
+        "above_ground_max_alpha_height_m": 25.81676802734765,
+        "basal_ring_z_range_m": [
+          0.0,
+          0.0
+        ],
+        "crown_center_projection_displacement_293_to_332_px": [
+          -0.2926903652607393,
+          -0.2740928595491141
+        ],
+        "native_crown_topology_material_uv_unchanged_by_recipe": true
+      },
+      {
+        "id": "far_leaning",
+        "old_alpha_crown_bbox_309": [
+          82.98169474084034,
+          792.4728670770742,
+          182.10730907967138,
+          911.6937138951572
+        ],
+        "new_alpha_crown_bbox_by_frame": {
+          "293": [
+            37.285230679963206,
+            731.4883252269292,
+            157.5284649346661,
+            859.6320116635493
+          ],
+          "300": [
+            37.07297868352538,
+            731.3930671810228,
+            157.368747651965,
+            859.5900577587736
+          ],
+          "309": [
+            36.7998197573898,
+            731.2704757905453,
+            157.16320074783602,
+            859.5360654597256
+          ],
+          "329": [
+            36.19173628487471,
+            730.9975791849636,
+            156.70563825453934,
+            859.4158744360143
+          ],
+          "332": [
+            36.10039698321157,
+            730.9565885194122,
+            156.63690952789,
+            859.3978209739336
+          ]
+        },
+        "observed_crown_bbox": [
+          35,
+          733,
+          160,
+          857
+        ],
+        "old_residuals_vs_annotated_bbox": [
+          47.98169474084034,
+          59.47286707707417,
+          22.10730907967138,
+          54.6937138951572
+        ],
+        "new_residuals_vs_annotated_bbox": [
+          1.7998197573897983,
+          -1.7295242094546666,
+          -2.836799252163985,
+          2.5360654597255916
+        ],
+        "crop_limits": "Left edge of left upright and right edge of near leaning extend outside frame; near right bound is a lower-limit1080, not measured1150.",
+        "root_world_m": [
+          17.42460572852183,
+          -50.60142885561564,
+          -0.2596481104704167
+        ],
+        "shaft_length_m": 8.762504587041715,
+        "uniform_crown_scale": 0.9613917714344898,
+        "above_ground_max_alpha_height_m": 8.715621829357907,
+        "basal_ring_z_range_m": [
+          -0.5192962209408334,
+          0.0
+        ],
+        "crown_center_projection_displacement_293_to_332_px": [
+          -1.0264724591868344,
+          -0.3881098073860585
+        ],
+        "native_crown_topology_material_uv_unchanged_by_recipe": true
+      },
+      {
+        "id": "near_leaning",
+        "old_alpha_crown_bbox_309": [
+          869.6856725855362,
+          426.73697666759915,
+          1223.7453004718554,
+          780.6087070221238
+        ],
+        "new_alpha_crown_bbox_by_frame": {
+          "293": [
+            746.7731065701565,
+            345.8819564470481,
+            1080.9982985843005,
+            585.7670515912216
+          ],
+          "300": [
+            746.9169568886066,
+            345.4374717387441,
+            1081.3885556029181,
+            585.5002204056809
+          ],
+          "309": [
+            747.1022016606541,
+            344.865045091449,
+            1081.8911427118958,
+            585.1565921151472
+          ],
+          "329": [
+            747.5150465910848,
+            343.58916012649377,
+            1083.0113507073866,
+            584.3907113631824
+          ],
+          "332": [
+            747.5771153371338,
+            343.397320738679,
+            1083.179781491613,
+            584.2755592311822
+          ]
+        },
+        "observed_crown_bbox": [
+          747,
+          345,
+          1150,
+          585
+        ],
+        "old_residuals_vs_annotated_bbox": [
+          122.68567258553617,
+          81.73697666759915,
+          73.74530047185544,
+          195.60870702212378
+        ],
+        "new_residuals_vs_annotated_bbox": [
+          0.1022016606541456,
+          -0.1349549085509807,
+          -68.10885728810422,
+          0.15659211514719118
+        ],
+        "crop_limits": "Left edge of left upright and right edge of near leaning extend outside frame; near right bound is a lower-limit1080, not measured1150.",
+        "root_world_m": [
+          -23.815000620104982,
+          -29.172561667812666,
+          -0.47306585855383443
+        ],
+        "shaft_length_m": 22.84179292657581,
+        "uniform_crown_scale": 1.3160919060855534,
+        "above_ground_max_alpha_height_m": 14.287544039693985,
+        "basal_ring_z_range_m": [
+          -0.9461317171076689,
+          0.0
+        ],
+        "crown_center_projection_displacement_293_to_332_px": [
+          1.4310710821954444,
+          -1.906254862193407
+        ],
+        "native_crown_topology_material_uv_unchanged_by_recipe": true
+      }
+    ]
+  },
+  "canaries": [
+    300,
+    309,
+    329
+  ],
+  "mandatory_native_motion_range": [
+    293,
+    332
+  ],
+  "limits": [
+    "No local Blender execution/render.",
+    "Numbers quantify source geometry projections and physical constraints, not overall visual similarity.",
+    "Reference tire proportions remain visibly different; no nonphysical widening or translation is applied.",
+    "Actual camera, native materials, alpha silhouettes, contact and24FPS playback require GitHub QA."
+  ]
+}

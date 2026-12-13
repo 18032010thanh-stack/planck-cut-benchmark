@@ -636,9 +636,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['campus_relative_camera_motion']=campus_camera['diagnostics']
     elif shot==16:
         position=(-.90,0,0)
-        # Lowering both eye and aim preserves the fitted rear-car envelope
-        # while restoring the observed shoreline/horizon near native Y980.
-        camera_location=(.2,5.5,.80);target=(-.05,0,.845);lens=43
+        from .beach_camera_refinement import camera_pose as beach_camera_pose
+        beach_camera=beach_camera_pose(frame)
+        camera_location=beach_camera['location'];target=beach_camera['target']
+        lens=beach_camera['lens'];roll=beach_camera['roll']
+        shift_y=beach_camera['shift_y'];focus=beach_camera['focus']
     elif shot==19:
         # R02 was in front of the windshield.  At passenger x=-.5, the
         # source glass is around y=-.53,z=1.14.  This moves the camera into
@@ -762,6 +764,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['repair_state_refinement']=repair_state['diagnostics']
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==16:
+        from .beach_camera_refinement import refine_beach_context
+        receipt['beach_camera_refinement']=refine_beach_context(frame,cam)
     if shot==15 or shot in {19,20,21,22,23,24}:
         from .day_light_refinement import refine_day_light
         receipt['day_light_refinement']=refine_day_light(shot,frame)
