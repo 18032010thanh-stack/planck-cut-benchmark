@@ -555,10 +555,31 @@ def _wall_material(stage, film):
     return mat
 
 
+def slice_volume_coordinates(nodes, links, texcoord):
+    """Use the uncut source cube's coordinates inside both cut volume halves.
+
+    Generated coordinates stretch each new mesh's bounding box to0..1, which
+    duplicates an entire cloud in each half. The scene stores the inverse
+    normalization in Object Color/Alpha, so Object coordinates recover the
+    same continuous native volume field on both sides of the cutting plane.
+    """
+    info=_node(nodes,'ShaderNodeObjectInfo','UNCUT_VOLUME_DOMAIN')
+    half_scale=_math(nodes,links,'MULTIPLY',info.outputs['Alpha'],.5)
+    scaled=_node(nodes,'ShaderNodeVectorMath','VOLUME_UNNORMALIZE_SCALE')
+    scaled.operation='SCALE'
+    links.new(texcoord.outputs['Object'],scaled.inputs[0])
+    links.new(half_scale,scaled.inputs['Scale'])
+    offset=_node(nodes,'ShaderNodeVectorMath','VOLUME_UNCUT_COORDINATES')
+    offset.operation='ADD'
+    links.new(scaled.outputs['Vector'],offset.inputs[0])
+    links.new(info.outputs['Color'],offset.inputs[1])
+    return offset.outputs['Vector']
+
+
 def _fog_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_VOLUME' % (film, stage))
     tex = _node(ns, 'ShaderNodeTexCoord')
-    coord = tex.outputs['Generated']
+    coord = slice_volume_coordinates(ns,ls,tex)
     clock = _node(ns, 'ShaderNodeValue', 'VOLUME_TIME')
     clock.outputs[0].default_value = 0
     subtract = _node(ns, 'ShaderNodeVectorMath', 'ATOM_CLOUD_CENTER' if stage=='atom' else None)

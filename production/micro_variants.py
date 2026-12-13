@@ -250,7 +250,9 @@ def _volume_material(name,color,density,emission,noise_scale=2.5):
     tc=_node(ns,'ShaderNodeTexCoord')
     sub=_node(ns,'ShaderNodeVectorMath','CENTER_VOLUME')
     sub.operation='SUBTRACT';sub.inputs[1].default_value=(.5,.5,.5)
-    ls.new(tc.outputs['Generated'],sub.inputs[0])
+    from micro_assets import slice_volume_coordinates
+    volume_coord=slice_volume_coordinates(ns,ls,tc)
+    ls.new(volume_coord,sub.inputs[0])
     radius=_node(ns,'ShaderNodeVectorMath','RADIUS')
     radius.operation='LENGTH';ls.new(sub.outputs[0],radius.inputs[0])
     falloff=_math(ns,ls,'SUBTRACT',.90,radius.outputs['Value'])
@@ -260,7 +262,7 @@ def _volume_material(name,color,density,emission,noise_scale=2.5):
     noise.inputs['Scale'].default_value=noise_scale
     noise.inputs['Detail'].default_value=2
     noise.inputs['Roughness'].default_value=.61
-    ls.new(tc.outputs['Generated'],noise.inputs['Vector'])
+    ls.new(volume_coord,noise.inputs['Vector'])
     mottling=_math(ns,ls,'MULTIPLY',noise.outputs['Fac'],.65)
     mottling=_math(ns,ls,'ADD',mottling,.28)
     field=_math(ns,ls,'MULTIPLY',mottling,falloff)

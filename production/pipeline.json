@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R07-native-c16-focused-corrections",
+  "request_id": "R08-OPTICS-PROBE-native-c16",
   "fps": 60,
   "size": [
     1080,
@@ -81,7 +81,7 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 14,
+    "max_parallel": 9,
     "max_qa_jobs": 20,
     "chunk_frames": 20,
     "chunk_timeout_seconds": 6300
@@ -93,79 +93,41 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R07 focused native Cycles16 correction gate: 28 explicit stills in 14 jobs. Includes S2400/S2550 palette progression and S0/S1495 molecular-clock/first-topology-boundary pair. Preserves all original broad risk-catalogue cases with required additional anchors. No motion or full-production acceptance is implied. Actual still review precedes a separate same-source 48-frame motion request.",
-  "canary_batch_frames": 2,
+  "notes": "Isolated R08_OPTICS_PROBE: 9 native full-resolution Cycles16 stills, one per job, testing frozen R07-base material changes and stable native object volume coordinates. This probe is distinct from the eventual integrated R08 source. No motion/full acceptance or final-cache reuse is implied.",
+  "canary_batch_frames": 1,
   "canary_priority_frames": {
     "strawberry": [
-      60,
-      108,
       1658,
-      1524,
+      60,
       120,
-      150,
-      162,
-      168,
-      180,
-      195,
       240,
-      660,
-      820,
-      900,
-      1200,
-      1470,
-      2400,
-      2550,
-      0,
-      1495
+      1800,
+      2550
     ],
     "watermelon": [
-      1722,
       480,
-      1500,
-      1140,
-      2700,
-      3120,
-      780,
-      2400
+      2400,
+      3120
     ]
   },
   "paired_benchmarks": false,
   "quality_selection": {
     "selected_profile": "CYCLES16",
-    "reason": "Root selected from seven R05 same-host16/32 pairs and full-size visual review. R06 temporal acceptance remains pending.",
+    "reason": "CYCLES16 selected from prior same-host paired image evidence; optics probe only, temporal acceptance remains pending.",
     "final_temporal_acceptance": false
   },
   "canary_frames": {
     "strawberry": [
-      0,
       60,
-      108,
       120,
-      150,
-      162,
-      168,
-      180,
-      195,
       240,
-      660,
-      820,
-      900,
-      1200,
-      1470,
-      1495,
-      1524,
       1658,
-      2400,
+      1800,
       2550
     ],
     "watermelon": [
       480,
-      780,
-      1140,
-      1500,
-      1722,
       2400,
-      2700,
       3120
     ]
   }

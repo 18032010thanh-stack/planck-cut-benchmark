@@ -430,6 +430,9 @@ class Film:
     if not part.vertices:bpy.data.meshes.remove(part);continue
     part.transform(Matrix.Translation(-center));part.transform(Matrix.Diagonal((scale,scale,scale,1)))
     o=bpy.data.objects.new(src.name+('_keep' if negative else '_remove'),part);bpy.context.collection.objects.link(o);o.parent=parent;o['micro_role']=src.get('micro_role','');self.slices.append(o)
+    if src.get('micro_role')=='volume':
+     o.color=tuple((center[i]+1.)*.5 for i in range(3))+(1./scale,)
+     o['uncut_volume_center']=tuple(center);o['uncut_volume_inverse_scale']=1./scale
     if stage=='chains_transition' and src.get('chain_component') in ('fiber','atoms'):
      from micro_variants import clone_chain_material
      half='retained' if parent==self.retain else 'discarded'
@@ -711,7 +714,10 @@ class Film:
     self.cam.location=tuple((1-k)*a+k*b for a,b in zip(ca['location'],cb['location']))
     self.cam.rotation_euler=tuple((1-k)*a+k*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
     self.cam.data.lens=(1-k)*ca['focal_length_mm']+k*cb['focal_length_mm']
-  if macro:update_macro_focus(self.environment,self.cam,self.film,self.opening_keys)
+  if macro:
+   update_macro_focus(self.environment,self.cam,self.film,self.opening_keys)
+   from macro_wood_optics import update_wood_optics
+   update_wood_optics(self.environment,self.cam,self.film,frame)
   for root in [self.retain,self.discard]:root.location=(0,0,0);root.rotation_euler=(0,0,0);root.scale=(1,1,1)
   motion_stage='tissue' if self.film=='strawberry' and stage=='fruit' and count>=6 else stage
   # Zoom has its observed advanced clock; a new cut's recenter/separation

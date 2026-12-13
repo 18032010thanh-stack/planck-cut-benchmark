@@ -95,6 +95,18 @@ def make_wood_material(film='watermelon', vertices=None):
     ])
     _link(material, wave, 'Fac', fiber, 'Fac')
 
+    # A blurred wooden fiber retains a broad smooth tonal band. Merely mixing
+    # the old sharp fibers with a flat color left crisp dark lines in closeups.
+    broad_fiber = _ramp(material, 'Broad optically softened wood fiber', [
+        (0.0, (.135, .046, .012, 1)),
+        (1.0, (.340, .153, .058, 1)),
+    ])
+    _link(material, wave, 'Fac', broad_fiber, 'Fac')
+    soft_fiber = _node(material, 'ShaderNodeMixRGB', 'SOURCE_WOOD_SOFTNESS')
+    soft_fiber.inputs[0].default_value = 0.0
+    _link(material, fiber, 'Color', soft_fiber, 1)
+    _link(material, broad_fiber, 'Color', soft_fiber, 2)
+
     slow = _node(material, 'ShaderNodeVectorMath', 'Long subtle wood variation')
     slow.operation = 'MULTIPLY'
     slow.inputs[1].default_value = (.36, .035, .2)
@@ -112,7 +124,7 @@ def make_wood_material(film='watermelon', vertices=None):
     tint = _node(material, 'ShaderNodeMixRGB', 'Subtle elongated wood tint')
     tint.blend_type = 'MULTIPLY'
     tint.inputs[0].default_value = .55
-    _link(material, fiber, 'Color', tint, 1)
+    _link(material, soft_fiber, 'Color', tint, 1)
     _link(material, cloud, 'Color', tint, 2)
     focused_color = tint.outputs['Color']
     if watermelon:
@@ -173,12 +185,21 @@ def make_wood_material(film='watermelon', vertices=None):
         combined.operation = 'ADD'
         _link(material, blur, 'Result', combined, 0); _link(material, selected, 0, combined, 1)
         detail_weight = combined.outputs[0]
+    detail_scale = _node(material, 'ShaderNodeMath', 'SOURCE_WOOD_DETAIL_WEIGHT')
+    detail_scale.operation = 'MULTIPLY'; detail_scale.use_clamp=True
+    detail_scale.inputs[1].default_value=1.0
+    material.node_tree.links.new(detail_weight, detail_scale.inputs[0])
+    detail_weight=detail_scale.outputs[0]
     softened = _node(material, 'ShaderNodeMixRGB', 'Optical wood detail blend')
     softened.blend_type = 'MIX'
     softened.inputs[1].default_value = (.252, .104, .039, 1) if watermelon else (.32, .13, .038, 1)
     material.node_tree.links.new(detail_weight, softened.inputs[0])
     material.node_tree.links.new(focused_color, softened.inputs[2])
-    _link(material, softened, 'Color', bsdf, 'Base Color')
+    calibrated = _node(material, 'ShaderNodeMixRGB', 'SOURCE_WOOD_COLOR_GAIN')
+    calibrated.blend_type='MULTIPLY'; calibrated.inputs[0].default_value=1.0
+    calibrated.inputs[2].default_value=(1,1,1,1)
+    _link(material, softened, 'Color', calibrated, 1)
+    _link(material, calibrated, 'Color', bsdf, 'Base Color')
 
     height = _node(material, 'ShaderNodeMath', 'In-focus fiber relief only')
     height.operation = 'MULTIPLY'
