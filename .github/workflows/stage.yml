@@ -1,0 +1,57 @@
+name: Astra Stage | Cycles
+on:
+  push:
+    branches: [astra-stage-599-r5]
+    paths: [stage.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      blocks: ${{ steps.keys.outputs.blocks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            stage
+          persist-credentials: false
+      - id: keys
+        run: echo "blocks=$(head -1 stage.queue)" >> "$GITHUB_OUTPUT"
+  shot:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        frames: ${{ fromJSON(needs.plan.outputs.blocks) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 56
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            stage
+            audio
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q bpy==4.3.0 numpy==1.26.4 pillow==11.1.0 cairocffi shapely==2.1.2 mapbox-earcut==1.0.3 imageio-ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u stage/job.py ${{ matrix.frames }} > log5.txt 2>&1 || { tail -40 log5.txt; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-${{ matrix.frames }}
+          path: proof5
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.frames }}
+          path: renders
+          compression-level: 0
+          retention-days: 14
