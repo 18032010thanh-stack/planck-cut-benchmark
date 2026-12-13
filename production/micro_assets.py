@@ -482,9 +482,15 @@ def _wall_material(stage, film):
     # A2D Voronoi field perpendicular to the shared strand axis describes
     # continuous cylinders, not 3D spheres. Every cut plane therefore exposes
     # sections; the formerly blank3D-sphere failure cannot recur.
-    transverse=_fiber_reference_projection(ns,ls,tex.outputs['Generated'])
+    field=tex.outputs['Generated']
+    if stage=='cellulose':
+        attr=_node(ns,'ShaderNodeAttribute','R10_FIBER_POSITION')
+        attr.attribute_name='fiber_material_position'
+        field=attr.outputs['Vector']
+        mat['R10_NATIVE_FIBER_FIELD']=True
+    transverse=_fiber_reference_projection(ns,ls,field)
     coord=_fiber_coordinate_warp(ns,ls,transverse,
-                                flow_coordinate=tex.outputs['Generated'],amplitude=.085)
+                                flow_coordinate=field,amplitude=.085)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
@@ -496,14 +502,19 @@ def _wall_material(stage, film):
     # Source S1200 contains about twice the native spatial periods. Mature
     # wall requires denser connected strands, while retaining one3D axis.
     density = 1.6 if stage == 'cell_wall' else 2.0
-    effective = _math(ns,ls,'MULTIPLY',scale.outputs[0],density,
+    spatial_scale=scale.outputs[0]
+    if stage=='cellulose':
+        physical=_node(ns,'ShaderNodeValue','R10_FIBER_FIELD_SCALE')
+        physical.outputs[0].default_value=6.
+        spatial_scale=physical.outputs[0]
+    effective = _math(ns,ls,'MULTIPLY',spatial_scale,density,
                       name='FIBER_OBSERVED_DENSITY_CORRECTION')
     ls.new(effective, big.inputs['Scale'])
     variation = _node(ns,'ShaderNodeTexNoise','FIBER_CONNECTED_BUNDLE_WIDTH')
     variation.noise_dimensions='3D';variation.inputs['Scale'].default_value=5.0
     variation.inputs['Detail'].default_value=2.0
     variation.inputs['Roughness'].default_value=.65
-    ls.new(tex.outputs['Generated'],variation.inputs['Vector'])
+    ls.new(field,variation.inputs['Vector'])
     widening = _math(ns,ls,'MULTIPLY',variation.outputs['Fac'],.08)
     distance = _math(ns,ls,'SUBTRACT',big.outputs['Distance'],widening,
                      name='FIBER_CONTINUOUS_SECTION_DISTANCE')
@@ -527,6 +538,9 @@ def _wall_material(stage, film):
         small.distance = 'EUCLIDEAN'
         small.inputs['Randomness'].default_value = 0.26
         small.inputs['Scale'].default_value = 17.0
+        fine_scale=_node(ns,'ShaderNodeValue','R10_SUBFIBER_FIELD_SCALE')
+        fine_scale.outputs[0].default_value=17.
+        ls.new(fine_scale.outputs[0],small.inputs['Scale'])
         ls.new(coord, small.inputs['Vector'])
         small_mask = _ramp(ns, ls, small.outputs['Distance'], [
             (0.22, (1,1,1,1)), (0.265, (0,0,0,1))])
@@ -553,7 +567,7 @@ def _wall_material(stage, film):
     broad=_node(ns,'ShaderNodeTexNoise','FIBER_MATRIX_UNDULATION')
     broad.noise_dimensions='3D';broad.inputs['Scale'].default_value=8.
     broad.inputs['Detail'].default_value=3.;broad.inputs['Roughness'].default_value=.65
-    ls.new(tex.outputs['Generated'],broad.inputs['Vector'])
+    ls.new(field,broad.inputs['Vector'])
     relief=_node(ns,'ShaderNodeBump','FIBER_WAVY_GOLD_RELIEF')
     relief.inputs['Strength'].default_value=.30;relief.inputs['Distance'].default_value=.010
     ls.new(broad.outputs['Fac'],relief.inputs['Height'])

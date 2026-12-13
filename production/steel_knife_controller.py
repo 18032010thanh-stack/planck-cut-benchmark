@@ -300,7 +300,7 @@ class SteelKnifeController:
         # requiring at least0.409 native depth from its measured front seam.
         # Keep the front cutting face at local−.0135 and extend only the back.
         profile_count=len(ob.data.vertices)//2
-        back=.4265 if self.film=='strawberry' and owner==55 else .0135
+        back=.0135  # R10: the visible heel is thin steel, not a thick block.
         for i,v in enumerate(ob.data.vertices):v.co.z=-.0135 if i<profile_count else back
         ob.data.update()
         ob.scale=(half_length/4.,width/.88,1.)

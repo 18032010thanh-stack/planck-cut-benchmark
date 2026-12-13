@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R09-native-c16-integrated-stills-and-critical-motion",
+  "request_id": "R10-targeted-native-cellulose-and-achene-repair",
   "fps": 60,
   "size": [
     1080,
@@ -27,8 +27,12 @@
         820,
         900,
         1014,
+        1176,
         1194,
         1200,
+        1233,
+        1324,
+        1370,
         1470,
         1495,
         1500,
@@ -56,6 +60,10 @@
         480,
         780,
         1140,
+        1264,
+        1318,
+        1405,
+        1448,
         1500,
         1714,
         1722,
@@ -87,8 +95,8 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 20,
-    "max_qa_jobs": 47,
+    "max_parallel": 13,
+    "max_qa_jobs": 13,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -99,41 +107,23 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R09 frozen native source: combined actual gate of29 risk still requests and141 motion frames. Exact dedup leaves19 standalone stills,160 unique native frames in47jobs (37motion chunks <=4frames and10still jobs); max20simultaneous standard public runners. Native1080x1920/60fps Cycles16. Source/quality/runtime/coverage receipts remain strict. Precreated commit is held off the branch until root confirms completion of the pending native checks. This request authorizes this QA gate only; no full-film acceptance or production launch. Exact-identity accepted chunks may later be reused forfinal.",
+  "notes": "Bounded R10 gate: thin steel Y55, continuous retained cellulose domain with owner-specific material clocks, earlier continuous achene attachment and faster cellulose release. Preserve native Cycles16 and exact source provenance. Visual acceptance not yet granted.",
   "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      120,
-      820,
-      900,
       1194,
-      1200,
-      1495,
-      1524,
-      1658,
-      1950,
-      2015,
-      2550,
-      2400,
-      660,
-      240,
-      360,
-      1800,
+      1176,
+      1233,
+      1324,
+      1370,
       150,
-      162,
       168
     ],
     "watermelon": [
-      150,
-      2400,
-      480,
-      1140,
-      780,
-      1500,
-      1722,
-      1950,
-      2700,
-      3120
+      1264,
+      1318,
+      1405,
+      1448
     ]
   },
   "paired_benchmarks": false,
@@ -144,49 +134,23 @@
   },
   "canary_frames": {
     "strawberry": [
-      120,
       150,
-      162,
       168,
-      240,
-      360,
-      660,
-      820,
-      900,
+      1176,
       1194,
-      1200,
-      1495,
-      1524,
-      1658,
-      1800,
-      1950,
-      2015,
-      2400,
-      2550
+      1233,
+      1324,
+      1370
     ],
     "watermelon": [
-      150,
-      480,
-      780,
-      1140,
-      1500,
-      1722,
-      1950,
-      2400,
-      2700,
-      3120
+      1264,
+      1318,
+      1405,
+      1448
     ]
   },
   "motion_ranges": {
     "strawberry": [
-      [
-        150,
-        153
-      ],
-      [
-        154,
-        157
-      ],
       [
         158,
         161
@@ -194,26 +158,6 @@
       [
         162,
         165
-      ],
-      [
-        166,
-        169
-      ],
-      [
-        170,
-        173
-      ],
-      [
-        458,
-        461
-      ],
-      [
-        462,
-        465
-      ],
-      [
-        1194,
-        1197
       ],
       [
         1198,
@@ -226,108 +170,16 @@
       [
         1206,
         1207
-      ],
-      [
-        1490,
-        1493
-      ],
-      [
-        1494,
-        1497
-      ],
-      [
-        1498,
-        1501
-      ],
-      [
-        1502,
-        1505
-      ],
-      [
-        1506,
-        1509
-      ],
-      [
-        1652,
-        1655
-      ],
-      [
-        1656,
-        1659
-      ],
-      [
-        1660,
-        1663
-      ],
-      [
-        2538,
-        2541
-      ],
-      [
-        2542,
-        2545
-      ],
-      [
-        2546,
-        2549
-      ],
-      [
-        2550,
-        2551
       ]
     ],
     "watermelon": [
       [
-        768,
-        771
+        1285,
+        1288
       ],
       [
-        772,
-        775
-      ],
-      [
-        776,
-        779
-      ],
-      [
-        2389,
-        2392
-      ],
-      [
-        2393,
-        2396
-      ],
-      [
-        2397,
-        2400
-      ],
-      [
-        2401,
-        2403
-      ],
-      [
-        2694,
-        2697
-      ],
-      [
-        2698,
-        2701
-      ],
-      [
-        2702,
-        2703
-      ],
-      [
-        3000,
-        3003
-      ],
-      [
-        3004,
-        3007
-      ],
-      [
-        3008,
-        3011
+        1289,
+        1292
       ]
     ]
   },
@@ -335,68 +187,26 @@
     "native_motion_windows": {
       "strawberry": [
         [
-          150,
-          173
+          158,
+          165
         ],
         [
-          458,
-          465
-        ],
-        [
-          1194,
+          1198,
           1207
-        ],
-        [
-          1490,
-          1509
-        ],
-        [
-          1652,
-          1663
-        ],
-        [
-          2538,
-          2551
         ]
       ],
       "watermelon": [
         [
-          768,
-          779
-        ],
-        [
-          2389,
-          2403
-        ],
-        [
-          2694,
-          2703
-        ],
-        [
-          3000,
-          3011
+          1285,
+          1292
         ]
       ]
     },
-    "requested_still_count": 29,
-    "motion_native_frames": 141,
-    "standalone_stills_expected": 19,
-    "expected_unique_native_frames": 160,
-    "render_jobs_expected": 47,
-    "motion_chunk_frames": 4,
+    "requested_still_count": 11,
+    "motion_native_frames": 26,
+    "expected_unique_native_frames": 37,
+    "render_jobs_expected": 13,
     "no_full_production_authorization": true,
-    "new_identity_required": true,
-    "reason_by_window": {
-      "strawberry:150-173": "Fruit profile, steel and tissue transition.",
-      "strawberry:458-465": "Measured S16-to-S17 curved-cell handoff at462.",
-      "strawberry:1194-1207": "Observed incoming Y55 steel blade and downward exit.",
-      "strawberry:1490-1509": "S72-to-S73 molecular handoff at1495 and exactS72 disappearance1506.",
-      "strawberry:1652-1663": "Atom entry/current-history shell handoff.",
-      "strawberry:2538-2551": "Observed S173 advanced onset, pose and disappearance2545.",
-      "watermelon:768-779": "W33 source-measured lower-half trajectory/disappearance773.",
-      "watermelon:2389-2403": "Source-measured W155 advanced onset, tilted native pose, current/history handoff and exact disappearance2402.",
-      "watermelon:2694-2703": "Late W215/W216 source-observed visibility bounds.",
-      "watermelon:3000-3011": "Late beam/final foam transition."
-    }
+    "new_identity_required": true
   }
 }

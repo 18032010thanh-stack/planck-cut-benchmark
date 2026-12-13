@@ -27,6 +27,7 @@ from fragment_pose_controller import apply_fragment_pose
 from calibrated_camera_gauge import preserve_measured_projection
 from fragment_visibility_controller import apply_fragment_visibility,fragment_history_deadline
 from fiber_cage_visibility import apply_fiber_cage_visibility
+from fiber_field import attach_fiber_domain, field_progress
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -221,7 +222,7 @@ class Film:
   self.bokeh=[]
   for i,keys in enumerate(SOFT_LIGHTS[self.film]):
    _,x,y,r,*_=keys[0];self.bokeh.append(self.bokeh_disc(i,x/1080,y/1920,r/1080))
-  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
+  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.cellulose_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
   self.late_beam_controller=LateBeamController(self.film,self.cut_frames)
   self.steel_knife_controller=SteelKnifeController(self.film,self.cut_frames)
  def background(self):
@@ -342,7 +343,7 @@ class Film:
     tissue=self.source('tissue')
     cap=tissue['objects'][0].data.materials[0]
     prepare_profile(m,cap,count,profile_frame)
-    if count>=5 and profile_weight(profile_frame)>0:
+    if count>=4 and profile_weight(profile_frame)>0:
      if 'Strawberry_Body' in src.name:rind_surface=make_rind_surface(m)
      elif 'Strawberry_Achenes' in src.name:attach_achenes_to_rind(m,rind_surface,count,profile_frame)
    if stage in ('tissue','cells') and not fruit_geometry and m.attributes.get('source_generated'):
@@ -353,6 +354,8 @@ class Film:
     values=[]
     for point in source.data:values.extend(origin+extent*point.vector)
     attribute.data.foreach_set('vector',values)
+   if stage in ('cellulose','chains_transition'):
+    attach_fiber_domain(m,self.film,count,micro_keep_negative)
    particle=round_particle(src);atom_particle=src.get('micro_role','').startswith('atom_')
    if stage in ('molecules','chains_transition') and atom_particle:
     growth,domain_offset=molecular_domain_transform(self.film,count)
@@ -462,6 +465,13 @@ class Film:
       mk=(material.name,half,count)
       if mk not in self.chain_materials:self.chain_materials[mk]=clone_chain_material(material,half)
       part.materials[mi]=self.chain_materials[mk]
+    if stage=='cellulose':
+     # Freeze each departing material at its own cut-owner clock.
+     for mi,material in enumerate(part.materials):
+      if not material or not material.get('R10_NATIVE_FIBER_FIELD'):continue
+      mk=(material.name,count)
+      if mk not in self.cellulose_materials:self.cellulose_materials[mk]=material.copy()
+      part.materials[mi]=self.cellulose_materials[mk]
     for mod in src.modifiers:
      if mod.type=='BEVEL':
       md=o.modifiers.new(mod.name,'BEVEL');md.width=mod.width*scale;md.segments=mod.segments
@@ -653,6 +663,7 @@ class Film:
     appearance=chain_transition_state(self.film,owner_count,owner_phase)
     component=material.get('chain_component','fiber');set_chain_opacity(material,appearance[half][component])
     set_fiber_material_detail(material,appearance['fiber_detail'])
+    field_progress(material,self.film,owner_count,owner_phase)
     set_chain_gloss(material,appearance['particle_gloss_progress'])
    # Fully invisible components contribute no surface, shadow or reflection.
    # Do not skip any partially visible material or cage with a different shader.
@@ -660,6 +671,14 @@ class Film:
     materials=[m for m in ob.data.materials if m] if ob.type=='MESH' else []
     if materials and all('chain_visible_opacity' in m for m in materials):
      ob.hide_render=all(float(m['chain_visible_opacity'])<=.000001 for m in materials)
+  for (_,owner_count),material in self.cellulose_materials.items():
+   if not material.users:continue
+   start=self.cut_frames.get(owner_count,frame);end=self.cut_frames.get(owner_count+1,start+1)
+   owner_phase=max(0.,min(1.,(frame-start)/max(1,end-start)))
+   first=54 if self.film=='strawberry' else 63
+   detail=max(1.2,6*2**(-(owner_count+owner_phase-first)/6))
+   set_fiber_material_detail(material,detail)
+   field_progress(material,self.film,owner_count,owner_phase,pure=True)
   if self.film=='strawberry' and stage=='fruit' and 'tissue' in self.sources:
    set_flesh_progress(self.sources['tissue'],display_count,display_phase)
   if stage in ('tissue','cells'):
@@ -758,9 +777,12 @@ class Film:
    self.retain.scale=(zoom,)*3;self.discard.scale=(zoom,)*3
    self.retain.location=self.recenter_vector*zoom*progress
    self.discard.location=self.retain.location.copy()
-   self.discard.location[self.axis]+=self.separation_sign*departing_distance(motion_stage,self.axis,phase)*progress
-   self.discard.location.z+=departing_lift(motion_stage,self.axis,self.separation_sign)*progress
-   self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(motion_stage,self.axis)*progress
+   discard_progress=progress
+   if stage=='cellulose' and count==(55 if self.film=='strawberry' else 64):
+    discard_progress=smooth(phase/.50)
+   self.discard.location[self.axis]+=self.separation_sign*departing_distance(motion_stage,self.axis,phase)*discard_progress
+   self.discard.location.z+=departing_lift(motion_stage,self.axis,self.separation_sign)*discard_progress
+   self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(motion_stage,self.axis)*discard_progress
   elif molecular_motion:
    # The newly revealed complete molecule field also grows during its whole
    # cube interval; its base2^(-1/3) scale joins the next cut continuously.

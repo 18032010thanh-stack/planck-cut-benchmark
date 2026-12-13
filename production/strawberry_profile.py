@@ -169,7 +169,7 @@ def attach_achenes_to_rind(mesh,surface,count,frame):
     still assigned by the same authoritative planes.
     """
     w=profile_weight(frame)
-    if count<5 or w<=0 or not surface:return
+    if count<4 or w<=0 or not surface:return
     if not mesh.materials or not mesh.materials[0] or not mesh.materials[0].name.startswith('S_Achenes_'):return
     tree,max_x,rind_limit=surface;neighbors=[[] for _ in mesh.vertices]
     for edge in mesh.edges:
@@ -208,7 +208,7 @@ def prepare_profile(mesh,material,count,frame):
     if not mesh.vertices or count<3:return
     calibrate_juice_material(material)
     w=profile_weight(frame)
-    if count>=5:_carry_outer_achenes(mesh,w)
+    if count>=4:_carry_outer_achenes(mesh,w)
     early_low=Vector((LEGACY_PLANES[1],LEGACY_PLANES[0],PRE_SIXTH_FLOOR))
     # Early quarter still spans the full positive-X flesh. Its two strands
     # must not be compressed into the future X5 interval before that cut.
