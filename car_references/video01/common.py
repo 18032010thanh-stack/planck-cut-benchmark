@@ -631,6 +631,7 @@ def skyline():
     # correctly when other shots view the same cluster.
     for index,(x,y,h,r) in enumerate([(-234.54,625,109.15,9.84),(-208.86,625,107.51,13.02),
                       (-179.31,625,78.97,8.30),(-147.19,625,103.28,12.96)]):
+        building_objects_before=set(bpy.data.objects)
         # The left reference tower has a stepped crown; the others retain
         # their octagonal/slab silhouettes, with subdued structural trim.
         if index==0:
@@ -661,11 +662,17 @@ def skyline():
             seam=cylinder('Subtle downtown floor seam',(x,y,z),r+.01,.035,trim,8)
             for poly in seam.data.polygons:poly.use_smooth=False
         if index:cylinder('Downtown rooftop rim',(x,y,h+.25),r+.16,.5,trim,8)
+        # Stable component membership for cut-specific reuse. Metadata only:
+        # this does not change any existing skyline mesh or transform.
+        for member in set(bpy.data.objects)-building_objects_before:
+            member['v01_skyline_building_id']=index
+            member['v01_skyline_original_base']=(x,y,0.)
     # The lower ochre building under construction is distinct from the dark
     # towers. Frame, slab edges and crane are real native geometry.
     ochre=mat('Construction yellow sheeting',(.40,.25,.055),.88)
     concrete=mat('Distant construction concrete',(.26,.24,.20),.9)
     x,y=-288.33,625
+    construction_objects_before=set(bpy.data.objects)
     box('Ochre construction upper wrap',(x,y,64),(26,23,43),ochre)
     for z in range(4,86,4):box('Exposed construction slab',(x,y,z),(28,25,.6),concrete)
     for dx in [-12,0,12]:
@@ -673,6 +680,9 @@ def skyline():
     metal=mat('Distant tower crane',(.31,.30,.24),.7,.25)
     rod('Crane mast',(x-4,y,85),(x-4,y,101),.25,metal)
     rod('Crane jib',(x-4,y,99),(x+35,y,99),.22,metal)
+    for member in set(bpy.data.objects)-construction_objects_before:
+        member['v01_skyline_building_id']=4
+        member['v01_skyline_original_base']=(x,y,0.)
     # The reference has a compact lower city behind the parking perimeter,
     # filling gaps under the hero towers. Keep these blocks at real distant
     # depths with varied heights; merge their walls/roofs and window fields

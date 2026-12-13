@@ -1,0 +1,196 @@
+{
+  "revision": "V01_R12_PHOTO_RETURN_SHARED_WORLD_CANDIDATE",
+  "status": "CANDIDATE_PENDING_NATIVE_F343_F354_F356_F360_AND_CONTINUOUS_335_392",
+  "source_sha256": "ebfd5ae51fd764b3287bddd7a79491726cc35b03e1d5fdf2cb24e6ab53dfb0c1",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_observations": {
+    "frames_reviewed": [
+      335,
+      343,
+      351,
+      354,
+      355,
+      356,
+      357,
+      358,
+      360,
+      362
+    ],
+    "basis": "Video Tool exact F/24 full1080 at343/354; adjacent frames540",
+    "observed": "Car recedes before phone; skyline shifts down; right palm persists; no background zoom on355..358",
+    "uncertainty": "Lamp pins about3..8px; silhouette materials/assets not identical; no recovered author camera"
+  },
+  "fit_rows": [
+    {
+      "frame": 343,
+      "pose": {
+        "location": [
+          3.0196215881744797,
+          -8.796077703631536,
+          1.3498045417487359
+        ],
+        "target": [
+          0.2686608297816391,
+          -1.3268729184718868,
+          0.547810287947067
+        ],
+        "lens": 41.0,
+        "roll": 0.00204720982869594,
+        "shift_y": 0.0,
+        "steer": 0.25,
+        "capture_lens": 61.5,
+        "status": "CANDIDATE_PENDING_NATIVE_F343_F354_F356_F360_AND_CONTINUOUS_335_392"
+      },
+      "observed_optics_pixels": [
+        [
+          565.0,
+          951.0
+        ],
+        [
+          258.0,
+          940.0
+        ],
+        [
+          571.0,
+          1055.0
+        ],
+        [
+          234.0,
+          1029.0
+        ],
+        [
+          518.0,
+          949.0
+        ],
+        [
+          276.0,
+          945.0
+        ]
+      ],
+      "projected_optics_pixels": [
+        [
+          569.2324567124316,
+          954.634207140652
+        ],
+        [
+          256.54477882616453,
+          942.7437044137373
+        ],
+        [
+          566.7347020607103,
+          1046.7794311541545
+        ],
+        [
+          226.32739228211227,
+          1029.132574843556
+        ],
+        [
+          518.6752353635143,
+          953.836919670752
+        ],
+        [
+          284.98535910667505,
+          944.8418554300098
+        ]
+      ],
+      "rms_pixels": 4.916275356395462
+    },
+    {
+      "frame": 354,
+      "pose": {
+        "location": [
+          3.2363488004046577,
+          -9.449960913500634,
+          1.288857845240127
+        ],
+        "target": [
+          0.5034701401347528,
+          -1.9616475432383567,
+          0.6131825556278857
+        ],
+        "lens": 41.0,
+        "roll": 0.0033604000070825805,
+        "shift_y": 0.0,
+        "steer": 0.25,
+        "capture_lens": 61.5,
+        "status": "CANDIDATE_PENDING_NATIVE_F343_F354_F356_F360_AND_CONTINUOUS_335_392"
+      },
+      "observed_optics_pixels": [
+        [
+          563.0,
+          950.0
+        ],
+        [
+          281.0,
+          943.0
+        ],
+        [
+          568.0,
+          1047.0
+        ],
+        [
+          259.0,
+          1023.0
+        ],
+        [
+          520.0,
+          950.0
+        ],
+        [
+          295.0,
+          946.0
+        ]
+      ],
+      "projected_optics_pixels": [
+        [
+          566.4828089975972,
+          954.4371506189974
+        ],
+        [
+          278.80356095389783,
+          944.8724123590031
+        ],
+        [
+          564.1898681299978,
+          1038.1201484543649
+        ],
+        [
+          251.12076013255165,
+          1023.8568194157981
+        ],
+        [
+          520.23769129105,
+          953.5628225479504
+        ],
+        [
+          305.3634427943302,
+          946.3354443926081
+        ]
+      ],
+      "rms_pixels": 5.136451730394853
+    }
+  ],
+  "reuse": [
+    "Original native skyline objects with explicit membership tags",
+    "Existing CC0 palm/tree meshes",
+    "Existing licensed ground/cloud textures",
+    "All other lookout shots keep previous recipes"
+  ],
+  "checks": [
+    "Changed Python parses",
+    "Finite camera throughout335..392",
+    "Constant41mm lens and stationary background after357",
+    "All context and sun parameters derive from one fixed F343 world anchor"
+  ],
+  "canaries": [
+    343,
+    354,
+    356,
+    360
+  ],
+  "remaining": [
+    "Native perspective/sky/foliage/render QA",
+    "Full phone same-frame capture and background continuity",
+    "Actor hand wrap and actual seated pose remain deferred"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "status": "SOURCE_PREFLIGHT_ONLY_NATIVE_QA_PENDING",
+  "request": {
+    "request_id": "v01_env_r12c_opening_photo_return_native_canary",
+    "stage": "env_canary",
+    "frames": [
+      0,
+      7,
+      14,
+      343,
+      354,
+      356,
+      360
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          0,
+          7
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          14,
+          343
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          354,
+          356
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          360
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "files_sha256": {
+    "car_references/video01/opening_atmosphere.py": "6ab25ae9a968e417ed22a264b43b211bfb09d301cacfdd11b019ff23ea167e42",
+    "car_references/qa/V01_R12_S01_ATMOSPHERE_NOTE.md": "f8e035e747d1d4826043269a686cfe076a3d8061005be4fb9e3be5b7cabd30bb",
+    "car_references/qa/V01_R12_S01_INHERITED_SKY_FIT.json": "b25c64c5530027d767511108f2865e48b989ce775a702da7b065f74ac9666c69",
+    "car_references/qa/V01_R12_S01_SKY_NUMERIC.json": "be319710a137387fcec3decfb1c07cebbc379bdcfed0f514b7da55b735918abb",
+    "car_references/qa/audit_v01_s01_atmosphere_numeric.py": "515359b6cfc34c31377e246dbcf0293709fa3c48942d80341cebd7d064647f0d",
+    "car_references/video01/common.py": "5dbe2f2c933d6e340bc4dca6901a2e0e0cde667f0740b726a428c6e03ce2d36a",
+    "car_references/video01/environment.py": "f1099a312c5ce8a50d2ad50f2b5438cfbaef68e06e66f60474b943e060e0996a",
+    "car_references/video01/photo_return_refinement.py": "ebfd5ae51fd764b3287bddd7a79491726cc35b03e1d5fdf2cb24e6ab53dfb0c1",
+    "car_references/qa/V01_R12_PHOTO_RETURN_CANDIDATE.json": "c99c7a3573e91e2a609238065ffee601f0a38f915f9b02b9ab8d5b6f0b5241b6",
+    "car_references/render_request.json": "fba8924c9ff0b3562a80fad5fda8bc53e40bf7a17601151080970cf525363ca2",
+    "car_references/CHECKPOINT.md": "527de42de7fccc2710e80c66c5ea4d5de67d61273b1b9aaa49f94dbe19182bce"
+  },
+  "scope": "S01 atmosphere; S17/S18 return camera/context/capture; skyline component tags have no visual effect elsewhere",
+  "not_acceptance": [
+    "No claimed resemblance percentage",
+    "No local Blender render",
+    "No character pass",
+    "No environment lock"
+  ]
+}

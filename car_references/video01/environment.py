@@ -284,6 +284,10 @@ def _title_independent_fade(cam, fade):
 
 def _phone(cam, progress, sold=False, rise=1.):
     info=common.add_phone(cam,progress=progress,sold=sold)
+    if 335<=int(bpy.context.scene.get('reference_frame',-1))<=392:
+        from .photo_return_refinement import CAPTURE_LENS_MM
+        info['camera'].data.lens=CAPTURE_LENS_MM
+        info['camera']['optical_role']='S17/S18 phone photograph has its own field of view; background camera stays41mm'
     if rise < 1:
         _,height=common._view_dimensions(cam,.55)
         for ob in bpy.data.objects:
@@ -574,7 +578,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         lens=joint_phone_camera['lens_mm'];shift_y=joint_phone_camera['shift_y']
         focus=joint_phone_camera['focus_distance_m']
         receipt['joint_lookout_phone_camera']=joint_phone_camera
-    elif shot in {5,7,17,18}:
+    elif shot in {5,7}:
         # R01 F101: the negative-X camera mirrored the observed front/side
         # ordering and put the car ~250 reference pixels too low.  Projecting
         # the source GLB vertices through the actual portrait gate gives
@@ -582,12 +586,17 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         # silhouette is approximately (240,838)..(956,1170).  The phone shots
         # photograph this same view and therefore share the corrected camera.
         camera_location=(3.25,-8.75,.72);target=(-.55,0,.77);lens=41
-        if shot in {7,18}:
+        if shot==7:
             camera_location=_add(camera_location,(.025*math.sin(u*math.pi*2),0,.015*math.sin(u*math.pi)))
             roll=.006*math.sin(u*math.pi*2)
             lens=52
-        elif shot==17 and frame>=355:
-            lens=_lerp(41,52,_clamp((frame-354)/4))
+    elif shot in {17,18}:
+        from .photo_return_refinement import camera_pose as photo_return_camera_pose
+        photo_return_camera=photo_return_camera_pose(frame)
+        camera_location=photo_return_camera['location'];target=photo_return_camera['target']
+        lens=photo_return_camera['lens'];roll=photo_return_camera['roll']
+        shift_y=photo_return_camera['shift_y'];steer=photo_return_camera['steer']
+        receipt['photo_return_camera']=photo_return_camera
     elif shot==8:
         position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
         lens=38
@@ -802,6 +811,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if shot in {1,2}:
             from .opening_context_refinement import build_opening_context_refinement
             receipt['opening_context_refinement']=build_opening_context_refinement(frame,shot,cam)
+    if shot in {17,18}:
+        from .photo_return_refinement import build_photo_return_context
+        receipt['photo_return_refinement']=build_photo_return_context(frame,cam)
     if shot==9:
         from .mall_open_lot_refinement import refine_mall_open_lot
         receipt['mall_open_lot_refinement']=refine_mall_open_lot(cam,frame,shot=9)

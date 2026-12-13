@@ -196,3 +196,7 @@ A bounded 12-frame 720×1280 Cycles32 canary covers S15 campus, S18 curl, S19/S2
 R12A run49168579622 is rendering independently. R12B changes S08 rigid camera/car motion using rear-axle no-slip and curvature-derived steering; S12 rolls by actual travel with tangent yaw and yaw-aware native tread grips. Geometry/scale and source shot cadence are preserved. Six selected frames156/166/181/237/242/246 at720x1280,32samples test these changes.
 
 The interaction registry now exports actual evaluated seat/rim/sill triangle candidates separately from actor locators and checks event-aware required occlusion groups. None of this approves character contact, visual similarity or environment quality. Whole-range motion and multiple QA rounds are still required. V02 and final characters remain blocked by V01 environment gates.
+
+## R12C opening and photo return canary — 2026-12-14 UTC+7
+
+Runs49168579622(R12A) and49169402157(R12B) remain independent and are not cancelled or rerendered. R12C scopes: S01 fixed solar direction/sky under the preserved camera motion with height-dependent native haze; S17/S18 jointly fitted camera return and fixed lower-city context, reused tagged native architecture/CC0 foliage, constant background lens while the phone rises, independent same-frame phone capture optics. Common skyline tags are metadata only outside S17/S18. Seven canaries0/7/14/343/354/356/360. All visual/motion/ENVIRONMENT gates remain pending.
