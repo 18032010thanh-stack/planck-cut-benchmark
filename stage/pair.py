@@ -65,7 +65,7 @@ def five(f,notes):
  # One shared target in world space. Lead sole and trailing sole transfer load on alternate beats.
  t=ease((f-587)/3);a=ease((f-591)/7);wind=ease((f-582)/5)
  recoil=sin(pi*ease((f-590)/7))
- hit=m.cast(274,463-26*sin(pi*t)+6*recoil,2.726)
+ hit=m.cast(274+20*a,463-18*a-26*sin(pi*t)+6*recoil,2.726)
  J={}
  for d,g,home,other in [(1,False,165,220),(-1,True,370,344)]:
   name='Guest' if g else 'Host'
@@ -86,7 +86,7 @@ def five(f,notes):
    xx=(xx-x)*d/s;yy=(yy-y)/s-offset
    return V((xx*cos(lean)+yy*sin(lean),-xx*sin(lean)+yy*cos(lean)+offset,0))
   ix,iy=m.screen(hit)
-  dest=local(ix-d*2,iy+9)
+  dest=local(ix-d*8,iy+9)
   start=V((105 if g else -124,216-182*wind if g else 49-49*wind,0))
   w=start.lerp(dest,t)
   shoulder=V((28,154,0)) if g else V((-36,164,0))
@@ -95,7 +95,7 @@ def five(f,notes):
    xx=q.x*cos(lean)-(q.y-offset)*sin(lean)
    yy=offset+q.x*sin(lean)+(q.y-offset)*cos(lean)
    return m.cast(x+d*s*xx,y+s*yy,z)
-  high=(tuple(elbow)[:2],tuple(w)[:2],'open' if t<.86 else 'grip',.3*t-.18)
+  high=(tuple(elbow)[:2],tuple(w)[:2],'open' if t<.86 else None,.3*t-.18)
   near,far=high,((117,288),(181-102*a,390),'hang',-.32)
   if g:near,far=((61,276),(105,422),'hang',.26),high
   legs=[]
@@ -108,6 +108,17 @@ def five(f,notes):
   sidebody(x,y,s,d,g,.05-.115*recoil,.05,near,far,legs,lean,'smile')
   cel.done()
   J[name+'Shoulder']=world(shoulder);J[name+'Elbow']=world(elbow);J[name+'Wrist']=world(w);J[name+'Palm']=hit if t==1 else world(w)
+ if t==1:
+  # A single camera-facing drawing bridges the two wrists at the shared slap.
+  # His fingers wrap around the thumb mound of the other hand.
+  cel=m.Cel(f,'Handshake',m.depth(hit)-.019)
+  push(*m.screen(hit),-.07+.065*recoil,.37)
+  p('M18 21 L-6 -13 Q-9 -29 2 -31 Q15 -32 27 -10 L37 12 28 33Z',BR,4.5)
+  p('M-36 12 L-19 -19 -5 -30 Q6 -32 8 -20 L16 -22 Q35 -10 31 5 L12 29 -4 37Z',SK,4.5)
+  p('M-37 13 Q-45 4 -34 -6 Q-34 -15 -27 -16 Q-26 -24 -17 -25 Q-11 -36 0 -30 L14 -20 Q19 -12 10 -10 Q14 -1 5 2 Q2 11 -7 10 Q-9 19 -18 16 L-29 11Z',BR,4)
+  p('M-18 -24 L10 -10 M-27 -16 L5 2 M-34 -6 L-7 10',None,2.7)
+  p('M-38 10 L-3 35 -10 43 -46 20Z',K,3)
+  pop();cel.done()
  memo(notes,f,'windup' if f<588 else 'swing' if f<590 else 'slap' if f==590 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
 def act(f,notes):
  if f<=413:return speaker(f,notes)
