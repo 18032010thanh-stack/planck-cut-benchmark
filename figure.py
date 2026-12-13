@@ -55,8 +55,11 @@ def kneel(f):
     push(x,y,-.27*(1-q),s)
     # Bent legs. Rear shoe tucks behind the left knee, right ankle cuts back.
     # Draw the knee closest to the camera last. The shins recede out of sight.
-    if f<=251:
-        leg((22,332),(144,389),(158-22*q,601-105*q),1)
+    # Foreshortened shin, tucked heel and fabric folds behind the loaded knee.
+    p('M-70 493 Q-124 444 -108 374 L-79 341 -18 358 -14 485Z','5d5e61',6)
+    p('M-109 399 Q-127 358 -98 335 L-72 340 -73 382Z','e1dedb',4)
+    if f<=254:
+        leg((22,332),(144,389),(158-22*q,601-105*q-max(0,f-251)*25),1)
     else:
         taper((22,332),(144,386),54,43,K)
         taper((22,332),(144,386),48,37,'646263')
@@ -78,9 +81,13 @@ def kneel(f):
         return
     u=(1-ease((f-252)/2))*11
     for i in [-1,1]:
-        w=(i*(89+u),17-u)
+        w=(i*(94+u),8-u)
         sleeve((84*i,150),(156*i,169),w,i,False,None)
-        palm(*w,-i*(.49+u*.004),-i,False,'open',.87)
+        # Back of a relaxed hand resting against the side of the head.
+        push(*w,i*(-.61+u*.044),-i*.86,.86)
+        p('M-21 4 L-32 -43 Q-35 -55 -28 -57 L-22 -56 -20 -79 Q-17 -87 -10 -82 L-7 -74 -5 -94 Q1 -100 7 -93 L9 -76 12 -84 Q20 -88 23 -82 L24 -62 27 -68 Q35 -74 39 -62 L35 -21 Q32 -8 17 6Z',SK,4)
+        p('M-21 -55 L-14 -31 M-7 -74 L-5 -38 M9 -76 L10 -40 M24 -62 L23 -33',None,2.4)
+        pop()
     pop()
 def worker(f,x,y,s,kind,flip=1):
     # local ground y=830. Torsion rotates shoulder line about the hip.

@@ -23,7 +23,7 @@ def jackpot(f,notes):
  J={'head':a,'hips':h,'weight_knee':knee,'free_sole':sole,'toe':toe}
  for i in (-1,1):
   u=11*(1-ease((f-252)/2))
-  w=(i*(89+u),17-u) if f>=252 else ((5,154) if i==-1 else (22,119))
+  w=(i*(94+u),8-u) if f>=252 else ((5,154) if i==-1 else (22,119))
   e=(156*i,169) if f>=252 else ((-112,238) if i==-1 else (167,162))
   for name,xy in [('shoulder',(i*84,150)),('elbow',e),('wrist',w)]:
    J[name+str(i)]=m.cast(x0+dx+xy[0]*.714,y0+dy+xy[1]*.714,m.depth(rest))
@@ -32,22 +32,31 @@ def sweep(f,notes,origin,d,base=0):
  p=V(origin);p.z=base
  z=sin((f-263)*1.39)
  # Grip points and brush are collinear in metric space. Bristles meet the support plane.
- tip=p+X*d*(.47+.345*z)-.30*Y
- top=p-X*d*(.27+.13*z)-.29*Y+1.525*Z
+ rear=268<=f<=278;low=281<=f<=284
+ depthsign=1 if rear else -1
+ tip=p+X*d*(.47+.345*z)+.30*Y*depthsign
+ top=p-X*d*(.27+.13*z)+.29*Y*depthsign+(1.265 if low else 1.525)*Z
  stick=prop(f,'ash handle',tip+Z*.055,top,.021,(.43,.235,.067))
  prop(f,'broom shoe',tip+Z*.105,tip+Z*.105,0,(.145,.075,.04),(.39,.085,.06))
  prop(f,'broom bristles',tip+Z*.045,tip+Z*.045,0,(.25,.18,.11),(.37,.08,.09))
  for j in range(-7,8):
   pt=tip+X*.023*j-.043*Y
   prop(f,'sisal',pt,pt+Z*.078,.005,(.50,.35,.16))
- grip=[top.lerp(tip,.223),top.lerp(tip,.473)]
+ grip=[top.lerp(tip+Z*.055,.223),top.lerp(tip+Z*.055,.473)]
  if d<0:grip.reverse()
- hip=p+Z*.893-X*d*.046;chest=hip+Z*.492-X*d*.038-Y*.092
+ hip=p+Z*(.64 if low else .893)-X*d*.046;chest=hip+Z*(.414 if low else .492)-X*d*.038+Y*depthsign*(.19 if low else .092)
  feet=[p-X*.212,p+X*.2+Y*.061]
- world_pose(f,notes,'broom stroke',stick.name,hip,chest,feet,grip,d,'front',.125*d+.04*z,force=X*d*cos(f*1.39),support='floor / swept path')
+ world_pose(f,notes,'broom stroke',stick.name,hip,chest,feet,grip,d,'back' if rear else 'front',.125*d+.04*z,force=X*d*cos(f*1.39),support='floor / swept path')
  notes[-1]['brush']=v(tip)
 def pushcar(f,notes):
- big=f<=305
+ big=303<=f<=305
+ if f<303:
+  name='wrecked-sedan'
+  grips=[nearest(name,V((x,8.16,.94)))[0] for x in (-.43,-.27)]
+  center=(grips[0]+grips[1])*.5
+  p=center+.756*X-Y*.122;p.z=0
+  ch=p-X*.266+Z*1.228
+  return world_pose(f,notes,'release sedan',name,p+Z*.802,ch,[p-X*.21,p+X*.24],grips,-1,'side',.26,'press',force=-X)
  name='V2 original sourced wreck 0' if big else 'wrecked-sedan'
  root=m.scene.objects[name]
  # Modulate transport between existing states; the far support stays fixed while the leading foot passes.
@@ -55,19 +64,19 @@ def pushcar(f,notes):
   delta={299:.24,300:.21,301:.16,302:.115,303:.072,304:.021,305:-.052}.get(f,0)
   root.location.y+=delta;root.keyframe_insert('location',frame=f)
   bpy.context.view_layer.update()
-  probes=[V((-1.62,4.90+delta,.82)),V((-1.475,4.69+delta,.81))]
+  probes=[V((-1.51,4.30+delta,1.8)),V((-1.60,4.63+delta,1.8))]
  else:
   probes=[V((-1.7,6.97,.84)),V((-1.6,7.13,.86))]
- pts=[nearest(name,p) for p in probes];g=[item[0] for item in pts]
+ pts=[surface(name,p,p-Z*2) if big else nearest(name,p) for p in probes];g=[item[0] for item in pts]
  a=(g[0]+g[1])*.5;direction=(X+Y*.37).normalized()
- ch=a+direction*.545+Z*.32;hip=ch+direction*.32-Z*.405
+ ch=a+direction*(.415 if big else .545)+Z*(.46 if big else .32);hip=ch+direction*(.335 if big else .32)-Z*.405
  p=hip.copy();p.z=0
  u=ease((f-299)/6)
  feet=[p-X*.24+Y*.025,p+X*.32+Y*.145]
  if big:
-  feet[0].y=5.27
-  feet[1].y=5.47-.235*u;feet[1].z=.084*sin(pi*u)
- world_pose(f,notes,'push '+name,name,hip,ch,feet,g,-1,'side',.27,'press',force=-direction,neck=ch+Z*.244-X*.135)
+  feet[0].y=4.84
+  feet[1].y=5.13-.235*u;feet[1].z=.084*sin(pi*u)
+ world_pose(f,notes,'push '+name,name,hip,ch,feet,g,-1,'side',.27,'press',force=-direction,neck=ch+Z*.216-X*.19 if big else ch+Z*.244-X*.135)
  notes[-1]['mesh']=[i[1] for i in pts]
 def beam(f,notes):
  front=f<343
@@ -81,7 +90,7 @@ def beam(f,notes):
  if f in (337,338):
   seat=b+Z*.059-Y*.018
   ch=seat+Z*.475+X*.158
-  g=[seat-X*.243-Z*.04,seat+X*.386-Z*.044]
+  g=[nearest(name,t)[0] for t in (seat-X*.243-Z*.04,seat+X*.386-Z*.044)]
   feet=[seat+V((-.203,-.343,-.661)),seat+V((.277,-.394,-.585))]
   world_pose(f,notes,'straddle beam',name,seat,ch,feet,g,1,'side',.13,'press',name,-Z)
  elif 339<=f<=342:
@@ -144,7 +153,7 @@ def vines(f,notes):
  j=0 if f<=288 else 1
  name='V2 wispy mixed vine stems '+str(j)
  tip=nearest(name,V((-.35 if not j else .32,7.7 if not j else 9.1,2.61)))[0]
- if 286<=f<=288:
+ if 287<=f<=290:
   g=[nearest(name,tip+X*i*.203)[0] for i in [-1,1]]
   ch=(g[0]+g[1])*.5-Z*.546-Y*.18
   hip=ch-Z*.463+X*.062*sin(f)
@@ -206,7 +215,7 @@ def slip(f,notes):
   g[0]+=V((.51,0,.73))*u;g[1]+=V((.16,.04,.19))*u
   world_pose(f,notes,'slide' if f<364 else 'recover','floor',hip,ch,feet,g,1,'side',-.24+.53*u,'press',force=-Z)
 def montage(f,notes):
- if f<=282:
+ if f<=284:
   anchors=[(271,1.276,6.354,1),(273,.663,10.2,1),(276,.817,9.246,-1),(279,1.596,5.641,1),(281,1.485,5.216,-1)]
   t,x,y,d=[a for a in anchors if a[0]<=f][-1]
   return sweep(f,notes,(x,y,0),d)
