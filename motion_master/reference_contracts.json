@@ -18,7 +18,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling clasped-hands hold",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling clasped-hands hold"
       ],
@@ -28,14 +28,32 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [
+          [
+            352,
+            770
+          ]
+        ],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              249,
+              250
+            ],
+            "xy": [
+              181,
+              655
+            ],
+            "family": "early folded rear knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -50,7 +68,26 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              249,
+              250
+            ],
+            "phase": "clasp_folded",
+            "target_xy": [
+              181,
+              655
+            ],
+            "knee_local": [
+              -100,
+              410
+            ],
+            "family": "early folded rear knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -67,7 +104,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling hands opening toward temples",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling hands opening toward temples"
       ],
@@ -77,14 +114,38 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              251,
+              251
+            ],
+            "xy": [
+              239,
+              787
+            ],
+            "family": "near knee"
+          },
+          {
+            "frames": [
+              252,
+              252
+            ],
+            "xy": [
+              226,
+              765
+            ],
+            "family": "near knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "Pose transition exposures with distinct body/leg placements; never classify this as a frozen hold",
       "exposure_holds": [
         [
@@ -103,7 +164,42 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              251,
+              251
+            ],
+            "phase": "opening_a",
+            "target_xy": [
+              239,
+              787
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          },
+          {
+            "frame_range": [
+              252,
+              252
+            ],
+            "phase": "opening_b",
+            "target_xy": [
+              226,
+              765
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -120,7 +216,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling palms at temples, eyes shut",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling palms at temples, eyes shut"
       ],
@@ -130,14 +226,38 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              253,
+              253
+            ],
+            "xy": [
+              229,
+              847
+            ],
+            "family": "near knee"
+          },
+          {
+            "frames": [
+              254,
+              254
+            ],
+            "xy": [
+              219,
+              835
+            ],
+            "family": "near knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "Pose transition exposures with distinct body/leg placements; never classify this as a frozen hold",
       "exposure_holds": [
         [
@@ -156,7 +276,42 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              253,
+              253
+            ],
+            "phase": "temple_overshoot",
+            "target_xy": [
+              229,
+              847
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          },
+          {
+            "frame_range": [
+              254,
+              254
+            ],
+            "phase": "settled_temples",
+            "target_xy": [
+              219,
+              835
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -173,7 +328,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling temples hold, closed mouth",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling temples hold, closed mouth"
       ],
@@ -183,14 +338,27 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              255,
+              257
+            ],
+            "xy": [
+              219,
+              835
+            ],
+            "family": "near knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -205,7 +373,26 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              255,
+              257
+            ],
+            "phase": "settled_temples",
+            "target_xy": [
+              219,
+              835
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -222,7 +409,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling temples hold, open mouth",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling temples hold, open mouth"
       ],
@@ -232,14 +419,27 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              258,
+              260
+            ],
+            "xy": [
+              219,
+              835
+            ],
+            "family": "near knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -254,7 +454,26 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              258,
+              260
+            ],
+            "phase": "settled_temples",
+            "target_xy": [
+              219,
+              835
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -271,7 +490,7 @@
       ],
       "actor_id": "dream_house.red_hoodie.hero",
       "action_id": "kneeling temples hold, teeth visible",
-      "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
+      "target_object_id": "physical debris under measured knee/visible sole; resolved by scene binding ray, never a fixed arbitrary board name",
       "action_beats": [
         "kneeling temples hold, teeth visible"
       ],
@@ -281,14 +500,27 @@
       },
       "visible_landmarks": {
         "head": null,
-        "shoe_centers": []
+        "shoe_centers": [],
+        "loaded_knee_exposures": [
+          {
+            "frames": [
+              261,
+              262
+            ],
+            "xy": [
+              219,
+              835
+            ],
+            "family": "near knee"
+          }
+        ]
       },
-      "silhouette_target": "three-quarter overhead; Head/hands and mouth exposure measured separately; camera and source drawing shared with figure.kneel",
+      "silhouette_target": "Three-quarter overhead; separate early folded-leg family and later near-knee family; body rigidly placed per measured exposure while camera stays fixed",
       "gaze_expression": {
         "view": "three-quarter overhead",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "weight knee on observed debris board; free leg folded",
+      "support_contact": "Early249\u2013250 folded rear knee plus forward sole on debris; from251 near knee lowers/overshoots then settles on debris. Actual drawing contact ray must hit an upward physical surface; unrelated nearest splinter is not proof.",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -303,7 +535,26 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "jackpot",
-      "params": {},
+      "params": {
+        "knee_contact_exposures": [
+          {
+            "frame_range": [
+              261,
+              262
+            ],
+            "phase": "settled_temples",
+            "target_xy": [
+              219,
+              835
+            ],
+            "knee_local": [
+              -31,
+              548
+            ],
+            "family": "near knee"
+          }
+        ]
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -712,7 +963,7 @@
           496
         ]
       },
-      "silhouette_target": "front; Same depth/location family as273–275.",
+      "silhouette_target": "front; Same depth/location family as273\u2013275.",
       "gaze_expression": {
         "view": "front",
         "expression": "observed at source scale; hidden features not asserted"
@@ -725,7 +976,7 @@
           278
         ]
       ],
-      "occlusion": "Same depth/location family as273–275.",
+      "occlusion": "Same depth/location family as273\u2013275.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 5,
@@ -1061,7 +1312,7 @@
           307
         ]
       },
-      "silhouette_target": "left profile; Same body pose as286–287 translated upward; do not add imaginary rungs.",
+      "silhouette_target": "left profile; Same body pose as286\u2013287 translated upward; do not add imaginary rungs.",
       "gaze_expression": {
         "view": "left profile",
         "expression": "observed at source scale; hidden features not asserted"
@@ -1074,7 +1325,7 @@
           289
         ]
       ],
-      "occlusion": "Same body pose as286–287 translated upward; do not add imaginary rungs.",
+      "occlusion": "Same body pose as286\u2013287 translated upward; do not add imaginary rungs.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 4,
@@ -1862,10 +2113,10 @@
         13.291666666666666
       ],
       "actor_id": "dream_house.red_hoodie.hero",
-      "action_id": "kneeling at long red machine/bench base",
+      "action_id": "folded two-knee rear handwork",
       "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
       "action_beats": [
-        "kneeling at long red machine/bench base"
+        "folded two-knee rear handwork"
       ],
       "camera": {
         "owner": "R5 environment",
@@ -1876,6 +2127,20 @@
           325,
           499
         ],
+        "pelvis": [
+          329,
+          531
+        ],
+        "knees": [
+          [
+            323,
+            539
+          ],
+          [
+            334,
+            540
+          ]
+        ],
         "shoe_centers": [
           [
             319,
@@ -1885,18 +2150,14 @@
             344,
             545
           ]
-        ],
-        "hands": [
-          333,
-          520
         ]
       },
-      "silhouette_target": "back three-quarter; Red floor furniture is larger color component than actor: automated red mask may select furniture by mistake.",
+      "silhouette_target": "Back three-quarter folded kneel; both knees below hip, two white folded shoes separated, near/right shoe near vertical; hands mostly hidden toward machine",
       "gaze_expression": {
         "view": "back three-quarter",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "knees/toes floor adjacent bench base",
+      "support_contact": "both knees plus folded shoe/toe support on floor; observed machine contact partially hidden",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -1911,7 +2172,9 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "tools",
-      "params": {},
+      "params": {
+        "template_id": "kneel.folded_reach_back.v02"
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -1956,7 +2219,7 @@
           554
         ]
       },
-      "silhouette_target": "right profile; Different location and bigger body than317–319; not standing or walking.",
+      "silhouette_target": "right profile; Different location and bigger body than317\u2013319; not standing or walking.",
       "gaze_expression": {
         "view": "right profile",
         "expression": "observed at source scale; hidden features not asserted"
@@ -1969,7 +2232,7 @@
           321
         ]
       ],
-      "occlusion": "Different location and bigger body than317–319; not standing or walking.",
+      "occlusion": "Different location and bigger body than317\u2013319; not standing or walking.",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 4,
@@ -2009,7 +2272,7 @@
         "shoe_centers": [
           [
             180,
-            535
+            536
           ],
           [
             193,
@@ -2019,6 +2282,16 @@
         "hands": [
           195,
           493
+        ],
+        "knees": [
+          [
+            179,
+            520
+          ],
+          [
+            191,
+            520
+          ]
         ]
       },
       "silhouette_target": "right profile; Hold across3 frames; perspective small.",
@@ -2041,7 +2314,28 @@
         "hidden_depth": "inferred, not uniquely measurable"
       },
       "adapter": "tools",
-      "params": {},
+      "params": {
+        "stance_retarget": {
+          "method": "A+B same-side knee pole retarget; physical sole coordinate set immutable",
+          "foot_permutation": [
+            0,
+            1
+          ],
+          "knee_hints": [
+            [
+              -0.21565165924552931,
+              -0.9764609660223947,
+              -0.004282954501474888
+            ],
+            [
+              0.26285402166145694,
+              -0.9624095757634792,
+              0.06837815276210857
+            ]
+          ],
+          "reason": "Native crossed-knee silhouette; foot identities reassigned only where endpoint ordering was already crossed"
+        }
+      },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
     {
@@ -2139,17 +2433,27 @@
         ],
         "shoe_centers": [
           [
-            31,
-            570
+            29,
+            581
           ],
           [
-            57,
-            566
+            56,
+            577
           ]
         ],
         "hand": [
           22,
           507
+        ],
+        "knees": [
+          [
+            33,
+            553
+          ],
+          [
+            50,
+            552
+          ]
         ]
       },
       "silhouette_target": "rear three-quarter; No observed long roller; hold unchanged while structure appears",
@@ -2176,7 +2480,27 @@
         "root_xy": [
           43,
           570
-        ]
+        ],
+        "stance_retarget": {
+          "method": "A+B same-side knee pole retarget; physical sole coordinate set immutable",
+          "foot_permutation": [
+            1,
+            0
+          ],
+          "knee_hints": [
+            [
+              0.27901773756336645,
+              -0.9371021519383347,
+              -0.2097347347426336
+            ],
+            [
+              -0.3267922951839551,
+              0.9207400880472287,
+              -0.21317712370511152
+            ]
+          ],
+          "reason": "Native crossed-knee silhouette; foot identities reassigned only where endpoint ordering was already crossed"
+        }
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
@@ -3031,10 +3355,10 @@
         15.041666666666666
       ],
       "actor_id": "dream_house.red_hoodie.hero",
-      "action_id": "held running exposure",
+      "action_id": "held forward lunge with lifted trailing shoe",
       "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
       "action_beats": [
-        "held running exposure"
+        "held forward lunge with lifted trailing shoe"
       ],
       "camera": {
         "owner": "R5 environment",
@@ -3042,21 +3366,45 @@
       },
       "visible_landmarks": {
         "head": [
-          177,
+          179,
           481
+        ],
+        "pelvis": [
+          164,
+          519
+        ],
+        "knees": [
+          [
+            157,
+            536
+          ],
+          [
+            185,
+            534
+          ]
         ],
         "shoe_centers": [
           [
             126,
-            544
+            540
+          ],
+          [
+            191,
+            555
+          ]
+        ],
+        "hands": [
+          [
+            137,
+            486
           ],
           [
             185,
-            554
+            501
           ]
         ]
       },
-      "silhouette_target": "right profile; Pose and position held while white flash rises",
+      "silhouette_target": "Right profile forward lunge; rear knee folds forward of lifted vertical shoe, planted front sole, long backward arm and bent leading elbow; no squat pose",
       "gaze_expression": {
         "view": "right profile",
         "expression": "observed at source scale; hidden features not asserted"
@@ -3077,10 +3425,12 @@
       },
       "adapter": "slip",
       "params": {
-        "root_xy": [
-          161,
-          555
-        ]
+        "template_id": "run.lifted_trailing_stride.v02",
+        "support_sole_xy": [
+          187,
+          558
+        ],
+        "phase": 0
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     },
@@ -3108,10 +3458,47 @@
       },
       "visible_landmarks": {
         "head": [
-          235,
-          491
+          184,
+          486
         ],
-        "shoe_centers": []
+        "pelvis": [
+          203,
+          533
+        ],
+        "chest": [
+          184,
+          505
+        ],
+        "knees": [
+          [
+            211,
+            546
+          ],
+          [
+            220,
+            537
+          ]
+        ],
+        "shoe_centers": [
+          [
+            201,
+            568
+          ],
+          [
+            235,
+            553
+          ]
+        ],
+        "hands": [
+          [
+            164,
+            514
+          ],
+          [
+            215,
+            509
+          ]
+        ]
       },
       "silhouette_target": "right profile; Feet forward; no planted support claim",
       "gaze_expression": {
@@ -3135,11 +3522,16 @@
       "adapter": "slip",
       "params": {
         "root_xy": [
-          277,
-          578
-        ]
+          203,
+          574
+        ],
+        "template_id": "fall.slip_recoil.v02"
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "measurement_correction": {
+        "withdrawn": "Old root277,578 and head235,491 were inconsistent with source",
+        "current": "Recoil remains aroundhead184,486 after held lunge; no large horizontal jump"
+      }
     },
     {
       "id": "DH.EXP.0363-0365",
@@ -3154,10 +3546,11 @@
         15.208333333333334
       ],
       "actor_id": "dream_house.red_hoodie.hero",
-      "action_id": "prone horizontal impact and flash",
+      "action_id": "supine horizontal impact and white flash",
       "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
       "action_beats": [
-        "prone horizontal impact and flash"
+        "backward slip to face-up impact",
+        "held supine body beneath rising white flash"
       ],
       "camera": {
         "owner": "R5 environment",
@@ -3165,22 +3558,38 @@
       },
       "visible_landmarks": {
         "head": [
-          211,
+          217,
           573
         ],
         "shoe_centers": [
           [
-            312,
-            569
+            314,
+            570
           ]
-        ]
+        ],
+        "near_hand": [
+          233,
+          588
+        ],
+        "body_axis": [
+          [
+            222,
+            575
+          ],
+          [
+            268,
+            575
+          ]
+        ],
+        "nose_orientation": "up",
+        "toes_orientation": "up"
       },
-      "silhouette_target": "side horizontal; 364–365 full white intentionally obscures body; no invented recovery",
+      "silhouette_target": "Supine horizontal body, head left, face/nose and toes upward; arms low along sides/floor, never folded across chest",
       "gaze_expression": {
-        "view": "side horizontal",
-        "expression": "observed at source scale; hidden features not asserted"
+        "view": "side, supine",
+        "expression": "faint face-up profile visible under flash; detailed eye expression uncertain"
       },
-      "support_contact": "front torso and forearms floor; legs extended",
+      "support_contact": "back, pelvis and heels at floor; near arm/hand low on floor; legs extended",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -3188,20 +3597,27 @@
           365
         ]
       ],
-      "occlusion": "364–365 full white intentionally obscures body; no invented recovery",
+      "occlusion": "364\u2013365 full white intentionally obscures body; no invented recovery",
       "observation_confidence": {
         "visible_pose": "high",
         "measured_xy_uncertainty_px": 5,
-        "hidden_depth": "inferred, not uniquely measurable"
+        "hidden_depth": "inferred, not uniquely measurable",
+        "pose_direction": "high after source flash normalization; fine facial features low"
       },
       "adapter": "slip",
       "params": {
         "root_xy": [
           261,
           580
-        ]
+        ],
+        "template_id": "fall.supine_hold.v02"
       },
-      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
+      "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE",
+      "measurement_correction": {
+        "withdrawn": "Earlier prone/face-down label inferred from flashed frame",
+        "replacement": "SUPINE/face-up; confirmed from nose and toes after source-only contrast normalization, consistent with backward slip",
+        "measurement_transform": "source F0363 ROI (190,540,325,600); PIL ImageOps.autocontrast cutoff2 preserve_tone; 8x enlargement for inspection; never renderer input"
+      }
     },
     {
       "id": "DH.EXP.0366-0366",
@@ -3216,10 +3632,10 @@
         15.25
       ],
       "actor_id": "dream_house.red_hoodie.hero",
-      "action_id": "kneeling reaction after hard cut",
+      "action_id": "one-knee reaction after hard cut",
       "target_object_id": "binding resolves named physical target; no inferred hand contact for occluded gesture",
       "action_beats": [
-        "kneeling reaction after hard cut"
+        "one-knee reaction after hard cut"
       ],
       "camera": {
         "owner": "R5 environment",
@@ -3228,20 +3644,49 @@
       "visible_landmarks": {
         "head": [
           281,
-          504
+          508
         ],
-        "shoe_centers": [],
+        "pelvis": [
+          273,
+          551
+        ],
         "knees": [
-          277,
-          578
+          [
+            274,
+            575
+          ],
+          [
+            290,
+            551
+          ]
+        ],
+        "shoe_centers": [
+          [
+            252,
+            570
+          ],
+          [
+            286,
+            571
+          ]
+        ],
+        "hands": [
+          [
+            294,
+            530
+          ],
+          [
+            294,
+            523
+          ]
         ]
       },
-      "silhouette_target": "right profile; Gesture toward machine; no observed palm grip",
+      "silhouette_target": "Right profile, torso upright over one loaded knee; opposite knee raised with forward foot; trailing shoe angled vertical; two reaching open hands",
       "gaze_expression": {
         "view": "right profile",
         "expression": "observed at source scale; hidden features not asserted"
       },
-      "support_contact": "knees/toes on floor, restored debris",
+      "support_contact": "one knee and opposite forward sole bear weight on floor; rear shoe is secondary/unloaded; no distant machinery grip",
       "object_state": "existing scene state changes at original frames; actor exposure independently held",
       "exposure_holds": [
         [
@@ -3259,8 +3704,9 @@
       "params": {
         "root_xy": [
           271,
-          580
-        ]
+          575
+        ],
+        "template_id": "kneel.one_knee_reaction.v02"
       },
       "status": "SOURCE_MEASURED_CANDIDATE_NOT_RENDER_ACCEPTANCE"
     }

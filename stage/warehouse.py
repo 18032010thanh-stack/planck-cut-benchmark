@@ -30,59 +30,88 @@ def draw_broom(f,pose):
  return shaft.name
 def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contract_id=None,force=-Z):
  """A single action binding owns the mannequin; world_pose owns native 2D art."""
- J=solve_pose(pose)
  contract=next((c for c in _contracts if c['id']==contract_id),None) if contract_id else exposure(f)
  contract_id=contract['id'] if contract else contract_id
+ stance=contract.get('params',{}).get('stance_retarget') if contract else None
+ if stance:
+  if pose.get('knee_targets'):raise ValueError('stance pole retarget cannot silently override an explicit kneeling family')
+  pose=dict(pose);order=stance['foot_permutation']
+  pose['feet']=[pose['feet'][i] for i in order]
+  if pose.get('foot_frames'):pose['foot_frames']=[pose['foot_frames'][i] for i in order]
+  pose['knee_hints']=stance['knee_hints']
+ J=solve_pose(pose)
  binding=dict(reference_contract_id=contract_id,template_id=pose['template_id'],template_version=pose['template_version'],
               reuse_mode='retarget',character_profile_id='dream_house.red_hoodie.hero',phase=pose['phase'],
               phase_to_frame=contract['exposure_holds'] if contract else [[f,f]],coordinate_space='scene metres; support/object-local retarget',
               owner='motion_master.action_templates + warehouse binding',status='CANDIDATE_AWAITING_NATIVE_VISUAL_QA',
               contact_hands=pose['contact_hands'],reason_for_deviation=pose['observation'])
  binding['contact_targets']=pose.get('contact_targets',{str(i):target for i in pose['contact_hands']})
+ if stance:binding['stance_retarget']=stance
  world_pose(f,notes,label,target,V(pose['hip']),V(pose['chest']),list(map(V,pose['feet'])),list(map(V,pose['grips'])),
             pose['direction'],pose['look'],pose['head_tilt'],support=support,force=force,neck=V(pose['head']),
             pose_joints=J,hand_modes=pose['hand_modes'],expression=pose['expression'],neck_axis=pose['neck_axis'],
-            binding=binding,contact_hands=pose['contact_hands'])
+            binding=binding,contact_hands=pose['contact_hands'],foot_frames=pose.get('foot_frames'),foot_profile=pose.get('foot_profile','standard'))
  notes[-1]['projected_landmarks_540x960']={k:[round(x,3) for x in m.screen(V(v))] for k,v in J.items()}
  notes[-1]['support_points']=pose['support_points']
+ if pose.get('foot_frames'):
+  notes[-1]['rigid_foot_frames']=pose['foot_frames']
+  notes[-1]['foot_drawing_profile']=pose['foot_profile']
+ if pose.get('support_probes'):
+  probes={}
+  for role,(joint_name,offset) in pose['support_probes'].items():
+   intended=V(J[joint_name])+V(offset);physical,mesh=support_surface(intended,support)
+   residual=(physical-intended).length
+   if residual>.001:raise ValueError(('structural support missed physical surface',f,role,residual))
+   probes[role]={'joint':joint_name,'offset':list(offset),'point':v(physical),'mesh':mesh,'error_m':residual,
+                 'projected_pixel':list(m.screen(physical)),'status':'STRUCTURAL_CONTACT_ON_PHYSICAL_SURFACE_NATIVE_CONTOUR_PENDING'}
+  notes[-1]['physical_support_probes']=probes
  return notes[-1]
 def jackpot(f,notes):
  q=0 if f<=250 else ease((f-249)/3)
- # The support is an actual mesh in the R03 debris field. The optical axis stays
- # unchanged, but the camera moves along the knee ray so hand and forearm lengths
- # are consistent with the other shots at the apparent scale of the overhead pose.
- board=m.scene.objects['V2 photographed splinter 25']
- knee,_=nearest(board.name,V((1.028,5.846,.722)))
+ # The camera is already authored by build.stage and remains fixed here.
+ # These are observed action exposures, not a universal planted-knee landmark:
+ # the early clasp loads a folded rear knee; the later gesture loads the near knee.
+ contact_exposure=next(x for x in exposure(f)['params']['knee_contact_exposures'] if x['frame_range'][0]<=f<=x['frame_range'][1])
+ phase=contact_exposure['phase'];target_xy=contact_exposure['target_xy'];knee_local=contact_exposure['knee_local']
+ knee,knee_support,knee_normal=projected_debris_support(*target_xy)
+ if knee is None:raise ValueError(('measured knee has no upward physical support',f,target_xy))
  x,y=m.screen(knee);z=m.depth(knee)
  x0=169+64*q;y0=354+69*q
- t=-.27*(1-q);dx=x-(x0+(-31*cos(t)-548*sin(t))*.714);dy=y-(y0+(-31*sin(t)+548*cos(t))*.714)
+ t=-.27*(1-q);u,vv=knee_local
+ dx=x-(x0+(u*cos(t)-vv*sin(t))*.714);dy=y-(y0+(u*sin(t)+vv*cos(t))*.714)
+ def drawn_xy(local):
+  return (x0+dx+(local[0]*cos(t)-local[1]*sin(t))*.714,
+          y0+dy+(local[0]*sin(t)+local[1]*cos(t))*.714)
  rest=m.cast(x,y,z-.06)
  shoe_xy=None;sole=None;sole_support=None;sole_normal=None
  if f<=254:
   # This is the actual ink.leg sole landmark after the shared drawing transform.
   # An unrelated nearest board cannot stand in for this rendered contact.
-  local=(158-22*q+15,601-105*q-max(0,f-251)*25+41)
-  shoe_xy=(x0+dx+(local[0]*cos(t)-local[1]*sin(t))*.714,
-           y0+dy+(local[0]*sin(t)+local[1]*cos(t))*.714)
+  local=(91,630) if f<=250 else (158-22*q+15,601-105*q-max(0,f-251)*25+41)
+  shoe_xy=drawn_xy(local)
   sole,sole_support,sole_normal=projected_debris_support(*shoe_xy)
- # Shot-specific three-quarter overhead drawing, planted on the measured board.
+ # One rigid placement of the authored 2D pose. Both visible supports bind the
+ # same drawing pixels to actual upward surfaces; no unrelated nearest-point memo.
  cel=m.Cel(f,'Kneel',m.depth(rest))
  cel.mark(knee,142)
  if sole is not None:cel.mark(sole,45)
  figure.shadow=lambda *a:None
  push(dx,dy);kneel(f);pop();cel.done()
- a=m.cast(x0+dx,y0+dy,m.depth(rest));h=m.cast(x0+dx,y0+dy+225,m.depth(rest))
+ a=m.cast(*drawn_xy((6,0)),m.depth(rest));h=m.cast(*drawn_xy((0,336)),m.depth(rest))
  J={'head':a,'hips':h,'weight_knee':knee}
  if shoe_xy is not None:J['free_shoe_landmark']=sole if sole is not None else m.cast(*shoe_xy,m.depth(rest))
  for i in (-1,1):
   u=11 if f<=252 else 0
   w=(i*(94+u),8-u) if f>=251 else ((5,154) if i==-1 else (22,119))
   e=(156*i,169) if f>=251 else ((-112,238) if i==-1 else (167,162))
-  for name,xy in [('shoulder',(i*84,150)),('elbow',e),('wrist',w)]:
-   J[name+str(i)]=m.cast(x0+dx+xy[0]*.714,y0+dy+xy[1]*.714,m.depth(rest))
- memo(notes,f,'kneel + clasp' if f<=250 else 'kneel + opening hands' if f<=252 else 'kneel + temples',board.name,[knee]+([sole] if sole is not None else []),-Z,board.name,J)
- notes[-1]['drawing_contact_bindings']={'weight_knee':{'target':board.name,'point':v(knee),'rendered_pixel':list(m.screen(knee)),'status':'DRAWING_POINT_TIED_TO_PHYSICAL_MESH_NATIVE_QA_PENDING'},
-  'free_sole':{'rendered_pixel':list(shoe_xy) if shoe_xy else None,'target':sole_support,'point':v(sole) if sole is not None else None,'normal':v(sole_normal) if sole_normal is not None else None,'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING' if sole is not None else 'NOT_VISIBLE' if shoe_xy is None else 'CONTACT_UNVERIFIED'}}
+  shoulder=(i*84,150) if f>=251 else ((-82,147) if i==-1 else (84,154))
+  for name,xy in [('shoulder',shoulder),('elbow',e),('wrist',w)]:
+   J[name+str(i)]=m.cast(*drawn_xy(xy),m.depth(rest))
+ memo(notes,f,'kneel + clasp' if f<=250 else 'kneel + opening hands' if f<=252 else 'kneel + temples',knee_support,[knee]+([sole] if sole is not None else []),-Z,knee_support,J)
+ notes[-1]['drawing_contact_bindings']={'weight_knee':{'phase':phase,'authored_local_contact':list(knee_local),'reference_pixel':list(target_xy),'measurement_uncertainty_px':5,'target':knee_support,'point':v(knee),'normal':v(knee_normal),'projected_pixel':list(m.screen(knee)),'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING'},
+  'free_sole':{'projected_pixel':list(shoe_xy) if shoe_xy else None,'target':sole_support,'point':v(sole) if sole is not None else None,'normal':v(sole_normal) if sole_normal is not None else None,'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING' if sole is not None else 'NOT_VISIBLE' if shoe_xy is None else 'CONTACT_UNVERIFIED'}}
+ notes[-1]['local_art_landmarks_540x960']={'head_anchor':list(drawn_xy((6,0))),'pelvis_anchor':list(drawn_xy((0,336))),'loaded_knee':list(drawn_xy(knee_local)),'free_sole':list(shoe_xy) if shoe_xy else None}
+ notes[-1]['support_retarget_scope']='measured 2D exposure placement with real support; camera unchanged; world head/hip/joint reconstructions are diagnostic, not fixed-limb art certification'
 def sweep(f,notes,origin=None,d=1,base=0):
  c=exposure(f);params=c['params'];rear=params['rear']
  pose=sample_action('broom.floor_sweep.v02',params['phase'],-1 if rear else 1)
@@ -179,9 +208,7 @@ def tools(f,notes):
   pose=placed(sample_action('standing.relaxed.v02'),tuple(on_floor((148,624))))
   target='actor.free_hands'
  elif f<=319:
-  pose=rotated(sample_action('floor_work.low_crouch.v02',direction=-1),0,look='back')
-  pose=placed(pose,tuple(on_floor((331,545))));target='body.001'
-  pose['contact_hands']=[0,1];pose['hand_modes']=['grip','grip']
+  pose=placed(sample_action('kneel.folded_reach_back.v02'),tuple(on_floor((331,545))));target='body.001'
  elif f<=321:
   pose=placed(sample_action('machine.kneel_handwork.v02'),tuple(on_floor((392,584))))
   target='R03 window machine cast lower cabinet'
@@ -244,20 +271,20 @@ def finish_work(f,notes):
   target=left_wall_target(pose);bind_grips(pose,target,(0,));pose['contact_targets']['1']='actor.head'
  library_pose(f,notes,pose,c['action_id'],target)
 def slip(f,notes):
- # Distinct source exposures: held run, recoil, prone impact, white flash, hard cut to kneel.
+ # Distinct source exposures: held lunge, backward slip, supine impact, white
+ # flash, hard cut to one-knee reaction. The source overrides old pose labels.
  if f<=361:
-  action='run.held_stride.v02';xy=(161,555);cid='DH.S13.run';label='held running exposure'
+  action='run.lifted_trailing_stride.v02';xy=(187,558);label='held lunge with lifted trailing foot'
  elif f==362:
-  action='fall.slip_recoil.v02';xy=(277,578);cid='DH.S13.slip';label='slip recoil'
+  action='fall.slip_recoil.v02';xy=(203,574);label='backward slip recoil near held lunge'
  elif f<=365:
-  action='fall.prone_hold.v02';xy=(261,580);cid='DH.S13.prone';label='prone impact hold'
+  action='fall.supine_hold.v02';xy=(261,580);label='supine impact hold; face and toes upward'
  else:
-  action='machine.kneel_handwork.v02';xy=(271,580);cid='DH.S13.return_kneel';label='kneeling reaction after cut'
+  action='kneel.one_knee_reaction.v02';xy=(271,575);label='one-knee reaction after hard cut'
  origin=support_surface(m.ground(*xy))[0]
- pose=placed(sample_action(action),tuple(origin))
- if f==366:
-  pose['contact_hands']=[];pose['hand_modes']=['loose','loose']
-  pose['observation']='F366 kneeling reaction; no asserted grip to distant machinery'
+ pose=sample_action(action)
+ if f<=361:origin-=V(pose['feet'][1])
+ pose=placed(pose,tuple(origin))
  return library_pose(f,notes,pose,label,'V2 rear lathe large flywheel' if f==366 else 'V2 foundation floor')
 def aisle(sc):
  # Depress the loose material only in the swept aisle. The worker stands on actual concrete.

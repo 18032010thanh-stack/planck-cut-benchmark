@@ -20,11 +20,18 @@ def first(f):
   if left:
    # Wrist and elbow tracks measured from the source. Fingers curl into a
    # three-quarter cup; they do not present a five-finger fan to the camera.
-   q=key(t,(0,0),(5,1),(10,1),(14,.97))
-   wx=key(t,(0,-115),(5,-153),(14,-151))
-   wy=key(t,(0,121),(5,98),(14,99))
-   arms=[((-172,190),(wx,wy),'cup',-.17-.20*q),((122,281),(145,393),'hang',-.062)]
-   actor(279,450,s,f,'idle','squint' if t<9 else 'doubt',action.say(f),turn=-.31,tilt=.019+.014*sin(.29*t),blink=action.blink(t,17),arms=arms,head_scale=(1,1.065))
+   # Held exposure families, including the late lowered, upright palm.
+   xx=288 if f<=55 else 301 if f==68 else 279
+   yy=456 if f==68 else 453
+   wx=-115 if f<=55 else -123 if f==68 else key(f,(56,-151),(67,-148))
+   wy=118 if f<=55 else 141 if f==68 else 93
+   kind='cup_tucked' if f<=55 else 'cup_upright' if f==68 else 'cup'
+   near_elbow=(-190,178) if 56<=f<=67 else (-176,206)
+   arms=[(near_elbow,(wx,wy),kind,-.12 if 56<=f<=67 else .02),((122,281),(145,393),'hang',-.062)]
+   saved_viseme=ink.viseme
+   ink.viseme='grin' if f<=59 or f>=67 else 'half_ah' if f<=63 else 'frown'
+   actor(xx,yy,s,f,'idle','squint',action.say(f),turn=-.31,tilt=.075,arms=arms,head_scale=(1,1.065),breath_scale=0,face_profile='skeptical_close',hood_profile='open_fold')
+   ink.viseme=saved_viseme
   else:
    # The two visible palms have different foreshortening in the three-quarter
    # view. Raise the wrists after the cross-arm release, then hold the phrase.
@@ -32,9 +39,13 @@ def first(f):
    leftw=(-202,167);rightw=(181,185)
    arms=[((-153,246),(mix(-70,leftw[0],release),mix(228,leftw[1],release)),'edge',-.08),
          ((139,251),(mix(65,rightw[0],release),mix(229,rightw[1],release)),'edge',.12)]
-   actor(294,459-4*ease((t-8)/23),s,f,'idle','squint' if t<23 else 'doubt',action.say(f),turn=-.62,tilt=.012*sin(.17*t),blink=action.blink(t,17),arms=arms)
+   saved_viseme=ink.viseme
+   if 98<=f<=101:ink.viseme='grin'
+   actor(294,459-4*ease((t-8)/23),s,f,'idle','squint' if t<23 else 'doubt',action.say(f),turn=-.62,tilt=-.08,blink=action.blink(t,17),arms=arms,face_profile='skeptical_threequarter',hood_profile='open_fold')
+   ink.viseme=saved_viseme
  elif 141<=f<=184:
-  actor(264,431,.937+(f-141)*.00212,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=.04*sin(f*.21),tilt=.028*sin(f*.2),look=key(f,(141,-.6),(151,-.44),(155,.9),(163,0)),blink=action.blink(f,161,176))
+  arms=[((-133,285),(-159,430),'hang',.08),((130,292),(151,432),'hang',-.06)]
+  actor(264,431,.937+(f-141)*.00212,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=.04*sin(f*.21),tilt=.028*sin(f*.2),look=key(f,(141,-.6),(151,-.44),(155,.9),(163,0)),blink=action.blink(f,161,176),arms=arms,face_profile='bright_front',hood_profile='open_fold',hand_scale=1.1)
  else:action.opening(f)
  cel.done(shot not in (2,4,6,8,9))
 def stage(sc,k,start,end,skip=()):

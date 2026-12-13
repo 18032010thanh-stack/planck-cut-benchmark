@@ -162,6 +162,9 @@ def render_job():
     if (ROOT / 'production/environment.py').exists():
         from production.environment import prepare_environment
         prepare_environment(scene, scene_id)
+    if scene_id in ('S10', 'S12'):
+        from production.environment_workshop import prepare_workshop_roof
+        prepare_workshop_roof(scene, scene_id)
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
@@ -191,6 +194,10 @@ def render_job():
         deps['production/environment.py'] = file_hash(ROOT / 'production/environment.py')
     if scene_id == 'S12' and (ROOT / 'production/environment_assets.py').exists():
         deps['production/environment_assets.py'] = file_hash(ROOT / 'production/environment_assets.py')
+    if scene_id == 'S11' and (ROOT / 'production/environment_composition.py').exists():
+        deps['production/environment_composition.py'] = file_hash(ROOT / 'production/environment_composition.py')
+    if scene_id in ('S10', 'S12'):
+        deps['production/environment_workshop.py'] = file_hash(ROOT / 'production/environment_workshop.py')
     render_settings = dict(blender=bpy.app.version_string, build_hash=bpy.app.build_hash.decode(),
                            engine='CYCLES', device='CPU', samples=scene.cycles.samples,
                            denoise=scene.cycles.use_denoising, adaptive_threshold=.075,

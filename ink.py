@@ -57,6 +57,17 @@ def key(f,*keys):
 def eye(side,mood,blink,look,brow):
     # in local coordinates, outer corner to the left
     push(0,0,0,-side,1)
+    if mood=='skeptical':
+        # The raised far brow and compressed near lid are a paired expression,
+        # not two mirrored angry eyebrows. Side is anatomical, before yaw.
+        if side==1:
+            p('M-28 -23 L-20 -30 Q-15 -31 -5 -28 L22 -23 Q25 -19 21 -18 L-15 -23 -28 -20Z',K)
+            p('M-26 -4 Q-12 -8 19 -5 Q27 -5 22 0 L10 1 Q6 9 -12 8 Q-25 7 -26 -4Z',K)
+        else:
+            p('M-29 -16 L-19 -24 Q1 -24 26 -17 L29 -12 Q7 -13 -23 -12Z',K)
+            p('M-28 -4 Q-15 -9 24 -4 L25 0 12 2 Q3 9 -15 7 Q-26 7 -28 -4Z',K)
+            p('M-26 10 Q-7 5 20 14 L9 16 Q-5 9 -26 14Z',K)
+        pop();return
     if mood=='grit':
         # One joined brow/closed-lid wedge in the strained source exposure.
         p('M-28 -14 L-18 -25 -8 -23 23 -5 28 -11 27 7 1 -1 Q-13 -5 -27 7 Q-23 -5 -12 -8Z',K)
@@ -85,8 +96,14 @@ def eye(side,mood,blink,look,brow):
         pop()
     pop()
 viseme=''
-def face(mood,op,turn,blink,look,brow,green=False):
+FACE_PROFILES={
+    'skeptical_close':dict(fringe=18,crown=0,hair_width=1.055,eyes='skeptical',mouth_y=1),
+    'skeptical_threequarter':dict(fringe=15,crown=-3,hair_width=1,hair_left=-112,hair_right=80,eyes='skeptical',mouth_y=-3),
+    'bright_front':dict(fringe=12,crown=0,hair_width=1,eyes=None,mouth_y=0),
+}
+def face(mood,op,turn,blink,look,brow,green=False,profile=None):
     skin=BR if green else SK;sh=BS if green else SH
+    spec=FACE_PROFILES.get(profile,{})
     if mood=='back':
         p('M-73 -35 L-64 67 Q-36 99 0 98 Q47 100 69 67 L75 -35Z',skin,5)
         p('M-81 -77 L-46 -115 51 -115 86 -77 74 13 Q29 31 -68 22Z','2b1711',7)
@@ -110,16 +127,30 @@ def face(mood,op,turn,blink,look,brow,green=False):
     else:
         # The hero has a tall, angular crown. The old short crown changed his
         # silhouette in every close shot even when the jaw was correctly placed.
-        p(f'M-72 -20 L-81 -91 -45 -130 Q0 -132 49 -129 L87 -91 75 -12 68 -14 66 -43 {21+u*23} -47 {1+u*32} -39 {-18+u*22} -47 -64 -45 -66 -16 -72 -17Z','2a1711',7)
-        p(f'M-77 -89 L-43 -125 26 -126 {u*24} -87 {u*30} -45 {-18+u*20} -51 -67 -49 -69 -24Z','361e18')
+        fr=spec.get('fringe',0);cr=spec.get('crown',0)
+        hl=spec.get('hair_left',-81);hr=spec.get('hair_right',87)
+        push(0,0,0,spec.get('hair_width',1),1)
+        p(f'M-72 -20 L{hl} -91 -45 {-130-cr} Q0 {-132-cr} 49 {-129-cr} L{hr} -91 75 -12 68 -14 66 {-43-fr} {21+u*23} {-47-fr} {1+u*32} {-39-fr} {-18+u*22} {-47-fr} -64 {-45-fr} -66 -16 -72 -17Z','2a1711',7)
+        p(f'M{hl+4} -89 L-43 {-125-cr} 26 {-126-cr} {u*24} -87 {u*30} {-45-fr} {-18+u*20} {-51-fr} -67 {-49-fr} -69 -24Z','361e18');pop()
     for side in (-1,1):
-        push(31*u+side*(35-7*u),3,0,1-(.47 if side>0 else .05)*u,1)
-        eye(side,mood,blink,look,brow*(1 if side==-1 else .63));pop()
+        skeptical=spec.get('eyes')=='skeptical'
+        offset=(8 if side==1 else -3) if skeptical else 0
+        push(31*u+side*(35-7*u)+offset,2 if skeptical else 3,0,(1-(.47 if side>0 else .05)*u)*(1.12 if skeptical else 1),.92 if skeptical else 1)
+        eye(side,'skeptical' if skeptical else mood,blink,look,brow*(1 if side==-1 else .63));pop()
     push(u*44,0,0,1-.24*u,1)
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
-    push(0,54,0, .87 if green else 1,1)
-    if viseme=='frown':
+    push(0,54+spec.get('mouth_y',0),0, .87 if green else 1,1)
+    if viseme=='half_ah':
+        p('M-23 -1 Q-6 -5 23 0 L26 4 Q5 17 -18 8 Q-22 5 -23 -1Z','33070f',3.4)
+        p('M-18 0 Q-4 -2 18 1 L12 3 Q0 5 -16 2Z',W)
+        p('M-8 9 Q1 5 12 9 Q0 12 -8 9Z','dc6770')
+        p('M-12 21 Q0 27 14 20',None,2)
+    elif viseme=='grin':
+        p('M-40 -8 Q-23 -4 -6 -3 Q18 -2 35 -9 Q44 -12 43 2 Q43 17 12 21 Q-20 24 -37 12 Q-43 6 -40 -8Z','33070f',4.5)
+        p('M-34 -5 Q-7 3 35 -5 Q39 5 28 10 Q2 19 -23 10 Q-34 6 -34 -5Z',W)
+        p('M-25 12 Q0 19 24 12',None,1.6,'9f8881')
+    elif viseme=='frown':
         p('M-35 8 Q-30 -8 -11 -9 Q5 -8 34 6 M-35 1 L-36 10 M34 1 L36 10',None,3.8)
         p('M-15 13 Q1 7 17 13',None,2)
     elif viseme=='closed':
@@ -140,7 +171,7 @@ def face(mood,op,turn,blink,look,brow,green=False):
         p('M-16 15 Q-1 9 16 15 Q1 21 -16 15Z','de6972');pop()
     elif mood=='grit':
         p('M-43 -8 Q-43 -23 -30 -17 Q-8 -4 2 -5 Q16 -6 32 -17 Q44 -23 43 -8 L42 14 Q42 23 30 19 Q0 11 -31 18 Q-44 22 -43 -8Z',K)
-        p('M-30 -13 Q-8 1 2 0 Q17 -1 32 -13 L29 -3 35 3 28 9 31 14 Q0 9 -30 14 L-27 7 -34 1 -27 -2Z',W)
+        p('M-31 -14 Q-13 -1 1 -1 Q17 -1 32 -14 Q38 -6 28 1 Q36 5 32 15 Q1 11 -31 15 Q-36 8 -28 2 Q-36 -3 -31 -14Z',W)
         p('M-13 25 Q0 20 15 25',None,1.8)
     elif mood=='effort':
         p('M-45 -7 Q-46 -21 -32 -14 Q-4 1 32 -14 Q46 -21 45 -6 L44 13 Q44 23 29 19 Q0 12 -33 19 Q-45 23 -45 10Z',K)
@@ -166,12 +197,30 @@ def face(mood,op,turn,blink,look,brow,green=False):
 def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
     c=BR if g else SK;h=BS if g else SH
     push(x,y,a,side*s,s)
-    if kind=='cup':
+    if kind in ('cup','cup_tucked','cup_upright'):
         # Three-quarter palm-up question: fingers curl together around the
         # palm, with the thumb opposing them. This is not a camera-facing fan.
-        p('M-17 9 Q-40 1 -48 -22 Q-54 -43 -51 -68 L-38 -70 -34 -49 -25 -25 -28 -53 -16 -58 -8 -42 -2 -21 -6 -49 -18 -74 -6 -82 9 -68 24 -43 29 -17 25 2 12 13Z',c,4)
-        p('M-50 -53 L-35 -55 M-30 -47 Q-31 -19 -17 -8 M-7 -45 Q-12 -31 0 -13 M10 -49 L18 -24',None,3)
-        p('M-18 2 Q1 11 17 4 Q9 -10 6 -23 L0 -13Z',h)
+        if kind=='cup_tucked':
+            p('M-17 9 Q-35 0 -40 -28 L-44 -61 -34 -75 -22 -76 -16 -65 -7 -72 4 -64 10 -42 21 -27 27 -4 Q18 15 -17 9Z',c,4)
+            p('M-41 -52 L-23 -60 -15 -49 -29 -24 M-15 -49 L-5 -37 -15 -18 M6 -31 L15 -17 -1 -3',None,3)
+        else:
+            push(0,0,0,.74 if kind=='cup_upright' else 1,1)
+            p('M-17 9 Q-42 -1 -53 -30 Q-65 -54 -67 -84 L-53 -85 -49 -64 -37 -39 -33 -24 -38 -57 -25 -66 -14 -52 -4 -30 -8 -53 -26 -75 -14 -84 1 -73 20 -49 29 -24 28 -4 Q21 12 9 13Z',c,4)
+            p('M-65 -69 L-50 -71 M-48 -57 Q-48 -35 -34 -22 M-36 -53 L-22 -57 -17 -42 -14 -22 M-5 -51 Q-10 -31 2 -14',None,2.8)
+            p('M-19 3 Q2 12 20 3 Q11 -8 7 -23 L1 -14Z',h)
+            pop()
+    elif kind in ('explain','explain_far'):
+        # Oblique palm-up: four grouped, relaxed fingers and an opposed thumb.
+        # It can rotate into a low conversational gesture without changing view.
+        push(0,0,0,.82 if kind=='explain_far' else 1)
+        p('M-12 -10 Q8 -27 23 -38 L29 -70 Q33 -79 39 -75 L40 -50 35 -32 Q48 -32 71 -49 Q81 -55 84 -48 L65 -30 90 -43 Q98 -45 97 -37 L76 -19 96 -28 Q106 -28 100 -19 L76 -2 Q47 18 20 16 L-8 11Z',c,3.4)
+        p('M65 -30 L47 -15 M76 -19 L56 -5 M23 -38 Q28 -20 42 -12 M9 5 Q29 11 47 5',None,2.2)
+        pop()
+    elif kind=='loose_down':
+        # Long foreshortened fingers in the foreground of the low conversation
+        # pose; the thumb remains opposed instead of merging into a mitten.
+        p('M-20 -10 L20 -9 Q28 14 30 28 L60 49 48 68 24 55 Q13 76 22 106 L39 136 22 163 Q2 150 -18 119 Q-33 92 -33 56 L-25 20Z',c,3.5)
+        p('M24 55 Q1 61 0 85 Q1 115 21 140 M-16 55 Q-21 94 8 132',None,2.6)
     elif kind in ('edge','palm_up'):
         # Side view of a relaxed explanatory palm. The grouped fingers have
         # visible joints, and the thumb opens into the palm instead of growing
@@ -216,7 +265,7 @@ def taper(a,b,ra,rb,c,rounded=True):
     if rounded:ctx.arc(d,0,rb,-pi/2,pi/2)
     else:ctx.curve_to(d+rb*.24,-rb*.5,d+rb*.24,rb*.5,d,rb)
     ctx.line_to(0,ra);ctx.arc(0,0,ra,pi/2,pi*1.5);ctx.close_path();paint(c,0,None);pop()
-def arm(a,e,b,side,g,kind,rot,front=False):
+def arm(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
     skin=BR if g else SK;colr=G if g else (L if side<0 else R)
     for outer in [True,False]:
         d=5 if outer else 0;c=K if outer else colr
@@ -236,7 +285,7 @@ def arm(a,e,b,side,g,kind,rot,front=False):
             taper((e[0]-7,e[1]),(b[0]-7,b[1]),10,7,R,False)
     if kind:
         if not g and kind!='hang':el(*b,29,21,K)
-        hand(*b,rot,kind,-side,g,.94 if g else 1)
+        hand(*b,rot,kind,-side,g,(.94 if g else 1)*hand_scale)
 def leg(a,e,b,side,back=False):
     c='616063' if side>0 else '777679'
     for d,v in [(5,K),(0,c)]:
@@ -246,7 +295,7 @@ def leg(a,e,b,side,back=False):
     p('M-31 -6 Q-3 3 29 -12 Q46 9 63 16 Q73 18 70 34 Q64 47 -29 41 Q-40 37 -31 -6Z','e9e6de',4.8)
     p('M-32 30 Q33 38 69 28 M26 2 L14 13 M36 9 L23 18',None,2.2,'655f62')
     pop()
-def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0),breath_scale=1):
+def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0),breath_scale=1,face_profile=None,hood_profile=None,hand_scale=1):
     push(x,y,0,s)
     back=mood=='back'
     breath=sin(f*.123)*2.8*breath_scale
@@ -277,14 +326,17 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         if pose=='cross':arms=[((-151,257),(-65,228),None,0),((146,266),(61,229),None,0)]
         if pose=='head':arms=[((-172,170),(-109,12),'spread',.49),((177,170),(107,11),'spread',-.49)]
         if pose=='run':arms=[((-136-15*sin(phase),252),(-127-24*sin(phase),287-73*sin(phase)),'grip',pi),((141+12*sin(phase),251),(139+24*sin(phase),287+73*sin(phase)),'grip',pi)]
-    for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r)
+    for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r,hand_scale=hand_scale)
     p('M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z',G if g else R)
     p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
     p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
     if not back:
         nt=min(57,57+head_offset[1])
-        p(f'M-40 {nt+5} L-39 114 1 164 42 109 38 {nt}Z',BR if g else SK,5)
-        p('M-32 113 L30 112 0 174Z',K)
+        if hood_profile=='open_fold':
+            p(f'M-40 {nt+5} L-39 111 Q-17 137 0 139 Q24 130 42 109 L38 {nt}Z',BR if g else SK,5)
+        else:
+            p(f'M-40 {nt+5} L-39 114 1 164 42 109 38 {nt}Z',BR if g else SK,5)
+            p('M-32 113 L30 112 0 174Z',K)
     else:
         # Keep the neck connected when the back-view head is foreshortened.
         nt=min(58,58+head_offset[1])
@@ -298,13 +350,22 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-85 108 Q-50 88 2 91 L77 99 83 124 Q51 182 -9 187 Q-62 178 -84 140Z',L,6)
         p('M-79 131 Q-29 160 73 123 Q50 177 -9 180 Q-55 171 -79 131Z',R)
         p('M-73 135 Q-28 165 62 132 M-59 108 L-31 105',None,2.8,B)
+    elif hood_profile=='open_fold':
+        # The hood wraps around the neck in soft asymmetric folds. The dark
+        # opening is a narrow slit, not a large flat triangle on the chest.
+        push(turn*28,0)
+        p('M-44 76 Q-64 76 -78 92 Q-83 107 -72 138 Q-52 158 -3 174 L-11 133 Q-37 116 -44 76Z',L,4)
+        p('M44 78 Q66 77 82 94 L76 127 Q53 154 -3 174 L9 131 Q39 114 44 78Z',R,4)
+        p('M-25 116 Q-11 128 -5 149 L-3 172 7 144 15 124 Q1 132 -25 116Z',B)
+        p('M-11 134 L-3 160 6 134Z',K)
+        pop()
     else:
         p('M-46 75 L-80 91 -76 134 Q-51 159 0 176 L-9 123 Q-43 107 -46 75Z',L,4)
         p('M44 78 L82 95 78 134 Q52 156 0 176 L10 126 Q43 108 44 78Z',R,4)
         p('M-38 109 L-13 126 0 174 25 123 63 105 39 131 0 177 -27 152 -25 132Z',B)
-    if arms and any(b[2] in ('gesture','cup','edge','palm_up') for b in arms):
+    if arms and any(b[2] in ('gesture','cup','cup_tucked','cup_upright','edge','palm_up') for b in arms):
         for side,item in zip((-1,1),arms):
-            if item[2] in ('gesture','cup','edge','palm_up'):
+            if item[2] in ('gesture','cup','cup_tucked','cup_upright','edge','palm_up'):
                 push(0,0,0,side,1)
                 p('M87 149 Q126 170 140 211 L91 249 81 202Z',R if side>0 else L)
                 p('M95 239 Q103 220 116 205',None,5)
@@ -316,5 +377,5 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-54 161 C-103 146 -127 219 -82 236 L108 307 Q170 326 177 268 Q187 206 120 213Z',R,10)
         p('M-52 167 Q-96 157 -96 203 L-80 220 111 296 Q159 311 171 266 Q177 225 117 218Z',L)
     push(turn*6+head_offset[0],breath+nod+head_offset[1],tilt,head_scale[0],head_scale[1])
-    face(mood,op,turn,blink,look,brow,g)
+    face(mood,op,turn,blink,look,brow,g,face_profile)
     pop();pop();pop();pop()

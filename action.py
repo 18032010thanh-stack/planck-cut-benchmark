@@ -159,7 +159,7 @@ def opening(f):
             wrists=[(134,902),(392,911)];elbows=[(-122,294),(119,302)];kind='hang'
         arms=[(elbows[j],((w[0]-x)/s,(w[1]-y)/s),kind,0) for j,w in enumerate(wrists)]
         before=ink_state.viseme;ink_state.viseme='frown' if f>=196 else ''
-        actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0)
+        actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0,hood_profile='open_fold')
         ink_state.viseme=before
 def wide(f):
     z=ease((f-414)/14)

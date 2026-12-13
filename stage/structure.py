@@ -85,7 +85,7 @@ def nearest(name,pt):
    p=q.matrix_world@co;h.append(((p-pt).length,p,q.name))
  if h:return min(h,key=lambda a:a[0])[1:]
  raise ValueError((name,m.scene.frame_current))
-def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1)):
+def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard'):
  # In metres. Solve a shoulder girdle in the frontal or turned plane, two-link elbows,
  # an ankle offset from the sole and knees biased to the force direction.
  ax=X if look!='side' else (Y*.94+X*.34).normalized()
@@ -93,7 +93,7 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  facecenter=chest+V((.048*d if look=='side' else 0,0,.265)) if neck is None else neck
  H=[hip+ax*t*.093 for t in (-1,1)]
  A=[chest+ax*t*.148 for t in (-1,1)]
- ankles=[p+Z*.077 for p in feet]
+ ankles=[p+(V(foot_frames[i]['up']).normalized() if foot_frames else Z)*.077 for i,p in enumerate(feet)]
  if pose_joints is not None:
   H=[V(pose_joints['hip'+str(i)]) for i in range(2)]
   A=[V(pose_joints['shoulder'+str(i)]) for i in range(2)]
@@ -135,7 +135,16 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
   bar(K1[i],ankles[i],38,32,color)
   x,y=P(K1[i]);el(x,y,s*37,s*36,color)
   x,y=P(feet[i])
-  push(x,y,0,d*s,s)
+  angle=0;flip=d
+  if foot_frames:
+   projected_up=V(P(feet[i]+V(foot_frames[i]['up'])))-V((x,y))
+   projected_forward=V(P(feet[i]+V(foot_frames[i]['forward'])))-V((x,y))
+   angle=atan2(projected_up.x,-projected_up.y)
+   flip=1 if projected_forward.dot(V((cos(angle),sin(angle))))>=0 else -1
+  # Named drawing proportions; the ankle and rigid foot axes still come from
+  # the structural pose. Default preserves all previously rendered artwork.
+  width,height=(1.45,1.12) if foot_profile=='hero_broad_sole' else (1,1)
+  push(x,y,angle,flip*s*width,s*height)
   p('M-33 -52 Q-8 -48 25 -56 L46 -34 Q83 -27 72 -6 Q49 1 -30 -3 Q-43 -16 -33 -52Z','e8e6dd',5)
   p('M-34 -16 Q30 -9 72 -20 M37 -39 L24 -27 M47 -33 L35 -23',None,3,'6c6868')
   pop()

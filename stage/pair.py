@@ -4,7 +4,7 @@ import action,figure
 from figure import sidebody
 def anchor(cel,p,r):
  cel.mark(p,r);return p
-def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0,view_y=1,head_scale=(1,1),head_offset=(0,0),lean=0,legs=None,breath_scale=1):
+def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0,view_y=1,head_scale=(1,1),head_offset=(0,0),lean=0,legs=None,breath_scale=1,hood_profile=None):
  x,y=m.screen(foot);H=y-846*scale*view_y
  cel=m.Cel(f,role,m.depth(foot))
  for j,i in enumerate([-1,1]):
@@ -13,7 +13,7 @@ def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,
   sole=m.ground(sx,sy,foot.z)
   cel.mark(sole,65*scale)
  push(x,H,0,scale,scale*view_y)
- actor(0,0,1,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=action.blink(f,378,396,438,523),head_scale=head_scale,head_offset=head_offset,lean=lean,legs=legs,breath_scale=breath_scale)
+ actor(0,0,1,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=action.blink(f,378,396,438,523),head_scale=head_scale,head_offset=head_offset,lean=lean,legs=legs,breath_scale=breath_scale,hood_profile=hood_profile)
  pop()
  return cel.done()
 def reverse(f,notes):
@@ -41,57 +41,96 @@ def speaker(f,notes):
  green=m.ground(108,1040,.006)
  guest_viseme=ink.viseme
  ink.viseme=""
- player(f,'Host',red,.636,-.84,'lean','smug',tilt=-.097+.016*sin(.2*t))
+ player(f,'Host',red,.636,-.84,'lean','smug',tilt=-.097+.016*sin(.2*t),hood_profile='open_fold')
  ink.viseme=guest_viseme
  x,y=m.screen(green);s=.691;h=y-823*s
  cel=m.Cel(f,'Guest',m.depth(green))
- z=key(t,(0,0),(8,.11),(15,.42),(22,.82),(29,1),(38,.76),(46,.55))
- r=key(t,(0,0),(10,.31),(17,.52),(27,.91),(37,1),(46,.86))
- # Continuous wrist paths follow the spoken question. Near hand comes up to
- # chest height on "new house", then both palms address the host at the end.
- nw=(key(t,(0,-17),(8,-10),(16,31),(28,64),(37,88),(46,180)),
-     key(t,(0,407),(8,386),(16,292),(28,266),(37,243),(46,222)))
- fw=(key(t,(0,93),(10,125),(18,178),(28,183),(38,170),(46,169)),
-     key(t,(0,394),(10,354),(18,240),(28,192),(38,183),(46,174)))
- near=((-108,314),nw,'hang' if t<9 else 'palm_up',key(t,(0,.19),(9,.9),(28,1.18),(46,.91)))
- far=((109,251),fw,'hang' if t<16 else 'palm_up',key(t,(0,.18),(16,.63),(28,.85),(46,.91)))
- # The guest rounds OO, spreads EE, closes lips before the /b/ and drops his jaw on house.
+ # Source exposure families: hanging367–370, low explanation371–392,
+ # rising393–394, paired palms395–412, profile address413. In particular the
+ # two hands stay apart; the ending is not a clap.
+ if f<=368:
+  slant=.025;nwp=(27,821);nep=(20,709);fwp=(169,735);fep=(165,675)
+  nk='loose_down';nr=-.02;fk='hang';fr=.05
+ elif f<=370:
+  slant=.03;nwp=(48,796);nep=(26,694);fwp=(169,735);fep=(165,675)
+  nk='loose_down';nr=-.12;fk='hang';fr=.05
+ elif f<=392:
+  slant=.04;nwp=(key(f,(371,143),(392,148)),key(f,(371,706),(392,708)))
+  nep=(25,690);fwp=(171,735);fep=(166,676)
+  nk='explain';nr=1.10;fk='hang';fr=.05
+ elif f<=394:
+  slant=.058;nwp=(143,680);nep=(26,689);fwp=(213,615);fep=(180,634)
+  nk='explain';nr=.35;fk='explain_far';fr=2.10
+ elif f<=412:
+  slant=.15;nwp=(key(f,(395,118),(412,121)),key(f,(395,669),(412,667)))
+  nep=(29,686);fwp=(key(f,(395,226),(412,229)),key(f,(395,597),(412,594)));fep=(183,617)
+  nk='explain';nr=0;fk='explain_far';fr=2.10
+ else:
+  slant=.03;nwp=(211,635);nep=(107,704);fwp=(207,591);fep=(160,621)
+  nk='explain';nr=-.10;fk='explain_far';fr=2.10
+ def local(pt):
+  xx=(pt[0]-x)/s;yy=(pt[1]-h)/s-412
+  return (xx*cos(slant)+yy*sin(slant),412-xx*sin(slant)+yy*cos(slant))
+ near=(local(nep),local(nwp),nk,nr-slant,1.06 if nk=='explain' else 1)
+ far=(local(fep),local(fwp),fk,fr-slant)
+ for lo,hi,shape in [(367,368,'closed'),(369,370,'half_ah'),(371,374,'ah'),(375,378,'half_ah'),(379,382,'grin'),(383,384,'ah'),(385,386,'grin'),(387,388,'oo'),(389,390,'grin'),(391,394,'ah'),(395,398,'grin'),(399,402,'oo'),(403,406,'ah'),(407,408,'oo'),(409,410,'half_ah'),(411,413,'grin')]:
+  if lo<=f<=hi:ink.viseme=shape;break
  value=action.say(f)
- if t in (0,1,12,18,34):value=.02
- if 3<=t<=7 or 13<=t<=15 or 26<=t<=29:value=.26+.15*value
- if t in (16,17,21,22,23,30,31,32,33,35):value=.52+.38*value
- sidebody(x,h,s,1,True,.126-.211*z,value,near,far,[((-55,617),(-55,781)),((89,625),(86,781))],.036+.048*r,'squint' if t>17 else 'doubt',torso=38)
+ tilt=.04 if f<=392 else -.08 if f<=412 else -.03
+ sidebody(x,h,s,1,True,tilt,value,near,far,[((-55,617),(-55,781)),((89,625),(86,781))],slant,'squint',torso=58 if f>=395 else 38,head_shift=(0,10 if f==413 else 6),head_profile='dialogue',view=1 if f==413 else 0,near_shoulder=(-70,168))
+ ink.viseme=guest_viseme
  cel.done()
  memo(notes,f,'question','Host',[green,red],-Z,'V2 front sidewalk',{'guest':green,'host':red})
+ notes[-1]['drawing_landmarks_540x960']={'near_wrist':nwp,'near_elbow':nep,'far_wrist':fwp,'far_elbow':fep,'profile':'guest.dialogue.v02','view':'profile' if f==413 else 'three_quarter'}
 def remote(f,notes):
  t=f-433
- a=ease((t-1)/4);q=action.key(t,(0,0),(4,0),(5,1),(6,1),(9,0))
+ a=ease((t-1)/4)
+ # Measured held exposures: poised433–439, pressed440–443, released444–445.
+ q=1 if 440<=f<=443 else 0
  floor=m.ground(409,1143,.004);z=m.depth(floor)
  x,y=m.screen(floor);s=.852;H=y-846*s
  wx=186-2*a;wy=618-2*a+2*q
  w=m.cast(wx,wy,z-.017)
  actorcel=m.Cel(f,'Trigger',z)
  actorcel.mark(w,67)
- actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=action.blink(t,5),arms=[((-149,211),((wx-x)/s,(wy-H)/s),None,0),((126,289),(132,432),'hang',0)],head_scale=(1.18,1.18))
+ actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=action.blink(t,5),arms=[((-149,211),((wx-x)/s,(wy-H)/s),None,0),((126,289),(132,432),'hang',0)],head_scale=(1.16,1.18),head_offset=(28,16),hood_profile='open_fold')
  actorcel.done()
  # The remote is a physical object. The illustrated hand cups it from the camera side.
  right=m.M.to_3x3()@X;up=m.M.to_3x3()@Y;front=m.M.to_3x3()@Z
  size=(z-.017)*m.unit
- center=w-right*size*14+up*size*10
- body=prop(f,'fob',center,center,0,(.075,.072,.082),(32*size,19*size,8*size))
+ center=w-right*size*14+up*size*6
+ body=prop(f,'fob',center,center,0,(.035,.031,.039),(31*size,24*size,9*size))
  body.rotation_euler=m.C.rotation_euler.copy()
  body.rotation_euler.rotate_axis('Z',.24)
  mod=body.modifiers.new('moulded edge','BEVEL');mod.width=1.8*size;mod.segments=2
- button=center+right*size*2+up*size+front*size*(6.3-q*1.8)
- prop(f,'key',button-front*size*2,button+front*size*2,3.8*size,(.28,.28,.30))
- handcel=m.Cel(f,'Thumb',m.depth(button)-size*2.5)
+ # A large red raised actuator, not a flat gray key-fob dot. Its cap travels
+ # along one physical axis; the pressed thumb is bound to that same top point.
+ axis=(up*.6+front*.8).normalized()
+ button_base=center+right*size*4+up*size*7+front*size*4.6
+ button=button_base+axis*size*(24-4*q)
+ cap_base=button-axis*size*4
+ prop(f,'button stem',button_base,cap_base,6*size,(.10,.075,.078))
+ cap=prop(f,'red shutter button',cap_base,button,9*size,(.70,.006,.018))
+ mod=cap.modifiers.new('rounded actuator edge','BEVEL');mod.width=1.5*size;mod.segments=3
+ label_center=center+right*size*3-up*size*4+front*size*4.7
+ indicator=prop(f,'remote indicator',label_center,label_center,0,(.88,.87,.84),(7*size,2.5*size,.8*size))
+ indicator.rotation_euler=m.C.rotation_euler.copy();indicator.rotation_euler.rotate_axis('Z',.24)
+ handcel=m.Cel(f,'Thumb',m.depth(button)-size*1.2)
+ if q:handcel.mark(button,11)
  push(wx,wy)
  p('M17 15 L-7 22 Q-21 17 -23 7 L-17 0 -9 6 4 1 6 -12 15 -16 19 -4Z',SK,2.1)
  for i in range(3):el(-23+3*i,4+5*i,5.4,3.2,SK,1.7)
- push(-q*8,0,-.14*q)
- p('M8 7 Q11 -7 4 -16 Q-4 -23 -12 -20 Q-19 -18 -14 -12 Q-8 -12 -5 -9 L-2 0',SK,2.3);pop();pop()
+ if q:
+  bx,by=m.screen(button);dx=bx-wx;dy=by-wy
+  p(f'M8 7 Q17 -1 13 -17 Q8 {dy-9} {dx+5} {dy-8} L{dx-7} {dy-8} Q{dx-14} {dy-6} {dx-12} {dy} Q{dx-10} {dy+6} {dx-3} {dy+3} Q{dx+5} {dy-1} -4 -10 L-2 0Z',SK,2.3)
+ elif f>=444:
+  p('M8 7 Q16 -5 15 -21 L7 -43 Q5 -50 0 -50 Q-6 -51 -7 -45 L-4 -32 2 -18 -2 0Z',SK,2.3)
+ else:
+  p('M8 7 Q17 -10 11 -25 L4 -37 Q-1 -43 -7 -39 L-8 -31 Q0 -22 2 -12 L-2 0Z',SK,2.3)
+ pop()
  handcel.done()
- memo(notes,f,'remote press' if q else 'hold fob',body.name,[button],-front,'V2 front sidewalk',{'wrist':w,'elbow':m.cast(x-153*s,H+247*s,z),'shoulder':m.cast(x-91*s,H+157*s,z),'foot':floor,'button':button})
+ memo(notes,f,'remote press' if q else 'release red button' if f>=444 else 'hold red button remote',body.name,[button],-axis,'V2 front sidewalk',{'wrist':w,'elbow':m.cast(x-153*s,H+247*s,z),'shoulder':m.cast(x-91*s,H+157*s,z),'foot':floor,'button':button})
+ notes[-1]['button_exposure']={'pressed':bool(q),'thumb':'pressed' if q else 'raised_release' if f>=444 else 'poised','cap_pixel':list(m.screen(button)),'radius_px':9,'travel_px':24-4*q}
  notes[-1]['shutter_z']=m.scene.objects['V2 rolling shutter control'].matrix_world.translation.z
 def five(f,notes):
  # One shared target in world space. Lead sole and trailing sole transfer load on alternate beats.

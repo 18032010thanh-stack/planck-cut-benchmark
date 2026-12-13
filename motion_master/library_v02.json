@@ -12,7 +12,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "low crouch; floor work; frontal/side",
-      "dream_house_exposures": "F312–314,317–319,346–348,352–353",
+      "dream_house_exposures": "F312\u2013314,346\u2013348,352\u2013353; F317\u2013319 superseded by folded rear kneel",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -37,7 +37,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "standing hand at forehead; rear view",
-      "dream_house_exposures": "F349–351,357–358",
+      "dream_house_exposures": "F349\u2013351,357\u2013358",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -62,7 +62,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "raised forearms behind car; rear view",
-      "dream_house_exposures": "F294–295",
+      "dream_house_exposures": "F294\u2013295",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -87,7 +87,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "kneeling support and object-relative handwork",
-      "dream_house_exposures": "F298–299,310–311,320–321,338,366",
+      "dream_house_exposures": "F298\u2013299,310\u2013311,320\u2013321,338; F366 superseded by one-knee reaction",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -110,9 +110,9 @@
     {
       "id": "fall.prone_hold.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
-      "description": "horizontal impact hold; face left",
-      "dream_house_exposures": "F363–365",
+      "status": "DEPRECATED_REFERENCE_BINDING",
+      "description": "horizontal impact hold; face left; preserved only as historical candidate, not current reference binding",
+      "dream_house_exposures": "F363\u2013365",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -130,14 +130,15 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "pending held-out native retarget review"
+      "reuse_status": "DO_NOT_APPROVE_FOR_F359_OR_F363",
+      "superseded_by": "fall.supine_hold.v02"
     },
     {
       "id": "run.held_stride.v02",
       "version": "0.2.0-candidate",
-      "status": "CANDIDATE",
-      "description": "held running exposure; no invented smooth gait",
-      "dream_house_exposures": "F359–361",
+      "status": "DEPRECATED_REFERENCE_BINDING",
+      "description": "held running exposure; no invented smooth gait; preserved only as historical candidate, not current reference binding",
+      "dream_house_exposures": "F359\u2013361",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -155,7 +156,8 @@
       "sampler": "motion_master.action_templates.sample_action",
       "solver": "motion_master.action_templates.solve_pose",
       "render_evidence": [],
-      "reuse_status": "pending held-out native retarget review"
+      "reuse_status": "DO_NOT_APPROVE_FOR_F359_OR_F363",
+      "superseded_by": "run.lifted_trailing_stride.v02"
     },
     {
       "id": "fall.slip_recoil.v02",
@@ -187,7 +189,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Two authored upright/return floor sweep exposures",
-      "dream_house_exposures": "F263–283: 8 bindings across3 depths and front/rear views",
+      "dream_house_exposures": "F263\u2013283: 8 bindings across3 depths and front/rear views",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -212,7 +214,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Split-leg airborne long broom sweep",
-      "dream_house_exposures": "F286–289: two rigid vertical placements",
+      "dream_house_exposures": "F286\u2013289: two rigid vertical placements",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -237,7 +239,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Planted one-arm overhead broom hold",
-      "dream_house_exposures": "F284–285,290–293",
+      "dream_house_exposures": "F284\u2013285,290\u2013293",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -262,7 +264,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Arms-down standing pause",
-      "dream_house_exposures": "F315–316",
+      "dream_house_exposures": "F315\u2013316",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -287,7 +289,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Standing bilateral handwork with object contacts",
-      "dream_house_exposures": "F296–297,300–302,306–309,322–331",
+      "dream_house_exposures": "F296\u2013297,300\u2013302,306\u2013309,322\u2013331",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -312,7 +314,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "One hand to object, one hand at side",
-      "dream_house_exposures": "F332–334",
+      "dream_house_exposures": "F332\u2013334",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -337,7 +339,7 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Palms loaded on beam with torso behind beam",
-      "dream_house_exposures": "F335–337",
+      "dream_house_exposures": "F335\u2013337",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -362,7 +364,107 @@
       "version": "0.2.0-candidate",
       "status": "CANDIDATE",
       "description": "Wall contact with one palm, opposite palm at head",
-      "dream_house_exposures": "F354–356",
+      "dream_house_exposures": "F354\u2013356",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "id": "run.lifted_trailing_stride.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "Held forward lunge with lifted vertical trailing shoe",
+      "dream_house_exposures": "F359\u2013361",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "id": "fall.supine_hold.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "Face-up flat fall hold, arms low and toes up",
+      "dream_house_exposures": "F363\u2013365",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "id": "kneel.one_knee_reaction.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "One loaded knee, opposite raised knee and forward foot, reaching hands",
+      "dream_house_exposures": "F366",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "SOURCE_MEASURED_GEOMETRY_CANDIDATE_NOT_VISUALLY_APPROVED"
+    },
+    {
+      "id": "kneel.folded_reach_back.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "Folded two-knee rear handwork with separated feet and a vertical near shoe",
+      "dream_house_exposures": "F317\u2013319",
       "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
       "parameter_domain": {
         "phase": [
@@ -411,5 +513,20 @@
     "no native visual pass yet",
     "contact geometry does not prove hand contour",
     "source environment remains R5 and needs independent reference QA"
+  ],
+  "foot_variants": {
+    "standard": "Original authored white shoe; retained unchanged when no rigid foot frame is passed",
+    "hero_broad_sole": "Native 2D shoe contour with width multiplier1.45 and height1.12; fixed ankle length. Rigid foot up/forward axes determine pose rotation; native contour/contact verification pending"
+  },
+  "reference_corrections": [
+    {
+      "frame_range": [
+        363,
+        365
+      ],
+      "withdrawn": "prone/face-down",
+      "current": "supine/face-up",
+      "evidence": "original F363 nose and toes point up after contrast normalization; never substitute enhancement for render evidence"
+    }
   ]
 }

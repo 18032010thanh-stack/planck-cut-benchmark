@@ -6,7 +6,7 @@ This module contains no reference image and is never a screen-space replacement.
 """
 import bpy
 
-VERSION = 'workshop-daylight-03-candidate'
+VERSION = 'workshop-daylight-04-candidate'
 SCENES = ('S11', 'S12', 'S13')
 
 
@@ -55,6 +55,9 @@ def prepare_environment(scene, scene_id):
             node = material.node_tree.nodes.get('Mix (Legacy)')
             if node and node.type == 'MIX_RGB' and node.blend_type == 'MULTIPLY':
                 node.inputs['Color2'].default_value = tint
+    if scene_id == 'S11':
+        from production.environment_composition import prepare_jackpot_car
+        prepare_jackpot_car(scene)
     if scene_id == 'S12':
         from production.environment_assets import prepare_rear_pipe_contacts
         prepare_rear_pipe_contacts(scene)

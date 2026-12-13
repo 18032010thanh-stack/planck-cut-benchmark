@@ -14,13 +14,15 @@ LENGTHS = {"upper_arm": .333, "forearm": .318, "palm": .061,
 def _pose(hip, chest, feet, grips, *, head=None, look="side", expression="effort",
           hand_modes=("grip", "grip"), neck_axis=(0, 0, 1), head_tilt=0,
           knee_hints=None, elbow_hints=None, knee_targets=None, support_points=(),
-          contact_hands=(0, 1), observation="measured silhouette; hidden depth inferred"):
+          contact_hands=(0, 1), foot_frames=None, foot_profile='standard',
+          observation="measured silhouette; hidden depth inferred"):
     return dict(hip=hip, chest=chest, feet=list(feet), grips=list(grips),
                 head=head or add(chest, (0, 0, .265)), look=look,
                 expression=expression, hand_modes=list(hand_modes),
                 neck_axis=neck_axis, head_tilt=head_tilt,
                 knee_hints=knee_hints, elbow_hints=elbow_hints, knee_targets=knee_targets,
                 support_points=list(support_points), contact_hands=list(contact_hands),
+                foot_frames=foot_frames, foot_profile=foot_profile,
                 observation=observation)
 
 
@@ -135,6 +137,95 @@ def sample_action(action, phase=0., direction=1):
                   knee_targets=knees,
                   support_points=("knee0", "knee1", "sole0", "sole1"),
                   observation="F310 low handwork at visible machine/tub; bind hands to actual object")
+    elif action == 'kneel.folded_reach_back.v02':
+        import math
+        axis=(d,0,0);hip=(0,0,.35)
+        h0=add(hip,mul(axis,-.093));h1=add(hip,mul(axis,.093))
+        k0=(-.18*d,math.sqrt(.451**2-(-.18*d-h0[0])**2-(.35-.088)**2),.088)
+        k1=(.11*d,math.sqrt(.451**2-(.11*d-h1[0])**2-(.35-.088)**2),.088)
+        f0=(-.25*d,k0[1]-math.sqrt(.442**2-.07**2-(.088-.077)**2),0)
+        f1=(.32*d,k1[1]-math.sqrt(.442**2-(.32-.077-.11)**2-(.20-.088)**2),.20)
+        p=_pose(hip,(-.06*d,0,.79),[f0,f1],
+                [(.10*d,.38,.70),(.28*d,.38,.74)],
+                head=(-.10*d,0,1.04),look='back',expression='neutral',
+                hand_modes=('press','press'),knee_targets=[k0,k1],
+                elbow_hints=[(0,1,-1),(0,1,-1)],
+                foot_frames=[{'up':(0,0,1),'forward':(-d,0,0)},
+                             {'up':(-d,0,0),'forward':(0,0,-1)}],
+                foot_profile='hero_broad_sole',
+                support_points=('knee0','knee1','sole0'),contact_hands=(0,1),
+                observation='F317-319 rear three-quarter folded kneel: both knees below hip, separated folded shoes, hands reach toward machine behind torso; no elevated crouching knee')
+        p['shoulder_axis']=axis
+        p['support_probes']={'knee0':('knee0',(0,0,-.088)),
+                             'knee1':('knee1',(0,0,-.088)),
+                             'sole0':('sole0',(0,0,0))}
+    elif action == 'run.lifted_trailing_stride.v02':
+        import math
+        axis=unit((.34*d,.94,0));hip=(.08*d,0,.75)
+        h0=add(hip,mul(axis,-.093));h1=add(hip,mul(axis,.093))
+        k0=(-.12*d,h0[1]-math.sqrt(.451**2-(-.12*d-h0[0])**2-(.49-.75)**2),.49)
+        a0=(k0[0]-d*math.sqrt(.442**2-(.40-.49)**2-(-.30-k0[1])**2),-.30,.40)
+        foot0=sub(a0,(.077*d,0,0));foot1=(.48*d,.06,0)
+        a1=add(foot1,(0,0,.077));k1=solve_joint(h1,a1,.451,.442,(d,.12,.1))
+        p = _pose(hip, (.22*d, 0, 1.22),
+                  [foot0,foot1],
+                  [(-.45*d, -.12, 1.34), (.43*d, .13, 1.08)],
+                  head=(.42*d, 0, 1.49), head_tilt=.19*d, expression='effort',
+                  hand_modes=('loose', 'loose'),
+                  knee_targets=[k0,k1],
+                  elbow_hints=[(-d,-.2,1), (0,0,-1)],
+                  foot_frames=[{'up':(d,0,0),'forward':(0,0,-1)},
+                               {'up':(0,0,1),'forward':(d,0,0)}],
+                  foot_profile='hero_broad_sole',
+                  support_points=('sole1',), contact_hands=(),
+                  observation='Measured F359-361 held lunge; trailing shin reaches back to a lifted vertical shoe, front sole alone bears weight')
+        p['shoulder_axis']=axis
+        p['support_probes']={'loaded_front_sole':('sole1',(0,0,0))}
+    elif action == 'fall.supine_hold.v02':
+        p = _pose((0, 0, .155), (-.475*d, 0, .165),
+                  [(.85*d, -.095, .10), (.855*d, .105, .11)],
+                  [(-.40*d, -.63, .015), (-.14*d, .50, .015)],
+                  head=(-.68*d, 0, .15), neck_axis=(-d,0,0),
+                  head_tilt=-d*1.5707963267948966, expression='shut',
+                  hand_modes=('open', 'loose'),
+                  knee_hints=[(0,-1,.05),(0,1,.05)],
+                  elbow_hints=[(d,0,.05),(d,0,.05)],
+                  foot_frames=[{'up':(-d,0,0),'forward':(0,0,1)},
+                               {'up':(-d,0,0),'forward':(0,0,1)}],
+                  foot_profile='hero_broad_sole',
+                  support_points=('back','pelvis','heel0','heel1','palm0'),
+                  contact_hands=(0,),
+                  observation='F363 flash-normalized source measurement confirms SUPINE: face and toes upward, arms low at sides. Earlier face-down inference is withdrawn; F364-365 retain this hidden impact hold')
+        p['shoulder_axis']=(0,1,0)
+        p['support_probes']={'back_chest':('chest',(0,0,-.165)),
+                             'pelvis':('pelvis',(0,0,-.155)),
+                             'heel0':('sole0',(0,0,-.10)),
+                             'heel1':('sole1',(0,0,-.11)),
+                             'palm0':('palm0',(0,0,-.015))}
+    elif action == 'kneel.one_knee_reaction.v02':
+        import math
+        axis=unit((.34*d,.94,0));hip=(0,0,.36)
+        h0=add(hip,mul(axis,-.093));h1=add(hip,mul(axis,.093))
+        k0=add(h0,(.08*d,-math.sqrt(.451**2-.272**2-.08**2),-.272))
+        k1=(.28*d,h1[1]+math.sqrt(.451**2-(.28*d-h1[0])**2-.11**2),.25)
+        # The supported knee is close to the hip in screen X: thigh depth carries
+        # its remaining fixed length. The other leg has a separate raised knee.
+        dz=.12;dx=-.29*d;dy=math.sqrt(.442**2-dx**2-dz**2)
+        ankle0=add(k0,(dx,dy,dz));foot0=sub(ankle0,(.077*d,0,0))
+        foot1=(.23*d,k1[1]-math.sqrt(.442**2-.05**2-(.25-.077)**2),0)
+        p=_pose(hip,(.015*d,0,.79),[foot0,foot1],
+                [(.39*d,-.13,.70),(.37*d,.12,.84)],
+                head=(.14*d,0,1.03),expression='surprise',
+                hand_modes=('open','open'),knee_targets=[k0,k1],
+                elbow_hints=[(-d,-.1,-.6),(-d,.1,-.6)],
+                foot_frames=[{'up':(d,0,0),'forward':(0,0,-1)},
+                             {'up':(0,0,1),'forward':(d,0,0)}],
+                foot_profile='hero_broad_sole',
+                support_points=('knee0','sole1'),contact_hands=(),
+                observation='F366 after hard cut: one knee on floor, other knee raised with forward foot; reaching/reaction hands, no invented distant machinery grip')
+        p['shoulder_axis']=axis
+        p['support_probes']={'loaded_knee':('knee0',(0,0,-.088)),
+                             'forward_sole':('sole1',(0,0,0))}
     elif action == "fall.prone_hold.v02":
         p = _pose((0, 0, .15), (-.475, 0, .15),
                   [(.835, -.095, .025), (.84, .105, .035)],
@@ -146,7 +237,7 @@ def sample_action(action, phase=0., direction=1):
                   elbow_hints=[(0, -.7, 0), (0, .7, 0)],
                   support_points=("chest", "pelvis", "palm0", "palm1"),
                   contact_hands=(0, 1),
-                  observation="F363 prone horizontal exposure; F364-365 white flash, no invented recovery")
+                  observation="DEPRECATED reference binding: old horizontal candidate was incorrectly labelled prone; it does not represent F363 source")
     elif action == "run.held_stride.v02":
         p = _pose((0, 0, .84), (.24*d, 0, 1.26),
                   [(-.51*d, -.08, .20), (.40*d, .06, 0)],
@@ -158,15 +249,19 @@ def sample_action(action, phase=0., direction=1):
                   support_points=("sole1",), contact_hands=(),
                   observation="F359-361 same running exposure held in position while white flash rises")
     elif action == "fall.slip_recoil.v02":
-        p = _pose((0, 0, .62), (-.27*d, 0, 1.00),
-                  [(.45*d, -.08, .09), (.63*d, .06, .31)],
-                  [(-.40*d, -.12, 1.05), (.08*d, .12, 1.13)],
-                  head=(-.40*d, 0, 1.25), expression="surprise",
+        p = _pose((0, 0, .62), (-.27*d, 0, 1.07),
+                  [(0, -.08, .025), (.48*d, .06, .25)],
+                  [(-.60*d, -.12, .98), (.20*d, .12, 1.04)],
+                  head=(-.31*d, 0, 1.35), head_tilt=-.12*d, expression="surprise",
                   hand_modes=("open", "open"),
-                  knee_hints=[(d, -.2, .2), (d, .2, .2)],
+                  knee_hints=[(.269519496*d,.961729671,.049348564), (.3*d, 1, -.1)],
                   elbow_hints=[(-d, -.2, -.2), (d, .2, -.2)],
+                  foot_frames=[{'up':(.5*d,0,.8660254),'forward':(.8660254*d,0,-.5)},
+                               {'up':(-.5*d,0,.8660254),'forward':(.8660254*d,0,.5)}],
+                  foot_profile='hero_broad_sole',
                   support_points=(), contact_hands=(),
-                  observation="F362 slipping backward, transitional airborne/recoil exposure")
+                  observation="F362 backward slip stays near previous lunge: near leg folds back, far foot kicks forward; source-position measured, no planted foot claim")
+        p['shoulder_axis']=unit((.34*d,.94,0))
     else:
         raise KeyError(action)
     p.update(template_id=action, template_version=VERSION, phase=phase,
@@ -189,7 +284,8 @@ def solve_pose(p):
         h = add(hip, mul(axis, sign*.093))
         palm = p["grips"][i]
         wrist = sub(palm, mul(unit(sub(palm, shoulder)), LENGTHS["palm"]))
-        ankle = add(p["feet"][i], (0, 0, LENGTHS["ankle"]))
+        up = p['foot_frames'][i]['up'] if p.get('foot_frames') else (0,0,1)
+        ankle = add(p["feet"][i], mul(unit(up), LENGTHS["ankle"]))
         eh = p.get("elbow_hints") or [(s*.62, -.22, -1) for s in (-1, 1)]
         kh = p.get("knee_hints") or [(p["direction"]*.83, -.31+k*.63, 0) for k in range(2)]
         elbow = solve_joint(shoulder, wrist, LENGTHS["upper_arm"], LENGTHS["forearm"], eh[i])
@@ -233,6 +329,10 @@ def rotated(p, yaw, look=None):
         result[k] = turn(p[k])
     for k in ("feet", "grips", "knee_targets", "knee_hints", "elbow_hints"):
         if p.get(k):result[k] = [turn(v) for v in p[k]]
+    if p.get('foot_frames'):
+        result['foot_frames']=[{k:turn(v) for k,v in frame.items()} for frame in p['foot_frames']]
+    if p.get('support_probes'):
+        result['support_probes']={role:(joint,turn(offset)) for role,(joint,offset) in p['support_probes'].items()}
     if p.get('tool'):
         result['tool']=dict(p['tool'])
         for k in ('top','brush'):result['tool'][k]=turn(p['tool'][k])

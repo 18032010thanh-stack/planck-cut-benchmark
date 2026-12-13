@@ -6,7 +6,58 @@ def shadow(x,y,w,skew=0):
     push(x,y,skew,w,w)
     for i in range(9):el(0,0,1.03-i*.075,.181-i*.013,'1b101815')
     pop()
-def prof(g,open_,mood):
+def dialogue_head(open_,mood,view=0):
+    """Guest view library: three-quarter face to profile, with closed smile lids.
+
+    View is yaw, independent of expression and phoneme. Every outline remains a
+    native vector path; no per-frame image is used by this drawing.
+    """
+    v=sat(view)
+    push(0,0,0,mix(.90,.95,v),mix(.925,.95,v))
+    jaw=mix(111,87,v);chin=mix(118,94,v)
+    p(f'M-84 -18 L88 -36 87 16 Q84 29 {90+7*v} 37 L{99+8*v} 45 Q{101+8*v} 53 88 56 L84 69 83 {jaw} Q76 {chin} 56 {chin-3} L-47 {mix(80,67,v)} Q-82 63 -86 29Z',BR,6)
+    p(f'M-78 28 Q-73 59 -45 {mix(76,64,v)} L56 {chin-8} Q73 {chin-5} 78 {jaw-3} L78 72 Q19 66 -6 30Z',BS)
+    # The source's ear is a restrained inner fold, not a protruding oval.
+    p('M-84 18 Q-91 17 -92 30 L-91 56 Q-76 63 -61 60',BR,4.2)
+    p('M-78 24 Q-89 21 -88 36 L-87 53 -65 55',None,3.5)
+    p('M-87 16 L-93 -45 Q-99 -94 -65 -114 Q-35 -129 20 -122 Q72 -119 95 -100 Q107 -89 99 -55 L92 -26 Q55 -25 13 -39 Q-5 -43 -15 -26 Q-29 -12 -82 -9 L-81 16Z','20100e',6.5)
+    p('M-84 -89 Q-60 -118 -9 -117 Q52 -120 88 -99 Q32 -113 -16 -110 Q-56 -112 -84 -89Z','28140e')
+    ey=10+4*v
+    push(0,ey)
+    p('M-4 -17 L10 -24 Q26 -23 58 -9 L57 -2 Q32 -9 4 -11Z',K)
+    p('M-2 2 Q15 -9 53 2 L49 8 Q27 5 5 12 L-1 11 9 5Z',K)
+    p('M10 18 Q25 11 48 18 L39 20 Q27 16 10 21Z',K)
+    if v<.8:
+        push(82,2,0,1-v,1)
+        p('M-5 -14 L3 -10 5 -2 -4 -5Z M-4 4 L5 7 4 13 -3 10Z',K);pop()
+    pop()
+    p(f'M{78+9*v} 23 Q{73+13*v} 39 {89+6*v} 44',None,2.2)
+    shape=ink_state.viseme
+    push(mix(53,70,v),mix(74,58,v),.05-.04*v,1-.13*v,1)
+    if shape=='closed':
+        p('M-23 0 Q0 4 28 -3',None,3)
+        p('M3 11 L15 11 Q17 14 11 16 L5 15Z',K)
+    elif shape=='oo':
+        p('M-4 -2 Q10 3 24 -3 Q27 14 9 16 Q0 13 -4 -2Z','331018',3.5)
+        p('M5 10 Q13 8 19 11 Q13 15 5 10Z','cf6263')
+    elif shape=='half_ah':
+        p('M-25 -2 Q-4 -7 29 -3 L29 4 Q9 18 -16 9Z','331018',3.8)
+        p('M-20 -2 Q0 -4 25 -1 L21 3 Q2 6 -18 1Z',W)
+        p('M-1 10 Q8 6 19 10 Q9 14 -1 10Z','d66a6b')
+    elif shape in ('grin','ee'):
+        p('M-28 -5 Q-16 -13 29 -7 L30 9 Q7 24 -19 13 Q-30 7 -28 -5Z','331018',4.2)
+        p('M-23 -5 Q0 -8 25 -5 L24 5 Q3 18 -21 5Z',W)
+        p('M-13 12 Q5 17 22 9',None,1.5,'ad8e7e')
+    else:
+        p('M-28 -5 Q-14 -12 29 -6 L30 12 Q10 30 -18 16 Q-30 9 -28 -5Z','331018',4.2)
+        p('M-23 -5 Q0 -8 25 -4 L23 2 Q3 10 -20 1Z',W)
+        p('M-13 17 Q4 10 21 17 Q4 23 -13 17Z','d26b6e')
+    pop()
+    p(f'M44 {mix(99,81,v)} Q62 {mix(108,88,v)} 77 {mix(99,81,v)}',None,2.4)
+    pop()
+def prof(g,open_,mood,profile=None,view=0):
+    if g and profile=='dialogue':
+        dialogue_head(open_,mood,view);return
     sk=BR if g else SK;sh=BS if g else SH
     p('M-78 -45 Q-89 39 -51 58 L26 100 Q66 118 70 92 L72 67 80 61 77 41 Q94 37 83 29 L74 21 79 -61Z',sk,7)
     p('M-69 -21 L-39 7 -25 42 48 94 Q57 100 63 87 L71 -43Z',sh)
@@ -45,12 +96,12 @@ def palm(x,y,a,side,g,kind='open',s=1):
         p('M-30 -58 L-20 -34 M-10 -56 L-5 -32 M7 -40 L13 -26 M21 -30 Q9 -27 5 -14',None,2.5)
     else:hand(0,0,0,kind,1,g)
     pop()
-def sleeve(a,e,b,side,g,kind='open',rot=0):
+def sleeve(a,e,b,side,g,kind='open',rot=0,hand_scale=1):
     arm(a,e,b,side,g,None,rot)
     if kind:
         if not g:el(*b,28,13,K)
-        palm(*b,rot,-side,g,kind)
-def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,head_shift=(0,0)):
+        palm(*b,rot,-side,g,kind,hand_scale)
+def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,head_shift=(0,0),head_profile=None,view=0,near_shoulder=(-36,164)):
     push(x,y,0,flip*s,s)
     for i,(k,b) in enumerate(legs):leg((-28+i*56,410+torso),k,b,1)
     push(0,412,slant);push(0,-412)
@@ -61,8 +112,8 @@ def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,hea
     pop();pop()
     p('M-66 127 Q-8 145 49 119 L31 168 7 142 -16 162Z',GL,4) if g else p('M-18 94 Q-95 58 -112 117 L-56 172 -57 133 Q-29 152 56 151 L66 113Z',L,6)
     p('M-18 55 L-28 95 28 126 42 73Z',BR if g else SK,4)
-    push(4+head_shift[0],2+head_shift[1],tilt);prof(g,op,mood);pop()
-    sleeve((-36,164),*near[:2],-1,g,*near[2:])
+    push(4+head_shift[0],2+head_shift[1],tilt);prof(g,op,mood,head_profile,view);pop()
+    sleeve(near_shoulder,*near[:2],-1,g,*near[2:])
     pop();pop();pop()
 def kneel(f):
     q=0 if f<=250 else ease((f-249)/3)
@@ -72,17 +123,26 @@ def kneel(f):
     # Bent legs. Rear shoe tucks behind the left knee, right ankle cuts back.
     # Draw the knee closest to the camera last. The shins recede out of sight.
     # Foreshortened shin, tucked heel and fabric folds behind the loaded knee.
-    p('M-70 493 Q-124 444 -108 374 L-79 341 -18 358 -14 485Z','5d5e61',6)
-    p('M-109 399 Q-127 358 -98 335 L-72 340 -73 382Z','e1dedb',4)
-    if f<=254:
-        leg((22,332),(144,389),(158-22*q,601-105*q-max(0,f-251)*25),1)
+    if f<=250:
+        # The clasp exposure rests on the folded rear knee. Its authored outer
+        # contact is (-100,410), on the straight bottom patch below. The other
+        # leg reaches forward; its white-sole landmark is (91,630).
+        p('M-85 313 Q-116 330 -137 361 Q-151 383 -128 399 L-116.39 405.46 -83.61 414.54 Q-60 395 -28 369 L-22 321Z',K)
+        p('M-82 320 Q-109 336 -131 364 Q-143 381 -123 394 L-114 400 -85 408 Q-60 391 -34 366 L-28 325Z','787677')
+        p('M-125 379 Q-111 384 -91 378',None,2.4,'59585a')
+        leg((22,332),(67,520),(76,589),1)
     else:
-        taper((22,332),(144,386),54,43,K)
-        taper((22,332),(144,386),48,37,'646263')
-        p('M106 404 Q89 390 108 369',None,2.4,'4e4e4d')
-    taper((-38,336),(-31,505),54,43,K)
-    taper((-38,336),(-31,505),48,37,'787677')
-    p('M-69 465 Q-44 445 -8 457 L-38 455Z','59585a')
+        p('M-70 493 Q-124 444 -108 374 L-79 341 -18 358 -14 485Z','5d5e61',6)
+        p('M-109 399 Q-127 358 -98 335 L-72 340 -73 382Z','e1dedb',4)
+        if f<=254:
+            leg((22,332),(144,389),(158-22*q,601-105*q-max(0,f-251)*25),1)
+        else:
+            taper((22,332),(144,386),54,43,K)
+            taper((22,332),(144,386),48,37,'646263')
+            p('M106 404 Q89 390 108 369',None,2.4,'4e4e4d')
+        taper((-38,336),(-31,505),54,43,K)
+        taper((-38,336),(-31,505),48,37,'787677')
+        p('M-69 465 Q-44 445 -8 457 L-38 455Z','59585a')
     p('M-90 313 L-84 393 34 362 80 324Z','6f6c6d',4)
     p('M-111 131 Q-49 77 63 101 L101 160 80 330 Q-4 387 -91 344Z',L,8)
     p('M-5 136 L91 124 74 320 Q42 351 -32 357Z',R)
