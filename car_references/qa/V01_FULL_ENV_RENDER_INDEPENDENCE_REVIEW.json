@@ -1,0 +1,524 @@
+{
+  "schema": "V01_FULL_ENV_RENDER_INDEPENDENCE_REVIEW_V1",
+  "status": "READ_ONLY_CODE_AND_REFERENCE_AUDIT_NOT_MOTION_OR_ENVIRONMENT_PASS",
+  "source_commit_under_review": "3699e66953e790006829b849b8142f12b10d9008",
+  "scope": "Video1 environment only. No production source edited. No local Blender used. File hashes below identify the inspected working-tree versions; concurrent selector fix is separately disclosed.",
+  "frame_coverage": {
+    "fps": 24,
+    "range": [
+      0,
+      622
+    ],
+    "total": 623,
+    "shot_count": 24,
+    "shot_frames": 608,
+    "deliberate_black_frames": [
+      186,
+      187,
+      201,
+      218,
+      233,
+      247,
+      248,
+      262,
+      263,
+      277,
+      278,
+      291,
+      292,
+      333,
+      334
+    ],
+    "each_frame_assigned_exactly_once": true,
+    "exceptions": {}
+  },
+  "conclusion": {
+    "confirmed_frame_order_blockers": [],
+    "frame_independence_assessment": "No inspected animation requires earlier rendered frames or a physics bake. This relies on infra/render_job.py resetting Blender for every frame and every crossfade component, then evaluating the absolute zero-based reference frame. Pure pose repeatability is evidence for deterministic formulas, not native pixel or motion approval.",
+    "full_render_gate": "Resolve the observed C clean-body selector runtime failure and verify the repaired native clean shot before a complete623-frame batch. Existing visual/motion gates remain open."
+  },
+  "confirmed_runtime_blockers": [
+    {
+      "id": "C_CLEAN_BODY_SELECTOR",
+      "source": "Root report of actual C run; F114 succeeded because S06 has no E46 main vehicle. Clean shots hit a sourcePart ambiguity with the derived roof lining.",
+      "scope": "Runtime build blocker, not a frame-order or physics issue.",
+      "current_state": "Assets agent has patched selection to exact source tag plus original mesh4 topology. Local helper now contains that fix; native confirmation was not available to this audit.",
+      "required_resolution": "Use the corrected immutable source and successful GitHub clean-shot build; do not retry unchanged C selector."
+    }
+  ],
+  "frame_reset_and_cache_evidence": [
+    "build_native_scene invokes bpy.ops.wm.read_factory_settings(use_empty=True) before module.build_scene for each absolute frame and override component.",
+    "common.clear_scene resets object-template dictionaries and compositor/render settings; only immutable manifest metadata persists.",
+    "Lookout derivative cache retains encoded image bytes/proof keyed by source SHA, recipe SHA and Blender version; each scene loads its own image datablock.",
+    "Title cache retains verified PNG/proof, not Blender objects. Phone auxiliary is generated for the same absolute frame in linear EXR, then restores main render state.",
+    "Crossfade renders outgoing and incoming native scenes at the same absolute frame, validates explicit weights and disables recursive consumption. Final title is applied once after the blend.",
+    "No rigid-body, cloth/fluid/particle solver, point cache, frame-change handler, wall-clock pose input, unseeded random stream or previous-frame integration was found in the inspected video01 helpers.",
+    "Each procedural random family constructs random.Random with fixed per-object/per-note seeds. S08 alone keys a short centered shutter interval using analytic poses; other shots reset motion blur off."
+  ],
+  "pure_pose_order_checks": [
+    {
+      "family": "S08 including shutter subframes",
+      "evaluations": 126,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    },
+    {
+      "family": "S12 held wheel",
+      "evaluations": 13,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    },
+    {
+      "family": "S13 vehicle",
+      "evaluations": 13,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    },
+    {
+      "family": "S18/S19 money",
+      "evaluations": 21,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    },
+    {
+      "family": "S22/S23 van",
+      "evaluations": 59,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    },
+    {
+      "family": "S23 car and camera",
+      "evaluations": 34,
+      "shuffled_order_equal": true,
+      "scope": "Pure Python pose values only, not Blender geometry/pixels"
+    }
+  ],
+  "event_timing": {
+    "phone_road_crossfade": {
+      "range": [
+        144,
+        151
+      ],
+      "incoming_weights": {
+        "144": 0.1,
+        "145": 0.24,
+        "146": 0.43,
+        "147": 0.64,
+        "148": 0.8,
+        "149": 0.9,
+        "150": 0.96,
+        "151": 0.99
+      },
+      "evidence": "Dense reference:143 clean phone; outgoing edges remain faint through151;152 clean road. Weights remain visual candidates."
+    },
+    "S12_wheel_held_pose_keys": [
+      234,
+      235,
+      236,
+      238,
+      239,
+      241
+    ],
+    "S22_to_S23": {
+      "F499_and_F500_position_m": [
+        0,
+        -0.72,
+        0
+      ],
+      "yaw_radians": 0,
+      "wheel_phase_radians": 2.2443890274314215,
+      "continuity": "Exact endpoint equality in current formulas; no van trajectory reset at the cut."
+    },
+    "money": {
+      "visible": [
+        383,
+        400
+      ],
+      "note_count": 38,
+      "held_pose_mapping": {
+        "385": 384,
+        "388": 387,
+        "391": 390,
+        "394": 393,
+        "397": 396,
+        "400": 399
+      },
+      "F400_opacity": 0.3,
+      "clear_from": 401,
+      "SOLD_visible": [
+        383,
+        397
+      ],
+      "white_field": {
+        "387": 0.6,
+        "388_392": 1.0,
+        "393": 0.55,
+        "394": 0.2,
+        "395": 0.035,
+        "396": 0.0
+      }
+    },
+    "crash": {
+      "impact_frame": 560,
+      "door_first": 564,
+      "plate_first": 568,
+      "airborne_wheel_first": 574,
+      "foreground_wheel_first": 578,
+      "foreground_wheel_hidden_from": 591,
+      "hood_first": 590,
+      "hood_ground_clamp_from": 602,
+      "plate_ground_clamp_from": 590,
+      "airborne_wheel_ground_clamp_from": 594,
+      "method": "Direct absolute-frame interpolation with analytical support corrections; no simulation."
+    }
+  },
+  "event_risks_requiring_native_continuous_evidence": [
+    {
+      "id": "CRASH_FOREGROUND_WHEEL_ENTRY",
+      "severity": "Motion/contact candidate",
+      "evidence": "Source576/579/582 inspected: near wheel enters as a narrow left/bottom crop while the other wheel descends beside the head. Native foreground wheel is first made visible at578. A hard visibility key is not automatically safe merely because the later591 removal is off-left.",
+      "required_frames": [
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        582
+      ],
+      "action": "Inspect native entrance and support before changing a path. No production edit in this audit."
+    },
+    {
+      "id": "CRASH_HOOD_SETTLE",
+      "severity": "Motion candidate",
+      "evidence": "The new narrow hood/kidney fragment interpolates from slanted F598 to a shallow pose at602; source600 is already shallow. The exact landing interval and plate clearance need the real sequence, not just598/606 stills.",
+      "required_frames": [
+        598,
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605,
+        606
+      ]
+    },
+    {
+      "id": "SMOKE_TEMPORAL_APPEARANCE",
+      "severity": "Known visual/motion risk",
+      "evidence": "Late B departure smoke was a smooth gray blanket; base agent is diagnosing separately. C bridge smoke is a new low-cloud candidate. Both are formula-independent of render order, but breakup, growth and historic emitter positions remain visually unapproved."
+    },
+    {
+      "id": "DEPARTURE_TIRE_TRACE_RESAMPLING",
+      "severity": "Bounded motion risk",
+      "evidence": "Trace geometry is rebuilt from18 samples over the elapsed path. It is deterministic, but sampling of earlier trace sections changes as progress grows. Confirm no visible crawl or segment reshaping in475..533 before treating it as a persistent deposited mark."
+    },
+    {
+      "id": "PROP_INTERACTION_SCOPE",
+      "severity": "Character-integration dependency, not missing environment simulation",
+      "evidence": "Drill and cash hand poses remain native fixed/held world candidates with contact locators; handheld phone begins at the first observed exposure63. Final grip/hand-driven movement and actor occlusion belong to the gated character stage. No observed door-opening event is invented."
+    },
+    {
+      "id": "S04_CAMERA",
+      "severity": "Existing motion residual",
+      "evidence": "Earlier adjacent reference70/76/87 showed small context shift; current S04 camera is static. Judge the actual full clip before declaring its camera motion complete."
+    }
+  ],
+  "minimum_continuous_QA_windows": [
+    {
+      "range": [
+        15,
+        35
+      ],
+      "count": 21,
+      "seconds": 0.875,
+      "shot_family": "S02",
+      "purpose": "Arrival translation, stop, wheel phase and steering."
+    },
+    {
+      "range": [
+        60,
+        70
+      ],
+      "count": 11,
+      "seconds": 0.4583333333333333,
+      "shot_family": "S03/S04",
+      "purpose": "Handheld phone first visibility at63 and cut at70; exclude missing actor."
+    },
+    {
+      "range": [
+        143,
+        185
+      ],
+      "count": 43,
+      "seconds": 1.7916666666666667,
+      "shot_family": "S07/S08",
+      "purpose": "Eight-frame same-time crossfade144..151, native shutter blur and full tracked-road parallax/aim drift."
+    },
+    {
+      "range": [
+        234,
+        246
+      ],
+      "count": 13,
+      "seconds": 0.5416666666666666,
+      "shot_family": "S12",
+      "purpose": "Original wheel held steps234/235/236/238/239/241 then hold; floor/fender and future grip contacts."
+    },
+    {
+      "range": [
+        249,
+        261
+      ],
+      "count": 13,
+      "seconds": 0.5416666666666666,
+      "shot_family": "S13",
+      "purpose": "Complete short bridge turn, two rear-tire birth histories, delayed broad low smoke and fade."
+    },
+    {
+      "range": [
+        293,
+        332
+      ],
+      "count": 40,
+      "seconds": 1.6666666666666667,
+      "shot_family": "S16",
+      "purpose": "Sun trajectory, horizon, cloud/world changes and reflected-light continuity."
+    },
+    {
+      "range": [
+        354,
+        359
+      ],
+      "count": 6,
+      "seconds": 0.25,
+      "shot_family": "S17/S18",
+      "purpose": "Phone rise355..358 and synchronized41-to52mm lens change across cut."
+    },
+    {
+      "range": [
+        382,
+        402
+      ],
+      "count": 21,
+      "seconds": 0.875,
+      "shot_family": "S18/S19",
+      "purpose": "Money birth383; intentional pose holds; SOLD383..397; white387..395; cabin reveal and clear401."
+    },
+    {
+      "range": [
+        475,
+        533
+      ],
+      "count": 59,
+      "seconds": 2.4583333333333335,
+      "shot_family": "S22/S23",
+      "purpose": "One grounded van trajectory through cut499/500, exact car/wheel continuity, slide/right-then-left yaw, SUV and smoke history."
+    },
+    {
+      "range": [
+        554,
+        622
+      ],
+      "count": 69,
+      "seconds": 2.875,
+      "shot_family": "S24",
+      "purpose": "Pre-impact haze, flash560, door/plate/wheel entrances, plate rebound, hood arrival598..602, wheel curb contact and final settling."
+    }
+  ],
+  "QA_window_policy": "Use these windows from the first complete native sequence wherever possible; they are inspection ranges, not a request to render each twice. Still inspect the entire623-frame film, every deliberate black dip/cut, title and frame completeness. Missing actors are excluded from environment scoring.",
+  "documentation_drift": [
+    "Initial reference spec still mentions the superseded143..148 crossfade; current dense evidence/current driver contract is144..151.",
+    "Initial S12 no-slip wording is superseded by source-held wheel keys and measured cap orientation; do not smooth or enforce no-slip by assumption."
+  ],
+  "limits": [
+    "No native out-of-order image equivalence was demonstrated in this audit.",
+    "Code completeness and file validity do not establish MOTION_PASS, VISUAL_PASS or ENVIRONMENT_PASS.",
+    "Current stage remains Video1 environment graphics/validation; no Video2 or characters were inspected."
+  ],
+  "inspected_file_sha256": {
+    "video01/environment.py": "bde0770ae40246c3952bad3edd164a8f69f6ed82d0065093f3b5c4b172da36f7",
+    "video01/common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+    "video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1",
+    "video01/location_sunset_context.py": "1fbbf5e840f10422e064b77d156dd175a8dc9be0ccff6c7fa0870dde1f7b97a0",
+    "video01/lookout_material.py": "9b18a32843d62a87aaeff39bbd13157c2675b645c8d0a553c4f115f4e1b4a710",
+    "video01/repair_contacts.py": "0541f2502be5b11f97621350a60f9556e89748500c3fc3e9f88c04d35bfa1eb4",
+    "video01/currency_motion.py": "3dac23deb8923d77f00d89283e98f5fe4e3f7dc4ec01c5f0580a9421c73e5584",
+    "video01/phone.py": "98e022a7880a07222f6a1da3429a4ce48a737181f7cef5c90a17f61c6c5f5504",
+    "video01/remaining_hand_props.py": "7a2cf333fc4da3c2c21f1c3894d7e8812d2e9b4e1cfa4a8c9d4db8fed7bc52e6",
+    "video01/bridge_refinement.py": "987c2e55d2ca4035cb75dff6844c65228b0d42a9701c5ecf00ed4f72694d7f22",
+    "video01/crash_debris.py": "4519d2f207029e0be10c81c6ff1361088f2821af419bbeb8cd1845d27d9077ac",
+    "video01/crash_atmosphere_refinement.py": "caa24972af59c3d905222f2a99150c7a8cc1352d9a3e0a1c5a50739dab2eaa11",
+    "video01/coastal_atmosphere.py": "e0b16298ac356bf275c84749bb2e6aede4f0e04fa29aea81e51ad259cb69fb54",
+    "infra/render_job.py": "554a551d2b9745941c10a6d0400be34bde846fd786293602e4c2ab67f33fc9bf"
+  },
+  "reference_evidence": [
+    "research/video1/independence_wheel_onset_check.jpg",
+    "research/video1/motion_frames/F0576.png",
+    "research/video1/motion_frames/F0579.png",
+    "research/video1/motion_frames/F0582.png"
+  ],
+  "full_film_motion_review_plan": {
+    "status": "REVIEW_PLAN_ONLY; no new render or motion acceptance",
+    "diagnostic": {
+      "resolution": [
+        432,
+        768
+      ],
+      "samples": 16,
+      "fps": 24,
+      "frame_range": [
+        0,
+        622
+      ],
+      "frame_count": 623,
+      "video_duration_seconds": 25.958333333333332,
+      "purpose": "Complete-story motion/coverage diagnostic after D evidence.",
+      "promotion_rule": "Never reuse, upscale or relabel these frames as the1080 environment delivery. They cannot establish fine-material or contact-detail quality."
+    },
+    "review_alignment": [
+      "Same absolute frame0,24fps and aspect on both sides; show frame/timestamp outside the picture. Validate623 unique frames,1/24 PTS steps and immutable source/run/attempt.",
+      "Watch the full25.958333s once at1x without stopping; log the first wrong action/cut/camera movement. Then replay short risks. Never interpolate or smooth the source held poses."
+    ],
+    "shot_map": {
+      "S01": "0..14; graphics F7",
+      "S02": "15..35; graphics F28",
+      "S03": "36..69; graphics F52",
+      "S04": "70..94; graphics F82",
+      "S05": "95..107; graphics F101",
+      "S06": "108..124; graphics F114",
+      "S07": "125..143; graphics F137",
+      "S08": "144..185; graphics F166",
+      "S09": "188..200; graphics F195",
+      "S10": "202..217; graphics F210",
+      "S11": "219..232; graphics F225",
+      "S12": "234..246; graphics F242",
+      "S13": "249..261; graphics F258",
+      "S14": "264..276; graphics F270",
+      "S15": "279..290; graphics F285",
+      "S16": "293..332; graphics F309",
+      "S17": "335..357; graphics F350",
+      "S18": "358..392; graphics F385",
+      "S19": "393..422; graphics F410",
+      "S20": "423..455; graphics F438",
+      "S21": "456..474; graphics F466",
+      "S22": "475..499; graphics F483",
+      "S23": "500..533; graphics F515",
+      "S24": "534..622; graphics F606"
+    },
+    "highest_risk_replays_after_full_view": [
+      {
+        "range": [
+          143,
+          152
+        ],
+        "check": "Phone/road crossfade144..151: evolving same-frame components, correct incoming weight, title once, no frozen outgoing phone."
+      },
+      {
+        "range": [
+          202,
+          217
+        ],
+        "check": "S10 moving camera: fixed hood wear region and facade parallax; new directional film must change continuously, never swim or pop."
+      },
+      {
+        "range": [
+          234,
+          246
+        ],
+        "check": "Held wheel keys234/235/236/238/239/241, then hold. Tire/fender separation, floor contact and grip locators; do not smooth source holds."
+      },
+      {
+        "range": [
+          249,
+          261
+        ],
+        "check": "Whole short bridge turn: yaw completion, wheel phase, delayed low cloud; old smoke stays at birth coordinates."
+      },
+      {
+        "range": [
+          354,
+          359
+        ],
+        "check": "Phone rise355..358 and lens transition across358; no outer-pose jump or incorrect extra phone."
+      },
+      {
+        "range": [
+          382,
+          402
+        ],
+        "check": "Burst383, expansion384, intentional repeated poses, note/title/SOLD depth, bleaching387..392, cabin393..395 and notes clear401."
+      },
+      {
+        "range": [
+          499,
+          533
+        ],
+        "check": "Departure begins continuously after499; slide/right-then-left yaw, countersteer, continuous van/SUV lane paths, stable tire traces and smoke growth."
+      },
+      {
+        "range": [
+          558,
+          606
+        ],
+        "check": "Flash560 only, door/plate/wheel entrances; narrow foreground-wheel entry578, plate rebound590..606, hood landing598..602, support/occlusion."
+      },
+      {
+        "range": [
+          614,
+          622
+        ],
+        "check": "Late wheel/door/hood settling, road-versus-curb contact, no disappearance or frozen premature final pose."
+      }
+    ],
+    "additional_windows": "Use the existing minimum_continuous_QA_windows only where the first full view reveals uncertainty, especially S02 stop15..35, phone reveal60..70, full tracking143..185, coast293..332 and van475..499. Do not generate another giant set of near-identical stills.",
+    "three_environment_QA_rounds": [
+      {
+        "round": 1,
+        "name": "Graphics",
+        "method": "Use the24 keyframes and existing higher-resolution canaries. The432 diagnostic judges missing/wrong locations, framing, scale, silhouette and major occlusion. Inspect phone rings, wear, text, glass, shadow contact and texture detail in native1080 before visual acceptance.",
+        "D_focus": "82/114 phone/sky;195/210/225 red/hood/streaks;234/242 repair;258 bridge;515/522/530 traffic/smoke;572/606 debris/city."
+      },
+      {
+        "round": 2,
+        "name": "Motion and interaction",
+        "method": "Watch all623 frames at1x, replay the short risk windows, and inspect exact neighbors only around concrete ambiguity. Check24 shot ranges,15 black frames, camera/scenery parallax, contact locators, held wheel poses, phone/money/SOLD layering, traffic/smoke history and debris entrance/contact/settling. Compare adjacent source frames before calling a source hold an error."
+      },
+      {
+        "round": 3,
+        "name": "Complete environment",
+        "method": "After scoped fixes, compare the entire native1080 film at matched timestamps. Check story order, pacing, cuts/fades, environmental effects, title/UI, intended audio mode and MP4 integrity. Rerender only affected spans/layers; revalidate provenance when reassembling. Keep technical, visual and motion verdicts separate; only all satisfied environment criteria permit environment pass."
+      }
+    ],
+    "actor_exclusion": "Exclude missing characters/actor shadows. Validate hidden contacts and occlusion space. Held phone/drill/cash can appear unsupported without actors; free tires/plates/vehicles must still contact real ground.",
+    "stop_and_fix_conditions": [
+      "Wrong/missing source shot/action, heading or unsupported camera discontinuity",
+      "Free-object penetration/ground failure or unusable future actor contact/occlusion",
+      "Frozen transition component, mistimed383 burst or560 crash",
+      "Deterministic runtime failure or mismatched source/run/frame artifact"
+    ]
+  },
+  "read_only_D_dirty_R02_integration_check": {
+    "status": "STATIC_API_AND_SCOPE_REVIEW_COMPLETE; native D remains runtime proof",
+    "helper_sha256": "96c39431f14b62a66bcd9b9298eb521fc3586428aceb4d396988c8e4da418488",
+    "environment_sha256_at_review": "53e956e6f580602887a1b6059031ae675862b0e49d3b132d8562af39c85572e9",
+    "call": "receipt[dirty_paint_refinement] = refine_dirty_paint(vehicle)",
+    "order": "Immediately after build_vehicle; branch state==dirty only.",
+    "contract": "Vehicle root state==dirty and unit scale; dictionary contains objects/source_sha256/diagnostics.",
+    "guards": [
+      "Non-dirty no-op; revision idempotence",
+      "Only copied source paint through OBJECT slots, calipers excluded",
+      "Before/after geometry+UV fingerprints",
+      "No geometry/normal/UV/camera/world/light mutation"
+    ],
+    "new_shader_controls": "Explicit3D normalized FBM, lacunarity2, distortion0; SQRT/DOT_PRODUCT/ABSOLUTE and Geometry Normal/Incoming form a bounded same-frame hood factor.",
+    "static_result": "No signature, order, state, return-key, syntax or scope mismatch. Frozen96c39431 hash unchanged. No local Blender.",
+    "outstanding_runtime_test": [
+      195,
+      210,
+      225
+    ],
+    "source_mutation": false
+  }
+}

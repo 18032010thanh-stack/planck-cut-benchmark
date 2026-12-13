@@ -71,7 +71,7 @@ Integrated candidates, all needing native visual/motion confirmation:
 
 ## Current candidate: R06D observed root-cause repairs
 
-- Prepared request `v01_env_r06d_observed_root_cause_repairs`:15frames82,114,195,210,225,234,242,258,394,400,515,522,530,572,606,720x1280/Cycles32/4CPU.9explicit cost-bounded chunks,8parallel; expensiveS23frames are separate jobs.35min maximum,5min upload reserve. Dispatch source/run must be recorded after push; noDimage exists at this checkpoint.
+- Prepared request `v01_env_r06d_observed_root_cause_repairs`:15frames82,114,195,210,225,234,242,258,394,400,515,522,530,572,606,720x1280/Cycles32/4CPU.9explicit cost-bounded chunks,8parallel; expensiveS23frames are separate jobs.35min maximum,5min upload reserve. Dispatched source`d5c20c51deb762e96aabc347892f0b8c17a3dff8`,run49150495294/attempt1. NoDimage has yet been recovered; source/run/plan identity must match on download.
 - Clean bumper and clean-door geometry/normal baseline remain intact. S12repair-only source brake/shock/lining now fits the observed unloaded low rotor, preserving detached tire/rim/material/path and outerbody geometry. Contact anchor updated.
 - S04/S06phone rear bronze/optical proportions repaired; fixed-world camera-visible blue sky retains physical scene lighting/reflections. Dirtypaint mask now has sparse true-red gaps and a localized hood film; numerical coverage is not visual acceptance.
 - S23new single bounded world wake uses the actual two rear-tire contact histories and packed authored float data, replacing the expensive overlapping gray puffs. Approaching oversizedSUV replaced with pinnedCC0hatchback, one uniform world scale, grounded path and original wheel pivots. Native scene import/reopen/motion remain pending.
