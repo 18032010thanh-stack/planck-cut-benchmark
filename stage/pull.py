@@ -32,8 +32,8 @@ def gather(frames,runs):
      if f not in needed:continue
      tag='B' if 'Background' in k else 'C' if (folder/('C%04d.png'%f)).exists() else ''
      loc=tag+'%04d.png'%f
-     if tag=='':byfile.pop('C%04d.png'%f,None)
-     if tag=='C':byfile.pop('%04d.png'%f,None)
+     if tag=='' and not 141<=f<=154:byfile.pop('C%04d.png'%f,None)
+     if tag=='C' and not 141<=f<=154:byfile.pop('%04d.png'%f,None)
      byfile[loc]=[folder/loc,record]
  for loc,(p,r) in byfile.items():
   if hashlib.sha256(p.read_bytes()).hexdigest()!=r[2]:raise ValueError(loc)
