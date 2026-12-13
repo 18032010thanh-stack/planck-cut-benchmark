@@ -3,8 +3,9 @@
 Actual C114 retains a useful phone silhouette but exposes a pale case/pad and
 undersized cyan rear optics. Adjacent108/114/120/124 support a dark bronze pad,
 three larger dark lenses, thin metal rings and a larger lower sensor. Only
-complete original optical islands are radially enlarged; the case, pose,
-screen, UVs and optical relief depth are preserved.
+complete original optical groups are uniformly enlarged about their original
+front planes; the case, pose, screen, UVs and foremost optical depth are
+preserved. The small added relief extends into the existing rear pad.
 
 The sparse sky palette and small angular cloud groups are native procedural
 nodes, fixed in world directions within each shot. An outer Is Camera Ray
@@ -19,7 +20,7 @@ import math
 import struct
 
 
-SCHEMA = 'V01_PORTRAIT_LOOKOUT_REFINEMENT_V1'
+SCHEMA = 'V01_PORTRAIT_LOOKOUT_REFINEMENT_V2'
 PHONE_SOURCE_SHA = '9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1'
 OPTICS = {
     'upper_left': ((.023, .13725-.075), 1.15, .00721),
@@ -201,6 +202,29 @@ def _mesh_hashes(mesh):
     }
 
 
+def optical_similarity_targets(points, rows):
+    """Enlarge complete optical groups without changing their normal frames.
+
+    A positive uniform scale preserves face angles, crease fans and custom
+    normal directions. Keeping each group's original maximum Y as its pivot
+    retains its foremost optical surface. No custom-normal setter is needed:
+    Blender's setter re-encodes every corner and can alter untouched fans.
+    """
+    targets={};transforms={}
+    for group,(centre,scale,_radius) in OPTICS.items():
+        if scale==1:continue
+        ids=[i for row in rows if row['group']==group for i in row['ids']]
+        if not ids:raise RuntimeError('Missing complete optical group '+group)
+        front_y=max(points[i][1] for i in ids)
+        pivot=(centre[0],front_y,centre[1])
+        for i in ids:
+            targets[i]=tuple(pivot[a]+(points[i][a]-pivot[a])*scale for a in range(3))
+        transforms[group]={'scale_xyz':scale,'pivot':list(pivot),
+                           'vertices':len(ids),'front_y_preserved':front_y,
+                           'maximum_backing_inset_m':(front_y-min(points[i][1] for i in ids))*(scale-1)}
+    return targets,transforms
+
+
 def _copy_surface(source,name,color=None,metallic=None,roughness=None,specular=None):
     mat=source.copy();mat.name=name
     p=next(n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
@@ -223,8 +247,11 @@ def _refine_phone(phone):
     body=next(o for o in phone['objects'] if o.type=='MESH' and o.name=='V01 HANDHELD PHONE body')
     screen=next(o for o in phone['objects'] if o.type=='MESH' and o.name=='V01 HANDHELD PHONE screen')
     mesh=body.data;mesh.update()
+    bpy.context.view_layer.update()
     old_points=[tuple(v.co) for v in mesh.vertices]
     old_normals=[tuple(n.vector) for n in mesh.corner_normals]
+    old_custom_normals=mesh.has_custom_normals
+    old_sharp_edges=[edge.use_edge_sharp for edge in mesh.edges]
     old_matrices={o.name:[list(row) for row in o.matrix_world] for o in [root]+phone['objects']+list(phone['anchors'].values())}
     before=_mesh_hashes(mesh);screen_before=_mesh_hashes(screen.data)
     source_mat=mesh.materials[0];source_mat_before=_graph_record(source_mat.node_tree)
@@ -256,12 +283,8 @@ def _refine_phone(phone):
         material,shader=_copy_surface(source_mat,'V01 portrait rear '+name,color,metal,rough,spec)
         if 'Coat Weight' in shader.inputs:shader.inputs['Coat Weight'].default_value=.04 if name=='glass' else .10
         slots[name]=len(mesh.materials);mesh.materials.append(material)
-    for row in rows:
-        group,scale=row['group'],row['scale']
-        if scale!=1:
-            x,z=OPTICS[group][0]
-            for i in row['ids']:
-                p=old_points[i];mesh.vertices[i].co=(x+(p[0]-x)*scale,p[1],z+(p[2]-z)*scale)
+    targets,similarities=optical_similarity_targets(old_points,rows)
+    for i,point in targets.items():mesh.vertices[i].co=point
     assigned={key:0 for key in slots}
     for poly in mesh.polygons:
         selected=[by_vertex.get(i) for i in poly.vertices]
@@ -270,18 +293,21 @@ def _refine_phone(phone):
             raise RuntimeError('Rear component crossed a polygon; refusing partial material edit')
         kind=selected[0]['material']
         if kind in slots:poly.material_index=slots[kind];assigned[kind]+=1
-    # One affine transform is shared by every corner of each complete optical
-    # group. This preserves its crease fans, unlike per-triangle transport.
-    targets=[];protected_loops=[]
-    for loop,normal in zip(mesh.loops,old_normals):
-        scale=by_vertex.get(loop.vertex_index,{}).get('scale',1.)
-        if scale==1:targets.append(normal);protected_loops.append(loop.index)
-        else:
-            vector=(normal[0]/scale,normal[1],normal[2]/scale)
-            length=math.sqrt(sum(v*v for v in vector));targets.append(tuple(v/length for v in vector))
-    mesh.update();mesh.normals_split_custom_set(targets);mesh.update()
-    normal_error=max((math.dist(tuple(mesh.corner_normals[i].vector),old_normals[i]) for i in protected_loops),default=0.)
-    if normal_error>.001:raise RuntimeError('Unselected phone normal encoding drift exceeds bound')
+    # Do not call normals_split_custom_set: Blender 4.3.2 reconstructs and
+    # quantizes the entire mesh's normal fans, including untouched geometry.
+    # Positive similarities leave each selected group's local normal-space
+    # directions invariant, so the original encoded custom normals stay valid.
+    mesh.update()
+    protected_loops=[loop.index for loop in mesh.loops if loop.vertex_index not in targets]
+    errors=[(math.dist(tuple(mesh.corner_normals[i].vector),old_normals[i]),i)
+            for i in protected_loops]
+    normal_error,worst_loop=max(errors,default=(0.,-1))
+    if normal_error>.001:
+        raise RuntimeError('Unselected phone normal drift exceeds unchanged .001 bound: '
+                           f'error={normal_error:.9g}, loop={worst_loop}, '
+                           f'vertex={mesh.loops[worst_loop].vertex_index}; no normal setter was used')
+    if old_custom_normals!=mesh.has_custom_normals or old_sharp_edges!=[edge.use_edge_sharp for edge in mesh.edges]:
+        raise RuntimeError('Phone encoded-normal presence or crease flags changed')
     for obj in phone['objects']:
         if not obj.name.startswith('V01 PHONE REAR '):continue
         material,_=_copy_surface(obj.data.materials[0],'V01 portrait subdued rear identity',(.022,.012,.0055))
@@ -306,7 +332,11 @@ def _refine_phone(phone):
             'mesh_before':before,'mesh_after':after,'front_screen_and_source_material_unchanged':True,
             'case_vertices_pose_and_contact_anchors_unchanged':True,
             'unselected_normal_encoding_max_error':normal_error,
-            'normal_method':'One group-wide inverse transpose; no triangle-dependent transport',
+            'unselected_normal_checked_corners':len(protected_loops),
+            'unselected_normal_bound':.001,'normal_setter_called':False,
+            'custom_normal_presence_and_crease_flags_unchanged':True,
+            'optical_similarity_transforms':similarities,
+            'normal_method':'Original encoded custom normals retained; positive group-wide uniform scale about original foremost optical planes, no normal rewriting',
             'case_gradient_basis':'Four unobscured same-frame C114/reference color patches; appearance candidate, underlying source lighting cause unknown',
             'status':'CANDIDATE_PENDING_GITHUB_S04_S06_PHONE_QA'}
 
@@ -408,6 +438,7 @@ def refine_portrait_lookout(frame,shot,phone):
         if old.get('module_sha256')!=module_sha or old.get('frame')!=frame:
             raise RuntimeError('Rebuild scene before applying a different portrait revision')
         return old
+    bpy.context.view_layer.update()
     def lights():
         return [(o.name,[list(row) for row in o.matrix_world],o.data.type,o.data.energy,
                  list(o.data.color)) for o in scene.objects if o.type=='LIGHT']

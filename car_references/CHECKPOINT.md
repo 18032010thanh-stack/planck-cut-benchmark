@@ -71,7 +71,7 @@ Integrated candidates, all needing native visual/motion confirmation:
 
 ## Current candidate: R06D observed root-cause repairs
 
-- Prepared request `v01_env_r06d_observed_root_cause_repairs`:15frames82,114,195,210,225,234,242,258,394,400,515,522,530,572,606,720x1280/Cycles32/4CPU.9explicit cost-bounded chunks,8parallel; expensiveS23frames are separate jobs.35min maximum,5min upload reserve. Dispatched source`d5c20c51deb762e96aabc347892f0b8c17a3dff8`,run49150495294/attempt1. NoDimage has yet been recovered; source/run/plan identity must match on download.
+- Prepared request `v01_env_r06d_observed_root_cause_repairs`:15frames82,114,195,210,225,234,242,258,394,400,515,522,530,572,606,720x1280/Cycles32/4CPU.9explicit cost-bounded chunks,8parallel; expensiveS23frames are separate jobs.35min maximum,5min upload reserve. Dispatched source`d5c20c51deb762e96aabc347892f0b8c17a3dff8`,run49150495294/attempt1. Plan`0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2`; five actualframes234/242/515/522/530 are independently verified. Twojobs failed before PNG:82/114 phone-normal setter and258 stale initial camera matrix. OtherDjobs continue.
 - Clean bumper and clean-door geometry/normal baseline remain intact. S12repair-only source brake/shock/lining now fits the observed unloaded low rotor, preserving detached tire/rim/material/path and outerbody geometry. Contact anchor updated.
 - S04/S06phone rear bronze/optical proportions repaired; fixed-world camera-visible blue sky retains physical scene lighting/reflections. Dirtypaint mask now has sparse true-red gaps and a localized hood film; numerical coverage is not visual acceptance.
 - S23new single bounded world wake uses the actual two rear-tire contact histories and packed authored float data, replacing the expensive overlapping gray puffs. Approaching oversizedSUV replaced with pinnedCC0hatchback, one uniform world scale, grounded path and original wheel pivots. Native scene import/reopen/motion remain pending.
@@ -81,6 +81,15 @@ Integrated candidates, all needing native visual/motion confirmation:
 - Shared native title ink bounds adjusted from measuredC159..920/291..361 toward source157..922/292..359. Licensedfont retained; no raster trace/reference texture.
 - Adaptive chunks now enforce exact ordered frame partition, finite time reservations, and≤256jobs. Independent watchdog review fixed an exited-parent/live-child stdout hang; now PGID termination covers descendants. Atomic frame records retain completed evidence on timeout. Proof is in`qa/V01_ADAPTIVE_INFRA_INDEPENDENT_REVIEW.json`.
 - Audio remux preflight preserved all1120AACpackets, exactPTS/DTS/durations and data hashes,26.006349sduration,zero start offset. Actual listening/transcription was not available; noheard-content claim. Full delivery must repeat these checks.
+
+## Scoped R06D recovery being dispatched
+
+- Only82/114phone and258bridge are re-rendered after their causes changed. Additionalactual402 verifies a local exact-geometry city-build optimization. Source/run will be recorded after dispatch. Allfour720x1280/Cycles32; threeindependentchunks.
+- Phone normal setter re-encoded untouched source loops in Blender; removed it and used positive uniform optical-group scaling that preserves normal directions/original encoded normals. Protectedgeometry, sharpedges, bounds and .001normal guard remain. Hidden backing inset≤.396mm is explicit; visible optical front planes remain unchanged.
+- Bridge guard now evaluates the dependency graph before both camera matrix snapshots and also verifies raw transforms/lens/shifts unchanged. No looser tolerance or camera change.
+- Citydistance creates423plainboxes through native unit-cube data copies, preserving433totalboxrecipes and10originalbeveled calls. No geometry or quality reduction. F402will measure actual timing/equivalence; no speedup claimed yet.
+- Corrected two stale specification descriptions: actualBlenderframe=referenceframe0..622, notreference+1. Nativecode/timing already usedzero-based; no animation retimed.
+- ActualD234/242 repairrotor position improved and oversizedhub removed; innerarchshading/detail still needs full-motion review. ActualD515/522/530 has effectively invisible smoke: this is GRAPHICS_FAIL regardless of faster94.129/92.860/90.462srenders. Shader/optical-depth diagnosis is active. Do not markwakePASS or launch finalqualitybatch on this result.
 
 ## Remaining major risks / next work
 

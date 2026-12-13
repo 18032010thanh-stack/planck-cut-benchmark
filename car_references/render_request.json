@@ -1,61 +1,26 @@
 {
-  "request_id": "v01_env_r06d_observed_root_cause_repairs",
+  "request_id": "v01_env_r06d_guard_recovery_and_city_build_proof",
   "stage": "env_canary",
   "frames": [
     82,
     114,
-    195,
-    210,
-    225,
-    234,
-    242,
     258,
-    394,
-    400,
-    515,
-    522,
-    530,
-    572,
-    606
+    402
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 8,
+  "max_parallel": 3,
   "threads": 4,
-  "chunk_size": 3,
+  "chunk_size": 2,
   "save_blend": true,
-  "render_timeout_minutes": 35,
+  "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
         82,
         114
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        180,
-        180
-      ]
-    },
-    {
-      "frames": [
-        195,
-        210,
-        225
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        200,
-        240,
-        240
-      ]
-    },
-    {
-      "frames": [
-        234,
-        242
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -74,51 +39,11 @@
     },
     {
       "frames": [
-        394,
-        400
+        402
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        300,
-        240
-      ]
-    },
-    {
-      "frames": [
-        515
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1100
-      ]
-    },
-    {
-      "frames": [
-        522
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1100
-      ]
-    },
-    {
-      "frames": [
-        530
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        1100
-      ]
-    },
-    {
-      "frames": [
-        572,
-        606
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        450,
-        450
+        400
       ]
     }
   ],

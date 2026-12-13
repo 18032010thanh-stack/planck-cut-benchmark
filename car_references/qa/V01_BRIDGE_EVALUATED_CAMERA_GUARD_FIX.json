@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "CODE_REPAIR_PENDING_NATIVE_RECOVERY",
+  "failed_source": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+  "failed_run": 49150495294,
+  "run_attempt": 1,
+  "failed_job_id": 151196184591,
+  "frame": 258,
+  "error": "Bridge lighting changed the calibrated camera",
+  "cause": "Initial camera matrix was read immediately after _camera assigned transforms, before dependency-graph evaluation. Later mesh operators forced evaluation. This compared stale and current matrices rather than two evaluated states.",
+  "correction": "Evaluate view layer before initial matrix snapshot and after lighting/detail creation; keep exact evaluated-matrix equality and additionally verify raw location/rotation/scale/lens/shift inputs unchanged.",
+  "weakened_guard": false,
+  "camera_parameters_changed": false,
+  "code_sha256": "80e34f39e348be8be055a036082a704e836ea9763cdc1304c7ae75370090aaa0",
+  "validation": "Static call-order inspection only. Native F258 must pass exact guards and visual inspection; no rerun of unchanged failure."
+}

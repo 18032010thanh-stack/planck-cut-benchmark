@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import struct
+import time
 
 
 REVISION = 'V01_CITY_DISTANCE_FIXED_CONTEXT_R01'
@@ -61,6 +62,129 @@ LAYOUT = {'buildings': BUILDINGS, 'palms': PALMS, 'broadleaf': BROADLEAF,
                                     'body_top_z_m': 2.50, 'parapet_top_z_m': 2.64},
           'new_building_and_trunk_x_exclusion_m': [-17.15, 1.15]}
 LAYOUT_SHA256 = hashlib.sha256(json.dumps(LAYOUT, sort_keys=True).encode()).hexdigest()
+
+
+class _DirectBoxBuilder:
+    """Copy one native cube for this helper's plain boxes; retain C.box otherwise.
+
+    The copied native topology/UVs and float32 size multiplication reproduce
+    the existing applied-scale cube. Linking data does not force the repeated
+    operator/dependency-graph evaluations of primitive_add + transform_apply.
+    No cache survives a frame or changes another caller of common.box.
+    """
+    def __init__(self, common, bpy):
+        import numpy as np
+        self.common, self.bpy, self.np = common, bpy, np
+        self.direct = []; self.fallback = []
+        self.direct_seconds = 0.; self.fallback_seconds = 0.
+        started = time.perf_counter()
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
+        temporary = bpy.context.object
+        self.template = temporary.data
+        self.template.name = 'City distance native cube template mesh'
+        bpy.data.objects.remove(temporary, do_unlink=True)
+        values = np.empty(len(self.template.vertices)*3, dtype=np.float32)
+        self.template.vertices.foreach_get('co', values)
+        self.unit_coordinates = values.reshape(-1, 3)
+        self.topology_uv = self._topology_uv(self.template)
+        if (len(self.template.vertices), len(self.template.edges),
+                len(self.template.polygons), len(self.template.loops)) != (8, 12, 6, 24):
+            raise RuntimeError('Native unit cube topology differs from the audited plain-box source')
+        if self.template.materials:
+            raise RuntimeError('Native unit-cube template unexpectedly has a material')
+        self.template_seconds = time.perf_counter()-started
+
+    def __getattr__(self, name):
+        return getattr(self.common, name)
+
+    def _topology_uv(self, mesh):
+        digest = hashlib.sha256()
+        for edge in mesh.edges:
+            digest.update(struct.pack('<2I', *edge.vertices))
+        for polygon in mesh.polygons:
+            digest.update(struct.pack('<I?', len(polygon.vertices), polygon.use_smooth))
+            digest.update(struct.pack('<'+'I'*len(polygon.vertices), *polygon.vertices))
+        for layer in mesh.uv_layers:
+            values = self.np.empty(len(layer.data)*2, dtype=self.np.float32)
+            layer.data.foreach_get('uv', values)
+            digest.update(layer.name.encode('utf8')+b'\0'); digest.update(values.tobytes())
+        return digest.hexdigest()
+
+    def box(self, name, loc, size, material=None, bevel=0, rotation=0):
+        started = time.perf_counter()
+        # Ten existing beveled masses/belts stay on the original implementation.
+        if bevel or rotation:
+            obj = self.common.box(name, loc, size, material, bevel, rotation)
+            self.fallback.append(obj.name)
+            self.fallback_seconds += time.perf_counter()-started
+            return obj
+        dimensions = self.np.asarray(size, dtype=self.np.float32)
+        if dimensions.shape != (3,) or not self.np.isfinite(dimensions).all() or (dimensions <= 0).any():
+            raise RuntimeError('Plain distance cube needs three positive finite dimensions')
+        expected = self.unit_coordinates*dimensions
+        mesh = self.template.copy()
+        # Native primitive_cube_add uses this same Blender name allocator.
+        mesh.name = 'Cube'
+        mesh.vertices.foreach_set('co', expected.ravel())
+        mesh.update()
+        obj = self.bpy.data.objects.new(name, mesh)
+        self.bpy.context.scene.collection.objects.link(obj)
+        obj.location = loc
+        if material:
+            mesh.materials.append(material)
+        readback = self.np.empty(expected.size, dtype=self.np.float32)
+        mesh.vertices.foreach_get('co', readback)
+        if not self.np.array_equal(readback.reshape(-1, 3), expected):
+            raise RuntimeError('Direct distance box vertex readback differs from native applied-scale coordinates')
+        if self._topology_uv(mesh) != self.topology_uv:
+            raise RuntimeError('Direct distance box changed native cube topology, smooth flags or UVs')
+        if list(mesh.materials) != ([material] if material else []):
+            raise RuntimeError('Direct distance box material assignment differs')
+        if obj.parent is not None or tuple(obj.scale) != (1., 1., 1.) or tuple(obj.rotation_euler) != (0., 0., 0.) or obj.modifiers:
+            raise RuntimeError('Direct distance cube is not the original plain applied-scale object')
+        self.direct.append((obj, tuple(float(v) for v in loc), dimensions.copy()))
+        self.direct_seconds += time.perf_counter()-started
+        return obj
+
+    def finish(self):
+        # The caller has already evaluated the layer once after all additions.
+        maximum_error = 0.
+        maximum_bound_error = 0.
+        for obj, location, dimensions in self.direct:
+            expected = self.np.eye(4, dtype=self.np.float32)
+            expected[:3, 3] = location
+            error = float(self.np.max(self.np.abs(self.np.asarray(obj.matrix_world)-expected)))
+            maximum_error = max(maximum_error, error)
+            if error != 0.:
+                raise RuntimeError('Direct distance box world matrix differs from the original native translation')
+            bounds = self.np.asarray(obj.bound_box)
+            expected_bounds = self.np.asarray((self.unit_coordinates.min(axis=0)*dimensions,
+                                              self.unit_coordinates.max(axis=0)*dimensions))
+            bound_error = float(self.np.max(self.np.abs(
+                self.np.asarray((bounds.min(axis=0), bounds.max(axis=0)))-expected_bounds)))
+            maximum_bound_error = max(maximum_bound_error, bound_error)
+            if bound_error != 0. or obj.data.use_auto_texspace != self.template.use_auto_texspace:
+                raise RuntimeError('Direct distance box changed the native local bounds or automatic generated-coordinate space')
+        if self._topology_uv(self.template) != self.topology_uv:
+            raise RuntimeError('Native unit template was modified')
+        receipt = {
+            'method': 'ONE_NATIVE_UNIT_CUBE_THEN_LOCAL_DIRECT_DATA_COPIES',
+            'plain_boxes': len(self.direct), 'unchanged_common_box_fallbacks': len(self.fallback),
+            'avoided_primitive_and_transform_operators': 2*len(self.direct),
+            'native_template_operators': 1, 'native_template_topology_uv_sha256': self.topology_uv,
+            'every_plain_box_float32_coordinate_readback_exact': True,
+            'every_plain_box_native_topology_uv_material_match': True,
+            'maximum_world_matrix_error': maximum_error,
+            'maximum_local_bound_error': maximum_bound_error,
+            'native_auto_texture_space': self.template.use_auto_texspace,
+            'template_capture_seconds': round(self.template_seconds, 4),
+            'direct_data_box_seconds': round(self.direct_seconds, 4),
+            'unchanged_fallback_box_seconds': round(self.fallback_seconds, 4),
+            'source_object_count_geometry_uvs_names_materials_preserved': True,
+            'cross_frame_cache': False, 'rendered_equivalence_and_speedup_pending': True,
+        }
+        self.bpy.data.meshes.remove(self.template)
+        return receipt
 
 
 def _existing_transform_hash(objects):
@@ -228,14 +352,16 @@ def build_city_distance_refinement(frame):
         if record.get('revision') == REVISION:
             return record
         raise RuntimeError('Different city-distance layout already present')
+    build_started = time.perf_counter()
     bpy.context.view_layer.update()
     before_objects = set(bpy.data.objects)
     office, parapet, windows = _far_office_objects(bpy)
     protected_objects = before_objects - {office, parapet, *windows}
     before_hash = _existing_transform_hash(protected_objects)
     far_office = _correct_far_office(bpy)
-    extensions = _append_distant_surfaces(C, bpy)
-    buildings = _make_buildings(C)
+    boxes = _DirectBoxBuilder(C, bpy)
+    extensions = _append_distant_surfaces(boxes, bpy)
+    buildings = _make_buildings(boxes)
     palms = []
     for index, (x, y, height, yaw, variety) in enumerate(PALMS):
         if -17.15 < x < 1.15:
@@ -254,6 +380,7 @@ def build_city_distance_refinement(frame):
     bpy.context.view_layer.update()
     if _existing_transform_hash(protected_objects) != before_hash:
         raise RuntimeError('Distance helper changed a protected existing city object transform or data link')
+    direct_box_proof = boxes.finish()
     created = set(bpy.data.objects) - before_objects
     for obj in created:
         obj['city_distance_revision'] = REVISION
@@ -266,6 +393,8 @@ def build_city_distance_refinement(frame):
                'distant_surface_extensions': extensions,
                'verified_asset_ids': ['nature-palm-kit', 'plane-tree'],
                'created_object_count': len(created),
+               'direct_box_build': direct_box_proof,
+               'city_distance_total_build_seconds': round(time.perf_counter()-build_started, 4),
                'authorized_far_office_correction': far_office,
                'all_other_existing_object_transforms_and_data_links_unchanged': True,
                'protected_existing_transform_sha256': before_hash,

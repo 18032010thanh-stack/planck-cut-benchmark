@@ -1,0 +1,44 @@
+{
+  "schema": "V01_CITY_DISTANCE_DIRECT_BOX_CANDIDATE",
+  "status": "STATIC_RECIPE_EQUIVALENCE_ONLY_PENDING_NATIVE_F402",
+  "module_sha256": "5d80cfc26db6b1cca8b5fb28841c5f0c412cfb917dce7b4e09b5a65e45c46c18",
+  "immutable_before_source_sha256": "0b65383f9c6cb480c5d9f73a13cc01e680d4226ef90c574db264a5448a154c02",
+  "immutable_before_commit": "cd3b44a1d3719133188e936d26fa0f34b4c54418",
+  "scope": "city_distance_refinement.py only; no common.box, PWA, asset, quality or architecture changes",
+  "boxes": {
+    "all_calls": 433,
+    "direct_unbeveled_zero_rotation": 423,
+    "unchanged_beveled_common_box_fallbacks": 10,
+    "reference_recipe_sha256": "7c45fb9a7d9d8640411c1c5da680a3fdf5232d3f07b90fd2c92beee37088e6dc",
+    "candidate_recipe_sha256": "7c45fb9a7d9d8640411c1c5da680a3fdf5232d3f07b90fd2c92beee37088e6dc",
+    "names_locations_sizes_materials_bevels_rotations_exactly_equal": true,
+    "native_operators_avoided": 846,
+    "new_native_template_operator": 1,
+    "cross_frame_cache": false
+  },
+  "static_checks": {
+    "syntax_valid": true,
+    "existing_functions_AST_unchanged_except": [
+      "build_city_distance_refinement"
+    ],
+    "new_helper_class": "_DirectBoxBuilder",
+    "no_Blender_executed_locally": true
+  },
+  "native_runtime_invariants": [
+    "One primitive_cube_add(size1) captures pinned Blender topology, UVs and smooth flags.",
+    "Each direct mesh copies that native template; float32 vertex readback equals native unit coordinates times float32 dimensions.",
+    "Every direct mesh has identical topology/UV/smooth flags and the same material assignment, no modifiers, identity scale/rotation and no parent.",
+    "After the existing single final layer evaluation, all direct world matrices and local bounds must equal the source recipe; native automatic texture-space mode is retained.",
+    "The existing protected-object transform/data-link hash remains unchanged.",
+    "The temporary template object and mesh are removed; no extra visible object or frame cache remains."
+  ],
+  "native_required": [
+    "Actual GitHub F402 at720x1280/32spp; compare scene geometry and image outside known title changes.",
+    "Inspect direct_box_build receipt and city_distance_total_build_seconds; compare total-render overhead against C105.952s.",
+    "No speedup or exact pixel equality is claimed before that native proof."
+  ],
+  "risk_limit": "Ten beveled masses/belts retain original operators and modifier behavior. Names of the new plain objects and native Cube mesh allocation are preserved; any unforeseen API/data mismatch raises before render.",
+  "pinned_api_review": {
+    "Blender4.3.2_Mesh_use_auto_texspace_confirmed": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_mesh.cc"
+  }
+}

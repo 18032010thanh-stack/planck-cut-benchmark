@@ -9,7 +9,7 @@
   "frame_count": 623,
   "video_duration_seconds": 25.958333333333332,
   "container_duration_seconds": 26.006349,
-  "frame_index": "zero_based; Blender frame=reference_frame+1",
+  "frame_index": "zero_based; source presentation time=reference_frame/24; actual Blender scene.frame_current=reference_frame (0..622), no +1 offset",
   "audio": {
     "codec": "AAC",
     "rate": 44100,
@@ -68,7 +68,7 @@
       "environment": "lookout",
       "car_state": "restored",
       "observed": "Red coupe fills lower two thirds; long driver door/window, steering wheel and black seat visible. Warm low sun and downtown towers behind. Nose points screen left.",
-      "camera_inference": "Side camera at driver window height, slight tracking/pan. Initial estimate 40\u201355 mm full-frame horizontal sensor fit; match projection before fixing lens. Relative camera=(0,+4.2,1.2), target=(0,0,0.9), canonical car forward +X, left +Y, up +Z. Values are starting estimates, not measured.",
+      "camera_inference": "Side camera at driver window height, slight tracking/pan. Initial estimate 40–55 mm full-frame horizontal sensor fit; match projection before fixing lens. Relative camera=(0,+4.2,1.2), target=(0,0,0.9), canonical car forward +X, left +Y, up +Z. Values are starting estimates, not measured.",
       "noncharacter_animation": "Subtle car/camera translation; keep window/seat anchors consistent.",
       "risk_frames": [
         0,
@@ -91,7 +91,7 @@
       "environment": "lookout",
       "car_state": "restored",
       "observed": "Rear three-quarter car, mountains ahead; bright white rear-window reflection. Yellow parking lines on mottled gray pavement; low rails, roadside poles, distant stores. Car is slightly yawed relative parking.",
-      "camera_inference": "Rear offset camera ~(-6,+2.5,2.2), target=(-0.2,0,0.7); estimated 28\u201340 mm. Wider and higher than S01; nose recedes toward upper left of screen.",
+      "camera_inference": "Rear offset camera ~(-6,+2.5,2.2), target=(-0.2,0,0.7); estimated 28–40 mm. Wider and higher than S01; nose recedes toward upper left of screen.",
       "noncharacter_animation": "Short car rolling/parking arc; rotating wheels and steering must agree with path. Very small dust/haze or reflected glare, not a large smoke cloud.",
       "risk_frames": [
         15,
@@ -113,7 +113,7 @@
       "environment": "lookout",
       "car_state": "restored",
       "observed": "Low front quarter: black front wheel and red nose dominate lower left/center, yellow caliper, splitter rods, halo/fog lamps. Dense broadleaf tree at right, tall palms, utility pole left, mountains. Owner moves behind nose and appears to right.",
-      "camera_inference": "Low close front quarter from opposite side to S01; candidate camera=(4.8,-4.2,0.9), target=(0.9,0,0.8), 30\u201340 mm. Frame front bumper screen right, car side extends beyond left edge.",
+      "camera_inference": "Low close front quarter from opposite side to S01; candidate camera=(4.8,-4.2,0.9), target=(0.9,0,0.8), 30–40 mm. Frame front bumper screen right, car side extends beyond left edge.",
       "noncharacter_animation": "Car nearly stationary; no arbitrary wheel spinning. Preserve usable ground space beside bumper.",
       "risk_frames": [
         36,
@@ -135,7 +135,7 @@
       "environment": "lookout",
       "car_state": "restored",
       "observed": "Red front-side panel and black wheel close at lower left; owner mid-background near center-right. PARK HERE sign left, tall vertical MILK sign and green billboard right, fence, poles and mountains.",
-      "camera_inference": "Closer side/front angle than S03, camera near front fender, low/mid height. Candidate camera=(1.8,-3.3,1.05), target=(1.1,0,1.0), 35\u201350 mm. Owner must be far side of nose, not intersect car.",
+      "camera_inference": "Closer side/front angle than S03, camera near front fender, low/mid height. Candidate camera=(1.8,-3.3,1.05), target=(1.1,0,1.0), 35–50 mm. Owner must be far side of nose, not intersect car.",
       "noncharacter_animation": "Subtle camera drift; static car. Phone travels with planned hand, final hand animation deferred.",
       "risk_frames": [
         70,
@@ -157,7 +157,7 @@
       "environment": "lookout",
       "car_state": "restored",
       "observed": "Wide low front three-quarter view of entire car, skyline behind, sun flare left. Cropped crouched owner is foreground left, car center-right. Yellow parking lines and detailed ground.",
-      "camera_inference": "Low camera about knee height: candidate (6,-2.5,0.8), target=(0,0,0.75), 28\u201335 mm. Keep front tires planted and skyline perspective matched.",
+      "camera_inference": "Low camera about knee height: candidate (6,-2.5,0.8), target=(0,0,0.75), 28–35 mm. Keep front tires planted and skyline perspective matched.",
       "noncharacter_animation": "Car stationary, only small camera drift/exposure flare. Photography hand movement deferred; define phone camera matching car view.",
       "risk_frames": [
         95,
@@ -179,7 +179,7 @@
       "environment": "lookout",
       "car_state": "none_in_frame",
       "observed": "Close owner in red hoodie holding phone; worried/downcast face; blurred PARK HERE/MILK sign background; no hero car visible.",
-      "camera_inference": "Tight portrait camera / strong depth of field; ~65\u201385 mm starting estimate, background bokeh observationally clear.",
+      "camera_inference": "Tight portrait camera / strong depth of field; ~65–85 mm starting estimate, background bokeh observationally clear.",
       "noncharacter_animation": "Subtle phone pose only, final arm dependency deferred; environment plate must remain actual geometry.",
       "risk_frames": [
         108,
@@ -224,8 +224,8 @@
       "environment": "sunset_road",
       "car_state": "restored",
       "observed": "Front tracking red car on asphalt with double yellow centerline, warm clouds, distant apartment blocks and palms. Slight camera roll; car steers/sways in lane.",
-      "camera_inference": "Low front tracking camera retreating with car, slightly offset; ~28\u201340 mm starting estimate. Maintain natural wheel perspective and parallax.",
-      "noncharacter_animation": "Car moves continuously; wheel rotation/steering, road motion blur, tracking camera. Crossfade in F143\u2013148; fade out F184\u2013185; F186\u2013187 black except title.",
+      "camera_inference": "Low front tracking camera retreating with car, slightly offset; ~28–40 mm starting estimate. Maintain natural wheel perspective and parallax.",
+      "noncharacter_animation": "Car moves continuously; wheel rotation/steering, road motion blur, tracking camera. Crossfade in F143–148; fade out F184–185; F186–187 black except title.",
       "risk_frames": [
         149,
         166,
@@ -247,7 +247,7 @@
       "environment": "mall_lot",
       "car_state": "dirty_stock",
       "observed": "Wide front-quarter dirty/damaged red stock coupe in huge pale parking lot, silver wheels, ordinary stock bumper, cloudy gray/yellow daylight, distant street lights/buildings.",
-      "camera_inference": "Wide high-ish front quarter, ~30\u201340 mm estimate; worn car small-medium in frame.",
+      "camera_inference": "Wide high-ish front quarter, ~30–40 mm estimate; worn car small-medium in frame.",
       "noncharacter_animation": "Camera slight push/slide; fades in/out; no exaggerated damage motion.",
       "risk_frames": [
         192,
@@ -265,7 +265,7 @@
       "environment": "mall_lot",
       "car_state": "dirty_stock",
       "observed": "Close damaged hood/front left fills foreground, faded dusty red paint, detached/broken bumper seam and dark left lamp area; shopping mall signage in distance. Owner beside car holds both sides of head with heart eyes.",
-      "camera_inference": "Close wide front quarter; ~24\u201335 mm, near hood height, owner kept clear on right.",
+      "camera_inference": "Close wide front quarter; ~24–35 mm, near hood height, owner kept clear on right.",
       "noncharacter_animation": "Static damaged car; slight camera approach. Do not add hood opening unless evidenced.",
       "risk_frames": [
         203,
@@ -286,7 +286,7 @@
       "environment": "garage",
       "car_state": "dirty_stock",
       "observed": "Dim brown garage, overhead warm fluorescent rectangular strips, dirty coupe front toward right, owner kneeling by front wheel/headlamp. Visible floor, beams, rear wall and small bright window. Native-resolution check F226: near front wheel remains fitted; owner uses a yellow/black cordless drill at the upper front wheel-arch/headlamp-fender edge, not central lug bolts. Do not remove wheel in this shot.",
-      "camera_inference": "Wide low garage corner, ~28\u201335 mm; enough depth to keep whole damaged car behind kneeling owner.",
+      "camera_inference": "Wide low garage corner, ~28–35 mm; enough depth to keep whole damaged car behind kneeling owner.",
       "noncharacter_animation": "Car static; repair contact/tool timeline required but body/hands finalized later. Lighting warm with subtle dark vignette.",
       "risk_frames": [
         220,
@@ -308,7 +308,7 @@
       "environment": "garage",
       "car_state": "bare_metal",
       "observed": "Close front quarter of silver/bare metal car; large silver wheel upright near owner, red hoodie upper body bent over wheel. Different stage from dirty and restored car. Native-resolution F237/F245: near front arch is empty, strut and brake disc visible, gray support block under sill. Detached silver multi-spoke wheel rolls left toward arch while grounded; no completed mounting is visible.",
-      "camera_inference": "Low close side-front camera at wheel height; 35\u201345 mm estimate.",
+      "camera_inference": "Low close side-front camera at wheel height; 35–45 mm estimate.",
       "noncharacter_animation": "Separate near front wheel from car; grounded upright wheel translates left toward empty arch with corresponding wheel rotation, hands on top. Preserve empty arch/strut/brake disc and support block. End does not require mounted wheel.",
       "risk_frames": [
         237,
@@ -355,7 +355,7 @@
       "environment": "neon_street",
       "car_state": "restored",
       "observed": "Front car center filling lower half, palm-lined neon street and dark high-rise, purple blue dusk sky, green/cyan/magenta/yellow storefront lights. Girl passenger screen left, owner driver screen right through windshield.",
-      "camera_inference": "Centered low front camera ~40\u201355 mm; windshield and seats crucial for characters.",
+      "camera_inference": "Centered low front camera ~40–55 mm; windshield and seats crucial for characters.",
       "noncharacter_animation": "Subtle front tracking/push; lamps on; colored reflections move naturally; no invented traffic spectacle.",
       "risk_frames": [
         267,
@@ -378,7 +378,7 @@
       "environment": "campus",
       "car_state": "restored",
       "observed": "Owner in black graduation outfit/cap posing beside restored red car; bright cream modern campus building, palms, sun high right, long ground shadows.",
-      "camera_inference": "Wide full-body portrait, mildly tilted ~28\u201335 mm; car left behind, graduate foreground right.",
+      "camera_inference": "Wide full-body portrait, mildly tilted ~28–35 mm; car left behind, graduate foreground right.",
       "noncharacter_animation": "Car static; small camera drift; preserve shadow direction. Final pose alone deferred.",
       "risk_frames": [
         281,
@@ -399,8 +399,8 @@
       "environment": "beach",
       "car_state": "restored",
       "observed": "Car rear right, seated owner back to camera left hand on rear panel. Flat sandy/paved shore with ocean horizon, palms (one bent into upper right), sun drops from warm day through orange to purple dusk. Four exhaust outlets, tail lamps/rear seats and rear plate visible.",
-      "camera_inference": "Low fixed rear camera looking toward horizon. ~35\u201350 mm. Owner and car do not change relative scale.",
-      "noncharacter_animation": "Time-lapse sun/sky/lighting colors, exposure and shadows; car stationary. Do not move sun in unsupported path; match keyframes F299/F311/F323/F329. Fade out F331\u2013332.",
+      "camera_inference": "Low fixed rear camera looking toward horizon. ~35–50 mm. Owner and car do not change relative scale.",
+      "noncharacter_animation": "Time-lapse sun/sky/lighting colors, exposure and shadows; car stationary. Do not move sun in unsupported path; match keyframes F299/F311/F323/F329. Fade out F331–332.",
       "risk_frames": [
         299,
         311,
@@ -421,9 +421,9 @@
       "name": "Return to car at overlook",
       "environment": "lookout",
       "car_state": "restored",
-      "observed": "Same wide front-quarter warm daylight car/skyline from photo setup, empty foreground until smartphone starts rising from bottom F356\u2013357.",
+      "observed": "Same wide front-quarter warm daylight car/skyline from photo setup, empty foreground until smartphone starts rising from bottom F356–357.",
       "camera_inference": "Reuse photographic camera/lookout; mild handheld drift.",
-      "noncharacter_animation": "Fade in F335\u2013340; phone rises at end; no car change.",
+      "noncharacter_animation": "Fade in F335–340; phone rises at end; no car change.",
       "risk_frames": [
         342,
         350,
@@ -443,7 +443,7 @@
       "name": "Sell capture money transition",
       "environment": "lookout",
       "car_state": "restored",
-      "observed": "Phone full foreground, matching screen car, thumb taps capture. Red SOLD stamp appears F383 and many grayscale bills burst toward viewer, then white field occupies background F388\u2013392.",
+      "observed": "Phone full foreground, matching screen car, thumb taps capture. Red SOLD stamp appears F383 and many grayscale bills burst toward viewer, then white field occupies background F388–392.",
       "camera_inference": "Phone nearly front-on, modest tilt. Bill planes bend/rotate in depth; blank white transition deliberate.",
       "noncharacter_animation": "Phone/thumb shutter trigger, SOLD stamp scale/opacity, money burst with deterministic random seed; background wipe white. Must be original recreated UI/bill artwork or properly licensed assets.",
       "risk_frames": [
@@ -469,8 +469,8 @@
       "environment": "city_sale",
       "car_state": "restored",
       "observed": "Camera inside passenger side aimed toward driver. Buyer backward cap/glasses/goatee/sleeveless dark shirt/gold necklace, pale trousers; owner outside window holds folded money, sad. Roof liner, rear mirror, front seat, wheel, gear stick, A pillar visible. Bills persist over first frames then clear.",
-      "camera_inference": "Wide interior ~22\u201330 mm; buyer has real seat location; wheel, console, pillar depth must occlude correct body layers. Exterior tan wall and palm visible.",
-      "noncharacter_animation": "Cash wipe finishes F393\u2013402. Tiny car/camera motions; car stationary. All gestures anchored to steering/door.",
+      "camera_inference": "Wide interior ~22–30 mm; buyer has real seat location; wheel, console, pillar depth must occlude correct body layers. Exterior tan wall and palm visible.",
+      "noncharacter_animation": "Cash wipe finishes F393–402. Tiny car/camera motions; car stationary. All gestures anchored to steering/door.",
       "risk_frames": [
         393,
         400,
@@ -496,7 +496,7 @@
       "environment": "city_sale",
       "car_state": "restored",
       "observed": "Exterior driver window three-quarter high-ish view. Red car foreground left/center; buyer leans elbow over window, owner back/side cropped foreground right. Pink/white building and pale street behind.",
-      "camera_inference": "Camera above door beltline ~35\u201350 mm, looking down slightly; show door sill and distance between owner and car.",
+      "camera_inference": "Camera above door beltline ~35–50 mm, looking down slightly; show door sill and distance between owner and car.",
       "noncharacter_animation": "Car stationary; elbow and forearm contact, window occlusion, seller hand holding money. No door opening observed.",
       "risk_frames": [
         423,
@@ -544,7 +544,7 @@
       "environment": "city_sale",
       "car_state": "restored",
       "observed": "Side driver door, buyer leans out and raises two-finger peace sign, one hand steering; pink-white high-rise and palms behind. White van passes in background. Car begins leaving near end.",
-      "camera_inference": "Side camera window height ~40\u201355 mm; front car points screen left initially; track start of departure.",
+      "camera_inference": "Side camera window height ~40–55 mm; front car points screen left initially; track start of departure.",
       "noncharacter_animation": "Background van left-to-right; car moves forward near end; wheel spin begins with motion, body lean subtle.",
       "risk_frames": [
         475,
@@ -567,7 +567,7 @@
       "environment": "city_sale",
       "car_state": "restored",
       "observed": "Rear three-quarter view of car accelerating away along broad palm-lined street, owner back at lower left sidewalk. White gray tire smoke fills foreground, black skid traces, white van and other distant vehicles. Tall white/teal towers, street lights, curb, red/gray paving.",
-      "camera_inference": "Roadside rear tracking or static camera, ~28\u201340 mm; departure car shrinks rapidly and moves toward upper middle.",
+      "camera_inference": "Roadside rear tracking or static camera, ~28–40 mm; departure car shrinks rapidly and moves toward upper middle.",
       "noncharacter_animation": "Car accelerates forward, slight steering/yaw, wheels, rear-axle smoke emission and wake; background vehicles coherent. Owner does not move with camera. Bake smoke or prove deterministic frame independence.",
       "risk_frames": [
         500,

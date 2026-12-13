@@ -19,7 +19,13 @@ def refine_bridge_lighting(vehicle, frame, shot):
     from mathutils import Vector
     from . import common as C
     scene = bpy.context.scene
+    # _camera has just assigned transforms; evaluate before reading the
+    # world matrix, otherwise a later mesh operator refreshes that stale value.
+    bpy.context.view_layer.update()
     camera_before = tuple(v for row in scene.camera.matrix_world for v in row)
+    camera_inputs_before = (tuple(scene.camera.location), tuple(scene.camera.rotation_euler),
+                            tuple(scene.camera.scale), scene.camera.data.lens,
+                            scene.camera.data.shift_x, scene.camera.data.shift_y)
     light = bpy.data.objects.get('Bridge broad moonlit road fill')
     if light is None or light.type != 'LIGHT':
         raise RuntimeError('Observed bridge moon fill is missing')
@@ -64,8 +70,13 @@ def refine_bridge_lighting(vehicle, frame, shot):
         C.box('S13 bridge-side shallow horizontal band',(-24,-9.43,z),(36,.10,.14),band)
     for x in range(-40,-5,3):
         C.box('S13 bridge-side shallow bay pier',(x,-9.40,2.2),(.20,.11,4.1),pier)
-    if tuple(v for row in scene.camera.matrix_world for v in row) != camera_before:
-        raise RuntimeError('Bridge lighting changed the calibrated camera')
+    bpy.context.view_layer.update()
+    camera_inputs_after = (tuple(scene.camera.location), tuple(scene.camera.rotation_euler),
+                           tuple(scene.camera.scale), scene.camera.data.lens,
+                           scene.camera.data.shift_x, scene.camera.data.shift_y)
+    if (tuple(v for row in scene.camera.matrix_world for v in row) != camera_before
+            or camera_inputs_before != camera_inputs_after):
+        raise RuntimeError('Bridge camera preservation failed: '+json.dumps({'matrix_before':camera_before,'matrix_after':tuple(v for row in scene.camera.matrix_world for v in row),'inputs_before':camera_inputs_before,'inputs_after':camera_inputs_after}))
     result = {'schema':'V01_S13_LIGHTING_CONTEXT_R01','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'frame':int(frame),'reference_frames':[255,258],
               'old_front_fill':old_fill,'new_back_fill':{'position':list(light.location),'energy':light.data.energy},

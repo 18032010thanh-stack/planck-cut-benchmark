@@ -1,0 +1,267 @@
+{
+  "schema": "V01_PORTRAIT_LOOKOUT_NORMAL_PRESERVATION_RECOVERY_R02",
+  "status": "RUNTIME_ROOT_CAUSE_REPAIR_CANDIDATE_PENDING_NATIVE_82_114_NOT_PASS",
+  "module_sha256": "c5fef49b6973fad3d2fee816ce00ec4f5cd62c51cf8dfb8852b9e39f68f1e726",
+  "failed_baseline_module_sha256": "5d5fad0e561996eb5428ac4cf052800efe4d1d83a64dcb502e86a717559526f2",
+  "actual_failure": {
+    "source_prefix": "d5c20c51",
+    "run_id": 49150495294,
+    "run_attempt": 1,
+    "job_id": 151196184480,
+    "frame": 82,
+    "artifact_id": 16692110180,
+    "stage": "build, before any PNG",
+    "error": "Unselected phone normal encoding drift exceeds bound",
+    "evidence": "renders/v01_r06d/receipts_16692110180/blender_tail.log",
+    "magnitude_recorded_in_failed_log": false
+  },
+  "diagnosis": {
+    "confirmed": "The guard detected protected corner normal drift after a whole-mesh normals_split_custom_set call. Untouched geometry did not need re-encoding.",
+    "official_implementation": "Blender 4.3.2 stores custom normal directions as signed-short angular data; its setter may add sharp edges, rebuild normal fans and average normals within each fan. It is not an identity-copy API for protected corners. The failed log does not distinguish which internal operation dominated the drift.",
+    "source": {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/mesh_normals.cc",
+      "sha256": "0c4685e397a675b0ee453b20f800f9601ac6f5aa4afda0c5176811730052d4c9",
+      "facts": [
+        "unit_float_to_short / corner_space_custom_normal_to_data store angular normal data in short2.",
+        "mesh_normals_corner_custom_set can mark edges sharp, recompute fans and average custom normals in each fan.",
+        "Preserving an input float vector is not a guarantee of identity after the mesh-wide setter."
+      ],
+      "recovery_method": "No normal writer; all selected connected geometry receives a positive similarity transform, retaining normal-space directions and original encoded custom normals."
+    }
+  },
+  "minimal_repair": {
+    "normal_write_api_calls": 0,
+    "geometry_method": "Positive uniform XYZ scale for each complete optical group, with pivot on that group original foremost Y plane. All components within each lens share one transform.",
+    "kept": [
+      "Existing material and sky recipes",
+      "Camera, outer phone silhouette and case geometry",
+      "Screen geometry and original material graph",
+      "UVs and face topology",
+      "Phone root/objects/contact transforms",
+      "Frontmost optical planes and lens front outlines",
+      "Original custom normal data; no re-encoding",
+      "Original sharp-edge flags"
+    ],
+    "small_deliberate_change": "Only backing relief extends inward into the existing pad, maximum 0.39552 mm before root uniform scale. This makes the transformation a true similarity and preserves normal-space directions.",
+    "matrix_snapshot": "View layer updated before snapshot; guards remain unchanged."
+  },
+  "numeric_evidence": {
+    "vertices": 17268,
+    "triangles": 24168,
+    "moved_optical_vertices": 3570,
+    "protected_vertices": 13698,
+    "protected_vertices_exact": true,
+    "protected_triangle_geometry_and_normals_exact": true,
+    "outer_bounds_exact": true,
+    "frontmost_planes_and_front_outlines_unchanged": true,
+    "float32_selected_face_normal_change_degrees": {
+      "max": 0.001281120001771239,
+      "p99": 0.0006457013595763752
+    },
+    "new_flipped_or_degenerate_selected_triangles": 0,
+    "group_similarity_transforms": {
+      "upper_left": {
+        "scale_xyz": 1.15,
+        "pivot": [
+          0.023,
+          0.006395420525223017,
+          0.062250000000000014
+        ],
+        "vertices": 1140,
+        "front_y_preserved": 0.006395420525223017,
+        "maximum_backing_inset_m": 0.00023895988706499325
+      },
+      "lower_left": {
+        "scale_xyz": 1.15,
+        "pivot": [
+          0.023,
+          0.006395420525223017,
+          0.04505000000000001
+        ],
+        "vertices": 1140,
+        "front_y_preserved": 0.006395420525223017,
+        "maximum_backing_inset_m": 0.00023895988706499325
+      },
+      "middle_right": {
+        "scale_xyz": 1.2,
+        "pivot": [
+          0.0058,
+          0.006395420525223017,
+          0.05364999999999999
+        ],
+        "vertices": 1142,
+        "front_y_preserved": 0.006395420525223017,
+        "maximum_backing_inset_m": 0.00031861318275332444
+      },
+      "sensor": {
+        "scale_xyz": 1.8,
+        "pivot": [
+          0.0058,
+          0.005296754185110331,
+          0.0397
+        ],
+        "vertices": 148,
+        "front_y_preserved": 0.005296754185110331,
+        "maximum_backing_inset_m": 0.0003955196589231491
+      }
+    },
+    "F114_projected_comparison": [
+      {
+        "group": "upper_left",
+        "front_vertices": 162,
+        "front_plane_and_outline_equal_to_prior_candidate": true,
+        "full_group_old_radial_bounds_px": [
+          [
+            203.38296264949895,
+            974.3136024933408
+          ],
+          [
+            247.78898627248918,
+            1020.7347104077227
+          ]
+        ],
+        "full_group_new_similarity_bounds_px": [
+          [
+            203.420185806708,
+            974.3209960465697
+          ],
+          [
+            248.00411399408472,
+            1020.7639416011131
+          ]
+        ],
+        "maximum_any_vertex_projection_delta_px": 0.26827434459996,
+        "new_y_range_m": [
+          0.00456339493393898,
+          0.006395420525223017
+        ]
+      },
+      {
+        "group": "lower_left",
+        "front_vertices": 162,
+        "front_plane_and_outline_equal_to_prior_candidate": true,
+        "full_group_old_radial_bounds_px": [
+          [
+            205.48602767517326,
+            1022.3713481279983
+          ],
+          [
+            249.989041602037,
+            1068.8788645406753
+          ]
+        ],
+        "full_group_new_similarity_bounds_px": [
+          [
+            205.52378333036035,
+            1022.3766561132907
+          ],
+          [
+            250.2040753286529,
+            1068.8966816001828
+          ]
+        ],
+        "maximum_any_vertex_projection_delta_px": 0.2664725248240661,
+        "new_y_range_m": [
+          0.00456339493393898,
+          0.006395420525223017
+        ]
+      },
+      {
+        "group": "middle_right",
+        "front_vertices": 162,
+        "front_plane_and_outline_equal_to_prior_candidate": true,
+        "full_group_old_radial_bounds_px": [
+          [
+            250.0156803384133,
+            995.3293986438658
+          ],
+          [
+            293.6246743837174,
+            1040.6834819955745
+          ]
+        ],
+        "full_group_new_similarity_bounds_px": [
+          [
+            250.0683796212632,
+            995.338087795015
+          ],
+          [
+            293.8986325237942,
+            1040.716333608885
+          ]
+        ],
+        "maximum_any_vertex_projection_delta_px": 0.34146951273624077,
+        "new_y_range_m": [
+          0.004483741242438555,
+          0.006395420525223017
+        ]
+      },
+      {
+        "group": "sensor",
+        "front_vertices": 24,
+        "front_plane_and_outline_equal_to_prior_candidate": true,
+        "full_group_old_radial_bounds_px": [
+          [
+            264.5411859570077,
+            1047.1740325784926
+          ],
+          [
+            283.84161968064404,
+            1067.497487204338
+          ]
+        ],
+        "full_group_new_similarity_bounds_px": [
+          [
+            264.64122295002676,
+            1047.1849278520824
+          ],
+          [
+            284.150769580075,
+            1067.5246184416308
+          ]
+        ],
+        "maximum_any_vertex_projection_delta_px": 0.4167208302917739,
+        "new_y_range_m": [
+          0.004406834952533245,
+          0.005296754185110331
+        ]
+      }
+    ]
+  },
+  "guard_policy": {
+    "protected_normal_vector_error_max": 0.001,
+    "bound_changed": false,
+    "new_failure_message": "Reports measured error, worst loop and vertex.",
+    "additional_guards": [
+      "Original custom-normal presence unchanged",
+      "Exact original sharp-edge flags unchanged"
+    ],
+    "native_receipt_fields": [
+      "normal_setter_called",
+      "unselected_normal_checked_corners",
+      "unselected_normal_encoding_max_error",
+      "unselected_normal_bound",
+      "custom_normal_presence_and_crease_flags_unchanged",
+      "optical_similarity_transforms"
+    ]
+  },
+  "validation": {
+    "syntax": "PASS",
+    "pure_source_geometry": "PASS_WITH_SCOPED_NUMERIC_EVIDENCE_ONLY",
+    "native_blender_run_locally": false,
+    "native_runtime": "PENDING",
+    "visual_and_motion": "PENDING"
+  },
+  "research_script": "research/video1/portrait_lookout_refinement/audit_normal_preservation_repair.py",
+  "research_report": "research/video1/portrait_lookout_refinement/D_RUNTIME_NORMAL_REPAIR_NUMERIC.json",
+  "integration": "Unchanged refine_portrait_lookout(frame, shot, phone), S04/S06 only.",
+  "recovery_frames": [
+    82,
+    114
+  ],
+  "acceptance": [
+    "Both native builds/render/save-reopen complete with the original .001 guard intact",
+    "Native receipts show no normal setter and unchanged crease flags/outer bounds/front screen",
+    "Actual F82/F114 phone back and blue-sky appearance inspected at same source frame; no visual pass from successful execution alone"
+  ]
+}

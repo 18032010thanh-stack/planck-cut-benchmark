@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "source_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+  "run_id": 49150495294,
+  "run_attempt": 1,
+  "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+  "request_id": "v01_env_r06d_observed_root_cause_repairs",
+  "status": "PARTIAL_TECHNICAL_PASS_ONLY",
+  "expected_frames": [
+    82,
+    114,
+    195,
+    210,
+    225,
+    234,
+    242,
+    258,
+    394,
+    400,
+    515,
+    522,
+    530,
+    572,
+    606
+  ],
+  "verified_frame_count": 5,
+  "verified_frames": [
+    234,
+    242,
+    515,
+    522,
+    530
+  ],
+  "pending_frames": [
+    82,
+    114,
+    195,
+    210,
+    225,
+    258,
+    394,
+    400,
+    572,
+    606
+  ],
+  "jobs": [
+    {
+      "id": "v01-005-000515-000515",
+      "receipt_sha256": "be78ef9be7ad2b0190cc94b9da62b1c9e4698427b4990b21eb7ec88a6f7f15da",
+      "frames": [
+        515
+      ],
+      "reported_scene_files": 1
+    },
+    {
+      "id": "v01-007-000530-000530",
+      "receipt_sha256": "1dcc4391712a2744dc4da697afac1f3ef8e764b2522e14931eda9359bcc77c62",
+      "frames": [
+        530
+      ],
+      "reported_scene_files": 1
+    },
+    {
+      "id": "v01-006-000522-000522",
+      "receipt_sha256": "d8fb369c2c72962721280e6759402eeba21f12ce83502ec632642013fff53c11",
+      "frames": [
+        522
+      ],
+      "reported_scene_files": 1
+    },
+    {
+      "id": "v01-002-000234-000242",
+      "receipt_sha256": "6ddd5ab5561fef1b490ec6a457289724e59f0f365cd14aeabfb42f05322413c3",
+      "frames": [
+        234,
+        242
+      ],
+      "reported_scene_files": 1
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 234,
+      "file": "frame_000234.png",
+      "sha256": "5b7f5baf645283648183348aaecf5ee5709a4ea88c247ef251bcbbf4fe81035b",
+      "bytes": 943423,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 91.681
+    },
+    {
+      "frame_zero_based": 242,
+      "file": "frame_000242.png",
+      "sha256": "a5bf98ae2f20625d5edbaf1f46a832f731c44bd6f9bf207f8886bfeecfdc2690",
+      "bytes": 1227195,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 88.889
+    },
+    {
+      "frame_zero_based": 515,
+      "file": "frame_000515.png",
+      "sha256": "b41d2c077cd2b8127c24e885426bbb6a4c74e5342b82584704b2769119808138",
+      "bytes": 1299976,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 94.129
+    },
+    {
+      "frame_zero_based": 522,
+      "file": "frame_000522.png",
+      "sha256": "0c26845e102b3b0dcc9deb574ab0e6abb6f4f0554a74855ce49140f514a24637",
+      "bytes": 1278393,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 92.86
+    },
+    {
+      "frame_zero_based": 530,
+      "file": "frame_000530.png",
+      "sha256": "33a679d3a5a16f32efb6cc052ec556d515d51e5b9003efe477a7b83f556e49ad",
+      "bytes": 1295656,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 90.462
+    }
+  ],
+  "checks": [
+    "Immutable plan hash",
+    "Explicit source/run/attempt identity",
+    "Planned successful job frames",
+    "PNG SHA256 against job receipt and frame record",
+    "PNG full decode/dimensions/quality"
+  ],
+  "limitations": [
+    "Packed-scene save/reopen is receipt evidence; scene ZIP bytes not independently audited here",
+    "No visual/motion/full-film/final acceptance follows from this audit"
+  ]
+}
