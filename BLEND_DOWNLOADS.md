@@ -1,0 +1,25 @@
+# Packed scene selection recovered from Actions receipts
+
+- [S01](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680928445) • ASTRA_ENVIRONMENT_ONLY_S01.blend
+- [S02](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680928445) • ASTRA_ENVIRONMENT_ONLY_S02.blend
+- [S03](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680928445) • ASTRA_ENVIRONMENT_ONLY_S03.blend
+- [S04](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681610756) • ASTRA_ENVIRONMENT_ONLY_S04.blend
+- [S05](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681610756) • ASTRA_ENVIRONMENT_ONLY_S05.blend
+- [S06](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681610756) • ASTRA_ENVIRONMENT_ONLY_S06.blend
+- [S07](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680459801) • ASTRA_ENVIRONMENT_ONLY_S07.blend
+- [S08](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680459801) • ASTRA_ENVIRONMENT_ONLY_S08.blend
+- [S09](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681139749) • ASTRA_ENVIRONMENT_ONLY_S09.blend
+- [S10](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681219553) • ASTRA_ENVIRONMENT_ONLY_S10.blend
+- [S11](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681139749) • ASTRA_ENVIRONMENT_ONLY_S11.blend
+- [S12](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681139749) • ASTRA_ENVIRONMENT_ONLY_S12.blend
+- [S13](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681268839) • ASTRA_ENVIRONMENT_ONLY_S13.blend
+- [S14](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681268839) • ASTRA_ENVIRONMENT_ONLY_S14.blend
+- [S15](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126809493/artifacts/16681268839) • ASTRA_ENVIRONMENT_ONLY_S15.blend
+- [S16](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680698786) • ASTRA_ENVIRONMENT_ONLY_S16.blend
+- [S17](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680698786) • ASTRA_ENVIRONMENT_ONLY_S17.blend
+- [S18](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16680698786) • ASTRA_ENVIRONMENT_ONLY_S18.blend
+- [S19](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681590623) • ASTRA_ENVIRONMENT_ONLY_S19.blend
+- [S20](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681590623) • ASTRA_ENVIRONMENT_ONLY_S20.blend
+- [S21](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681590623) • ASTRA_ENVIRONMENT_ONLY_S21.blend
+- [S22](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681635313) • ASTRA_ENVIRONMENT_ONLY_S22.blend
+- [S23](https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49126024086/artifacts/16681635313) • ASTRA_ENVIRONMENT_ONLY_S23.blend
