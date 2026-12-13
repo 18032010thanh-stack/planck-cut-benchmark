@@ -5,7 +5,7 @@ import cairocffi as cr
 from PIL import Image
 K='060206';W='fffeff'
 SK='e8b1a2';SH='d9998b';BR='c27f55';BS='a35f43'
-R='b50007';L='c32319';B='8a0007';G='5c892d';GL='719d3e';GB='39571e'
+R='bb0804';L='ce2815';B='8a0007';G='5c892d';GL='719d3e';GB='39571e'
 def begin(w=1080,h=1920):
     global ctx,surf
     surf=cr.ImageSurface(cr.FORMAT_ARGB32,w,h);ctx=cr.Context(surf);ctx.scale(w/540,h/960)
@@ -112,7 +112,11 @@ def face(mood,op,turn,blink,look,brow,green=False):
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
     push(0,54,0, .87 if green else 1,1)
-    if mood in ('doubt','mad','gasp') and op<.1:p('M-23 5 Q-3 0 25 5',None,4.3)
+    if mood=='effort':
+        p('M-45 -7 Q-46 -21 -32 -14 Q-4 1 32 -14 Q46 -21 45 -6 L44 13 Q44 23 29 19 Q0 12 -33 19 Q-45 23 -45 10Z',K)
+        p('M-33 -10 Q-3 3 33 -10 L29 -2 36 1 28 6 32 14 Q2 8 -31 14 L-27 7 -35 2 -28 -1Z',W)
+        p('M-32 2 L-9 3 M15 3 L33 1 M-14 24 Q0 20 17 24',None,1.8)
+    elif mood in ('doubt','mad','gasp') and op<.1:p('M-23 5 Q-3 0 25 5',None,4.3)
     elif mood in ('smug','calm','wow') and op<.1:
         p('M-30 -4 Q-22 6 24 0 L32 -5 M-29 -5 L-29 0 M32 -6 L33 0',None,3.3)
         p('M-12 14 Q0 9 14 14 Q0 12 -12 14',K)

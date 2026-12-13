@@ -26,10 +26,27 @@ def advance(f,keys):
         if f<=b:return fade(plate(a),plate(b),(f-a)/(b-a))
     return plate(keys[-1])
 def shutter(f):
-    # interpolate the moving bottom rail only; preserve stationary details.
-    keys=[440,443,446,451,456,461,470]
-    if f<446:return advance(f,keys[:2])
-    return advance(f,keys[2:])
+    if f<446:
+        # The near plane is oblique. Hold through the press, move the edge upward.
+        a=plate(440);b=plate(443)
+        q=ease((f-440)/3)
+        if q in (0,1):return a if q==0 else b
+        im=a.copy()
+        for x in range(0,705,2):
+            y=int(1289+x*.661-q*87)
+            im.paste(b.crop((x,y,x+2,1920)),(x,y))
+        return im
+    # Measure edge heights on the left jamb of each Cycles key. No whole-plate dissolve.
+    rails=[(446,1054),(451,1023),(456,985),(461,946),(470,877)]
+    if f>=470:return plate(470)
+    for (a,ya),(b,yb) in zip(rails,rails[1:]):
+        if a<=f<b:
+            if f==a:return plate(a)
+            y=round(mix(ya,yb,(f-a)/(b-a)))
+            im=plate(b).copy()
+            im.paste(plate(a).crop((0,0,1080,y-3)),(0,0))
+            im.paste(plate(a).crop((0,ya-3,1080,ya)),(0,y-3))
+            return im
 def backdrop(f):
     if f<=11:return pan(plate(7),1.011+.027*ease(f/11),0,0)
     if f<=35:return plate(24)
@@ -44,7 +61,7 @@ def backdrop(f):
     if f<=117:return plate(100)
     if f<=184:
         a=pan(plate(135),1+.048*ease((f-118)/32))
-        t=ease((f-141)/20)
+        t=ease((f-151)/10)
         if f<141:return a
         b=plate(175 if f<=180 else f)
         return fade(a,b,t)
@@ -76,25 +93,26 @@ def opening(f):
     elif f<=53:rear(f)
     elif f<=68:
         t=f-54
-        actor(274,437+4*sin(t*.51),1.12,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),gesture=key(t,(0,-.75),(4,.62),(10,.38),(14,.47)))
+        actor(274,430+4*sin(t*.51),1.147,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),arms=[((-171,219+9*cos(t*.51)),(-165,96+30*cos(t*.53)),'palm',-.33-.4*sin(t*.43)),((123,265),(154,405),'hang',-.1)])
     elif f<=85:
-        actor(93+59*ease((f-69)/10),563,.705,f,'back','back',tilt=-.099,arms=[((-145,242),(-124,185),None,0),((163,209),(87,117),'grip',-.4)])
+        actor(93+59*ease((f-69)/10),618,.624,f,'back','back',tilt=-.099,arms=[((-145,242),(-124,185),None,0),((163,209),(87,117),'grip',-.4)])
     elif f<=117:
         t=f-86;u=ease((t-19)/12)
-        actor(282,453+4*sin(.21*t),.951-.07*ease(t/32),f,'cross' if t<4 else 'shrug','shut' if t<6 else 'doubt' if t>23 else 'squint',say(f),turn=-.59+.17*cos(t*.21),tilt=.048*sin(.215*t),blink=blink(t,17),gesture=key(t,(0,-.22),(7,.65),(18,.26),(24,.68),(30,.33)),nod=-u*5)
+        actor(284,453+4*sin(.21*t),.951-.07*ease(t/32),f,'cross' if t<4 else 'shrug','shut' if t<6 else 'doubt' if t>23 else 'squint',say(f),turn=-.59+.17*cos(t*.21),tilt=.048*sin(.215*t),blink=blink(t,17),gesture=key(t,(0,-.22),(7,.65),(18,.26),(24,.68),(30,.33)),nod=-u*5)
     elif 141<=f<=184:
-        z=.919+(f-141)*.00212
-        actor(263,431,z,f,'idle','wow' if f<168 else 'beam',say(f),turn=.016*sin(.21*f),tilt=.017*sin(.19*f),look=key(f,(141,-.71),(150,-.52),(155,.91),(163,0)),brow=1.28*sin(.31*f),blink=blink(f,161,176))
+        z=.937+(f-141)*.00212
+        actor(263,431,z,f,'idle','beam',(.19 if f<161 else .54*say(f)),turn=.016*sin(.21*f),tilt=.017*sin(.19*f),look=key(f,(141,-.71),(150,-.52),(155,.91),(163,0)),brow=1.28*sin(.31*f),blink=blink(f,161,176))
     elif f>=185:
-        q=ease((f-185)/5);v=ease((f-190)/4)
-        arms=[((i*(113+21*v),264),(i*(125+30*v),356-56*q+112*v),'grip' if v<.6 else 'hang',pi if v<.6 else 0) for i in [-1,1]]
-        actor(269,438+9*sin(f*1.1)*(1-v),1.049,f,'idle','effort' if f<195 else 'doubt',0,tilt=.037*sin(f*.62),arms=arms,nod=-8*ease((f-196)/3))
+        v=key(f,(185,0),(190,.18),(192,.65),(195,1),(199,0))
+        z=key(f,(185,.90),(190,.90),(193,1.15),(195,1.32),(197,1.06),(199,1.035))
+        arms=[((i*(117+10*v),244),(i*(152-8*v),311+68*v+18*sin(1.16*f)*i),'hang',-.11*i) for i in [-1,1]]
+        actor(267,442-28*v+7*sin(f*1.1),z,f,'idle','effort' if f<197 else 'doubt',0,tilt=.015*sin(f*.62),arms=arms,nod=-8*ease((f-196)/3))
 def wide(f):
     z=ease((f-414)/14)
-    shadow(286,785,79)
-    p('M213 780 L284 780 385 960 345 960Z','15141839')
-    actor(261,463+6*sin(f*.43),.369,f,'shrug' if f>422 else 'ask','squint',say(f),turn=-.41,tilt=.16-.15*z,gesture=.3+z*.21,g=True)
-    actor(106,533,.412,f,'back','back',tilt=-.27,lean=-.3)
+    shadow(294,723,66)
+    p('M248 716 L315 716 465 960 396 960Z','15141839')
+    actor(293,453+5*sin(f*.43),.315,f,'shrug' if f>422 else 'ask','squint',say(f),turn=-.41,tilt=.16-.15*z,gesture=.3+z*.21,g=True)
+    actor(24,492,.35,f,'back','back',tilt=-.27,lean=-.3)
 def remote(f):
     t=f-433;v=ease((t-4)/3)
     x=407;y=419
@@ -110,12 +128,12 @@ def cast(f):
     if f<=199:opening(f)
     elif 249<=f<=262:kneel(f)
     elif 263<=f<=366:redmontage(f)
-    elif 367<=f<=413:duo(f)
+    elif 367<=f<=413:duo(f,say(f))
     elif 414<=f<=432:wide(f)
     elif 433<=f<=445:remote(f)
     elif 446<=f<=475:
-        x=508+(f-446)*.93;shadow(x,600,39)
-        actor(x,398,.226,f,'offer' if f<=451 else 'idle','smug',turn=-.36,tilt=-.07)
+        x=508+(f-446)*.93;shadow(x,582,39)
+        actor(x,390,.226,f,'offer' if f<=451 else 'idle','smug',turn=-.36,tilt=-.07)
     elif 506<=f<=531:
         for i in [0,1]:
             x=243+i*38;shadow(x,545,19)
@@ -130,7 +148,7 @@ def compose(f):
         alpha=fg.getchannel('A')
         if 141<=f<=161:
             fg.save('aux/F%04d-ink.png'%f)
-            alpha=alpha.point(lambda x:int(x*ease((f-141)/20)))
+            alpha=alpha.point(lambda x:int(x*sat((f-140)/10)))
         if 186<=f<=192:alpha.save('aux/F%04d-matte.png'%f)
         if 367<=f<=445 or 582<=f<=599:
             sh=alpha.point(lambda v:int(v*.245)).filter(ImageFilter.GaussianBlur(14))
@@ -142,13 +160,16 @@ def compose(f):
         im.paste(fg,(0,0),alpha)
     if 335<=f<=345:
         if f<=338:
-            d=ImageDraw.Draw(im);d.polygon([(0,568),(1080,580),(1080,628),(0,617)],fill='#4b4947');d.line((0,569,1080,581),fill='#aba5a2',width=5)
+            im.paste(plate(336).crop((80,580,919,626)),(80,580))
         im=glow(im,.31 if f<340 else .096)
+    if 286<=f<=289:
+        d=ImageDraw.Draw(im)
+        for x in (454,522):d.line((x,632,x,714),fill='#28241c',width=5)
     if 359<=f<=367:im=glow(im,key(f,(359,.17),(362,1),(363,1),(367,.4),(368,0)))
     if 589<=f<=597:
         q=im.convert('L').point(lambda i: 226 if i>107 else 12)
-        if f in (589,590,591,595,596,597):q=ImageChops.invert(q)
-        im=fade(im,q.convert('RGB'),.81)
+        if f<=592:q=ImageChops.invert(q)
+        im=fade(im,q.convert('RGB'),.97 if f<=594 else .97*(598-f)/4)
     return titlecard(im,"GUY'S DREAM HOUSE:",caption(f))
 if __name__=='__main__':
     assert os.environ.get('GITHUB_ACTIONS')

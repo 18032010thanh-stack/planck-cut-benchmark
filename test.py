@@ -5,8 +5,8 @@ def close(f):
     t=f-12
     actor(306+7*sin(f*.23),450+key(t,(0,-7),(7,0),(14,-9),(22,-3)),1.117,f,'cross','doubt' if t<3 else 'shut',mouth(t) if 3<=t<=14 else 0,turn=-.28,tilt=.08+.055*sin(t*.26),brow=2)
 def rear(f):
-    x=37+3.1*(f-36);s=.79-.014*(f-36)
-    actor(x,414+5.7*(f-36),s,f,'back','back',tilt=-.082,arms=[((-143,235),(-148,265),None,0),((170,192),(115,134),None,0)])
+    x=60+2.1*(f-36);s=.755-.011*(f-36)
+    actor(x,478+9.1*(f-36),s,f,'back','back',tilt=-.082,arms=[((-143,235),(-148,265),None,0),((137,181),(93,141),None,0)])
 if __name__=='__main__':
     assert os.environ.get('GITHUB_ACTIONS')
     os.makedirs('proof',exist_ok=True)
