@@ -53,6 +53,26 @@ def collect(plan, film, roots):
     return ordered
 
 
+def native_decode_delay(chunks):
+    """Read the largest native H.264 reorder delay without decoding pixels."""
+    delay = 0
+    for chunk in chunks:
+        stream = json.loads(subprocess.check_output([
+            'ffprobe', '-v', 'error', '-select_streams', 'v:0',
+            '-show_entries', 'stream=codec_name,has_b_frames,time_base',
+            '-of', 'json', str(chunk['video'])]))['streams'][0]
+        assert stream['codec_name'] == 'h264', 'Unexpected native video codec'
+        assert (Fraction(1, 60) / Fraction(stream['time_base'])).denominator == 1
+        delay = max(delay, int(stream['has_b_frames']))
+    return delay
+
+
+def decode_clock_filter(delay):
+    # Short final/stage chunks can have fewer B frames. Preserve presentation
+    # timestamps and payloads while giving all packets one uniform decode clock.
+    return f'setts=pts=PTS:dts=N/(60*TB)-{delay}/(60*TB):duration=1/(60*TB)'
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--plan', type=Path, required=True)
@@ -65,6 +85,7 @@ def main():
     assert plan['config']['stage'] == 'production' and not plan.get('diagnostic_only'), 'Final assembly requires a production plan'
     assert plan['config']['quality']['resolution_percentage'] == 100, 'Diagnostic images cannot become final output'
     chunks = collect(plan, a.film, a.cache)
+    decode_delay = native_decode_delay(chunks)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     concat = a.out.with_suffix('.concat.txt')
     def quote(path):
@@ -90,7 +111,8 @@ def main():
     expected = cfg['films'][a.film]['total_frames']
     # The input chunks already have exact checked video coverage. Preserve the
     # entire supplied audio track, including its short original tail after video.
-    cmd += ['-c:v', 'copy', '-movflags', '+faststart', str(a.out)]
+    cmd += ['-c:v', 'copy', '-bsf:v', decode_clock_filter(decode_delay),
+            '-movflags', '+faststart', str(a.out)]
     subprocess.run(cmd, check=True, timeout=600)
     probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-show_streams',
                                                '-show_format', '-of', 'json', str(a.out)]))
@@ -99,13 +121,29 @@ def main():
     assert [video['width'], video['height']] == cfg['size']
     n, d = map(int, video['avg_frame_rate'].split('/'))
     assert n / d == cfg['fps']
-    subprocess.run(['ffmpeg', '-v', 'error', '-i', str(a.out), '-f', 'null', '-'], check=True, timeout=600)
+    packets = json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_packets',
+        '-show_entries', 'packet=pts,dts,duration', '-of', 'json',
+        str(a.out)]))['packets']
+    base = Fraction(video['time_base'])
+    assert len(packets) == expected
+    assert sorted(Fraction(int(row['pts'])) * base for row in packets) == [
+        Fraction(i, 60) for i in range(expected)], 'Final video PTS changed'
+    assert all(Fraction(int(row['dts'])) * base == Fraction(i - decode_delay, 60)
+               and Fraction(int(row['duration'])) * base == Fraction(1, 60)
+               and int(row['dts']) <= int(row['pts'])
+               for i, row in enumerate(packets)), 'Final decode clock invalid'
+    subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', str(a.out), '-f', 'null', '-'], check=True, timeout=600)
     result = {'schema': 'planck-fruit-delivery/1', 'film': a.film, 'technical_status': 'PASS',
               'visual_status': 'NOT_REVIEWED', 'pixel_key': plan['pixel_key'], 'video_key': plan['video_key'],
               'frames': expected, 'fps': cfg['fps'], 'video_duration_seconds': expected / cfg['fps'],
               'chunks': [{k: str(v) if isinstance(v, Path) else v for k, v in x.items() if k != 'frames'} for x in chunks],
               'audio_source_sha256': sha(a.audio_source) if a.audio_source else None,
               'audio_policy': 'Copy the complete supplied track without truncating its original tail' if a.audio_source else 'No audio supplied',
+              'all_pts_exact_i_over_60': True,
+              'dts_normalization': {'method': 'packet timestamps only; preserve PTS',
+                                    'decode_delay_frames': decode_delay,
+                                    'all_dts_uniform_60fps': True},
               'file_sha256': sha(a.out), 'bytes': a.out.stat().st_size, 'probe': probe, 'mux_argv': cmd}
     a.out.with_suffix('.receipt.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'film': a.film, 'frames': expected, 'technical_status': 'PASS',

@@ -73,6 +73,20 @@ def main():
     assert plan['config']['fps'] == 60 and plan['config']['quality']['resolution_percentage'] == 100
     assert 0 <= args.start <= args.end < plan['config']['films'][args.film]['total_frames']
     chunks, runtime = collect(plan, args.film, args.start, args.end, args.cache)
+    # Very short x264 chunks can use fewer B frames than their neighbours.
+    # Their independent DTS offsets would leave a decode-clock gap at concat
+    # boundaries even when every presentation timestamp is already exact.
+    # Use the largest native reorder delay while preserving original PTS and
+    # compressed payloads. This changes timestamps only, never encoded pixels.
+    decode_delay = 0
+    for row in chunks:
+        info = json.loads(subprocess.check_output([
+            'ffprobe', '-v', 'error', '-select_streams', 'v:0',
+            '-show_entries', 'stream=codec_name,has_b_frames,time_base',
+            '-of', 'json', row['video']]))['streams'][0]
+        assert info['codec_name'] == 'h264', 'Unexpected native video codec'
+        assert (Fraction(1, 60) / Fraction(info['time_base'])).denominator == 1
+        decode_delay = max(decode_delay, int(info['has_b_frames']))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     concat = args.out.with_suffix('.concat.txt')
     entries = []
@@ -88,7 +102,9 @@ def main():
     concat.write_text(''.join(entries))
     command = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat',
                '-safe', '0', '-i', str(concat), '-map', '0:v:0', '-an', '-c:v',
-               'copy', '-movflags', '+faststart', str(args.out)]
+               'copy', '-bsf:v',
+               f'setts=pts=PTS:dts=N/(60*TB)-{decode_delay}/(60*TB):duration=1/(60*TB)',
+               '-movflags', '+faststart', str(args.out)]
     subprocess.run(command, check=True, timeout=600)
     probe = json.loads(subprocess.check_output([
         'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_frames',
@@ -104,6 +120,15 @@ def main():
     time_base = Fraction(video['time_base'])
     assert all(int(frame['best_effort_timestamp']) * time_base == Fraction(i, 60)
                for i, frame in enumerate(frames)), 'Nonexact60fps review timestamps'
+    packets = json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_packets',
+        '-show_entries', 'packet=pts,dts,duration', '-of', 'json',
+        str(args.out)]))['packets']
+    assert len(packets) == expected
+    assert all(int(packet['dts']) * time_base == Fraction(i - decode_delay, 60)
+               and int(packet['duration']) * time_base == Fraction(1, 60)
+               and int(packet['dts']) <= int(packet['pts'])
+               for i, packet in enumerate(packets)), 'Invalid native decode clock'
     subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', str(args.out),
                     '-f', 'null', '-'], check=True, timeout=600)
     receipt = {'schema': 'planck-fruit-motion-review/1', 'technical_status': 'PASS',
@@ -114,6 +139,9 @@ def main():
                'source_key': plan['source_key'], 'runtime_identity': runtime,
                'chunks': chunks, 'assembly': 'streamcopy; no re-encode or local rendering',
                'all_pts_exact_i_over_60': True, 'strict_decode': 'PASS',
+               'dts_normalization': {'method': 'packet timestamps only; preserve PTS',
+                                     'decode_delay_frames': decode_delay,
+                                     'all_dts_uniform_60fps': True},
                'path': str(args.out.resolve()), 'bytes': args.out.stat().st_size,
                'sha256': sha(args.out)}
     args.out.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
