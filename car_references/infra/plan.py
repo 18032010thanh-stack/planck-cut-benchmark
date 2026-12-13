@@ -88,7 +88,9 @@ def make_plan(request_path: Path) -> dict:
         if path.is_file() and path.suffix in {".py", ".json", ".md"}
         and "__pycache__" not in path.parts and "assets" not in path.relative_to(ROOT / "car_references").parts
     )
-    source_paths += [ROOT / "car_references/infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path]
+    source_paths += [ROOT / "car_references/infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path,
+                    ROOT / "shared/fonts/FONT_MANIFEST.json", ROOT / "shared/fonts/LuckiestGuy-Regular.ttf",
+                    ROOT / "shared/fonts/Montserrat_700Bold.ttf"]
     source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
     decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
     decoder_paths += sorted((ROOT / "shared/tools/vendor").glob("*"))

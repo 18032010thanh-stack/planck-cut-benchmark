@@ -11,7 +11,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 from . import common
 from .vehicle import build_vehicle, set_detached_wheel_motion
@@ -22,6 +22,9 @@ FPS = 24
 FRAME_COUNT = 623
 TITLE = 'SELLING YOUR FIRST CAR:'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
+PHONE_ROAD_BLEND_WEIGHTS = {143:.10,144:.25,145:.44,146:.63,147:.80,148:.93}
+WHITE_CABIN_OPACITY = {393:.55,394:.20,395:.035}
+TITLE_OCCLUDER_PASS_INDEX = 1901
 BLACK_FRAMES = {186,187,201,218,233,247,248,262,263,277,278,291,292,333,334}
 SHOT_ROWS = [
     (1,0,14,'lookout','clean'), (2,15,35,'lookout','clean'),
@@ -62,14 +65,34 @@ def _point_with_car(point, position, yaw):
             position[1]+x*math.sin(yaw)+y*math.cos(yaw),position[2]+z)
 
 
-def _camera(location, target, lens, roll=0., focus=None):
-    obj = common.camera(location,target,lens=lens,roll=roll,focus=focus)
+def _camera(location, target, lens, roll=0., focus=None, shift_y=0.):
+    obj = common.camera(location,target,lens=lens,roll=0.,focus=focus)
+    # Right multiplication rotates the camera's local optical Z axis.  An
+    # Euler-axis helper is ambiguous at the strongly pitched campus view;
+    # the projection fit uses this exact local-axis quaternion convention.
+    if roll:
+        obj.rotation_euler=(obj.rotation_euler.to_quaternion() @
+                            Quaternion((0.,0.,1.),roll)).to_euler()
     # An explicit portrait gate makes the millimetre estimates meaningful.
     # Common overlay helpers derive their positions from this exact gate.
     obj.data.sensor_fit = 'VERTICAL'
     obj.data.sensor_height = 36.
+    obj.data.shift_x = 0.
+    obj.data.shift_y = shift_y
+    obj['optical_axis_roll_radians']=roll
     obj['calibration_status'] = 'INITIAL_HYPOTHESIS_PENDING_REFERENCE_QA'
     return obj
+
+
+def _departure_pose(progress):
+    """One analytic path shared by the car, wheel traces and smoke births."""
+    travel=.72+35*progress*progress
+    return (-7.5*_ease(progress),-travel,0),-1.22*math.sin(progress*math.pi),travel
+
+
+def _departure_rear_emitter(progress):
+    position,yaw,_=_departure_pose(progress)
+    return _point_with_car((0,1.35,.07),position,yaw)
 
 
 def _shot(frame):
@@ -151,9 +174,36 @@ def _phone(cam, progress, sold=False, rise=1.):
     return info
 
 
-def _camera_plane(cam,name,distance,color,emission=1):
-    return common._overlay_rect(cam,name,.5,.5,1.05,1.05,
-                               common.mat(name+' material',color,1,emission=emission),distance)
+def _camera_plane(cam,name,distance,color,emission=1,opacity=1):
+    """One camera-only emissive quad, not a two-sided translucent box.
+
+    A single face is necessary: two box surfaces would apply opacity twice.
+    The transition field must neither light the car nor appear in its glass.
+    """
+    material=bpy.data.materials.new(name+' material');material.use_nodes=True
+    nodes,links=material.node_tree.nodes,material.node_tree.links;nodes.clear()
+    output=nodes.new('ShaderNodeOutputMaterial')
+    transparent=nodes.new('ShaderNodeBsdfTransparent')
+    surface=nodes.new('ShaderNodeEmission')
+    surface.inputs['Color'].default_value=(*color[:3],1)
+    surface.inputs['Strength'].default_value=emission
+    mix=nodes.new('ShaderNodeMixShader');mix.inputs[0].default_value=_clamp(opacity)
+    links.new(transparent.outputs[0],mix.inputs[1])
+    links.new(surface.outputs[0],mix.inputs[2])
+    links.new(mix.outputs[0],output.inputs['Surface'])
+    width,height=common._view_dimensions(cam,distance)
+    half_w,half_h=width*.525,height*.525
+    mesh=bpy.data.meshes.new(name+' quad')
+    mesh.from_pydata([(-half_w,-half_h,0),(half_w,-half_h,0),
+                      (half_w,half_h,0),(-half_w,half_h,0)],[],[(0,1,2,3)])
+    mesh.update();mesh.materials.append(material)
+    ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob)
+    ob.parent=cam;ob.location=(0,0,-distance)
+    ob.visible_shadow=False;ob.visible_diffuse=False;ob.visible_glossy=False
+    ob.visible_transmission=False;ob.visible_volume_scatter=False
+    ob['transition_opacity']=_clamp(opacity)
+    ob['reference_composite_role']='behind_currency_camera_only_field'
+    return ob
 
 
 def _banknote_material():
@@ -165,10 +215,13 @@ def _money_burst(cam, frame):
         return []
     age=(frame-383)/19.
     material=_banknote_material()
-    rng=random.Random(382553)
     result=[]
     for i in range(38):
-        delay=rng.uniform(0,.24)
+        # Per-note random streams keep each trajectory continuous when other
+        # notes become visible.  A shared stream with conditional skips made
+        # existing notes jump to different random positions at later frames.
+        rng=random.Random(382553+i*104729)
+        delay=rng.uniform(0,.24) if i>=5 else 0.
         p=_clamp((age-delay)/max(.01,1-delay))
         if age < delay:
             continue
@@ -199,6 +252,9 @@ def _money_burst(cam, frame):
         ob.rotation_euler=(rng.uniform(-.5,.5)*p,rng.uniform(-.5,.5)*p,rng.uniform(-math.pi,math.pi)+p*(i%5-2))
         ob.visible_shadow=False
         ob['deterministic_seed']=382553
+        ob['note_id']=i
+        ob['reference_composite_role']='foreground_above_title'
+        ob.pass_index=TITLE_OCCLUDER_PASS_INDEX
         result.append(ob)
     return result
 
@@ -208,14 +264,25 @@ def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
         extras[name]=_interaction(name,local,shot_id,start,end,vehicle['root'])
 
 
-def build_scene(frame, width=1080, height=1920, samples=64):
+def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     frame=int(frame)
     if not 0 <= frame < FRAME_COUNT:
         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
-    row=_shot(frame)
+    if shot_override is not None:
+        if type(shot_override) is not int or shot_override not in {7,8}:
+            raise ValueError('Only shot_override=7 or 8 is supported for the phone/road transition')
+        if frame not in PHONE_ROAD_BLEND_WEIGHTS:
+            raise ValueError('Shot override is only defined at absolute reference frames143..148')
+        row=next(row for row in SHOT_ROWS if row[0]==shot_override)
+    else:
+        row=_shot(frame)
     shot,start,end,environment,state=row
     shot_id=f'V01_S{shot:02d}'
-    u=_clamp((frame-start)/max(1,end-start))
+    raw_progress=(frame-start)/max(1,end-start)
+    # Alternate transition components continue their native motion at the
+    # requested absolute frame.  In particular, outgoing S07 is not F143 held
+    # still, and incoming S08 can be evaluated one frame before its cut.
+    u=raw_progress if shot_override is not None else _clamp(raw_progress)
     scene=common.clear_scene(width,height,samples)
     scene.frame_set(frame)
     scene['reference_sha256']=REFERENCE_SHA256
@@ -232,6 +299,26 @@ def build_scene(frame, width=1080, height=1920, samples=64):
              'characters_included':False,'frame_independent':True,
              'pending_quality_items':['camera_and_asset_reference_comparison',
                                       'interaction_contact_qa','complete_environment_motion_qa']}
+    if shot_override is not None:
+        receipt['transition_component']={
+            'shot_override':shot_override,'absolute_reference_frame':frame,
+            'evaluation_progress':raw_progress,'native_shot_range':[start,end],
+            'transition_evaluation_range':[143,148],
+            'motion_basis':'CONTINUOUS_ABSOLUTE_FRAME_EVALUATION_NOT_HELD_STILL',
+        }
+        scene['transition_component_shot_override']=shot_override
+    elif frame in PHONE_ROAD_BLEND_WEIGHTS:
+        receipt['transition_recipe']={
+            'type':'crossfade','range':[143,148],
+            'from_shot':'V01_S07','to_shot':'V01_S08',
+            'from_shot_override':7,'to_shot_override':8,
+            'alpha':PHONE_ROAD_BLEND_WEIGHTS[frame],
+            'weights_by_frame':{str(k):v for k,v in PHONE_ROAD_BLEND_WEIGHTS.items()},
+            'weight_status':'CANDIDATE_PENDING_REFERENCE_QA',
+            'weight_basis':'EXPLICIT_INITIAL_FIT_NOT_MEASURED_SIMILARITY',
+            'requires_final_composite':True,
+        }
+        receipt['pending_quality_items'].append('S07_S08_crossfade_same_frame_composite_qa')
     if frame in BLACK_FRAMES:
         common.setup_lighting('night')
         for node in scene.world.node_tree.nodes:
@@ -251,7 +338,7 @@ def build_scene(frame, width=1080, height=1920, samples=64):
           'campus':'day','city_sale':'day'}.get(environment,'golden')
     common.setup_lighting(mode,progress=u if environment=='beach' else 0)
     position=(0.,0.,0.);yaw=0.;spin=0.;steer=0.
-    camera_location=(0,-7,1.0);target=(0,0,1.3);lens=40.;roll=0.;focus=None
+    camera_location=(0,-7,1.0);target=(0,0,1.3);lens=40.;roll=0.;focus=None;shift_y=0.
     extras={}
     smoke=[]
     if shot==1:
@@ -263,7 +350,9 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     elif shot==3:
         camera_location=(-3.15,-3.62,.77);target=(.05,-1.10,1.15);lens=35
     elif shot==4:
-        camera_location=(-2.48,-1.10,1.12);target=(.20,-1.88,1.30);lens=37
+        # R03 correction: front wheel centre/bottom and side vent are fitted
+        # together, preserving the observed oblique wheel ellipse.
+        camera_location=(-2.371,.177,1.209);target=(-.459,-1.492,1.039);lens=37
     elif shot in {5,7,17,18}:
         # R01 F101: the negative-X camera mirrored the observed front/side
         # ordering and put the car ~250 reference pixels too low.  Projecting
@@ -279,25 +368,20 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         elif shot==17 and frame>=355:
             lens=_lerp(41,52,_clamp((frame-354)/4))
     elif shot==6:
-        camera_location=(-2.25,-4.85,1.52);target=(-2.0,-3.2,1.47);lens=57;focus=1.68
+        camera_location=(-1.60,-1.90,1.48);target=(-.10,-3.20,1.37);lens=57;focus=1.99
     elif shot==8:
         travel=19*u
         position=(.25*math.sin(u*math.pi*2),8-travel,0)
         yaw=.045*math.sin(u*math.pi*2+.4);spin=travel/.3208
         steer=.035*math.sin(u*math.pi*2+.7)
-        camera_location=_add(position,(-1.0,-7.0,1.05));target=_add(position,(0,0,1.25))
-        lens=38;roll=.028*math.sin(u*math.pi*2+.5)
-        if frame <=148:
-            receipt['transition_recipe']={'type':'crossfade','range':[143,148],
-                'from_shot':'V01_S07','to_shot':'V01_S08',
-                'alpha':_clamp((frame-143)/5),'requires_final_composite':True}
-            receipt['pending_quality_items'].append('S07_S08_crossfade_composite')
+        camera_location=_add(position,(2.56,-7.97,1.14));target=_add(position,(-.256,-.261,.878))
+        lens=38;roll=-.060+.008*math.sin(u*math.pi*2+.5)
     elif shot==9:
-        camera_location=(4.8,-6.7,2.05);target=(0,0,1.22);lens=38
+        camera_location=(3.992,-6.973,1.463);target=(.205,-1.122,.508);lens=38
     elif shot==10:
         camera_location=(-1.65,-3.3,1.4);target=(-.12,-1.26,.98);lens=34
     elif shot==11:
-        camera_location=(-4.65,-5.55,1.43);target=(0,-.05,1.25);lens=35
+        camera_location=(-5.1,-6.1,1.52);target=(.2,-.15,.92);lens=35
     elif shot==12:
         # R01 F242 wheel centre was (915,1624), diameter ~650x675 px.  Using
         # the known detached-wheel centre/radius, this pose projects it to
@@ -306,29 +390,34 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         camera_location=(-3.249,-1.05,.60);target=(-.70,-1.640,.310);lens=35
     elif shot==13:
         progress=_ease(u)
-        position=(.38*progress,.5-1.15*progress,0)
-        yaw=1.12*progress;spin=15*u;steer=.28*math.sin(u*math.pi)
-        camera_location=(7.5,1.0,.48);target=(0,-1.7,1.03);lens=32
+        position=(.85*progress,2.0-2.2*_ease(u/.70),0)
+        yaw=1.55*progress;spin=15*u;steer=.28*math.sin(u*math.pi)
+        camera_location=(10.2,1.0,.22);target=(.2,0,.83);lens=35
         smoke.append((_point_with_car((0,1.5,.1),position,yaw),u,max(.05,u)*1.0))
     elif shot==14:
         position=(0,-.18*u,0);spin=.18*u/.3208
-        camera_location=(0,-6.25-.18*u,1.15);target=(0,-.18*u,1.44);lens=43
+        camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
     elif shot==15:
-        camera_location=(3.65,-6.45,1.48);target=(.60,-.18,1.43);lens=34;roll=-.018
+        # F285 vertical corner (27,939)->(189,484) constrains a strong
+        # upward wide-angle view.  A car-only 34mm fit could not reproduce
+        # that convergence.  These values also fit lamps/roof, with the
+        # partly character-occluded wheel given lower confidence.
+        camera_location=(1.6206,-5.1583,1.238)
+        target=(-.1804,-.3868,3.0857);lens=18;roll=.1994;shift_y=-.1909
     elif shot==16:
         position=(-.90,0,0)
-        camera_location=(.2,5.9,1.10);target=(.2,0,1.30);lens=43
+        camera_location=(.2,5.5,1.0);target=(-.05,0,.80);lens=43
     elif shot==19:
         # R02 was in front of the windshield.  At passenger x=-.5, the
         # source glass is around y=-.53,z=1.14.  This moves the camera into
         # the cabin instead of looking through reflective exterior glass.
-        camera_location=(-.48,-.50,1.09);target=(.36,-.15,1.01);lens=24
+        camera_location=(-.48,-.50,1.09);target=(.36,-.23,1.00);lens=24
     elif shot==20:
-        camera_location=(4.2,-2.28,2.08);target=(.55,-.12,1.16);lens=41
+        camera_location=(2.544,-1.7477,1.651);target=(.7145,.1494,.9784);lens=41
     elif shot==21:
         # Lower inside-cabin close-up: owner seen through the far window,
         # roof/header above, steering rim at the right edge (F466 evidence).
-        camera_location=(-.35,-.20,.95);target=(2.1,-.20,1.58);lens=28
+        camera_location=(-.35,-.20,.85);target=(2.1,-.20,1.48);lens=28
     elif shot==22:
         moving=_ease((frame-490)/9)
         travel=.72*moving
@@ -338,12 +427,11 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         # Observed departure is a broad slide out into the road, not a
         # straight forward move.  Directly authored yaw intentionally leads
         # the path during the tire-smoke moment; no physical sim is assumed.
-        travel=.72+35*u*u
-        position=(-7.5*_ease(u),-travel,0)
-        yaw=-1.22*math.sin(u*math.pi);spin=travel/.3208;steer=-.22*math.sin(u*math.pi)
+        position,yaw,travel=_departure_pose(u)
+        spin=travel/.3208;steer=-.22*math.sin(u*math.pi)
         camera_location=(2.65,3.45,2.30);target=(-4.2,-14,1.10);lens=32
-        smoke.append((_point_with_car((0,1.35,.07),position,yaw),u,1.2))
-        smoke.append(((.5,-1.2,.07),u,.9*(1-.40*u)))
+        smoke.append((_departure_rear_emitter(u),u,.72,_departure_rear_emitter))
+        smoke.append(((.5,-1.2,.07),u,.30*(1-.40*u)))
     elif shot==24:
         reaction=tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))
         camera_location=_add(reaction,(0,-3.70+.55*u,1.45));target=_add(reaction,(0,0,1.35));lens=43
@@ -374,21 +462,24 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         extras['wheel_grip_L']=_interaction('wheel_grip_L',(local_x,local_y-.13,.60),shot_id,start,end,vehicle['root'])
         extras['wheel_grip_R']=_interaction('wheel_grip_R',(local_x,local_y+.13,.60),shot_id,start,end,vehicle['root'])
         extras['wheel_work_bend']=_interaction('wheel_work_bend',(-1.55,-2.1,0),shot_id,start,end)
-    cam=_camera(camera_location,target,lens,roll,focus)
+    cam=_camera(camera_location,target,lens,roll,focus,shift_y)
     if shot in {19,21}:
         cam.data.clip_start=.006
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
-    for origin,age,strength in smoke:
-        common.add_smoke(origin,age,strength)
+    for emission in smoke:
+        origin,age,strength=emission[:3]
+        if len(emission)==4:
+            common.add_smoke(origin,age,strength,origin_at_phase=emission[3])
+        else:
+            common.add_smoke(origin,age,strength)
     if shot==23:
         rubber=common.mat('Reference departure skid rubber',(.018,.019,.018),.95)
         for x in [-.74,.74]:
             points=[]
             for i in range(18):
                 t=u*i/17
-                path=(-7.5*_ease(t),-(.72+35*t*t),0)
-                points.append(_point_with_car((x,1.25,.008),path,
-                                               -1.22*math.sin(t*math.pi)))
+                path,path_yaw,_=_departure_pose(t)
+                points.append(_point_with_car((x,1.25,.008),path,path_yaw))
             if u>0:
                 common.path_curve('Departure tire trace',points,.027,rubber)
     if shot==24:
@@ -400,7 +491,7 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     # Structural placement only: none of these empties render.
     for name,position_extra in [
         ('front_bumper_owner_path',(-.1,-3.15,0)),
-        ('photo_crouch',(-2.25,-3.9,0)),
+        ('photo_crouch',(-.10,-3.20,0) if shot==6 else (-2.25,-3.9,0)),
         ('repair_kneel',(-1.45,-1.35,0)),
         ('repair_front_contact',(-.81,-1.47,.43)),
         ('graduation_stand',tuple(location_data.get('graduation_stand',(2.4,-2,0)))),
@@ -437,16 +528,39 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         receipt['phone_screen_render']='REQUIRES_SAME_FRAME_BLENDER_AUXILIARY_PASS'
 
     if 383 <= frame <=402:
-        _money_burst(cam,frame)
+        bills=_money_burst(cam,frame)
         receipt['pending_quality_items'].append('licensed_banknote_burst_reference_motion_qa')
+        if bills:
+            # Finishing must subtract a native note mask from title alpha.
+            # This declares the layer order; it does not claim the driver has
+            # consumed that mask until its finishing receipt proves it.
+            scene['title_occlusion_pass_index']=TITLE_OCCLUDER_PASS_INDEX
+            scene['title_occluder_objects']=json.dumps([ob.name for ob in bills])
+            receipt['title_foreground_occlusion']={
+                'object_index':TITLE_OCCLUDER_PASS_INDEX,
+                'object_names':[ob.name for ob in bills],
+                'required_order':'beauty_then_title_with_alpha_times_one_minus_note_mask',
+                'status':'REQUIRES_NATIVE_INDEX_MASK_CONSUMPTION',
+            }
+            receipt['pending_quality_items'].append('currency_occludes_title_mask_qa')
         if 388 <= frame <=392:
             _camera_plane(cam,'Money transition white field',.51,(1,1,1),1)
+        elif frame in WHITE_CABIN_OPACITY:
+            opacity=WHITE_CABIN_OPACITY[frame]
+            _camera_plane(cam,'Money transition white field',.51,(1,1,1),1,opacity)
+            receipt['white_to_cabin_native_field']={
+                'range':[393,395],'opacity':opacity,
+                'opacity_by_frame':{str(k):v for k,v in WHITE_CABIN_OPACITY.items()},
+                'weight_status':'CANDIDATE_PENDING_REFERENCE_QA',
+                'distance_from_camera_m':.51,
+                'camera_rays_only':True,'currency_in_front':True,
+                'clear_from_reference_frame':396,
+                'requires_final_composite':False,
+            }
+            receipt['pending_quality_items'].append('white_field_display_transform_and_fade_qa')
         if scene.get('auxiliary_exclude_prefixes'):
             prefixes=json.loads(scene['auxiliary_exclude_prefixes'])
             scene['auxiliary_exclude_prefixes']=json.dumps(prefixes+['Money'])
-        if 393<=frame<=397:
-            receipt['transition_recipe']={'type':'white_to_cabin','range':[393,397],
-                'alpha':(frame-393)/4,'requires_final_composite':True}
     fade=_fade_for(frame,row)
     common.set_fade(fade)
     if not 388<=frame<=392:
@@ -457,7 +571,9 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         'wheel_spin_radians':spin,'steer_radians':steer,'axes':'front=-Y,left=+X,up=+Z'} if vehicle else None
     receipt['camera']={'location':list(cam.location),'rotation_euler':list(cam.rotation_euler),
         'lens_mm':cam.data.lens,'sensor_fit':cam.data.sensor_fit,
-        'sensor_height_mm':cam.data.sensor_height,'calibration':'CANDIDATE'}
+        'sensor_height_mm':cam.data.sensor_height,
+        'shift_x':cam.data.shift_x,'shift_y':cam.data.shift_y,
+        'local_optical_axis_roll_radians':roll,'calibration':'CANDIDATE'}
     receipt['fade_factor']=fade
     scene['interaction_manifest']=json.dumps(receipt['interactions'])
     return receipt

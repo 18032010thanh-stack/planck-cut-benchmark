@@ -120,16 +120,15 @@ def _near_wall():
     """Cream wall/grey inset behind the owner in the two cabin views."""
     cream = _stucco('Sale near warm cream wall', (.57,.51,.39), 35, .012)
     plaster = _stucco('Sale near grey inset plaster', (.49,.49,.44), 46, .010)
-    trim = C.mat('Sale near stone window frame', (.58,.56,.47), .86)
-    C.box('Sale owner-side building shell', (6.95,-4.3,2.15), (3.0,16,4.3), plaster)
-    C.box('Sale owner-side cream header', (5.37,-4.3,3.73), (.24,16,.64), cream)
-    for yy in (-11.6,-6.4,-1.2,4.0):
-        C.box('Sale owner-side square pier', (5.34,yy,1.83), (.28,.55,3.66), cream, .012)
-    for yy in (-8.8,-3.7,1.45):
-        C.box('Sale near tall window recess', (5.41,yy,1.60), (.055,1.28,2.30),
-              C.mat('Sale near shaded window', (.17,.19,.19), .45))
-        for yoff in (-.67,.67):
-            C.box('Sale near window edge', (5.32,yy+yoff,1.60), (.14,.10,2.48), trim)
+    # Backprojection of the visible F410 corner (465,67) onto X=5.45.
+    # The old wall extended to Y=3.7 and covered the required upper sky.
+    # Reference F410/F466 show a broad plaster inset, not three dark windows.
+    end_y=1.7723;start_y=-12.3;top=4.616
+    centre_y=(start_y+end_y)/2;span=end_y-start_y
+    C.box('Sale owner-side building shell', (6.95,centre_y,top/2), (3.0,span,top), plaster)
+    C.box('Sale owner-side cream header', (5.37,centre_y,top-.32), (.24,span,.64), cream)
+    for yy in (start_y+.28,end_y-.12):
+        C.box('Sale owner-side square pier', (5.34,yy,top/2), (.28,.55,top), cream, .012)
 
 
 def _tower_exteriors():
@@ -138,7 +137,7 @@ def _tower_exteriors():
                    name='Sale departure white window-grid tower')
     C.import_asset('korean-apartment-tower', (-44,-72,.14), height=71,
                    name='Sale departure distant vertical apartment tower')
-    C.import_asset('office-tower', (-35,63,.14), height=64, yaw=math.pi/2,
+    C.import_asset('office-tower', (-18,110,.14), height=80, yaw=math.pi/2,
                    name='Sale reaction distant white tower')
     C.import_asset('korean-apartment-tower', (12.7,53,.14), height=49, yaw=math.pi/2,
                    name='Sale reaction right light tower')
@@ -148,11 +147,13 @@ def _tower_exteriors():
     C.box('Sale departure teal fascia', (-18.5,-43,8.0), (1.1,25,2.5), teal)
     for y in (-55,-47,-39,-31):
         C.box('Sale tower street columns', (-18.6,y,4.0), (1.3,1.3,8.0), white)
-    C.box('Sale far intersection low building', (-5.4,36.7,2.0), (26,7.0,4.0), white)
-    C.box('Sale far intersection parapet', (-5.4,32.95,3.92), (26,.55,.35), white)
+    # Preserve the visible low building at screen-left while leaving the
+    # street-depth corridor open.  The prior 26m wall closed the whole view.
+    C.box('Sale far intersection low building', (-10.8,61.0,1.9), (20,7.0,3.8), white)
+    C.box('Sale far intersection parapet', (-10.8,57.25,3.72), (20,.55,.35), white)
     glazing = C.mat('Sale distant shaded low windows', (.23,.28,.28), .46)
-    for x in (-16,-12,-8,-4,0,4):
-        C.box('Sale far intersection window', (x,33.12,1.65), (2.6,.05,1.25), glazing)
+    for x in (-18,-14,-10,-6,-2):
+        C.box('Sale far intersection window', (x,57.42,1.65), (2.6,.05,1.25), glazing)
 
 
 def _signal_mast(x, y, height, arm_x, front=True):
@@ -180,9 +181,12 @@ def _palms_and_garden():
     C.palm((-18.2,5.8,.14),height=17.5,yaw=-.8,variety='PWA')
     for i,y in enumerate((-62,-46,-32,-21,18,35,51,67)):
         C.palm((-17.8,y,.14),height=12.0+(i%3)*2.2,yaw=i*.7,variety='PWA')
-    for i,(x,y,h) in enumerate(((3.8,8.5,14.5),(4.4,20,15.1),(4.6,34,13.5),
+    for i,(x,y,h) in enumerate(((4.5,22,15.1),(4.8,38,15.1),(5.1,57,13.5),
                                (2.0,-22,14),(2.0,-42,16),(1.7,-62,13))):
         C.palm((x,y,.14),height=h,yaw=i*.87,variety='PWA')
+    for i,(x,y,h) in enumerate(((-5.8,43,9.8),(-6.4,61,12),
+                               (-7.0,84,11.2),(-7.6,108,11.7))):
+        C.palm((x,y,.14),height=h,yaw=.31+i*.73,variety='PWA')
     tree,objects=C.import_asset('plane-tree',(7.4,12.0,.14),height=10.5,yaw=.4,
                                  name='Sale final broadleaf tree beside hedge')
     C.foliage_materials(objects)
@@ -202,14 +206,14 @@ def _palms_and_garden():
                                       yaw=rng.uniform(-math.pi,math.pi),
                                       name='Sale close lawn tuft patch')
         C.foliage_materials(objects)
-    _signal_mast(1.0,11.0,7.2,-14.5)
-    _signal_mast(-15.7,27.7,6.3,-3.0)
+    _signal_mast(1.0,28.0,7.2,-14.5)
+    _signal_mast(-1.2,51.0,6.3,-8.0)
     _signal_mast(1.0,-25.0,7.1,-14.5,False)
     # Slim white angled sidewalk light beside the hedge, visible at right.
     steel=C.mat('Sale ivory street steel',(.73,.72,.63),.66,.12)
-    C.rod('Sale right sidewalk light',(3.9,6.5,.14),(3.9,6.5,5.5),.075,steel)
-    C.rod('Sale right light angled arm',(3.9,6.5,5.5),(4.7,6.5,6.4),.07,steel)
-    C.box('Sale right light head',(4.72,6.5,6.42),(.48,.21,.10),steel,.025)
+    C.rod('Sale right sidewalk light',(4.1,18.6,.14),(4.1,18.6,3.8),.075,steel)
+    C.rod('Sale right light angled arm',(4.1,18.6,3.8),(4.9,18.6,4.7),.07,steel)
+    C.box('Sale right light head',(4.92,18.6,4.72),(.48,.21,.10),steel,.025)
 
 
 def _traffic(frame):

@@ -1,0 +1,34 @@
+{
+  "stage": "VIDEO_01_ENVIRONMENT_GRAPHICS",
+  "status": "FAIL_ROOT_CAUSE_REPAIRS_REQUIRED",
+  "reference_frames_zero_based": [82,101,114,137,166,195,225,242,258,270,285,329,385,410,438,466,483,515,598],
+  "primary_source_commit": "a4cc3580c144210f3e32872891006dd2574eeb74",
+  "primary_run_id": 49131641317,
+  "primary_run_attempt": 1,
+  "primary_successful_frames": 18,
+  "recovery": {
+    "frame": 466,
+    "source_commit": "023cb6bad710004a9b6f51dca3090b0898e29a40",
+    "run_id": 49132212415,
+    "run_attempt": 1,
+    "status": "TECHNICAL_SUCCESS",
+    "visual_source_unchanged": true,
+    "cause": "Unrelated Microsoft apt feed returned HTTP403 before Blender setup",
+    "repair": "Isolated signed official Ubuntu package sources; recover only missing frame"
+  },
+  "coverage": "19 requested frames downloaded and compared; not a complete film or motion pass",
+  "excluded_from_environment_evaluation": ["2D character pixels", "later character dialogue subtitles"],
+  "findings": [
+    {"id":"ENV03-01","severity":"critical","frames":[258],"cause":"Imported asphalt deck at Z+.6566 and truss corridor quarter-turned; camera below deck/outside rail","repair":"Align native deck to Z0; bridge longitudinal X; fit actual car rotation and moon camera ray"},
+    {"id":"ENV03-02","severity":"major","frames":[82,114,166,195,285,438,466,598],"cause":"Camera fit and generic nearby architecture do not preserve observed scale, orientation or street depth","repair":"Fit car and architectural landmarks; scene-specific native exteriors; actual 18mm shifted upward campus camera rather than tilted buildings"},
+    {"id":"ENV03-03","severity":"major","frames":[101,137],"cause":"HDR environment includes measured 47.99-degree sun while scene needs low sun; actual roughness map median .518 overwrites intended .85","repair":"Camera-only photographic clouds; low native sky and explicit sunlight for lighting; roughness remapped .82-.94"},
+    {"id":"ENV03-04","severity":"major","frames":[137,385],"cause":"AgX display PNG used as phone texture and AgX applied again","repair":"Scene-linear FLOAT32 EXR capture/load/pack; PNG is review-only; validate pixels/header/hash after reopen"},
+    {"id":"ENV03-05","severity":"major","frames":[195,225],"cause":"Fine Noise125 drives 57percent of color mask through narrow bright-beige ramp, creating uniform pale stippling","repair":"Metre-scale broad wear, height-localized lower-body dirt, sparse directional scuffs; fine noise only shallow bump"},
+    {"id":"ENV03-06","severity":"major","frames":[101,242],"cause":"Source16 spokes and shallow face differ from observed20 spokes/deep lip","repair":"Adapt licensed source spoke pair to10 sectors, preserve tires/brakes/rear barrel, explicit fasteners and black center cap"},
+    {"id":"ENV03-07","severity":"major","frames":[270],"cause":"Black sky and isolated neon boxes omit actual blue-hour storefront architecture and warm road illumination","repair":"Dedicated twilight sky, continuous windowed facades, luminous trim and real light spill"},
+    {"id":"ENV03-08","severity":"major","frames":[515,598],"cause":"Dense smoke hides car; modulo-wrapped puffs and current emitter origin cannot preserve historical trail positions","repair":"Deterministic births/lifetimes and analytic emitter history; softer native volume boundary/noise"},
+    {"id":"ENV03-09","severity":"major","frames":[143,144,145,146,147,148,386,394],"cause":"Transition and title/foreground layer order unverified in R03","repair":"Two native shots evaluated at same absolute frame, native note index mask, source-identical post-composite receipts"}
+  ],
+  "acceptance": {"TECHNICAL_FRAME_COVERAGE":true,"VISUAL_PASS":false,"MOTION_PASS":false,"VIDEO_01_ENVIRONMENT_PASS":false,"FINAL_PASS":false},
+  "next_gate": "R04 affected graphics/transition canaries, then real-time motion clips; do not start Video2"
+}

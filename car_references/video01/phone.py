@@ -5,6 +5,7 @@ used in any material. All icons are curves/meshes; the only screen image is a
 fresh GitHub Blender render of the reconstructed scene.
 """
 import json
+import hashlib
 import math
 from pathlib import Path
 
@@ -87,7 +88,8 @@ def build_phone(cam,source_camera=None,progress=0,sold=False):
 
     def text(label,cx,cy,height,material=white,limit=None,bold=False,rotation=0):
         depth=distance-.006
-        font=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf')
+        font=common.REPO/'shared/fonts/Montserrat_700Bold.ttf'
+        if not font.is_file():raise FileNotFoundError('Pinned phone UI font is missing: '+str(font))
         ob=common.text3d('Phone UI '+label,label,(0,0,0),height*common._view_dimensions(cam,depth)[1]/1920,
                          material,rotation=(0,0,0),font=font)
         ob.data.extrude=0;finish(ob,depth);ob.location=(*xy((cx,cy),depth)[:2],-depth)
@@ -121,6 +123,9 @@ def build_phone(cam,source_camera=None,progress=0,sold=False):
     scene['auxiliary_camera']=source_camera.name;scene['auxiliary_image']=image.name
     scene['auxiliary_exclude_prefixes']=json.dumps(['Phone','Reference title','Title yellow'])
     scene['phone_layout_reference']='Native F131 measured UI; generated camera texture only'
+    scene['phone_font_source']='shared/fonts/Montserrat_700Bold.ttf'
+    scene['phone_font_license']='SIL Open Font License 1.1; shared/fonts/Montserrat-OFL.txt'
+    scene['phone_font_sha256']=hashlib.sha256((common.REPO/'shared/fonts/Montserrat_700Bold.ttf').read_bytes()).hexdigest()
 
     rounded('top notch',450,403,215,65,29,black,distance-.004)
     text('6:39',344,439,25)

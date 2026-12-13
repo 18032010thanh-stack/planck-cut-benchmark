@@ -1,63 +1,59 @@
 # Car reference videos — production checkpoint
 
-## Authority and preservation
+## Authority and preserved baseline
 
-- Task: faithfully recreate Selling Your First Car, then That Friend Who Drives Like We Respawn.
-- Repository: 18032010thanh-stack/planck-cut-benchmark, independent branch car-references-v1v2-20261213.
-- Frozen inherited Dream House commit: 36c87bd727e44c91f6d178616a97a6524497be0b. Original branch/source untouched.
-- GitHub Actions is the only permitted Blender rendering environment. No local Blender renders.
-- No AI-generated imagery and no reference-video textures. Native geometry, licensed source models/maps, native 2D drawings in later stages.
+- Repository: 18032010thanh-stack/planck-cut-benchmark.
+- Independent production branch: car-references-v1v2-20261213.
+- Dream House baseline: 36c87bd727e44c91f6d178616a97a6524497be0b on dream-house-dual-20261212; preserved.
+- Blender rendering is permitted only on free GitHub Actions. No local/cloud-workspace Blender renders have been run.
+- No generated imagery, reference-frame textures, or old character beauty frames are scene inputs. Source/rights locks distinguish video use from public redistribution.
 
 ## Current actual state
 
-VIDEO_01_SPECIFICATION: COMPLETE_INITIAL_OBSERVATION — 24 shots; 623 frames; 1080×1920; 24 FPS. Camera reconstruction values remain hypotheses until rendered.
-VIDEO_01_ENVIRONMENT: IMPLEMENTATION / R03_BROAD_CANARY_QUEUED.
+VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until direct rendered comparison.
+VIDEO_01_ENVIRONMENT: R03_REVIEWED / R04_ROOT_CAUSE_REPAIRS_PREPARING.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED.
 VIDEO_01_ENV_QA_FULL_COMPARISON: NOT_STARTED.
-VIDEO_02_SPECIFICATION: NOT_STARTED (ordered gate).
+VIDEO_02_SPECIFICATION: NOT_STARTED — ordered gate.
 VIDEO_02_ENVIRONMENT_PASS: FALSE.
-CHARACTER_STAGE: NOT_STARTED (both environments must pass first).
+CHARACTER_STAGE: NOT_STARTED — both environments must pass first.
 VIDEO_01_FINAL_PASS: FALSE.
 VIDEO_02_FINAL_PASS: FALSE.
 
-## Implemented capabilities
+## Latest completed evidence
 
-- Selected source/hash/rights manifest and exact E46 coupe with interior and wheel/steering pivots.
-- New native environment locations for all observed Video 1 contexts; reusable imported architecture, palms, foliage and photographic surface maps.
-- Car clean/dirty/bare-metal repair states and explicit physical contact anchors; still candidates, not ASSET_READY.
-- 24-shot deterministic frame builder, camera schedule and non-character transitions.
-- Isolated pinned Blender workflow, source identity checks, bounded chunks, CPU render, packed scene save/reopen and independent frame/scene/receipt artifacts.
-- Reference file and soundtrack remain separate from reusable public source; generated phone screen must come from same-frame native Blender capture.
+- R03 source a4cc3580c144210f3e32872891006dd2574eeb74; run49131641317/attempt1. Eighteen of19 requested frames rendered and were recovered.
+- F466 failed before Blender because an unrelated Microsoft apt source returned403. Recovery source023cb6bad710004a9b6f51dca3090b0898e29a40; run49132212415/attempt1 succeeded with unchanged visual source. Only that missing frame was recovered.
+- All19 actual frames are now available and reviewed. This is sampled graphics evidence, not a film/motion/visual pass.
+- Detailed issues and provenance: qa/ENV_R03_FINDINGS.json. Earlier R01/R02 evidence remains in their QA records and Git history.
+- Review boards have reference on the left and actual GitHub render on the right. Character regions are excluded during environment assessment.
 
-## Current render request
+## Active corrections and production capabilities
 
-v01_env_r01_canary_3: F101 exterior hero; F242 bare-metal wheel repair; F410 in-car viewpoint. 540×960, Cycles CPU24, three independent jobs, packed scene save/reopen. GitHub run 49129442657, attempt1, immutable source commit157dec5ff59f6070688ae8ebb1fb15ffdfe878b6. Actual result: F101 and F242 technically passed and were visually reviewed; both require repairs. F410 did not render: first download403, then partial-rerun plan artifact identity bug. No blind retry; workflow identity repaired before next request. Run URL: https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49129442657 .
+- Correct bridge deck height/longitudinal axis; reference-fitted vehicle turn and camera.
+- Reference-specific roadside signs, open parking landscape, low campus architecture, blue-hour shop street and sale-street depth.
+- Source-derived20-spoke recessed rims preserve tires/brakes/rear barrel. Dirty shader now uses broad wear and localized dirt; geometry damage remains separately reviewable.
+- Golden sky lighting removes the HDR source high sun; dry ground roughness respects measured map range. Sky camera color is separate from car illumination.
+- Phone captures own scene-linear FLOAT32 OpenEXR on GitHub, packs and validates it. Display PNG is review-only; no double AgX texture path.
+- Native sharp title, frame-specific two-scene crossfade, foreground banknote object-index mask, explicit white-field fade.
+- Deterministic finite smoke births/lifetimes and analytic emitter history replace modulo-wrapped puffs.
+- Camera/vehicle/contact metadata, asset provenance, packed scene save/reopen and independent frame/scene/receipt artifacts are implemented. Saved .blend files are explicit frame snapshots, not claims of a baked full animation.
 
-R02 request: v01_env_r02_camera_wheels_cabin, F52/F101/F242/F410, same 540×960 CPU24. Corrected measured camera projections, mirrored wheel face winding, targeted panel normals, thin-sheet lamp glass, distant skyline, low warm sun, flat title, partial-rerun artifact identity and verified official Blender mirror fallback. Rendered quality remains unverified until artifacts exist.
+## Current request and immediate continuation
 
-## Known unvalidated risks
+- Request: v01_env_r04_root_cause_canary.
+- 28 selected real frames covering all24shots and transition risks;720x1280,Cycles CPU32,2frames/job,12parallel,40-minute job bound. Not yet a completed run.
+- Freeze contributors, compile/validate all source and manifest, commit exact source to this branch, run GitHub request and inspect early-risk results as artifacts appear.
+- Repair failed jobs independently after identifying cause. Do not rerun valid jobs or reuse any rejected-quality frame in a final output.
+- After graphics foundation improves, run actual-speed motion clips, then the complete623-frame environment with synchronized reference comparison. The three QA rounds are distinct checks, not three compulsory full rerenders.
 
-Exact framing, skyline, source-model material and headlights, interior topology/visibility, removed-wheel alignment, door/window glass, all transitions and secondary phone capture. Native snapshots alone do not prove whole animation. Environment motion must be inspected at actual speed; character areas excluded from environment QA.
+## Ordered gates after this checkpoint
 
-## Next actions and gate order
+1. Complete Video1 environment graphics, motion and full-film QA; save accepted source/assets/interactions/video and evidence. Only then mark VIDEO_01_ENVIRONMENT_PASS.
+2. Analyze/build/QA Video2 environment; then freeze both environment source and asset hashes.
+3. Video1 2D A or A+B characters, actual hard-pose/contact proof, then Video2 characters.
+4. Three final QA rounds per film, four requested environment/final MP4s, synchronized comparisons, large boards, independent downloadable video/source/asset packages and functional Production Master.
 
-1. Run real GitHub canary; repair root causes before additional render sampling.
-2. Environment Video1 graphics QA across all24shots, temporal risk clips, then complete623-frame environment film and synchronized comparison (three distinct rounds).
-3. Save source/scenes/assets/interactions/receipts. Only then mark VIDEO_01_ENVIRONMENT_PASS.
-4. Analyze and build Video2 environment, same three rounds, then freeze both environments with source/asset identities.
-5. Develop 2D A or A+B characters Video1, validate actual hard poses/interactions, then Video2 characters.
-6. Three final QA rounds per film, requested final videos/comparisons/contact boards, downloadable independent video/source/asset packages and verified Production Master.
-
-Never infer a quality PASS from workflow success, complete coverage, or inherited checkpoint labels. If two fixes do not improve the same defect, investigate and change method. Only rerender affected frames/scenes/layers.
-
-## Actual R02 result and current repair
-
-Run 49130404169 / attempt1 / commit824863ae93a8ba179c98db112824f208d357ee99 rendered all four F52,F101,F242,F410 successfully. Wheel winding diagnostics report zero remaining opposed faces; original vertex positions preserved. Exact-camera placement and wheel readability improved. Graphics still FAIL: skyline/frame composition, garage architecture, cabin viewpoint and title require fixes. No motion or whole-video gate passed.
-
-R03 adds actual-camera corrections, source-derived headliner, complete phone UI with own-render screen, public-domain banknote scan materials, actual ending crash debris and curb/sidewalk/facade relationships. The final-shot punchline was re-observed: flying wheels and nose/bumper pieces after offscreen collision, not a red bench. Native sharp title rendering and verified assembly tooling are implemented but await GitHub evidence.
-
-R03 request: 19 real scene frames82/101/114/137/166/195/225/242/258/270/285/329/385/410/438/466/483/515/598, 540×960 CPU24, oneframe/job,12parallel. All locations plus title/phone/cabin/debris risks; visual acceptance pending actual artifacts.
-
-R03 infrastructure recovery: F466 failed BEFORE Blender because apt updated unrelated Microsoft package feed (HTTP403). Separate request v01_env_r03_recover466_ubuntu_sources uses unchanged R03 visual source and authenticated Ubuntu-only dependency sources. Successful frame artifacts from49131641317 are retained; no batch retry.
+No similarity percentage has been fabricated. Workflow success, full frame coverage and a few good images are never visual acceptance. If two repairs fail to improve a defect, reconsider its method/root cause before another render.

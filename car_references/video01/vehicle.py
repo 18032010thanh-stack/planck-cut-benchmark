@@ -141,6 +141,261 @@ def _repair_wheel_winding(obj):
             'source_corner_normal_max_vector_error': normal_error}
 
 
+def _source_spoke_pair(obj):
+    """One real 45-degree pair from the licensed sixteen-spoke source face."""
+    mesh = obj.data
+    normals = [Vector(n.vector) for n in mesh.corner_normals]
+    rim_slots = {i for i,m in enumerate(mesh.materials)
+                 if m and _source_material_name(m)=='Alu_ext'}
+    faces = []
+    for poly in mesh.polygons:
+        if poly.material_index not in rim_slots:
+            continue
+        points = [mesh.vertices[vi].co.copy() for vi in poly.vertices]
+        center = sum(points,Vector())/len(points)
+        angles = [math.atan2(p.z,p.y) for p in points]
+        radius = math.hypot(center.y,center.z)
+        if (max(abs(a) for a in angles)<math.pi/8 and .078<radius<.235
+                and center.x>.085):
+            faces.append((points,[normals[li].copy() for li in poly.loop_indices]))
+    if len(faces)<40:
+        raise RuntimeError('Cannot isolate the actual E46 45-degree spoke pair')
+    signature = hashlib.sha256(b''.join(struct.pack('<3f',*p)
+                                        for points,_ in faces for p in points)).hexdigest()
+    return {'faces':faces,'source_mesh':obj.name,'source_sector_degrees':45,
+            'source_geometry_sha256':signature}
+
+
+def _face_geometry_hash(mesh, indices):
+    records = []
+    for index in indices:
+        points = sorted(tuple(mesh.vertices[vi].co) for vi in mesh.polygons[index].vertices)
+        records.append(b''.join(struct.pack('<3f',*point) for point in points))
+    return hashlib.sha256(b''.join(sorted(records))).hexdigest()
+
+
+def _face_bounds(mesh, indices):
+    ids = {vi for index in indices for vi in mesh.polygons[index].vertices}
+    return [[min(mesh.vertices[vi].co[k] for vi in ids) for k in range(3)],
+            [max(mesh.vertices[vi].co[k] for vi in ids) for k in range(3)]]
+
+
+def _adapt_reference_rim(obj, physical, state, template):
+    """Twenty-spoke derived face; original tire, brakes and rear barrel kept.
+
+    F242 has ten pairs, a wide recessed dish, approximately twenty perimeter
+    fasteners, five visible lugs and a black cap. Only the exposed rim face is
+    adapted. Source pair geometry is compressed 45->36 degrees and repeated
+    ten times; new dish/fasteners are explicitly authored. The 25-35mm recess
+    is an inference from the visible perspective and is pending canary QA.
+    """
+    old = obj.data
+    if old.uv_layers:
+        raise RuntimeError('Rim adaptation expects the locked UV-free E46 wheel mesh')
+    sign = 1 if physical.endswith('left') else -1
+    original_bounds = _face_bounds(old,range(len(old.polygons)))
+    original_normals = [Vector(n.vector) for n in old.corner_normals]
+    rim_slots = {i for i,m in enumerate(old.materials)
+                 if m and _source_material_name(m)=='Alu_ext'}
+    if len(rim_slots)!=1:
+        raise RuntimeError('Expected exactly one original aluminium rim slot')
+    rim_slot = next(iter(rim_slots))
+    tire_faces = [p.index for p in old.polygons
+                  if _source_material_name(old.materials[p.material_index])=='tire-low']
+    tire_before = _face_geometry_hash(old,tire_faces)
+    tire_bounds = _face_bounds(old,tire_faces)
+    # Retain complete radial barrel islands, not fragments of old spoke tips.
+    adjacency = {}
+    for poly in old.polygons:
+        if poly.material_index not in rim_slots:
+            continue
+        ids = list(poly.vertices)
+        for a,b in zip(ids,ids[1:]+ids[:1]):
+            adjacency.setdefault(a,set()).add(b)
+            adjacency.setdefault(b,set()).add(a)
+    barrel_vertices,seen = set(),set()
+    for start in adjacency:
+        if start in seen:
+            continue
+        stack,component = [start],[]
+        seen.add(start)
+        while stack:
+            vi = stack.pop()
+            component.append(vi)
+            for other in adjacency[vi]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        points = [old.vertices[vi].co for vi in component]
+        if (min(math.hypot(p.y,p.z) for p in points)>.2345
+                and max(sign*p.x for p in points)<.126):
+            barrel_vertices.update(component)
+    barrel_faces = [p.index for p in old.polygons if p.material_index in rim_slots
+                    and all(vi in barrel_vertices for vi in p.vertices)]
+    if len(barrel_faces)<300:
+        raise RuntimeError('Original rim barrel could not be retained safely')
+    barrel_face_set = set(barrel_faces)
+    kept = [p.index for p in old.polygons if p.material_index not in rim_slots
+            or p.index in barrel_face_set]
+    retained_before = _face_geometry_hash(old,kept)
+    barrel_before = _face_geometry_hash(old,barrel_faces)
+    vertices,faces,slots,smooth,custom = [],[],[],[],[]
+    old_map = {}
+    for index in kept:
+        poly = old.polygons[index]
+        face = []
+        for vi in poly.vertices:
+            if vi not in old_map:
+                old_map[vi] = len(vertices)
+                vertices.append(tuple(old.vertices[vi].co))
+            face.append(old_map[vi])
+        faces.append(face)
+        slots.append(poly.material_index)
+        smooth.append(poly.use_smooth)
+        custom.append([original_normals[li].copy() for li in poly.loop_indices])
+    retained_count = len(faces)
+    materials = list(old.materials)
+    dark = bpy.data.materials.new('V01_'+physical+'_rim_black_cap_fasteners')
+    _set(dark,'Base Color',(.008,.009,.010,1))
+    _set(dark,'Metallic',.28)
+    _set(dark,'Roughness',.45)
+    dark['vehicle_component'] = 'rim'
+    dark['v01_source_material'] = 'AUTHORED_RIM_CAP_AND_FASTENERS'
+    dark_slot = len(materials)
+    materials.append(dark)
+    lug = bpy.data.materials.new('V01_'+physical+'_five_lug_heads')
+    _set(lug,'Base Color',(.43,.44,.42,1))
+    _set(lug,'Metallic',.72)
+    _set(lug,'Roughness',.30)
+    lug['vehicle_component'] = 'rim'
+    lug['v01_source_material'] = 'AUTHORED_FIVE_LUG_HEADS'
+    lug_slot = len(materials)
+    materials.append(lug)
+
+    def add_face(ids,slot=rim_slot,is_smooth=True,normals=None):
+        if sign<0:
+            ids = list(reversed(ids))
+            if normals is not None:
+                normals = list(reversed(normals))
+        faces.append(ids)
+        slots.append(slot)
+        smooth.append(is_smooth)
+        custom.append(normals)
+
+    def add_vertex(point):
+        vertices.append((sign*point[0],point[1],point[2]))
+        return len(vertices)-1
+
+    radial_scale = (.190-.075)/(.243-.075)
+    for sector in range(10):
+        angle_offset = sector*math.tau/10
+        mapping = {}
+        for points,normals in template['faces']:
+            ids,transformed_normals = [],[]
+            for p,normal in zip(points,normals):
+                radius = math.hypot(p.y,p.z)
+                theta = math.atan2(p.z,p.y)
+                new_radius = .075+(radius-.075)*radial_scale
+                angle = theta*.8+angle_offset
+                position = (.099+(p.x-.13468)*.65,
+                            new_radius*math.cos(angle),new_radius*math.sin(angle))
+                key = tuple(round(v,8) for v in position)
+                if key not in mapping:
+                    mapping[key] = add_vertex(position)
+                ids.append(mapping[key])
+                # Inverse-transpose of the cylindrical remap, preserving the
+                # source's smooth curved spoke normals instead of flattening it.
+                nr = normal.y*math.cos(theta)+normal.z*math.sin(theta)
+                nt = -normal.y*math.sin(theta)+normal.z*math.cos(theta)
+                tangential_scale = .8*new_radius/max(radius,1e-8)
+                nx,nr,nt = normal.x/.65,nr/radial_scale,nt/tangential_scale
+                direction = Vector((sign*nx,nr*math.cos(angle)-nt*math.sin(angle),
+                                     nr*math.sin(angle)+nt*math.cos(angle))).normalized()
+                transformed_normals.append(direction)
+            if len(set(ids))>=3:
+                add_face(ids,normals=transformed_normals)
+    spoke_faces = len(faces)-retained_count
+
+    def revolved(profile,segments=128,slot=rim_slot):
+        rings = []
+        for x,radius in profile:
+            rings.append([add_vertex((x,radius*math.cos(k*math.tau/segments),
+                                       radius*math.sin(k*math.tau/segments)))
+                          for k in range(segments)])
+        for a in range(len(rings)):
+            b = (a+1)%len(rings)
+            for k in range(segments):
+                j = (k+1)%segments
+                add_face([rings[a][k],rings[b][k],rings[b][j],rings[a][j]],slot)
+
+    # Wide annular dish with a thin rolled outer lip, retaining original bead.
+    revolved([(.099,.182),(.100,.205),(.105,.211),(.118,.244),
+              (.124,.263),(.120,.267),(.108,.267),(.084,.205),(.084,.182)])
+    # Center face covers the old extra mounting holes; five lugs remain visible.
+    revolved([(.104,.034),(.104,.080),(.094,.080),(.094,.034)],segments=80)
+
+    def cylinder(x0,x1,radius,center_y=0,center_z=0,segments=16,slot=dark_slot):
+        rings = [[add_vertex((x,center_y+radius*math.cos(k*math.tau/segments),
+                               center_z+radius*math.sin(k*math.tau/segments)))
+                  for k in range(segments)] for x in (x0,x1)]
+        add_face(list(reversed(rings[0])),slot,False)
+        add_face(rings[1],slot,False)
+        for k in range(segments):
+            j = (k+1)%segments
+            add_face([rings[0][k],rings[0][j],rings[1][j],rings[1][k]],slot,False)
+    cylinder(.103,.116,.0355,segments=64)
+    for k in range(20):
+        angle = math.pi/2+k*math.tau/20
+        cylinder(.100,.102,.0045,.198*math.cos(angle),.198*math.sin(angle),segments=12)
+    for k in range(5):
+        angle = math.pi/2+k*math.tau/5
+        cylinder(.104,.116,.0088,.058*math.cos(angle),.058*math.sin(angle),segments=6,slot=lug_slot)
+
+    result = bpy.data.meshes.new(obj.name+'_reference_twenty_spoke_mesh')
+    result.from_pydata(vertices,[],faces)
+    for material in materials:
+        result.materials.append(material)
+    for index,poly in enumerate(result.polygons):
+        poly.material_index = slots[index]
+        poly.use_smooth = smooth[index]
+    result.update()
+    corner_normals = [Vector(n.vector) for n in result.corner_normals]
+    for index,values in enumerate(custom):
+        if values is not None:
+            for li,normal in zip(result.polygons[index].loop_indices,values):
+                corner_normals[li] = normal
+    result.normals_split_custom_set(corner_normals)
+    result.update()
+    obj.data = result
+    kept_after_hash = _face_geometry_hash(result,range(retained_count))
+    tire_after_faces = [p.index for p in result.polygons
+                        if _source_material_name(result.materials[p.material_index])=='tire-low']
+    tire_after_hash = _face_geometry_hash(result,tire_after_faces)
+    if retained_before!=kept_after_hash or tire_before!=tire_after_hash:
+        raise RuntimeError('Reference rim adaptation changed retained tire/brake/barrel geometry')
+    winding = _repair_wheel_winding(obj)
+    if winding['opposed_faces_after']:
+        raise RuntimeError('Adapted rim contains opposed corner normals')
+    record = {'source_sector_mesh':template['source_mesh'],
+        'source_sector_geometry_sha256':template['source_geometry_sha256'],
+        'source_pair_faces':len(template['faces']),'derived_spoke_faces':spoke_faces,
+        'source_spokes':16,'reference_spokes':20,'pairs':10,'sector_degrees':36,
+        'outer_fasteners':20,'fastener_radius_m':.198,'lug_count':5,'lug_radius_m':.058,
+        'black_cap_radius_m':.0355,'spoke_tip_radius_target_m':.190,
+        'axial_recess_candidate_m':.025,'before_bounds':original_bounds,
+        'after_bounds':_face_bounds(result,range(len(result.polygons))),
+        'tire_bounds_before':tire_bounds,'tire_bounds_after':_face_bounds(result,tire_after_faces),
+        'tire_geometry_unchanged':True,'tire_geometry_sha256':tire_before,
+        'retained_barrel_faces':len(barrel_faces),'source_barrel_geometry_sha256':barrel_before,
+        'all_retained_geometry_unchanged':True,'retained_geometry_sha256':retained_before,
+        'normal_check':winding,'source_license':'CC-BY-4.0','source_author':AUTHOR,
+        'status':'DERIVED_REFERENCE_FACE_PENDING_R04_CLOSEUP_AND_EXTERIOR_QA'}
+    obj['rim_derivation'] = json.dumps(record,sort_keys=True)
+    if old.users==0:
+        bpy.data.meshes.remove(old)
+    return record
+
+
 def _repair_visible_panel_normals(obj):
     """Crease-limited normal correction on the actual hood/front-fender islands.
 
@@ -389,7 +644,7 @@ def _add_source_roof_lining(source, root):
     return [lining,header],record
 
 
-def _paint(mat, state):
+def _paint(mat, state, coordinate_object=None):
     _set(mat, 'Base Color', (0.62, 0.006, 0.008, 1), unlink=True)
     _set(mat, 'Metallic', 0.36)
     _set(mat, 'Roughness', 0.18)
@@ -404,39 +659,153 @@ def _paint(mat, state):
         _set(mat, 'Roughness', 0.39)
         _set(mat, 'Coat Weight', 0.05)
         return
+    # F195/F225: broad surviving red paint, dusty hood haze, vertical door
+    # streaks and much heavier lower-body wear. R03's 57% Noise125 color input
+    # plus a .42-.55 ramp instead made every panel pale and finely stippled.
+    # Author continuous three-dimensional masks in car-local metres; no image
+    # projection, reference texture, camera-space mask or added geometry.
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = _principled(mat)
     tex = nodes.new('ShaderNodeTexCoord')
-    grain = nodes.new('ShaderNodeTexNoise')
-    grain.name = 'Authored road dirt coverage'
-    grain.inputs['Scale'].default_value = 11.0
-    grain.inputs['Detail'].default_value = 5.0
-    grain.inputs['Roughness'].default_value = 0.8
-    links.new(tex.outputs['Object'], grain.inputs['Vector'])
-    ramp = nodes.new('ShaderNodeValToRGB')
-    ramp.name = 'Reference dirty paint state'
-    ramp.color_ramp.elements[0].position = 0.42
-    ramp.color_ramp.elements[0].color = (0.53, 0.008, 0.006, 1)
-    ramp.color_ramp.elements[1].position = 0.55
-    ramp.color_ramp.elements[1].color = (0.68, 0.61, 0.45, 1)
-    fine = nodes.new('ShaderNodeTexNoise')
-    fine.inputs['Scale'].default_value = 125
-    fine.inputs['Detail'].default_value = 2
-    links.new(tex.outputs['Object'], fine.inputs['Vector'])
-    coverage = nodes.new('ShaderNodeMixRGB')
-    coverage.blend_type = 'MIX'
-    coverage.inputs[0].default_value = 0.57
-    links.new(grain.outputs['Fac'], coverage.inputs[1])
-    links.new(fine.outputs['Fac'], coverage.inputs[2])
-    links.new(coverage.outputs[0], ramp.inputs['Fac'])
-    links.new(ramp.outputs['Color'], _principled(mat).inputs['Base Color'])
-    _set(mat, 'Metallic', 0.08)
-    _set(mat, 'Roughness', 0.72)
-    _set(mat, 'Coat Weight', 0.06)
+    tex.name = 'Dirty paint coordinates in car-local metres'
+    tex.object = coordinate_object
+    coordinates = tex.outputs['Object']
+
+    def scalar(operation, a, b, name):
+        node = nodes.new('ShaderNodeMath')
+        node.operation, node.name = operation, name
+        for index, value in enumerate((a, b)):
+            if isinstance(value, (int, float)):
+                node.inputs[index].default_value = value
+            else:
+                links.new(value, node.inputs[index])
+        return node.outputs[0]
+
+    def remap(value, low, high, start, end, name):
+        node = nodes.new('ShaderNodeMapRange')
+        node.name, node.clamp = name, True
+        node.interpolation_type = 'SMOOTHSTEP'
+        for socket, number in [('From Min', low), ('From Max', high),
+                               ('To Min', start), ('To Max', end)]:
+            node.inputs[socket].default_value = number
+        links.new(value, node.inputs['Value'])
+        return node.outputs['Result']
+
+    def noise(name, scale, detail=2.0, stretch=None):
+        vector = coordinates
+        if stretch is not None:
+            transform = nodes.new('ShaderNodeVectorMath')
+            transform.operation, transform.name = 'MULTIPLY', name + ' directions'
+            transform.inputs[1].default_value = stretch
+            links.new(vector, transform.inputs[0])
+            vector = transform.outputs['Vector']
+        node = nodes.new('ShaderNodeTexNoise')
+        node.name = name
+        node.inputs['Scale'].default_value = scale
+        node.inputs['Detail'].default_value = detail
+        node.inputs['Roughness'].default_value = .65
+        links.new(vector, node.inputs['Vector'])
+        return node.outputs['Fac']
+
+    def mix_color(factor, a, b, name):
+        node = nodes.new('ShaderNodeMixRGB')
+        node.name, node.blend_type = name, 'MIX'
+        if isinstance(factor, (int, float)):
+            node.inputs[0].default_value = factor
+        else:
+            links.new(factor, node.inputs[0])
+        for index, value in enumerate((a, b), 1):
+            if isinstance(value, tuple):
+                node.inputs[index].default_value = value
+            else:
+                links.new(value, node.inputs[index])
+        return node.outputs['Color']
+
+    xyz = nodes.new('ShaderNodeSeparateXYZ')
+    links.new(coordinates, xyz.inputs[0])
+    lower = remap(xyz.outputs['Z'], .26, .86, 1.0, 0.0,
+                  'Grime accumulates below door belt and on lower bumper')
+    broad = noise('Broad aged paint patches, approximately 0.3m', 2.7, 3.0)
+    red = nodes.new('ShaderNodeValToRGB')
+    red.name = 'Surviving faded red paint, not beige grain'
+    red.color_ramp.elements[0].position = .20
+    red.color_ramp.elements[0].color = (.27, .009, .006, 1)
+    red.color_ramp.elements[1].position = .80
+    red.color_ramp.elements[1].color = (.58, .026, .012, 1)
+    links.new(broad, red.inputs['Fac'])
+
+    # Tall irregular streaks remain sparse on upper doors. The low-frequency
+    # field controls coverage; fine noise can only roughen an existing edge.
+    streak = remap(noise('Sparse vertical door weathering', 1.0, 2.0,
+                        (13.0, 18.0, 1.4)), .64, .77, 0, 1,
+                   'Sparse runoff selection')
+    wear_field = scalar('ADD', broad, scalar('MULTIPLY', lower, .21,
+                                             'Lower-body wear bias'),
+                        'Broad wear plus lower-body accumulation')
+    wear_field = scalar('ADD', wear_field,
+                        scalar('MULTIPLY', streak, .14, 'Vertical streak influence'),
+                        'Broad wear with sparse runoff')
+    edge = scalar('SUBTRACT', noise('Chipped boundaries only', 22, 2), .5,
+                  'Centered edge breakup')
+    wear_field = scalar('ADD', wear_field,
+                        scalar('MULTIPLY', edge, .05, 'Small boundary breakup'),
+                        'Large worn patches with irregular edges')
+    wear = remap(wear_field, .57, .72, 0, .94,
+                 'Broad beige wear coverage, retaining red upper panels')
+
+    # Soft haze on the actual hood region. Ellipsoid dimensions come from the
+    # licensed hood bounds; this is a static material field attached to the car.
+    offset = nodes.new('ShaderNodeVectorMath')
+    offset.operation, offset.name = 'SUBTRACT', 'Hood haze center'
+    offset.inputs[1].default_value = (0, -1.45, .89)
+    links.new(coordinates, offset.inputs[0])
+    stretch = nodes.new('ShaderNodeVectorMath')
+    stretch.operation, stretch.name = 'MULTIPLY', 'Hood haze extent'
+    stretch.inputs[1].default_value = (1.3, .8, 3.0)
+    links.new(offset.outputs['Vector'], stretch.inputs[0])
+    distance = nodes.new('ShaderNodeVectorMath')
+    distance.operation = 'LENGTH'
+    links.new(stretch.outputs['Vector'], distance.inputs[0])
+    haze = remap(distance.outputs['Value'], .15, 1.10, .25, .035,
+                 'Dusty hood glaze without white paint replacement')
+    faded = mix_color(haze, red.outputs['Color'], (.42, .34, .24, 1),
+                      'Red paint beneath broad dust haze')
+    worn = mix_color(wear, faded, (.40, .30, .18, 1),
+                     'Aged paint and broad tan surface wear')
+
+    scuff = remap(noise('Sparse lengthwise scuffs', 1.0, 2.0,
+                       (28.0, 2.2, 85.0)), .70, .81, 0, 1,
+                  'Thin discontinuous scuffs, not all-over grain')
+    scuff = scalar('MULTIPLY', scuff,
+                   scalar('ADD', .16, scalar('MULTIPLY', lower, .29,
+                                             'Lower scuff strength'),
+                          'Localized scuff opacity'), 'Sparse scuff coverage')
+    color = mix_color(scuff, worn, (.62, .51, .34, 1),
+                      'Sparse exposed pale scuffs over broad aged paint')
+    links.new(color, shader.inputs['Base Color'])
+    _set(mat, 'Metallic', .10)
+    _set(mat, 'Coat Weight', .07)
+    roughness = remap(wear, 0, .94, .48, .85, 'Rougher exposed grime')
+    links.new(roughness, shader.inputs['Roughness'])
+    fine = noise('Microscopic surface roughness only, no color connection', 125, 2)
     bump = nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.25
-    bump.inputs['Distance'].default_value = 0.003
-    links.new(fine.outputs['Fac'], bump.inputs['Height'])
-    links.new(bump.outputs['Normal'], _principled(mat).inputs['Normal'])
+    bump.name = 'Shallow paint wear, not 3mm plaster'
+    bump.inputs['Strength'].default_value = .12
+    bump.inputs['Distance'].default_value = .00012
+    links.new(fine, bump.inputs['Height'])
+    links.new(bump.outputs['Normal'], shader.inputs['Normal'])
+    mat['dirty_paint_design_json'] = json.dumps({
+        'revision': 'DIRTY_PAINT_R04_BROAD_WEAR',
+        'observed_reference_frames': [195, 225],
+        'coordinate_space': 'vehicle-root metres, +Z up, nose -Y',
+        'broad_noise_scale_per_m': 2.7,
+        'lower_grime_z_m': [.26, .86],
+        'fine_noise_color_influence': 0,
+        'bump_distance_m': .00012,
+        'cause': 'R03 mixed 57 percent Noise125 into a narrow bright beige color ramp',
+        'intent': 'Large red panels, hood haze, sparse vertical streaks, lower tan wear',
+        'status': 'PENDING_GITHUB_F195_F225_VISUAL_QA',
+    }, sort_keys=True)
 
 
 def _open_driver_window(obj):
@@ -843,15 +1212,16 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
     materials = {mat for obj in imported if obj.type == 'MESH'
                  for mat in obj.data.materials if mat}
     _tag_source_materials(materials, source_bytes)
-    diagnostics = {'schema': 'E46_CANARY_R02', 'state': state,
+    diagnostics = {'schema': 'E46_CANARY_R04', 'state': state,
                    'source_sha256': digest, 'wheel_winding': [],
+                   'rim_adaptations': [],
                    'panel_normals': [], 'headlamp_cover_faces': 0,
                    'interior_lining': [],
                    'motion_status': 'AXES_REPORTED_PENDING_ACTUAL_MOTION_QA'}
     for mat in materials:
         name = _source_material_name(mat)
         if name.startswith('Car_Paint_-_All_Colors') and 'Calipers' not in name:
-            _paint(mat, state)
+            _paint(mat, state, coordinate_object=root)
         elif 'Calipers' in name:
             _set(mat, 'Base Color', (0.63, 0.34, 0.008, 1), unlink=True)
             _set(mat, 'Metallic', 0.45)
@@ -895,6 +1265,7 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
             diagnostics['interior_lining'].append(lining_record)
     imported.extend(interior_additions)
     wheels = {}
+    spoke_template = None
     for physical, native in [('front_left', 'front-right'),
                              ('front_right', 'front-left'),
                              ('rear_left', 'rear-right'),
@@ -904,6 +1275,10 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
         if spin_obj is None or steer_obj is None:
             raise RuntimeError(f'Missing native E46 wheel assembly: {native}')
         diagnostics['wheel_winding'].append(_repair_wheel_winding(spin_obj))
+        if spoke_template is None:
+            spoke_template = _source_spoke_pair(spin_obj)
+        diagnostics['rim_adaptations'].append(
+            _adapt_reference_rim(spin_obj,physical,state,spoke_template))
         wheels[physical] = {'spin': spin_obj, 'steer': steer_obj,
                             'radius': float(spin_obj.get('radiusMeters', 0.320332))}
         spin_obj.rotation_mode = 'XYZ'

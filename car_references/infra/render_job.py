@@ -66,8 +66,95 @@ def png_info(path: Path) -> dict:
             "sha256": hashlib.sha256(data).hexdigest()}
 
 
+def exr_info(path: Path) -> dict:
+    """Validate the actual single-part RGB float ZIP file and chunk bounds.
+
+    Blender separately decodes all auxiliary pixels before packing them.
+    This dependency-free check binds that proof to the retained EXR bytes.
+    """
+    data = path.read_bytes()
+    if len(data) < 9 or data[:4] != b"\x76\x2f\x31\x01":
+        raise ValueError("Invalid OpenEXR magic")
+    version = struct.unpack_from("<I", data, 4)[0]
+    if version & 255 != 2 or version & ~0x4ff:
+        raise ValueError("Expected single-part, non-deep, scanline OpenEXR")
+    position = 8
+
+    def cstring(blob: bytes, start: int) -> tuple[str, int]:
+        end = blob.find(b"\0", start, start + 256)
+        if end < 0:
+            raise ValueError("Unterminated OpenEXR header string")
+        return blob[start:end].decode("ascii"), end + 1
+
+    attributes = {}
+    while position < len(data):
+        name, position = cstring(data, position)
+        if not name:
+            break
+        kind, position = cstring(data, position)
+        if name in attributes or position + 4 > len(data):
+            raise ValueError("Invalid or duplicate OpenEXR header attribute")
+        length = struct.unpack_from("<i", data, position)[0]
+        position += 4
+        if length < 0 or position + length > len(data):
+            raise ValueError("Truncated OpenEXR header payload")
+        attributes[name] = (kind, data[position:position + length])
+        position += length
+    else:
+        raise ValueError("OpenEXR header did not terminate")
+    if attributes.get("dataWindow", (None,))[0] != "box2i":
+        raise ValueError("OpenEXR data window is missing")
+    bounds = struct.unpack("<4i", attributes["dataWindow"][1])
+    width, height = bounds[2] - bounds[0] + 1, bounds[3] - bounds[1] + 1
+    if width <= 0 or height <= 0 or bounds[:2] != (0, 0):
+        raise ValueError("OpenEXR dimensions/origin are invalid")
+    if attributes.get("displayWindow") != attributes["dataWindow"]:
+        raise ValueError("OpenEXR display/data windows differ")
+    if attributes.get("channels", (None,))[0] != "chlist":
+        raise ValueError("OpenEXR channel list is missing")
+    channel_data, offset, channels = attributes["channels"][1], 0, {}
+    while offset < len(channel_data):
+        name, offset = cstring(channel_data, offset)
+        if not name:
+            break
+        if offset + 16 > len(channel_data) or name in channels:
+            raise ValueError("Invalid OpenEXR channel record")
+        pixel_type, linear, x_sampling, y_sampling = struct.unpack_from("<iB3xii", channel_data, offset)
+        offset += 16
+        if pixel_type != 2 or (x_sampling, y_sampling) != (1, 1):
+            raise ValueError("Phone capture requires full-resolution 32-bit FLOAT RGB channels")
+        channels[name] = {"pixel_type": "FLOAT32", "p_linear": linear}
+    if offset != len(channel_data) or set(channels) != {"R", "G", "B"}:
+        raise ValueError("Phone capture must have exactly three RGB channels")
+    if attributes.get("compression") != ("compression", b"\x03"):
+        raise ValueError("Phone capture must use lossless ZIP compression")
+    blocks = (height + 15) // 16
+    table_end = position + blocks * 8
+    if table_end > len(data):
+        raise ValueError("OpenEXR line offset table is truncated")
+    ends, occupied = [], []
+    for block in range(blocks):
+        start = struct.unpack_from("<Q", data, position + block * 8)[0]
+        if start < table_end or start + 8 > len(data):
+            raise ValueError("OpenEXR scanline block offset is outside the file")
+        y, length = struct.unpack_from("<ii", data, start)
+        end = start + 8 + length
+        if y != bounds[1] + block * 16 or length <= 0 or end > len(data):
+            raise ValueError("OpenEXR scanline block is incomplete or inconsistent")
+        occupied.append((start, end)); ends.append(end)
+    occupied.sort()
+    if any(left[1] > right[0] for left, right in zip(occupied, occupied[1:])) or max(ends) != len(data):
+        raise ValueError("OpenEXR chunks overlap or file has unexpected trailing data")
+    chromaticities = attributes.get("chromaticities")
+    primaries = list(struct.unpack("<8f", chromaticities[1])) if chromaticities else None
+    return {"width": width, "height": height, "channels": channels, "data_window": list(bounds),
+            "compression": "ZIP", "scanline_blocks": blocks, "chromaticities": primaries,
+            "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
 DRIVER = r'''"""Generated immutable per-job Blender driver; execution restricted to GitHub."""
 import hashlib, importlib, json, math, os, re, shutil, subprocess, sys, time
+from array import array
 from pathlib import Path
 import bpy
 
@@ -104,6 +191,7 @@ def camera_state(scene):
         raise RuntimeError('Camera contains invalid transforms or focal length')
     return {'name': camera.name, 'matrix_world': [round(v, 7) for v in values],
             'lens': round(camera.data.lens, 7), 'type': camera.data.type,
+            'shift_x': round(camera.data.shift_x, 7), 'shift_y': round(camera.data.shift_y, 7),
             'ortho_scale': round(camera.data.ortho_scale, 7),
             'clip_start': round(camera.data.clip_start, 7), 'clip_end': round(camera.data.clip_end, 7)}
 
@@ -114,6 +202,7 @@ def state_signature(scene):
         objects.append({'name': ob.name, 'type': ob.type,
                         'matrix_world': [round(float(v), 6) for row in ob.matrix_world for v in row],
                         'hide_render': bool(ob.hide_render),
+                        'pass_index': int(ob.pass_index),
                         'data': ob.data.name if ob.data is not None else None,
                         'vertices': len(ob.data.vertices) if ob.type == 'MESH' else None,
                         'polygons': len(ob.data.polygons) if ob.type == 'MESH' else None,
@@ -123,7 +212,9 @@ def state_signature(scene):
              'camera': camera_state(scene), 'objects': objects,
              'resolution': [scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage],
              'fps': [scene.render.fps, scene.render.fps_base], 'engine': scene.render.engine,
-             'samples': scene.cycles.samples, 'world': scene.world.name if scene.world else None}
+             'samples': scene.cycles.samples, 'world': scene.world.name if scene.world else None,
+             'object_index_layers': {layer.name: layer.use_pass_object_index for layer in scene.view_layers},
+             'title_mask_producer': scene.get('native_title_occlusion_producer')}
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 def check_resources():
@@ -131,12 +222,21 @@ def check_resources():
         raise RuntimeError('Packed scene still has externally linked libraries')
     external = []
     images = 0
+    linear_phone_images = []
     for image in bpy.data.images:
         if image.source in ('FILE', 'TILED', 'SEQUENCE', 'MOVIE') and image.filepath:
             if image.packed_file or len(image.packed_files):
                 images += 1
             else:
                 external.append(('image', image.name, image.filepath))
+        if image.get('color_pipeline') == 'SCENE_LINEAR_EXR_TO_EMISSION_ONE_MAIN_VIEW_TRANSFORM':
+            if not image.is_float or image.colorspace_settings.name != 'Linear Rec.709' or not image.packed_file:
+                raise RuntimeError('Packed phone image lost its scene-linear float interpretation')
+            packed_hash = hashlib.sha256(image.packed_file.data).hexdigest()
+            if packed_hash != image.get('source_exr_sha256'):
+                raise RuntimeError('Packed/reopened phone EXR bytes differ from their source identity')
+            linear_phone_images.append({'image': image.name, 'colorspace': image.colorspace_settings.name,
+                                        'packed_exr_sha256': packed_hash, 'is_float': True})
     for font in bpy.data.fonts:
         if font.filepath and font.filepath != '<builtin>' and not font.packed_file:
             external.append(('font', font.name, font.filepath))
@@ -144,10 +244,11 @@ def check_resources():
         raise RuntimeError('Unpacked external scene resources: ' + repr(external))
     if bpy.data.sounds:
         raise RuntimeError('Environment snapshot unexpectedly contains audio')
-    return {'packed_images': images, 'unpacked_external_resources': [], 'linked_libraries': 0}
+    return {'packed_images': images, 'unpacked_external_resources': [], 'linked_libraries': 0,
+            'scene_linear_phone_images': linear_phone_images}
 
-def render_auxiliary(scene, frame):
-    """Photograph this reconstructed scene for the phone before saving beauty."""
+def render_auxiliary(scene, frame, component_shot=None):
+    """Capture scene-linear phone pixels; apply the view transform only in beauty."""
     keys = ('auxiliary_camera', 'auxiliary_image', 'auxiliary_exclude_prefixes')
     if not any(key in scene for key in keys):
         return None
@@ -166,8 +267,16 @@ def render_auxiliary(scene, frame):
     original = {'camera': scene.camera, 'width': scene.render.resolution_x,
                 'height': scene.render.resolution_y, 'percentage': scene.render.resolution_percentage,
                 'use_nodes': scene.use_nodes, 'use_compositing': scene.render.use_compositing,
-                'filepath': scene.render.filepath, 'film_transparent': scene.render.film_transparent}
-    path = output / 'receipts' / 'auxiliary' / ('phone_capture_%06d.png' % frame)
+                'filepath': scene.render.filepath, 'film_transparent': scene.render.film_transparent,
+                'file_format': scene.render.image_settings.file_format,
+                'color_mode': scene.render.image_settings.color_mode,
+                'color_depth': scene.render.image_settings.color_depth,
+                'exr_codec': scene.render.image_settings.exr_codec,
+                'color_management': scene.render.image_settings.color_management,
+                'linear_colorspace': scene.render.image_settings.linear_colorspace_settings.name}
+    suffix = '_' + component_shot if component_shot else ''
+    path = output / 'receipts' / 'auxiliary' / ('phone_capture_%06d%s_linear.exr' % (frame, suffix))
+    preview_path = path.with_name('phone_capture_%06d%s.png' % (frame, suffix))
     path.parent.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     try:
@@ -180,6 +289,12 @@ def render_auxiliary(scene, frame):
         scene.render.film_transparent = False
         scene.use_nodes = False
         scene.render.use_compositing = False
+        scene.render.image_settings.file_format = 'OPEN_EXR'
+        scene.render.image_settings.color_mode = 'RGB'
+        scene.render.image_settings.color_depth = '32'
+        scene.render.image_settings.exr_codec = 'ZIP'
+        scene.render.image_settings.color_management = 'OVERRIDE'
+        scene.render.image_settings.linear_colorspace_settings.name = 'Linear Rec.709'
         scene.render.filepath = str(path)
         bpy.context.view_layer.update()
         auxiliary_camera = camera_state(scene)
@@ -199,27 +314,66 @@ def render_auxiliary(scene, frame):
         scene.render.use_compositing = original['use_compositing']
         scene.render.filepath = original['filepath']
         scene.render.film_transparent = original['film_transparent']
+        scene.render.image_settings.file_format = original['file_format']
+        scene.render.image_settings.color_mode = original['color_mode']
+        scene.render.image_settings.color_depth = original['color_depth']
+        scene.render.image_settings.exr_codec = original['exr_codec']
+        scene.render.image_settings.color_management = original['color_management']
+        if original['linear_colorspace']:
+            scene.render.image_settings.linear_colorspace_settings.name = original['linear_colorspace']
         bpy.context.view_layer.update()
     image = bpy.data.images.load(str(path), check_existing=False)
-    image.name = 'V01_OWN_BLENDER_PHONE_CAPTURE_F%06d' % frame
+    image.name = 'V01_OWN_BLENDER_PHONE_LINEAR_F%06d' % frame
+    image.colorspace_settings.name = 'Linear Rec.709'
+    if not image.is_float or list(image.size) != [360, 640]:
+        raise RuntimeError('Phone capture is not a decoded 360x640 scene-linear float image')
+    values = array('f', [0.0]) * len(image.pixels)
+    image.pixels.foreach_get(values)
+    if len(values) != 360*640*4 or any(not math.isfinite(value) for value in values):
+        raise RuntimeError('Phone EXR did not decode to finite full-resolution pixels')
+    decoded_range = [min(values), max(values)]
+    # Save a display preview from the same decoded EXR. This is image I/O,
+    # not another scene render, and this PNG never becomes a texture input.
+    image.save_render(filepath=str(preview_path), scene=scene)
+    if not preview_path.is_file() or not preview_path.stat().st_size:
+        raise RuntimeError('The scene-linear phone capture preview was not saved')
     image.pack()
+    source_hash = sha(path)
+    if not image.packed_file or hashlib.sha256(image.packed_file.data).hexdigest() != source_hash:
+        raise RuntimeError('Packed phone image bytes differ from the scene-linear EXR')
     image['provenance'] = 'Own reconstructed scene rendered on GitHub; no reference pixels'
+    image['color_pipeline'] = 'SCENE_LINEAR_EXR_TO_EMISSION_ONE_MAIN_VIEW_TRANSFORM'
     image['source_plan_id'] = config['plan_id']
     image['source_commit'] = config['git_sha']
     image['source_frame_zero_based'] = frame
-    image['source_png_sha256'] = sha(path)
+    image['source_exr_sha256'] = source_hash
     placeholder.user_remap(image)
     if image.users < 1:
         raise RuntimeError('Auxiliary image was not assigned to the phone material')
     if placeholder.users == 0:
         bpy.data.images.remove(placeholder)
     scene['auxiliary_image'] = image.name
-    scene['auxiliary_png_sha256'] = image['source_png_sha256']
+    scene['auxiliary_exr_sha256'] = source_hash
+    scene['auxiliary_preview_png_sha256'] = sha(preview_path)
+    scene['auxiliary_color_pipeline'] = image['color_pipeline']
     scene['auxiliary_origin'] = 'OWN_GITHUB_BLENDER_RENDER'
     scene['auxiliary_source_frame_zero_based'] = frame
-    record = {'file': str(path.relative_to(output)), 'sha256': image['source_png_sha256'],
+    record = {'file': str(path.relative_to(output)), 'sha256': source_hash,
               'bytes': path.stat().st_size, 'width': 360, 'height': 640,
+              'format': 'OPEN_EXR', 'channel_type': 'FLOAT32', 'compression': 'ZIP',
+              'colorspace': image.colorspace_settings.name, 'packed_file_sha256': source_hash,
+              'color_pipeline': image['color_pipeline'], 'blender_decoded_channels': 4,
+              'decoded_finite_pixels': 360*640, 'decoded_value_range': decoded_range,
+              'preview': {'file': str(preview_path.relative_to(output)), 'sha256': sha(preview_path),
+                          'bytes': preview_path.stat().st_size, 'width': 360, 'height': 640,
+                          'view_transform': scene.view_settings.view_transform,
+                          'look': scene.view_settings.look, 'exposure': scene.view_settings.exposure,
+                          'gamma': scene.view_settings.gamma, 'source_exr_sha256': source_hash,
+                          'texture_input': False, 'additional_scene_renders': 0},
               'samples': scene.cycles.samples, 'frame_zero_based': frame,
+              'component_shot': component_shot,
+              'source_plan_id': config['plan_id'], 'source_commit': config['git_sha'],
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'source_camera': auxiliary_camera, 'excluded_objects': [ob.name for ob, _ in excluded],
               'compositor_used': False, 'packed_image': image.name,
               'render_seconds': round(render_seconds, 3),
@@ -266,16 +420,149 @@ def prepare_title(scene):
     return {'visible': True, **proof, 'hidden_legacy_title_objects': hidden, 'rendered_now': rendered_now,
             'render_seconds_this_frame': proof['render_seconds'] if rendered_now else 0}
 
-def composite_title(png, title):
+def prepare_title_occlusion(scene, frame, shot, title_visible):
+    """Add only a mask output branch to this beauty render, never a new scene."""
+    keys = ('title_occlusion_pass_index', 'title_occluder_objects')
+    if not any(key in scene for key in keys):
+        return None
+    if not all(key in scene for key in keys):
+        raise RuntimeError('Incomplete native title-occlusion declaration')
+    index = scene['title_occlusion_pass_index']
+    names = json.loads(scene['title_occluder_objects'])
+    if index != 1901 or not isinstance(names, list) or not names or len(set(names)) != len(names):
+        raise RuntimeError('Title-occlusion declaration requires unique object names and pass index 1901')
+    objects = []
+    for name in names:
+        ob = scene.objects.get(name)
+        if ob is None or ob.type != 'MESH' or ob.pass_index != index or ob.hide_render:
+            raise RuntimeError('Declared native title occluder is missing, hidden, or incorrectly indexed: ' + str(name))
+        objects.append(ob)
+    foreign = [ob.name for ob in scene.objects if ob.pass_index == index and ob.name not in names]
+    if foreign:
+        raise RuntimeError('Unlisted objects share the title-occlusion pass index: ' + repr(foreign))
+    proof = {'enabled': bool(title_visible), 'frame_zero_based': frame, 'shot': shot,
+             'object_index': index, 'object_names': names, 'source_plan_id': config['plan_id'],
+             'source_commit': config['git_sha'], 'width': request['width'], 'height': request['height'],
+             'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+             'samples': request['samples'], 'source_camera': camera_state(scene),
+             'provenance': 'OWN_NATIVE_OBJECT_INDEX_PASS_FROM_SAME_GITHUB_BEAUTY_RENDER',
+             'additional_scene_renders': 0}
+    if not title_visible:
+        return {**proof, 'status': 'MASK_NOT_REQUIRED_TITLE_ABSENT'}
+    if not scene.use_nodes or not scene.render.use_compositing:
+        raise RuntimeError('Native title occlusion requires the existing beauty compositor to be active')
+    layer = bpy.context.view_layer
+    layer.use_pass_object_index = True
+    bpy.context.view_layer.update()
+    nodes, links = scene.node_tree.nodes, scene.node_tree.links
+    source = nodes.new('CompositorNodeRLayers')
+    source.name = 'V01 native title occlusion render layer'
+    source.scene = scene
+    source.layer = layer.name
+    mask = nodes.new('CompositorNodeIDMask')
+    mask.name = 'V01 native title occlusion ID mask'
+    mask.index = index
+    mask.use_antialiasing = True
+    links.new(source.outputs['IndexOB'], mask.inputs[0])
+    sink = nodes.new('CompositorNodeOutputFile')
+    sink.name = 'V01 native title occlusion PNG'
+    directory = output / 'receipts' / 'title_occlusion'
+    directory.mkdir(parents=True, exist_ok=True)
+    sink.base_path = str(directory)
+    sink.format.file_format = 'PNG'
+    sink.format.color_mode = 'RGB'
+    sink.format.color_depth = '8'
+    sink.format.color_management = 'OVERRIDE'
+    sink.format.display_settings.display_device = 'sRGB'
+    sink.format.view_settings.view_transform = 'Raw'
+    sink.format.view_settings.look = 'None'
+    sink.format.view_settings.exposure = 0
+    sink.format.view_settings.gamma = 1
+    sink.save_as_render = True
+    slot = sink.file_slots[0]
+    slot.use_node_format = True
+    slot.save_as_render = True
+    slot.path = 'frame_%06d_%s_' % (frame, shot)
+    links.new(mask.outputs['Alpha'], sink.inputs[0])
+    # Blender appends the current frame to a file-output slot. An explicit
+    # source-frame prefix avoids ambiguous outputs even in a multi-frame job.
+    expected = directory / (slot.path + '%04d.png' % frame)
+    if expected.exists():
+        expected.unlink()
+    proof.update(file=str(expected.relative_to(output)), view_layer=layer.name,
+                 antialiasing=True, color_management='RAW_DATA_OVERRIDE_NO_AGX',
+                 nodes=[source.name, mask.name, sink.name],
+                 status='AWAITING_SAME_BEAUTY_RENDER_MASK')
+    scene['native_title_occlusion_producer'] = json.dumps(proof, sort_keys=True)
+    scene['native_snapshot_finishing'] = 'Native title overlay and same-beauty Object Index mask feed FFmpeg alpha composition after display transform'
+    return proof
+
+def finish_title_occlusion(proof, beauty_png):
+    if not proof or not proof['enabled']:
+        return proof
+    path = output / proof['file']
+    if not path.is_file() or not path.stat().st_size:
+        raise RuntimeError('Same-beauty object-index mask output is missing')
+    image = bpy.data.images.load(str(path), check_existing=False)
+    try:
+        image.colorspace_settings.name = 'Non-Color'
+        if list(image.size) != [request['width'], request['height']]:
+            raise RuntimeError('Native title mask dimensions differ from its beauty frame')
+        values = array('f', [0.0]) * len(image.pixels)
+        image.pixels.foreach_get(values)
+        if len(values) != request['width'] * request['height'] * 4:
+            raise RuntimeError('Blender decoded an unexpected native title mask shape')
+        red, green, blue = values[0::4], values[1::4], values[2::4]
+        if red != green or red != blue or any(not math.isfinite(value) for value in red):
+            raise RuntimeError('Native title mask is not finite equal-channel data')
+        minimum, maximum = min(red), max(red)
+        if minimum < 0 or maximum > 1:
+            raise RuntimeError('Native title mask values leave the expected opacity range')
+        coverage = sum(value > 0 for value in red)
+        partial = sum(0 < value < 1 for value in red)
+        top, bottom = int(.147*request['height']), int(math.ceil(.194*request['height']))
+        left, right = int(.130*request['width']), int(math.ceil(.871*request['width']))
+        # Blender's pixel buffer starts at the bottom; the title bounds use
+        # reference-image coordinates measured from the top.
+        title_values = [red[(request['height']-1-y)*request['width']+x]
+                        for y in range(top, bottom) for x in range(left, right)]
+        title_coverage = sum(value > 0 for value in title_values)
+    finally:
+        bpy.data.images.remove(image)
+    result = {**proof, 'sha256': sha(path), 'bytes': path.stat().st_size,
+              'native_beauty_sha256': sha(beauty_png), 'png_channels': 3, 'blender_decoded_channels': 4,
+              'mask_min': minimum, 'mask_max': maximum,
+              'nonzero_pixels': coverage, 'partial_coverage_pixels': partial,
+              'title_bounds_nonzero_pixels': title_coverage,
+              'status': 'SAME_BEAUTY_NATIVE_MASK_EXPORTED_NOT_VISUAL_PASS'}
+    print('CAR_REFERENCE_TITLE_MASK ' + json.dumps({'frame': proof['frame_zero_based'],
+          'file': result['file'], 'sha256': result['sha256'], 'nonzero_pixels': coverage,
+          'title_bounds_nonzero_pixels': title_coverage}), flush=True)
+    return result
+
+def composite_title(png, title, occlusion=None):
     raw_hash = sha(png)
     if not title['visible']:
         return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': raw_hash,
-                'composite_seconds': 0, 'status': 'TITLE_ABSENT_BY_SCENE_DECLARATION'}
+                'composite_seconds': 0, 'occlusion_mask': occlusion,
+                'status': 'TITLE_ABSENT_BY_SCENE_DECLARATION'}
     start = time.monotonic()
     overlay_path = output / title['file']
     temporary = png.with_name(png.stem + '.title-composite.png')
-    command = ['ffmpeg', '-v', 'error', '-y', '-i', str(png), '-i', str(overlay_path),
-               '-filter_complex', '[0:v][1:v]overlay=0:0:format=rgb:alpha=straight[finished]',
+    command = ['ffmpeg', '-v', 'error', '-y', '-filter_complex_threads', '1',
+               '-i', str(png), '-i', str(overlay_path)]
+    graph = '[0:v][1:v]overlay=0:0:format=rgb:alpha=straight[finished]'
+    if occlusion and occlusion['enabled']:
+        if occlusion['native_beauty_sha256'] != raw_hash or sha(output / occlusion['file']) != occlusion['sha256']:
+            raise RuntimeError('Native title mask does not belong to this unmodified beauty frame')
+        command += ['-i', str(output / occlusion['file'])]
+        graph = ('[1:v]format=rgba,split[title_pixels][title_alpha_source];'
+                 '[title_pixels]format=rgb24[title_rgb];[title_alpha_source]alphaextract[title_alpha];'
+                 '[2:v]format=gbrp,extractplanes=r[bill_mask];'
+                 "[title_alpha][bill_mask]blend=all_expr='A*(255-B)/255'[visible_alpha];"
+                 '[title_rgb][visible_alpha]alphamerge[masked_title];'
+                 '[0:v][masked_title]overlay=0:0:format=rgb:alpha=straight[finished]')
+    command += ['-filter_complex', graph,
                '-map', '[finished]', '-frames:v', '1', '-pix_fmt', 'rgb24', '-c:v', 'png',
                '-threads', '1', str(temporary)]
     completed = subprocess.run(command, capture_output=True, text=True)
@@ -284,12 +571,15 @@ def composite_title(png, title):
     os.replace(temporary, png)
     return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': sha(png),
             'composite_seconds': round(time.monotonic()-start, 3),
+            'occlusion_mask': occlusion,
+            'alpha_rule': 'title_alpha * (1 - native_object_index_mask)' if occlusion and occlusion['enabled'] else 'native_title_alpha',
             'status': 'OWN_NATIVE_TITLE_COMPOSITED_AFTER_DISPLAY_TRANSFORM_NOT_VISUAL_PASS'}
 
-for frame in config['frames']:
-    start = time.monotonic()
+def build_native_scene(frame, shot_override=None):
+    """Build at the absolute reference frame; a transition never freezes a pose."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    result = module.build_scene(frame, request['width'], request['height'], request['samples'])
+    arguments = {} if shot_override is None else {'shot_override': shot_override}
+    result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
     if not isinstance(result, dict):
         raise TypeError('build_scene must return a dict with scene/shot metadata')
     scene = result.get('scene', bpy.context.scene)
@@ -308,6 +598,8 @@ for frame in config['frames']:
     scene.render.image_settings.color_depth = '8'
     scene.render.use_file_extension = True
     bpy.context.view_layer.update()
+    if scene.frame_current != frame:
+        raise RuntimeError('Builder scene is not evaluated at the absolute reference frame')
     leaked = [ob.name for ob in scene.objects if 'art_actor_id' in ob or 'art_film_state' in ob]
     if leaked:
         raise RuntimeError('Old character objects leaked into environment: ' + repr(leaked))
@@ -317,10 +609,52 @@ for frame in config['frames']:
     scene['car_reference_source_commit'] = config['git_sha']
     scene['car_reference_stage'] = request['stage']
     scene['quality_gate'] = 'ENVIRONMENT_RENDER_NOT_VISUAL_ACCEPTANCE'
+    return scene, result
+
+def crossfade_recipe(result, frame):
+    recipe = result.get('transition_recipe')
+    if not recipe or recipe.get('type') != 'crossfade':
+        return None
+    recipe = record_json(recipe)
+    if recipe.get('range') != [143, 148] or not 143 <= frame <= 148:
+        raise RuntimeError('Unexpected crossfade range; no generic transition is inferred')
+    if (recipe.get('from_shot'), recipe.get('to_shot'), recipe.get('from_shot_override'),
+            recipe.get('to_shot_override')) != ('V01_S07', 'V01_S08', 7, 8):
+        raise RuntimeError('Crossfade shot identities/overrides differ from the declared production contract')
+    weights = recipe.get('weights_by_frame')
+    if not isinstance(weights, dict) or set(weights) != {str(f) for f in range(143, 149)}:
+        raise RuntimeError('Crossfade requires all six explicit per-frame candidate weights')
+    ordered = [weights[str(f)] for f in range(143, 149)]
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) or
+           not math.isfinite(value) or not 0 < value < 1 for value in ordered):
+        raise RuntimeError('Crossfade weights must be finite interior fractions')
+    if any(left >= right for left, right in zip(ordered, ordered[1:])):
+        raise RuntimeError('Crossfade incoming weights must increase across the observed overlap')
+    if recipe.get('alpha') != weights[str(frame)] or not recipe.get('weight_status'):
+        raise RuntimeError('Crossfade weight is absent, inconsistent, or lacks its quality status')
+    if result.get('shot_id') not in (recipe['from_shot'], recipe['to_shot']):
+        raise RuntimeError('Default frame does not belong to either declared crossfade shot')
+    if shutil.which('ffmpeg') is None:
+        raise RuntimeError('Native shot crossfade finishing requires FFmpeg on the GitHub runner')
+    return recipe
+
+def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
+    """Render one complete, title-free scene, including its current phone view."""
+    start = time.monotonic()
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
-    title_record = prepare_title(scene)
-    auxiliary_record = render_auxiliary(scene, frame)
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
+    if transition:
+        scene['car_reference_transition_recipe'] = json.dumps(transition, sort_keys=True)
+        scene['car_reference_transition_component'] = shot
+        scene['car_reference_transition_component_frame'] = frame
+        scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
+    title_record = prepare_title(scene)
+    auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
+    occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
+    if transition:
+        # prepare_title records its own finishing dependency; preserve the
+        # wider two-shot dependency in the actual packed component as well.
+        scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
     blend_record = None
     if request['save_blend'] and shot not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
@@ -342,17 +676,21 @@ for frame in config['frames']:
                         'state_sha256': before, 'resources_before_save': packed_before,
                         'resources_after_reopen': packed_after,
                         'status': 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF',
-                        'finishing': 'Native title overlay and FFmpeg RGB composition required' if title_record['visible'] else 'No title overlay declared'}
+                        'finishing': ('Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
+                                      if transition else 'Native title overlay, same-beauty Object Index mask and FFmpeg alpha composition required'
+                                      if occlusion_setup and occlusion_setup['enabled'] else 'Native title overlay and FFmpeg RGB composition required'
+                                      if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(shot)
-    png = output / 'frames' / ('frame_%06d.png' % frame)
+    png.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(png)
     render_start = time.monotonic()
     bpy.ops.render.render(write_still=True)
     beauty_render_seconds = time.monotonic()-render_start
     if not png.is_file() or not png.stat().st_size:
         raise RuntimeError('Blender did not write the requested PNG')
-    title_record = composite_title(png, title_record)
-    record = {'frame_zero_based': frame, 'blender_frame': scene.frame_current, 'file': png.name,
+    occlusion_record = finish_title_occlusion(occlusion_setup, png)
+    record = {'frame_zero_based': frame, 'blender_frame': scene.frame_current,
+              'file': str(png.relative_to(output)),
               'sha256': sha(png), 'bytes': png.stat().st_size, 'shot': shot,
               'render_seconds': round(beauty_render_seconds, 3),
               'total_seconds': round(time.monotonic()-start, 3),
@@ -364,8 +702,95 @@ for frame in config['frames']:
               'auxiliary': auxiliary_record,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
               'title_overlay': title_record,
+              'title_occlusion': occlusion_record,
+              'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
+              'title_composited': False,
+              'source': {'plan_id': config['plan_id'], 'git_sha': config['git_sha'],
+                         'builder_module': config['builder_module'],
+                         'run_id': os.environ['GITHUB_RUN_ID'],
+                         'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                         'shot_override': shot_override},
+              'status': 'OWN_NATIVE_COMPONENT_NOT_VISUALLY_REVIEWED'}
+    print('CAR_REFERENCE_NATIVE ' + json.dumps({'frame': frame, 'shot': shot,
+          'file': record['file'], 'render_seconds': record['render_seconds'],
+          'transition_component': bool(transition)}), flush=True)
+    return record
+
+def composite_crossfade(png, recipe, components, frame):
+    ordered = [components[recipe['from_shot']], components[recipe['to_shot']]]
+    for component in ordered:
+        if (component['frame_zero_based'] != frame or component['blender_frame'] != frame or
+                component['title_composited'] or component['source']['plan_id'] != config['plan_id'] or
+                component['source']['git_sha'] != config['git_sha']):
+            raise RuntimeError('Crossfade component frame/source/title identity mismatch')
+        if (component.get('title_occlusion') or {}).get('enabled'):
+            raise RuntimeError('Declared shot crossfade does not include a foreground title-mask transition')
+        if (component['width'], component['height'], component['samples'], component['engine'],
+                component['device']) != (request['width'], request['height'], request['samples'], 'CYCLES', 'CPU'):
+            raise RuntimeError('Crossfade components use different production quality')
+        if sha(output / component['file']) != component['sha256']:
+            raise RuntimeError('Native crossfade component changed before finishing')
+    alpha = recipe['alpha']
+    expression = 'A*%.17g+B*%.17g' % (1-alpha, alpha)
+    graph = '[0:v]format=gbrp[outgoing];[1:v]format=gbrp[incoming];[outgoing][incoming]blend=all_expr=\'' + expression + '\',format=rgb24[finished]'
+    start = time.monotonic()
+    command = ['ffmpeg', '-v', 'error', '-y', '-filter_complex_threads', '1',
+               '-i', str(output / ordered[0]['file']), '-i', str(output / ordered[1]['file']),
+               '-filter_complex', graph, '-map', '[finished]', '-frames:v', '1',
+               '-pix_fmt', 'rgb24', '-c:v', 'png', '-threads', '1', str(png)]
+    completed = subprocess.run(command, capture_output=True, text=True)
+    if completed.returncode or not png.is_file():
+        raise RuntimeError('Native same-frame crossfade finishing failed: ' + completed.stderr[-3000:])
+    return {'recipe': recipe, 'components': ordered, 'frame_zero_based': frame,
+            'source_plan_id': config['plan_id'], 'source_commit': config['git_sha'],
+            'blend_domain': 'DISPLAY_RGB_AFTER_EACH_NATIVE_SCENE_TRANSFORM',
+            'blend_expression': expression, 'title_applied_in_components': False,
+            'composite_seconds': round(time.monotonic()-start, 3),
+            'mixed_png_sha256_before_title': sha(png),
+            'status': 'NATIVE_SAME_FRAME_CROSSFADE_CANDIDATE_NOT_VISUAL_PASS'}
+
+for frame in config['frames']:
+    start = time.monotonic()
+    scene, result = build_native_scene(frame)
+    recipe = crossfade_recipe(result, frame)
+    png = output / 'frames' / ('frame_%06d.png' % frame)
+    transition_record = None
+    if recipe:
+        default_shot = result['shot_id']
+        alternate_shot = recipe['to_shot'] if default_shot == recipe['from_shot'] else recipe['from_shot']
+        alternate_override = recipe['to_shot_override'] if alternate_shot == recipe['to_shot'] else recipe['from_shot_override']
+        scene, result = build_native_scene(frame, shot_override=alternate_override)
+        if result.get('shot_id') != alternate_shot or (result.get('transition_recipe') or {}).get('type') == 'crossfade':
+            raise RuntimeError('Explicit alternate shot has the wrong identity or recursively requests another crossfade')
+        component_dir = output / 'receipts' / 'transitions'
+        alternate_path = component_dir / ('frame_%06d_%s.png' % (frame, alternate_shot))
+        alternate = render_native_scene(scene, result, frame, alternate_path, recipe, alternate_override)
+        # Rebuild the default scene after its counterpart. Both evaluate the
+        # same absolute frame, including future character integration.
+        scene, result = build_native_scene(frame)
+        if result.get('shot_id') != default_shot or crossfade_recipe(result, frame) != recipe:
+            raise RuntimeError('Default transition scene/recipe changed when rebuilt')
+        default_path = component_dir / ('frame_%06d_%s.png' % (frame, default_shot))
+        native = render_native_scene(scene, result, frame, default_path, recipe)
+        components = {alternate_shot: alternate, default_shot: native}
+        transition_record = composite_crossfade(png, recipe, components, frame)
+        native_records = list(components.values())
+    else:
+        native = render_native_scene(scene, result, frame, png)
+        native_records = [native]
+    title_record = dict(native['title_overlay'])
+    title_record['rendered_now'] = any(value['title_overlay']['rendered_now'] for value in native_records)
+    title_record['render_seconds_this_frame'] = round(sum(value['title_overlay_render_seconds'] for value in native_records), 3)
+    title_record = composite_title(png, title_record, native['title_occlusion'])
+    record = {**native, 'file': png.name, 'sha256': sha(png), 'bytes': png.stat().st_size,
+              'render_seconds': round(sum(value['render_seconds'] for value in native_records), 3),
+              'total_seconds': round(time.monotonic()-start, 3),
+              'auxiliary_render_seconds': round(sum(value['auxiliary_render_seconds'] for value in native_records), 3),
+              'title_overlay': title_record, 'title_composited': title_record['visible'],
               'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
               'title_composite_seconds': title_record['composite_seconds'],
+              'transition': transition_record,
+              'transition_composite_seconds': transition_record['composite_seconds'] if transition_record else 0,
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
     records.append(record)
     records_path.write_text(json.dumps(records, indent=2, allow_nan=False) + '\n')
@@ -440,9 +865,10 @@ def main() -> None:
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(source, destination)
             (credits / "ATTRIBUTIONS.txt").write_text("\n".join(attribution_lines) + "\n")
-            title_license = ROOT / "shared/fonts/LuckiestGuy-LICENSE.txt"
-            if title_license.is_file():
-                shutil.copy2(title_license, credits / title_license.name)
+            for license_name in ("LuckiestGuy-LICENSE.txt", "Montserrat-OFL.txt"):
+                font_license = ROOT / "shared/fonts" / license_name
+                if font_license.is_file():
+                    shutil.copy2(font_license, credits / font_license.name)
         config = {"root": str(ROOT), "output": str(output), "builder_module": plan["builder_module"],
                   "request": request, "frames": job["frames"], "plan_id": plan["plan_id"], "git_sha": plan["git_sha"]}
         config_path = output / "receipts" / "driver_config.json"
@@ -483,13 +909,6 @@ def main() -> None:
                 record = frame_records.get(frame)
                 if record is None or info["sha256"] != record["sha256"]:
                     raise ValueError("PNG lacks its matching Blender frame receipt")
-                receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
-                                          "render_seconds": record["render_seconds"], "samples": record["samples"],
-                                          "fps": record["fps"], "shot": record["shot"],
-                                          "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
-                                          "title_overlay_render_seconds": record.get("title_overlay_render_seconds", 0),
-                                          "title_composite_seconds": record.get("title_composite_seconds", 0),
-                                          "raw_beauty_sha256": record.get("title_overlay", {}).get("raw_beauty_sha256")})
                 title = record.get("title_overlay")
                 if title and title.get("visible"):
                     title_path = (output / title["file"]).resolve()
@@ -505,24 +924,135 @@ def main() -> None:
                         receipt.setdefault("title_overlay_files", []).append({"file": title["file"], **title_info,
                             "module_sha256": title["module_sha256"], "font_sha256": title["font_sha256"],
                             "render_seconds": title["render_seconds"], "provenance": title["provenance"]})
-                auxiliary = record.get("auxiliary")
-                if auxiliary:
+                occlusion = record.get("title_occlusion")
+                if occlusion and occlusion.get("enabled"):
+                    if (occlusion.get("source_plan_id") != plan["plan_id"] or occlusion.get("source_commit") != plan["git_sha"] or
+                            occlusion.get("run_id") != os.environ.get("GITHUB_RUN_ID") or
+                            occlusion.get("run_attempt") != os.environ.get("GITHUB_RUN_ATTEMPT") or
+                            occlusion.get("frame_zero_based") != frame or occlusion.get("samples") != request["samples"] or
+                            occlusion.get("object_index") != 1901 or occlusion.get("additional_scene_renders") != 0):
+                        raise ValueError("Native title mask has inconsistent frame/source/pass quality")
+                    mask_path = (output / occlusion["file"]).resolve()
+                    if not mask_path.is_relative_to(output / "receipts" / "title_occlusion"):
+                        raise ValueError("Native title mask leaves its evidence directory")
+                    mask_info = png_info(mask_path)
+                    if (mask_info["width"], mask_info["height"], mask_info["channels"]) != (
+                            request["width"], request["height"], 3) or mask_info["sha256"] != occlusion["sha256"]:
+                        raise ValueError("Native title mask PNG identity or shape changed")
+                    if (not title or not title.get("visible") or title.get("occlusion_mask") != occlusion or
+                            title.get("alpha_rule") != "title_alpha * (1 - native_object_index_mask)" or
+                            occlusion["native_beauty_sha256"] != title.get("raw_beauty_sha256")):
+                        raise ValueError("Finished title is not linked to its same-beauty native occlusion mask")
+                    receipt.setdefault("title_occlusion_files", []).append({"frame_zero_based": frame,
+                        "file": occlusion["file"], **mask_info, "object_index": occlusion["object_index"],
+                        "object_count": len(occlusion["object_names"]), "native_beauty_sha256": occlusion["native_beauty_sha256"],
+                        "nonzero_pixels": occlusion["nonzero_pixels"],
+                        "partial_coverage_pixels": occlusion["partial_coverage_pixels"],
+                        "title_bounds_nonzero_pixels": occlusion["title_bounds_nonzero_pixels"],
+                        "color_management": occlusion["color_management"], "provenance": occlusion["provenance"]})
+                auxiliary_records = [record["auxiliary"]] if record.get("auxiliary") else []
+                transition = record.get("transition")
+                transition_summary = None
+                if transition:
+                    if (transition.get("source_plan_id") != plan["plan_id"] or
+                            transition.get("source_commit") != plan["git_sha"] or
+                            transition.get("frame_zero_based") != frame or
+                            transition.get("title_applied_in_components") is not False):
+                        raise ValueError("Transition source/frame/title identity differs from this plan")
+                    if transition.get("mixed_png_sha256_before_title") != (title or {}).get("raw_beauty_sha256"):
+                        raise ValueError("Final title input is not the recorded native shot mixture")
+                    recipe = transition["recipe"]
+                    components = transition.get("components", [])
+                    if [value.get("shot") for value in components] != [recipe["from_shot"], recipe["to_shot"]]:
+                        raise ValueError("Native crossfade requires its two ordered shot components")
+                    component_summaries = []
+                    for component in components:
+                        source = component.get("source", {})
+                        if (source.get("plan_id") != plan["plan_id"] or source.get("git_sha") != plan["git_sha"] or
+                                source.get("run_id") != os.environ.get("GITHUB_RUN_ID") or
+                                source.get("run_attempt") != os.environ.get("GITHUB_RUN_ATTEMPT") or
+                                source.get("builder_module") != plan["builder_module"] or
+                                component.get("frame_zero_based") != frame or component.get("blender_frame") != frame or
+                                component.get("title_composited") is not False):
+                            raise ValueError("Native component was not produced by this frame/run/source")
+                        if (component.get("width"), component.get("height"), component.get("samples"),
+                                component.get("engine"), component.get("device"), component.get("fps")) != (
+                                request["width"], request["height"], request["samples"], "CYCLES", "CPU", record["fps"]):
+                            raise ValueError("Native transition component has mismatched quality")
+                        component_path = (output / component["file"]).resolve()
+                        if not component_path.is_relative_to(output / "receipts" / "transitions"):
+                            raise ValueError("Native transition component path leaves the transition evidence directory")
+                        component_info = png_info(component_path)
+                        if (component_info["width"], component_info["height"], component_info["channels"]) != (
+                                request["width"], request["height"], 3) or component_info["sha256"] != component["sha256"]:
+                            raise ValueError("Native transition component image changed or has invalid dimensions")
+                        component_summaries.append({"shot": component["shot"], "file": component["file"],
+                                                    **component_info, "source": source,
+                                                    "render_seconds": component["render_seconds"]})
+                        if component.get("auxiliary"):
+                            auxiliary_records.append(component["auxiliary"])
+                    transition_summary = {"frame_zero_based": frame, "recipe": recipe,
+                                          "components": component_summaries,
+                                          "mixed_png_sha256_before_title": transition["mixed_png_sha256_before_title"],
+                                          "composite_seconds": transition["composite_seconds"]}
+                for auxiliary in {value["file"]: value for value in auxiliary_records}.values():
                     auxiliary_path = (output / auxiliary["file"]).resolve()
-                    if not auxiliary_path.is_relative_to(output):
+                    if not auxiliary_path.is_relative_to(output / "receipts" / "auxiliary"):
                         raise ValueError("Auxiliary receipt path leaves this job")
-                    auxiliary_info = png_info(auxiliary_path)
+                    if (auxiliary.get("format") != "OPEN_EXR" or auxiliary.get("channel_type") != "FLOAT32" or
+                            auxiliary.get("colorspace") != "Linear Rec.709" or
+                            auxiliary.get("color_pipeline") != "SCENE_LINEAR_EXR_TO_EMISSION_ONE_MAIN_VIEW_TRANSFORM"):
+                        raise ValueError("Phone material input is not the declared scene-linear float EXR")
+                    auxiliary_info = exr_info(auxiliary_path)
                     if (auxiliary_info["width"], auxiliary_info["height"]) != (360, 640):
                         raise ValueError("Auxiliary dimensions differ from phone capture contract")
-                    if auxiliary_info["sha256"] != auxiliary["sha256"]:
+                    if (auxiliary_info["sha256"] != auxiliary["sha256"] or
+                            auxiliary_info["sha256"] != auxiliary.get("packed_file_sha256")):
                         raise ValueError("Auxiliary image changed after packing")
+                    if (auxiliary.get("frame_zero_based") != frame or auxiliary.get("samples") != request["samples"] or
+                            auxiliary.get("source_plan_id") != plan["plan_id"] or auxiliary.get("source_commit") != plan["git_sha"] or
+                            auxiliary.get("run_id") != os.environ.get("GITHUB_RUN_ID") or
+                            auxiliary.get("run_attempt") != os.environ.get("GITHUB_RUN_ATTEMPT") or
+                            auxiliary.get("decoded_finite_pixels") != 360*640):
+                        raise ValueError("Auxiliary capture differs from its native frame or sample quality")
+                    preview = auxiliary["preview"]
+                    preview_path = (output / preview["file"]).resolve()
+                    if not preview_path.is_relative_to(output / "receipts" / "auxiliary"):
+                        raise ValueError("Auxiliary preview path leaves its evidence directory")
+                    preview_info = png_info(preview_path)
+                    if (preview_info["width"], preview_info["height"], preview_info["channels"]) != (360, 640, 3):
+                        raise ValueError("Auxiliary PNG preview dimensions/channels are invalid")
+                    if (preview_info["sha256"] != preview["sha256"] or preview.get("source_exr_sha256") != auxiliary_info["sha256"] or
+                            preview.get("texture_input") is not False or preview.get("additional_scene_renders") != 0):
+                        raise ValueError("Auxiliary preview is not linked to its original EXR or was used as a texture")
                     receipt.setdefault("auxiliary_files", []).append({"frame_zero_based": frame,
-                        "file": auxiliary["file"], **auxiliary_info, "render_seconds": auxiliary["render_seconds"]})
+                        "file": auxiliary["file"], **auxiliary_info, "render_seconds": auxiliary["render_seconds"],
+                        "component_shot": auxiliary.get("component_shot"),
+                        "colorspace": auxiliary["colorspace"], "color_pipeline": auxiliary["color_pipeline"],
+                        "packed_file_sha256": auxiliary["packed_file_sha256"],
+                        "preview": {"file": preview["file"], **preview_info, "texture_input": False}})
+                # A frame enters the valid set only after all native inputs
+                # and finishing evidence have passed identity/PNG checks.
+                receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
+                                          "render_seconds": record["render_seconds"], "samples": record["samples"],
+                                          "fps": record["fps"], "shot": record["shot"],
+                                          "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
+                                          "title_overlay_render_seconds": record.get("title_overlay_render_seconds", 0),
+                                          "title_composite_seconds": record.get("title_composite_seconds", 0),
+                                          "title_occlusion_mask_sha256": occlusion.get("sha256") if occlusion else None,
+                                          "transition_composite_seconds": record.get("transition_composite_seconds", 0),
+                                          "transition": transition_summary,
+                                          "raw_beauty_sha256": record.get("title_overlay", {}).get("raw_beauty_sha256")})
             except Exception as error:
                 receipt.setdefault("invalid_frames", []).append({"frame_zero_based": frame, "error": repr(error)})
         for path in sorted((output / "scenes").glob("*.blend")):
             receipt["scene_files"].append({"file": path.name, "bytes": path.stat().st_size, "sha256": digest(path)})
         receipt["missing_frames"] = sorted(set(job["frames"]) - {f["frame_zero_based"] for f in receipt["frames"]})
-        scene_proofs = [value["scene_snapshot"] for value in frame_records.values() if value.get("scene_snapshot")]
+        native_records = list(frame_records.values())
+        native_records += [component for value in frame_records.values()
+                           for component in (value.get("transition") or {}).get("components", [])]
+        scene_proofs = list({value["scene_snapshot"]["file"]: value["scene_snapshot"]
+                             for value in native_records if value.get("scene_snapshot")}.values())
         saved_by_name = {value["file"]: value for value in receipt["scene_files"]}
         valid_scenes = bool(scene_proofs) and all(
             proof["file"] in saved_by_name and proof["sha256"] == saved_by_name[proof["file"]]["sha256"]

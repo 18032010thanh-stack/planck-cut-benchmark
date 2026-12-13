@@ -145,11 +145,15 @@ def render_title_overlay(text: str, width: int, height: int, destination: Path, 
         if maximum_x <= minimum_x or maximum_y <= minimum_y:
             raise RuntimeError("Native font produced no measurable title geometry")
         pixel_scale = width/1080
-        scale = min((x1-x0-36*pixel_scale)/(maximum_x-minimum_x),
-                    (y1-y0-14*pixel_scale)/(maximum_y-minimum_y))
-        letters.scale = (scale, scale, scale)
-        letters.location = ((x0+x1)/2-scale*(minimum_x+maximum_x)/2,
-                            (y0+y1)/2-scale*(minimum_y+maximum_y)/2, .02)
+        # F131 black lettering bbox is 157..922 by292..359 at1080x1920.
+        # R03 had the correct width but only48px ink height. The source uses
+        # taller lettering; fit both measured axes rather than undersizing Y
+        # to the unmodified font's advance width.
+        scale_x=(x1-x0-36*pixel_scale)/(maximum_x-minimum_x)
+        scale_y=72*pixel_scale/(maximum_y-minimum_y)
+        letters.scale=(scale_x,scale_y,1)
+        letters.location=((x0+x1)/2-scale_x*(minimum_x+maximum_x)/2,
+                          height*.5-326*height/1920-scale_y*(minimum_y+maximum_y)/2,.02)
         overlay.view_layers[0].update()
         render_start = time.monotonic()
         bpy.ops.render.render(write_still=True, scene=overlay.name)
