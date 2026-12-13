@@ -1,0 +1,2337 @@
+{
+  "schema": "V01_S13_R12_POSE_DEPTH_NUMERIC_CANDIDATE",
+  "status": "NO_VISUAL_OR_MOTION_PASS",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_e46_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_review": "Every reference frame249..261 at24fps via Video Tool; matched recoveredR07 stills and sparse motion",
+  "baseline_run_id": 49155049712,
+  "baseline_source": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "source_hashes": {
+    "bridge_motion_refinement.py": "88ee84bb8439536b78af8d6e79ccab70522f3a066d258b755c06cefc2d1ef8da",
+    "bridge_refinement.py": "842aa69cf50cb6602e11c431a46d37966296482d8c0d7f59d749f9250275bfb2",
+    "bridge_lighting_refinement.py": "0603828aa3f38e4ce71778949aa795d12b2049cb713c0a72e7d19636f7b863e7"
+  },
+  "camera_preserved": {
+    "location": [
+      10.2,
+      1.0,
+      0.22
+    ],
+    "target": [
+      0.2,
+      0.0,
+      0.83
+    ],
+    "lens_mm": 35
+  },
+  "pose_keys": [
+    [
+      249.0,
+      0.038449061,
+      1.97568994,
+      -0.008332374
+    ],
+    [
+      252.0,
+      0.113994036,
+      1.26625818,
+      0.610891842
+    ],
+    [
+      255.0,
+      0.50102416,
+      0.52997875,
+      1.10738418
+    ],
+    [
+      258.0,
+      0.951975208,
+      -0.149688725,
+      1.552072835
+    ],
+    [
+      261.0,
+      1.195267727,
+      -0.641983891,
+      1.980644906
+    ]
+  ],
+  "observation_uncertainty": {
+    "fog_centres": "About3..6px except far254 tiny sliver12..18px; 261 manual through fade excluded from aggregates",
+    "halos": "About5..12px because visible thin arcs and glow are incomplete; auxiliary constraints",
+    "wheel_x": "About10..20px; known source/model overhang residual remains"
+  },
+  "optics_projection_metrics_not_similarity_score": {
+    "r07": {
+      "fog_x_rms_px": 85.76406648362902,
+      "fog_y_rms_px": 6.207622906617625,
+      "fog_xy_coordinate_rms_px": 60.80300026297675,
+      "observed_coordinate_pairs": 17
+    },
+    "r12": {
+      "fog_x_rms_px": 2.1835953570705007,
+      "fog_y_rms_px": 7.299987877797603,
+      "fog_xy_coordinate_rms_px": 5.387852619523469,
+      "observed_coordinate_pairs": 17
+    }
+  },
+  "checks": {
+    "reverse_frame_order_is_exact": true,
+    "all_dense_states_finite": true,
+    "ground_z_range": [
+      0.0,
+      0.0
+    ],
+    "yaw_monotone": true,
+    "steer_range_radians": [
+      -0.44,
+      0.004582805700000048
+    ],
+    "below_floor_density_zero": true,
+    "no_blender_process_executed_locally": true
+  },
+  "depth_model_limit": "Ray integrals stop at actual rigid car-local witness depth; compact MAX envelope only, before native world noise, BSDFs, lighting and full surface intersections. They are not measured source alpha or rendered opacity.",
+  "retained_systems": [
+    "licensed vehicle and source UVs",
+    "original wheel pivots",
+    "aligned visible deck",
+    "native portal",
+    "24fps shot timing",
+    "fixed camera",
+    "world tire birth histories",
+    "zero smoke density below road"
+  ],
+  "known_limits": [
+    "Source/model front overhang and fog height differ; no mesh warp used to force points.",
+    "Motion blur/steering and light contribution require actual GitHub clips.",
+    "The new native MAX shader changes optical composition; numeric support alone cannot approve morphology."
+  ],
+  "canary_frames": [
+    253,
+    256,
+    258
+  ],
+  "motion_scope": [
+    249,
+    261
+  ],
+  "rows": [
+    {
+      "frame": 249,
+      "time_seconds": 10.375,
+      "candidate": {
+        "frame": 249.0,
+        "position": [
+          0.038449061,
+          1.97568994,
+          0.0
+        ],
+        "yaw": -0.008332374,
+        "wheel_spin": 0.0,
+        "steer": 0.004582805700000048,
+        "velocity_world_m_per_s": [
+          0.0,
+          -5.568063400000003,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 5.44472124,
+        "progress": 0.0,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "fog": {
+        "observed_pixels": null,
+        "r07_projection": [
+          [
+            520.7041586417402,
+            1049.5937778201642
+          ],
+          [
+            544.4349925519134,
+            1052.6149774689272
+          ]
+        ],
+        "r12_projection": [
+          [
+            514.545078329286,
+            1049.5487805306984
+          ],
+          [
+            540.8285929491346,
+            1052.5781813143856
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": null,
+        "r07_projection": [
+          [
+            550.2742529157279,
+            993.5379960687516
+          ],
+          [
+            569.400268792506,
+            1002.1128802171683
+          ]
+        ],
+        "r12_projection": [
+          [
+            544.2490283990438,
+            993.3768246096347
+          ],
+          [
+            565.7430853390732,
+            1001.9778504653591
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 630.0,
+        "r07": 636.5784637419904,
+        "r12": 630.2995112774922,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 0,
+        "front_count": 0,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.034282922208488116,
+              1.4757072970136962,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.18927708165419357,
+              2.074436626959807,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              0.026367258504615534,
+              0.5257402753397187,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              0.6532959590239913,
+              -0.08550468739215278,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              0.7662999087364303,
+              0.5145745634984178,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 250,
+      "time_seconds": 10.416666666666666,
+      "candidate": {
+        "frame": 250.0,
+        "position": [
+          0.048670732243478655,
+          1.7421772953209809,
+          0.0
+        ],
+        "yaw": 0.21221260455055466,
+        "wheel_spin": 0.6885604989768704,
+        "steer": -0.07111708884732576,
+        "velocity_world_m_per_s": [
+          0.4687067980985652,
+          -5.640321955111352,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 5.13543735581997,
+        "progress": 0.08333333333333333,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.016724537037037038,
+        1.9138861893963934,
+        0.039938722402963256
+      ],
+      "fog": {
+        "observed_pixels": null,
+        "r07_projection": [
+          [
+            507.0471783751492,
+            1049.3652790617298
+          ],
+          [
+            523.8666762540037,
+            1052.446524540118
+          ]
+        ],
+        "r12_projection": [
+          [
+            494.3257598614001,
+            1048.411573984872
+          ],
+          [
+            474.3042855845909,
+            1051.7039293013113
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": null,
+        "r07_projection": [
+          [
+            536.7141443843755,
+            992.8239649374221
+          ],
+          [
+            549.3377495070366,
+            1001.5698309943203
+          ]
+        ],
+        "r12_projection": [
+          [
+            523.5843540530881,
+            989.8656803907494
+          ],
+          [
+            501.84122446308936,
+            999.1922271938437
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 631.0,
+        "r07": 624.8399273966093,
+        "r12": 619.0596904784938,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 0,
+        "front_count": 0,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.15398242397498588,
+              1.2533936544484083,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.17424348615894897,
+              1.8715275310149475,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              0.35407463826484964,
+              0.3247047367905205,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              1.0995349307063682,
+              -0.1345870575984125,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              1.0785275436735722,
+              0.4756782041444252,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 251,
+      "time_seconds": 10.458333333333334,
+      "candidate": {
+        "frame": 251.0,
+        "position": [
+          0.07568017570917954,
+          1.5056815761975175,
+          0.0
+        ],
+        "yaw": 0.4191207077677761,
+        "wheel_spin": 1.3154361017235452,
+        "steer": -0.15342453796917577,
+        "velocity_world_m_per_s": [
+          0.8058130666666667,
+          -5.711250973333334,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 4.7901512240000015,
+        "progress": 0.16666666666666666,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.06296296296296296,
+        1.6852391750350932,
+        0.1488575574418767
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            488.8,
+            1052.5
+          ]
+        ],
+        "r07_projection": [
+          [
+            473.07108639138266,
+            1048.7277736372187
+          ],
+          [
+            469.98355853992985,
+            1051.958797241275
+          ]
+        ],
+        "r12_projection": [
+          [
+            488.1555467072522,
+            1047.305842953743
+          ],
+          [
+            419.99817857156347,
+            1050.7385253013254
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            500.8,
+            979.7
+          ]
+        ],
+        "r07_projection": [
+          [
+            502.8216708448285,
+            990.8360435101534
+          ],
+          [
+            496.799998962569,
+            1000.0002024329958
+          ]
+        ],
+        "r12_projection": [
+          [
+            515.5328501972386,
+            986.4667710264947
+          ],
+          [
+            449.4164697970986,
+            996.1254279035975
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 636.0,
+        "r07": 595.5921466076131,
+        "r12": 616.2963560863384,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 0,
+        "front_count": 0,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.2791588874689344,
+              1.048958012254742,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.17200150254006122,
+              1.658069902513999,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              0.6657684398124686,
+              0.18118324076346837,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              1.48968322328896,
+              -0.11516862707084541,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              1.343754101565374,
+              0.4777644985284779,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 252,
+      "time_seconds": 10.5,
+      "candidate": {
+        "frame": 252.0,
+        "position": [
+          0.113994036,
+          1.26625818,
+          0.0
+        ],
+        "yaw": 0.610891842,
+        "wheel_spin": 1.8840950173026736,
+        "steer": -0.24073586285958568,
+        "velocity_world_m_per_s": [
+          1.0113188057043048,
+          -5.7808504546659485,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 4.408862844540094,
+        "progress": 0.25,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.1328125,
+        1.358600583090379,
+        0.31041050686177585
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            491.9,
+            1051.1
+          ]
+        ],
+        "r07_projection": [
+          [
+            431.14514048465594,
+            1047.7578517405154
+          ],
+          [
+            395.71254809752145,
+            1051.1630750555098
+          ]
+        ],
+        "r12_projection": [
+          [
+            492.2585798532142,
+            1046.3046810197548
+          ],
+          [
+            376.80121529372684,
+            1049.7391581098072
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            500.9,
+            977.7
+          ]
+        ],
+        "r07_projection": [
+          [
+            460.4497456243369,
+            987.823401761269
+          ],
+          [
+            424.3861614681977,
+            997.4481863082482
+          ]
+        ],
+        "r12_projection": [
+          [
+            516.4594236804714,
+            983.4015677795127
+          ],
+          [
+            407.26627656468247,
+            992.9637166999108
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 650.0,
+        "r07": 558.9545418257444,
+        "r12": 618.1737850083969,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 0,
+        "front_count": 0,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.40079315035342367,
+              0.8566897876574122,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.1795047308320916,
+              1.4342115927745445,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              0.9457114676249285,
+              0.0785098422064956,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              1.8110064421423089,
+              -0.05537296876999309,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              1.5547406794354925,
+              0.4988768475261367,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 253,
+      "time_seconds": 10.541666666666666,
+      "candidate": {
+        "frame": 253.0,
+        "position": [
+          0.2022075532441411,
+          1.0206767809570554,
+          0.0
+        ],
+        "yaw": 0.786504735684809,
+        "wheel_spin": 2.526076752786195,
+        "steer": -0.17513339321403767,
+        "velocity_world_m_per_s": [
+          3.017514248986211,
+          -5.96873596910204,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 4.044812060293065,
+        "progress": 0.3333333333333333,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.22037037037037036,
+        0.9785120397365294,
+        0.5082515724076961
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            503.9,
+            1050.6
+          ]
+        ],
+        "r07_projection": [
+          [
+            394.50068009087624,
+            1046.567244328156
+          ],
+          [
+            315.05877173355964,
+            1050.0807516951422
+          ]
+        ],
+        "r12_projection": [
+          [
+            500.0902919032984,
+            1045.3163855614937
+          ],
+          [
+            340.3508676819222,
+            1048.6464669823358
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            507.1,
+            978.3
+          ]
+        ],
+        "r07_projection": [
+          [
+            422.12480307013357,
+            984.1431795976727
+          ],
+          [
+            345.6459117914628,
+            993.9939541825106
+          ]
+        ],
+        "r12_projection": [
+          [
+            520.2933480598049,
+            980.3539109541763
+          ],
+          [
+            371.1784597763593,
+            989.4967917371337
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 661.0,
+        "r07": 525.0758581832303,
+        "r12": 619.5773414753958,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 5,
+        "front_count": 1,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.5561519596782687,
+              0.6675148391315054,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.23736725450498058,
+              1.1974924912524036,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              1.2286463319031111,
+              -0.003492850337039499,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.104023646968769,
+              0.01586060590313121,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              1.7548654498692662,
+              0.5168132517672137,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.022229263288460817
+          }
+        }
+      }
+    },
+    {
+      "frame": 254,
+      "time_seconds": 10.583333333333334,
+      "candidate": {
+        "frame": 254.0,
+        "position": [
+          0.3483355756631627,
+          0.772056910099276,
+          0.0
+        ],
+        "yaw": 0.949980847687949,
+        "wheel_spin": 3.270956741610693,
+        "steer": -0.20949041127228402,
+        "velocity_world_m_per_s": [
+          3.7912150540985667,
+          -5.926697101778018,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.8262973238199693,
+        "progress": 0.4166666666666667,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.31973379629629634,
+        0.5895151711478237,
+        0.7260347558246734
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            512.6,
+            1050.7
+          ],
+          [
+            314.5,
+            1058.2
+          ]
+        ],
+        "r07_projection": [
+          [
+            374.7865829127031,
+            1045.3202402789248
+          ],
+          [
+            242.34899849389734,
+            1048.7746830937745
+          ]
+        ],
+        "r12_projection": [
+          [
+            509.48253403690705,
+            1044.2839277001633
+          ],
+          [
+            308.37444758865104,
+            1047.4176002632712
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            513.0,
+            978.8
+          ],
+          [
+            335.7,
+            985.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            398.82756570972936,
+            980.3052579951351
+          ],
+          [
+            274.2965559208372,
+            989.8497684262128
+          ]
+        ],
+        "r12_projection": [
+          [
+            525.0972632187022,
+            977.1359939157949
+          ],
+          [
+            338.99653637699055,
+            985.5824365492482
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 669.0,
+        "r07": 502.2729059431864,
+        "r12": 619.3348006959604,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 10,
+        "front_count": 2,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.7550377576952354,
+              0.48120757602688924,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.35424993947846417,
+              0.9522374315233751,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              1.5277719035561734,
+              -0.0714061587106456,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.388328506446542,
+              0.09015600648216138,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              1.9622959398036266,
+              0.527604577356098,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.04539162812778967
+          }
+        }
+      }
+    },
+    {
+      "frame": 255,
+      "time_seconds": 10.625,
+      "candidate": {
+        "frame": 255.0,
+        "position": [
+          0.50102416,
+          0.52997875,
+          0.0
+        ],
+        "yaw": 1.10738418,
+        "wheel_spin": 3.9552438746914094,
+        "steer": -0.31617196392392133,
+        "velocity_world_m_per_s": [
+          3.3324212210413715,
+          -5.654733852693881,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.7533186351208068,
+        "progress": 0.5,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.425,
+        0.23615160349854225,
+        0.9474140588577425
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            524.8,
+            1049.8
+          ],
+          [
+            284.2,
+            1055.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            379.3436115980861,
+            1044.2074454362664
+          ],
+          [
+            190.79923293262448,
+            1047.3631946838912
+          ]
+        ],
+        "r12_projection": [
+          [
+            523.8307543322466,
+            1043.3640676014081
+          ],
+          [
+            284.49255270589924,
+            1046.167515648358
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            520.3,
+            979.0
+          ],
+          [
+            310.1,
+            985.7
+          ]
+        ],
+        "r07_projection": [
+          [
+            397.66594437006194,
+            976.8855672395612
+          ],
+          [
+            222.87739585359225,
+            985.3968084624164
+          ]
+        ],
+        "r12_projection": [
+          [
+            534.1260462586855,
+            974.2560629579898
+          ],
+          [
+            314.10461965824095,
+            981.610932896114
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 675.0,
+        "r07": 495.69136081631814,
+        "r12": 620.2893146700638,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 15,
+        "front_count": 3,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              0.9482903940520173,
+              0.3064772603474115,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.2884667198525149
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.47862136008537315,
+              0.7088589181461229,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.01734581939281732
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              1.7980962387508501,
+              -0.11817556999250656,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.07945839852384468
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.622688797342767,
+              0.17628514439030596,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.1333511057772014,
+              0.541543441507953,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.11901130087906991
+          }
+        }
+      }
+    },
+    {
+      "frame": 256,
+      "time_seconds": 10.666666666666666,
+      "candidate": {
+        "frame": 256.0,
+        "position": [
+          0.6562366829585016,
+          0.2913478787869139,
+          0.0
+        ],
+        "yaw": 1.2598477584593881,
+        "wheel_spin": 4.575599060136252,
+        "steer": -0.359712160412993,
+        "velocity_world_m_per_s": [
+          3.9673047431451405,
+          -5.727112095208513,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.5793946077907712,
+        "progress": 0.5833333333333334,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.5302662037037038,
+        -0.0370370370370372,
+        1.1560434832519395
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            540.2,
+            1048.7
+          ],
+          [
+            267.1,
+            1054.1
+          ]
+        ],
+        "r07_projection": [
+          [
+            409.76937208093085,
+            1043.3734033584963
+          ],
+          [
+            170.30864854477124,
+            1046.0018445485
+          ]
+        ],
+        "r12_projection": [
+          [
+            540.7699080127043,
+            1042.5904256128474
+          ],
+          [
+            267.9066104662543,
+            1044.9295988602557
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            534.6,
+            974.4
+          ],
+          [
+            293.3,
+            984.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            420.7794025706475,
+            974.3096401354107
+          ],
+          [
+            200.8217840727865,
+            981.1204147717922
+          ]
+        ],
+        "r12_projection": [
+          [
+            545.2338134485678,
+            971.8137712193397
+          ],
+          [
+            295.6417525960698,
+            977.6868886920272
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 681.0,
+        "r07": 507.43701439897035,
+        "r12": 620.6387006154164,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 20,
+        "front_count": 4,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.1322585692184457,
+              0.13836695251986333,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.4863281415945867
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.6069265835866279,
+              0.4647506299183073,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.30048133223375634
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.0367001531123394,
+              -0.15229680738753276,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.08831187382188813
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.807006570060944,
+              0.2639819742093713,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 5.320825250156625e-06
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.267872142850174,
+              0.550685775014514,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.15010468605607266
+          }
+        }
+      }
+    },
+    {
+      "frame": 257,
+      "time_seconds": 10.708333333333334,
+      "candidate": {
+        "frame": 257.0,
+        "position": [
+          0.819093293776965,
+          0.05875573125976896,
+          0.0
+        ],
+        "yaw": 1.4068721870543095,
+        "wheel_spin": 5.1490053817967905,
+        "steer": -0.44,
+        "velocity_world_m_per_s": [
+          3.6993374383195428,
+          -5.364875115768708,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.4922394416263987,
+        "progress": 0.6666666666666666,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.6296296296296295,
+        -0.18550912428463473,
+        1.3355770307522994
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            560.5,
+            1048.4
+          ],
+          [
+            259.0,
+            1053.2
+          ]
+        ],
+        "r07_projection": [
+          [
+            463.5971572414269,
+            1042.8434891213153
+          ],
+          [
+            185.62160789767205,
+            1044.8317392226877
+          ]
+        ],
+        "r12_projection": [
+          [
+            558.2861908144699,
+            1041.9529873179295
+          ],
+          [
+            257.9316670214531,
+            1043.7135440721559
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            555.6,
+            976.2
+          ],
+          [
+            279.8,
+            981.3
+          ]
+        ],
+        "r07_projection": [
+          [
+            466.90386793142864,
+            972.6435816790721
+          ],
+          [
+            212.97594007124394,
+            977.4485147969033
+          ]
+        ],
+        "r12_projection": [
+          [
+            556.7124071776724,
+            969.7698438052524
+          ],
+          [
+            282.953631491596,
+            973.8324717921935
+          ]
+        ]
+      },
+      "near_wheel_x": {
+        "observed_estimate": 683.0,
+        "r07": 538.5277632299617,
+        "r12": 619.3508704534543,
+        "limit": "Visible moving rim/tread estimate, roughly10..20px uncertainty; source/model overhang differs"
+      },
+      "smoke": {
+        "lobe_count": 25,
+        "front_count": 5,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.3123905422721158,
+              -0.022839762654499954,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.46918145414923396
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.7449124922522156,
+              0.22306400459116796,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.47992636230925684
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.249655314412902,
+              -0.1778712010916109,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.07085461640954574
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.9506682838966607,
+              0.34676278238216574,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.00043301170764931704
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.3753496178909717,
+              0.5513927717420695,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.14579497121853177
+          }
+        }
+      }
+    },
+    {
+      "frame": 258,
+      "time_seconds": 10.75,
+      "candidate": {
+        "frame": 258.0,
+        "position": [
+          0.951975208,
+          -0.149688725,
+          0.0
+        ],
+        "yaw": 1.552072835,
+        "wheel_spin": 5.547311186688323,
+        "steer": -0.44,
+        "velocity_world_m_per_s": [
+          2.5285193065645775,
+          -4.568022914374464,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.4918531366276886,
+        "progress": 0.75,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.7171875,
+        -0.20000000000000018,
+        1.4696687031038584
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            583.9,
+            1048.2
+          ],
+          [
+            263.1,
+            1051.6
+          ]
+        ],
+        "r07_projection": [
+          [
+            529.592834134487,
+            1042.527706648252
+          ],
+          [
+            228.22569829698847,
+            1043.9405639229274
+          ]
+        ],
+        "r12_projection": [
+          [
+            581.7649878722891,
+            1041.6133056210901
+          ],
+          [
+            262.02063502773956,
+            1042.675671989303
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            574.8,
+            974.1
+          ],
+          [
+            280.9,
+            977.7
+          ]
+        ],
+        "r07_projection": [
+          [
+            526.3004820976796,
+            971.6167104383544
+          ],
+          [
+            251.77299714636297,
+            974.6418157595684
+          ]
+        ],
+        "r12_projection": [
+          [
+            573.9488225709279,
+            968.641714290812
+          ],
+          [
+            283.15679510912895,
+            970.5549854249902
+          ]
+        ]
+      },
+      "smoke": {
+        "lobe_count": 30,
+        "front_count": 6,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.451887568274112,
+              -0.15904992391716033,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.35196066445497715
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.8548010956203258,
+              0.002157222865665609,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.4388378265697733
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.401721052794924,
+              -0.17683620185976495,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.05628633413192713
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              3.0194473888784383,
+              0.4437072484391141,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0002550968904805478
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.420574750795063,
+              0.5629404793567488,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.23995821267910877
+          }
+        }
+      }
+    },
+    {
+      "frame": 259,
+      "time_seconds": 10.791666666666666,
+      "candidate": {
+        "frame": 259.0,
+        "position": [
+          1.0515448664178626,
+          -0.33238722856249003,
+          0.0
+        ],
+        "yaw": 1.6966988908264387,
+        "wheel_spin": 5.763423356785319,
+        "steer": -0.44,
+        "velocity_world_m_per_s": [
+          2.223218190666667,
+          -4.188191073333334,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.4500653466666673,
+        "progress": 0.8333333333333334,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.7870370370370371,
+        -0.20000000000000018,
+        1.5419725020516513
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            610.0,
+            1047.7
+          ],
+          [
+            280.3,
+            1050.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            566.8638365434359,
+            1042.3240157715222
+          ],
+          [
+            255.31221773538175,
+            1043.3993203885566
+          ]
+        ],
+        "r12_projection": [
+          [
+            610.180800907842,
+            1041.598578606876
+          ],
+          [
+            281.17654467444305,
+            1041.8825680276436
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            595.1,
+            973.2
+          ],
+          [
+            294.3,
+            974.1
+          ]
+        ],
+        "r07_projection": [
+          [
+            559.9393146093968,
+            970.9395136829087
+          ],
+          [
+            276.43052569727246,
+            972.9237144962335
+          ]
+        ],
+        "r12_projection": [
+          [
+            596.22063982127,
+            968.5161469444224
+          ],
+          [
+            297.2253913946223,
+            968.0573934662224
+          ]
+        ]
+      },
+      "smoke": {
+        "lobe_count": 35,
+        "front_count": 7,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.5475872345087118,
+              -0.2696021263580465,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.26426467513712765
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.9335008621383597,
+              -0.19613153857612398,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.3368297819478737
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.4900677338813253,
+              -0.15031043216960366,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.06272398821320968
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              3.011910714821018,
+              0.5527826649690155,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.0017324546368897508
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.402106206299657,
+              0.5844601236268977,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.41842422312449246
+          }
+        }
+      }
+    },
+    {
+      "frame": 260,
+      "time_seconds": 10.833333333333334,
+      "candidate": {
+        "frame": 260.0,
+        "position": [
+          1.1349428816533758,
+          -0.4975951325034672,
+          0.0
+        ],
+        "yaw": 1.8395672641909973,
+        "wheel_spin": 5.8576868130210755,
+        "steer": -0.44,
+        "velocity_world_m_per_s": [
+          1.752280433811808,
+          -3.7284741325418453,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.407484378457438,
+        "progress": 0.9166666666666666,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.833275462962963,
+        -0.20000000000000018,
+        1.55
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            636.9,
+            1047.3
+          ],
+          [
+            309.0,
+            1047.8
+          ]
+        ],
+        "r07_projection": [
+          [
+            570.1883233668103,
+            1042.1421730881966
+          ],
+          [
+            256.0809104611453,
+            1043.1871189118872
+          ]
+        ],
+        "r12_projection": [
+          [
+            638.2120958505107,
+            1041.8252672264982
+          ],
+          [
+            310.57165486620573,
+            1041.3134729803933
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            626.3,
+            975.9
+          ],
+          [
+            316.6,
+            971.9
+          ]
+        ],
+        "r07_projection": [
+          [
+            562.8421443691063,
+            970.3494577946288
+          ],
+          [
+            277.06542100995273,
+            972.2329320268518
+          ]
+        ],
+        "r12_projection": [
+          [
+            618.6434758512577,
+            969.1300538307245
+          ],
+          [
+            320.66473166669255,
+            966.2566348778879
+          ]
+        ]
+      },
+      "smoke": {
+        "lobe_count": 35,
+        "front_count": 7,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.6169918806453116,
+              -0.36482178212443717,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.23436744072511353
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              0.9987010767412795,
+              -0.3795351028816925,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.2427045183913233
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.5328849787299896,
+              -0.1125524164042801,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.15055078194059338
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.949302850629122,
+              0.6576788189809112,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.052755949085424254
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.3412009101589444,
+              0.6022078356075753,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.5684898465829213
+          }
+        }
+      }
+    },
+    {
+      "frame": 261,
+      "time_seconds": 10.875,
+      "candidate": {
+        "frame": 261.0,
+        "position": [
+          1.195267727,
+          -0.641983891,
+          0.0
+        ],
+        "yaw": 1.980644906,
+        "wheel_spin": 5.8114552605275644,
+        "steer": -0.44,
+        "velocity_world_m_per_s": [
+          1.1157060360000006,
+          -3.1888720920000004,
+          0.0
+        ],
+        "yaw_rate_rad_per_s": 3.3641102320000007,
+        "progress": 1.0,
+        "revision": "V01_S13_RIGID_POSE_TIRE_HISTORY_R12A",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "baseline_pose": [
+        0.85,
+        -0.20000000000000018,
+        1.55
+      ],
+      "fog": {
+        "observed_pixels": [
+          [
+            665.0,
+            1048.0
+          ],
+          [
+            350.0,
+            1047.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            569.8314415708417,
+            1042.0712632081525
+          ],
+          [
+            255.0309239890169,
+            1043.1199755751609
+          ]
+        ],
+        "r12_projection": [
+          [
+            664.8834913626242,
+            1042.2941067124793
+          ],
+          [
+            349.5244872551287,
+            1041.023620074699
+          ]
+        ]
+      },
+      "outer_halo": {
+        "observed_pixels": [
+          [
+            642.0,
+            972.0
+          ],
+          [
+            356.0,
+            974.0
+          ]
+        ],
+        "r07_projection": [
+          [
+            562.4770708470437,
+            970.1205150314764
+          ],
+          [
+            276.08343236489355,
+            972.0123532882747
+          ]
+        ],
+        "r12_projection": [
+          [
+            640.4993861003168,
+            970.4972210841936
+          ],
+          [
+            353.04533446996675,
+            965.3245253253627
+          ]
+        ]
+      },
+      "smoke": {
+        "lobe_count": 35,
+        "front_count": 7,
+        "source_contact_height_m": 0.025,
+        "depth_witnesses": {
+          "windshield": {
+            "car_local_point": [
+              0,
+              -0.5,
+              1.16
+            ],
+            "world_point": [
+              1.65385831202184,
+              -0.442748664874381,
+              1.16
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.19938356618699404
+          },
+          "roof": {
+            "car_local_point": [
+              0.15,
+              0.1,
+              1.35
+            ],
+            "world_point": [
+              1.0437790421579465,
+              -0.5442537607185718,
+              1.35
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.13375373541423322
+          },
+          "hood": {
+            "car_local_point": [
+              0,
+              -1.45,
+              0.9
+            ],
+            "world_point": [
+              2.525180423563336,
+              -0.06420173523570516,
+              0.9
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.2603329053809008
+          },
+          "near_fog": {
+            "car_local_point": [
+              0.632,
+              -2.056,
+              0.342
+            ],
+            "world_point": [
+              2.829158886787024,
+              0.7569298582961509,
+              0.342
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.10070812931113383
+          },
+          "near_front_wheel": {
+            "car_local_point": [
+              0.74,
+              -1.455,
+              0.321
+            ],
+            "world_point": [
+              2.2348981947476387,
+              0.6165046828578743,
+              0.321
+            ],
+            "rear_only_tau_before_target": 0.0,
+            "with_front_wisp_tau_before_target": 0.40245347788621527
+          }
+        }
+      }
+    }
+  ]
+}

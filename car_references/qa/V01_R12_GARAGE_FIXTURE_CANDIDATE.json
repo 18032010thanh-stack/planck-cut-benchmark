@@ -1,0 +1,1761 @@
+{
+  "schema": "V01_R12_GARAGE_FIXTURE_CANDIDATE",
+  "status": "NUMERIC_CANDIDATE_PENDING_GITHUB_F226_F242_AND_COMPLETE_S11_S12_MOTION_QA",
+  "scope": {
+    "changed_module": "car_references/video01/garage_refinement.py",
+    "affected_frames": [
+      [
+        219,
+        232
+      ],
+      [
+        234,
+        246
+      ]
+    ],
+    "source_sha256": "301eeda215db77f0df85608952b5f7e87cc23937e604141710ffb988e0755f44",
+    "previous_module_sha256": "be06dfd81629a4cc16e4c47031e0e38c5415524e2065eccb694727d9215518a3",
+    "camera_vehicle_material_and_repair_motion_untouched": true,
+    "fixed_world_set_shared_between_shots": true
+  },
+  "reference_evidence": {
+    "source_ref": "sediment://file_00000000db708206a40e5162d00c23dd",
+    "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "video_tool_frames": [
+      219,
+      225,
+      226,
+      231,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246
+    ],
+    "detailed_720_width_inspection": [
+      226,
+      242
+    ],
+    "pixel_edge_measurements": "Exact native source F226/F242 PNGs extracted only for numeric measurement after Video Tool inspection. Pixels are not textures, outputs or render substitutes.",
+    "native_baseline": [
+      "R07 frame_000226.png directly viewed",
+      "R07 frame_000242.png directly viewed"
+    ],
+    "observed": [
+      "S11 near light is a diagonal smooth diffuser; nine black transverse ribs are absent.",
+      "S11 left light is smooth. The middle light has two narrow crossings/retaining features; exact mechanism is inferred.",
+      "S12 near light has a smooth bright strip and repeated dark structure on its side reflector; the far light shows transverse aperture bars.",
+      "Source S11 ceiling/fixture projection shifts across F219-F231, while the current native camera is static."
+    ],
+    "inferred": [
+      "Horizontal diffuser plane at existingZ2.18m under ceilingZ2.22m; physically bounded clipped lengths and room depth.",
+      "Near S12 side-channel width75mm and precise brace thickness/count are bounded geometry interpretations.",
+      "Source camera/ceiling mismatch is still possible; no fixture is animated to reproduce camera motion."
+    ]
+  },
+  "root_causes": [
+    "Two end points did not constrain the clipped long silhouette; inferring a perpendicular axis produced a near-horizontal R07 lamp.",
+    "Averaging inverse-projected short-edge lengths treated an oblique quadrilateral as a rectangle; middle_pair diffuser width became0.36m instead of the multi-edge fit0.091055m.",
+    "Nine braces were applied unconditionally to all fixtures, including the smooth S11 diffuser.",
+    "Garage projection helper retained35mm andzero shift forS12 even after the real camera was calibrated to34.026869mm andshift0.002399380.",
+    "Fixture tray tops reachedZ2.231m inside theZ2.22m ceiling; tilted broad4.5x3m bounce Area plane reachedZ3.420413m."
+  ],
+  "implementation": [
+    "Six deterministic world rectangles fitted to multiple visible edges/corners at the unchanged physical ceiling. No worker-side optimizer or reference-raster access.",
+    "Production geometry has smooth S11 near/left/far diffusers; two narrow retaining crossings at middle_pair; side-only ribs at S12 near and transverse ribs at S12 far.",
+    "Exact current S12 lens/shift are imported only into garage projection calculations; actual camera transforms and optics are not changed.",
+    "Tray top now meets ceilingZ2.22m. The broad ceiling-bounce Area remains at the same centre/power/size and is oriented horizontally below the ceiling.",
+    "Fixture-pose runtime guard rejects wall/ceiling crossings. All lights remain visible to glossy rays; glass shader and crack system are untouched.",
+    "Existing per-fixture powers and diffuser emission are preserved for an isolated canary; smaller emitter area changes radiance and must be checked in the native render."
+  ],
+  "verification": {
+    "source_sha256": "301eeda215db77f0df85608952b5f7e87cc23937e604141710ffb988e0755f44",
+    "before_sha256": "be06dfd81629a4cc16e4c47031e0e38c5415524e2065eccb694727d9215518a3",
+    "syntax": "PASS",
+    "projection_roundtrip": "PASS",
+    "determinism": "PASS",
+    "S12_gate_matches_actual_camera": true,
+    "box_count": 32,
+    "fixture_area_count": 6,
+    "minimum_fixture_wall_clearance_m": 0.9284452568716866,
+    "maximum_housing_z_m": 2.22,
+    "ceiling_penetration_m": 0.0,
+    "window_area_bounds": [
+      [
+        12.265268211719299,
+        4.659337284428908,
+        0.3099999274809768
+      ],
+      [
+        12.2947317882807,
+        6.756113554629195,
+        1.2635077003782125
+      ]
+    ],
+    "new_bounce_area_bounds": [
+      [
+        -4.45,
+        -4.2,
+        2.05
+      ],
+      [
+        0.04999999999999982,
+        -1.2000000000000002,
+        2.05
+      ]
+    ],
+    "old_bounce_area_bounds": [
+      [
+        -4.32953086804368,
+        -4.594073597706122,
+        0.679586924592607
+      ],
+      [
+        -0.07046913195632121,
+        -0.8059264022938788,
+        3.4204130754073927
+      ]
+    ],
+    "old_bounce_ceiling_penetration_m": 1.2004130754073925,
+    "source_edges": {
+      "near_clipped": {
+        "long0": [
+          [
+            459,
+            25
+          ],
+          [
+            492,
+            50
+          ],
+          [
+            525,
+            75
+          ],
+          [
+            560,
+            100
+          ],
+          [
+            593,
+            125
+          ],
+          [
+            625,
+            150
+          ],
+          [
+            660,
+            175
+          ],
+          [
+            694,
+            200
+          ],
+          [
+            728,
+            225
+          ]
+        ],
+        "long1": [
+          [
+            685,
+            25
+          ],
+          [
+            713,
+            50
+          ],
+          [
+            741,
+            75
+          ],
+          [
+            769,
+            100
+          ],
+          [
+            796,
+            125
+          ],
+          [
+            824,
+            150
+          ],
+          [
+            851,
+            175
+          ],
+          [
+            880,
+            200
+          ],
+          [
+            906,
+            225
+          ]
+        ],
+        "end": [
+          [
+            909,
+            250
+          ],
+          [
+            899,
+            255
+          ],
+          [
+            890,
+            260
+          ],
+          [
+            879,
+            265
+          ],
+          [
+            868,
+            270
+          ],
+          [
+            859,
+            275
+          ],
+          [
+            848,
+            280
+          ]
+        ]
+      },
+      "left_clipped": {
+        "long0": [
+          [
+            0,
+            468
+          ],
+          [
+            40,
+            479
+          ],
+          [
+            80,
+            491
+          ],
+          [
+            120,
+            502
+          ],
+          [
+            160,
+            514
+          ],
+          [
+            200,
+            528
+          ],
+          [
+            240,
+            539
+          ]
+        ],
+        "long1": [
+          [
+            0,
+            501
+          ],
+          [
+            40,
+            512
+          ],
+          [
+            80,
+            523
+          ],
+          [
+            120,
+            536
+          ],
+          [
+            160,
+            547
+          ],
+          [
+            200,
+            557
+          ],
+          [
+            240,
+            568
+          ]
+        ],
+        "end": [
+          [
+            244,
+            570
+          ],
+          [
+            253,
+            566
+          ],
+          [
+            261,
+            561
+          ],
+          [
+            270,
+            556
+          ],
+          [
+            280,
+            552
+          ]
+        ]
+      },
+      "wheel_view_near": {
+        "long0": [
+          [
+            718,
+            135
+          ],
+          [
+            717,
+            145
+          ],
+          [
+            714,
+            155
+          ],
+          [
+            713,
+            165
+          ],
+          [
+            711,
+            175
+          ],
+          [
+            709,
+            185
+          ],
+          [
+            708,
+            195
+          ],
+          [
+            707,
+            205
+          ]
+        ],
+        "long1": [
+          [
+            768,
+            135
+          ],
+          [
+            766,
+            145
+          ],
+          [
+            765,
+            155
+          ],
+          [
+            762,
+            165
+          ],
+          [
+            760,
+            175
+          ],
+          [
+            758,
+            185
+          ],
+          [
+            756,
+            195
+          ],
+          [
+            753,
+            205
+          ]
+        ],
+        "end": [
+          [
+            718,
+            130
+          ],
+          [
+            743,
+            129
+          ],
+          [
+            768,
+            128
+          ]
+        ]
+      }
+    },
+    "comparison": [
+      {
+        "id": "near_clipped",
+        "old_pose": {
+          "id": "near_clipped",
+          "centre": [
+            -4.064610558771362,
+            -4.508816584163725,
+            2.18
+          ],
+          "length": 1.6,
+          "width": 0.16199835526014686,
+          "yaw": -0.17830961827710098,
+          "power": 90.0,
+          "observed_shot": 11,
+          "unbounded_planar_fit_size_m": [
+            1.6,
+            0.16199835526014686
+          ],
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              827,
+              284
+            ],
+            [
+              918,
+              250
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "near_clipped",
+          "centre": [
+            -4.034902245002,
+            -4.924616715039,
+            2.18
+          ],
+          "length": 1.6,
+          "width": 0.170160232012,
+          "yaw": 0.348000261195,
+          "power": 90.0,
+          "observed_shot": 11,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 3.814811461,
+          "fit_max_residual_px": 10.458265124,
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              827,
+              284
+            ],
+            [
+              918,
+              250
+            ]
+          ],
+          "louvre_mode": "smooth",
+          "side_channel_width_m": 0.0,
+          "housing_bounds_world_m": [
+            [
+              -4.851190948147896,
+              -5.312641299938703,
+              2.1590000000000003
+            ],
+            [
+              -3.2186135418561026,
+              -4.536592130139296,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                -752.1646227084091,
+                -104.93753594984742
+              ],
+              [
+                -738.5148580249815,
+                -18.55787443814131
+              ],
+              [
+                826.9999999999998,
+                284.0
+              ],
+              [
+                917.9999999999997,
+                249.99999999999977
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  -752.1646227084091,
+                  -104.93753594984742
+                ],
+                [
+                  -738.5148580249815,
+                  -18.55787443814131
+                ],
+                [
+                  826.9999999999998,
+                  284.0
+                ],
+                [
+                  917.9999999999997,
+                  249.99999999999977
+                ]
+              ],
+              "12": [
+                [
+                  -6271.439745773946,
+                  3710.7682813620077
+                ],
+                [
+                  -5919.252391969593,
+                  3687.140779066402
+                ],
+                [
+                  10897.055829789604,
+                  -4031.8311459108763
+                ],
+                [
+                  11244.390248692322,
+                  -3969.598467324223
+                ]
+              ]
+            },
+            "rms_px": 97.50001098813374,
+            "max_abs_px": 184.4653939236923
+          },
+          "new": {
+            "corners": [
+              [
+                -149.42523576460837,
+                -744.8041377149154
+              ],
+              [
+                -406.65818836753556,
+                -599.9256531745434
+              ],
+              [
+                801.6301174580466,
+                276.2125709611356
+              ],
+              [
+                938.6495708035357,
+                256.2487229468653
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  -149.42523576460837,
+                  -744.8041377149154
+                ],
+                [
+                  -406.65818836753556,
+                  -599.9256531745434
+                ],
+                [
+                  801.6301174580466,
+                  276.2125709611356
+                ],
+                [
+                  938.6495708035357,
+                  256.2487229468653
+                ]
+              ],
+              "12": [
+                [
+                  -11226.351592081412,
+                  4958.470186681096
+                ],
+                [
+                  -9505.191533869436,
+                  4463.287109378198
+                ],
+                [
+                  11817.709054379218,
+                  -4440.143251263207
+                ],
+                [
+                  10612.742349501763,
+                  -3699.2529266362917
+                ]
+              ]
+            },
+            "rms_px": 3.8148114611832917,
+            "max_abs_px": 10.458265123255142
+          }
+        }
+      },
+      {
+        "id": "left_clipped",
+        "old_pose": {
+          "id": "left_clipped",
+          "centre": [
+            -3.1182807521429874,
+            -1.7632563582860818,
+            2.18
+          ],
+          "length": 1.5,
+          "width": 0.36,
+          "yaw": -0.32612888505051213,
+          "power": 85.0,
+          "observed_shot": 11,
+          "unbounded_planar_fit_size_m": [
+            1.5,
+            0.36319404998805066
+          ],
+          "far_fixture_dimension_uncertainty": true,
+          "observed_pixels": [
+            [
+              244,
+              570
+            ],
+            [
+              280,
+              552
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "left_clipped",
+          "centre": [
+            -3.058647127647,
+            -2.386895727245,
+            2.18
+          ],
+          "length": 1.5,
+          "width": 0.231104716992,
+          "yaw": 0.521795866205,
+          "power": 85.0,
+          "observed_shot": 11,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 3.11487246,
+          "fit_max_residual_px": 8.153710519,
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              244,
+              570
+            ],
+            [
+              280,
+              552
+            ]
+          ],
+          "louvre_mode": "smooth",
+          "side_channel_width_m": 0.0,
+          "housing_bounds_world_m": [
+            [
+              -3.8039843715333572,
+              -2.8984468648753583,
+              2.1590000000000003
+            ],
+            [
+              -2.313309883760643,
+              -1.8753445896146423,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                -396.34274375255325,
+                513.3625680586213
+              ],
+              [
+                -385.6390618689502,
+                536.5223523243387
+              ],
+              [
+                244.14768757457364,
+                569.926156212713
+              ],
+              [
+                279.83033284200116,
+                552.0848335789993
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  -396.34274375255325,
+                  513.3625680586213
+                ],
+                [
+                  -385.6390618689502,
+                  536.5223523243387
+                ],
+                [
+                  244.14768757457364,
+                  569.926156212713
+                ],
+                [
+                  279.83033284200116,
+                  552.0848335789993
+                ]
+              ],
+              "12": [
+                [
+                  -1621.4022537991177,
+                  5221.9482936191425
+                ],
+                [
+                  -683.2757337891317,
+                  5478.815869656155
+                ],
+                [
+                  1706.045340230754,
+                  -2545.6192501769156
+                ],
+                [
+                  2532.330065962695,
+                  -2685.0455392988547
+                ]
+              ]
+            },
+            "rms_px": 33.80757337327464,
+            "max_abs_px": 67.9485201342661
+          },
+          "new": {
+            "corners": [
+              [
+                -62.51584113349543,
+                447.66648055927294
+              ],
+              [
+                -170.13255221264512,
+                455.63408756641235
+              ],
+              [
+                222.8127414947021,
+                562.8611528857234
+              ],
+              [
+                304.2545891083102,
+                558.9235004656427
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  -62.51584113349543,
+                  447.66648055927294
+                ],
+                [
+                  -170.13255221264512,
+                  455.63408756641235
+                ],
+                [
+                  222.8127414947021,
+                  562.8611528857234
+                ],
+                [
+                  304.2545891083102,
+                  558.9235004656427
+                ]
+              ],
+              "12": [
+                [
+                  -20808.349958368115,
+                  19058.682038737657
+                ],
+                [
+                  -9198.736557128695,
+                  9947.174566802345
+                ],
+                [
+                  2090.141270615006,
+                  -2947.1060678687995
+                ],
+                [
+                  2159.2812319887253,
+                  -2325.5346330604557
+                ]
+              ]
+            },
+            "rms_px": 3.1148724600043236,
+            "max_abs_px": 8.153710518307436
+          }
+        }
+      },
+      {
+        "id": "middle_pair",
+        "old_pose": {
+          "id": "middle_pair",
+          "centre": [
+            1.4577284544064575,
+            0.3098091474160751,
+            2.18
+          ],
+          "length": 2.5741417075352206,
+          "width": 0.36,
+          "yaw": 0.4730545043366199,
+          "power": 110.0,
+          "observed_shot": 11,
+          "unbounded_planar_fit_size_m": [
+            2.5741417075352206,
+            0.5223922542574255
+          ],
+          "far_fixture_dimension_uncertainty": true,
+          "observed_pixels": [
+            [
+              570,
+              666
+            ],
+            [
+              590,
+              659
+            ],
+            [
+              748,
+              695
+            ],
+            [
+              732,
+              703
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "middle_pair",
+          "centre": [
+            1.451811218629,
+            0.302788023571,
+            2.18
+          ],
+          "length": 2.561034653366,
+          "width": 0.091055183028,
+          "yaw": 0.471499989411,
+          "power": 110.0,
+          "observed_shot": 11,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 2.478494389,
+          "fit_max_residual_px": 3.861057582,
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              570,
+              666
+            ],
+            [
+              590,
+              659
+            ],
+            [
+              748,
+              695
+            ],
+            [
+              732,
+              703
+            ]
+          ],
+          "louvre_mode": "two_retaining_straps",
+          "side_channel_width_m": 0.0,
+          "housing_bounds_world_m": [
+            [
+              0.2533435094010233,
+              -0.35640308753639466,
+              2.1590000000000003
+            ],
+            [
+              2.6502789278569767,
+              0.9619791346783947,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                620.2104766088988,
+                661.274420181411
+              ],
+              [
+                540.0045650952665,
+                663.8603750693998
+              ],
+              [
+                708.1672523039737,
+                699.8885892210133
+              ],
+              [
+                771.7030059949738,
+                698.3674841697352
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  620.2104766088988,
+                  661.274420181411
+                ],
+                [
+                  540.0045650952665,
+                  663.8603750693998
+                ],
+                [
+                  708.1672523039737,
+                  699.8885892210133
+                ],
+                [
+                  771.7030059949738,
+                  698.3674841697352
+                ]
+              ],
+              "12": [
+                [
+                  -260.64790738554314,
+                  -133.56093636497886
+                ],
+                [
+                  -489.8052593748321,
+                  -202.8622760004661
+                ],
+                [
+                  -691.5666500654977,
+                  179.64070285527177
+                ],
+                [
+                  -540.0750374666668,
+                  205.67589774727352
+                ]
+              ]
+            },
+            "rms_px": 19.277587947780866,
+            "max_abs_px": 30.21047660889883
+          },
+          "new": {
+            "corners": [
+              [
+                590.1320643204193,
+                662.2022165360066
+              ],
+              [
+                569.8514424809142,
+                662.8592537924659
+              ],
+              [
+                731.965957225181,
+                699.1389424183649
+              ],
+              [
+                748.0546128836045,
+                698.7514771167102
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  590.1320643204193,
+                  662.2022165360066
+                ],
+                [
+                  569.8514424809142,
+                  662.8592537924659
+                ],
+                [
+                  731.965957225181,
+                  699.1389424183649
+                ],
+                [
+                  748.0546128836045,
+                  698.7514771167102
+                ]
+              ],
+              "12": [
+                [
+                  -341.00259136499756,
+                  -158.40087242641394
+                ],
+                [
+                  -398.8944817950684,
+                  -175.87941428014975
+                ],
+                [
+                  -630.1614303849981,
+                  188.75271851019258
+                ],
+                [
+                  -591.8323403421246,
+                  195.3429548491217
+                ]
+              ]
+            },
+            "rms_px": 2.478494388946004,
+            "max_abs_px": 3.861057581635123
+          }
+        }
+      },
+      {
+        "id": "far_right",
+        "old_pose": {
+          "id": "far_right",
+          "centre": [
+            10.959254462249962,
+            5.057526490941997,
+            2.18
+          ],
+          "length": 2.6,
+          "width": 0.36,
+          "yaw": 0.5221227239038404,
+          "power": 55.0,
+          "observed_shot": 11,
+          "unbounded_planar_fit_size_m": [
+            7.270761420190071,
+            1.7146794804377579
+          ],
+          "far_fixture_dimension_uncertainty": true,
+          "observed_pixels": [
+            [
+              940,
+              742
+            ],
+            [
+              967,
+              737
+            ],
+            [
+              1027,
+              761
+            ],
+            [
+              1009,
+              767
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "far_right",
+          "centre": [
+            10.196064557956,
+            4.566671312025,
+            2.18
+          ],
+          "length": 2.6,
+          "width": 0.219229338425,
+          "yaw": 0.374944282897,
+          "power": 55.0,
+          "observed_shot": 11,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 5.994963,
+          "fit_max_residual_px": 11.758117281,
+          "far_fixture_dimension_uncertainty": true,
+          "observed_pixels": [
+            [
+              940,
+              742
+            ],
+            [
+              967,
+              737
+            ],
+            [
+              1027,
+              761
+            ],
+            [
+              1009,
+              767
+            ]
+          ],
+          "louvre_mode": "smooth",
+          "side_channel_width_m": 0.0,
+          "housing_bounds_world_m": [
+            [
+              8.910574372783683,
+              3.9529243121388054,
+              2.1590000000000003
+            ],
+            [
+              11.481554743128315,
+              5.180418311911194,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                998.7448853433398,
+                749.3359246258859
+              ],
+              [
+                959.862606437943,
+                749.7836039571348
+              ],
+              [
+                984.5344649370857,
+                758.2689021466432
+              ],
+              [
+                1018.7927761579488,
+                757.923916923908
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  998.7448853433398,
+                  749.3359246258859
+                ],
+                [
+                  959.862606437943,
+                  749.7836039571348
+                ],
+                [
+                  984.5344649370857,
+                  758.2689021466432
+                ],
+                [
+                  1018.7927761579488,
+                  757.923916923908
+                ]
+              ],
+              "12": [
+                [
+                  -756.281401546591,
+                  510.20303364855914
+                ],
+                [
+                  -827.5288890735512,
+                  504.66451287219036
+                ],
+                [
+                  -875.6952499520032,
+                  542.2074821934854
+                ],
+                [
+                  -813.7098301719636,
+                  546.268234409333
+                ]
+              ]
+            },
+            "rms_px": 17.199693648549392,
+            "max_abs_px": 31.744885343339774
+          },
+          "new": {
+            "corners": [
+              [
+                965.6486792590622,
+                746.0409648340092
+              ],
+              [
+                941.5987656823854,
+                746.4686391113726
+              ],
+              [
+                1007.1191560042427,
+                755.2418827196987
+              ],
+              [
+                1028.600340374698,
+                754.9110948905202
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  965.6486792590622,
+                  746.0409648340092
+                ],
+                [
+                  941.5987656823854,
+                  746.4686391113726
+                ],
+                [
+                  1007.1191560042427,
+                  755.2418827196987
+                ],
+                [
+                  1028.600340374698,
+                  754.9110948905202
+                ]
+              ],
+              "12": [
+                [
+                  -776.4153339775601,
+                  490.86694546844
+                ],
+                [
+                  -823.2951031460805,
+                  487.64933220249577
+                ],
+                [
+                  -805.079761175409,
+                  534.299543776858
+                ],
+                [
+                  -766.2291059897473,
+                  536.5251483193596
+                ]
+              ]
+            },
+            "rms_px": 5.994962999785491,
+            "max_abs_px": 11.758117280301349
+          }
+        }
+      },
+      {
+        "id": "wheel_view_near",
+        "old_pose": {
+          "id": "wheel_view_near",
+          "centre": [
+            2.0764906854904224,
+            -2.8940651794901364,
+            2.18
+          ],
+          "length": 1.3,
+          "width": 0.12663231015321377,
+          "yaw": -0.3488169522141432,
+          "power": 80.0,
+          "observed_shot": 12,
+          "unbounded_planar_fit_size_m": [
+            1.3,
+            0.12663231015321377
+          ],
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              718,
+              130
+            ],
+            [
+              768,
+              128
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "wheel_view_near",
+          "centre": [
+            1.888855996279,
+            -2.795510831443,
+            2.18
+          ],
+          "length": 1.3,
+          "width": 0.130694543377,
+          "yaw": -0.273754958777,
+          "power": 80.0,
+          "observed_shot": 12,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 0.584553677,
+          "fit_max_residual_px": 1.158464986,
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              718,
+              130
+            ],
+            [
+              768,
+              128
+            ]
+          ],
+          "louvre_mode": "side_channel",
+          "side_channel_width_m": 0.075,
+          "housing_bounds_world_m": [
+            [
+              1.1912071235713262,
+              -3.1402689837564233,
+              2.1590000000000003
+            ],
+            [
+              2.5662287339050933,
+              -2.522959869534366,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                761.6607466285716,
+                155.7395236571426
+              ],
+              [
+                713.0509337714287,
+                157.68391617142842
+              ],
+              [
+                723.5813909183552,
+                286.2149157747166
+              ],
+              [
+                761.8779040331419,
+                285.00891822620247
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  1266.4228352198618,
+                  637.7288864191825
+                ],
+                [
+                  1241.4600842516807,
+                  640.8111805820688
+                ],
+                [
+                  1500.8257069519925,
+                  652.3916559513773
+                ],
+                [
+                  1528.3246359510604,
+                  649.6990650762422
+                ]
+              ],
+              "12": [
+                [
+                  761.6607466285716,
+                  155.7395236571426
+                ],
+                [
+                  713.0509337714287,
+                  157.68391617142842
+                ],
+                [
+                  723.5813909183552,
+                  286.2149157747166
+                ],
+                [
+                  761.8779040331419,
+                  285.00891822620247
+                ]
+              ]
+            },
+            "rms_px": 12.023092442119951,
+            "max_abs_px": 27.463991110850273
+          },
+          "new": {
+            "corners": [
+              [
+                770.5083482560301,
+                128.55916251583344
+              ],
+              [
+                718.1306040577289,
+                129.39806620180113
+              ],
+              [
+                697.4599334862673,
+                269.5186356061804
+              ],
+              [
+                738.2295340466665,
+                269.0096892111234
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  1226.450761714351,
+                  635.1414200475535
+                ],
+                [
+                  1198.978856287711,
+                  638.3062467040262
+                ],
+                [
+                  1443.4328759449263,
+                  652.2406765100081
+                ],
+                [
+                  1472.6946536178275,
+                  649.5476695164537
+                ]
+              ],
+              "12": [
+                [
+                  770.5083482560301,
+                  128.55916251583344
+                ],
+                [
+                  718.1306040577289,
+                  129.39806620180113
+                ],
+                [
+                  697.4599334862673,
+                  269.5186356061804
+                ],
+                [
+                  738.2295340466665,
+                  269.0096892111234
+                ]
+              ]
+            },
+            "rms_px": 0.5845536762438125,
+            "max_abs_px": 1.1584649859772078
+          }
+        }
+      },
+      {
+        "id": "wheel_view_far",
+        "old_pose": {
+          "id": "wheel_view_far",
+          "centre": [
+            8.824035400191006,
+            -1.429152843099442,
+            2.18
+          ],
+          "length": 2.4403522302494025,
+          "width": 0.16067525769090021,
+          "yaw": -0.17848586771451008,
+          "power": 75.0,
+          "observed_shot": 12,
+          "unbounded_planar_fit_size_m": [
+            2.4403522302494025,
+            0.16067525769090021
+          ],
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              115,
+              468
+            ],
+            [
+              141,
+              467
+            ],
+            [
+              199,
+              521
+            ],
+            [
+              178,
+              522
+            ]
+          ]
+        },
+        "new_pose": {
+          "id": "wheel_view_far",
+          "centre": [
+            8.05237353705,
+            -1.344937698193,
+            2.18
+          ],
+          "length": 2.190618863332,
+          "width": 0.137782864242,
+          "yaw": -0.183491788569,
+          "power": 75.0,
+          "observed_shot": 12,
+          "fit_method": "R12 bounded real-ceiling rectangle with multiple visible edges",
+          "fit_rms_px": 0.409967123,
+          "fit_max_residual_px": 0.594544203,
+          "far_fixture_dimension_uncertainty": false,
+          "observed_pixels": [
+            [
+              115,
+              468
+            ],
+            [
+              141,
+              467
+            ],
+            [
+              199,
+              521
+            ],
+            [
+              178,
+              522
+            ]
+          ],
+          "louvre_mode": "transverse",
+          "side_channel_width_m": 0.0,
+          "housing_bounds_world_m": [
+            [
+              6.930825246419865,
+              -1.644583096012865,
+              2.1590000000000003
+            ],
+            [
+              9.173921827680136,
+              -1.045292300373135,
+              2.22
+            ]
+          ]
+        },
+        "projection": {
+          "old": {
+            "corners": [
+              [
+                153.59357478280288,
+                485.90542000922056
+              ],
+              [
+                125.2617981108915,
+                485.69650934145574
+              ],
+              [
+                186.77798427459402,
+                538.2310899837988
+              ],
+              [
+                209.71697253784998,
+                538.3684686681838
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  1521.9655154290665,
+                  716.1420951887601
+                ],
+                [
+                  1497.92974479389,
+                  717.3090798557416
+                ],
+                [
+                  1697.5675618041728,
+                  727.0146843406584
+                ],
+                [
+                  1721.3577189302648,
+                  726.0599937076762
+                ]
+              ],
+              "12": [
+                [
+                  153.59357478280288,
+                  485.90542000922056
+                ],
+                [
+                  125.2617981108915,
+                  485.69650934145574
+                ],
+                [
+                  186.77798427459402,
+                  538.2310899837988
+                ],
+                [
+                  209.71697253784998,
+                  538.3684686681838
+                ]
+              ]
+            },
+            "rms_px": 14.540901232033043,
+            "max_abs_px": 18.905420009220563
+          },
+          "new": {
+            "corners": [
+              [
+                140.93572000058185,
+                467.5945442025438
+              ],
+              [
+                115.05459617437435,
+                467.4117999777677
+              ],
+              [
+                177.94146859356994,
+                521.435411076285
+              ],
+              [
+                199.07036379906293,
+                521.5575589250485
+              ]
+            ],
+            "both_shots": {
+              "11": [
+                [
+                  1467.1647648291857,
+                  712.8454860046218
+                ],
+                [
+                  1446.4828525249995,
+                  713.9157047193486
+                ],
+                [
+                  1639.123002494465,
+                  723.2112150376186
+                ],
+                [
+                  1659.746286610562,
+                  722.3220321696974
+                ]
+              ],
+              "12": [
+                [
+                  140.93572000058185,
+                  467.5945442025438
+                ],
+                [
+                  115.05459617437435,
+                  467.4117999777677
+                ],
+                [
+                  177.94146859356994,
+                  521.435411076285
+                ],
+                [
+                  199.07036379906293,
+                  521.5575589250485
+                ]
+              ]
+            },
+            "rms_px": 0.40996712260772983,
+            "max_abs_px": 0.5945442025437728
+          }
+        }
+      }
+    ],
+    "blender_executed": false,
+    "rendered_locally": false,
+    "visual_pass": false
+  },
+  "windshield_reflection_probe": {
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "method": "Locked GLB mesh18/material21 front-windshield connected island51vertices,69triangles. 55 barycentric interior samples/triangle,3795 total; interpolate original normals, mirror the S11 camera direction, intersect each actual practical rectangle. Fractions are weighted by source triangle area.",
+    "observed_result": "Only middle_pair intersects the ideal windshield mirror rays. Its fitted width reduces area-weighted footprint from23.2322% to5.9690%. Near_clipped and old/new broad bounce givezero hits in this probe.",
+    "interpretation": "This supports physical emitter width/placement as the primary geometry cause of the broad white reflection. It does not predict Cycles roughness, intensity, cracks, dirty deformations or all occlusion.",
+    "data": {
+      "old": [
+        {
+          "id": "near_clipped",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "left_clipped",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "middle_pair",
+          "sample_hits": 619,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.232321764909489
+        },
+        {
+          "id": "far_right",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "wheel_view_near",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "wheel_view_far",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        }
+      ],
+      "new": [
+        {
+          "id": "near_clipped",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "left_clipped",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "middle_pair",
+          "sample_hits": 163,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.05968994672132238
+        },
+        {
+          "id": "far_right",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "wheel_view_near",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        },
+        {
+          "id": "wheel_view_far",
+          "sample_hits": 0,
+          "sample_count": 3795,
+          "area_weighted_fraction": 0.0
+        }
+      ],
+      "old_tilted_broad_fill": {
+        "sample_hits": 0,
+        "sample_count": 3795,
+        "area_weighted_fraction": 0.0
+      },
+      "new_horizontal_ceiling_bounce": {
+        "sample_hits": 0,
+        "sample_count": 3795,
+        "area_weighted_fraction": 0.0
+      }
+    },
+    "no_glossy_ray_suppression": true
+  },
+  "remaining_limits": [
+    "No Blender execution or render occurred locally; numeric fixtures are not an image or motion pass.",
+    "Near/left/far S11 fits retain up to10.46/8.15/11.76px edge/corner residual at1080width under the frozen camera and horizontal ceiling hypothesis.",
+    "Far-right length reaches the2.6m physical bound; camera/ceiling depth hypothesis remains unresolved.",
+    "Current S11 camera is static while source ceiling motion is visible. F226 fit cannot establish frame-perfect matching across219-232.",
+    "Native direct/indirect illumination, crack readability, remaining highlight intensity and S12 support visibility need GitHub canaries.",
+    "The original room floor, suspended dark panel, channels and wall architecture are not changed by this scoped lamp correction."
+  ],
+  "github_validation": {
+    "canary_frames": [
+      226,
+      242
+    ],
+    "next_motion_ranges_inclusive": [
+      [
+        219,
+        232
+      ],
+      [
+        234,
+        246
+      ]
+    ],
+    "fps": 24,
+    "checks": [
+      "Near S11 diffuser long direction and smoothness against same-frame source.",
+      "Middle fixture size and windshield reflection without losing readable glass cracks.",
+      "S12 near side ribs remain beside the bright aperture; far bars remain visible.",
+      "No housing/Area plane through ceiling or walls; same six world fixtures across both shots.",
+      "Confirm floor/car exposure after emitter-size and bounce-plane changes.",
+      "Review temporal residual from the unchanged S11 camera before any environment lock."
+    ]
+  },
+  "reproduction_scratch_paths": [
+    "/workspace/scratch/59542b6d7087/garage_numeric/fit.py",
+    "/workspace/scratch/59542b6d7087/garage_numeric/clipped_fit.py",
+    "/workspace/scratch/59542b6d7087/garage_numeric/verify.py",
+    "/workspace/scratch/59542b6d7087/garage_numeric/reflection.py"
+  ],
+  "no_final_quality_pass": true,
+  "no_local_render": true,
+  "no_ai_images": true
+}

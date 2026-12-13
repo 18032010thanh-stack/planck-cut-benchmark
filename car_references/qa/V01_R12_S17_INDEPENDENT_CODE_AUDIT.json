@@ -1,0 +1,421 @@
+{
+  "schema": "V01_R12_S17_INDEPENDENT_CODE_AUDIT_V1",
+  "status": "SOURCE_CONTACT_CORRECTIONS_VERIFIED_NATIVE_RENDER_AND_MOTION_PENDING",
+  "local_blender_execution": false,
+  "local_render": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "similarity_score": null,
+  "scope_frames": [
+    335,
+    392
+  ],
+  "native_canary_frames": [
+    343,
+    354,
+    356,
+    360
+  ],
+  "source_hashes": {
+    "car_references/video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee",
+    "car_references/video01/environment.py": "763c039461296fe2f2c7eb882ee9272c0a50478c1ca32e04e50651fea8f0ab8e",
+    "car_references/video01/common.py": "5dbe2f2c933d6e340bc4dca6901a2e0e0cde667f0740b726a428c6e03ce2d36a",
+    "car_references/video01/palm_geometry.py": "04e007803ef0204c548d5e18fe2da7b792d20b666e9b8c3b9935515de146b93b",
+    "car_references/video01/phone.py": "98e022a7880a07222f6a1da3429a4ce48a737181f7cef5c90a17f61c6c5f5504",
+    "car_references/infra/render_job.py": "af71df35ccd11745dda76faca83401078b3ab54ffae5a0e7beac97d93e03fc50"
+  },
+  "source_asset": {
+    "repository_path": "car_references/assets/nature-palm-kit.glb",
+    "sha256": "28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df",
+    "inherited_project_copy_used": true,
+    "asset_changed": false,
+    "gltf_to_blender_axes": "(x, -z, y)",
+    "accessors": "byteOffset and byteStride respected; native PWA nodes have identity transforms and no parents"
+  },
+  "native_palm": {
+    "parts": [
+      "PWA_Foliage",
+      "PWA_Skirt",
+      "PWA_Trunk"
+    ],
+    "bounds_blender_axes_m": [
+      [
+        35.356101989746094,
+        -2.2846741676330566,
+        0.0
+      ],
+      [
+        40.49797821044922,
+        2.970228910446167,
+        11.1258544921875
+      ]
+    ],
+    "whole_tree_root_pivot_m": [
+      37.927040100097656,
+      0.3427773714065552,
+      0.0
+    ],
+    "native_height_m": 11.1258544921875,
+    "candidate_height_m": 12.2,
+    "uniform_scale": 1.0965449897413952,
+    "yaw_radians": 0.35,
+    "base_ring_threshold_above_ground_m": 0.12,
+    "first_root_only_fix": {
+      "locator_world_m": [
+        0.05472015768904637,
+        16.87890433781643,
+        -0.14000000000000012
+      ],
+      "locator_depth_m": 25.11753658913748,
+      "locator_surface_gap_m": -1.1102230246251565e-16,
+      "locator_projected_pixel_F343": [
+        1070.0,
+        871.0
+      ],
+      "base_ring_vertex_count": 17,
+      "base_ring_depth_bounds_m": [
+        24.28088918056369,
+        25.294092514381497
+      ],
+      "base_ring_world_bounds_m": [
+        [
+          -0.17386634682091906,
+          16.093916030072993,
+          -0.14000000000000012
+        ],
+        [
+          0.7180972956664335,
+          17.072407175049044,
+          -0.14000000000000012
+        ]
+      ],
+      "min_trunk_z_m": -0.14000000000000012,
+      "sidewalk_depth_range_m": [
+        25,
+        28.4
+      ],
+      "near_sidewalk_margin_m": -0.7191108194363096,
+      "far_sidewalk_margin_m": 3.105907485618502
+    },
+    "complete_footprint_fix": {
+      "locator_world_m": [
+        -0.0494467863873429,
+        17.78095267944913,
+        -0.14
+      ],
+      "locator_depth_m": 26.0,
+      "locator_surface_gap_m": 0.0,
+      "locator_projected_pixel_F343": [
+        1070.1158475139778,
+        866.6052465384569
+      ],
+      "base_ring_vertex_count": 17,
+      "base_ring_depth_bounds_m": [
+        25.16335259142621,
+        26.176555925244017
+      ],
+      "base_ring_world_bounds_m": [
+        [
+          -0.2780332908973083,
+          16.995964371705693,
+          -0.14
+        ],
+        [
+          0.6139303515900443,
+          17.974455516681743,
+          -0.14
+        ]
+      ],
+      "min_trunk_z_m": -0.14,
+      "sidewalk_depth_range_m": [
+        25,
+        28.4
+      ],
+      "near_sidewalk_margin_m": 0.16335259142621084,
+      "far_sidewalk_margin_m": 2.2234440747559816
+    }
+  },
+  "fixed_world_surfaces": {
+    "basis_frame": 343,
+    "terrace": {
+      "depth_m": [
+        -60,
+        18
+      ],
+      "top_z_m": 0
+    },
+    "street": {
+      "depth_m": [
+        18,
+        25
+      ],
+      "top_z_m": -0.25
+    },
+    "sidewalk": {
+      "depth_m": [
+        25,
+        28.4
+      ],
+      "top_z_m": -0.14
+    },
+    "terrain_breakpoints": [
+      [
+        28.4,
+        -0.3
+      ],
+      [
+        70,
+        -3.8
+      ],
+      [
+        150,
+        -12
+      ],
+      [
+        350,
+        -31
+      ],
+      [
+        760,
+        -45
+      ]
+    ],
+    "curb_depth_m": [
+      17.85,
+      18.03
+    ],
+    "curb_z_m": [
+      0,
+      0.11
+    ]
+  },
+  "foliage_contacts": [
+    {
+      "source_pixel_x": 325,
+      "root_world_m": [
+        -4.51990001305102,
+        6.7565674424008275,
+        0.0
+      ],
+      "depth_m": 17.2,
+      "root_surface_gap_m": 0.0,
+      "height_m": 2.4
+    },
+    {
+      "source_pixel_x": 1065,
+      "root_world_m": [
+        -0.43676186224472335,
+        20.835308333732605,
+        -0.3504807692307693
+      ],
+      "depth_m": 29.0,
+      "root_surface_gap_m": 0.0,
+      "height_m": 6.5
+    }
+  ],
+  "paint_contacts": [
+    {
+      "source_pixel_endpoints": [
+        [
+          865,
+          904
+        ],
+        [
+          1010,
+          947
+        ]
+      ],
+      "initial_end_depths_m": [
+        18.028680538132832,
+        14.269850018632052
+      ],
+      "clipped_endpoint_world_m": [
+        [
+          -0.5988711388462582,
+          8.861424690613214,
+          0.0040000000000000036
+        ],
+        [
+          0.9784883525822274,
+          5.659093087312597,
+          0.0040000000000000036
+        ]
+      ],
+      "clipped_endpoint_depths_m": [
+        17.82,
+        14.269850018632052
+      ],
+      "clipped_endpoint_pixels_F343": [
+        [
+          871.4583876358708,
+          905.9152459885686
+        ],
+        [
+          1010.0000000000001,
+          947.0
+        ]
+      ],
+      "actual_corner_max_depth_m": 17.82339953258443,
+      "margin_before_curb_min_depth17_85_m": 0.026600467415573092,
+      "paint_top_and_bottom_z_m": [
+        0.007,
+        0.001
+      ]
+    },
+    {
+      "source_pixel_endpoints": [
+        [
+          948,
+          895
+        ],
+        [
+          1090,
+          934
+        ]
+      ],
+      "initial_end_depths_m": [
+        19.106862598974526,
+        15.251391881283965
+      ],
+      "clipped_endpoint_world_m": [
+        [
+          0.29932882645319125,
+          9.192238067512182,
+          0.0040000000000000036
+        ],
+        [
+          1.3616308670084396,
+          6.846205755607093,
+          0.0040000000000000036
+        ]
+      ],
+      "clipped_endpoint_depths_m": [
+        17.819999999999997,
+        15.251391881283965
+      ],
+      "clipped_endpoint_pixels_F343": [
+        [
+          988.6159777976663,
+          906.1550924937253
+        ],
+        [
+          1090.0,
+          934.0
+        ]
+      ],
+      "actual_corner_max_depth_m": 17.82234759144035,
+      "margin_before_curb_min_depth17_85_m": 0.0276524085596499,
+      "paint_top_and_bottom_z_m": [
+        0.007,
+        0.001
+      ]
+    },
+    {
+      "source_pixel_endpoints": [
+        [
+          1025,
+          882
+        ],
+        [
+          1165,
+          919
+        ]
+      ],
+      "initial_end_depths_m": [
+        20.89832000143716,
+        16.561007509692573
+      ],
+      "clipped_endpoint_world_m": [
+        [
+          1.2866271407964158,
+          9.55586699424639,
+          0.0040000000000000036
+        ],
+        [
+          1.7509841175673548,
+          8.38522387184863,
+          0.0040000000000000036
+        ]
+      ],
+      "clipped_endpoint_depths_m": [
+        17.82,
+        16.561007509692573
+      ],
+      "clipped_endpoint_pixels_F343": [
+        [
+          1117.3951981806154,
+          906.418730947734
+        ],
+        [
+          1165.0,
+          919.0
+        ]
+      ],
+      "actual_corner_max_depth_m": 17.8208039969894,
+      "margin_before_curb_min_depth17_85_m": 0.029196003010600435,
+      "paint_top_and_bottom_z_m": [
+        0.007,
+        0.001
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "S17_CONTACT_P1_ROOT_HEIGHT",
+      "severity": "P1",
+      "cause": "locators assumed Z0 across lower street",
+      "correction": "actual fixed surface function and distinct terrace/street/sidewalk domains",
+      "state": "source_numeric_corrected_render_pending"
+    },
+    {
+      "id": "S17_CONTACT_P1_NATIVE_TRUNK_FOOTPRINT",
+      "severity": "P1",
+      "cause": "crown-centered palm locator does not coincide with trunk footprint",
+      "correction": "move native complete footprint to sidewalk using depth26, retain source trunk and uniform scale",
+      "state": "source_numeric_corrected_render_pending"
+    },
+    {
+      "id": "S17_CONTACT_P1_PAINT_CROSSES_STREET",
+      "severity": "P1",
+      "cause": "backprojected segments continue past terrace while remaining at Z0.004",
+      "correction": "clip complete painted segment before curb at depth17.82",
+      "state": "source_numeric_corrected_render_pending"
+    }
+  ],
+  "code_checks": {
+    "obvious_new_P0_found": false,
+    "hidden_plane_tree_clones_explicitly_unhidden": true,
+    "palm_trunk_immutable_source": true,
+    "world_basis_fixed": true,
+    "environment_vertical_sensor_gate_matches_pure_projection": true,
+    "camera_roll_local_optical_axis_matches_pure_basis": true,
+    "auxiliary_camera_data_is_copy": true,
+    "background_lens_mm": 41,
+    "phone_capture_lens_mm": 61.5,
+    "auxiliary_money_exclusion_present": true,
+    "auxiliary_settings_and_hide_flags_restored_finally": true,
+    "auxiliary_screen_source": "same-frame scene-linear GitHub Blender EXR; no reference pixels"
+  },
+  "remaining_numeric_observation": {
+    "priority": "P2_PENDING_VISUAL_INSPECTION",
+    "description": "finite solar mesh placed from world origin while direction derived from camera ray",
+    "intended_direction_pixel_F343": [
+      42,
+      610
+    ],
+    "actual_finite_mesh_pixel_F343": [
+      49.00074588325549,
+      615.7173540580229
+    ],
+    "distance_pixels": 9.038726699414573,
+    "no_change_by_reviewer": true
+  },
+  "qa_limits": [
+    "No native Blender execution by reviewer",
+    "No new native images reviewed for this source revision",
+    "No continuity pass from arithmetic",
+    "Camera stop F357/F358 needs real-speed inspection",
+    "Phone viewport crop/aspect and distinct capture lens need native image QA",
+    "S17/S18 not approved or locked"
+  ]
+}

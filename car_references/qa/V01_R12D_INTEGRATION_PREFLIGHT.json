@@ -1,0 +1,212 @@
+{
+  "status": "SOURCE_PREFLIGHT_ONLY_NATIVE_QA_PENDING",
+  "parent_commit": "748de6502c99b92815a83b824f599c10f28b01de",
+  "request": {
+    "request_id": "v01_env_r12d_parking_garage_bridge_ground_canary",
+    "stage": "env_canary",
+    "frames": [
+      15,
+      24,
+      35,
+      219,
+      226,
+      232,
+      242,
+      253,
+      256,
+      258,
+      343
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          15,
+          24
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          35,
+          219
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          226,
+          232
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          242,
+          253
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          256,
+          258
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          343
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "jobs": [
+    {
+      "id": "v01-000-000015-000024",
+      "frames": [
+        15,
+        24
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "id": "v01-001-000035-000219",
+      "frames": [
+        35,
+        219
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "id": "v01-002-000226-000232",
+      "frames": [
+        226,
+        232
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "id": "v01-003-000242-000253",
+      "frames": [
+        242,
+        253
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "id": "v01-004-000256-000258",
+      "frames": [
+        256,
+        258
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "id": "v01-005-000343-000343",
+      "frames": [
+        343
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    }
+  ],
+  "files_sha256": {
+    ".github/workflows/car-references.yml": "ffb51da039a92a8df1eddcb5e287c18391992a980722582314226e8e933073b4",
+    "car_references/render_request.json": "a987395361189d3f320174fa2fbf2afc41145a7fbd988217b46ed8ca429dc780",
+    "car_references/video01/environment.py": "763c039461296fe2f2c7eb882ee9272c0a50478c1ca32e04e50651fea8f0ab8e",
+    "car_references/video01/location_rear_lookout.py": "b40b1b446bcf5bfc1a639c4944bd6f9f9faa22fa65fd75986d80f96091c4626d",
+    "car_references/video01/garage_refinement.py": "301eeda215db77f0df85608952b5f7e87cc23937e604141710ffb988e0755f44",
+    "car_references/video01/garage_camera_motion.py": "696d1648e5019f2b352a358de595e280151ca0bea56d911517346cddba45e37b",
+    "car_references/video01/bridge_motion_refinement.py": "88ee84bb8439536b78af8d6e79ccab70522f3a066d258b755c06cefc2d1ef8da",
+    "car_references/video01/bridge_refinement.py": "842aa69cf50cb6602e11c431a46d37966296482d8c0d7f59d749f9250275bfb2",
+    "car_references/video01/bridge_lighting_refinement.py": "0603828aa3f38e4ce71778949aa795d12b2049cb713c0a72e7d19636f7b863e7",
+    "car_references/video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee",
+    "car_references/qa/V01_R12_SHOT_STATUS.json": "0a8e1ffc39b02bed6710023a8252aaa9f4b803b1c1f556132b78b1b27d8fb700",
+    "car_references/qa/V01_R12_GARAGE_FIXTURE_CANDIDATE.json": "1d21943a204f219149553ac0bf4ad9fcec9316af5338dcafe49acd6f1a19a928",
+    "car_references/qa/V01_R12_S11_CAMERA_MOTION_CANDIDATE.json": "304acc0bf48ebd977a09df73f33d18a0f782db1fe9cbd79c28495502ba087790",
+    "car_references/qa/V01_R12_S02_KINEMATIC_AUDIT.json": "04c114f81e2967bf1603da8d181255fb761cbab08a5da8302be568ed7c5484ac",
+    "car_references/qa/audit_v01_s02_physical_numeric.py": "65a2a2892d32ad93c48aaa212e3efd0362397cc95a4bad3e5a79e99316e6464b",
+    "car_references/qa/V01_R12_S02_PHYSICAL_FIT_INPUT.json": "0e80bfc2787c9c4bdfa9378e4621375254660efe97f732647d12123df833cb87",
+    "car_references/qa/V01_R12_S02_PHYSICAL_NUMERIC.json": "6eefe4c48e644635d6961179dd7339a0480264eb05787df9a7391cc0448e1150",
+    "car_references/qa/V01_R12_S02_PHYSICAL_MOTION_NOTE.md": "2c479dfeb90b4c65406798ea58b65776192e069e342804b189036cbb656811ee",
+    "car_references/qa/V01_R12_S13_CANDIDATE.md": "2ca88054bf263dd8a278922bea0f71a729b730b10128f02fd85c7b4d3000ed13",
+    "car_references/qa/V01_R12_S13_POSE_DEPTH_NUMERIC.json": "e0d90249d760bb483a84a944195dae683507418d2acf0132636e41df9a59b5dd",
+    "car_references/qa/audit_v01_s13_r12_numeric.py": "d827c09737489c393faf3623bd3114f54113b1c2363bc2446a85e7c20170244f",
+    "car_references/qa/build_comparisons.py": "f3dadfe20557e9520ae79736cba73ec9847ad9576f6e81e1ae39b50fabbf5ad8",
+    "car_references/qa/s13_r12_inherited/ACTUAL_INPUTS.json": "36976f10cf9afeec7dbff2f97ac2a0e5c67bb3381361bd1af913dca69229720b",
+    "car_references/qa/s13_r12_inherited/LOW_WAKE_NUMERIC_AUDIT.json": "740c4f4960822fb72d14529aad574977689606e92fb2dd9a6f4ec147f9eb1419",
+    "car_references/qa/s13_r12_inherited/MANIFEST.json": "e14d06dc88e81fbdb5d53b960190fb984539fabec9e72780c85ca5452aa2f76a",
+    "car_references/qa/s13_r12_inherited/MOON_EDGE_AND_DISPLAY_MEASUREMENTS.json": "c13a76486ee137a83481d8d6f53c77d5f9e536e4040f4443117c814fbca040ec",
+    "car_references/qa/s13_r12_inherited/MOON_NATIVE_DISPLAY_FIT.json": "ddfd154efa36c9af3d15078ad934f6e05986efd2978f7c8b804fa7f2e5c34372",
+    "car_references/qa/s13_r12_inherited/OBSERVATION_AND_PATCH.json": "833f5f59b46743188591078ea449c355463ddb1a47a5ae459872652068e04c04",
+    "car_references/qa/s13_r12_inherited/REFLECTION_CAUSE.json": "c7f22e6160944beca6330cf15a8f3eab6010328fc97baf9fa56fe057694b9d98",
+    "car_references/CHECKPOINT.md": "ebc0f0625e540e4a20001fb43454311ad6b768baca9643a36e4b663781d90e83",
+    "car_references/qa/V01_R12_S17_INDEPENDENT_CODE_AUDIT.md": "04bc179f6e18485df823c284c7e8c4a0452a1b7ff6af160cb70fa33bf5d0b60a",
+    "car_references/qa/V01_R12_S17_INDEPENDENT_CODE_AUDIT.json": "7a9461dbbd0c34b44434a7d30100990b8ccae4a8e78db811effd9a4e8ba38dc7"
+  },
+  "workflow_checks": {
+    "plan_and_asset_job_merged": true,
+    "actions_pins_unchanged": true,
+    "render_matrix_dependency": [
+      "plan"
+    ]
+  },
+  "scope": "S02, S11/S12, S13, S17/S18 roots; no source geometry distortion; no local Blender render",
+  "quality_pass": false
+}

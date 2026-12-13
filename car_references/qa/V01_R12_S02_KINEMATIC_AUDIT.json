@@ -1,0 +1,86 @@
+{
+  "schema": "V01_S02_R12_READ_ONLY_NATIVE_AXLE_KINEMATICS",
+  "status": "P0_UNRESOLVED_NOT_ENVIRONMENT_PASS",
+  "source_module_sha256": "06af8506ccdffc8a2da2e33821dd70e97497b30733d8bfaa29a9540905c4d97b",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "scope": "Read-only evaluation of existing15..35 model; no production source was changed",
+  "native_rear_center_car_m": [
+    -0.0015037953853607178,
+    1.2492440342903137,
+    0.0
+  ],
+  "native_wheelbase_m": 2.7184104323387146,
+  "derivative_method": "Centered0.001frame finite difference, endpoint query shifted0.001inside shot; root-to-axle rigid offset included",
+  "rows": [
+    {
+      "frame": 15,
+      "derivative_frame": 15.001,
+      "rear_axle_slip_degrees": 11.806367950063756,
+      "rear_speed_m_per_s": 0.9400767869867235,
+      "body_yaw_rate_degrees_per_s": 53.88672183751444,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 70.20530922907722,
+      "authored_front_steer_degrees": -5.729291472410667
+    },
+    {
+      "frame": 18,
+      "derivative_frame": 18,
+      "rear_axle_slip_degrees": -1.4353168869048654,
+      "rear_speed_m_per_s": 1.0230980237336018,
+      "body_yaw_rate_degrees_per_s": 47.17009306214204,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 65.43931845244897,
+      "authored_front_steer_degrees": -4.870141258611998
+    },
+    {
+      "frame": 21,
+      "derivative_frame": 21,
+      "rear_axle_slip_degrees": -9.652760929090874,
+      "rear_speed_m_per_s": 1.0621844023109597,
+      "body_yaw_rate_degrees_per_s": 38.3541818034347,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 60.08203633041891,
+      "authored_front_steer_degrees": -4.010704565915762
+    },
+    {
+      "frame": 24,
+      "derivative_frame": 24,
+      "rear_axle_slip_degrees": -13.989791622494486,
+      "rear_speed_m_per_s": 1.0420866708873078,
+      "body_yaw_rate_degrees_per_s": 27.440878118880416,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 52.16456483791255,
+      "authored_front_steer_degrees": -3.151267873219528
+    },
+    {
+      "frame": 28,
+      "derivative_frame": 28,
+      "rear_axle_slip_degrees": -13.550226918346834,
+      "rear_speed_m_per_s": 0.9331477503673943,
+      "body_yaw_rate_degrees_per_s": 9.628345364275082,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 26.728128474164787,
+      "authored_front_steer_degrees": -2.005352282957881
+    },
+    {
+      "frame": 31,
+      "derivative_frame": 31,
+      "rear_axle_slip_degrees": -28.566060435331792,
+      "rear_speed_m_per_s": 0.9100245798508286,
+      "body_yaw_rate_degrees_per_s": 7.3062094405194635,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 23.44713427399252,
+      "authored_front_steer_degrees": -1.1459155902616462
+    },
+    {
+      "frame": 35,
+      "derivative_frame": 34.999,
+      "rear_axle_slip_degrees": -41.87687128707765,
+      "rear_speed_m_per_s": 0.8867416883859625,
+      "body_yaw_rate_degrees_per_s": 0.002428003344081126,
+      "bicycle_steer_if_rear_slip_were_zero_degrees": 0.009996666105898885,
+      "authored_front_steer_degrees": -0.000286478897564744
+    }
+  ],
+  "conclusion": "Direct independent body path/yaw keys and inherited signed steering are not kinematically consistent. Actual native motion and a coupled camera/body no-slip solve are required; still-image similarity is insufficient.",
+  "limits": [
+    "Equivalent bicycle steering is diagnostic, not a source-recovered steering angle.",
+    "No exact original steering or source vehicle dimensions recovered.",
+    "No local Blender render performed; no production edits in this audit."
+  ],
+  "source_reference_review": "Direct video_view15..35 at6fps, to distinguish body/camera movement from background change"
+}

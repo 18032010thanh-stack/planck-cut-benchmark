@@ -1,15 +1,54 @@
-"""S13 observed back-light, dark steel and moon halo; native geometry only.
+"""S13 coherent moon direction, bounded ambient proxy and native lunar halo.
 
-Actual C255/C258 expose an overly front-lit gray deck, bright red nose and
-low-contrast steel. Keep the fitted portal, camera, car path and deck intact;
-move the broad moon fill behind the car, retain warm indirect fill, and add
-small physical fog-lamp spots. Source facade bands are shallow exterior parts.
-This candidate needs native F258 and continuous bridge inspection.
+Recovered R07 and source-triangle reflection traces locate the white roof /
+windshield field in the8x8m area rectangle. A directional moon key plus an
+explicit diffuse-bounce proxy replaces that rectangle's glossy contribution;
+all vehicle glass/material geometry stays intact. Inherited AgX moon fitting
+constrains size/tint without a source-frame texture. Native QA is still pending.
 """
 import hashlib
 import json
 import math
 from pathlib import Path
+
+REVISION = 'V01_S13_MOON_KEY_DIFFUSE_AMBIENT_R12A'
+MOON_UNIFORM_SCALE = .8746948013533604
+MOON_EMISSION_TINT = (1.0747379315453787,.831253687077048,.4374761071517536)
+
+
+def _lunar_sky_halo(scene, moon_object):
+    """Fixed-world atmospheric angular glow, using the actual visible moon ray."""
+    from mathutils import Vector
+    world=scene.world;nodes,links=world.node_tree.nodes,world.node_tree.links
+    backgrounds=[node for node in nodes if node.type=='BACKGROUND']
+    if len(backgrounds)!=1:
+        raise RuntimeError('S13 expected one inherited night sky background')
+    background=backgrounds[0]
+    source=background.inputs['Color'].links[0].from_socket
+    old_strength=float(background.inputs['Strength'].default_value)
+    background.inputs['Strength'].default_value=.62
+    coordinates=nodes.new('ShaderNodeTexCoord');coordinates.name='S13 actual forward world sky direction'
+    normalize=nodes.new('ShaderNodeVectorMath');normalize.operation='NORMALIZE'
+    links.new(coordinates.outputs['Generated'],normalize.inputs[0])
+    direction=(moon_object.matrix_world.translation-scene.camera.matrix_world.translation).normalized()
+    dot=nodes.new('ShaderNodeVectorMath');dot.operation='DOT_PRODUCT'
+    links.new(normalize.outputs['Vector'],dot.inputs[0]);dot.inputs[1].default_value=direction
+    positive=nodes.new('ShaderNodeMath');positive.operation='MAXIMUM';positive.inputs[1].default_value=0.
+    links.new(dot.outputs['Value'],positive.inputs[0])
+    halo=nodes.new('ShaderNodeMath');halo.operation='POWER';halo.inputs[1].default_value=240.
+    halo.name='S13 broad soft moon cloud scattering angle'
+    links.new(positive.outputs[0],halo.inputs[0])
+    tint=nodes.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1.
+    tint.inputs[2].default_value=(.24,.23,.17,1.)
+    links.new(halo.outputs[0],tint.inputs[1])
+    add=nodes.new('ShaderNodeMixRGB');add.blend_type='ADD';add.inputs[0].default_value=1.
+    add.name='S13 inherited night clouds plus actual lunar halo'
+    links.new(source,add.inputs[1]);links.new(tint.outputs[0],add.inputs[2])
+    links.new(add.outputs[0],background.inputs['Color'])
+    return {'world_moon_ray':list(direction),'halo_dot_power':240.,
+            'halo_linear_rgb':[.24,.23,.17],'old_background_strength':old_strength,
+            'background_strength':.62,'reference_pixels_used':False,
+            'model':'Low solid-angle atmospheric glow shared by physical world and camera'}
 
 
 def refine_bridge_lighting(vehicle, frame, shot):
@@ -29,11 +68,22 @@ def refine_bridge_lighting(vehicle, frame, shot):
     light = bpy.data.objects.get('Bridge broad moonlit road fill')
     if light is None or light.type != 'LIGHT':
         raise RuntimeError('Observed bridge moon fill is missing')
-    old_fill = {'position': list(light.location), 'energy': light.data.energy}
+    old_fill = {'position': list(light.location), 'energy': light.data.energy,
+                'size_m':[light.data.size,light.data.size_y]}
     light.location = (-2., -1., 7.)
     light.rotation_euler = (Vector((0.,0.,.4))-light.location).to_track_quat('-Z','Y').to_euler()
-    light.data.energy = 950.
-    light.data.color = (.78,.84,1.)
+    light.data.energy = 780.
+    light.data.color = (.85,.82,.70)
+    # The broad rectangle approximates indirect diffuse sky/road bounce, not
+    # a real luminous8m roof panel. Preserve actual world/material reflections.
+    light.visible_camera=False;light.visible_diffuse=True
+    light.visible_glossy=False;light.visible_transmission=False
+    light.visible_volume_scatter=False
+    light['S13_light_role']='Diffuse indirect-bounce proxy; not a visible moon softbox'
+    warm=bpy.data.objects.get('Bridge soft reflected warm fill')
+    if warm is None or warm.type!='LIGHT':
+        raise RuntimeError('S13 inherited warm reflected fill is missing')
+    warm_before=float(warm.data.energy);warm.data.energy=170.
     steel = bpy.data.materials.get('Reference bridge dark blue structural steel')
     if steel is None:
         raise RuntimeError('Original portal steel material is missing')
@@ -44,7 +94,30 @@ def refine_bridge_lighting(vehicle, frame, shot):
     moon = bpy.data.materials.get('Moon diffuse glow')
     if moon is None:
         raise RuntimeError('Observed native moon is missing')
-    moon.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value = 6.
+    moon_shader=moon.node_tree.nodes.get('Principled BSDF')
+    moon_shader.inputs['Emission Strength'].default_value = 1.7
+    source_colour=moon_shader.inputs['Emission Color'].links[0].from_socket
+    moon_tint=moon.node_tree.nodes.new('ShaderNodeMixRGB');moon_tint.blend_type='MULTIPLY'
+    moon_tint.name='S13 inherited measured AgX lunar colour correction'
+    moon_tint.inputs[0].default_value=1.;moon_tint.inputs[2].default_value=(*MOON_EMISSION_TINT,1.)
+    moon.node_tree.links.new(source_colour,moon_tint.inputs[1])
+    moon.node_tree.links.new(moon_tint.outputs[0],moon_shader.inputs['Emission Color'])
+    moon_object=bpy.data.objects.get('Observed full moon')
+    if moon_object is None:raise RuntimeError('S13 native lunar sphere is missing')
+    moon_object.scale=tuple(float(v)*MOON_UNIFORM_SCALE for v in moon_object.scale)
+    # The visible moon and physical key now share one fixed world source.
+    # Original night SUN pointed toward a different part of the sky and lit
+    # the front of the far wall which should face away from the moon.
+    key=bpy.data.objects.get('Directional sunlight')
+    if key is None or key.type!='LIGHT' or key.data.type!='SUN':
+        raise RuntimeError('S13 inherited directional key is missing')
+    old_key={'rotation_euler':list(key.rotation_euler),'energy':key.data.energy,
+             'color':list(key.data.color)}
+    direction=moon_object.location.normalized()
+    key.rotation_euler=(-direction).to_track_quat('-Z','Y').to_euler()
+    key.data.energy=.105;key.data.color=(.72,.78,.90);key.data.angle=math.radians(2.4)
+    bpy.context.view_layer.update()
+    halo_record=_lunar_sky_halo(scene,moon_object)
     for node in scene.node_tree.nodes:
         if node.type == 'GLARE':
             node.size = 8
@@ -77,11 +150,25 @@ def refine_bridge_lighting(vehicle, frame, shot):
     if (tuple(v for row in scene.camera.matrix_world for v in row) != camera_before
             or camera_inputs_before != camera_inputs_after):
         raise RuntimeError('Bridge camera preservation failed: '+json.dumps({'matrix_before':camera_before,'matrix_after':tuple(v for row in scene.camera.matrix_world for v in row),'inputs_before':camera_inputs_before,'inputs_after':camera_inputs_after}))
-    result = {'schema':'V01_S13_LIGHTING_CONTEXT_R01','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              'frame':int(frame),'reference_frames':[255,258],
-              'old_front_fill':old_fill,'new_back_fill':{'position':list(light.location),'energy':light.data.energy},
-              'moon_geometry_unchanged':True,'moon_emission':6.,'native_glare_size':8,
-              'physical_fog_spots':spots,'portal_camera_car_path_deck_unchanged':True,
-              'reference_pixels_used':False,'status':'CANDIDATE_PENDING_NATIVE_AND_MOTION_QA'}
+    result = {'schema':REVISION,'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'frame':int(frame),'reference_frames':list(range(249,262)),
+              'old_fill':old_fill,'diffuse_ambient_proxy':{'position':list(light.location),
+                  'energy':light.data.energy,'color':list(light.data.color),
+                  'size_m':[light.data.size,light.data.size_y],
+                  'visible_diffuse':True,'visible_glossy':False,'visible_transmission':False,
+                  'visible_volume_scatter':False,
+                  'reason':'Source-triangle traces at252/258 hit inherited8m area; broad indirect-bounce proxy has no physical luminous rectangular counterpart'},
+              'old_directional_key':old_key,'moon_key':{'source_direction_world':list(direction),
+                  'energy':key.data.energy,'color':list(key.data.color),'angle_degrees':2.4},
+              'warm_indirect_fill_watts':[warm_before,warm.data.energy],
+              'moon_source_mesh_vertices_unchanged':True,'moon_center_unchanged':True,
+              'moon_uniform_scale':MOON_UNIFORM_SCALE,'moon_emission':1.7,
+              'moon_emission_tint':MOON_EMISSION_TINT,'moon_halo':halo_record,
+              'inherited_evidence':['MOON_NATIVE_DISPLAY_FIT.json','MOON_EDGE_AND_DISPLAY_MEASUREMENTS.json','REFLECTION_CAUSE.json'],
+              'native_glare_size':8,'physical_fog_spots':spots,
+              'portal_camera_car_path_deck_unchanged_by_lighting':True,
+              'vehicle_glass_and_body_materials_unchanged':True,'global_exposure_unchanged':True,
+              'reference_pixels_used':False,'visual_pass':False,'motion_pass':False,
+              'status':'CANDIDATE_PENDING_NATIVE_F253_F256_F258_AND_FULL_S13_MOTION'}
     scene['bridge_lighting_refinement_json'] = json.dumps(result,sort_keys=True)
     return result

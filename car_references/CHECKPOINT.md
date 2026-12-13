@@ -200,3 +200,9 @@ The interaction registry now exports actual evaluated seat/rim/sill triangle can
 ## R12C opening and photo return canary — 2026-12-14 UTC+7
 
 Runs49168579622(R12A) and49169402157(R12B) remain independent and are not cancelled or rerendered. R12C scopes: S01 fixed solar direction/sky under the preserved camera motion with height-dependent native haze; S17/S18 jointly fitted camera return and fixed lower-city context, reused tagged native architecture/CC0 foliage, constant background lens while the phone rises, independent same-frame phone capture optics. Common skyline tags are metadata only outside S17/S18. Seven canaries0/7/14/343/354/356/360. All visual/motion/ENVIRONMENT gates remain pending.
+
+## R12D production candidate — 2026-12-14 UTC+7
+
+S02 physical Ackermann parking; fixed garage fixtures and exact-F226-anchored camera push; S13 rigid burnout, tire-history smoke depth and moon illumination; independent S17 root/paint ground repairs. Native canaries requested at F15/24/35/219/226/232/242/253/256/258/343.
+
+The workflow combines planning and asset preparation on one runner while retaining checksum verification and cache. Existing queued R12A/B/C jobs remain intact. Every scene remains unapproved until native same-frame and complete real-time motion QA; no V01 environment lock and no V02/character production begins at this checkpoint.

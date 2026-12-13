@@ -18,7 +18,7 @@ import struct
 
 
 VERSION = 'S13_VISIBLE_DECK_ADVECTED_PLUME_V1'
-SMOKE_VERSION = 'S13_LOW_TWO_TIRE_WAKE_V2'
+SMOKE_VERSION = 'S13_MAX_FIELD_REAR_WAKE_FRONT_SKID_WISPS_R12A'
 BRIDGE_SHA256 = '89f0bd14562a4137fba62f0f9cd75053eb4f71bf036635d09430a75bd2227285'
 DECK_LINEAR_MULTIPLIER = (.18, .16, .13)
 RECIPE = {
@@ -255,66 +255,188 @@ def _scatter_fill():
             'api_basis':'https://github.com/blender/blender/blob/v4.3.2/intern/cycles/blender/light.cpp'}
 
 
-def refine_bridge_smoke(puffs, progress, origin_at_phase, camera=None,
-                        tire_emitters_at_phase=None):
-    """Replace legacy S13 puff placement/shading after common.add_smoke().
+def wake_states(progress, tire_emitters_at_phase, front_emitter_at_phase):
+    """Finite world lobes, with separately bounded rear wake/front skid veil.
 
-    Overrides legacy scale values; call after any old scale-multiplier block,
-    then use this returned proof as the authoritative bridge-smoke receipt.
+    R07 births remain anchored to the real tire history. A MAX density envelope
+    replaces optical-depth addition between overlapping local containers.
+    The extra thin near-front stream follows the sliding front contact seen at
+    F254--F256. It is not a camera volume or an invented rear plume displacement.
     """
+    progress = float(progress)
+    if not math.isfinite(progress) or not 0. <= progress <= 1.:
+        raise ValueError('S13 smoke progress must be finite and in0..1')
+    if not callable(tire_emitters_at_phase) or not callable(front_emitter_at_phase):
+        raise TypeError('S13 wake requires actual rear and near-front tire histories')
+    records = []
+    for index in range(24):
+        birth = -.16+index*.043
+        if birth < .25 or birth > progress:
+            continue
+        age = progress-birth
+        emitters = tire_emitters_at_phase(birth)
+        if set(emitters) != {'driver_rear','passenger_rear'}:
+            raise ValueError('S13 rear history must contain the two physical rear tires')
+        for track, side in enumerate(('driver_rear','passenger_rear')):
+            state = puff_state(birth,progress,emitters[side],index,track)
+            # Preserve the tested low envelope and road contact, but strengthen
+            # a single lobe under MAX composition instead of summing14 copies.
+            growth = state['growth_phase']; seed = index*2.399963+track*1.371
+            radii = tuple(.92*v for v in state['volume_scale'])
+            amplitude = (.88+.12*math.sin(index*1.41+track*.7))
+            tau = 1.38*amplitude*_smooth(age/.14)*(1.-_smooth((age-.85)/.35))
+            # Compact (1-r²)² has centre-line integral16/15 times radius.
+            density = tau/((16./15.)*radii[0])
+            records.append({'birth_phase':birth,'age_phase':age,'birth_index':index,
+                'track_index':track,'stream':side,'emitter_birth_world':list(emitters[side]),
+                'world_location':state['world_location'],'growth_phase':growth,
+                'kind':'rear_wake','radii_m':radii,'density_m_inverse':density,
+                'target_lobe_center_tau_before_world_noise':tau,
+                'world_floor_density_cutoff_z':[.015,.085],
+                'ellipsoid_axes':'fixed world XYZ; shared world noise provides irregular detail',
+                'aggregate':'MAXIMUM_NOT_SUM','noise_zero_gaps':True})
+        # Every second stable slot is enough for a thin near-side skid veil.
+        # No stream is created for a virtual axle centre or a screen position.
+        if index%2:
+            continue
+        ex,ey,ez = map(float,front_emitter_at_phase(birth))
+        growth = _smooth(age/.32); seed = index*2.399963+4.17
+        location = (ex+.55*age+.11*math.sin(seed)*growth,
+                    ey-.35*age+.12*math.sin(seed+1.3)*growth,
+                    ez+.13+.64*growth+.045*math.sin(seed+2.1)*growth)
+        radii = ((.20+.85*growth)*(.94+.08*math.sin(seed)),
+                 (.26+.72*growth)*(.96+.07*math.sin(seed+1.1)),
+                 (.20+.86*growth)*(.96+.06*math.sin(seed+2.4)))
+        tau = .68*_smooth(age/.13)*(1.-_smooth((age-.72)/.42))
+        records.append({'birth_phase':birth,'age_phase':age,'birth_index':index,
+            'stream':'driver_front','kind':'front_skid_wisp','track_index':2,
+            'emitter_birth_world':[ex,ey,ez],'world_location':location,
+            'radii_m':radii,'density_m_inverse':tau/((16./15.)*radii[0]),
+            'target_lobe_center_tau_before_world_noise':tau,
+            'aggregate':'MAXIMUM_NOT_SUM','noise_zero_gaps':True,
+            'ellipsoid_axes':'fixed world XYZ; shared world noise provides irregular detail',
+            'world_floor_density_cutoff_z':[.015,.085],
+            'source_basis':'Weak near-front/side wisp254; haze crosses cabin255..261',
+            'inference':'A sliding-contact plume; not a claim of front driven-wheel burnout'})
+    return records
+
+
+def _max_field_material(records, progress):
+    """One native volume: finite ellipsoids share advected world-scale detail."""
+    import bpy
+    material = bpy.data.materials.new('S13 one continuous max-envelope tire cloud')
+    material.use_nodes = True
+    nodes,links = material.node_tree.nodes,material.node_tree.links
+    nodes.clear()
+    def node(kind,name):
+        out=nodes.new(kind);out.name=name;out.label=name;return out
+    def math_node(operation,a,b,name):
+        out=node('ShaderNodeMath',name);out.operation=operation
+        for value,socket in ((a,out.inputs[0]),(b,out.inputs[1])):
+            if isinstance(value,(int,float)):socket.default_value=value
+            else:links.new(value,socket)
+        return out.outputs[0]
+    geometry=node('ShaderNodeNewGeometry','Actual world position inside smoke')
+    world=geometry.outputs['Position'];maximum=None
+    for number,state in enumerate(records):
+        tag='%02d %s'%(state['birth_index'],state['stream'])
+        delta=node('ShaderNodeVectorMath',tag+' distance from finite historical centre')
+        delta.operation='SUBTRACT';links.new(world,delta.inputs[0])
+        delta.inputs[1].default_value=state['world_location']
+        # Anisotropy stays world aligned, with no stretching camera-facing card.
+        metric=node('ShaderNodeVectorMath',tag+' physical ellipsoid radii')
+        metric.operation='MULTIPLY';links.new(delta.outputs['Vector'],metric.inputs[0])
+        metric.inputs[1].default_value=tuple(1./r for r in state['radii_m'])
+        squared=node('ShaderNodeVectorMath',tag+' squared metric radius')
+        squared.operation='DOT_PRODUCT'
+        links.new(metric.outputs['Vector'],squared.inputs[0]);links.new(metric.outputs['Vector'],squared.inputs[1])
+        support=node('ShaderNodeMapRange',tag+' smooth finite density support')
+        support.clamp=True
+        support.inputs['From Min'].default_value=0.;support.inputs['From Max'].default_value=1.
+        support.inputs['To Min'].default_value=1.;support.inputs['To Max'].default_value=0.
+        links.new(squared.outputs['Value'],support.inputs['Value'])
+        shape=math_node('MULTIPLY',support.outputs['Result'],support.outputs['Result'],tag+' continuous edge derivative')
+        density=math_node('MULTIPLY',shape,state['density_m_inverse'],tag+' finite lobe extinction')
+        maximum=density if maximum is None else math_node('MAXIMUM',maximum,density,'Maximum envelope after '+tag)
+    advected=node('ShaderNodeVectorMath','Shared world turbulence advection')
+    advected.operation='ADD';links.new(world,advected.inputs[0])
+    advected.inputs[1].default_value=(-.28*progress,.34*progress,-.18*progress)
+    noise=node('ShaderNodeTexNoise','Shared metre-scale broken cloud field')
+    noise.noise_dimensions='3D';noise.inputs['Scale'].default_value=1.85
+    noise.inputs['Detail'].default_value=3.;noise.inputs['Roughness'].default_value=.67
+    links.new(advected.outputs['Vector'],noise.inputs['Vector'])
+    gaps=node('ShaderNodeMapRange','Broad low-density openings without an extinction cutoff')
+    gaps.clamp=True;gaps.interpolation_type='SMOOTHSTEP'
+    gaps.inputs['From Min'].default_value=.26;gaps.inputs['From Max'].default_value=.66
+    gaps.inputs['To Min'].default_value=0.;gaps.inputs['To Max'].default_value=1.45
+    links.new(noise.outputs['Fac'],gaps.inputs['Value'])
+    detail=node('ShaderNodeTexNoise','Shared small soft turbulent detail')
+    detail.noise_dimensions='3D';detail.inputs['Scale'].default_value=5.2
+    detail.inputs['Detail'].default_value=2.;detail.inputs['Roughness'].default_value=.62
+    links.new(advected.outputs['Vector'],detail.inputs['Vector'])
+    fine=math_node('ADD',math_node('MULTIPLY',detail.outputs['Fac'],.65,'Small soft detail range'),.35,'Soft detail never replaces broad gaps')
+    density=math_node('MULTIPLY',maximum,gaps.outputs['Result'],'Finite density with true broad openings')
+    density=math_node('MULTIPLY',density,fine,'Continuous multiscale cloud detail')
+    split=node('ShaderNodeSeparateXYZ','Actual cloud world height');links.new(world,split.inputs[0])
+    floor=node('ShaderNodeMapRange','Inherited density cutoff at real road')
+    floor.clamp=True;floor.interpolation_type='SMOOTHSTEP'
+    floor.inputs['From Min'].default_value=.015;floor.inputs['From Max'].default_value=.085
+    floor.inputs['To Min'].default_value=0.;floor.inputs['To Max'].default_value=1.
+    links.new(split.outputs['Z'],floor.inputs['Value'])
+    density=math_node('MULTIPLY',density,floor.outputs['Result'],'No subterranean smoke density')
+    volume=node('ShaderNodeVolumePrincipled','Physical non-emissive S13 tire cloud')
+    volume.inputs['Color'].default_value=(.88,.865,.82,1.)
+    volume.inputs['Anisotropy'].default_value=.10
+    links.new(density,volume.inputs['Density'])
+    output=node('ShaderNodeOutputMaterial','One native volume output')
+    links.new(volume.outputs['Volume'],output.inputs['Volume'])
+    return material,len(nodes)
+
+
+def refine_bridge_smoke(puffs, progress, origin_at_phase, camera=None,
+                        tire_emitters_at_phase=None, front_emitter_at_phase=None):
+    """Replace the old additive containers with one world MAX field, S13 only."""
     import bpy
     from mathutils import Vector
     from bpy_extras.object_utils import world_to_camera_view
     if not callable(origin_at_phase):raise TypeError('Bridge plume needs its historical centre emitter')
-    if not callable(tire_emitters_at_phase):
-        raise TypeError('Bridge wake needs both real rear-tire contact positions at each birth phase')
+    records=wake_states(progress,tire_emitters_at_phase,front_emitter_at_phase)
     puffs=sorted(list(puffs),key=lambda obj:float(obj.get('birth_phase',0.)))
-    if not puffs:raise RuntimeError('Bridge plume refinement received no native puffs')
-    records=[];active_objects=[];suppressed=[]
+    suppressed=[]
     for obj in puffs:
         if obj.type!='MESH' or 'birth_phase' not in obj:raise RuntimeError('Unexpected non-puff bridge object')
-        birth=float(obj['birth_phase']);index=round((birth+.16)/.043)
-        if birth<.25:
-            obj.hide_render=True;obj['bridge_refinement']=SMOKE_VERSION
-            suppressed.append({'object_id':obj.name,'birth_phase':birth,
-                               'reason':'Before observed tire-wake onset'})
-            continue
-        phase=max(0.,min(1.,birth));emitters=tire_emitters_at_phase(phase)
-        if set(emitters)!={'driver_rear','passenger_rear'}:
-            raise ValueError('Expected the two physical rear tire contact keys')
-        for track_index,side in enumerate(('driver_rear','passenger_rear')):
-            if track_index==0:part=obj
-            else:
-                part=obj.copy();part.data=obj.data.copy();bpy.context.scene.collection.objects.link(part)
-            part.name='Bridge historical '+side+' smoke %02d'%index
-            part.hide_render=False
-            state=puff_state(birth,float(progress),emitters[side],index,track_index)
-            part.location=state['world_location'];part.scale=state['volume_scale']
-            part.rotation_euler=(0.,0.,state['shape_rotation_z'])
-            material=_plume_material(part,state,index)
-            part['bridge_refinement']=SMOKE_VERSION;part['emitter_history_used']=True
-            part['physical_tire_contact']=side
-            part['physical_extinction_coefficient']=state['density_coefficient_before_radial_noise']
-            part['target_optical_depth_candidate']=state['target_center_optical_depth_candidate']
-            for key in ['reference_smoke_radius_scale','reference_smoke_strength_multiplier']:
-                if key in part:del part[key]
-            active_objects.append(part)
-            records.append({'object_id':part.name,'material':material.name,'physical_tire_contact':side,
-                            'legacy_axle_centre_at_birth':list(origin_at_phase(phase)),**state})
-    fill=_scatter_fill()if active_objects else {'enabled':False,'reason':'Before smoke onset'}
+        obj.hide_render=True;obj['bridge_refinement']=SMOKE_VERSION
+        suppressed.append({'object_id':obj.name,'birth_phase':float(obj['birth_phase']),
+            'reason':'Replaced additive local volume by one finite world density field'})
+    domain=None;node_count=0
+    if records:
+        lo=[min(r['world_location'][k]-r['radii_m'][k] for r in records)-.03 for k in range(3)]
+        hi=[max(r['world_location'][k]+r['radii_m'][k] for r in records)+.03 for k in range(3)]
+        lo[2]=.005
+        bpy.ops.mesh.primitive_cube_add(size=1.,location=tuple((a+b)/2 for a,b in zip(lo,hi)))
+        domain=bpy.context.object;domain.name='S13 physical max-envelope tire smoke domain'
+        domain.scale=tuple(b-a for a,b in zip(lo,hi))
+        material,node_count=_max_field_material(records,float(progress))
+        domain.data.materials.append(material)
+        domain['bridge_refinement']=SMOKE_VERSION
+        domain['density_coordinates']='absolute world metres, not Generated bounds'
+    fill=_scatter_fill()if records else {'enabled':False,'reason':'Before smoke onset'}
     bpy.context.view_layer.update()
     if camera:
-        for obj,record in zip(active_objects,records):
-            uv=world_to_camera_view(bpy.context.scene,camera,obj.matrix_world.translation)
+        for record in records:
+            uv=world_to_camera_view(bpy.context.scene,camera,Vector(record['world_location']))
             record['projected_centre_uv_top']=[float(uv.x),float(1-uv.y)]
-            corners=[world_to_camera_view(bpy.context.scene,camera,obj.matrix_world@Vector(p)) for p in obj.bound_box]
-            record['projected_bounds_uv_top']=[min(p.x for p in corners),min(1-p.y for p in corners),
-                                               max(p.x for p in corners),max(1-p.y for p in corners)]
-    proof={'schema':SMOKE_VERSION,'status':RECIPE['status'],'module_sha256':_source_hash(),
-           'recipe':RECIPE,'progress':float(progress),'historical_birth_positions_preserved':True,
+    proof={'schema':SMOKE_VERSION,'status':'CANDIDATE_PENDING_NATIVE_F253_F256_F258_AND_ALL13_MOTION',
+           'module_sha256':_source_hash(), 'inherited_recipe':RECIPE,
+           'progress':float(progress),'historical_birth_positions_preserved':True,
            'legacy_radius_and_strength_multipliers_replaced':True,'frame_independent':True,
-           'legacy_early_births_suppressed':suppressed,'active_tire_tracks':2,
-           'active_puff_count':len(active_objects),'floor_car_camera_unchanged':True,
+           'legacy_containers_suppressed':suppressed,'active_tire_tracks':['driver_rear','passenger_rear','driver_front'],
+           'density_aggregation':'MAXIMUM envelope, one native volume; no additive puff blanket',
+           'front_wisp_basis':'Observed weak near-front/side254, cabin-crossing veil255..261; sliding tire inference',
+           'front_wisp_limit':'This does not repair the independent8m area-light windshield reflection',
+           'noise_basis':'Shared absolute-world multiscale noise with soft broad zero-density openings',
+           'active_lobe_count':len(records),'visible_volume_objects':1 if domain else 0,
+           'shader_node_count':node_count,'floor_car_camera_unchanged_by_smoke':True,
            'puffs':records,'scatter_fill':fill,'visual_pass':False,'motion_pass':False}
     bpy.context.scene['bridge_smoke_refinement_json']=json.dumps(proof,sort_keys=True,allow_nan=False)
     return proof

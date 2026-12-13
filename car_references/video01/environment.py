@@ -138,9 +138,8 @@ def _departure_steering(progress,yaw):
 
 
 def _bridge_vehicle_state(progress):
-    u=_clamp(progress)
-    position=(.85*_ease(u),2.-2.2*_ease(u/.70),0)
-    return position,1.55*_ease(u/.87),15*u,.28*math.sin(u*math.pi)
+    from .bridge_motion_refinement import vehicle_state
+    return vehicle_state(progress)
 
 
 def _bridge_rear_emitter(progress):
@@ -149,11 +148,8 @@ def _bridge_rear_emitter(progress):
 
 
 def _bridge_rear_tire_emitters(progress):
-    position,yaw,_,_=_bridge_vehicle_state(progress)
-    return {
-        'driver_rear':_point_with_car((.7379,1.2492,.025),position,yaw),
-        'passenger_rear':_point_with_car((-.7379,1.2492,.025),position,yaw),
-    }
+    from .bridge_motion_refinement import rear_tire_emitters
+    return rear_tire_emitters(progress)
 
 
 def _sunset_road_state(frame):
@@ -609,7 +605,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         lens=mall_pose['lens'];roll=mall_pose['roll'];shift_y=mall_pose['shift_y']
         receipt['mall_joint_camera_fit']=mall_pose
     elif shot==11:
-        camera_location=(-5.1,-6.1,1.52);target=(.2,-.15,.92);lens=35
+        from .garage_camera_motion import camera_pose as garage_camera_pose
+        garage_camera=garage_camera_pose(frame)
+        camera_location=garage_camera['location'];target=garage_camera['target']
+        lens=garage_camera['lens'];roll=garage_camera['roll'];shift_y=garage_camera['shift_y']
+        receipt['garage_camera_motion']=garage_camera
     elif shot==12:
         from .repair_contacts import (S12_CAMERA_LOCATION,S12_CAMERA_TARGET,
                                       S12_LENS_MM,S12_SHIFT_Y)
@@ -618,14 +618,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         camera_location=S12_CAMERA_LOCATION;target=S12_CAMERA_TARGET
         lens=S12_LENS_MM;shift_y=S12_SHIFT_Y
     elif shot==13:
+        from .bridge_motion_refinement import motion_receipt
         position,yaw,spin,steer=_bridge_vehicle_state(u)
         camera_location=(10.2,1.0,.22);target=(.2,0,.83);lens=35
         smoke.append((_bridge_rear_emitter(u),u,3.*max(.05,u),_bridge_rear_emitter))
-        receipt['bridge_motion_fit']={
-            'turn_completion_progress':.87,'smoke_emission_birth_world_history':True,
-            'smoke_strength_multiplier':3.,'smoke_radius_scale':2.,
-            'reference_motion_range':[249,261],
-            'status':'CANDIDATE_PENDING_ACTUAL_SPEED_GITHUB_CLIP_QA'}
+        receipt['bridge_motion_fit']=motion_receipt(frame)
     elif shot==14:
         position=(0,-.18*u,0);spin=.18*u/.3208
         camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
@@ -733,6 +730,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==1 and vehicle:
         from .opening_tracking_motion import apply_opening_wheel_motion
         receipt['opening_tracking_motion']=apply_opening_wheel_motion(vehicle,frame)
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+    if shot==2 and vehicle:
+        from .location_rear_lookout import apply_s02_wheel_motion
+        receipt['rear_lookout_wheel_motion']=apply_s02_wheel_motion(vehicle,frame)
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+    if shot==13 and vehicle:
+        from .bridge_motion_refinement import apply_wheel_motion
+        receipt['bridge_wheel_motion']=apply_wheel_motion(vehicle,frame)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     if shot==11 and vehicle:
         from .hand_props import build_s11_drill
@@ -883,12 +888,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 'puffs':puff_records,
                 'status':'CANDIDATE_REQUIRES_F258_AND_249_261_MOTION_QA'}
             from .bridge_refinement import refine_bridge_smoke
+            from .bridge_motion_refinement import front_tire_emitter
             new_puffs=[obj for obj in bpy.data.objects
                        if obj not in before_smoke and 'birth_phase' in obj]
             receipt['bridge_smoke_native_parameters']['legacy_before_refinement']=True
             receipt['bridge_smoke_refinement']=refine_bridge_smoke(
                 new_puffs,u,_bridge_rear_emitter,camera=cam,
-                tire_emitters_at_phase=_bridge_rear_tire_emitters)
+                tire_emitters_at_phase=_bridge_rear_tire_emitters,
+                front_emitter_at_phase=front_tire_emitter)
     if shot==23:
         from .departure_smoke_vdb import refine_departure_smoke
         from .approach_yaris_refinement import refine_approaching_car

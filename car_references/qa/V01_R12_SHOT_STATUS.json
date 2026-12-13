@@ -1,10 +1,10 @@
 {
-  "schema": "r12_v01_shot_gate_initial",
+  "schema": "r12_v01_live_shot_gate",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
   "checkpoint": "63856e4cb6cdb0300d149caf0297a987094b41bc",
   "fps": 24,
   "frame_index": "zero_based",
-  "scope": "proposed initial status, no shot independently certified here",
+  "scope": "Live unresolved defects; no current shot certified from static canaries",
   "deliberate_black_frames": [
     186,
     187,
@@ -33,13 +33,15 @@
       "proposed_fix": "Giữ cabin/xe; giải camera–world, lớp skyline/cây, ánh sáng sớm; giữ driver seat/wheel/window.",
       "required_review": "0–14; F0/7/14; board 01",
       "acceptance": "Camera, thân xe, parallax, cửa và nội thất có độ sâu; ghế/vô lăng sẵn sàng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12C fixed-world solar field and height-dependent haze awaits native0/7/14; licensed cloud morphology remains approximate."
+      ],
       "last_verified_commit": null
     },
     {
@@ -52,13 +54,15 @@
       "proposed_fix": "Khóa model scale, fit yaw/camera theo cả đoạn; parking/địa hình/vạch; bánh theo path.",
       "required_review": "15–35; F15/25/35; board 01",
       "acceptance": "Xe đi đúng hướng, bánh chạm đất, đường/vạch và nền không trượt.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12D coupled no-slip Ackermann parking candidate awaits native15/24/35 and full15–35; original model silhouette residuals must be reviewed."
+      ],
       "last_verified_commit": null
     },
     {
@@ -71,13 +75,15 @@
       "proposed_fix": "Giữ car/bumper; low front camera, tree/palm/pole; owner foot path và phone anchor; phone chỉ khi nguồn thấy.",
       "required_review": "36–69; 62–70; F36/52/69",
       "acceptance": "Không méo xe, không wheel-spin khi dừng; world path cạnh bumper đủ không gian.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Latest source reused; whole36–69 motion, near foliage/pole parallax and phone onset63 need independent review."
+      ],
       "last_verified_commit": null
     },
     {
@@ -90,13 +96,15 @@
       "proposed_fix": "Giữ physical phone và guards; phố/fence/sign có chiều sâu; kiểm phone/hood occlusion.",
       "required_review": "70–94; F70/82/94",
       "acceptance": "Phone không xuyên hood, nền đúng góc, anchor tay khả dụng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Latest20cm phone/shared-world candidate must be checked over70–94 for hood occlusion and depth; do not reuse R07 failure as latest proof."
+      ],
       "last_verified_commit": null
     },
     {
@@ -109,13 +117,15 @@
       "proposed_fix": "Giữ camera phụ cùng scene/time; car grounded, camera low và photo_crouch/phone anchor.",
       "required_review": "95–107; 93–97; F95/101/107",
       "acceptance": "View phone nhất quán world, chỗ quỳ/cúi hợp lý, xe/nền không sai tỷ lệ.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Preserve physical native capture; all95–107 and transition93–97 need independent native review."
+      ],
       "last_verified_commit": null
     },
     {
@@ -128,13 +138,15 @@
       "proposed_fix": "Giữ fixed-world sign, DOF theo chiều sâu; phone grip/pose deferred.",
       "required_review": "108–124; 106–110; F108/116/124",
       "acceptance": "Bokeh hợp lý, phone không đổi kích thước, nền không trượt.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Preserve shot-specific camera and phone; world/sky/occlusion need full108–124 review."
+      ],
       "last_verified_commit": null
     },
     {
@@ -147,13 +159,15 @@
       "proposed_fix": "Native phone screen cùng time; UI hợp pháp, shutter anchor; crossfade outgoing qua 151.",
       "required_review": "125–143 và 143–152; F125/137/143",
       "acceptance": "Phone/ảnh chụp và transition đúng, không dùng reference làm texture.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Phone/capture/UI and same-absolute-frame outgoing144–151 crossfade need continuous review."
+      ],
       "last_verified_commit": null
     },
     {
@@ -166,13 +180,15 @@
       "proposed_fix": "Giải joint car root/yaw, camera lens/aim/track, đường/vạch; bánh/blur/sky theo source.",
       "required_review": "144–185; 156–181; F149/166/179/185",
       "acceptance": "Xe lớn/nhỏ và góc nhìn đúng nhịp, road parallax, không jitter/warp.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12B physical rear-axle/camera solve and curvature steering awaiting156/166/181 plus144–185 motion."
+      ],
       "last_verified_commit": null
     },
     {
@@ -185,13 +201,15 @@
       "proposed_fix": "Giữ stock E46; asset lớp xa, mặt đường/đỗ xe, dirty material có vùng.",
       "required_review": "188–200; F192/195/198; board 03",
       "acceptance": "Đúng hình xe cũ, lot có chiều sâu, ánh sáng nhất quán.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Worn car/environment latest source must be compared at188–200; R07 material image is historical, not current acceptance."
+      ],
       "last_verified_commit": null
     },
     {
@@ -204,13 +222,15 @@
       "proposed_fix": "Giữ đúng hood seam/broken bumper geometry; không mở hood tùy ý; chỗ đứng owner.",
       "required_review": "202–217; F203/211/217",
       "acceptance": "Khe hỏng thật, sơn/bụi logic, không sai chi tiết hay pose space.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Damaged hood/ad/scenery latest source must be compared202–217; early actor guide depth unresolved for later character stage."
+      ],
       "last_verified_commit": null
     },
     {
@@ -223,13 +243,15 @@
       "proposed_fix": "Giữ bánh gắn; tool tip/handle anchor, floor/knee, garage lights đúng.",
       "required_review": "219–232; F220/226/232",
       "acceptance": "Prop và trạng thái đúng; đủ khoảng cho tư thế quỳ, ánh sáng garage hợp lý.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12D static fixture geometry and held-frame camera push await219/226/232, all14 frames and drill/body contacts."
+      ],
       "last_verified_commit": null
     },
     {
@@ -242,13 +264,15 @@
       "proposed_fix": "Bare metal, hốc trống/strut/disc/block; wheel roll theo translation, grips trên lốp.",
       "required_review": "234–246; F237/242/246",
       "acceptance": "Bánh đứng/lăn trên sàn, đúng hướng; không tự lắp bánh cuối cảnh.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12B grounded rolling wheel and R12D shared fixture changes need same-frame242 and full234–246 native review; no hand anatomy pass."
+      ],
       "last_verified_commit": null
     },
     {
@@ -261,13 +285,15 @@
       "proposed_fix": "Giữ native car path; sửa source light/reflection, bridge depth, smoke theo cảnh.",
       "required_review": "249–261; F250/254/258/261",
       "acceptance": "Ánh sáng đêm, reflection, yaw/bánh/khói đúng và không pop.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12D rigid turn, actual tire smoke histories, depth-ordered front wisp and lunar light/reflection candidate need253/256/258 plus all13 motion."
+      ],
       "last_verified_commit": null
     },
     {
@@ -280,13 +306,15 @@
       "proposed_fix": "Giữ môi trường neon, palm/tower và phản xạ; driver/passenger seat, windshield depth.",
       "required_review": "264–276; F267/273/276",
       "acceptance": "Camera và các lớp kính/ghế, ánh sáng neon đúng; hai chỗ ngồi phù hợp.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Neon lighting/bokeh and windshield depth must be reviewed264–276; no current whole-shot pass."
+      ],
       "last_verified_commit": null
     },
     {
@@ -299,13 +327,15 @@
       "proposed_fix": "Joint camera drift và world; campus facade/ground/tree, source-supported sun/shadow.",
       "required_review": "279–290; F279/285/288/290; board 09",
       "acceptance": "Nắng, bóng, nền và tỷ lệ xe đúng; không drift sai, chỗ đứng hợp lý.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12A campus sky/ambient material correction pending279/285/290; full12frames and suspension-pose allowance pending."
+      ],
       "last_verified_commit": null
     },
     {
@@ -318,13 +348,15 @@
       "proposed_fix": "Giữ world/xe/seat anchor; match time-lapse sky/light F299/311/323/329; rear panel contact.",
       "required_review": "293–332; F299/311/323/329",
       "acceptance": "Đổi sáng liên tục hợp source, không xê dịch xe/điểm ngồi, horizon đúng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Cloud morphology too coarse; source wisps, fixed palm silhouette and rear car perspective remain open. Empty-only hand contact fix is preserved."
+      ],
       "last_verified_commit": null
     },
     {
@@ -337,13 +369,16 @@
       "proposed_fix": "Reuse lookout đã đạt; camera nhẹ, phone rise, fade đúng timing.",
       "required_review": "335–357; F342/350/357; 354–359",
       "acceptance": "Continuity với S05/S07, phone rise/fade đúng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12C camera retreat and fixed lower-city context pending343/354/356; no background zoom should occur on phone rise.",
+        "Independent P1 roots/paint ground-contact audit repaired in R12D; R12C stills have prior root placement and are historical candidate evidence only."
+      ],
       "last_verified_commit": null
     },
     {
@@ -356,13 +391,16 @@
       "proposed_fix": "Giữ native phone, seed/IDs, SOLD/Cryptomatte; sửa tờ nổi bật và overlap.",
       "required_review": "358–402; F358/369/382/386/390/396/399; board 10",
       "acceptance": "Đúng SOLD, hold/wipe, tờ tiền không tráo ID, title không lỗ giả.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12C independent native phone capture optics and background continuity pending360; R12A curled bill pending390; SOLD/depth/white transition still need motion review.",
+        "Independent P1 roots/paint ground-contact audit repaired in R12D; R12C stills have prior root placement and are historical candidate evidence only."
+      ],
       "last_verified_commit": null
     },
     {
@@ -375,13 +413,15 @@
       "proposed_fix": "Giữ R11 daylight; cabin geometry/material, cash bundle và aperture/seat/wheel.",
       "required_review": "393–422; F393/400/410/422; board 02",
       "acceptance": "Cabin sáng/depth hợp lý, money clears đúng, anchor ngồi/cầm tiền đúng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12A matte overhead/warm headliner pending410; money clears401; native seat/rim/sill geometry is candidate, actor envelope unapproved."
+      ],
       "last_verified_commit": null
     },
     {
@@ -394,13 +434,15 @@
       "proposed_fix": "City world cùng S19–24; car body highlights, curb/trees; sill/elbow/seller/cash anchors.",
       "required_review": "423–455; F423/432/438/455; board 02",
       "acceptance": "Xe/phố nhất quán, độ sâu cửa đúng, proxy tì cửa/đứng không xuyên.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Preserve seller cash position and independent owner ground support; whole423–455 context/occlusion pending."
+      ],
       "last_verified_commit": null
     },
     {
@@ -413,13 +455,15 @@
       "proposed_fix": "Cùng geometry cabin S19, hình dạng phụ kiện theo adjacent source, driver/outside depth.",
       "required_review": "456–474; F456/466/474; board 02",
       "acceptance": "Đúng khoảng ngồi và occlusion, không cháy/đen đặc, giữ camera hợp lý.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12A overhead materials pending456; roof/window/wheel depth and whole456–474 motion pending."
+      ],
       "last_verified_commit": null
     },
     {
@@ -432,13 +476,15 @@
       "proposed_fix": "Van world track, xe khởi hành đúng nhịp, sill/wheel grip và camera.",
       "required_review": "475–499; F475/483/492/499",
       "acceptance": "Van không trượt theo camera, xe/bánh chuyển động nhất quán.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "Window/open door and initial departure must be reviewed475–499 with adjacent500; no body contact certification."
+      ],
       "last_verified_commit": null
     },
     {
@@ -451,13 +497,15 @@
       "proposed_fix": "Thay morphology, giữ emitter history/world, car pose/road/light; kiểm VDB portability.",
       "required_review": "500–533; 509–533; F500/512/515/522/530/533; boards 04/07/12",
       "acceptance": "Khói cụm mềm, khoảng hở/depth, không tube/blanket/flicker; xe/bánh/path đúng.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12A deterministic birth-eddy VDB pending515/522/530; continuous500–533 and van/path/depth contact pending."
+      ],
       "last_verified_commit": null
     },
     {
@@ -470,14 +518,24 @@
       "proposed_fix": "Preimpact/flash/dust tách; proxy seller, hai wheel IDs, door/hood/plate deterministic, ground support.",
       "required_review": "534–559; 558–606; 574–622; F534/546/558/560/572/578/582/588/590/596/606/622; boards 05/06/08/11/13",
       "acceptance": "Hiệu ứng đúng mốc, mảnh/khói depth đúng, không xuyên/nổi/đổi ID; phần bị che được xác minh.",
-      "status": "CANDIDATE_REVERIFY",
+      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
       "visual_pass": null,
       "motion_pass": null,
       "environment_pass": null,
       "evidence_receipts": [],
-      "unresolved_defects": [],
+      "unresolved_defects": [
+        "R12A preimpact eddies pending534/546/558; original560impact and late debris preserved, all534–622 motion pending. Registry ranges now match native poses."
+      ],
       "last_verified_commit": null
     }
-  ]
+  ],
+  "candidate_head": "748de6502c99b92815a83b824f599c10f28b01de",
+  "review_rounds": {
+    "takeover_historical_source_review": "COMPLETED; R07 and handoff evidence only",
+    "current_full_environment_visual_rounds_completed": 0,
+    "current_full_environment_motion_rounds_completed": 0,
+    "current_full_environment_integrated_rounds_completed": 0,
+    "minimum_required": 3
+  }
 }

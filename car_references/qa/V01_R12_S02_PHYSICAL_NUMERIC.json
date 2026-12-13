@@ -1,0 +1,1317 @@
+{
+  "schema": "V01_S02_R12_PHYSICAL_CAMERA_AXLE_NUMERIC_CANDIDATE",
+  "status": "CANDIDATE_ONLY_PENDING_NATIVE_CANARIES_AND_FULL_21_FRAME_MOTION",
+  "source_module_sha256": "b40b1b446bcf5bfc1a639c4944bd6f9f9faa22fa65fd75986d80f96091c4626d",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "layout_sha256_unchanged": "1affd4b4ea177df6d4df7f631894568366210582d3dec4961c8fb1d713854cf4",
+  "validation": {
+    "physical_max_absolute_wheel_slip_degrees": 8.422788048594589e-07,
+    "r11_wheel_slip_range_degrees": [
+      -41.87822281952191,
+      91.07815400861847
+    ],
+    "r11_rear_wheel_slip_range_degrees": [
+      -41.87822281952191,
+      40.55060663866883
+    ],
+    "physical_rear_wheel_max_absolute_slip_degrees": 8.422788048594589e-07,
+    "maximum_rolling_vs_longitudinal_speed_error_m_per_s": 4.622391358566347e-11,
+    "all_wheel_distances_strictly_increase": true,
+    "root_ground_z_range": [
+      0.0,
+      0.0
+    ],
+    "rear_speed_m_per_s_endpoints": [
+      1.8746223325261697,
+      0.10036609651569232
+    ],
+    "rear_speed_monotone_decreasing": true,
+    "front_steer_degrees": {
+      "front_left": 36.864611185428906,
+      "front_right": 28.31505320482255,
+      "rear_left": 0.0,
+      "rear_right": 0.0
+    },
+    "rear_path_distance_m": 0.8229118454341092,
+    "peak_longitudinal_deceleration_m_per_s2": 3.193661224818859,
+    "static_background_placement_max_error_m": 0.0,
+    "F28_location_target_and_lens_exactly_preserved": true,
+    "native_discrete_wheel_min_z_m_canary_range": [
+      0.0,
+      0.0018792885690637195
+    ]
+  },
+  "rows": [
+    {
+      "frame": 15,
+      "time_seconds": 0.625,
+      "observed_bbox": [
+        394,
+        860,
+        1031,
+        1290
+      ],
+      "variants": {
+        "r11": {
+          "car_pose": {
+            "position": [
+              -0.18414849757694754,
+              0.8281096034555672,
+              0.0
+            ],
+            "yaw": -0.3216700131595294
+          },
+          "bbox": [
+            397.03764721102436,
+            843.0207908527782,
+            1031.3386853074567,
+            1308.616391747994
+          ],
+          "bbox_coordinate_rms_px": 12.690602756528238,
+          "car_landmark_coordinate_rms_px": 11.013358686696371,
+          "world_landmark_coordinate_rms_px": 4.803287386200226,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                413.25041367261946,
+                992.5728787611741
+              ],
+              "observed_pixel": [
+                426,
+                989
+              ],
+              "error_pixel": [
+                -12.749586327380541,
+                3.572878761174138
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                443.8592942877427,
+                1150.3749005999896
+              ],
+              "observed_pixel": [
+                466,
+                1143
+              ],
+              "error_pixel": [
+                -22.140705712257272,
+                7.374900599989587
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                429.4184778178981,
+                1037.4998524491666
+              ],
+              "observed_pixel": [
+                438,
+                1047
+              ],
+              "error_pixel": [
+                -8.581522182101878,
+                -9.50014755083339
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                474.17478562666724,
+                1231.932676261473
+              ],
+              "observed_pixel": [
+                479,
+                1240
+              ],
+              "error_pixel": [
+                -4.825214373332756,
+                -8.067323738526966
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                803.7425976710997,
+                1104.8292099504422
+              ],
+              "observed_pixel": [
+                807,
+                1120
+              ],
+              "error_pixel": [
+                -3.257402328900298,
+                -15.170790049557809
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                353.5727333483728,
+                653.379280233401
+              ],
+              "observed_pixel": [
+                344,
+                653
+              ],
+              "error_pixel": [
+                9.572733348372822,
+                0.3792802334010048
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                35.170463483031654,
+                687.9705645180031
+              ],
+              "observed_pixel": [
+                40,
+                690
+              ],
+              "error_pixel": [
+                -4.829536516968346,
+                -2.0294354819968703
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                914.5498196029016,
+                670.3477589735437
+              ],
+              "observed_pixel": [
+                914,
+                666
+              ],
+              "error_pixel": [
+                0.5498196029016071,
+                4.347758973543705
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1238.3007462727592,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0004844809736823663,
+            "front_right": 0.0017163638840429485,
+            "rear_left": 0.0,
+            "rear_right": 0.0
+          }
+        },
+        "physical": {
+          "car_pose": {
+            "position": [
+              -0.13531075483921767,
+              0.9766219194717956,
+              0.0
+            ],
+            "yaw": -0.22879501863507543
+          },
+          "bbox": [
+            366.12651433021824,
+            850.4964685108719,
+            1029.6210221953986,
+            1303.6232547745237
+          ],
+          "bbox_coordinate_rms_px": 16.238403281923578,
+          "car_landmark_coordinate_rms_px": 18.552635942075053,
+          "world_landmark_coordinate_rms_px": 11.382356531551217,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                398.7918850481709,
+                998.1562064838682
+              ],
+              "observed_pixel": [
+                426,
+                989
+              ],
+              "error_pixel": [
+                -27.20811495182909,
+                9.156206483868232
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                471.17079124986765,
+                1155.2492384761276
+              ],
+              "observed_pixel": [
+                466,
+                1143
+              ],
+              "error_pixel": [
+                5.170791249867648,
+                12.24923847612763
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                411.1653111836232,
+                1040.3698117596452
+              ],
+              "observed_pixel": [
+                438,
+                1047
+              ],
+              "error_pixel": [
+                -26.834688816376797,
+                -6.630188240354755
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                499.59489602229405,
+                1232.964982060328
+              ],
+              "observed_pixel": [
+                479,
+                1240
+              ],
+              "error_pixel": [
+                20.59489602229405,
+                -7.035017939671889
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                837.8415109936936,
+                1104.119052224103
+              ],
+              "observed_pixel": [
+                807,
+                1120
+              ],
+              "error_pixel": [
+                30.841510993693646,
+                -15.880947775897084
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                361.1101671204676,
+                646.7341900708016
+              ],
+              "observed_pixel": [
+                344,
+                653
+              ],
+              "error_pixel": [
+                17.110167120467622,
+                -6.26580992919844
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                45.55461210650998,
+                683.6614800014861
+              ],
+              "observed_pixel": [
+                40,
+                690
+              ],
+              "error_pixel": [
+                5.554612106509978,
+                -6.3385199985139025
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                898.3095511618226,
+                677.3185384277342
+              ],
+              "observed_pixel": [
+                914,
+                666
+              ],
+              "error_pixel": [
+                -15.690448838177417,
+                11.318538427734211
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1219.281751510305,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0004844809736823663,
+            "front_right": 0.0017163638840429485,
+            "rear_left": 0.0,
+            "rear_right": 0.0
+          }
+        }
+      }
+    },
+    {
+      "frame": 24,
+      "time_seconds": 1.0,
+      "observed_bbox": [
+        349,
+        858,
+        1028,
+        1263
+      ],
+      "variants": {
+        "r11": {
+          "car_pose": {
+            "position": [
+              0.05961267784529665,
+              0.3919893608510251,
+              0.0
+            ],
+            "yaw": -0.045224328215378626
+          },
+          "bbox": [
+            336.8210748296196,
+            839.0626344820066,
+            1017.2965799929041,
+            1294.7644907435886
+          ],
+          "bbox_coordinate_rms_px": 20.189700982899893,
+          "car_landmark_coordinate_rms_px": 18.49582010962038,
+          "world_landmark_coordinate_rms_px": 4.392050119752167,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                346.0629267315433,
+                994.8378903892216
+              ],
+              "observed_pixel": [
+                380,
+                994
+              ],
+              "error_pixel": [
+                -33.937073268456686,
+                0.8378903892215703
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                456.43604967850536,
+                1151.0487792090225
+              ],
+              "observed_pixel": [
+                482,
+                1138
+              ],
+              "error_pixel": [
+                -25.563950321494644,
+                13.048779209022541
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                363.66552684191186,
+                1040.3137925753729
+              ],
+              "observed_pixel": [
+                392,
+                1044
+              ],
+              "error_pixel": [
+                -28.334473158088144,
+                -3.6862074246271277
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                485.7480389357169,
+                1231.0074254794972
+              ],
+              "observed_pixel": [
+                494,
+                1227
+              ],
+              "error_pixel": [
+                -8.25196106428308,
+                4.007425479497215
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                845.3173702632064,
+                1081.1476788465613
+              ],
+              "observed_pixel": [
+                850,
+                1104
+              ],
+              "error_pixel": [
+                -4.682629736793615,
+                -22.852321153438652
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                435.90663185289816,
+                653.0411023433549
+              ],
+              "observed_pixel": [
+                430,
+                654
+              ],
+              "error_pixel": [
+                5.906631852898158,
+                -0.9588976566451493
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                134.67320357481412,
+                691.5986639477619
+              ],
+              "observed_pixel": [
+                135,
+                694
+              ],
+              "error_pixel": [
+                -0.3267964251858757,
+                -2.4013360522380935
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1008.6075529449583,
+                652.2071791490705
+              ],
+              "observed_pixel": [
+                1012,
+                652
+              ],
+              "error_pixel": [
+                -3.3924470550416572,
+                0.20717914907049817
+              ]
+            },
+            "right_tall_pole_base": {
+              "predicted_pixel": [
+                981.1043106574335,
+                986.8557341835304
+              ],
+              "observed_pixel": [
+                987,
+                995
+              ],
+              "error_pixel": [
+                -5.89568934256647,
+                -8.144265816469556
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1292.6231924640974,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0004880199474040503,
+            "front_right": 0.0017199286040508466,
+            "rear_left": 3.612998641933096e-06,
+            "rear_right": 3.554668808358752e-06
+          }
+        },
+        "physical": {
+          "car_pose": {
+            "position": [
+              -0.06088738932150276,
+              0.3589968727086401,
+              0.0
+            ],
+            "yaw": -0.09112492536054792
+          },
+          "bbox": [
+            348.5177683921319,
+            844.2646884169895,
+            1026.254797067021,
+            1283.6181881043672
+          ],
+          "bbox_coordinate_rms_px": 12.420212816115054,
+          "car_landmark_coordinate_rms_px": 8.545113077647994,
+          "world_landmark_coordinate_rms_px": 3.4837882317654687,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                382.38442621526724,
+                995.7541569493493
+              ],
+              "observed_pixel": [
+                380,
+                994
+              ],
+              "error_pixel": [
+                2.38442621526724,
+                1.7541569493492943
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                478.4561918025713,
+                1145.185850614296
+              ],
+              "observed_pixel": [
+                482,
+                1138
+              ],
+              "error_pixel": [
+                -3.543808197428689,
+                7.185850614295987
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                394.67753216329663,
+                1038.3030102696457
+              ],
+              "observed_pixel": [
+                392,
+                1044
+              ],
+              "error_pixel": [
+                2.6775321632966325,
+                -5.696989730354289
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                506.27672874426094,
+                1222.7191296798205
+              ],
+              "observed_pixel": [
+                494,
+                1227
+              ],
+              "error_pixel": [
+                12.276728744260936,
+                -4.280870320179474
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                850.8803562628694,
+                1082.8389939382225
+              ],
+              "observed_pixel": [
+                850,
+                1104
+              ],
+              "error_pixel": [
+                0.8803562628694408,
+                -21.16100606177747
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                434.47218010206075,
+                653.325833364294
+              ],
+              "observed_pixel": [
+                430,
+                654
+              ],
+              "error_pixel": [
+                4.472180102060747,
+                -0.6741666357060012
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                133.6998491068406,
+                692.2153919120744
+              ],
+              "observed_pixel": [
+                135,
+                694
+              ],
+              "error_pixel": [
+                -1.3001508931594117,
+                -1.7846080879255624
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1010.3811075668415,
+                656.8984574609401
+              ],
+              "observed_pixel": [
+                1012,
+                652
+              ],
+              "error_pixel": [
+                -1.6188924331585213,
+                4.898457460940108
+              ]
+            },
+            "right_tall_pole_base": {
+              "predicted_pixel": [
+                982.9387508935542,
+                989.6469927005022
+              ],
+              "observed_pixel": [
+                987,
+                995
+              ],
+              "error_pixel": [
+                -4.061249106445757,
+                -5.35300729949779
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1295.7024187500042,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.000596061540755255,
+            "front_right": 0.0017922964566918775,
+            "rear_left": 6.394424056821446e-05,
+            "rear_right": 0.00011239303917937038
+          }
+        }
+      }
+    },
+    {
+      "frame": 28,
+      "time_seconds": 1.1666666666666667,
+      "observed_bbox": [
+        312,
+        854,
+        1013,
+        1265
+      ],
+      "variants": {
+        "r11": {
+          "car_pose": {
+            "position": [
+              0.084525,
+              0.231035,
+              0.0
+            ],
+            "yaw": 0.009592862252707569
+          },
+          "bbox": [
+            319.25893338127514,
+            837.7658914078146,
+            1004.3648006314176,
+            1285.8255682819586
+          ],
+          "bbox_coordinate_rms_px": 14.357135490918306,
+          "car_landmark_coordinate_rms_px": 13.348444720528956,
+          "world_landmark_coordinate_rms_px": 8.28628102289784e-14,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                329.59265851766236,
+                994.7092577096939
+              ],
+              "observed_pixel": [
+                343,
+                987
+              ],
+              "error_pixel": [
+                -13.407341482337642,
+                7.709257709693929
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                456.5346983180973,
+                1148.3654490708977
+              ],
+              "observed_pixel": [
+                477,
+                1125
+              ],
+              "error_pixel": [
+                -20.4653016819027,
+                23.36544907089774
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                347.48000093068015,
+                1040.1938854712873
+              ],
+              "observed_pixel": [
+                355,
+                1044
+              ],
+              "error_pixel": [
+                -7.5199990693198515,
+                -3.806114528712669
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                485.34887239347427,
+                1227.4280693830867
+              ],
+              "observed_pixel": [
+                478,
+                1228
+              ],
+              "error_pixel": [
+                7.348872393474267,
+                -0.5719306169132778
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                844.3898009105773,
+                1073.2340745027536
+              ],
+              "observed_pixel": [
+                849,
+                1094
+              ],
+              "error_pixel": [
+                -4.610199089422736,
+                -20.76592549724637
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                448.0,
+                652.0
+              ],
+              "observed_pixel": [
+                448,
+                652
+              ],
+              "error_pixel": [
+                0.0,
+                0.0
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                147.99999999999994,
+                691.0
+              ],
+              "observed_pixel": [
+                148,
+                691
+              ],
+              "error_pixel": [
+                -5.684341886080802e-14,
+                0.0
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1030.0000000000002,
+                646.0
+              ],
+              "observed_pixel": [
+                1030,
+                646
+              ],
+              "error_pixel": [
+                2.2737367544323206e-13,
+                0.0
+              ]
+            },
+            "right_tall_pole_base": {
+              "predicted_pixel": [
+                1000.0,
+                990.0
+              ],
+              "observed_pixel": [
+                1000,
+                990
+              ],
+              "error_pixel": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1314.9691340068657,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0005148909235943577,
+            "front_right": 0.001746916586940539,
+            "rear_left": 3.052848647877582e-05,
+            "rear_right": 3.0442026227928132e-05
+          }
+        },
+        "physical": {
+          "car_pose": {
+            "position": [
+              -0.030632971117143228,
+              0.21361528359623838,
+              0.0
+            ],
+            "yaw": -0.058286950704466885
+          },
+          "bbox": [
+            330.57609265665644,
+            837.5324394136113,
+            1004.8236550557914,
+            1275.4008835821037
+          ],
+          "bbox_coordinate_rms_px": 14.064874386127904,
+          "car_landmark_coordinate_rms_px": 16.27542421121677,
+          "world_landmark_coordinate_rms_px": 8.28628102289784e-14,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                364.8078003579047,
+                991.5773224814103
+              ],
+              "observed_pixel": [
+                343,
+                987
+              ],
+              "error_pixel": [
+                21.807800357904682,
+                4.577322481410306
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                458.6608538413252,
+                1138.9265529594743
+              ],
+              "observed_pixel": [
+                477,
+                1125
+              ],
+              "error_pixel": [
+                -18.339146158674794,
+                13.926552959474293
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                377.47541121658435,
+                1034.4478340022479
+              ],
+              "observed_pixel": [
+                355,
+                1044
+              ],
+              "error_pixel": [
+                22.475411216584348,
+                -9.552165997752127
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                487.1811860884452,
+                1216.946847197548
+              ],
+              "observed_pixel": [
+                478,
+                1228
+              ],
+              "error_pixel": [
+                9.181186088445202,
+                -11.053152802451905
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                830.1642602774955,
+                1072.4489050051475
+              ],
+              "observed_pixel": [
+                849,
+                1094
+              ],
+              "error_pixel": [
+                -18.835739722504513,
+                -21.55109499485252
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                448.0,
+                652.0
+              ],
+              "observed_pixel": [
+                448,
+                652
+              ],
+              "error_pixel": [
+                0.0,
+                0.0
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                147.99999999999994,
+                691.0
+              ],
+              "observed_pixel": [
+                148,
+                691
+              ],
+              "error_pixel": [
+                -5.684341886080802e-14,
+                0.0
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1030.0000000000002,
+                646.0
+              ],
+              "observed_pixel": [
+                1030,
+                646
+              ],
+              "error_pixel": [
+                2.2737367544323206e-13,
+                0.0
+              ]
+            },
+            "right_tall_pole_base": {
+              "predicted_pixel": [
+                1000.0,
+                990.0
+              ],
+              "observed_pixel": [
+                1000,
+                990
+              ],
+              "error_pixel": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1314.9691340068657,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0007798127790641374,
+            "front_right": 0.0018037827636803727,
+            "rear_left": 0.00029303607159691936,
+            "rear_right": 0.00026979643725921765
+          }
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "time_seconds": 1.4583333333333333,
+      "observed_bbox": [
+        314,
+        848,
+        1055,
+        1288
+      ],
+      "variants": {
+        "r11": {
+          "car_pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw": 0.04034977386562779
+          },
+          "bbox": [
+            315.9340979812748,
+            840.2259751840538,
+            1026.1685273519538,
+            1295.8555144267107
+          ],
+          "bbox_coordinate_rms_px": 15.468832525464018,
+          "car_landmark_coordinate_rms_px": 17.437710919225037,
+          "world_landmark_coordinate_rms_px": 3.839773443262316,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                327.6374587613709,
+                998.3877757603867
+              ],
+              "observed_pixel": [
+                343,
+                991
+              ],
+              "error_pixel": [
+                -15.362541238629092,
+                7.387775760386717
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                476.84048173028094,
+                1156.503947822897
+              ],
+              "observed_pixel": [
+                492,
+                1130
+              ],
+              "error_pixel": [
+                -15.159518269719058,
+                26.50394782289709
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                345.6452996288715,
+                1044.1043832964822
+              ],
+              "observed_pixel": [
+                362,
+                1049
+              ],
+              "error_pixel": [
+                -16.3547003711285,
+                -4.895616703517817
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                504.9907196961782,
+                1235.6785981103485
+              ],
+              "observed_pixel": [
+                491,
+                1238
+              ],
+              "error_pixel": [
+                13.99071969617819,
+                -2.321401889651497
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                875.8298026368748,
+                1079.0514689487072
+              ],
+              "observed_pixel": [
+                895,
+                1110
+              ],
+              "error_pixel": [
+                -19.170197363125226,
+                -30.948531051292775
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                450.0424405138073,
+                649.9518641988207
+              ],
+              "observed_pixel": [
+                449,
+                650
+              ],
+              "error_pixel": [
+                1.0424405138073212,
+                -0.0481358011793418
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                148.80264612402254,
+                688.8083750753781
+              ],
+              "observed_pixel": [
+                154,
+                687
+              ],
+              "error_pixel": [
+                -5.197353875977456,
+                1.8083750753780805
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1062.5550844469021,
+                637.8897613130331
+              ],
+              "observed_pixel": [
+                1055,
+                638
+              ],
+              "error_pixel": [
+                7.5550844469021285,
+                -0.11023868696690897
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1374.0519267415884,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0005056982140431154,
+            "front_right": 0.00173765581533325,
+            "rear_left": 2.124550859183838e-05,
+            "rear_right": 2.1188275018180214e-05
+          }
+        },
+        "physical": {
+          "car_pose": {
+            "position": [
+              -0.011209813485149274,
+              0.13102398902509016,
+              0.0
+            ],
+            "yaw": -0.03952529418523032
+          },
+          "bbox": [
+            328.33636577270727,
+            836.6808496666067,
+            1051.3642127157996,
+            1301.022999466284
+          ],
+          "bbox_coordinate_rms_px": 11.363010297821601,
+          "car_landmark_coordinate_rms_px": 16.519118009742282,
+          "world_landmark_coordinate_rms_px": 3.854285966191595,
+          "landmarks": {
+            "front_wheel": {
+              "predicted_pixel": [
+                364.27508313000044,
+                995.03505553163
+              ],
+              "observed_pixel": [
+                343,
+                991
+              ],
+              "error_pixel": [
+                21.27508313000044,
+                4.035055531629951
+              ]
+            },
+            "rear_wheel": {
+              "predicted_pixel": [
+                477.6340620880777,
+                1152.6541479187515
+              ],
+              "observed_pixel": [
+                492,
+                1130
+              ],
+              "error_pixel": [
+                -14.365937911922288,
+                22.654147918751505
+              ]
+            },
+            "front_ground": {
+              "predicted_pixel": [
+                377.10160133723423,
+                1038.9028781044588
+              ],
+              "observed_pixel": [
+                362,
+                1049
+              ],
+              "error_pixel": [
+                15.101601337234229,
+                -10.09712189554125
+              ]
+            },
+            "rear_ground": {
+              "predicted_pixel": [
+                506.66820438663285,
+                1233.3986618254505
+              ],
+              "observed_pixel": [
+                491,
+                1238
+              ],
+              "error_pixel": [
+                15.668204386632851,
+                -4.601338174549483
+              ]
+            },
+            "plate": {
+              "predicted_pixel": [
+                878.5743045898862,
+                1084.0417156205115
+              ],
+              "observed_pixel": [
+                895,
+                1110
+              ],
+              "error_pixel": [
+                -16.425695410113804,
+                -25.958284379488532
+              ]
+            }
+          },
+          "world_landmarks": {
+            "mountain_peak": {
+              "predicted_pixel": [
+                447.0961360942223,
+                650.2338721403602
+              ],
+              "observed_pixel": [
+                449,
+                650
+              ],
+              "error_pixel": [
+                -1.9038639057777118,
+                0.23387214036017667
+              ]
+            },
+            "left_shop_sign_right_top": {
+              "predicted_pixel": [
+                146.78820158216053,
+                688.8262923329892
+              ],
+              "observed_pixel": [
+                154,
+                687
+              ],
+              "error_pixel": [
+                -7.211798417839475,
+                1.8262923329891692
+              ]
+            },
+            "right_tall_pole_top": {
+              "predicted_pixel": [
+                1060.4603961319754,
+                638.5407604665197
+              ],
+              "observed_pixel": [
+                1055,
+                638
+              ],
+              "error_pixel": [
+                5.460396131975358,
+                0.5407604665197141
+              ]
+            }
+          },
+          "parking_line_y_at_x1078": 1345.6653574010143,
+          "native_discrete_wheel_min_z_m": {
+            "front_left": 0.0005091687852666338,
+            "front_right": 0.0018792885690637195,
+            "rear_left": 0.00012356829281784387,
+            "rear_right": 0.00022659184961615342
+          }
+        }
+      }
+    }
+  ],
+  "canary_frames": [
+    15,
+    24,
+    35
+  ],
+  "mandatory_motion_frames": [
+    15,
+    35
+  ],
+  "preserved": [
+    "Single14.711208mm lens",
+    "ExactF28camera/world anchor",
+    "All static background recipes and geometry parameters",
+    "OriginalE46mesh/scale/radii/pivots/materials",
+    "GroundZ0",
+    "Shot timing"
+  ],
+  "changed": [
+    "Coupled physical rear-axle path and yaw",
+    "Smooth braking",
+    "Individual native Ackermann steering and rolling distance",
+    "Camera15/24/35withPCHIP andfixed28"
+  ],
+  "limits": [
+    "Zero-slip and numerical residuals are not a visual quality pass.",
+    "Source rim/contact coordinates have8..20px uncertainty and model rear anatomy differs.",
+    "Body/bbox projection uses source GLB geometry; wheel centers use the actual authored cap front plane at .1025m. Authored front trim, rim spoke shape, paint shading and lighting require actual canary images.",
+    "Strong frontsteering uses the physical native pivots; inspect fender clearance/contact atreal speed.",
+    "No localBlender render performed."
+  ]
+}

@@ -3,8 +3,9 @@
 Only frames15--35. The supplied F15/F28/F35 show a substantial early change
 in both background bearing and car flank. The previous fixed35mm camera and
 ~4degree body-yaw interval cannot reproduce those two observed changes.
-This helper uses a single14.711mm vertical36mm pinhole lens, three rigid
-camera/body keys, one grounded fixed roadside world, and no reference image.
+R12 retains the single14.711mm vertical36mm pinhole lens and exact F28 world
+anchor, while using one no-slip rear-axle parking arc, smooth braking,
+individual Ackermann wheels and jointly fitted rigid camera keys.
 All results remain candidates until actual GitHub still/motion inspection.
 
 Integration: use camera_pose()/vehicle_pose() in S02 instead of old poses;
@@ -16,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from pathlib import Path
 
 REVISION='V01_S02_GROUNDED_REAR_LOOKOUT_R01'
 STATUS='CANDIDATE_PENDING_NATIVE_F15_F28_F35_AND_CONTINUOUS_15_35'
@@ -73,7 +75,7 @@ def _pchip(values,frame):
 
 def _key_values(keys,frame):return tuple(_pchip([r[k]for r in keys],frame)for k in range(len(keys[0])))
 
-def camera_pose(frame):
+def _r11_camera_pose(frame):
     if not 15<=float(frame)<=35:raise ValueError('Rear-lookout camera is scoped to F15--35')
     x,y,z,az,pitch=_key_values(CAMERA_KEYS,frame)
     forward=(math.cos(pitch)*math.cos(az),math.cos(pitch)*math.sin(az),math.sin(pitch))
@@ -82,7 +84,7 @@ def camera_pose(frame):
             'focus':None,'status':STATUS,'revision':REVISION,'absolute_frame':float(frame)}
 
 
-def vehicle_pose(frame):
+def _r11_vehicle_pose(frame):
     if not 15<=float(frame)<=35:raise ValueError('Rear-lookout vehicle is scoped to F15--35')
     x,y,z,yaw=_key_values(VEHICLE_KEYS,frame)
     # Analytic arc-length quadrature has no preceding-frame state or cache.
@@ -95,6 +97,172 @@ def vehicle_pose(frame):
             'steer':-.10*(1.-(float(frame)-15.)/20.),'distance_m':distance,
             'status':STATUS,'revision':REVISION,
             'uncertainty':'Three image keys constrain the direct body path; intermediate tyre slip/steer and source-model rear proportions require actual15--35 motion QA.'}
+
+
+
+# R12 movement is a rear-axle no-slip parking arc with smooth braking.
+# The old camera/vehicle tables remain above only as a comparison and as the
+# unchanged F28 construction anchor. Keeping CAMERA_KEYS/REVISION intact
+# preserves the background layout hash and every static geometry recipe.
+MOTION_REVISION='V01_S02_R12_PHYSICAL_PARKING_ARC_R01'
+MOTION_STATUS='CANDIDATE_PENDING_GITHUB_F15_F24_F35_AND_FULL_21_FRAME_MOTION'
+E46_SHA256='8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
+REAR_ANCHOR_28=(0.04063920575220132, 1.4608254633976872, 0.0)
+YAW_ANCHOR_28=-0.058286950704466885
+REAR_SPEED_ENDPOINTS_M_PER_S=(1.8746223325261697, 0.10036609651569232)
+REAR_CURVATURE_PER_M=.23
+REAR_CENTER_CAR=(-.001503780484199524,1.249244049191475,0.)
+WHEEL_PIVOTS={
+    'front_left':(.7402719259262085,-1.4547739028930664,.3208164572715759),
+    'front_right':(-.7258506417274475,-1.4835588932037354,.3220483660697937),
+    'rear_left':(.7378740310668945,1.2492440938949585,.32033199071884155),
+    'rear_right':(-.740881621837616,1.249243974685669,.32033199071884155),
+}
+PHYSICAL_CAMERA_KEYS=(
+    (15,(2.049920789216476, 4.456637657984797, 1.513381742234374, -2.07953164407651, -0.17619890896688542)),
+    (24,(1.7874962931106413, 4.064840617784131, 1.4657281355025789, -1.993593504397472, -0.17168359369192593)),
+    (28,(1.66598336387838, 3.9738333465722935, 1.4392407708826633, -1.9772673256144462, -0.1734731864479919)),
+    (35,(1.6858449692307622, 3.7570571216528865, 1.4401214313072517, -1.9783550607536864, -0.17535780005084237)),
+)
+
+
+def _motion_sample(index,frame):
+    keys=[(f,row[index]) for f,row in PHYSICAL_CAMERA_KEYS]
+    if frame<=keys[0][0]:return keys[0][1]
+    if frame>=keys[-1][0]:return keys[-1][1]
+    h=[b[0]-a[0] for a,b in zip(keys,keys[1:])]
+    delta=[(b[1]-a[1])/step for a,b,step in zip(keys,keys[1:],h)]
+    slopes=[((2*h[0]+h[1])*delta[0]-h[0]*delta[1])/(h[0]+h[1])]
+    for i in range(1,len(keys)-1):
+        if delta[i-1]*delta[i]<=0:slopes.append(0.)
+        else:
+            w1=2*h[i]+h[i-1];w2=h[i]+2*h[i-1]
+            slopes.append((w1+w2)/(w1/delta[i-1]+w2/delta[i]))
+    slopes.append(((2*h[-1]+h[-2])*delta[-1]-h[-1]*delta[-2])/(h[-1]+h[-2]))
+    for i,j in [(0,0),(-1,-1)]:
+        if slopes[i]*delta[j]<=0:slopes[i]=0.
+        elif delta[j]*(delta[1] if j==0 else delta[-2])<0 and abs(slopes[i])>3*abs(delta[j]):slopes[i]=3*delta[j]
+    for i,(a,b) in enumerate(zip(keys,keys[1:])):
+        if a[0]<=frame<=b[0]:
+            u=(frame-a[0])/h[i]
+            return (2*u**3-3*u*u+1)*a[1]+(u**3-2*u*u+u)*h[i]*slopes[i]+(-2*u**3+3*u*u)*b[1]+(u**3-u*u)*h[i]*slopes[i+1]
+    raise RuntimeError('S02 camera interpolation has no interval')
+
+
+def _rear_distance(frame):
+    u=(float(frame)-15.)/20.;v0,v1=REAR_SPEED_ENDPOINTS_M_PER_S
+    return (20./24.)*(v0*u+(v1-v0)*(u**3-.5*u**4))
+
+
+def _rear_speed(frame):
+    u=(float(frame)-15.)/20.;v0,v1=REAR_SPEED_ENDPOINTS_M_PER_S
+    return v0+(v1-v0)*u*u*(3.-2.*u)
+
+
+def _rotate_car(point,yaw):
+    c,s=math.cos(yaw),math.sin(yaw)
+    return (c*point[0]-s*point[1],s*point[0]+c*point[1],point[2])
+
+
+def _physical_root(frame):
+    relative_distance=_rear_distance(frame)-_rear_distance(28.)
+    yaw=YAW_ANCHOR_28+REAR_CURVATURE_PER_M*relative_distance;k=REAR_CURVATURE_PER_M
+    rear=(REAR_ANCHOR_28[0]+(math.cos(YAW_ANCHOR_28)-math.cos(yaw))/k,
+          REAR_ANCHOR_28[1]+(math.sin(YAW_ANCHOR_28)-math.sin(yaw))/k,0.)
+    offset=_rotate_car(REAR_CENTER_CAR,yaw)
+    return tuple(a-b for a,b in zip(rear,offset)),yaw,rear
+
+
+def _physical_wheels(frame):
+    distance=_rear_distance(frame);k=REAR_CURVATURE_PER_M;records={}
+    for name,pivot in WHEEL_PIVOTS.items():
+        dx,dy=pivot[0]-REAR_CENTER_CAR[0],pivot[1]-REAR_CENTER_CAR[1]
+        forward=1.-k*dx;lateral=-k*dy
+        if name.startswith('front'):
+            steer=math.atan2(lateral,forward);factor=math.hypot(forward,lateral)
+        else:
+            steer=0.;factor=forward
+        if forward<=0:raise RuntimeError('S02 inner wheel path reversed')
+        records[name]={'distance_m':distance*factor,'steer_rad':steer,
+                       'speed_m_per_s':_rear_speed(frame)*factor,'pivot_car_m':pivot,
+                       'rear_axle_constraint':'Rigid no-slip curve; original rear pivotY differs below0.1micrometre'}
+    return records
+
+
+def camera_pose(frame):
+    if not 15<=float(frame)<=35:raise ValueError('Rear-lookout camera is scoped to F15--35')
+    x,y,z,az,pitch=(_motion_sample(i,float(frame)) for i in range(5))
+    forward=(math.cos(pitch)*math.cos(az),math.cos(pitch)*math.sin(az),math.sin(pitch))
+    return {'location':(x,y,z),'target':_add((x,y,z),_mul(forward,7.)),
+            'lens':LENS,'roll':0.,'shift_x':0.,'shift_y':0.,'sensor_fit':'VERTICAL','sensor_height':36.,
+            'focus':None,'status':MOTION_STATUS,'revision':MOTION_REVISION,'absolute_frame':float(frame),
+            'static_F28_construction_camera_preserved':True}
+
+
+def vehicle_pose(frame):
+    if not 15<=float(frame)<=35:raise ValueError('Rear-lookout vehicle is scoped to F15--35')
+    position,yaw,rear=_physical_root(float(frame));wheels=_physical_wheels(float(frame));distance=_rear_distance(frame)
+    steer=(wheels['front_left']['steer_rad']+wheels['front_right']['steer_rad'])/2.
+    return {'location':position,'yaw':yaw,'wheel_spin':distance/.3208,'steer':steer,'distance_m':distance,
+            'status':MOTION_STATUS,'revision':MOTION_REVISION,'rear_axle_position':rear,
+            'rear_speed_m_per_s':_rear_speed(frame),'rear_path_curvature_per_m':REAR_CURVATURE_PER_M,
+            'wheel_states':wheels,'per_wheel_application_required':True,
+            'uncertainty':'Source wheel/rim and modified rear silhouette are not exact native-model landmarks; physical contact wins over unsupported sliding. Review all 21 frames.'}
+
+
+def apply_s02_wheel_motion(vehicle,frame):
+    """After build_vehicle: rigid native Ackermann steer and wheel distances.
+
+    Only original wheel Euler spin/steer change. No camera, root, mesh,
+    material, radius or pivot is edited. Root integrates this once at S02.
+    """
+    import bpy
+    from mathutils import Vector
+    from .vehicle import refresh_vehicle_diagnostics
+    state=vehicle_pose(frame);root=vehicle['root']
+    if vehicle.get('source_sha256')!=E46_SHA256 or root.get('vehicle_state')!='clean':
+        raise RuntimeError('S02 wheel motion requires the locked clean E46')
+    bpy.context.view_layer.update()
+    if (root.matrix_world.translation-Vector(state['location'])).length>1.e-5:
+        raise RuntimeError('Build the S02 car at its coupled physical root first')
+    forward=(root.matrix_world.to_3x3()@Vector((0.,-1.,0.))).normalized()
+    if (forward-Vector((math.sin(state['yaw']),-math.cos(state['yaw']),0.))).length>1.e-5:
+        raise RuntimeError('Build the S02 car at its coupled physical yaw first')
+    if set(vehicle['wheels'])!=set(WHEEL_PIVOTS):raise RuntimeError('Unexpected S02 native wheel set')
+    inverse=root.matrix_world.inverted();records={}
+    for name,assembly in vehicle['wheels'].items():
+        spin,steer=assembly['spin'],assembly['steer'];radius=float(assembly['radius'])
+        pivot=inverse@steer.matrix_world.translation
+        if (pivot-Vector(WHEEL_PIVOTS[name])).length>1.e-4 or not .319<=radius<=.323:
+            raise RuntimeError('S02 native wheel pivot/radius changed')
+        row=state['wheel_states'][name];spin.rotation_mode='XYZ';steer.rotation_mode='XYZ'
+        spin.rotation_euler.x=row['distance_m']/radius;steer.rotation_euler.z=row['steer_rad']
+        records[name]={'native_spin_object':spin.name,'native_steer_object':steer.name,
+                       'rolling_radius_m':radius,'distance_m':row['distance_m'],
+                       'spin_rad':float(spin.rotation_euler.x),'steer_rad':row['steer_rad'],
+                       'source_pivot_car_m':WHEEL_PIVOTS[name]}
+    refresh_vehicle_diagnostics(vehicle)
+    # Rotated object-bound-box corners are not actual tire contact geometry.
+    # Use the retained native mesh vertices after rigid spin/steer instead.
+    actual_min_z={}
+    for name,assembly in vehicle['wheels'].items():
+        mesh=assembly['spin'];matrix=inverse@mesh.matrix_world
+        actual_min_z[name]=min(float((matrix@vertex.co).z) for vertex in mesh.data.vertices)
+    proof={'schema':MOTION_REVISION,'frame_zero_based':frame,'status':MOTION_STATUS,
+           'source_asset_sha256':E46_SHA256,'source_reference_sha256':REFERENCE_SHA256,
+           'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+           'root_pose':{'position':state['location'],'yaw_rad':state['yaw']},
+           'rear_axle_position':state['rear_axle_position'],'rear_axle_distance_m':state['distance_m'],
+           'rear_speed_m_per_s':state['rear_speed_m_per_s'],'rear_path_curvature_per_m':REAR_CURVATURE_PER_M,
+           'wheel_assemblies':records,'source_mesh_uv_materials_pivots_preserved':True,
+           'actual_native_wheel_min_z_car_m':actual_min_z,
+           'grounding_limit':'Original discrete tire profile retained; native contact and 24FPS motion review required',
+           'camera_and_background_not_modified_by_wheel_hook':True,'quality_pass':False}
+    vehicle['diagnostics']['s02_physical_parking_motion']=proof
+    root['vehicle_diagnostics_json']=json.dumps(vehicle['diagnostics'],sort_keys=True)
+    root['s02_physical_parking_motion_json']=json.dumps(proof,sort_keys=True)
+    bpy.context.scene['s02_physical_parking_motion_json']=json.dumps(proof,sort_keys=True)
+    return proof
 
 
 def _basis(frame=28.):
@@ -400,7 +568,7 @@ def build_s02_background(frame,camera):
       'guards':{'existing_transforms_unchanged':True,'camera_unchanged_by_background':True,'physical_lights_unchanged':True,'world_shader_not_edited':True,
                 'near_ground_material_reused':True,'near_post_grounded':True,'every_imported_tree_grounded':True},
       'uncertainties':['Known original-model rear tyre/plate silhouette residuals remain; no geometry warp.',
-          'Three-key camera and body trajectory requires actual15--35 native motion proof, including intermediate slip/steer.',
+          'R12 physical parking arc and joint camera require all21native frames at24FPS; no quality pass from numeric zero-slip.',
           'Hill depth/hidden slopes, far building dimensions and minor sign text are inferred from observed exterior projections.',
           'Physical sky/light preserved as required; any remaining S02 sky-color mismatch is not addressed by this context helper.'],
       'local_blender_execution':False,'reference_pixels_as_texture':False,'quality_pass':False}

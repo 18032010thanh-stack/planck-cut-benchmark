@@ -72,6 +72,30 @@ def _local(x,depth,z):
     o,_,_,f=basis();forward=_unit((f[0],f[1],0));right=(forward[1],-forward[0],0.)
     return (o[0]+right[0]*x+forward[0]*depth,o[1]+right[1]*x+forward[1]*depth,z)
 
+def horizontal_depth(point):
+    o,_,_,f=basis();forward=_unit((f[0],f[1],0))
+    return _dot(_sub(point,o),forward)
+
+def terrain_height(depth):
+    """Physical surface used by foliage roots, in the fixed F343 world basis."""
+    if depth<18.:return 0.
+    if depth<25.:return -.25
+    if depth<=28.4:return -.14
+    levels=((28.4,-.30),(70.,-3.8),(150.,-12.),(350.,-31.),(760.,-45.))
+    for (a,za),(b,zb) in zip(levels,levels[1:]):
+        if depth<=b:return za+(zb-za)*(depth-a)/(b-a)
+    return levels[-1][1]
+
+def terrace_mark(a,b):
+    """Clip painted bay ends before the curb; paint cannot bridge a street."""
+    depth_a,depth_b=horizontal_depth(a),horizontal_depth(b);limit=17.82
+    if min(depth_a,depth_b)>limit:return None
+    if depth_a>limit:
+        a=_add(b,_mul(_sub(a,b),(limit-depth_b)/(depth_a-depth_b)))
+    elif depth_b>limit:
+        b=_add(a,_mul(_sub(b,a),(limit-depth_a)/(depth_b-depth_a)))
+    return a,b
+
 def _box(C,name,x,depth,z,size,material,bevel=0.):
     _,_,_,f=basis();forward=_unit((f[0],f[1],0));right=(forward[1],-forward[0],0.)
     return C.box('S17 return '+name,_local(x,depth,z),size,material,bevel,rotation=math.atan2(right[1],right[0]))
@@ -104,9 +128,9 @@ def build_photo_return_context(frame,cam):
     _box(C,'finite parking terrace',0.,-21.,-.08,(110.,78.,.16),material)
     road=C.mat('S17 lower cross-street asphalt',(.056,.049,.038),.84)
     curb=C.mat('S17 old warm concrete curbs',(.40,.33,.22),.90)
-    _box(C,'visible lower street',0.,22.,-.33,(110.,8.,.16),road)
+    _box(C,'visible lower street',0.,21.5,-.33,(110.,7.,.16),road)
     _box(C,'parking terrace curb',0.,17.94,.055,(110.,.18,.11),curb,.012)
-    _box(C,'far sidewalk',0.,27.2,-.22,(110.,2.4,.16),curb)
+    _box(C,'far sidewalk',0.,26.7,-.22,(110.,3.4,.16),curb)
     # Continuous, real descending terrain between the terrace and lower city.
     vertices=[];faces=[]
     levels=((28.4,-.30),(70.,-3.8),(150.,-12.),(350.,-31.),(760.,-45.))
@@ -121,14 +145,23 @@ def build_photo_return_context(frame,cam):
     yellow=bpy.data.materials.get('Worn yellow parking paint') or C.mat('S17 worn yellow paint',(.57,.35,.055),.9)
     _strip(C,'near right cropped parking mark',ground_point((956,1370),.004),ground_point((1110,1423),.004),.09,yellow)
     for pixels in [((865,904),(1010,947)),((948,895),(1090,934)),((1025,882),(1165,919))]:
-        _strip(C,'far parking bay',ground_point(pixels[0],.004),ground_point(pixels[1],.004),.065,yellow)
+        endpoints=terrace_mark(ground_point(pixels[0],.004),ground_point(pixels[1],.004))
+        if endpoints:_strip(C,'far parking bay',*endpoints,.065,yellow)
     # Reuse the CC0 crown/trunk geometry; no foliage card is fabricated.
-    palm_position=ground_point((1070,871),0.)
+    palm_position=ground_point((1070,871),-.14)
+    # PWA is crown-centred: its native trunk footprint sits about0.84m
+    # toward the street. Place the complete trunk on the physical sidewalk.
+    # This small depth inference takes precedence over a five-pixel base fit.
+    camera_origin=basis()[0];factor=26./horizontal_depth(palm_position)
+    palm_position=(camera_origin[0]+(palm_position[0]-camera_origin[0])*factor,
+                   camera_origin[1]+(palm_position[1]-camera_origin[1])*factor,-.14)
     palm=C.palm(palm_position,12.2,.35,'PWA')
     palm['scope']='S17_S18_FIXED_WORLD';palm['observed_base_pixel_F343']=(1070,871)
-    for px,depth,height in [(325,19.,2.4),(1065,29.,6.5)]:
-        o,d=ray((px,960));f=basis()[3];p=_add(o,_mul(d,depth/_dot(d,f)))
-        p=(p[0],p[1],0. if depth<25 else -.30)
+    foliage_roots=[]
+    for px,depth,height in [(325,17.2,2.4),(1065,29.,6.5)]:
+        o,d=ray((px,960));f=basis()[3];horizontal_forward=_unit((f[0],f[1],0.))
+        p=_add(o,_mul(d,depth/_dot(d,horizontal_forward)))
+        p=(p[0],p[1],terrain_height(depth));foliage_roots.append(p)
         root,objects=C.import_asset('plane-tree',p,height=height,yaw=.4,name='S17 return observed foliage')
         for ob in [root]+objects:ob.hide_render=False
         C.foliage_materials(objects)
@@ -160,6 +193,12 @@ def build_photo_return_context(frame,cam):
             'reused_native_skyline_objects':moved,'hidden_generic_context':hidden,
             'new_object_count':len(set(bpy.data.objects)-before),
             'palm_base_world_m':list(palm_position),'sun_direction_world':list(sun_direction),
+            'context_ground_contacts':{'palm_depth_m':horizontal_depth(palm_position),
+                'palm_base_surface_gap_m':palm_position[2]-terrain_height(horizontal_depth(palm_position)),
+                'palm_base_projected_pixel_F343':project(palm_position),
+                'native_palm_trunk_depth_extent_m':[25.1633524,26.1765564],
+                'foliage_roots_world_m':foliage_roots,'parking_paint_max_depth_m':17.82,
+                'audit_revision':'R12 independent audit: all roots grounded, paint clipped before curb'},
             'updated_camera_sky_nodes':updated,'reference_pixels_used':False,
             'fixed_world_for_entire_range':True,'ground_top_under_vehicle_m':0.,
             'known_limits':['Tower architecture and foliage still require native comparison','Camera fit is not a visual similarity score',
