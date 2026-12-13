@@ -11,7 +11,7 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until actual reference comparison.
-VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_SOURCE_FROZEN_CANARY_PENDING_DISPATCH.
+VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_CANARY_DISPATCHED.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED — continuous clips required.
@@ -48,7 +48,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 ## Render operation and next step
 
 - Latest completed request: v01_env_r04_root_cause_canary,28frames at720x1280,Cycles CPU32.
-- Frozen request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source syntax and30-file asset manifest preflight passed; commit/dispatch is the immediate next action. No R05 result exists yet.
+- Active request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source commit1ebc4badcd81b0b4366c2b117ac2fb22b752d05f; GitHub run49137133288/attempt1 dispatched. Source syntax and30-file asset manifest preflight passed. No R05 artifact has been accepted or visually reviewed yet.
 - Actual R04 beauty measurements are mostly20–67seconds/frame, with difficult cabin frames88–97seconds; auxiliary phone passes about9–15seconds. Use measured timing for bounded chunks; no full623frame batch before the revised foundation has been checked.
 - Render only on GitHub, recover failed jobs/frames independently after diagnosis, and inspect early artifacts immediately. Do not reuse rejected-quality frames in the final output.
 - After graphics risks improve, verify continuous24FPS motion clips: S08 travel/crossfade, S13 bridge turn, money382–402, departure500–533, crash556–622. Then complete623-frame environment and synchronized full reference comparison.
@@ -63,7 +63,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 ## Pending observed hand props
 
-Small hand-held phone in S03/S04/S06 and persistent folded seller cash in S19/S20/S21 still require native placement/geometry. Existing smartphone/currency sources are being checked; hand-dependent final motion is deferred explicitly. These are not forgotten or claimed complete.
+Bronze/gold triple-camera hand-held phone, first visible late S03 (absentF40/F52, presentF64), then S04/S06 and persistent strapped seller banknote bundle in S19/S20/S21 still require native placement/geometry. Existing smartphone body/optics are being audited for a native triple-lens adaptation. Adjacent F404/F410/F420 show a band and stacked note edges; denomination is being verified separately from USD1 transition bills. Hand-dependent final motion is deferred explicitly. These are not forgotten or claimed complete.
 
 ## Ordered continuation
 
