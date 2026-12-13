@@ -1,0 +1,55 @@
+name: Astra Stage | Private review
+on:
+  push:
+    branches: [astra-stage-599-r5]
+    paths: [review-stage.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install -q cryptography==46.0.3 pillow imageio-ffmpeg
+          python envelope.py generate "$RUNNER_TEMP/key" session.pub
+      - uses: actions/upload-artifact@v4
+        with:
+          name: session
+          path: session.pub
+          retention-days: 1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for i in $(seq 1 80); do
+            if git fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "refs/heads/astra-transit-$GITHUB_RUN_ID" 2>/dev/null; then
+              git show FETCH_HEAD:input.sealed > input.sealed
+              break
+            fi
+            sleep 5
+          done
+          python envelope.py open "$RUNNER_TEMP/key" recipient.pub input.sealed original.mp4
+      - run: |
+          python stage/comparison5.py
+          zip -0qr Boards.zip boards
+          for src in Triple.mp4 Boards.zip; do python envelope.py seal "$RUNNER_TEMP/key" recipient.pub "$src" "$src.sealed";done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-review
+          path: Triple.mp4.sealed
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boards-review
+          path: Boards.zip.sealed
+          compression-level: 0
+          retention-days: 1
