@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R12-balanced-20-runner-fiber-calibration",
+  "request_id": "R13-native-blade-seams-molecule-optical-anchors",
   "fps": 60,
   "size": [
     1080,
@@ -38,13 +38,21 @@
         1324,
         1370,
         1470,
+        1490,
+        1494,
         1495,
+        1498,
         1500,
+        1502,
+        1506,
         1524,
         1630,
         1644,
         1650,
+        1652,
+        1656,
         1658,
+        1660,
         1800,
         1950,
         2015,
@@ -72,8 +80,16 @@
         1405,
         1448,
         1500,
+        1605,
+        1609,
+        1617,
+        1621,
+        1625,
         1714,
+        1716,
+        1720,
         1722,
+        1724,
         1800,
         1950,
         2100,
@@ -114,19 +130,25 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R12: actual R11 source comparisons; source-silhouette anchor translation, moderate fiber aspect, separate fine strand direction/density, darker steel. Preserve native quality. Exactly 28 native frames with 20 independent jobs; no full production authorization.",
-  "canary_batch_frames": 1,
+  "notes": "R12 visual and runner audit: 20 jobs success, max actual concurrent14, 752s wall vs R11 537s. R13 tests real heel taper/stripes, cellulose matrix optical transmission and physical separation, measured molecular pale lobes and bounded beam line fit. No raster, no quality reduction, no production acceptance. Balance independent still costs to avoid excess setup.",
+  "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
       1176,
       1186,
-      1194,
       1198,
       1202,
       1233,
       1279,
       1324,
-      1370
+      1490,
+      1494,
+      1498,
+      1502,
+      1506,
+      1652,
+      1656,
+      1660
     ],
     "watermelon": [
       1264,
@@ -135,7 +157,14 @@
       1318,
       1362,
       1405,
-      1448
+      1605,
+      1609,
+      1617,
+      1621,
+      1625,
+      1716,
+      1720,
+      1724
     ]
   },
   "paired_benchmarks": false,
@@ -148,13 +177,19 @@
     "strawberry": [
       1176,
       1186,
-      1194,
       1198,
       1202,
       1233,
       1279,
       1324,
-      1370
+      1490,
+      1494,
+      1498,
+      1502,
+      1506,
+      1652,
+      1656,
+      1660
     ],
     "watermelon": [
       1264,
@@ -163,28 +198,31 @@
       1318,
       1362,
       1405,
-      1448
+      1605,
+      1609,
+      1617,
+      1621,
+      1625,
+      1716,
+      1720,
+      1724
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        1194,
-        1197
+        1196,
+        1199
       ],
       [
-        1198,
-        1201
+        1201,
+        1204
       ]
     ],
     "watermelon": [
       [
         1285,
-        1288
-      ],
-      [
-        1289,
-        1292
+        1290
       ]
     ]
   },
@@ -192,58 +230,73 @@
     "native_motion_windows": {
       "strawberry": [
         [
-          1194,
-          1201
+          1196,
+          1199
+        ],
+        [
+          1201,
+          1204
         ]
       ],
       "watermelon": [
         [
           1285,
-          1292
+          1290
         ]
       ]
     },
-    "requested_still_count": 16,
-    "motion_native_frames": 16,
-    "expected_unique_native_frames": 28,
-    "no_full_production_authorization": true,
-    "new_identity_required": true,
+    "requested_still_count": 29,
+    "motion_native_frames": 14,
+    "expected_unique_native_frames": 39,
     "expected_jobs": 20,
-    "cost_reference_run": 49130495493
+    "cost_reference_runs": [
+      49132889186,
+      49125836760
+    ],
+    "no_full_production_authorization": true,
+    "new_identity_required": true
   },
   "qa_motion_chunk_frames": 2,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "1176": 125.16,
-      "1186": 148.75,
-      "1194": 104.36,
-      "1195": 103.18,
-      "1196": 101.9,
-      "1197": 100.84,
-      "1198": 102.8,
-      "1199": 99.06,
-      "1200": 99.43,
-      "1201": 100.59,
-      "1202": 109.73,
-      "1233": 58.49,
-      "1279": 71.23,
-      "1324": 56.1,
-      "1370": 115.11
+      "1176": 83.92,
+      "1186": 122.59,
+      "1194": 161.92,
+      "1196": 133.15,
+      "1197": 129.67,
+      "1198": 97.11,
+      "1199": 95.65,
+      "1200": 112.1,
+      "1201": 113.5,
+      "1202": 104.98,
+      "1233": 82.84,
+      "1279": 65.13,
+      "1324": 93.87,
+      "1370": 72.43,
+      "1490": 170.19,
+      "1494": 149.89,
+      "1498": 76.17,
+      "1502": 76.85,
+      "1506": 44.98,
+      "1652": 111.2,
+      "1656": 140.56,
+      "1660": 131.45
     },
     "watermelon": {
-      "1264": 83.02,
-      "1285": 96.07,
-      "1286": 96.77,
-      "1287": 97.35,
-      "1288": 102.95,
-      "1289": 107.66,
-      "1290": 110.84,
-      "1291": 116.44,
-      "1292": 121.31,
-      "1318": 54.54,
-      "1362": 67.16,
-      "1405": 54.46,
-      "1448": 55.91
+      "1264": 135.01,
+      "1285": 107.16,
+      "1286": 107.35,
+      "1287": 108.27,
+      "1288": 112.71,
+      "1289": 161.96,
+      "1290": 167.87,
+      "1291": 134.14,
+      "1292": 134.43,
+      "1318": 56.49,
+      "1362": 66.69,
+      "1405": 89.51,
+      "1448": 78.34
     }
-  }
+  },
+  "qa_balance_stills": true
 }

@@ -117,8 +117,8 @@ def _carbon_shell_material(material, glass=0.0, visibility=1.0):
     ls.new(geometry.outputs['Normal'],facing.inputs[0]);ls.new(geometry.outputs['Incoming'],facing.inputs[1])
     cosine=_math(ns,ls,'ABSOLUTE',facing.outputs['Value'])
     rim=_math(ns,ls,'SUBTRACT',1.0,cosine)
-    rim=_math(ns,ls,'POWER',rim,4.0)
-    rim=_math(ns,ls,'MULTIPLY',rim,.22)
+    rim=_math(ns,ls,'POWER',rim,4.5)
+    rim=_math(ns,ls,'MULTIPLY',rim,.105)
     rim=_math(ns,ls,'ADD',rim,.0015)
     opaque=_math(ns,ls,'SUBTRACT',1.0,control.outputs[0])
     shell=_math(ns,ls,'MULTIPLY',rim,control.outputs[0])
@@ -580,6 +580,13 @@ def _wall_material(stage, film):
         side=_math(ns,ls,'MAXIMUM',dot.outputs['Value'],0.)
         fill=_math(ns,ls,'ADD',.25,_math(ns,ls,'MULTIPLY',side,.50),name='R11_FIBER_DIFFUSE_FILL')
         ls.new(pigment,p.inputs['Emission Color']);ls.new(fill,p.inputs['Emission Strength'])
+        # The first cellulose blade is seen through the warm matrix, while
+        # fiber cross-sections retain more of their opaque surface color.
+        matrix=_math(ns,ls,'SUBTRACT',1.,circles,name='R13_FIBER_MATRIX_MASK')
+        matrix_trans=_math(ns,ls,'ADD',.18,_math(ns,ls,'MULTIPLY',matrix,.50))
+        trans=_node(ns,'ShaderNodeValue','R13_CELLULOSE_TRANSMISSION')
+        trans.outputs[0].default_value=0.
+        ls.new(_math(ns,ls,'MULTIPLY',matrix_trans,trans.outputs[0]),p.inputs['Transmission Weight'])
     p.inputs['Coat Roughness'].default_value = 0.26
     broad=_node(ns,'ShaderNodeTexNoise','FIBER_MATRIX_UNDULATION')
     broad.noise_dimensions='3D';broad.inputs['Scale'].default_value=8.
@@ -595,7 +602,7 @@ def _wall_material(stage, film):
     fine=_node(ns,'ShaderNodeBump','FIBER_FINE_GOLD_RELIEF')
     fine.inputs['Strength'].default_value=.15;fine.inputs['Distance'].default_value=.0022
     ls.new(grain.outputs['Fac'],fine.inputs['Height']);ls.new(relief.outputs[0],fine.inputs['Normal'])
-    rough=_math(ns,ls,'ADD',.32,_math(ns,ls,'MULTIPLY',broad.outputs['Fac'],.12))
+    rough=_math(ns,ls,'ADD',.32,_math(ns,ls,'MULTIPLY',broad.outputs['Fac'],.12),name='R13_FIBER_SURFACE_ROUGHNESS')
     ls.new(rough,p.inputs['Roughness'])
     bump = _node(ns, 'ShaderNodeBump','FIBER_CUT_SECTION_RELIEF')
     bump.inputs['Strength'].default_value = 0.12
@@ -859,7 +866,7 @@ def build_micro(stage, film='watermelon'):
         materials={
             'C': _principled(tag+'_CARBON',(0.007,0.012,0.022),0.14,0.06,rim=True),
             'O': _principled(tag+'_OXYGEN',(0.40,0.014,0.006),0.15,0.025,rim=True),
-            'H': _principled(tag+'_HYDROGEN',(0.30,0.33,0.36),0.16,0.02,rim=True),
+            'H': _principled(tag+'_HYDROGEN',(0.36,0.37,0.38),0.19,0.02,rim=True),
         }
         _carbon_shell_material(materials['C'])
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}

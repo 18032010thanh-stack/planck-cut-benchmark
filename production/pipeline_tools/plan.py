@@ -145,10 +145,20 @@ def make_plan(manifest, project_root):
             frames = [f for f in frames if f not in motion_covered[film]]
             priority = [f for f in priority if f in frames]
             frames = priority + [frame for frame in frames if frame not in priority]
-            for i in range(0, len(frames), per_job):
-                batches.append({'id': f'canary-main-{film}-{i // per_job:02d}', 'kind': 'stills',
+            groups=[frames[i:i+per_job] for i in range(0,len(frames),per_job)]
+            if cfg.get('qa_balance_stills') and groups:
+                measured=cfg.get('qa_measured_frame_seconds',{}).get(film,{})
+                def cost(f):return measured.get(str(f),max(measured.values(),default=120.))
+                groups=[[] for _ in groups]
+                for f in sorted(frames,key=lambda f:(-cost(f),f)):
+                    i=min((i for i,g in enumerate(groups) if len(g)<per_job),
+                          key=lambda i:(sum(cost(k) for k in groups[i]),i))
+                    groups[i].append(f)
+                assert sorted(f for g in groups for f in g)==sorted(frames)
+            for i,group in enumerate(groups):
+                batches.append({'id': f'canary-main-{film}-{i:02d}', 'kind': 'stills',
                                 'profile_id': 'main', 'quality': cfg['quality'],
-                                'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
+                                'tasks': [{'film': film, 'frames': group}]})
         if paired:
             for film, frames in benchmarks.items():
                 for frame in sorted(frames):

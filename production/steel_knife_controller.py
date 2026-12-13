@@ -342,7 +342,19 @@ class SteelKnifeController:
                     ob.location=(points[0]+points[1])*.5-rotation@Vector((-half_length,0.,front))
                 st['motion_mode']='R11_source_micro_Y_heel'
             ambient=.12
-        for i,v in enumerate(ob.data.vertices):v.co.z=front if i<profile_count else back
+        for i,v in enumerate(ob.data.vertices):
+            lo,hi=front,back
+            if micro:
+                # The reference heel is a broad slab with a tapered cutting
+                # edge below it, rather than R12's rectangular solid block.
+                t=max(0.,min(1.,(v.co.y+.44)/.26))
+                thickness=.06+.94*t
+                if axis==2:lo=hi+(lo-hi)*thickness
+                else:hi=lo+(hi-lo)*thickness
+            v.co.z=lo if i<profile_count else hi
+        if len(ob.data.materials)>1:
+            for polygon in ob.data.polygons:
+                polygon.material_index=1 if micro and polygon.index>=2 else 0
         ob.data.update()
         ob.scale=(half_length/4.,width/.88,1.)
         material=ob.data.materials[0]

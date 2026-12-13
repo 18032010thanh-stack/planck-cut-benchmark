@@ -36,7 +36,27 @@ def build_knife():
     camera_only=ns.new('ShaderNodeMath');camera_only.operation='MULTIPLY'
     ls.new(light_path.outputs['Is Camera Ray'],camera_only.inputs[0]);ls.new(strength.outputs[0],camera_only.inputs[1])
     ls.new(camera_only.outputs[0],p.inputs['Emission Strength'])
-    return blade_profile('STEEL_CUTTING_BLADE',material)
+    blade=blade_profile('STEEL_CUTTING_BLADE',material)
+    # Reference microscopic heel exposes distinct horizontal dark-steel bands.
+    # An editable material on real side polygons, not a painted screen strip.
+    heel=mat('MICROSCOPIC_HEEL_BRUSHED_STEEL',(.035,.052,.065,1),.48,.72)
+    hn=heel.node_tree.nodes;hl=heel.node_tree.links;hp=hn.get('Principled BSDF')
+    ht=hn.new('ShaderNodeTexCoord');sep=hn.new('ShaderNodeSeparateXYZ')
+    hl.new(ht.outputs['Generated'],sep.inputs[0])
+    frequency=hn.new('ShaderNodeMath');frequency.operation='MULTIPLY'
+    frequency.inputs[1].default_value=113.097335529
+    hl.new(sep.outputs['Y'],frequency.inputs[0])
+    wave=hn.new('ShaderNodeMath');wave.operation='SINE';hl.new(frequency.outputs[0],wave.inputs[0])
+    remap=hn.new('ShaderNodeMath');remap.operation='MULTIPLY_ADD'
+    remap.inputs[1].default_value=.5;remap.inputs[2].default_value=.5
+    hl.new(wave.outputs[0],remap.inputs[0])
+    bands=hn.new('ShaderNodeValToRGB')
+    bands.color_ramp.elements[0].color=(.014,.023,.030,1)
+    bands.color_ramp.elements[1].color=(.063,.085,.103,1)
+    hl.new(remap.outputs[0],bands.inputs[0]);hl.new(bands.outputs[0],hp.inputs['Base Color'])
+    hl.new(bands.outputs[0],hp.inputs['Emission Color']);hp.inputs['Emission Strength'].default_value=.15
+    blade.data.materials.append(heel)
+    return blade
 
 
 def fit_blade_screen_scale(cutter,camera,cut_axis,sweep):

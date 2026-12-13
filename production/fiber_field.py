@@ -70,6 +70,12 @@ def field_progress(material, film, count, phase, pure=False):
         amount = 1.-u*u*(3.-2.*u)
         p = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'),None)
         if p:
-            p.inputs['Transmission Weight'].default_value = .46*amount
-            p.inputs['IOR'].default_value = 1.45-.37*amount
+            matrix=nodes.get('R13_CELLULOSE_TRANSMISSION')
+            if matrix:matrix.outputs[0].default_value=amount
+            else:p.inputs['Transmission Weight'].default_value=.46*amount
+            p.inputs['IOR'].default_value=1.45-.40*amount
+            p.inputs['Coat Weight'].default_value=.42-.35*amount
+            p.inputs['Specular IOR Level'].default_value=.50-.20*amount
+            rough=nodes.get('R13_FIBER_SURFACE_ROUGHNESS')
+            if rough:rough.inputs[0].default_value=.32-.09*amount
     return True

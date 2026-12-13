@@ -29,6 +29,7 @@ from fragment_visibility_controller import apply_fragment_visibility,fragment_hi
 from fiber_cage_visibility import apply_fiber_cage_visibility
 from fiber_field import attach_fiber_domain, field_progress
 from cellulose_departure import apply_first_cellulose_departure
+from molecular_beam_fit import apply_measured_molecular_beam
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -782,6 +783,14 @@ class Film:
    if stage=='cellulose' and count==(55 if self.film=='strawberry' else 64):
     discard_progress=.10+.90*smooth(phase/.50)
    self.discard.location[self.axis]+=self.separation_sign*departing_distance(motion_stage,self.axis,phase)*discard_progress
+   if stage=='cellulose':
+    first=54 if self.film=='strawberry' else 63
+    # Source S1202/W1288 exposes a physical dark Y separation at the counter
+    # event. Subsequent horizontal cellulose cuts also have a small open seam.
+    if count==first+1:gap=.065*(1.-smooth(phase/.45))
+    elif self.axis==2 and count>first:gap=.028*(1.-smooth(phase/.35))
+    else:gap=0.
+    self.discard.location[self.axis]+=self.separation_sign*gap
    self.discard.location.z+=departing_lift(motion_stage,self.axis,self.separation_sign)*discard_progress
    self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(motion_stage,self.axis)*discard_progress
   elif molecular_motion:
@@ -871,6 +880,11 @@ class Film:
     cutter.location=Vector(beam_state['edge_center'])-.055*Vector(beam_state['sweep_basis'])
    if beam_state['mode']=='source_timed_keys':
     preserve_measured_projection(cutter,self.cam,self.film,frame,'beam',beam_state['owner_cut'])
+  if cutter==self.beam and not controlled_beam and not final:
+   self.beam.scale=(1.,1.,1.)
+   if stage in ('chains_transition','molecules','atom'):
+    owner=cutter_count if previous_pass else cutter_count+1
+    apply_measured_molecular_beam(cutter,self.cam,self.film,frame,owner,cutaxis)
   if cutter==self.knife:
    fit_blade_screen_scale(cutter,self.cam,cutaxis,sweep)
    self.steel_knife_controller.apply(cutter,frame,display_count,self,'fruit' if self.fruit_geometry_active else stage,progress)

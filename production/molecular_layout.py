@@ -8,7 +8,7 @@ conformer or a molecular simulation. All coordinates are native editable data.
 import math
 
 FOCUS_CENTER=(-0.4375, -0.8125, -0.0625)
-RADII={'C':.150,'O':.110,'H':.073}
+RADII={'C':.150,'O':.110,'H':.100}  # R09 measured pale-lobe diameter under source target
 
 def _add(a,b):return tuple(x+y for x,y in zip(a,b))
 def _mul(a,s):return tuple(x*s for x in a)
@@ -98,7 +98,8 @@ def molecular_layout(film='strawberry'):
             # in the following X fragment, covering the atom-entry shot.
             # This is one fixed native bond pose, not a frame visibility fix.
             if cluster==13 and i==7:p=_add(FOCUS_CENTER,(.040,-.112,-.060))
-            result.append({'kind':a['kind'],'position':p,'radius':RADII[a['kind']],
+            radius=.073 if cluster==13 and i==7 else RADII[a['kind']]
+            result.append({'kind':a['kind'],'position':p,'radius':radius,
                            'molecule_id':cluster,'atom_id':i,'bonded_to':neighbors[i],
                            'focus':focus})
     return result
