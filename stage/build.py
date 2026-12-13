@@ -45,7 +45,14 @@ def first(f):
    ink.viseme=saved_viseme
  elif 141<=f<=184:
   arms=[((-133,285),(-159,430),'hang',.08),((130,292),(151,432),'hang',-.06)]
-  actor(264,431,.937+(f-141)*.00212,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=.04*sin(f*.21),tilt=.028*sin(f*.2),look=key(f,(141,-.6),(151,-.44),(155,.9),(163,0)),blink=action.blink(f,161,176),arms=arms,face_profile='bright_front',hood_profile='open_fold',hand_scale=1.1)
+  # One source-measured camera-plane push-in. The same front drawing holds
+  # beneath the fade; source150–184 has open eyes and no head/gaze/breath
+  # oscillation. Fit crown, eye centers and garment bounds as one uniform
+  # affine track, keeping the reviewed175 body calibration as its anchor.
+  zoom=1+.0033204757307629534*(f-175)
+  fx,fy=267.1258645924349,480.5743671524155
+  xx=fx+(264-fx)*zoom;yy=fy+(432.26988434922816-fy)*zoom
+  actor(xx,yy,1.00908*zoom,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=0,tilt=0,look=0,blink=0,arms=arms,breath_scale=0,face_profile='bright_front',hood_profile='open_fold',hand_scale=1.1)
  else:action.opening(f)
  cel.done(shot not in (2,4,6,8,9))
 def stage(sc,k,start,end,skip=()):
