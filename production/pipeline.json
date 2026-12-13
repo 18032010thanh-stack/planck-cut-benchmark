@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R17-source-shell-transition-and-observed-fragment-exits",
+  "request_id": "R18-complementary-whole-timeline-native-regression",
   "fps": 60,
   "size": [
     1080,
@@ -13,6 +13,7 @@
       "total_frames": 3246,
       "risk_frames": [
         0,
+        2,
         60,
         108,
         120,
@@ -22,11 +23,13 @@
         180,
         195,
         240,
+        306,
         360,
         660,
         820,
         900,
         1014,
+        1070,
         1176,
         1186,
         1194,
@@ -70,14 +73,37 @@
         1658,
         1660,
         1800,
+        1841,
+        1842,
+        1843,
+        1844,
         1950,
         2015,
+        2026,
+        2054,
+        2055,
+        2056,
+        2057,
+        2090,
         2100,
+        2139,
+        2140,
+        2141,
+        2142,
+        2280,
         2400,
+        2500,
         2550,
+        2640,
         2700,
+        2841,
+        2872,
+        2873,
+        2874,
+        2875,
         3000,
-        3120
+        3120,
+        3245
       ]
     },
     "watermelon": {
@@ -85,8 +111,10 @@
       "risk_frames": [
         0,
         150,
+        222,
         480,
         780,
+        1116,
         1140,
         1264,
         1285,
@@ -125,13 +153,36 @@
         1722,
         1724,
         1800,
+        1896,
+        1897,
+        1898,
+        1899,
         1950,
+        2074,
         2100,
+        2101,
+        2102,
+        2103,
+        2104,
+        2145,
+        2183,
+        2184,
+        2185,
+        2186,
+        2300,
         2400,
         2402,
+        2500,
+        2640,
         2700,
+        2855,
+        2886,
+        2887,
+        2888,
+        2889,
         3000,
-        3120
+        3120,
+        3223
       ]
     }
   },
@@ -164,44 +215,40 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R16 technical pass 21/21. W1609 fixed ROI red source23.93/R15 16.70/R16 22.90; strong white2.94/4.61/3.65; blue background13.62/31.37/25.22. Preserve early density. R17 corrects blue shell material scope, true source beam switch/line measurements, actual native fragment silhouettes and three exact exit boundaries. Broader regression checks cover unchanged macro, cellulose and final. No full-production gate bypass.",
-  "canary_batch_frames": 2,
+  "notes": "Complement R17 without changing any renderer source, quality, or encode settings. Test 60 disjoint frames across full timeline, especially missing Empty and Proton native timing and motion at exact atom/empty, nucleus/proton, proton/quark, and final-card boundaries. R17 remains independently pinned. This is technical/visual evidence, not full production acceptance.",
+  "canary_batch_frames": 3,
   "canary_priority_frames": {
     "strawberry": [
-      162,
-      1198,
-      1324,
-      1495,
-      1505,
-      1506,
-      1539,
-      1546,
-      1548,
-      1585,
-      1630,
-      1635,
-      1636,
-      1652,
-      2400,
-      3120
+      2,
+      306,
+      660,
+      1014,
+      1070,
+      1800,
+      1950,
+      2026,
+      2090,
+      2280,
+      2500,
+      2640,
+      2841,
+      3245
     ],
     "watermelon": [
-      150,
-      1285,
-      1405,
-      1567,
-      1577,
-      1578,
-      1609,
-      1616,
-      1618,
-      1653,
-      1695,
-      1701,
-      1702,
-      1716,
-      2400,
-      3120
+      0,
+      222,
+      780,
+      1116,
+      1140,
+      1800,
+      1950,
+      2074,
+      2145,
+      2300,
+      2500,
+      2640,
+      2855,
+      3223
     ]
   },
   "paired_benchmarks": false,
@@ -212,234 +259,262 @@
   },
   "canary_frames": {
     "strawberry": [
-      162,
-      1198,
-      1324,
-      1495,
-      1505,
-      1506,
-      1539,
-      1546,
-      1548,
-      1585,
-      1630,
-      1635,
-      1636,
-      1652,
-      2400,
-      3120
+      2,
+      306,
+      660,
+      1014,
+      1070,
+      1800,
+      1950,
+      2026,
+      2090,
+      2280,
+      2500,
+      2640,
+      2841,
+      3245
     ],
     "watermelon": [
-      150,
-      1285,
-      1405,
-      1567,
-      1577,
-      1578,
-      1609,
-      1616,
-      1618,
-      1653,
-      1695,
-      1701,
-      1702,
-      1716,
-      2400,
-      3120
+      0,
+      222,
+      780,
+      1116,
+      1140,
+      1800,
+      1950,
+      2074,
+      2145,
+      2300,
+      2500,
+      2640,
+      2855,
+      3223
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        1505,
-        1506
+        1841,
+        1844
       ],
       [
-        1546,
-        1548
+        2054,
+        2057
       ],
       [
-        1635,
-        1637
+        2139,
+        2142
+      ],
+      [
+        2872,
+        2875
       ]
     ],
     "watermelon": [
       [
-        1577,
-        1578
+        1896,
+        1899
       ],
       [
-        1616,
-        1618
+        2101,
+        2104
       ],
       [
-        1701,
-        1703
+        2183,
+        2186
+      ],
+      [
+        2886,
+        2889
       ]
     ]
   },
   "review_scope": {
+    "reference_run": 49164889507,
+    "expected_pixel_key": "5ec1400069d28c111223f9d43f1cc88e63d71c835faff3e4d731cf0ffe4793ba",
+    "expected_unique_native_frames": 60,
+    "expected_jobs": 18,
+    "requested_still_count": 28,
+    "motion_native_frames": 32,
     "native_motion_windows": {
       "strawberry": [
         [
-          1505,
-          1506
+          1841,
+          1844
         ],
         [
-          1546,
-          1548
+          2054,
+          2057
         ],
         [
-          1635,
-          1637
+          2139,
+          2142
+        ],
+        [
+          2872,
+          2875
         ]
       ],
       "watermelon": [
         [
-          1577,
-          1578
+          1896,
+          1899
         ],
         [
-          1616,
-          1618
+          2101,
+          2104
         ],
         [
-          1701,
-          1703
+          2183,
+          2186
+        ],
+        [
+          2886,
+          2889
         ]
       ]
     },
-    "requested_still_count": 32,
-    "motion_native_frames": 16,
-    "expected_unique_native_frames": 36,
-    "expected_jobs": 16,
-    "cost_reference_runs": [
-      49142446121,
-      49136788036
-    ],
-    "native_particle_projection": true,
-    "observed_source_cyan_line_center_y_px": {
+    "frame_stage_map": {
       "strawberry": {
-        "1546": 195,
-        "1547": 271,
-        "1548": 391,
-        "1636": 263,
-        "1637": 346
+        "2": "fruit",
+        "306": "tissue",
+        "660": "cells",
+        "1014": "cell_wall",
+        "1070": "inside_wall",
+        "1800": "atom",
+        "1841": "atom",
+        "1842": "atom",
+        "1843": "empty",
+        "1844": "empty",
+        "1950": "empty",
+        "2026": "nucleus",
+        "2054": "nucleus",
+        "2055": "nucleus",
+        "2056": "proton",
+        "2057": "proton",
+        "2090": "proton",
+        "2139": "proton",
+        "2140": "proton",
+        "2141": "quarks",
+        "2142": "quarks",
+        "2280": "quarks",
+        "2500": "quark_zoom",
+        "2640": "unknown",
+        "2841": "planck",
+        "2872": "planck",
+        "2873": "planck",
+        "2874": "planck",
+        "2875": "planck",
+        "3245": "planck"
       },
       "watermelon": {
-        "1616": 198,
-        "1617": 281,
-        "1618": 408,
-        "1701": 196,
-        "1702": 275,
-        "1703": 400
+        "0": "fruit",
+        "222": "tissue",
+        "780": "cells",
+        "1116": "cell_wall",
+        "1140": "cell_wall",
+        "1800": "atom",
+        "1896": "atom",
+        "1897": "atom",
+        "1898": "empty",
+        "1899": "empty",
+        "1950": "empty",
+        "2074": "nucleus",
+        "2101": "nucleus",
+        "2102": "nucleus",
+        "2103": "proton",
+        "2104": "proton",
+        "2145": "proton",
+        "2183": "proton",
+        "2184": "proton",
+        "2185": "quarks",
+        "2186": "quarks",
+        "2300": "quarks",
+        "2500": "quark_zoom",
+        "2640": "unknown",
+        "2855": "planck",
+        "2886": "planck",
+        "2887": "planck",
+        "2888": "planck",
+        "2889": "planck",
+        "3223": "planck"
       }
     },
-    "exact_fragment_exit_frames": {
-      "S72": 1506,
-      "S81": 1636,
-      "W81": 1578,
-      "W90": 1702
-    },
-    "regression_frames": {
-      "strawberry": [
-        162,
-        1198,
-        1324,
-        2400,
-        3120
-      ],
-      "watermelon": [
-        150,
-        1285,
-        1405,
-        2400,
-        3120
-      ]
-    },
-    "no_full_production_authorization": true,
-    "new_identity_required": true
+    "cost_basis": "Stage-level conservative estimates from the 220 historical Cycles16 timing observations; Empty and Proton use the pooled fallback, not measured timings.",
+    "disjoint_from_r17": true,
+    "same_renderer_and_quality_as_r17": true,
+    "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 2,
+  "qa_motion_chunk_frames": 4,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "162": 110,
-      "1198": 105,
-      "1324": 58,
-      "1495": 136.5,
-      "1505": 70,
-      "1506": 50,
-      "1534": 52.192,
-      "1539": 55.7,
-      "1544": 48.61,
-      "1545": 48.61,
-      "1546": 43.1,
-      "1547": 40.9,
-      "1548": 40.3,
-      "1585": 65.7,
-      "1630": 149.4,
-      "1635": 130,
-      "1636": 105,
-      "1637": 100,
-      "1652": 108.5,
-      "2400": 75,
-      "3120": 70
+      "2": 100,
+      "306": 181,
+      "660": 112,
+      "1014": 181,
+      "1070": 181,
+      "1800": 182,
+      "1841": 182,
+      "1842": 182,
+      "1843": 182,
+      "1844": 182,
+      "1950": 182,
+      "2026": 181,
+      "2054": 181,
+      "2055": 181,
+      "2056": 181,
+      "2057": 181,
+      "2090": 181,
+      "2139": 181,
+      "2140": 181,
+      "2141": 181,
+      "2142": 181,
+      "2280": 181,
+      "2500": 122,
+      "2640": 200,
+      "2841": 192,
+      "2872": 192,
+      "2873": 192,
+      "2874": 192,
+      "2875": 192,
+      "3245": 192
     },
     "watermelon": {
-      "150": 95,
-      "1285": 105,
-      "1405": 90,
-      "1567": 157,
-      "1577": 95,
-      "1578": 75,
-      "1605": 51.1,
-      "1609": 74.1,
-      "1614": 45.823,
-      "1615": 45.823,
-      "1616": 56.2,
-      "1617": 53.7,
-      "1618": 55,
-      "1653": 83.4,
-      "1695": 191.2,
-      "1701": 130,
-      "1702": 105,
-      "1703": 105,
-      "1716": 133,
-      "2400": 80,
-      "3120": 70
+      "0": 100,
+      "222": 181,
+      "780": 112,
+      "1116": 181,
+      "1140": 181,
+      "1800": 182,
+      "1896": 182,
+      "1897": 182,
+      "1898": 182,
+      "1899": 182,
+      "1950": 182,
+      "2074": 181,
+      "2101": 181,
+      "2102": 181,
+      "2103": 181,
+      "2104": 181,
+      "2145": 181,
+      "2183": 181,
+      "2184": 181,
+      "2185": 181,
+      "2186": 181,
+      "2300": 181,
+      "2500": 122,
+      "2640": 200,
+      "2855": 192,
+      "2886": 192,
+      "2887": 192,
+      "2888": 192,
+      "2889": 192,
+      "3223": 192
     }
   },
   "qa_balance_stills": true,
   "projection_evidence_frames": {
-    "strawberry": [
-      1495,
-      1505,
-      1506,
-      1539,
-      1546,
-      1547,
-      1548,
-      1585,
-      1630,
-      1635,
-      1636,
-      1637,
-      1652
-    ],
-    "watermelon": [
-      1567,
-      1577,
-      1578,
-      1609,
-      1616,
-      1617,
-      1618,
-      1653,
-      1695,
-      1701,
-      1702,
-      1703,
-      1716
-    ]
+    "strawberry": [],
+    "watermelon": []
   }
 }
