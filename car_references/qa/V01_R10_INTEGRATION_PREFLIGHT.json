@@ -1,0 +1,53 @@
+{
+  "schema": "V01_R10_NATIVE_CANARY_PREFLIGHT",
+  "status": "STATIC_PREFLIGHT_ONLY_PENDING_NATIVE",
+  "parent_source": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+  "modules": {
+    "cabin_overhead_refinement.py": "3e0d0e8edac2b761076c2b304cefe3343c827b9952ece1f15375b2f2b51b3ee1",
+    "campus_relative_motion.py": "60edda1f23835c868e75aeb29d2f0d2606b3a92d389a37730e7986c1b4d5b0eb",
+    "day_light_refinement.py": "4c1c00f68f9250e1aa48a55899ebd811d006a4e191ea718bfc964568b17b8790",
+    "departure_smoke_vdb.py": "b0c9d86429e07e4db94381f2fa010d2f1b5cb3025804cb76c7345b100d6c05f0",
+    "currency_studio.py": "76f5f8a70a6b88cadeb6c578d4c1f05b17866b0b768c1103265cabd2f8328dd1"
+  },
+  "environment_sha256": "37b072321d8f89b090a3d6167ae475370512ca166b55cd94c560cd8ef58aead6",
+  "request_sha256": "0bbf0710cd241913f23cb42fef571fc0161e9a9cfd799d8584bab10ca39d0ff9",
+  "frames": [
+    279,
+    285,
+    288,
+    290,
+    390,
+    396,
+    399,
+    410,
+    432,
+    456,
+    515,
+    522,
+    530,
+    572,
+    606
+  ],
+  "jobs": 9,
+  "max_parallel": 4,
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "threads": 4
+  },
+  "purpose": [
+    "Currency Cycles camera-axis root-cause correction after actualR09black-paper regression",
+    "S15smallrelativecameradrift with exactF285anchor retained",
+    "Onephysical daylight key; originalcamera sky/materials retained",
+    "Observedroundedcabinoverhead assembly; source roof/glass/seat/contactgeometry retained",
+    "S23connectedsmoke densitytail removal and scopedonevolume bounce; actualcoverage andruntime unknown",
+    "S24existingdust/glow under coherentcityphysical light"
+  ],
+  "smoke_risk": "Numericalfield nowseparates8/10/19components515/522/530; knownsource-bright witnessrays canbeunderfilled. Nativegaps AND brightlobe coverage required. No smokeimagepass orspeedclaim.",
+  "reservation_basis": "R07S23actual432x768/16 total53.952..89.997seconds; R08F530720x1280/32total165.173seconds. R10newvolume bounce andlowerdensity areunmeasured;1000sreservationperS23frame keepscanarybounded. Otherjobsallow240..550sperframe basedonactualbaselines pluschangedhelper headroom.",
+  "local_blender_executed": false,
+  "asset_manifest_unchanged": true,
+  "quality_pass": false,
+  "motion_clip_followup_required": true
+}

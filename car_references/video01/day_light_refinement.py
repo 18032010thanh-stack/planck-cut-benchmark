@@ -1,0 +1,314 @@
+"""One physical daylight key for S15 and the continuous S19--S24 street.
+
+R07 campus/city physically summed the unclamped licensed HDR solar region,
+a separate Nishita solar disc and an explicit SUN. R09 mall188/195 proves
+the native camera/physical-world separation works and improves several
+materials together. Mall paint also changed, so this is not a claim that its
+lighting alone was isolated or that its key direction fits another location.
+
+The campus key is an inferred fixed world ray through the source F288 solar
+glow, checked against the source lower-left ground shadow. City retains its
+existing explicit key: its right/down S20 ground-shadow sector is consistent
+with F432/F438, while a second, contrary Nishita/HDR key is not required.
+The city key is shared across all six cuts and never follows their cameras.
+All materials, geometry, original camera sky, exposure and key power/color
+remain unchanged. Native F288/F432/F530 must judge this bounded candidate.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+
+VERSION = 'V01_DAY_ONE_PHYSICAL_KEY_R01'
+HDR_SHA256 = '5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198'
+HDR_CAP_LINEAR = 1.2
+BACKGROUND_STRENGTH = .42
+HDR_WEIGHT = .78
+HDR_TINT = (1., .93, .82, 1.)
+EXPECTED_SUN_ENERGY = 2.7
+EXPECTED_SUN_COLOR = (1., .88, .67)
+CAMPUS_SOURCE_GLOW_PIXEL_1080 = (850., 420.)
+# Pure projection of that observed glow centre through the actual R07 F288
+# 18mm camera with its original roll/shift. This is not a scene object or a
+# camera-facing light; the fixed world ray is reused throughout S15.
+CAMPUS_SOURCE_DIRECTION = (-.03786739377610519, .8458762607089779,
+                           .532033280968026)
+SHOT_FRAMES = {15: (279, 290), 19: (393, 422), 20: (423, 455),
+               21: (456, 474), 22: (475, 499), 23: (500, 533),
+               24: (534, 622)}
+
+
+def _unit(vector):
+    size = math.sqrt(sum(float(x)**2 for x in vector))
+    if not math.isfinite(size) or size <= 0:
+        raise ValueError('Daylight direction must be finite and nonzero')
+    return tuple(float(x)/size for x in vector)
+
+
+def _shot_number(shot):
+    return int(shot.rsplit('S', 1)[-1]) if isinstance(shot, str) else int(shot)
+
+
+def daylight_profile(shot, frame=None):
+    """Pure candidate parameters; out-of-scope calls need no Blender import."""
+    shot = _shot_number(shot)
+    if shot not in SHOT_FRAMES:
+        return None
+    if frame is not None:
+        if isinstance(frame, bool) or not math.isfinite(float(frame)) or int(frame) != float(frame):
+            raise ValueError('Reference frame must be a finite integer')
+        if not SHOT_FRAMES[shot][0] <= int(frame) <= SHOT_FRAMES[shot][1]:
+            raise ValueError('Daylight shot/frame identity is inconsistent')
+    source = (_unit(CAMPUS_SOURCE_DIRECTION) if shot == 15 else
+              _unit((-.8, .45, math.tan(math.radians(38.)))))
+    azimuth = math.atan2(source[1], source[0]) % math.tau
+    elevation = math.asin(source[2])
+    return {
+        'profile': 'campus' if shot == 15 else 'shared_city',
+        'ray_direction': [-v for v in source],
+        'source_direction': list(source),
+        'source_azimuth_degrees': math.degrees(azimuth),
+        'elevation_degrees': math.degrees(elevation),
+        'nishita_RNA_rotation_radians': (math.pi/2-azimuth) % math.tau,
+        'sun_energy': EXPECTED_SUN_ENERGY,
+        'sun_color': list(EXPECTED_SUN_COLOR),
+        'direction_basis': (
+            'Observed F288 solar-glow centre around850,420 at1080x1920; '
+            'one fixed ray through the existing native camera, consistent '
+            'with source ground shadow left/down. Glow-centre precision '
+            'and original author lighting remain uncertain.' if shot == 15 else
+            'Retain the existing explicit city SUN direction, supported '
+            'qualitatively by F432/F438 post/palm shadows toward image '
+            'right/down and the cool opposite facade. F530 shadow identity '
+            'is partly hidden by moving smoke; no unique inverse-light fit.'),
+        'status': 'CANDIDATE_PENDING_NATIVE_F288_F432_F530',
+    }
+
+
+def _sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _value(value):
+    if isinstance(value, (str, float, int, bool)) or value is None:
+        return value
+    try:
+        return list(value)
+    except TypeError:
+        return str(value)
+
+
+def _node_record(node):
+    result = {'name': node.name, 'type': node.bl_idname,
+              'inputs': {str(i)+':'+socket.name: _value(socket.default_value)
+                         for i, socket in enumerate(node.inputs)
+                         if hasattr(socket, 'default_value')}}
+    for name in ('sky_type', 'sun_disc', 'sun_size', 'sun_intensity',
+                 'sun_elevation', 'sun_rotation', 'altitude', 'air_density',
+                 'dust_density', 'ozone_density', 'operation', 'blend_type',
+                 'projection', 'vector_type'):
+        if hasattr(node, name):
+            result[name] = _value(getattr(node, name))
+    if hasattr(node, 'image') and node.image:
+        result['image'] = {'name': node.image.name,
+                           'filepath': node.image.filepath,
+                           'colorspace': node.image.colorspace_settings.name}
+    return result
+
+
+def _object_identity(obj):
+    data = obj.data
+    return (data.as_pointer() if data else None,
+            tuple(slot.material.as_pointer() if slot.material else None
+                  for slot in obj.material_slots),
+            obj.hide_render)
+
+
+def refine_day_light(shot, frame=None):
+    """Call after the native camera, before local cabin/scatter light helpers.
+
+    Only changes the reviewed world graph and the explicit SUN rotation.
+    It creates no geometry, materials, images, light objects or camera nodes.
+    """
+    shot = _shot_number(shot)
+    profile = daylight_profile(shot, frame)
+    if profile is None:
+        return {'schema': VERSION, 'applied': False, 'shot': shot,
+                'reason': 'Only S15 and S19--S24 daylight are in scope',
+                'scene_mutated': False}
+    import bpy
+    from mathutils import Vector
+    scene = bpy.context.scene
+    world = scene.world
+    if not world or not world.use_nodes or world.name != 'Car reference world':
+        raise RuntimeError('Expected the original world from common.setup_lighting(day)')
+    tree = world.node_tree
+    nodes, links = tree.nodes, tree.links
+    if nodes.get('Day physical sky versus unchanged camera sky'):
+        raise RuntimeError('Daylight refinement was already applied to this world graph')
+    outputs = [n for n in nodes if n.type == 'OUTPUT_WORLD']
+    backgrounds = [n for n in nodes if n.type == 'BACKGROUND']
+    skies = [n for n in nodes if n.type == 'TEX_SKY']
+    environments = [n for n in nodes if n.type == 'TEX_ENVIRONMENT']
+    if tuple(map(len, (outputs, backgrounds, skies, environments))) != (1, 1, 1, 1):
+        raise RuntimeError('Day world differs from the audited R07/R08 graph')
+    output, original_bg, original_sky, environment = (
+        outputs[0], backgrounds[0], skies[0], environments[0])
+    if (len(output.inputs['Surface'].links) != 1 or
+            output.inputs['Surface'].links[0].from_node != original_bg or
+            original_sky.sky_type != 'NISHITA' or not original_sky.sun_disc or
+            abs(original_bg.inputs['Strength'].default_value-BACKGROUND_STRENGTH) > 1e-6 or
+            abs(original_sky.sun_elevation-math.radians(38)) > 1e-6 or
+            abs(original_sky.sun_rotation-math.radians(130)) > 1e-6 or
+            abs(original_sky.air_density-1.15) > 1e-6 or
+            abs(original_sky.dust_density-1.3) > 1e-6):
+        raise RuntimeError('Day world is not the expected unchanged daylight mode')
+    image = environment.image
+    path = Path(bpy.path.abspath(image.filepath)) if image else None
+    if path is None or not path.is_file() or _sha(path) != HDR_SHA256:
+        raise RuntimeError('Day HDR differs from the measured licensed source')
+    suns = [obj for obj in scene.objects if obj.type == 'LIGHT' and obj.data.type == 'SUN']
+    if len(suns) != 1 or suns[0].name != 'Directional sunlight':
+        raise RuntimeError('Expected one named native SUN before daylight refinement')
+    sun = suns[0]
+    if (abs(sun.data.energy-EXPECTED_SUN_ENERGY) > 1e-6 or
+            max(abs(a-b) for a, b in zip(sun.data.color, EXPECTED_SUN_COLOR)) > 1e-6):
+        raise RuntimeError('Day SUN power/color differ from the immutable source')
+    bpy.context.view_layer.update()
+    previous_ray = (sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+    expected_ray = Vector(_unit((.8, -.45, -math.tan(math.radians(38)))))
+    if (previous_ray-expected_ray).length > 1e-5:
+        raise RuntimeError('Day SUN direction differs from the audited source')
+    new_ray = Vector(profile['ray_direction'])
+    old_objects = {obj: (tuple(v for row in obj.matrix_world for v in row),
+                         _object_identity(obj)) for obj in scene.objects}
+    old_materials = tuple(mat.as_pointer() for mat in bpy.data.materials)
+    old_meshes = tuple(mesh.as_pointer() for mesh in bpy.data.meshes)
+    sun_before = {'ray_direction': list(previous_ray), 'energy': float(sun.data.energy),
+                  'color': list(sun.data.color), 'angle_radians': float(sun.data.angle)}
+    camera = scene.camera
+    if camera is None:
+        raise RuntimeError('Day refinement must run after the actual scene camera exists')
+    camera_before = (camera, tuple(v for row in camera.matrix_world for v in row),
+                     camera.data.lens, camera.data.shift_x, camera.data.shift_y)
+    view_before = (scene.view_settings.exposure, scene.view_settings.view_transform,
+                   scene.view_settings.look, scene.view_settings.gamma)
+    original_nodes = list(nodes)
+    original_records = [_node_record(n) for n in original_nodes]
+
+    def original_links():
+        return sorted((link.from_node.name, link.from_socket.identifier,
+                       link.to_node.name, link.to_socket.identifier)
+                      for link in links
+                      if link.from_node in original_nodes and link.to_node in original_nodes
+                      and not (link.to_node == output and link.to_socket == output.inputs['Surface']))
+
+    links_before = original_links()
+    cap = nodes.new('ShaderNodeVectorMath')
+    cap.name = 'Day physical HDR solar cap only'
+    cap.operation = 'MINIMUM'
+    cap.inputs[1].default_value = (HDR_CAP_LINEAR,)*3
+    links.new(environment.outputs['Color'], cap.inputs[0])
+    tint = nodes.new('ShaderNodeMixRGB')
+    tint.name = 'Day physical HDR original warm tint'
+    tint.blend_type = 'MULTIPLY'
+    tint.inputs[0].default_value = 1.
+    tint.inputs[2].default_value = HDR_TINT
+    links.new(cap.outputs['Vector'], tint.inputs[1])
+    sky = nodes.new('ShaderNodeTexSky')
+    sky.name = 'Day physical Nishita without duplicate solar disc'
+    for name in ('sky_type', 'sun_direction', 'turbidity', 'ground_albedo',
+                 'sun_size', 'sun_intensity', 'sun_elevation', 'sun_rotation',
+                 'altitude', 'air_density', 'dust_density', 'ozone_density'):
+        if hasattr(original_sky, name):
+            setattr(sky, name, getattr(original_sky, name))
+    sky.sun_disc = False
+    sky.sun_elevation = math.radians(profile['elevation_degrees'])
+    # Pinned Cycles4.3.2 negates RNA rotation, then adds pi/2 to geographic
+    # azimuth. This aligns the diffuse-sky solar direction with the one key.
+    sky.sun_rotation = profile['nishita_RNA_rotation_radians']
+    ambient = nodes.new('ShaderNodeMixRGB')
+    ambient.name = 'Day physical bounded ambient sky'
+    ambient.blend_type = 'MIX'
+    ambient.inputs[0].default_value = 1-HDR_WEIGHT
+    links.new(tint.outputs['Color'], ambient.inputs[1])
+    links.new(sky.outputs['Color'], ambient.inputs[2])
+    physical = nodes.new('ShaderNodeBackground')
+    physical.name = 'Day physical lighting without duplicated solar regions'
+    physical.inputs['Strength'].default_value = BACKGROUND_STRENGTH
+    links.new(ambient.outputs['Color'], physical.inputs['Color'])
+    rays = nodes.new('ShaderNodeLightPath')
+    rays.name = 'Day original sky remains visible to camera'
+    mix = nodes.new('ShaderNodeMixShader')
+    mix.name = 'Day physical sky versus unchanged camera sky'
+    links.new(rays.outputs['Is Camera Ray'], mix.inputs[0])
+    links.new(physical.outputs['Background'], mix.inputs[1])
+    links.new(original_bg.outputs['Background'], mix.inputs[2])
+    links.new(mix.outputs[0], output.inputs['Surface'])
+    if shot == 15:
+        sun.rotation_euler = new_ray.to_track_quat('-Z', 'Y').to_euler()
+    # City intentionally keeps the exact original rotation, avoiding even
+    # an unnecessary quaternion/Euler round-trip in its continuous street.
+    bpy.context.view_layer.update()
+    if [_node_record(n) for n in original_nodes] != original_records or original_links() != links_before:
+        raise RuntimeError('Day refinement changed original camera-sky graph values or links')
+    if set(scene.objects) != set(old_objects):
+        raise RuntimeError('Day refinement added or removed scene geometry/lights')
+    for obj, (matrix, identity) in old_objects.items():
+        if _object_identity(obj) != identity:
+            raise RuntimeError('Day refinement changed existing geometry/material identity or visibility')
+        if (obj != sun or shot != 15) and tuple(v for row in obj.matrix_world for v in row) != matrix:
+            raise RuntimeError('Day refinement moved an object other than the campus key')
+    if (tuple(mat.as_pointer() for mat in bpy.data.materials) != old_materials or
+            tuple(mesh.as_pointer() for mesh in bpy.data.meshes) != old_meshes):
+        raise RuntimeError('Day refinement changed mesh/material datablock membership')
+    if camera_before != (scene.camera, tuple(v for row in camera.matrix_world for v in row),
+                         camera.data.lens, camera.data.shift_x, camera.data.shift_y):
+        raise RuntimeError('Day refinement changed the camera')
+    if view_before != (scene.view_settings.exposure, scene.view_settings.view_transform,
+                       scene.view_settings.look, scene.view_settings.gamma):
+        raise RuntimeError('Day refinement changed exposure or color management')
+    if (sun.data.energy != sun_before['energy'] or list(sun.data.color) != sun_before['color'] or
+            sun.data.angle != sun_before['angle_radians']):
+        raise RuntimeError('Day refinement changed retained SUN power/color/softness')
+    after_ray = (sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+    if (after_ray-new_ray).length > 1e-6:
+        raise RuntimeError('Day physical key does not match its declared fixed-world direction')
+    receipt = {
+        'schema': VERSION, 'applied': True, 'shot': shot,
+        'frame': int(frame) if frame is not None else None,
+        'module_sha256': _sha(__file__), 'profile': profile,
+        'status': 'CANDIDATE_PENDING_NATIVE_F288_F432_F530_AND_CONNECTED_SHOTS',
+        'hdr_source_sha256': HDR_SHA256, 'physical_hdr_channel_cap': HDR_CAP_LINEAR,
+        'physical_background_strength': BACKGROUND_STRENGTH,
+        'physical_hdr_weight': HDR_WEIGHT, 'physical_hdr_tint': list(HDR_TINT),
+        'physical_nishita_disc_enabled': sky.sun_disc,
+        'physical_nishita_elevation_degrees': math.degrees(sky.sun_elevation),
+        'physical_nishita_RNA_rotation_degrees': math.degrees(sky.sun_rotation),
+        'original_camera_world_graph_preserved': True,
+        'original_camera_graph_nodes': len(original_nodes),
+        'original_camera_graph_internal_links': len(links_before),
+        'key_before': sun_before,
+        'key_after': {'ray_direction': list(after_ray), 'energy': float(sun.data.energy),
+                      'color': list(sun.data.color), 'angle_radians': float(sun.data.angle)},
+        'existing_object_data_and_material_slot_identities_preserved': True,
+        'existing_object_count_preserved': len(old_objects),
+        'mesh_and_material_datablock_membership_preserved': True,
+        'camera_and_exposure_unchanged': True,
+        'additional_geometry_images_materials_or_lights': 0,
+        'reference_pixels_or_ai_used': False,
+        'limits': [
+            'Original camera sky remains blue/insufficiently warm in campus; this helper only addresses physical illumination.',
+            'Key directions are bounded reconstruction hypotheses, not recovered author settings.',
+            'City key is fixed for all six shots; partly smoke-obscured S23 shadows do not uniquely determine its direction.',
+            'Clean paint and facade material inputs remain unchanged to isolate lighting in the first native comparison.',
+            'Smoke/dust scattering will respond to the corrected shared world; existing volume-only lights are unchanged.',
+            'Object/data/slot identities are checked; this helper performs no geometry or material write operation.',
+            'R09 mall188/195 validates the mechanism, not appearance approval for these seven other shots.',
+        ],
+    }
+    scene['day_light_refinement_json'] = json.dumps(receipt, sort_keys=True)
+    return receipt

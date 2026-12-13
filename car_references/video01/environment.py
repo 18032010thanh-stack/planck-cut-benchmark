@@ -622,12 +622,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
         focus=5.4
     elif shot==15:
-        # F285 vertical corner (27,939)->(189,484) constrains a strong
-        # upward wide-angle view.  A car-only 34mm fit could not reproduce
-        # that convergence.  These values also fit lamps/roof, with the
-        # partly character-occluded wheel given lower confidence.
-        camera_location=(1.6206,-5.1583,1.238)
-        target=(-.1804,-.3868,3.0857);lens=18;roll=.1994;shift_y=-.1909
+        from .campus_relative_motion import camera_pose as campus_camera_pose
+        campus_camera=campus_camera_pose(frame)
+        camera_location=campus_camera['location'];target=campus_camera['target']
+        lens=campus_camera['lens'];roll=campus_camera['roll']
+        shift_y=campus_camera['shift_y'];focus=campus_camera['focus']
+        receipt['campus_relative_camera_motion']=campus_camera['diagnostics']
     elif shot==16:
         position=(-.90,0,0)
         # Lowering both eye and aim preserves the fitted rear-car envelope
@@ -746,6 +746,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['repair_state_refinement']=repair_state['diagnostics']
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==15 or shot in {19,20,21,22,23,24}:
+        from .day_light_refinement import refine_day_light
+        receipt['day_light_refinement']=refine_day_light(shot,frame)
     if shot in {9,10}:
         from .mall_lighting_refinement import refine_mall_lighting
         receipt['mall_lighting_refinement']=refine_mall_lighting(shot)
@@ -809,6 +812,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot in {19,21}:
         cam.data.clip_start=.006
         receipt['cabin_lighting']=common.cabin_bounce_fill()
+        from .cabin_overhead_refinement import build_cabin_overhead
+        receipt['cabin_overhead']=build_cabin_overhead(frame,vehicle)
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]

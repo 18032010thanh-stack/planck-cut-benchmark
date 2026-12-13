@@ -1,0 +1,329 @@
+{
+  "schema": "V01_CABIN_OVERHEAD_CANDIDATE_R01",
+  "status": "CANDIDATE_PENDING_NATIVE_F410_F456",
+  "module": "car_references/video01/cabin_overhead_refinement.py",
+  "module_sha256": "3e0d0e8edac2b761076c2b304cefe3343c827b9952ece1f15375b2f2b51b3ee1",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_GLB_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_viewed": [
+    410,
+    411,
+    438,
+    456,
+    457,
+    466
+  ],
+  "actual_native_baseline_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "actual_native_frames": [
+    410,
+    456
+  ],
+  "observations": [
+    "Rounded grey housing, dark oval recess, lower seam and curved support remain distinct from flat brown roof/visor area across both cabin cameras.",
+    "No original E46 mesh contains this central assembly. Source high components are roof/glass borders; seats stopatZ1.154.",
+    "Current added header is a .98m wide,.15m deep,.056m tall rectangular padded bar; it occupies the needed rounded-housing area.",
+    "S21 genuine roof lower edge is already near the source height, so wholesale roof/camera movement is not the first repair."
+  ],
+  "root_cause": "MISSING_VISIBLE_COMPONENT_PLUS_SPECULATIVE_HEADER_OCCLUSION; material-only glass/lighting changes cannot restore the absent shape.",
+  "method": "Add one physical rounded housing, small lower rim/recess, curved bracket inside real roof/windshield, and source-front-derived narrow pad. Hide only authored header.",
+  "api": "build_cabin_overhead(frame, vehicle) -> diagnostic dict; call onlyS19/S21 after build_vehicle and before mainrender; helper never alterscamera orcontactanchors.",
+  "parts": {
+    "housing": {
+      "vertices": 1106,
+      "polygons": 1152,
+      "minimum_triangle_area_m2": 4.992576942428395e-06,
+      "bounds_m": [
+        [
+          0.02680165227628173,
+          -0.3331353123744484,
+          1.1988645854384254
+        ],
+        [
+          0.2377150363314891,
+          -0.17226683082652072,
+          1.270139351486059
+        ]
+      ]
+    },
+    "lower_rim": {
+      "vertices": 512,
+      "polygons": 512,
+      "minimum_triangle_area_m2": 1.1011343155778213e-06,
+      "bounds_m": [
+        [
+          0.06793691728518052,
+          -0.2917778919079402,
+          1.203021574657003
+        ],
+        [
+          0.2248430925326796,
+          -0.1762945437230457,
+          1.2585133710055438
+        ]
+      ]
+    },
+    "dark_recess": {
+      "vertices": 41,
+      "polygons": 40,
+      "minimum_triangle_area_m2": 2.3339411041361295e-06,
+      "bounds_m": [
+        [
+          0.11358666742348976,
+          -0.27037608905644556,
+          1.2601061900318902
+        ],
+        [
+          0.12353831810564064,
+          -0.2595502345538259,
+          1.2658835929113317
+        ]
+      ]
+    },
+    "curved_support": {
+      "vertices": 120,
+      "polygons": 110,
+      "minimum_triangle_area_m2": 5.425971146730093e-06,
+      "bounds_m": [
+        [
+          0.05327331613184706,
+          -0.33639534527885556,
+          1.2092393338645382
+        ],
+        [
+          0.18882522608121827,
+          -0.21902072545053072,
+          1.289
+        ]
+      ]
+    },
+    "narrow_pad": {
+      "vertices": 90,
+      "polygons": 82,
+      "minimum_triangle_area_m2": 4.742858002621878e-06,
+      "bounds_m": [
+        [
+          -0.4850043742529077,
+          -0.2569838,
+          1.2379365583245303
+        ],
+        [
+          0.48500447025290777,
+          -0.21031329383208336,
+          1.2737192673559183
+        ]
+      ]
+    }
+  },
+  "two_view_projection_and_original_surface_rays": {
+    "410": {
+      "housing": {
+        "bbox_px": [
+          196.68439283920168,
+          467.9309333501835,
+          643.6633433930601,
+          607.079381922266
+        ],
+        "ray_points": 553,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "lower_rim": {
+        "bbox_px": [
+          244.16545754290456,
+          504.8844120586461,
+          570.2148302030727,
+          604.7373612046972
+        ],
+        "ray_points": 512,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "dark_recess": {
+        "bbox_px": [
+          445.70749491199336,
+          467.48934289440774,
+          467.1558081734062,
+          474.6461971368941
+        ],
+        "ray_points": 41,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "curved_support": {
+        "bbox_px": [
+          320.4167883321524,
+          383.7377871557842,
+          620.7122396627855,
+          603.478903162918
+        ],
+        "ray_points": 120,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 10
+      },
+      "narrow_pad": {
+        "bbox_px": [
+          -4793.246643241761,
+          -2358.7791937020734,
+          581.310263501147,
+          635.95344808086
+        ],
+        "ray_points": 90,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 3
+      }
+    },
+    "456": {
+      "housing": {
+        "bbox_px": [
+          452.60878013535535,
+          78.23739239018391,
+          847.3265843524671,
+          443.2283326582176
+        ],
+        "ray_points": 553,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "lower_rim": {
+        "bbox_px": [
+          469.1032119408107,
+          183.7325622757677,
+          750.2603865312218,
+          434.7932573851356
+        ],
+        "ray_points": 512,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "dark_recess": {
+        "bbox_px": [
+          699.296353536718,
+          192.3395476664465,
+          729.1667191993296,
+          205.42080580350637
+        ],
+        "ray_points": 41,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 0
+      },
+      "curved_support": {
+        "bbox_px": [
+          595.6200122292136,
+          1.5790666823492074,
+          884.3808734864813,
+          428.4613893944297
+        ],
+        "ray_points": 120,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 17
+      },
+      "narrow_pad": {
+        "bbox_px": [
+          557.0140346067539,
+          -7633.276137015206,
+          1166.2610444297234,
+          682.0530270607079
+        ],
+        "ray_points": 90,
+        "original_roof_blocked": 0,
+        "original_windshield_blocked": 0,
+        "derived_lining_blocked": 2
+      }
+    }
+  },
+  "source_front_vertex_error_max_m": 7.249649732735868e-08,
+  "old_header_occlusion": {
+    "410": {
+      "blocked": 392,
+      "total": 1106
+    },
+    "456": {
+      "blocked": 421,
+      "total": 1106
+    }
+  },
+  "contact_space": {
+    "source_seat_and_wheel_preserved": true,
+    "driver_eye_anchor_is_neutral_not_pose": true,
+    "S19_example_pose_eye": {
+      "pixel_candidate": [
+        490,
+        940
+      ],
+      "world_at_driver_x_m": [
+        0.345,
+        -0.19868235,
+        1.01431253
+      ],
+      "interpretation": "Forward lean required relative to neutraldriver_eye; exact facial landmark/pose remains laterQA."
+    },
+    "S21_example_pose_eye": {
+      "pixel_candidate": [
+        170,
+        1050
+      ],
+      "world_at_driver_x_m": [
+        0.345,
+        -0.02491277,
+        0.98474019
+      ],
+      "interpretation": "Lower close-up head pose, not camera-change requirement."
+    },
+    "standing_owner_head_top_current_1_76m_candidate_px": {
+      "410": [
+        856.584709,
+        399.18204
+      ],
+      "456": [
+        596.68803,
+        729.412162
+      ]
+    },
+    "source_owner_head_top_approx_px": {
+      "410": [
+        790,
+        390
+      ],
+      "456": [
+        555,
+        695
+      ]
+    },
+    "steering_wheel_center_native_px": {
+      "410": [
+        848.63692,
+        1155.811045
+      ],
+      "456": [
+        1071.710866,
+        1271.553855
+      ]
+    },
+    "expected_occlusion": "Steering rim in front of hands, open driver aperture around standing owner; no central overhead part belowZ1.198."
+  },
+  "unresolved": [
+    "Exact rear-view mirror identity remains an interpretation; production names use observed form.",
+    "Top support pixel correspondence would triangulateZ1.397, above actual roofnearZ1.30; physicallybounded candidate leaves that upper silhouette residual.",
+    "S19 upperhousingextent is partly title/flat-visor occluded and less certain; native410/456 decides.",
+    "Brown visor/roofmaterial and original redpaint visible alonginnerwindowframe remain separate appearance differences, not changed here."
+  ],
+  "one_bounded_geometry_fit": true,
+  "no_additional_camera_fit": true,
+  "native_proof_required": [
+    410,
+    456
+  ],
+  "syntax_only_local": true,
+  "local_Blender_executed": false,
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "V01_R09_ACTUAL_NATIVE_REVIEW",
+  "status": "PARTIAL_NATIVE_REVIEW_NOT_VISUAL_PASS",
+  "source_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+  "run_id": 49159417878,
+  "run_attempt": 1,
+  "plan_id": "db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac",
+  "profile": [
+    720,
+    1280,
+    32,
+    4
+  ],
+  "frames_actually_viewed": [
+    0,
+    7,
+    14,
+    15,
+    28,
+    35,
+    82,
+    94,
+    114,
+    188,
+    195,
+    202,
+    210,
+    336,
+    390
+  ],
+  "png_sha256": {
+    "0": "174f3c532c73ac8653542b97d9623ec026b2c4b0e2a3236458779b7369927ac0",
+    "7": "3fd9f6ae12f2798f029a98b2093ce2fc6cf4fe6d44c140b9d8e6a5888891236d",
+    "14": "3424e1d3cc51a95cf0c74fcd830e3dfd6efe9bce1ca23dc39b1e7d3807f4643c",
+    "15": "3c4b2ef13849490150533ce7831968a5f8adaa21bc1aa21183759b9ae4dd3059",
+    "28": "f6c1999a9704cbda3e86dff8f0abf5b098dc074be2b2aaf17f74dc6df852839c",
+    "35": "3887b9d359ac7305231af9b6261189427edd49092930ede2661d3c3c84698f24",
+    "82": "57b7cc7c50375b393f4a9f3ad6ff1c86121312ce564694a12a0ed06f825666b4",
+    "94": "6d0bf650a0cbee086e7ede3b73abeb1e58e2c548d17720bc67bb027c6f641e25",
+    "114": "8d02da18135220905295e0aeb284322bfc9dfb730fd46cee0885449ec156c53a",
+    "188": "60bd60eb807ddce33c16a04aa8bf9f8ce6f7905092f582bfedc1a25847723269",
+    "195": "e95ed81124f0d2e2560630c0ca85d2798feca770958c7696e661f8c556c15a74",
+    "202": "a65cfdbd7766599f5a8830d5b786e7d5831d6be0080ce13928572e4b7348b9bf",
+    "210": "a096af98c27e62861e4110652ef1c576592fda4b35def70cb6347dc1d274b5a7",
+    "336": "aba7ac239325ecb3f8c9fdd1a7d82dbeed4c834db0d9a0c75e5396055b5614ab",
+    "390": "b83181b9990bd7b73b8e3bbc608464e5fe260db98600935565f4d3b2fccf9c61"
+  },
+  "findings": [
+    {
+      "scope": "S01/S02",
+      "improved": "Rigidcamera/car placement is coherent on0/7/14/15/28/35; thisisnotcontinuousmotionvalidation.",
+      "remaining": "Openingcitysilhouettes/scaffolding/foliage too simplified; parkingline andlookoutfarcontext differ substantially; S01brightflareat14; S02strongpaintreflection. Need actualcontext correctionwhilepreservingcoupledmotion."
+    },
+    {
+      "scope": "S04/S06",
+      "improved": "Previouslargegrayramp/wallgone at82/94/114, roadwaynowlevel; phone visibleabovehoodandcase retained.",
+      "remaining": "Farbuildings/vegetation/signgeometry andground/shading stillsimplerthanreference; no hand/anatomypass."
+    },
+    {
+      "scope": "S09/S10",
+      "improved": "R09key reducespale/silvermaterialappearance, shadowleft consistent195. Sourcefade188=.2 confirmed byindependentreview.",
+      "remaining": "195farcontext sparse/misplaced;202/210ground/hoodtoo neutraldark comparedwithwarmbrightsource, localdust/edgeseparation/headlamptextures stilldifferent. DirtypaintalsochangedvsR07 so noisolatedlightattribution. Largephotographicposter unresolved."
+    },
+    {
+      "scope": "S17",
+      "improved": "336nowhascorrecteightframe displayfade onset ratherthanfullbrightness.",
+      "remaining": "Unchangedskyline/nearcarframing anddarkchromevsreference stillneedwholefilmreview."
+    },
+    {
+      "scope": "Currency390",
+      "regression": "Mostnotesnearlyblack. ActualnativeFAIL; rootcause Cycles shadercameraZ differsfromBlendercameraobjectlocalZ.",
+      "repair": "R10only adds explicitnormalZconversionbeforekeyresponse;no unchangedretry,noarbitrarypernotetint."
+    }
+  ],
+  "character_regions_excluded": true,
+  "technical_pass_is_not_visual_pass": true,
+  "environment_pass": false,
+  "final_pass": false
+}

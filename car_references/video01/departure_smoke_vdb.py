@@ -2,7 +2,9 @@
 
 The exact existing two rear-tire histories are retained.  Density morphology
 is a declared new two-scale value-noise recipe, not a claimed 4D Noise bake.
-This module never changes camera, lighting, vehicle or renderer quality.
+The R03 correction removes weak connecting density while preserving the
+existing billow cores. Camera, lights, vehicle, samples and voxel spacing stay
+fixed; one explicitly recorded S23 volume bounce allows bounded scattering.
 """
 
 from __future__ import annotations
@@ -21,10 +23,17 @@ import time
 from . import departure_smoke_refinement as history_source
 
 
-VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R02_PORTABLE_SIDECAR'
+VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R03_SEPARATED_BILLOWS'
 VOXEL_SIZE_M = .040
-DENSITY_GAIN = 4.6  # F515 dense witness median tau1.549; inferred target1.55, not measured source alpha.
+DENSITY_GAIN = 4.6  # Retain R02 core gain; R03 carves unsupported inter-billow density.
 CLEAR_DENSITY_BELOW = 1e-4
+# Actual R07 fields at rho1.0/m contain7 lobes in F515 and16 in F530; their
+# .05/.5 supports instead formed the continuous blanket seen in the movie.
+# The largest density due solely to the old positive noise floor is only
+# .18*.86*4.6=.71208/m, so the clear threshold removes that floor completely.
+BILLOW_CLEAR_DENSITY_PER_M = 1.0
+BILLOW_PRESERVE_DENSITY_PER_M = 1.5
+S23_MINIMUM_VOLUME_BOUNCES = 1
 SMOKE_COLOR = (.94, .95, .96, 1.)
 MAX_DENSE_VOXELS = 12000000
 CONVERTER_TIMEOUT_SECONDS = 180
@@ -82,6 +91,12 @@ def field_state_from_history(state):
                       'density_modulation': '.18+.82*smoothstep(.30,.72,mix)',
                       'world_drift_m_per_second': [.07, -.04, .09],
                       'shader_4D_equivalence_claimed': False},
+                  density_topology_filter={
+                      'kind': 'Core-preserving smooth extinction gate after the world field',
+                      'clear_at_or_below_per_m': BILLOW_CLEAR_DENSITY_PER_M,
+                      'unchanged_at_or_above_per_m': BILLOW_PRESERVE_DENSITY_PER_M,
+                      'noise_floor_only_upper_bound_per_m': .18*.86*DENSITY_GAIN,
+                      'purpose': 'Source-visible road gaps and separated billows; no camera-space mask'},
                   status='CANDIDATE_PENDING_NATIVE_VDB_IMPORT_PACKING_IMAGE_AND_MOTION')
     return result
 
@@ -145,6 +160,13 @@ def _modulation(x, y, z, state):
     return .18+.82*_smooth((mix-.30)/.42)
 
 
+def _separate_billow_density(values):
+    """Remove connecting wings; dense source-field cores remain exactly equal."""
+    weight=_smooth((values-BILLOW_CLEAR_DENSITY_PER_M)/
+                   (BILLOW_PRESERVE_DENSITY_PER_M-BILLOW_CLEAR_DENSITY_PER_M))
+    return values*weight
+
+
 def density_at_points(points, state, gain=None):
     """Pure analytic density probe, including the declared new noise."""
     import numpy as np
@@ -156,6 +178,7 @@ def density_at_points(points, state, gain=None):
     result = density*np.exp(-.5*((v[..., 2]-centre)/sigma)**2)*ground
     result *= _modulation(v[..., 0], v[..., 1], v[..., 2], state)
     result *= DENSITY_GAIN if gain is None else float(gain)
+    result = _separate_billow_density(result)
     lo = np.asarray(state['grid_origin_world_m']); hi = np.asarray(state['grid_last_sample_world_m'])
     return np.where(np.all((v >= lo) & (v <= hi), axis=-1), result, 0.)
 
@@ -180,6 +203,7 @@ def bake_density(state, gain=None):
         if ground == 0.:
             continue
         values = gain*ap*np.exp(-.5*((z-ac)/az)**2)*ground*_modulation(ax, ay, z, state)
+        values = _separate_billow_density(values)
         values[values < CLEAR_DENSITY_BELOW] = 0.
         density[:, :, k][active_xy] = values.astype(np.float32)
     if not np.isfinite(density).all() or not np.any(density > 0):
@@ -195,11 +219,13 @@ def bake_density(state, gain=None):
              'dense_voxels': int(density.size), 'active_voxels': int(active.sum()),
              'active_fraction': float(active.mean()), 'dense_bytes': int(density.nbytes),
              'clear_below_per_m': CLEAR_DENSITY_BELOW,
+             'density_topology_filter': copy.deepcopy(state['density_topology_filter']),
              'density_calibration': {
-                 'basis': 'F515 source-visible white-billow footprint; source alpha is not measurable from one composite',
+                 'basis': 'R02 core gain retained; R03 topology filter evaluated against dense-billow and clear-road rays. Source alpha is not measurable from one composite.',
                  'witness_pixels_720': [[300, 1050], [500, 1200], [600, 1050]],
-                 'unscaled_analytic_tau': [.525188, .169292, .336732],
-                 'inferred_median_tau_target': 1.55,
+                 'historical_R02_unscaled_analytic_tau_before_filter': [.525188, .169292, .336732],
+                 'historical_R02_inferred_median_tau_target': 1.55,
+                 'historical_tau_not_claimed_for_R03': True,
                  'fixed_global_gain': DENSITY_GAIN,
                  'production_field_camera_dependent': False},
              'bake_seconds': round(time.perf_counter()-started, 4),
@@ -304,6 +330,12 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         raise RuntimeError('S23 VDB expects the identified legacy radius2.2 tire streams')
     bpy.context.view_layer.update()
     settings_before = history_source._settings(scene, camera)
+    # R07 used single scattering and its bright-albedo cores still read gray.
+    # One additional permitted volume interaction is scoped to this shot;
+    # never reduce a larger setting selected by another accepted workflow.
+    scene.cycles.volume_bounces=max(int(scene.cycles.volume_bounces),S23_MINIMUM_VOLUME_BOUNCES)
+    expected_settings=copy.deepcopy(settings_before)
+    expected_settings['volume_bounces']=int(scene.cycles.volume_bounces)
     retired_set = set(retired)
     preserved = [(obj, tuple(v for row in obj.matrix_world for v in row))
                  for obj in scene.objects if obj not in retired_set]
@@ -391,8 +423,8 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
             if material and material.users == 0:
                 bpy.data.materials.remove(material)
     bpy.context.view_layer.update()
-    if settings_before != history_source._settings(scene, camera):
-        raise RuntimeError('S23 VDB changed camera, lighting profile or renderer settings')
+    if expected_settings != history_source._settings(scene, camera):
+        raise RuntimeError('S23 VDB changed settings beyond its declared minimum volume bounce')
     for obj, matrix in preserved:
         if tuple(v for row in obj.matrix_world for v in row) != matrix:
             raise RuntimeError('S23 VDB moved a pre-existing scene object')
@@ -400,7 +432,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
     camera_density = float(density_at_points([camera_world], state)[0])
     if camera_density != 0.:
         raise RuntimeError('S23 wake unexpectedly contains the camera')
-    receipt = {'schema': VERSION, 'status': 'CANDIDATE_PENDING_NATIVE_515_530_AND_FULL_MOTION',
+    receipt = {'schema': VERSION, 'status': 'CANDIDATE_PENDING_NATIVE_515_522_530_AND_FULL_MOTION',
         'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'converter_sha256': hashlib.sha256(converter.read_bytes()).hexdigest(),
         'state': state, 'field': field_proof, 'conversion': conversion,
@@ -413,14 +445,20 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         'native_volume_object': medium.name, 'native_shader_nodes': 3,
         'explicit_density_wiring': 'VolumeInfo.Density -> Principled.Density; Density Attribute empty',
         'density_attribute_double_multiplication': False,
-        'native_volume_step': 'Automatic from0.040m VDB voxel; material rate1; scene unchanged',
+        'native_volume_step': 'Automatic from0.040m VDB voxel; material rate1; scene step unchanged',
         'retired_puff_count': len(retired), 'retired_object_ids': retired_names,
         'legacy_diagnostics_superseded': copy.deepcopy(legacy_diagnostics),
         'rejected_atlas_evidence': {'F515_sampling_render_seconds': 384.773,
             'F515_sampling_total_seconds': 423.655,
             'result': 'No useful visibility gain; source retained and density default not blamed'},
         'preserved_object_pose_count': len(preserved),
-        'camera_render_settings_unchanged': settings_before,
+        'camera_render_settings_before': settings_before,
+        'camera_render_settings_after': expected_settings,
+        'only_declared_render_setting_change': {
+            'volume_bounces_before': settings_before['volume_bounces'],
+            'volume_bounces_after': expected_settings['volume_bounces'],
+            'scope': 'S23 only; samples, resolution, device, camera, color management and volume step preserved',
+            'reason': 'R07 white-albedo cores appeared gray under single scattering; bounded physical scattering, no emission or shadow disable'},
         'camera_world_m': camera_world, 'camera_density': camera_density,
         'smoke_color_linear': list(SMOKE_COLOR), 'emission_strength': 0.,
         'build_convert_import_pack_seconds': round(time.perf_counter()-started, 4),

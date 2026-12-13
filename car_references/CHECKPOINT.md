@@ -16,7 +16,7 @@
 | V1 specification | Initial complete: 24 shots, 623 frames, 1080×1920, 24 FPS |
 | V1 environment | **NOT PASS**; visual and interaction defects remain |
 | V1 graphics QA | FAIL on observed canaries; repairs ongoing |
-| V1 motion QA | Full623-frame diagnostic running;475verified native frames0–474 at20:17UTC; no motion pass |
+| V1 motion QA | Full 623-frame diagnostic running; 560 frames0–559 independently verified at20:31UTC, more crash frames received afterward; no motion pass |
 | V1 full synchronized comparison QA | Not performed |
 | V2 specification and environment | Not started; ordered gate |
 | Character production | Not started |
@@ -38,32 +38,42 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 - S23 has four chunks500–508,509–517,518–525,526–533;30min each,130s/frame reservation based on measured67–71s totals with headroom. Other ranges retain their scoped measured or explicitly unmeasured budgets.
 - Source geometry/material/animation are unchanged from the verified E sidecar source; this commit changes only the request and evidence. The existing S16 and new phone candidates are not included.
 - Timing model9.22–15.14 aggregate runner-hours /1.20–1.97h at eight ideal slots excludes queue/contention and preimpact uncertainties; it is not an ETA. See `qa/V01_FULL_ENV_MOTION_EXECUTION_BUDGET.json`.
-- Dispatched source `5e8832ef0be79a2b26655c2430afa34e1ee4218c`, run `49155049712`, attempt1. Immutable plan `b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a`. Plan/assets and32render jobs succeeded at20:16UTC;8render jobs active,24queued, no failures.475frames separately received and verified;0–474 contiguous. No image or motion acceptance follows from success.
+- Dispatched source `5e8832ef0be79a2b26655c2430afa34e1ee4218c`, run `49155049712`, attempt1. Immutable plan `b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a`. Plan/assets plus58render jobs succeeded at20:33:52UTC;6render jobs active, no queued jobs or failures.560frames0–559 independently verified at20:31UTC; additional crash chunks received afterward, final23frames still awaited at the last retrieval. No image or motion acceptance follows from success.
 
 ## R08 integrated candidate and next native canary
 
 - Request `v01_env_r08_physical_phone_paint_yaris_canary`:13frames66/67/68/69/82/94/95/96/101/114/210/329/530;720×1280/Cycles32/4CPU;7scopedjobs,3parallel. Dispatched source `3bb9c6d3498040c9a1e2294ca225a629f9142bdf`, run `49157279675`, attempt1. All9jobs succeeded. Immutable plan `349c74c75033b66d1c4b7e6a364adf43049edafee1b0669dacef84fd296de24c`; all13native images and source/run/attempt/profile/PNGhash receipts independently verified. This is TECHNICAL_FRAMES_PASS_ONLY, not VISUAL_PASS.
 - Integrated shared20cm physicalphone;S04/S06 coupled camera/fixedworld context;S05nativeEXR rear-lens capture;S03upright pose switches at67;S05lowers95→96. No character art. S04end94 andS06registryaliases corrected beforedispatch.
 - Integrated hiddenS16surface/ground guides, dirtyhoodregionalR03shader andCCBYGRYaris approachingcar candidate. ExistingfullR07run remains pinnedto5e8832e and does not contain these changes.
-- Yaris codec retains7decodedimagepixel hashes andallgeometry/UV/normalbuffers. OfficialUbuntu systemPillow handlesWebP. Newcachekey includesconverter;no source-referencepixels. Native530render/import now succeeded; independent actual appearance/reopen review pending. ASSET_READY still not granted.
+- Yaris codec retains7decodedimagepixel hashes andallgeometry/UV/normalbuffers. OfficialUbuntu systemPillow handlesWebP. Newcachekey includesconverter;no source-referencepixels. Native530 original mesh/UV/normal/wheel partitions and packed/reopened images verified. Its silver body/brown glass remain visually wrong; R09 material-only R02 is under test. ASSET_READY still not granted.
 - Rootcaught/fixed newYaris`normals_set_custom` typo to Blender4.3`normals_split_custom_set`; guards unchanged.
 - `qa/V01_R08_INTEGRATION_PREFLIGHT.json` pins exact integratedmodules. Candidates remainNOT_PASS. BaselineR07stillhasphone/paint/smoke/context defects; newsource must prove improvement.
 - ActualR07S03–S06review confirms cuts70/95/108 andonset63, finds67/68pose lag; see`qa/V01_R07_S03_S06_ACTUAL_MOTION_QA.json`.
-- S01rigidtracking andS09/S10single-keyphysical-light helpers are frozen and locallyhooked for R09;S02groundedfixed-world context/camera bundle is being completed. R09notdispatched yet. Allcandidate hypotheses remainpendingnative proof.
+- S01/S02 coupled tracking/context and S09/S10 single-key physical lighting were included in R09. Read the newer actual-native findings below; no whole environment pass.
 
-## R09 integrated corrections awaiting dispatch
+## R09 integrated native canary and actual findings
 
-- Request `v01_env_r09_tracking_context_light_currency_canary`:18frames0/7/14/15/28/35/82/94/114/188/195/202/210/336/390/396/399/530,720×1280/Cycles32/4CPU,10jobs,3parallel. Allhelpers now frozen; exactfile snapshot and dispatch are next.
+- Request `v01_env_r09_tracking_context_light_currency_canary`:18frames0/7/14/15/28/35/82/94/114/188/195/202/210/336/390/396/399/530,720×1280/Cycles32/4CPU,10jobs,3parallel. Dispatched source `61427098445c1b1edf5c399a6b5a7dce2482c44e`, run `49159417878`, attempt1; immutable plan `db502ba473311c451730f95a05e08925b32e5a9c0e32dca4b0f4e5c0d8c30fac`. Plan/assets and8render jobs successful at20:33:52UTC;2render jobs still active (396/399 and530). Exact25file frozen snapshot recorded separately. Fifteen actual images viewed; `qa/V01_R09_ACTUAL_NATIVE_REVIEW.json` records improvements and failures.
 - S01 coupled rigidcar/camera motion preserves F0 and nativebody/pivots, with separate perwheel rolling/steering. Steering20–47degrees and groundtip residual31px require actualcanary/motion review.
 - S02 groundedworld/camera/vehicle candidate replaces oldfixed35mm context;14.711mm is an inference. Nativepostfloor andtwo-viewdepth retained, secondarymodel/plate residuals and.358m lateraltravel unresolved until nativeproof.
-- S04/S06 sharedroad now levelZ0 with layeredcurbs/verge; fixedphone/camera/sign/contact functions preserved. Predictedgrayband smaller, actual82/94/114pending.
-- S09/S10 onephysicalkey branch removes redundant HDR/Nishitasuns, retains originalcamera sky and exposure. Actual188/195/202/210 neededbeforeanotherpaintrevision.
-- Currency studio response andselectedtwofoldfamilies preserve38IDs, allsixholds, opacity, SOLD andsamebeautyCryptomatte. Originaltwo-sidedverifiedscans retained. No image/motionpass.
+- S04/S06 sharedroad now levelZ0 with layeredcurbs/verge; fixedphone/camera/sign/contact functions preserved. Actual82/94/114 confirm removal of the large gray ramp/wall. Far buildings, vegetation, signs, paving and lighting still differ.
+- S09/S10 onephysicalkey branch removes redundant HDR/Nishitasuns, retains originalcamera sky and exposure. Actual188/195/202/210 reviewed: paint/optics less silver, shadow direction improved, but S10 is too neutral/dark and still lacks the source dirty edge detail and photographic poster. F188 display fade independently confirmed.
+- Currency studio response andselectedtwofoldfamilies preserve38IDs, allsixholds, opacity, SOLD andsamebeautyCryptomatte. Originaltwo-sidedverifiedscans retained. Actual390 is a severe nearly-black-paper regression. Primary Blender4.3.2 source confirms a missing camera-axis conversion; R10 corrects that root cause. No image/motionpass.
 - YarisR02changes only paint/glass/DRLsource-atlas materials; geometry/path/UV/wheels preserved. GeneratedlicensedatlasDRLmask addsonepackedimage,8expected; native530stillrequired.
-- Montagefade correction: sourceS09fiveframe opening, S10immediate, S17eightframe opening. Nativebeautyexposurefade now1; GitHubdisplayRGBscalar precedes independenttitle.29nontrivialframes,15explicitblackframes unchanged. Pixelprobe on an existingnativePNG is exact tofloor(uint8*alpha), not a newBlender render. Native188/202/336 pending.
-- CompleteR07F382–402 andF264–474 synchronizedexcerpts reviewed withVideoTool at12FPS/1FPS respectively; broader continuousmotionquality remainspending. Cabinmulti-frameaudit confirms an absentroundedoverheadhousing/arm plus separatevisor; identityasrearviewmirror remainsinference. A boundedhelper is beingbuilt separately; not included inR09.
+- Montagefade correction: sourceS09fiveframe opening, S10immediate, S17eightframe opening. Nativebeautyexposurefade now1; GitHubdisplayRGBscalar precedes independenttitle.29nontrivialframes,15explicitblackframes unchanged. Pixelprobe on an existingnativePNG is exact tofloor(uint8*alpha), not a newBlender render. Actual188/202/336 now match the intended onset/fade schedule; no broad visual pass.
+- CompleteR07F382–402 andF264–474 synchronizedexcerpts reviewed withVideoTool at12FPS/1FPS respectively; broader continuousmotionquality remainspending. Cabinmulti-frameaudit confirms an absentroundedoverheadhousing/arm plus separatevisor; identityasrearviewmirror remainsinference. The bounded cabin helper is frozen for R10, not included in R09.
 
-## Latest actual canary: native sparse smoke and portable resources
+## R10 scoped corrections frozen for native dispatch
+
+- Request `v01_env_r10_day_cabin_smoke_currency_axis_canary`:15frames279/285/288/290/390/396/399/410/432/456/515/522/530/572/606;720×1280/Cycles32/4CPU;9jobs,4parallel. Commit/run/immutable plan are pending at this snapshot. No claim that this candidate has rendered.
+- Currency: nativeR09F390 exposed black paper. Blender4.3.2 Cycles camera conversion flips camera Z. One explicit `(1,1,-1)` normal conversion now reconciles shader camera and the Blender camera-local key. No pose, UV, scans, ID, opacity, SOLD or masking changes. See `qa/V01_R09_CURRENCY_NATIVE_AXIS_ROOT_CAUSE.json`.
+- S15: exactF285 camera retained; small source-supported drift replaces a static camera. The failed absolute refit is rejected; static windshield/model perspective remains unresolved.
+- S15 and S19–24: one physical daylight key with unchanged camera sky/materials/geometry. Campus solar direction is inferred from source glow/shadow; city retains one shared world key. No copied mall azimuth or global grading.
+- S19/S21: rounded native overhead housing/rim/recess/support replaces only the speculative thick rectangular header. Real source roof/glass/lining/seat/wheel/contact geometry and camera retained. Shape identity remains an inference; actual410/456 required.
+- S23: density tails below1.0/m removed, transition to exact retained cores≥1.5/m; gain/lattice/tyre history unchanged. Native volume bounces1 is a bounded quality/cost candidate. **Known underfill risk:** some source-bright foreground witness rays lose almost all density; evaluate both gaps and bright coverage on515/522/530. No numerical-graph result counts as visual acceptance.
+- Other ongoing independent work, excluded until frozen: S01/S02 context detail; S09 open-lot context; lawful photographic S10 poster assets. Do not commit another agent's unfinished work.
+
+## Preserved sparse-smoke resource baseline
 
 - Source `ceeb7f13b563901bc46c8c84c8707801beae0615`; run `49154469314`, attempt 1.
 - Request `v01_env_r06e_vdb_relative_bundle_recovery`; immutable plan `e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e`.
@@ -96,7 +106,7 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 
 - R08actual66–69 establishes corrected upright switch67; phone at82 is now fully above the hood. Shared20cm nativecase is integrated once and all13canaryframes build/reopen/render technically.
 - S05actual95/96/101 includes a physical frontscreen showing the same-frame rear-lens nativeEXR capture. No reference imagery is used in its display. Sole/contact guides remain structural, not character approval.
-- R08S04/S06fixedcontext has a new severe grayband regression: sharedgrade makes the factory asphalt patch appear as a ramp/wall behind the lowcamera. Repair only this worldroad/curb/context while preserving camera/phone/signanchors; native82/114 required again.
+- R08 S04/S06 grayband regression was fixed in R09 while preserving phone/camera/sign anchors. Actual82/94/114 show level roadway. The rest of the surrounding detail is still below target.
 - S16hiddencontact helper is integrated on exact originalbody triangle5479 and revisedgroundguide; hidden transforms do not certify future anatomy/handcontact.
 - Other far trees/skyline/curb density and warmground/lighting still differ from source. Missing actors are excluded, but these environment defects are not.
 

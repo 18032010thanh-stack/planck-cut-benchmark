@@ -1,0 +1,69 @@
+{
+  "schema": "V01_R09_CURRENCY_NATIVE_AXIS_ROOT_CAUSE",
+  "status": "R09_VISUAL_REGRESSION_CONFIRMED_R10_FIX_PENDING_NATIVE",
+  "source_sha": "61427098445c1b1edf5c399a6b5a7dce2482c44e",
+  "run_id": 49159417878,
+  "actual_observed_frame": 390,
+  "actual_png_sha256": "b83181b9990bd7b73b8e3bbc608464e5fe260db98600935565f4d3b2fccf9c61",
+  "observed": "Most visible paper is nearly black, unlike the source mix of light curled paper and selected dark reverses. Not a camera/material acceptance.",
+  "root_cause": "Cycles shader-camera Z is opposite the Blender camera object-local Z used by the authored geometry and pure response checks. R09 transformed to shader-camera space without restoring this sign.",
+  "primary_sources": [
+    "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/blender/camera.cpp",
+    "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/vector_transform.h"
+  ],
+  "evidence": "blender_camera_matrix returns tfm * transform_scale(1,1,-1); vector_transform WORLD to CAMERA uses cam.cameratoworld transposed for normals.",
+  "repair": "One explicit normal multiply(1,1,-1) after WORLD to CAMERA, before normalization/key dot. No key/gain/ambient/colors/pose/IDs/UV/source scans/SOLD/depth/fades/masks/camera changes.",
+  "equation_checks": [
+    {
+      "normal_blender_camera": [
+        0,
+        0,
+        1
+      ],
+      "cycles_camera_visible_normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "R09_wrong_axis_response": 0.018,
+      "fixed_response": 0.8331104607911368
+    },
+    {
+      "normal_blender_camera": [
+        -0.06675695451348934,
+        -0.2135782115891155,
+        -0.9746424249736305
+      ],
+      "cycles_camera_visible_normal": [
+        0.06675695451348934,
+        0.2135782115891155,
+        -0.9746424249736305
+      ],
+      "R09_wrong_axis_response": 0.018,
+      "fixed_response": 1.11104742791623
+    },
+    {
+      "normal_blender_camera": [
+        -0.3129878739555772,
+        -0.8630480444933348,
+        0.396467733432367
+      ],
+      "cycles_camera_visible_normal": [
+        -0.3129878739555772,
+        -0.8630480444933348,
+        -0.396467733432367
+      ],
+      "R09_wrong_axis_response": 0.018,
+      "fixed_response": 0.018
+    }
+  ],
+  "new_module_sha256": "76f5f8a70a6b88cadeb6c578d4c1f05b17866b0b768c1103265cabd2f8328dd1",
+  "required_native_frames": [
+    390,
+    396,
+    399
+  ],
+  "local_blender_used": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

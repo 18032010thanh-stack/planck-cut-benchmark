@@ -13,7 +13,7 @@ import json
 import math
 from pathlib import Path
 
-VERSION='V01_CURRENCY_NATIVE_STUDIO_RESPONSE_R01'
+VERSION='V01_CURRENCY_NATIVE_STUDIO_RESPONSE_R02_CAMERA_AXIS'
 KEY_RAW=(-.25,.85,.45)
 KEY=tuple(x/math.sqrt(sum(v*v for v in KEY_RAW)) for x in KEY_RAW)
 AMBIENT=.018
@@ -22,7 +22,12 @@ DESATURATION=.25
 
 
 def studio_response(normal, incoming=(0.,0.,1.)):
-    """Pure, two-sided matte response used to check the native node equation."""
+    """Matte equation in Blender camera-local axes: visible forward is -Z.
+
+    Cycles shader camera coordinates reverse Z relative to the Blender camera
+    object. The native graph explicitly restores that object-local convention
+    before evaluating this equation. The R01 graph omitted that conversion.
+    """
     length=math.sqrt(sum(v*v for v in normal))
     n=tuple(v/length for v in normal)
     sign=1. if sum(a*b for a,b in zip(n,incoming))>=0 else -1.
@@ -63,8 +68,16 @@ def apply_currency_studio(material):
     space=nodes.new('ShaderNodeVectorTransform');space.name='Currency normal in transition-camera space'
     space.vector_type='NORMAL';space.convert_from='WORLD';space.convert_to='CAMERA'
     links.new(face.outputs['Vector'],space.inputs['Vector'])
+    # Blender4.3.2 intern/cycles/blender/camera.cpp blender_camera_matrix()
+    # applies tfm * scale(1,1,-1). The vector-transform SVM node uses that
+    # Cycles camera matrix, whereas the authored notes and KEY use the native
+    # Blender camera object frame. Restore its Z once, for every note alike.
+    axes=nodes.new('ShaderNodeVectorMath');axes.operation='MULTIPLY'
+    axes.name='Currency Cycles camera to Blender camera-local axes'
+    axes.inputs[1].default_value=(1.,1.,-1.)
+    links.new(space.outputs['Vector'],axes.inputs[0])
     unit=nodes.new('ShaderNodeVectorMath');unit.operation='NORMALIZE'
-    links.new(space.outputs['Vector'],unit.inputs[0])
+    links.new(axes.outputs['Vector'],unit.inputs[0])
     key=nodes.new('ShaderNodeVectorMath');key.operation='DOT_PRODUCT';key.name='Currency single fixed studio key'
     key.inputs[1].default_value=KEY;links.new(unit.outputs['Vector'],key.inputs[0])
     cosine=math_node('Currency clamped Lambert response','MAXIMUM',key.outputs['Value'],0.)
@@ -85,6 +98,11 @@ def apply_currency_studio(material):
     receipt={'schema':VERSION,'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'key_camera_space':KEY,'key_gain':KEY_GAIN,'ambient':AMBIENT,'desaturation':DESATURATION,
         'native_normal_and_incoming_ray':True,'source_scan_hashes':sources,
+        'cycles_camera_to_blender_camera_normal_scale':[1.,1.,-1.],
+        'camera_axis_correction_basis':'Blender4.3.2 Cycles blender_camera_matrix() flips camera Z; svm vector_transform uses that matrix. R09 native390 exposed the missing conversion.',
+        'camera_axis_primary_sources':[
+            'https://github.com/blender/blender/blob/v4.3.2/intern/cycles/blender/camera.cpp',
+            'https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/vector_transform.h'],
         'two_sides_and_uv_unchanged':True,'per_note_darkening':False,
         'scene_lights_world_and_exposure_changed':False,
         'scope':'Only native currency foreground material before the existing opacity wrapper',

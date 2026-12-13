@@ -1,31 +1,28 @@
 {
-  "request_id": "v01_env_r09_tracking_context_light_currency_canary",
+  "request_id": "v01_env_r10_day_cabin_smoke_currency_axis_canary",
   "stage": "env_canary",
   "frames": [
-    0,
-    7,
-    14,
-    15,
-    28,
-    35,
-    82,
-    94,
-    114,
-    188,
-    195,
-    202,
-    210,
-    336,
+    279,
+    285,
+    288,
+    290,
     390,
     396,
     399,
-    530
+    410,
+    432,
+    456,
+    515,
+    522,
+    530,
+    572,
+    606
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 3,
+  "max_parallel": 4,
   "threads": 4,
   "chunk_size": 4,
   "save_blend": true,
@@ -33,88 +30,26 @@
   "chunks": [
     {
       "frames": [
-        0,
-        7,
-        14
+        279,
+        285,
+        288,
+        290
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        350,
-        350,
-        350
-      ]
-    },
-    {
-      "frames": [
-        15,
-        28,
-        35
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        82,
-        94
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        350,
-        350
-      ]
-    },
-    {
-      "frames": [
-        114
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        350
-      ]
-    },
-    {
-      "frames": [
-        188,
-        195
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        350,
-        350
-      ]
-    },
-    {
-      "frames": [
-        202,
-        210
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        350,
-        350
-      ]
-    },
-    {
-      "frames": [
-        336
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        400
+        240,
+        240,
+        240,
+        240
       ]
     },
     {
       "frames": [
         390
       ],
-      "timeout_minutes": 25,
+      "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        500
+        300
       ]
     },
     {
@@ -122,19 +57,68 @@
         396,
         399
       ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        410,
+        432
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        456
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        400
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        500,
-        500
+        1000
+      ]
+    },
+    {
+      "frames": [
+        522
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        1000
       ]
     },
     {
       "frames": [
         530
       ],
-      "timeout_minutes": 25,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        600
+        1000
+      ]
+    },
+    {
+      "frames": [
+        572,
+        606
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
       ]
     }
   ],

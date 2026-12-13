@@ -1,0 +1,789 @@
+{
+  "schema": "V01_S15_RELATIVE_CAMERA_MOTION_CANDIDATE_R01",
+  "status": "CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290",
+  "module": "car_references/video01/campus_relative_motion.py",
+  "module_sha256": "60edda1f23835c868e75aeb29d2f0d2606b3a92d389a37730e7986c1b4d5b0eb",
+  "api": "camera_pose(frame) -> location,target,lens,roll,shift_y,focus,diagnostics. Use onlyS15; no car/world override.",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_baseline_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "native_observed_frames": [
+    279,
+    285,
+    288,
+    290
+  ],
+  "reference_video_tool_overview": [
+    279,
+    282,
+    285
+  ],
+  "reference_metric_frames": [
+    279,
+    285,
+    290
+  ],
+  "findings": [
+    "Actual R07 receipts279/285/288/290 all hold identical camera and car poses; source fixed context moves across those frames.",
+    "Reference tower roof931,477\u2192912,486\u2192896,493; center roof774,692\u2192751,699\u2192732,705.",
+    "Reference near outer headlamp448,1134\u2192444,1137\u2192441,1139. The unequal foreground/background drift supports a small camera translation/rotation.",
+    "Car overallbbox is already close; native near windshield corner is much lower than source relative to its far corner.",
+    "A one-shot absolute camera/car refit was rejected: carY reached+.8m limit while near windshield bottom retained~53px vertical residual.",
+    "No justified source ground bank/body roll was established. Car and floor remain level and unchanged.",
+    "Near front tyre is partly covered by fender/actor and mostlyshows tread; the previously used622,1244 is not a verified axlecentre. Far tyre has no reliable exposedcentre in this range."
+  ],
+  "preserved_exactly": {
+    "F285_camera": {
+      "location": [
+        1.6206,
+        -5.1583,
+        1.238
+      ],
+      "target": [
+        -0.1804,
+        -0.3868,
+        3.0857
+      ],
+      "lens": 18.0,
+      "roll": 0.1994,
+      "shift_x": 0.0,
+      "shift_y": -0.1909,
+      "focus": null,
+      "diagnostics": {
+        "revision": "V01_S15_RELATIVE_CAMERA_MOTION_R01",
+        "status": "CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290",
+        "absolute_frame": 285.0,
+        "anchor_frame": 285,
+        "anchor_camera_exactly_preserved": true,
+        "source_frame_range": [
+          279,
+          290
+        ],
+        "velocity_per_frame": [
+          -0.005256685821588114,
+          -0.00662542950974098,
+          -0.0022792348644195197,
+          -0.003289678385403027,
+          0.0015197021695604557,
+          0.00018391640282787314
+        ],
+        "method": "One absolute-frame camera velocity; fixed campus/car remain unchanged.",
+        "observed_background_drift_px": {
+          "right_tower": [
+            -35,
+            16
+          ],
+          "center_roof_right": [
+            -42,
+            13
+          ]
+        },
+        "observed_near_headlamp_drift_px": {
+          "inner": [
+            -9,
+            5
+          ],
+          "outer": [
+            -7,
+            5
+          ]
+        },
+        "numeric_relative_motion_residual_max_px": 9.8,
+        "static_windshield_model_camera_mismatch_resolved": false,
+        "car_pose_geometry_steering_and_paint_changed": false,
+        "campus_geometry_ground_and_actor_locators_changed": false,
+        "lighting_or_fades_changed": false,
+        "quality_pass": false
+      }
+    },
+    "car_root_location": [
+      0,
+      0,
+      0
+    ],
+    "car_root_yaw": 0,
+    "car_root_pitch_roll": [
+      0,
+      0
+    ],
+    "vehicle_geometry_materials_scale_steering": true,
+    "campus_world_geometry_and_ground": true,
+    "graduation_landing_locator": true,
+    "existing_source_fade_timing": true,
+    "physical_lighting": true
+  },
+  "relative_motion_fit": {
+    "schema": "V01_S15_RELATIVE_CAMERA_MOTION_R01",
+    "status": "CANDIDATE_PENDING_NATIVE_MOTION",
+    "velocity_per_frame": [
+      -0.005256685821588114,
+      -0.00662542950974098,
+      -0.0022792348644195197,
+      -0.003289678385403027,
+      0.0015197021695604557,
+      0.00018391640282787314
+    ],
+    "anchor": [
+      1.6206,
+      -5.1583,
+      1.238,
+      1.9317127195325883,
+      0.34757999892217634,
+      0.1994
+    ],
+    "anchor_location": [
+      1.6206,
+      -5.1583,
+      1.238
+    ],
+    "anchor_target": [
+      -0.1804,
+      -0.3868,
+      3.0857
+    ],
+    "records": [
+      {
+        "frame": 279,
+        "camera_parameters": [
+          1.6521401149295287,
+          -5.118547422941554,
+          1.2516754091865172,
+          1.9514507898450064,
+          0.33846178590481363,
+          0.19829650158303275
+        ],
+        "landmarks": {
+          "glass_top_far": {
+            "source_motion_px": [
+              23,
+              -6
+            ],
+            "candidate_motion_px": [
+              13.211440732753431,
+              -4.535660619879536
+            ],
+            "motion_residual_px": [
+              -9.788559267246569,
+              1.4643393801204638
+            ]
+          },
+          "glass_top_near": {
+            "source_motion_px": [
+              15,
+              -4
+            ],
+            "candidate_motion_px": [
+              13.521239482337478,
+              -4.510013220539122
+            ],
+            "motion_residual_px": [
+              -1.478760517662522,
+              -0.5100132205391219
+            ]
+          },
+          "glass_bottom_far": {
+            "source_motion_px": [
+              17,
+              -4
+            ],
+            "candidate_motion_px": [
+              12.81321652911663,
+              -4.419545088792802
+            ],
+            "motion_residual_px": [
+              -4.18678347088337,
+              -0.41954508879280183
+            ]
+          },
+          "glass_bottom_near": {
+            "source_motion_px": [
+              13,
+              -3
+            ],
+            "candidate_motion_px": [
+              12.679549552909634,
+              -3.8214338324855817
+            ],
+            "motion_residual_px": [
+              -0.32045044709036574,
+              -0.8214338324855817
+            ]
+          },
+          "near_ring_inner": {
+            "source_motion_px": [
+              5,
+              -3
+            ],
+            "candidate_motion_px": [
+              8.810776770879613,
+              -3.236361596373854
+            ],
+            "motion_residual_px": [
+              3.810776770879613,
+              -0.2363615963738539
+            ]
+          },
+          "near_ring_outer": {
+            "source_motion_px": [
+              4,
+              -3
+            ],
+            "candidate_motion_px": [
+              9.169699586350589,
+              -3.035384134816013
+            ],
+            "motion_residual_px": [
+              5.169699586350589,
+              -0.0353841348160131
+            ]
+          },
+          "far_ring_outer": {
+            "source_motion_px": [
+              14,
+              -5
+            ],
+            "candidate_motion_px": [
+              10.955049187552788,
+              -4.267141505697282
+            ],
+            "motion_residual_px": [
+              -3.0449508124472118,
+              0.7328584943027181
+            ]
+          },
+          "left_corner_roof": {
+            "source_motion_px": [
+              16,
+              -2
+            ],
+            "candidate_motion_px": [
+              17.026875349453746,
+              -2.186366986104872
+            ],
+            "motion_residual_px": [
+              1.0268753494537464,
+              -0.186366986104872
+            ]
+          },
+          "left_corner_base": {
+            "source_motion_px": [
+              22,
+              -5
+            ],
+            "candidate_motion_px": [
+              23.433246193313664,
+              -4.950374682315783
+            ],
+            "motion_residual_px": [
+              1.4332461933136642,
+              0.04962531768421741
+            ]
+          },
+          "right_tower_roof": {
+            "source_motion_px": [
+              19,
+              -9
+            ],
+            "candidate_motion_px": [
+              21.258591906524543,
+              -9.074548827686328
+            ],
+            "motion_residual_px": [
+              2.2585919065245434,
+              -0.07454882768632842
+            ]
+          },
+          "center_roof_right": {
+            "source_motion_px": [
+              23,
+              -7
+            ],
+            "candidate_motion_px": [
+              19.79940944285113,
+              -6.394463770837433
+            ],
+            "motion_residual_px": [
+              -3.200590557148871,
+              0.605536229162567
+            ]
+          },
+          "utility_crossarm": {
+            "source_motion_px": [
+              19,
+              -6
+            ],
+            "candidate_motion_px": [
+              17.598273247984366,
+              -5.391214805006143
+            ],
+            "motion_residual_px": [
+              -1.4017267520156338,
+              0.6087851949938567
+            ]
+          }
+        },
+        "camera": {
+          "location": [
+            1.6521401149295287,
+            -5.118547422941554,
+            1.2516754091865172
+          ],
+          "target": [
+            -0.8010104625764174,
+            1.011696236498083,
+            3.5759311868457595
+          ],
+          "lens": 18.0,
+          "roll": 0.19829650158303275,
+          "shift_y": -0.1909
+        }
+      },
+      {
+        "frame": 285,
+        "camera_parameters": [
+          1.6206,
+          -5.1583,
+          1.238,
+          1.9317127195325883,
+          0.34757999892217634,
+          0.1994
+        ],
+        "landmarks": {
+          "glass_top_far": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "glass_top_near": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "glass_bottom_far": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "glass_bottom_near": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "near_ring_inner": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "near_ring_outer": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "far_ring_outer": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "left_corner_roof": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "left_corner_base": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "right_tower_roof": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "center_roof_right": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          },
+          "utility_crossarm": {
+            "source_motion_px": [
+              0,
+              0
+            ],
+            "candidate_motion_px": [
+              0.0,
+              0.0
+            ],
+            "motion_residual_px": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "camera": {
+          "location": [
+            1.6206,
+            -5.1583,
+            1.238
+          ],
+          "target": [
+            -0.7035006384738338,
+            0.9990826743353134,
+            3.622364658360968
+          ],
+          "lens": 18.0,
+          "roll": 0.1994,
+          "shift_y": -0.1909
+        }
+      },
+      {
+        "frame": 290,
+        "camera_parameters": [
+          1.5943165708920595,
+          -5.191427147548705,
+          1.2266038256779024,
+          1.9152643276055732,
+          0.3551785097699786,
+          0.20031958201413935
+        ],
+        "landmarks": {
+          "glass_top_far": {
+            "source_motion_px": [
+              -19,
+              5
+            ],
+            "candidate_motion_px": [
+              -11.133509292918632,
+              3.776483666189961
+            ],
+            "motion_residual_px": [
+              7.866490707081368,
+              -1.2235163338100392
+            ]
+          },
+          "glass_top_near": {
+            "source_motion_px": [
+              -12,
+              4
+            ],
+            "candidate_motion_px": [
+              -11.36795513600066,
+              3.777151327007914
+            ],
+            "motion_residual_px": [
+              0.6320448639993401,
+              -0.222848672992086
+            ]
+          },
+          "glass_bottom_far": {
+            "source_motion_px": [
+              -14,
+              3
+            ],
+            "candidate_motion_px": [
+              -10.832307866407064,
+              3.677598415174657
+            ],
+            "motion_residual_px": [
+              3.1676921335929364,
+              0.677598415174657
+            ]
+          },
+          "glass_bottom_near": {
+            "source_motion_px": [
+              -11,
+              3
+            ],
+            "candidate_motion_px": [
+              -10.705849682994199,
+              3.219684807970225
+            ],
+            "motion_residual_px": [
+              0.2941503170058013,
+              0.21968480797022494
+            ]
+          },
+          "near_ring_inner": {
+            "source_motion_px": [
+              -4,
+              2
+            ],
+            "candidate_motion_px": [
+              -7.558660141866028,
+              2.7080473008270474
+            ],
+            "motion_residual_px": [
+              -3.558660141866028,
+              0.7080473008270474
+            ]
+          },
+          "near_ring_outer": {
+            "source_motion_px": [
+              -3,
+              2
+            ],
+            "candidate_motion_px": [
+              -7.861908021617921,
+              2.5501322075901953
+            ],
+            "motion_residual_px": [
+              -4.861908021617921,
+              0.5501322075901953
+            ]
+          },
+          "far_ring_outer": {
+            "source_motion_px": [
+              -11,
+              4
+            ],
+            "candidate_motion_px": [
+              -9.298708235770334,
+              3.537145734210071
+            ],
+            "motion_residual_px": [
+              1.7012917642296657,
+              -0.46285426578992883
+            ]
+          },
+          "left_corner_roof": {
+            "source_motion_px": [
+              -13,
+              1
+            ],
+            "candidate_motion_px": [
+              -14.305783380871446,
+              1.6776814070885848
+            ],
+            "motion_residual_px": [
+              -1.3057833808714463,
+              0.6776814070885848
+            ]
+          },
+          "left_corner_base": {
+            "source_motion_px": [
+              -12,
+              4
+            ],
+            "candidate_motion_px": [
+              -19.909937050281542,
+              4.085208508991059
+            ],
+            "motion_residual_px": [
+              -7.909937050281542,
+              0.0852085089910588
+            ]
+          },
+          "right_tower_roof": {
+            "source_motion_px": [
+              -16,
+              7
+            ],
+            "candidate_motion_px": [
+              -17.440157224864834,
+              7.379836383771249
+            ],
+            "motion_residual_px": [
+              -1.4401572248648336,
+              0.3798363837712486
+            ]
+          },
+          "center_roof_right": {
+            "source_motion_px": [
+              -19,
+              6
+            ],
+            "candidate_motion_px": [
+              -16.388035825661063,
+              5.253603712506674
+            ],
+            "motion_residual_px": [
+              2.6119641743389366,
+              -0.7463962874933259
+            ]
+          },
+          "utility_crossarm": {
+            "source_motion_px": [
+              -16,
+              5
+            ],
+            "candidate_motion_px": [
+              -14.64948749009875,
+              4.381112913994684
+            ],
+            "motion_residual_px": [
+              1.3505125099012503,
+              -0.6188870860053157
+            ]
+          }
+        },
+        "camera": {
+          "location": [
+            1.5943165708920595,
+            -5.191427147548705,
+            1.2266038256779024
+          ],
+          "target": [
+            -0.622012856269949,
+            0.9861166258236942,
+            3.66090799696867
+          ],
+          "lens": 18.0,
+          "roll": 0.20031958201413935,
+          "shift_y": -0.1909
+        }
+      }
+    ],
+    "camera_world_context_and_car_F285_unchanged": true,
+    "static_geometry_mismatch_resolved": false,
+    "optimizer": {
+      "success": true,
+      "cost": 4.154294167899863,
+      "nfev": 8
+    },
+    "data_basis": "Normalized reference patch tracking at279/285/290; few manually identified fixed windshield/ring/building features. No reference texture, rendered image or world object is moved by the fitter."
+  },
+  "absolute_refit_rejected": {
+    "research_file": "research/video1/s15_camera_audit/S15_COUPLED_CAMERA_FIT_R01.json",
+    "car_pose_not_applied": {
+      "location": [
+        -0.051732744466870775,
+        0.79999999999898,
+        0.0
+      ],
+      "yaw": 0.017902644146236463,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "body_pitch_roll": [
+        0,
+        0
+      ]
+    },
+    "reason": "No coherent static windshield solution; do not shift car or slope road to conceal residual."
+  },
+  "pure_checks": {
+    "syntax": true,
+    "F285_literal_pose_exact": true,
+    "all12_frames_finite": true,
+    "evaluation_order_independent": true,
+    "Blender_run_locally": false
+  },
+  "remaining_risks": [
+    "Static source/native windshield, roof line and overall asset-perspective mismatch remains unresolved.",
+    "Relativefit residual is up to9.8px at one far windshield corner; source-model depths differ and reference patch centre is uncertain.",
+    "Reference camera timing between three measured keys must be judged in real-speed279--290 nativeclip.",
+    "Lighting/glare/fascia shape are separate existing vehicle/daylight scopes, not fixed here."
+  ],
+  "native_proof_required": {
+    "stills": [
+      279,
+      285,
+      290
+    ],
+    "continuous": [
+      279,
+      290
+    ]
+  },
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false
+}
