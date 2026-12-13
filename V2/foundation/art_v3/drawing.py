@@ -19,6 +19,7 @@ PALETTE={
  'red':'C9250D','red_lit':'D12B12','red_shade':'B90000','red_deep':'AC0800',
  'white':'F8F8F6','tooth_shade':'E5E7E5','grey':'656565','grey_lit':'777777',
  'green':'4F7D22','green_lit':'6B923A','green_shade':'3C641A','tan':'CE8B48',
+ 'tan_lit':'D79B67','tan_shade':'BD7A45',
  'shoe':'D6D6D1','shoe_shade':'B7B7B3','friend_hair':'2C160C',
 }
 
@@ -80,6 +81,10 @@ class Drawing:
 
     def shape(self,name,path,color,layer,group='body',pivot=(270,620),outline=0,stroke=False):
         nodes,closed=parse_path(path);parent=self.group(group,pivot)
+        # A remapped drawing can add a new mouth/hand to an existing group.
+        # Coordinates must use that group's actual retained pivot, not the
+        # caller's new suggested pivot; otherwise the part jumps off the face.
+        pivot=tuple(parent['drawing_pivot'])
         if not stroke and not closed:raise ValueError('Filled shape must be closed: '+name)
         def create(suffix,ma,ink=False):
             curve=bpy.data.curves.new(self.name+' '+name+suffix,'CURVE')
@@ -98,7 +103,7 @@ class Drawing:
             curve.materials.append(material(ma))
             for flag in ['visible_shadow','visible_diffuse','visible_glossy','visible_transmission','visible_volume_scatter']:
                 if hasattr(ob,flag):setattr(ob,flag,False)
-            ob['authored_curve']=True;ob['drawing_layer']=layer;ob['source_path']=path
+            ob['authored_curve']=True;ob['drawing_layer']=layer;ob['source_path']=path;ob['shape_label']=name
             ob['shape_role']='ink stroke' if ink else 'flat authored fill'
             self.layers.append(ob);return ob
         fill=None

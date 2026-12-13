@@ -436,7 +436,7 @@ def sky_inputs():
             'camera_jpg':base/'kloofendal_48d_partly_cloudy_puresky_camera_4k.jpg',
             'manifest':base/'SKY_SOURCE_MANIFEST.json'}
 
-def environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=True):
+def environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=True,visible_glossy_sky=False):
     scene=bpy.context.scene;w=bpy.data.worlds.new('EX3 licensed cloudy daylight');w.use_nodes=True;scene.world=w
     sky=sky_inputs()['camera_jpg']
     if sky.exists():
@@ -448,7 +448,18 @@ def environment(rotation=2.2,lighting_strength=.85,camera_haze_mix=.65,add_sun=T
         haze=n.new('ShaderNodeMixRGB');haze.blend_type='MIX';haze.inputs[0].default_value=camera_haze_mix;haze.inputs[2].default_value=(.60,.71,.83,1);l.new(tex.outputs['Color'],haze.inputs[1]);l.new(haze.outputs[0],n['Background'].inputs['Color']);n['Background'].inputs['Strength'].default_value=1.0
         hdr=n.new('ShaderNodeTexEnvironment');hdr.image=bpy.data.images.load(str(sky.with_name('kloofendal_48d_partly_cloudy_puresky_2k.hdr')),check_existing=True);l.new(mp.outputs[0],hdr.inputs['Vector'])
         light=n.new('ShaderNodeBackground');light.inputs['Strength'].default_value=lighting_strength;l.new(hdr.outputs['Color'],light.inputs['Color'])
-        path=n.new('ShaderNodeLightPath');mix=n.new('ShaderNodeMixShader');l.new(path.outputs['Is Camera Ray'],mix.inputs[0]);l.new(light.outputs[0],mix.inputs[1]);l.new(n['Background'].outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n['World Output'].inputs[0])
+        path=n.new('ShaderNodeLightPath');mix=n.new('ShaderNodeMixShader')
+        visible=path.outputs['Is Camera Ray']
+        if visible_glossy_sky:
+            # Direct glass and metal views previously saw the lighting HDR
+            # while the camera saw its toned source JPG. Under Standard this
+            # clipped finished windows/paint. Diffuse illumination still uses
+            # original HDR; a diffuse translucent leaf is not included here.
+            visible_node=n.new('ShaderNodeMath');visible_node.operation='MAXIMUM'
+            l.new(path.outputs['Is Camera Ray'],visible_node.inputs[0]);l.new(path.outputs['Is Glossy Ray'],visible_node.inputs[1])
+            visible=visible_node.outputs[0]
+            w['visible_glossy_source']='Same licensed source sky tonemapped JPG; diffuse lighting retains original HDR.'
+        l.new(visible,mix.inputs[0]);l.new(light.outputs[0],mix.inputs[1]);l.new(n['Background'].outputs[0],mix.inputs[2]);l.new(mix.outputs[0],n['World Output'].inputs[0])
     else:raise FileNotFoundError('New licensed bright sky must be prepared; no rejected old-sky fallback')
     if add_sun:
         d=bpy.data.lights.new('EX3 afternoon sun','SUN');d.energy=1.3;d.angle=.07;o=bpy.data.objects.new(d.name,d);scene.collection.objects.link(o);o.rotation_euler=Vector((4,5,-10)).to_track_quat('-Z','Y').to_euler();o['foundation_module']=_TAG

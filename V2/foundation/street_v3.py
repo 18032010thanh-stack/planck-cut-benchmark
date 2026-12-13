@@ -39,7 +39,11 @@ def source_house(slug,location,height,rotation=0,background=True):
 
 def tune_foliage(objects):
     """Thin-leaf transmission with source opacity retained outside the mix."""
-    mats={m for ob in objects if ob.type=='MESH' for m in ob.data.materials if m}
+    mats={m for ob in objects if ob.type=='MESH' for m in ob.data.materials if m and
+          (ob.get('asset_id')in {'plane-tree','silver-birch'} or any(w in m.name.lower()for w in ['leaf','leaves','foliage']))}
+    if mats and bpy.context.scene.render.engine=='CYCLES':
+        bpy.context.scene.cycles.transparent_max_bounces=max(32,bpy.context.scene.cycles.transparent_max_bounces)
+        bpy.context.scene['v4_foliage_transparent_max_bounces']=bpy.context.scene.cycles.transparent_max_bounces
     for m in mats:
         if not m.use_nodes or m.get('v4_thin_leaf_translucency'):continue
         n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
@@ -47,13 +51,22 @@ def tune_foliage(objects):
         leaf=p.inputs['Alpha'].is_linked or any(word in m.name.lower()for word in ['leaf','leaves','foliage'])
         if not leaf:continue
         source=p.inputs['Base Color'].links[0].from_socket
-        hs=n.new('ShaderNodeHueSaturation');hs.name='V4 source foliage colour retained';hs.inputs['Value'].default_value=1.35;hs.inputs['Saturation'].default_value=.80
+        # Locked source COLOR_0 is grey AO: median .737/.745, minimum .396/
+        # .392. Multiplying that baked darkness by Cycles canopy shadows made
+        # R01 F24 nearly black. Retain the actual source leaf image, but let
+        # current geometry/light calculate occlusion once. Bark stays intact.
+        image=next((nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and
+                    ('leav' in nd.image.name.lower()or'leaf'in nd.image.name.lower())and
+                    ('color'in nd.image.name.lower()or'base'in nd.image.name.lower())),None)
+        if image is not None:
+            source=image.outputs['Color'];m['v4_baked_leaf_ao_bypassed']=True
+        hs=n.new('ShaderNodeHueSaturation');hs.name='V4 source foliage colour retained';hs.inputs['Value'].default_value=1.80;hs.inputs['Saturation'].default_value=.76
         l.new(source,hs.inputs['Color']);l.new(hs.outputs[0],p.inputs['Base Color'])
         p.inputs['Roughness'].default_value=.78;p.inputs['Emission Strength'].default_value=0
         out=next((o for o in n if o.type=='OUTPUT_MATERIAL' and o.is_active_output),None)
         if out is None:continue
         translucent=n.new('ShaderNodeBsdfTranslucent');l.new(hs.outputs[0],translucent.inputs['Color'])
-        mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.24
+        mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.38
         l.new(p.outputs['BSDF'],mix.inputs[1]);l.new(translucent.outputs[0],mix.inputs[2])
         if p.inputs['Alpha'].is_linked:
             alpha=p.inputs['Alpha'].links[0].from_socket
@@ -63,7 +76,7 @@ def tune_foliage(objects):
             l.new(alpha,masked.inputs[0]);l.new(transparent.outputs[0],masked.inputs[1]);l.new(mix.outputs[0],masked.inputs[2]);l.new(masked.outputs[0],out.inputs['Surface'])
         else:l.new(mix.outputs[0],out.inputs['Surface'])
         m['v4_thin_leaf_translucency']=True;m['v2_foliage_adjusted']=True
-        m['derivation']='Original leaf texture/alpha preserved; alpha-safe 24 percent translucent lobe, no emissive foliage.'
+        m['derivation']='Original leaf texture/alpha/UV retained; baked greyscale vertex AO excluded after R01 dark-canopy failure; alpha-safe 38 percent thin-leaf translucent lobe, no emissive foliage.'
 
 def cable(name,points,mat,radius=.014):
     d=bpy.data.curves.new(name,'CURVE');d.dimensions='3D';d.resolution_u=20;d.bevel_depth=radius;d.bevel_resolution=2

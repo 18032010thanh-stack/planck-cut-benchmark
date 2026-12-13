@@ -7,7 +7,7 @@ floor covered with unconnected random heap instances. All new geometry is V2.
 import bpy, bmesh, math, random, hashlib, json, sys
 from pathlib import Path
 import numpy as np
-from mathutils import Vector, Euler
+from mathutils import Vector, Euler, Matrix
 from architecture_v3 import box,rod,material
 from asset_import import import_asset
 from materials.materials import photographic_material,dirty_warehouse_floor
@@ -63,6 +63,90 @@ def source_lathe(location):
     root['derivation']='Existing CC0 cnc-machine-set lathe geometry spatially isolated; other machines removed; aged material and uniform physical scale'
     return root,objects
 
+def source_cleanup_equipment(kind,location):
+    """Reuse inspected source components for two previously missing work props.
+
+    The drill is isolated through the empty gap between machines. The pipe
+    run deliberately keeps a short open-ended horizontal section; discarded
+    pipe ends are observed, so no unrelated tall vent is placed in the room.
+    Original source UVs, face detail and normals remain on retained faces.
+    """
+    if kind not in {'window_equipment','pipe_bank','pipe_riser'}:raise ValueError(kind)
+    slug='cnc-machine-set' if kind=='window_equipment' else 'steam-pipe-run'
+    root,objects=import_asset(slug)
+    bpy.context.view_layer.update()
+    original_vertices=sum(len(o.data.vertices) for o in objects if o.type=='MESH')
+    for o in list(objects):
+        if o.type!='MESH':continue
+        # Bake the imported transform before clipping; source UV layers and
+        # normals are retained. Bisecting first preserves long pipe faces
+        # whose original end vertices lie outside the selected segment.
+        o.data.transform(o.matrix_world);o.parent=root;o.matrix_world=Matrix.Identity(4)
+        bm=bmesh.new();bm.from_mesh(o.data)
+        bounds=[(0,-2.48,-1.70)] if kind=='window_equipment' else [(0,1.26,1.68),(2,.65,1.75)] if kind=='pipe_riser' else [(0,-.95,1.10),(2,None,.69)]
+        for axis,minimum,maximum in bounds:
+            for value,sign in [(minimum,-1),(maximum,1)]:
+                if value is None:continue
+                co=[0,0,0];normal=[0,0,0];co[axis]=value;normal[axis]=sign
+                if bm.verts:bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.000001,plane_co=co,plane_no=normal,clear_outer=True,clear_inner=False)
+        bm.to_mesh(o.data);bm.free();o.data.update()
+        if not len(o.data.vertices):bpy.data.objects.remove(o,do_unlink=True);objects.remove(o)
+    bpy.context.view_layer.update()
+    pts=[o.matrix_world@v.co for o in objects if o.type=='MESH' for v in o.data.vertices]
+    if not pts:raise RuntimeError('Observed cleanup component extraction empty: '+kind)
+    lo=Vector([min(p[i]for p in pts)for i in range(3)]);hi=Vector([max(p[i]for p in pts)for i in range(3)])
+    offset=Vector(((lo.x+hi.x)/2,(lo.y+hi.y)/2,lo.z))
+    for o in objects:
+        if o.parent==root:o.location-=offset
+    if kind=='pipe_riser':
+        segments=[]
+        for original in [o for o in objects if o.type=='MESH']:
+            for i in range(1,6):
+                segment=original.copy();segment.data=original.data;bpy.context.scene.collection.objects.link(segment)
+                segment.location.z+=(hi.z-lo.z)*i;segments.append(segment)
+        objects+=segments
+    scale=2.8/(hi.z-lo.z) if kind=='window_equipment' else .70 if kind=='pipe_riser' else 1.65/(hi.x-lo.x)
+    root.scale=(scale,)*3;root.location=location
+    root.rotation_euler.z=-.12 if kind=='window_equipment' else .04
+    root.name='V4 observed cleanup '+kind
+    copies={};aged_meshes=set()
+    for o in objects:
+        if o.type!='MESH':continue
+        o.name='V4 '+kind+' sourced '+o.name
+        if o.data in aged_meshes:continue
+        aged_meshes.add(o.data)
+        for slot in o.material_slots:
+            old=slot.material
+            if old is None or not old.use_nodes:continue
+            if old in copies:slot.material=copies[old];continue
+            m=old.copy();copies[old]=m;slot.material=m
+            m.name='V4 aged '+kind+' '+old.name
+            n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+            if p is None:continue
+            p.inputs['Roughness'].default_value=.84;p.inputs['Emission Strength'].default_value=0
+            if p.inputs['Base Color'].is_linked:
+                src=p.inputs['Base Color'].links[0].from_socket
+                hs=n.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.24
+                hs.inputs['Value'].default_value=.32 if kind=='window_equipment' else .27
+                l.new(src,hs.inputs['Color']);l.new(hs.outputs[0],p.inputs['Base Color'])
+            else:
+                c=p.inputs['Base Color'].default_value;p.inputs['Base Color'].default_value=tuple(v*.32 for v in c[:3])+(c[3],)
+            m['derivation']='Source component UV/textures retained; aged low-saturation dusty surface, no glowing indicator.'
+    root['asset_source']='https://tevy.dev/models/'+slug;root['asset_license']='CC0-1.0'
+    root['component_original_vertex_count']=original_vertices
+    root['component_retained_vertex_count']=sum(len(o.data.vertices)for o in objects if o.type=='MESH')
+    root['component_source_bounds_m']=json.dumps({'min':list(lo),'max':list(hi)})
+    root['component_uniform_scale']=scale
+    root['derivation']=('Existing original pillar drill isolated without cutting its faces; source CNC enclosure, lathe and crates excluded.' if kind=='window_equipment' else 'Original vertical steam-pipe segment joined as six uniformly scaled sections, original surface/UV retained; source thin service riser at F326 disappears separately at327.' if kind=='pipe_riser' else 'Short horizontal flanged pipe section from original steam-pipe-run, open ends and source UVs retained; tall vent excluded.')
+    return root,objects
+
+def cleanup_control(name,objects,location=(0,0,0)):
+    root=bpy.data.objects.new('V4 cleanup control '+name,None);bpy.context.scene.collection.objects.link(root)
+    root.location=location;bpy.context.view_layer.update()
+    for ob in objects:
+        matrix=ob.matrix_world.copy();ob.parent=root;ob.matrix_world=matrix
+    return root
+
 def aged_bark_material(source):
     """Retain the scan's UV, colour detail, normal and roughness textures."""
     m=source.copy();m.name='V2 scanned timber dark rot and pale worn grain'
@@ -117,7 +201,7 @@ def broken_terrain_surface(m):
     m['additional_asset_source']='https://polyhaven.com/a/rubble';m['additional_asset_license']='CC0-1.0'
     m['surface_derivation']='Ground111 geometry/height and photographic material retained. Existing licensed rubble diffuse/displacement add fractured-scale optical detail at1.25m; no terrain vertex displaced.'
 
-def mottled_photographic_plaster(m,roof=False):
+def mottled_photographic_plaster(m,roof=False,wall_role='back'):
     """Use the actual narrow photographic tonal range, plus metre-scale aging."""
     n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
     photo=next(nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and '_diff_'in nd.image.name)
@@ -125,7 +209,9 @@ def mottled_photographic_plaster(m,roof=False):
     palette=n.new('ShaderNodeValToRGB');palette.name='Measured photograph: rot, green staining and pale surviving plaster'
     palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
     stops=([(.060,(.020,.016,.010,1)),(.085,(.065,.045,.027,1)),(.104,(.17,.131,.081,1)),(.123,(.31,.258,.18,1)),(.160,(.48,.425,.32,1))]
-           if roof else [(.060,(.017,.019,.010,1)),(.085,(.045,.048,.024,1)),(.104,(.12,.125,.071,1)),(.123,(.275,.27,.19,1)),(.160,(.46,.45,.37,1))])
+           if roof else [(.060,(.10,.11,.075,1)),(.085,(.15,.16,.12,1)),(.104,(.24,.25,.19,1)),(.123,(.40,.40,.34,1)),(.160,(.58,.58,.50,1))]
+           if wall_role=='left' else [(.060,(.075,.065,.032,1)),(.085,(.13,.12,.065,1)),(.104,(.23,.21,.11,1)),(.123,(.36,.33,.22,1)),(.160,(.52,.48,.37,1))]
+           if wall_role=='right' else [(.060,(.045,.050,.025,1)),(.085,(.085,.09,.045,1)),(.104,(.18,.19,.10,1)),(.123,(.33,.34,.24,1)),(.160,(.50,.49,.39,1))])
     for i,(pos,col)in enumerate(stops):
         el=palette.color_ramp.elements[0]if i==0 else palette.color_ramp.elements.new(pos);el.position=pos;el.color=col
     l.new(bw.outputs[0],palette.inputs[0])
@@ -133,7 +219,7 @@ def mottled_photographic_plaster(m,roof=False):
     cloud=n.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=.48 if roof else .78;cloud.inputs['Detail'].default_value=5.;cloud.inputs['Roughness'].default_value=.78
     l.new(coords.outputs['Object'],cloud.inputs['Vector'])
     mask=n.new('ShaderNodeValToRGB');mask.name='Irregular metre-scale damp/peeling pattern'
-    mask.color_ramp.elements[0].position=.34;mask.color_ramp.elements[0].color=(.14,.13,.08,1)if roof else(.16,.18,.10,1)
+    mask.color_ramp.elements[0].position=.34;mask.color_ramp.elements[0].color=(.14,.13,.08,1)if roof else(.40,.42,.33,1)
     mask.color_ramp.elements[1].position=.64;mask.color_ramp.elements[1].color=(1.03,1.01,.97,1)
     l.new(cloud.outputs['Fac'],mask.inputs[0]);mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
     l.new(palette.outputs[0],mix.inputs[1]);l.new(mask.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
@@ -256,7 +342,7 @@ def wispy_hanging_vegetation(roof,holes,entry=False):
             length=scale;width=length*rng.uniform(.16,.34);fold=Vector((0,0,-length*.08))
             lv.extend([point,point+axis*length*.35+side*width,point+axis*length*.62+fold,point+axis*length,point+axis*length*.35-side*width])
             lf.extend([(base,base+1,base+2),(base+1,base+3,base+2),(base+2,base+3,base+4),(base,base+2,base+4)]);lm.extend([color_id]*4)
-        leader_count=12 if entry else [36,28,20,16][hole_index]
+        leader_count=8 if entry else [10,8,4,3][hole_index]
         for leader in range(leader_count):
             # Concentrated uneven drapes around several damaged rim sectors,
             # with occasional separate strands, instead of a uniform curtain.
@@ -268,7 +354,7 @@ def wispy_hanging_vegetation(roof,holes,entry=False):
             else:
                 hit,point,normal,index=roof.closest_point_on_mesh(roof.matrix_world.inverted()@guess)
                 start=roof.matrix_world@point if hit else guess;start.z=min(start.z,4.78)
-            length=rng.uniform(.40,1.10) if rng.random()<.22 else rng.uniform(1.20,2.90)
+            length=rng.uniform(.40,1.10) if rng.random()<.35 else rng.uniform(1.20,2.25)
             if entry:length*=.78
             drift=Vector((rng.uniform(-.34,.34),rng.uniform(-.32,.32),0));phase=rng.random()*math.tau
             points=[]
@@ -277,16 +363,16 @@ def wispy_hanging_vegetation(roof,holes,entry=False):
             tube(points,rng.uniform(.0024,.0058))
             bare=rng.random()<.17
             for k in range(2,24):
-                if rng.random()<( .24 if bare else .88):
+                if rng.random()<( .15 if bare else .48):
                     point=points[k];side=1 if rng.random()<.5 else -1
                     direction=(side*rng.uniform(.4,1),rng.uniform(-.7,.7),-rng.uniform(.8,1.7))
-                    leaf(point,direction,rng.uniform(.045,.115),rng.randrange(len(leaves)))
-                if k in (3,7,11,15,19) and not bare and rng.random()<.85:
+                    leaf(point,direction,rng.uniform(.035,.080),rng.randrange(len(leaves)))
+                if k in (7,15) and not bare and rng.random()<.55:
                     origin=points[k];side=1 if rng.random()<.5 else -1;branch_length=rng.uniform(.16,.43)
                     branch=[origin+Vector((side*branch_length*t,.07*math.sin(phase+t*3),-branch_length*(.25*t+.85*t*t))) for t in (0,.125,.25,.375,.5,.625,.75,.875,1)]
                     tube(branch,rng.uniform(.0014,.0030))
                     for pp in branch[1:]:
-                        if rng.random()<.9:leaf(pp,(side*.6,rng.uniform(-.4,.4),-1),rng.uniform(.04,.09),rng.randrange(len(leaves)))
+                        if rng.random()<.6:leaf(pp,(side*.6,rng.uniform(-.4,.4),-1),rng.uniform(.03,.065),rng.randrange(len(leaves)))
         prefix='V2 ruined entry header ' if entry else 'V2 '
         stalks=mesh_object(prefix+'wispy mixed vine stems '+str(hole_index),sv,sf,stem)
         foliage=mesh_object(prefix+'irregular olive brown leaf clusters '+str(hole_index),lv,lf,leaves[0])
@@ -295,6 +381,8 @@ def wispy_hanging_vegetation(roof,holes,entry=False):
         stalks['independent_rng_seed']=seed;stalks['leader_and_branch_count']=stem_count
         stalks['main_leader_count']=leader_count;foliage['leaf_count']=len(lf)//4
         foliage['derivation']='Authored irregular small leaves and woody twigs; mixed dry brown/olive palette, no image alpha cards or emission'
+        for ob in [stalks,foliage]:
+            ob['vine_hole_index']=hole_index;ob['source_cleared_frame']=289 if hole_index==0 and not entry else 294
         result.extend([stalks,foliage])
     return result
 
@@ -305,6 +393,10 @@ def build_ruin(shell):
     damaged=photographic_material('damaged_concrete_floor_03','V2 stained broken concrete',.75,.95,.045,gray_range=(.035,.31),gray_input=(.02,.50))
     decayed=photographic_material('damaged_concrete_floor_03','V2 weathered warehouse plaster',1.75,.95,.038,tint=(.92,.94,.75),gray_range=(.035,.31),gray_input=(.015,.43))
     mottled_photographic_plaster(decayed)
+    decayed_left=photographic_material('damaged_concrete_floor_03','V4 surviving pale left plaster',1.75,.95,.025,gray_range=(.035,.31),gray_input=(.015,.43))
+    mottled_photographic_plaster(decayed_left,wall_role='left')
+    decayed_right=photographic_material('damaged_concrete_floor_03','V4 aged warm window-wall plaster',1.75,.95,.025,gray_range=(.035,.31),gray_input=(.015,.43))
+    mottled_photographic_plaster(decayed_right,wall_role='right')
     decayed_roof=photographic_material('damaged_concrete_floor_03','V4 warm surviving roof plaster and rot',2.2,.96,.035,gray_range=(.035,.31),gray_input=(.015,.43))
     mottled_photographic_plaster(decayed_roof,roof=True)
     dirty_floor=dirty_warehouse_floor();dirty_floor_objects=[]
@@ -314,7 +406,9 @@ def build_ruin(shell):
     rust=oxidized_metal('V4 patchy oxidized scrap steel')
     steel=oxidized_metal('V4 old cast iron with warm surface oxidation',cast=True)
     for o in shell['objects']:
-        if any(x in o.name for x in ['wall','pilaster','beam']):o.data.materials.clear();o.data.materials.append(decayed)
+        if any(x in o.name for x in ['wall','pilaster','beam']):
+            aging=decayed_left if 'left wall' in o.name else decayed_right if any(x in o.name for x in ['window sill wall','window head wall','wall between window'])else decayed
+            o.data.materials.clear();o.data.materials.append(aging)
         if o.name=='V2 foundation floor':
             o.data.materials.clear();o.data.materials.append(dirty_floor);o['renovation_state']='DIRTY_EXPOSED_UNTIL_FLOOR_REPAIR';dirty_floor_objects.append(o)
         if any(x in o.name for x in ['pendant','diffuser','suspension']):o.hide_render=True
@@ -441,9 +535,14 @@ def build_ruin(shell):
         rod('V2 engine dark gauge bezel',(x,8.495,1.28),(x,8.445,1.28),.053,steel,28)
         rod('V2 engine front control dial',(x,8.443,1.28),(x,8.438,1.28),.042,gauge,28)
         rod('V2 engine gauge dark needle',(x-.016,8.435,1.271),(x+.017,8.435,1.294),.002,steel,5)
+    engine_parts=list(set(bpy.data.objects)-before)
+    before_wheel=set(bpy.data.objects)
     wheel('V2 near machine hand wheel',(3.13,8.88,1.10),.24,steel,'X')
+    near_side_wheel=list(set(bpy.data.objects)-before_wheel)
+    before_flywheel=set(bpy.data.objects)
     wheel('V2 rear lathe large flywheel',(-.2,12.4,1.58),.50,steel,'Y')
     rod('V2 rear flywheel stand',(-.2,12.55,.2),(-.2,12.55,1.58),.12,steel,16)
+    flywheel_parts=list(set(bpy.data.objects)-before_flywheel)
     machine_parts=list(set(bpy.data.objects)-before)
     # Exposed brick patches and the near discarded cast cover are visible
     # reference landmarks, separate from arbitrary debris distribution.
@@ -456,11 +555,55 @@ def build_ruin(shell):
                 box('V2 exposed back masonry brick',(xx,17.935,.16+row*.18),(span/2-.018,.07,.15),brick_patch,.005)
     for row in range(17):
         for col in range(3):box('V2 exposed left pier masonry',(-3.94,10.05+(col-1)*.23+(row%2)*.08,.25+row*.18),(.075,.212,.15),brick_patch,.005)
-    z=terrain_height(2.4,4.6)+.10
-    cover=box('V2 discarded near cast iron cover',(2.4,4.6,z),(.80,1.12,.11),steel,.06);cover.rotation_euler.z=-.22
+    masonry_parts=list(set(bpy.data.objects)-before)
+    before_cover=set(bpy.data.objects)
+    # Source F310/311 is an open metal tub. Keep the existing authored base
+    # and ribs, add the observed thin sides and rim. The old placement above
+    # debris height would leave it floating after F283, so its base is on the
+    # actual slab and early rubble may naturally occlude the lower half.
+    z=.08
+    cover=box('V2 discarded near cast iron cover',(2.4,4.6,z),(.80,1.12,.11),steel,.035)
     for k in range(7):rod('V2 cast cover raised reinforcing line',(2.07+k*.095,4.11,z+.07),(2.07+k*.095,5.08,z+.07),.012,rust,8)
     for yy in [4.18,4.42,4.66,4.90]:rod('V2 cast cover crossing rib',(2.06,yy,z+.07),(2.73,yy,z+.07),.012,rust,8)
+    tub=photographic_material('damaged_concrete_floor_03','V4 worn dull galvanised cleanup tub',.62,.76,.007,tint=(.92,.89,.80),gray_range=(.13,.34),gray_input=(.015,.43))
+    tub.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.45
+    bottom=[(2.04,4.08,.10),(2.76,4.08,.10),(2.76,5.12,.10),(2.04,5.12,.10)]
+    top=[(1.96,4.02,.46),(2.84,4.02,.46),(2.84,5.18,.46),(1.96,5.18,.46)]
+    sides=mesh_object('V4 cleanup tub tapered thin sides',bottom+top,[(i,(i+1)%4,(i+1)%4+4,i+4)for i in range(4)],tub)
+    solid=sides.modifiers.new('Actual thin folded tub wall','SOLIDIFY');solid.thickness=.009
+    for i in range(4):rod('V4 cleanup tub folded rim',top[i],top[(i+1)%4],.014,tub,12)
+    for x in (1.945,2.855):
+        points=[(x,4.38,.40),(x,4.38,.57),(x,4.58,.60),(x,4.78,.57),(x,4.78,.40)]
+        for a,b in zip(points,points[1:]):rod('V4 cleanup tub raised handle',a,b,.013,tub,10)
+    cover_parts=list(set(bpy.data.objects)-before_cover)
     machine_parts.extend(set(bpy.data.objects)-before)
+    pipe_root,pipe_objects=source_cleanup_equipment('pipe_bank',(-1.2,15.65,.025))
+    riser_root,riser_objects=source_cleanup_equipment('pipe_riser',(-1.25,15.43,.025))
+    window_root,window_objects=source_cleanup_equipment('window_equipment',(3.12,9.65,.025))
+    machine_parts.extend(pipe_objects+riser_objects+window_objects)
+    cover_root=cleanup_control('cover',cover_parts,(2.4,4.6,0))
+    engine_root=cleanup_control('engine',engine_parts,(2.25,8.85,0))
+    flywheel_root=cleanup_control('flywheel',flywheel_parts,(-.2,12.55,0))
+    side_wheel_root=cleanup_control('near_side_wheel',near_side_wheel,(3.13,8.88,0))
+    cleanup_groups={'cover':[cover_root]+cover_parts,'engine':[engine_root]+engine_parts,
+                    'near_side_wheel':[side_wheel_root]+near_side_wheel,
+                    'lathe':[machine]+list(machine.children_recursive),
+                    'flywheel':[flywheel_root]+flywheel_parts,
+                    'pipe_bank':[pipe_root]+pipe_objects,
+                    'pipe_riser':[riser_root]+riser_objects,
+                    'window_equipment':[window_root]+window_objects,'masonry':masonry_parts}
+    cleanup_roots={'cover':cover_root,'engine':engine_root,'near_side_wheel':side_wheel_root,
+                   'lathe':machine,'flywheel':flywheel_root,'pipe_bank':pipe_root,'pipe_riser':riser_root,'window_equipment':window_root}
+    first_absent={'near_side_wheel':311,'cover':312,'engine':314,'lathe':320,
+                  'window_equipment':322,'flywheel':324,'pipe_bank':326,'pipe_riser':327}
+    for key,group in cleanup_groups.items():
+        for ob in group:
+            ob['cleanup_group']=key
+            if key in first_absent:
+                ob['last_visible_source_frame']=first_absent[key]-1
+                ob['first_absent_source_frame']=first_absent[key]
+    groups_seen=[ob for group in cleanup_groups.values()for ob in group]
+    if len(set(groups_seen))!=len(groups_seen):raise RuntimeError('Cleanup groups must be disjoint')
     # Exact Boolean openings use explicitly jagged polygon boundaries rather
     # than a grid-cell mask, which produced staircase holes in attempt1.
     holes=[(-.9,7.8,.68,.8),(.1,9.4,.65,.9),(2.3,11.8,.55,.72),(-1.6,15.7,.5,.7)]
@@ -473,6 +616,19 @@ def build_ruin(shell):
         vv=[(x,y,z) for z in [4.3,5.4] for x,y in boundary];ff=[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(k,(k+1)%n,(k+1)%n+n,k+n) for k in range(n)]
         cutter=mesh_object('V2 temporary exact roof opening',vv,ff,decayed);mod=roof.modifiers.new('Irregular physical roof opening '+str(index),'BOOLEAN');mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=cutter;bpy.context.view_layer.objects.active=roof;bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
     roof_objects.append(roof)
+    # Source F334/335 retains the near perforated slab through the actual
+    # Y9.25 cross-beam; the panel behind it has already been removed. This is
+    # a native mesh state, not a mask or a camera-specific background image.
+    partial=roof.copy();partial.data=roof.data.copy();bpy.context.scene.collection.objects.link(partial)
+    partial.name='V4 near damaged roof retained F334 F335'
+    bm=bmesh.new();bm.from_mesh(partial.data)
+    cut=bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.000001,
+                              plane_co=(0,.25,0),plane_no=(0,1,0),clear_outer=True,clear_inner=False)
+    edges=[e for e in cut['geom_cut']if isinstance(e,bmesh.types.BMEdge)and e.is_boundary]
+    if edges:bmesh.ops.holes_fill(bm,edges=edges,sides=0)
+    bm.to_mesh(partial.data);bm.free();partial.data.update();partial.hide_render=True;partial.hide_viewport=True
+    partial['source_visible_frames']=[334,335];partial['roof_retained_through_world_y']=9.25
+    early_clean=[o.name for o in shell['objects']if o.get('source_restore_frame')==332]
     # New independent vegetation seed cannot perturb terrain, fragment, scan,
     # bar or roof-hole positions. Stems attach to the actual roof boundary.
     vines.extend(wispy_hanging_vegetation(roof,holes))
@@ -483,5 +639,9 @@ def build_ruin(shell):
     # Some panes are intact, others have real triangular remnants.
     for i,o in enumerate([x for x in shell['objects'] if 'clear glazing' in x.name]):
         if i%3!=2:o.hide_render=True
-    result={'debris':debris,'wrecks':wrecks,'machine_roots':[machine],'machine_parts':machine_parts,'roof':roof_objects,'vines':vines,'dirty_floor':dirty_floor_objects,'dirty_floor_objects':dirty_floor_objects,'dirty_floor_material':dirty_floor}
+    result={'debris':debris,'wrecks':wrecks,'machine_roots':[machine],'machine_parts':machine_parts,
+            'cleanup_groups':cleanup_groups,'cleanup_roots':cleanup_roots,
+            'cleanup_first_absent':first_absent,'roof':roof_objects,'roof_partial':[partial],
+            'early_clean_source_names':early_clean,'vines':vines,
+            'dirty_floor':dirty_floor_objects,'dirty_floor_objects':dirty_floor_objects,'dirty_floor_material':dirty_floor}
     return result

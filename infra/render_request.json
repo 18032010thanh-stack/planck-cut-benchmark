@@ -1,5 +1,5 @@
 {
-  "request_id": "v2-v4-native-all-scenes-r01",
+  "request_id": "v2-v4-native-r02-foundation-and-state-repairs",
   "authorized": true,
   "dependency_profile": "foundation_v3",
   "stage": "probe",
@@ -26,11 +26,30 @@
     220,
     255,
     281,
+    294,
+    299,
+    300,
     305,
+    306,
+    311,
+    314,
     318,
+    321,
+    325,
+    326,
+    332,
+    334,
+    335,
+    336,
+    338,
     340,
+    341,
+    343,
     350,
     358,
+    362,
+    363,
+    366,
     395,
     423,
     440,
@@ -44,18 +63,17 @@
   ],
   "chunk_frames": 3,
   "probe_frames_per_job": 3,
-  "max_parallel": 12,
+  "max_parallel": 20,
   "threads": 4,
   "render_timeout_minutes": 45,
   "save_blend_once": false,
   "auxiliary_render": false,
-  "foundation_scope": "Native-resolution first repair gate:26 actual frames cover all23 shots, including mansion drop, joined kneeling arms, multi-view dialogue faces, road/secondary houses, remote and floor contacts, machine interactions and premium interior lighting. Root reviews actual outputs before any full-timeline production.",
+  "foundation_scope": "Native1080 R02:48 exact frames across23 scenes;29 source-grounded cleanup pose intervals, view/pivot/ground contacts, exact renovation stages, brighter foliage and controlled premium interior lighting.",
   "evidence_targets": [
-    "All23 scene compositions at exact one-based source frame and (F-1)/24 timestamp.",
-    "P0 repaired hands/eyes/3-quarter face/ground and prop contacts at255,281,305,318,395,440,461,588.",
-    "Clean original mansion and source-matching drop at41/45; rear-view head at80; free house/tree/road staging at423.",
-    "Native1080 material/lighting detail across220,489,516,540,555,574; no style regression of good front artwork24.",
-    "Save current native scene and frame/source hashes. These technical outputs remain visual-unreviewed until direct comparison."
+    "All23 shot compositions and accepted-character regressions7,24,36,41,45,60,80,100,135,175,194,220,255.",
+    "S12 surface/prop contacts and exact held-state cut events281,294,299,300,305,306,311,314,318,321,325,326,332,334,335.",
+    "S13 partial roof, beam support, hidden intervals, wall repair, slip/fall and flash state336,338,340,341,343,350,358,362,363,366.",
+    "S14-S17 camera and attachment repairs395,423,440,461; common premium interior layout/light489,516,540,555,574,588."
   ],
   "variant_config": {
     "V2": {
@@ -72,7 +90,7 @@
     }
   },
   "reuse_run_ids": [],
-  "notes": "Authorized takeover V4: root-cause repairs;29 native1080 frames across23 scenes. Graphics and motion remain unpassed until actual render review. V1 preserved.",
+  "notes": "Second actual graphics review. Native numerical checks are not visual PASS. Full production gates remain closed pending image and contiguous motion review.",
   "chunk_by_shot": true,
   "priority_frames": [
     255,
@@ -80,10 +98,11 @@
     440,
     461,
     305,
-    45,
-    80,
+    318,
     423,
+    24,
     489,
-    574
+    574,
+    588
   ]
 }

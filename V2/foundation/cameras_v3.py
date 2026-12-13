@@ -45,25 +45,27 @@ def camera_spec(shot, frame):
         return dict(position=(-.2,1.6+.35*t,1.9),target=(.5,13,1.0),lens=22,
                     status='F220 actual ruin probe, small source-observed forward drift')
     if shot=='S11':
-        return dict(position=(1.3,2.5,4.0),target=(-1,7,.5),lens=25,
-                    status='Actual kneel framing hypothesis; ground contact requires image check')
+        return dict(position=(.3,9.0,4.6),target=(-3.9,.2,.65),lens=25,
+                    status='F255 reference faces the shutter/left-wall corner from inside; reverse ruin direction corrected, native ground contact and R02 visual check required')
     if shot in {'S12','S13'}:
         c=LAYOUT_DATA['shots']['S13_F358']
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
                     roll=c['yaw_pitch_roll_radians'][2],status='Six measured interior corners; shared cleanup/repair camera')
     if shot=='S14':
-        return dict(position=(3.9,-4.6,1.7),target=(.8,-.2,2.6),lens=22,
-                    status='F395 source sky/street at screen-left: camera on personnel-door side, rising facade perspective; native probe required')
+        return dict(position=(2.05601328,-1.35063249,1.00341310),
+                    target=(-7.14770283,2.52234110,1.54349199),lens=15.06720895,roll=.049009,
+                    status='F395 oblique near-facade fit: shutter foot/header and personnel-door header; manual landmark hypothesis, actual R02 required')
     if shot=='S15':
-        return dict(position=(1.65,-.40,3.8),target=(.5,-4.3,1.0),lens=22,
-                    status='High-angle doorway reverse; road/curb anchors pending image check')
+        return dict(position=(1.65,-.40,2.30),target=(3.2,-4.3,.25),lens=22,
+                    status='F423 outward-open door foreground: camera below door top, road yaw corrected, original drawing anchors retained')
     if shot=='S16':
-        return dict(position=(-.2,-3.2,1.65),target=(1.35,-.25,1.8),lens=30,
-                    status='Remote close-up; actor and prop measured canvas anchors')
+        return dict(position=(2.05601328,-1.35063249,1.00341310),
+                    target=(-6.90400429,3.08786648,1.13687412),lens=22,roll=.02823811,
+                    status='F440 shutter right-edge/base line fit; close-up preserves facade side and source remote screen anchors')
     if shot=='S17':
         t=(frame-446)/29
-        return dict(position=(-1.35,-4.6+.4*t,.72),target=(-1.35,1.0,.72),lens=23,
-                    status='Low near-level reveal camera fitted to F461 sole575/960 and shutter bottom; physical actor and door depth coupled')
+        return dict(position=(-1.2,-16.2+.4*t,.65),target=(-1.2,1.0,.65),lens=80,
+                    status='F461 native projection-calibrated distant reveal camera: preserve common car layout while restoring car/aperture ratio and front-pavement actor contact')
     if shot=='S18':
         t=(frame-489)/29
         return dict(position=(2.05,4.5+.22*t,1.75),target=(-2.8,18.5,2.10),lens=20.5,

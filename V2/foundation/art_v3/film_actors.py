@@ -13,7 +13,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from drawing import hero_cross24
 from poses import (medium_hero,jackpot_kneel,rear_hero,rear_high_view,friend_dialogue,
                    hero_lean_remote,hero_wide_remote,worker_pose,standing_pair,remap_drawing)
-from motion import highfive_582_599,constant_visibility,ground_depth,curve_family
+from motion import highfive_582_599,constant_visibility,ground_depth,surface_depth,curve_family
 from expressions import front_185_199
 from expressions_dialogue import apply_observed_dialogue
 from views import apply_turn_motion
@@ -24,12 +24,37 @@ STATES=[
  ('S01_REAR',1,11),('S02_CROSS',12,35),('S03_REAR',36,53),('S04_DISMISS',54,68),
  ('S05_REAR',69,85),('S06_CROSS',86,88),('S06_SHRUG',89,117),
  ('S08_PERFECT',155,184),('S09_FRONT',185,199),('S11_KNEEL',249,262),
- ('S12_SWEEP_FRONT_A',263,267),('S12_SWEEP_BACK',268,272),('S12_SWEEP_FRONT_B',273,280),
- ('S12_SWEEP_LOW',281,283),('S12_JUMP_READY',284,285),
- ('S12_JUMP',286,289),('S12_LAND',290,294),('S12_PUSH_BACK_A',295,301),
- ('S12_PUSH_CAR',302,308),('S12_PUSH_FRONT',309,314),('S12_PUSH_BACK_B',315,320),('S12_WALL',321,334),
+ ('S12_BROOM_FRONT_A',263,265),
+ ('S12_BROOM_LOW_A',266,267),
+ ('S12_BROOM_BACK_HIGH',268,270),
+ ('S12_BROOM_BACK_LOW',271,272),
+ ('S12_BROOM_FAR_FRONT',273,275),
+ ('S12_BROOM_FAR_LOW',276,278),
+ ('S12_BROOM_FRONT_B',279,280),
+ ('S12_BROOM_LOW_B',281,283),
+ ('S12_JUMP_READY',284,285),
+ ('S12_JUMP',286,289),
+ ('S12_LAND_HIGH',290,291),
+ ('S12_LAND_LOW',292,293),
+ ('S12_REAR_RAISE',294,295),
+ ('S12_REAR_FAR_WRECK',296,297),
+ ('S12_KNEEL_NEAR_WRECK',298,299),
+ ('S12_PUSH_MID_WRECK',300,302),
+ ('S12_PUSH_NEAR_WRECK',303,305),
+ ('S12_WORK_PIPE_A',306,307),
+ ('S12_PUSH_FLYWHEEL',308,309),
+ ('S12_KNEEL_TUB',310,311),
+ ('S12_KNEEL_CENTER',312,314),
+ ('S12_REAR_STAND',315,316),
+ ('S12_KNEEL_LATHE',317,319),
+ ('S12_KNEEL_WINDOW',320,321),
+ ('S12_WORK_PIPE_B',322,324),
+ ('S12_WORK_PIPE_C',325,326),
+ ('S12_WALL_LEFT',327,329),
+ ('S12_WALL_RIGHT',330,331),
+ ('S12_WALL_LEAN',332,334),
  ('S13_BEAM',335,337),('S13_BEAM_CROUCH',338,338),('S13_REAR_ROOF',341,342),
- ('S13_HANG',343,345),('S13_REPAIR_KNEEL',346,348),('S13_REPAIR',349,351),('S13_RUN',352,366),('S14_DIALOGUE',367,413),
+ ('S13_HANG',343,345),('S13_REPAIR_KNEEL',346,348),('S13_REPAIR',349,351),('S13_FLOOR_REPAIR',352,353),('S13_LEFT_REPAIR',354,356),('S13_CENTER_REPAIR',357,358),('S13_RUN',359,361),('S13_SLIP',362,362),('S13_FALL',363,365),('S13_MACHINE_KNEEL',366,366),('S14_DIALOGUE',367,413),
  ('S15_REVERSE',414,432),('S16_REMOTE',433,445),('S17_WIDE',446,475),
  ('S19_PAIR',506,531),('S23_HIGHFIVE',582,599)]
 NO_ACTOR_RANGES=[(118,154),(200,248),(339,340),(476,505),(532,581)]
@@ -38,25 +63,53 @@ NO_ACTOR_RANGES=[(118,154),(200,248),(339,340),(476,505),(532,581)]
 # full-body placement was inferred from the designed body proportions. This
 # is not a claim that these inferred full-body boxes are source segmentation.
 WORK_BOXES={
- 'S12_SWEEP_FRONT_A':[(263,(280,448,116,270)),(267,(344,446,89,199))],
- 'S12_SWEEP_BACK':[(268,(358,446,84,181)),(269,(359,446,78,175)),(272,(302,450,49,118))],
- 'S12_SWEEP_FRONT_B':[(273,(287,452,39,94)),(275,(276,452,36,90)),(278,(276,452,36,90)),(279,(430,444,104,234)),(280,(430,444,104,234))],
- 'S12_SWEEP_LOW':[(281,(430,444,104,234)),(283,(430,444,104,234))],
- 'S12_JUMP_READY':[(284,(70,445,72,165)),(285,(70,445,72,165))],
- 'S12_JUMP':[(286,(210,381,75,116)),(287,(210,381,75,116)),(288,(210,360,75,116)),(289,(210,360,75,116))],
- 'S12_LAND':[(290,(244,477,70,137)),(291,(244,477,70,137)),(292,(244,481,70,137)),(294,(244,481,70,137))],
- 'S12_PUSH_BACK_A':[(295,(318,489,61,126)),(299,(432,507,57,130)),(301,(414,502,58,126))],
- 'S12_PUSH_CAR':[(302,(250,457,108,183)),(305,(-27,434,179,234)),(308,(-105,435,181,234))],
- 'S12_PUSH_FRONT':[(309,(324,495,47,83)),(311,(326,495,44,83)),(314,(325,490,42,83))],
- 'S12_PUSH_BACK_B':[(315,(322,489,41,83)),(317,(316,488,40,83)),(320,(233,471,29,67))],
- 'S12_WALL':[(321,(205,463,29,68)),(323,(174,462,24,68)),(329,(18,459,47,105)),(334,(92,443,38,89))],
+ 'S12_BROOM_FRONT_A':[(263,(287, 441, 111, 279)),(265,(287, 441, 111, 279))],
+ 'S12_BROOM_LOW_A':[(266,(300, 443, 112, 280)),(267,(300, 443, 112, 280))],
+ 'S12_BROOM_BACK_HIGH':[(268,(362, 451, 74, 161)),(270,(362, 451, 74, 161))],
+ 'S12_BROOM_BACK_LOW':[(271,(356, 451, 61, 161)),(272,(356, 451, 61, 161))],
+ 'S12_BROOM_FAR_FRONT':[(273,(273, 455, 36, 86)),(275,(273, 455, 36, 86))],
+ 'S12_BROOM_FAR_LOW':[(276,(278, 455, 35, 87)),(278,(278, 455, 35, 87))],
+ 'S12_BROOM_FRONT_B':[(279,(413, 448, 96, 233)),(280,(413, 448, 96, 233))],
+ 'S12_BROOM_LOW_B':[(281,(423, 448, 89, 233)),(283,(423, 448, 89, 233))],
+ 'S12_JUMP_READY':[(284,(71, 447, 59, 123)),(285,(71, 447, 59, 123))],
+ 'S12_JUMP':[(286,(227,381,72,88)),(287,(227,381,72,88)),(288,(227,361,72,88)),(289,(227,361,72,88))],
+ 'S12_LAND_HIGH':[(290,(239, 458, 62, 142)),(291,(239, 458, 62, 142))],
+ 'S12_LAND_LOW':[(292,(243, 477, 69, 124)),(293,(243, 477, 69, 124))],
+ 'S12_REAR_RAISE':[(294,(54, 461, 64, 132)),(295,(54, 461, 64, 132))],
+ 'S12_REAR_FAR_WRECK':[(296,(256, 463, 30, 78)),(297,(256, 463, 30, 78))],
+ 'S12_KNEEL_NEAR_WRECK':[(298,(435, 508, 48, 120)),(299,(435, 508, 48, 120))],
+ 'S12_PUSH_MID_WRECK':[(300,(235, 466, 39, 101)),(302,(235, 466, 39, 101))],
+ 'S12_PUSH_NEAR_WRECK':[(303,(-12, 473, 164, 231)),(305,(-12, 473, 164, 231))],
+ 'S12_WORK_PIPE_A':[(306,(178, 470, 39, 66)),(307,(178, 470, 39, 66))],
+ 'S12_PUSH_FLYWHEEL':[(308,(286, 467, 47, 89)),(309,(286, 467, 47, 89))],
+ 'S12_KNEEL_TUB':[(310,(326, 496, 44, 75)),(311,(326, 496, 44, 75))],
+ 'S12_KNEEL_CENTER':[(312,(252, 492, 32, 57)),(314,(252, 492, 32, 57))],
+ 'S12_REAR_STAND':[(315,(126, 459, 50, 167)),(316,(126, 459, 50, 167))],
+ 'S12_KNEEL_LATHE':[(317,(313, 489, 39, 63)),(319,(313, 489, 39, 63))],
+ 'S12_KNEEL_WINDOW':[(320,(365, 502, 59, 94)),(321,(365, 502, 59, 94))],
+ 'S12_WORK_PIPE_B':[(322,(176, 467, 24, 69)),(324,(176, 467, 24, 69))],
+ 'S12_WORK_PIPE_C':[(325,(218, 468, 22, 56)),(326,(218, 468, 22, 56))],
+ 'S12_WALL_LEFT':[(327,(16, 465, 50, 111)),(329,(16, 465, 50, 111))],
+ 'S12_WALL_RIGHT':[(330,(490, 463, 130, 371)),(331,(490, 463, 130, 371))],
+ 'S12_WALL_LEAN':[(332,(37, 467, 37, 101)),(334,(37, 467, 37, 101))],
  'S13_BEAM':[(335,(168,255,60,112)),(337,(168,255,60,112))],
  'S13_BEAM_CROUCH':[(338,(202,211,45,74))],
  'S13_REAR_ROOF':[(341,(204,342,35,38)),(342,(204,342,35,38))],
  'S13_HANG':[(343,(202,373,37,67)),(345,(202,373,37,67))],
  'S13_REPAIR_KNEEL':[(346,(220,487,28,55)),(348,(220,487,28,55))],
  'S13_REPAIR':[(349,(269,467,27,51)),(351,(269,467,27,51))],
- 'S13_RUN':[(352,(184,452,27,67)),(358,(175,467,25,61)),(361,(205,461,31,76)),(364,(272,440,52,125)),(366,(365,400,85,190))]}
+ 'S13_FLOOR_REPAIR':[(352,(158,486,35,58)),(353,(158,486,35,58))],
+ 'S13_LEFT_REPAIR':[(354,(139,461,33,76)),(356,(139,461,33,76))],
+ 'S13_CENTER_REPAIR':[(357,(177,461,23,68)),(358,(178,467,21,61))],
+ 'S13_RUN':[(359,(121,463,82,98)),(361,(121,463,82,98))],
+ 'S13_SLIP':[(362,(166,471,82,105))],
+ 'S13_FALL':[(363,(206,557,111,31)),(365,(206,557,111,31))],
+ 'S13_MACHINE_KNEEL':[(366,(242,495,58,86))]}
+
+S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'beamcrouch'}
+
+S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelwork', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'sidepush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelwork', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
+S12_PROP_CUES={'S12_BROOM_FRONT_A': 'broom', 'S12_BROOM_LOW_A': 'broom', 'S12_BROOM_BACK_HIGH': 'broom', 'S12_BROOM_BACK_LOW': 'broom', 'S12_BROOM_FAR_FRONT': 'broom', 'S12_BROOM_FAR_LOW': 'broom', 'S12_BROOM_FRONT_B': 'broom', 'S12_BROOM_LOW_B': 'broom', 'S12_JUMP_READY': 'broom; lower body occluded by wreck', 'S12_JUMP': 'broom', 'S12_LAND_HIGH': 'broom', 'S12_LAND_LOW': 'broom', 'S12_REAR_RAISE': 'wreck; lower body occluded', 'S12_REAR_FAR_WRECK': 'wreck; lower body occluded', 'S12_KNEEL_NEAR_WRECK': 'near wreck/wheel', 'S12_PUSH_MID_WRECK': 'blue wreck', 'S12_PUSH_NEAR_WRECK': 'rose wreck; left hands clipped', 'S12_WORK_PIPE_A': 'left pipe bank', 'S12_PUSH_FLYWHEEL': 'center flywheel', 'S12_KNEEL_TUB': 'metal tub; lower body partly hidden', 'S12_KNEEL_CENTER': 'center floor equipment', 'S12_REAR_STAND': 'transition stand', 'S12_KNEEL_LATHE': 'lathe', 'S12_KNEEL_WINDOW': 'narrow window equipment', 'S12_WORK_PIPE_B': 'left pipe equipment', 'S12_WORK_PIPE_C': 'center pipe equipment', 'S12_WALL_LEFT': 'left wall', 'S12_WALL_RIGHT': 'right wall; actor mostly outside right crop', 'S12_WALL_LEAN': 'left wall'}
 
 def actor_state(frame):
     f=int(frame)
@@ -129,6 +182,31 @@ def _gait(d,start,end):
             for fc in ob.data.shape_keys.animation_data.action.fcurves:
                 for kp in fc.keyframe_points:kp.interpolation='LINEAR'
 
+def _authored_actor_bounds(d):
+    """Native cubic silhouette bounds, excluding held broom geometry.
+
+    Uses actual curve samples after group transforms, never curve-handle
+    boxes or source-image segmentation. This calibrates a designed body to
+    the manually observed full-body rectangle; occlusion stays in the scene.
+    """
+    bpy.context.view_layer.update();inv=d.root.matrix_world.inverted();points=[]
+    for ob in d.layers:
+        if ob.get('shape_role')!='flat authored fill':continue
+        name=str(ob.get('shape_label',ob.name)).lower()
+        held_part=any(t in name for t in ['sleeve','grip','fingers']) or ('hand' in name and 'handle' not in name)
+        if 'broom' in name and not held_part:continue
+        matrix=inv@ob.matrix_world
+        for sp in ob.data.splines:
+            bp=sp.bezier_points;n=len(bp)
+            for i in range(n if sp.use_cyclic_u else n-1):
+                a=bp[i];b=bp[(i+1)%n]
+                for j in range(9):
+                    t=j/8;v=(1-t)**3*a.co+3*(1-t)**2*t*a.handle_right+3*(1-t)*t*t*b.handle_left+t**3*b.co
+                    q=matrix@v;points.append((270+q.x/d.unit,480-q.y/d.unit))
+    if not points:raise ValueError('No actor contours for '+d.name)
+    xmin=min(p[0]for p in points);ymin=min(p[1]for p in points)
+    return [xmin,ymin,max(p[0]for p in points)-xmin,max(p[1]for p in points)-ymin]
+
 def _build_state(scene,key,start,end):
     f=scene.frame_current;depth=float(scene.camera.data.dof.focus_distance or 3.0)
     native_visibility=False
@@ -151,12 +229,17 @@ def _build_state(scene,key,start,end):
     elif key=='S09_FRONT':arts,_=front_185_199(scene);native_visibility=True
     elif key=='S11_KNEEL':arts=[jackpot_kneel(scene,depth,255)]
     elif key in WORK_BOXES:
-        mode={'S12_SWEEP_FRONT_A':'frontsweep','S12_SWEEP_BACK':'sweep','S12_SWEEP_FRONT_B':'frontsweep',
-              'S12_SWEEP_LOW':'lowsweep','S12_JUMP_READY':'jumpready',
-              'S12_JUMP':'jump','S12_LAND':'land','S12_PUSH_BACK_A':'pushback','S12_PUSH_CAR':'pushstand',
-              'S12_PUSH_FRONT':'push','S12_PUSH_BACK_B':'pushback','S12_WALL':'wallpush','S13_BEAM':'beam','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
-        d=worker_pose(scene,depth,mode,f);arts=[d]
-        if key.startswith('S12_SWEEP')or key=='S13_RUN':_gait(d,start,end)
+        mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beam','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
+        if key in S12_POSE_MODES or key in S13_FINISH_MODES:
+            d=worker_pose(scene,depth,mode,f,bbox=(0,0,200,380))
+            d.root['design_canvas_bbox']=_authored_actor_bounds(d)
+            d.root['reference_prop_cue']=S12_PROP_CUES.get(key,'S13 exact repair/slip/flash transition')
+            d.root['work_motion_basis']='Exact discrete source pose interval; no synthesized travel or idle gait'
+            if mode=='jump':d.root['airborne_ground_proxy']=[270,600]
+        else:d=worker_pose(scene,depth,mode,f)
+        arts=[d]
+        # Source holds the stride drawing359–361 and changes to the slip362.
+        # Do not synthesize an unrelated periodic gait over these two frames.
     elif key=='S14_DIALOGUE':arts=[friend_dialogue(scene,depth,391),hero_lean_remote(scene,depth,391)]
     elif key=='S15_REVERSE':
         back=rear_high_view(scene,depth,423)
@@ -199,6 +282,12 @@ def _pose_placement(d,key,f,override):
     dst=_lerp_rows(WORK_BOXES[key],f)if key in WORK_BOXES else None
     if 'source_bbox'in override:src=tuple(override['source_bbox'])
     if 'canvas_bbox'in override:dst=tuple(override['canvas_bbox'])
+    if key=='S03_REAR' and dst is not None:
+        # Source F36 close crop and F45 settled rear differ in more than the
+        # original nominal box. R01 comparison measures the smaller final
+        # head/shoulder width and head top at535 on the540px design canvas.
+        t=max(0.0,min(1.0,(250.0-dst[2])/(250.0-177.0)))
+        dst=tuple(a+(b-a)*t for a,b in zip((-113.,344.,250.,784.),(18.,531.,132.75,495.)))
     offset=tuple(override.get('offset_px',(0,0)));scale=tuple(override.get('scale_xy',(1,1)))
     if 'screen_offset'in override:offset=(override['screen_offset'][0]*540,override['screen_offset'][1]*960)
     return src,dst,offset,scale
@@ -208,6 +297,8 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
 
     `placement` is keyed by hero/friend, each optional entry accepts depth_m,
     canvas_bbox/source_bbox, offset_px, normalized screen_offset and scale_xy.
+    ground_surface_object optionally binds a grounded sole to one native mesh
+    with ground_clearance normal offset, excluding all other scene objects.
     Source canvas is540×960. World-depth placement is independent of renderer.
     Call on a COPY for force_stage='S08_PERFECT' auxiliary plates, and mute
     native visibility for that dedicated pass; the main film interval stays155–184.
@@ -227,15 +318,20 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
     for d in arts:
         actor=d.root['art_actor_id'];ov=(placement or {}).get(actor,{})
         src,dst,offset,scale=_pose_placement(d,key,frame,ov)
-        depth=ov.get('depth_m')
+        depth=ov.get('depth_m');surface_contact=None
         sole=d.root.get('sole_canvas_anchor')
         support=d.root.get('support_canvas_anchor')
         contact_anchor=support if support is not None else sole
         if depth is None and contact_anchor is not None and (support is not None or not d.root.get('airborne',False)):
             anchor=_remap_point(contact_anchor,src,dst)
             anchor=(270+(anchor[0]-270)*scale[0]+offset[0],480+(anchor[1]-480)*scale[1]+offset[1])
-            try:depth=ground_depth(scene,anchor,float(ov.get('ground_z',.005)))
-            except ValueError:depth=None
+            if ov.get('ground_surface_object'):
+                depth,surface_contact=surface_depth(scene,anchor,str(ov['ground_surface_object']),float(ov.get('ground_clearance',.005)))
+            else:
+                try:depth=ground_depth(scene,anchor,float(ov.get('ground_z',.005)))
+                except ValueError:depth=None
+        if depth is None and d.root.get('airborne_ground_proxy') is not None:
+            depth=ground_depth(scene,d.root['airborne_ground_proxy'],float(ov.get('ground_z',.005)))
         if depth is None:depth=float(scene.camera.data.dof.focus_distance or d.depth)
         if depth<=0:raise ValueError('Character depth must be positive')
         # The high-five uses its already-baked per-frame sole calibration and
@@ -255,7 +351,7 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         records.append({'actor':actor,'state':key,'drawing_root':d.root.name,'depth_m':float(depth),
                         'source_canvas_bbox':src,'target_canvas_bbox':dst,'native_curves':len(d.layers),
                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
-                        'contact_world_anchor':contact_world,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
+                        'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
                         'support_contact_kind':d.root.get('support_contact_kind',''),
                         'support_world_anchor':list(d.root.matrix_world@Vector(((support[0]-270)*d.unit,(480-support[1])*d.unit,0))) if support is not None else None})
     if bake:

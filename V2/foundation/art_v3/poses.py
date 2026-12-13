@@ -19,7 +19,7 @@ def _template(scene,kind,depth):
     rows=[]
     for ob in d.layers:
         if ob.parent!=d.groups.get(group):continue
-        rows.append({'name':ob.name[len(d.name)+1:].rsplit(' ',1)[0],
+        rows.append({'name':ob.get('shape_label',ob.name[len(d.name)+1:].rsplit(' ',1)[0]),
                      'path':ob['source_path'],'layer':float(ob['drawing_layer']),
                      'ink':ob['shape_role']=='ink stroke','color':ob.data.materials[0].name.removeprefix('V2_ART3_'),
                      'width':float(ob.data.bevel_depth)*2/d.unit})
@@ -98,7 +98,7 @@ def tools(d,group='body',pivot=(270,650)):
 def omit_joint_closing_ink(d,names):
     """The hidden cut across an arm's attachment is not a visible contour."""
     for name in names:
-        ob=next((o for o in d.layers if o.name==d.name+' '+name+' ink'),None)
+        ob=next((o for o in d.layers if o.get('shape_role')=='ink stroke' and (o.get('shape_label')==name or o.name==d.name+' '+name+' ink')),None)
         if not ob:continue
         path=ob['source_path'].rstrip().removesuffix('Z').rstrip()
         width=ob.data.bevel_depth*2/d.unit;layer=ob['drawing_layer'];group=ob.parent
@@ -175,8 +175,8 @@ def jackpot_kneel(scene,depth,frame=255):
     line('folded right hip crease','M 240 706 C 247 696 255 692 272 694',3,2)
     s('kneel long torso','M 179 503 C 194 496 214 494 235 496 C 256 495 278 499 292 510 L 307 543 L 289 611 L 282 663 C 269 690 218 704 190 677 L 178 585 L 158 540 Z','red_shade',4,6)
     s('kneel torso red light','M 180 507 C 195 503 210 504 225 510 L 248 564 C 237 596 235 635 239 687 C 220 689 201 685 194 673 L 183 583 L 166 542 Z','red',5)
-    s('kneel right bent sleeve','M 287 508 C 309 499 319 491 327 481 L 315 447 L 341 439 C 355 466 367 494 376 518 C 383 536 371 543 353 546 L 293 563 L 276 537 Z','red_shade',6,6)
-    s('kneel right sleeve light','M 326 484 L 320 455 L 339 448 C 350 476 360 499 366 519 C 368 530 356 535 344 535 L 308 542 L 299 523 Z','red',7)
+    s('kneel right bent sleeve','M 287 508 C 309 499 319 491 327 481 L 292 447 L 318 439 C 337 466 367 494 376 518 C 383 536 371 543 353 546 L 293 563 L 276 537 Z','red_shade',6,6)
+    s('kneel right sleeve light','M 326 484 L 297 455 L 316 448 C 335 476 360 499 366 519 C 368 530 356 535 344 535 L 308 542 L 299 523 Z','red',7)
     s('kneel left continuous raised sleeve','M 172 504 L 165 488 L 164 467 L 182 451 L 199 464 L 178 507 L 149 557 C 137 578 115 582 98 572 C 85 566 84 550 94 536 L 129 488 L 153 480 Z','red_shade',6,7)
     s('kneel left sleeve light','M 169 470 L 183 458 L 192 467 L 171 505 L 140 551 C 130 565 113 573 102 565 C 92 560 98 548 104 540 L 135 494 L 152 489 Z','red',7)
     collar(d,(179,497,112,67),12)
@@ -186,6 +186,14 @@ def jackpot_kneel(scene,depth,frame=255):
     line('left palm thumb fold','M 188 446 C 195 432 205 424 215 421',43,1.4)
     s('right temple palm and fingers','M 301 396 C 304 392 307 396 310 402 L 318 416 L 309 397 C 308 392 313 392 316 397 L 330 419 C 337 431 339 441 335 448 C 329 456 320 456 312 450 L 300 432 L 298 419 L 308 426 L 299 408 C 297 403 300 401 303 405 L 315 421 Z','skin',42,3)
     line('right palm crease','M 311 421 L 326 437',43,1.4)
+    for ob in d.layers:
+        if not any(n in ob.get('shape_label',ob.name) for n in ['right temple palm','right palm crease']):continue
+        px,py=ob.parent['drawing_pivot']
+        for sp in ob.data.splines:
+            for pt in sp.bezier_points:
+                for attr in ['co','handle_left','handle_right']:
+                    co=getattr(pt,attr).copy();co.x-=23*d.unit;setattr(pt,attr,co)
+        ob['source_path']=transform_path(ob['source_path'],lambda a,b:(a-23,b))
     omit_joint_closing_ink(d,['kneel left continuous raised sleeve','kneel right bent sleeve'])
     d.root['sole_canvas_anchor']=[216,836];d.root['ground_contact_kind']='left knee';d.root['authored_layer_count']=len(d.layers);return d
 
@@ -202,8 +210,11 @@ def remap_drawing(d,source_box,target_box):
                     setattr(pt,attr,((nx-px)*d.unit,(py-ny)*d.unit,co.z))
         ob['source_path']=transform_path(ob['source_path'],lambda x,y:(bx+(x-ax)*sx,by+(y-ay)*sy))
         if ob['shape_role']=='ink stroke':ob.data.bevel_depth*=math.sqrt(abs(sx*sy))
-    if 'sole_canvas_anchor'in d.root:
-        x,y=d.root['sole_canvas_anchor'];d.root['sole_canvas_anchor']=[bx+(x-ax)*sx,by+(y-ay)*sy]
+    for name in ['sole_canvas_anchor','support_canvas_anchor']:
+        if name in d.root:
+            x,y=d.root[name];d.root[name]=[bx+(x-ax)*sx,by+(y-ay)*sy]
+    if 'grip_canvas_anchors' in d.root:
+        old=list(d.root['grip_canvas_anchors']);d.root['grip_canvas_anchors']=[v for i in range(0,len(old),2) for v in (bx+(old[i]-ax)*sx,by+(old[i+1]-ay)*sy)]
     return d
 
 def rear_hero(scene,depth,frame=45,small=True,work=False):
@@ -231,6 +242,28 @@ def rear_hero(scene,depth,frame=45,small=True,work=False):
         s('rear left side sleeve','M 201 565 C 176 578 169 608 166 647 L 163 853 C 177 880 204 884 224 866 L 231 644 Z','red',20,6)
         s('rear relaxed hand','M 372 882 L 399 878 L 393 909 L 372 917 L 362 904 Z','skin',21,3)
     d.root['sole_canvas_anchor']=[270,1262]
+    if 1<=frame<=11 or 36<=frame<=53:
+        # R01 exposed that the source close rear view has a shorter head and
+        # waist than S05. Keep the S05 contour and calibrate this view's actual
+        # control points separately; never use an object squash as a head turn.
+        rows=[(320,330),(553,487.5),(917,781.5),(1267,1085)]
+        def yy(v):
+            pair=next(((a,b)for a,b in zip(rows,rows[1:])if a[0]<=v<=b[0]),(rows[0],rows[1])if v<320 else(rows[-2],rows[-1]))
+            a,b=pair;return a[1]+(v-a[0])*(b[1]-a[1])/(b[0]-a[0])
+        for ob in d.layers:
+            label=ob.get('shape_label',ob.name)
+            is_head=any(n in label for n in ['hair','crown','lower head','visible ear'])
+            factor=(1.0 if is_head else 1.2) if 36<=frame<=53 else (1.13 if is_head else .92)
+            fn=lambda a,b:(270+(a-270)*factor,yy(b))
+            px,py=ob.parent['drawing_pivot']
+            for sp in ob.data.splines:
+                for pt in sp.bezier_points:
+                    for attr in ['co','handle_left','handle_right']:
+                        co=getattr(pt,attr).copy();q=fn(co.x/d.unit+px,py-co.y/d.unit)
+                        setattr(pt,attr,((q[0]-px)*d.unit,(py-q[1])*d.unit,co.z))
+            ob['source_path']=transform_path(ob['source_path'],fn)
+        d.root['sole_canvas_anchor']=[270,yy(1262)]
+        d.root['rear_view_calibration']='S01/S03 independently calibrated from R01; S03 close-to-wide placement narrows after pullback; S05 retained'
     d.root['head_view']='rear_threequarter'
     box=(15,548,177,495)if small else(-113,344,250,784)
     # Same nominal API box as the inherited S03 camera pullback; actual legs
@@ -265,7 +298,19 @@ def rear_high_view(scene,depth,frame=423):
     line('high rear ear fold','M 137 515 C 134 518 134 524 136 526',19,.65)
     s('high rear hood opening','M 90 540 C 103 538 111 544 121 547 L 140 540 L 148 555 C 140 565 126 573 111 568 L 99 561 Z','red_shade',20,2.3)
     s('high rear folded hood','M 90 543 C 101 543 107 550 119 553 L 137 546 L 142 554 C 134 563 123 566 112 563 L 100 556 Z','red',21)
-    d.root['sole_canvas_anchor']=[174,751]
+    # Exact R01/source comparison: head aligns, but shoes need to finish near
+    # y725 instead of751. Shorten only the exposed lower legs in this high view.
+    for ob in d.layers:
+        if not any(n in ob.get('shape_label',ob.name) for n in ['trouser','shoe']):continue
+        def project(a,b):return a,650+(b-650)*.74 if b>650 else b
+        px,py=ob.parent['drawing_pivot']
+        for sp in ob.data.splines:
+            for pt in sp.bezier_points:
+                for attr in ['co','handle_left','handle_right']:
+                    co=getattr(pt,attr).copy();q=project(co.x/d.unit+px,py-co.y/d.unit)
+                    setattr(pt,attr,((q[0]-px)*d.unit,(py-q[1])*d.unit,co.z))
+        ob['source_path']=transform_path(ob['source_path'],project)
+    d.root['sole_canvas_anchor']=[174,724.74]
     d.root['ground_contact_kind']='foreshortened near shoe'
     d.root['head_view']='rear_right_high'
     d.root['pose_basis']='Dedicated high-view contours, side ear and foreshortened knees; source F423/F428'
@@ -277,14 +322,18 @@ def friend_head(d,bbox,expression='talk',layer=35):
     def s(n,p,c,l=0,ink=0):return d.shape(n,transform_path(p,fn),c,layer+l,'friend head',pivot,outline=ink*w/160)
     def ln(n,p,l=0,width=2):return d.stroke(n,transform_path(p,fn),layer+l,width*w/160,'friend head',pivot)
     s('friend connected neck','M 46 143 L 132 139 L 131 177 L 96 189 L 51 177 Z','tan',0,4)
-    s('friend cheek jaw','M 15 65 C 17 42 34 27 63 27 L 139 32 L 149 69 L 143 105 L 153 111 L 148 126 L 140 130 C 134 155 112 171 88 176 C 57 174 36 157 25 137 L 14 131 C 3 132 0 119 3 110 L 16 109 Z','tan',1,4)
+    s('friend cheek jaw','M 15 65 C 17 42 34 27 63 27 L 139 32 L 149 69 L 142 104 C 145 108 153 111 153 116 C 152 123 146 127 140 128 C 134 151 120 163 102 170 C 88 176 67 171 54 160 C 38 152 28 139 25 130 L 14 131 C 3 132 0 119 3 110 L 16 109 Z','tan',1,4)
     s('friend rounded haircut','M 14 90 C 10 68 7 45 15 28 C 28 4 54 3 81 5 C 111 7 138 8 149 25 C 157 39 154 64 150 78 L 140 84 L 135 65 C 114 70 92 66 70 60 C 54 57 48 68 43 78 C 36 87 24 87 14 87 Z','friend_hair',2,5)
+    s('friend near cheek soft plane','M 22 75 C 37 64 54 66 68 73 L 66 116 C 70 137 89 153 108 159 L 100 168 C 85 172 68 169 54 160 C 38 151 28 137 25 128 L 19 119 Z','tan_lit',1.2)
+    s('friend far jaw soft plane','M 121 134 C 130 132 136 133 140 135 C 133 150 119 161 104 168 L 99 164 C 112 156 118 147 121 134 Z','tan_shade',1.3)
     s('friend hair warm plane','M 35 15 C 61 7 105 13 126 19 C 98 16 82 22 68 35 L 46 62 L 41 75 C 35 81 26 83 17 82 C 13 55 15 24 35 15 Z','hair',3)
     s('friend talking left brow','M 66 99 C 81 94 98 98 112 106 L 111 113 C 95 109 81 106 66 106 Z','ink',4)
-    s('friend far talking brow','M 131 107 L 146 103 L 145 112 L 133 115 Z','ink',4)
+    s('friend far talking brow','M 139 108 L 147 105 L 146 111 L 140 114 Z','ink',4)
     s('friend pinched near eye','M 66 115 C 81 111 100 115 111 121 C 97 120 90 122 83 125 L 67 124 L 76 119 Z','ink',5)
-    s('friend far closed eye','M 132 120 L 145 118 L 144 125 L 132 126 Z','ink',5)
-    ln('friend small nose','M 128 119 L 124 134 L 135 136',6,1.4)
+    s('friend far closed eye','M 140 118 L 147 117 L 146 123 L 140 124 Z','ink',5)
+    s('friend near pupil turned right','M 97 117 C 103 117 109 120 109 124 C 104 129 97 127 95 124 Z','ink',5.2)
+    ln('friend small nose','M 132 105 C 131 112 136 117 144 117',6,1.1)
+    ln('friend nostril','M 141 124 L 147 122',6.1,1.1)
     s('friend speaking grin','M 84 143 C 100 141 115 148 134 143 C 138 158 126 167 109 164 C 96 162 86 154 84 148 Z','ink',7)
     s('friend speaking tooth','M 88 146 C 102 146 118 151 132 147 C 129 156 111 158 98 152 Z','white',8)
     return d.groups['friend head']
@@ -337,7 +386,7 @@ def hero_lean_remote(scene,depth,frame=391,remote=False):
     s('lean near hanging sleeve','M 477 549 C 499 558 510 587 513 617 L 517 769 C 510 791 492 798 477 783 L 465 650 L 453 598 Z','red_shade',7,6)
     s('lean near sleeve light','M 484 557 C 502 576 504 604 506 636 L 510 770 C 506 784 496 791 484 782 L 477 654 L 465 600 Z','red',8)
     s('lean near hand at pocket','M 472 767 L 490 784 L 480 794 L 467 786 L 459 779 Z','skin',9,3)
-    collar(d,(363,524,120,66),15);head(d,'threequarter',(357,407,119,148),'calm')
+    collar(d,(363,524,120,66),15);head(d,'threequarter',(345,407 if remote else 403,143,160 if remote else 155),'calm')
     d.root['sole_canvas_anchor']=[445,1030]
     d.root['ground_contact_kind']='standing sole beyond medium crop'
     if remote:
@@ -346,7 +395,7 @@ def hero_lean_remote(scene,depth,frame=391,remote=False):
         d.root['sole_canvas_anchor']=[446,1043]
         # Larger three-quarter body for433–445, then a dedicated continuous
         # sleeve/palm/remote pose. It is not a scaled old front puppet.
-        remap_drawing(d,(331,407,186,613),(306,298,238,782))
+        remap_drawing(d,(331,407,186,613),(306,298,238,925))
         for ob in list(d.layers):
             if any(n in ob.name for n in ['lean far sleeve','lean far fingers']):
                 d.layers.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
@@ -398,11 +447,20 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
               'lowsweep':(430,444,104,234),'jumpready':(70,445,72,165),'jump':(225,381,75,89),
               'land':(244,477,70,125),'pushback':(432,507,57,130),'wallpush':(18,459,47,105),
               'pushstand':(-27,437,179,234),'push':(326,495,44,72),'hang':(204,373,37,67),'repair':(269,467,27,51),'beam':(168,255,60,112),'beamcrouch':(202,211,45,74),'repairkneel':(220,487,28,55),'run':(175,467,25,61)}
+    for extra in ['backsweeplow','rearraise','kneelwork','sidepush','sidework','sideworkright','frontkneel','wallleft','wallright','sidelean','landlow','runright','slip','fallflat']:
+        defaults[extra]=(200,440,60,130)
     box=bbox or defaults[pose];x,y,w,h=box;fn=lambda a,b:(x+a*w/200,y+b*h/380)
-    d=new_drawing(scene,'HERO WORK '+pose.upper(),frame,depth)
-    def s(n,p,c,l,ink=0,group='work body'):return d.shape(n,transform_path(p,fn),c,l,group,fn(100,220),outline=ink*math.sqrt(w*h/(200*380)))
+    d=new_drawing(scene,'HERO WORK '+pose.upper()+' '+str(frame),frame,depth)
+    def s(n,p,c,l,ink=0,group='work body'):
+        if pose=='kneelwork' and group=='work legs':
+            p=transform_path(p,lambda a,b:(a,230+(b-230)*1.35 if b>230 else b))
+        if pose=='kneelwork' and ('back crown' in n or 'kneeling nape' in n):
+            p=transform_path(p,lambda a,b:(105+(a-105)*1.25,b))
+        if pose=='land' and n.startswith(('landing left','landing retained')):
+            p=transform_path(p,lambda a,b:(a,b-75*(1-max(0,min(1,(b-30)/75)))))
+        return d.shape(n,transform_path(p,fn),c,l,group,fn(100,220),outline=ink*math.sqrt(w*h/(200*380)))
     def line(n,p,l,ink=2,group='work body'):return d.stroke(n,transform_path(p,fn),l,ink*math.sqrt(w*h/(200*380)),group,fn(100,220))
-    if pose in {'sweep','frontsweep','jumpready','run','land','pushback','wallpush'}:
+    if pose in {'sweep','frontsweep','jumpready','run','land','landlow','pushback','wallpush','backsweeplow','wallleft','wallright'}:
         s('work left bent trouser','M 65 224 L 106 229 L 98 285 C 80 301 66 315 64 340 L 59 365 C 46 375 27 370 22 359 L 30 319 C 36 290 48 257 65 224 Z','grey',1,5,'work legs')
         s('work right bent trouser','M 104 229 L 145 228 L 145 295 L 139 364 C 129 375 111 375 99 364 L 101 301 L 96 277 Z','grey',2,5,'work legs')
         s('work left shoe','M 23 358 C 34 364 47 367 59 364 L 62 375 C 47 382 30 382 18 376 Z','shoe',3,3,'work legs')
@@ -435,7 +493,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
                     d.layers.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
             s('front work hood','M 67 95 C 79 84 97 82 116 86 L 145 96 L 136 122 L 104 137 L 77 123 Z','red',9,3)
             s('front work throat','M 83 95 L 107 110 L 133 96 L 120 122 L 104 131 Z','red_shade',10)
-            p=fn(66,1);head(d,'threequarter',(p[0],p[1],w*.47,h*.27),'calm')
+            p=fn(66,1);head(d,'threequarter',(p[0],p[1],h*.175,h*.27),'calm')
             s('front broom upright sleeve','M 72 113 C 56 116 48 137 49 154 L 36 141 L 39 113 L 58 110 L 64 139 L 80 132 Z','red',11,4,'work arms')
             s('front broom high gripping hand','M 39 113 L 32 103 C 30 95 37 90 44 94 L 50 104 L 59 107 L 58 120 L 49 124 Z','skin',14,2.5,'work arms')
             s('front broom across chest sleeve','M 137 116 C 150 123 156 145 149 160 C 130 181 101 192 73 191 L 68 171 L 114 153 L 118 132 Z','red_shade',11,4,'work arms')
@@ -457,7 +515,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
                 s('ready broom brush block','M 140 -139 L 176 -127 L 177 -106 L 145 -114 Z','hair_lit',13,1)
                 s('ready broom bristles','M 141 -136 L 174 -125 L 173 -113 L 145 -119 Z','grey_lit',14,.8)
                 d.root['grip_canvas_anchors']=[*fn(171,61)]
-        elif pose in {'land','pushback','wallpush'}:
+        elif pose in {'land','landlow','pushback','wallpush'}:
             for ob in list(d.layers):
                 if any(n in ob.name for n in ['work raised continuous','work raised gripping','run lower pumping','run lower fist']):
                     d.layers.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
@@ -470,7 +528,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
                 s('back kneel folded left shoe','M 34 298 C 46 311 63 313 77 307 L 83 320 C 69 330 47 327 30 315 Z','shoe',3,3,'work legs')
                 s('back kneel folded right shoe','M 120 302 L 152 294 L 157 308 C 153 320 135 324 124 316 Z','shoe',3,3,'work legs')
                 d.root['sole_canvas_anchor']=fn(93,327)
-            if pose=='land':
+            if pose in {'land','landlow'}:
                 s('landing left raised reach','M 71 106 C 57 92 43 78 28 60 L 2 25 L 15 11 L 48 45 L 84 76 L 97 104 Z','red',11,4,'work arms')
                 s('landing left contact fingers','M 2 25 L -5 13 C -5 5 3 0 8 6 L 18 16 L 14 28 Z','skin',14,2.4,'work arms')
                 s('landing hanging far sleeve','M 138 106 C 151 118 154 144 154 162 L 158 227 L 144 236 L 132 216 L 130 149 Z','red',11,4,'work arms')
@@ -478,13 +536,32 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
                 s('landing retained broom handle','M 3 14 L -45 -167 L -40 -169 L 8 13 Z','shoe_shade',12,.8)
                 s('landing retained broom brush','M -66 -184 L -35 -194 L -25 -171 L -57 -160 Z','hair_lit',13,1)
                 s('landing retained broom bristles','M -63 -180 L -34 -190 L -29 -176 L -57 -166 Z','grey_lit',14,.7)
-                d.root['grip_canvas_anchors']=[*fn(5,15)]
+                d.root['grip_canvas_anchors']=[*fn(5,-60 if pose=='land' else 15)]
             else:
                 s('back push left straight sleeve','M 66 107 C 55 115 45 136 45 157 L 17 146 L 8 165 L 47 181 C 63 179 73 166 78 148 Z','red',11,4,'work arms')
                 s('back push left contact hand','M 9 146 L -4 139 L -10 147 L -6 160 L 9 166 L 18 156 Z','skin',14,2,'work arms')
                 s('back push right straight sleeve','M 137 105 C 152 108 162 126 164 146 L 187 144 L 191 165 L 160 177 C 146 173 136 159 130 144 Z','red',11,4,'work arms')
                 s('back push right contact hand','M 186 144 L 198 138 L 204 148 L 200 162 L 188 166 Z','skin',14,2,'work arms')
                 d.root['grip_canvas_anchors']=[*fn(0,152),*fn(199,151)]
+        if pose in {'backsweeplow','wallleft','wallright'}:
+            for ob in list(d.layers):
+                if any(n in ob.name for n in ['work raised continuous','work raised gripping','run lower pumping','run lower fist']):
+                    d.layers.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
+            if pose=='backsweeplow':
+                s('back low near sleeve','M 135 109 C 154 118 166 138 165 161 L 150 196 L 130 191 L 140 159 L 120 132 Z','red',10,4,'work arms')
+                s('back low near grip','M 132 188 L 149 193 L 151 206 L 140 213 L 128 204 Z','skin',14,2,'work arms')
+                s('back low far sleeve','M 64 108 C 48 117 45 140 50 159 L 72 185 L 88 174 L 75 147 L 84 119 Z','red_shade',11,4,'work arms')
+                s('back low far grip','M 72 178 L 86 173 L 96 184 L 91 195 L 80 195 Z','skin',14,2,'work arms')
+                s('back low broom shaft','M 84 186 L 270 332 L 266 337 L 80 191 Z','shoe_shade',13,.8)
+                s('back low broom brush','M 251 316 L 280 341 L 269 355 L 241 330 Z','grey_lit',14,.8)
+                d.root['grip_canvas_anchors']=[*fn(85,186),*fn(140,200)]
+            else:
+                s('wall far forward sleeve','M 132 109 C 119 113 103 123 88 133 L 43 116 L 34 133 L 83 156 C 101 159 125 144 145 130 Z','red_shade',10,4,'work arms')
+                s('wall far flat palm','M 35 114 L 24 107 L 17 113 L 21 131 L 35 137 L 45 125 Z','skin',14,2,'work arms')
+                s('wall near forward sleeve','M 65 107 C 49 115 44 136 46 153 L 18 147 L 10 164 L 48 177 C 65 178 79 156 82 133 Z','red',11,4,'work arms')
+                s('wall near flat palm','M 11 146 L 2 139 L -5 144 L -3 159 L 9 168 L 18 156 Z','skin',14,2,'work arms')
+                s('wall side visible ear','M 67 54 C 60 50 57 57 60 65 L 69 73 L 73 63 Z','skin',15,1.5)
+                d.root['grip_canvas_anchors']=[*fn(28,122),*fn(7,154)]
     elif pose=='lowsweep':
         # Source281–283 is a separate bent, downward sweep drawing. This
         # deliberate pose is not the upright263 contour with a rotated stick.
@@ -532,7 +609,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
         s('push far continuous sleeve','M 76 143 C 62 149 60 172 65 192 L 110 230 L 125 219 L 91 180 L 94 151 Z','red',7,4,'work arms')
         s('push far object palm','M 111 219 L 125 220 L 141 236 L 137 245 L 127 240 L 115 234 Z','skin',12,2.5,'work arms')
         s('push connected neck','M 89 104 L 130 104 L 133 132 L 111 140 L 91 127 Z','skin',3.5,3)
-        p=fn(38,5);head(d,'threequarter',(p[0],p[1],h*.27,h*.34),'calm',view='left3_high')
+        p=fn(38,5);head(d,'threequarter',(p[0],p[1],h*.24,h*.34),'calm',view='left3_high')
         d.root['grip_canvas_anchors']=[*fn(186,245),*fn(133,239)];d.root['sole_canvas_anchor']=fn(100,328)
         if pose=='pushstand':
             for ob in list(d.layers):
@@ -551,7 +628,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
             s('car push far palm','M 2 205 L -11 210 L -19 222 L -14 228 L -2 221 L 11 221 Z','skin',12,2.5,'work arms')
             d.root['grip_canvas_anchors']=[*fn(5,243),*fn(-8,219)]
             d.root['sole_canvas_anchor']=fn(110,380)
-    elif pose in {'repair','beam'}:
+    elif pose in {'repair','beam','rearraise'}:
         s('repair left trouser','M 66 220 L 102 226 L 95 357 L 58 358 Z','grey',1,4,'work legs')
         s('repair right trouser','M 102 226 L 140 218 L 145 355 L 108 360 Z','grey',2,4,'work legs')
         s('repair left shoe','M 58 351 L 95 352 L 96 372 C 81 380 62 378 51 371 Z','shoe',3,3,'work legs')
@@ -565,6 +642,11 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
             s('beam left relaxed fingers','M 48 217 L 64 217 L 65 237 L 57 248 L 48 242 Z','skin',12,2,'work arms')
             s('beam right relaxed sleeve','M 135 106 C 151 114 156 137 153 161 L 151 220 L 132 223 L 127 148 L 116 121 Z','red',10,4,'work arms')
             s('beam right relaxed fingers','M 133 217 L 150 217 L 150 237 L 143 247 L 134 241 Z','skin',12,2,'work arms')
+        elif pose=='rearraise':
+            s('rear raised left sleeve','M 65 107 L 38 135 L 20 93 L 2 102 C 7 129 20 158 33 166 C 49 170 69 146 83 129 Z','red_shade',10,4,'work arms')
+            s('rear raised left palm','M 4 105 L -1 93 L 5 85 L 17 89 L 23 102 Z','skin',12,2,'work arms')
+            s('rear raised right sleeve','M 136 105 L 164 133 L 181 93 L 199 102 C 194 129 183 156 169 164 C 154 168 137 146 121 128 Z','red',10,4,'work arms')
+            s('rear raised right palm','M 181 102 L 182 88 L 193 85 L 201 94 L 197 107 Z','skin',12,2,'work arms')
         else:
             s('repair left raised sleeve','M 66 109 L 36 93 L 32 52 L 52 48 L 59 80 L 80 92 Z','red_shade',10,4,'work arms')
             s('repair left contact palm','M 32 54 L 27 43 L 30 31 L 42 29 L 51 37 L 53 51 Z','skin',12,2,'work arms')
@@ -572,8 +654,8 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
             s('repair right contact palm','M 145 51 L 143 40 L 150 29 L 162 30 L 170 43 L 166 56 Z','skin',12,2,'work arms')
         s('repair rear hood','M 69 91 C 88 87 115 88 134 92 L 140 108 C 119 120 88 120 66 108 Z','red',15,3)
         d.root['sole_canvas_anchor']=fn(103,378)
-        d.root['grip_canvas_anchors']=[*fn(40,36),*fn(158,36)]
-    elif pose in {'beamcrouch','repairkneel'}:
+        d.root['grip_canvas_anchors']=[] if pose=='beam' else([*fn(11,95),*fn(191,95)] if pose=='rearraise' else [*fn(40,36),*fn(158,36)])
+    elif pose in {'beamcrouch','repairkneel','kneelwork','frontkneel'}:
         # Separate folded silhouette: hips, knees and shoes remain one
         # continuous shape. The same authored pose is staged on a roof beam
         # at F338 and on the rear floor at F346–348; it is not a scaled stand.
@@ -586,6 +668,8 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
         s('repair kneeling short neck','M 89 61 L 126 61 L 127 93 L 91 104 L 82 85 Z','skin',7,2)
         if pose=='beamcrouch':
             hp=fn(81,3);head(d,'profile',(hp[0],hp[1],w*.35,h*.23),'original')
+        elif pose=='frontkneel':
+            hp=fn(57,0);head(d,'threequarter',(hp[0],hp[1],h*.22,h*.28),'calm',view='left3_high')
         else:
             s('repair kneeling back crown','M 71 29 L 85 3 L 120 2 L 139 26 L 135 65 C 116 78 91 77 76 65 Z','hair',8,3)
             s('repair kneeling nape','M 77 62 C 94 69 117 70 135 63 L 129 84 C 112 91 91 87 81 80 Z','skin',9,2)
@@ -594,9 +678,81 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
         s('repair kneeling near sleeve','M 130 108 C 148 117 157 137 159 160 L 160 213 L 141 218 L 137 164 L 116 128 Z','red',11,4,'work arms')
         s('repair kneeling near grip','M 143 213 L 158 211 L 164 227 L 156 236 L 145 231 Z','skin',13,2,'work arms')
         s('repair kneeling hood','M 77 88 C 92 81 115 83 132 89 L 140 104 C 122 117 99 119 81 109 Z','red',14,3)
-        d.root['sole_canvas_anchor']=fn(97,323)
+        d.root['sole_canvas_anchor']=fn(97,355.55 if pose=='kneelwork' else 323)
         d.root['grip_canvas_anchors']=[*fn(81,223),*fn(152,226)]
         d.root['ground_contact_kind']='folded knees and shoes'
+    elif pose in {'sidepush','sidework','sideworkright','sidelean'}:
+        s('profile work far trouser','M 94 220 L 119 225 L 117 290 L 102 359 L 81 357 L 88 288 Z','grey',1,4,'work legs')
+        s('profile work near trouser','M 117 226 L 145 220 L 151 284 L 154 359 L 128 364 L 119 294 L 108 266 Z','grey',2,4,'work legs')
+        s('profile work far shoe','M 83 350 L 105 354 L 105 372 C 92 382 70 379 64 371 L 68 360 Z','shoe',3,3,'work legs')
+        s('profile work near shoe','M 129 354 L 153 352 L 162 370 C 151 382 128 384 116 375 L 117 365 Z','shoe',3,3,'work legs')
+        s('profile work connected neck','M 96 66 L 123 65 L 129 108 L 100 113 L 89 89 Z','skin',4,2.5)
+        s('profile work turned torso','M 96 98 C 109 90 131 93 140 104 L 150 145 L 148 224 C 133 239 111 241 92 229 L 82 171 L 82 121 Z','red_shade',5,4)
+        s('profile work torso light','M 99 101 C 111 97 122 101 128 112 L 133 224 C 122 233 107 233 97 226 L 88 171 L 88 121 Z','red',6)
+        hp=fn(136,0);head(d,'profile',(hp[0],hp[1],-w*.35,h*.23),'original')
+        s('profile work turned hood','M 93 92 L 120 93 L 141 101 L 145 119 C 129 130 109 127 93 116 L 85 106 Z','red',8,3)
+        if pose in {'sidework','sideworkright'}:
+            s('profile work raised far sleeve','M 99 109 C 89 115 74 122 61 117 L 47 87 L 30 96 L 48 140 C 63 147 85 137 105 130 Z','red_shade',9,4,'work arms')
+            s('profile work high grasp','M 32 97 L 23 91 L 23 80 L 34 76 L 46 86 L 49 96 Z','skin',14,2,'work arms')
+            grips=(35,88,43,165)
+        else:
+            s('profile push far sleeve','M 96 108 C 82 118 65 131 50 133 L 15 130 L 12 149 L 52 153 C 71 148 89 138 105 129 Z','red_shade',9,4,'work arms')
+            s('profile push far palm','M 15 130 L 2 127 L -6 133 L -4 145 L 12 152 L 20 141 Z','skin',14,2,'work arms')
+            grips=(7,139,43,165)
+        if pose=='sidelean':
+            s('profile lean hanging near sleeve','M 138 107 C 151 116 159 136 159 160 L 161 217 L 145 222 L 138 166 L 125 130 Z','red',10,4,'work arms')
+            s('profile lean relaxed near palm','M 145 216 L 160 214 L 165 231 L 158 240 L 148 234 Z','skin',14,2,'work arms')
+            grips=(7,139)
+        else:
+            s('profile work bent near sleeve','M 135 109 C 145 121 146 143 139 162 C 120 174 91 180 65 178 L 37 176 L 35 158 L 67 157 L 115 147 L 118 123 Z','red',10,4,'work arms')
+            s('profile work near holding palm','M 36 157 L 24 154 L 16 162 L 22 173 L 36 180 L 45 170 Z','skin',14,2,'work arms')
+        d.root['grip_canvas_anchors']=[v for i in range(0,len(grips),2) for v in fn(grips[i],grips[i+1])]
+        d.root['sole_canvas_anchor']=fn(113,380)
+    elif pose in {'runright','slip'}:
+        # Source359–360 is a right-facing stride,361–362 a separate back-leaning
+        # slip drawing. A rear-view idle walk cannot represent either action.
+        if pose=='runright':
+            s('stride far bent leg','M 91 220 L 121 238 L 85 288 L 39 302 L 34 347 L 10 346 L 7 297 C 10 277 35 270 59 264 Z','grey',1,4,'work legs')
+            s('stride near planted leg','M 119 226 L 149 236 L 164 296 L 176 355 L 149 362 L 126 307 L 94 284 Z','grey',2,4,'work legs')
+            s('stride far shoe','M 7 337 L 34 343 L 36 358 L 16 364 L 0 354 Z','shoe',3,3,'work legs')
+            s('stride near shoe','M 148 350 L 176 347 L 194 361 L 190 376 L 147 378 Z','shoe',3,3,'work legs')
+            s('stride leaning torso','M 82 105 L 128 104 L 139 142 L 132 217 L 152 238 L 108 257 L 82 220 L 68 158 Z','red_shade',5,4)
+            s('stride torso light','M 88 112 L 120 110 L 127 146 L 119 213 L 138 239 L 111 250 L 90 217 L 77 156 Z','red',6)
+            s('stride trailing arm','M 86 115 C 72 108 49 106 31 108 L 9 111 L 8 132 L 42 128 L 81 139 Z','red',8,4,'work arms')
+            s('stride trailing palm','M 10 111 L -2 110 L -9 118 L -3 131 L 10 130 Z','skin',12,2,'work arms')
+            s('stride leading bent arm','M 125 123 L 142 158 L 161 141 L 178 158 L 150 184 C 141 189 132 184 126 175 L 109 143 Z','red',9,4,'work arms')
+            s('stride leading fist','M 160 142 L 157 132 L 164 125 L 178 133 L 183 145 L 176 158 Z','skin',13,2,'work arms')
+            hp=fn(107,18);head(d,'profile',(hp[0],hp[1],w*.40,h*.28),'original')
+            d.root['sole_canvas_anchor']=fn(169,378)
+        else:
+            s('slip far raised leg','M 115 220 L 142 224 L 179 270 L 196 307 L 176 323 L 145 282 L 111 258 Z','grey',1,4,'work legs')
+            s('slip near bent leg','M 104 220 L 128 242 L 105 292 L 91 314 L 120 349 L 103 373 L 69 345 C 56 332 61 316 72 302 L 88 266 Z','grey',2,4,'work legs')
+            s('slip raised shoe','M 177 310 L 196 300 L 210 315 L 204 328 L 183 339 L 172 329 Z','shoe',3,3,'work legs')
+            s('slip lower shoe','M 99 348 L 121 348 L 133 364 L 122 379 L 101 382 L 88 370 Z','shoe',3,3,'work legs')
+            s('slip backward torso','M 42 109 L 89 98 L 108 146 L 143 218 L 120 246 L 90 225 L 66 174 Z','red_shade',5,4)
+            s('slip chest plane','M 49 115 L 81 106 L 98 150 L 130 218 L 117 233 L 97 217 L 73 171 Z','red',6)
+            s('slip far lower arm','M 51 125 L 34 158 L 45 186 L 61 178 L 53 159 L 68 140 Z','red_shade',8,4,'work arms')
+            s('slip far palm','M 43 177 L 35 184 L 40 199 L 52 201 L 61 188 L 58 178 Z','skin',12,2,'work arms')
+            s('slip near forward arm','M 83 118 L 105 149 L 143 146 L 146 165 L 100 172 C 89 172 82 162 77 149 L 65 127 Z','red',9,4,'work arms')
+            s('slip near open palm','M 141 146 L 153 140 L 165 143 L 164 154 L 153 166 L 144 165 Z','skin',12,2,'work arms')
+            hp=fn(31,14);head(d,'profile',(hp[0],hp[1],w*.40,h*.27),'original')
+            d.root['sole_canvas_anchor']=fn(112,382)
+        d.root['grip_canvas_anchors']=[]
+    elif pose=='fallflat':
+        # Exact363 horizontal fall before364–365 white flash. Keep the contour
+        # in native geometry; the finish pipeline supplies the observed flash.
+        s('fallen far leg','M 197 48 L 259 42 L 347 24 L 355 45 L 275 66 L 214 77 Z','grey',1,3,'work legs')
+        s('fallen near straight leg','M 194 66 L 266 62 L 356 58 L 359 81 L 268 91 L 196 89 Z','grey',2,3,'work legs')
+        s('fallen far shoe','M 342 25 L 350 9 L 365 9 L 370 42 L 357 49 L 346 44 Z','shoe',3,2,'work legs')
+        s('fallen near shoe','M 353 57 L 362 34 L 377 35 L 379 83 L 357 87 Z','shoe',3,2,'work legs')
+        s('fallen red torso','M 62 45 C 85 34 120 35 150 43 L 203 48 L 207 86 L 146 91 L 93 83 L 64 78 Z','red',5,3)
+        s('fallen lower sleeve','M 84 66 L 120 77 L 128 100 L 111 109 L 100 89 L 75 86 Z','red_shade',8,3,'work arms')
+        s('fallen lower palm','M 111 103 L 121 98 L 135 106 L 130 117 L 118 118 Z','skin',12,1.5,'work arms')
+        s('fallen side neck','M 53 49 L 72 47 L 76 73 L 55 79 Z','skin',6,2)
+        s('fallen lowered face','M 28 42 L 52 42 L 61 55 L 67 69 L 59 80 L 45 87 L 26 76 Z','skin',10,2)
+        s('fallen side hair','M 12 31 L 28 23 L 49 28 L 56 44 L 44 54 L 42 69 L 30 76 L 14 67 Z','hair',11,2)
+        line('fallen downcast eye','M 47 65 L 53 66',12,1.4)
+        d.root['sole_canvas_anchor']=fn(130,118);d.root['ground_contact_kind']='fallen forearm/floor contact';d.root['grip_canvas_anchors']=[]
     elif pose=='hang':
         s('hang left leg','M 86 221 L 114 231 L 96 288 L 60 355 L 39 346 L 68 274 Z','grey',1,5,'work legs')
         s('hang right leg','M 112 227 L 144 222 L 147 278 L 130 354 L 105 350 L 113 282 Z','grey',2,5,'work legs')
@@ -610,6 +766,7 @@ def worker_pose(scene,depth,pose='sweep',frame=270,bbox=None):
         d.root['grip_canvas_anchors']=[*fn(109,4)];d.root['sole_canvas_anchor']=fn(85,370)
         d.root['support_canvas_anchor']=fn(109,4);d.root['support_contact_kind']='raised hand on roof beam'
     omit_joint_closing_ink(d,['work raised continuous sleeve','work lowered gripping sleeve','run lower pumping sleeve','jump reaching continuous sleeve','jump far reaching sleeve','push near continuous sleeve','push far continuous sleeve','hang overhead sleeve','hang side bent sleeve','front broom upright sleeve','front broom across chest sleeve','landing left raised reach','landing hanging far sleeve','back push left straight sleeve','back push right straight sleeve','car push long near sleeve','car push long far sleeve','low sweep far upper sleeve','low sweep near continuous sleeve','ready raised continuous sleeve','ready hanging left sleeve'])
+    if pose in {'wallright','sideworkright'}:remap_drawing(d,box,(x+w,y,-w,h))
     d.root['work_pose']=pose;d.root['airborne']=pose in {'jump','hang'};d.root['design_canvas_bbox']=box;d.root['authored_layer_count']=len(d.layers);return d
 
 def standing_pair(scene,depth,frame=516):

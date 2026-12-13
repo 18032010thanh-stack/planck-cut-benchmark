@@ -42,23 +42,23 @@ def hero_turn(d,bbox,expression='calm',view='left3',group='head',layer=30):
         return transform_path(p,lambda a,b:(a,b+eye_y))
     def fs(n,p,c,l=0):return sh(n,feature_path(p),c,l)
     if expression=='jackpot':
-        fs('far excited eyebrow','M 28 145 C 39 135 52 133 64 137 L 66 144 C 50 141 40 143 28 150 Z','ink',7)
-        fs('near excited eyebrow','M 104 141 C 125 132 145 136 164 149 C 145 142 127 142 109 148 Z','ink',7)
-        fs('far excited eye','M 30 158 C 41 154 56 155 67 160 L 65 180 C 54 187 42 185 32 182 Z','ink',8)
-        fs('near excited eye','M 104 158 C 120 152 142 153 157 158 C 158 172 155 181 146 184 L 112 183 C 104 176 102 167 104 158 Z','ink',8)
+        fs('far excited eyebrow','M 27 143 C 38 141 53 137 64 129 L 67 136 C 55 145 40 149 28 149 Z','ink',7)
+        fs('near excited eyebrow','M 104 132 C 122 139 143 140 164 140 L 164 148 C 142 150 120 145 104 138 Z','ink',7)
+        fs('far excited eye','M 30 161 C 42 157 55 158 66 162 L 64 177 C 55 182 43 181 33 178 Z','ink',8)
+        fs('near excited eye','M 104 162 C 120 158 140 158 156 162 C 157 173 152 178 143 180 L 113 179 C 107 174 104 168 104 162 Z','ink',8)
         # Gaze follows the intended turn, toward the reward at frame right.
         fs('far excited glint','M 37 161 C 44 157 51 159 51 165 C 50 172 43 174 39 170 C 35 168 34 164 37 161 Z','white',9)
         fs('near excited glint','M 110 159 C 120 155 130 158 129 166 C 128 173 118 177 113 171 C 107 167 106 162 110 159 Z','white',9)
     else:
         fs('far relaxed eyebrow','M 26 144 C 39 138 52 140 66 143 L 66 150 C 51 147 38 146 26 150 Z','ink',7)
         fs('near raised eyebrow','M 103 146 C 125 137 145 138 165 144 L 171 152 C 150 146 128 146 106 152 Z','ink',7)
-        fs('far weighted eyelid','M 28 161 C 40 158 55 160 67 164 C 64 168 58 170 53 169 C 44 176 34 174 30 170 Z','ink',8)
-        fs('near weighted eyelid','M 103 162 C 120 157 143 159 160 166 C 162 171 153 172 145 170 C 136 179 118 180 108 173 L 111 170 C 104 169 100 167 103 162 Z','ink',8)
+        fs('far weighted eyelid','M 24 161 C 35 158 49 160 60 164 C 55 167 49 168 44 166 C 41 175 30 176 26 169 Z','ink',8)
+        fs('near weighted eyelid','M 85 161 C 105 157 130 159 153 166 C 149 170 137 170 127 167 L 113 166 C 115 174 108 180 99 178 C 90 177 86 172 90 166 C 84 167 81 165 85 161 Z','ink',8)
         if expression=='speak':
             fs('near dismissive lower lash','M 133 172 C 142 178 155 184 165 190 C 151 186 139 183 127 183 Z','ink',8.5)
-    sh('nose warm bridge','M 85 163 C 82 176 74 189 70 197 C 78 202 87 202 96 199 L 98 205 C 86 209 73 206 65 200 C 70 190 76 174 78 165 Z','skin_shade',9)
-    ln('nose fine bridge','M 78 173 C 77 182 72 189 69 193',10,.9)
-    sh('nose underside','M 64 205 C 72 209 81 211 91 207 C 84 216 72 216 64 205 Z','ink',10)
+    sh('nose warm bridge','M 65 163 C 62 176 54 189 50 197 C 58 202 67 202 76 199 L 78 205 C 66 209 53 206 45 200 C 50 190 56 174 58 165 Z','skin_shade',9)
+    ln('nose fine bridge','M 58 173 C 57 182 52 189 49 193',10,.9)
+    sh('nose underside','M 44 205 C 52 209 61 211 71 207 C 64 216 52 216 44 205 Z','ink',10)
     if expression in {'speak','shrug'}:
         sh('speech mouth','M 53 225 C 68 220 87 224 101 225 C 113 225 124 221 134 225 C 140 235 130 246 116 249 C 94 254 69 248 59 240 Z','ink',11)
         sh('speech teeth','M 60 228 C 80 230 100 232 129 228 C 129 233 119 237 108 237 C 89 236 72 234 60 228 Z','white',12)
@@ -69,8 +69,8 @@ def hero_turn(d,bbox,expression='calm',view='left3',group='head',layer=30):
         ln('near smile dimple','M 125 229 C 127 224 129 225 130 229',11,1.8)
         ln('soft lower lip','M 80 248 C 92 246 103 248 112 251',12,1)
     else:
-        ln('calm smile','M 55 228 C 71 243 107 244 131 226',11,2.5)
-        ln('smile corner','M 130 226 C 130 222 135 222 135 227',11,1.7)
+        ln('calm smile','M 43 228 C 59 243 95 244 119 226',11,2.5)
+        ln('smile corner','M 118 226 C 118 222 123 222 123 227',11,1.7)
     d.root['head_view']=view
     d.root['head_view_method']='Authored contour view; near/far facial features and cheek planes. No frontal-card squash.'
     d.root['head_canvas_bbox']=list(bbox)

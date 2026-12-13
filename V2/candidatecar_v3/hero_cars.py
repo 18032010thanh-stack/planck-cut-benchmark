@@ -134,6 +134,7 @@ def correct_gtr(root,meshes):
     black=principled('V3 deep intake black',(.004,.005,.006),.15,.3)
     satin=principled('V3 graphite wheel metal',(.018,.020,.022),.88,.22)
     chrome=principled('V3 optical polished aluminium',(.63,.66,.69),.96,.13)
+    tail_reflector=principled('V4 unlit grey tail optical reflector',(.16,.17,.18),.86,.24)
     red=principled('V3 red painted lip',(.55,.004,.006),.22,.23)
     glass=principled('V3 clear optical lens',(.81,.86,.89),0,.055)
     gb=glass.node_tree.nodes.get('Principled BSDF');gb.inputs['Transmission Weight'].default_value=.98;gb.inputs['IOR'].default_value=1.46
@@ -149,7 +150,7 @@ def correct_gtr(root,meshes):
             n=slot.material.name
             if n=='r35_glass':slot.material=cab
             if 'headlightglass' in o.name or 'taillightglass' in o.name:slot.material=glass
-            if 'taillight_' in o.name:slot.material=chrome
+            if 'taillight_' in o.name:slot.material=tail_reflector
             if 'r35_wheel_05a' in o.name:slot.material=satin
     # Straighten front-wheel source assemblies around their measured rim axis.
     # The principal direction of least variance is the axle.  No guessed

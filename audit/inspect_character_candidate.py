@@ -13,6 +13,7 @@ from build_v3 import character_placement
 import film_actors
 from motion import ground_depth
 samples=[7,24,45,60,80,100,175,194,255,263,270,276,281,285,288,293,299,305,312,318,329,335,338,341,343,347,350,358,395,423,440,461,516,588,589]
+samples=sorted(set(samples)|{(a+b)//2 for key,a,b in film_actors.STATES if key.startswith(('S12','S13'))})
 rows=[]
 for f in samples:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -27,6 +28,10 @@ for f in samples:
     finally:
         if motion_row is not None:camera_motion_v3.DATA['shots'][shot]=motion_row
     ov=character_placement(f)
+    surface_omitted=[]
+    for actor,entry in (ov or {}).items():
+        if entry.get('ground_surface_object'):
+            surface_omitted.append({'actor':actor,'surface':entry.pop('ground_surface_object')})
     rec=film_actors.install_actor_for_frame(sc,f,placement=ov)
     sc.frame_set(f);bpy.context.view_layer.update()
     arts=film_actors._SYSTEMS[sc.as_pointer()][film_actors.actor_state(f)[0]]
@@ -51,7 +56,7 @@ for f in samples:
         if grounded and not (ov or {}).get(r['actor'],{}).get('depth_m') and f not in (588,589):
             r['plane_error_m']=abs(contact[2]-target)
             assert r['plane_error_m']<1e-4,(f,r['actor'],'contact solve',contact,target)
-    rows.append({'frame':f,'shot':shot,'camera_motion_checked':motion_row is None,'placement':ov,'actors':rec})
+    rows.append({'frame':f,'shot':shot,'camera_motion_checked':motion_row is None,'support_surfaces_omitted_from_isolated_check':surface_omitted,'placement':ov,'actors':rec})
     # Keep scene's native values until all checks have finished; no .blend is saved.
 coverage=[]
 for f in range(1,600):

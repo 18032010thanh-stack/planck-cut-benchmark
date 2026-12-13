@@ -12,7 +12,7 @@ from drawing import CANVAS, parse_path, hero_profile588, friend_profile588
 
 def curve_family(d, name):
     prefix=d.name+' '+name
-    return [ob for ob in d.layers if ob.name in {prefix+' fill',prefix+' ink'}]
+    return [ob for ob in d.layers if ob.get('shape_label')==name or ob.name in {prefix+' fill',prefix+' ink'}]
 
 
 def constant_visibility(objects, keys):
@@ -123,6 +123,35 @@ def ground_depth(scene,screen,ground_z=.005):
     depth=(ground_z-cam.matrix_world.translation.z)/ray.z
     if depth<=0:raise ValueError('Sole is behind camera')
     return depth
+
+
+def surface_depth(scene,screen,object_name,clearance=.005):
+    """Intersect the actual support mesh only, retaining the screen anchor.
+
+    This avoids binding the character to wrecks, fragments or props that
+    happen to cross a general scene ray. Local mesh displacement is included.
+    Returned depth is camera-space distance, compatible with ground_depth.
+    """
+    ob=scene.objects.get(object_name)
+    if ob is None or ob.type!='MESH':raise ValueError('Missing support surface mesh: '+object_name)
+    cam=scene.camera;vv=cam.data.view_frame(scene=scene)
+    hx=max(abs(v.x/v.z)for v in vv);hy=max(abs(v.y/v.z)for v in vv)
+    ray=cam.matrix_world.to_3x3()@Vector(((screen[0]/540-.5)*2*hx,(.5-screen[1]/960)*2*hy,-1))
+    origin=cam.matrix_world.translation.copy();evaluated=ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    inverse=evaluated.matrix_world.inverted()
+    hit,local,normal,index=evaluated.ray_cast(inverse@origin,(inverse.to_3x3()@ray).normalized())
+    if not hit:raise ValueError('Sole ray missed support surface: '+object_name)
+    point=evaluated.matrix_world@local
+    normal=(evaluated.matrix_world.inverted().transposed().to_3x3()@normal).normalized()
+    if normal.z<0:normal=-normal
+    depth=-(cam.matrix_world.inverted()@point).z
+    den=normal.dot(ray)
+    if den>=-1e-8:raise ValueError('Sole ray meets back-facing or parallel support')
+    depth+=float(clearance)/den
+    if depth<=0:raise ValueError('Support contact behind camera')
+    contact=origin+ray*depth
+    return depth,{'object':object_name,'surface_world':list(point),'normal_world':list(normal),
+                  'clearance_m':float(clearance),'contact_world':list(contact),'polygon_index':int(index)}
 
 
 def bind_camera_and_sole(d,anchors,frames,ground_z=.005):

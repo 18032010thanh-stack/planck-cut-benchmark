@@ -82,3 +82,31 @@ Chưa thực hiện ở bước infra: native render mới, full preview hoặc 
 - [GitHub retention policy](https://docs.github.com/en/organizations/managing-organization-settings/configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization): public repository retention1–90 ngày, còn chịu cap của tổ chức.
 
 Không dùng nguồn thứ cấp để thay đổi thuật toán render hoặc quyền truy cập.
+
+## 8. Kết quả chạy native R01 và kiểm toán đường full video
+
+Run GitHub `49062803298`, commit `ee402e5b524739af9952c3147e2deb5ede2c3a23`, đã hoàn tất ngày 13/12/2026 lúc 10:56:18 giờ Bangkok: **26/26 jobs thành công**, gồm 23 jobs render của 23 cảnh. Từ lúc bắt đầu đến hoàn tất là **14 phút 50 giây**. Toàn bộ **29 ảnh 1080×1920, samples32** đã được tải từ artifact thật; từng ZIP được xác minh SHA/size/CRC, từng PNG được đối chiếu hash, kích thước và toàn bộ RGB pixel với ledger assembly. Bằng chứng nằm ở `qa/takeover/R01_INFRA_RECEIPT.json`. Đây là technical success; root và các chuyên trách đã tìm thấy lỗi đồ họa và đang sửa R02, nên không có blanket visual PASS.
+
+Tổng thời gian render thực của 29 frame là **4220.49 giây**; tổng wall time riêng từng render job là **4431.59 giây**. Peak child RSS **4061016 KiB** (~3.87 GiB). Dùng trung bình thực của từng cảnh, nhân đúng số frame của cảnh đó, ngoại suy 599 picture frames cần **25.21 runner-hours**; mức lý tưởng 12 runner là **2.10 giờ**, 20 runner là **1.26 giờ**. Ngoại suy chưa bao gồm auxiliary, setup, queue, lỗi cần sửa và khác biệt persistent data. Không dùng số này làm cam kết thời gian hoặc credit. Các chunk production 12–20 frame cần timeout90–120 phút; probe3 frame vẫn có thể dùng45 phút.
+
+R01 chỉ chứa các frame rời, không có hai frame liền nhau; assembly không tạo clip giả bằng kéo dài hoặc nội suy ảnh. Những probe R02 mới có các đoạn liên tiếp ngắn chỉ được ghi đúng độ dài thực. Motion gate vẫn cần chuỗi chuyển động đủ dài ở24 FPS.
+
+### Đường complete 599 +29
+
+Full preview dùng đúng quality/config đã kiểm định. Job chứa F155 tạo 21 RGBA hero plates F141–161, một clean park F155 và bảy warehouse continuation plates F155–161. Khi tái dùng native probes cùng source, giữ F155 trong danh sách render mới để auxiliary thực sự được sinh. Auxiliary loop của nhân vật đã được kiểm data-only trên native Blender: cả21 frame đều có warm grin/teeth, không bật alternate speech mouth và không giấu actor; bằng chứng `qa/takeover/auxiliary_actor_visibility.json`. Kết quả này chưa thay thế kiểm ảnh alpha thực khi plates được render.
+
+`assemble.py` kiểm đủ599 PNG cùng source/quality, đầy đủ29 auxiliary plates, hash từng file và kích thước. Sau encode RGB lossless master, toàn bộ599 decoded RGB frames được so với manifest. `infra/finish_delivery.py` mới chạy tiếp khi assembly hoàn chỉnh. Các layer hậu kỳ gồm title, caption, hero/background dissolve, renovation wash và impact burst. Audio được mux stream-copy riêng, giữ1077 packet và tail25.007891s; video có599 frame/24FPS =24.958333s. Finisher kiểm hash payload, toàn bộ packet timing/priming, kích thước, fps, số frame và full decode.
+
+Các gate kỹ thuật vẫn từ chối preview/final khi foundation-only chưa được đóng, graphics/motion chưa đạt hoặc source ID khác. Final cần thêm full-preview PASS và evidence. Không có tự động gán PASS sau encode. Final native có thể dùng `reuse_run_ids` của full preview cùng source và `render_frames: {"V2": [1]}`: render một frame kiểm chứng mới, tái dùng598 picture frames và29 auxiliary plates có cùng byte identity; không chạy lại599 frame vô ích.
+
+### Ràng buộc hậu kỳ và lưu trữ cuối
+
+`variant_source_id` cố ý chỉ khóa nguồn scene và quality, không khóa fonts/finisher/effects để cho phép encode lại mà không render lại. Vì vậy full-preview review và final phải giữ nguyên snapshot SHA của `shared/finish_video.py`, `shared/tools/post_effects.py`, `shared/reference_effects.json`, `shared/reference_spec.json`, fonts và audio. Snapshot sau R01 đã được ghi trong receipt hạ tầng. Nếu thay snapshot hậu kỳ sau khi xem full preview, phải xem lại finished video mới; không lấy scene-ID giống nhau làm bằng chứng hậu kỳ giống nhau.
+
+Artifacts thực R01 hết hạn **13/03/2027**. Repo giữ source, lock, reports và checkpoint; final MP4 cùng native files vẫn cần một đường lưu GitHub thực tế ở thời điểm bàn giao. Retention90 ngày không đồng nghĩa với bản lưu vĩnh viễn.
+
+### S17/S20 — đo native geometry, không render cục bộ
+
+Đọc packed native S17 cho thấy car widths chỉ116/102px tại preview540 và actor sole nằm sau right pier. Giải pháp camera lùi + lens dài duy trì doorway projection và đưa foreground actor lên trước facade; root đã chọn camera mới và tự sở hữu chỉnh sửa.
+
+Đọc packed native S20 xác nhận camera khớp source spec, không bị motion override. Power cage gần đúng, nhưng dumbbell rack projected bbox x173–290, office chair x610–915 nằm ngoài canvas540, bed x400–783 lấn bên phải. Car geometry cắt camera plane, nên nhận xét “lamp jointly fitted” cũ không còn mô tả layout chung hiện tại. Không đổi camera theo một fit thiếu constraints. Candidate translate riêng stand + toàn bộ dumbbells (-0.037,-1.419,0) cho bbox x68–198, y459–575; cage/bench/shared cars không di chuyển. Root quyết định phương án bố trí chung và kiểm native R02 trước khi chấp nhận.

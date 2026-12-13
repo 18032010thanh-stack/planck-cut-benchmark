@@ -8,7 +8,7 @@ import bpy, math
 from mathutils import Vector
 from architecture_v3 import build_shell, box, rod, material
 from materials.materials import shell_materials, photographic_material
-from scene_lighting import setup_lighting
+from scene_lighting import setup_lighting, setup_park_fill
 from street_v3 import build_surroundings, tune_foliage
 from asset_import import import_asset
 from exteriors_v3 import build_opening_house, environment
@@ -98,6 +98,7 @@ def build_park(shot='S02'):
         pole['observed_role']='S08 background utility pole to screen-right'
         signal['observed_role']='S08 left crossing signal background landmark'
     environment(rotation=2.2,lighting_strength=.72,camera_haze_mix=.55,add_sun=True)
+    setup_park_fill()
     return {'state':'PARK_NEW_FOUNDATION','source_geometry':'licensed trees and authored land/path'}
 
 def build_finished_contents():
@@ -111,6 +112,12 @@ def build_finished_contents():
     desk['anchors']['chair'].location=(.049,-.864,0)
     desk['anchors']['chair'].rotation_euler.z=3.0097963268
     gym=build_gym();gym['root'].location=(-1.45,17.3,0)
+    # The source dumbbell stand is forward of the cage. Its frame and the
+    # individually authored round weights move together on the same floor.
+    gym_dumbbell_delta=Vector((-.037,-1.419,0))
+    gym['anchors']['dumbbell_rack'].location+=gym_dumbbell_delta
+    for ob in gym['objects']:
+        if 'rack dumbbell' in ob.name:ob.location+=gym_dumbbell_delta
     # The original pack groups the bench against the rack. The reference has
     # a bench projecting into the room, with loose weights in front of it.
     # Move those independent pieces; never scale the whole gym to hide depth.
@@ -134,6 +141,7 @@ def build_finished_contents():
         if 'rubber tile' in ob.name:
             for v in ob.data.vertices:
                 if v.co.y+17.3>17.98:v.co.y=17.98-17.3
+                if v.co.x-1.45>-.28:v.co.x=-.28+1.45
     build_wheel_display(gtr_objects)
     return {'gtr':gtr,'nsx':nsx,'bed':bed,'desk':desk,'gym':gym}
 
@@ -165,7 +173,7 @@ def shutter_animation():
                         (452,(0,0,.20)),(461,(0,0,.70)),(475,(0,0,1.10)),(599,(0,0,1.10))])
         root['source_observation']='F461 bumpers and wheels visible; shared continuous reveal through475, then hold'
 
-def personnel_door_open(angle=-95):
+def personnel_door_open(angle=108):
     door=bpy.data.objects.get('V2 personnel door')
     latch=bpy.data.objects.get('V2 personnel latch')
     if not door:return
@@ -176,7 +184,30 @@ def personnel_door_open(angle=-95):
         if ob:
             matrix=ob.matrix_world.copy();ob.parent=hinge;ob.matrix_world=matrix
     hinge.rotation_euler.z=math.radians(angle)
-    hinge['observed_state']='Open dark door behind hero in facade dialogue and remote closeup'
+    hinge['observed_state']='Outward-open dark door: same hinge state in dialogue, high-angle reverse and remote closeup'
+
+def stage_cleanup_props(ruin):
+    """Shared native layout fitted to source silhouette and actor grip cues.
+
+    The sourced meshes remain whole. Only their physical root transform is
+    adjusted; later held-state cuts have explicit native keys below.
+    """
+    poses={
+        'lathe':(1.88747,9.19152,-1.56339,.97541,.005),
+        'cover':(1.48910,8.19227,-.11034,1.04773,0),
+        'engine':(2.30165,7.11397,-.31705,.792995,-.137),
+        'flywheel':(.36959,10.27197,-.10377,.89843,-.047),
+        'window_equipment':(2.60960,8.17675,-.46360,1.097,.025),
+    }
+    # The separately removable side wheel follows the original engine
+    # transform, while retaining its independent frame311 visibility event.
+    engine=ruin['cleanup_roots']['engine'];side=ruin['cleanup_roots']['near_side_wheel']
+    bpy.context.view_layer.update();relative=engine.matrix_world.inverted()@side.matrix_world
+    for name,(x,y,yaw,scale,z) in poses.items():
+        root=ruin['cleanup_roots'][name]
+        root.location=(x,y,z);root.rotation_euler.z=yaw;root.scale*=scale
+        root['staging_evidence']='qa/takeover/s12_layout_fit_candidate.json; numerical hypothesis, actual R02 required'
+    bpy.context.view_layer.update();side.matrix_world=engine.matrix_world@relative
 
 def build_cleanup(shot):
     scene=bpy.context.scene;mats=shell_materials();shell=build_shell(exterior=shot=='S09',material_set=mats)
@@ -188,6 +219,7 @@ def build_cleanup(shot):
         duplicate=ob.copy();duplicate.data=ob.data.copy();scene.collection.objects.link(duplicate)
         duplicate.name='RESTORED '+ob.name;clean_copies.append(duplicate)
     ruin=build_ruin(shell)
+    stage_cleanup_props(ruin)
     if shot=='S09':
         surroundings=build_surroundings(True)
         soften_foliage([o for root in surroundings for o in descendants(root)])
@@ -208,17 +240,17 @@ def build_cleanup(shot):
     # Renovation is an ordered sequence, not a whole-room material toggle.
     # Each restored surface replaces only its matching ruined surface.
     def restored_frame(name):
-        if 'foundation floor' in name:return 356
+        if 'foundation floor' in name:return 364
         if any(t in name for t in ['pendant','diffuser','suspension']):return 356
         if 'conduit' in name:return 354
         if 'continuous clean ceiling' in name:return 339
-        if 'structural concrete beam' in name:return 335
+        if 'structural concrete beam' in name or 'structural pilaster' in name:return 335
         if 'left wall' in name:return 343
         if 'back wall' in name:return 345
         if 'clear glazing' in name:return 349
         return 348
     for clean in clean_copies:
-        switch=restored_frame(clean.name)
+        switch=int(clean.get('source_restore_frame',restored_frame(clean.name)))
         native_visibility([clean],[(1,False),(switch-1,False),(switch,True),(599,True)])
         if 'continuous clean ceiling' in clean.name:
             # The front slab extends toward the rear, leaving the source's
@@ -233,8 +265,10 @@ def build_cleanup(shot):
         if old.type not in {'MESH','CURVE'}:continue
         if any(t in old.name for t in ['pendant','diffuser','suspension','continuous clean ceiling']):
             native_visibility([old],[(1,False),(599,False)])
+        elif 'conduit' in old.name:
+            native_visibility([old],[(1,True),(334,True),(335,False),(599,False)])
         elif 'clear glazing' not in old.name:
-            switch=restored_frame(old.name)
+            switch=int(old.get('source_restore_frame',restored_frame(old.name)))
             native_visibility([old],[(1,True),(switch-1,True),(switch,False),(599,False)])
     # A few broken panes remain in the abandoned state; complete restored
     # panes are a different, intact state used after renovation.
@@ -242,8 +276,11 @@ def build_cleanup(shot):
         if 'clear glazing' in ob.name:
             visible=not ob.hide_render
             native_visibility([ob],[(1,visible),(348,visible),(349,False),(599,False)])
-    native_visibility(ruin['vines'],[(1,True),(334,True),(335,False),(599,False)])
-    native_visibility(ruin['roof'],[(1,True),(335,True),(336,False),(599,False)])
+    for vine in ruin['vines']:
+        cleared=int(vine.get('source_cleared_frame',294))
+        native_visibility([vine],[(1,True),(cleared-1,True),(cleared,False),(599,False)])
+    native_visibility(ruin['roof'],[(1,True),(333,True),(334,False),(599,False)])
+    native_visibility(ruin.get('roof_partial',[]),[(1,False),(333,False),(334,True),(335,True),(336,False),(599,False)])
     terrain=next((o for o in ruin['debris'] if 'continuous layered debris terrain' in o.name),None)
     debris=[o for o in ruin['debris'] if o is not terrain]
     native_visibility(debris,[(1,True),(282,True),(283,False),(599,False)])
@@ -253,28 +290,38 @@ def build_cleanup(shot):
         # Preserve the original rubble mesh and reveal the existing slab.
         native_visibility([terrain],[(1,True),(282,True),(283,False),(599,False)])
     for index,root in enumerate(ruin['wrecks']):
-        start=root.location.copy()
         if index==0:
-            # The near rose car must remain under the hero's hands at305.
-            # Earlier independent interpolation had already put it offscreen.
-            begin,end=302,308
-            move_keys(root,[(1,start),(begin,start),(305,(start.x-1.45,start.y-.55,start.z)),
-                            (end,(start.x-6.5,start.y-1.0,start.z))])
+            # Correct the source-facing long axis; keep floor contact after
+            # debris removal. Uniform scale preserves the licensed car shape.
+            x,y,yaw,scale,z=(-1.909128, 6.228943, 0.541886, 1.16, 0.026)
+            root.scale*=scale
+            start=Vector((x,y,z));finish=Vector((-2.65,3.30,.025))
+            end=305
+            move_keys(root,[(1,start),(299,start),(300,finish),(305,finish)])
+            angle_rows=[(1,yaw),(299,yaw),(300,0),(305,0)]
         else:
-            begin,end=306,309
-            move_keys(root,[(1,start),(begin,start),(end,(start.x-7,start.y,start.z))])
+            start=root.location.copy();end=307
+            mid=Vector((-1.35233,7.74766,.025));last=Vector((-3.75,4.9,.025))
+            move_keys(root,[(1,start),(299,start),(300,mid),(305,mid),(306,last),(307,last)])
+            angle_rows=[(1,root.rotation_euler.z),(299,root.rotation_euler.z),(300,3.20595),(305,3.20595),(306,3.65),(307,3.65)]
+        for frame,angle in angle_rows:
+            root.rotation_euler.z=angle;root.keyframe_insert('rotation_euler',frame=frame)
+        for fc in root.animation_data.action.fcurves:
+            if fc.data_path in {'location','rotation_euler'}:
+                for key in fc.keyframe_points:key.interpolation='CONSTANT'
         native_visibility(descendants(root),[(1,True),(end,True),(end+1,False),(599,False)])
-    for root in ruin['machine_roots']:
-        start=root.location.copy();move_keys(root,[(1,start),(318,start),(321,(start.x+6,start.y,start.z))])
-        native_visibility(descendants(root),[(1,True),(321,True),(322,False),(599,False)])
-    near_parts=[o for o in ruin['machine_parts'] if any(t in o.name for t in ['near engine','near machine','engine dark','engine front','engine gauge','discarded near','cast cover'])]
-    rear_parts=[o for o in ruin['machine_parts'] if o not in near_parts and 'masonry' not in o.name]
-    masonry=[o for o in ruin['machine_parts'] if 'masonry' in o.name]
-    native_visibility(near_parts,[(1,True),(313,True),(314,False),(599,False)])
-    native_visibility(rear_parts,[(1,True),(324,True),(325,False),(599,False)])
-    native_visibility(masonry,[(1,True),(345,True),(346,False),(599,False)])
+    # Source cuts between held work locations. Independent explicit groups
+    # remain present under the hands until their exact removal boundary.
+    for name,first_absent in ruin['cleanup_first_absent'].items():
+        events=[(1,True),(first_absent-1,True),(first_absent,False)]
+        if name in {'engine','lathe','flywheel'}:
+            # The source flash exposes the old equipment for exactly366.
+            events += [(365,False),(366,True),(367,False)]
+        events.append((599,False))
+        native_visibility(ruin['cleanup_groups'][name],events)
+    native_visibility(ruin['cleanup_groups']['masonry'],[(1,True),(345,True),(346,False),(599,False)])
     if ruin.get('dirty_floor'):
-        native_visibility(ruin['dirty_floor'],[(1,True),(355,True),(356,False),(599,False)])
+        native_visibility(ruin['dirty_floor'],[(1,True),(363,True),(364,False),(599,False)])
     # Light state changes are native keys, not Python handlers.
     for ob in scene.objects:
         if ob.type=='LIGHT' and 'pendant illumination' in ob.name:

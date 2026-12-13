@@ -1,0 +1,434 @@
+{
+  "schema": 1,
+  "status": "COLD_PLAN_AND_DEPENDENCY_CLOSURE_PASS_NOT_VISUAL_PASS",
+  "updated_utc": "2026-12-13T04:00:14.195619+00:00",
+  "request_id": "v2-v4-native-r02-foundation-and-state-repairs",
+  "variant_source_ids": {
+    "V2": "890b1f6a5cf552328fcaf103163b7627a1d23136dc5e1255cbae375b1bfd8a35"
+  },
+  "quality": {
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "samples": 32,
+    "variant_config": {
+      "builder": "V2/foundation/build_v3.py",
+      "prepare_commands": [
+        [
+          "python",
+          "infra/prepare_foundation_v3.py",
+          "--workers",
+          "4"
+        ]
+      ],
+      "extra_arguments": []
+    }
+  },
+  "render_frame_count": 48,
+  "job_count": 30,
+  "max_parallel": 20,
+  "render_timeout_minutes": 45,
+  "dependency_count": 45,
+  "resolved_local_import_count": 48,
+  "dependency_hashes": {
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/art_v3/drawing.py": "b027ae0878ee831eda4429299bda2925d4c981b6edf22f63140b800d96ff5b14",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/expressions_dialogue.py": "5389145d31a4c041e55940638ad51c0f41250f2d77962fdead78e5701f3758b6",
+    "V2/foundation/art_v3/film_actors.py": "a7760bae6c098f57041c8e8fbc8308c56c7d78cc7e55593980525c6338cc0c64",
+    "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+    "V2/foundation/art_v3/poses.py": "77fc9b95d38587c0f4e0c3ba31d9cb3c8f55831843166edb4e002949766d1ec6",
+    "V2/foundation/art_v3/views.py": "456115b8e4a03e662f7ea8f1fdbe7f480916e18a03394adfb1957ca31c222174",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/build_v3.py": "2a6a9a74919852458aaf3ccc9403144cffa533ca0dda64f161661d43169999ab",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/camera_motion_v3.py": "dd651187876904a73f0e5b253ad3da7771dade2bb2220e62593d599aeb6ef14b",
+    "V2/foundation/cameras_v3.py": "306af6c358203d9a2f585b8d4dc081357fbe8245c0ecaa9f468ddefdbb73e348",
+    "V2/foundation/derived_assets/bed_duvet_simulation_v4.npz": "975def934d622f37956ea73e8f9dadad9edd0f451389a990e0d8fe0d265be720",
+    "V2/foundation/exterior_assets/fetch_sky.py": "0ceac6b5ad5cc0a48d5e5956d0408b8672e4dd0156f1366c6eee25f9ce03754e",
+    "V2/foundation/exterior_assets/sky/SKY_SOURCE_MANIFEST.json": "df326921c27375008d86a191271f156867d30944708cd16a139e75c14922a422",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/exteriors_v3.py": "b4b61dc01190142af9b6dd0c4fcd46ebf554fc09a1fbbd20cb7da76ee0573ba7",
+    "V2/foundation/film_environment.py": "b46a9794e23cbefa82865b7123e56fbc38ab648040bb263a8ffe5859162da798",
+    "V2/foundation/interiors_v3.py": "72eb64343084ea0116fa85b7fa1d9e931b0c62cf78dfc785af394f00615fe672",
+    "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json": "c7e282e01d2729b5a3b7269a82807b2ba9302eb71ebb3695e0d24d2fbff1fde8",
+    "V2/foundation/materials/ambientcg_ground111/SOURCE.json": "7ecb63a92085734f6cfd980b259f45d75b1a2dddb19131b0ffc72fad09ae9481",
+    "V2/foundation/materials/materials.py": "d374a13b326130a2c177f1952263ab4f22d0ff944db74d83f6c19bb9ff053875",
+    "V2/foundation/opening_motion_v3.py": "136da6b541c14f3f9ba4462fc4b730cd160739ef17b96b733c88bb9622ae7f6c",
+    "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json": "4c52fef4e60ee18507a79a8663121706766c138d346336e0295b4b1b2cab589e",
+    "V2/foundation/ruin_v3.py": "380964bba3768a8cc21acb76d0d8fbb993f0156bb1c54b0432aa310962756740",
+    "V2/foundation/scene_lighting.py": "b9f87e5189f4e1739f490845e520e71bf035f731ba1f840ec74d77b9bac1bfef",
+    "V2/foundation/street_v3.py": "012a2f7f2d61ef44b3149cbf751309ef5976510a67ad64802561e31a93b829b2",
+    "infra/foundation_v3.py": "35497dd7bbe9283525c34cf4e99487cdb955bfa5c30a9c37bdbfc26aa5c53086",
+    "infra/foundation_v3_assets.json": "63329d23557d19403eb6cdad92010936563d284f321a088abde8e5768771113d",
+    "infra/foundation_v3_dependencies.json": "01ed4b0fa1ad84d4b744207cac396833774db25baa3f5ddefe58ab4b7243a540",
+    "infra/foundation_v3_model_locks.json": "cce294b0cb8d7d9428bd54898cb564f5e962ae815f8c57f26ae1496a022d444b",
+    "infra/foundation_v3_requirements.txt": "ae3337e5ae362bf1fad83355272ff595b58aae13d7a7ac67617f6f3161fa0c07",
+    "infra/prepare_foundation_v3.py": "987757772e433334437101a282dcbb83adc6e03c143deeefedf2b02a4e9bae8e",
+    "infra/render_job.py": "2a9f162466f341bf047323b978b8cf061b4c51b93cffff314944f01738298177",
+    "infra/setup_blender.sh": "bcc6de390991b769c9605dfeca8d43241946145f2dad46876f53aef9a3ccc8b0",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "shared/tools/decode_glb.cjs": "c357ed1c3edd8b9dcef5fd76e671e2405b6c30bff8c70c4c5dc5055061eea7cd",
+    "shared/tools/prepare_assets.py": "281a362e359a387bdf210901da3b33cae32ab20abe373711ba2aa15dabb6478f",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/tools/vendor/DEPENDENCIES.json": "ccdcfe1f8ddc7db80d8eaaeddca8462ad07a21c36d717227cca48a90649ad137",
+    "shared/tools/vendor/basis_transcoder.cjs": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+    "shared/tools/vendor/basis_transcoder.wasm": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+    "shared/tools/vendor/meshopt_decoder.cjs": "4c1796248648750fc5154e7b83aa26b15f01d0c4c703d3f26bc1248a30e4256a"
+  },
+  "request_sha256": "afb9d3a2bfd571ac28158d93c0f7b57b9d765d3d46eddf5d8672866e01e4c4cb",
+  "jobs": [
+    {
+      "id": "V2-010",
+      "variant": "V2",
+      "frames": [
+        255
+      ],
+      "start": 255,
+      "end": 255,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-020",
+      "variant": "V2",
+      "frames": [
+        395
+      ],
+      "start": 395,
+      "end": 395,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-022",
+      "variant": "V2",
+      "frames": [
+        440
+      ],
+      "start": 440,
+      "end": 440,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-023",
+      "variant": "V2",
+      "frames": [
+        461
+      ],
+      "start": 461,
+      "end": 461,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-012",
+      "variant": "V2",
+      "frames": [
+        300,
+        305,
+        306
+      ],
+      "start": 300,
+      "end": 306,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-013",
+      "variant": "V2",
+      "frames": [
+        311,
+        314,
+        318
+      ],
+      "start": 311,
+      "end": 318,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-021",
+      "variant": "V2",
+      "frames": [
+        423
+      ],
+      "start": 423,
+      "end": 423,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-001",
+      "variant": "V2",
+      "frames": [
+        24
+      ],
+      "start": 24,
+      "end": 24,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-024",
+      "variant": "V2",
+      "frames": [
+        489
+      ],
+      "start": 489,
+      "end": 489,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-028",
+      "variant": "V2",
+      "frames": [
+        574
+      ],
+      "start": 574,
+      "end": 574,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-029",
+      "variant": "V2",
+      "frames": [
+        588
+      ],
+      "start": 588,
+      "end": 588,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-000",
+      "variant": "V2",
+      "frames": [
+        7
+      ],
+      "start": 7,
+      "end": 7,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-002",
+      "variant": "V2",
+      "frames": [
+        36,
+        41,
+        45
+      ],
+      "start": 36,
+      "end": 45,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-003",
+      "variant": "V2",
+      "frames": [
+        60
+      ],
+      "start": 60,
+      "end": 60,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-004",
+      "variant": "V2",
+      "frames": [
+        80
+      ],
+      "start": 80,
+      "end": 80,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-005",
+      "variant": "V2",
+      "frames": [
+        100
+      ],
+      "start": 100,
+      "end": 100,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-006",
+      "variant": "V2",
+      "frames": [
+        135
+      ],
+      "start": 135,
+      "end": 135,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-007",
+      "variant": "V2",
+      "frames": [
+        175
+      ],
+      "start": 175,
+      "end": 175,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-008",
+      "variant": "V2",
+      "frames": [
+        194
+      ],
+      "start": 194,
+      "end": 194,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-009",
+      "variant": "V2",
+      "frames": [
+        220
+      ],
+      "start": 220,
+      "end": 220,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-011",
+      "variant": "V2",
+      "frames": [
+        281,
+        294,
+        299
+      ],
+      "start": 281,
+      "end": 299,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-014",
+      "variant": "V2",
+      "frames": [
+        321,
+        325,
+        326
+      ],
+      "start": 321,
+      "end": 326,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-015",
+      "variant": "V2",
+      "frames": [
+        332,
+        334,
+        335
+      ],
+      "start": 332,
+      "end": 335,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-016",
+      "variant": "V2",
+      "frames": [
+        336,
+        338,
+        340
+      ],
+      "start": 336,
+      "end": 340,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-017",
+      "variant": "V2",
+      "frames": [
+        341,
+        343,
+        350
+      ],
+      "start": 341,
+      "end": 350,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-018",
+      "variant": "V2",
+      "frames": [
+        358,
+        362,
+        363
+      ],
+      "start": 358,
+      "end": 363,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-019",
+      "variant": "V2",
+      "frames": [
+        366
+      ],
+      "start": 366,
+      "end": 366,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-025",
+      "variant": "V2",
+      "frames": [
+        516
+      ],
+      "start": 516,
+      "end": 516,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-026",
+      "variant": "V2",
+      "frames": [
+        540
+      ],
+      "start": 540,
+      "end": 540,
+      "auxiliary": false,
+      "save_scene": false
+    },
+    {
+      "id": "V2-027",
+      "variant": "V2",
+      "frames": [
+        555
+      ],
+      "start": 555,
+      "end": 555,
+      "auxiliary": false,
+      "save_scene": false
+    }
+  ],
+  "validation": "Isolated temporary checkout containing only declared scene/preparation/input dependencies plus policy/planner, no downloaded asset cache and no local render. Source identity excludes QA, fonts and finishing code by design.",
+  "scene_source_stable_during_check": true,
+  "auxiliary_render": false
+}

@@ -50,14 +50,16 @@ def macro_surface_variation(m,scale=.32,dark=.65,rough_range=(.42,.82)):
     return m
 
 def dirty_warehouse_floor():
-    m=photographic_material('damaged_concrete_floor_03','V4 dirty exposed pre-renovation concrete',2.4,.90,.012,
-                            tint=(1,.88,.72),gray_range=(.10,.37),gray_input=(.015,.43))
-    return macro_surface_variation(m,.46,.40,(.67,.96))
+    # The photographed diffuse occupies about .06–.16 linear luminance.
+    # Using a .015–.43 ramp compressed every chip into mid-grey in R01 F318.
+    m=photographic_material('damaged_concrete_floor_03','V4 dirty exposed pre-renovation concrete',2.4,.94,.016,
+                            tint=(1,.91,.81),gray_range=(.18,.54),gray_input=(.055,.17))
+    return macro_surface_variation(m,.38,.62,(.78,.98))
 
 def shell_materials():
-    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.92,.003,tint=(1,.985,.95),gray_range=(.25,.40),gray_input=(.025,.50)),
-            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.52,.0018,tint=(1,.995,.975),gray_range=(.30,.49),gray_input=(.04,.60)),
-            'ceiling':photographic_material('concrete_floor_02','V2 balanced neutral concrete ceiling',2.6,.94,.003,tint=(1,.985,.955),gray_range=(.15,.24),gray_input=(.025,.50)),
+    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.92,.0025,tint=(1,.985,.95),gray_range=(.22,.37),gray_input=(.025,.50)),
+            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.58,.0015,tint=(1,.995,.975),gray_range=(.26,.42),gray_input=(.04,.60)),
+            'ceiling':photographic_material('concrete_floor_02','V2 balanced neutral concrete ceiling',2.6,.94,.003,tint=(1,.985,.955),gray_range=(.075,.12),gray_input=(.025,.50)),
             'pavement':photographic_material('concrete_floor_02','V2 exterior weathered pavement',2.7,.9,.02,gray_range=(.15,.38)),
             'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.78,.004,gray_range=(.018,.070))}
     macro_surface_variation(result['asphalt'],.22,.62,(.30,.78))

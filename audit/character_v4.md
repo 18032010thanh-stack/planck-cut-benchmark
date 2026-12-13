@@ -30,8 +30,8 @@ Baseline source `873c97b4901941c3f4c50ae83be57968be3b90cb`; rendered evidence is
 | S09 186–199 | F194 grimace close enough to preserve; environmental framing separate. | Regression F194 and 185–199 clip, no unneeded redesign. |
 | S10 200–248 | No actor. | No character change. |
 | S11 249–262 | F255 detached wrist, frontal gaze and weak kneeling contact. | Connected sleeve, right high three-quarter head, knee anchor; inspect F249/255/262. |
-| S12 263–335 | F281 head/feet; F305 shallow head and long exposed neck; F318 requires machine contact. | Work-specific head proportions and downward gaze; keep existing action-state timing, publish grip anchors for props. Continuous F263–335 clip mandatory. |
-| S13 336–366 | Blanket hanging state335–350 contradicts exact source action sequence. | Authored beam stand335–337, crouch338, source-observed roof occlusion339–340, rear roof341–342, hang343–345, floor kneel346–348, standing repair349–351, run352–366. Actual support-plane solve uses sole or raised hand. |
+| S12 263–335 | F281 head/feet; F305 shallow head and long exposed neck; F318 requires machine contact. | Work-specific head proportions and downward gaze; replace incorrect inherited montage states with exact263–334 interval table, publish grip anchors for props. Continuous F263–335 clip mandatory. |
+| S13 336–366 | Blanket hanging state335–350 contradicts exact source action sequence. | Authored beam stand335–337, crouch338, source-observed roof occlusion339–340, rear roof341–342, hang343–345, floor kneel346–348, standing repair349–351, floor kneel352–353, wall repair354–358, right stride359–361, slip362, fall363–365, machine kneel366. Actual support-plane solve uses sole or raised hand. |
 | S14 367–413 | F395 legs cut by pavement, red looking camera, friend fingers too splayed. | Ground ray sole anchors; left three-quarter red; simplify gesture hands if still excessive after render. Inspect F367/395/413 and motion. |
 | S15 414–432 | Rear foreground actor and distant friend must obey high-angle perspective. | A dedicated rear high-view drawing exposes side ear/crown and foreshortens hips/knees; existing reverse friend body retained. Inspect F423/428 and real pier occlusion. |
 | S16 433–445 | F440 remote exists but is hidden by pier; apparent manual door push is wrong. | Grounded foreground pose, small button motion retained; compare F439/440/444/445. |
@@ -56,7 +56,13 @@ Decoded reference evidence: `qa/takeover/character_s13_reference_333_351.jpg`, o
 | 343–345 | 14.250–14.333 | Raised hand grips beam, body hangs below it. | Grip support anchor binds to beam plane even though body is airborne. |
 | 346–348 | 14.375–14.458 | Worker kneels on rear floor. | Folded knees/shoes; floor solve. |
 | 349–351 | 14.500–14.583 | Worker stands at rear wall, hands raised. | Rear repair drawing, no hanging body. |
-| 352–366 | 14.625–15.208 | Leaves repair point and approaches foreground. | Existing run trajectory and leg keys start at352. |
+| 352–353 | 14.625–14.667 | Front kneel at left rear floor. | Distinct front-kneeling drawing, full bounds158,486,35,58. |
+| 354–356 | 14.708–14.792 | Rear worker repairs left wall, arms spread. | Rear raised-arm drawing, bounds139,461,33,76. |
+| 357–358 | 14.833–14.875 | Smaller worker repairs center-left wall, both hands near head. | Raised repair drawing; separate two-frame placement. |
+| 359–361 | 14.917–15.000 | Right-facing stride held through the start of the white effect. | Authored right-facing running silhouette; no invented periodic gait. |
+| 362 | 15.042 | Worker leans backward and slips. | Separate back-leaning body and bent legs. |
+| 363–365 | 15.083–15.167 | Horizontal fall at363;364–365 mostly white. | Flat floor-contact drawing; final white effect owned by finish pipeline. |
+| 366 | 15.208 | Kneeling beside returned machines becomes visible through the flash. | Native profile kneel; environment carryover requires integrated check. |
 
 The old `ground_depth()` rejected every upward ray, making elevated contacts impossible even when a valid positive intersection existed. It now rejects only near-parallel rays or intersections behind the camera. A separate `support_canvas_anchor` permits a hanging hand to bind to its beam while retaining actual sole metadata. Ray-plane placement changes depth/scale together; intended screen coordinates remain fixed.
 
@@ -71,4 +77,4 @@ The old `ground_depth()` rejected every upward ray, making elevated contacts imp
 
 ## Status
 
-`CANDIDATE_AUTHORED_NATIVE_DATA_CHECKED_VISUAL_UNREVIEWED` — observations verified on handoff images and exact decoded S13 sequence. Native Blender data inspection builds 35 representative states without invoking render, validates positive depth and support-plane errors below0.0001m, and verifies599-frame state coverage. Evidence: `qa/takeover/character_native_candidate.json`; reproducible check: `audit/inspect_character_candidate.py`. Geometry-derived S19 camera travel is excluded from this isolated character check and must be graded in the integrated scene. No new render has yet been graded by this document. Source changes must be accompanied by a subsequent evidence entry with commit/run/frame IDs before any scene is marked visual PASS.
+`CANDIDATE_AUTHORED_NATIVE_DATA_CHECKED_VISUAL_UNREVIEWED` — observations verified on handoff images and exact decoded S13 sequence. Native Blender data inspection builds every S12/S13 state midpoint plus representative dialogue/contact regressions without invoking render, validates positive depth and support-plane errors below0.0001m, and verifies599-frame state coverage. Evidence: `qa/takeover/character_native_candidate.json`; reproducible check: `audit/inspect_character_candidate.py`. Geometry-derived S19 camera travel is excluded from this isolated character check and must be graded in the integrated scene. R01 graphics findings and pending repair decisions are recorded in audit/character_r01_review.md; repaired code remains visually unreviewed. Source changes must be accompanied by a subsequent evidence entry with commit/run/frame IDs before any scene is marked visual PASS.

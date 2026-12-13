@@ -62,8 +62,8 @@ def character_placement(frame):
         return {'hero':{'ground_z':4.78}}
     if 343<=frame<=345:
         return {'hero':{'ground_z':4.78}}
-    if 249<=frame<=262:
-        return {'hero':{'ground_z':.38}}
+    if 249<=frame<=282:
+        return {'hero':{'ground_surface_object':'V2 continuous layered debris terrain','ground_clearance':.005}}
     return None
 
 def embed_sources(scene, shot):
@@ -81,6 +81,8 @@ def build_shot(shot, args):
     profile=configure(scene,args);scene.frame_start=row[1];scene.frame_end=row[2]
     scene.frame_set(row[1])
     env=build_environment(shot,(row[1]+row[2])//2)
+    profile['transparent_max_bounces']=scene.cycles.transparent_max_bounces
+    scene['controlled_render_profile']=str(profile)
     camera=install_camera(scene,shot)
     if shot=='S05':
         scene.render.use_motion_blur=True

@@ -80,8 +80,11 @@ def build_shell(exterior=False,material_set=None):
         b('V2 window steel central mullion',(w/2-.02,y,window_mid),(.09,.04,window_height),black,.004)
     b('V2 continuous clean ceiling',(0,depth/2,h+.13),(w+.3,depth,.26),mats.get('ceiling',wall),.015)
     for y in [0,4.5,9.25,14.5,18]:
-        b('V2 structural concrete beam',(0,y,h-.15),(w,.30,.30),wall,.014)
-        for x in [-w/2+.14,w/2-.14]:b('V2 structural pilaster',(x,y,h/2),(.28,.30,h),wall,.012)
+        beam=b('V2 structural concrete beam',(0,y,h-.15),(w,.30,.30),wall,.014)
+        beam['source_restore_frame']=332 if y>=9.25 else 335
+        for x in [-w/2+.14,w/2-.14]:
+            pier=b('V2 structural pilaster',(x,y,h/2),(.28,.30,h),wall,.012)
+            pier['source_restore_frame']=332 if y>=9.25 else 335
     for x in [-3.55,3.55]:
         objects.append(rod('V2 longitudinal black conduit',(x,0,4.40),(x,18,4.40),.032,black))
     for y in [5.1,9.1,17.0]:
@@ -105,7 +108,16 @@ def build_shell(exterior=False,material_set=None):
         b('V2 personnel door',(1.65,-.275,1.15),(1.06,.08,2.30),black,.015)
         handle=material('V2 personnel door brushed handle',(.45,.45,.43),.26,.8)
         b('V2 personnel latch',(1.28,-.335,1.12),(.16,.065,.045),handle,.01)
-        shutter_mat=material('V2 matte charcoal shutter',(.029,.030,.029),.47,.45)
+        shutter_mat=material('V2 matte charcoal shutter',(.040,.041,.040),.60,.28)
+        # R01 exposed a broad mirror-like blob under the close doorway light.
+        # Keep real rolled sections, with subdued steel and fine surface grain.
+        sn=shutter_mat.node_tree.nodes;sl=shutter_mat.node_tree.links;sp=sn.get('Principled BSDF')
+        coords=sn.new('ShaderNodeTexCoord');grain=sn.new('ShaderNodeTexNoise');grain.inputs['Scale'].default_value=165;grain.inputs['Detail'].default_value=2.0
+        sl.new(coords.outputs['Object'],grain.inputs['Vector'])
+        rough=sn.new('ShaderNodeMapRange');rough.inputs['To Min'].default_value=.55;rough.inputs['To Max'].default_value=.70
+        sl.new(grain.outputs['Fac'],rough.inputs['Value']);sl.new(rough.outputs['Result'],sp.inputs['Roughness'])
+        bump=sn.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.16;bump.inputs['Distance'].default_value=.0005
+        sl.new(grain.outputs['Fac'],bump.inputs['Height']);sl.new(bump.outputs[0],sp.inputs['Normal'])
         shutter_root=bpy.data.objects.new('V2 rolling shutter control',None);bpy.context.scene.collection.objects.link(shutter_root);objects.append(shutter_root)
         backing=b('V2 opaque rolling shutter backing',(-1.60,-.26,2.376),(3.80,.035,4.752),shutter_mat);backing.parent=shutter_root
         for i in range(44):
