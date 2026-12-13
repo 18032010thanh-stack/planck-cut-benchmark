@@ -8,10 +8,11 @@ bounce and flip are established by F590-F606. No reference image is used as a
 texture.
 
 Observed timing: door overhead F571/F572; plate overhead F570; two wheels
-visible simultaneously F582; door rebounds F594; hood/grille low-right F598; pieces resting
-F606+. Paths below interpolate these actual poses deterministically. Spatial
-coordinates between samples and the elevated panel/hedge support are inferred
-and must pass the final-camera canary.
+visible simultaneously F582; the airborne wheel then passes behind the seller,
+while the separate foreground wheel rolls away through F622. The hood enters
+at F587, moves right/down through F596, and shows its kidney face at F598.
+Paths are deterministic, fixed-scale rigid poses. Hidden landing, between-key
+motion and elevated door/hedge support remain inferred pending native motion QA.
 """
 from pathlib import Path
 import hashlib
@@ -27,7 +28,9 @@ from .vehicle import build_vehicle, ASSET_SHA256, SOURCE_URL, AUTHOR
 from .location_city import CURB_X, SIDEWALK_Z
 
 
-REFERENCE_FRAMES = (534, 553, 560, 564, 571, 572, 574, 582, 586, 594, 598, 606, 618)
+REFERENCE_FRAMES = (534, 553, 560, 564, 571, 572, 574, 576, 578, 580,
+                    582, 584, 586, 587, 588, 590, 592, 594, 596, 598,
+                    602, 606, 618, 622)
 
 # Keep the established animation pivot after removing an unrelated, isolated
 # three-vertex roof chip from the door selection.  This is a rig pivot, not
@@ -42,37 +45,84 @@ FRONT_ASSEMBLY_ANIMATION_PIVOT = (
 
 # (frame, local position, XYZ degrees). +X screen right, +Y farther away.
 POSES = {
+    # F574–586: observed tumbling tyre arcs fitted with native R07 cameras.
+    # F588+: its path continues behind the seller; this landing is inferred,
+    # not the distinct wheel rolling along the left curb. Source radius fixed.
     'wheel_airborne': [
-        (574, (-1.15,-2.1,3.4), (0,20,-70)),
-        (578, (-1.00,-2.5,2.75), (180,12,-72)),
-        (582, (-.80,-2.5,1.95), (420,-8,-77)),
-        (588, (-1.05,-.65,.85), (690,9,-35)),
-        (594, (-1.25,.60,.320332), (850,0,0)),
-        (598, (-1.35,1.40,.320332), (707,0,0)),
-        (606, (-1.40,2.30,.320332), (546,0,0)),
-        (618, (-1.45,2.90,.320332), (439,0,0)),
-        (622, (-1.45,2.92,.320332), (435,0,0)),
+        (574, (-1.010108134, -3.559780388, 2.957485666),
+              (0.000000000, 65.448396054, -70.353449584)),
+        (576, (-0.829330653, -3.519956621, 2.649625959),
+              (90.000000000, 59.194476288, -60.683535296)),
+        (578, (-0.730766269, -3.387621350, 2.271354048),
+              (180.000000000, 18.674015307, -42.828139841)),
+        (580, (-0.627350720, -3.134083819, 1.982961212),
+              (300.000000000, -2.825924837, -36.581966826)),
+        (582, (-0.580364460, -2.608583420, 1.747349890),
+              (420.000000000, -11.999086749, -72.908089127)),
+        (584, (-0.458177861, -1.904188829, 1.543450837),
+              (510.000000000, -30.828776803, -36.672176743)),
+        (586, (-0.413380341, -1.261533061, 1.296472891),
+              (600.000000000, -81.045508991, -75.600167193)),
+        (588, (-0.360000000, -0.600000000, 0.960000000),
+              (690.000000000, -106.000000000, -73.000000000)),
+        (590, (-0.260000000, 0.050000000, 0.590000000),
+              (770.000000000, -95.000000000, -70.000000000)),
+        (592, (-0.120000000, 0.650000000, 0.250000000),
+              (840.000000000, -90.000000000, -64.000000000)),
+        (594, (0.020000000, 1.050000000, 0.133370221),
+              (900.000000000, -90.000000000, -60.000000000)),
+        (598, (0.100000000, 1.350000000, 0.133370221),
+              (916.000000000, -90.000000000, -58.000000000)),
+        (602, (0.100000000, 1.350000000, 0.133370221),
+              (920.000000000, -90.000000000, -58.000000000)),
+        (622, (0.100000000, 1.350000000, 0.133370221),
+              (920.000000000, -90.000000000, -58.000000000)),
     ],
+    # The same near-left tyre remains visible beyond F590, through F622.
+    # XYZ are real curb/road-supported positions. Unwrapped X angles follow
+    # cumulative XY travel / native 0.320331991m radius, without simulation.
     'wheel_foreground': [
-        (578, (-.52,-3.4,.320332), (0,0,0)),
-        (582, (-.72,-3.8,.320332), (72,0,0)),
-        (586, (-1.00,-3.2,.320332), (-35,0,0)),
-        (590, (-1.55,-2.9,.320332), (-89,0,0)),
+        (578, (-0.712910782, -4.696555270, 0.320331991),
+              (-0.000000000, 0.000000000, -0.000000106)),
+        (580, (-0.773526542, -4.183481039, 0.320331991),
+              (-92.408606255, 0.000000000, 0.000000507)),
+        (582, (-0.845643404, -3.577300663, 0.320331991),
+              (-201.596900598, 0.000000000, -0.000000389)),
+        (590, (-0.937396993, -1.956456181, 0.320331991),
+              (-491.971355382, 0.000000000, 8.052718933)),
+        (598, (-1.057386090, -0.302943960, 0.318789482),
+              (-788.502418093, 0.000000000, 5.573091054)),
+        (606, (-1.155866771, 1.259995347, 0.316642910),
+              (-1068.609994068, 0.000000000, 4.358690574)),
+        (618, (-1.451795745, 4.690128607, 0.180331991),
+              (-1684.415506957, 0.000000000, 5.000599729)),
+        (622, (-1.485280815, 5.447166461, 0.180331991),
+              (-1819.954525623, 0.000000000, 5.592886011)),
     ],
+    # First observed red hood entry is F587. Early rigid keys use the same
+    # original hood/kidney selection and preserved source pivot; F598+ keys
+    # retain the previously checked landing and independent plate clearance.
     'front_assembly': [
-        (590, (2.35,-.30,3.10), (95,26,-38)),
-        (594, (1.85,-.10,2.15), (76,20,-30)),
-        # F598 is the slanted kidney face; F600+ has the shallow hood
-        # silhouette.  The farther resting depth leaves the independently
-        # authored plate visible.  No plate/wheel/door key is displaced.
-        (598, (1.483145558,.141428206,.416715972),
-              (-13.13359158,26.84747259,-52.49085211)),
-        (602, (1.791018586,1.479065970,.080415817),
-              (-13.44009805,1.30921088,-75.78932114)),
-        (606, (1.791018586,1.479065970,.080415817),
-              (-13.44009805,1.30921088,-75.78932114)),
-        (622, (1.791018586,1.479065970,.080415817),
-              (-13.44009805,1.30921088,-75.78932114)),
+        (587, (0.299596150, -0.503469150, 3.960552035),
+              (168.736208317, 29.766081707, -8.086114956)),
+        (588, (0.280423825, -0.523908721, 3.700149737),
+              (135.744050563, 22.624946482, -23.227180478)),
+        (590, (0.303100535, -1.202508231, 2.969480470),
+              (113.967720859, 31.539212536, -40.162974731)),
+        (592, (0.536162118, -1.630678875, 2.542694091),
+              (58.051256622, 17.801595843, 35.639801665)),
+        (594, (1.113433087, -0.798316962, 2.121054042),
+              (46.031208001, 20.082369900, 22.327760694)),
+        (596, (1.413179852, -0.314084495, 1.276994783),
+              (5.796345012, 24.566136634, 5.397785808)),
+        (598, (1.483145558, 0.141428206, 0.416715972),
+              (-13.133591580, 26.847472590, -52.490852110)),
+        (602, (1.791018586, 1.479065970, 0.080415817),
+              (-13.440098050, 1.309210880, -75.789321140)),
+        (606, (1.791018586, 1.479065970, 0.080415817),
+              (-13.440098050, 1.309210880, -75.789321140)),
+        (622, (1.791018586, 1.479065970, 0.080415817),
+              (-13.440098050, 1.309210880, -75.789321140)),
     ],
     'door_panel': [
         (564, (1.20,-2.2,3.40), (25,50,-50)),
@@ -312,10 +362,45 @@ def _floor_height(piece):
 
 
 def _wheel_ground(world_x):
-    # Wheel tread overlaps the curb briefly; a short smooth drop models
-    # its departure from the sidewalk without holding it 14cm above road.
-    t=max(0.,min(1.,(world_x-(CURB_X-.12))/.24))
-    return SIDEWALK_Z*t*t*(3-2*t)
+    """Conservative top envelope of the existing .20m curb/.012m bevel.
+
+    The curb's outside face is CURB_X-.10; the sidewalk joins behind it.
+    A wheel can still touch the curb when its centre is over the road, so
+    support is evaluated against every rotated source vertex below.
+    """
+    outer = CURB_X-.10
+    radius = .012
+    if world_x < outer:
+        # Existing gutter box: centre X=.92, width=.27, top Z=.007.
+        return .007 if .785 <= world_x <= 1.055 else 0.
+    if world_x >= outer+radius:
+        return SIDEWALK_Z
+    dx = world_x-(outer+radius)
+    return SIDEWALK_Z-radius+math.sqrt(max(0.,radius*radius-dx*dx))
+
+
+def _wheel_support(piece, position, origin, yaw):
+    """Contact from unchanged native vertices, independent of frame order."""
+    rotation = Matrix.Rotation(float(yaw),3,'Z') @ piece.rotation_euler.to_matrix()
+    cosine, sine = math.cos(yaw), math.sin(yaw)
+    center_x = origin[0]+position.x*cosine-position.y*sine
+    required_world_z = -math.inf
+    contact_surface_z = 0.
+    minimum_relative_z = math.inf
+    for obj in piece.children:
+        if obj.type != 'MESH':
+            continue
+        for vertex in obj.data.vertices:
+            point = rotation @ vertex.co
+            surface = _wheel_ground(center_x+point.x)
+            required = surface-point.z
+            if required > required_world_z:
+                required_world_z = required
+                contact_surface_z = surface
+            minimum_relative_z = min(minimum_relative_z,point.z)
+    if not math.isfinite(required_world_z):
+        raise RuntimeError('Missing source wheel vertices for curb support')
+    return required_world_z,contact_surface_z,minimum_relative_z
 
 
 def _front_plate_ray_evidence(front, plate, camera):
@@ -368,6 +453,12 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'frame':int(frame),'origin':list(origin),'yaw':float(yaw),
                    'intact_car_rendered':False,'simulation':'none; deterministic source-frame poses',
                    'two_wheels_evidence':'Both visible simultaneously in native F582',
+                   'wheel_identity_correction':'wheel_foreground remains the left rolling tyre through622; wheel_airborne passes behind the seller after588 instead of replacing it',
+                   'airborne_wheel_pose_evidence':'574/576 clipped entry,578/580/582 exposed tyre,584/586 partial arc; source actor occlusion from588. Hidden landing is inferred, not measured.',
+                   'foreground_wheel_pose_evidence':'578/580 clipped bottom-left entry,582/590/598/606/618/622 same wheel rolling away at fixed source radius',
+                   'foreground_wheel_spin':'Unwrapped X angle from cumulative keyed XY distance divided by original .320331991m radius; no random/stateful simulation',
+                   'wheel_ground_fit_limit':'Fixed native camera/curb/tyre fit leaves about10-40 native pixels of visible vertical-bound residual at sampled frames; no scaling or floating correction',
+                   'wheel_support_method':'Every rotated native source vertex against unchanged curb bevel, gutter, sidewalk and road top envelope; clamps height only to prevent penetration',
                    'red_piece_identification':'Door with side mirror observed in adjacent F571/F572; bumper interpretation superseded',
                    'door_side':'Driver +X chosen from source geometry; exact source-film side remains inferred',
                    'door_window':'Lowered/open treatment retained from clean car; no unsupported full glass pane added',
@@ -382,7 +473,8 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'front_animation_pivot_car_local':list(FRONT_ASSEMBLY_ANIMATION_PIVOT),
                    'front_fragment_scope':'Original complete painted hood plus central kidney frames/bars only; no side headlamp bowls, rings, bulbs, lenses or indicator assemblies',
                    'front_fragment_evidence':'Adjacent F596/F598/F600/F602/F604/F606 expose shallow hood/nose and central kidneys. Some extreme-left content is actor-occluded; absence is not claimed for unseen parts of the crash.',
-                   'front_pose_fit':'Rigid F598/F606 grille-and-silhouette fit; fixed source scale, unchanged plate data, floor-contact settle; native image/motion proof pending',
+                   'front_pose_fit':'Rigid original hood/kidney silhouette at587/588/590/592/594/596; unchanged598/602/606 landing keys. Same pivot/scale, no image card. Native image/motion proof pending.',
+                   'trajectory_revision':'R10_SOURCE_AND_R07_CAMERA_FIXED_GEOMETRY_CANDIDATE',
                    'door_pose_status':'R05_SOURCE_VERTEX_FIT_CANDIDATE_PENDING_NATIVE_IMAGE_AND_ACTUAL_SPEED_QA',
                    'pieces':{}}
     if frame < 564:
@@ -449,22 +541,27 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
         position,rotation = _pose_at(key,frame)
         piece.rotation_euler = rotation
         support=None
+        wheel_contact=None
         if key in {'wheel_airborne','wheel_foreground'}:
-            world_x=origin[0]+position.x*math.cos(yaw)-position.y*math.sin(yaw)
-            support=_wheel_ground(world_x)
-            blend=1. if key=='wheel_foreground' else max(0.,min(1.,(frame-588)/6))
-            blend=blend*blend*(3-2*blend)
-            position.z+=(support-origin[2])*blend
-            if key=='wheel_foreground' or frame>=594:
-                position.z=max(position.z,support-origin[2]-_floor_height(piece))
+            required,support,minimum_z=_wheel_support(piece,position,origin,yaw)
+            authored_z=position.z
+            # All new keys are true origin-relative coordinates already.
+            # Do not subtract origin.z a second time, or assume that a tyre
+            # whose centre is on the road cannot still overlap the curb.
+            position.z=max(position.z,required-origin[2])
+            wheel_contact={'required_center_world_z':required,
+                'minimum_surface_clearance':origin[2]+position.z-required,
+                'height_guard_adjustment':position.z-authored_z,
+                'minimum_geometry_world_z':origin[2]+position.z+minimum_z,
+                'identity_preserved':True,
+                'reference_actor_occlusion_expected':key=='wheel_airborne' and frame>=588,
+                'hidden_landing_inferred':key=='wheel_airborne' and frame>=590}
         if key=='front_assembly' and frame>=602:
             position.z = max(position.z,-_floor_height(piece)+.008)
         if key=='plate' and frame>=590:
             position.z=max(position.z,-_floor_height(piece)+.006)
         piece.location = position
         visible = frame >= POSES[key][0][0]
-        if key=='wheel_foreground' and frame>590:
-            visible = False
         for obj in piece.children_recursive:
             obj.hide_render = not visible
         anchor = _empty('V01_CRASH_ANCHOR_'+key,root)
@@ -481,8 +578,9 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             'source_dimensions':list(piece.get('source_dimensions',(.53,.115,.003)))}
         if support is not None:
             diagnostics['pieces'][key]['ground_world_z']=support
-            diagnostics['pieces'][key]['minimum_geometry_world_z']=origin[2]+position.z+_floor_height(piece)
-            diagnostics['pieces'][key]['support_surface']='road' if support<.001 else 'sidewalk' if support>.139 else 'curb_transition'
+            diagnostics['pieces'][key].update(wheel_contact)
+            diagnostics['pieces'][key]['support_surface']=('road' if support<.001 else
+                'gutter' if support<=.00701 else 'sidewalk_or_curb_top' if support>.139 else 'curb_bevel')
         elif key=='front_assembly':
             diagnostics['pieces'][key]['minimum_geometry_world_z']=origin[2]+position.z+_floor_height(piece)
             diagnostics['pieces'][key]['support_surface']='sidewalk; rigid pose with floor guard from602'

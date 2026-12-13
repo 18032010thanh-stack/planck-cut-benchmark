@@ -1,0 +1,1615 @@
+{
+  "schema": "V01_DAY_LIGHT_R10_OCCLUSION_CORRECTION_R02",
+  "status": "CANDIDATE_STATIC_AND_NUMERIC_PROOF_ONLY_PENDING_NATIVE_R11",
+  "module": "car_references/video01/day_light_refinement.py",
+  "module_sha256": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+  "api": "refine_day_light(shot, frame=None), existing hook unchanged",
+  "scope": {
+    "city_shots": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "fixed_world_key_all_city_shots_identical": true,
+    "campus15_R01_profile_and_physical_graph_unchanged": true,
+    "out_of_scope_no_Bpy_import_no_mutation_verified": true,
+    "all_shot_frame_boundaries_verified": true
+  },
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_evidence": [
+    {
+      "frame": 522,
+      "sha256": "9760f64ca9bc03d8a1abc29f630ff6b76711132fdc031e5a1f42a5319ea4029b",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 131.741,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.9357683,
+          -0.0189789,
+          0.3521043,
+          2.6500001,
+          0.3526154,
+          -0.0503662,
+          0.9344119,
+          3.2166667,
+          0.0,
+          0.9985505,
+          0.0538234,
+          2.3,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 32.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 515,
+      "sha256": "fdb8185e497d097b9b1631963da7c63abf6df9cd8b5fdbfcc20f6e8de81cc21e",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 106.373,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.9308487,
+          -0.0233427,
+          0.3646585,
+          2.6500001,
+          0.3654048,
+          -0.0594642,
+          0.9289474,
+          3.45,
+          -1e-07,
+          0.9979575,
+          0.0638817,
+          2.3,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 32.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 530,
+      "sha256": "2870cac06291ecc3cc41aaa39ffe78df3780da4b7a6392d2533c6242c826b867",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 85.27,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.9411755,
+          -0.0143013,
+          0.3376154,
+          2.6500001,
+          0.3379182,
+          -0.0398321,
+          0.9403322,
+          2.95,
+          -1e-07,
+          0.999104,
+          0.0423216,
+          2.3,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 32.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 456,
+      "sha256": "a2cc0bc182716556a477f76fbe4feb9ed5d60342de049b4990d609f6003aa6ff",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 72.561,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.0,
+          -0.2490413,
+          -0.9684929,
+          -0.35,
+          -1.0,
+          -0.0,
+          0.0,
+          -0.2,
+          -0.0,
+          0.9684929,
+          -0.2490413,
+          0.85,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 28.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 288,
+      "sha256": "0361c97b95f99688a3fd9839c7157603d62f80698fdc9edc6ea877e4bb12e457",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 45.509,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9438623,
+          -0.0702649,
+          0.3227798,
+          1.6048299,
+          0.2727019,
+          -0.3857212,
+          -0.8813925,
+          -5.1781764,
+          0.186434,
+          0.9199358,
+          -0.3449064,
+          1.2311623,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 18.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": -0.1909,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.03786742314696312,
+        -0.8458763957023621,
+        -0.5320330262184143
+      ]
+    },
+    {
+      "frame": 290,
+      "sha256": "8686c0cca90a30af84b566a11871c47fbb8354183e1b2ed7b324c84fe625f358",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 45.573,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9458008,
+          -0.0722052,
+          0.3166186,
+          1.5943166,
+          0.2658104,
+          -0.3879791,
+          -0.8825061,
+          -5.1914272,
+          0.1865629,
+          0.9188355,
+          -0.3477581,
+          1.2266039,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 18.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": -0.1909,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.03786742314696312,
+        -0.8458763957023621,
+        -0.5320330262184143
+      ]
+    },
+    {
+      "frame": 572,
+      "sha256": "f953fc65dcc982c1f0876d72a11811b7a787709a02666c9aff5d92e2e3f813af",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 122.607,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          1.0,
+          0.0,
+          0.0,
+          2.0999999,
+          0.0,
+          0.0288688,
+          -0.9995832,
+          -3.7625,
+          0.0,
+          0.9995832,
+          0.0288688,
+          1.59,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 43.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 606,
+      "sha256": "dc3973b11e1ff2694c53b55c0655f2458ffe6591832a488fd9aadad7b9e1784b",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 136.1,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          1.0,
+          0.0,
+          0.0,
+          2.0999999,
+          0.0,
+          0.0307544,
+          -0.999527,
+          -3.55,
+          0.0,
+          0.999527,
+          0.0307544,
+          1.59,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 43.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 410,
+      "sha256": "46477dab0ad93c5c18c50c9756b0d6853a05776543d5cc5e5cae5c510dcf8eb8",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 94.274,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.3060092,
+          0.0966087,
+          -0.9471141,
+          -0.48,
+          -0.9520286,
+          0.0310528,
+          -0.3044295,
+          -0.5,
+          0.0,
+          0.9948379,
+          0.1014767,
+          1.09,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 24.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    },
+    {
+      "frame": 432,
+      "sha256": "f29659592937bbd97b8e3101b1944ba97804ddcf20a99bbd97bf49af06788eb6",
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "render_seconds": 105.087,
+      "source": {
+        "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+        "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49160782277",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.6721474,
+          -0.262689,
+          0.6922516,
+          3.2004299,
+          0.7404174,
+          0.2384679,
+          -0.6284228,
+          -2.0299301,
+          -0.0,
+          0.9349478,
+          0.3547851,
+          2.27669,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 49.3356018,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "native_light_schema": "V01_DAY_ONE_PHYSICAL_KEY_R01",
+      "native_key_direction": [
+        0.6636989116668701,
+        -0.373330682516098,
+        -0.6481727957725525
+      ]
+    }
+  ],
+  "root_cause": {
+    "confirmed_geometry": "Old city SUN rays intersect the actual37m opposite-building core at22.7–30.3m; source direct illumination is absent. R07 duplicate HDR/Nishita solar input masked this wrong key/inferred massing relationship.",
+    "not_an_exposure_fix": true,
+    "structural_AABB_units_m": {
+      "pink_building_core": [
+        [
+          -31.2,
+          -1.0,
+          0.0
+        ],
+        [
+          -23.2,
+          23.0,
+          37.0
+        ]
+      ],
+      "owner_shell": [
+        [
+          5.45,
+          -12.3,
+          0.0
+        ],
+        [
+          8.45,
+          1.7723,
+          4.616
+        ]
+      ],
+      "owner_header": [
+        [
+          5.25,
+          -12.3,
+          3.976
+        ],
+        [
+          5.49,
+          1.7723,
+          4.616
+        ]
+      ]
+    },
+    "AABB_limit": "Analytic authored cores; native runtime evaluated mesh probes include actual modifiers and header/pier geometry. Full scene shadows/alpha/volume transport still need native render.",
+    "source_architecture_and_sun_author_parameters_recovered": false
+  },
+  "candidate": {
+    "profile": "shared_city",
+    "ray_direction": [
+      -0.5540322932223235,
+      0.1484525055496845,
+      -0.8191520442889918
+    ],
+    "source_direction": [
+      0.5540322932223235,
+      -0.1484525055496845,
+      0.8191520442889918
+    ],
+    "source_azimuth_degrees": 345.0,
+    "elevation_degrees": 55.0,
+    "nishita_RNA_rotation_radians": 1.8325957145940457,
+    "sun_energy": 2.7,
+    "sun_color": [
+      1.0,
+      0.88,
+      0.67
+    ],
+    "ambient_gain": 2.5,
+    "ambient_tint": [
+      1.3,
+      1.08,
+      0.84
+    ],
+    "direction_basis": "Source432/438 thin street-light ground shadow runs from roughly 1020,263 toward744,215 at1080x1920. Reconstructed ground azimuth supports source341.8deg, varying to348.1deg with sampled line endpoints/curb height; choose345deg. Elevation55deg is inferred within45--55deg to clear the unchanged4.616m owner-side wall at the car and the S24 reaction-floor point. The previous150.642deg key was blocked by the37m opposite building; no object shadow visibility or massing is altered.",
+    "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530"
+  },
+  "source_shadow_constraint": {
+    "frame": 432,
+    "same_line_checked_in_adjacent438": true,
+    "image_dimensions": [
+      1080,
+      1920
+    ],
+    "ground_plane_z": 0.0,
+    "observed_line_pixels": [
+      [
+        1020,
+        263
+      ],
+      [
+        744,
+        215
+      ]
+    ],
+    "ground_points": [
+      [
+        -10.38506109925436,
+        15.539282066911989,
+        0.0
+      ],
+      [
+        -14.86104435713499,
+        17.013078251929784,
+        0.0
+      ]
+    ],
+    "source_azimuth_from_line_degrees": 341.77496161773234,
+    "endpoint_and_curb_uncertainty_source_azimuth_range_degrees": [
+      341.77,
+      348.13
+    ],
+    "candidate_endpoint_at_sameX": [
+      744.0000000000002,
+      219.85195813746088
+    ],
+    "vertical_endpoint_residual_pixels": 4.851958137460883,
+    "line_pick_precision_pixels_approx": 10,
+    "elevation": "No matched caster height/base recovered;55deg is inferred within45–55deg to clear the actual owner-wall header at reaction floor. Prior50deg still blocked that S24point.",
+    "no_claim_of_unique_world_solution": true
+  },
+  "structural_ray_proofs": [
+    {
+      "role": "car_roof",
+      "world_origin": [
+        0.0,
+        0.0,
+        1.35
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.2,
+            13.050001562637517,
+            24.007275155320784
+          ],
+          "entry_distance_m": 34.9556095274189,
+          "exit_distance_m": 47.009267985149556
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -1.4067332602633937,
+          9.11226997077131
+        ],
+        "height_above_header_top_m": 4.49626997077131,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "driver_door",
+      "world_origin": [
+        0.84,
+        0.0,
+        0.7
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.199999999999996,
+            13.52250161921577,
+            24.177624773013427
+          ],
+          "entry_distance_m": 36.221243665480614,
+          "exit_distance_m": 48.27490212321127
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -1.1816559386212506,
+          7.2203067754479004
+        ],
+        "height_above_header_top_m": 2.604306775447901,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "near_street",
+      "world_origin": [
+        -1.5,
+        -2.0,
+        0.02
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.200000000000003,
+            10.20625146160492,
+            21.212365123726766
+          ],
+          "entry_distance_m": 32.695548566594404,
+          "exit_distance_m": 44.74920702432506
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.249999999999999,
+          -3.8086570489100775,
+          10.000061390991684
+        ],
+        "height_above_header_top_m": 5.384061390991684,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "S24_reaction_floor",
+      "world_origin": [
+        2.1,
+        -0.3,
+        0.145
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.2,
+            13.931251704083154,
+            24.853149199552405
+          ],
+          "entry_distance_m": 38.1196948725732,
+          "exit_distance_m": 50.17335333030385
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -1.144039956158036,
+          4.802361982462785
+        ],
+        "height_above_header_top_m": 0.18636198246278557,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "S24_reaction_head",
+      "world_origin": [
+        2.1,
+        -0.3,
+        1.8
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.2,
+            13.931251704083154,
+            26.508149199552406
+          ],
+          "entry_distance_m": 38.1196948725732,
+          "exit_distance_m": 50.17335333030385
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -1.144039956158036,
+          6.4573619824627855
+        ],
+        "height_above_header_top_m": 1.8413619824627858,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "S24_near_wall_floor_residual",
+      "world_origin": [
+        3.25,
+        -0.3,
+        0.145
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.2,
+            14.57812678154148,
+            25.97624689044115
+          ],
+          "entry_distance_m": 39.85240827587198,
+          "exit_distance_m": 51.906066733602636
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": {
+          "entry_world": [
+            5.45,
+            -0.8894882233484698,
+            3.397760749656549
+          ],
+          "entry_distance_m": 3.9708876665013793,
+          "exit_distance_m": 5.45808318635247
+        },
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -0.8358983848622452,
+          3.1020552269604993
+        ],
+        "height_above_header_top_m": -1.5139447730395004,
+        "within_header_y_range": true
+      }
+    },
+    {
+      "role": "S24_crash_low_plume",
+      "world_origin": [
+        2.1,
+        3.7,
+        0.6
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -23.2,
+            17.931251704083156,
+            25.308149199552407
+          ],
+          "entry_distance_m": 38.1196948725732,
+          "exit_distance_m": 50.17335333030385
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          2.855960043841964,
+          5.257361982462785
+        ],
+        "height_above_header_top_m": 0.6413619824627856,
+        "within_header_y_range": false
+      }
+    },
+    {
+      "role": "S23_F530_Yaris_roof",
+      "world_origin": [
+        -2.97446,
+        -15.01387,
+        1.65
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -27.88800368346069,
+            -1.0,
+            25.980733376304862
+          ],
+          "entry_distance_m": 37.53741831652351,
+          "exit_distance_m": 42.527627368126865
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -17.217607415182073,
+          13.810091215963775
+        ],
+        "height_above_header_top_m": 9.194091215963775,
+        "within_header_y_range": false
+      }
+    },
+    {
+      "role": "S23_F530_Yaris_hood",
+      "world_origin": [
+        -2.93,
+        -13.7,
+        0.95
+      ],
+      "R10_key": {
+        "pink_building_core": {
+          "entry_world": [
+            -25.50777507426219,
+            -1.0,
+            22.99960613157334
+          ],
+          "entry_distance_m": 34.018098685077604,
+          "exit_distance_m": 42.594615575005704
+        },
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "R02_key": {
+        "pink_building_core": null,
+        "owner_shell": null,
+        "owner_header": null
+      },
+      "candidate_at_header_near_X": {
+        "world": [
+          5.25,
+          -15.891824394086582,
+          13.04435587826844
+        ],
+        "height_above_header_top_m": 8.428355878268441,
+        "within_header_y_range": false
+      }
+    }
+  ],
+  "actual_native_probe_added": {
+    "api": "Object.evaluated_get(depsgraph).ray_cast",
+    "receipt": "actual_evaluated_city_wall_ray_probes",
+    "targets": [
+      "Sale pink building volume",
+      "Sale owner-side building shell",
+      "Sale owner-side cream header",
+      "Sale owner-side square pier*"
+    ],
+    "runs_before_render_in_existing_GitHub_build": true,
+    "result_available_now": false,
+    "changes_object_visibility": false,
+    "all_scene_shadow_transport_claimed": false
+  },
+  "ambient_balance": {
+    "gain": 2.5,
+    "tint": [
+      1.3,
+      1.08,
+      0.84
+    ],
+    "multiplier_RGB": [
+      3.25,
+      2.7,
+      2.1
+    ],
+    "HDR_cap_before_tint": 1.2,
+    "Nishita_solar_disc": false,
+    "original_camera_sky_preserved": true,
+    "exposure_and_materials_unchanged": true,
+    "reason": "Owner-sidefrontwall remainsbacklit under the source-supported+X key. Actor-free410wall and432road expose a weakblue ambient after solarcap. One bounded ambient balance restores broad energy without the removed73000-linear solar spike.",
+    "ideal_horizontal_irradiance_proxy": {
+      "HDR_R07": [
+        1.5008291,
+        1.4652097,
+        1.3923276
+      ],
+      "HDR_R01_capped": [
+        0.35336169,
+        0.39088668,
+        0.50894327
+      ],
+      "HDR_R02_balanced": [
+        1.1484254925000001,
+        1.055394036,
+        1.0687808669999999
+      ],
+      "explicit_SUN_R07": [
+        1.750066548585892,
+        1.540058562755585,
+        1.1725445875525478
+      ],
+      "explicit_SUN_R02": [
+        2.211710519580278,
+        1.9463052572306447,
+        1.4818460481187863
+      ],
+      "R07_sum": [
+        3.250895648585892,
+        3.005268262755585,
+        2.564872187552548
+      ],
+      "R02_sum": [
+        3.360136012080278,
+        3.0016992932306445,
+        2.5506269151187864
+      ],
+      "limit": "HDR+explicitSUN only, no occlusion or Nishita integral; this is a sanity bound, not predicted native pixels."
+    }
+  },
+  "actual_actor_free_ROIs": [
+    {
+      "frame": 288,
+      "role": "campus_plaster",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          34,
+          748,
+          153,
+          805
+        ],
+        "median_RGB8": [
+          177.0,
+          143.0,
+          111.0
+        ],
+        "median_display_luma8": 148.0624,
+        "mean_luma8": 147.7493317411175,
+        "mean_chroma_max_minus_min": 66.95650891935722
+      },
+      "R07": {
+        "bounds_1080": [
+          24,
+          746,
+          145,
+          803
+        ],
+        "median_RGB8": [
+          221.0,
+          210.0,
+          196.0
+        ],
+        "median_display_luma8": 211.4682,
+        "mean_luma8": 206.50251715238508,
+        "mean_chroma_max_minus_min": 25.181093228940117
+      },
+      "R10": {
+        "bounds_1080": [
+          24,
+          746,
+          145,
+          803
+        ],
+        "median_RGB8": [
+          104.0,
+          105.0,
+          100.0
+        ],
+        "median_display_luma8": 104.42639999999999,
+        "mean_luma8": 107.17986240394373,
+        "mean_chroma_max_minus_min": 5.385529940553864
+      }
+    },
+    {
+      "frame": 288,
+      "role": "unoccluded_floor",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          880,
+          1630,
+          1000,
+          1750
+        ],
+        "median_RGB8": [
+          163.0,
+          126.0,
+          96.0
+        ],
+        "median_display_luma8": 131.981,
+        "mean_luma8": 132.35943066666667,
+        "mean_chroma_max_minus_min": 66.55277777777778
+      },
+      "R07": {
+        "bounds_1080": [
+          880,
+          1630,
+          1000,
+          1750
+        ],
+        "median_RGB8": [
+          203.0,
+          192.0,
+          179.0
+        ],
+        "median_display_luma8": 193.4,
+        "mean_luma8": 193.67133643055556,
+        "mean_chroma_max_minus_min": 24.330069444444444
+      },
+      "R10": {
+        "bounds_1080": [
+          880,
+          1630,
+          1000,
+          1750
+        ],
+        "median_RGB8": [
+          144.0,
+          138.0,
+          129.0
+        ],
+        "median_display_luma8": 138.62579999999997,
+        "mean_luma8": 138.7901598472222,
+        "mean_chroma_max_minus_min": 14.62298611111111
+      }
+    },
+    {
+      "frame": 288,
+      "role": "upper_sky",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          345,
+          60,
+          465,
+          160
+        ],
+        "median_RGB8": [
+          66.0,
+          103.0,
+          119.0
+        ],
+        "median_display_luma8": 96.21679999999999,
+        "mean_luma8": 96.69098793333335,
+        "mean_chroma_max_minus_min": 52.04366666666667
+      },
+      "R07": {
+        "bounds_1080": [
+          345,
+          60,
+          465,
+          160
+        ],
+        "median_RGB8": [
+          84.0,
+          114.0,
+          150.0
+        ],
+        "median_display_luma8": 110.2212,
+        "mean_luma8": 110.39385791666666,
+        "mean_chroma_max_minus_min": 66.11491666666667
+      },
+      "R10": {
+        "bounds_1080": [
+          345,
+          60,
+          465,
+          160
+        ],
+        "median_RGB8": [
+          83.0,
+          114.0,
+          149.0
+        ],
+        "median_display_luma8": 109.93639999999999,
+        "mean_luma8": 110.13795188333334,
+        "mean_chroma_max_minus_min": 66.09208333333333
+      }
+    },
+    {
+      "frame": 288,
+      "role": "observed_glow_sector",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          735,
+          410,
+          790,
+          465
+        ],
+        "median_RGB8": [
+          247.0,
+          233.0,
+          199.0
+        ],
+        "median_display_luma8": 233.94679999999997,
+        "mean_luma8": 235.29642261157028,
+        "mean_chroma_max_minus_min": 45.03801652892562
+      },
+      "R07": {
+        "bounds_1080": [
+          735,
+          410,
+          790,
+          465
+        ],
+        "median_RGB8": [
+          102.0,
+          131.0,
+          163.0
+        ],
+        "median_display_luma8": 127.145,
+        "mean_luma8": 127.13814578512395,
+        "mean_chroma_max_minus_min": 60.54842975206611
+      },
+      "R10": {
+        "bounds_1080": [
+          735,
+          410,
+          790,
+          465
+        ],
+        "median_RGB8": [
+          102.0,
+          130.0,
+          162.0
+        ],
+        "median_display_luma8": 126.35759999999999,
+        "mean_luma8": 126.5885387768595,
+        "mean_chroma_max_minus_min": 60.7897520661157
+      }
+    },
+    {
+      "frame": 288,
+      "role": "hood_red",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          215,
+          1024,
+          350,
+          1070
+        ],
+        "median_RGB8": [
+          193.0,
+          38.0,
+          12.0
+        ],
+        "median_display_luma8": 70.4217,
+        "mean_luma8": 70.95570334943639,
+        "mean_chroma_max_minus_min": 170.31159420289856
+      },
+      "R07": {
+        "bounds_1080": [
+          290,
+          1024,
+          425,
+          1070
+        ],
+        "median_RGB8": [
+          235.0,
+          88.0,
+          84.0
+        ],
+        "median_display_luma8": 118.878,
+        "mean_luma8": 120.01712734299517,
+        "mean_chroma_max_minus_min": 149.5009661835749
+      },
+      "R10": {
+        "bounds_1080": [
+          290,
+          1024,
+          425,
+          1070
+        ],
+        "median_RGB8": [
+          157.0,
+          85.0,
+          95.0
+        ],
+        "median_display_luma8": 100.961,
+        "mean_luma8": 98.7650929468599,
+        "mean_chroma_max_minus_min": 73.19323671497584
+      }
+    },
+    {
+      "frame": 432,
+      "role": "roof_red",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          120,
+          610,
+          330,
+          660
+        ],
+        "median_RGB8": [
+          174.0,
+          39.0,
+          4.0
+        ],
+        "median_display_luma8": 65.3866,
+        "mean_luma8": 65.58601135238096,
+        "mean_chroma_max_minus_min": 168.44990476190478
+      },
+      "R07": {
+        "bounds_1080": [
+          120,
+          610,
+          330,
+          660
+        ],
+        "median_RGB8": [
+          226.0,
+          156.0,
+          142.0
+        ],
+        "median_display_luma8": 169.5864,
+        "mean_luma8": 170.53137413333334,
+        "mean_chroma_max_minus_min": 82.33009523809524
+      },
+      "R10": {
+        "bounds_1080": [
+          120,
+          610,
+          330,
+          660
+        ],
+        "median_RGB8": [
+          80.0,
+          36.0,
+          39.0
+        ],
+        "median_display_luma8": 45.7114,
+        "mean_luma8": 46.03642542857143,
+        "mean_chroma_max_minus_min": 43.610285714285716
+      }
+    },
+    {
+      "frame": 432,
+      "role": "street_behind_car",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          140,
+          410,
+          300,
+          470
+        ],
+        "median_RGB8": [
+          190.0,
+          177.0,
+          169.0
+        ],
+        "median_display_luma8": 179.18619999999999,
+        "mean_luma8": 177.76981016666667,
+        "mean_chroma_max_minus_min": 21.53
+      },
+      "R07": {
+        "bounds_1080": [
+          140,
+          410,
+          300,
+          470
+        ],
+        "median_RGB8": [
+          190.0,
+          181.0,
+          170.0
+        ],
+        "median_display_luma8": 182.1192,
+        "mean_luma8": 182.82548152083334,
+        "mean_chroma_max_minus_min": 21.609895833333333
+      },
+      "R10": {
+        "bounds_1080": [
+          140,
+          410,
+          300,
+          470
+        ],
+        "median_RGB8": [
+          53.0,
+          62.0,
+          73.0
+        ],
+        "median_display_luma8": 60.952999999999996,
+        "mean_luma8": 61.77407202083334,
+        "mean_chroma_max_minus_min": 20.8253125
+      }
+    },
+    {
+      "frame": 410,
+      "role": "wall_above_actor",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          820,
+          150,
+          980,
+          260
+        ],
+        "median_RGB8": [
+          130.0,
+          114.0,
+          102.0
+        ],
+        "median_display_luma8": 116.46699999999998,
+        "mean_luma8": 116.38641113636362,
+        "mean_chroma_max_minus_min": 27.103863636363638
+      },
+      "R07": {
+        "bounds_1080": [
+          820,
+          150,
+          980,
+          260
+        ],
+        "median_RGB8": [
+          131.0,
+          117.0,
+          102.0
+        ],
+        "median_display_luma8": 118.8252,
+        "mean_luma8": 117.00383671590909,
+        "mean_chroma_max_minus_min": 30.509147727272726
+      },
+      "R10": {
+        "bounds_1080": [
+          820,
+          150,
+          980,
+          260
+        ],
+        "median_RGB8": [
+          66.0,
+          70.0,
+          71.0
+        ],
+        "median_display_luma8": 69.22179999999999,
+        "mean_luma8": 67.4332085340909,
+        "mean_chroma_max_minus_min": 4.4652840909090905
+      }
+    },
+    {
+      "frame": 410,
+      "role": "upper_cabin_surface",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          30,
+          90,
+          180,
+          210
+        ],
+        "median_RGB8": [
+          35.0,
+          28.0,
+          24.0
+        ],
+        "median_display_luma8": 29.271599999999996,
+        "mean_luma8": 29.605752399999997,
+        "mean_chroma_max_minus_min": 11.513111111111112
+      },
+      "R07": {
+        "bounds_1080": [
+          30,
+          90,
+          180,
+          210
+        ],
+        "median_RGB8": [
+          3.0,
+          1.0,
+          1.0
+        ],
+        "median_display_luma8": 1.2126000000000001,
+        "mean_luma8": 7.262549099999999,
+        "mean_chroma_max_minus_min": 2.889111111111111
+      },
+      "R10": {
+        "bounds_1080": [
+          30,
+          90,
+          180,
+          210
+        ],
+        "median_RGB8": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median_display_luma8": 1.0,
+        "mean_luma8": 2.9567207888888887,
+        "mean_chroma_max_minus_min": 1.5067222222222223
+      }
+    },
+    {
+      "frame": 456,
+      "role": "upper_cabin_surface",
+      "limits": "Actor-free patches, corresponding categories; slight camera/geometry differences remain. Not a numerical visual score.",
+      "source": {
+        "bounds_1080": [
+          150,
+          100,
+          350,
+          230
+        ],
+        "median_RGB8": [
+          56.0,
+          37.0,
+          30.0
+        ],
+        "median_display_luma8": 40.602199999999996,
+        "mean_luma8": 39.71853633846153,
+        "mean_chroma_max_minus_min": 23.72230769230769
+      },
+      "R07": {
+        "bounds_1080": [
+          150,
+          100,
+          350,
+          230
+        ],
+        "median_RGB8": [
+          46.0,
+          45.0,
+          46.0
+        ],
+        "median_display_luma8": 45.2848,
+        "mean_luma8": 46.23319142307693,
+        "mean_chroma_max_minus_min": 0.9411153846153846
+      },
+      "R10": {
+        "bounds_1080": [
+          150,
+          100,
+          350,
+          230
+        ],
+        "median_RGB8": [
+          48.0,
+          47.0,
+          48.0
+        ],
+        "median_display_luma8": 47.2848,
+        "mean_luma8": 47.508821315384616,
+        "mean_chroma_max_minus_min": 1.0571153846153847
+      }
+    }
+  ],
+  "runtime_guards": {
+    "camera_and_exposure_unchanged": true,
+    "original_camera_world_nodes_and_links_unchanged": true,
+    "mesh_and_material_identity_preserved": true,
+    "all_existing_object_ray_visibility_preserved": true,
+    "only_explicitSUN_rotates_no_geometry_shadow_exclusion": true,
+    "light_power_color_angle_retained": true,
+    "no_additional_lights_geometry_textures_or_reference_pixels": true
+  },
+  "limitations": [
+    "No local Blender execution; native shader/API/readback and visual evidence remain pending.",
+    "S24 near-wall floor atx3.25remains physically shaded by unchanged low wall; this is disclosed, not hidden.",
+    "Campus source warmglow versus nativebluecamera sky and weakwarmground remain unresolved. Campusprofile is deliberatelyunchanged inR02.",
+    "R10 roof/headliner differences include existing material/geometry mismatches; correctedilluminationis not an automatic cabinpass.",
+    "S23 spatially narrowsmoketubes remain separate from lighting; no densityfield/paint/vehicle edit.",
+    "S24 postimpactdust171W/6.3W local scatter and allvolumeparameters unchanged; its pale/colorresponseawaits native.",
+    "Source shadow azimuth constrained by matched visibleline; elevation and reconstructedmassrelationship remain inferred.",
+    "This audit is not VISUAL_PASS, MOTION_PASS, ENVIRONMENT_PASS or FINAL_PASS."
+  ],
+  "native_required_frames": [
+    410,
+    432,
+    530,
+    572,
+    606
+  ]
+}

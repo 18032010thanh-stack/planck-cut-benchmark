@@ -1,0 +1,1237 @@
+{
+  "status": "NUMERIC_CANDIDATE_ONLY_NATIVE_GRAPHICS_AND_MOTION_QA_PENDING",
+  "scope": "Only three existing rigid debris paths, two-wheel identity continuity and native curb contact; no geometry/camera/environment/lighting changes",
+  "module": "car_references/video01/crash_debris.py",
+  "module_sha256": "07b16c2e01b547e5222965887e1c7cda6e762e4270f49dece4f8a9e91f0f0cde",
+  "before_sha256": "4519d2f207029e0be10c81c6ff1361088f2821af419bbeb8cd1845d27d9077ac",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_baseline_source": {
+    "plan_id": "b27740dbb1c9cc816f0c1d969aecc80c060f0d67d8ca87e46cf60f7a6fcb084a",
+    "git_sha": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49155049712",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "native_evidence": "R07 full motion frame574..622, actual per-frame camera matrix; same-source reference23.75..25.25s plus exact adaptive frames",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "observations": [
+    "Two distinct wheels visible simultaneously around582; airborne wheel enters upper-left574 and is progressively actor-occluded584..590.",
+    "Near-left foreground wheel begins578 and continues rolling through622; prior code hides it after590 and incorrectly assigns its continuation to airborne wheel.",
+    "Hood first visible587 at top, broad red face588/590, travels down/right592..596; prior code begins590 off-right.",
+    "Late598/602/606 hood and independent plate keys retained; original source hood/kidney geometry and pivot unchanged."
+  ],
+  "protected_checks": {
+    "same_function_asts": [
+      "_painted_island_faces",
+      "_fragment",
+      "_recenter",
+      "_make_plate",
+      "_mat",
+      "_plate_rect",
+      "_pose_at",
+      "_front_plate_ray_evidence"
+    ],
+    "source_extraction_region_exact": true,
+    "door_and_plate_keys_exact": true,
+    "pivots_exact": true,
+    "hood598_plus_keys_exact": true,
+    "hood_vertices": 3331,
+    "hood_faces": 6105,
+    "hood_dimensions_m": [
+      1.484599769115448,
+      1.3031813502311707,
+      0.4236282706260681
+    ],
+    "no_scale_edits": true
+  },
+  "native_baseline_geometry": {
+    "wheel_airborne": {
+      "geometry_sha256": "1b7aa12c71319828b273e9f998d05b096446da7401b6f8e9c6dc01e7f7903430",
+      "vertices": 13091,
+      "faces": 12400,
+      "source_dimensions": [
+        0.26674044132232666,
+        0.6406641006469727,
+        0.6406639814376831
+      ]
+    },
+    "wheel_foreground": {
+      "geometry_sha256": "aaa600005781d0c6c9a74f5dcda1d976bba36425dded746796f384109cf48f71",
+      "vertices": 12670,
+      "faces": 11971,
+      "source_dimensions": [
+        0.2671670913696289,
+        0.6406641006469727,
+        0.6406639814376831
+      ]
+    },
+    "front_assembly": {
+      "geometry_sha256": "ea2064f549a937be7777f7b729fae96f30ac47ed45ce499bb978ae9156ff1113",
+      "vertices": 3331,
+      "faces": 6105,
+      "source_dimensions": [
+        1.4845998287200928,
+        1.3031814098358154,
+        0.4236282706260681
+      ]
+    },
+    "door_panel": {
+      "geometry_sha256": "a98dcbd96248952677c4df163ae2d5b4f1c422ef04028e5becfcb6b978605dcb",
+      "vertices": 593,
+      "faces": 807,
+      "source_dimensions": [
+        0.34896236658096313,
+        1.4773995876312256,
+        0.749472975730896
+      ]
+    },
+    "plate": {
+      "geometry_sha256": "927fe2892f99efb18800c78131c6b8e5de2d5948fdb3d6d28c6819f5f596dcb1",
+      "vertices": 16,
+      "faces": 4,
+      "source_dimensions": [
+        0.53,
+        0.115,
+        0.003
+      ]
+    }
+  },
+  "contact_checks": {
+    "frames": [
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      592,
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622
+    ],
+    "minimum_tyre_surface_clearance_m": 0.0,
+    "maximum_native_height_guard_m": 0.003324644791692144,
+    "minimum_visible_hood_world_z_m": 0.1480000002515643,
+    "support": "Unchanged native tyre vertices; analytic conservative envelope of .012m bevel, .20m curb atX1.15, sidewalk.14, gutter.007 and road0. Runtime guard uses all extracted wheel vertices.",
+    "method_limit": "Pure NumPy source geometry; final native mesh receipts still required. Flat airborne wheel landing behind future actor inferred."
+  },
+  "continuous_motion_checks": {
+    "wheel_airborne": {
+      "first_visible": 574,
+      "last_visible": 622,
+      "maximum_center_step_m_per_frame": 0.3772929895982697,
+      "continuous_piece_id": "wheel_airborne",
+      "interpolation": "Existing absolute-frame linear position and unwrapped XYZ angles; no simulation/cache/randomness"
+    },
+    "wheel_foreground": {
+      "first_visible": 578,
+      "last_visible": 622,
+      "maximum_center_step_m_per_frame": 0.3052275749470502,
+      "continuous_piece_id": "wheel_foreground",
+      "interpolation": "Existing absolute-frame linear position and unwrapped XYZ angles; no simulation/cache/randomness"
+    },
+    "front_assembly": {
+      "first_visible": 587,
+      "last_visible": 622,
+      "maximum_center_step_m_per_frame": 0.5486001405358782,
+      "continuous_piece_id": "front_assembly",
+      "interpolation": "Existing absolute-frame linear position and unwrapped XYZ angles; no simulation/cache/randomness"
+    }
+  },
+  "actual580_airborne_bbox": [
+    -104.88409615502235,
+    236.9985095217612,
+    244.69384462405242,
+    596.4981795625728
+  ],
+  "candidate580_airborne_bbox": [
+    -48.90238373180057,
+    356.5189020637273,
+    340.4890097077813,
+    769.0771523898425
+  ],
+  "reference580_airborne_observed_bbox": [
+    null,
+    355,
+    338,
+    768
+  ],
+  "actual590_hood_bbox": [
+    1117.0703428354116,
+    -0.02482032352497754,
+    1724.7531650134083,
+    551.5600507895425
+  ],
+  "candidate590_hood_bbox": [
+    447.3088316268998,
+    -95.22225173108927,
+    903.2014458791059,
+    541.621683135899
+  ],
+  "reference590_hood_visible_bounds": [
+    454,
+    0,
+    895,
+    555
+  ],
+  "candidate_keyprojections": {
+    "wheel_airborne": [
+      {
+        "frame": 578,
+        "visible": true,
+        "position": [
+          -0.730766269,
+          -3.38762135,
+          2.271354048
+        ],
+        "rotation_degrees": [
+          180.0,
+          18.674015307,
+          -42.828139841
+        ],
+        "bbox_unclipped": [
+          -170.05674849165746,
+          126.58536402107859,
+          273.58591341167005,
+          579.7286859049044
+        ],
+        "minimum_world_z": 2.072322700740957,
+        "minimum_surface_clearance": 1.932322700740957,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 580,
+        "visible": true,
+        "position": [
+          -0.62735072,
+          -3.134083819,
+          1.982961212
+        ],
+        "rotation_degrees": [
+          300.0,
+          -2.825924837,
+          -36.581966826
+        ],
+        "bbox_unclipped": [
+          -48.90238373180057,
+          356.5189020637273,
+          340.4890097077813,
+          769.0771523898425
+        ],
+        "minimum_world_z": 1.7971867610211705,
+        "minimum_surface_clearance": 1.6571867610211704,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 582,
+        "visible": true,
+        "position": [
+          -0.58036446,
+          -2.60858342,
+          1.74734989
+        ],
+        "rotation_degrees": [
+          420.0,
+          -11.999086749,
+          -72.908089127
+        ],
+        "bbox_unclipped": [
+          48.60269227061849,
+          548.7090993041688,
+          410.1066988135245,
+          914.3022642851699
+        ],
+        "minimum_world_z": 1.5488703709099965,
+        "minimum_surface_clearance": 1.4088703709099963,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 584,
+        "visible": true,
+        "position": [
+          -0.458177861,
+          -1.904188829,
+          1.543450837
+        ],
+        "rotation_degrees": [
+          510.0,
+          -30.828776803,
+          -36.672176743
+        ],
+        "bbox_unclipped": [
+          174.43479976722637,
+          696.3173597222067,
+          473.61948081008916,
+          1005.9766171640215
+        ],
+        "minimum_world_z": 1.3448273987011095,
+        "minimum_surface_clearance": 1.2048273987011093,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 586,
+        "visible": true,
+        "position": [
+          -0.413380341,
+          -1.261533061,
+          1.296472891
+        ],
+        "rotation_degrees": [
+          600.0,
+          -81.045508991,
+          -75.600167193
+        ],
+        "bbox_unclipped": [
+          238.50821386855887,
+          886.7892817250449,
+          503.5577111736519,
+          1034.0027413988091
+        ],
+        "minimum_world_z": 1.2589786202964648,
+        "minimum_surface_clearance": 1.1189786202964647,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 588,
+        "visible": true,
+        "position": [
+          -0.36,
+          -0.6,
+          0.96
+        ],
+        "rotation_degrees": [
+          690.0,
+          -106.0,
+          -73.0
+        ],
+        "bbox_unclipped": [
+          288.7176096671961,
+          1002.3665723920058,
+          528.5420501088977,
+          1138.0603390762465
+        ],
+        "minimum_world_z": 0.8893884428932471,
+        "minimum_surface_clearance": 0.7493884428932471,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 590,
+        "visible": true,
+        "position": [
+          -0.26,
+          0.05,
+          0.59
+        ],
+        "rotation_degrees": [
+          770.0,
+          -95.0,
+          -70.0
+        ],
+        "bbox_unclipped": [
+          346.5607281827441,
+          1132.1738548884814,
+          561.0493680099088,
+          1227.8846666313111
+        ],
+        "minimum_world_z": 0.5713971714860969,
+        "minimum_surface_clearance": 0.4313971714860969,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 594,
+        "visible": true,
+        "position": [
+          0.02,
+          1.05,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          900.0,
+          -90.0,
+          -60.0
+        ],
+        "bbox_unclipped": [
+          452.83400707410243,
+          1225.1147055892898,
+          638.7634647200941,
+          1327.549498038211
+        ],
+        "minimum_world_z": 0.14000000033883664,
+        "minimum_surface_clearance": 3.3883662542422144e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 596,
+        "visible": true,
+        "position": [
+          0.060000000000000005,
+          1.2000000000000002,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          908.0,
+          -90.0,
+          -59.0
+        ],
+        "bbox_unclipped": [
+          465.81239106910266,
+          1219.7230972416762,
+          648.4418552974566,
+          1319.600720696781
+        ],
+        "minimum_world_z": 0.1400000003388366,
+        "minimum_surface_clearance": 3.388365976686458e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 598,
+        "visible": true,
+        "position": [
+          0.1,
+          1.35,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          916.0,
+          -90.0,
+          -58.0
+        ],
+        "bbox_unclipped": [
+          478.24559989292004,
+          1213.770359130536,
+          657.9208795781707,
+          1311.9330954127245
+        ],
+        "minimum_world_z": 0.14000000033883664,
+        "minimum_surface_clearance": 3.3883662542422144e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 606,
+        "visible": true,
+        "position": [
+          0.10000000000000002,
+          1.35,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          920.0,
+          -90.0,
+          -58.00000000000001
+        ],
+        "bbox_unclipped": [
+          477.8402347652416,
+          1214.5206995001017,
+          658.6188582312061,
+          1313.427372782792
+        ],
+        "minimum_world_z": 0.14000000033883667,
+        "minimum_surface_clearance": 3.3883665317979705e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 618,
+        "visible": true,
+        "position": [
+          0.1,
+          1.35,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          920.0,
+          -90.0,
+          -58.0
+        ],
+        "bbox_unclipped": [
+          477.26683277884626,
+          1215.7515056776313,
+          659.7152551196451,
+          1315.8106055711146
+        ],
+        "minimum_world_z": 0.14000000033883667,
+        "minimum_surface_clearance": 3.3883665317979705e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 622,
+        "visible": true,
+        "position": [
+          0.1,
+          1.35,
+          0.133370221
+        ],
+        "rotation_degrees": [
+          920.0,
+          -90.0,
+          -58.0
+        ],
+        "bbox_unclipped": [
+          477.07339395998133,
+          1216.1562456268825,
+          660.0851366990294,
+          1316.6050248052013
+        ],
+        "minimum_world_z": 0.14000000033883667,
+        "minimum_surface_clearance": 3.3883665317979705e-10,
+        "guard_delta": 0.0
+      }
+    ],
+    "wheel_foreground": [
+      {
+        "frame": 578,
+        "visible": true,
+        "position": [
+          -0.712910782,
+          -4.69655527,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -0.0,
+          0.0,
+          -1.06e-07
+        ],
+        "bbox_unclipped": [
+          -452.6564227287969,
+          1698.5615923280657,
+          10.06970844781415,
+          2425.2710188508145
+        ],
+        "minimum_world_z": 0.14000000028115844,
+        "minimum_surface_clearance": 2.8115842987119777e-10,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 580,
+        "visible": true,
+        "position": [
+          -0.773526542,
+          -4.183481039,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -92.408606255,
+          0.0,
+          5.07e-07
+        ],
+        "bbox_unclipped": [
+          -306.4873420894005,
+          1556.8831904199662,
+          51.10087304476309,
+          2130.1020781273937
+        ],
+        "minimum_world_z": 0.14028297459629974,
+        "minimum_surface_clearance": 0.0002829745962997232,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 582,
+        "visible": true,
+        "position": [
+          -0.845643404,
+          -3.577300663,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -201.596900598,
+          0.0,
+          -3.89e-07
+        ],
+        "bbox_unclipped": [
+          -195.41468357390886,
+          1441.620058842385,
+          85.11991761292268,
+          1901.7308741448546
+        ],
+        "minimum_world_z": 0.14003979081624357,
+        "minimum_surface_clearance": 3.979081624355674e-05,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 584,
+        "visible": true,
+        "position": [
+          -0.8685818012500001,
+          -3.1720895425,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -274.19051429399997,
+          0.0,
+          2.0131794414999997
+        ],
+        "bbox_unclipped": [
+          -119.46378339193757,
+          1384.269867746404,
+          111.14399047570646,
+          1793.5879261984933
+        ],
+        "minimum_world_z": 0.14010042368452946,
+        "minimum_surface_clearance": 0.00010042368452944928,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 586,
+        "visible": true,
+        "position": [
+          -0.8915201985000001,
+          -2.766878422,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -346.78412799,
+          0.0,
+          4.026359272
+        ],
+        "bbox_unclipped": [
+          -60.17769662783098,
+          1337.5491170306075,
+          132.05508850136175,
+          1706.3604246528562
+        ],
+        "minimum_world_z": 0.14018854012538207,
+        "minimum_surface_clearance": 0.0001885401253820529,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 588,
+        "visible": true,
+        "position": [
+          -0.91445859575,
+          -2.3616673015,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -419.37774168600004,
+          0.0,
+          6.039539102499999
+        ],
+        "bbox_unclipped": [
+          -11.336952999205664,
+          1298.8241819095235,
+          149.6045988396566,
+          1634.49954555697
+        ],
+        "minimum_world_z": 0.14030411867789494,
+        "minimum_surface_clearance": 0.00030411867789492675,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 590,
+        "visible": true,
+        "position": [
+          -0.937396993,
+          -1.956456181,
+          0.320331991
+        ],
+        "rotation_degrees": [
+          -491.971355382,
+          0.0,
+          8.052718933
+        ],
+        "bbox_unclipped": [
+          29.14550490885466,
+          1266.1970583690902,
+          164.3725207662613,
+          1574.2906597145084
+        ],
+        "minimum_world_z": 0.14032874299533904,
+        "minimum_surface_clearance": 0.0003287429953390264,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 594,
+        "visible": true,
+        "position": [
+          -0.9973915415000001,
+          -1.1297000705,
+          0.3202818917759515
+        ],
+        "rotation_degrees": [
+          -640.2368867375,
+          0.0,
+          6.8129049935
+        ],
+        "bbox_unclipped": [
+          76.46219075231835,
+          1213.9543209774179,
+          193.8662169830219,
+          1476.5122848785672
+        ],
+        "minimum_world_z": 0.14,
+        "minimum_surface_clearance": 0.0,
+        "guard_delta": 0.0007211552759515127
+      },
+      {
+        "frame": 596,
+        "visible": true,
+        "position": [
+          -1.02738881575,
+          -0.71632201525,
+          0.3203319847047479
+        ],
+        "rotation_degrees": [
+          -714.36965241525,
+          0.0,
+          6.19299802375
+        ],
+        "bbox_unclipped": [
+          95.32028983872766,
+          1192.7403146805955,
+          205.8079754102115,
+          1437.2663666964659
+        ],
+        "minimum_world_z": 0.14,
+        "minimum_surface_clearance": 0.0,
+        "guard_delta": 0.0011568754547478521
+      },
+      {
+        "frame": 598,
+        "visible": true,
+        "position": [
+          -1.05738609,
+          -0.30294396,
+          0.3202830122644363
+        ],
+        "rotation_degrees": [
+          -788.502418093,
+          0.0,
+          5.573091054
+        ],
+        "bbox_unclipped": [
+          111.75230769178336,
+          1174.071843258272,
+          216.42745974782548,
+          1403.0594652958964
+        ],
+        "minimum_world_z": 0.14,
+        "minimum_surface_clearance": 0.0,
+        "guard_delta": 0.0014935302644362713
+      },
+      {
+        "frame": 606,
+        "visible": true,
+        "position": [
+          -1.155866771,
+          1.259995347,
+          0.31778630023829174
+        ],
+        "rotation_degrees": [
+          -1068.609994068,
+          0.0,
+          4.358690574
+        ],
+        "bbox_unclipped": [
+          164.56689577807407,
+          1120.6788285055864,
+          249.70642621332684,
+          1305.3527322034734
+        ],
+        "minimum_world_z": 0.13745527166388144,
+        "minimum_surface_clearance": 0.0,
+        "guard_delta": 0.0011433902382917416
+      },
+      {
+        "frame": 618,
+        "visible": true,
+        "position": [
+          -1.451795745,
+          4.690128607,
+          0.180331991
+        ],
+        "rotation_degrees": [
+          -1684.415506957,
+          0.0,
+          5.000599729
+        ],
+        "bbox_unclipped": [
+          217.6998110345191,
+          1078.6834371883845,
+          274.39911742142226,
+          1208.4408133010977
+        ],
+        "minimum_world_z": 0.0003148387360004945,
+        "minimum_surface_clearance": 0.0003148387360004945,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 622,
+        "visible": true,
+        "position": [
+          -1.485280815,
+          5.447166461,
+          0.180331991
+        ],
+        "rotation_degrees": [
+          -1819.954525623,
+          0.0,
+          5.592886011
+        ],
+        "bbox_unclipped": [
+          231.71464572212602,
+          1066.5751586387685,
+          283.3079126943712,
+          1188.468931008176
+        ],
+        "minimum_world_z": 0.0003160513610752369,
+        "minimum_surface_clearance": 0.0003160513610752369,
+        "guard_delta": 0.0
+      }
+    ],
+    "front_assembly": [
+      {
+        "frame": 578,
+        "visible": false,
+        "position": [
+          0.29959615,
+          -0.50346915,
+          3.960552035
+        ],
+        "rotation_degrees": [
+          168.736208317,
+          29.766081707,
+          -8.086114956
+        ],
+        "bbox_unclipped": [
+          366.73972261486733,
+          -248.13844326506023,
+          881.9637392914537,
+          163.16097489347896
+        ],
+        "minimum_world_z": 3.6752576301828634,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 580,
+        "visible": false,
+        "position": [
+          0.29959615,
+          -0.50346915,
+          3.960552035
+        ],
+        "rotation_degrees": [
+          168.736208317,
+          29.766081707,
+          -8.086114956
+        ],
+        "bbox_unclipped": [
+          366.3538338547612,
+          -250.9295188661563,
+          882.7424207977942,
+          161.52225961892873
+        ],
+        "minimum_world_z": 3.6752576301828634,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 582,
+        "visible": false,
+        "position": [
+          0.29959615,
+          -0.50346915,
+          3.960552035
+        ],
+        "rotation_degrees": [
+          168.736208317,
+          29.766081707,
+          -8.086114956
+        ],
+        "bbox_unclipped": [
+          365.9661115188612,
+          -253.73555808716878,
+          883.5248276347813,
+          159.87509212100952
+        ],
+        "minimum_world_z": 3.6752576301828634,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 584,
+        "visible": false,
+        "position": [
+          0.29959615,
+          -0.50346915,
+          3.960552035
+        ],
+        "rotation_degrees": [
+          168.736208317,
+          29.766081707,
+          -8.086114956
+        ],
+        "bbox_unclipped": [
+          365.5766421830799,
+          -256.55420995886993,
+          884.3108215406916,
+          158.22154702599698
+        ],
+        "minimum_world_z": 3.6752576301828634,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 586,
+        "visible": false,
+        "position": [
+          0.29959615,
+          -0.50346915,
+          3.960552035
+        ],
+        "rotation_degrees": [
+          168.736208317,
+          29.766081707,
+          -8.086114956
+        ],
+        "bbox_unclipped": [
+          365.18533132335324,
+          -259.38648313972726,
+          885.1005781591307,
+          156.56078631026162
+        ],
+        "minimum_world_z": 3.6752576301828634,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 588,
+        "visible": true,
+        "position": [
+          0.280423825,
+          -0.523908721,
+          3.700149737
+        ],
+        "rotation_degrees": [
+          135.744050563,
+          22.624946482,
+          -23.227180478
+        ],
+        "bbox_unclipped": [
+          368.2292409642996,
+          -212.0254029525479,
+          882.4158262367725,
+          278.4016948483586
+        ],
+        "minimum_world_z": 3.326694146933487,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 590,
+        "visible": true,
+        "position": [
+          0.303100535,
+          -1.202508231,
+          2.96948047
+        ],
+        "rotation_degrees": [
+          113.967720859,
+          31.539212536,
+          -40.162974731
+        ],
+        "bbox_unclipped": [
+          447.3088316268998,
+          -95.22225173108927,
+          903.2014458791059,
+          541.621683135899
+        ],
+        "minimum_world_z": 2.4347626531027275,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 594,
+        "visible": true,
+        "position": [
+          1.113433087,
+          -0.798316962,
+          2.121054042
+        ],
+        "rotation_degrees": [
+          46.031208001,
+          20.0823699,
+          22.327760694
+        ],
+        "bbox_unclipped": [
+          734.2039485855394,
+          343.7903991140273,
+          1199.953696850449,
+          877.6853107981601
+        ],
+        "minimum_world_z": 1.6237502552568155,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 596,
+        "visible": true,
+        "position": [
+          1.413179852,
+          -0.314084495,
+          1.276994783
+        ],
+        "rotation_degrees": [
+          5.796345012,
+          24.566136634,
+          5.397785808
+        ],
+        "bbox_unclipped": [
+          789.8770091280376,
+          784.7485025274725,
+          1297.1922108074345,
+          1096.7109651280489
+        ],
+        "minimum_world_z": 1.0552137240295685,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 598,
+        "visible": true,
+        "position": [
+          1.483145558,
+          0.141428206,
+          0.416715972
+        ],
+        "rotation_degrees": [
+          -13.13359158,
+          26.84747259,
+          -52.49085211
+        ],
+        "bbox_unclipped": [
+          796.0930530725232,
+          1087.003890044607,
+          1345.5810152473332,
+          1361.4014144611626
+        ],
+        "minimum_world_z": 0.21353340150841943,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 606,
+        "visible": true,
+        "position": [
+          1.791018586,
+          1.47906597,
+          0.080415817
+        ],
+        "rotation_degrees": [
+          -13.44009805,
+          1.30921088,
+          -75.78932114
+        ],
+        "bbox_unclipped": [
+          843.4022238915084,
+          1213.1154113796488,
+          1318.429286414697,
+          1311.2377003003346
+        ],
+        "minimum_world_z": 0.1480000002515643,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 618,
+        "visible": true,
+        "position": [
+          1.791018586,
+          1.47906597,
+          0.080415817
+        ],
+        "rotation_degrees": [
+          -13.44009805,
+          1.30921088,
+          -75.78932114
+        ],
+        "bbox_unclipped": [
+          846.1145610121323,
+          1214.2193340157596,
+          1325.9807337087168,
+          1313.6017668241957
+        ],
+        "minimum_world_z": 0.1480000002515643,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      },
+      {
+        "frame": 622,
+        "visible": true,
+        "position": [
+          1.791018586,
+          1.47906597,
+          0.080415817
+        ],
+        "rotation_degrees": [
+          -13.44009805,
+          1.30921088,
+          -75.78932114
+        ],
+        "bbox_unclipped": [
+          847.0291758287788,
+          1214.5808424187028,
+          1328.5296797678923,
+          1314.3897281117854
+        ],
+        "minimum_world_z": 0.1480000002515643,
+        "minimum_surface_clearance": null,
+        "guard_delta": 0.0
+      }
+    ]
+  },
+  "hood_hull_fit": {
+    "587": {
+      "source_bounds": [
+        514,
+        0,
+        881,
+        161
+      ],
+      "candidate_visible_bounds": [
+        516.4173620878271,
+        0.0,
+        885.4968767962166,
+        155.72683024722812
+      ],
+      "hull_distance_rms_px": 3.9764098620998447
+    },
+    "588": {
+      "source_bounds": [
+        400,
+        0,
+        873,
+        279
+      ],
+      "candidate_visible_bounds": [
+        403.6667551707212,
+        0.0,
+        879.7540629622565,
+        278.4016946514213
+      ],
+      "hull_distance_rms_px": 10.405596575973332
+    },
+    "590": {
+      "source_bounds": [
+        454,
+        0,
+        895,
+        555
+      ],
+      "candidate_visible_bounds": [
+        447.30883143263003,
+        0.0,
+        903.2014456197169,
+        541.6216831820466
+      ],
+      "hull_distance_rms_px": 14.910379073323641
+    },
+    "592": {
+      "source_bounds": [
+        534,
+        46,
+        1021,
+        721
+      ],
+      "candidate_visible_bounds": [
+        534.8613368632322,
+        17.25639514456816,
+        1016.0187403729551,
+        704.0812661612936
+      ],
+      "hull_distance_rms_px": 11.514116172759694
+    },
+    "594": {
+      "source_bounds": [
+        720,
+        375,
+        1079,
+        887
+      ],
+      "candidate_visible_bounds": [
+        734.2039484524172,
+        343.7903989484224,
+        1080.0,
+        877.685310654914
+      ],
+      "hull_distance_rms_px": 10.170309261299922
+    },
+    "596": {
+      "source_bounds": [
+        794,
+        792,
+        1079,
+        1065
+      ],
+      "candidate_visible_bounds": [
+        789.8770090006773,
+        784.7485025972032,
+        1080.0,
+        1060.9711326384218
+      ],
+      "hull_distance_rms_px": 3.042242914591479
+    }
+  },
+  "unresolved": [
+    "Reference actor occlusion excludes large parts of airborne wheel584+, so late depth/tumble and hidden landing cannot be uniquely measured; inferred path remains behind expected actor space.",
+    "Fixed native camera/curb/tire cannot jointly reproduce all foreground wheel bounds: about10\u201340px vertical-bound residual remains. Source radius preserved and actual contact takes precedence over floating/scaling.",
+    "Hood silhouette fit is not a unique rigid orientation proof; gray face patch not assumed to be grille. Intermediate angular continuity needs actual-speed native review.",
+    "All image bounding errors are native1080x1920 analysis measurements, not a percent similarity or visual/motion PASS.",
+    "No new shadows/reflections/debris-to-character contacts can be approved from pure geometry; environment stage excludes missing actor."
+  ],
+  "required_native_frames": [
+    578,
+    582,
+    588,
+    590,
+    596,
+    606
+  ],
+  "required_native_motion_range": [
+    574,
+    606
+  ],
+  "fps": 24,
+  "extra_late_check": "Foreground wheel continues through622; use618/622 during full film motion QA.",
+  "api_unchanged": "build_crash_debris(frame,origin=(2.1,3.2,.14),yaw=0)",
+  "no_blender_run_locally": true
+}

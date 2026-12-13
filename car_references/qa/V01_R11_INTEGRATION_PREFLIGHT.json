@@ -1,0 +1,233 @@
+{
+  "status": "PREFLIGHT_ONLY_NATIVE_REQUIRED",
+  "request": {
+    "request_id": "v01_env_r11_context_city_light_preimpact_debris_canary",
+    "stage": "env_canary",
+    "frames": [
+      0,
+      14,
+      15,
+      35,
+      195,
+      410,
+      432,
+      456,
+      530,
+      534,
+      546,
+      558,
+      572,
+      578,
+      582,
+      588,
+      590,
+      596,
+      606
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 6,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          0,
+          14
+        ],
+        "timeout_minutes": 25,
+        "frame_reservation_seconds": [
+          400,
+          400
+        ]
+      },
+      {
+        "frames": [
+          15,
+          35
+        ],
+        "timeout_minutes": 25,
+        "frame_reservation_seconds": [
+          400,
+          400
+        ]
+      },
+      {
+        "frames": [
+          195
+        ],
+        "timeout_minutes": 20,
+        "frame_reservation_seconds": [
+          500
+        ]
+      },
+      {
+        "frames": [
+          410,
+          432
+        ],
+        "timeout_minutes": 25,
+        "frame_reservation_seconds": [
+          400,
+          400
+        ]
+      },
+      {
+        "frames": [
+          456
+        ],
+        "timeout_minutes": 20,
+        "frame_reservation_seconds": [
+          400
+        ]
+      },
+      {
+        "frames": [
+          530
+        ],
+        "timeout_minutes": 25,
+        "frame_reservation_seconds": [
+          600
+        ]
+      },
+      {
+        "frames": [
+          534,
+          546
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          500,
+          500
+        ]
+      },
+      {
+        "frames": [
+          558
+        ],
+        "timeout_minutes": 20,
+        "frame_reservation_seconds": [
+          500
+        ]
+      },
+      {
+        "frames": [
+          572,
+          578
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          582,
+          588
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          590,
+          596
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          606
+        ],
+        "timeout_minutes": 20,
+        "frame_reservation_seconds": [
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "candidate_source_hashes": {
+    "video01/opening_context_refinement.py": "3dd68fb98a2158035cea0b87da2b0872d1099b8757394873f4bff148137ef4f4",
+    "video01/mall_open_lot_refinement.py": "91ef490de7da47e11e0b9195b80bd92dc4f082000877798cb486ec15b4419240",
+    "video01/crash_preimpact_smoke.py": "7051b64a3150f8224523a031090d021e06035dbe37bb75d86518af9aa3b4817c",
+    "video01/day_light_refinement.py": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+    "video01/crash_debris.py": "07b16c2e01b547e5222965887e1c7cda6e762e4270f49dece4f8a9e91f0f0cde",
+    "video01/departure_smoke_vdb.py": "b0c9d86429e07e4db94381f2fa010d2f1b5cb3025804cb76c7345b100d6c05f0",
+    "infra/generated_image_resources.py": "c4b7af582975549d4d1d5c6a19d818ff02b443533ddef746638338c93891bdd8",
+    "infra/render_job.py": "af71df35ccd11745dda76faca83401078b3ab54ffae5a0e7beac97d93e03fc50",
+    "video01/environment.py": "4972871832fe9d5e6537ae82e39151630cab472c690097c0033844444ac7728a",
+    "qa/V01_DAY_LIGHT_R10_OCCLUSION_CORRECTION.json": "fa0f1612beca97706fa1175d6d7d32b21a4a53365e6b38296993b7604d2ea15c",
+    "qa/V01_S24_TRAJECTORY_R10_CANDIDATE.json": "8d6093090123bc6867ff2fd051078eb55964561d27d9e38a814cc815ae48d976",
+    "qa/V01_R10_S23_SMOKE_YARIS_ACTUAL_QA.json": "885da91cdb0d828bf62b8220fad9c19fe50d2ca253da5014d50d76d23dcd4c3e"
+  },
+  "protected_S23_R03_restored": true,
+  "rejected_R04_not_included": true,
+  "compiled_candidate_modules_and_embedded_driver": true,
+  "plan_partition_and_asset_manifest_validated": true,
+  "expected_render_jobs": 12,
+  "scope_frames": {
+    "opening": [
+      0,
+      14,
+      15,
+      35
+    ],
+    "mall_open_lot": [
+      195
+    ],
+    "shared_city_light_and_cabin": [
+      410,
+      432,
+      456
+    ],
+    "Yaris_generated_image_and_daylight": [
+      530
+    ],
+    "preimpact_smoke": [
+      534,
+      546,
+      558
+    ],
+    "late_dust_light_and_debris": [
+      572,
+      578,
+      582,
+      588,
+      590,
+      596,
+      606
+    ]
+  },
+  "not_claimed": [
+    "native build or reopen",
+    "brightness or visual similarity",
+    "continuous motion or contact pass",
+    "Video01 environment pass"
+  ],
+  "budget_basis": "R10 actual scoped totals45..194s; reservations400..600s/frame account for new helper/volume cost, with600s setup/upload headroom per chunk. Free public CPU runners only.",
+  "excluded_unchanged_frames": [
+    279,
+    285,
+    288,
+    290,
+    390,
+    396,
+    399,
+    515,
+    522
+  ],
+  "reason_excluded": "Do not repeat known defects without a changed candidate. Campus/currency and S23 topology remain under scoped diagnosis."
+}

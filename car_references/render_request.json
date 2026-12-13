@@ -1,66 +1,66 @@
 {
-  "request_id": "v01_env_r10_day_cabin_smoke_currency_axis_canary",
+  "request_id": "v01_env_r11_context_city_light_preimpact_debris_canary",
   "stage": "env_canary",
   "frames": [
-    279,
-    285,
-    288,
-    290,
-    390,
-    396,
-    399,
+    0,
+    14,
+    15,
+    35,
+    195,
     410,
     432,
     456,
-    515,
-    522,
     530,
+    534,
+    546,
+    558,
     572,
+    578,
+    582,
+    588,
+    590,
+    596,
     606
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 4,
+  "max_parallel": 6,
   "threads": 4,
-  "chunk_size": 4,
+  "chunk_size": 2,
   "save_blend": true,
   "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        279,
-        285,
-        288,
-        290
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        240,
-        240,
-        240,
-        240
-      ]
-    },
-    {
-      "frames": [
-        390
-      ],
-      "timeout_minutes": 20,
-      "frame_reservation_seconds": [
-        300
-      ]
-    },
-    {
-      "frames": [
-        396,
-        399
+        0,
+        14
       ],
       "timeout_minutes": 25,
       "frame_reservation_seconds": [
         400,
         400
+      ]
+    },
+    {
+      "frames": [
+        15,
+        35
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        195
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        500
       ]
     },
     {
@@ -85,39 +85,72 @@
     },
     {
       "frames": [
-        515
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
-        522
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1000
-      ]
-    },
-    {
-      "frames": [
         530
       ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        600
+      ]
+    },
+    {
+      "frames": [
+        534,
+        546
+      ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        1000
+        500,
+        500
+      ]
+    },
+    {
+      "frames": [
+        558
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        500
       ]
     },
     {
       "frames": [
         572,
-        606
+        578
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
         550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        582,
+        588
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        590,
+        596
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550,
+        550
+      ]
+    },
+    {
+      "frames": [
+        606
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
         550
       ]
     }

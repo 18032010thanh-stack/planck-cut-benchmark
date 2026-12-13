@@ -1,0 +1,206 @@
+{
+  "schema": "V01_R10_S23_SMOKE_YARIS_ACTUAL_QA",
+  "status": "ACTUAL_REVIEW_COMPLETE_SMOKE_VISUAL_FAIL_YARIS_LIGHTING_PENDING",
+  "source": {
+    "plan_id": "402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba",
+    "git_sha": "7c39f583fca72bf520dbbacd702cec695dc49957",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49160782277",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24.0,
+    "engine": "CYCLES",
+    "device": "CPU"
+  },
+  "inputs_manifest_sha256": "0a599ff4fb4229ebbf756e2d83a16cbb59bb3fffb0f022dd5312c2e1bd928cc2",
+  "actual_frames": [
+    {
+      "frame": 515,
+      "png": "renders/v01_r10_integrated/frames/frame_000515.png",
+      "png_sha256": "fdb8185e497d097b9b1631963da7c63abf6df9cd8b5fdbfcc20f6e8de81cc21e",
+      "receipt": [
+        "renders/v01_r10_integrated/receipts_16695194188/frame_records.json"
+      ],
+      "receipt_sha256": "f841d0adc266100821974ea9f22b9e3840de39922af8009b47281b57d6f0f741",
+      "render_seconds": 106.373,
+      "total_seconds": 155.918,
+      "field_sha256": "7167d6087d95ee3260b5f3f2a5573b6d3e4f32f068913afe1db7d3919427eba9",
+      "scene_reopen_status": "PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+    },
+    {
+      "frame": 522,
+      "png": "renders/v01_r10_integrated/frames/frame_000522.png",
+      "png_sha256": "9760f64ca9bc03d8a1abc29f630ff6b76711132fdc031e5a1f42a5319ea4029b",
+      "receipt": [
+        "renders/v01_r10_integrated/receipts_16695059761/frame_records.json"
+      ],
+      "receipt_sha256": "2003457c8f5333d158d6cc73dfd955eb9457b8963bfe3d9179427eb95e500837",
+      "render_seconds": 131.741,
+      "total_seconds": 193.741,
+      "field_sha256": "42c1f3650dd1048f605b3d5ec0666886ebf05599c577a8fc6b6c9dc63a8bb534",
+      "scene_reopen_status": "PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+    },
+    {
+      "frame": 530,
+      "png": "renders/v01_r10_integrated/frames/frame_000530.png",
+      "png_sha256": "2870cac06291ecc3cc41aaa39ffe78df3780da4b7a6392d2533c6242c826b867",
+      "receipt": [
+        "renders/v01_r10_integrated/receipts_16695343578/frame_records.json"
+      ],
+      "receipt_sha256": "c078b08537b0776526cfb33307ad1a855264fd7dca22b57715f63ad9a16e1936",
+      "render_seconds": 85.27,
+      "total_seconds": 126.774,
+      "field_sha256": "4e8675b6404b5c5f67ba87d33659cd582700d7cbba1f2701f61a1e0cca8a452e",
+      "scene_reopen_status": "PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF"
+    }
+  ],
+  "smoke": {
+    "observed": "R10 produces narrow paired bulbous tubes. The source has much broader pale loose plumes and readable road openings. Gray illumination is a separate defect from spatial underfill.",
+    "spatial_root_cause": "R03 absolute-density erosion removes low-density outer wings as well as desired holes; three previously bright source witness rays have native tau exactly0.",
+    "lighting_root_cause": "R10 physical key is occluded by the authored Art Deco mass at checked car/near-wake sites. The separate daylight R02 correction remains pending native verification.",
+    "field_identity": "Actual R10 field hashes exactly match pinned R03 numerical bakes; no source/camera substitution is used to explain missing wings.",
+    "witness_labels_corrected": {
+      "G1": "Readable road opening; strongest clear-gap evidence.",
+      "G2": "Lightly veiled readable road, not clear air.",
+      "G3": "Translucent plume with road visible, not a demonstrably empty hole."
+    },
+    "alpha_limit": "Native extinction-only alpha=1-exp(-integral density ds) is reported for analysis. It is not measured reference alpha and does not predict rendered brightness, in-scattering, or denoising.",
+    "no_speedup_claim": true,
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "rejected_R04": {
+    "status": "REJECTED_CANDIDATE_RETAINED_FOR_DIAGNOSIS_NOT_FOR_RENDER",
+    "checkpoint": "research/video1/r10_smoke_yaris_review/rejected_r04",
+    "module_sha256": "33fdbdfc7915e787981d29b400923f79e5c86b30a4ec73e64e5d4354aae83059",
+    "single_baked_grid_sanity_pass": true,
+    "native_renders": 0,
+    "assessment_correction": "High G3 opacity is an overfill warning, not by itself a measured-source-alpha contradiction; the earlier generic gap label was too strong. Rejection is retained pending a coherent verified spatial interpretation, not overturned by relabeling.",
+    "overlap_root_cause": "MAX-combined filled Gaussian billows still overlap during slow early tire history; bounded radius noise alters boundaries but cannot create interior air channels. No explicit density floor does not eliminate substantial Gaussian mass near the road.",
+    "next_bounded_direction": "Investigate coherent world-relative inner channels/eddy support while retaining source-bright outer wings. Inward clipping is not universally safe: late bright D3 crosses a mildly inward region. No threshold variants have been run.",
+    "production_module_restored_sha256": "b0c9d86429e07e4db94381f2fa010d2f1b5cb3025804cb76c7345b100d6c05f0"
+  },
+  "yaris": {
+    "observed": "R10 cabin glass is much closer to source dark blue-gray; body is now underlit and DRL contrast remains weaker. Defer material changes until the corrected physical key is visible.",
+    "camera_R09_R10_exact": true,
+    "complete_approaching_compact_car_metadata_R09_R10_exact": true,
+    "module_sha256": "911bb16617b0dff2ef290f55cc856a6931a0f06ca8c5ca5ac1361342bde36dc7",
+    "mesh_vertices": 19542,
+    "mesh_faces": 12562,
+    "native_bbox_px1080": [
+      330.99748249510424,
+      942.1775631318615,
+      628.3352718935546,
+      1115.1597464763029
+    ],
+    "all_wheel_positions_exact": true,
+    "max_wheel_UV_error": 0.0,
+    "max_wheel_corner_normal_encoding_error": 0.00033567882566577545,
+    "display_RGB_samples": {
+      "hood": {
+        "roi720": [
+          298,
+          674,
+          358,
+          681
+        ],
+        "display_RGB_medians": {
+          "reference": [
+            69.0,
+            77.0,
+            91.0
+          ],
+          "R09": [
+            177.5,
+            176.0,
+            172.0
+          ],
+          "R10": [
+            34.0,
+            43.5,
+            56.5
+          ]
+        },
+        "caveat": "Rendered display RGB samples, not material reflectance or photometric measurements."
+      },
+      "cabin_glass": {
+        "roi720": [
+          295,
+          644,
+          338,
+          660
+        ],
+        "display_RGB_medians": {
+          "reference": [
+            18.0,
+            25.0,
+            35.0
+          ],
+          "R09": [
+            73.0,
+            69.0,
+            64.0
+          ],
+          "R10": [
+            18.0,
+            23.0,
+            29.0
+          ]
+        },
+        "caveat": "Rendered display RGB samples, not material reflectance or photometric measurements."
+      },
+      "side_body": {
+        "roi720": [
+          239,
+          675,
+          254,
+          698
+        ],
+        "display_RGB_medians": {
+          "reference": [
+            109.0,
+            101.0,
+            98.0
+          ],
+          "R09": [
+            154.0,
+            144.0,
+            131.0
+          ],
+          "R10": [
+            60.0,
+            61.0,
+            62.0
+          ]
+        },
+        "caveat": "Rendered display RGB samples, not material reflectance or photometric measurements."
+      }
+    },
+    "file_backed_images_before_reopen": 7,
+    "file_backed_images_after_reopen": 7,
+    "generated_mask_persistence": "R10 legacy resource count excludes pathless generated mask. Seven file-backed images are verified; do not claim eight verified. New exact decoded-pixel persistence guard is expected in the next native F530.",
+    "visual_pass": false
+  },
+  "evidence": {
+    "F0515_REFERENCE_R07_R09_R10.jpg": "bcd2d3471ea974b0ea9a53d4496956de6d3cecd7af88ddf8a9a0512310f72f04",
+    "F0522_REFERENCE_R07_R09_R10.jpg": "9d0644088b1ffd7875c47ced9c2b115f0ba96e61eb214a6073a7d21bc11b2f8a",
+    "F0530_REFERENCE_R07_R09_R10.jpg": "72683bd745ae4fa3a1b3ec6a8bdcd6cc606e0c2a1c7e3b7ee29bb6e5acafea83",
+    "F0530_YARIS_REFERENCE_R09_R10.jpg": "514feeb913245974e7e544d8c31a665fcee96e35adba0565f4dd435cabe0f1a9",
+    "S23_SOURCE_WITNESSES.jpg": "0c72f5032ca7732fcdb91c7d1c678c9f5622f4e9ae3c4a9884ec7c4f54e15b2d",
+    "S23_SOURCE_WITNESS_CROPS.jpg": "337a55ecf52e0c424a9186c014fe8d1f0d4f62170091da192783fba7ae476672",
+    "SOURCE_WITNESS_CLASSIFICATION.json": "d135145fddf4036e3731f6a2c2a709fef2515c775da939ee9537072408f794c2",
+    "R04_SUPPORT_OVERLAP_DIAGNOSIS.json": "a0b5eac7c02a25f4fd13c9cdef2707af2d1d1079402f7156f4bc533a8bfd8352"
+  },
+  "local_Blender_executed": false,
+  "source_pixels_used_in_production": false,
+  "no_additional_material_or_geometry_edits": true,
+  "future_actors_excluded_from_environment_comparison": true,
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "FINAL_PASS": false
+}

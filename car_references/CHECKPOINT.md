@@ -27,9 +27,9 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 ## Immediate next execution
 
 1. Full R07 diagnostic is complete: all623frames and original audio packets verified; both synchronized/native MP4s delivered. Do not redispatch this finished run. It is432x768/Cycles16, predatesR08--R10 and is not the required1080 environment.
-2. R10 run49160782277 currently has13/15nativeframes independently verified; only572/606 remain. Recover those two with exact source/run/attempt/plan identity. No failed jobs at20:49UTC.
+2. R10 run49160782277 is complete: all11jobs succeeded; all15nativeframes independently verified and viewed at20:54UTC. Read qa/V01_R10_NATIVE_TECHNICAL_AUDIT.json and actualreview; no further polling needed.
 3. Actual R10 confirms restored currency brightness, but severe city underlighting and narrow gray smoke remain. Physical cause: the shared city SUN is blocked by a37m ArtDeco block. Source-compatible open-side light correction is being diagnosed; do not increase exposure to conceal blocked direct light.
-4. Next grouped canary integrates frozenS01/S02context, S09openlot, explicit generated-image persistence proof, pre-impact S24whitehaze and source-evidenced debris paths. Daylight/S23smoke remain agent-owned until frozen. Do not commit unfinished helpers.
+4. R11 is frozen for dispatch:19nativeframes,12jobs,6parallel at720x1280/Cycles32/4CPU. IncludesS01/S02context,S09openlot,cityopen-sidekey,generated-imagepersistenceproof,preimpactS24whitehaze andtwo-wheel/hoodpaths. Exacthashesandchunks arein qa/V01_R11_INTEGRATION_PREFLIGHT.json. S23remainsR03; rejectedR04 is notincluded.
 5. Review the changed real intervals continuously after representative native frames; preserve passes only within their proven scope. Correct whole environment, render1080x1920 and complete graphics/motion/full-film QA before VIDEO_01_ENVIRONMENT_PASS or V2 work.
 
 ## Full-motion request frozen for dispatch
@@ -65,7 +65,7 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 
 ## R10 scoped corrections frozen for native dispatch
 
-- Request `v01_env_r10_day_cabin_smoke_currency_axis_canary`:15frames279/285/288/290/390/396/399/410/432/456/515/522/530/572/606;720×1280/Cycles32/4CPU;9jobs,4parallel. Dispatched commit `7c39f583fca72bf520dbbacd702cec695dc49957`, run `49160782277`, attempt1. Immutable plan `402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba`. Thirteen actualnativeframes independently verified and viewed at20:50UTC; only572/606 pending. Camera-axis correction restores bright/dark paper, but current folds/tail still differ. No visual/motion pass.
+- Request `v01_env_r10_day_cabin_smoke_currency_axis_canary`:15frames279/285/288/290/390/396/399/410/432/456/515/522/530/572/606;720×1280/Cycles32/4CPU;9jobs,4parallel. Dispatched commit `7c39f583fca72bf520dbbacd702cec695dc49957`, run `49160782277`, attempt1. Immutable plan `402b9920ecf6eff561ed124657402d3509cf6a728314064aeb1d0845c9a541ba`. All15actualnativeframes independently verified and viewed at20:54UTC; all11jobs succeeded. Camera-axis correction restores bright/dark paper, but current folds/tail still differ. No visual/motion pass.
 - Currency: nativeR09F390 exposed black paper. Blender4.3.2 Cycles camera conversion flips camera Z. One explicit `(1,1,-1)` normal conversion now reconciles shader camera and the Blender camera-local key. No pose, UV, scans, ID, opacity, SOLD or masking changes. See `qa/V01_R09_CURRENCY_NATIVE_AXIS_ROOT_CAUSE.json`.
 - S15: exactF285 camera retained; small source-supported drift replaces a static camera. The failed absolute refit is rejected; static windshield/model perspective remains unresolved.
 - S15 and S19–24: one physical daylight key with unchanged camera sky/materials/geometry. Campus solar direction is inferred from source glow/shadow; city retains one shared world key. No copied mall azimuth or global grading.
@@ -116,7 +116,7 @@ The current work is still V1 environment. Missing actors and dialogue subtitles 
 - Money: R10actual390/396/399 restores bright/dark paper after the camera-axis fix. Largefrontpaper at390 still has wrong curl/orientation/overlap, and399tail differs; no visualpass. Preserve originalscans/IDs/holds/clear401/SOLD/samebeautyCryptomatte while investigating neighboringframes; do not changeglobalfaces fromonecrop.
 - Bridge: camera guard fixed; face/backlight/fog improved, moon still too hard and roof reflection too bright. Review249–261.
 - S23: sparse VDB is a usable technical path but visual smoke, curb/road shading, palms/facades, approaching-car silhouette and red-car orientation remain deficient.
-- S24: fullR07actual534/542/546/550/554/558 shows missing whiteforegroundhaze; one world-medium candidate is integrated locally for534/546/558canary. Fullmotion also shows wrong wheel/hood trajectories, now being fit fromdenseactualsource withoriginalgeometry/IDs retained. Latehaze/ground/context remain unresolved; R10day572/606stillpending.
+- S24: fullR07actual534/542/546/550/554/558 shows missing whiteforegroundhaze; one world-medium candidate is integrated locally for534/546/558canary. Fullmotion also shows wrong wheel/hood trajectories, now being fit fromdenseactualsource withoriginalgeometry/IDs retained. Latehaze/ground/context remain unresolved; ActualR10day572/606remainsdark; retrydustonlyafternewphysicaldaylightproof.
 - Early wide-shot cloud/sky structure and selected city background details remain different. A few good close-up frames do not establish whole environment quality.
 - Reviews: `qa/V01_R06D_DIRTY_NATIVE_REVIEW.json`, `qa/V01_R06D_MONEY_MASK_NATIVE_REVIEW.json`, `qa/V01_R06D_MONEY_FACE_TAIL_DIAGNOSIS.json`, `qa/V01_R06D_CRASH_NATIVE_REVIEW.json`, `qa/V01_R06D_RECOVERY_NATIVE_REVIEW.json`.
 
@@ -166,4 +166,15 @@ Both environment MP4s, both final MP4s, synchronized final comparisons, large pa
 - S09: `mall_open_lot_refinement.py` SHA91ef490de7da47e11e0b9195b80bd92dc4f082000877798cb486ec15b4419240. Fixed195fit, groundedboundedterrace/fargrade, correctedlandmarks/pavilion/trees/flatpaint; originalpaving andnearcar retained. Native195required. Slight191--200sourcecamera motion remains unresolved.
 - S24preimpact: `crash_preimpact_smoke.py` SHA7051b64a3150f8224523a031090d021e06035dbe37bb75d86518af9aa3b4817c. Replacesonly534--559legacyfinitepuffs withoneworldvolume/twolobes; lowerbodyraytau~.61--.98 atmeannoise, uppersky<.005. These arenumericcoveragechecks, not actualbrightness/quality. Onevolumebounce and120W4x4scatter-onlyfill areexplicitinferences. Native534/546/558 thencontinuous534--559required.
 - Generatedimageproof: rootdriver nowrecords exactusedpathlessimagepixels afterpackandafterreopen, savesbothmanifests beforecomparison, failsonthedeclaredYarisDRLmask loss/pixel/colorspacechange. Tenpureguardtests pass; actual530GitHubsave/reopenstillrequired. Existingfile-backedcount7 neverproved generatedmasklossorcomplete8-imagepersistence.
-- Debris anddaylight/S23smoke revisions are still being investigated; inspectagentfreeze hashes beforeinclusion. No new environment/character gate has passed.
+- CitydaylightR02 andS24debrispaths arefrozenforR11. S23productionremainsR03; broaderGaussianbillowR04wasrejectedbeforeanynativejob because overlappinginnerwingsfillthereadable-roadopenings. No new environment/character gate has passed.
+
+- New full-motion S08 observation: source redcar grows towardcamera156--181, whereasR07 staysroughlyfixed/shrinksslightly. Existingcameraoffsetisconstantrelativecar. Root is measuringredbodysilhouette androadlineconstraints beforeanycoupledcamera/pathchange; no newS08patchyet.
+
+## R11 grouped native canary — frozen for dispatch
+
+- Request `v01_env_r11_context_city_light_preimpact_debris_canary`:19frames0/14/15/35/195/410/432/456/530/534/546/558/572/578/582/588/590/596/606;720x1280,Cycles32,4CPU,12scopedjobs,6parallel,save/reopenbeforebeauty. Commit/run/plan willbe recordedafterdispatch.
+- Citylight:source-groundshadow-supportedaz345/elev55 clears theexisting37mblock andlowownerwallatkeyprobes. Geometry/materials/exposure/camerasky unchanged; oneboundedambientgain/tint candidate. Native432/530/572/606mustverifyit.
+- Debris:distinctairborneandforegroundwheel IDskeepindividualpaths;foregroundcontinuespast590. Hoodenters587andjoinsunchanged598+landingkeys. Alloriginalsourcegeometry/pivots/door/platekeyspreserved;10--40pxgroundwheelprojectionresidual andhiddenairbornelandingremainexplicit. Sixnativeframes578/582/588/590/596/606thencontinuous574--606required.
+- GeneratedpathlessYarisDRLmask mustretainexactfloat32pixels/colorspace/metadataafteractualsave/reopen; expectedimageidentity comesfrombuilderschema,notfromwhateverimageshappentoremain.
+- S23fieldR04wasrejectednumerically, productionR03exactlyrestored. SourcewitnessG1isaclearroadopening;G2islightlyveiledroad;G3istranslucentplumewithroadtexture,notemptyair. No sourcealpha wasmeasured. CurrentR10tubesremainavisualfailure; newdaylight530doesnotclaimtopologyrepair.
+- S08source/nativecomparisonshowscoupledheading/lateralviewandlatecamera-aimdriftissues; simple redbboxscale alonewasmisleading. Separatefixed-geometryfitisinprogress. S15campus sky/glow/wall-groundwarmthandlargecurrencycurlremainunresolved.
