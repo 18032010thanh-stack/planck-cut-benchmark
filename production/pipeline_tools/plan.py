@@ -59,6 +59,9 @@ def make_plan(manifest, project_root):
             continue
         if path.name == 'Montserrat-Variable.ttf':
             continue
+        if path.suffix == '.py':
+            # Fail fast on syntax before consuming the matrix runner slots.
+            compile(path.read_bytes(), str(path), 'exec')
         deps[str(path.relative_to(project_root))] = digest(path)
     identity = {'schema': cfg['schema'], 'fps': cfg['fps'], 'size': cfg['size'],
                 'runtime': cfg['runtime'], 'quality': cfg['quality'],

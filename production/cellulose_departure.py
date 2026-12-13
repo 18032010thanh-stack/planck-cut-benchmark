@@ -1,5 +1,5 @@
 """R11 source-scoped first cellulose Z fragment. Native mesh, no screen plane."""
-from mathutils import Euler,Vector
+from mathutils import Euler,Vector,Matrix
 
 
 def _ease(x):
@@ -20,8 +20,13 @@ def apply_first_cellulose_departure(parent, film, owner, age, top_z, screen_righ
     age=max(0.,float(age))
     w=_ease(age/.72)
     rotation=Euler((.12*w,.14*w,-.06*w),'XYZ')
-    rot=rotation.to_matrix()
-    parent.rotation_euler=rotation
+    # Source S1198 lower edge slopes down to the right; W1285's opposite
+    # corner points down-left. R13 used one orientation for both.
+    # Rotate the actual 3D fragment in the calibrated camera gauge.
+    camrot=camera.rotation_euler.to_matrix()
+    roll=(-.31 if film=='strawberry' else .28)*w
+    rot=camrot@Matrix.Rotation(roll,3,'Z')@camrot.transposed()@rotation.to_matrix()
+    parent.rotation_euler=rot.to_euler('XYZ')
     min_z=None
     corners=[]
     for obj in parent.children:
@@ -37,7 +42,7 @@ def apply_first_cellulose_departure(parent, film, owner, age, top_z, screen_righ
     if min_z is None:
         return False
     gap=.025*w+.28*_ease((age-1.02)/.5)+1.9*max(0.,age-1.42)**2
-    offset=-.27*w-.38*max(0.,age-1.0)
+    offset=(-.02 if film=='strawberry' else .35)*w-.38*max(0.,age-1.0)
     parent.location=Vector(screen_right)*offset
     parent.location.z=float(top_z)+gap-min_z
     # Actual reference grid measurements of the lower visible silhouette;

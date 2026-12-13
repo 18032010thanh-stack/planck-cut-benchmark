@@ -611,6 +611,66 @@ def _wall_material(stage, film):
     ls.new(fine.outputs[0],bump.inputs['Normal'])
     ls.new(bump.outputs[0], p.inputs['Normal'])
     ls.new(p.outputs[0], out.inputs['Surface'])
+    if stage=='cellulose':
+        # R14: measured R13/S1198 had an excessively dark top and bright
+        # discrete pores. S1324 instead has contiguous large sections in
+        # olive patches and fine warm bundles in adjacent gold patches.
+        # Keep the existing field for chain clones; only the pure owner
+        # material enables this native hierarchical optical branch.
+        pure=_node(ns,'ShaderNodeValue','R14_PURE_ENABLE')
+        pure.outputs[0].default_value=0.
+        maturity=_node(ns,'ShaderNodeValue','R14_BUNDLE_MATURITY')
+        maturity.outputs[0].default_value=0.
+        clear=_node(ns,'ShaderNodeValue','R14_CLEAR_WEIGHT')
+        clear.outputs[0].default_value=0.
+        def palette_node(name,factor,a,b):
+            n=_node(ns,'ShaderNodeMixRGB',name)
+            ls.new(factor,n.inputs[0])
+            for i,value in ((1,a),(2,b)):
+                if isinstance(value,tuple):n.inputs[i].default_value=value
+                else:ls.new(value,n.inputs[i])
+            return n.outputs[0]
+        early=palette_node('R14_WARM_LOW_CONTRAST',circles,
+                           (.335,.205,.084,1),(.405,.275,.151,1))
+        # Nested macro-section and fine-bundle field, not a blanket fine-dot
+        # replacement. The neighboring patch shares the same rest position.
+        patch_noise=_node(ns,'ShaderNodeTexNoise','R14_BUNDLE_PATCH_FIELD')
+        patch_noise.noise_dimensions='3D'
+        patch_noise.inputs['Scale'].default_value=2.4
+        patch_noise.inputs['Detail'].default_value=1.25
+        patch_noise.inputs['Roughness'].default_value=.42
+        ls.new(field,patch_noise.inputs['Vector'])
+        patch=_ramp(ns,ls,patch_noise.outputs['Fac'],
+                    [(.39,(0,0,0,1)),(.59,(1,1,1,1))],'R14_GOLD_PATCH_MASK')
+        olive=palette_node('R14_OLIVE_LARGE_SECTIONS',circles,
+                           (.155,.162,.101,1),(.414,.410,.340,1))
+        small_bundle=_math(ns,ls,'MULTIPLY',circles,small_mask)
+        gold=palette_node('R14_GOLD_FINE_BUNDLES',small_bundle,
+                          (.268,.178,.077,1),(.343,.260,.140,1))
+        mature=palette_node('R14_HIERARCHICAL_PATCHES',patch,olive,gold)
+        actual=palette_node('R14_OWNER_APPEARANCE',maturity.outputs[0],early,mature)
+        actual=palette_node('R14_PURE_ONLY',pure.outputs[0],pigment,actual)
+        ls.new(actual,p.inputs['Base Color'])
+        ls.new(actual,p.inputs['Emission Color'])
+        topdot=_node(ns,'ShaderNodeVectorMath','R14_TOP_FACE_DIRECTION')
+        topdot.operation='DOT_PRODUCT';topdot.inputs[1].default_value=(0.,0.,1.)
+        ls.new(geom.outputs['Normal'],topdot.inputs[0])
+        top=_math(ns,ls,'MAXIMUM',topdot.outputs['Value'],0.)
+        face_fill=_math(ns,ls,'ADD',.17,_math(ns,ls,'MULTIPLY',side,.16))
+        face_fill=_math(ns,ls,'ADD',face_fill,_math(ns,ls,'MULTIPLY',top,.68))
+        # Preserve chain emission and its R09 optics when pure is zero.
+        oldfill=_math(ns,ls,'MULTIPLY',fill,_math(ns,ls,'SUBTRACT',1.,pure.outputs[0]))
+        newfill=_math(ns,ls,'MULTIPLY',face_fill,pure.outputs[0])
+        ls.new(_math(ns,ls,'ADD',oldfill,newfill),p.inputs['Emission Strength'])
+        # A tinted transparent native surface reveals the intersecting
+        # physical blade through the early cellulose. This replaces the
+        # high-contrast selective transmission that regressed R13.
+        tr=_node(ns,'ShaderNodeBsdfTransparent','R14_TINTED_MATRIX')
+        tr.inputs['Color'].default_value=(.94,.88,.78,1)
+        surface=_node(ns,'ShaderNodeMixShader','R14_EARLY_MATRIX_OPTICS')
+        ls.new(_math(ns,ls,'MULTIPLY',pure.outputs[0],clear.outputs[0]),surface.inputs[0])
+        ls.new(p.outputs[0],surface.inputs[1]);ls.new(tr.outputs[0],surface.inputs[2])
+        ls.new(surface.outputs[0],out.inputs['Surface'])
     mat.diffuse_color = substrate
     mat['fiber_density_correction'] = density
     mat['fiber_reference_direction_unchanged'] = True
@@ -866,9 +926,23 @@ def build_micro(stage, film='watermelon'):
         materials={
             'C': _principled(tag+'_CARBON',(0.007,0.012,0.022),0.14,0.06,rim=True),
             'O': _principled(tag+'_OXYGEN',(0.40,0.014,0.006),0.15,0.025,rim=True),
-            'H': _principled(tag+'_HYDROGEN',(0.36,0.37,0.38),0.19,0.02,rim=True),
+            'H': _principled(tag+'_HYDROGEN',(0.25,0.27,0.29),0.25,0.02,rim=True),
         }
         _carbon_shell_material(materials['C'])
+        # Expose the red/black lobes beneath the pale hydrogen shell. Native
+        # sphere geometry and rigid bond poses are retained, not remapped.
+        hn=materials['H'].node_tree.nodes;hl=materials['H'].node_tree.links
+        ho=next(n for n in hn if n.type=='OUTPUT_MATERIAL')
+        hs=ho.inputs['Surface'].links[0].from_socket
+        hp=next(n for n in hn if n.type=='BSDF_PRINCIPLED')
+        hp.inputs['Coat Weight'].default_value=.12
+        hp.inputs['Specular IOR Level'].default_value=.33
+        ht=_node(hn,'ShaderNodeBsdfTransparent','R14_PALE_SHELL_CLEAR')
+        ht.inputs['Color'].default_value=(.88,.91,.95,1)
+        hm=_node(hn,'ShaderNodeMixShader','R14_PALE_SHELL_MIX')
+        hm.inputs[0].default_value=.20
+        hl.new(hs,hm.inputs[1]);hl.new(ht.outputs[0],hm.inputs[2])
+        hl.new(hm.outputs[0],ho.inputs['Surface'])
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}
         # Only the six carbons that reach the extreme close-up need a fine
         # silhouette. Keep the other642 atom meshes at their existing density.

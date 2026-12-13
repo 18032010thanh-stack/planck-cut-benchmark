@@ -34,16 +34,18 @@ def field_progress(material, film, count, phase, pure=False):
     q = max(0., min(21., float(count)-start+max(0.,min(1.,float(phase)))))
     nodes = material.node_tree.nodes
     # Continuous absolute clock; smaller retained domains expose fewer bundles.
-    nodes['R10_FIBER_FIELD_SCALE'].outputs[0].default_value = 6.*2.**(q/6.)
+    maturity=max(0.,min(1.,(q-2.)/6.));maturity=maturity*maturity*(3.-2.*maturity)
+    nodes['R10_FIBER_FIELD_SCALE'].outputs[0].default_value = 6.*2.**(q/6.)*(1.-.18*maturity if pure else 1.)
     # R11 actual bundle cross-sections contained too few sub-strands. Increase
     # the physical fine frequency without increasing geometry or render samples.
     coarse=6.*2.**(q/6.)*2.
-    nodes['R10_SUBFIBER_FIELD_SCALE'].outputs[0].default_value = min(48.*2.**(q/3.), coarse*7.5)
+    nodes['R10_SUBFIBER_FIELD_SCALE'].outputs[0].default_value = min(48.*2.**(q/3.), coarse*(5.5 if pure else 7.5))
     # Match the observed orientation change in the next hierarchy of fibers.
     # The absolute continuous owner clock avoids frame/chunk-dependent resets.
     import math
     u=max(0.,min(1.,(q-3.)/3.));u=u*u*(3.-2.*u)
-    axis=[(1-u)*a+u*b for a,b in zip((.72,.40,-.56),(.30,.79,-.53))]
+    initial=(.81,.43,-.39) if pure else (.72,.40,-.56)
+    axis=[(1-u)*a+u*b for a,b in zip(initial,(.30,.79,-.53))]
     norm=math.sqrt(sum(v*v for v in axis));axis=[v/norm for v in axis]
     first=[0.,axis[2],-axis[1]];norm=math.sqrt(sum(v*v for v in first));first=[v/norm for v in first]
     second=[axis[1]*first[2]-axis[2]*first[1],axis[2]*first[0]-axis[0]*first[2],axis[0]*first[1]-axis[1]*first[0]]
@@ -71,11 +73,17 @@ def field_progress(material, film, count, phase, pure=False):
         p = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'),None)
         if p:
             matrix=nodes.get('R13_CELLULOSE_TRANSMISSION')
-            if matrix:matrix.outputs[0].default_value=amount
-            else:p.inputs['Transmission Weight'].default_value=.46*amount
-            p.inputs['IOR'].default_value=1.45-.40*amount
-            p.inputs['Coat Weight'].default_value=.42-.35*amount
-            p.inputs['Specular IOR Level'].default_value=.50-.20*amount
+            if matrix:matrix.outputs[0].default_value=0.
+            p.inputs['IOR'].default_value=1.45
+            p.inputs['Coat Weight'].default_value=.42-.36*amount
+            p.inputs['Specular IOR Level'].default_value=.50-.32*amount
             rough=nodes.get('R13_FIBER_SURFACE_ROUGHNESS')
-            if rough:rough.inputs[0].default_value=.32-.09*amount
+            if rough:rough.inputs[0].default_value=.32+.035*amount
+            # Controls exist only on R14 native fiber material.
+            for name,value in [('R14_PURE_ENABLE',1.),('R14_BUNDLE_MATURITY',maturity),
+                               ('R14_CLEAR_WEIGHT',.43*amount)]:
+                node=nodes.get(name)
+                if node:node.outputs[0].default_value=value
+            patch=nodes.get('R14_BUNDLE_PATCH_FIELD')
+            if patch:patch.inputs['Scale'].default_value=2.4*2.**(q/3.)
     return True
