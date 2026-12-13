@@ -1,0 +1,36 @@
+{
+  "schema": "dream-house.scoped-production-review/v1",
+  "reviewed": true,
+  "final_quality_gate": "OPEN",
+  "whole_video_similarity": "NOT_ASSIGNED",
+  "scope": [
+    "S04 portrait layer sequence",
+    "S08 portrait/dissolve layer sequence"
+  ],
+  "evidence": [
+    {
+      "scene": "S04",
+      "frame": 60,
+      "run_id": 49177844297,
+      "source_commit": "f9ddab7f009fdff3c03847d62164c2815fcb8a86",
+      "artifact_id": 16703896114,
+      "finding": "Crown/head/raised cupped palm now track the reference composition closely enough to produce the complete sequence for review. No new anatomy/contact failure in this native frame. Stylization/contour differences remain."
+    },
+    {
+      "scene": "S08",
+      "frame": 175,
+      "run_id": 49177844297,
+      "source_commit": "f9ddab7f009fdff3c03847d62164c2815fcb8a86",
+      "artifact_id": 16702609771,
+      "finding": "Frontal face, relaxed wrist placement and hoodie silhouette corrected. Complete motion and transition still require review."
+    }
+  ],
+  "layer_safety": "Both immutable source stage calls explicitly disable shadow rays and actual native frames show no scene foreground crossing or visible reflection. The clean/native-layer compositor comparison remains required.",
+  "background_hold_policy": "Renderer measures every camera/state frame and static appearance dependencies. Held reuse is rejected unless the exact source audit has no unproven time dependencies.",
+  "source_compatibility": "Remote b3936dcfd436eb5ba311e693df330e31ec2cb53e retains R4 host art in these two scenes. Uncommitted S15/S23 revisions are outside this request.",
+  "pending": [
+    "Native alpha/composite equivalence",
+    "Complete sequence visual/motion QA",
+    "Actual S07/S08 dissolve and typography/audio QA"
+  ]
+}
