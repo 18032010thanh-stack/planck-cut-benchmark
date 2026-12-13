@@ -23,6 +23,50 @@
         }
       },
       {
+        "frame": 20,
+        "camera": {
+          "location": [
+            6.609413271420844,
+            -2.855653878184689,
+            3.759176827249801
+          ],
+          "rotation_euler_xyz_radians": [
+            1.0825987494807119,
+            0.0,
+            1.1303444529649027
+          ],
+          "focal_length_mm": 85.0,
+          "target": [
+            0.5507331418547726,
+            0.0,
+            0.20206877031152548
+          ]
+        },
+        "fit_note": "R04 native geometry plus source full outline and tabletop edge; source knife-occluded contour directions excluded."
+      },
+      {
+        "frame": 27,
+        "camera": {
+          "location": [
+            6.346093810087698,
+            -2.6226848490850805,
+            3.6181419906384544
+          ],
+          "rotation_euler_xyz_radians": [
+            1.082552940420454,
+            -2.220446049250313e-16,
+            1.131050600240209
+          ],
+          "focal_length_mm": 85.0,
+          "target": [
+            0.7714871192622422,
+            0.0,
+            0.34596432011902406
+          ]
+        },
+        "fit_note": "Last whole-fruit frame before count1; full visible contour + fixed tabletop edge fit. Native verified."
+      },
+      {
         "frame": 60,
         "camera": {
           "location": [
@@ -66,5 +110,94 @@
         -1.0799999999999983
       ]
     ]
-  }
+  },
+  "watermelon": {
+    "camera_keys": [
+      {
+        "frame": 0,
+        "camera": {
+          "location": [
+            7.680984973907471,
+            -4.340091228485107,
+            4.289397716522217
+          ],
+          "rotation_euler_xyz_radians": [
+            1.1015145778656006,
+            1.6671002356360987e-09,
+            1.0584110021591187
+          ],
+          "focal_length_mm": 85.0
+        }
+      },
+      {
+        "frame": 20,
+        "camera": {
+          "location": [
+            6.989656383447125,
+            -3.9020693237637025,
+            3.899224253141644
+          ],
+          "rotation_euler_xyz_radians": [
+            1.09983642680564,
+            0.0,
+            1.0675500643303066
+          ],
+          "focal_length_mm": 85.0,
+          "target": [
+            -0.09824821373747553,
+            0.0,
+            -0.2205111810932935
+          ]
+        },
+        "fit_note": "R04 native geometry plus source full outline and tabletop edge; source knife-occluded contour directions excluded."
+      },
+      {
+        "frame": 25,
+        "camera": {
+          "location": [
+            6.796496755160473,
+            -3.9034036879209335,
+            3.783563587165981
+          ],
+          "rotation_euler_xyz_radians": [
+            1.0997349981986975,
+            0.0,
+            1.0711179740836274
+          ],
+          "focal_length_mm": 85.0,
+          "target": [
+            -0.35410135561907624,
+            0.0,
+            -0.36553078092114405
+          ]
+        },
+        "fit_note": "Last whole-fruit frame before count1; full visible contour + fixed tabletop edge fit. Native verified."
+      },
+      {
+        "frame": 150,
+        "camera": {
+          "location": [
+            5.177211367924578,
+            -2.6740572572241263,
+            2.4154848670575966
+          ],
+          "rotation_euler_xyz_radians": [
+            1.0634698312676973,
+            0.0,
+            1.0946169448581307
+          ],
+          "focal_length_mm": 86.11242181600464
+        },
+        "fit_note": "Native-verified calibrated cut planes; visible top corners<1px, outer lower contour samples mostlywithin10px. See analysis/R04_W150_NATIVE_PLANE_VERIFICATION.json."
+      }
+    ],
+    "post_last_opening_key": "Hold final calibrated pose until next native macro/tissue camera anchor; old6.2-unit macro zoom is incompatible with cumulative fruit scale.",
+    "fruit_cut_plane_overrides": {
+      "2": -0.3929058811220474,
+      "3": -0.5051012100892052,
+      "4": 0.5
+    },
+    "fruit_cut_plane_override_evidence": "R04 W150: top3 corners+two outer vertical edges establish near-square XY cap; outer curved skin silhouette sets Zcut. No white/pith junction fitted. Native bbox89.073,1042.027,204.007,1037.902; source90,1043,204,~1038. Full-vector recentering and interpolated floor anchor are required for cut-boundary continuity."
+  },
+  "camera_interpolation_note": "Use each film camera_keys sorted by frame. Interpolate adjacent keys smoothly; after last key blend continuously toward the later macro camera. Preserve strawberry frame60 and watermelon frame0 exactly."
 }

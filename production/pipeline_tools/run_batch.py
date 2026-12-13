@@ -51,6 +51,23 @@ def frame_files(directory):
     return found
 
 
+def series_children(batch, only_first=False, skip_first=False):
+    """Run sample comparisons on the same hosted machine with separate receipts."""
+    assert batch['kind'] == 'stills' and len(batch['tasks']) == 1
+    assert len(batch['tasks'][0]['frames']) == 1, 'A paired benchmark has one exact source frame'
+    profiles = batch['profile_series']
+    profiles = profiles[:1] if only_first else profiles[1:] if skip_first else profiles
+    children = []
+    for profile in profiles:
+        child = copy.deepcopy(batch)
+        child.pop('profile_series')
+        child.update(profile)
+        child['id'] = batch['id'] + '-' + profile['profile_id']
+        child['parent_batch_id'] = batch['id']
+        children.append(child)
+    return children
+
+
 def encode(paths, task_dir, config, expected):
     staging = task_dir / 'encode-input'
     staging.mkdir()
@@ -97,16 +114,34 @@ def main():
     assert os.environ.get('GITHUB_ACTIONS') == 'true', 'Actual visuals may render on GitHub only'
     assert cfg['authorized'] is True
     batch = next(x for x in plan['batches'] if x['id'] == a.batch)
+    if batch.get('profile_series'):
+        # The first requested profile publishes immediately through the normal
+        # workflow step; the remaining profiles reuse this exact machine.
+        statuses = []
+        for child in series_children(batch, a.only_first, a.skip_first):
+            child_plan = copy.deepcopy(plan)
+            child_plan['batches'] = [child]
+            plan_path = a.out / ('paired-plan-' + child['profile_id'] + '.json')
+            write(plan_path, child_plan)
+            argv = [sys.executable, str(Path(__file__).resolve()), '--plan', str(plan_path),
+                    '--batch', child['id'], '--out', str(a.out / child['profile_id'])]
+            statuses.append(subprocess.run(argv, check=False).returncode)
+        sys.exit(0 if all(x == 0 for x in statuses) else 1)
     cfg['quality'] = batch.get('quality', cfg['quality'])
+    diagnostic = batch.get('diagnostic_only', False)
+    output_size = [x * cfg['quality']['resolution_percentage'] // 100 for x in cfg['size']]
     for name, expected in plan['identity']['dependencies'].items():
         assert sha(Path(name)) == expected, f'Changed dependency after freeze: {name}'
     receipt = {'schema': 'planck-fruit-batch/1', 'batch': batch,
                'pixel_key': batch.get('pixel_key', plan['pixel_key']),
                'video_key': batch.get('video_key', plan['video_key']),
                'profile_id': batch.get('profile_id', 'main'), 'quality': cfg['quality'],
+               'source_key': plan.get('source_key'), 'diagnostic_only': diagnostic,
+               'source_size': cfg['size'], 'output_size': output_size,
                'manifest_sha256': plan['manifest_sha256'], 'commit': os.environ.get('GITHUB_SHA'),
                'run_id': os.environ.get('GITHUB_RUN_ID'), 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
-               'status': 'STARTED', 'visual_status': 'NOT_REVIEWED', 'tasks': []}
+               'status': 'STARTED',
+               'visual_status': 'DIAGNOSTIC_ONLY_NOT_PRODUCTION_QUALITY' if diagnostic else 'NOT_REVIEWED', 'tasks': []}
     receipt['runtime_evidence'] = {p.name: p.read_text() for p in Path('pipeline-evidence').glob('*.txt')}
     runtime_pixels = {k: v for k, v in receipt['runtime_evidence'].items()
                       if k in ('blender-version.txt', 'runtime-sha256.txt', 'mesa-version.txt')}
@@ -179,15 +214,33 @@ def main():
             for number in sorted(paths):
                 path = paths[number]
                 dimensions = png_size(path)
-                assert dimensions == cfg['size'], (number, dimensions)
+                assert dimensions == output_size, (number, dimensions)
                 record['frames'].append({'frame': number, 'sha256': sha(path), 'bytes': path.stat().st_size})
             assert returncode == 0, f'Blender returned {returncode}'
             assert not record['missing_frames'] and not record['extra_frames'], 'Incomplete or unexpected coverage'
+            native_source = frames_dir / 'native_render_receipt.json'
+            native = json.loads(native_source.read_text())
+            assert native['film'] == film and [f['frame'] for f in native['frames']] == expected
+            assert native['native_geometry'] is True and native['reference_raster_playback'] is False
+            assert native['samples'] == cfg['quality']['samples'] and native['blender'] == cfg['runtime']['version']
+            assert native['engine'] == ('eevee' if cfg['quality']['engine'] == 'BLENDER_EEVEE_NEXT' else 'cycles')
+            native_copy = task_dir / 'native_render_receipt.json'
+            shutil.copy2(native_source, native_copy)
+            record['native_scene_receipt'] = {'path': native_copy.name, 'sha256': sha(native_copy)}
             if batch['kind'] == 'range':
-                record['video'] = encode(paths, task_dir, cfg, expected)
-                # Retain the first, middle, last, and any explicitly selected risk frames as PNG evidence.
-                keep = {expected[0], expected[len(expected) // 2], expected[-1]}
-                keep.update(set(cfg['films'][film]['risk_frames']).intersection(expected))
+                output_cfg = copy.deepcopy(cfg)
+                output_cfg['size'] = output_size
+                record['video'] = encode(paths, task_dir, output_cfg, expected)
+                if cfg['stage'] == 'production':
+                    # Global evidence only: avoid hundreds of redundant chunk
+                    # previews consuming the shared artifact-storage allowance.
+                    approved = cfg['approved_risk_frames'][film]
+                    keep = {0, cfg['films'][film]['total_frames'] - 1}
+                else:
+                    approved = cfg['films'][film]['risk_frames']
+                    keep = {expected[0], expected[-1]}
+                keep.update(approved)
+                keep.intersection_update(expected)
                 preview = task_dir / 'preview'
                 preview.mkdir()
                 for number in sorted(keep):
@@ -215,6 +268,7 @@ def main():
             record['child_cpu_seconds'] = round(cpu_seconds, 3)
             record['mean_busy_cpu_cores'] = round(cpu_seconds / max(.001, record['wall_seconds']), 3)
             record['cpu_threads_requested'] = int(cpu_threads)
+            record['peak_child_rss_kib'] = int(cpu_after.ru_maxrss)
             record['saved_frame_intervals_seconds'] = [round(x, 3) for x in samples]
             if samples:
                 record['startup_plus_first_frame_seconds'] = round(samples[0], 3)

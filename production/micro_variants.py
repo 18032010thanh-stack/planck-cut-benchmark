@@ -21,7 +21,7 @@ from mathutils import Vector
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0,str(Path(__file__).resolve().parent))
 from micro_assets import (build_micro, _material, _node, _math, _cube,
-                          _principled, _sphere, _sphere_mesh)
+                          _principled, _nucleon_material, _sphere, _sphere_mesh)
 
 
 VARIANTS=('proton','empty','quark_zoom','cell_wall_early','chains_transition')
@@ -99,9 +99,12 @@ def chain_transition_state(film, count, phase=0.0):
             'fiber_detail':max(1.2,2.25*2**(-max(0,q)/6)),
             'fit_atoms_to_retained':q<4,
             'terminal_fiber_cut':int(count)==start+3,
-            'use_beam':q>=3.35,
+            # First visible cyan: W1493 / 24.883333s (77 + 7/14),
+            # S1416 / 23.600000s (68 + 6/15); preceding sampled frames
+            # still show departing steel or an offscreen cutter.
+            'use_beam':q+1e-8>=(2.4 if film=='strawberry' else 2.5),
             'retain_outgoing_fiber_for_next_cut':3<=q<4,
-            'visible_particle_radius_scale':.74 if q<3 else 1.0}
+            'visible_particle_radius_scale':.50+.50*ease((q-3)/3)}
 
 
 def _build_chains_transition(film):
@@ -142,6 +145,16 @@ def _build_chains_transition(film):
         for material in ob.data.materials:
             _chain_alpha_material(material,0.0)
             material['chain_component']='atoms'
+            # Source W1500 has thin blue rims and small, restrained glints.
+            # These materials belong only to this transition's private build;
+            # pure-stage molecular source materials are separate datablocks.
+            for node in material.node_tree.nodes:
+                if node.type=='BSDF_PRINCIPLED':
+                    node.inputs['Roughness'].default_value=.32
+                    node.inputs['Specular IOR Level'].default_value=.22
+                    node.inputs['Coat Weight'].default_value=.08
+                    node.inputs['Coat Roughness'].default_value=.32
+            material['revision']='R04 W1500 chain-only softer specular glints'
     bpy.data.objects.remove(atom_handle['root'],do_unlink=True)
     handle['objects'].extend(atom_objects)
     handle['fiber_objects']=fiber_objects;handle['atom_objects']=atom_objects
@@ -225,12 +238,10 @@ def _volume_material(name,color,density,emission,noise_scale=2.5):
 def _build_proton(film):
     h=build_micro('nucleus',film)
     _remove(h,lambda o:o.get('micro_role')!='wireframe')
-    material=_principled('VAR_%s_SINGLE_PEACH_NUCLEON'%film,
-                        (1.0,.63,.38),roughness=.54,emission=.18)
+    material=_nucleon_material('VAR_%s_SINGLE_PEACH_NUCLEON'%film,True)
     p=next(n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
-    p.inputs['Coat Weight'].default_value=.05
-    p.inputs['Subsurface Weight'].default_value=.055
-    p.inputs['Subsurface Radius'].default_value=(.3,.18,.10)
+    p.inputs['Coat Weight'].default_value=0.0
+    p.inputs['Subsurface Weight'].default_value=0.0
     # A single substantial sphere, in the same world-space unit cube as the
     # nucleus cluster. Slightly offset toward retained octants, as in source.
     mesh=_sphere_mesh('VAR_%s_SINGLE_PROTON'%film,material)

@@ -32,7 +32,7 @@ jobs:
           name: fruit-plan-${{ github.run_id }}-${{ github.run_attempt }}
           path: render-plan.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
   render:
     needs: plan
     runs-on: ubuntu-24.04
@@ -58,25 +58,25 @@ jobs:
         timeout-minutes: 15
         run: bash production/pipeline_tools/setup_blender.sh
       - name: Render first actual preview immediately
-        if: needs.plan.outputs.stage == 'canary'
+        if: matrix.batch_kind == 'stills'
         env:
           BATCH_ID: ${{ matrix.batch_id }}
         run: python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --only-first --out first-frame-output
       - name: Publish first preview before remaining risk frames
-        if: always() && needs.plan.outputs.stage == 'canary'
+        if: always() && matrix.batch_kind == 'stills'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fruit-first-${{ matrix.batch_id }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: first-frame-output/
           compression-level: 0
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 1
       - name: Render exact selected frames and verify chunk
         env:
           BATCH_ID: ${{ matrix.batch_id }}
-          STAGE: ${{ needs.plan.outputs.stage }}
+          BATCH_KIND: ${{ matrix.batch_kind }}
         run: |
-          if [ "$STAGE" = canary ]; then
+          if [ "$BATCH_KIND" = stills ]; then
             python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --skip-first --out batch-output
           else
             python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --out batch-output
@@ -91,4 +91,4 @@ jobs:
             pipeline-evidence/
           compression-level: 0
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 1

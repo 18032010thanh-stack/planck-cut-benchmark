@@ -16,13 +16,31 @@ The exact native totals are 3246 strawberry frames (0..3245) and 3224 watermelon
 
 Concurrency includes immutable commit SHA, permitting a new authorized revision's bounded QA pass to proceed while an earlier canary completes. It does not cancel earlier runs. Root must keep the combined active matrix within the intended account workload.
 
+## R04 comparisons on the same machine
+
+`paired_benchmarks: true` groups the main quality profile and `benchmark_profiles` on the same runner for each exact `benchmark_frames` entry. For EEVEE 64 as main, declare additional profiles at 16 and 32 samples. Samples run in ascending order: the first profile publishes immediately, and the remaining profiles use the same hosted machine. Each has its own receipt, pixel identity and output directory. Main risk frames covered by a paired job are removed from ordinary batches, preventing duplicate renders. This controls the large CPU-model variation observed in R03 without assuming that fewer samples preserve quality.
+
+Paired stills establish appearance and timing on one machine. Production chunk sizing must use the selected profile's actual short motion range, separating startup time from subsequent frames. Persistent-data changes and every other source change require new matching motion evidence.
+
+`benchmark_profile_frames` can restrict an additional profile to exact benchmark frames, for example Cycles 32 at the two macro cases only. The main profile always remains in every paired job. This avoids spending comparison renders on cases that were not requested.
+
+## Explicit motion diagnostics
+
+A canary request can include `diagnostic_ranges` alongside full-resolution stills. These bounded ranges use the same native scene at 540×960, EEVEE 8, and 60 fps, with no geometry reduction. The workflow routes by each batch's kind so diagnostic ranges render and encode normally while still jobs publish their first image immediately. Standalone `stage=diagnostic` is also supported, with explicit ranges and the same diagnostic quality contract.
+
+`limits.max_qa_jobs` records the explicitly authorized total QA job budget (default 20). It is separate from `limits.max_parallel`, which remains capped at 20 concurrent runners. The R04 request budgets 22 jobs: 12 full-resolution still/profile jobs and 10 diagnostic clips. Eight clips contain 20 frames and two pure molecular cycle clips contain 40 frames, totaling 240 diagnostic frames.
+
+Every diagnostic receipt states `DIAGNOSTIC_ONLY_NOT_PRODUCTION_QUALITY`, records native and output dimensions, and retains the full native per-frame receipt outside the temporary PNG directory. Diagnostic and full-quality requests can share `source_key`, which identifies source/assets/timing/pinned Blender, while their render quality gives them different `pixel_key` values. Final assembly rejects diagnostic plans and reduced resolution.
+
+After diagnostic continuity and full-resolution quality are reviewed, render the selected production quality for frames 0–59 of each film at 1080×1920 and 60 fps. Those two one-second chunks provide the final motion gate and measured subsequent-frame cost; they can be reused in final assembly. Production may record `diagnostic_gate.source_key` and `quality_gate.pixel_key`, and still requires its actual accepted full-resolution motion key. A diagnostic clip alone cannot authorize production.
+
 Actual R02 first-frame logs measured 132.456 seconds for strawberry and 146.394 seconds for watermelon at 64 EEVEE samples, using 4 CPU threads. Rendering samples after the first sample accounts for most of this time. The later tissue/cell stills took 89–130 seconds; sparse late-stage stills took 43–55 seconds. These measured frames do not establish the cost of every animation frame. R03 receipts record child CPU time and mean busy cores; CPU model/quota and OpenGL renderer diagnostics are also retained. A diagnostic-only command failure does not block an actual render. Mirror URL and machine-description strings are evidence, not pixel identity; exact Blender and Mesa package versions remain in runtime identity.
 
 ## Request file
 
 `production/pipeline.json` is the sole push-trigger path. Source changes can be pushed without running jobs; changing request_id in this file makes the next intentional request observable. The isolated branch is `planck-fruit-dual-20261213`. Existing main, other branches, workflows and runs remain untouched.
 
-`stage=canary` groups each film's exact risk frames according to `canary_batch_frames` and adds any requested benchmark profiles. Each runner publishes its first rendered frame before its remaining frames. Full canary artifacts and first-frame artifacts have separate names. `stage=motion` requires explicit short ranges, e.g. `ranges: {"strawberry": [[120,239]], "watermelon": [[60,179]]}`. `stage=production` requires `motion_gate.accepted=true` plus actual evidence paths/IDs, and `frame_independent=true` established by the author. Empty `ranges` gives all frames. Explicit `ranges` can recover only missing ranges. Max parallel is capped at 20, not a promise of 20 available slots.
+`stage=canary` groups each film's exact risk frames according to `canary_batch_frames` and adds any requested benchmark profiles. Each runner publishes its first rendered frame before its remaining frames. Full canary artifacts and first-frame artifacts have separate names. `stage=motion` requires explicit short ranges, e.g. `ranges: {"strawberry": [[120,239]], "watermelon": [[60,179]]}`. `stage=production` requires `motion_gate.accepted=true`, actual evidence paths/IDs, and `motion_gate.pixel_key` matching the current frozen source and quality. It also requires `frame_independent=true` established by the author and explicit `approved_risk_frames` for each film. Empty `ranges` gives all frames. Explicit `ranges` can recover only missing ranges. Max parallel is capped at 20, not a promise of 20 available slots.
 
 Quality and source are frozen in render-plan.json. An identity excludes request/run/attempt and includes all production source dependencies, native timing, engine/settings and pinned Blender. Artifacts include run ID and run_attempt. Actual Blender/Mesa versions are recorded, and assembly refuses mixed runtime identities. No technical receipt claims visual acceptance.
 
@@ -46,7 +64,9 @@ Omit expected-sha256 only if GitHub did not return a digest. Signed transfer URL
 
 ## Full ranges and audio
 
-Each range artifact contains its H.264 CRF16 video, first/middle/last+risk PNGs, all source frame SHA256 hashes, encode command, full decode verification, frame count, timing, logs and runtime receipt. Source PNGs are deleted only after chunk decode and frame count pass. On render/encode failure, partial PNGs remain available for diagnosis/recovery.
+Each range artifact contains its H.264 CRF16 video, all source frame SHA256 hashes, encode command, full decode verification, frame count, timing, logs and runtime receipt. Motion clips retain their endpoints and global risk PNGs. Production retains only approved global risk PNGs and whole-film endpoints, avoiding redundant PNGs per chunk. Source PNGs are deleted only after chunk decode and frame count pass. On render/encode failure, partial PNGs remain available for diagnosis/recovery.
+
+R04 and later workflow artifacts use one-day retention. Track actual project artifact bytes and estimate production video size from motion encodes before submitting the full render. Project usage is not proof of pooled account headroom. Do not change billing, use paid runners or remove unrelated artifacts to satisfy this project budget.
 
 For final assembly after every full-range chunk is downloaded:
 

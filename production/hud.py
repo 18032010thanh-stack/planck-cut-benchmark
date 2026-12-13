@@ -20,7 +20,7 @@ def color(value):
 class HUD:
     def __init__(self,camera):
         self.camera=camera; self.texts={}; self.glyph_cache={}; self.fonts={}; self.d=1.0
-        for weight in (400,500,800,900):
+        for weight in (400,500,700,800,900):
             path=ROOT/'fonts'/f'Poppins-{weight}.ttf'
             if not path.exists(): raise FileNotFoundError(path)
             self.fonts[weight]=bpy.data.fonts.load(str(path))
@@ -74,7 +74,7 @@ class HUD:
                 ob=bpy.data.objects.new('HUD_'+key+'_'+str(len(row['objects']))+'_'+suffix,bpy.data.meshes.new('EMPTY_TEXT_MESH'))
                 bpy.context.collection.objects.link(ob); ob.parent=self.camera
                 material,emit,alpha=self.material(ob.name,col)
-                entries.append({'object':ob,'material':material,'emission':emit,'alpha':alpha})
+                entries.append({'object':ob,'material':material,'emission':emit,'alpha':alpha,'solid_connected':False})
             row['objects'].append(entries)
         return row['objects'][index][layer]
 
@@ -96,7 +96,14 @@ class HUD:
             ob.scale=(scale,scale,scale)
             ob.location=((cx+dx-W/2)*worldpx-middle[0]*scale,(H/2-cy-dy)*worldpx-middle[1]*scale,-depth)
             ob.hide_render=opacity<=.001
-            item['alpha'].inputs[0].default_value=opacity*(.64 if layer==0 else 1)
+            alpha=opacity*(.64 if layer==0 else 1)
+            item['alpha'].inputs[0].default_value=alpha
+            solid=alpha>=.999999
+            if solid!=item['solid_connected']:
+                output=next(n for n in item['material'].node_tree.nodes if n.type=='OUTPUT_MATERIAL')
+                shader=item['emission'] if solid else item['alpha']
+                item['material'].node_tree.links.new(shader.outputs[0],output.inputs['Surface'])
+                item['solid_connected']=solid
             if layer==2: item['emission'].inputs[0].default_value=(*color(row['color']),1)
 
     def layout(self,key):
@@ -145,6 +152,7 @@ class HUD:
 
     def update(self,t,count,label,size,color='#ff625c',film='watermelon',final_start=48):
         frame=round(t*60); measured=label_state(film,frame); final=t>=final_start
+        self.texts['size']['weight']=700 if film=='watermelon' else 900
         self.set('counter',str(count),visible=not final); self.set('cuts',col=color,visible=not final)
         actual_label=measured['lower_label'] or label; self.texts['label']['y']=1360 if '\n' in actual_label else 1397
         self.set('label',actual_label,visible=not final,opacity=measured['lower_opacity'])

@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R03-native-risk-stills-and-cpu-benchmark",
+  "request_id": "R04-native-quality-and-motion-diagnostics",
   "fps": 60,
   "size": [
     1080,
@@ -62,6 +62,7 @@
   },
   "limits": {
     "max_parallel": 20,
+    "max_qa_jobs": 22,
     "chunk_frames": 180,
     "chunk_timeout_seconds": 6300
   },
@@ -73,29 +74,37 @@
   },
   "ranges": {},
   "notes": "0-based source frame numbering. Exact totals confirmed by ffprobe. Canary only until rendered visual review is confirmed. Audio and reference footage stay outside the public repository.",
-  "canary_batch_frames": 2,
+  "canary_batch_frames": 4,
   "benchmark_profiles": [
     {
-      "id": "cycles32",
-      "engine": "CYCLES",
+      "id": "eevee16",
+      "engine": "BLENDER_EEVEE_NEXT",
+      "samples": 16,
+      "resolution_percentage": 100
+    },
+    {
+      "id": "eevee32",
+      "engine": "BLENDER_EEVEE_NEXT",
       "samples": 32,
       "resolution_percentage": 100
     },
     {
-      "id": "cycles64",
+      "id": "cycles32",
       "engine": "CYCLES",
-      "samples": 64,
+      "samples": 32,
       "resolution_percentage": 100
     }
   ],
   "benchmark_frames": {
     "strawberry": [
       60,
-      1800
+      1800,
+      2700
     ],
     "watermelon": [
       0,
-      1800
+      1800,
+      2700
     ]
   },
   "canary_priority_frames": {
@@ -104,6 +113,63 @@
     ],
     "watermelon": [
       0
+    ]
+  },
+  "paired_benchmarks": true,
+  "benchmark_profile_frames": {
+    "cycles32": {
+      "strawberry": [
+        60
+      ],
+      "watermelon": [
+        0
+      ]
+    }
+  },
+  "diagnostic_ranges": {
+    "strawberry": [
+      [
+        180,
+        199
+      ],
+      [
+        1462,
+        1481
+      ],
+      [
+        1490,
+        1529
+      ],
+      [
+        1650,
+        1669
+      ],
+      [
+        2550,
+        2569
+      ]
+    ],
+    "watermelon": [
+      [
+        214,
+        233
+      ],
+      [
+        1535,
+        1554
+      ],
+      [
+        1562,
+        1601
+      ],
+      [
+        1714,
+        1733
+      ],
+      [
+        2622,
+        2641
+      ]
     ]
   }
 }

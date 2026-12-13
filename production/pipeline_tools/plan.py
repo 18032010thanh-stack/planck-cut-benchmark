@@ -13,22 +13,27 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def check_quality(q):
+def check_quality(q, diagnostic=False):
     assert q['engine'] in ('BLENDER_EEVEE_NEXT', 'CYCLES')
     assert isinstance(q['samples'], int) and 1 <= q['samples'] <= 4096
-    assert q['resolution_percentage'] == 100, 'Do not silently reduce native resolution'
+    if diagnostic:
+        assert q == {'engine': 'BLENDER_EEVEE_NEXT', 'samples': 8, 'resolution_percentage': 50}, 'Explicit diagnostic quality contract'
+    else:
+        assert q['resolution_percentage'] == 100, 'Do not silently reduce native resolution'
 
 
 def make_plan(manifest, project_root):
     cfg = json.loads(manifest.read_text())
     assert cfg.get('schema') == 'planck-fruit-pipeline/1'
     assert cfg.get('authorized') is True, 'Current task has not authorized this manifest'
-    assert cfg['stage'] in ('canary', 'motion', 'production')
+    assert cfg['stage'] in ('canary', 'motion', 'production', 'diagnostic')
     assert cfg['fps'] == 60 and cfg['size'] == [1080, 1920], 'Native quality contract'
     assert 1 <= cfg['limits']['max_parallel'] <= 20
     assert cfg['runtime']['version'] == '4.3.2'
     assert len(cfg['runtime']['sha256']) == 64
-    check_quality(cfg['quality'])
+    check_quality(cfg['quality'], diagnostic=cfg['stage'] == 'diagnostic')
+    expected_backend = 'Cycles-CPU' if cfg['quality']['engine'] == 'CYCLES' else 'EEVEE_NEXT-Mesa-llvmpipe'
+    assert cfg['runtime']['backend'] == expected_backend, 'Main engine/backend identity differs'
     assert (project_root / 'production/render.py').is_file(), 'Missing actual Blender scene entry'
     for film, item in cfg['films'].items():
         assert film in ('strawberry', 'watermelon')
@@ -40,6 +45,11 @@ def make_plan(manifest, project_root):
         assert cfg.get('frame_independent') is True, 'Sharding requires independent scene state'
         gate = cfg.get('motion_gate', {})
         assert gate.get('accepted') is True and gate.get('evidence'), 'Production needs actual motion/visual evidence'
+        for film, item in cfg['films'].items():
+            approved = cfg.get('approved_risk_frames', {}).get(film)
+            assert isinstance(approved, list), 'Declare approved global PNG evidence before production'
+            assert len(approved) == len(set(approved))
+            assert all(isinstance(f, int) and 0 <= f < item['total_frames'] for f in approved)
     deps = {}
     ignored = {'__pycache__', 'outputs', 'artifacts'}
     for path in sorted((project_root / 'production').rglob('*')):
@@ -56,45 +66,106 @@ def make_plan(manifest, project_root):
                 'source_frames': {film: item['total_frames'] for film, item in cfg['films'].items()},
                 'frame_numbering': 'zero-based; t=frame/fps'}
     pixel_key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    source_identity = copy.deepcopy(identity)
+    source_identity.pop('quality')
+    source_identity['runtime'].pop('backend')
+    source_key = hashlib.sha256(json.dumps(source_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if cfg['stage'] == 'production':
+        assert cfg['motion_gate'].get('pixel_key') == pixel_key, 'Motion review belongs to different source or quality'
+        if cfg.get('diagnostic_gate'):
+            gate = cfg['diagnostic_gate']
+            assert gate.get('accepted') is True and gate.get('evidence') and gate.get('source_key') == source_key
+        if cfg.get('quality_gate'):
+            gate = cfg['quality_gate']
+            assert gate.get('accepted') is True and gate.get('evidence') and gate.get('pixel_key') == pixel_key
     batches = []
     if cfg['stage'] == 'canary':
         per_job = cfg.get('canary_batch_frames', 10)
         assert 1 <= per_job <= 10
+        paired = cfg.get('paired_benchmarks', False)
+        profiles = [{'profile_id': 'main', 'quality': cfg['quality']}]
+        for profile in cfg.get('benchmark_profiles', []):
+            assert re.fullmatch('[a-z0-9_-]{1,30}', profile['id']) and profile['id'] != 'main'
+            q = {key: profile[key] for key in ('engine', 'samples', 'resolution_percentage')}
+            check_quality(q)
+            profiles.append({'profile_id': profile['id'], 'quality': q})
+        assert len({p['profile_id'] for p in profiles}) == len(profiles), 'Duplicate profile ID'
+        assert len({json.dumps(p['quality'], sort_keys=True) for p in profiles}) == len(profiles), 'Duplicate quality profile'
+        benchmarks = cfg.get('benchmark_frames', {})
+        for film, frames in benchmarks.items():
+            assert film in cfg['films'] and frames and len(frames) == len(set(frames))
+            assert 0 <= min(frames) <= max(frames) < cfg['films'][film]['total_frames']
+        if paired:
+            assert benchmarks and len(profiles) >= 2
+        profile_frames = cfg.get('benchmark_profile_frames', {})
+        for profile_id, films in profile_frames.items():
+            assert profile_id in {p['profile_id'] for p in profiles[1:]}
+            for film, frames in films.items():
+                assert film in benchmarks and len(frames) == len(set(frames))
+                assert set(frames).issubset(benchmarks[film])
         for film, item in cfg['films'].items():
             frames = sorted(item['risk_frames'])
             priority = cfg.get('canary_priority_frames', {}).get(film, [])
             assert len(priority) == len(set(priority)) and set(priority).issubset(frames)
+            if paired:
+                # The main profile is already rendered in the paired job.
+                frames = [f for f in frames if f not in benchmarks.get(film, [])]
+                priority = [f for f in priority if f in frames]
             frames = priority + [frame for frame in frames if frame not in priority]
             for i in range(0, len(frames), per_job):
                 batches.append({'id': f'canary-main-{film}-{i // per_job:02d}', 'kind': 'stills',
                                 'profile_id': 'main', 'quality': cfg['quality'],
                                 'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
-        for profile in cfg.get('benchmark_profiles', []):
-            assert re.fullmatch('[a-z0-9_-]{1,30}', profile['id']) and profile['id'] != 'main'
-            q = {key: profile[key] for key in ('engine', 'samples', 'resolution_percentage')}
-            check_quality(q)
-            for film, frames in cfg['benchmark_frames'].items():
-                frames = sorted(frames)
-                assert frames and len(frames) == len(set(frames))
-                assert 0 <= min(frames) <= max(frames) < cfg['films'][film]['total_frames']
-                for i in range(0, len(frames), per_job):
-                    batches.append({'id': f"bench-{profile['id']}-{film}-{i // per_job:02d}",
-                                    'kind': 'stills', 'profile_id': profile['id'], 'quality': q,
-                                    'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
-        assert len(batches) <= 20, 'Risk/benchmark pass must stay within the authorized 20-job bound'
+        if paired:
+            for film, frames in benchmarks.items():
+                for frame in sorted(frames):
+                    selected = [p for p in profiles if p['profile_id'] not in profile_frames or
+                                frame in profile_frames[p['profile_id']].get(film, [])]
+                    assert any(p['profile_id'] == 'main' for p in selected)
+                    batches.append({'id': f'paired-{film}-{frame:06d}', 'kind': 'stills',
+                                    'profile_id': 'paired', 'quality': cfg['quality'],
+                                    'profile_series': sorted(copy.deepcopy(selected), key=lambda p: p['quality']['samples']),
+                                    'tasks': [{'film': film, 'frames': [frame]}]})
+        else:
+            for profile in profiles[1:]:
+                for film, frames in benchmarks.items():
+                    frames = sorted(frames)
+                    for i in range(0, len(frames), per_job):
+                        batches.append({'id': f"bench-{profile['profile_id']}-{film}-{i // per_job:02d}",
+                                        'kind': 'stills', **profile,
+                                        'tasks': [{'film': film, 'frames': frames[i:i + per_job]}]})
         # Make the first macro references and engine comparisons visible early even
         # when account-wide runner availability is lower than this job limit.
         leading = [b for b in batches if b['profile_id'] == 'main' and b['id'].endswith('-00')]
         benchmark = [b for b in batches if b['profile_id'] != 'main']
         remaining = [b for b in batches if b not in leading and b not in benchmark]
-        batches = leading + benchmark + remaining
+        if paired:
+            preferred = [b for b in benchmark if b['tasks'][0]['frames'][0] in
+                         cfg.get('canary_priority_frames', {}).get(b['tasks'][0]['film'], [])]
+            batches = preferred + [b for b in benchmark if b not in preferred] + leading + remaining
+        else:
+            batches = leading + benchmark + remaining
+        diagnostic_quality = {'engine': 'BLENDER_EEVEE_NEXT', 'samples': 8, 'resolution_percentage': 50}
+        for film, ranges in cfg.get('diagnostic_ranges', {}).items():
+            assert film in cfg['films']
+            used = set()
+            for start, end in ranges:
+                assert 0 <= start <= end < cfg['films'][film]['total_frames'] and end - start + 1 <= 180
+                assert not used.intersection(range(start, end + 1)), 'Overlapping diagnostic clips'
+                used.update(range(start, end + 1))
+                batches.append({'id': f'diagnostic-{film}-{start:06d}-{end:06d}', 'kind': 'range',
+                                'diagnostic_only': True, 'profile_id': 'diagnostic', 'quality': diagnostic_quality,
+                                'tasks': [{'film': film, 'start': start, 'end': end}]})
+        qa_job_budget = cfg['limits'].get('max_qa_jobs', 20)
+        assert isinstance(qa_job_budget, int) and 1 <= qa_job_budget <= 256
+        assert len(batches) <= qa_job_budget, 'Risk/benchmark/diagnostic pass exceeds the declared QA job budget'
     else:
         chunk = cfg['limits']['chunk_frames']
         assert isinstance(chunk, int) and 1 <= chunk <= 900
         for film, item in cfg['films'].items():
             ranges = cfg.get('ranges', {}).get(film)
             if ranges is None:
-                assert cfg['stage'] == 'production', 'Motion stage requires explicit short ranges'
+                assert cfg['stage'] == 'production', 'Motion/diagnostic stage requires explicit short ranges'
                 ranges = [[0, item['total_frames'] - 1]]
             used = set()
             for start, end in ranges:
@@ -104,22 +175,33 @@ def make_plan(manifest, project_root):
                 used.update(frames)
                 for first in range(start, end + 1, chunk):
                     last = min(end, first + chunk - 1)
-                    batches.append({'id': f'{film}-{first:06d}-{last:06d}', 'kind': 'range',
+                    prefix = 'diagnostic-' if cfg['stage'] == 'diagnostic' else ''
+                    batches.append({'id': f'{prefix}{film}-{first:06d}-{last:06d}', 'kind': 'range',
+                                    'diagnostic_only': cfg['stage'] == 'diagnostic',
                                     'tasks': [{'film': film, 'start': first, 'end': last}]})
     assert 1 <= len(batches) <= 256, 'Split batches into explicit waves if necessary'
     assert len({b['id'] for b in batches}) == len(batches), 'Duplicate batch/profile identifier'
     video_key = hashlib.sha256(json.dumps({'pixel_key': pixel_key, 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()
+    def assign_identity(profile):
+        batch_identity = copy.deepcopy(identity)
+        batch_identity['quality'] = profile['quality']
+        if profile['quality']['engine'] != cfg['quality']['engine']:
+            batch_identity['runtime']['backend'] = 'Cycles-CPU' if profile['quality']['engine'] == 'CYCLES' else 'EEVEE_NEXT-Mesa-llvmpipe'
+        profile['pixel_key'] = hashlib.sha256(json.dumps(batch_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        profile['video_key'] = hashlib.sha256(json.dumps({'pixel_key': profile['pixel_key'], 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()
     for batch in batches:
         batch.setdefault('profile_id', 'main')
         batch.setdefault('quality', cfg['quality'])
-        batch_identity = copy.deepcopy(identity)
-        batch_identity['quality'] = batch['quality']
-        if batch['quality']['engine'] != cfg['quality']['engine']:
-            batch_identity['runtime']['backend'] = 'Cycles-CPU' if batch['quality']['engine'] == 'CYCLES' else 'EEVEE_NEXT-Mesa-llvmpipe'
-        batch['pixel_key'] = hashlib.sha256(json.dumps(batch_identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-        batch['video_key'] = hashlib.sha256(json.dumps({'pixel_key': batch['pixel_key'], 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()
+        batch.setdefault('diagnostic_only', False)
+        check_quality(batch['quality'], diagnostic=batch['diagnostic_only'])
+        batch['output_size'] = [x * batch['quality']['resolution_percentage'] // 100 for x in cfg['size']]
+        assign_identity(batch)
+        for profile in batch.get('profile_series', []):
+            assign_identity(profile)
     return {'schema': 'planck-fruit-plan/1', 'config': cfg, 'identity': identity, 'video_key': video_key,
-            'pixel_key': pixel_key, 'manifest_sha256': digest(manifest), 'batches': batches,
+            'pixel_key': pixel_key, 'source_key': source_key, 'source_identity': source_identity,
+            'diagnostic_only': cfg['stage'] == 'diagnostic',
+            'manifest_sha256': digest(manifest), 'batches': batches,
             'commit': os.environ.get('GITHUB_SHA'), 'run_id': os.environ.get('GITHUB_RUN_ID'),
             'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT')}
 
@@ -134,7 +216,7 @@ def main():
     a.out.write_text(json.dumps(plan, indent=2) + '\n')
     if a.github_output:
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-            print('matrix=' + json.dumps({'include': [{'batch_id': x['id']} for x in plan['batches']]}, separators=(',', ':')), file=f)
+            print('matrix=' + json.dumps({'include': [{'batch_id': x['id'], 'batch_kind': x['kind']} for x in plan['batches']]}, separators=(',', ':')), file=f)
             print('parallel=' + str(min(len(plan['batches']), plan['config']['limits']['max_parallel'])), file=f)
             print('stage=' + plan['config']['stage'], file=f)
     print(json.dumps({'stage': plan['config']['stage'], 'batches': len(plan['batches']), 'pixel_key': plan['pixel_key']}))

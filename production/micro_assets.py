@@ -7,6 +7,7 @@ visual reconstruction of the reference's space-filling molecular illustration.
 Public API:
     build_micro(stage, film='watermelon') -> handle
     set_material_detail(handle, scale)
+    set_flesh_progress(handle, count, phase=0.0)
 
 All returned meshes are parented to handle['root']; bounds are the unit cuboid
 (-1,-1,-1)..(1,1,1). Retained/discarded slice animation belongs to the caller.
@@ -86,66 +87,239 @@ def _principled(name, color, roughness=0.24, metallic=0.0, emission=0.0, rim=Fal
     return mat
 
 
+def _nucleon_material(name, warm=True):
+    """Soft pastel reference nucleons: low contrast, no hard glossy spots.
+
+    Source W2100 medians are warm sRGB246/212/192 and cool208/216/232;
+    actual R03 glossy spheres clipped cyan/yellow and shaded too strongly.
+    A mostly emissive native surface retains small spherical shading/rims.
+    """
+    target=(.921582,.658375,.527115) if warm else (.630757,.686685,.806952)
+    mat,ns,ls=_material(name)
+    p=_node(ns,'ShaderNodeBsdfPrincipled','SOFT_PASTEL_NUCLEON')
+    p.inputs['Base Color'].default_value=tuple(c*.05 for c in target)+(1,)
+    p.inputs['Roughness'].default_value=.80
+    p.inputs['Specular IOR Level'].default_value=0.0
+    p.inputs['Coat Weight'].default_value=0.0
+    p.inputs['Emission Strength'].default_value=.92
+    edge=_node(ns,'ShaderNodeLayerWeight','SUBTLE_NUCLEON_RIM')
+    edge.inputs['Blend'].default_value=.22
+    rim=_math(ns,ls,'MULTIPLY',edge.outputs['Fresnel'],.08)
+    color=_node(ns,'ShaderNodeMixRGB','PASTEL_WITH_PALE_EDGE')
+    ls.new(rim,color.inputs[0]);color.inputs[1].default_value=target+(1,)
+    color.inputs[2].default_value=(1,1,1,1)
+    ls.new(color.outputs[0],p.inputs['Emission Color'])
+    out=_node(ns,'ShaderNodeOutputMaterial');ls.new(p.outputs[0],out.inputs['Surface'])
+    mat.diffuse_color=target+(1,)
+    mat['R04_source_pixel_target']='warm246,212,192' if warm else 'cool208,216,232'
+    return mat
+
+
 def _flesh_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_FLESH' % (film, stage))
-    tex = _node(ns, 'ShaderNodeTexCoord')
-    coord = tex.outputs['Generated']
+    mat['R04_PROPOSED_FLESH'] = True
+    mat['pith_placement_status'] = 'proposed; requires native-image comparison'
+    tex = _node(ns, 'ShaderNodeTexCoord', 'FLESH_REST_COORDINATES')
+    generated = tex.outputs['Generated']
+    rest = tex.outputs['Object']
+
+    controls = {}
+    for name, value in (
+        ('MICRO_SCALE', 16.0), ('CELL_WEB_VISIBILITY', 0.0),
+        ('CELL_MATURITY', 0.0), ('PITH_VISIBILITY', 0.0),
+        ('VASCULAR_RAY_VISIBILITY', 0.0),
+        ('VASCULAR_FLECK_VISIBILITY', 0.0),
+    ):
+        node = _node(ns, 'ShaderNodeValue', name)
+        node.outputs[0].default_value = value
+        controls[name] = node.outputs[0]
+
     noise = _node(ns, 'ShaderNodeTexNoise', 'FLESH_PORES')
     noise.inputs['Scale'].default_value = 95
     noise.inputs['Detail'].default_value = 3.4
-    noise.inputs['Roughness'].default_value = 0.6
-    ls.new(coord, noise.inputs['Vector'])
-    # Actual R02 frames were pink; source tissue is coral, and mature cells
-    # are considerably darker/more translucent-looking maroon.
-    if stage=='cells':
-        base=(.320,.052,.038,1) if film=='watermelon' else (.287,.042,.031,1)
-    else:
-        base=(.68,.075,.035,1) if film=='watermelon' else (.70,.067,.026,1)
-    low,high=(.91,1.09) if stage=='cells' else (.80,1.14)
-    flesh = _ramp(ns, ls, noise.outputs['Fac'], [
-        (0.1, (base[0]*low, base[1]*low, base[2]*low, 1)),
-        (0.9, (base[0]*high, base[1]*high, base[2]*high, 1))])
-    if stage == 'cells':
-        vor = _node(ns, 'ShaderNodeTexVoronoi', 'CELL_BOUNDARIES')
-        vor.distance = 'EUCLIDEAN'
-        vor.feature = 'DISTANCE_TO_EDGE'
-        scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
-        scale.outputs[0].default_value = 5.8
-        ls.new(scale.outputs[0], vor.inputs['Scale'])
-        ls.new(coord, vor.inputs['Vector'])
-        mask = _ramp(ns, ls, vor.outputs['Distance'], [
-            (0.005, (1,1,1,1)), (0.026, (0,0,0,1))], 'CELL_WALL_WIDTH')
-        mix = _node(ns, 'ShaderNodeMixRGB')
-        ls.new(mask, mix.inputs[0])
-        ls.new(flesh, mix.inputs[1])
-        mix.inputs[2].default_value = (0.8, 0.73, 0.52, 1)
-        flesh = mix.outputs[0]
-    out = _node(ns, 'ShaderNodeOutputMaterial')
-    p = _node(ns, 'ShaderNodeBsdfPrincipled')
-    ls.new(flesh, p.inputs['Base Color'])
-    p.inputs['Roughness'].default_value = 0.28 if stage=='cells' else .25
+    noise.inputs['Roughness'].default_value = .6
+    ls.new(generated, noise.inputs['Vector'])
+    bright = (.74, .071, .027) if film == 'watermelon' else (.70, .067, .026)
+    mature = (.320, .052, .038) if film == 'watermelon' else (.287, .042, .031)
+    bright_field = _ramp(ns, ls, noise.outputs['Fac'], [
+        (.1, tuple(c * .80 for c in bright) + (1,)),
+        (.9, tuple(c * 1.14 for c in bright) + (1,)),
+    ], 'BRIGHT_CORAL_TISSUE')
+    mature_field = _ramp(ns, ls, noise.outputs['Fac'], [
+        (.1, tuple(c * .91 for c in mature) + (1,)),
+        (.9, tuple(c * 1.09 for c in mature) + (1,)),
+    ], 'MATURE_MAROON_CELLS')
+    maturity_mix = _node(ns, 'ShaderNodeMixRGB', 'CONTINUOUS_FLESH_COLOR')
+    ls.new(controls['CELL_MATURITY'], maturity_mix.inputs[0])
+    ls.new(bright_field, maturity_mix.inputs[1])
+    ls.new(mature_field, maturity_mix.inputs[2])
+    flesh = maturity_mix.outputs[0]
+
+    if film == 'strawberry':
+        # A native 3D field: the same pith/rays remain consistent on every
+        # clipped cap. root.stabilize_surface_coordinates preserves its domain.
+        center = _node(ns, 'ShaderNodeCombineXYZ', 'PITH_CENTER')
+        radii = _node(ns, 'ShaderNodeCombineXYZ', 'PITH_RADII')
+        # Initial approximate placement: upper/left back face at count7.
+        # These are calibration knobs; no claim of a fitted reconstruction.
+        for socket, value in zip(center.inputs, (-1.04, .06, .78)):
+            socket.default_value = value
+        for socket, value in zip(radii.inputs, (.52, .82, 1.05)):
+            socket.default_value = value
+        delta = _node(ns, 'ShaderNodeVectorMath', 'PITH_RELATIVE_POSITION')
+        delta.operation = 'SUBTRACT'
+        ls.new(rest, delta.inputs[0]); ls.new(center.outputs[0], delta.inputs[1])
+        ellipsoid = _node(ns, 'ShaderNodeVectorMath', 'PITH_ELLIPSOID_COORDINATES')
+        ellipsoid.operation = 'DIVIDE'
+        ls.new(delta.outputs[0], ellipsoid.inputs[0])
+        ls.new(radii.outputs[0], ellipsoid.inputs[1])
+        length = _node(ns, 'ShaderNodeVectorMath', 'PITH_ELLIPSOID_RADIUS')
+        length.operation = 'LENGTH'; ls.new(ellipsoid.outputs[0], length.inputs[0])
+        core = _ramp(ns, ls, length.outputs['Value'], [
+            (.84, (1, 1, 1, 1)), (.95, (.82, .82, .82, 1)),
+            (1.0, (0, 0, 0, 1)),
+        ], 'ROUNDED_PITH_BOUNDARY')
+
+        # Separate flecks survive after the large core leaves the retained half.
+        fleck_coord = _node(ns, 'ShaderNodeVectorMath', 'VASCULAR_FLECK_ASPECT')
+        fleck_coord.operation = 'MULTIPLY'
+        ls.new(rest, fleck_coord.inputs[0])
+        fleck_coord.inputs[1].default_value = (1.0, 1.0, 2.1)
+        fleck_noise = _node(ns, 'ShaderNodeTexNoise', 'VASCULAR_FLECK_FIELD')
+        fleck_noise.inputs['Scale'].default_value = 6.5
+        fleck_noise.inputs['Detail'].default_value = 2.0
+        ls.new(fleck_coord.outputs[0], fleck_noise.inputs['Vector'])
+        flecks = _ramp(ns, ls, fleck_noise.outputs['Fac'], [
+            (.66, (0, 0, 0, 1)), (.73, (1, 1, 1, 1)),
+        ], 'VASCULAR_FLECK_THRESHOLD')
+        fleck_alpha = _math(ns, ls, 'MULTIPLY', flecks,
+                            controls['VASCULAR_FLECK_VISIBILITY'])
+        fleck_mix = _node(ns, 'ShaderNodeMixRGB', 'PALE_VASCULAR_FLECKS')
+        ls.new(fleck_alpha, fleck_mix.inputs[0]); ls.new(flesh, fleck_mix.inputs[1])
+        fleck_mix.inputs[2].default_value = (.82, .69, .53, 1)
+        flesh = fleck_mix.outputs[0]
+
+        # Choose the coordinates of the current cut plane. No baked rotation
+        # is needed: microscopic boxes use their native XYZ coordinates.
+        pos = _node(ns, 'ShaderNodeSeparateXYZ', 'PITH_RELATIVE_XYZ')
+        ls.new(delta.outputs[0], pos.inputs[0])
+        geometry = _node(ns, 'ShaderNodeNewGeometry')
+        normal = _node(ns, 'ShaderNodeVectorTransform', 'CUT_NORMAL_IN_OBJECT')
+        normal.vector_type = 'NORMAL'
+        normal.convert_from = 'WORLD'; normal.convert_to = 'OBJECT'
+        ls.new(geometry.outputs['Normal'], normal.inputs[0])
+        absolute = _node(ns, 'ShaderNodeVectorMath'); absolute.operation = 'ABSOLUTE'
+        ls.new(normal.outputs[0], absolute.inputs[0])
+        normal_xyz = _node(ns, 'ShaderNodeSeparateXYZ')
+        ls.new(absolute.outputs[0], normal_xyz.inputs[0])
+        use_y = _math(ns, ls, 'GREATER_THAN', normal_xyz.outputs['X'], normal_xyz.outputs['Y'])
+        use_x = _math(ns, ls, 'SUBTRACT', 1.0, use_y)
+        hx = _math(ns, ls, 'MULTIPLY', pos.outputs['X'], use_x)
+        hy = _math(ns, ls, 'MULTIPLY', pos.outputs['Y'], use_y)
+        horizontal = _math(ns, ls, 'ADD', hx, hy)
+        side_angle = _math(ns, ls, 'ARCTAN2', pos.outputs['Z'], horizontal)
+        top_angle = _math(ns, ls, 'ARCTAN2', pos.outputs['Y'], pos.outputs['X'])
+        max_xy = _math(ns, ls, 'MAXIMUM', normal_xyz.outputs['X'], normal_xyz.outputs['Y'])
+        top = _math(ns, ls, 'GREATER_THAN', normal_xyz.outputs['Z'], max_xy)
+        side = _math(ns, ls, 'SUBTRACT', 1.0, top)
+        selected = _math(ns, ls, 'ADD',
+                         _math(ns, ls, 'MULTIPLY', side_angle, side),
+                         _math(ns, ls, 'MULTIPLY', top_angle, top))
+        rays = _math(ns, ls, 'MULTIPLY', selected, 13.0)
+        wobble = _math(ns, ls, 'MULTIPLY', fleck_noise.outputs['Fac'], .22)
+        rays = _math(ns, ls, 'ADD', rays, wobble)
+        rays = _math(ns, ls, 'SINE', rays)
+        rays = _math(ns, ls, 'ABSOLUTE', rays)
+        rays = _math(ns, ls, 'LESS_THAN', rays, .035)
+        rays = _math(ns, ls, 'MULTIPLY', rays, controls['VASCULAR_RAY_VISIBILITY'])
+        ray_mix = _node(ns, 'ShaderNodeMixRGB', 'THIN_RADIAL_VASCULAR_RAYS')
+        ls.new(rays, ray_mix.inputs[0]); ls.new(flesh, ray_mix.inputs[1])
+        ray_mix.inputs[2].default_value = (.96, .72, .56, 1)
+        core_alpha = _math(ns, ls, 'MULTIPLY', core, controls['PITH_VISIBILITY'])
+        core_mix = _node(ns, 'ShaderNodeMixRGB', 'CREAM_PITH_INSIDE_CUT_FACE')
+        ls.new(core_alpha, core_mix.inputs[0]); ls.new(ray_mix.outputs[0], core_mix.inputs[1])
+        core_mix.inputs[2].default_value = (.92, .79, .68, 1)
+        flesh = core_mix.outputs[0]
+
+    # Root bakes the selected-octant affine field into each new source mesh.
+    # Density stays fixed; the field domain shrinks at each three-cut reset.
+    # This preserves cell identity and old discarded pieces independently.
+    cell_position = _node(ns, 'ShaderNodeAttribute', 'CELL_MATERIAL_POSITION')
+    cell_position.attribute_name = 'cell_material_position'
+    mat['cell_reference_cycle'] = 4
+    mat['cell_reference_density'] = 16.0
+    # Both tissue and cells carry the network; its emergence follows size.
+    vor = _node(ns, 'ShaderNodeTexVoronoi', 'CELL_BOUNDARIES')
+    vor.distance = 'EUCLIDEAN'; vor.feature = 'DISTANCE_TO_EDGE'
+    ls.new(controls['MICRO_SCALE'], vor.inputs['Scale'])
+    ls.new(cell_position.outputs['Vector'], vor.inputs['Vector'])
+    mask = _ramp(ns, ls, vor.outputs['Distance'], [
+        (.012, (1, 1, 1, 1)), (.055, (0, 0, 0, 1)),
+    ], 'CELL_WALL_WIDTH')
+    visible_mask = _math(ns, ls, 'MULTIPLY', mask, controls['CELL_WEB_VISIBILITY'])
+    wall_mix = _node(ns, 'ShaderNodeMixRGB', 'VISIBLE_CELL_BOUNDARIES')
+    ls.new(visible_mask, wall_mix.inputs[0]); ls.new(flesh, wall_mix.inputs[1])
+    wall_tint = _node(ns, 'ShaderNodeMixRGB', 'CELL_WALL_COLOR_MATURITY')
+    ls.new(controls['CELL_MATURITY'], wall_tint.inputs[0])
+    # Actual W480 walls are translucent-looking warm pink, while W780 walls
+    # are neutral gray. A single bright cream endpoint matched neither.
+    wall_tint.inputs[1].default_value = (.95, .40, .25, 1)
+    wall_tint.inputs[2].default_value = (.44, .39, .33, 1)
+    ls.new(wall_tint.outputs[0], wall_mix.inputs[2])
+    p = _node(ns, 'ShaderNodeBsdfPrincipled', 'FLESH_SURFACE')
+    ls.new(wall_mix.outputs[0], p.inputs['Base Color'])
     p.inputs['IOR'].default_value = 1.43
-    p.inputs['Subsurface Weight'].default_value = 0.075
-    p.inputs['Subsurface Radius'].default_value = (0.25, 0.12, 0.08)
-    p.inputs['Coat Weight'].default_value = 0.30 if stage=='cells' else .38
-    p.inputs['Coat Roughness'].default_value = 0.23
-    bump = _node(ns, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.05 if stage=='cells' else .10
-    bump.inputs['Distance'].default_value = 0.002 if stage=='cells' else .006
+    p.inputs['Subsurface Weight'].default_value = .075
+    p.inputs['Subsurface Radius'].default_value = (.25, .12, .08)
+    p.inputs['Coat Roughness'].default_value = .23
+    # These also stay continuous when the caption changes tissue -> cells.
+    for socket, initial, change in [('Roughness', .25, .03), ('Coat Weight', .38, -.08)]:
+        value = _math(ns, ls, 'ADD', initial,
+                      _math(ns, ls, 'MULTIPLY', controls['CELL_MATURITY'], change))
+        ls.new(value, p.inputs[socket])
+    bump = _node(ns, 'ShaderNodeBump', 'CONTINUOUS_WET_TISSUE_RELIEF')
+    for socket, initial, change in [('Strength', .10, -.05), ('Distance', .006, -.004)]:
+        value = _math(ns, ls, 'ADD', initial,
+                      _math(ns, ls, 'MULTIPLY', controls['CELL_MATURITY'], change))
+        ls.new(value, bump.inputs[socket])
     ls.new(noise.outputs['Fac'], bump.inputs['Height'])
     ls.new(bump.outputs[0], p.inputs['Normal'])
+    out = _node(ns, 'ShaderNodeOutputMaterial')
     ls.new(p.outputs[0], out.inputs['Surface'])
-    mat.diffuse_color = base
+    mat.diffuse_color = bright + (1,)
     return mat
+
 
 
 def _wall_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_FIBERS' % (film, stage))
     tex = _node(ns, 'ShaderNodeTexCoord')
-    coord = tex.outputs['Generated']
+    # Fibers expose circular sections on each cut face. Sampling 3-D spherical
+    # Voronoi distances at an arbitrary cut coordinate can miss almost every
+    # sphere; this was the nearly blank ochre R03 wall. Project the two tangent
+    # coordinates of each face instead, while preserving their rest positions.
+    source=_node(ns,'ShaderNodeSeparateXYZ','FIBER_REST_AXES')
+    ls.new(tex.outputs['Generated'],source.inputs[0])
+    tangents=[]
+    for name,axes in [('Z',('X','Y')),('Y',('X','Z')),('X',('Y','Z'))]:
+        pair=_node(ns,'ShaderNodeCombineXYZ','FIBER_FACE_'+name)
+        ls.new(source.outputs[axes[0]],pair.inputs['X']);ls.new(source.outputs[axes[1]],pair.inputs['Y'])
+        tangents.append(pair.outputs[0])
+    geom=_node(ns,'ShaderNodeNewGeometry');normal=_node(ns,'ShaderNodeVectorTransform','FIBER_OBJECT_NORMAL')
+    normal.vector_type='NORMAL';normal.convert_from='WORLD';normal.convert_to='OBJECT'
+    ls.new(geom.outputs['Normal'],normal.inputs[0])
+    absolute=_node(ns,'ShaderNodeVectorMath');absolute.operation='ABSOLUTE';ls.new(normal.outputs[0],absolute.inputs[0])
+    components=_node(ns,'ShaderNodeSeparateXYZ');ls.new(absolute.outputs[0],components.inputs[0])
+    use_y=_math(ns,ls,'GREATER_THAN',components.outputs['Y'],components.outputs['Z'])
+    yz_max=_math(ns,ls,'MAXIMUM',components.outputs['Y'],components.outputs['Z'])
+    use_x=_math(ns,ls,'GREATER_THAN',components.outputs['X'],yz_max)
+    choose_y=_node(ns,'ShaderNodeMixRGB');ls.new(use_y,choose_y.inputs[0]);ls.new(tangents[0],choose_y.inputs[1]);ls.new(tangents[1],choose_y.inputs[2])
+    choose_x=_node(ns,'ShaderNodeMixRGB');ls.new(use_x,choose_x.inputs[0]);ls.new(choose_y.outputs[0],choose_x.inputs[1]);ls.new(tangents[2],choose_x.inputs[2])
+    coord=choose_x.outputs[0]
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
+    big.voronoi_dimensions='2D'
     big.feature = 'F1'
     big.distance = 'EUCLIDEAN'
     big.inputs['Randomness'].default_value = 0.18
@@ -160,6 +334,7 @@ def _wall_material(stage, film):
     pigment = mix.outputs[0]
     if stage == 'cellulose':
         small = _node(ns, 'ShaderNodeTexVoronoi', 'SUBFIBRIL_PORES')
+        small.voronoi_dimensions='2D'
         small.feature = 'F1'
         small.distance = 'EUCLIDEAN'
         small.inputs['Randomness'].default_value = 0.13
@@ -201,9 +376,11 @@ def _fog_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_VOLUME' % (film, stage))
     tex = _node(ns, 'ShaderNodeTexCoord')
     coord = tex.outputs['Generated']
+    clock = _node(ns, 'ShaderNodeValue', 'VOLUME_TIME')
+    clock.outputs[0].default_value = 0
     subtract = _node(ns, 'ShaderNodeVectorMath')
     subtract.operation = 'SUBTRACT'
-    subtract.inputs[1].default_value = (0.5,0.5,0.5)
+    subtract.inputs[1].default_value = (0.5,0.5,0.78) if stage=='atom' else (0.5,0.5,0.5)
     ls.new(coord, subtract.inputs[0])
     length = _node(ns, 'ShaderNodeVectorMath')
     length.operation = 'LENGTH'
@@ -211,13 +388,26 @@ def _fog_material(stage, film):
     falloff = _math(ns, ls, 'SUBTRACT', 0.86, length.outputs['Value'])
     falloff = _math(ns, ls, 'MAXIMUM', falloff, 0)
     noise = _node(ns, 'ShaderNodeTexNoise', 'MICRO_CLOUDS')
-    noise.inputs['Scale'].default_value = 5.5 if stage == 'unknown' else 3.5
+    noise.inputs['Scale'].default_value = 5.5 if stage == 'unknown' else (4.2 if stage=='atom' else 3.5)
     noise.inputs['Detail'].default_value = 3
     noise.inputs['Roughness'].default_value = 0.67
     ls.new(coord, noise.inputs['Vector'])
     mottled = _math(ns, ls, 'MULTIPLY', noise.outputs['Fac'], falloff)
+    if stage=='atom':
+        # Both EEVEE and Cycles R03 made an even bright central column.
+        # Source W1800 has an upper cloud and a substantially darker lower
+        # region. A native vertical envelope changes distribution, not only
+        # the overall exposure. R04 must be compared at the same engine.
+        xyz=_node(ns,'ShaderNodeSeparateXYZ','ATOM_CLOUD_HEIGHT')
+        ls.new(coord,xyz.inputs[0])
+        height=_math(ns,ls,'SUBTRACT',xyz.outputs['Z'],.80)
+        height=_math(ns,ls,'DIVIDE',height,.27)
+        square=_math(ns,ls,'MULTIPLY',height,height)
+        exponent=_math(ns,ls,'MULTIPLY',square,-1.0)
+        envelope=_math(ns,ls,'EXPONENT',exponent,name='UPPER_ATOM_CLOUD_ENVELOPE')
+        mottled=_math(ns,ls,'MULTIPLY',mottled,envelope)
     color, density, emissive = {
-        'atom': ((0.66,0.76,0.94,1), 2.1, 1.8),
+        'atom': ((0.66,0.72,0.94,1), 2.1, 1.25),
         'quarks': ((0.62,0.35,0.16,1), 1.8, 0.24),
         'unknown': ((0.12,0.12,0.29,1), 0.8, 0.2),
         'planck': ((0.22,0.49,0.71,1), 1.0, 0.4),
@@ -228,30 +418,40 @@ def _fog_material(stage, film):
     volume.inputs['Anisotropy'].default_value = 0.1
     volume.inputs['Emission Color'].default_value = color
     if stage == 'planck':
+        # R04 actual EEVEE64 QA: larger angular foam cells, less cloud wash.
+        # Source50..53s retains its cube but the internal web moves. A native
+        # flowing coordinate field keeps this outro alive at every frame.
+        motion = _node(ns, 'ShaderNodeCombineXYZ', 'FOAM_DRIFT')
+        for socket,speed in zip(motion.inputs,(.012,-.009,.014)):
+            ls.new(_math(ns,ls,'MULTIPLY',clock.outputs[0],speed),socket)
+        flow = _node(ns, 'ShaderNodeVectorMath', 'FOAM_FLOW_POSITION')
+        flow.operation='ADD';ls.new(coord,flow.inputs[0]);ls.new(motion.outputs[0],flow.inputs[1])
         warp_noise = _node(ns, 'ShaderNodeTexNoise', 'FOAM_WARP')
+        warp_noise.noise_dimensions='4D'
         warp_noise.inputs['Scale'].default_value = 4.0
         warp_noise.inputs['Detail'].default_value = 2.5
-        ls.new(coord, warp_noise.inputs['Vector'])
+        ls.new(flow.outputs[0], warp_noise.inputs['Vector'])
+        ls.new(_math(ns,ls,'MULTIPLY',clock.outputs[0],.14),warp_noise.inputs['W'])
         warp = _node(ns, 'ShaderNodeVectorMath')
         warp.operation = 'SCALE'
-        warp.inputs['Scale'].default_value = 0.15
+        warp.inputs['Scale'].default_value = 0.045
         ls.new(warp_noise.outputs['Color'], warp.inputs[0])
         add = _node(ns, 'ShaderNodeVectorMath')
         add.operation = 'ADD'
-        ls.new(coord, add.inputs[0])
+        ls.new(flow.outputs[0], add.inputs[0])
         ls.new(warp.outputs[0], add.inputs[1])
         vor = _node(ns, 'ShaderNodeTexVoronoi', 'QUANTUM_FOAM_WEB')
         vor.feature = 'DISTANCE_TO_EDGE'
-        vor.inputs['Scale'].default_value = 9.0
+        vor.inputs['Scale'].default_value = 4.8
         ls.new(add.outputs[0], vor.inputs['Vector'])
         edge = _ramp(ns, ls, vor.outputs['Distance'], [
             (0.0, (1,1,1,1)), (0.016, (0.65,0.65,0.65,1)),
-            (0.040, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
-        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.35)
-        base = _math(ns, ls, 'MULTIPLY', mottled, 0.30)
+            (0.035, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
+        edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.55)
+        base = _math(ns, ls, 'MULTIPLY', mottled, 0.18)
         d = _math(ns, ls, 'ADD', base, edge_strength)
-        e = _math(ns, ls, 'MULTIPLY', edge, 0.90)
-        e = _math(ns, ls, 'ADD', e, 0.025)
+        e = _math(ns, ls, 'MULTIPLY', edge, 1.10)
+        e = _math(ns, ls, 'ADD', e, 0.015)
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
         e = _math(ns, ls, 'MULTIPLY', mottled, emissive)
@@ -260,6 +460,18 @@ def _fog_material(stage, film):
     ls.new(volume.outputs['Volume'], out.inputs['Volume'])
     mat.diffuse_color = color
     return mat
+
+
+def set_volume_time(handle, seconds):
+    """Frame-derived procedural motion, stable for independent render chunks."""
+    seen=set()
+    for ob in handle['objects']:
+        if ob.type!='MESH':continue
+        for material in ob.data.materials:
+            if not material or material in seen or not material.use_nodes:continue
+            seen.add(material)
+            clock=material.node_tree.nodes.get('VOLUME_TIME')
+            if clock:clock.outputs[0].default_value=float(seconds)-52.0
 
 
 def _cube(name, material, parent, role='solid'):
@@ -386,15 +598,18 @@ def build_micro(stage, film='watermelon'):
                 objects.append(_sphere(tag+'_QUARK_%d'%i,mesh,root,pos,.018,'quark'))
     elif stage=='nucleus':
         objects.append(_cage(tag+'_EDGE',root))
-        warm=_principled(tag+'_PROTON',(0.95,0.50,0.22),roughness=.48,emission=.24)
-        cool=_principled(tag+'_NEUTRON',(0.47,0.66,0.88),roughness=.48,emission=.24)
+        warm=_nucleon_material(tag+'_PROTON',True)
+        cool=_nucleon_material(tag+'_NEUTRON',False)
         meshes=[_sphere_mesh(tag+'_P',warm),_sphere_mesh(tag+'_N',cool)]
         positions=[]
         for k in (-1,1):
             positions += [(k*.24,0,-.2),(0,k*.24,-.2),(k*.24,0,.2),(0,k*.24,.2)]
         positions += [(-.17,-.17,0),(.17,.17,0),(-.17,.17,0),(.17,-.17,0)]
+        warm_indices={0,4,5,7,9,11}
         for i,pos in enumerate(positions):
-            objects.append(_sphere(tag+'_NUCLEON_%02d'%i,meshes[i%2],root,pos,.215,'nucleon'))
+            # Source W135: blue upper/left and central front nucleons;
+            # peach right/lower nucleons. Geometry remains unchanged.
+            objects.append(_sphere(tag+'_NUCLEON_%02d'%i,meshes[0 if i in warm_indices else 1],root,pos,.215,'nucleon'))
     return {'root':root,'objects':objects,'bounds':((-1,-1,-1),(1,1,1)),
             'stage':stage,'film':film,'native_procedural':True}
 
@@ -409,10 +624,64 @@ def set_material_detail(handle, scale):
             if not mat or mat.name in seen or not mat.use_nodes:
                 continue
             seen.add(mat.name)
-            n=mat.node_tree.nodes.get('MICRO_SCALE')
-            if n:
-                n.outputs[0].default_value=float(scale)
-            pores=mat.node_tree.nodes.get('FIBER_PORE_VISIBILITY')
-            if pores:
-                p=max(0.0,min(1.0,(3.4-float(scale))/1.8))
-                pores.outputs[0].default_value=p*p*(3-2*p)
+            set_fiber_material_detail(mat,scale)
+
+
+def set_fiber_material_detail(mat,scale):
+    """Update native fiber detail, including copied transition materials."""
+    n=mat.node_tree.nodes.get('MICRO_SCALE')
+    if n:n.outputs[0].default_value=float(scale)
+    pores=mat.node_tree.nodes.get('FIBER_PORE_VISIBILITY')
+    if pores:
+        p=max(0.0,min(1.0,(3.4-float(scale))/1.8));p=p*p*(3-2*p)
+        pores.outputs[0].default_value=p
+        circles=mat.node_tree.nodes.get('ELLIPTIC_PORE_MASK')
+        if circles:
+            circles.color_ramp.elements[0].position=.25+.14*p
+            circles.color_ramp.elements[-1].position=.29+.14*p
+
+
+def set_flesh_progress(handle, count, phase=0.0):
+    """Set shared tissue/cell controls after prepare(); no geometry rebuild.
+
+    Count and phase are the existing counter/timing values. Source materials are
+    shared with the cut halves; a single update reaches both halves correctly.
+    """
+    if handle.get('stage') not in ('tissue', 'cells'):
+        return {}
+    film = handle['film']
+    q = float(count) + max(0.0, min(1.0, float(phase))) - (9 if film == 'watermelon' else 0)
+
+    def smooth_between(a, b, value):
+        v = max(0.0, min(1.0, (value-a)/(b-a)))
+        return v*v*(3.0-2.0*v)
+
+    strawberry = film == 'strawberry'
+    controls = {
+        'MICRO_SCALE': 16.0,  # Constant: root owns absolute selected-octant coordinates.
+        'CELL_WEB_VISIBILITY': smooth_between(6.0, 9.0, q),
+        'CELL_MATURITY': smooth_between(17.0, 25.0, q),
+        # Clipping performs most core removal; this late residual fade is a
+        # fallback and remains explicitly adjustable after native-image QA.
+        'PITH_VISIBILITY': (1.0-smooth_between(8.5, 10.0, q)) if strawberry else 0.0,
+        'VASCULAR_RAY_VISIBILITY': .70*(1.0-smooth_between(7.5, 11.0, q)) if strawberry else 0.0,
+        'VASCULAR_FLECK_VISIBILITY': .58*(1.0-smooth_between(9.0, 13.0, q)) if strawberry else 0.0,
+    }
+    seen = set()
+    for ob in handle['objects']:
+        if ob.type != 'MESH':
+            continue
+        for mat in ob.data.materials:
+            if not mat or not mat.use_nodes or mat.name in seen:
+                continue
+            seen.add(mat.name)
+            for name, value in controls.items():
+                node = mat.node_tree.nodes.get(name)
+                if node:
+                    node.outputs[0].default_value = value
+            width=mat.node_tree.nodes.get('CELL_WALL_WIDTH')
+            if width:
+                maturity=controls['CELL_MATURITY']
+                width.color_ramp.elements[0].position=.012*(1-maturity)+.004*maturity
+                width.color_ramp.elements[-1].position=.055*(1-maturity)+.022*maturity
+    return {'equivalent_count': q, **controls}

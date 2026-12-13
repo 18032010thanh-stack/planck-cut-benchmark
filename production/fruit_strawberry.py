@@ -80,9 +80,9 @@ def make_skin_material():
     m = _mat('S_Strawberry_Skin_Glossy_Red')
     if len(m.node_tree.nodes) > 2:
         return m
-    bs = _principled(m, (.66, .024, .008, 1), .21)
-    bs.inputs['Coat Weight'].default_value = .48
-    bs.inputs['Coat Roughness'].default_value = .17
+    bs = _principled(m, (.64, .022, .003, 1), .235)
+    bs.inputs['Coat Weight'].default_value = .30
+    bs.inputs['Coat Roughness'].default_value = .21
     bs.inputs['Subsurface Weight'].default_value = .075
     bs.inputs['Subsurface Radius'].default_value = (1.0, .22, .13)
     tex = _rest_coordinates(m)
@@ -91,7 +91,7 @@ def make_skin_material():
     noise.inputs['Detail'].default_value = 3.0
     noise.inputs['Roughness'].default_value = .65
     _link(m, tex, 'Vector', noise, 'Vector')
-    ramp = _ramp(m, [(.12, (.49, .012, .004, 1)), (.42, (.62, .023, .006, 1)), (.72, (.76, .039, .009, 1)), (.93, (.84, .055, .014, 1))])
+    ramp = _ramp(m, [(.12, (.46, .011, .0015, 1)), (.42, (.59, .021, .0025, 1)), (.72, (.72, .035, .004, 1)), (.93, (.80, .049, .007, 1))])
     _link(m, noise, 'Fac', ramp, 'Fac')
     attribute = _node(m, 'ShaderNodeAttribute', 'Dimple halo mask')
     attribute.attribute_name = 'seed_halo'
@@ -106,8 +106,8 @@ def make_skin_material():
     micro.inputs['Detail'].default_value = 2
     _link(m, tex, 'Vector', micro, 'Vector')
     bump = _node(m, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .19
-    bump.inputs['Distance'].default_value = .007
+    bump.inputs['Strength'].default_value = .11
+    bump.inputs['Distance'].default_value = .004
     _link(m, micro, 'Fac', bump, 'Height')
     _link(m, bump, 'Normal', bs, 'Normal')
     return m
@@ -117,10 +117,10 @@ def make_flesh_material():
     m = _mat('S_Strawberry_Cut_Flesh_Fibres_Core')
     if len(m.node_tree.nodes) > 2:
         return m
-    bs = _principled(m, (.69, .066, .044, 1), .28)
-    bs.inputs['Coat Weight'].default_value = .24
-    bs.inputs['Coat Roughness'].default_value = .22
-    bs.inputs['Subsurface Weight'].default_value = .035
+    bs = _principled(m, (.94, .108, .076, 1), .32)
+    bs.inputs['Coat Weight'].default_value = .18
+    bs.inputs['Coat Roughness'].default_value = .25
+    bs.inputs['Subsurface Weight'].default_value = .085
     bs.inputs['Subsurface Radius'].default_value = (.35, .10, .05)
     tex = _rest_coordinates(m)
     sep = _node(m, 'ShaderNodeSeparateXYZ')
@@ -142,7 +142,9 @@ def make_flesh_material():
     noise.inputs['Scale'].default_value = 7.5
     noise.inputs['Detail'].default_value = 3
     _link(m, tex, 'Vector', noise, 'Vector')
-    red = _ramp(m, [(.17, (.59, .048, .033, 1)), (.51, (.69, .066, .044, 1)), (.85, (.76, .082, .056, 1))])
+    # R03 Cycles cap medians were RGB187,76,54 against reference226,99,76.
+    # Raise the cut tissue itself while preserving the darker red outer skin.
+    red = _ramp(m, [(.17, (.81, .081, .056, 1)), (.51, (.94, .108, .076, 1)), (.85, (1.0, .137, .098, 1))])
     _link(m, noise, 'Fac', red, 'Fac')
     cells = _node(m, 'ShaderNodeTexVoronoi', 'Fine wet tissue cells')
     cells.feature = 'DISTANCE_TO_EDGE'
@@ -184,21 +186,43 @@ def make_flesh_material():
     ascale = _math(m, 'MULTIPLY', (angle_side, 0), (not_top, 0))
     bscale = _math(m, 'MULTIPLY', (angle_top, 0), (top, 0))
     angle = _math(m, 'ADD', (ascale, 0), (bscale, 0))
-    angle = _math(m, 'MULTIPLY', (angle, 0), 13.0)
-    waviness = _math(m, 'MULTIPLY', (noise, 'Fac'), .22)
+    angle = _math(m, 'MULTIPLY', (angle, 0), 9.0)
+    waviness = _math(m, 'MULTIPLY', (noise, 'Fac'), .35)
     angle = _math(m, 'ADD', (angle, 0), (waviness, 0))
     ray = _math(m, 'SINE', (angle, 0))
     ray = _math(m, 'ABSOLUTE', (ray, 0))
-    ray = _math(m, 'LESS_THAN', (ray, 0), .035)
-    ray = _math(m, 'MULTIPLY', (ray, 0), .70)
-    fibred = _node(m, 'ShaderNodeMixRGB', 'Fine pale radial vascular strands')
+    # Variable-width strands avoid the R03 cap's uniformly thin wheel spokes.
+    ray_width = _math(m, 'MULTIPLY', (noise, 'Fac'), .070)
+    ray_width = _math(m, 'ADD', (ray_width, 0), .025)
+    ray = _math(m, 'LESS_THAN', (ray, 0), (ray_width, 0))
+    ray = _math(m, 'MULTIPLY', (ray, 0), .76)
+    fibred = _node(m, 'ShaderNodeMixRGB', 'Irregular pale radial vascular strands')
     _link(m, ray, 0, fibred, 0)
     _link(m, tissue, 0, fibred, 1)
-    fibred.inputs[2].default_value = (.96, .72, .56, 1)
+    fibred.inputs[2].default_value = (.98, .82, .73, 1)
+    # A slightly translucent pink-grey pith with fine longitudinal variation,
+    # surrounded by the pale ring visible in the actual source at frame60.
+    core_coords = _node(m, 'ShaderNodeVectorMath', 'Pith fibre coordinates')
+    core_coords.operation = 'MULTIPLY'
+    core_coords.inputs[1].default_value = (22.0, 2.2, 1.0)
+    _link(m, tex, 'Vector', core_coords, 0)
+    core_noise = _node(m, 'ShaderNodeTexNoise', 'Fine pith fibre translucency')
+    core_noise.inputs['Scale'].default_value = 1.0
+    core_noise.inputs['Detail'].default_value = 2.0
+    core_noise.inputs['Roughness'].default_value = .55
+    _link(m, core_coords, 'Vector', core_noise, 'Vector')
+    core_color = _ramp(m, [(.14, (.80, .79, .82, 1)), (.52, (.88, .87, .90, 1)), (.88, (.94, .93, .95, 1))])
+    _link(m, core_noise, 'Fac', core_color, 'Fac')
+    core_ring = _ramp(m, [(.70, (0, 0, 0, 1)), (.83, (.72, .72, .72, 1)), (.94, (1, 1, 1, 1)), (1.0, (.20, .20, .20, 1))])
+    _link(m, rr, 0, core_ring, 'Fac')
+    ring_color = _node(m, 'ShaderNodeMixRGB', 'Pale pith boundary ring')
+    _link(m, core_ring, 'Color', ring_color, 0)
+    _link(m, core_color, 'Color', ring_color, 1)
+    ring_color.inputs[2].default_value = (.99, .96, .93, 1)
     mix = _node(m, 'ShaderNodeMixRGB', 'Cream pith into red flesh')
     _link(m, core, 'Color', mix, 0)
     _link(m, fibred, 0, mix, 1)
-    mix.inputs[2].default_value = (.92, .79, .68, 1)
+    _link(m, ring_color, 0, mix, 2)
     _link(m, mix, 0, bs, 'Base Color')
     bump = _node(m, 'ShaderNodeBump')
     bump.inputs['Strength'].default_value = .08

@@ -62,6 +62,7 @@ if [[ -n "${GITHUB_PATH:-}" ]]; then echo "$runtime_dir" >> "$GITHUB_PATH"; fi
 "$runtime_dir/blender" --version > pipeline-evidence/blender-version.txt
 printf '%s\n' "$archive_hash" > pipeline-evidence/runtime-sha256.txt
 dpkg-query -W libgl1-mesa-dri libegl1 > pipeline-evidence/mesa-version.txt
+ffmpeg -version > pipeline-evidence/ffmpeg-version.txt
 lscpu > pipeline-evidence/cpu-info.txt
 cat /sys/fs/cgroup/cpu.max > pipeline-evidence/cpu-quota.txt 2>/dev/null || true
 if ! LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a glxinfo -B > pipeline-evidence/opengl-info.txt 2>&1; then

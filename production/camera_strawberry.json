@@ -5,6 +5,140 @@
   "frames": [
     {
       "film": "strawberry",
+      "frame": 240,
+      "time_s": 4.0,
+      "camera": {
+        "location": [
+          4.949570535909413,
+          -2.5857635846690212,
+          3.0576345039613972
+        ],
+        "rotation_euler_xyz_radians": [
+          1.062690102990188,
+          6.601252458572805e-05,
+          1.1234570095602867
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_corner_coordinate_px": 0.38715091197896284,
+        "max_coordinate_error_px": 0.56,
+        "corners_used": 4,
+        "edge_intersections_used": 0,
+        "note": "Four high-confidence top face outer corners; lower-left predicts within8px independently. Lower-right silhouette at this early fruit-to-tissue transition is not a rectangular bottom corner and was excluded. Front-bottom partly behindHUD."
+      },
+      "source": "analysis/reference_frames/strawberry/frame_000240.png",
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 0.0002355745624527117,
+        "rendered": false
+      },
+      "R04_negative_Y_translation": {
+        "delta_y": -0.4957846105154163,
+        "old_camera_location": [
+          4.949570535909413,
+          -2.089978974153605,
+          3.0576345039613972
+        ],
+        "reason": "Preserve calibrated retained top-face projection after measured S7 Y-negative correction; same shape translated in Y."
+      }
+    },
+    {
+      "film": "strawberry",
+      "frame": 660,
+      "time_s": 11.0,
+      "camera": {
+        "location": [
+          5.23898593103074,
+          -2.3185773708806203,
+          3.0389669138500106
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0740409806152726,
+          0.000994763494330678,
+          1.1528278816562807
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_corner_coordinate_px": 0.5752921099451934,
+        "max_coordinate_error_px": 1.0764866678605927,
+        "corners_used": 4,
+        "edge_intersections_used": 0,
+        "note": "Only four directly visible outer corners used. Knife hides upper-left/back; internal cell-wall junctions excluded. Source manual corner uncertainty\u22482\u20134px."
+      },
+      "source": "analysis/reference_frames/strawberry/frame_000660.png",
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 0.00019937608453801658,
+        "rendered": false
+      }
+    },
+    {
+      "film": "strawberry",
+      "frame": 1200,
+      "time_s": 20.0,
+      "camera": {
+        "location": [
+          4.485836756285477,
+          -2.531151706085065,
+          2.852874672019911
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0582583789154023,
+          -8.672397210696603e-05,
+          1.0410060624992858
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_corner_coordinate_px": 1.8354571596716656,
+        "max_coordinate_error_px": 2.5718659539354576,
+        "corners_used": 2,
+        "edge_intersections_used": 4,
+        "note": "Two visible outer corners plus four measured screen-edge intersections of straight outer cube edges. Omitted upper discarded piece, knife and material fiber boundaries."
+      },
+      "source": "analysis/reference_frames/strawberry/frame_001200.png",
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 8.39390305031884e-05,
+        "rendered": false
+      }
+    },
+    {
+      "film": "strawberry",
+      "frame": 1520,
+      "time_s": 25.333333333333332,
+      "camera": {
+        "location": [
+          4.67954293697291,
+          -3.0801989139480486,
+          3.038761883103996
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0641289728710637,
+          6.62382473101295e-05,
+          0.988500923790397
+        ],
+        "focal_length_mm": 85
+      },
+      "fit": {
+        "rms_edge_distance_px": 1.1853001303519168,
+        "max_edge_distance_px": 2.7854905741529876,
+        "cage_edges_used": 5,
+        "note": "Sourceframe0 matches source1520. Five visible thin cageedges fit; pose nearlyequals existing30skey. This is stablecamera anchor, not rejected25scompensation forstage motion."
+      },
+      "source": "analysis/reference_frames/strawberry/frame_000000.png",
+      "source_scene_frame": 1520,
+      "blender_projection_verification": {
+        "passed": true,
+        "maximum_formula_disagreement_px": 0.0002439261099880241,
+        "rendered": false,
+        "geometry_note": "Both phase values exceed .66, so existing completed micro zoom/recenter are identical. Only discard/cutter/history differ and areevaluated byroot virtual scene_frame1520."
+      }
+    },
+    {
+      "film": "strawberry",
       "frame": 1800,
       "time_s": 30,
       "camera": {
@@ -64,7 +198,7 @@
       }
     }
   ],
-  "early_fallback": "Use existing watermelon8s effective camera until source-specific early fit available. Not claimed measured from strawberry.",
+  "early_fallback": "Source strawberry4s key is earliest micro camera. If controller prepends existing W8s key, sort all keys bytime before interpolation.",
   "final_fallback": "Existing final cube camera remains valid; append at50s in controller.",
-  "status": "Two source-specific native camera fits, validated in Blender4.3.2 without rendering"
+  "status": "Six source-specific camera fits at4,11,20,25.333333,30,35seconds; Blender4.3.2 projection verified. No25scompensation key; molecular source motion handled separately."
 }

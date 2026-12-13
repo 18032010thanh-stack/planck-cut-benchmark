@@ -61,6 +61,8 @@ def main():
     p.add_argument('--audio-source', type=Path)
     a = p.parse_args()
     plan = json.loads(a.plan.read_text())
+    assert plan['config']['stage'] == 'production' and not plan.get('diagnostic_only'), 'Final assembly requires a production plan'
+    assert plan['config']['quality']['resolution_percentage'] == 100, 'Diagnostic images cannot become final output'
     chunks = collect(plan, a.film, a.cache)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     concat = a.out.with_suffix('.concat.txt')
