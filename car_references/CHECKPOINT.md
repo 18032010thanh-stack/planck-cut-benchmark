@@ -11,10 +11,10 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until actual reference comparison.
-VIDEO_01_ENVIRONMENT: R05_REVIEW_IN_PROGRESS / R06_COMPONENT_CANARY_PREPARED.
+VIDEO_01_ENVIRONMENT: R05_GRAPHICS_REVIEW_COMPLETE / R06_COMPONENT_CANARY_RUNNING; R06B_CONTEXT_REPAIRS_UNCOMMITTED.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
-VIDEO_01_ENV_QA_MOTION: NOT_STARTED — continuous clips required.
+VIDEO_01_ENV_QA_MOTION: FIRST_CONTIGUOUS_MONEY_CLIP_PREPARED — no motion pass.
 VIDEO_01_ENV_QA_FULL_COMPARISON: NOT_STARTED.
 VIDEO_02_SPECIFICATION: NOT_STARTED — ordered gate.
 VIDEO_02_ENVIRONMENT_PASS: FALSE.
@@ -48,7 +48,9 @@ VIDEO_02_FINAL_PASS: FALSE.
 ## Render operation and next step
 
 - Latest completed request: v01_env_r04_root_cause_canary,28frames at720x1280,Cycles CPU32.
-- Active request: v01_env_r05_affected_canary,34affected frames at720x1280,Cycles CPU32,3frames/chunk,12parallel. Source commit1ebc4badcd81b0b4366c2b117ac2fb22b752d05f; GitHub run49137133288/attempt1 dispatched. Source syntax and30-file asset manifest preflight passed. First six native frames0/28/52/242/258/270 recovered and reviewed; graphics still fail. One currency job failed before output due tessellation index handling; isolated money recovery is being dispatched after source correction.
+- R05 source1ebc4badcd81b0b4366c2b117ac2fb22b752d05f/run49137133288/attempt1 completed. All27produced frames and12job receipt directories recovered; three money chunks failed on the same deterministic tessellation error. Seven missing frames383/384/386/388/394/400/401 were recovered in the isolated fixed-source run below. Both sources remain separately identified; no mixed-source full-film claim. See qa/ENV_R05_FULL_TECHNICAL_AUDIT.json.
+- R06 component canary source97bc8f4cb307b4e305076a850ddb0c1ee5f7125d/run49139974291/attempt1 is running. First native329/388 and receipts recovered/decoded/hashed. F388 now keeps red SOLD readable against white; paper geometry/density still differs. F329 still fails coastal orange/magenta sky, palm silhouette and car/ground appearance. This is an observed graphics failure, not an environment pass.
+- Next isolated motion request v01_env_r06_money_motion covers every frame382..402 at24FPS,720x1280,CyclesCPU32,3frames/chunk,7parallel; no new component changes beyond frozenR06A. Its source/run will be recorded after dispatch. Other R06B road, mall, roadside, sky and crash work remains uncommitted until reviewed.
 - Actual R04 beauty measurements are mostly20–67seconds/frame, with difficult cabin frames88–97seconds; auxiliary phone passes about9–15seconds. Use measured timing for bounded chunks; no full623frame batch before the revised foundation has been checked.
 - Render only on GitHub, recover failed jobs/frames independently after diagnosis, and inspect early artifacts immediately. Do not reuse rejected-quality frames in the final output.
 - After graphics risks improve, verify continuous24FPS motion clips: S08 travel/crossfade, S13 bridge turn, money382–402, departure500–533, crash556–622. Then complete623-frame environment and synchronized full reference comparison.
@@ -65,9 +67,9 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 R05 money helper treated integer tessellation indices as coordinate vectors. Fixed helper SHA25621d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96 also removes the old Phone UI SOLD text, which previously survived the border-only hiding rule. Requestv01_env_r05_money_recovery selects only383/384/386/388/394/400/401 at the same render profile. Other R05 jobs continue unchanged. See qa/ENV_R05_MONEY_RECOVERY.json. Recovery commit ba119a6f6272d67d518888e336118db7063e1cd0; run49138342207/attempt1 completed all4renderjobs. All7frames recovered; CRC/decode/source/plan/file hashes pass. Paper/title coverage improved; opaque white-field bloom washes out SOLD and is corrected in pendingR06. Continuous motion is not yet validated. See qa/ENV_R05_MONEY_TECHNICAL_AUDIT.json.
 
-## Pending observed hand props
+## Observed hand props
 
-Bronze/gold triple-camera hand-held phone, first visible late S03 (absentF40/F52, presentF64), then S04/S06 and persistent strapped seller banknote bundle in S19/S20/S21 still require native placement/geometry. Existing smartphone body/optics are being audited for a native triple-lens adaptation. Adjacent F404/F410/F420 show a band and stacked note edges; denomination is being verified separately from USD1 transition bills. Hand-dependent final motion is deferred explicitly. These are not forgotten or claimed complete.
+R06 includes a native bronze/gold triple-camera adaptation of the verified CC0 phone for lateS03/S04/S06, and a strapped USD100 bundle forS19/S20/S21. The licensed source body/UVs and physical world/vehicle anchors are retained; only observed optics/layout change. Public-domain federal currency scans and exact file hashes are in assets/CASH_SOURCE_RECORD.json. Actual placement, future grips and occlusion still require QA. No final character contact is claimed.
 
 ## Ordered continuation
 
@@ -80,4 +82,12 @@ No similarity percentage is fabricated. Workflow success, frame coverage and a f
 
 ## R06 current component correction
 
-Request v01_env_r06_native_component_canary contains16actual frames,720x1280,CyclesCPU32,2frames/chunk,8parallel. Source/commit/run pending dispatch. New native helpers correct lookout pavement, source-derived PWA fans/skirt, Art Deco street architecture, coast sun/dusk, observed handprops and physical anchor aliases. Clean-front asset adaptation preserves outer body/rims/contact. S13 smoke andS22 grounded van camera corrections are included. See qa/ENV_R06_COMPONENT_CANARY.json. No graphics, motion or environment pass. Independent S04/S06, S08 andS10 context corrections continue while this native canary checks the frozen components.
+Request v01_env_r06_native_component_canary contains16actual frames,720x1280,CyclesCPU32,2frames/chunk,8parallel. Source97bc8f4cb307b4e305076a850ddb0c1ee5f7125d; run49139974291/attempt1; plan6dea3db14c7461e17425a0019f6fc8c29b37f889beeeab00bc349bde0fb98950. New native helpers correct lookout pavement, source-derived PWA fans/skirt, Art Deco street architecture, coast sun/dusk, observed handprops and physical anchor aliases. Clean-front asset adaptation preserves outer body/rims/contact. S13 smoke andS22 grounded van camera corrections are included. See qa/ENV_R06_COMPONENT_CANARY.json. No graphics, motion or environment pass. Independent S04/S06, S08 andS10 context corrections continue while this native canary checks the frozen components.
+
+## R06B scoped repairs in progress
+
+- S04/S06 roadside/ridge geometry and a joint near-subject camera/phone fit; S02 parking context. Preserve S01/S03 fitted anchors.
+- S08 joint road axis, car trajectory and camera aim, plus observed native buildings/rail/palms; no road-only rotation.
+- S10 fixed native mall facade and joint camera/owner structural fit. The central photographic six-person poster remains an explicitly unresolved asset/layout proxy, not ASSET_READY.
+- Golden camera sky radiance, S23 flat soft tire deposits and physical smoke, S24 brief impact veil and actual detached-door landing orientation. These are candidates until native proof.
+- These local changes are not part of the immutable R06A component or money motion runs. Do not attribute their expected behavior to those artifacts.
