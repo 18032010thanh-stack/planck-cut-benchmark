@@ -1,0 +1,80 @@
+{
+  "schema": "car_references_r12_takeover_v1",
+  "verified_utc": "2026-12-13T21:46:35.633877+00:00",
+  "branch": "car-references-v1v2-20261213",
+  "head": "63856e4cb6cdb0300d149caf0297a987094b41bc",
+  "latest_run": 49163408282,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "scope": "19 stills 720x1280; no environment or motion acceptance",
+  "stage": "V01_ENVIRONMENT_NOT_PASSED",
+  "production_order": [
+    "V01_ENV_3_QA",
+    "V02_ENV_3_QA",
+    "LOCK_BOTH_ENV",
+    "V01_ACTORS",
+    "V02_ACTORS",
+    "TWO_FINALS_AND_MASTER"
+  ],
+  "private_input_hashes": {
+    "reference_policy": "Private user-supplied reference for analysis and handoff only; do not publish to the public repository. Rights to public redistribution are not established.",
+    "videos": [
+      {
+        "id": "V01",
+        "title": "Selling Your First Car",
+        "path": "05_PRIVATE_INPUT/VIDEO_01_REFERENCE.mp4",
+        "sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+        "width": 1080,
+        "height": 1920,
+        "fps": 24,
+        "frames": 623,
+        "frame_start": 0,
+        "frame_end": 622,
+        "video_duration_seconds": 25.958333,
+        "audio_container_duration_seconds": 26.006349,
+        "audio_stream_nb_frames": 1120,
+        "size_bytes": 8269855
+      },
+      {
+        "id": "V02",
+        "title": "That Friend Who Drives Like We Respawn",
+        "path": "05_PRIVATE_INPUT/VIDEO_02_REFERENCE.mp4",
+        "sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+        "width": 1080,
+        "height": 1920,
+        "fps": 24,
+        "frames": 1086,
+        "frame_start": 0,
+        "frame_end": 1085,
+        "video_duration_seconds": 45.25,
+        "audio_container_duration_seconds": 45.325351,
+        "audio_stream_nb_frames": 1952,
+        "size_bytes": 18545430
+      }
+    ]
+  },
+  "parallel_work": {
+    "camera_world_r12": [
+      "S08 joint camera and car path",
+      "opening world context if evidence warrants"
+    ],
+    "smoke_r12": [
+      "S23 age-driven puff morphology",
+      "S24 preimpact irregular structure"
+    ],
+    "audit_handoff": [
+      "complete handoff and history audit",
+      "S15 campus lighting and structure"
+    ],
+    "root": [
+      "integration",
+      "render coordination and recovery",
+      "independent visual review",
+      "P1 materials and props"
+    ]
+  },
+  "no_new_render_yet": true,
+  "environment_pass": false,
+  "v02_started": false,
+  "character_production_started": false
+}

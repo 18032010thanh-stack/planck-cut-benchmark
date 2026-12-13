@@ -178,3 +178,10 @@ Both environment MP4s, both final MP4s, synchronized final comparisons, large pa
 - GeneratedpathlessYarisDRLmask mustretainexactfloat32pixels/colorspace/metadataafteractualsave/reopen; expectedimageidentity comesfrombuilderschema,notfromwhateverimageshappentoremain.
 - S23fieldR04wasrejectednumerically, productionR03exactlyrestored. SourcewitnessG1isaclearroadopening;G2islightlyveiledroad;G3istranslucentplumewithroadtexture,notemptyair. No sourcealpha wasmeasured. CurrentR10tubesremainavisualfailure; newdaylight530doesnotclaimtopologyrepair.
 - S08source/nativecomparisonshowscoupledheading/lateralviewandlatecamera-aimdriftissues; simple redbboxscale alonewasmisleading. Separatefixed-geometryfitisinprogress. S15campus sky/glow/wall-groundwarmthandlargecurrencycurlremainunresolved.
+
+
+## R12 takeover — 14 December 2026 (Asia/Bangkok)
+
+Remote branch head remains `63856e4cb6cdb0300d149caf0297a987094b41bc`. Run `49163408282` is completed/success, not waiting for dispatch. Its 19 stills are technical/limited image evidence only; V01 environment is NOT PASSED, V02 and final actors are deferred by the required production order. The detailed R12 handoff spec, 24-shot gates, execution/QA and A/A+B contracts are now retained under `car_references/spec/r12/`. Their status is proposal/candidate, never inherited PASS.
+
+Root integration coordinates disjoint camera/world, smoke and campus work. Preserve R11 physical daylight, original vehicle geometry, phone capture and money-axis/occlusion fixes, immutable plans and VDB sidecars. Public repository excludes supplied reference MP4, soundtrack and comparison images containing reference. Source hashes and retrieval scope are recorded separately. See `qa/V01_R12_TAKEOVER.json` and `qa/V01_R12_SHOT_STATUS.json`.
