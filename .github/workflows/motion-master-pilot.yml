@@ -1,0 +1,49 @@
+name: Astra Motion Master | bounded pilot
+on:
+  push:
+    branches: [astra-motion-master-pilot-20261214]
+    paths: ['motion_master/**','.github/workflows/motion-master-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python motion_master/test_motion.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: motion-geometry-and-index
+          path: motion-proof/
+          retention-days: 30
+  visual:
+    needs: geometry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        scene: [S12, S13]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q bpy==4.3.0 numpy==1.26.4 pillow==11.1.0 cairocffi shapely==2.1.2 mapbox-earcut==1.0.3 imageio-ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u motion_master/probe_blender.py ${{ matrix.scene }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: motion-visual-${{ matrix.scene }}
+          path: visual-proof/
+          if-no-files-found: warn
+          retention-days: 30

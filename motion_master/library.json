@@ -1,0 +1,149 @@
+{
+  "version": "0.1.0",
+  "status": "CANDIDATE_NOT_ART_APPROVED",
+  "source_commit": "49fccceca565bb31a8a797fc398bbba6abc41a24",
+  "principle": "80% reference + 20% real-world reasoning; 90% similarity is a separate final acceptance goal",
+  "units": "metres",
+  "coordinate_system": "x sweep direction, y depth, z up; scene origin supplied per action",
+  "actions": [
+    {
+      "id": "sweep.two_hand.cycle.v01",
+      "status": "CANDIDATE",
+      "tags": [
+        "sweep",
+        "broom",
+        "two-hand",
+        "standing",
+        "low stance",
+        "cleanup"
+      ],
+      "source": "R5 S12 and S13; redesigned local action, no reference frame pixels",
+      "duration_seconds": 0.5,
+      "exposure": "pose-to-pose; 6 diagnostics, held 2 frames; dense solver check at 101 phases",
+      "parameters": {
+        "shaft_length_m": [
+          1.38,
+          1.55
+        ],
+        "stance_lower_m": [
+          0,
+          0.13
+        ],
+        "direction": [
+          -1,
+          1
+        ]
+      },
+      "grip_fractions_from_shaft_bottom": [
+        0.777,
+        0.527
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "beat": "prepare",
+          "tip": 0.18,
+          "top": -0.06,
+          "hip": -0.055,
+          "rise": 0
+        },
+        {
+          "t": 0.2,
+          "beat": "load",
+          "tip": 0.35,
+          "top": -0.12,
+          "hip": -0.045,
+          "rise": -0.016
+        },
+        {
+          "t": 0.5,
+          "beat": "sweep",
+          "tip": 0.68,
+          "top": -0.19,
+          "hip": 0.045,
+          "rise": -0.035
+        },
+        {
+          "t": 0.75,
+          "beat": "recover",
+          "tip": 0.42,
+          "top": -0.1,
+          "hip": 0.03,
+          "rise": -0.015
+        },
+        {
+          "t": 1,
+          "beat": "reset",
+          "tip": 0.18,
+          "top": -0.06,
+          "hip": -0.055,
+          "rise": 0
+        }
+      ],
+      "constraints": [
+        "same two hands on same shaft fractions throughout the cycle",
+        "constant shaft and limb lengths",
+        "both planted soles fixed",
+        "bristles at support plane",
+        "unreachable joints fail, never stretch",
+        "no arbitrary camera or reference-pixel substitution"
+      ],
+      "visual_gate": "review real poses and motion; target variations must be visually appropriate, not merely numerically valid"
+    }
+  ],
+  "candidate_backlog": [
+    {
+      "id": "push.two_hand",
+      "source": "S12 F0303-F0305",
+      "tags": [
+        "press",
+        "heavy object",
+        "push"
+      ],
+      "status": "NEEDS_REDRAW_AND_REACH_VALIDATION"
+    },
+    {
+      "id": "kneel.support",
+      "source": "S11 F0249-F0262 and S12 F0299",
+      "status": "NEEDS_REDRAW"
+    },
+    {
+      "id": "beam.grip_and_seat",
+      "source": "S13 F0336-F0345",
+      "status": "NEEDS_SUPPORT_VALIDATION"
+    },
+    {
+      "id": "high_five.paired",
+      "source": "S23 F0582-F0599",
+      "status": "NEEDS_PAIRED_CONTACT_AND_RECOVERY"
+    },
+    {
+      "id": "dialogue.reaction",
+      "source": "S04, S06, S14-S16",
+      "status": "NEEDS_CHARACTER_BIBLE"
+    }
+  ],
+  "expression_candidates": [
+    "calm",
+    "smug",
+    "doubt",
+    "surprise",
+    "effort",
+    "smile",
+    "blink",
+    "closed",
+    "ah",
+    "oo",
+    "ee"
+  ],
+  "hand_candidates": [
+    "open",
+    "point",
+    "grip",
+    "press",
+    "hang",
+    "clasp",
+    "hook"
+  ],
+  "approval_rule": "Only actual reviewed motion plus appearance plus a held-out retarget test may mark a template APPROVED. Never learn bad samples as standards."
+}
