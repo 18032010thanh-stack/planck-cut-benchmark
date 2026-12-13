@@ -1,0 +1,51 @@
+# Planck Fruit GitHub execution
+
+Frames are always rendered on GitHub. Local commands below only freeze source, prepare push payloads, download results or assemble existing renders. The render runner refuses to launch Blender unless `GITHUB_ACTIONS=true`.
+
+## Contract
+
+`blender -b --python production/render.py -- --film strawberry|watermelon --frames 0,150,480 --output DIR`
+
+or `--start 0 --end 179`, inclusive, 0-based. Scene time is frame/60. Output must end with the source frame number (`frame_000000.png` is preferred), at 1080x1920.
+
+The exact native totals are 3246 strawberry frames (0..3245) and 3224 watermelon frames (0..3223). User footage and audio must stay outside this public source repository.
+
+## Request file
+
+`production/pipeline.json` is the sole push-trigger path. Source changes can be pushed without running jobs; changing request_id in this file makes the next intentional request observable. The isolated branch is `planck-fruit-dual-20261213`. Existing main, other branches, workflows and runs remain untouched.
+
+`stage=canary` starts two runners, one per film, ten exact risk frames per film. Each runner publishes its first rendered frame before the remaining nine. Full canary artifacts and first-frame artifacts have separate names. `stage=motion` requires explicit short ranges, e.g. `ranges: {"strawberry": [[120,239]], "watermelon": [[60,179]]}`. `stage=production` requires `motion_gate.accepted=true` plus actual evidence paths/IDs, and `frame_independent=true` established by the author. Empty `ranges` gives all frames. Explicit `ranges` can recover only missing ranges. Max parallel is capped at20, not a promise of20 available slots.
+
+Quality and source are frozen in render-plan.json. An identity excludes request/run/attempt and includes all production source dependencies, native timing, engine/settings and pinned Blender. Artifacts include run ID and run_attempt. Actual Blender/Mesa versions are recorded, and assembly refuses mixed runtime identities. No technical receipt claims visual acceptance.
+
+## Push without CLI credentials
+
+`python3 production/pipeline_tools/prepare_push.py --out /tmp/fruit-push.json`
+
+The payload contains text Git-tree entries and binary blob records. Root can call GitHub connector create_blob for each binary, replace with returned SHA, then create_tree (base_tree_sha is current branch commit.tree.sha), create_commit (parent is current branch head), update_ref (with expected_sha=current head). Mutation calls stay sequential. Tool responses should be checked before the next call. Do not print base64 assets.
+
+Initial branch head is `aeb8b4803423c107da1d17b6d967bfdd04de4b81`, initial tree `aae10b32047531215c7842ee019d650b4dc7a8e3`; read again before committing. Remote branch creation succeeded; no workflow was started by this audit.
+
+## Watch and retrieve
+
+Use connector fetch_commit_workflow_runs with exact committed SHA and event=push. Then fetch_workflow_run_jobs and fetch_workflow_run_artifacts at meaningful checkpoints. First artifacts are `fruit-first-canary-FILM-RUN-ATTEMPT`, followed by `fruit-canary-FILM-RUN-ATTEMPT`. Plan artifact is `fruit-plan-RUN-ATTEMPT`. Matrix ranges use `fruit-FILM-START-END-RUN-ATTEMPT`.
+
+Call connector download_workflow_artifact using the real artifact ID; write its complete returned JSON to a temporary receipt file, then:
+
+`python3 production/pipeline_tools/download_artifact.py --receipt /tmp/download.json --out artifacts/ARTIFACT_ID --expected-sha256 API_DIGEST`
+
+Omit expected-sha256 only if GitHub did not return a digest. Signed transfer URLs stay in the private temporary receipt, never in public source/logs. The helper downloads, verifies the ZIP digest when supplied, checks safe member paths, extracts, and emits only local file metadata. It never guesses an endpoint or authenticates independently.
+
+## Full ranges and audio
+
+Each range artifact contains its H.264 CRF16 video, first/middle/last+risk PNGs, all source frame SHA256 hashes, encode command, full decode verification, frame count, timing, logs and runtime receipt. Source PNGs are deleted only after chunk decode and frame count pass. On render/encode failure, partial PNGs remain available for diagnosis/recovery.
+
+For final assembly after every full-range chunk is downloaded:
+
+`python3 production/pipeline_tools/assemble.py --plan render-plan.json --film strawberry --cache artifacts --out delivery/STRAWBERRY_FINAL.mp4 --audio-source /private/path/reference.mp4`
+
+Run analogously for watermelon. The script rejects missing/overlapping coverage, mismatched quality/runtime, changed videos, and contradictory duplicates. It stream-copies the common encoded video chunks and original user-supplied audio, clamps to video duration, then fully decodes and counts frames. Visual status stays NOT_REVIEWED until actual full-video inspection is recorded.
+
+## Runtime provenance
+
+Blender4.3.2 Linux x64 official archive SHA256: `4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6`. Retrieved from `https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256`. The installer verifies exact bytes and reported version. Setup follows the supplied OPTIMIZED guide with Xvfb/Mesa for EEVEE; no quality downgrade is implicit.

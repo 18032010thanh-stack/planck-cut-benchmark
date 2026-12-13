@@ -1,0 +1,94 @@
+name: Planck Fruit Blender
+on:
+  push:
+    branches: [planck-fruit-dual-20261213]
+    paths:
+      - production/pipeline.json
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: planck-fruit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      parallel: ${{ steps.plan.outputs.parallel }}
+      stage: ${{ steps.plan.outputs.stage }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: plan
+        name: Freeze current request and source hashes
+        run: python3 production/pipeline_tools/plan.py --github-output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fruit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: render-plan.json
+          if-no-files-found: error
+          retention-days: 30
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fruit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - name: Install pinned Blender and software GL dependencies
+        timeout-minutes: 15
+        run: bash production/pipeline_tools/setup_blender.sh
+      - name: Render first actual preview immediately
+        if: needs.plan.outputs.stage == 'canary'
+        env:
+          BATCH_ID: ${{ matrix.batch_id }}
+        run: python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --only-first --out first-frame-output
+      - name: Publish first preview before remaining risk frames
+        if: always() && needs.plan.outputs.stage == 'canary'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fruit-first-${{ matrix.batch_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: first-frame-output/
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Render exact selected frames and verify chunk
+        env:
+          BATCH_ID: ${{ matrix.batch_id }}
+          STAGE: ${{ needs.plan.outputs.stage }}
+        run: |
+          if [ "$STAGE" = canary ]; then
+            python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --skip-first --out batch-output
+          else
+            python3 production/pipeline_tools/run_batch.py --batch "$BATCH_ID" --out batch-output
+          fi
+      - name: Publish frames and failure evidence immediately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fruit-${{ matrix.batch_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            batch-output/
+            pipeline-evidence/
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 30

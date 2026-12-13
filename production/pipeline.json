@@ -1,0 +1,25 @@
+{
+  "schema": "planck-fruit-pipeline/1",
+  "authorized": true,
+  "stage": "canary",
+  "request_id": "R01-risk-stills",
+  "fps": 60,
+  "size": [1080, 1920],
+  "films": {
+    "strawberry": {"total_frames": 3246, "risk_frames": [60, 240, 660, 900, 1200, 1500, 1800, 2100, 2400, 3000]},
+    "watermelon": {"total_frames": 3224, "risk_frames": [0, 150, 480, 780, 1140, 1500, 1800, 2100, 2400, 3000]}
+  },
+  "runtime": {
+    "version": "4.3.2",
+    "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
+    "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+    "backend": "EEVEE_NEXT-Mesa-llvmpipe"
+  },
+  "quality": {"engine": "BLENDER_EEVEE_NEXT", "samples": 64, "resolution_percentage": 100},
+  "frame_independent": true,
+  "motion_gate": {"accepted": false, "evidence": []},
+  "limits": {"max_parallel": 20, "chunk_frames": 180, "chunk_timeout_seconds": 6300},
+  "encode": {"codec": "libx264", "crf": 16, "preset": "slow", "pixel_format": "yuv420p"},
+  "ranges": {},
+  "notes": "0-based source frame numbering. Exact totals confirmed by ffprobe. Canary only until rendered visual review is confirmed. Audio and reference footage stay outside the public repository."
+}
