@@ -28,6 +28,7 @@ from calibrated_camera_gauge import preserve_measured_projection
 from fragment_visibility_controller import apply_fragment_visibility,fragment_history_deadline
 from fiber_cage_visibility import apply_fiber_cage_visibility
 from fiber_field import attach_fiber_domain, field_progress
+from cellulose_departure import apply_first_cellulose_departure
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -800,10 +801,15 @@ class Film:
    if history['axis']==2:
     apply_late_z_departure(history['parent'],self.film,history['count'],history['age'])
   if not self.iswhole:
+   if stage=='cellulose' and self.axis==2:
+    top_z=self.retained_box[1].z*self.retain.scale.z+self.retain.location.z
+    apply_first_cellulose_departure(self.discard,self.film,count,phase,top_z,screen_right)
    if apply_fragment_pose(self.discard,self.film,count,frame):
     preserve_measured_projection(self.discard,self.cam,self.film,frame,'fragment',count)
    apply_fragment_visibility([ob for ob in self.slices if ob.parent==self.discard],self.film,count,frame)
   for history in self.history.values():
+   if history['stage']=='cellulose' and history['axis']==2:
+    apply_first_cellulose_departure(history['parent'],self.film,history['count'],history['age'],1.,screen_right)
    if apply_fragment_pose(history['parent'],self.film,history['count'],frame):
     preserve_measured_projection(history['parent'],self.cam,self.film,frame,'fragment',history['count'])
    apply_fragment_visibility(history['objects'],self.film,history['count'],frame)

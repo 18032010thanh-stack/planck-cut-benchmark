@@ -300,11 +300,58 @@ class SteelKnifeController:
         # requiring at least0.409 native depth from its measured front seam.
         # Keep the front cutting face at local−.0135 and extend only the back.
         profile_count=len(ob.data.vertices)//2
-        back=.0135  # R10: the visible heel is thin steel, not a thick block.
-        for i,v in enumerate(ob.data.vertices):v.co.z=-.0135 if i<profile_count else back
+        back=.0135
+        front=-.0135
+        micro=stage in ('cellulose','chains_transition')
+        if micro:
+            # The source shows a visible dark extruded heel at microscopic scale.
+            # Keep one face on the cut plane: the lower Z thickness and the
+            # opposite-Y thickness are actual native mesh depth, not a fake cube.
+            if axis==2:front=-.33
+            else:back=.33
+            if axis==2:
+                # Source S1176/S1233/S1279/S1324 and matching watermelon
+                # cuts expose the heel to the right; the generic Y sweep
+                # left a huge diagonal strip below the cube. Fit a physical
+                # heel corner to sparse, phase-normalized optical anchors.
+                p=st['progress']
+                xx=curve_value(((.25,-1600.),(.625,-430.),(.82,360.),(1.,945.),(1.18,1830.),(1.35,3200.)),p)
+                yy=curve_value(((.25,1510.),(.625,1510.),(.82,1385.),(1.,1300.),(1.18,1100.),(1.35,950.)),p)
+                rotation=basis@Matrix.Rotation(roll,3,'Z')
+                ray=camrot@Vector(((xx-540.)/focal,(960.-yy)/focal,-1.))
+                if abs(ray[axis])>1e-7:
+                    hit=camera.location+ray*((plane+back-camera.location[axis])/ray[axis])
+                    ob.location=hit-rotation@Vector((-half_length,width*.5,back))
+                    ob.rotation_euler=rotation.to_euler()
+                st['motion_mode']='R11_source_micro_Z_heel'
+            elif axis==1:
+                # Y55 anchors measured on the source S1194/1197/1200;
+                # normalize to owner progress for matching repeated fiber passes.
+                anchors=((.45,1100.,-280.,1060.,180.),(.6923077,1056.,397.,1017.,833.),(.8076923,1019.,786.,984.,1166.),(.9230769,944.,1205.,918.,1519.),(1.,930.,1450.,900.,1760.),(1.30,900.,2140.,880.,2440.))
+                points=[]
+                for a,b in ((1,2),(3,4)):
+                    xx=curve_value(tuple((r[0],r[a])for r in anchors),st['progress'])
+                    yy=curve_value(tuple((r[0],r[b])for r in anchors),st['progress'])
+                    ray=camrot@Vector(((xx-540.)/focal,(960.-yy)/focal,-1.))
+                    if abs(ray[axis])>1e-7:points.append(camera.location+ray*((plane+front-camera.location[axis])/ray[axis]))
+                if len(points)==2:
+                    side=points[0]-points[1]
+                    from math import atan2
+                    roll=atan2(-side.dot(basis.col[0]),side.dot(basis.col[1]))
+                    width=max(.35,min(2.8,side.length));rotation=basis@Matrix.Rotation(roll,3,'Z')
+                    ob.rotation_euler=rotation.to_euler()
+                    ob.location=(points[0]+points[1])*.5-rotation@Vector((-half_length,0.,front))
+                st['motion_mode']='R11_source_micro_Y_heel'
+            ambient=.12
+        for i,v in enumerate(ob.data.vertices):v.co.z=front if i<profile_count else back
         ob.data.update()
         ob.scale=(half_length/4.,width/.88,1.)
-        node=ob.data.materials[0].node_tree.nodes.get('BRUSHED_AMBIENT_STRENGTH')
+        material=ob.data.materials[0]
+        principal=next((n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+        if principal:
+            principal.inputs['Base Color'].default_value=(.16,.19,.21,1) if micro else (.55,.58,.61,1)
+            principal.inputs['Roughness'].default_value=.43 if micro else .34
+        node=material.node_tree.nodes.get('BRUSHED_AMBIENT_STRENGTH')
         if node:node.outputs[0].default_value=ambient
         ob['steel_owner_cut']=owner;ob['steel_owner_progress']=st['progress']
         ob['steel_normal_plane']=plane;ob['steel_trajectory']=st.get('motion_mode','source_horizontal_sweep')

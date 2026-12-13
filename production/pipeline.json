@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R10-targeted-native-cellulose-and-achene-repair",
+  "request_id": "R11-source-calibrated-cellulose-system",
   "fps": 60,
   "size": [
     1080,
@@ -28,9 +28,13 @@
         900,
         1014,
         1176,
+        1186,
         1194,
+        1198,
         1200,
+        1202,
         1233,
+        1279,
         1324,
         1370,
         1470,
@@ -61,7 +65,10 @@
         780,
         1140,
         1264,
+        1285,
+        1288,
         1318,
+        1362,
         1405,
         1448,
         1500,
@@ -95,8 +102,8 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 13,
-    "max_qa_jobs": 13,
+    "max_parallel": 16,
+    "max_qa_jobs": 20,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -107,21 +114,26 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Bounded R10 gate: thin steel Y55, continuous retained cellulose domain with owner-specific material clocks, earlier continuous achene attachment and faster cellulose release. Preserve native Cycles16 and exact source provenance. Visual acceptance not yet granted.",
+  "notes": "R11: actual R10 comparison identified inverted strand axis, too-late bundle detail, underlit side faces, generic Z/Y steel path and prematurely lifted first cellulose fragment. Target native 1080x1920 Cycles16 gate. All changes scoped to cellulose/chain or exact first Z owner; no full-film acceptance.",
   "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      1194,
       1176,
+      1186,
+      1194,
+      1198,
+      1202,
       1233,
+      1279,
       1324,
-      1370,
-      150,
-      168
+      1370
     ],
     "watermelon": [
       1264,
+      1285,
+      1288,
       1318,
+      1362,
       1405,
       1448
     ]
@@ -134,17 +146,22 @@
   },
   "canary_frames": {
     "strawberry": [
-      150,
-      168,
       1176,
+      1186,
       1194,
+      1198,
+      1202,
       1233,
+      1279,
       1324,
       1370
     ],
     "watermelon": [
       1264,
+      1285,
+      1288,
       1318,
+      1362,
       1405,
       1448
     ]
@@ -152,24 +169,12 @@
   "motion_ranges": {
     "strawberry": [
       [
-        158,
-        161
-      ],
-      [
-        162,
-        165
+        1194,
+        1197
       ],
       [
         1198,
         1201
-      ],
-      [
-        1202,
-        1205
-      ],
-      [
-        1206,
-        1207
       ]
     ],
     "watermelon": [
@@ -187,12 +192,8 @@
     "native_motion_windows": {
       "strawberry": [
         [
-          158,
-          165
-        ],
-        [
-          1198,
-          1207
+          1194,
+          1201
         ]
       ],
       "watermelon": [
@@ -202,10 +203,9 @@
         ]
       ]
     },
-    "requested_still_count": 11,
-    "motion_native_frames": 26,
-    "expected_unique_native_frames": 37,
-    "render_jobs_expected": 13,
+    "requested_still_count": 16,
+    "motion_native_frames": 16,
+    "expected_unique_native_frames": 28,
     "no_full_production_authorization": true,
     "new_identity_required": true
   }

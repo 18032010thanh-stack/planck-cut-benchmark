@@ -376,7 +376,7 @@ def _fiber_coordinate_warp(nodes, links, coordinate, prefix='FIBER',
     return warped.outputs[0]
 
 
-def _fiber_reference_projection(nodes,links,coordinate,prefix='FIBER'):
+def _fiber_reference_projection(nodes,links,coordinate,prefix='FIBER',direction_xyz=(.22,.81,-.54)):
     """One continuous3D strand field, cut obliquely by the cube's faces.
 
     The observed right/front X face has long diagonal ellipses, the left Y
@@ -385,7 +385,7 @@ def _fiber_reference_projection(nodes,links,coordinate,prefix='FIBER'):
     This avoids three unrelated circular textures and preserves continuity
     through native cuts and the stable source-coordinate attributes.
     """
-    direction=Vector((.22,.81,-.54)).normalized()
+    direction=Vector(direction_xyz).normalized()
     first=Vector((0.,direction.z,-direction.y)).normalized()
     second=direction.cross(first).normalized()
     result=_node(nodes,'ShaderNodeCombineXYZ',prefix+'_STRAND_TRANSVERSE_POSITION')
@@ -488,7 +488,8 @@ def _wall_material(stage, film):
         attr.attribute_name='fiber_material_position'
         field=attr.outputs['Vector']
         mat['R10_NATIVE_FIBER_FIELD']=True
-    transverse=_fiber_reference_projection(ns,ls,field)
+    transverse=_fiber_reference_projection(ns,ls,field,
+        direction_xyz=(.81,.22,-.54) if stage=='cellulose' else (.22,.81,-.54))
     coord=_fiber_coordinate_warp(ns,ls,transverse,
                                 flow_coordinate=field,amplitude=.085)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
@@ -526,8 +527,9 @@ def _wall_material(stage, film):
     # R07 actual W1140 median was already close, but its pale/base contrast
     # was about4x the source. Broaden the cream field without brightening all
     # surfaces. S1200 keeps its warm palette; density supplies missing detail.
-    substrate=(.205,.127,.047,1) if stage=='cell_wall' else (.185,.105,.032,1)
-    pale=(.31,.205,.10,1) if stage=='cell_wall' else (.40,.31,.15,1)
+    substrate=(.205,.127,.047,1) if stage=='cell_wall' else (.240,.145,.050,1)
+    pale=(.31,.205,.10,1) if stage=='cell_wall' else (.330,.235,.095,1)
+    if stage=='cellulose':mix.name='R11_FIBER_PALETTE'
     mix.inputs[1].default_value = substrate
     mix.inputs[2].default_value = pale
     pigment = mix.outputs[0]
@@ -536,18 +538,18 @@ def _wall_material(stage, film):
         small.voronoi_dimensions='2D'
         small.feature = 'F1'
         small.distance = 'EUCLIDEAN'
-        small.inputs['Randomness'].default_value = 0.26
+        small.inputs['Randomness'].default_value = 0.12
         small.inputs['Scale'].default_value = 17.0
         fine_scale=_node(ns,'ShaderNodeValue','R10_SUBFIBER_FIELD_SCALE')
         fine_scale.outputs[0].default_value=17.
         ls.new(fine_scale.outputs[0],small.inputs['Scale'])
         ls.new(coord, small.inputs['Vector'])
         small_mask = _ramp(ns, ls, small.outputs['Distance'], [
-            (0.22, (1,1,1,1)), (0.265, (0,0,0,1))])
-        small_mix = _node(ns, 'ShaderNodeMixRGB')
+            (0.26, (1,1,1,1)), (0.33, (0,0,0,1))])
+        small_mix = _node(ns, 'ShaderNodeMixRGB','R11_FIBER_FINE_PALETTE')
         ls.new(small_mask, small_mix.inputs[0])
-        small_mix.inputs[1].default_value = (0.022, 0.036, 0.040, 1)
-        small_mix.inputs[2].default_value = (0.62, 0.64, 0.59, 1)
+        small_mix.inputs[1].default_value = (.225,.170,.070,1)
+        small_mix.inputs[2].default_value = (.400,.310,.170,1)
         # Pale circular fiber cross-sections come first. Their smaller bundled
         # pores become visible during further zoom, rather than dark polka dots
         # appearing at the entry to CELLULOSE FIBERS (the R02 error).
@@ -563,6 +565,17 @@ def _wall_material(stage, film):
     ls.new(pigment, p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.3
     p.inputs['Coat Weight'].default_value = 0.42
+    if stage=='cellulose':
+        # Bounded native diffuse fill compensates the measured underlit -Y face.
+        # Reference S1194/W1285 show similar exposed-side luminance, not the
+        # R10 left/right imbalance. This is surface shading, not a screen overlay.
+        geom=_node(ns,'ShaderNodeNewGeometry','R11_FIBER_FILL_NORMAL')
+        dot=_node(ns,'ShaderNodeVectorMath','R11_FIBER_FILL_DIRECTION')
+        dot.operation='DOT_PRODUCT';dot.inputs[1].default_value=(0.,-1.,0.)
+        ls.new(geom.outputs['Normal'],dot.inputs[0])
+        side=_math(ns,ls,'MAXIMUM',dot.outputs['Value'],0.)
+        fill=_math(ns,ls,'ADD',.25,_math(ns,ls,'MULTIPLY',side,.50),name='R11_FIBER_DIFFUSE_FILL')
+        ls.new(pigment,p.inputs['Emission Color']);ls.new(fill,p.inputs['Emission Strength'])
     p.inputs['Coat Roughness'].default_value = 0.26
     broad=_node(ns,'ShaderNodeTexNoise','FIBER_MATRIX_UNDULATION')
     broad.noise_dimensions='3D';broad.inputs['Scale'].default_value=8.

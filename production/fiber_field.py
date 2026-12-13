@@ -36,8 +36,22 @@ def field_progress(material, film, count, phase, pure=False):
     # Continuous absolute clock; smaller retained domains expose fewer bundles.
     nodes['R10_FIBER_FIELD_SCALE'].outputs[0].default_value = 6.*2.**(q/6.)
     nodes['R10_SUBFIBER_FIELD_SCALE'].outputs[0].default_value = 17.*2.**(q/3.)
+    # Reveal the fine bundle structure by the next complete octant cut.
+    # Do not derive this from the older coarse-scale threshold (which hid it until q6+).
+    reveal=nodes.get('FIBER_PORE_VISIBILITY')
+    if reveal:
+        u=max(0.,min(1.,(q-1.0)/2.0));reveal.outputs[0].default_value=u*u*(3.-2.*u)
+    palette=nodes.get('R11_FIBER_PALETTE')
+    if palette and not palette.inputs[1].is_linked:
+        u=max(0.,min(1.,(q-5.)/7.));u=u*u*(3.-2.*u)
+        palette.inputs[1].default_value=tuple(a+(b-a)*u for a,b in zip((.240,.145,.050,1),(.145,.145,.078,1)))
+    fine=nodes.get('R11_FIBER_FINE_PALETTE')
+    if fine:
+        u=max(0.,min(1.,(q-3.)/9.));u=u*u*(3.-2.*u)
+        fine.inputs[1].default_value=tuple(a+(b-a)*u for a,b in zip((.225,.170,.070,1),(.080,.085,.068,1)))
+        fine.inputs[2].default_value=tuple(a+(b-a)*u for a,b in zip((.400,.310,.170,1),(.490,.475,.380,1)))
     if pure:
-        # Bounded early-cellulose dielectric transmission, not oversized steel.
+        # Early cellulose is partly translucent; keep the native closed surface.
         u = max(0.,min(1.,(q-1.7)/1.3))
         amount = 1.-u*u*(3.-2.*u)
         p = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'),None)
