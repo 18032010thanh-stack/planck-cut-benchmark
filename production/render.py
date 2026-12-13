@@ -168,6 +168,9 @@ def render_job():
     if scene_id in ('S10', 'S12'):
         from production.environment_workshop import prepare_workshop_roof
         prepare_workshop_roof(scene, scene_id)
+    if scene_id == 'S12':
+        from production.environment_s12_car import prepare_s12_car
+        prepare_s12_car(scene, scene_id)
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
@@ -216,6 +219,8 @@ def render_job():
         deps['production/environment_workshop.py'] = file_hash(ROOT / 'production/environment_workshop.py')
     if scene_id == 'S13':
         deps['production/environment_s13_daylight.py'] = file_hash(ROOT / 'production/environment_s13_daylight.py')
+    if scene_id == 'S12':
+        deps['production/environment_s12_car.py'] = file_hash(ROOT / 'production/environment_s12_car.py')
     if mode == 'matte':
         deps['production/semantic_matte.py'] = file_hash(ROOT / 'production/semantic_matte.py')
     if mode == 'background':
@@ -293,6 +298,32 @@ def render_job():
     if job.get('save_scene'):
         scene.frame_set(first)
         bpy.ops.wm.save_as_mainfile(filepath=str(out / f'{scene_id}_CHARACTER_MASTER_CANDIDATE.blend'), compress=True)
+    if job.get('export_actor_library'):
+        # Export only after all requested native renders and receipts exist.
+        # This editable file contains the complete real shot's vector cels and
+        # camera, plus its support/binding metadata, with no scene asset bundle.
+        for obj in list(bpy.data.objects):
+            keep = obj == scene.camera or obj.name.startswith(('Astra.', 'Master.', 'Anchor.')) or 'drawing' in obj
+            if not keep:
+                bpy.data.objects.remove(obj, do_unlink=True)
+        assert any('drawing' in obj for obj in scene.objects), 'No native actor geometry to export'
+        scene.world = bpy.data.worlds.new('Master.LibraryNeutralWorld')
+        scene.world.use_nodes = True
+        scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value = 0.
+        scene.render.film_transparent = True
+        scene.render.image_settings.color_mode = 'RGBA'
+        scene.frame_start, scene.frame_end = first, last
+        scene.frame_set(first)
+        evidence = dict(schema='dream-house.editable-actor-library/v1', scene=scene_id,
+            source_commit=os.environ['GITHUB_SHA'], environment_scene_sha256=manifest[scene_id]['sha'],
+            frames=[first, last], status='CANDIDATE_RELEASE_REQUIRES_NATIVE_SEQUENCE_QA',
+            drawing_method='native 2D vector geometry; hidden structural support',
+            native_receipts='metadata/receipts.json', runtime_dependencies=deps,
+            limitation='This sample preserves its actual shot view and contacts; it is not proof of arbitrary retarget approval.')
+        txt = bpy.data.texts.new('Master.LibraryManifest.json')
+        txt.write(json.dumps(evidence, indent=2))
+        bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / f'{scene_id}_EDITABLE_CHARACTER_CANDIDATE.blend'), compress=True)
     print('JOB_COMPLETED', job['id'], len(receipts), round(time.monotonic()-started, 2), flush=True)
 
 

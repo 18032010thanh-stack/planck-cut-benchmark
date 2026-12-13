@@ -275,6 +275,15 @@ def validate_request(request):
         require(type(profile.get('preserve_actor', False)) is bool, 'Actor preservation switch must be boolean')
         if profile.get('preserve_actor', False):
             require(impact.get('semantic_matte', False), 'Actor preservation requires native semantic coverage')
+        if 'preserve_regions' in profile:
+            require(profile.get('preserve_actor', False) and isinstance(profile['preserve_regions'], list)
+                    and profile['preserve_regions'], 'Preservation regions require native actor coverage')
+            for region in profile['preserve_regions']:
+                require(isinstance(region, list) and len(region) == 4, 'Preservation region requires x0/y0/x1/y1')
+                for value in region:
+                    finite(value, 'Preservation region coordinate')
+                require(0 <= region[0] < region[2] <= 540 and 0 <= region[1] < region[3] <= 960,
+                        'Preservation region lies outside the measured frame')
         if 'polygon' in profile:
             require(isinstance(profile['polygon'], list) and len(profile['polygon']) >= 6, 'Profile needs six polygon points')
             for point in profile['polygon']:
@@ -818,7 +827,16 @@ def compose_frame(scene, row, images, config, burst, destination):
         before_burst = film
         film = mix(film, read_image(burst), float(impact.get('burst_alpha', 1.)), over=True)
         if config['highfive'].get('semantic_matte', False) and impact.get('preserve_actor', False):
-            film = mix(film, before_burst, channels.outputs[2])
+            coverage = channels.outputs[2]
+            if impact.get('preserve_regions'):
+                union = None
+                for x0, y0, x1, y1 in impact['preserve_regions']:
+                    box = node('BoxMask')
+                    box.x, box.y = (x0 + x1) / 1080., 1. - (y0 + y1) / 1920.
+                    box.width, box.height = (x1 - x0) / 540., (y1 - y0) / 960.
+                    union = box.outputs[0] if union is None else math_value('MAXIMUM', union, box.outputs[0])
+                coverage = math_value('MULTIPLY', coverage, union)
+            film = mix(film, before_burst, coverage)
     connect(node('Composite'), 0, film)
     scene.frame_set(frame)
     scene.render.filepath = str(destination)

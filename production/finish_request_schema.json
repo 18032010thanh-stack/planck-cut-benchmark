@@ -356,6 +356,18 @@
                         "$ref": "#/$defs/vector2"
                       }
                     }
+                  },
+                  "preserve_regions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
                   }
                 }
               }

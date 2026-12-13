@@ -1,105 +1,39 @@
 {
-  "id": "dream-house-r6-portrait-sequences-production-02",
+  "id": "dream-house-r6-native-art-canary-06a",
   "project": "dream-house",
-  "stage": "production",
+  "stage": "canary",
   "authorized": true,
   "parallel": 20,
-  "canary_evidence": {
-    "reviewed": true,
-    "run_id": 49177844297,
-    "review_file": "production/reviews/P2_PORTRAIT_SEQUENCE_REVIEW.json"
-  },
   "jobs": [
     {
-      "id": "s04-foreground-p2",
-      "scene": "S04",
+      "id": "s15-palette-r6a",
+      "scene": "S15",
       "frames": [
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60,
-        61,
-        62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68
+        423
       ],
-      "mode": "foreground"
+      "mode": "integrated",
+      "export_actor_library": true
     },
     {
-      "id": "s04-clean-p2",
-      "scene": "S04",
+      "id": "s23-native-r6a",
+      "scene": "S23",
       "frames": [
-        60
+        582,
+        589,
+        596,
+        599
       ],
-      "mode": "background"
+      "mode": "integrated",
+      "export_actor_library": true
     },
     {
-      "id": "s08-foreground-p2",
-      "scene": "S08",
+      "id": "s23-matte-r6a",
+      "scene": "S23",
       "frames": [
-        141,
-        142,
-        143,
-        144,
-        145,
-        146,
-        147,
-        148,
-        149,
-        150,
-        151,
-        152,
-        153,
-        154,
-        155,
-        156,
-        157,
-        158,
-        159,
-        160,
-        161,
-        162,
-        163,
-        164,
-        165,
-        166,
-        167,
-        168,
-        169,
-        170,
-        171,
-        172,
-        173,
-        174,
-        175,
-        176,
-        177,
-        178,
-        179,
-        180,
-        181,
-        182,
-        183,
-        184
+        589,
+        596
       ],
-      "mode": "foreground"
-    },
-    {
-      "id": "s08-clean-p2",
-      "scene": "S08",
-      "frames": [
-        141,
-        161,
-        175
-      ],
-      "mode": "background"
+      "mode": "matte"
     }
   ]
 }

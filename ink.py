@@ -367,7 +367,7 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         for side,item in zip((-1,1),arms):
             if item[2] in ('gesture','cup','cup_tucked','cup_upright','edge','palm_up'):
                 push(0,0,0,side,1)
-                p('M87 149 Q126 170 140 211 L91 249 81 202Z',R if side>0 else L)
+                p('M87 149 Q126 170 140 211 L91 249 81 202Z',(G if side>0 else GL) if g else (R if side>0 else L))
                 p('M95 239 Q103 220 116 205',None,5)
                 pop()
     if pose=='cross':

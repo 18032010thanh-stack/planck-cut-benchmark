@@ -141,7 +141,7 @@ def five(f,notes):
  t=ease(sample-588);a=ease((sample-591)/7);wind=ease((sample-582)/6)
  recoil=sin(pi*ease((sample-589)/8))
  hit=m.cast(270+34*a,451+8*a+4*recoil,2.726)
- J={}
+ J={};free_view={}
  for d,g,home,other in [(1,False,165,247),(-1,True,370,352)]:
   name='Guest' if g else 'Host'
   s=.36;u=ease((sample-590)/6)
@@ -186,7 +186,34 @@ def five(f,notes):
    return m.cast(x+d*s*xx,y+s*yy,z)
   high=(tuple(elbow)[:2],tuple(w)[:2],('flat' if g else 'open') if t<.86 else None,1.24 if g else .28)
   near,far=high,((117,288),(181-102*a,390),'hang',-.32)
-  if g:near,far=((61,276),(105,422),'hang',.26),high
+  if g:
+   # Measured free-arm exposures. The near arm is on the actor's right in
+   # screen space (negative local X after the mirrored view), not under the
+   # clasp. Its upper arm is foreshortened in this three-quarter drawing.
+   # Reconstruct the depth of a fixed 181/171-unit chain, then solve that
+   # chain strictly; only its XY projection is drawn by the native 2D cel.
+   # No bone length varies, and no hand is offset away from its forearm.
+   ex=key(sample,(582,396),(588,396),(589,414),(592,408),(595,407),(599,397))
+   ey=key(sample,(582,482),(588,482),(589,488),(592,497),(595,496),(599,504))
+   wx=key(sample,(582,355),(588,355),(589,398),(592,386),(595,388),(599,369))
+   wy=key(sample,(582,497),(588,497),(589,513),(592,524),(595,524),(599,540))
+   fs=V((-36,164,0));fe=local(ex,ey);fw=local(wx,wy)
+   upper=181.;lower=171.
+   upper_xy=(fe-fs).length;lower_xy=(fw-fe).length
+   if upper_xy>=upper or lower_xy>=lower:
+    raise ValueError(('unreachable S23 projected free-arm view',sample,upper_xy,lower_xy))
+   fe.z=sqrt(upper*upper-upper_xy*upper_xy)
+   fw.z=fe.z-sqrt(lower*lower-lower_xy*lower_xy)
+   solved=joint(fs,fw,upper,lower,fe-fs)
+   if (solved-fe).length>.001:
+    raise ValueError(('S23 free-arm projection mismatch',sample,tuple(solved),tuple(fe)))
+   near=(tuple(solved)[:2],tuple(fw)[:2],'soft_down',-.30-lean,1.08)
+   far=high
+   J['GuestFreeShoulder']=world(fs);J['GuestFreeElbow']=world(solved);J['GuestFreeWrist']=world(fw)
+   free_view={'profile':'guest.highfive.near.foreshortened.v01','bone_lengths':[upper,lower],
+              'shoulder_local':list(fs),'elbow_local':list(solved),'wrist_local':list(fw),
+              'elbow_pixel':[ex,ey],'wrist_pixel':[wx,wy],
+              'reference_tolerance_px':5,'depth':'view construction only; final actor is drawn 2D'}
   legs=[]
   for i,ft in enumerate(feet):
    px,py=m.screen(ft);ank=V(((px-x)*d/s,(py-y)/s-42,0))
@@ -194,7 +221,10 @@ def five(f,notes):
    legs.append((tuple(knee)[:2],tuple(ank)[:2]))
    J[name+'Sole'+str(i)]=ft
    J[name+'Knee'+str(i)]=m.cast(x+d*s*knee.x,y+s*knee.y,z)
-  sidebody(x,y,s,d,g,.05-.115*recoil,.05,near,far,legs,lean,'smile')
+  previous_viseme=ink.viseme
+  ink.viseme='closed'
+  sidebody(x,y,s,d,g,.05-.115*recoil,0,near,far,legs,lean,'smug',leg_profile='highfive')
+  ink.viseme=previous_viseme
   cel.done()
   J[name+'Shoulder']=world(shoulder);J[name+'Elbow']=world(elbow);J[name+'Wrist']=world(w);J[name+'Palm']=hit if t==1 else world(w)
  if t==1:
@@ -210,6 +240,7 @@ def five(f,notes):
   pop();cel.done()
  memo(notes,f,'windup' if f<589 else 'slap' if f==589 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
  notes[-1]['actor_exposure']={'pose_sample':sample,'hold':[589,591] if 589<=f<=591 else [592,594] if 592<=f<=594 else [595,596] if 595<=f<=596 else [f,f], 'source':'measured source actor holds; burst and output frame remain independent'}
+ notes[-1]['guest_free_arm_view']=free_view
 def act(f,notes):
  if f<=413:return speaker(f,notes)
  if f<=432:return reverse(f,notes)

@@ -1,0 +1,1039 @@
+{
+  "schema": "dream-house.character-master-catalog/v1",
+  "version": "0.2.0-candidate",
+  "status": "CANDIDATE_NATIVE_REVIEW_IN_PROGRESS",
+  "source": {
+    "project": "Dream House",
+    "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "basis": "Native vector paths inherited and revised within the user-authorized project; measured frame contracts plus anatomical inference. Reference pixels/audio are private analysis inputs and are not part of this package.",
+    "license_policy": "Preserve repository code/asset notices; no separate license grant is inferred for the reference film."
+  },
+  "rendering": {
+    "method": "A/A+B",
+    "visible_actor": "Only filled/stroked 2D vector paths tessellated as Blender-native planar meshes",
+    "backend": "stage.meshink.Cel",
+    "hidden_support": "motion_master action solver and stage.structure adapters",
+    "cairo_role": "Path recording only during the native stage build; ink.begin/finish raster helpers are not production render entrypoints",
+    "render_policy": "GitHub Actions Blender only"
+  },
+  "canonical_drawing_space": {
+    "units": "local illustration units; screen reference540x960",
+    "warning": "These are current style coordinates, not universal human anatomy or a mandated pose. Use rigid support-local motion solving for physical interaction.",
+    "default_host_front": {
+      "head_vertical_extent": [
+        -132,
+        103
+      ],
+      "shoulders": [
+        [
+          -91,
+          157
+        ],
+        [
+          91,
+          157
+        ]
+      ],
+      "hips": [
+        [
+          -43,
+          425
+        ],
+        [
+          43,
+          425
+        ]
+      ],
+      "knees": [
+        [
+          -64,
+          620
+        ],
+        [
+          66,
+          623
+        ]
+      ],
+      "ankles": [
+        [
+          -86,
+          804
+        ],
+        [
+          81,
+          804
+        ]
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "dream_house.host",
+      "identity": "Light-skinned young man; angular brown hair; red hoodie; gray trousers; pale sneakers",
+      "palette": {
+        "skin": "e8b1a2",
+        "skin_shadow": "d9998b",
+        "hoodie": "bb0804",
+        "hoodie_light": "ce2815",
+        "hoodie_shadow": "8a0007",
+        "ink": "060206",
+        "hair_front": "2a1711"
+      },
+      "draw_selector": {
+        "g": false
+      },
+      "views": {
+        "front": "ink.face",
+        "three_quarter": "ink.face turn",
+        "side": "figure.prof",
+        "rear": "ink.face mood=back"
+      },
+      "do_not_transfer": "Do not use this face, hoodie or silhouette for an unrelated Uphill actor.",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "source": {
+        "project": "Dream House",
+        "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "basis": "Native vector paths inherited and revised within the user-authorized project; measured frame contracts plus anatomical inference. Reference pixels/audio are private analysis inputs and are not part of this package.",
+        "license_policy": "Preserve repository code/asset notices; no separate license grant is inferred for the reference film."
+      }
+    },
+    {
+      "id": "dream_house.guest",
+      "identity": "Brown-skinned young man; rounded dark hair; green short-sleeved polo; gray trousers; pale sneakers",
+      "palette": {
+        "skin": "c27f55",
+        "skin_shadow": "a35f43",
+        "polo": "5c892d",
+        "polo_light": "719d3e",
+        "polo_shadow": "39571e",
+        "ink": "060206",
+        "hair_front": "20100e"
+      },
+      "draw_selector": {
+        "g": true
+      },
+      "views": {
+        "front": "ink.face green=True",
+        "three_quarter_dialogue": "figure.dialogue_head",
+        "side": "figure.prof g=True"
+      },
+      "known_open_issue": "S15 red sleeve caps identified in actual F423; candidate correction must pass native review.",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "source": {
+        "project": "Dream House",
+        "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+        "basis": "Native vector paths inherited and revised within the user-authorized project; measured frame contracts plus anatomical inference. Reference pixels/audio are private analysis inputs and are not part of this package.",
+        "license_policy": "Preserve repository code/asset notices; no separate license grant is inferred for the reference film."
+      }
+    }
+  ],
+  "heads": [
+    {
+      "id": "head.host.front_bright",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.face",
+      "description": "Bright frontal hero silhouette",
+      "parameter_domain": {
+        "profile": "bright_front",
+        "turn": [
+          -1,
+          1
+        ],
+        "blink": [
+          0,
+          1
+        ],
+        "green": false
+      },
+      "production_bindings": [
+        {
+          "scene": "S08",
+          "frames": [
+            141,
+            184
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "head.host.skeptical_close",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.face",
+      "description": "Asymmetric skeptical brows and measured crown/fringe",
+      "parameter_domain": {
+        "profile": "skeptical_close",
+        "green": false,
+        "turn": [
+          -0.4,
+          0
+        ]
+      },
+      "production_bindings": [
+        {
+          "scene": "S04",
+          "frames": [
+            54,
+            68
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "head.host.skeptical_threequarter",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.face",
+      "description": "Three-quarter skeptical hero",
+      "parameter_domain": {
+        "profile": "skeptical_threequarter",
+        "green": false,
+        "turn": [
+          -0.7,
+          -0.4
+        ]
+      },
+      "production_bindings": [
+        {
+          "scene": "S06",
+          "frames": [
+            90,
+            117
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "head.guest.dialogue",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "figure.dialogue_head",
+      "description": "Guest three-quarter-to-profile drawing with independent viseme",
+      "parameter_domain": {
+        "view": [
+          0,
+          1
+        ],
+        "open_": [
+          0,
+          1
+        ]
+      },
+      "production_bindings": [
+        {
+          "scene": "S14",
+          "frames": [
+            367,
+            413
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "head.profile",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "figure.prof",
+      "description": "Side view with separate host/guest palette and hair",
+      "parameter_domain": {
+        "g": [
+          false,
+          true
+        ],
+        "open_": [
+          0,
+          1
+        ],
+        "profile": [
+          null,
+          "dialogue"
+        ]
+      },
+      "production_bindings": [
+        {
+          "scene": "S23",
+          "frames": [
+            582,
+            599
+          ]
+        }
+      ],
+      "native_evidence": []
+    }
+  ],
+  "hands": [
+    {
+      "id": "hand.cup",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Oblique cupped question hand; grouped curled fingers",
+      "parameter_domain": {
+        "kind": "cup",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S04",
+          "frames": [
+            56,
+            67
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.cup_tucked",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Compact tucked variation",
+      "parameter_domain": {
+        "kind": "cup_tucked",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S04",
+          "frames": [
+            54,
+            55
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.cup_upright",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Late lowered upright cupped hand",
+      "parameter_domain": {
+        "kind": "cup_upright",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S04",
+          "frames": [
+            68,
+            68
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.edge",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Edge view explanatory palm with opposed thumb",
+      "parameter_domain": {
+        "kind": "edge",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S06",
+          "frames": [
+            90,
+            117
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.explain",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Relaxed oblique explanatory palm",
+      "parameter_domain": {
+        "kind": "explain",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S14",
+          "frames": [
+            367,
+            413
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.explain_far",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Foreshortened far explanatory palm",
+      "parameter_domain": {
+        "kind": "explain_far",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S14",
+          "frames": [
+            367,
+            413
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.loose_down",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Long relaxed hanging conversational hand",
+      "parameter_domain": {
+        "kind": "loose_down",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S14",
+          "frames": [
+            367,
+            413
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.hang",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Compact hanging hand",
+      "parameter_domain": {
+        "kind": "hang",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [
+        {
+          "scene": "S08",
+          "frames": [
+            141,
+            184
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.grip",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Closed grasp with visible finger folds",
+      "parameter_domain": {
+        "kind": "grip",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.spread",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Open reaction hand",
+      "parameter_domain": {
+        "kind": "spread",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.point",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Single-finger pointing shape",
+      "parameter_domain": {
+        "kind": "point",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.flat",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Flat extended fingers",
+      "parameter_domain": {
+        "kind": "flat",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.gesture",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Open five-finger gesture",
+      "parameter_domain": {
+        "kind": "gesture",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.soft_down",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Relaxed downward open fingers",
+      "parameter_domain": {
+        "kind": "soft_down",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        },
+        "rotation": "radians; same view family only"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "Changing angle does not invent a new palm/back-of-hand view; redraw or choose another variant when the thumb relationship changes."
+      ]
+    },
+    {
+      "id": "hand.highfive_open",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "figure.palm",
+      "description": "Broad open impact hand",
+      "parameter_domain": {
+        "kind": "open",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        }
+      },
+      "production_bindings": [
+        {
+          "scene": "S23",
+          "frames": [
+            582,
+            588
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "hand.highfive_catch",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "figure.palm",
+      "description": "Opposed thumb and grouped curled fingers at contact",
+      "parameter_domain": {
+        "kind": "catch",
+        "side": [
+          -1,
+          1
+        ],
+        "g": [
+          false,
+          true
+        ],
+        "s": {
+          "positive": true
+        }
+      },
+      "production_bindings": [
+        {
+          "scene": "S23",
+          "frames": [
+            589,
+            599
+          ]
+        }
+      ],
+      "native_evidence": []
+    },
+    {
+      "id": "hand.work.grip",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode grip"
+      },
+      "description": "Two-hand shaft or object grasp",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    },
+    {
+      "id": "hand.work.hook",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode hook"
+      },
+      "description": "Curled fingers around a support edge",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    },
+    {
+      "id": "hand.work.press",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode press"
+      },
+      "description": "Spread palm contact",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    },
+    {
+      "id": "hand.work.open",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode open"
+      },
+      "description": "Open reaction hand",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    },
+    {
+      "id": "hand.work.loose",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode loose"
+      },
+      "description": "Relaxed flexed fingers",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    },
+    {
+      "id": "hand.work.temple",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "stage.structure.world_pose",
+      "selector": {
+        "hand_modes": "per-hand mode temple"
+      },
+      "description": "Relaxed fingers at the head",
+      "parameter_domain": {
+        "source": "solved metre-space wrists, palms and arm joints",
+        "scope": "host workshop drawing; no other identity is implied"
+      },
+      "production_bindings": [],
+      "native_evidence": [],
+      "limitations": [
+        "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
+      ]
+    }
+  ],
+  "visemes": [
+    {
+      "id": "viseme.closed",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "closed"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.oo",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "oo"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.ee",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "ee"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.ah",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "ah"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.half_ah",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "half_ah"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.grin",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "grin"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    },
+    {
+      "id": "viseme.frown",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "selector": {
+        "ink.viseme": "frown"
+      },
+      "entrypoints": [
+        "ink.face",
+        "figure.prof",
+        "figure.dialogue_head"
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "These are authored drawing shapes, not automatic phoneme recognition. Bind to actual production dialogue and inspect the speaking sequence."
+      ]
+    }
+  ],
+  "motion_index": "../motion_master/library_v02.json",
+  "reference_contracts": "../motion_master/reference_contracts.json",
+  "interaction_index": {
+    "physical_support": "stage.structure support_surface/surface/nearest",
+    "solver": "motion_master.action_templates.solve_pose",
+    "remote_press": "stage.pair.remote",
+    "highfive": "stage.pair.five",
+    "state_ownership": "Each parameter has one owner; object-local contact targets move with the actual evaluated object."
+  },
+  "evidence_policy": {
+    "allowed_states": [
+      "CANDIDATE",
+      "GEOMETRY_PASS",
+      "VISUAL_PASS",
+      "APPROVED"
+    ],
+    "geometry": "Strict limb lengths, support/contact and reachable targets only.",
+    "visual": "Actual native frame and sequence review of anatomy, hands, expression, occlusion and force.",
+    "approved": "A visually verified result successfully reused with different placement, view or object; no automatic promotion.",
+    "approved_entries": []
+  },
+  "known_limits": [
+    "Candidate catalog, not the frozen post-Dream-House release.",
+    "No broad view coverage is inferred from a mirrored face/hand.",
+    "Point/flat/gesture/soft_down entries are indexed source functions without a claimed verified production binding.",
+    "No quantitative whole-video similarity score is assigned by this catalog."
+  ]
+}

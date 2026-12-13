@@ -81,6 +81,13 @@ def validate_effects(request):
         if profile.get('preserve_actor', False):
             finish.require(impact.get('semantic_matte', False),
                            'Preserving actor ink requires its native semantic matte')
+        if 'preserve_regions' in profile:
+            finish.require(profile.get('preserve_actor', False) and isinstance(profile['preserve_regions'], list)
+                           and profile['preserve_regions'], 'Preservation regions require native actor coverage')
+            for region in profile['preserve_regions']:
+                vector(region, 4, 'Preservation region')
+                finish.require(0 <= region[0] < region[2] <= 540 and 0 <= region[1] < region[3] <= 960,
+                               'Preservation region lies outside the measured frame')
         if 'polygon' in profile:
             finish.require(isinstance(profile['polygon'], list) and len(profile['polygon']) >= 6,
                            'Invalid per-exposure impact polygon')

@@ -101,9 +101,23 @@ def sleeve(a,e,b,side,g,kind='open',rot=0,hand_scale=1):
     if kind:
         if not g:el(*b,28,13,K)
         palm(*b,rot,-side,g,kind,hand_scale)
-def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,head_shift=(0,0),head_profile=None,view=0,near_shoulder=(-36,164)):
+def highfive_leg(a,e,b,side):
+    """Close side-view trouser and shoe contour; bone/sole anchors stay fixed.
+
+    This is a view profile for S23, not a rescale of the lower limb. The shoe
+    keeps its authored sole at y=42 relative to the ankle, just like leg().
+    """
+    for d,v in [(5,K),(0,'757476')]:
+        taper(a,e,53+d,47+d,v)
+        taper(e,b,47+d,43+d,v,False)
+    push(*b,0,side,1)
+    p('M-60 -22 Q-27 -12 5 -33 Q26 -32 43 -12 L81 8 Q92 13 90 30 Q87 42 57 42 L-57 42 Q-72 38 -71 25Z','d9d8d3',5.5)
+    p('M-68 28 Q-7 39 88 28',None,2.5,'615d60')
+    pop()
+def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,head_shift=(0,0),head_profile=None,view=0,near_shoulder=(-36,164),leg_profile=None):
     push(x,y,0,flip*s,s)
-    for i,(k,b) in enumerate(legs):leg((-28+i*56,410+torso),k,b,1)
+    leg_draw=highfive_leg if leg_profile=='highfive' else leg
+    for i,(k,b) in enumerate(legs):leg_draw((-28+i*56,410+torso),k,b,1)
     push(0,412,slant);push(0,-412)
     sleeve((28,154),*far[:2],1,g,*far[2:])
     push(0,110,0,1,1+torso/356);push(0,-110)

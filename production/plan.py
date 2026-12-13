@@ -28,6 +28,9 @@ def main():
         if mode == 'matte':
             assert job['scene'] == 'S23', 'Semantic matte is scoped to the reviewed high-five effect'
         assert type(job.get('save_scene', False)) is bool
+        assert type(job.get('export_actor_library', False)) is bool
+        if job.get('export_actor_library'):
+            assert mode in ('integrated', 'foreground'), 'Actor libraries require the actual authored native actor shot'
         frames = job['frames']
         assert isinstance(frames, list) and frames and all(type(f) is int for f in frames)
         assert frames == sorted(set(frames))
