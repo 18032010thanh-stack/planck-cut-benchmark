@@ -36,9 +36,15 @@ VIDEO_02_FINAL_PASS: FALSE.
 - Actual69/101/150/166 revealed true folded triangles and bad smooth-normal continuity. Edge400–401 changed from6.60deg to148.07deg under the broad nonlinear map. A positive sampled Jacobian had not guaranteed a valid triangulated surface.
 - Bounded adaptive refinement was rejected after failing on extreme source sliver triangles. No additional render was spent on that rejected method.
 - This commit restores exact licensed source bumper/intake-grille geometry and rebuilds only connected crease-aware bumper normals. B glass, halos, splitter, rims and unrelated panels remain unchanged.
-- Vehicle module SHA256 `eddf2f513979d14ca38c5e34364c8fe46c04b5261469825658725949005cb46b`.
+- Vehicle module SHA256 `b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591`.
 - `qa/V01_R06B_FRONT_RECOVERY_CANDIDATE.json` records exact geometry preservation and normal statistics. The source U-shaped mouth/reference rectangular mouth difference remains PENDING; no visual approval follows from numeric proof.
-- Request `v01_env_r06b_front_source_geometry_recovery`: only69/101/270 at the same720x1280/CyclesCPU32 profile,oneframe/chunk,3parallel,20min timeout. Other scene source in this isolated commit is the original R06B baseline, enabling direct before/after comparison. Discover its exact Actions run by this immutable commit and record it next.
+- Request `v01_env_r06b_front_profile_anchor_recovery`: only69/101/270 at the same720x1280/CyclesCPU32 profile,oneframe/chunk,3parallel,20min timeout. Other scene source in this isolated commit is the original R06B baseline, enabling direct before/after comparison. Discover its exact Actions run by this immutable commit and record it next.
+
+### Immediate deterministic setup recovery
+
+- Initial front-only source`b03b2dcbdef5e7b4ccc21e8310ec105dd20f1861`,run49145458509/attempt1 failed all three scene builds before rendering. All three retained logs identify the same lower-bumper-profile guard. No image/scene was produced and no unchanged-source retry was attempted.
+- A stale sample target still referred to the abandoned deformed bumper; locked sourcevertex719 was16.9mm from it. The repaired profile now uses11 exact original sourcevertex IDs and a25micrometre provenance check. The original geometry and recovered normals remain unchanged.
+- This new source runs only the same69/101/270 proof. Discover its exact run from this commit; do not reuse the failed source identity.
 
 ## Prepared next corrections — not included in this isolated recovery
 

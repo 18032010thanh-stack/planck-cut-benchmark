@@ -1851,21 +1851,33 @@ def _adapt_clean_front_intake(obj):
     # Actual lower edge, from both source sides, for a snug physical splitter.
     # R06's arbitrary plan extended ~.28m at the corners. These samples remain
     # on the modified source surface and are recorded with their vertex IDs.
-    lower_targets=[(0.,-2.189878,.188286),(.353421,-2.159875,.180929),
-                   (.553637,-2.108241,.179123),(.630119,-2.049594,.164696),
-                   (.725716,-1.973686,.163099),(.775690,-1.842306,.163593)]
     lower_profile=[]
-    # The source tessellation differs on each side; use actual left samples,
-    # not mirrored right vertex guesses that can miss the surface by 70mm.
-    targets=[(-.770880,-1.841821,.160297),(-.728865,-1.980925,.168665),
-             (-.634457,-2.075333,.177164),(-.471678,-2.148356,.191116),
-             (-.201019,-2.180470,.188242)]+lower_targets
-    for value in targets:
+    # The recovered source and old deformed B bumper have different lower
+    # vertex719 positions (16.9mm apart). Native recovery's first canary
+    # correctly rejected the stale deformed target before rendering. Pin the
+    # actual locked GLB vertices now; do not widen the attachment guard.
+    # Independent left/right samples retain the source's asymmetric topology.
+    source_edge_samples=[
+        (853,(-.7708795666694641,-1.8418209552764893,.16029740869998932)),
+        (658,(-.7288648486137390,-1.9809248447418213,.1686648279428482)),
+        (687,(-.6344569921493530,-2.0753333568573000,.17721490561962128)),
+        (719,(-.4550035297870636,-2.1483561992645264,.18826815485954285)),
+        (708,(-.1957375407218933,-2.1804695129394530,.18587404489517212)),
+        (388,(.000000053833751678666886,-2.1898777484893800,.18590256571769714)),
+        (407,(.35324761271476746,-2.1598751544952393,.18071913719177246)),
+        (404,(.5536373853683472,-2.1082406044006348,.17919760942459106)),
+        (381,(.6301190853118896,-2.0495936870574950,.16472215950489044)),
+        (356,(.7257160544395447,-1.9736864566802979,.16309884190559387)),
+        (357,(.7756897211074829,-1.8423058986663818,.16359326243400574)),
+    ]
+    for source_id,value in source_edge_samples:
         target=Vector(value)
         i=min(chosen,key=lambda i:((obj.matrix_world@mesh.vertices[i].co)-target).length_squared)
         point=obj.matrix_world@mesh.vertices[i].co
-        if (point-target).length>.012:raise RuntimeError('Could not recover actual lower-bumper profile')
-        lower_profile.append({'source_vertex':i,'position':list(point)})
+        error=(point-target).length
+        if error>.000025:raise RuntimeError('Locked source lower-bumper attachment differs by more than25micrometres')
+        lower_profile.append({'source_vertex':i,'glb_source_vertex':source_id,
+                              'source_anchor_error_m':error,'position':list(point)})
     record={'source_island_vertices':len(chosen),'modified_vertices':len(changed),
             'source_bounds':bounds(before),'adapted_bounds':bounds(after),
             'source_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in before)).hexdigest(),
