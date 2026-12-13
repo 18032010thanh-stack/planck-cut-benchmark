@@ -80,6 +80,7 @@ def eye(side,mood,blink,look,brow):
             el(-side*look*6-side*2,1,6.5,4.5,W);el(-side*look*6+side*4,4,2.7,1.7,W)
         pop()
     pop()
+viseme=''
 def face(mood,op,turn,blink,look,brow,green=False):
     skin=BR if green else SK;sh=BS if green else SH
     if mood=='back':
@@ -112,7 +113,15 @@ def face(mood,op,turn,blink,look,brow,green=False):
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
     push(0,54,0, .87 if green else 1,1)
-    if mood=='effort':
+    if viseme=='closed':
+        p('M-29 -2 Q-5 7 30 -1 M-10 9 Q0 6 13 9',None,3.3)
+    elif viseme=='oo':
+        el(2,4,14,10+op*6,'350d0b',4)
+        p('M-7 8 Q2 4 10 10 Q0 16 -7 8Z','e07970')
+    elif viseme=='ee':
+        p('M-37 -5 Q-7 0 35 -6 Q26 17 -13 11 Q-32 10 -37 -5Z',W,4)
+        p('M-31 3 Q-10 7 27 2',None,1.1)
+    elif mood=='effort':
         p('M-45 -7 Q-46 -21 -32 -14 Q-4 1 32 -14 Q46 -21 45 -6 L44 13 Q44 23 29 19 Q0 12 -33 19 Q-45 23 -45 10Z',K)
         p('M-33 -10 Q-3 3 33 -10 L29 -2 36 1 28 6 32 14 Q2 8 -31 14 L-27 7 -35 2 -28 -1Z',W)
         p('M-32 2 L-9 3 M15 3 L33 1 M-14 24 Q0 20 17 24',None,1.8)
@@ -136,7 +145,11 @@ def face(mood,op,turn,blink,look,brow,green=False):
 def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
     c=BR if g else SK;h=BS if g else SH
     push(x,y,a,side*s,s)
-    if kind=='hang':
+    if kind=='gesture':
+        p('M-20 11 Q-38 -10 -38 -28 L-46 -64 Q-45 -72 -38 -68 L-25 -42 -32 -78 Q-29 -86 -23 -80 L-10 -47 -14 -86 Q-12 -95 -5 -90 L4 -48 6 -75 Q10 -84 17 -76 L21 -32 Q29 -52 39 -47 Q46 -42 36 -29 L27 -6 Q24 5 16 12Z',c,4)
+        p('M20 -32 Q10 -20 15 -5 Q3 -24 20 -32 M-22 -36 Q-4 -32 6 -37',h,1.8)
+        p('M-20 4 Q1 15 20 4',None,2.7)
+    elif kind=='hang':
         p('M-18 -7 L18 -5 23 31 14 35 6 17 Q0 28 12 52 L3 60 -5 56 -16 42 -21 17Z',c,3)
         p('M-15 19 L-9 41 2 55 -3 53 -13 40Z',h)
         p('M-11 31 Q-11 45 3 57',None,1.8)
@@ -235,8 +248,8 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-46 76 L-62 99 -39 160 -26 133 2 163 -36 105Z',G,4)
         p('M41 80 L57 100 58 147 36 134 8 163 39 107Z',G,4)
     elif back:
-        p('M-78 103 Q-8 76 76 102 L70 160 Q21 192 -30 205 L-75 158Z',R,7)
-        p('M-69 137 Q-31 175 48 143 L-32 194Z',B)
+        p('M-79 103 Q-52 81 2 87 Q92 83 79 131 C74 181 38 198 -15 192 Q-86 182 -79 103Z',L,6)
+        p('M-71 126 Q-32 169 62 140 Q45 187 -14 183 Q-61 176 -71 126Z',R);p('M-61 135 Q-16 165 50 142 M-58 105 L-33 103',None,3,B)
     else:
         p('M-46 75 L-80 91 -76 134 Q-51 159 0 176 L-9 123 Q-43 107 -46 75Z',L,4)
         p('M44 78 L82 95 78 134 Q52 156 0 176 L10 126 Q43 108 44 78Z',R,4)
