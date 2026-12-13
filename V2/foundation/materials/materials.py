@@ -32,12 +32,36 @@ def photographic_material(asset,name,scale_m=2.5,roughness=.8,bump_distance=.018
     m['asset_source']='https://ambientcg.com/view?id=Ground111' if asset=='Ground111' else 'https://polyhaven.com/a/'+asset;m['license']='CC0-1.0';m['physical_tile_m']=scale_m;m['visual_status']='CANDIDATE_REQUIRES_REFERENCE_COMPARISON'
     return m
 
+def macro_surface_variation(m,scale=.32,dark=.65,rough_range=(.42,.82)):
+    """Low-frequency wear over the existing photo detail, in world metres."""
+    n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    source=p.inputs['Base Color'].links[0].from_socket
+    coords=n.new('ShaderNodeTexCoord');coords.object=bpy.data.objects.get('V2 world material coordinates')
+    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=scale;noise.inputs['Detail'].default_value=3.1;noise.inputs['Roughness'].default_value=.72
+    l.new(coords.outputs['Object'],noise.inputs['Vector'])
+    value=n.new('ShaderNodeMapRange');value.inputs['From Min'].default_value=.18;value.inputs['From Max'].default_value=.82
+    value.inputs['To Min'].default_value=dark;value.inputs['To Max'].default_value=1.10;l.new(noise.outputs['Fac'],value.inputs['Value'])
+    colour=n.new('ShaderNodeMixRGB');colour.blend_type='MULTIPLY';colour.inputs[0].default_value=1
+    l.new(source,colour.inputs[1]);l.new(value.outputs['Result'],colour.inputs[2]);l.new(colour.outputs[0],p.inputs['Base Color'])
+    rough=n.new('ShaderNodeMapRange');rough.inputs['From Min'].default_value=.18;rough.inputs['From Max'].default_value=.82
+    rough.inputs['To Min'].default_value=rough_range[0];rough.inputs['To Max'].default_value=rough_range[1]
+    l.new(noise.outputs['Fac'],rough.inputs['Value']);l.new(rough.outputs['Result'],p.inputs['Roughness'])
+    m['macro_variation']='Metre-scale procedural wear over retained photographic micro-detail; no image plane.'
+    return m
+
+def dirty_warehouse_floor():
+    m=photographic_material('damaged_concrete_floor_03','V4 dirty exposed pre-renovation concrete',2.4,.90,.012,
+                            tint=(1,.88,.72),gray_range=(.10,.37),gray_input=(.015,.43))
+    return macro_surface_variation(m,.46,.40,(.67,.96))
+
 def shell_materials():
-    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.97,.003,tint=(1,.985,.95),gray_range=(.20,.34),gray_input=(.025,.50)),
-            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.68,.0018,tint=(1,.995,.975),gray_range=(.38,.64),gray_input=(.04,.60)),
-            'ceiling':photographic_material('concrete_floor_02','V2 darker mottled concrete ceiling',2.6,.98,.003,tint=(1,.985,.955),gray_range=(.070,.115),gray_input=(.025,.50)),
+    result={'wall':photographic_material('concrete_floor_02','V2 light mottled plaster without formwork grid',3.0,.92,.003,tint=(1,.985,.95),gray_range=(.25,.40),gray_input=(.025,.50)),
+            'floor':photographic_material('concrete_floor_02','V2 restored concrete slab',3.5,.52,.0018,tint=(1,.995,.975),gray_range=(.30,.49),gray_input=(.04,.60)),
+            'ceiling':photographic_material('concrete_floor_02','V2 balanced neutral concrete ceiling',2.6,.94,.003,tint=(1,.985,.955),gray_range=(.15,.24),gray_input=(.025,.50)),
             'pavement':photographic_material('concrete_floor_02','V2 exterior weathered pavement',2.7,.9,.02,gray_range=(.15,.38)),
-            'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.94,.004,gray_range=(.018,.070))}
+            'asphalt':photographic_material('concrete_floor_02','V2 asphalt fine aggregate adaptation',.9,.78,.004,gray_range=(.018,.070))}
+    macro_surface_variation(result['asphalt'],.22,.62,(.30,.78))
+    macro_surface_variation(result['pavement'],.42,.78,(.58,.90))
     for role in ['wall','ceiling']:
         nodes=result[role].node_tree.nodes
         nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.15

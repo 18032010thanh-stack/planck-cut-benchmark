@@ -9,7 +9,7 @@ from mathutils import Vector
 from architecture_v3 import build_shell, box, rod, material
 from materials.materials import shell_materials, photographic_material
 from scene_lighting import setup_lighting
-from street_v3 import build_surroundings
+from street_v3 import build_surroundings, tune_foliage
 from asset_import import import_asset
 from exteriors_v3 import build_opening_house, environment
 from ruin_v3 import build_ruin
@@ -40,6 +40,7 @@ def descendants(root):
 
 def soften_foliage(objects):
     """Retain licensed leaf albedo and UVs, reduce excessively dark backfaces."""
+    tune_foliage(objects)
     materials=set()
     for o in objects:
         if o.type=='MESH':materials.update(m for m in o.data.materials if m)
@@ -57,7 +58,7 @@ def soften_foliage(objects):
         p.inputs['Emission Strength'].default_value=.10
         p.inputs['Roughness'].default_value=.83;mat['v2_foliage_adjusted']=True
 
-def build_park():
+def build_park(shot='S02'):
     mats=shell_materials()
     grass=material('V2 park grass muted green',(.13,.20,.075),.98)
     nodes=grass.node_tree.nodes;links=grass.node_tree.links;pr=nodes.get('Principled BSDF')
@@ -89,6 +90,13 @@ def build_park():
                 for j in range(int(width/1.5)):
                     box('V2 park distant window',(x-width/2+.8+j*1.5,37.43,zz),(.9,.04,1.05),glass)
     soften_foliage(plants)
+    if shot=='S08':
+        # Observed crossing signal and utility pole behind the smiling hero.
+        # These are the project's existing locked, licensed source models.
+        pole,pole_objects=import_asset('utility-pole',(1.85,6.0,0),target_height=8.3,rotation=.1)
+        signal,signal_objects=import_asset('traffic-light',(-2.45,3.6,0),target_height=3.25,rotation=.12)
+        pole['observed_role']='S08 background utility pole to screen-right'
+        signal['observed_role']='S08 left crossing signal background landmark'
     environment(rotation=2.2,lighting_strength=.72,camera_haze_mix=.55,add_sun=True)
     return {'state':'PARK_NEW_FOUNDATION','source_geometry':'licensed trees and authored land/path'}
 
@@ -151,10 +159,11 @@ def build_wheel_display(car_objects):
 def shutter_animation():
     root=bpy.data.objects.get('V2 rolling shutter control')
     if root:
-        # Source F516 includes green outdoors below the raised lower edge.
+        # The low, level S17 camera now observes the source .70m opening.
+        # Raising the door to conceal a wrong camera would break S19 continuity.
         move_keys(root,[(1,(0,0,0)),(445,(0,0,0)),(446,(0,0,.02)),
                         (452,(0,0,.20)),(461,(0,0,.70)),(475,(0,0,1.10)),(599,(0,0,1.10))])
-        root['source_observation']='S17 opening; S19 lower edge about1.1m with exterior visible below'
+        root['source_observation']='F461 bumpers and wheels visible; shared continuous reveal through475, then hold'
 
 def personnel_door_open(angle=-95):
     door=bpy.data.objects.get('V2 personnel door')
@@ -196,17 +205,45 @@ def build_cleanup(shot):
     if shot=='S09':
         dust=bpy.data.objects.get('V2 restrained physical warehouse dust')
         if dust:bpy.data.objects.remove(dust,do_unlink=True)
-    native_visibility(clean_copies,[(1,False),(339,False),(340,True),(599,True)])
-    old_structure=[o for o in shell['objects'] if not any(t in o.name for t in ['pendant','diffuser','suspension','continuous clean ceiling','clear glazing'])]
-    native_visibility(old_structure,[(1,True),(339,True),(340,False),(599,False)])
+    # Renovation is an ordered sequence, not a whole-room material toggle.
+    # Each restored surface replaces only its matching ruined surface.
+    def restored_frame(name):
+        if 'foundation floor' in name:return 356
+        if any(t in name for t in ['pendant','diffuser','suspension']):return 356
+        if 'conduit' in name:return 354
+        if 'continuous clean ceiling' in name:return 339
+        if 'structural concrete beam' in name:return 335
+        if 'left wall' in name:return 343
+        if 'back wall' in name:return 345
+        if 'clear glazing' in name:return 349
+        return 348
+    for clean in clean_copies:
+        switch=restored_frame(clean.name)
+        native_visibility([clean],[(1,False),(switch-1,False),(switch,True),(599,True)])
+        if 'continuous clean ceiling' in clean.name:
+            # The front slab extends toward the rear, leaving the source's
+            # bright open strip visible at F340 before closing by F344.
+            for frame,amount in [(339,.70),(342,.70),(343,1.0),(599,1.0)]:
+                clean.scale.y=amount;clean.location.y=9.0*amount
+                clean.keyframe_insert('scale',frame=frame);clean.keyframe_insert('location',frame=frame)
+            for fc in clean.animation_data.action.fcurves:
+                if fc.data_path in {'scale','location'}:
+                    for key in fc.keyframe_points:key.interpolation='LINEAR'
+    for old in shell['objects']:
+        if old.type not in {'MESH','CURVE'}:continue
+        if any(t in old.name for t in ['pendant','diffuser','suspension','continuous clean ceiling']):
+            native_visibility([old],[(1,False),(599,False)])
+        elif 'clear glazing' not in old.name:
+            switch=restored_frame(old.name)
+            native_visibility([old],[(1,True),(switch-1,True),(switch,False),(599,False)])
     # A few broken panes remain in the abandoned state; complete restored
     # panes are a different, intact state used after renovation.
     for ob in shell['objects']:
         if 'clear glazing' in ob.name:
             visible=not ob.hide_render
-            native_visibility([ob],[(1,visible),(339,visible),(340,False),(599,False)])
-    native_visibility(ruin['vines'],[(1,True),(343,True),(344,False),(599,False)])
-    native_visibility(ruin['roof'],[(1,True),(347,True),(348,False),(599,False)])
+            native_visibility([ob],[(1,visible),(348,visible),(349,False),(599,False)])
+    native_visibility(ruin['vines'],[(1,True),(334,True),(335,False),(599,False)])
+    native_visibility(ruin['roof'],[(1,True),(335,True),(336,False),(599,False)])
     terrain=next((o for o in ruin['debris'] if 'continuous layered debris terrain' in o.name),None)
     debris=[o for o in ruin['debris'] if o is not terrain]
     native_visibility(debris,[(1,True),(282,True),(283,False),(599,False)])
@@ -216,18 +253,33 @@ def build_cleanup(shot):
         # Preserve the original rubble mesh and reveal the existing slab.
         native_visibility([terrain],[(1,True),(282,True),(283,False),(599,False)])
     for index,root in enumerate(ruin['wrecks']):
-        start=root.location.copy();begin=300+index*9;end=308+index*9
-        move_keys(root,[(1,start),(begin,start),(end,(start.x-7,start.y,start.z))])
+        start=root.location.copy()
+        if index==0:
+            # The near rose car must remain under the hero's hands at305.
+            # Earlier independent interpolation had already put it offscreen.
+            begin,end=302,308
+            move_keys(root,[(1,start),(begin,start),(305,(start.x-1.45,start.y-.55,start.z)),
+                            (end,(start.x-6.5,start.y-1.0,start.z))])
+        else:
+            begin,end=306,309
+            move_keys(root,[(1,start),(begin,start),(end,(start.x-7,start.y,start.z))])
         native_visibility(descendants(root),[(1,True),(end,True),(end+1,False),(599,False)])
     for root in ruin['machine_roots']:
-        start=root.location.copy();move_keys(root,[(1,start),(314,start),(321,(start.x+6,start.y,start.z))])
+        start=root.location.copy();move_keys(root,[(1,start),(318,start),(321,(start.x+6,start.y,start.z))])
         native_visibility(descendants(root),[(1,True),(321,True),(322,False),(599,False)])
-    native_visibility(ruin['machine_parts'],[(1,True),(324,True),(325,False),(599,False)])
+    near_parts=[o for o in ruin['machine_parts'] if any(t in o.name for t in ['near engine','near machine','engine dark','engine front','engine gauge','discarded near','cast cover'])]
+    rear_parts=[o for o in ruin['machine_parts'] if o not in near_parts and 'masonry' not in o.name]
+    masonry=[o for o in ruin['machine_parts'] if 'masonry' in o.name]
+    native_visibility(near_parts,[(1,True),(313,True),(314,False),(599,False)])
+    native_visibility(rear_parts,[(1,True),(324,True),(325,False),(599,False)])
+    native_visibility(masonry,[(1,True),(345,True),(346,False),(599,False)])
+    if ruin.get('dirty_floor'):
+        native_visibility(ruin['dirty_floor'],[(1,True),(355,True),(356,False),(599,False)])
     # Light state changes are native keys, not Python handlers.
     for ob in scene.objects:
         if ob.type=='LIGHT' and 'pendant illumination' in ob.name:
             power=ob.data.energy
-            for f,e in [(1,0),(344,0),(348,power),(599,power)]:ob.data.energy=e;ob.data.keyframe_insert('energy',frame=f)
+            for f,e in [(1,0),(354,0),(356,power),(599,power)]:ob.data.energy=e;ob.data.keyframe_insert('energy',frame=f)
     return {'state':'RUIN_TO_RENOVATED_NATIVE_STATES','shell':shell,'ruin':ruin,
             'clean_objects':clean_copies,'interaction_status':'ACTOR_PROP_CONTACT_REQUIRES_INTEGRATED_MOTION_QA'}
 
@@ -242,14 +294,14 @@ def build_environment(shot, frame):
                 ob.data.materials.clear();ob.data.materials.append(mats['asphalt'])
         return {'state':'OPENING_HOUSE_NEW_FOUNDATION','house':result}
     if shot in {'S02','S04','S06','S08'}:
-        return build_park()
+        return build_park(shot)
     if shot in {'S09','S10','S11','S12','S13'}:
         return build_cleanup(shot)
     mats=shell_materials();shell=build_shell(exterior=True,material_set=mats)
     surroundings=build_surroundings(True)
     soften_foliage([o for root in surroundings for o in descendants(root)])
     is_exterior=shot in {'S07','S14','S15','S16','S17'}
-    setup_lighting('exterior' if is_exterior else 'clean',frame)
+    setup_lighting('reveal' if shot=='S17' else 'exterior' if is_exterior else 'clean',frame)
     contents=build_finished_contents() if shot!='S07' else {}
     shutter_animation()
     if shot in {'S14','S15','S16'}:personnel_door_open()

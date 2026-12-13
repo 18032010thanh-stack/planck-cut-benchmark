@@ -4,6 +4,67 @@ from mathutils import Vector
 from architecture_v3 import box,rod,material
 from asset_import import import_asset
 
+HOUSE_SOURCES={
+    'modern-house':('https://grab3d.com/models/buildings/modern-house/','a178cf9c9b20d4d54c4e068f75ae25f72a6580fac9c24027e2d39ff22f809475'),
+    'red-cottage':('https://tevy.dev/models/red-cottage','d497aab37944c6aa103beade4cae9371af5c6ecf327c264c3029fc9b9fb61fc5'),
+    'mansion':('https://grab3d.com/models/buildings/mansion/','27ce3b82e4b0936f44f0541fa291be79c29dceaf116fde765814b3aa8b27c1b3'),
+}
+
+def source_house(slug,location,height,rotation=0,background=True):
+    """Reuse the complete licensed house, without fabricated box facades."""
+    root,objects=import_asset(slug,location,target_height=height,rotation=rotation)
+    url,digest=HOUSE_SOURCES[slug]
+    root['asset_source']=url;root['source_binary_sha256']=digest;root['asset_license']='CC0-1.0'
+    copies={}
+    for ob in objects:
+        ob['asset_source']=url;ob['source_binary_sha256']=digest;ob['asset_license']='CC0-1.0'
+        if ob.type!='MESH' or not background:continue
+        for slot in ob.material_slots:
+            original=slot.material
+            if original is None or not original.use_nodes:continue
+            if original in copies:slot.material=copies[original];continue
+            m=original.copy();copies[original]=m;slot.material=m;m.name='V4 distant sourced '+original.name
+            p=m.node_tree.nodes.get('Principled BSDF')
+            if not p:continue
+            if p.inputs['Base Color'].is_linked:
+                src=p.inputs['Base Color'].links[0].from_socket
+                hs=m.node_tree.nodes.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.48;hs.inputs['Value'].default_value=.78
+                m.node_tree.links.new(src,hs.inputs['Color']);m.node_tree.links.new(hs.outputs[0],p.inputs['Base Color'])
+            else:
+                c=p.inputs['Base Color'].default_value;v=.2126*c[0]+.7152*c[1]+.0722*c[2]
+                p.inputs['Base Color'].default_value=tuple(.78*(.48*c[k]+.52*v)for k in range(3))+(c[3],)
+            p.inputs['Roughness'].default_value=max(.48,p.inputs['Roughness'].default_value)
+            m['derivation']='Source topology, textures and UVs intact; restrained distant-context desaturation only.'
+    return root,objects
+
+def tune_foliage(objects):
+    """Thin-leaf transmission with source opacity retained outside the mix."""
+    mats={m for ob in objects if ob.type=='MESH' for m in ob.data.materials if m}
+    for m in mats:
+        if not m.use_nodes or m.get('v4_thin_leaf_translucency'):continue
+        n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+        if p is None or not p.inputs['Base Color'].is_linked:continue
+        leaf=p.inputs['Alpha'].is_linked or any(word in m.name.lower()for word in ['leaf','leaves','foliage'])
+        if not leaf:continue
+        source=p.inputs['Base Color'].links[0].from_socket
+        hs=n.new('ShaderNodeHueSaturation');hs.name='V4 source foliage colour retained';hs.inputs['Value'].default_value=1.35;hs.inputs['Saturation'].default_value=.80
+        l.new(source,hs.inputs['Color']);l.new(hs.outputs[0],p.inputs['Base Color'])
+        p.inputs['Roughness'].default_value=.78;p.inputs['Emission Strength'].default_value=0
+        out=next((o for o in n if o.type=='OUTPUT_MATERIAL' and o.is_active_output),None)
+        if out is None:continue
+        translucent=n.new('ShaderNodeBsdfTranslucent');l.new(hs.outputs[0],translucent.inputs['Color'])
+        mix=n.new('ShaderNodeMixShader');mix.inputs[0].default_value=.24
+        l.new(p.outputs['BSDF'],mix.inputs[1]);l.new(translucent.outputs[0],mix.inputs[2])
+        if p.inputs['Alpha'].is_linked:
+            alpha=p.inputs['Alpha'].links[0].from_socket
+            for link in list(p.inputs['Alpha'].links):l.remove(link)
+            p.inputs['Alpha'].default_value=1
+            transparent=n.new('ShaderNodeBsdfTransparent');masked=n.new('ShaderNodeMixShader')
+            l.new(alpha,masked.inputs[0]);l.new(transparent.outputs[0],masked.inputs[1]);l.new(mix.outputs[0],masked.inputs[2]);l.new(masked.outputs[0],out.inputs['Surface'])
+        else:l.new(mix.outputs[0],out.inputs['Surface'])
+        m['v4_thin_leaf_translucency']=True;m['v2_foliage_adjusted']=True
+        m['derivation']='Original leaf texture/alpha preserved; alpha-safe 24 percent translucent lobe, no emissive foliage.'
+
 def cable(name,points,mat,radius=.014):
     d=bpy.data.curves.new(name,'CURVE');d.dimensions='3D';d.resolution_u=20;d.bevel_depth=radius;d.bevel_resolution=2
     s=d.splines.new('BEZIER');s.bezier_points.add(len(points)-1)
@@ -22,7 +83,10 @@ def build_surroundings(exterior=False):
             if cut:bmesh.ops.delete(bm,geom=cut,context='VERTS');bm.to_mesh(ob.data);ob.data.update()
             bm.free();ob['derivation']='Source tree positioned outdoors; foliage intersecting actual warehouse volume pruned'
     if not exterior:return roots
-    grass=material('V2 muted distant green verge',(.10,.18,.055),.97);box('V2 distant ground',(0,12,-.19),(100,65,.12),grass)
+    grass=material('V2 muted distant green verge',(.15,.20,.075),.97)
+    # Previous ground ended at Y=-20.5 while the opposite building stood at
+    # -27. A real continuous ground closes the visible sky gap beneath it.
+    box('V2 continuous neighbourhood ground',(0,-2,-.19),(120,110,.12),grass)
     wood=material('V2 utility pole weathered timber',(.21,.16,.075),.84);steel=material('V2 street pole galvanized steel',(.30,.32,.33),.36,.65);black=material('V2 cable dark rubber',(.008,.007,.006),.8)
     # Positions are ground intersections of the observed F135 pole foot pixels.
     x,y=6.1422,6.4330;rod('V2 wooden utility pole',(x,y,0),(x,y,7.7),.09,wood,14)
@@ -44,11 +108,12 @@ def build_surroundings(exterior=False):
     far_pavement=material('V2 opposite sidewalk muted grey',(.30,.30,.28),.93)
     box('V2 opposite sidewalk',(0,-16.3,-.07),(70,4.0,.14),far_pavement,.02)
     box('V2 opposite curb',(0,-14.34,-.01),(70,.15,.18),far_pavement,.01)
-    for x,y,h in [(-9,-20,10),(-2,-20.5,8),(5,-20,10),(12,-21,12)]:
-        root,obs=import_asset('plane-tree',(x,y,-.06),target_height=h,rotation=x*.15);roots.append(root)
-    distant=material('V2 distant neutral neighbourhood facade',(.32,.34,.31),.9)
-    glazing=material('V2 distant neighbourhood glass',(.075,.11,.13),.3,.25)
-    box('V2 distant low-rise context building',(-14,-27,2.6),(14,7,5.2),distant,.06)
-    for x in [-19,-16.5,-14,-11.5,-9]:
-        for z in [1.5,3.8]:box('V2 distant building window',(x,-23.48,z),(1.4,.035,1.5),glazing,.02)
+    for i,(x,y,h) in enumerate([(-13,-20.5,9.1),(-7.5,-20,7.8),(-2,-21,9.8),(3.7,-20,7.5),(9,-21,10.0),(15,-22,8.6)]):
+        slug='plane-tree' if i in (0,3) else 'silver-birch'
+        root,obs=import_asset(slug,(x,y,-.13),target_height=h,rotation=.61+i*1.13);tune_foliage(obs);roots.append(root)
+    # Architectural context uses three already licensed project assets. The
+    # trees partly screen their detail, as in the observed opposite verge.
+    for slug,loc,height,angle in [('modern-house',(-13,-28,-.13),6.1,math.pi+.04),('red-cottage',(1,-27,-.13),5.4,math.pi-.10),('modern-house',(14,-30,-.13),6.5,math.pi+.13)]:
+        root,obs=source_house(slug,loc,height,angle);roots.append(root)
+    for root in roots:tune_foliage(list(root.children_recursive))
     return roots

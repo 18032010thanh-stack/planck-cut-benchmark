@@ -64,6 +64,19 @@ def latest_artifacts(items,run,required):
   if candidates:found[job]=max(candidates,key=lambda a:(int(a['name'][len(prefix):]),a['id']))
  return found
 
+def latest_plan_artifact(items,run):
+ # Historical plans had no attempt suffix. New plans retain every attempt
+ # instead of colliding with v4's immutable artifact names during reruns.
+ base=f'dreamhouse-plan-{run}'
+ candidates=[]
+ for item in items:
+  name=item['name']
+  if name==base:candidates.append((0,item))
+  elif name.startswith(base+'-') and name[len(base)+1:].isdigit():
+   candidates.append((int(name[len(base)+1:]),item))
+ assert candidates,'No immutable prior plan is available for selected reuse'
+ return max(candidates,key=lambda row:(row[0],row[1]['id']))[1]
+
 def inspect_required_receipt(folder,need,run,source_id):
  candidates=[]
  for p in folder.rglob('receipt.json'):
@@ -90,9 +103,8 @@ def main():
    assert type(run)is int and run>0
    row={'run_id':run,'polls':[],'artifacts':[]};report['runs'].append(row)
    target=Path('downloaded')/f'prior-{run}'/'plan';items=artifacts(repo,run)
-   plans=[a for a in items if a['name']==f'dreamhouse-plan-{run}']
-   assert len(plans)==1,'Expected one immutable prior plan before scheduling selective reuse'
-   clock=time.perf_counter();row['plan_artifact']=download(repo,run,plans[0],target);report['download_seconds']+=time.perf_counter()-clock
+   selected_plan=latest_plan_artifact(items,run)
+   clock=time.perf_counter();row['plan_artifact']=download(repo,run,selected_plan,target);report['download_seconds']+=time.perf_counter()-clock
    prior=json.loads((target/'render_plan.json').read_text());assert str(prior.get('run_id'))==str(run)
    required=required_jobs(plan,prior,run);row['required_jobs']=required
    while True:

@@ -129,7 +129,7 @@ def build_shell(exterior=False,material_set=None):
         b('V2 side sidewalk',(5.0,9.25,-.08),(2,18.5,.16),pavement,.02)
         asphalt=mats.get('asphalt') or material('V2 blockout asphalt',(.08,.085,.09),.95)
         b('V2 front road',(0,-9.0,-.13),(50,10.6,.1),asphalt)
-        stripe=material('V2 road yellow marking',(.7,.53,.025),.8)
+        stripe=material('V2 road faded yellow marking',(.36,.29,.055),.87)
         for yy in [-7.3,-7.55]:b('V2 double yellow road marking',(0,yy,-.075),(50,.075,.008),stripe)
         b('V2 road curb',(0,-3.72,-.04),(16,.17,.20),pavement,.02)
     return {'objects':objects,'materials':{'wall':wall,'floor':floor,'metal':black,'lamp':white},'layout':data}

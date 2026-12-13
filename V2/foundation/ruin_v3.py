@@ -10,7 +10,7 @@ import numpy as np
 from mathutils import Vector, Euler
 from architecture_v3 import box,rod,material
 from asset_import import import_asset
-from materials.materials import photographic_material
+from materials.materials import photographic_material,dirty_warehouse_floor
 
 def terrain_height(x,y):
     # Five deliberately positioned material accumulations. The near central
@@ -76,7 +76,7 @@ def aged_bark_material(source):
     # The prior palette raised the bright grain several times above the source
     # diffuse level. Keep its photographed tonal separation without chalk-white
     # scan pieces. These stops are in scene-linear diffuse luminance.
-    for i,(position,color) in enumerate([(.020,(.0045,.0043,.0038,1)),(.060,(.018,.017,.014,1)),(.120,(.062,.059,.050,1)),(.230,(.175,.170,.154,1)),(.45,(.32,.31,.285,1))]):
+    for i,(position,color) in enumerate([(.020,(.006,.0048,.0035,1)),(.060,(.025,.018,.012,1)),(.120,(.075,.054,.036,1)),(.230,(.185,.146,.102,1)),(.45,(.32,.267,.201,1))]):
         el=ramp.color_ramp.elements[0] if i==0 else ramp.color_ramp.elements.new(position)
         el.position=position;el.color=color
     l.new(lum.outputs[0],ramp.inputs[0]);l.new(ramp.outputs['Color'],p.inputs['Base Color'])
@@ -107,7 +107,7 @@ def broken_terrain_surface(m):
     lum=n.new('ShaderNodeRGBToBW');l.new(images['diff'].outputs['Color'],lum.inputs[0])
     palette=n.new('ShaderNodeValToRGB');palette.name='Photographic broken-surface shadows and pale flakes'
     palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
-    for i,(pos,col) in enumerate([(.12,(.008,.0075,.0065,1)),(.22,(.040,.037,.031,1)),(.36,(.18,.17,.15,1)),(.53,(.37,.36,.33,1))]):
+    for i,(pos,col) in enumerate([(.12,(.012,.0085,.006,1)),(.22,(.052,.038,.026,1)),(.36,(.20,.164,.119,1)),(.53,(.38,.333,.269,1))]):
         el=palette.color_ramp.elements[0]if i==0 else palette.color_ramp.elements.new(pos);el.position=pos;el.color=col
     l.new(lum.outputs[0],palette.inputs[0]);mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[0].default_value=.72
     l.new(old_color,mix.inputs[1]);l.new(palette.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
@@ -117,27 +117,45 @@ def broken_terrain_surface(m):
     m['additional_asset_source']='https://polyhaven.com/a/rubble';m['additional_asset_license']='CC0-1.0'
     m['surface_derivation']='Ground111 geometry/height and photographic material retained. Existing licensed rubble diffuse/displacement add fractured-scale optical detail at1.25m; no terrain vertex displaced.'
 
-def mottled_photographic_plaster(m):
+def mottled_photographic_plaster(m,roof=False):
     """Use the actual narrow photographic tonal range, plus metre-scale aging."""
     n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
     photo=next(nd for nd in n if nd.type=='TEX_IMAGE' and nd.image and '_diff_'in nd.image.name)
     bw=n.new('ShaderNodeRGBToBW');l.new(photo.outputs['Color'],bw.inputs[0])
     palette=n.new('ShaderNodeValToRGB');palette.name='Measured photograph: rot, green staining and pale surviving plaster'
     palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
-    stops=[(.060,(.012,.016,.009,1)),(.085,(.032,.041,.022,1)),(.104,(.10,.12,.075,1)),(.123,(.245,.26,.20,1)),(.160,(.45,.45,.38,1))]
+    stops=([(.060,(.020,.016,.010,1)),(.085,(.065,.045,.027,1)),(.104,(.17,.131,.081,1)),(.123,(.31,.258,.18,1)),(.160,(.48,.425,.32,1))]
+           if roof else [(.060,(.017,.019,.010,1)),(.085,(.045,.048,.024,1)),(.104,(.12,.125,.071,1)),(.123,(.275,.27,.19,1)),(.160,(.46,.45,.37,1))])
     for i,(pos,col)in enumerate(stops):
         el=palette.color_ramp.elements[0]if i==0 else palette.color_ramp.elements.new(pos);el.position=pos;el.color=col
     l.new(bw.outputs[0],palette.inputs[0])
     coords=n.new('ShaderNodeTexCoord');coords.object=bpy.data.objects.get('V2 world material coordinates')
-    cloud=n.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=.78;cloud.inputs['Detail'].default_value=5.;cloud.inputs['Roughness'].default_value=.78
+    cloud=n.new('ShaderNodeTexNoise');cloud.inputs['Scale'].default_value=.48 if roof else .78;cloud.inputs['Detail'].default_value=5.;cloud.inputs['Roughness'].default_value=.78
     l.new(coords.outputs['Object'],cloud.inputs['Vector'])
     mask=n.new('ShaderNodeValToRGB');mask.name='Irregular metre-scale damp/peeling pattern'
-    mask.color_ramp.elements[0].position=.34;mask.color_ramp.elements[0].color=(.12,.16,.09,1)
+    mask.color_ramp.elements[0].position=.34;mask.color_ramp.elements[0].color=(.14,.13,.08,1)if roof else(.16,.18,.10,1)
     mask.color_ramp.elements[1].position=.64;mask.color_ramp.elements[1].color=(1.03,1.01,.97,1)
     l.new(cloud.outputs['Fac'],mask.inputs[0]);mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
     l.new(palette.outputs[0],mix.inputs[1]);l.new(mask.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
     p.inputs['Specular IOR Level'].default_value=.15
     m['aging_derivation']='Original damaged_concrete_floor_03 color/height/roughness retained. Measured diffuse luminance .06–.16 remapped for observed mold/pale plaster; independent world-coordinate stain mask, no uniform paint override.'
+
+def oxidized_metal(name='V4 corroded warm scrap steel',cast=False):
+    """Oxide is matte; small exposed metal islands retain a dull sheen."""
+    m=material(name,(.09,.045,.018),.77,.35);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+    tc=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=8.5;noise.inputs['Detail'].default_value=4.2;noise.inputs['Roughness'].default_value=.8
+    l.new(tc.outputs['Object'],noise.inputs['Vector']);palette=n.new('ShaderNodeValToRGB')
+    palette.color_ramp.elements.remove(palette.color_ramp.elements[1])
+    colours=[(.22,(.013,.012,.009,1)),(.43,(.055,.033,.017,1)),(.56,(.17,.079,.030,1)),(.72,(.29,.17,.077,1))]
+    for i,(at,colour) in enumerate(colours):
+        el=palette.color_ramp.elements[0] if i==0 else palette.color_ramp.elements.new(at);el.position=at
+        el.color=tuple(c*.62 for c in colour[:3])+(1,) if cast else colour
+    l.new(noise.outputs['Fac'],palette.inputs[0]);l.new(palette.outputs[0],p.inputs['Base Color'])
+    rough=n.new('ShaderNodeMapRange');rough.inputs['To Min'].default_value=.60;rough.inputs['To Max'].default_value=.94;l.new(noise.outputs['Fac'],rough.inputs['Value']);l.new(rough.outputs['Result'],p.inputs['Roughness'])
+    metal=n.new('ShaderNodeMapRange');metal.inputs['To Min'].default_value=.62;metal.inputs['To Max'].default_value=.06;l.new(noise.outputs['Fac'],metal.inputs['Value']);l.new(metal.outputs['Result'],p.inputs['Metallic'])
+    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.18;bump.inputs['Distance'].default_value=.004;l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
+    m['derivation']='Original procedural patchy oxidation on authored metal only; plaster, stone and timber retain distinct nonmetal materials.'
+    return m
 
 def near_wreck_nsx(location):
     """A damaged private copy of the already licensed NSX, never the clean car."""
@@ -287,13 +305,18 @@ def build_ruin(shell):
     damaged=photographic_material('damaged_concrete_floor_03','V2 stained broken concrete',.75,.95,.045,gray_range=(.035,.31),gray_input=(.02,.50))
     decayed=photographic_material('damaged_concrete_floor_03','V2 weathered warehouse plaster',1.75,.95,.038,tint=(.92,.94,.75),gray_range=(.035,.31),gray_input=(.015,.43))
     mottled_photographic_plaster(decayed)
+    decayed_roof=photographic_material('damaged_concrete_floor_03','V4 warm surviving roof plaster and rot',2.2,.96,.035,gray_range=(.035,.31),gray_input=(.015,.43))
+    mottled_photographic_plaster(decayed_roof,roof=True)
+    dirty_floor=dirty_warehouse_floor();dirty_floor_objects=[]
     plaster=photographic_material('concrete_wall_008','V2 fractured pale concrete chunks',.60,.95,.05,gray_range=(.18,.65),gray_input=(.02,.50))
     wood=photographic_material('damaged_concrete_floor_03','V2 splintered pale worn timber dirt grain',.36,.97,.032,tint=(.96,.95,.91),gray_range=(.045,.45),gray_input=(.015,.5))
     brick=material('V2 weathered red brick core',(.17,.075,.04),.95)
-    rust=material('V2 oxidized scrap steel',(.12,.066,.031),.85,.5)
-    steel=material('V2 old cast iron machine',(.028,.025,.020),.66,.6)
+    rust=oxidized_metal('V4 patchy oxidized scrap steel')
+    steel=oxidized_metal('V4 old cast iron with warm surface oxidation',cast=True)
     for o in shell['objects']:
         if any(x in o.name for x in ['wall','pilaster','beam']):o.data.materials.clear();o.data.materials.append(decayed)
+        if o.name=='V2 foundation floor':
+            o.data.materials.clear();o.data.materials.append(dirty_floor);o['renovation_state']='DIRTY_EXPOSED_UNTIL_FLOOR_REPAIR';dirty_floor_objects.append(o)
         if any(x in o.name for x in ['pendant','diffuser','suspension']):o.hide_render=True
         if 'continuous clean ceiling' in o.name:o.hide_render=True
         if 'clean clear' in o.name:o.hide_render=True
@@ -365,6 +388,15 @@ def build_ruin(shell):
     for i in range(26):
         x=rng.uniform(-3.5,3.5);y=rng.uniform(2,17);z=terrain_height(x,y)+.12
         o=rod('V2 bent exposed reinforcing bar',(x,y,z),(x+rng.uniform(-.7,.7),y+rng.uniform(.4,1.1),z+rng.uniform(.03,.25)),.012,rust,6);debris.append(o)
+    # Independent seed preserves every existing terrain/scan/wreck coordinate.
+    scrap_rng=random.Random(22028104);vv=[];ff=[]
+    for i in range(38):
+        x=scrap_rng.uniform(-3.6,3.6);y=scrap_rng.uniform(2.1,17);z=terrain_height(x,y)+.09
+        length=scrap_rng.uniform(.19,.62);width=scrap_rng.uniform(.10,.31);fold=scrap_rng.uniform(.025,.10)
+        transform=Euler((scrap_rng.uniform(-.3,.3),scrap_rng.uniform(-.3,.3),scrap_rng.random()*math.tau)).to_matrix();offset=Vector((x,y,z));base=len(vv)
+        vv.extend(transform@Vector(p)+offset for p in [(-length/2,-width/2,0),(0,-width/2,fold),(length/2,-width*.38,.02),(-length*.46,width/2,0),(0,width*.42,fold),(length*.38,width*.46,.02)])
+        ff.extend([(base,base+1,base+4,base+3),(base+1,base+2,base+5,base+4)])
+    scrap=mesh_object('V4 sparse folded oxidized sheet fragments',vv,ff,rust);solid=scrap.modifiers.new('Thin actual metal edge','SOLIDIFY');solid.thickness=.003;debris.append(scrap)
     # Sourced complete wrecks retain their topology/textures. Their foot level
     # is deliberately embedded in the terrain rather than floating above it.
     wrecks=[]
@@ -432,7 +464,7 @@ def build_ruin(shell):
     # Exact Boolean openings use explicitly jagged polygon boundaries rather
     # than a grid-cell mask, which produced staircase holes in attempt1.
     holes=[(-.9,7.8,.68,.8),(.1,9.4,.65,.9),(2.3,11.8,.55,.72),(-1.6,15.7,.5,.7)]
-    roof=box('V2 physically perforated deteriorated roof',(0,9,4.85),(8,18,.16),decayed)
+    roof=box('V2 physically perforated deteriorated roof',(0,9,4.85),(8,18,.16),decayed_roof)
     for index,(cx,cy,rx,ry) in enumerate(holes):
         n=34;boundary=[]
         for k in range(n):
@@ -451,5 +483,5 @@ def build_ruin(shell):
     # Some panes are intact, others have real triangular remnants.
     for i,o in enumerate([x for x in shell['objects'] if 'clear glazing' in x.name]):
         if i%3!=2:o.hide_render=True
-    result={'debris':debris,'wrecks':wrecks,'machine_roots':[machine],'machine_parts':machine_parts,'roof':roof_objects,'vines':vines}
+    result={'debris':debris,'wrecks':wrecks,'machine_roots':[machine],'machine_parts':machine_parts,'roof':roof_objects,'vines':vines,'dirty_floor':dirty_floor_objects,'dirty_floor_objects':dirty_floor_objects,'dirty_floor_material':dirty_floor}
     return result

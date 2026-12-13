@@ -116,7 +116,10 @@ def ground_depth(scene,screen,ground_z=.005):
     cam=scene.camera;vv=cam.data.view_frame(scene=scene)
     hx=max(abs(v.x/v.z)for v in vv);hy=max(abs(v.y/v.z)for v in vv)
     ray=cam.matrix_world.to_3x3()@Vector(((screen[0]/540-.5)*2*hx,(.5-screen[1]/960)*2*hy,-1))
-    if ray.z>=0:raise ValueError('Sole anchor must point toward ground')
+    # A support plane can be a roof/beam above the camera. An upward ray
+    # is valid there; only parallel rays and intersections behind the camera
+    # are undefined. This also supports off-frame soles for medium shots.
+    if abs(ray.z)<1e-8:raise ValueError('Support ray is parallel to contact plane')
     depth=(ground_z-cam.matrix_world.translation.z)/ray.z
     if depth<=0:raise ValueError('Sole is behind camera')
     return depth

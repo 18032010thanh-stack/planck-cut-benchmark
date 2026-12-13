@@ -30,7 +30,8 @@ SOURCE_NAMES=[
     'V2/foundation/materials/materials.py','V2/candidatecar_v3/hero_cars.py',
     'V2/foundation/art_v3/drawing.py','V2/foundation/art_v3/expressions.py',
     'V2/foundation/art_v3/motion.py','V2/foundation/art_v3/poses.py',
-    'V2/foundation/art_v3/film_actors.py','V2/foundation/art_v3/expressions_dialogue.py','shared/tools/render_profile.py',
+    'V2/foundation/art_v3/film_actors.py','V2/foundation/art_v3/expressions_dialogue.py',
+    'V2/foundation/art_v3/views.py','shared/tools/render_profile.py',
     'shared/measurements/warehouse_layout.json',
     'V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json']
 SOURCE_SNAPSHOT={name:(PROJECT/name).read_bytes() for name in SOURCE_NAMES}
@@ -57,9 +58,10 @@ def character_placement(frame):
         return opening_actor_placement('S03',frame)
     if 186<=frame<=199:
         return {'hero':{'depth_m':1.85}}
-    if 335<=frame<=350:
-        foot_height=max(.08,2.2*(350-frame)/15)
-        return {'hero':{'ground_z':foot_height}}
+    if 335<=frame<=342:
+        return {'hero':{'ground_z':4.78}}
+    if 343<=frame<=345:
+        return {'hero':{'ground_z':4.78}}
     if 249<=frame<=262:
         return {'hero':{'ground_z':.38}}
     return None

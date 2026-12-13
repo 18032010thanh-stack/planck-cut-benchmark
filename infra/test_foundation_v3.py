@@ -14,7 +14,7 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 
 
 def local(relative):
-    return WORKSPACE / relative if relative.startswith('infra/') else WORKSPACE / 'project' / relative
+    return WORKSPACE / relative
 
 
 def main():

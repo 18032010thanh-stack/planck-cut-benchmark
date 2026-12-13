@@ -38,7 +38,7 @@ for base in ['V1','V2','shared','infra']:
  if Path(base).exists():
   for f in sorted(Path(base).rglob('*')):
    if f.is_file() and not any(x in f.parts for x in ['__pycache__','outputs','cache','artifacts']):
-    if f.suffix in ('.py','.json','.sh','.txt','.npz','.cjs','.mjs','.wasm','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
+    if f.suffix in ('.py','.json','.sh','.txt','.npz','.cjs','.mjs','.wasm','.blend','.fbx','.glb','.gltf','.obj','.mtl','.png','.jpg','.jpeg','.wav','.mp3','.m4a','.ogg','.ttf','.zip') and f.stat().st_size<200_000_000:source[str(f)]=sha(f)
 source_id=hashlib.sha256(json.dumps(source,sort_keys=True).encode()).hexdigest()
 variant_source_ids={};variant_dependency_hashes={}
 for variant in r['variants']:
@@ -48,6 +48,12 @@ validate_scope_source_bindings(scope_decision,variant_source_ids)
 approved_reuse=freeze_approvals(r,source,variant_source_ids,dependency_hashes=variant_dependency_hashes)
 assert type(r.get('auxiliary_render',False)) is bool
 assert type(r.get('save_blend_once',False)) is bool
+assert type(r.get('chunk_by_shot',False)) is bool
+shot_ranges=[]
+if r.get('chunk_by_shot'):
+ shot_ranges=json.loads(Path('shared/reference_spec.json').read_text())['shots']
+ covered=[f for shot in shot_ranges for f in range(shot['start'],shot['end']+1)]
+ assert covered==list(range(1,r['total_frames']+1)), 'Shot schedule must cover the timeline exactly once and in order'
 jobs=[]
 for variant in r['variants']:
  chunk=r['chunk_frames'] if r['stage']!='probe' else max(1,r.get('probe_frames_per_job',len(frames)))
@@ -57,9 +63,14 @@ for variant in r['variants']:
  assert selected_frames and all(type(f) is int and f in frames for f in selected_frames)
  selected_frames=sorted(set(selected_frames))
  assert not reused.intersection(selected_frames), 'A frame cannot be both newly rendered and selectively reused'
- for i in range(0,len(selected_frames),chunk):
-  selected=selected_frames[i:i+chunk]
-  jobs.append({'id':f'{variant}-{i//chunk:03d}','variant':variant,'frames':selected,'start':selected[0],'end':selected[-1],
+ if shot_ranges:
+  groups=[[f for f in selected_frames if shot['start']<=f<=shot['end']] for shot in shot_ranges]
+  groups=[group for group in groups if group]
+ else:groups=[selected_frames]
+ batches=[group[i:i+chunk] for group in groups for i in range(0,len(group),chunk)]
+ assert [f for batch in batches for f in batch]==selected_frames, 'Chunk planning changed frame coverage or order'
+ for i,selected in enumerate(batches):
+  jobs.append({'id':f'{variant}-{i:03d}','variant':variant,'frames':selected,'start':selected[0],'end':selected[-1],
                'auxiliary':bool(r.get('auxiliary_render',False) and 155 in selected),
                'save_scene':bool(r.get('save_blend_once',False) and i==0)})
 priority=r.get('priority_frames',[])
@@ -70,10 +81,12 @@ def job_order(job):
 jobs.sort(key=job_order)
 plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_ids':variant_source_ids,
       'dependency_schema':2,'variant_dependency_hashes':variant_dependency_hashes,'approved_reuse':approved_reuse,
-      'jobs':jobs,'active_scope_decision':scope_decision,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID')}
+      'jobs':jobs,'active_scope_decision':scope_decision,'git_sha':os.environ.get('GITHUB_SHA'),'run_id':os.environ.get('GITHUB_RUN_ID'),
+      'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT')}
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
 output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'render_timeout_minutes':r['render_timeout_minutes'],'stage':r['stage'],'request_id':r['request_id']}
 output['dependency_profile']=r.get('dependency_profile','legacy_dual_v2')
+output['plan_artifact_name']='dreamhouse-plan-'+os.environ.get('GITHUB_RUN_ID','local')+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','0')
 if output['dependency_profile']=='foundation_v3':
  from foundation_v3 import asset_cache_key
  output['assets_cache_key']=asset_cache_key()

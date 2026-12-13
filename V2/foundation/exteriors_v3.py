@@ -199,6 +199,10 @@ def iron_railing(x1,x2,y,z,height,material):
                 line('wrought iron small curled scroll',pts,.009,material)
 
 def mansion():
+    # The source-asset candidate is selected explicitly for an actual F45
+    # comparison. The current clean reused facade remains a separate option.
+    if bpy.context.scene.get('v2_mansion_variant','clean_reuse')=='licensed':
+        return imported_mansion()
     white=mat('mansion warm white limestone',(.70,.69,.66),.78,noise=.035)
     shadow=mat('mansion recessed stone joints',(.48,.48,.45),.9)
     plinth=mat('mansion pale stone foundation',(.47,.47,.43),.86,noise=.20)
@@ -210,8 +214,8 @@ def mansion():
     box('mansion central wall',(0,3.2,4.75),(6.1,7.1,7.4),white)
     for x in [-5,5]:box('mansion side wing',(x,4.0,4.75),(4.0,7.4,7.4),white)
     box('mansion raised stone plinth',(0,3.2,.72),(14.6,8.0,1.44),plinth,.03)
-    for z in [.23,.70,1.17]:
-        for i in range(23):box('mansion individual foundation ashlar',(-7.2+(i+.5)*.63,-.85,z),(.60,.12,.43),plinth,.012)
+    # Remove the rejected dark-jointed ashlar overlay. The continuous source
+    # plinth is retained, with no fabricated staircase added to chase a detail.
     for z in [1.5,4.65,4.84,8.2,8.43]:box('mansion layered classical cornice',(0,-.55,z),(14.5,.60,.15 if z!=4.84 else .09),white,.02)
     for side in [-1,1]:
         for z in [2.1,2.6,3.1,3.6,4.1,5.3,5.85,6.40,6.95,7.5]:
@@ -272,8 +276,32 @@ def mansion():
     mesh('mansion oval dormer glazing',oval,[tuple(range(len(oval)))],glass);line('mansion oval dormer moulding',oval,.055,white,True)
     line('mansion dormer arched crown',[(-6.0,.40,9.89),(-5.85,.40,10.10),(-5.25,.40,10.26),(-4.65,.40,10.10),(-4.5,.40,9.89)],.09,white)
     for x in [-5.25]:line('mansion dormer cross',[(x,.42,8.85),(x,.42,9.75)],.018,black)
-    for i in range(8):box('mansion broad entrance stair',(5.0,-2.35+i*.24,.10+i*.17),(3.45,.27,.20+i*.34),white,.016)
-    return {'height':11.24,'width':14.5,'front_y':-.55,'authored':'classical stone facade, three arched bays, raised plinth, actual mansard, dormer, balusters and scroll ironwork'}
+    return {'height':11.24,'width':14.5,'front_y':-.55,'authored':'Reused classical facade cleaned per F45 user decision: no added white stair or ashlar grid','variant':'clean_reuse'}
+
+def imported_mansion():
+    """Full existing CC0 house, optional warm-white wall colour correction."""
+    from street_v3 import source_house
+    root,objects=source_house('mansion',(0,5.56,0),11.24,background=False)
+    tag(root,False)
+    mats=set()
+    for ob in objects:
+        tag(ob,False)
+        if ob.type=='MESH':mats.update(m for m in ob.data.materials if m)
+    # The original body texture contains both yellow plaster and slate. A
+    # yellow-only shader mask neutralizes plaster without repainting the roof.
+    for m in mats:
+        if not m.use_nodes or 'body_pbr' not in m.name:continue
+        n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
+        if not p or not p.inputs['Base Color'].is_linked:continue
+        source=p.inputs['Base Color'].links[0].from_socket
+        rgb=n.new('ShaderNodeSeparateColor');rgb.mode='RGB';l.new(source,rgb.inputs['Color'])
+        difference=n.new('ShaderNodeMath');difference.operation='SUBTRACT';l.new(rgb.outputs['Red'],difference.inputs[0]);l.new(rgb.outputs['Blue'],difference.inputs[1])
+        mask=n.new('ShaderNodeMapRange');mask.inputs['From Min'].default_value=.055;mask.inputs['From Max'].default_value=.16;mask.clamp=True;l.new(difference.outputs[0],mask.inputs['Value'])
+        neutral=n.new('ShaderNodeHueSaturation');neutral.inputs['Saturation'].default_value=.04;neutral.inputs['Value'].default_value=1.20;l.new(source,neutral.inputs['Color'])
+        mix=n.new('ShaderNodeMixRGB');l.new(mask.outputs['Result'],mix.inputs[0]);l.new(source,mix.inputs[1]);l.new(neutral.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
+        m['derivation']='Original source texture retained; yellow plaster-only saturation/value correction. Full original model geometry, staircase and roof preserved.'
+    root['mansion_candidate']='Imported source house; must compare F45 before selecting over clean reused facade.'
+    return {'height':11.24,'width':12.77,'front_y':-.55,'authored':False,'variant':'licensed','source_asset':'mansion','source_url':'https://grab3d.com/models/buildings/mansion/'}
 
 def modern():
     white=mat('modern warm white render',(.38,.39,.38),.82,noise=.025)
@@ -381,16 +409,18 @@ def context(frame):
         fence=mat('modern low old timber fence',(.44,.42,.39),.96,noise=.22,wood=True)
         for i in range(45):box('modern right paling fence',(2.7+i*.12,-1.5,.65),(.095,.055,1.30),fence,.008)
         for x in [-4.4,-1.5,1.4]:box('modern broad garden paver',(x,-1.45,.06),(2.2,1.4,.025),sidewalk)
-    for x,y,h,slug in [(11,-9,12,'plane-tree'),(-11,10,9,'plane-tree'),(9,13,11,'silver-birch'),(-7,16,10,'silver-birch')]:
+    from street_v3 import source_house,tune_foliage
+    for x,y,h,slug in [(10,-7,10.5,'silver-birch'),(-11,8,9,'plane-tree'),(9,13,11,'silver-birch'),(-7,16,10,'silver-birch'),(-16,19,10.2,'silver-birch'),(16,19,9.4,'plane-tree')]:
         p=V2/'assets/decoded'/f'{slug}.glb'
-        if p.exists():tree(p,(x,y,0),h,slug)
-    # Low-detail distant buildings are original background context, not substitutes
-    # for the measured main facade.
+        if p.exists():
+            root=tree(p,(x,y,0),h,slug);root.rotation_euler.z=.31*x;tune_foliage(list(root.children_recursive))
+    # Existing licensed houses replace arbitrary distant box facades. They
+    # share a grounded plot, remain behind the main facade and are not rebuilt.
     backdrop=mat('distant desaturated city blocks',(.40,.44,.43),.9)
-    for x,y,w,h in [(-22,45,5,8),(17,52,5,9),(7,60,5,12)]:
-        box('distant city building',(x,y,h/2),(w,4,h),backdrop)
-        for z in range(2,int(h),2):
-            for xx in [x-w*.3,x,x+w*.3]:box('distant city window',(xx,y-2.02,z),(.35,.02,.6),asphalt)
+    box('continuous far house plots',(0,27,-.10),(100,65,.12),grass)
+    for slug,loc,height,angle in [('red-cottage',(-13,16,0),5.5,.03),('modern-house',(15,23,0),6.6,-.12),('red-cottage',(-24,28,0),6.2,.14)]:
+        root,objects=source_house(slug,loc,height,angle);tag(root,False)
+        for ob in objects:tag(ob,False)
     if frame==7:
         box('distant church tower',(-3,9,3.5),(.52,.6,7),backdrop)
         bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=.38,radius2=.01,depth=2.5,location=(-3,9,7.75));o=bpy.context.object;o.name='EX3 distant church pointed spire';o.data.materials.append(backdrop);tag(o)

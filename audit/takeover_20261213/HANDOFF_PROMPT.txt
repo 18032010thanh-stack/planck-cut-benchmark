@@ -1,0 +1,29 @@
+# TIẾP QUẢN DỰ ÁN EVERY GUY'S DREAM HOUSE — V2 DUY NHẤT
+
+Tôi chuyển dự án từ chat cũ sang chat này. Không làm lại từ đầu. Giải nén DREAM_HOUSE_V2_HANDOFF.zip, đọc README_START_HERE.md và FIX_SPEC.md, xem 34 cặp ảnh đúng frame, video tham chiếu và các ảnh nhận xét của tôi.
+
+Repo: https://github.com/18032010thanh-stack/planck-cut-benchmark
+Branch: dream-house-dual-20261212
+Checkpoint đã xác minh: 873c97b4901941c3f4c50ae83be57968be3b90cb
+Lượt render V2 mới nhất tại thời điểm bàn giao: #49018237855, commit f045eb80d2d654e7618a87eaddd8ed1631f52389, 34 ảnh 540×960, đủ 23 cảnh đại diện.
+Builder đang hoạt động: V2/foundation/build_v3.py. Không dùng V2/build.py R07 cũ làm nền tảng sản xuất mới. Kiểm tra HEAD và checkpoint mới hơn trước khi sửa; ưu tiên kết quả mới hơn nếu có bằng chứng và source tương ứng.
+
+## Phạm vi và nguyên tắc
+- Chỉ sản xuất một video V2 final. V1 đã loại khỏi phạm vi, lưu trữ nguyên trạng; được tận dụng các thành phần đạt của V1, không khôi phục phương án V1.
+- Tận dụng source, nhân vật Bézier, animation, rig/pose, asset, bối cảnh, camera, ánh sáng, vật liệu, hậu kỳ, công cụ render và các kết quả đã xây dựng. Không tìm, dựng hoặc kiểm thử lại phần đã đạt vô ích.
+- Ưu tiên asset miễn phí có quyền sử dụng phù hợp cho nhà phụ, xe, động cơ, đồ cơ khí, cây và nội thất có hình dáng cố định. Đặc biệt không tự dựng nhà phụ khi không có yêu cầu riêng về kích thước/nội thất. Tự dựng kết cấu nhà kho chính, bố cục đổ nát và chi tiết đặc thù khi cần; được chỉnh sửa asset. Không ép giống từng chi tiết bằng cách thêm hình học xấu. Ưu tiên chất lượng tổng thể và giữ đúng nội dung.
+- Chỉ Blender để tạo hình và render; không sử dụng AI tạo ảnh. Ý tưởng thử ảnh AI cho hai nhân vật trước đây chưa được phê duyệt. Không dùng frame video gốc làm texture hoặc thay thế hình render.
+- Ưu tiên nhân vật 2D nét vẽ đẹp, đúng hướng nhìn và phối cảnh, tay tự nhiên, không đứt/gãy, pose và tiếp xúc hợp lý. Phân tích góc front/3/4/profile/back/high-angle; không kéo nén đầu hoặc dùng cùng một mặt phẳng cho tất cả góc.
+- Đọc FIX_SPEC.md để thực hiện toàn bộ yêu cầu cụ thể, không chỉ các lỗi đã được tôi phát hiện. Chủ động mở rộng audit toàn bộ 23 cảnh, cả môi trường, cây, đường, vật liệu, camera, hành động, ánh sáng, nhịp độ, nội thất, chi tiết nhỏ. Chú ý sửa theo nguyên nhân gốc.
+- Ánh sáng và bố cục garage phải đủ đẹp, sáng, sang trọng, tạo cảm giác phần thưởng xứng đáng sau quá trình cải tạo; không tùy tiện làm sai nội dung hay thay xe theo thương hiệu.
+
+## Thực thi
+1. Tiếp quản đúng source/checkpoint, xác minh quyền truy cập, dependency và provenance. Lấy packed scenes cần thiết từ artifact ID trong 05_REPOSITORY/RESTORE_ARTIFACTS.json; không tải lại tất cả gói nặng nếu không cần.
+2. Đối chiếu bản mới nhất với tham chiếu. Quy ước frame Blender bắt đầu từ 1; decoder index = F-1, timestamp = (F-1)/24. Bộ cặp ảnh mới đã sửa lỗi lệch 1 frame của lần ghép trước. Kiểm tra F50/F60, F423/F428/F442 theo nội dung thực tế, không sửa nhầm chỉ vì số frame ghi trong nhận xét.
+3. Sửa các lỗi P0 về nhân vật, vị trí/tiếp xúc/đạo cụ, timing, rồi các lỗi môi trường, xe và ánh sáng. Sửa theo hệ thống nhưng kiểm định từng cảnh thật; không chắp vá mãi khi phương pháp không tiến bộ. Giữ các cải tiến đã kiểm chứng.
+4. Render ảnh/clip kiểm chứng bằng Blender trên GitHub, gửi ngay khi có rồi tiếp tục, không chờ duyệt. Dùng đúng source hash/commit và lưu bằng chứng trước-sau. Chỉ render lại phạm vi bị ảnh hưởng. Không dùng một ảnh đẹp làm bằng chứng chuyển động. Không khởi tạo full render khi nền tảng còn lỗi nặng.
+5. Hoàn thiện từng cảnh; khi đủ bằng chứng đồ họa và motion, cập nhật quality gate đúng quy trình để chuyển từ foundation sang production. Không gỡ guard chỉ để chạy cho xong; kiểm tra quyền và giới hạn thực tế.
+6. Render đủ 599 frame, 24 FPS, 1080×1920, nội dung đầy đủ 23 cảnh. Ghép title, phụ đề, chuyển cảnh, hiệu ứng, âm thanh hợp lệ; đối chiếu picture master và finished video đúng giai đoạn. Kiểm định tối thiểu 3 vòng: hình ảnh/tiểu tiết, chuyển động/tương tác, toàn bộ video/âm thanh. Không cần render full 3 lần.
+7. Lưu source, asset, file Blender, manifest, ledger lỗi, bằng chứng, checkpoint và artifact có thể truy xuất lên GitHub. Bảo toàn các baseline và source gốc; không ghi đè lịch sử hoặc lộ credential. Tài nguyên bên ngoài phải đúng giấy phép; lưu trữ công khai chỉ khi được phép.
+
+Không chỉ lập kế hoạch. Bắt đầu làm ngay từ checkpoint và các yêu cầu mới. Không dừng giữa chừng, không yêu cầu tôi nhắn tiếp tục, không chờ phê duyệt từng bước trong phạm vi đã giao. Tối ưu thời gian/token/credit nhưng không hạ chất lượng. Chỉ kết thúc khi có V2 final MP4 thực tế đã kiểm định và bàn giao source đầy đủ, hoặc khi gặp blocker thực sự không thể khắc phục; lưu checkpoint chính xác và không báo hoàn thành giả.

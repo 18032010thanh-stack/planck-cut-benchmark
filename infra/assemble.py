@@ -33,6 +33,32 @@ def verify_lossless(video,hashes,size):
   if proc.poll()is None:proc.terminate();proc.wait()
   proc.stdout.close()
 
+def encode_motion_probes(links,frames,output,variant,request):
+ """Provide native-rate clips only for genuinely consecutive probe frames."""
+ groups=[]
+ for frame in frames:
+  if groups and frame==groups[-1][-1]+1:groups[-1].append(frame)
+  else:groups.append([frame])
+ records=[]
+ for group in groups:
+  if len(group)<2:continue
+  first,last=group[0],group[-1]
+  target=output/f'MOTION_{variant}_F{first:04d}_F{last:04d}_24FPS.mp4'
+  subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(request['fps']),
+                  '-start_number',str(first),'-i',str(links/'frame_%04d.png'),
+                  '-frames:v',str(len(group)),'-an','-c:v','libx264','-preset','fast',
+                  '-crf','16','-pix_fmt','yuv420p','-threads',str(request.get('threads',4)),
+                  '-r',str(request['fps']),'-movflags','+faststart',str(target)],check=True)
+  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames',
+                  '-select_streams','v:0','-show_streams','-of','json',str(target)]))['streams'][0]
+  assert int(probe['nb_read_frames'])==len(group)
+  assert probe['avg_frame_rate']==str(request['fps'])+'/1'
+  records.append({'path':target.name,'sha256':digest(target),'first_frame':first,'last_frame':last,
+                  'frame_count':len(group),'fps':request['fps'],'source_start_seconds':(first-1)/request['fps'],
+                  'status':'ACTUAL_CONSECUTIVE_BLENDER_PROBE_FRAMES_NOT_VISUAL_PASS',
+                  'audio':'none; diagnostic picture motion only','interpolated_frames':0})
+ return records
+
 def main():
  plan=json.loads(Path('render_plan.json').read_text());r=plan['request'];out=Path('delivery');out.mkdir(exist_ok=True)
  approvals=freeze_approvals(r,plan['source_hashes'],plan['variant_source_ids'],dependency_hashes=plan.get('variant_dependency_hashes'))
@@ -125,7 +151,9 @@ def main():
                     **{k:entry[k]for k in ['source_id','run_id','job_id','git_sha','reuse_mode','dependency_proof_sha256']}})
   ledger=vout/'frame_manifest.json';ledger.write_text(json.dumps(manifest,indent=2))
   vr['frame_manifest']={'path':str(ledger.relative_to(out)),'sha256':digest(ledger),'entries':len(manifest)}
-  if r['stage']=='probe':continue
+  if r['stage']=='probe':
+   vr['motion_clips']=encode_motion_probes(links,expected,vout,variant,r)
+   continue
   master=out/f'PICTURE_MASTER_{variant}.mp4'
   cmd=['ffmpeg','-y','-hide_banner','-loglevel','warning','-framerate',str(r['fps']),'-start_number','1','-i',str(links/'frame_%04d.png'),
        '-an','-frames:v',str(r['total_frames']),'-c:v','libx264rgb','-preset','medium','-crf','0','-pix_fmt','rgb24',

@@ -1,0 +1,109 @@
+{
+  "utc": "2026-12-13T03:32:14.602831+00:00",
+  "scope": "Infrastructure verification only; no render and no visual PASS",
+  "declared_dependencies": 44,
+  "missing": [],
+  "sources_frozen": false,
+  "import_count": 43,
+  "import_audit": "PASS",
+  "provided_audio": {
+    "all_packet_pts_dts_duration_and_sizes_identical": true,
+    "priming_side_data_identical": true,
+    "packet_count": 1077,
+    "stream": {
+      "codec_name": "aac",
+      "sample_rate": "44100",
+      "channels": 2,
+      "time_base": "1/44100",
+      "start_pts": 0,
+      "duration_ts": 1102848
+    },
+    "packet_timing_sha256": "57f764481f0a47154f656a7a45313f98e6f088a8627dc522ab2a2e2855d6faf3"
+  },
+  "synthetic_postprocessing": {
+    "status": "SYNTHETIC_TECHNICAL_PASS_NOT_VISUAL_QA",
+    "checks": {
+      "599_frames": 599,
+      "hero_frame140": [
+        32,
+        64,
+        96
+      ],
+      "hero_frame141": [
+        49,
+        60,
+        88
+      ],
+      "hero_frame150": [
+        200,
+        20,
+        20
+      ],
+      "background_frame151": [
+        32,
+        64,
+        96
+      ],
+      "background_frame156": [
+        24,
+        112,
+        64
+      ],
+      "background_frame161": [
+        16,
+        160,
+        32
+      ],
+      "title_before_flash356": [
+        0,
+        0,
+        0
+      ],
+      "title_flash360": [
+        108,
+        108,
+        108
+      ],
+      "whole_frame364_corner": [
+        252,
+        252,
+        252
+      ],
+      "title_white364": [
+        252,
+        252,
+        252
+      ],
+      "title_after_flash368": [
+        0,
+        0,
+        0
+      ],
+      "title_during_impact589": [
+        0,
+        0,
+        0
+      ],
+      "normal_return598": [
+        32,
+        64,
+        96
+      ]
+    },
+    "source_sha256": "9a890f9cb0854152e9a663ca72837f070bb8d939f59a0e717b8e10d03ad928b1",
+    "output_sha256": "aeb9f0728c447b8a502a8186815aa4915ccea8c4c911a84e55e29f85e23e6052",
+    "duration_seconds": 24.958333333333332,
+    "fps": 24,
+    "elapsed_seconds": 0.8871721509999588,
+    "note": "Generated geometric test plates only, not production V1/V2 asset evidence. Audio identity is separately checked by finish_video.py."
+  },
+  "planner_regression": {
+    "native_probe_plan_without_render": "PASS",
+    "shot_aligned_jobs": 24,
+    "frames": 34,
+    "no_missing_or_repeated_frames": true,
+    "unbudgeted_auxiliary_probe_rejected": true,
+    "final_rejected_before_observed_gate": true,
+    "legacy_and_attempt_plan_recovery": true
+  }
+}

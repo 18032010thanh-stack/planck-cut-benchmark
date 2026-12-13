@@ -11,11 +11,12 @@ import bpy
 from mathutils import Matrix,Vector
 from bpy_extras.object_utils import world_to_camera_view
 from drawing import hero_cross24
-from poses import (medium_hero,jackpot_kneel,rear_hero,friend_dialogue,
-                   hero_lean_remote,worker_pose,standing_pair,remap_drawing)
+from poses import (medium_hero,jackpot_kneel,rear_hero,rear_high_view,friend_dialogue,
+                   hero_lean_remote,hero_wide_remote,worker_pose,standing_pair,remap_drawing)
 from motion import highfive_582_599,constant_visibility,ground_depth,curve_family
 from expressions import front_185_199
 from expressions_dialogue import apply_observed_dialogue
+from views import apply_turn_motion
 
 _SYSTEMS={}
 
@@ -27,10 +28,11 @@ STATES=[
  ('S12_SWEEP_LOW',281,283),('S12_JUMP_READY',284,285),
  ('S12_JUMP',286,289),('S12_LAND',290,294),('S12_PUSH_BACK_A',295,301),
  ('S12_PUSH_CAR',302,308),('S12_PUSH_FRONT',309,314),('S12_PUSH_BACK_B',315,320),('S12_WALL',321,334),
- ('S13_HANG',335,350),('S13_RUN',351,366),('S14_DIALOGUE',367,413),
+ ('S13_BEAM',335,337),('S13_BEAM_CROUCH',338,338),('S13_REAR_ROOF',341,342),
+ ('S13_HANG',343,345),('S13_REPAIR_KNEEL',346,348),('S13_REPAIR',349,351),('S13_RUN',352,366),('S14_DIALOGUE',367,413),
  ('S15_REVERSE',414,432),('S16_REMOTE',433,445),('S17_WIDE',446,475),
  ('S19_PAIR',506,531),('S23_HIGHFIVE',582,599)]
-NO_ACTOR_RANGES=[(118,154),(200,248),(476,505),(532,581)]
+NO_ACTOR_RANGES=[(118,154),(200,248),(339,340),(476,505),(532,581)]
 
 # Source-red torso bounds were measured only for trajectory analysis, then
 # full-body placement was inferred from the designed body proportions. This
@@ -48,8 +50,13 @@ WORK_BOXES={
  'S12_PUSH_FRONT':[(309,(324,495,47,83)),(311,(326,495,44,83)),(314,(325,490,42,83))],
  'S12_PUSH_BACK_B':[(315,(322,489,41,83)),(317,(316,488,40,83)),(320,(233,471,29,67))],
  'S12_WALL':[(321,(205,463,29,68)),(323,(174,462,24,68)),(329,(18,459,47,105)),(334,(92,443,38,89))],
- 'S13_HANG':[(335,(207,321,38,73)),(343,(204,373,37,67)),(350,(190,400,31,68))],
- 'S13_RUN':[(351,(184,452,27,67)),(358,(175,467,25,61)),(361,(205,461,31,76)),(364,(272,440,52,125)),(366,(365,400,85,190))]}
+ 'S13_BEAM':[(335,(168,255,60,112)),(337,(168,255,60,112))],
+ 'S13_BEAM_CROUCH':[(338,(202,211,45,74))],
+ 'S13_REAR_ROOF':[(341,(204,342,35,38)),(342,(204,342,35,38))],
+ 'S13_HANG':[(343,(202,373,37,67)),(345,(202,373,37,67))],
+ 'S13_REPAIR_KNEEL':[(346,(220,487,28,55)),(348,(220,487,28,55))],
+ 'S13_REPAIR':[(349,(269,467,27,51)),(351,(269,467,27,51))],
+ 'S13_RUN':[(352,(184,452,27,67)),(358,(175,467,25,61)),(361,(205,461,31,76)),(364,(272,440,52,125)),(366,(365,400,85,190))]}
 
 def actor_state(frame):
     f=int(frame)
@@ -147,18 +154,16 @@ def _build_state(scene,key,start,end):
         mode={'S12_SWEEP_FRONT_A':'frontsweep','S12_SWEEP_BACK':'sweep','S12_SWEEP_FRONT_B':'frontsweep',
               'S12_SWEEP_LOW':'lowsweep','S12_JUMP_READY':'jumpready',
               'S12_JUMP':'jump','S12_LAND':'land','S12_PUSH_BACK_A':'pushback','S12_PUSH_CAR':'pushstand',
-              'S12_PUSH_FRONT':'push','S12_PUSH_BACK_B':'pushback','S12_WALL':'wallpush','S13_HANG':'hang','S13_RUN':'run'}[key]
+              'S12_PUSH_FRONT':'push','S12_PUSH_BACK_B':'pushback','S12_WALL':'wallpush','S13_BEAM':'beam','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamcrouch','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
         d=worker_pose(scene,depth,mode,f);arts=[d]
         if key.startswith('S12_SWEEP')or key=='S13_RUN':_gait(d,start,end)
     elif key=='S14_DIALOGUE':arts=[friend_dialogue(scene,depth,391),hero_lean_remote(scene,depth,391)]
     elif key=='S15_REVERSE':
-        back=rear_hero(scene,depth,423,False)
-        remap_drawing(back,(-113,344,250,784),(63,450,145,290))
+        back=rear_high_view(scene,depth,423)
         arts=[back,friend_dialogue(scene,depth,423,True)]
     elif key=='S16_REMOTE':arts=[hero_lean_remote(scene,depth,439,True)]
     elif key=='S17_WIDE':
-        d=hero_lean_remote(scene,depth,461,True)
-        remap_drawing(d,(145,298,403,782),(484,358,79,151));arts=[d]
+        arts=[hero_wide_remote(scene,depth,461)]
     elif key=='S19_PAIR':arts=standing_pair(scene,depth,516)
     elif key=='S23_HIGHFIVE':arts,_=highfive_582_599(scene);native_visibility=True
     else:raise ValueError('Unimplemented authored state: '+key)
@@ -169,6 +174,7 @@ def _build_state(scene,key,start,end):
         if not native_visibility:_static_visibility(d,start,end)
     if key=='S02_CROSS':_cross_expression(arts[0])
     apply_observed_dialogue(key,arts)
+    apply_turn_motion(key,arts)
     scene.frame_set(f);bpy.context.view_layer.update()
     return arts
 
@@ -223,8 +229,10 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         src,dst,offset,scale=_pose_placement(d,key,frame,ov)
         depth=ov.get('depth_m')
         sole=d.root.get('sole_canvas_anchor')
-        if depth is None and sole is not None and not d.root.get('airborne',False):
-            anchor=_remap_point(sole,src,dst)
+        support=d.root.get('support_canvas_anchor')
+        contact_anchor=support if support is not None else sole
+        if depth is None and contact_anchor is not None and (support is not None or not d.root.get('airborne',False)):
+            anchor=_remap_point(contact_anchor,src,dst)
             anchor=(270+(anchor[0]-270)*scale[0]+offset[0],480+(anchor[1]-480)*scale[1]+offset[1])
             try:depth=ground_depth(scene,anchor,float(ov.get('ground_z',.005)))
             except ValueError:depth=None
@@ -247,7 +255,9 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         records.append({'actor':actor,'state':key,'drawing_root':d.root.name,'depth_m':float(depth),
                         'source_canvas_bbox':src,'target_canvas_bbox':dst,'native_curves':len(d.layers),
                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
-                        'contact_world_anchor':contact_world,'ground_contact_kind':d.root.get('ground_contact_kind','sole')})
+                        'contact_world_anchor':contact_world,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
+                        'support_contact_kind':d.root.get('support_contact_kind',''),
+                        'support_world_anchor':list(d.root.matrix_world@Vector(((support[0]-270)*d.unit,(480-support[1])*d.unit,0))) if support is not None else None})
     if bake:
         for d in arts:
             for fc in d.root.animation_data.action.fcurves:
@@ -270,7 +280,7 @@ def save_art_library(scene,path,source_texts=None):
     collections={d.collection for arts in _SYSTEMS.get(scene.as_pointer(),{}).values()for d in arts}
     if not collections:raise RuntimeError('No film actors installed')
     texts=set()
-    for filename in ['drawing.py','motion.py','expressions.py','expressions_dialogue.py','poses.py','film_actors.py']:
+    for filename in ['drawing.py','motion.py','expressions.py','expressions_dialogue.py','poses.py','views.py','film_actors.py']:
         name='ART_V3_'+filename;txt=bpy.data.texts.get(name)or bpy.data.texts.new(name)
         txt.clear();txt.write(source_texts[filename]if source_texts and filename in source_texts else (Path(__file__).parent/filename).read_text());texts.add(txt)
     bpy.data.libraries.write(str(Path(path).resolve()),collections|texts,fake_user=True,compress=True)

@@ -52,8 +52,8 @@ def camera_spec(shot, frame):
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
                     roll=c['yaw_pitch_roll_radians'][2],status='Six measured interior corners; shared cleanup/repair camera')
     if shot=='S14':
-        return dict(position=(-2.3,-4.6,1.7),target=(1.4,-.2,2.0),lens=22,
-                    status='Facade dialogue hypothesis')
+        return dict(position=(3.9,-4.6,1.7),target=(.8,-.2,2.6),lens=22,
+                    status='F395 source sky/street at screen-left: camera on personnel-door side, rising facade perspective; native probe required')
     if shot=='S15':
         return dict(position=(1.65,-.40,3.8),target=(.5,-4.3,1.0),lens=22,
                     status='High-angle doorway reverse; road/curb anchors pending image check')
@@ -62,8 +62,8 @@ def camera_spec(shot, frame):
                     status='Remote close-up; actor and prop measured canvas anchors')
     if shot=='S17':
         t=(frame-446)/29
-        return dict(position=(-1.2,-4.6+.4*t,1.45),target=(-1.25,1.0,2.1),lens=23,
-                    status='Wide shutter reveal; actual opening and car visibility keyed')
+        return dict(position=(-1.35,-4.6+.4*t,.72),target=(-1.35,1.0,.72),lens=23,
+                    status='Low near-level reveal camera fitted to F461 sole575/960 and shutter bottom; physical actor and door depth coupled')
     if shot=='S18':
         t=(frame-489)/29
         return dict(position=(2.05,4.5+.22*t,1.75),target=(-2.8,18.5,2.10),lens=20.5,

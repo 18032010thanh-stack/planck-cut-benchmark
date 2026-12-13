@@ -111,8 +111,11 @@ def dependencies_for_foundation(source_hashes, request, variant, root=Path('.'))
     config = request.get('variant_config', {}).get('V2', {})
     if config.get('builder') != 'V2/foundation/build_v3.py':
         raise ValueError('foundation_v3 requires the new coherent-scene adapter')
-    if request.get('auxiliary_render'):
-        raise ValueError('Do not request legacy transition passes during the rebuilt foundation gate')
+    if request.get('auxiliary_render') and request.get('stage') == 'probe':
+        raise ValueError('Bounded foundation probes cannot add the 29 transition plates; review the actual foundation before full preview/production')
+    # build_v3 now owns native Bezier hero/park/warehouse passes. Full previews
+    # and finals reach this point only after scope_policy validates the current
+    # source-bound graphics/motion gate. No legacy character pipeline is used.
     commands = config.get('prepare_commands', [])
     if not commands or any(c[:2] != ['python', 'infra/prepare_foundation_v3.py'] for c in commands):
         raise ValueError('Use only the foundation preparation entry point; no legacy face or builder fallback')
