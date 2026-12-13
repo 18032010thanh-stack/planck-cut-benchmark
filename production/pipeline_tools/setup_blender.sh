@@ -15,6 +15,7 @@ PY
 version="${spec[0]}"
 archive_hash="${spec[1]}"
 archive_url="${spec[2]}"
+mkdir -p pipeline-evidence
 packages=(xvfb xauth libgl1 libgl1-mesa-dri libegl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6 libice6 libxxf86vm1 ffmpeg fonts-dejavu-core)
 missing=()
 for package in "${packages[@]}"; do
@@ -31,8 +32,25 @@ check_archive(){ [[ -s "$1" ]] && printf '%s  %s\n' "$archive_hash" "$1" | sha25
 if ! check_archive "$archive"; then
   temporary_archive=$(mktemp "$runtime_cache/.archive.XXXXXX")
   trap 'rm -f "$temporary_archive"' EXIT
-  timeout 240 curl -fsSL --connect-timeout 15 --max-time 210 --retry 1 "$archive_url" -o "$temporary_archive"
-  check_archive "$temporary_archive"
+  verified_download=false
+  # Mirror membership is verified against Blender's infrastructure mirror wiki.
+  # All sources must match the same pinned official archive SHA256.
+  for source_url in \
+      "https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" \
+      "https://mirrors.dotsrc.org/blender/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" \
+      "$archive_url"; do
+    if timeout 240 curl -fsSL --connect-timeout 15 --max-time 210 --retry 1 "$source_url" -o "$temporary_archive"; then
+      if check_archive "$temporary_archive"; then
+        verified_download=true
+        printf '%s\n' "$source_url" > pipeline-evidence/runtime-download-source.txt
+        break
+      fi
+      printf '::warning::Runtime archive checksum failed; retaining exact required SHA256\n'
+    else
+      printf '::warning::Runtime source unavailable; trying the next official distribution mirror\n'
+    fi
+  done
+  [[ "$verified_download" == true ]]
   mv "$temporary_archive" "$archive"
   trap - EXIT
 fi
@@ -41,7 +59,6 @@ mkdir -p "$runtime_dir"
 if [[ ! -x "$runtime_dir/blender" ]]; then tar -xJf "$archive" --strip-components=1 -C "$runtime_dir"; fi
 "$runtime_dir/blender" --version | head -n 1 | grep -E '^Blender 4\.3\.2([[:space:]]|$)'
 if [[ -n "${GITHUB_PATH:-}" ]]; then echo "$runtime_dir" >> "$GITHUB_PATH"; fi
-mkdir -p pipeline-evidence
 "$runtime_dir/blender" --version > pipeline-evidence/blender-version.txt
 printf '%s\n' "$archive_hash" > pipeline-evidence/runtime-sha256.txt
 dpkg-query -W libgl1-mesa-dri libegl1 > pipeline-evidence/mesa-version.txt

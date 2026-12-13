@@ -102,7 +102,8 @@ def main():
                'run_id': os.environ.get('GITHUB_RUN_ID'), 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
                'status': 'STARTED', 'visual_status': 'NOT_REVIEWED', 'tasks': []}
     receipt['runtime_evidence'] = {p.name: p.read_text() for p in Path('pipeline-evidence').glob('*.txt')}
-    receipt['runtime_identity'] = hashlib.sha256(json.dumps(receipt['runtime_evidence'], sort_keys=True).encode()).hexdigest()
+    runtime_pixels = {k: v for k, v in receipt['runtime_evidence'].items() if k != 'runtime-download-source.txt'}
+    receipt['runtime_identity'] = hashlib.sha256(json.dumps(runtime_pixels, sort_keys=True).encode()).hexdigest()
     receipt_path = a.out / 'batch_receipt.json'
     write(receipt_path, receipt)
     started = time.monotonic()

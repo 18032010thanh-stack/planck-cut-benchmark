@@ -1,0 +1,288 @@
+"""Native close-up variants for concrete Planck-reference stage differences.
+
+This module wraps micro_assets without modifying that module or the renderer.
+No image textures, image cards, reference-video playback, camera changes,
+world changes or rendering occur here. Every returned object is native mesh.
+
+API:
+    build_variant(asset, film='watermelon')
+    set_variant_progress(handle, progress)
+
+Every handle has root, objects and unit-cube bounds like build_micro().
+The sphere variant is named 'proton' at the controller's request; reference
+caption timing is documented in analysis/micro_variant_implementation.md.
+"""
+import math
+import sys
+from pathlib import Path
+import bpy
+import bmesh
+from mathutils import Vector
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+from micro_assets import (build_micro, _material, _node, _math, _cube,
+                          _principled, _sphere, _sphere_mesh)
+
+
+VARIANTS=('proton','empty','quark_zoom','cell_wall_early')
+
+
+def _tag(handle, asset):
+    handle['variant']=asset
+    handle['stage']=asset
+    handle['root']['micro_stage']=asset
+    handle['root']['native_procedural']=True
+    handle['native_procedural']=True
+    handle['bounds']=((-1,-1,-1),(1,1,1))
+    return handle
+
+
+def _remove(handle, predicate):
+    keep=[]
+    for ob in handle['objects']:
+        if predicate(ob):
+            data=ob.data
+            bpy.data.objects.remove(ob,do_unlink=True)
+            if data and data.users==0 and isinstance(data,bpy.types.Mesh):
+                bpy.data.meshes.remove(data)
+        else:
+            keep.append(ob)
+    handle['objects']=keep
+
+
+def _replace_material(ob,material):
+    ob.data.materials.clear()
+    ob.data.materials.append(material)
+    # A cut cap is optically the same medium as this native volume/wall.
+    ob.data.materials.append(material)
+
+
+def _volume_material(name,color,density,emission,noise_scale=2.5):
+    m,ns,ls=_material(name)
+    tc=_node(ns,'ShaderNodeTexCoord')
+    sub=_node(ns,'ShaderNodeVectorMath','CENTER_VOLUME')
+    sub.operation='SUBTRACT';sub.inputs[1].default_value=(.5,.5,.5)
+    ls.new(tc.outputs['Generated'],sub.inputs[0])
+    radius=_node(ns,'ShaderNodeVectorMath','RADIUS')
+    radius.operation='LENGTH';ls.new(sub.outputs[0],radius.inputs[0])
+    falloff=_math(ns,ls,'SUBTRACT',.90,radius.outputs['Value'])
+    falloff=_math(ns,ls,'MULTIPLY',falloff,1.30)
+    falloff=_math(ns,ls,'MAXIMUM',falloff,0)
+    noise=_node(ns,'ShaderNodeTexNoise','VARIANT_CLOUD_STRUCTURE')
+    noise.inputs['Scale'].default_value=noise_scale
+    noise.inputs['Detail'].default_value=2
+    noise.inputs['Roughness'].default_value=.61
+    ls.new(tc.outputs['Generated'],noise.inputs['Vector'])
+    mottling=_math(ns,ls,'MULTIPLY',noise.outputs['Fac'],.65)
+    mottling=_math(ns,ls,'ADD',mottling,.28)
+    field=_math(ns,ls,'MULTIPLY',mottling,falloff)
+    dn=_node(ns,'ShaderNodeValue','VARIANT_DENSITY')
+    dn.outputs[0].default_value=density
+    en=_node(ns,'ShaderNodeValue','VARIANT_EMISSION')
+    en.outputs[0].default_value=emission
+    d=_math(ns,ls,'MULTIPLY',field,dn.outputs[0])
+    e=_math(ns,ls,'MULTIPLY',field,en.outputs[0])
+    volume=_node(ns,'ShaderNodeVolumePrincipled','VARIANT_VOLUME')
+    volume.inputs['Color'].default_value=(*color,1)
+    volume.inputs['Emission Color'].default_value=(*color,1)
+    volume.inputs['Anisotropy'].default_value=.05
+    ls.new(d,volume.inputs['Density'])
+    ls.new(e,volume.inputs['Emission Strength'])
+    out=_node(ns,'ShaderNodeOutputMaterial')
+    ls.new(volume.outputs['Volume'],out.inputs['Volume'])
+    m.diffuse_color=(*color,1)
+    return m
+
+
+def _build_proton(film):
+    h=build_micro('nucleus',film)
+    _remove(h,lambda o:o.get('micro_role')!='wireframe')
+    material=_principled('VAR_%s_SINGLE_PEACH_NUCLEON'%film,
+                        (1.0,.63,.38),roughness=.54,emission=.18)
+    p=next(n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+    p.inputs['Coat Weight'].default_value=.05
+    p.inputs['Subsurface Weight'].default_value=.055
+    p.inputs['Subsurface Radius'].default_value=(.3,.18,.10)
+    # A single substantial sphere, in the same world-space unit cube as the
+    # nucleus cluster. Slightly offset toward retained octants, as in source.
+    mesh=_sphere_mesh('VAR_%s_SINGLE_PROTON'%film,material)
+    ob=_sphere('VAR_%s_SINGLE_PEACH_SPHERE'%film,mesh,h['root'],
+               (-.18,-.15,-.08),.56,'single_nucleon')
+    ob.data.materials.append(material)
+    h['objects'].append(ob)
+    h['single_sphere']=ob
+    h['reference_note']='Large peach sphere corresponds to terminal nucleus closeup; preserve caption timing separately.'
+    return _tag(h,'proton')
+
+
+def _build_empty(film):
+    h=build_micro('atom',film)
+    material=_volume_material('VAR_%s_ALMOST_EMPTY_SPACE'%film,
+                              (.57,.64,.84),.68,.24,noise_scale=2.7)
+    for ob in h['objects']:
+        if ob.get('micro_role')=='volume':_replace_material(ob,material)
+    warm=_principled('VAR_%s_TINY_NUCLEUS_PEACH'%film,(.94,.66,.43),
+                      roughness=.52,emission=.27)
+    cool=_principled('VAR_%s_TINY_NUCLEUS_BLUE'%film,(.62,.76,.91),
+                      roughness=.52,emission=.27)
+    meshes=[_sphere_mesh('VAR_%s_TINY_P'%film,warm),
+            _sphere_mesh('VAR_%s_TINY_N'%film,cool)]
+    particles=[]
+    # Small central cluster, far smaller than full nucleus-stage geometry.
+    center=Vector((-.13,-.13,-.25))
+    for i,(x,y,z) in enumerate([(-1,-1,-1),(1,-1,-1),(-1,1,-1),(1,1,-1),
+                               (-1,-1,1),(1,-1,1),(-1,1,1),(1,1,1)]):
+        pos=center+Vector((x*.036,y*.036,z*.036))
+        ob=_sphere('VAR_%s_EMERGING_NUCLEON_%02d'%(film,i),meshes[i%2],
+                   h['root'],tuple(pos),.045,'emerging_nucleon')
+        ob['variant_max_radius']=.045
+        particles.append(ob)
+    h['objects'].extend(particles)
+    h['nucleus_objects']=particles
+    h['volume_material']=material
+    _tag(h,'empty')
+    set_variant_progress(h,.78)
+    return h
+
+
+def _build_quark_zoom(film):
+    h=build_micro('quarks',film)
+    _remove(h,lambda o:o.get('micro_role')=='quark')
+    material=_volume_material('VAR_%s_WARM_QUARK_ZOOM'%film,
+                              (.82,.62,.40),2.35,.72,noise_scale=1.65)
+    for ob in h['objects']:
+        if ob.get('micro_role')=='volume':_replace_material(ob,material)
+    h['volume_material']=material
+    return _tag(h,'quark_zoom')
+
+
+def _early_red_material(film):
+    m,ns,ls=_material('VAR_%s_RED_CELL_INTERIOR'%film)
+    tc=_node(ns,'ShaderNodeTexCoord')
+    noise=_node(ns,'ShaderNodeTexNoise','BROAD_RED_CELL_TONE')
+    noise.inputs['Scale'].default_value=1.55
+    noise.inputs['Detail'].default_value=2
+    noise.inputs['Roughness'].default_value=.56
+    ls.new(tc.outputs['Generated'],noise.inputs['Vector'])
+    ramp=_node(ns,'ShaderNodeValToRGB','TRANSLUCENT_CORAL_RED')
+    ramp.color_ramp.elements[0].position=.12
+    ramp.color_ramp.elements[0].color=(.34,.038,.027,1)
+    ramp.color_ramp.elements[1].position=.88
+    ramp.color_ramp.elements[1].color=(.69,.16,.12,1)
+    ls.new(noise.outputs['Fac'],ramp.inputs[0])
+    p=_node(ns,'ShaderNodeBsdfPrincipled')
+    ls.new(ramp.outputs['Color'],p.inputs['Base Color'])
+    p.inputs['Roughness'].default_value=.24
+    p.inputs['IOR'].default_value=1.38
+    p.inputs['Transmission Weight'].default_value=.13
+    p.inputs['Subsurface Weight'].default_value=.065
+    p.inputs['Subsurface Radius'].default_value=(.35,.15,.10)
+    p.inputs['Coat Weight'].default_value=.45
+    p.inputs['Coat Roughness'].default_value=.16
+    out=_node(ns,'ShaderNodeOutputMaterial')
+    ls.new(p.outputs[0],out.inputs['Surface'])
+    m.diffuse_color=(.61,.11,.085,1)
+    return m
+
+
+def _clipped_slab(name,parent,material,normal,offset,thickness):
+    """Build actual cream wall volume clipped to the common unit cube.
+
+    A 0.0015 surface allowance prevents coplanar z fighting with red substrate;
+    the controller's standard cut operation still closes the slab correctly.
+    """
+    n=Vector(normal).normalized()
+    rotation=Vector((0,0,1)).rotation_difference(n)
+    bm=bmesh.new()
+    bmesh.ops.create_cube(bm,size=2)
+    for v in bm.verts:
+        p=Vector((v.co.x*4,v.co.y*4,v.co.z*thickness*.5))
+        v.co=rotation@p+n*offset
+    for axis in range(3):
+        for sign in (-1,1):
+            co=Vector((0,0,0));co[axis]=sign*1.0015
+            no=Vector((0,0,0));no[axis]=sign
+            bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                                  dist=.000001,plane_co=co,plane_no=no,
+                                  clear_outer=True,clear_inner=False)
+            edges=[e for e in bm.edges if e.is_boundary and
+                   all(abs(v.co[axis]-co[axis])<.00001 for v in e.verts)]
+            if edges:bmesh.ops.holes_fill(bm,edges=edges,sides=0)
+    bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+    mesh=bpy.data.meshes.new(name+'_MESH');bm.to_mesh(mesh);bm.free()
+    mesh.materials.append(material);mesh.materials.append(material)
+    ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob)
+    ob.parent=parent;ob['micro_role']='broad_cell_wall'
+    return ob
+
+
+def _build_cell_wall_early(film):
+    h=build_micro('cells',film)
+    red=_early_red_material(film)
+    for ob in h['objects']:_replace_material(ob,red)
+    cream=_principled('VAR_%s_BROAD_IVORY_CELL_WALL'%film,
+                      (.80,.79,.68),roughness=.26,emission=.018)
+    bs=next(n for n in cream.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+    bs.inputs['Subsurface Weight'].default_value=.08
+    bs.inputs['Transmission Weight'].default_value=.05
+    bs.inputs['Coat Weight'].default_value=.24
+    # Three large planes produce just a few broad pale walls; deliberately no
+    # small Voronoi mesh, gold substrate, pores or bundled-fibre dots at this scale.
+    planes=[((.07,.24,1.0),.16,.080),
+            ((1.0,-.17,.24),-.65,.067),
+            ((-.30,1.0,.08),.82,.060)]
+    walls=[]
+    for i,(normal,offset,thickness) in enumerate(planes):
+        walls.append(_clipped_slab('VAR_%s_EARLY_WALL_%d'%(film,i),
+                                   h['root'],cream,normal,offset,thickness))
+    h['objects'].extend(walls)
+    h['wall_objects']=walls
+    return _tag(h,'cell_wall_early')
+
+
+def set_variant_progress(handle,progress):
+    """Optional source-stage evolution, normalized 0..1.
+
+    For 'empty', begin with bright blue-white atom haze and an invisible-scale
+    nucleus, then clear the haze and let a very small nucleus emerge. Call before
+    copying/baking meshes when changing geometry; material values remain live.
+    Other variants are static close-up assets and safely ignore this helper.
+    """
+    p=max(0,min(1,float(progress)))
+    handle['variant_progress']=p
+    if handle.get('variant')!='empty':return
+    m=handle['volume_material'];ns=m.node_tree.nodes
+    ns['VARIANT_DENSITY'].outputs[0].default_value=1.65*(1-p)+.16*p
+    ns['VARIANT_EMISSION'].outputs[0].default_value=.60*(1-p)+.065*p
+    reveal=max(0,min(1,(p-.35)/.65))
+    reveal=reveal*reveal*(3-2*reveal)
+    for ob in handle['nucleus_objects']:
+        r=ob['variant_max_radius']*max(.001,reveal)
+        ob.scale=(r,r,r)
+
+
+def build_variant(asset,film='watermelon'):
+    """Native unit-cube closeup variant; ordinary stages delegate unchanged."""
+    if asset=='proton':return _build_proton(film)
+    if asset=='empty':return _build_empty(film)
+    if asset=='quark_zoom':return _build_quark_zoom(film)
+    if asset=='cell_wall_early':return _build_cell_wall_early(film)
+    return build_micro(asset,film)
+
+
+if __name__=='__main__':
+    for film in ('strawberry','watermelon'):
+        for asset in VARIANTS:
+            h=build_variant(asset,film)
+            assert h['bounds']==((-1,-1,-1),(1,1,1))
+            assert all(o.parent==h['root'] for o in h['objects'])
+            assert all(o.type=='MESH' for o in h['objects'])
+            if asset=='proton':
+                assert sum(o.get('micro_role')=='single_nucleon' for o in h['objects'])==1
+            if asset=='quark_zoom':
+                assert not any(o.get('micro_role')=='quark' for o in h['objects'])
+            if asset=='cell_wall_early':
+                assert len(h['wall_objects'])==3
+                assert all(len(o.data.polygons)>=4 for o in h['wall_objects'])
+            print('VARIANT_NATIVE_READY',film,asset,len(h['objects']),
+                  sum(len(o.data.vertices) for o in h['objects']))
