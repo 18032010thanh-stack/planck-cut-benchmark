@@ -1,0 +1,78 @@
+{
+  "cause": "Object.copy() propagates exact sourcePart to derived roof lining; former selector therefore matched two objects.",
+  "source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "raw_mesh_index": 4,
+  "source_node": {
+    "name": "Object_12",
+    "extras": {
+      "sourcePart": "Object_12/door_4/GLTF_SceneRootNode/root/Sketchfab_model"
+    },
+    "mesh": 4
+  },
+  "actual_locked_source_counts": [
+    5889,
+    8117,
+    24351
+  ],
+  "source_selection_replay": {
+    "source_mesh_index": 4,
+    "expected_topology_counts": [
+      5889,
+      8117,
+      24351
+    ],
+    "same_source_tag_candidates": [
+      {
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "mesh": "V01_E46_DERIVED_ROOF_LINING_mesh",
+        "topology_counts": [
+          145,
+          176,
+          528
+        ],
+        "matches_original_body_topology": false,
+        "derivation": "Source roof copy, inset"
+      },
+      {
+        "object": "Object_12",
+        "mesh": "Object_12_mesh",
+        "topology_counts": [
+          5889,
+          8117,
+          24351
+        ],
+        "matches_original_body_topology": true,
+        "derivation": null
+      }
+    ],
+    "original_body_matches": 1
+  },
+  "guard_rejections": {
+    "only_derived_copy": true,
+    "duplicated_full_source": true
+  },
+  "door_island_replay": [
+    {
+      "label": "driver_door",
+      "vertices": 161,
+      "triangles": 231,
+      "bound_error_m": 0.0
+    },
+    {
+      "label": "passenger_door",
+      "vertices": 182,
+      "triangles": 229,
+      "bound_error_m": 0.0
+    }
+  ],
+  "unchanged_functions_ast": [
+    "_sha256",
+    "_door_islands",
+    "_mesh_fingerprints"
+  ],
+  "before_sha256": "318b7b21261229003e5f283053246f737e9420b2261bca54416b1e5368a827d9",
+  "after_sha256": "6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620",
+  "syntax_valid": true,
+  "blender_executed_locally": false,
+  "native_render_still_required": true
+}

@@ -20,6 +20,8 @@ from pathlib import Path
 
 SOURCE_SHA256 = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 SOURCE_PART = 'Object_12/door_4/GLTF_SceneRootNode/root/Sketchfab_model'
+SOURCE_MESH_INDEX = 4
+SOURCE_BODY_TOPOLOGY = (5889, 8117, 24351)  # vertices, triangles, corners
 SCHEMA = 'V01_CLEAN_DOOR_NORMAL_REFINEMENT_V1'
 BOUND_TOLERANCE_M = 0.0001
 MAX_UNSELECTED_ENCODING_VECTOR_ERROR = 0.001
@@ -43,6 +45,38 @@ DOOR_SIGNATURES = (
 
 def _sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def _select_source_body(objects):
+    """Disambiguate the original body from copies retaining its glTF extras.
+
+    _add_source_roof_lining uses Object.copy(), which retains sourcePart while
+    reducing the mesh to an inset roof island. Match the locked mesh-4 topology
+    as well as its exact source tag; never choose by mutable Blender name.
+    """
+    tagged = [obj for obj in objects
+              if obj.type == 'MESH' and obj.get('sourcePart') == SOURCE_PART]
+    candidates, evidence = [], []
+    for obj in tagged:
+        mesh = obj.data
+        counts = (len(mesh.vertices), len(mesh.polygons), len(mesh.loops))
+        matches = (counts == SOURCE_BODY_TOPOLOGY and
+                   all(len(poly.vertices) == 3 for poly in mesh.polygons))
+        evidence.append({'object': obj.name, 'mesh': mesh.name,
+                         'topology_counts': list(counts),
+                         'matches_original_body_topology': matches,
+                         'derivation': obj.get('derivation')})
+        if matches:
+            candidates.append(obj)
+    if len(candidates) != 1:
+        raise RuntimeError('Expected one original E46 paintbody with locked '
+                           'mesh-4 topology: ' + json.dumps(evidence, sort_keys=True))
+    return candidates[0], {
+        'source_mesh_index': SOURCE_MESH_INDEX,
+        'expected_topology_counts': list(SOURCE_BODY_TOPOLOGY),
+        'same_source_tag_candidates': evidence,
+        'original_body_matches': len(candidates),
+    }
 
 
 def _door_islands(car_points, edges, polygon_vertices):
@@ -151,15 +185,11 @@ def refine_clean_door_normals(vehicle):
         if existing.get('module_sha256') != module_sha:
             raise RuntimeError('Rebuild the vehicle before applying another door-normal revision')
         return existing
-    candidates = [obj for obj in vehicle['objects']
-                  if obj.type == 'MESH' and obj.get('sourcePart') == SOURCE_PART]
-    if len(candidates) != 1:
-        raise RuntimeError('Expected one original E46 paintbody source object')
+    obj, source_selection = _select_source_body(vehicle['objects'])
 
     import numpy as np
     from .vehicle import _connected_crease_corner_normals
 
-    obj = candidates[0]
     mesh = obj.data
     mesh.update()
     car_matrix = root.matrix_world.inverted() @ obj.matrix_world
@@ -236,6 +266,7 @@ def refine_clean_door_normals(vehicle):
         'schema': SCHEMA, 'status': 'CANDIDATE_PENDING_NATIVE_F0_F438_VISUAL_QA',
         'state': state, 'module_sha256': module_sha,
         'source_sha256': SOURCE_SHA256, 'source_part': SOURCE_PART,
+        'source_object_selection': source_selection,
         'native_object': obj.name, 'native_mesh': mesh.name,
         'diagnosis': 'car_references/qa/V01_R06B_DOOR_NORMAL_DIAGNOSIS.json',
         'source_authorship': 'BMW M3 E46 by Marcio Meireles / MMC Works, CC-BY-4.0',

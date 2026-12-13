@@ -45,7 +45,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 Request `v01_env_r06c_integrated_environment_canary`: 27 explicit frames
 0,52,82,114,150,166,195,210,225,234,242,255,258,270,329,386,387,388,394,400,402,438,483,515,572,598,606.
 Profile720x1280,CyclesCPU32,4threads,3frames/chunk,9parallel,40min timeout,save/reopen scene files.
-Discover exact run by this commit SHA; no C image existed at commit time. Source candidate hashes and notes are in `qa/V01_R06C_CANDIDATE_SNAPSHOT.json`.
+Source `3699e66953e790006829b849b8142f12b10d9008`, run `49147731439`, attempt1. At dispatch no C image existed; recover exact source/run artifacts as jobs finish. Source candidate hashes and notes are in `qa/V01_R06C_CANDIDATE_SNAPSHOT.json`.
 
 Integrated candidates, all needing native visual/motion confirmation:
 - S01/S03 finite terraces, descending lower city, exact pole anchor,3transformers, barrier/curb/canopy; bounded world ground markings. S01 coherent sun direction and scoped warm sky/haze without unsupported SUN attenuation.
@@ -59,6 +59,15 @@ Integrated candidates, all needing native visual/motion confirmation:
 - Money38persistent noteIDs/UVs, allobserved holds, variedflat/folded profiles;F387partialbleach,SOLDclearsby398,notesclear401. Full382..402motion proof remains required.
 - Van inner lining clipped only at window apertures, source interior retained. Fixed distant city masses/trees/road continuation added without moving near scene.
 - S24 originalhood+kidney fragment only, unchanged originalpivot and plate/wheel tracks; revised598..622poses avoid ground andplate ray overlap numerically. New bounded onefield dust method replaces21..45overlapping volumes; speed/appearance unproven until C render.
+
+## Immediate R06C setup recovery
+
+- Run49147731439 reached the scoped door helper and failed clean-car builds on `Expected one original E46 paintbody source object`. The original mesh and derived roof lining inherited identical `sourcePart` via Object.copy(). This was a selector ambiguity, not an asset-download failure.
+- The repair retains exact sourcePart and now additionally requires locked original GLB mesh4 topology5889vertices/8117triangles/24351corners. Derived lining145vertices/176triangles/528corners is explicitly rejected. All exact door-island, coordinate, normal and preservation guards remain intact. No geometry altered and no unchanged-source retry.
+- Fixed module SHA256 `6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620`; evidence `qa/V01_R06C_DOOR_SOURCE_SELECTION_FIX.json`.
+- Valid originalC frames114,234,242 have been independently verified from partial receipts; do not label their jobs successful. Cdirty195/210/225 and crash572/598/606 jobs remain running at this recovery commit.
+- This recovery renders only17missing clean frames0,52,82,150,166,255,258,270,329,386,387,388,394,400,402,438,483, same720x1280/Cycles32/4CPU profile,6parallel. F515 is explicitly deferred to the S23smoke-method repair rather than re-render a known failing and expensive old wake. Previously valid114/234/242 are not re-rendered here.
+- Discover this recovery source/run independently; preserve originalC and recovery provenance separately. No wholefilm assembly or quality approval follows from combining these diagnostic samples.
 
 ## Remaining major risks / next work
 
