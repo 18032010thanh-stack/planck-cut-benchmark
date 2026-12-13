@@ -35,7 +35,21 @@ def field_progress(material, film, count, phase, pure=False):
     nodes = material.node_tree.nodes
     # Continuous absolute clock; smaller retained domains expose fewer bundles.
     nodes['R10_FIBER_FIELD_SCALE'].outputs[0].default_value = 6.*2.**(q/6.)
-    nodes['R10_SUBFIBER_FIELD_SCALE'].outputs[0].default_value = 17.*2.**(q/3.)
+    # R11 actual bundle cross-sections contained too few sub-strands. Increase
+    # the physical fine frequency without increasing geometry or render samples.
+    coarse=6.*2.**(q/6.)*2.
+    nodes['R10_SUBFIBER_FIELD_SCALE'].outputs[0].default_value = min(48.*2.**(q/3.), coarse*7.5)
+    # Match the observed orientation change in the next hierarchy of fibers.
+    # The absolute continuous owner clock avoids frame/chunk-dependent resets.
+    import math
+    u=max(0.,min(1.,(q-3.)/3.));u=u*u*(3.-2.*u)
+    axis=[(1-u)*a+u*b for a,b in zip((.72,.40,-.56),(.30,.79,-.53))]
+    norm=math.sqrt(sum(v*v for v in axis));axis=[v/norm for v in axis]
+    first=[0.,axis[2],-axis[1]];norm=math.sqrt(sum(v*v for v in first));first=[v/norm for v in first]
+    second=[axis[1]*first[2]-axis[2]*first[1],axis[2]*first[0]-axis[0]*first[2],axis[0]*first[1]-axis[1]*first[0]]
+    for name,value in [('FIBER_TRANSVERSE_X',first),('FIBER_TRANSVERSE_Y',second)]:
+        node=nodes.get(name)
+        if node:node.inputs[1].default_value=value
     # Reveal the fine bundle structure by the next complete octant cut.
     # Do not derive this from the older coarse-scale threshold (which hid it until q6+).
     reveal=nodes.get('FIBER_PORE_VISIBILITY')
@@ -44,7 +58,7 @@ def field_progress(material, film, count, phase, pure=False):
     palette=nodes.get('R11_FIBER_PALETTE')
     if palette and not palette.inputs[1].is_linked:
         u=max(0.,min(1.,(q-5.)/7.));u=u*u*(3.-2.*u)
-        palette.inputs[1].default_value=tuple(a+(b-a)*u for a,b in zip((.240,.145,.050,1),(.145,.145,.078,1)))
+        palette.inputs[1].default_value=tuple(a+(b-a)*u for a,b in zip((.265,.162,.055,1),(.145,.145,.078,1)))
     fine=nodes.get('R11_FIBER_FINE_PALETTE')
     if fine:
         u=max(0.,min(1.,(q-3.)/9.));u=u*u*(3.-2.*u)

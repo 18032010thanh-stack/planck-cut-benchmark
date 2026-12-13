@@ -780,7 +780,7 @@ class Film:
    self.discard.location=self.retain.location.copy()
    discard_progress=progress
    if stage=='cellulose' and count==(55 if self.film=='strawberry' else 64):
-    discard_progress=smooth(phase/.50)
+    discard_progress=.10+.90*smooth(phase/.50)
    self.discard.location[self.axis]+=self.separation_sign*departing_distance(motion_stage,self.axis,phase)*discard_progress
    self.discard.location.z+=departing_lift(motion_stage,self.axis,self.separation_sign)*discard_progress
    self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(motion_stage,self.axis)*discard_progress
@@ -803,13 +803,13 @@ class Film:
   if not self.iswhole:
    if stage=='cellulose' and self.axis==2:
     top_z=self.retained_box[1].z*self.retain.scale.z+self.retain.location.z
-    apply_first_cellulose_departure(self.discard,self.film,count,phase,top_z,screen_right)
+    apply_first_cellulose_departure(self.discard,self.film,count,phase,top_z,screen_right,self.cam,frame)
    if apply_fragment_pose(self.discard,self.film,count,frame):
     preserve_measured_projection(self.discard,self.cam,self.film,frame,'fragment',count)
    apply_fragment_visibility([ob for ob in self.slices if ob.parent==self.discard],self.film,count,frame)
   for history in self.history.values():
    if history['stage']=='cellulose' and history['axis']==2:
-    apply_first_cellulose_departure(history['parent'],self.film,history['count'],history['age'],1.,screen_right)
+    apply_first_cellulose_departure(history['parent'],self.film,history['count'],history['age'],1.,screen_right,self.cam,frame)
    if apply_fragment_pose(history['parent'],self.film,history['count'],frame):
     preserve_measured_projection(history['parent'],self.cam,self.film,frame,'fragment',history['count'])
    apply_fragment_visibility(history['objects'],self.film,history['count'],frame)

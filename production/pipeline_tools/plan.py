@@ -91,10 +91,21 @@ def make_plan(manifest, project_root):
                 frames = set(range(start, end + 1))
                 assert not motion_covered[film].intersection(frames), 'Overlapping native motion clips'
                 motion_covered[film].update(frames)
-                motion_batches.append({'id': f'motion-{film}-{start:06d}-{end:06d}', 'kind': 'range',
-                                       'motion_gate_candidate': True, 'profile_id': 'main',
-                                       'quality': cfg['quality'],
-                                       'tasks': [{'film': film, 'start': start, 'end': end}]})
+                shard = cfg.get('qa_motion_chunk_frames', end-start+1)
+                assert isinstance(shard,int) and 2 <= shard <= 180
+                assert shard >= end-start+1 or cfg.get('frame_independent') is True
+                # Preserve every native frame and keep >=2 frames per motion job.
+                chunks=[]
+                for first in range(start,end+1,shard):
+                    last=min(end,first+shard-1)
+                    if first==last and chunks:
+                        chunks[-1]=(chunks[-1][0],last)
+                    else:chunks.append((first,last))
+                for first,last in chunks:
+                    motion_batches.append({'id': f'motion-{film}-{first:06d}-{last:06d}', 'kind': 'range',
+                                           'motion_gate_candidate': True, 'profile_id': 'main',
+                                           'quality': cfg['quality'],
+                                           'tasks': [{'film': film, 'start': first, 'end': last}]})
         paired = cfg.get('paired_benchmarks', False)
         profiles = [{'profile_id': 'main', 'quality': cfg['quality']}]
         for profile in cfg.get('benchmark_profiles', []):
@@ -204,6 +215,22 @@ def make_plan(manifest, project_root):
                     batches.append({'id': f'{prefix}{film}-{first:06d}-{last:06d}', 'kind': 'range',
                                     'diagnostic_only': cfg['stage'] == 'diagnostic',
                                     'tasks': [{'film': film, 'start': first, 'end': last}]})
+    costs=cfg.get('qa_measured_frame_seconds',{})
+    if costs and cfg['stage']=='canary':
+        assert set(costs).issubset(cfg['films'])
+        for film,rows in costs.items():
+            assert all(str(int(k))==k and 0<=int(k)<cfg['films'][film]['total_frames'] and isinstance(v,(int,float)) and 0<v<7200 for k,v in rows.items())
+        def estimate(batch):
+            total=0.
+            for task in batch['tasks']:
+                measured=costs.get(task['film'],{})
+                frames=task.get('frames') or range(task['start'],task['end']+1)
+                total+=sum(measured.get(str(f),max(measured.values(),default=120.)) for f in frames)
+            return total
+        # Longest-processing-time first minimizes tail wait when fewer than20
+        # account slots are available. No change to source frames or quality.
+        for batch in batches:batch['estimated_native_seconds']=round(estimate(batch),2)
+        batches.sort(key=lambda x:-x['estimated_native_seconds'])
     assert 1 <= len(batches) <= 256, 'Split batches into explicit waves if necessary'
     assert len({b['id'] for b in batches}) == len(batches), 'Duplicate batch/profile identifier'
     video_key = hashlib.sha256(json.dumps({'pixel_key': pixel_key, 'encode': cfg['encode']}, sort_keys=True).encode()).hexdigest()

@@ -489,7 +489,7 @@ def _wall_material(stage, film):
         field=attr.outputs['Vector']
         mat['R10_NATIVE_FIBER_FIELD']=True
     transverse=_fiber_reference_projection(ns,ls,field,
-        direction_xyz=(.81,.22,-.54) if stage=='cellulose' else (.22,.81,-.54))
+        direction_xyz=(.72,.40,-.56) if stage=='cellulose' else (.22,.81,-.54))
     coord=_fiber_coordinate_warp(ns,ls,transverse,
                                 flow_coordinate=field,amplitude=.085)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
@@ -527,7 +527,7 @@ def _wall_material(stage, film):
     # R07 actual W1140 median was already close, but its pale/base contrast
     # was about4x the source. Broaden the cream field without brightening all
     # surfaces. S1200 keeps its warm palette; density supplies missing detail.
-    substrate=(.205,.127,.047,1) if stage=='cell_wall' else (.240,.145,.050,1)
+    substrate=(.205,.127,.047,1) if stage=='cell_wall' else (.265,.162,.055,1)
     pale=(.31,.205,.10,1) if stage=='cell_wall' else (.330,.235,.095,1)
     if stage=='cellulose':mix.name='R11_FIBER_PALETTE'
     mix.inputs[1].default_value = substrate
@@ -541,9 +541,13 @@ def _wall_material(stage, film):
         small.inputs['Randomness'].default_value = 0.12
         small.inputs['Scale'].default_value = 17.0
         fine_scale=_node(ns,'ShaderNodeValue','R10_SUBFIBER_FIELD_SCALE')
-        fine_scale.outputs[0].default_value=17.
+        fine_scale.outputs[0].default_value=48.
         ls.new(fine_scale.outputs[0],small.inputs['Scale'])
-        ls.new(coord, small.inputs['Vector'])
+        # Smaller strands have an independent native direction. The source
+        # later cross-sections expose long interior ovals on the right face.
+        fine_coord=_fiber_reference_projection(ns,ls,field,prefix='R12_SUBFIBER',
+            direction_xyz=(.27,.81,-.52))
+        ls.new(fine_coord, small.inputs['Vector'])
         small_mask = _ramp(ns, ls, small.outputs['Distance'], [
             (0.26, (1,1,1,1)), (0.33, (0,0,0,1))])
         small_mix = _node(ns, 'ShaderNodeMixRGB','R11_FIBER_FINE_PALETTE')

@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R11-source-calibrated-cellulose-system",
+  "request_id": "R12-balanced-20-runner-fiber-calibration",
   "fps": 60,
   "size": [
     1080,
@@ -102,7 +102,7 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 16,
+    "max_parallel": 20,
     "max_qa_jobs": 20,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
@@ -114,8 +114,8 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R11: actual R10 comparison identified inverted strand axis, too-late bundle detail, underlit side faces, generic Z/Y steel path and prematurely lifted first cellulose fragment. Target native 1080x1920 Cycles16 gate. All changes scoped to cellulose/chain or exact first Z owner; no full-film acceptance.",
-  "canary_batch_frames": 2,
+  "notes": "R12: actual R11 source comparisons; source-silhouette anchor translation, moderate fiber aspect, separate fine strand direction/density, darker steel. Preserve native quality. Exactly 28 native frames with 20 independent jobs; no full production authorization.",
+  "canary_batch_frames": 1,
   "canary_priority_frames": {
     "strawberry": [
       1176,
@@ -207,6 +207,43 @@
     "motion_native_frames": 16,
     "expected_unique_native_frames": 28,
     "no_full_production_authorization": true,
-    "new_identity_required": true
+    "new_identity_required": true,
+    "expected_jobs": 20,
+    "cost_reference_run": 49130495493
+  },
+  "qa_motion_chunk_frames": 2,
+  "qa_measured_frame_seconds": {
+    "strawberry": {
+      "1176": 125.16,
+      "1186": 148.75,
+      "1194": 104.36,
+      "1195": 103.18,
+      "1196": 101.9,
+      "1197": 100.84,
+      "1198": 102.8,
+      "1199": 99.06,
+      "1200": 99.43,
+      "1201": 100.59,
+      "1202": 109.73,
+      "1233": 58.49,
+      "1279": 71.23,
+      "1324": 56.1,
+      "1370": 115.11
+    },
+    "watermelon": {
+      "1264": 83.02,
+      "1285": 96.07,
+      "1286": 96.77,
+      "1287": 97.35,
+      "1288": 102.95,
+      "1289": 107.66,
+      "1290": 110.84,
+      "1291": 116.44,
+      "1292": 121.31,
+      "1318": 54.54,
+      "1362": 67.16,
+      "1405": 54.46,
+      "1448": 55.91
+    }
   }
 }

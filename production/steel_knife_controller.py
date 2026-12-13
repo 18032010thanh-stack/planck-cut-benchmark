@@ -296,9 +296,8 @@ class SteelKnifeController:
                  curve_value(tuple((r[0],r[c+1])for r in STRAWBERRY_Y55_HEEL),float(frame))]
                 for c in (1,3)]
         # Reset the closed profile every update, including backward seeks.
-        # Source1200's silver end-face lower edge reaches x1080 at y1464,
-        # requiring at least0.409 native depth from its measured front seam.
-        # Keep the front cutting face at local−.0135 and extend only the back.
+        # Microscopic heel thickness is scoped to fiber stages below.
+        # Reset base profile for every backward/forward seek.
         profile_count=len(ob.data.vertices)//2
         back=.0135
         front=-.0135
@@ -349,8 +348,10 @@ class SteelKnifeController:
         material=ob.data.materials[0]
         principal=next((n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
         if principal:
-            principal.inputs['Base Color'].default_value=(.16,.19,.21,1) if micro else (.55,.58,.61,1)
-            principal.inputs['Roughness'].default_value=.43 if micro else .34
+            principal.inputs['Base Color'].default_value=(.115,.112,.100,1) if micro else (.55,.58,.61,1)
+            principal.inputs['Roughness'].default_value=.53 if micro else .34
+            principal.inputs['Metallic'].default_value=.72 if micro else .86
+            principal.inputs['Specular IOR Level'].default_value=.25 if micro else .50
         node=material.node_tree.nodes.get('BRUSHED_AMBIENT_STRENGTH')
         if node:node.outputs[0].default_value=ambient
         ob['steel_owner_cut']=owner;ob['steel_owner_progress']=st['progress']
