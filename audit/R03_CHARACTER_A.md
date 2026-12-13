@@ -141,7 +141,7 @@ The integrated pushstand build has41nativecurves, two downward eye shapes, zero 
 
 ### Completed round 2 character review and remaining gates
 
-The signed round 2 record now covers **42 distinct actual frames**, including every frame of raw roof335–345 and raw high-five582–599. The artifacts remain from immutable variant `3a07c16e…`; later source edits are explicitly marked as corrective candidates. This review is not a whole-film, finished-composite or all23scene PASS.
+The signed round 2 record now covers **43 distinct actual frames**, including every frame of raw roof335–345 and raw high-five582–599. The artifacts remain from immutable variant `3a07c16e…`; later source edits are explicitly marked as corrective candidates. This review is not a whole-film, finished-composite or all23scene PASS.
 
 Actual F281 confirms the new downward working head and joined neck/hood while preserving the broom and both grips. Actual F299 still has an overly vertical front leg and a farther toe at the wrong projected depth. Its new front thigh/shin/foot contours are integrated and natively checked, while the independent engine staging correction remains a separate contact gate. Actual F305 still has the upright smiling head; root's downward push head/neck/hood is integrated but has no actual corrected-frame approval yet. F77 has both an action-specific missing hand and a measured horizontal trajectory mismatch; the separate69/70–85 cached drawings and17-frame whole-drawing trajectory have passed native runtime checks, not pixel review. F423's new foreshortened near forearm/open palm is likewise awaiting actual output. F175's relaxed-hand change affects beauty155–184 and hero auxiliary141–161, so those old auxiliary frames cannot be reused.
 
@@ -160,3 +160,13 @@ Native Blender validation proves that all78 visible curves at every integer fram
 At599, the two primary sole anchors meet worldZ0.005 with maximum error7.1e−8m. The shared palm overlaps the hero sleeve by about78.36canvas-pixel² and the friend's far forearm by147.32canvas-pixel². Thirty sampled filled contours have no self-intersection. The farther shoe depth remains an authored perspective relation; the primary sole is the calibrated floor contact. No local image was rendered.
 
 Receipts are `qa/r03/highfive_finalstep_native.json`, `qa/r03/highfive_finalstep_shutter.json` and `qa/r03/highfive_finalstep_contacts.json`, with baseline receipts and reproducible QA scripts alongside. The source is frozen for the next GitHub render. **Actual F599 remains required before approving the corrected final step.**
+
+A targeted follow-up on raw F310, checked against exact source F310–311, confirms that this front-working head still looks upright while the source bends toward the hands/barrel. This is the same residual recorded at first-risk F311. It remains a full-candidate gate after the environment staging update; the fixes for F281, F305 and F314 do not establish a pass for this separate pose. No source was changed and the corrective freeze was preserved.
+
+### Bounded follow-up: working head at F310–311
+
+After Risk04 was frozen and pushed, root authorized a separate two-frame draft for the residual front-working gaze. Direct source F310–311 and the supplied F311 pair show a downward **right three-quarter** head: the broad near eye is at screen left, the far eye is compressed at screen right. The successful F281 down-view has the opposite yaw, so copying or mirroring it would not meet this action. The draft uses its crown/eye/jaw construction method while independently drawing this rightward projection.
+
+`qa/r03/frontkneel_down_310_311.patch` changes only the head and connected neck when `frame in (310,311)`. The existing hood, body, arms, grip coordinates, legs, shoes, timing and support anchors remain. The same `frontkneel` family at F352–353 retains every original contour and ink signature. Native geometry has40curves, two connected eye silhouettes, unit head scale and zero rotation; ten sampled head fills have no self-intersection. Actor width/centre remain unchanged, and total-height difference is0.000101native unit (about0.000023pixel at the75pixel actor height), so the body placement is preserved.
+
+The draft and native receipt are prepared outside the production module. Actual GitHub F310–311 remains the required visual gate; no local render or new global view library was created.

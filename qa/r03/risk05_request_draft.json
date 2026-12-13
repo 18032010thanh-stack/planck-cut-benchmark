@@ -1,0 +1,58 @@
+{
+  "request_id": "v2-r03-ab-risk-05-tub-head",
+  "authorized": true,
+  "dependency_profile": "foundation_v3",
+  "stage": "probe",
+  "variants": [
+    "V2"
+  ],
+  "total_frames": 599,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "frames": [
+    310,
+    311
+  ],
+  "chunk_frames": 2,
+  "probe_frames_per_job": 2,
+  "max_parallel": 20,
+  "threads": 4,
+  "render_timeout_minutes": 45,
+  "save_blend_once": true,
+  "auxiliary_render": false,
+  "foundation_scope": "Actual product correction for the distinct right-three-quarter downward head at310-311. Preserve the frozen Risk04 environment/body/hand/leg/sole construction and all other frontkneel states. This two-picture request tests the observed gaze defect without rerendering unaffected shots.",
+  "evidence_targets": [
+    "Inspect the two actual rightward downward-head drawings at310-311 against the exact source gaze, forehead/eye/nose/chin axis and connected neck.",
+    "Verify the old body, palms, tub occlusion and planted lower body stay coherent; preserve352-353 and all Risk04 camera/material/action corrections."
+  ],
+  "variant_config": {
+    "V2": {
+      "builder": "V2/foundation/build_v3.py",
+      "prepare_commands": [
+        [
+          "python",
+          "infra/prepare_foundation_v3.py",
+          "--workers",
+          "4"
+        ]
+      ],
+      "extra_arguments": []
+    }
+  },
+  "reuse_run_ids": [],
+  "notes": "Two new native1080x1920,24FPS,32sample pictures only. The drawing is independently authored with correct rightward yaw, not mirrored from the earlier leftward down-view. Existing Risk04 artifacts retain their original source ID and will only enter the later full candidate through an explicit unchanged-range proof. No visual or full-production gate is promoted by this request.",
+  "chunk_by_shot": true,
+  "priority_frames": [
+    310
+  ],
+  "render_frames": {
+    "V2": [
+      310,
+      311
+    ]
+  },
+  "prior_wait_timeout_seconds": 1800,
+  "approved_reuse": []
+}

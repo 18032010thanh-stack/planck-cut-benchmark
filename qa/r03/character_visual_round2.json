@@ -119,6 +119,16 @@
       "evidence": "Direct verified native actual image and source exact-frame still/video; analysis crops are not production inputs"
     },
     {
+      "frame": 310,
+      "time_seconds": 12.875,
+      "render_path": "/workspace/scratch/231011631f2a/r03_risk03/dreamhouse-frames-49088819077-V2-014-1/V2/V2-014/frame_0310.png",
+      "render_sha256": "e1d03ceb84d49b58c0fa7f1d61210fc7c84ba2406844cf79482dc298a579866e",
+      "artifact_id": 16666097779,
+      "status": "WORKING_GAZE_DIFFERENCE_REMAINS_FULL_CANDIDATE_GATE",
+      "observed": "Direct raw310 has the frontkneel head upright and looking forward, with much of the hand area occluded by the tub. Exact source310–311 bends the head toward the hands and barrel. This is consistent with the earlier actual311 finding.",
+      "decision": "Preserve the current corrective freeze. Re-evaluate actual310–311 after the new environment staging in the complete candidate; do not infer that fixes281/305/314 approve this different front-working head."
+    },
+    {
       "frame": 321,
       "time_seconds": 13.333333333333334,
       "render_path": "/workspace/scratch/231011631f2a/r03_risk02/dreamhouse-frames-49088707772-V2-013-1/V2/V2-013/frame_0321.png",
@@ -502,6 +512,7 @@
     299,
     305,
     308,
+    310,
     321,
     335,
     336,
@@ -536,7 +547,7 @@
     598,
     599
   ],
-  "observed_actual_frame_count": 42,
+  "observed_actual_frame_count": 43,
   "historical_draft_receipt": {
     "patch": "qa/r03/character_action_corrections.patch",
     "receipt": "qa/r03/character_action_corrections_draft.json",
@@ -554,6 +565,14 @@
       "frame": 366,
       "status": "REFERENCE_RAISED_GESTURE_NEW_MACHINEKNEEL_NATIVE_ONLY_ACTUAL_PENDING",
       "note": "Source has right front knee/left trailing sole, near palm raised near chest and far hand at waist. Root authored machinekneel for366 and added366toRisk04. The engine is about1.6m away in the staged context, so no forced hand-engine contact is asserted for this gesture."
+    },
+    {
+      "frame_range": [
+        310,
+        311
+      ],
+      "status": "UPRIGHT_WORKING_HEAD_OBSERVED_IN_OLD_ACTUAL_NEW_STAGING_UNREVIEWED",
+      "note": "Source looks down at hands/barrel. Actual310 retains an upright front head, corroborating Risk01 frame311. Requires its own actual full-candidate review; do not generalize other down-head fixes."
     }
   ]
 }

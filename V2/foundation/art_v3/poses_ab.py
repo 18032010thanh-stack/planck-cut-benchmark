@@ -98,9 +98,39 @@ def authored_pose(scene,depth,pose,frame):
         s('AB tub far hand','M 72 210 L 90 215 L 90 232 L 82 239 L 73 231 Z','skin',13,2.5,'work arms')
         s('AB front kneel near sleeve','M 164 127 C 182 130 195 151 199 176 L 192 216 L 176 235 L 161 223 L 174 205 L 173 177 L 151 147 Z','red',9,4,'work arms')
         s('AB tub near hand','M 162 221 C 168 218 176 222 179 228 L 179 239 L 173 246 L 166 244 L 164 235 L 158 233 Z','skin',13,2.5,'work arms')
-        s('AB front kneel neck','M 112 94 L 150 94 L 154 121 L 133 134 L 112 119 Z','skin',10,2.5)
+        tub_down=frame in (310,311)
+        neck_path=('M 115 101 L 147 103 L 154 121 L 133 134 L 112 119 Z' if tub_down else
+                   'M 112 94 L 150 94 L 154 121 L 133 134 L 112 119 Z')
+        s('AB front kneel neck',neck_path,'skin',10,2.5)
         s('AB front hood folds','M 99 114 L 113 110 L 133 126 L 152 110 L 172 118 L 162 139 L 136 148 L 109 134 Z','red',11,3.2)
-        head(d,'threequarter',(79,4,96,120),'calm',view='left3_high')
+        if tub_down:
+            # Exact310–311 has a broad near eye at screen left, a compressed
+            # far eye at screen right, and a downward forehead/chin axis.
+            # The low-sweep down-view has the opposite yaw, so this projection
+            # is separately authored, not mirrored or rotated from that head.
+            # Native units remain1:1; crown top preserves the old body fit.
+            def ts(n,p,c,l,ink=0):return s('AB tub downward '+n,p,c,l,ink,'head')
+            def tl(n,p,l,width=1.2):return ln('AB tub downward '+n,p,l,width,'head')
+            ts('near ear','M 98 68 C 91 65 91 75 96 84 L 102 87 L 103 79 Z','skin',30,1.7)
+            ts('face','M 109 48 C 126 43 148 48 163 56 L 168 72 C 167 92 158 107 145 117 C 136 124 126 119 115 111 L 101 97 L 97 79 L 101 61 Z','skin',31,2.2)
+            ts('near cheek plane','M 106 52 C 115 48 124 49 132 53 L 130 78 L 137 99 L 143 115 C 134 117 125 110 115 101 L 103 84 Z','skin_lit',32)
+            ts('far jaw plane','M 164 82 L 157 99 L 147 113 L 140 118 C 151 108 158 96 164 82 Z','skin_shade',33)
+            ts('crown','M 95 31 L 108 5.95955 C 126 7 145 14 164 23 L 175 43 L 170 65 L 158 64 L 151 51 L 140 54 L 128 49 L 117 51 L 109 67 L 98 64 Z','hair',34,2.3)
+            ts('near hair side','M 95 31 L 108 5.95955 L 112 28 L 106 50 L 109 67 L 98 64 Z','hair_shade',35)
+            ts('near brow','M 108 68 C 118 67 129 71 138 74 L 136 77 C 126 74 116 72 108 72 Z','ink',36)
+            ts('far brow','M 148 73 L 161 75 L 162 79 L 149 77 Z','ink',36)
+            ts('near eye','M 109 77 L 134 81 L 132 88 C 124 90 115 87 111 85 Z','ink',37)
+            ts('far eye','M 148 82 L 162 83 L 160 90 L 149 89 Z','ink',37)
+            tl('nose bridge','M 143 77 L 145 88 L 142 94',38,1.1)
+            tl('nose underside','M 141 96 L 147 96',38,.9)
+            tl('closed working mouth','M 120 99 C 130 108 145 109 155 102',39,1.25)
+            tl('lower lip','M 135 113 L 146 113',39,.55)
+            d.root['head_view']='right3_down_work_tub'
+            d.root['head_view_method']='Independently authored rightward downward projection in native units; no rotation, mirroring or nonuniform scale'
+            d.root['gaze_target']='hands over the barrel or tub at310–311'
+            d.root['face_structure']={'near_eye_side':'left','eye_silhouettes':2,'nose_axis':143.0,'mouth_axis':139.0}
+        else:
+            head(d,'threequarter',(79,4,96,120),'calm',view='left3_high')
     elif pose=='flywheelpush':
         # F308–309 keeps the narrow feet but bows toward the flywheel. The
         # longer reach is drawn in the forearms and connected neck/shoulder
@@ -227,6 +257,8 @@ def authored_pose(scene,depth,pose,frame):
         s('AB seated hood','M 111 108 L 127 114 L 150 104 L 158 119 L 147 136 L 128 141 L 112 127 Z','red',11,3.2)
         head(d,'profile',(105,3,79,106),'original')
     attach(d,pose);check_construction(d)
+    if pose=='frontkneel' and frame in (310,311):
+        d.root['construction_view']='front right three quarter, head bowed toward both working hands'
     d.root['work_pose']=pose
     d.root['authored_layer_count']=len(d.layers)
     d.root['pose_version']='R03_AB_1'
