@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! test -f delivery/Astra.mp4; then
-            gh run download "$(cat repair.queue)" -n movie -D picture
+            gh run download "$(head -1 repair.queue)" -n movie -D picture
             python repair.py
             python finish.py joined.mp4
           fi

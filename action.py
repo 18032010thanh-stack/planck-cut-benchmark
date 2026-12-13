@@ -88,14 +88,14 @@ def say(f):
 def opening(f):
     if f<=11:
         a=ease((f-9)/3)
-        actor(39,428,.96,f,'back','back',tilt=.048+f*.003,arms=[((-125,266),(-124,408),'hang',0),((109+39*a,281-40*a),(117-53*a,399-283*a),'hang',0)])
+        actor(31,436,.96,f,'back','back',tilt=.048+f*.003,arms=[((-125,266),(-124,408),'hang',0),((109+39*a,281-40*a),(117-53*a,399-283*a),'hang',0)])
     elif f<=35:close(f)
     elif f<=53:rear(f)
     elif f<=68:
         t=f-54
-        actor(274,430+4*sin(t*.51),1.147,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),arms=[((-171,219+9*cos(t*.51)),(-165,96+30*cos(t*.53)),'palm',-.33-.4*sin(t*.43)),((123,265),(154,405),'hang',-.1)])
+        actor(287,438+4*sin(t*.51),1.147,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),arms=[((-171,219+9*cos(t*.51)),(-165,96+30*cos(t*.53)),'palm',-.33-.4*sin(t*.43)),((123,265),(154,405),'hang',-.1)])
     elif f<=85:
-        actor(93+59*ease((f-69)/10),618,.624,f,'back','back',tilt=-.099,arms=[((-145,242),(-124,185),None,0),((163,209),(87,117),'grip',-.4)])
+        actor(91+48*ease((f-69)/10),657,.624,f,'back','back',tilt=-.099,arms=[((-145,242),(-124,185),None,0),((163,209),(87,117),'grip',-.4)])
     elif f<=117:
         t=f-86;u=ease((t-19)/12)
         actor(284,453+4*sin(.21*t),.951-.07*ease(t/32),f,'cross' if t<4 else 'shrug','shut' if t<6 else 'doubt' if t>23 else 'squint',say(f),turn=-.59+.17*cos(t*.21),tilt=.048*sin(.215*t),blink=blink(t,17),gesture=key(t,(0,-.22),(7,.65),(18,.26),(24,.68),(30,.33)),nod=-u*5)
@@ -153,6 +153,9 @@ def compose(f):
         if 367<=f<=445 or 582<=f<=599:
             sh=alpha.point(lambda v:int(v*.245)).filter(ImageFilter.GaussianBlur(14))
             im.paste((17,13,21),(24,13,1104,1933),sh)
+        if 294<=f<=295:
+            # The car is in front of the far actor at this camera angle.
+            ImageDraw.Draw(alpha).polygon([(0,1036),(116,1009),(299,973),(377,1050),(357,1325),(0,1350)],fill=0)
         if 284<=f<=285 or 303<=f<=305:
             d=ImageDraw.Draw(alpha)
             if f>=303:d.polygon([(0,1110),(91,1102),(144,1173),(121,1350),(0,1394)],fill=0)
