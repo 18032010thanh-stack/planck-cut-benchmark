@@ -20,9 +20,9 @@ def first(f):
   arms=[]
   for d in [-1,1]:
    if d==1 and left:arms.append(((122,281),(145,409),'hang',-.062));continue
-   e=(d*(146+7*q),228-24*q+9*sin(f*.41))
-   w=(d*(168+15*q),146-43*q+8*sin(f*.41+d*.33))
-   arms.append((e,w,'gesture',d*(.37+.13*q)))
+   e=(d*(142+9*q),228-24*q+9*sin(f*.41))
+   w=(d*((144 if left else 168)+15*q),146-43*q+8*sin(f*.41+d*.33))
+   arms.append((e,w,'gesture',d*(.30+.16*q)))
   actor(279 if left else 294,438 if left else 459,s,f,'idle','squint' if t<20 else 'doubt',action.say(f),turn=-.31 if left else -.62,tilt=.054*sin(.29*t),blink=action.blink(t,17),arms=arms)
  elif 141<=f<=184:
   actor(264,431,.937+(f-141)*.00212,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=.04*sin(f*.21),tilt=.028*sin(f*.2),look=key(f,(141,-.6),(151,-.44),(155,.9),(163,0)),blink=action.blink(f,161,176))

@@ -254,6 +254,13 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         p('M-46 75 L-80 91 -76 134 Q-51 159 0 176 L-9 123 Q-43 107 -46 75Z',L,4)
         p('M44 78 L82 95 78 134 Q52 156 0 176 L10 126 Q43 108 44 78Z',R,4)
         p('M-38 109 L-13 126 0 174 25 123 63 105 39 131 0 177 -27 152 -25 132Z',B)
+    if arms and any(b[2]=='gesture' for b in arms):
+        for side,item in zip((-1,1),arms):
+            if item[2]=='gesture':
+                push(0,0,0,side,1)
+                p('M87 149 Q126 170 140 211 L91 249 81 202Z',R if side>0 else L)
+                p('M95 239 Q103 220 116 205',None,5)
+                pop()
     if pose=='cross':
         p('M-166 219 L30 164 Q75 159 79 208 L-129 289 Q-188 312 -183 253 Q-182 231 -166 219Z',L,10)
         p('M-101 204 Q-112 176 -66 176 L59 172 Q90 173 110 209 L74 225Z',SK,4)
