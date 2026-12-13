@@ -1,0 +1,41 @@
+name: Astra | contact repair
+on:
+  push:
+    branches: [astra-ink-599-20261213]
+    paths: [repair.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q bpy==4.3.0 pillow==11.1.0 numpy==1.26.4 cairocffi imageio-ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! test -f delivery/Astra.mp4; then
+            gh run download "$(cat repair.queue)" -n movie -D picture
+            python repair.py
+            python finish.py joined.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master
+          path: |
+            delivery/Astra.mp4
+            delivery/mix.wav
+          retention-days: 14
+      - run: python -u pencils.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native
+          path: delivery/*.blend
+          retention-days: 14

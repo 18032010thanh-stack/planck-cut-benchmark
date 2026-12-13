@@ -159,12 +159,24 @@ def compose(f):
             else:d.polygon([(0,1015),(298,957),(299,1129),(0,1222)],fill=0)
         im.paste(fg,(0,0),alpha)
     if 335<=f<=345:
-        if f<=338:
+        if 337<=f<=338:
             im.paste(plate(336).crop((80,580,919,626)),(80,580))
         im=glow(im,.31 if f<340 else .096)
     if 286<=f<=289:
         d=ImageDraw.Draw(im)
         for x in (454,522):d.line((x,632,x,714),fill='#28241c',width=5)
+    if 249<=f<=334:
+        # Airborne dust, warmer shadows and skylight around the stripped roof
+        im=fade(im,Image.new('RGB',im.size,'#be956e'),.057)
+        if f<322:
+            particles=Image.new('RGBA',im.size)
+            d=ImageDraw.Draw(particles)
+            for i in range(92):
+                xx=(i*373+f*(i%3-1))%1080
+                yy=500+(i*229+f*(1+i%4))%973
+                r=1+(i%3)
+                d.ellipse((xx-r,yy-r,xx+r,yy+r),fill=(253,222,168,35+i%40))
+            im.paste(particles,(0,0),particles)
     if 359<=f<=367:im=glow(im,key(f,(359,.17),(362,1),(363,1),(367,.4),(368,0)))
     if 589<=f<=597:
         q=im.convert('L').point(lambda i: 226 if i>107 else 12)
