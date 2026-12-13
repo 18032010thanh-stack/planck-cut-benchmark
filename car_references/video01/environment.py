@@ -702,7 +702,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         }
     elif shot==24:
         reaction=tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))
-        camera_location=_add(reaction,(0,-3.70+.55*u,1.45));target=_add(reaction,(0,0,1.35));lens=43
+        from .reaction_context_refinement import camera_pose, camera_contract
+        reaction_camera=camera_pose(frame)
+        camera_location=reaction_camera['location'];target=reaction_camera['target']
+        lens=reaction_camera['lens'];roll=reaction_camera['roll'];shift_y=reaction_camera['shift_y']
+        receipt['reaction_camera_refinement']=camera_contract(frame)
         # Departure haze builds before the actual crash flash at F560.
         # Afterward dust and licensed detached mesh parts remain in the shot.
         if frame<=553:
@@ -847,6 +851,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['cabin_lighting']=common.cabin_bounce_fill()
         from .cabin_overhead_refinement import build_cabin_overhead
         receipt['cabin_overhead']=build_cabin_overhead(frame,vehicle)
+        from .cabin_inner_trim_refinement import refine_cabin_inner_trim
+        receipt['cabin_inner_trim']=refine_cabin_inner_trim(frame,vehicle)
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]

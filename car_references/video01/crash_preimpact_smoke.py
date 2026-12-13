@@ -4,9 +4,11 @@ R07's finite stream stayed far left and at low optical depth. The reference
 instead shows a broad white veil crossing the seller's lower body, then
 drifting upward/right before impact. This is one bounded reconstruction of
 that observed action, not a claim about the author's original effect setup.
-All source pixels stay outside Blender. The R12 world field uses overlapping
+All source pixels stay outside Blender. The R12B world field uses overlapping
 soft eddies, advected coarse/fine noise, deterministic time and one broad
-scatter-only fill. It replaces
+scatter-only fill. After F542, the existing haze cohorts advect right/up and
+dilute with age, instead of continuing to grow their optical mass in place.
+This leaves the already-reviewed F534--542 state unchanged. It replaces
 the legacy pre-impact puffs, preserving the post560 dust, flash and debris.
 """
 from __future__ import annotations
@@ -15,7 +17,7 @@ import hashlib
 import math
 from pathlib import Path
 
-VERSION = 'V01_S24_PREIMPACT_WORLD_HAZE_R12_ADVECTED_EDDIES'
+VERSION = 'V01_S24_PREIMPACT_WORLD_HAZE_R12B_TRANSPORT_AND_FADE'
 KEYS = (
     # frame, world x, world y, world z, sigma x/y/z, peak extinction /m
     (534, 1.70, -1.25, .60, .82, .85, .58, .50),
@@ -25,6 +27,13 @@ KEYS = (
 )
 BOUNDS = ((-1.6, -3.25, .015), (6.0, 2.15, 3.2))
 COLOR = (.94, .95, .96, 1.)
+TRANSPORT_START_FRAME = 542.
+TRANSPORT_END_FRAME = 559.
+TRANSPORT_RIGHT_M = .65
+# F542 is the observed broad veil before the source's left side clears.
+# Mass dilution below is a bounded reconstruction, not source alpha recovery.
+ANCHOR_SIGMA_PRODUCT_M3 = .97*.85*.62
+ANCHOR_PEAK_PER_M = .64
 
 
 def smoke_state(frame, reaction=(2.1, -.3, .14)):
@@ -41,7 +50,7 @@ def smoke_state(frame, reaction=(2.1, -.3, .14)):
     x, y, z, sx, sy, sz, peak = values
     center = [x+shift[0], y+shift[1], z+shift[2]]
     elapsed = (float(frame)-534.)/24.
-    return {
+    state = {
         'frame': float(frame), 'reaction_world': list(reaction),
         'bounds_world_m': [[v+s for v, s in zip(p, shift)] for p in BOUNDS],
         'lobes': [
@@ -65,6 +74,41 @@ def smoke_state(frame, reaction=(2.1, -.3, .14)):
         'scatter_target_world_m': [2.15+shift[0], -.95+shift[1], .85+shift[2]],
         'scatter_light_watts': 120., 'scatter_light_size_m': [4., 4.],
     }
+    if float(frame) > TRANSPORT_START_FRAME:
+        phase = _smooth(float(frame), TRANSPORT_START_FRAME, TRANSPORT_END_FRAME)
+        age = (float(frame)-TRANSPORT_START_FRAME)/24.
+        rightward = TRANSPORT_RIGHT_M*phase
+        # One coherent world transport, with modest buoyancy differences
+        # among finite haze cohorts. These positions are independent of the
+        # camera, future actor drawing and screen-space mask geometry.
+        for lobe, rise in zip(state['lobes'], (.22, .25, .25, .32)):
+            lobe['center_world_m'][0] += rightward
+            lobe['center_world_m'][2] += rise*phase
+        primary, low_trailing, upper_trailing, leading = state['lobes']
+        # A spreading cohort cannot gain optical mass merely because its
+        # Gaussian radius grows. Each underlying lobe's integral decreases;
+        # the MAX-combined, height-bounded medium is not claimed conservative.
+        primary['peak_per_m'] = (ANCHOR_PEAK_PER_M*
+            ANCHOR_SIGMA_PRODUCT_M3/math.prod(primary['sigma_m'])*math.exp(-.12*age))
+        low_trailing['peak_per_m'] = ANCHOR_PEAK_PER_M*.46*math.exp(-1.50*age)
+        upper_trailing['peak_per_m'] = ANCHOR_PEAK_PER_M*.82*math.exp(-.85*age)
+        leading['peak_per_m'] = ANCHOR_PEAK_PER_M*.72*math.exp(-.20*age)
+        # Lift the upper feather together with the drifting plume. Keeping
+        # the old fixed1.1--2.0m fade would clip rising haze near a real face.
+        state['height_full_clear_m'] = [1.10+shift[2]+.20*phase,
+                                         2.00+shift[2]+.35*phase]
+        state['noise_drift_world_m'][0] += rightward
+        state['noise_drift_world_m'][2] += .22*phase
+        state['transport'] = {
+            'anchor_frame': TRANSPORT_START_FRAME,
+            'phase': phase, 'cohort_age_seconds': age,
+            'extra_rightward_advection_m': rightward,
+            'cohort_rise_m': [rise*phase for rise in (.22, .25, .25, .32)],
+            'primary_dilution': 'F542 sigma-product / current sigma-product; exponential age loss',
+            'no_new_smoke_cohort_after_anchor': True,
+        }
+        state['morphology'] = 'Rightward buoyant transport of four age-fading world-depth haze cohorts'
+    return state
 
 
 def _smooth(value, low, high):
@@ -211,7 +255,7 @@ def refine_preimpact_smoke(camera, frame, reaction):
     return {
         'schema': VERSION, 'applied': True,
         'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'status': 'CANDIDATE_PENDING_GITHUB_534_546_558_AND_CONTINUOUS_QA',
+        'status': 'R12B_CANDIDATE_PENDING_GITHUB_534_546_558_AND_CONTINUOUS_QA',
         'reference_frames': [534, 542, 546, 550, 554, 558],
         'state': state, 'medium_object': medium.name, 'retired_legacy_puffs': retired_ids,
         'scatter_only_light': light.name, 'medium_color_linear': list(COLOR),
@@ -221,6 +265,6 @@ def refine_preimpact_smoke(camera, frame, reaction):
         'actor_depth': 'World medium lies both before and across the future actor; it is not a backdrop behind the body.',
         'post560_dust_flash_and_debris_unchanged': True,
         'source_pixels_used': False, 'simulation_state_required': False,
-        'construction_inference': 'Four moving Gaussian eddies with advected multiscale variation in one true volume; separate volume-only illumination retained from R11. Morphology is a candidate, not recovered author settings.',
+        'construction_inference': 'F534--542 preserved; after F542 four existing Gaussian haze cohorts advect right/up and dilute with age, with coherent advected multiscale variation in one true volume. Separate volume-only illumination retained. Morphology is a candidate, not recovered author settings.',
         'visual_pass': False, 'motion_pass': False,
     }

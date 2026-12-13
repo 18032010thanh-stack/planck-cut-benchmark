@@ -23,7 +23,7 @@ from . import departure_smoke_refinement as history_source
 from . import departure_smoke_eddies as eddy_source
 
 
-VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R12_BIRTH_EDDIES'
+VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R12_COHORT_DILUTION_R02'
 VOXEL_SIZE_M = .040
 DENSITY_GAIN = 3.2
 CLEAR_DENSITY_BELOW = 1e-4  # Only numerical storage cleanup, not morphology.
@@ -74,7 +74,10 @@ def field_state_from_history(state):
             'release_interval_frames': eddy_source.RELEASE_INTERVAL_FRAMES,
             'stable_birth_samples': 'Original unsimplified history, no future samples',
             'continuous_capsule_support_removed': True,
-            'age_growth_advection_and_fade': True},
+            'age_growth_advection_and_fade': True,
+            'undiluted_age_seconds': eddy_source.UNDILUTED_AGE_SECONDS,
+            'mature_cohort_dilution': 'Maturity ellipsoid-volume product / current product; young cores unchanged',
+            'new_air_masks_or_changed_noise': False},
         noise_recipe={
             'kind': 'Coherent world 3D air channels plus finer boundary structure',
             'coarse_scale_per_m': 1.15, 'fine_scale_per_m': 3.80,
@@ -87,7 +90,7 @@ def field_state_from_history(state):
             'absolute_density_gate_removed': True,
             'positive_noise_floor_removed': True,
             'camera_space_mask_used': False},
-        status='CANDIDATE_PENDING_NATIVE_R12_IMAGE_AND_CONTINUOUS_MOTION')
+        status='CANDIDATE_PENDING_NATIVE_R12_COHORT_DILUTION_AND_CONTINUOUS_MOTION')
     return result
 
 
@@ -185,7 +188,7 @@ def bake_density(state, gain=None):
         'eddy_count': len(state['eddies']), 'clear_below_per_m': CLEAR_DENSITY_BELOW,
         'density_topology_filter': copy.deepcopy(state['density_topology_filter']),
         'density_calibration': {
-            'basis': 'R12 structural candidate: soft finite birth eddies with coherent air channels. No source alpha or visual match claimed from numeric probes.',
+            'basis': 'R12 cohort dilution: preserve finite supports, coherent air channels and young dense smoke; dilute detached eddy extinction after0.40s as its volume grows. No source alpha or visual match claimed from numeric probes.',
             'fixed_global_gain': DENSITY_GAIN,
             'production_field_camera_dependent': False,
             'native_canary_frames': [515, 522, 530]},
@@ -393,7 +396,7 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
     camera_density = float(density_at_points([camera_world], state)[0])
     if camera_density != 0.:
         raise RuntimeError('S23 wake unexpectedly contains the camera')
-    receipt = {'schema': VERSION, 'status': 'CANDIDATE_PENDING_NATIVE_515_522_530_AND_FULL_MOTION',
+    receipt = {'schema': VERSION, 'status': 'CANDIDATE_COHORT_DILUTION_PENDING_NATIVE_515_522_530_AND_FULL_MOTION',
         'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'converter_sha256': hashlib.sha256(converter.read_bytes()).hexdigest(),
         'state': state, 'field': field_proof, 'conversion': conversion,

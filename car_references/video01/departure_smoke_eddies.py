@@ -14,6 +14,7 @@ FPS = 24.
 FIRST_FRAME = 500.
 RELEASE_INTERVAL_FRAMES = 1.65
 MAX_EDDIES_PER_TRACK = 24
+UNDILUTED_AGE_SECONDS = .40
 
 
 def smooth(values):
@@ -90,6 +91,25 @@ def release_eddies(state):
             center_z = .12+.14*growth+.045*curl*min(age/.2, 1.)
             amplitude = float(smooth(age/.075))*float(smooth((2.2-age)/.7))
             amplitude *= (.83+.17*variation)/(1.+.22*age)
+            undiluted_amplitude = amplitude
+            support_volume = along*across*vertical
+            dilution = 1.
+            reference_volume = support_volume
+            if age > UNDILUTED_AGE_SECONDS:
+                # R12A let a detached cloud grow in all three dimensions
+                # while retaining almost its original extinction. Its old
+                # cohorts therefore gained optical mass and merged into a
+                # foreground veil. Retain the young source core; after the
+                # mixing interval dilute by the actual ellipsoid growth.
+                # The remaining lifetime fade still decreases this mass
+                # proxy. No global density gain or spatial support changes.
+                mature_growth = math.sqrt(UNDILUTED_AGE_SECONDS)
+                reference_volume = (
+                    (.24+.42*mature_growth+.028*speed)*
+                    ((.25+.78*mature_growth)*(.84+.24*variation))*
+                    ((.18+.30*mature_growth)*(.90+.12*variation)))
+                dilution = reference_volume/support_volume
+                amplitude *= dilution
             eddies.append({
                 'id': f'tire_{lane}_release_{release_id:02d}',
                 'lane': lane, 'birth_frame': birth, 'age_seconds': age,
@@ -99,6 +119,12 @@ def release_eddies(state):
                 'radii_m': [along, across, vertical],
                 'amplitude': amplitude, 'phase': phase_angle,
                 'birth_speed_m_per_s': speed,
+                'undiluted_age_seconds': UNDILUTED_AGE_SECONDS,
+                'undiluted_amplitude': undiluted_amplitude,
+                'volume_dilution_factor': dilution,
+                'support_volume_product_m3': support_volume,
+                'reference_volume_product_m3': reference_volume,
+                'optical_mass_proxy_m3': amplitude*support_volume,
             })
     return eddies
 

@@ -1,0 +1,971 @@
+{
+  "schema": "V01_R12_S23_COHORT_DILUTION_CANDIDATE",
+  "status": "NUMERIC_CANDIDATE_PENDING_NATIVE_515_522_530",
+  "source_run_id": 49168579622,
+  "source_git_sha": "2ca505e9ae1e5eea2ce8c9480e68002bca0c927a",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "files": {
+    "departure_smoke_eddies.py": "e946d6c7af3d1c7f066494ea674e692dadf2fc0b7ee43cd0dabd14fed4830199",
+    "departure_smoke_vdb.py": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+    "departure_smoke_refinement.py": "b5dfd86ebdfe98ed4750315726933191ec2bed04baadab2a793b0d2f7f306c11"
+  },
+  "all_frame_domains": [
+    {
+      "frame": 500,
+      "shape": [
+        81,
+        28,
+        18
+      ],
+      "cohorts": 3,
+      "voxels": 40824
+    },
+    {
+      "frame": 501,
+      "shape": [
+        84,
+        34,
+        19
+      ],
+      "cohorts": 4,
+      "voxels": 54264
+    },
+    {
+      "frame": 502,
+      "shape": [
+        86,
+        45,
+        19
+      ],
+      "cohorts": 5,
+      "voxels": 73530
+    },
+    {
+      "frame": 503,
+      "shape": [
+        91,
+        48,
+        19
+      ],
+      "cohorts": 6,
+      "voxels": 82992
+    },
+    {
+      "frame": 504,
+      "shape": [
+        94,
+        58,
+        20
+      ],
+      "cohorts": 8,
+      "voxels": 109040
+    },
+    {
+      "frame": 505,
+      "shape": [
+        97,
+        73,
+        20
+      ],
+      "cohorts": 9,
+      "voxels": 141620
+    },
+    {
+      "frame": 506,
+      "shape": [
+        100,
+        75,
+        21
+      ],
+      "cohorts": 10,
+      "voxels": 157500
+    },
+    {
+      "frame": 507,
+      "shape": [
+        102,
+        108,
+        21
+      ],
+      "cohorts": 11,
+      "voxels": 231336
+    },
+    {
+      "frame": 508,
+      "shape": [
+        105,
+        110,
+        21
+      ],
+      "cohorts": 12,
+      "voxels": 242550
+    },
+    {
+      "frame": 509,
+      "shape": [
+        107,
+        142,
+        21
+      ],
+      "cohorts": 14,
+      "voxels": 319074
+    },
+    {
+      "frame": 510,
+      "shape": [
+        109,
+        172,
+        22
+      ],
+      "cohorts": 15,
+      "voxels": 412456
+    },
+    {
+      "frame": 511,
+      "shape": [
+        112,
+        175,
+        22
+      ],
+      "cohorts": 16,
+      "voxels": 431200
+    },
+    {
+      "frame": 512,
+      "shape": [
+        113,
+        214,
+        22
+      ],
+      "cohorts": 17,
+      "voxels": 532004
+    },
+    {
+      "frame": 513,
+      "shape": [
+        115,
+        216,
+        22
+      ],
+      "cohorts": 18,
+      "voxels": 546480
+    },
+    {
+      "frame": 514,
+      "shape": [
+        133,
+        265,
+        23
+      ],
+      "cohorts": 20,
+      "voxels": 810635
+    },
+    {
+      "frame": 515,
+      "shape": [
+        153,
+        310,
+        23
+      ],
+      "cohorts": 21,
+      "voxels": 1090890
+    },
+    {
+      "frame": 516,
+      "shape": [
+        170,
+        313,
+        23
+      ],
+      "cohorts": 22,
+      "voxels": 1223830
+    },
+    {
+      "frame": 517,
+      "shape": [
+        196,
+        341,
+        23
+      ],
+      "cohorts": 23,
+      "voxels": 1537228
+    },
+    {
+      "frame": 518,
+      "shape": [
+        221,
+        345,
+        24
+      ],
+      "cohorts": 24,
+      "voxels": 1829880
+    },
+    {
+      "frame": 519,
+      "shape": [
+        261,
+        370,
+        24
+      ],
+      "cohorts": 26,
+      "voxels": 2317680
+    },
+    {
+      "frame": 520,
+      "shape": [
+        264,
+        388,
+        24
+      ],
+      "cohorts": 27,
+      "voxels": 2458368
+    },
+    {
+      "frame": 521,
+      "shape": [
+        307,
+        392,
+        24
+      ],
+      "cohorts": 28,
+      "voxels": 2888256
+    },
+    {
+      "frame": 522,
+      "shape": [
+        334,
+        426,
+        24
+      ],
+      "cohorts": 30,
+      "voxels": 3414816
+    },
+    {
+      "frame": 523,
+      "shape": [
+        341,
+        430,
+        25
+      ],
+      "cohorts": 30,
+      "voxels": 3665750
+    },
+    {
+      "frame": 524,
+      "shape": [
+        352,
+        494,
+        25
+      ],
+      "cohorts": 32,
+      "voxels": 4347200
+    },
+    {
+      "frame": 525,
+      "shape": [
+        357,
+        523,
+        25
+      ],
+      "cohorts": 33,
+      "voxels": 4667775
+    },
+    {
+      "frame": 526,
+      "shape": [
+        363,
+        567,
+        25
+      ],
+      "cohorts": 34,
+      "voxels": 5145525
+    },
+    {
+      "frame": 527,
+      "shape": [
+        366,
+        641,
+        25
+      ],
+      "cohorts": 36,
+      "voxels": 5865150
+    },
+    {
+      "frame": 528,
+      "shape": [
+        369,
+        644,
+        25
+      ],
+      "cohorts": 36,
+      "voxels": 5940900
+    },
+    {
+      "frame": 529,
+      "shape": [
+        372,
+        728,
+        26
+      ],
+      "cohorts": 38,
+      "voxels": 7041216
+    },
+    {
+      "frame": 530,
+      "shape": [
+        374,
+        730,
+        26
+      ],
+      "cohorts": 39,
+      "voxels": 7098520
+    },
+    {
+      "frame": 531,
+      "shape": [
+        376,
+        775,
+        26
+      ],
+      "cohorts": 40,
+      "voxels": 7576400
+    },
+    {
+      "frame": 532,
+      "shape": [
+        379,
+        787,
+        26
+      ],
+      "cohorts": 42,
+      "voxels": 7755098
+    },
+    {
+      "frame": 533,
+      "shape": [
+        381,
+        791,
+        26
+      ],
+      "cohorts": 43,
+      "voxels": 7835646
+    }
+  ],
+  "unchanged_early_field_frames": [
+    500,
+    501,
+    502,
+    503,
+    504
+  ],
+  "birth_ids_birth_positions_history_radii_and_centers_exact": true,
+  "young_cohorts_through_0_4_seconds_exact": true,
+  "aged_cohort_amplitude_volume_proxy_decreases": true,
+  "new_density_never_exceeds_baseline_at_baked_canary_grid_samples": true,
+  "repeat_field_byte_identical_F522": true,
+  "global_density_gain_unchanged": 3.2,
+  "noise_recipe_and_zero_density_channels_unchanged": true,
+  "new_air_cavities_or_camera_masks": false,
+  "rows": [
+    {
+      "frame": 515,
+      "baseline_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_BIRTH_EDDIES",
+        "frame_zero_based": 515,
+        "history_sha256": "017cea065cfafd97cf53bc94e82624603e2aeb1fa7f1cfb1fd90f039e152c556",
+        "shape_xyz": [
+          153,
+          310,
+          23
+        ],
+        "grid_origin_world_m": [
+          -3.52,
+          -10.72,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "077861d355fee98723169b55a238b0d53ea027c6688b8c727dbd0303563177dd",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 2.8966588973999023,
+        "density_volume_integral_m2": 6.488418889357416,
+        "dense_voxels": 1090890,
+        "active_voxels": 130801,
+        "active_fraction": 0.11990301496942864,
+        "dense_bytes": 4363560,
+        "eddy_count": 21,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 structural candidate: soft finite birth eddies with coherent air channels. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.33,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "candidate_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_COHORT_DILUTION_R02",
+        "frame_zero_based": 515,
+        "history_sha256": "017cea065cfafd97cf53bc94e82624603e2aeb1fa7f1cfb1fd90f039e152c556",
+        "shape_xyz": [
+          153,
+          310,
+          23
+        ],
+        "grid_origin_world_m": [
+          -3.52,
+          -10.72,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "287986a9802408bfa2dddfb710573b62b2522a333935fa11fa02c47094d7035f",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 2.8966588973999023,
+        "density_volume_integral_m2": 5.808719976488019,
+        "dense_voxels": 1090890,
+        "active_voxels": 130706,
+        "active_fraction": 0.1198159301121103,
+        "dense_bytes": 4363560,
+        "eddy_count": 21,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 cohort dilution: preserve finite supports, coherent air channels and young dense smoke; dilute detached eddy extinction after0.40s as its volume grows. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.1619,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "native_baseline_hash_exact": true,
+      "witnesses": [
+        {
+          "label": "G_road_mid",
+          "pixel720": [
+            413.333,
+            920.0
+          ],
+          "baseline_tau": 0.02798786751721458,
+          "candidate_tau": 0.02798786751721458
+        },
+        {
+          "label": "G_road_low",
+          "pixel720": [
+            413.333,
+            1000.0
+          ],
+          "baseline_tau": 0.0,
+          "candidate_tau": 0.0
+        },
+        {
+          "label": "D_left",
+          "pixel720": [
+            260.0,
+            942.667
+          ],
+          "baseline_tau": 0.7226124548743222,
+          "candidate_tau": 0.7226124548743222
+        },
+        {
+          "label": "D_right",
+          "pixel720": [
+            642.667,
+            966.667
+          ],
+          "baseline_tau": 0.1781273748030428,
+          "candidate_tau": 0.1781273748030428
+        },
+        {
+          "label": "D_lower",
+          "pixel720": [
+            560.0,
+            1213.333
+          ],
+          "baseline_tau": 0.7326761165841327,
+          "candidate_tau": 0.4294205909547279
+        },
+        {
+          "label": "Y_rear_wake",
+          "pixel720": [
+            405.333,
+            765.333
+          ],
+          "baseline_tau": 0.4345559476304,
+          "candidate_tau": 0.4345559476304
+        }
+      ],
+      "grid_baseline": {
+        "rays": 462,
+        "mean_tau": 0.616332436440628,
+        "median_tau": 0.38992222435448565,
+        "tau_p90": 1.6691514627833588,
+        "fraction_tau_below_0_08": 0.24025974025974026,
+        "fraction_tau_above_0_7": 0.3225108225108225,
+        "fraction_tau_above_1_5": 0.12554112554112554
+      },
+      "grid_candidate": {
+        "rays": 462,
+        "mean_tau": 0.5515739128688981,
+        "median_tau": 0.31851605640782465,
+        "tau_p90": 1.5551830297946136,
+        "fraction_tau_below_0_08": 0.2619047619047619,
+        "fraction_tau_above_0_7": 0.2727272727272727,
+        "fraction_tau_above_1_5": 0.11038961038961038
+      },
+      "analytic_vs_bake_max_error": 1.73406491388306e-07,
+      "oldest_cohort": {
+        "age_seconds": 0.8449999999999989,
+        "volume_dilution_factor": 0.5036083575814462,
+        "undiluted_amplitude": 0.7472397485135361,
+        "amplitude": 0.3763161824684748,
+        "optical_mass_proxy_m3": 0.08969408901755514
+      },
+      "mature_cohort_dilution_range": [
+        0.5036083575814462,
+        0.9659005590896604
+      ]
+    },
+    {
+      "frame": 522,
+      "baseline_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_BIRTH_EDDIES",
+        "frame_zero_based": 522,
+        "history_sha256": "8493153ba183816c948c94380ae0653dc29fec11ca4f88f51b77212d188fad12",
+        "shape_xyz": [
+          334,
+          426,
+          24
+        ],
+        "grid_origin_world_m": [
+          -10.4,
+          -15.16,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "4c1a59f38ff07c7f3228e64310487c0f2cac941fbeedff2906175ff84af2ef2e",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 2.9589669704437256,
+        "density_volume_integral_m2": 13.067266920158819,
+        "dense_voxels": 3414816,
+        "active_voxels": 272449,
+        "active_fraction": 0.07978438662580942,
+        "dense_bytes": 13659264,
+        "eddy_count": 30,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 structural candidate: soft finite birth eddies with coherent air channels. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.4529,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "candidate_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_COHORT_DILUTION_R02",
+        "frame_zero_based": 522,
+        "history_sha256": "8493153ba183816c948c94380ae0653dc29fec11ca4f88f51b77212d188fad12",
+        "shape_xyz": [
+          334,
+          426,
+          24
+        ],
+        "grid_origin_world_m": [
+          -10.4,
+          -15.16,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "69b21ed7117bdd980389392d9618efab1a785b133a561397235d24225fa38ac8",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 2.9589669704437256,
+        "density_volume_integral_m2": 10.520873410378892,
+        "dense_voxels": 3414816,
+        "active_voxels": 272081,
+        "active_fraction": 0.07967662093653069,
+        "dense_bytes": 13659264,
+        "eddy_count": 30,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 cohort dilution: preserve finite supports, coherent air channels and young dense smoke; dilute detached eddy extinction after0.40s as its volume grows. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.2917,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "native_baseline_hash_exact": true,
+      "witnesses": [
+        {
+          "label": "G_road_mid",
+          "pixel720": [
+            378.667,
+            826.667
+          ],
+          "baseline_tau": 0.14397155907470546,
+          "candidate_tau": 0.13771124506215768
+        },
+        {
+          "label": "G_road_low",
+          "pixel720": [
+            426.667,
+            960.0
+          ],
+          "baseline_tau": 0.01039713503788161,
+          "candidate_tau": 0.008169826266573478
+        },
+        {
+          "label": "D_left",
+          "pixel720": [
+            253.333,
+            926.667
+          ],
+          "baseline_tau": 0.3992438063182915,
+          "candidate_tau": 0.3028238078797748
+        },
+        {
+          "label": "D_right",
+          "pixel720": [
+            613.333,
+            920.0
+          ],
+          "baseline_tau": 0.7921170535196081,
+          "candidate_tau": 0.6221973728878597
+        },
+        {
+          "label": "D_lower",
+          "pixel720": [
+            506.667,
+            1200.0
+          ],
+          "baseline_tau": 0.37483155776247823,
+          "candidate_tau": 0.15672348959732033
+        },
+        {
+          "label": "Y_rear_wake",
+          "pixel720": [
+            590.0,
+            716.0
+          ],
+          "baseline_tau": 1.9007494170936874,
+          "candidate_tau": 1.9007494170936874
+        }
+      ],
+      "grid_baseline": {
+        "rays": 462,
+        "mean_tau": 0.7996209546529379,
+        "median_tau": 0.5407162075383736,
+        "tau_p90": 1.9478762492061341,
+        "fraction_tau_below_0_08": 0.13852813852813853,
+        "fraction_tau_above_0_7": 0.42207792207792205,
+        "fraction_tau_above_1_5": 0.16666666666666666
+      },
+      "grid_candidate": {
+        "rays": 462,
+        "mean_tau": 0.5630993580455849,
+        "median_tau": 0.3198439897409515,
+        "tau_p90": 1.355000877464369,
+        "fraction_tau_below_0_08": 0.16666666666666666,
+        "fraction_tau_above_0_7": 0.29653679653679654,
+        "fraction_tau_above_1_5": 0.08658008658008658
+      },
+      "analytic_vs_bake_max_error": 1.8119421518747458e-07,
+      "oldest_cohort": {
+        "age_seconds": 1.1366666666666656,
+        "volume_dilution_factor": 0.37372392730793713,
+        "undiluted_amplitude": 0.7088834870904505,
+        "amplitude": 0.2649267207991885,
+        "optical_mass_proxy_m3": 0.08509003799737506
+      },
+      "mature_cohort_dilution_range": [
+        0.37372392730793713,
+        0.9784157086365947
+      ]
+    },
+    {
+      "frame": 530,
+      "baseline_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_BIRTH_EDDIES",
+        "frame_zero_based": 530,
+        "history_sha256": "a78ec20467cb0b491d9bd0b1eb041e8e6bc48dc48c2d6f38d2f6352c9fccbef8",
+        "shape_xyz": [
+          374,
+          730,
+          26
+        ],
+        "grid_origin_world_m": [
+          -11.68,
+          -27.12,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "2cab5440581fe74a547076a560eccc2556ea0d82284112f397f47932f9832cc3",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 3.0962069034576416,
+        "density_volume_integral_m2": 21.75437049569208,
+        "dense_voxels": 7098520,
+        "active_voxels": 483625,
+        "active_fraction": 0.06813039901275196,
+        "dense_bytes": 28394080,
+        "eddy_count": 39,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 structural candidate: soft finite birth eddies with coherent air channels. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.5137,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "candidate_field": {
+        "recipe": "V01_S23_ANALYTIC_SPARSE_VDB_R12_COHORT_DILUTION_R02",
+        "frame_zero_based": 530,
+        "history_sha256": "a78ec20467cb0b491d9bd0b1eb041e8e6bc48dc48c2d6f38d2f6352c9fccbef8",
+        "shape_xyz": [
+          374,
+          730,
+          26
+        ],
+        "grid_origin_world_m": [
+          -11.68,
+          -27.12,
+          0.0
+        ],
+        "voxel_size_m": 0.04,
+        "field_xyz_sha256": "4bf645af863ef1275267a5b405b74c56a07004ce21096bf8227bfceaa26d1e33",
+        "axis_order": "array[i,j,k] maps to VDB index(i,j,k) and native world XYZ",
+        "density_gain": 3.2,
+        "peak_density_per_m": 3.0962069034576416,
+        "density_volume_integral_m2": 14.62019514470596,
+        "dense_voxels": 7098520,
+        "active_voxels": 482347,
+        "active_fraction": 0.06795036148380226,
+        "dense_bytes": 28394080,
+        "eddy_count": 39,
+        "clear_below_per_m": 0.0001,
+        "density_topology_filter": {
+          "kind": "Spatial air channels inside finite soft eddies, independent of density gain",
+          "absolute_density_gate_removed": true,
+          "positive_noise_floor_removed": true,
+          "camera_space_mask_used": false
+        },
+        "density_calibration": {
+          "basis": "R12 cohort dilution: preserve finite supports, coherent air channels and young dense smoke; dilute detached eddy extinction after0.40s as its volume grows. No source alpha or visual match claimed from numeric probes.",
+          "fixed_global_gain": 3.2,
+          "production_field_camera_dependent": false,
+          "native_canary_frames": [
+            515,
+            522,
+            530
+          ]
+        },
+        "bake_seconds": 0.4914,
+        "source_pixels_used": false,
+        "simulation_or_previous_frame_needed": false
+      },
+      "native_baseline_hash_exact": true,
+      "witnesses": [
+        {
+          "label": "G_road_mid",
+          "pixel720": [
+            413.333,
+            853.333
+          ],
+          "baseline_tau": 0.6482406446215582,
+          "candidate_tau": 0.4043649079492629
+        },
+        {
+          "label": "G_road_low",
+          "pixel720": [
+            420.0,
+            1033.333
+          ],
+          "baseline_tau": 0.5627030161750096,
+          "candidate_tau": 0.27662439677756573
+        },
+        {
+          "label": "D_left",
+          "pixel720": [
+            300.0,
+            866.667
+          ],
+          "baseline_tau": 2.066870983962295,
+          "candidate_tau": 1.19843626275194
+        },
+        {
+          "label": "D_right",
+          "pixel720": [
+            633.333,
+            953.333
+          ],
+          "baseline_tau": 1.5106535561691081,
+          "candidate_tau": 0.8049771520321126
+        },
+        {
+          "label": "D_lower",
+          "pixel720": [
+            600.0,
+            1213.333
+          ],
+          "baseline_tau": 0.35666705901576634,
+          "candidate_tau": 0.11803783766245834
+        },
+        {
+          "label": "Y_far_wake",
+          "pixel720": [
+            557.333,
+            753.333
+          ],
+          "baseline_tau": 1.3892007305192364,
+          "candidate_tau": 1.1240025652073808
+        }
+      ],
+      "grid_baseline": {
+        "rays": 462,
+        "mean_tau": 0.952424348144549,
+        "median_tau": 0.687589170419501,
+        "tau_p90": 2.2445667823644686,
+        "fraction_tau_below_0_08": 0.09523809523809523,
+        "fraction_tau_above_0_7": 0.49567099567099565,
+        "fraction_tau_above_1_5": 0.2077922077922078
+      },
+      "grid_candidate": {
+        "rays": 462,
+        "mean_tau": 0.4993361243303901,
+        "median_tau": 0.3301209761774738,
+        "tau_p90": 1.1955688438153556,
+        "fraction_tau_below_0_08": 0.14502164502164502,
+        "fraction_tau_above_0_7": 0.2510822510822511,
+        "fraction_tau_above_1_5": 0.05411255411255411
+      },
+      "analytic_vs_bake_max_error": 1.9946744789223203e-07,
+      "oldest_cohort": {
+        "age_seconds": 1.4699999999999989,
+        "volume_dilution_factor": 0.2852873625985909,
+        "undiluted_amplitude": 0.6696022500847835,
+        "amplitude": 0.19102905991676997,
+        "optical_mass_proxy_m3": 0.08037495856575386
+      },
+      "mature_cohort_dilution_range": [
+        0.2852873625985909,
+        0.9964518491697562
+      ]
+    }
+  ],
+  "numeric_limits": "Exact analytic density, ground-limited rays, opaque scene objects ignored. Tau is extinction integration, not rendered brightness or measured source alpha. Readable-road source witnesses may contain light haze; no zero-alpha claim.",
+  "affected_frame_range": [
+    505,
+    533
+  ],
+  "native_canaries": [
+    515,
+    522,
+    530
+  ],
+  "native_image_pass": false,
+  "native_motion_pass": false,
+  "local_Blender_executed": false,
+  "protected_vdb_functions_AST_exact": {
+    "_smooth": true,
+    "_hash_corner": true,
+    "_value_noise": true,
+    "_modulation": true,
+    "density_at_points": true,
+    "validate_packed_volume_resources": true
+  },
+  "root_cause_measurements": {
+    "release_interval_frames": 1.65,
+    "release_interval_seconds": 0.06874999999999999,
+    "first_six_lane0_birth_distances_m": [
+      0.0,
+      0.40331844982443293,
+      0.43289349131262056,
+      0.6306038904062761,
+      1.0961172272709487,
+      1.2553026267860357
+    ],
+    "oldest_age_at_F530_seconds": 1.4699999999999989,
+    "lifetime_end_seconds": 2.2,
+    "fade_out_starts_seconds": 1.5,
+    "R12A_oldest_amplitude_F530": 0.6696022500847835,
+    "R12A_oldest_radii_F530_m": [
+      0.7492229374252497,
+      1.0991743350580419,
+      0.5109091485536053
+    ],
+    "existing_world_noise_positive_density_floor": false
+  },
+  "rejected_numeric_prototypes": [
+    {
+      "method": "Change world coarse-noise scale with mass dilution",
+      "reason": "At F522/F530, source-bright right witnesses lost almost all extinction; reject before native rendering."
+    },
+    {
+      "method": "Sparse center air pockets between paired tire histories",
+      "reason": "Did not materially reduce selected readable-road rays, but reduced a source-bright lower plume witness; reject before native rendering."
+    }
+  ],
+  "gray_road_caveat": "Some source-readable-road witness rays already have R12A tau0 or near0. Those gray regions cannot be attributed wholly to smoke; pavement/lighting context is separate."
+}

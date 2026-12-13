@@ -1,8 +1,12 @@
 """S08 clear teal sky and warm clouds in fixed world direction.
 
 The colour parameters are sparse observations transformed through pinned AgX.
-The only spatial cloud image is independently licensed Kloofendal HDR, never
-reference footage. This is a native shader candidate, not an accepted frame.
+R12B's real F181 exposed broad cumulus islands and a continuous pale cloud
+bank, while the source has small broken cloud layers. R12G retains the
+observed sparse colours and physical illumination, but uses the already
+manifest-locked CC0 Cloud Layers panorama for that structure. Ground in this
+licensed panorama is suppressed by world altitude. No reference pixels enter
+the shader. This remains a native shader candidate, not an accepted frame.
 """
 import hashlib
 import json
@@ -46,17 +50,28 @@ def refine_sunset_sky(camera):
     cloud=_palette(n,CLOUD_PALETTE);cloud.name='S08 observed warm cloud illumination'
     l.new(sep.outputs['Z'],clear.inputs[0]);l.new(sep.outputs['Z'],cloud.inputs[0])
     mapping=n.new('ShaderNodeMapping')
-    mapping.inputs['Rotation'].default_value.z=.75
-    mapping.inputs['Scale'].default_value=(1.,1.,.8)
+    mapping.inputs['Rotation'].default_value.z=.56
+    mapping.inputs['Scale'].default_value=(1.,1.,1.2)
     l.new(tc.outputs['Generated'],mapping.inputs['Vector'])
     env=n.new('ShaderNodeTexEnvironment')
-    env.image=bpy.data.images.load(str(C.ASSETS/'sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr'),check_existing=True)
+    source=C.ASSETS/'sky/cloud_layers_2k.hdr'
+    source_sha='66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275'
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=source_sha:
+        raise RuntimeError('S08 licensed cloud structure source hash changed')
+    env.image=bpy.data.images.load(str(source),check_existing=True)
     l.new(mapping.outputs['Vector'],env.inputs['Vector'])
     hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV';l.new(env.outputs['Color'],hsv.inputs[0])
     mask=n.new('ShaderNodeMapRange');mask.clamp=True;mask.interpolation_type='SMOOTHSTEP'
-    mask.inputs['From Min'].default_value=.18;mask.inputs['From Max'].default_value=.52
+    mask.inputs['From Min'].default_value=.22;mask.inputs['From Max'].default_value=.57
     mask.inputs['To Min'].default_value=1.;mask.inputs['To Max'].default_value=0.
     l.new(hsv.outputs[1],mask.inputs['Value'])
+    # This HDR contains an unrelated landscape. No part of it is allowed to
+    # become a cloud/skyline: use only directions above the physical horizon.
+    horizon=n.new('ShaderNodeMapRange');horizon.clamp=True
+    horizon.inputs['From Min'].default_value=.10;horizon.inputs['From Max'].default_value=.20
+    l.new(sep.outputs['Z'],horizon.inputs['Value'])
+    coverage=n.new('ShaderNodeMath');coverage.operation='MULTIPLY'
+    l.new(mask.outputs['Result'],coverage.inputs[0]);l.new(horizon.outputs['Result'],coverage.inputs[1])
     gray=n.new('ShaderNodeRGBToBW');l.new(env.outputs['Color'],gray.inputs[0])
     detail=n.new('ShaderNodeMapRange');detail.clamp=True
     detail.inputs['From Min'].default_value=.10;detail.inputs['From Max'].default_value=.95
@@ -65,20 +80,26 @@ def refine_sunset_sky(camera):
     shade=n.new('ShaderNodeMixRGB');shade.blend_type='MULTIPLY';shade.inputs[0].default_value=1.
     l.new(cloud.outputs[0],shade.inputs[1]);l.new(detail.outputs['Result'],shade.inputs[2])
     mix=n.new('ShaderNodeMixRGB')
-    l.new(mask.outputs['Result'],mix.inputs[0]);l.new(clear.outputs[0],mix.inputs[1]);l.new(shade.outputs[0],mix.inputs[2])
+    l.new(coverage.outputs[0],mix.inputs[0]);l.new(clear.outputs[0],mix.inputs[1]);l.new(shade.outputs[0],mix.inputs[2])
     l.new(mix.outputs[0],background.inputs['Color']);background.inputs['Strength'].default_value=1.
     disc=bpy.data.objects.get('Driving memory low sunset disc')
     if disc is not None:disc.hide_render=True
-    proof={'schema':'S08_SEPARATE_CLEAR_SKY_WARM_CLOUDS_R06C',
+    proof={'schema':'S08_BROKEN_CLOUD_LAYERS_R12G',
         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'source_frames':[150,152,166,180],
-        'status':'CANDIDATE_PENDING_NATIVE_GITHUB_F150_F166_AND_MOTION_QA',
+        'status':'CANDIDATE_PENDING_NATIVE_GITHUB_F166_F181_AND_MOTION_QA',
         'observed':'Teal clear atmosphere behind peach-orange clouds, diffuse low glow, no sharp visible disc',
         'physical_sun_and_surface_illumination_unchanged':True,
         'visible_solar_mesh_hidden':disc is not None,
         'reference_image_as_texture':False,
-        'licensed_cloud_source':'Kloofendal48d Pure Sky, CC0, existing hashed manifest asset',
-        'world_cloud_mapping':{'rotation_z_radians':.75,'scale':[1.,1.,.8]},
+        'licensed_cloud_source':'Cloud Layers, Greg Zaal, CC0-1.0, manifest-locked asset',
+        'cloud_source_sha256':source_sha,
+        'cloud_source_page':'https://polyhaven.com/a/cloud_layers',
+        'world_cloud_mapping':{'rotation_z_radians':.56,'scale':[1.,1.,1.2]},
+        'cloud_source_land_suppressed_below_world_z':.10,
+        'actual_previous_native_witness':{'run':49169402157,'frame':181,
+            'source_commit':'585bdff6b1b0467f7aed77368e7ad7218c83f745',
+            'png_sha256':'21dda51710dac286e826ec8eeb250937f9cd41a6757046b70506c5e5cdc8c0b5'},
         'cloud_mapping_basis':'Bounded cloud-coverage observations and licensed HDR mask statistics; native proof required',
         'display_color_measurements':10,'color_fit_scope':'Sparse display RGB parameter fit only, not similarity score',
         'camera_transform_changed':False,'motion_blur_shutter_changed':False,

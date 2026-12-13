@@ -1,0 +1,922 @@
+{
+  "schema": "V01_R12B_S24_TRANSPORT_NUMERIC_CANDIDATE",
+  "status": "NUMERIC_CANDIDATE_NOT_NATIVE_PROVEN",
+  "baseline_module_sha256": "f1c11486651896964f3dd2784648f8d83a487dd84d5f23d96da1a47cfc1fb543",
+  "candidate_module_sha256": "368ceca129c1dfe4ec87f29a48731f17ab4ebbe81a4aa7d8b1f0c1cc99a5be69",
+  "reference_observed_frames": [
+    534,
+    542,
+    546,
+    550,
+    554,
+    558
+  ],
+  "outside_534_559_returns_none": true,
+  "all_integer_states_deterministic": true,
+  "individual_lobe_mass_monotonically_decreases_after_542": true,
+  "combined_MAX_clipped_mass_conservation_claimed": false,
+  "world_anchor_translation_equivariance": true,
+  "camera_model": "environment.py S24: vertical36mm gate43mm; actual R12A camera pose at all canaries",
+  "noise_factor_for_envelope_probes": 0.92,
+  "numeric_limit": "Mean-noise geometric extinction envelope only. Not shader-noise equivalence, source alpha, rendered radiance, or measured similarity. Background rays stop at field far plane or floor; they do not intersect full scene mesh.",
+  "rows": [
+    {
+      "frame": 534,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.5030945209000847,
+          "candidate_envelope_tau": 0.5030945209000847,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 0.8743442388981559,
+          "candidate_envelope_tau": 0.8743442388981559,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 0.21771125660348845,
+          "candidate_envelope_tau": 0.21771125660348845,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.025583275781169222,
+          "candidate_envelope_tau": 0.025583275781169222,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.0002583810843131778,
+          "candidate_envelope_tau": 0.0002583810843131778,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.47058320447363083,
+          "candidate_envelope_tau": 0.47058320447363083,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.19398643727833187,
+          "candidate_envelope_tau": 0.19398643727833187,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.042952190998630804,
+          "candidate_envelope_tau": 0.042952190998630804,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.012123683267233985,
+          "candidate_envelope_tau": 0.012123683267233985,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        3.1834686583288723,
+        1.3301490575759327,
+        0.8730323785112851,
+        0.7590014225978678
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            1.7,
+            -1.25,
+            0.6
+          ],
+          "sigma_m": [
+            0.82,
+            0.85,
+            0.58
+          ],
+          "peak_per_m": 0.5
+        },
+        {
+          "center_world_m": [
+            1.8599999999999999,
+            -1.87,
+            0.35
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.23
+        },
+        {
+          "center_world_m": [
+            1.22,
+            -1.15,
+            0.78
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.41
+        },
+        {
+          "center_world_m": [
+            2.26,
+            -1.53,
+            0.48
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.36
+        }
+      ],
+      "height_full_clear_m": [
+        1.1,
+        2.0
+      ]
+    },
+    {
+      "frame": 542,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.8025112428547492,
+          "candidate_envelope_tau": 0.8025112428547492,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 1.1222585778639176,
+          "candidate_envelope_tau": 1.1222585778639176,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 0.5967878669588763,
+          "candidate_envelope_tau": 0.5967878669588763,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.0893241160646418,
+          "candidate_envelope_tau": 0.0893241160646418,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.0008005425081809936,
+          "candidate_envelope_tau": 0.0008005425081809936,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8421258090292046,
+          "candidate_envelope_tau": 0.8421258090292046,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.4209567066399022,
+          "candidate_envelope_tau": 0.4209567066399022,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.11127088968574095,
+          "candidate_envelope_tau": 0.11127088968574095,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.033713275998683526,
+          "candidate_envelope_tau": 0.033713275998683526,
+          "candidate_over_baseline": 1.0,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        5.152667589218461,
+        1.7025907936971938,
+        1.117481444494445,
+        0.971521820925271
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            1.97,
+            -1.18,
+            0.76
+          ],
+          "sigma_m": [
+            0.97,
+            0.85,
+            0.62
+          ],
+          "peak_per_m": 0.64
+        },
+        {
+          "center_world_m": [
+            2.13,
+            -1.7999999999999998,
+            0.35
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.2944
+        },
+        {
+          "center_world_m": [
+            1.49,
+            -1.0799999999999998,
+            0.94
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.5247999999999999
+        },
+        {
+          "center_world_m": [
+            2.5300000000000002,
+            -1.46,
+            0.64
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.4608
+        }
+      ],
+      "height_full_clear_m": [
+        1.1,
+        2.0
+      ]
+    },
+    {
+      "frame": 546,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.7993201247001029,
+          "candidate_envelope_tau": 0.730947088324853,
+          "candidate_over_baseline": 0.9144610097226029,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 1.024596282511303,
+          "candidate_envelope_tau": 0.8970589559601891,
+          "candidate_over_baseline": 0.8755243126214378,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 0.7297323122523763,
+          "candidate_envelope_tau": 0.7486199872491746,
+          "candidate_over_baseline": 1.0258830185804708,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.122178781344496,
+          "candidate_envelope_tau": 0.15250282515246533,
+          "candidate_over_baseline": 1.2481940274266403,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.001090187564466759,
+          "candidate_envelope_tau": 0.001961891783735249,
+          "candidate_over_baseline": 1.7995910499078795,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8678859675747564,
+          "candidate_envelope_tau": 0.8184440270130884,
+          "candidate_over_baseline": 0.943031754851585,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.4712408393561533,
+          "candidate_envelope_tau": 0.4814526923583781,
+          "candidate_over_baseline": 1.0216701358400453,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.13503154848397683,
+          "candidate_envelope_tau": 0.15813722051921816,
+          "candidate_over_baseline": 1.1711131383343583,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.04233886004872013,
+          "candidate_envelope_tau": 0.05794598933551379,
+          "candidate_over_baseline": 1.368624220605709,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        5.050637934942653,
+        1.3259790433815395,
+        0.9698738923935325,
+        0.9396715471685182
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            2.2260238143700386,
+            -1.13,
+            0.8608080602483209
+          ],
+          "sigma_m": [
+            1.0150000000000001,
+            0.865,
+            0.65
+          ],
+          "peak_per_m": 0.5619283294415084
+        },
+        {
+          "center_world_m": [
+            2.3860238143700387,
+            -1.75,
+            0.38500915937309177
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.2292789505362216
+        },
+        {
+          "center_world_m": [
+            1.7460238143700384,
+            -1.0299999999999998,
+            1.045009159373092
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.4554794365810662
+        },
+        {
+          "center_world_m": [
+            2.7860238143700387,
+            -1.41,
+            0.7548117239975576
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.4456931791021083
+        }
+      ],
+      "height_full_clear_m": [
+        1.1280073274984734,
+        2.0490128231223284
+      ]
+    },
+    {
+      "frame": 550,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.7603106589909916,
+          "candidate_envelope_tau": 0.5758301332802012,
+          "candidate_over_baseline": 0.7573616474670833,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 0.9099016543687238,
+          "candidate_envelope_tau": 0.610961607499162,
+          "candidate_over_baseline": 0.6714589478607311,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 0.8289621447705662,
+          "candidate_envelope_tau": 0.8738882323505828,
+          "candidate_over_baseline": 1.0541955840365316,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.15286702005012076,
+          "candidate_envelope_tau": 0.2785346861064371,
+          "candidate_over_baseline": 1.8220717981884744,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.001363031396656423,
+          "candidate_envelope_tau": 0.006444994035153897,
+          "candidate_over_baseline": 4.728426689923472,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8486532214934153,
+          "candidate_envelope_tau": 0.7043048272305394,
+          "candidate_over_baseline": 0.8299088595824109,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.4942324796209303,
+          "candidate_envelope_tau": 0.5136082381636397,
+          "candidate_over_baseline": 1.0392037337521207,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.151714461622087,
+          "candidate_envelope_tau": 0.22889529411888315,
+          "candidate_over_baseline": 1.5087242947811377,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.04897680015657352,
+          "candidate_envelope_tau": 0.1099930272121441,
+          "candidate_over_baseline": 2.245818976750386,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        4.950628603183557,
+        1.0326735173218151,
+        0.8417637463073396,
+        0.9088654495862275
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            2.596356604925707,
+            -1.08,
+            1.0003053124363932
+          ],
+          "sigma_m": [
+            1.06,
+            0.88,
+            0.68
+          ],
+          "peak_per_m": 0.49555640540841095
+        },
+        {
+          "center_world_m": [
+            2.756356604925707,
+            -1.7000000000000002,
+            0.46398330958681044
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.17856262621939928
+        },
+        {
+          "center_world_m": [
+            2.116356604925707,
+            -0.9800000000000001,
+            1.1939833095868106
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.3953153909074038
+        },
+        {
+          "center_world_m": [
+            3.156356604925707,
+            -1.36,
+            0.9258986362711175
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.43108161870256945
+        }
+      ],
+      "height_full_clear_m": [
+        1.1911866476694484,
+        2.1595766334215347
+      ]
+    },
+    {
+      "frame": 554,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.7702935579965595,
+          "candidate_envelope_tau": 0.41341010838581804,
+          "candidate_over_baseline": 0.5366916341103095,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 0.8811757430599454,
+          "candidate_envelope_tau": 0.3948178779995237,
+          "candidate_over_baseline": 0.4480580418935394,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 0.949340188792485,
+          "candidate_envelope_tau": 0.8714254888780568,
+          "candidate_over_baseline": 0.9179275239432011,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.18471880813005087,
+          "candidate_envelope_tau": 0.39047922277843694,
+          "candidate_over_baseline": 2.1139115541689772,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.0016349767343400783,
+          "candidate_envelope_tau": 0.013528266337509646,
+          "candidate_over_baseline": 8.27428675489381,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8778037927619311,
+          "candidate_envelope_tau": 0.5523896075152095,
+          "candidate_over_baseline": 0.6292859658046874,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.5329022225072999,
+          "candidate_envelope_tau": 0.47114703084217374,
+          "candidate_over_baseline": 0.8841153422581566,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.1696419981036692,
+          "candidate_envelope_tau": 0.2629337770036991,
+          "candidate_over_baseline": 1.5499332709051135,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.055442178512252686,
+          "candidate_envelope_tau": 0.15133787450955463,
+          "candidate_over_baseline": 2.729652379660894,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        4.852599588874998,
+        0.8042469439473316,
+        0.7305756038537247,
+        0.879069296011616
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            2.9388348372797792,
+            -1.0355555555555556,
+            1.127434697062216
+          ],
+          "sigma_m": [
+            1.077777777777778,
+            0.888888888888889,
+            0.6933333333333334
+          ],
+          "peak_per_m": 0.4638588766743556
+        },
+        {
+          "center_world_m": [
+            3.0988348372797794,
+            -1.6555555555555554,
+            0.5478424587828211
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.13906471312695473
+        },
+        {
+          "center_world_m": [
+            2.4588348372797793,
+            -0.9355555555555556,
+            1.3311757921161544
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.34309838323614383
+        },
+        {
+          "center_world_m": [
+            3.4988348372797793,
+            -1.3155555555555556,
+            1.0865716805753445
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.41694908223097016
+        }
+      ],
+      "height_full_clear_m": [
+        1.258273967026257,
+        2.2769794422959495
+      ]
+    },
+    {
+      "frame": 558,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.7660002554682379,
+          "candidate_envelope_tau": 0.29733556947010087,
+          "candidate_over_baseline": 0.38816641032103394,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 0.8405166320166237,
+          "candidate_envelope_tau": 0.2656374159158485,
+          "candidate_over_baseline": 0.316040641906768,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 1.0594198561041681,
+          "candidate_envelope_tau": 0.7782697112849524,
+          "candidate_over_baseline": 0.7346187696980719,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.21684712091009523,
+          "candidate_envelope_tau": 0.4228682271266374,
+          "candidate_over_baseline": 1.9500753588605795,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.0019038609146784988,
+          "candidate_envelope_tau": 0.01724304189694386,
+          "candidate_over_baseline": 9.056881079916312,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8881156412592746,
+          "candidate_envelope_tau": 0.41891491041326234,
+          "candidate_over_baseline": 0.4716895986870309,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.5604668395811553,
+          "candidate_envelope_tau": 0.3902918252586748,
+          "candidate_over_baseline": 0.6963691653021709,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.18460624302925618,
+          "candidate_envelope_tau": 0.2470716118290096,
+          "candidate_over_baseline": 1.3383708360819302,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.06103164624601766,
+          "candidate_envelope_tau": 0.15563294702569122,
+          "candidate_over_baseline": 2.550036851346548,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        4.75651167910418,
+        0.6263481497289661,
+        0.6340742462331683,
+        0.8502499765418173
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            3.1924060881561394,
+            -0.991111111111111,
+            1.2244724879571205
+          ],
+          "sigma_m": [
+            1.0955555555555556,
+            0.8977777777777778,
+            0.7066666666666667
+          ],
+          "peak_per_m": 0.4345111264847048
+        },
+        {
+          "center_world_m": [
+            3.3524060881561395,
+            -1.6111111111111112,
+            0.5975066151027886
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.10830370748087262
+        },
+        {
+          "center_world_m": [
+            2.7124060881561394,
+            -0.8911111111111111,
+            1.434173281769455
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.29777869338466756
+        },
+        {
+          "center_world_m": [
+            3.7524060881561394,
+            -1.271111111111111,
+            1.203475133998236
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.40327986541499017
+        }
+      ],
+      "height_full_clear_m": [
+        1.298005292082231,
+        2.346509261143904
+      ]
+    },
+    {
+      "frame": 559,
+      "witnesses": {
+        "left_road_mid": {
+          "baseline_envelope_tau": 0.7628776912110827,
+          "candidate_envelope_tau": 0.28108173287073757,
+          "candidate_over_baseline": 0.36844927582626646,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "left_road_low": {
+          "baseline_envelope_tau": 0.8288370581004145,
+          "candidate_envelope_tau": 0.24871296488676503,
+          "candidate_over_baseline": 0.3000746195600646,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_middle": {
+          "baseline_envelope_tau": 1.0847968263390735,
+          "candidate_envelope_tau": 0.756677186418512,
+          "candidate_over_baseline": 0.6975289455557445,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "right_upper": {
+          "baseline_envelope_tau": 0.22477082408486915,
+          "candidate_envelope_tau": 0.41909952934857614,
+          "candidate_over_baseline": 1.8645637442265737,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "upper_sky": {
+          "baseline_envelope_tau": 0.0019692346865081882,
+          "candidate_envelope_tau": 0.017120987901431357,
+          "candidate_over_baseline": 8.694234373755616,
+          "ray_end_kind": "FIELD_FAR_OR_GROUND"
+        },
+        "actor_lower_torso": {
+          "baseline_envelope_tau": 0.8878671874085333,
+          "candidate_envelope_tau": 0.39750598476422294,
+          "candidate_over_baseline": 0.4477088357375223,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_chest": {
+          "baseline_envelope_tau": 0.5655311390128841,
+          "candidate_envelope_tau": 0.3741922679631069,
+          "candidate_over_baseline": 0.6616651889695183,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_face": {
+          "baseline_envelope_tau": 0.1878067119112068,
+          "candidate_envelope_tau": 0.23977665421519487,
+          "candidate_over_baseline": 1.2767203673133842,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        },
+        "actor_head_top": {
+          "baseline_envelope_tau": 0.0622616897337025,
+          "candidate_envelope_tau": 0.152172989785021,
+          "candidate_over_baseline": 2.444087053144161,
+          "ray_end_kind": "FUTURE_ACTOR_POINT"
+        }
+      },
+      "unbounded_individual_lobe_integral_m2": [
+        4.732788478134399,
+        0.5883996337244416,
+        0.6120104689768193,
+        0.8431940008026942
+      ],
+      "lobe_states": [
+        {
+          "center_world_m": [
+            3.23,
+            -0.98,
+            1.24
+          ],
+          "sigma_m": [
+            1.1,
+            0.9,
+            0.71
+          ],
+          "peak_per_m": 0.42751735465135277
+        },
+        {
+          "center_world_m": [
+            3.39,
+            -1.6,
+            0.6
+          ],
+          "sigma_m": [
+            1.2,
+            0.68,
+            0.45
+          ],
+          "peak_per_m": 0.1017419175586613
+        },
+        {
+          "center_world_m": [
+            2.75,
+            -0.88,
+            1.45
+          ],
+          "sigma_m": [
+            0.52,
+            0.65,
+            0.4
+          ],
+          "peak_per_m": 0.2874169371683302
+        },
+        {
+          "center_world_m": [
+            3.79,
+            -1.26,
+            1.22
+          ],
+          "sigma_m": [
+            0.67,
+            0.54,
+            0.37
+          ],
+          "peak_per_m": 0.39993316382727767
+        }
+      ],
+      "height_full_clear_m": [
+        1.3,
+        2.35
+      ]
+    }
+  ],
+  "affected_frames": [
+    543,
+    559
+  ],
+  "canaries": [
+    534,
+    546,
+    558
+  ],
+  "native_image_pass": false,
+  "native_motion_pass": false,
+  "local_Blender_executed": false,
+  "anchor_render_state_exact_range": [
+    534,
+    542
+  ],
+  "verified_integer_anchor_frames": [
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542
+  ],
+  "protected_shader_functions_AST_exact": [
+    "_smooth",
+    "envelope_density",
+    "_make_medium"
+  ],
+  "analytic_probe_camera_vs_native_matrix_max_component_error": 1.0000000028043132e-07,
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_native_run_id": 49168579622,
+  "baseline_native_module_sha256": "f1c11486651896964f3dd2784648f8d83a487dd84d5f23d96da1a47cfc1fb543",
+  "no_local_render": true
+}

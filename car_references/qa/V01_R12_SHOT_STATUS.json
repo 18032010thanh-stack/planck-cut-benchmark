@@ -1,7 +1,7 @@
 {
   "schema": "r12_v01_live_shot_gate",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
-  "checkpoint": "63856e4cb6cdb0300d149caf0297a987094b41bc",
+  "checkpoint": "eacd003392f800e54ec8855c2fa7242089518d54",
   "fps": 24,
   "frame_index": "zero_based",
   "scope": "Live unresolved defects; no current shot certified from static canaries",
@@ -180,16 +180,16 @@
       "proposed_fix": "Giải joint car root/yaw, camera lens/aim/track, đường/vạch; bánh/blur/sky theo source.",
       "required_review": "144–185; 156–181; F149/166/179/185",
       "acceptance": "Xe lớn/nhỏ và góc nhìn đúng nhịp, road parallax, không jitter/warp.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12B physical rear-axle/camera solve and curvature steering awaiting156/166/181 plus144–185 motion."
+        "R12B actual F181 has improved rigid car placement, but broad cloud masses/bank, front fascia trim shading, vehicle profile and skyline differ. R12E front normals and R12G broken sky are pending; full144–185 motion is unreviewed."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "585bdff6b1b0467f7aed77368e7ad7218c83f745"
     },
     {
       "id": "V01_S09",
@@ -264,16 +264,16 @@
       "proposed_fix": "Bare metal, hốc trống/strut/disc/block; wheel roll theo translation, grips trên lốp.",
       "required_review": "234–246; F237/242/246",
       "acceptance": "Bánh đứng/lăn trên sàn, đúng hướng; không tự lắp bánh cuối cảnh.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12B grounded rolling wheel and R12D shared fixture changes need same-frame242 and full234–246 native review; no hand anatomy pass."
+        "R12B F237/242/246 are native720x1280 and integrity-verified. Grounded detached wheel/contact candidate preserved; source body/fender/garage texture differ and continuous234–246 movement is not yet reviewed."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "585bdff6b1b0467f7aed77368e7ad7218c83f745"
     },
     {
       "id": "V01_S13",
@@ -413,16 +413,16 @@
       "proposed_fix": "Giữ R11 daylight; cabin geometry/material, cash bundle và aperture/seat/wheel.",
       "required_review": "393–422; F393/400/410/422; board 02",
       "acceptance": "Cabin sáng/depth hợp lý, money clears đúng, anchor ngồi/cầm tiền đúng.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12A matte overhead/warm headliner pending410; money clears401; native seat/rim/sill geometry is candidate, actor envelope unapproved."
+        "R12A actual410 exposes red outer frame paint inside cabin; R12G native source-derived upper trim candidate awaits410 and continuous393–422."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "2ca505e9ae1e5eea2ce8c9480e68002bca0c927a"
     },
     {
       "id": "V01_S20",
@@ -455,16 +455,16 @@
       "proposed_fix": "Cùng geometry cabin S19, hình dạng phụ kiện theo adjacent source, driver/outside depth.",
       "required_review": "456–474; F456/466/474; board 02",
       "acceptance": "Đúng khoảng ngồi và occlusion, không cháy/đen đặc, giữ camera hợp lý.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12A overhead materials pending456; roof/window/wheel depth and whole456–474 motion pending."
+        "R12A actual456 exposes red outer frame paint inside cabin; R12G trim candidate awaits456 and continuous456–474."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "2ca505e9ae1e5eea2ce8c9480e68002bca0c927a"
     },
     {
       "id": "V01_S22",
@@ -497,16 +497,16 @@
       "proposed_fix": "Thay morphology, giữ emitter history/world, car pose/road/light; kiểm VDB portability.",
       "required_review": "500–533; 509–533; F500/512/515/522/530/533; boards 04/07/12",
       "acceptance": "Khói cụm mềm, khoảng hở/depth, không tube/blanket/flicker; xe/bánh/path đúng.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12A deterministic birth-eddy VDB pending515/522/530; continuous500–533 and van/path/depth contact pending."
+        "R12A515/522/530 verified. Overfilled old smoke strongest atF530; some gray foreground rays have near-zero extinction, so road material/lighting is a separate unresolved issue. Body/perspective and context also differ."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "2ca505e9ae1e5eea2ce8c9480e68002bca0c927a"
     },
     {
       "id": "V01_S24",
@@ -518,16 +518,16 @@
       "proposed_fix": "Preimpact/flash/dust tách; proxy seller, hai wheel IDs, door/hood/plate deterministic, ground support.",
       "required_review": "534–559; 558–606; 574–622; F534/546/558/560/572/578/582/588/590/596/606/622; boards 05/06/08/11/13",
       "acceptance": "Hiệu ứng đúng mốc, mảnh/khói depth đúng, không xuyên/nổi/đổi ID; phần bị che được xác minh.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
-      "tech_pass": null,
-      "visual_pass": null,
+      "status": "ACTUAL_CANARY_REVIEWED_DEFECTS_OPEN",
+      "tech_pass": true,
+      "visual_pass": false,
       "motion_pass": null,
-      "environment_pass": null,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "R12A preimpact eddies pending534/546/558; original560impact and late debris preserved, all534–622 motion pending. Registry ranges now match native poses."
+        "R12A534/546/558 verified. F558 left haze persists too strongly. Source static background points exhibit zoom-out, while current camera pushes in; coupled camera/haze canary required."
       ],
-      "last_verified_commit": null
+      "last_verified_commit": "2ca505e9ae1e5eea2ce8c9480e68002bca0c927a"
     }
   ],
   "candidate_head": "748de6502c99b92815a83b824f599c10f28b01de",

@@ -1,0 +1,47 @@
+{
+  "status": "NUMERIC_MASK_DIAGNOSTIC_ONLY_NOT_NATIVE",
+  "source_projection": "https://github.com/blender/blender/blob/main/intern/cycles/kernel/camera/projection.h",
+  "actual_camera_run": 49169402157,
+  "actual_camera_frame": 181,
+  "samples": [
+    {
+      "name": "R12B Kloofendal",
+      "upper_image_sample": [
+        0,
+        1080
+      ],
+      "mask_mean": 0.48855698108673096,
+      "opaque_fraction": 0.4387928669410151,
+      "components_above100pixels": 5,
+      "largest_component_fraction": 0.42068587105624144,
+      "sat_percentiles": [
+        0.20401304960250854,
+        0.2973594218492508,
+        0.6765529215335847
+      ]
+    },
+    {
+      "name": "R12G Cloud Layers",
+      "upper_image_sample": [
+        0,
+        1080
+      ],
+      "mask_mean": 0.22408327460289001,
+      "opaque_fraction": 0.07849108367626886,
+      "components_above100pixels": 7,
+      "largest_component_fraction": 0.11691358024691358,
+      "sat_percentiles": [
+        0.2756058067083359,
+        0.44879087805747986,
+        0.6254162132740021
+      ]
+    }
+  ],
+  "physical_lights_camera_geometry_exposure_unchanged": true,
+  "source_asset_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+  "limitations": [
+    "Background ray sampling only; not a Blender render, colour prediction or image-fidelity score.",
+    "Masks are licensed photograph structure, not extracted reference texture.",
+    "NativeF166/F181 and full144\u2013185 motion required."
+  ]
+}
