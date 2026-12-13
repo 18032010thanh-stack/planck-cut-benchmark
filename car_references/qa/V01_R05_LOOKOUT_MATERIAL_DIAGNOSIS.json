@@ -1,0 +1,100 @@
+{
+  "scope": "Read-only material diagnosis; R05 Video01 lookout frames0,28,52; no Blender executed",
+  "source_commit": "1ebc4badcd81b0b4366c2b117ac2fb22b752d05f",
+  "run_id": "49137133288",
+  "run_attempt": 1,
+  "actual_pixel_observations": [
+    {
+      "frame": 0,
+      "roi_at_720x1280": [
+        380,
+        1170,
+        690,
+        1260
+      ],
+      "source_median_srgb": [
+        126,
+        94,
+        67
+      ],
+      "R05_median_srgb": [
+        52,
+        31,
+        17
+      ],
+      "source_display_luma_p50": 99.07,
+      "R05_display_luma_p50": 34.31
+    },
+    {
+      "frame": 28,
+      "roi_at_720x1280": [
+        430,
+        1080,
+        690,
+        1250
+      ],
+      "source_median_srgb": [
+        83,
+        61,
+        41
+      ],
+      "R05_median_srgb": [
+        65,
+        46,
+        33
+      ],
+      "source_display_luma_p50": 64.02,
+      "R05_display_luma_p50": 49.1
+    },
+    {
+      "frame": 52,
+      "roi_at_720x1280": [
+        20,
+        1130,
+        280,
+        1250
+      ],
+      "source_median_srgb": [
+        155,
+        111,
+        77
+      ],
+      "R05_median_srgb": [
+        72,
+        52.5,
+        39
+      ],
+      "source_display_luma_p50": 118.04,
+      "R05_display_luma_p50": 55.82
+    }
+  ],
+  "locked_maps": {
+    "diff_sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+    "rough_sha256": "cb539b0f8fdc8c63241683e01c923eb040fa701ec4c60cff27b674294746ae67",
+    "disp_sha256": "42d7bc227614d6a12a7d0d4f009bd17db478965957b9b23b87daceaa10eb1d08",
+    "all_checked_locally": true
+  },
+  "confirmed_causes": [
+    "The world-origin Empty and Object coordinates with 1/3.8 scale produce metre-based mapping. The large ground-box dimensions do not normalize or shrink the texture; not a UV/origin bug.",
+    "ground() overwrites the dark-asphalt ColorRamp with extremely chromatic, low-reflectance endpoints. For median source linear luminance0.14043, ramp gives linear RGB0.09748/0.03940/0.01195, luminance0.04977. Direct source diffuse median channel values are approximately0.168/0.138/0.089. This removes around65% of median reflectance and most blue/green before warm lighting.",
+    "Roughness map median0.51765 is forced to0.88212; p1..p99 become0.87365..0.89294. The result is a near-uniform matte response, so the reference broad low-angle specular patch is absent. R03 high-HDR sun cause has already been isolated from lighting, so the extreme roughness is an overcorrection.",
+    "Reference F52 ground retains broad mottles with weak pixel-scale detail. Source highpass variance at radius1/radius16 is0.970/38.160=.025; R05 is7.882/38.356=.205. Current diffuse/bump grain is materially too fine/strong at these projected positions. Absolute source feature scale is partly confounded by focus/compression; do not prescribe a world tile multiplier from this alone."
+  ],
+  "recommended_single_method": {
+    "scope": "Separate lookout concrete material used by ground(); leave global exposure, car, other locations unchanged",
+    "base_color": "Use the licensed diffuse RGB as albedo, no grayscale orange ramp. Start gain1.0; retain sRGB decoding. Warmth comes from existing sun and original map.",
+    "mapping": "Keep metre-based world coordinates and3.8m tile initially. Use a derived512px filtered copy of the2048px diffuse only for broad mottles, retaining original2048 source unchanged and recording derivative/source hashes. This is a candidate to be tested, not a verified exact texture match.",
+    "roughness": "Use locked source roughness as Non-Color, clamped0.45..0.70; median remains0.518. No metal/coat. Restore source-scale variation instead of forcing0.88.",
+    "bump": "Keep original locked displacement as Non-Color, reduce to Strength0.15 and Distance0.0015m as a bounded candidate to remove coarse grain sparkle.",
+    "seams": "Reference-visible concrete slab joints are separate native geometry/edge detail, absent from current continuous asphalt box; need native ground-plane joints after material passes. Do not fake joints in reference textures.",
+    "verification": "Actual GitHub canary at frames0 and52 plus28 under unchanged camera/light/exposure. Compare same unoccluded ROI, broad highlight, texture frequency and contact shadow. If material improves but relative frame brightness remains wrong, inspect directional shadow geometry rather than per-frame albedo."
+  },
+  "limitations": [
+    "Pixel display luminance is evidence of mismatch, not an inverse rendering estimate of albedo.",
+    "No raw lighting/diffuse passes or new material render have been generated.",
+    "Source F28 has dust/motion/focus effects; F52 is the stronger frequency target.",
+    "No visual/material PASS claimed."
+  ],
+  "production_files_modified": false,
+  "blender_executed_locally": false
+}

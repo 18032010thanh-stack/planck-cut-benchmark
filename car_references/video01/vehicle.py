@@ -18,7 +18,7 @@ import struct
 
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 ASSET_PATH = Path(__file__).resolve().parents[1] / "assets" / "road-bmw-m3-e46.glb"
@@ -1663,7 +1663,211 @@ def _repair_support(root, side):
     return obj
 
 
-def _clean_splitter(root):
+CLEAN_HALO_SOURCE_FITS = [{'center': [0.5871567111874195, -1.9078349434335353, 0.632133445411818],
+  'normal': [0.18864688413442143, -0.9820443687209189, 0.0011004407780272874]},
+ {'center': [-0.5874484922340882, -1.9073313285014322, 0.6322356414876611],
+  'normal': [-0.17744116173581173, -0.9841245717319778, 0.003668982855827591]},
+ {'center': [0.43555617784335476, -1.9866225237202775, 0.636582491291962],
+  'normal': [0.17685830715117937, -0.9842232124246433, 0.005080090169835739]},
+ {'center': [-0.4352783259488779, -1.9863164303392502, 0.6368903818924677],
+  'normal': [-0.17943194125307288, -0.9837689206203392, 0.001699788118106332]}]
+
+
+def _clean_intake_position(point):
+    """Bounded reference mouth profile inside the original bumper island.
+
+    F270 shows a shorter opening with straighter lower corners than the stock
+    M3 U-shaped mouth. Keep the outer bumper bounds and all other panels fixed.
+    The existing grille behind it already spans the corrected visible opening.
+    """
+    x,y,z=point
+    def smooth(a):
+        a=max(0.,min(1.,a));return a*a*(3.-2.*a)
+    wx=1.-smooth((abs(x)-.34)/.36)
+    wy=1.-smooth((y+2.08)/.08)
+    wz=smooth((z-.180)/.025)*(1.-smooth((z-.420)/.060))
+    weight=wx*wy*wz
+    if not weight:return (x,y,z)
+    # A single projective map preserves straight edges through the actual
+    # lower mouth triangles. Independent curved displacements folded two
+    # long narrow source triangles and were rejected by the numeric audit.
+    denominator=.548+1.2*z
+    target_x=x/denominator
+    target_z=(-.06724+1.204*z)/denominator
+    return (x+(target_x-x)*weight,y,z+(target_z-z)*weight)
+
+
+def _clean_intake_jacobian(point):
+    h=1e-5;columns=[]
+    for axis in range(3):
+        a=list(point);b=list(point);a[axis]+=h;b[axis]-=h
+        pa,pb=_clean_intake_position(a),_clean_intake_position(b)
+        columns.append([(u-v)/(2*h) for u,v in zip(pa,pb)])
+    return Matrix(columns).transposed()
+
+
+def _adapt_clean_front_intake(obj):
+    """Change only the source 553-vertex bumper island, with normal transport."""
+    mesh=obj.data;mesh.update()
+    original=[v.co.copy() for v in mesh.vertices]
+    normals=[Vector(n.vector) for n in mesh.corner_normals]
+    topology=hashlib.sha256(b''.join(struct.pack('<I',loop.vertex_index) for loop in mesh.loops)).hexdigest()
+    adjacent=[set() for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a,b=edge.vertices;adjacent[a].add(b);adjacent[b].add(a)
+    chosen=set();seen=set()
+    for start in range(len(mesh.vertices)):
+        if start in seen:continue
+        stack=[start];seen.add(start);ids=[]
+        while stack:
+            i=stack.pop();ids.append(i)
+            for other in adjacent[i]:
+                if other not in seen:seen.add(other);stack.append(other)
+        if len(ids)<300:continue
+        points=[obj.matrix_world@original[i] for i in ids]
+        lo=[min(p[k] for p in points) for k in range(3)]
+        hi=[max(p[k] for p in points) for k in range(3)]
+        if lo[1]<-2.15 and hi[1]<-1.7 and hi[2]<.56:chosen.update(ids)
+    if len(chosen)!=553:raise RuntimeError('Clean front bumper source island differs from audited original')
+    opposed_before=0
+    for poly in mesh.polygons:
+        if not any(i in chosen for i in poly.vertices):continue
+        avg=sum((normals[li] for li in poly.loop_indices),Vector())
+        if avg.length>1e-8 and avg.normalized().dot(poly.normal)<-.25:opposed_before+=1
+    before=[obj.matrix_world@original[i] for i in sorted(chosen)]
+    inverse=obj.matrix_world.inverted()
+    changed=set();determinants=[]
+    for i in chosen:
+        point=obj.matrix_world@original[i];target=Vector(_clean_intake_position(point))
+        if (target-point).length<=1e-10:continue
+        jacobian=_clean_intake_jacobian(point);determinants.append(jacobian.determinant())
+        if jacobian.determinant()<=.1:raise RuntimeError('Clean intake map folded the source surface')
+        mesh.vertices[i].co=inverse@target;changed.add(i)
+    # Transport each source corner normal through its actual triangle's affine
+    # edge map. A nonlinear map's derivative at an isolated vertex is not the
+    # secant map of a long narrow source triangle and can oppose that face.
+    # This keeps all unrelated body/hood/fender normals untouched.
+    for poly in mesh.polygons:
+        vertices=list(poly.vertices)
+        if not any(i in changed for i in vertices):continue
+        if len(vertices)!=3:raise RuntimeError('Expected original triangulated bumper faces')
+        old_points=[original[i] for i in vertices]
+        new_points=[mesh.vertices[i].co.copy() for i in vertices]
+        old_edges=[old_points[1]-old_points[0],old_points[2]-old_points[0]]
+        new_edges=[new_points[1]-new_points[0],new_points[2]-new_points[0]]
+        old_cross=old_edges[0].cross(old_edges[1]);new_cross=new_edges[0].cross(new_edges[1])
+        if old_cross.length<1e-12 or new_cross.length<1e-12:continue
+        old_basis=Matrix((*old_edges,old_cross.normalized())).transposed()
+        new_basis=Matrix((*new_edges,new_cross.normalized())).transposed()
+        normal_map=new_basis.inverted().transposed()@old_basis.transposed()
+        for li in poly.loop_indices:normals[li]=(normal_map@normals[li]).normalized()
+    mesh.update();mesh.normals_split_custom_set(normals);mesh.update()
+    actual_normals=[Vector(n.vector) for n in mesh.corner_normals]
+    opposed_after=0;unaffected_normal_error=0.
+    for poly in mesh.polygons:
+        if any(i in chosen for i in poly.vertices):
+            avg=sum((actual_normals[li] for li in poly.loop_indices),Vector())
+            if avg.length>1e-8 and avg.normalized().dot(poly.normal)<-.25:opposed_after+=1
+        else:
+            for li in poly.loop_indices:unaffected_normal_error=max(unaffected_normal_error,(actual_normals[li]-normals[li]).length)
+    if opposed_after>opposed_before:raise RuntimeError('Clean intake introduced an opposed surface normal')
+    unmodified=[i for i in range(len(original)) if i not in changed]
+    before_rest=hashlib.sha256(b''.join(struct.pack('<3f',*original[i]) for i in unmodified)).hexdigest()
+    after_rest=hashlib.sha256(b''.join(struct.pack('<3f',*mesh.vertices[i].co) for i in unmodified)).hexdigest()
+    after_topology=hashlib.sha256(b''.join(struct.pack('<I',loop.vertex_index) for loop in mesh.loops)).hexdigest()
+    if before_rest!=after_rest or topology!=after_topology:raise RuntimeError('Clean intake map changed unrelated geometry or topology')
+    after=[obj.matrix_world@mesh.vertices[i].co for i in sorted(chosen)]
+    bounds=lambda points:[[min(p[k] for p in points) for k in range(3)],[max(p[k] for p in points) for k in range(3)]]
+    # The stays attach to the actual reshaped upper intake surface, not a
+    # convenient floating point beside the fog-light recess.
+    stay_anchors={}
+    for side,label in [(-1,'right'),(1,'left')]:
+        target=Vector((side*.336,-2.213,.407))
+        i=min(chosen,key=lambda i:((obj.matrix_world@original[i])-target).length_squared)
+        stay_anchors[label]=list(obj.matrix_world@mesh.vertices[i].co)
+    record={'source_island_vertices':len(chosen),'modified_vertices':len(changed),
+            'source_bounds':bounds(before),'adapted_bounds':bounds(after),
+            'source_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in before)).hexdigest(),
+            'adapted_component_sha256':hashlib.sha256(b''.join(struct.pack('<3f',*p) for p in after)).hexdigest(),
+            'unchanged_other_geometry_sha256':before_rest,'topology_sha256':topology,
+            'minimum_map_jacobian_determinant':min(determinants),'stay_top_anchors':stay_anchors,
+            'opposed_faces_before':opposed_before,'opposed_faces_after':opposed_after,
+            'unaffected_panel_normal_max_vector_error':unaffected_normal_error,
+            'normal_method':'Exact triangle affine tangent-map inverse transpose on changed bumper corners only; hood/fender normals retained',
+            'source_author':AUTHOR,'source_license':'CC-BY-4.0',
+            'status':'CANDIDATE_PENDING_ACTUAL_F101_F258_F270_GITHUB_QA'}
+    obj['clean_intake_derivation']=json.dumps(record,sort_keys=True)
+    return record
+
+
+def _clean_front_optics(imported,root):
+    """Use the actual source reflector/cover surfaces; retain lamp housings."""
+    def make(name,color,metal,rough):
+        mat=bpy.data.materials.new(name);_set(mat,'Base Color',(*color,1));_set(mat,'Metallic',metal);_set(mat,'Roughness',rough)
+        mat['source_license']='CC-BY-4.0';mat['source_author']=AUTHOR;return mat
+    bowl=make('V01 clean dark headlamp bowls',(.018,.015,.011),.24,.32)
+    frame=make('V01 clean black chrome lamp frame',(.025,.024,.020),.62,.27)
+    kidney=make('V01 clean black chrome kidney surrounds',(.010,.011,.012),.65,.24)
+    halo=make('V01 thin warm halo tube',(.28,.16,.025),0,.40)
+    _set(halo,'Emission Color',(1,.68,.14,1));_set(halo,'Emission Strength',1.8)
+    fog=make('V01 opaque warm fog lamp disk',(.45,.32,.08),0,.38)
+    _set(fog,'Emission Color',(1,.80,.24,1));_set(fog,'Emission Strength',2.5)
+    _set(fog,'Transmission Weight',0);_set(fog,'Alpha',1)
+    counts={};geometry_hashes={};hidden_halo=None
+    for obj in imported:
+        if obj.type!='MESH':continue
+        source=obj.get('sourcePart','');mesh=obj.data
+        if '/angel-eyes-01_' in source:
+            hidden_halo=obj;obj.hide_render=True;obj['replacement']='Source-centred thin annuli, clean state only';continue
+        candidates=[]
+        if '/headlight-bg_' in source:candidates=[(bowl,lambda p:p.z>.53 and p.y<-1.70)]
+        elif '/headlight-frame-inside_' in source:candidates=[(frame,lambda p:p.z>.53 and p.y<-1.70)]
+        elif '/fog-light-bg_' in source:candidates=[(bowl,lambda p:p.z>.53 and p.y<-1.70)]
+        elif '/fog-light-frame_' in source:candidates=[(frame,lambda p:p.z>.53 and p.y<-1.70)]
+        elif '/front-grill.001_' in source:candidates=[(kidney,lambda p:abs(p.x)<.32 and p.y<-2.04 and .50<p.z<.75)]
+        elif '/fog-light-cover_' in source:candidates=[(fog,lambda p:p.z<.43 and p.y<-1.90)]
+        if not candidates:continue
+        before=_position_hash(mesh)
+        for mat,predicate in candidates:
+            slot=len(mesh.materials);mesh.materials.append(mat);number=0
+            for poly in mesh.polygons:
+                if predicate(obj.matrix_world@poly.center):poly.material_index=slot;number+=1
+            counts[obj.name+':'+mat.name]=number
+        if _position_hash(mesh)!=before:raise RuntimeError('Front optics material change moved source geometry')
+        geometry_hashes[obj.name]=before
+    if hidden_halo is None:raise RuntimeError('Missing actual source angel-eye geometry')
+    # Centres/planes are fitted to the four original source annuli. The source
+    # 9-11mm radial bands read as white blocks in R05; thin 3mm warm bands retain
+    # the original outer radii. The two outboard projectors show a second ring
+    # in reference F101/F258/F270, added in that same physical source plane.
+    source_rings=CLEAN_HALO_SOURCE_FITS
+    vertices=[];faces=[];ring_records=[]
+    for source in source_rings:
+        center=Vector(source['center']);normal=Vector(source['normal']).normalized()
+        a=normal.cross(Vector((0,0,1))).normalized();b=normal.cross(a).normalized()
+        outer=abs(center.x)>.52
+        radii=[(.0505 if outer else .0485,.0015)]
+        if outer:radii.append((.0330,.00115))
+        for radius,half_width in radii:
+            start=len(vertices);count=96
+            for radial in (radius-half_width,radius+half_width):
+                vertices.extend(tuple(center+normal*.0003+radial*(math.cos(i*math.tau/count)*a+math.sin(i*math.tau/count)*b)) for i in range(count))
+            for i in range(count):
+                k=(i+1)%count;faces.append((start+i,start+count+i,start+count+k,start+k))
+            ring_records.append({'source_center':list(center),'source_plane_normal':list(normal),'radius':radius,'band_width':2*half_width,'outer_projector':outer})
+    mesh=bpy.data.meshes.new('V01 source-aligned thin halo mesh');mesh.from_pydata(vertices,[],faces);mesh.materials.append(halo);mesh.update()
+    ob=bpy.data.objects.new('V01 CLEAN SOURCE-ALIGNED WARM HALOS',mesh);bpy.context.scene.collection.objects.link(ob);ob.parent=root
+    ob['derivation']='Original E46 lamp centre/plane, thinner annulus and observed outer projector second ring'
+    ob['asset_license']='CC-BY-4.0';ob['asset_author']=AUTHOR
+    for poly in mesh.polygons:poly.use_smooth=False
+    return [ob],{'source_surface_material_faces':counts,'unchanged_source_geometry_hashes':geometry_hashes,
+                 'source_halo_geometry_sha256':_position_hash(hidden_halo.data),'source_halo_hidden_clean_only':True,
+                 'thin_source_aligned_annuli':ring_records,'added_annulus_faces':len(faces),
+                 'housing_positions_unchanged':True,'fog_disk_alpha':1.,
+                 'status':'CANDIDATE_PENDING_ACTUAL_F101_F258_F270_GITHUB_QA'}
+
+
+def _clean_splitter(root, intake_record=None):
     """The visible thin front lip and two stays in clean-car F101."""
     carbon = bpy.data.materials.new('V01_AUTHORED_SPLITTER_GRAPHITE')
     _set(carbon, 'Base Color', (0.012, 0.014, 0.017, 1))
@@ -1673,11 +1877,11 @@ def _clean_splitter(root):
     _set(steel, 'Base Color', (0.22, 0.24, 0.27, 1))
     _set(steel, 'Metallic', 0.85)
     _set(steel, 'Roughness', 0.22)
-    outline = [(-.86,-1.98),(-.91,-2.12),(-.83,-2.28),(-.61,-2.32),
-               (0,-2.34),(.61,-2.32),(.83,-2.28),(.91,-2.12),(.86,-1.98),
+    outline = [(-.85,-1.98),(-.88,-2.12),(-.81,-2.25),(-.60,-2.275),
+               (0,-2.285),(.60,-2.275),(.81,-2.25),(.88,-2.12),(.85,-1.98),
                (.70,-2.08),(.55,-2.15),(-.55,-2.15),(-.70,-2.08)]
     n = len(outline)
-    vertices = [(x,y,z) for z in (.128,.150) for x,y in outline]
+    vertices = [(x,y,z) for z in (.128,.142) for x,y in outline]
     faces = [tuple(reversed(range(n))), tuple(range(n,2*n))]
     faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     mesh = bpy.data.meshes.new('V01_AUTHORED_SPLITTER_MESH')
@@ -1692,7 +1896,10 @@ def _clean_splitter(root):
     bevel.segments = 2
     objects = [lip]
     for side in (-1,1):
-        a, b = Vector((side*.43,-2.12,.43)), Vector((side*.47,-2.32,.150))
+        label='left' if side>0 else 'right'
+        if not intake_record:raise RuntimeError('Splitter stays require actual clean intake surface anchors')
+        a=Vector(intake_record['stay_top_anchors'][label])
+        b=Vector((a.x,-2.279,.142))
         axis = (b-a).normalized()
         tangent = axis.cross(Vector((0,0,1))).normalized()
         bitangent = axis.cross(tangent).normalized()
@@ -1712,7 +1919,10 @@ def _clean_splitter(root):
             poly.use_smooth = len(poly.vertices) == 4
         objects.append(rod)
     for obj in objects:
-        obj['derivation'] = 'Authored visible clean-car front lip/stays from F101; original body unchanged'
+        obj['derivation'] = 'F101/F270 thin front lip; shortened overhang and stays on actual corrected intake surface'
+    lip['outline_bounds_before_m']=[[-.91,-2.34,.128],[.91,-1.98,.150]]
+    lip['outline_bounds_after_m']=[[-.88,-2.285,.128],[.88,-1.98,.142]]
+    lip['status']='CANDIDATE_PENDING_F101_F258_F270_GITHUB_QA'
     return objects
 
 
@@ -1893,7 +2103,7 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
                    'source_sha256': digest, 'wheel_winding': [],
                    'rim_adaptations': [],
                    'panel_normals': [], 'headlamp_cover_faces': 0,
-                   'interior_lining': [], 'mirror_housings': [],
+                   'interior_lining': [], 'mirror_housings': [], 'clean_front_intake': None, 'clean_front_optics': None,
                    'motion_status': 'AXES_REPORTED_PENDING_ACTUAL_MOTION_QA'}
     for mat in materials:
         name = _source_material_name(mat)
@@ -1949,8 +2159,12 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
             diagnostics['interior_lining'].append(lining_record)
             if state == 'clean':
                 diagnostics['mirror_housings'].append(_reference_black_mirror_housings(obj))
+                diagnostics['clean_front_intake'] = _adapt_clean_front_intake(obj)
     if state == 'dirty':
         diagnostics['dirty_damage']['attached_trim'] = _deform_dirty_attachments(imported, dirty_panel_samples)
+    if state == 'clean':
+        optic_additions,diagnostics['clean_front_optics']=_clean_front_optics(imported,root)
+        imported.extend(optic_additions)
     imported.extend(interior_additions)
     imported.extend(dirty_additions)
     wheels = {}
@@ -2011,7 +2225,15 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
     detached = None
     support = None
     if state == 'clean':
-        imported.extend(_clean_splitter(root))
+        splitter_objects=_clean_splitter(root,diagnostics['clean_front_intake'])
+        imported.extend(splitter_objects)
+        diagnostics['clean_front_splitter']={
+            'old_bounds':[[-.91,-2.34,.128],[.91,-1.98,.150]],
+            'new_bounds':[[-.88,-2.285,.128],[.88,-1.98,.142]],
+            'mesh_sha256':_position_hash(splitter_objects[0].data),
+            'stay_top_anchors':diagnostics['clean_front_intake']['stay_top_anchors'],
+            'stay_bottom_anchors':{k:[v[0],-2.279,.142] for k,v in diagnostics['clean_front_intake']['stay_top_anchors'].items()},
+            'status':'CANDIDATE_PENDING_F101_F258_F270_GITHUB_QA'}
         plate_objects, plate_record = _rear_registration_plate(root)
         imported.extend(plate_objects)
         diagnostics['rear_plate'] = plate_record

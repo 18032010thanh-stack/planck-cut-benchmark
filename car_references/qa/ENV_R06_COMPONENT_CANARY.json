@@ -1,0 +1,54 @@
+{
+  "schema": "R06_COMPONENT_CANARY",
+  "stage": "ENVIRONMENT_GRAPHICS_ROUND1_REPAIR",
+  "expected_frames": [
+    0,
+    52,
+    69,
+    82,
+    101,
+    114,
+    258,
+    270,
+    300,
+    309,
+    329,
+    388,
+    410,
+    438,
+    466,
+    483
+  ],
+  "source_status": "PREPARED_PENDING_COMMIT_AND_GITHUB_RUN",
+  "render_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "chunk_size": 2,
+    "max_parallel": 8,
+    "threads": 4
+  },
+  "components": {
+    "lookout_material": "Licensed diffuse RGB, filtered derivative, physical roughness, original light/exposure unchanged",
+    "PWA_palm": "Source-derived broader cupped fans and layered skirt; source vertices/materials/UV preserved separately",
+    "clean_car": "Source-isolated central intake, lamp bowl/halo/fog and kidney finishes, bounded splitter/stay correction; vehicle body/rims/tire contact preserved",
+    "neon": "Native facade returns, continuous shop depth, dense stepped tower, fixed left foreground palm, physical camera DOF",
+    "coast": "Solar centres reconstructed from F300/F309/F316 and coherent SUN/sky/dusk; no reference pixels",
+    "props": "Bronze triple-camera phone and older-design strapped USD100 bundle in observed shots; final character grips pending",
+    "money_white": "Disable bloom only during opaque white F388-F392 to avoid washed-out SOLD",
+    "cabins": "Canonical physical seat/window/steering anchors replace duplicate guessed aliases",
+    "S22": "Joint door/camera/grounded continuous white van fit",
+    "bridge": "Historical smoke birth positions retained, S13-only scale2 and strength3"
+  },
+  "still_unresolved": [
+    "S02/S04/S06 lookout ridge/roads/fence architecture",
+    "S08 road/rail/skyline context and motion",
+    "S10 high hood camera and shopping facade",
+    "S24 debris facing/settling and dense bright impact haze",
+    "All continuous motion QA and complete623frame environment QA",
+    "All character stages and all Video2 work remain gated"
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false
+}

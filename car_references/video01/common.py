@@ -224,6 +224,9 @@ def palm(location, height=15, yaw=0, variety='PWA'):
         ob.parent=root;ob.matrix_parent_inverse.identity();ob.matrix_basis=matrix;objs.append(ob)
         ob['asset_id']='nature-palm-kit';ob['asset_license']='CC0-1.0'
     foliage_materials(objs)
+    if variety=='PWA':
+        from .palm_geometry import refine_pwa_geometry
+        refine_pwa_geometry(root,objs)
     return root
 
 
@@ -287,6 +290,10 @@ def camera(loc, target, lens=40, roll=0, focus=None):
 
 
 def setup_lighting(mode='golden', progress=0):
+    if mode=='beach':
+        from .coastal_atmosphere import setup_coastal_atmosphere
+        import sys
+        return setup_coastal_atmosphere(sys.modules[__name__],progress)
     scene=bpy.context.scene
     old=bpy.data.worlds.get('Car reference world')
     world=old or bpy.data.worlds.new('Car reference world');world.use_nodes=True;scene.world=world
@@ -770,7 +777,10 @@ def lookout_signs():
 def lookout():
     # Ground must continue to the terrain; the prior small slab left a
     # visible empty gap beneath the distant hills in the fender/portrait.
-    ground(1100,1100);parking_lines();hills();skyline()
+    paving=ground(1100,1100)
+    from .lookout_material import apply_lookout_material
+    material_proof=apply_lookout_material(paving)
+    parking_lines();hills();skyline()
     fence((-26,-25,0),(-26,34,0));fence((-26,34,0),(35,34,0))
     for pos,h,var in [((10,5,0),15,'PWA'),((18,-9,0),18,'PRY'),((-13,8,0),17,'PWA'),((25,18,0),16,'PDT'),((-20,-24,0),14,'PWA')]:palm(pos,h,.6,var)
     root,objs=import_asset('plane-tree',(10,10,0),height=11);foliage_materials(objs)
@@ -785,7 +795,8 @@ def lookout():
     import_asset('roadside-motel',(60,-42,0),height=3.6,yaw=math.pi/2)
     for x,y,h in [(44,-33,5.3),(52,-44,6.2),(56,-28,4.8),(40,-49,4.9)]:
         root,objs=import_asset('plane-tree',(x,y,0),height=h);foliage_materials(objs)
-    return {'ground_z':0,'seller_photo':(2,-4,0),'car_origin':(0,0,0)}
+    return {'ground_z':0,'seller_photo':(2,-4,0),'car_origin':(0,0,0),
+            'lookout_material':material_proof}
 
 
 def street(city=True,neon=False):
@@ -843,58 +854,9 @@ def sunset_road():
 
 
 def neon_street():
-    """S14 blue-hour street: continuous shop architecture, lit trim and sky."""
-    # R04 facade planes were too near: their roofs swallowed the sky.
-    # Match the observed angular sizes through real distance and road depth.
-    road=photo_material('concrete_floor_02','Neon warm dry road',4.2,True)
-    ramp=next(node for node in road.node_tree.nodes if node.type=='VALTORGB')
-    ramp.color_ramp.elements[0].color=(.07,.045,.032,1)
-    ramp.color_ramp.elements[1].color=(.27,.16,.095,1)
-    box('Neon street road',(2.6,150,-.09),(11.0,400,.16),road)
-    walk=photo_material('concrete_floor_02','Neon worn sidewalk',3.4)
-    curb=mat('Neon street pale curb',(.38,.34,.26),.9)
-    for x,w in [(-7.4,11.2),(10.0,3.8)]:
-        box('Neon raised shop sidewalk',(x,150,.09),(w,400,.18),walk)
-        box('Neon continuous curb',(x+(w/2 if x<0 else -w/2),150,.12),(.17,400,.24),curb,.015)
-    stucco=mat('Neon shops cream stucco',(.40,.36,.30),.9)
-    blue_stucco=mat('Neon shops muted blue stucco',(.10,.19,.23),.9)
-    dark=mat('Neon shop recessed window glass',(.015,.024,.035),.28,.20)
-    frame=mat('Neon shop metal window frames',(.19,.21,.21),.65,.25)
-    palette=[(.10,1,.12),(.65,.12,.8),(.045,.6,.85),(1,.57,.10),(.9,.68,.45)]
-    for i,y in enumerate([35,68,96,124,152,180]):
-        height=[9.0,14.0,10.5,12.5,9.5,14][i]
-        color=palette[i%len(palette)];glow=mat('Neon shop light '+str(i),color,.6,emission=4.0)
-        box('Neon left shop exterior',(-15.0,y,height/2),(6.0,9.5,height),stucco if i%2 else blue_stucco,.04)
-        box('Neon left shop base glazing',(-11.96,y,2.2),(.04,8.1,3.1),dark)
-        for yy in [y-3.9,y-1.3,y+1.3,y+3.9]:
-            box('Neon shop glazing mullion',(-11.89,yy,2.2),(.10,.08,3.25),frame)
-        for z in [4.15,height-.35]:box('Neon shop continuous luminous cornice',(-11.83,y,z),(.14,9.35,.12),glow)
-        for yy in [y-4.56,y+4.56]:box('Neon shop luminous vertical edge',(-11.82,yy,height*.5),(.13,.12,height-.75),glow)
-        for z in range(6,int(height),3):
-            for yy in [y-3.2,y,y+3.2]:
-                box('Neon shop upper window',(-11.94,yy,z),(.06,1.65,1.85),dark)
-                box('Neon shop upper sill',(-11.80,yy,z-.99),(.22,1.95,.13),stucco)
-        # Multiple sign/trim shapes sit on a real facade and share its depth.
-        if i%2==0:
-            box('Neon shop hanging sign support',(-11.34,y-2.5,5.5),(1.25,.07,.08),frame)
-            box('Neon shop framed hanging sign',(-10.80,y-2.5,5.10),(.16,1.45,1.35),glow,.025)
-        area_light('Neon facade spill',(-11.5,y,4.3),(1.0,y,1.0),190,4,color,2.2)
-    archmat=mat('Observed warm arched facade trim',(1,.63,.20),.55,emission=4.5)
-    points=[(-11.68,68-3,2),(-11.68,68-3,7)]
-    points += [(-11.68,68+3*math.cos(math.pi-i*math.pi/14),7+3*math.sin(math.pi-i*math.pi/14)) for i in range(15)]
-    points.append((-11.68,68+3,2));path_curve('Observed luminous storefront arch',points,.075,archmat)
-    tower=mat('Neon distant charcoal building',(.025,.030,.045),.72)
-    box('Neon distant right slab tower',(22.0,160,17.5),(13,15,35),tower,.08)
-    lit=mat('Neon distant window warm glow',(.66,.72,.75),.8,emission=1.4)
-    unlit=mat('Neon distant dark window',(.009,.014,.021),.4,.15)
-    rng=random.Random(27024)
-    for z in range(5,34,3):
-        for x in [16.5,18.7,20.9,23.1,25.3,27.5]:
-            box('Neon tower front window',(x,152.45,z),(1.0,.06,1.65),lit if rng.random()<.30 else unlit)
-    for i,(x,y,h) in enumerate([(-3.0,2,18),(-3.4,33,15),(10.1,18,14),(10.0,42,17),(10,74,15)]):
-        palm((x,y,.18),h,i*.8,'PWA')
-    area_light('Neon warm near shop fill',(-3.0,-2.5,4.8),(0,-1,.6),380,5,(1,.52,.22),3)
-    return {'ground_z':0,'left_curb_x':-1.8,'lighting_reference':'observed blue-hour shop spill'}
+    from .neon_architecture import build_neon_architecture
+    import sys
+    return build_neon_architecture(sys.modules[__name__])
 
 
 def mall():

@@ -55,3 +55,12 @@ and camera checks on GitHub remain pending; this is not ASSET_READY.
 
 DRILL_SOURCE_RECORD.json records provenance, rights and candidate boundaries.
 Source-page preview artwork is for analysis only and is not redistributed.
+
+## Older-design USD100 seller bundle — Video 1 S19/S20/S21
+
+US Government banknote designs, public domain under the source pages' PD-USGov-money / PD-Art markings. These images are not CC0. The selected 1990 small-portrait design matches the observed older-design 100-denomination layout; the exact reference series is unreadable.
+
+- [Obverse](https://commons.wikimedia.org/wiki/File:US_$100_1990_Federal_Reserve_Note_Obverse.jpg): `8358d9a51ddfe8faa4401fc50a0769739e11226e5474ef3d0e6b9daef312012b`; 1160×480 pixels.
+- [Reverse](https://commons.wikimedia.org/wiki/File:US_$100_1990_Federal_Reserve_Note_Reverse.jpg): `401f878677744fc77bae6650eb323dba1ff57196001a1a29dc9029f6e21fd7e9`; 621×263 pixels.
+
+Derivatives: native physical paper bundle and pale central strap, muted image saturation, full original obverse/reverse images mapped to the two physical note faces. No reference-video pixels are used as materials. Whole bundle scene scale, thickness and hand depth remain inferred candidates until actual GitHub/contact QA. Source file history and license evidence are retained in CASH_SOURCE_RECORD.json.

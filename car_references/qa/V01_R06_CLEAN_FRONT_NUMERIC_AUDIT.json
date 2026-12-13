@@ -1,0 +1,151 @@
+{
+  "scope": "CLEAN state only; dirty and repair implementations retained",
+  "original_vehicle_sha256": "4227bb03555c94dfca4a2bdefb84f38797d365591a67e0cef3326b64e2e8c36f",
+  "vehicle_sha256": "90d996d72d663233699e2a37c51516579159ee34d4da06426a972ae08007d0c3",
+  "modified_existing_functions": [
+    "_clean_splitter",
+    "build_vehicle"
+  ],
+  "new_helpers": [
+    "_clean_intake_position",
+    "_clean_intake_jacobian",
+    "_adapt_clean_front_intake",
+    "_clean_front_optics"
+  ],
+  "source_bumper_vertices": 553,
+  "moved_vertices": 312,
+  "source_bumper_faces": 771,
+  "source_bounds": [
+    [
+      -0.8430304527282715,
+      -2.246054172515869,
+      0.15864373743534088
+    ],
+    [
+      0.8425669074058533,
+      -1.7889964580535889,
+      0.5238023996353149
+    ]
+  ],
+  "adapted_bounds": [
+    [
+      -0.8430304527282715,
+      -2.246054172515869,
+      0.15864373743534088
+    ],
+    [
+      0.8425669074058533,
+      -1.7889964580535889,
+      0.5238023996353149
+    ]
+  ],
+  "source_component_sha256": "738150f8d5760630691b91f3b1fc6ae2db0bb5a166275281dbc1ce8f57b56a47",
+  "adapted_component_sha256": "f3ff094d0d7ca17157b961cf857296803b3c814fe9410f6d7a3d52d9df47e1d0",
+  "unchanged_rest_geometry_sha256": "670e82cdbb9a0a56760094438440cf930830a90e55f6a8d10813ea75bd33d632",
+  "minimum_jacobian": 0.5967441282534034,
+  "max_displacement_m": 0.0929732636436896,
+  "face_area_ratio_range": [
+    0.5769494042962626,
+    2.6221986889522526
+  ],
+  "opposed_faces_before": 0,
+  "opposed_faces_after": 0,
+  "new_opposed_faces": [],
+  "stay_surface_anchors": {
+    "right": {
+      "source_vertex": 863,
+      "source_position": [
+        -0.336582213640213,
+        -2.2126646041870117,
+        0.4071825444698334
+      ],
+      "modified_position": [
+        -0.32469228936899536,
+        -2.2126646041870117,
+        0.4080648355526853
+      ],
+      "lower_stay_position": [
+        -0.32469228936899536,
+        -2.279,
+        0.142
+      ]
+    },
+    "left": {
+      "source_vertex": 583,
+      "source_position": [
+        0.33658236265182495,
+        -2.212664842605591,
+        0.4071824252605438
+      ],
+      "modified_position": [
+        0.32469247792354955,
+        -2.212664842605591,
+        0.4080647534069316
+      ],
+      "lower_stay_position": [
+        0.32469247792354955,
+        -2.279,
+        0.142
+      ]
+    }
+  },
+  "source_material_assignment_counts": {
+    "dark_headlamp_background": {
+      "faces": 1132,
+      "total_source_faces": 1132,
+      "position_sha256_unchanged": "dcec9bb9026b0ab6463bf0e60843101139259c2f2b6cbfcc4d0c6cb33850ac67"
+    },
+    "dark_inner_frames": {
+      "faces": 564,
+      "total_source_faces": 564,
+      "position_sha256_unchanged": "8bcd945a6bfca277b7f9972b1bc7509e6298de2f4c87e6bb1326fc1ff681799a"
+    },
+    "dark_headlamp_reflectors_only": {
+      "faces": 300,
+      "total_source_faces": 572,
+      "position_sha256_unchanged": "48adef53b865d860216d97f089d9c7d9b8e38187d8160115c5cccdc95f94a14e"
+    },
+    "dark_headlamp_frames_only": {
+      "faces": 1666,
+      "total_source_faces": 1927,
+      "position_sha256_unchanged": "6b4b9dee839f2e93db32f7434c51ea2668bf39f4626ccddffa45a685bca277be"
+    },
+    "black_kidney_surrounds_only": {
+      "faces": 536,
+      "total_source_faces": 1120,
+      "position_sha256_unchanged": "4f6da5e496f2d30d524d8b7303c44c6f565042cba0a7698778ff98abbc863654"
+    },
+    "opaque_fog_disks": {
+      "faces": 109,
+      "total_source_faces": 109,
+      "position_sha256_unchanged": "3eb25746bda01e76182e4b9de292a5de863ec6a4c2bd76826d5bcdb77035b2a7"
+    }
+  },
+  "native_ring_faces": 576,
+  "native_ring_opposed_faces": 0,
+  "splitter_before_bounds": [
+    [
+      -0.91,
+      -2.34,
+      0.128
+    ],
+    [
+      0.91,
+      -1.98,
+      0.15
+    ]
+  ],
+  "splitter_after_bounds": [
+    [
+      -0.88,
+      -2.285,
+      0.128
+    ],
+    [
+      0.88,
+      -1.98,
+      0.142
+    ]
+  ],
+  "status": "NUMERIC_ONLY_PENDING_ACTUAL_GITHUB_F101_F258_F270"
+}

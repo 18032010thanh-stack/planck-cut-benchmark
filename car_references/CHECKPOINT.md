@@ -11,7 +11,7 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: INITIAL_COMPLETE — 24 shots,623 frames,1080x1920,24 FPS. Reconstruction parameters remain candidates until actual reference comparison.
-VIDEO_01_ENVIRONMENT: R04_REVIEWED / R05_CANARY_RUNNING_WITH_ISOLATED_MONEY_RECOVERY.
+VIDEO_01_ENVIRONMENT: R05_REVIEW_IN_PROGRESS / R06_COMPONENT_CANARY_PREPARED.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED — continuous clips required.
@@ -63,7 +63,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 ## Active isolated recovery
 
-R05 money helper treated integer tessellation indices as coordinate vectors. Fixed helper SHA25621d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96 also removes the old Phone UI SOLD text, which previously survived the border-only hiding rule. Requestv01_env_r05_money_recovery selects only383/384/386/388/394/400/401 at the same render profile. Other R05 jobs continue unchanged. See qa/ENV_R05_MONEY_RECOVERY.json. No recovery result exists yet.
+R05 money helper treated integer tessellation indices as coordinate vectors. Fixed helper SHA25621d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96 also removes the old Phone UI SOLD text, which previously survived the border-only hiding rule. Requestv01_env_r05_money_recovery selects only383/384/386/388/394/400/401 at the same render profile. Other R05 jobs continue unchanged. See qa/ENV_R05_MONEY_RECOVERY.json. Recovery commit ba119a6f6272d67d518888e336118db7063e1cd0; run49138342207/attempt1 completed all4renderjobs. All7frames recovered; CRC/decode/source/plan/file hashes pass. Paper/title coverage improved; opaque white-field bloom washes out SOLD and is corrected in pendingR06. Continuous motion is not yet validated. See qa/ENV_R05_MONEY_TECHNICAL_AUDIT.json.
 
 ## Pending observed hand props
 
@@ -77,3 +77,7 @@ Bronze/gold triple-camera hand-held phone, first visible late S03 (absentF40/F52
 4. Three final QA rounds per film, four requested environment/final MP4s, synchronized comparisons, large boards, independent downloadable video/source/asset packages and functional Production Master.
 
 No similarity percentage is fabricated. Workflow success, frame coverage and a few good images never imply visual acceptance. If two repairs fail to improve a defect, reconsider its method/root cause before another render. Preview delivery is not an approval pause.
+
+## R06 current component correction
+
+Request v01_env_r06_native_component_canary contains16actual frames,720x1280,CyclesCPU32,2frames/chunk,8parallel. Source/commit/run pending dispatch. New native helpers correct lookout pavement, source-derived PWA fans/skirt, Art Deco street architecture, coast sun/dusk, observed handprops and physical anchor aliases. Clean-front asset adaptation preserves outer body/rims/contact. S13 smoke andS22 grounded van camera corrections are included. See qa/ENV_R06_COMPONENT_CANARY.json. No graphics, motion or environment pass. Independent S04/S06, S08 andS10 context corrections continue while this native canary checks the frozen components.

@@ -50,6 +50,11 @@ Night bridge: massive dark steel diagonals/verticals, moon through upper-left ga
 - Black transition frames retain the yellow title. Exact frames: 186–187,201,218,233,247–248,262–263,277–278,291–292,333–334. Do not mistake these for failed renders. Their neighboring shots also fade, as documented in JSON.
 - The final impact light pulse is at F560, not F570. Brown dust and dark corners are strong around F570 and persist more lightly at F598. Adjacent F571/F572 show a detached red door with pale inner surface and dark side mirror; preserve the actual part identity rather than substituting a bumper strip. Wheels must meet road Z0 despite the raised sidewalk origin. A single loose registration plate turns and bounces before settling; do not duplicate it. Match effect decay without hiding wrong geometry behind arbitrary opaque smoke.
 
+## Hand-prop evidence refined after R04
+
+- The small phone is absent in the inspected S03 F40/F52 views and visible by F64 near the waist. S04/S06 expose a bronze/gold back with three large lenses. The locked smartphone has three actual rear lenses; texture-atlas islands are not a valid lens count. Reuse its native body/optics, and fit orientation/layout from adjacent views before any source-island adjustment. Final finger binding belongs to the character stage.
+- F404/F410/F420 show a strapped banknote bundle with a pale central band and stacked paper edge. It is not a single folded note. The three-digit cartouches and small-portrait layout support an older-design USD100; the exact series is unreadable. Verify a lawful matching front/back source separately from the USD1 burst texture. Keep bundle, band, paper depth and hand anchors as actual geometry.
+
 ## Interaction interface to export from the environment
 
 Every record needs `shot_id`, `reference_frame_start/end`, `object_id`, `parent_object_id`, `coordinate_system`, actual `matrix_world`/`matrix_local`, world-space contact point or path, normal/tangent directions, semantic role, occluding object IDs, and status. Use `PROPOSED` until exported from a real built scene and checked in rendered frame.

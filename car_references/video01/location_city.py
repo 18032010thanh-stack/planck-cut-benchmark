@@ -22,6 +22,12 @@ CURB_X = 1.15
 SIDEWALK_Z = .14
 SELLER_STAND = (2.1, -.3, SIDEWALK_Z)
 CRASH_ORIGIN = (2.1, 3.2, SIDEWALK_Z)
+VAN_LANE_X = -8.3
+VAN_Y_KEYS = (
+    (475,(3.791302,)),(479,(.379290,)),(483,(-3.032722,)),
+    (487,(-6.617692,)),(500,(-24.009972,)),(508,(-30.646415,)),
+    (515,(-37.405710,)),(530,(-56.524112,)),(533,(-61.393974,)),
+)
 
 # Source F508/F515/F522/F533 vehicle envelopes, fitted in the moving S23
 # camera.  These are authored trajectories, not a traffic simulation.
@@ -269,8 +275,12 @@ def _palms_and_garden():
 def _traffic(frame):
     traffic=[]
     if 475 <= frame <= 533:
-        y=3.1-.72*(frame-475)
-        root,objects=C.import_asset('kei-van',(-13.5,y,0),yaw=0,
+        # One grounded absolute-frame trajectory survives the499/500 cut.
+        # The unseen488..499 interval is interpolated, not a second object
+        # transform or a per-shot reset. Its acceleration remains inferred.
+        y=sample_street_motion(VAN_Y_KEYS,frame)[0]
+        distance=VAN_Y_KEYS[0][1][0]-y
+        root,objects=C.import_asset('kei-van',(VAN_LANE_X,y,0),yaw=0,
                                      name='Sale reference passing white van')
         root.scale=(1.04,1.18,.98)
         for ob in objects:
@@ -278,8 +288,12 @@ def _traffic(frame):
             if name=='roof_rack':
                 ob.hide_render=True
             if name in {'wheel_FL','wheel_FR','wheel_RL','wheel_RR'}:
-                ob.rotation_euler.x+=(frame-475)*.72/.285
-        root['reference_motion']='S22 image-right to image-left; world -Y'
+                ob.rotation_euler.x+=distance/.285
+        root['reference_motion']='S22 front image-left; S23 rear view receding; same grounded world-Y path'
+        root['trajectory_reference_frames']=[key[0] for key in VAN_Y_KEYS]
+        root['trajectory_status']='CANDIDATE; unseen acceleration and late S23 silhouette need motion QA'
+        root['van_lane_x']=VAN_LANE_X
+        root['cross_cut_path_continuous']=True
         root['adaptation']='source white windowed van; roof rack hidden; modest length fit'
         traffic.append(root.name)
     if 500 <= frame <= 533:

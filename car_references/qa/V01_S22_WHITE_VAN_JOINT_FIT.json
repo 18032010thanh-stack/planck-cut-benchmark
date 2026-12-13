@@ -1,0 +1,1176 @@
+{
+  "video_id": "VIDEO_01",
+  "scope": "S22_camera_and_continuous_white_van_track_only",
+  "status": "NUMERICAL_CANDIDATE_PENDING_NATIVE_GITHUB_QA",
+  "quality_pass": false,
+  "frozen_R05_source_commit": "1ebc4badcd81b0b4366c2b117ac2fb22b752d05f",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "observations": {
+    "frames": [
+      475,
+      479,
+      483,
+      487,
+      491,
+      495,
+      499,
+      500,
+      508,
+      515,
+      522,
+      530,
+      533
+    ],
+    "heading": "Same boxy windowed van: front points image-left inS22; rear faces viewer while receding inS23. Native source front=-Y confirmed by windshield versus rear-glass geometry.",
+    "occlusions": "S22 lower outline partly behind red E46, frame475 rear outside image, frame483 front cropped; frame522 van partly hidden by SUV and excluded from fit.",
+    "ground": "Visible tires remain on road. No adjacent-frame evidence supports invented road grade or van Z elevation.",
+    "fixed_camera_problem": "R05S22 horizon~794 places source roof~578 and actual tire bottom~815 in a geometrically inconsistent near-horizon silhouette at model height. Current van rendered roof~709 and bottom~975."
+  },
+  "asset": {
+    "path": "production/car_references/assets/decoded/kei-van.glb",
+    "sha256": "09d740d18601d1d18666cbfc9e45e0ee8b16beb8992e3a0f1cb6cb289d558176",
+    "native_visible_bounds_after_existing_scale": {
+      "minimum": [
+        -0.9256018084232891,
+        -2.003049988746643,
+        0.0
+      ],
+      "maximum": [
+        0.9256018084232891,
+        2.003049988746643,
+        1.8520926724446554
+      ]
+    },
+    "scale_unchanged": [
+      1.04,
+      1.18,
+      0.98
+    ],
+    "roof_rack_hidden": true,
+    "vertices": 27681
+  },
+  "recommended_minimum_change": {
+    "S22_camera": {
+      "location": [
+        1.8461613222569317,
+        -0.13995619005785395,
+        1.5092386068448649
+      ],
+      "target": [
+        -1.1450799141612649,
+        0.08911992295120183,
+        1.055866490141615
+      ],
+      "lens_mm": 20.279802442575296,
+      "shift_y": -0.09197365283602335,
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36,
+      "roll": 0,
+      "late_tracking": "Both camera and target retain -.34*ease((frame-490)/9) inworldY"
+    },
+    "van_lane_x": -8.3,
+    "van_z": 0,
+    "van_yaw": 0,
+    "van_y_keys": [
+      [
+        475,
+        3.791302297830172
+      ],
+      [
+        479,
+        0.37929026222595796
+      ],
+      [
+        483,
+        -3.032721773378256
+      ],
+      [
+        487,
+        -6.617692244236688
+      ],
+      [
+        500,
+        -24.009972497406515
+      ],
+      [
+        508,
+        -30.64641490161039
+      ],
+      [
+        515,
+        -37.40571032899893
+      ],
+      [
+        530,
+        -56.52411216867243
+      ],
+      [
+        533,
+        -61.393973677839874
+      ]
+    ],
+    "interpolation": "Existing shape-preserving sample_street_motion at absolute frame; one curve across499/500",
+    "wheel_spin": "Travel distance (Y475-Yframe)/.285; existing wheel axis convention",
+    "S23_camera_and_hero_car_unchanged": true,
+    "road_lane_check": {
+      "current_double_yellow_far_edge_x": -7.1,
+      "van_max_world_x": -7.374398191576711,
+      "entire_vehicle_stays_on_far_side_of_marking": true
+    }
+  },
+  "projection_evidence": {
+    "S22_weighted_fit_RMS_pixels": 8.211772796791681,
+    "car_reference_points": [
+      [
+        885,
+        1286
+      ],
+      [
+        1025,
+        790
+      ],
+      [
+        978,
+        1160
+      ],
+      [
+        390,
+        750
+      ],
+      [
+        900,
+        1780
+      ]
+    ],
+    "car_current_R05_pixels": [
+      [
+        900.8212308101465,
+        1196.3923758145543
+      ],
+      [
+        1101.3228352947378,
+        750.552104460467
+      ],
+      [
+        1044.9827810842748,
+        1082.9455527811185
+      ],
+      [
+        443.58918391010366,
+        769.0831987651507
+      ],
+      [
+        954.4819577312744,
+        1781.4364051949087
+      ]
+    ],
+    "car_recommended_pixels": [
+      [
+        876.0277503555914,
+        1293.5390135112712
+      ],
+      [
+        1011.0163908561914,
+        786.7005137694653
+      ],
+      [
+        996.8003839109997,
+        1143.5801376996083
+      ],
+      [
+        388.6263080834559,
+        805.5464997761578
+      ],
+      [
+        892.4984247646535,
+        1779.632267167514
+      ]
+    ],
+    "car_point_roles": [
+      "handle",
+      "B_pillar_top",
+      "B_pillar_sill",
+      "A_roof_low_confidence",
+      "lower_door"
+    ],
+    "all_frame_projections": [
+      {
+        "frame": 475,
+        "position": [
+          -8.3,
+          3.791302297830172,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          651.3759434861116,
+          582.981434049186,
+          1109.785577277536,
+          789.97867857683
+        ],
+        "observed_bbox": [
+          654,
+          578,
+          1095,
+          799
+        ],
+        "observed_bbox_weights": [
+          0.35,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "frame": 476,
+        "position": [
+          -8.3,
+          2.9382992889291186,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          567.7438198420455,
+          582.7425992082449,
+          1018.7106358614459,
+          791.115783068111
+        ]
+      },
+      {
+        "frame": 477,
+        "position": [
+          -8.3,
+          2.085296280028065,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          481.2016669869962,
+          582.5006588659361,
+          927.2138743716016,
+          792.2681998184083
+        ]
+      },
+      {
+        "frame": 478,
+        "position": [
+          -8.3,
+          1.2322932711270116,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          386.9241887468187,
+          582.255552055972,
+          834.9928511731496,
+          793.4362402168272
+        ]
+      },
+      {
+        "frame": 479,
+        "position": [
+          -8.3,
+          0.37929026222595796,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          286.5470811538365,
+          582.007216205724,
+          741.5396319714264,
+          794.6202241532809
+        ],
+        "observed_bbox": [
+          294,
+          578,
+          733,
+          799
+        ],
+        "observed_bbox_weights": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "frame": 480,
+        "position": [
+          -8.3,
+          -0.4697592371028335,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          185.23940291394973,
+          581.7567610339185,
+          647.2712579595741,
+          795.814879298312
+        ]
+      },
+      {
+        "frame": 481,
+        "position": [
+          -8.3,
+          -1.3161730633834503,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          82.83093400461019,
+          581.5037710439174,
+          552.0308426458789,
+          797.0222038380133
+        ]
+      },
+      {
+        "frame": 482,
+        "position": [
+          -8.3,
+          -2.167858235760417,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -21.671865673593743,
+          581.2458003852045,
+          455.07399995057375,
+          798.2538963396225
+        ]
+      },
+      {
+        "frame": 483,
+        "position": [
+          -8.3,
+          -3.032721773378256,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -129.31894838738583,
+          580.9802716845234,
+          368.4575479128685,
+          799.5223073067764
+        ],
+        "observed_bbox": [
+          -72,
+          575,
+          369,
+          815
+        ],
+        "observed_bbox_weights": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "frame": 484,
+        "position": [
+          -8.3,
+          -3.8900685967319135,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -237.58246647556518,
+          580.7134307923973,
+          281.55699235100883,
+          800.7976331470131
+        ]
+      },
+      {
+        "frame": 485,
+        "position": [
+          -8.3,
+          -4.743639114939762,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -346.9378071452552,
+          580.4441107085269,
+          193.99499862659775,
+          802.0854657001952
+        ]
+      },
+      {
+        "frame": 486,
+        "position": [
+          -8.3,
+          -5.6379935800814645,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -463.2348780276235,
+          580.1579278935151,
+          101.11082221771034,
+          803.4546570803082
+        ]
+      },
+      {
+        "frame": 487,
+        "position": [
+          -8.3,
+          -6.617692244236688,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -592.6933878188077,
+          579.8396400576667,
+          -2.0,
+          804.9783271401295
+        ]
+      },
+      {
+        "frame": 488,
+        "position": [
+          -8.3,
+          -7.7229980321237095,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -741.4075380348986,
+          579.4743769798939,
+          -120.07839684362011,
+          806.728011806941
+        ]
+      },
+      {
+        "frame": 489,
+        "position": [
+          -8.3,
+          -8.949481973267023,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -909.8202594114282,
+          579.061204264907,
+          -253.3232110463248,
+          808.7086638109936
+        ]
+      },
+      {
+        "frame": 490,
+        "position": [
+          -8.3,
+          -10.274666476955602,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -1096.171989345208,
+          578.6051966901741,
+          -399.9874705068562,
+          810.8964701293778
+        ]
+      },
+      {
+        "frame": 491,
+        "position": [
+          -8.3,
+          -11.67607395247843,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -1296.4108803664278,
+          578.1127179264647,
+          -556.8941625023388,
+          813.246020952406
+        ]
+      },
+      {
+        "frame": 492,
+        "position": [
+          -8.3,
+          -13.131226809124485,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -1506.8638413651915,
+          577.5947844007367,
+          -721.0477110431204,
+          815.7140567534062
+        ]
+      },
+      {
+        "frame": 493,
+        "position": [
+          -8.3,
+          -14.617647456182741,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -1725.5406255389162,
+          577.057345163825,
+          -890.7998707383679,
+          818.2770554881513
+        ]
+      },
+      {
+        "frame": 494,
+        "position": [
+          -8.3,
+          -16.112858302942183,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -1950.2157993986198,
+          576.5059406984228,
+          -1064.3485478035502,
+          820.9087887237384
+        ]
+      },
+      {
+        "frame": 495,
+        "position": [
+          -8.3,
+          -17.594381758691785,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -2178.3994188804018,
+          575.946729977836,
+          -1239.7219383095435,
+          823.5799913679964
+        ]
+      },
+      {
+        "frame": 496,
+        "position": [
+          -8.3,
+          -19.039740232720536,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -2407.3129758965893,
+          575.3865430363751,
+          -1414.7665894610504,
+          826.2580931862716
+        ]
+      },
+      {
+        "frame": 497,
+        "position": [
+          -8.3,
+          -20.4264561343174,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -2633.8727656661663,
+          574.8329158205624,
+          -1587.1405271427166,
+          828.907036300084
+        ]
+      },
+      {
+        "frame": 498,
+        "position": [
+          -8.3,
+          -21.73205187277136,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -2856.347400145849,
+          574.2941017215801,
+          -1754.3127470575118,
+          831.4872071521914
+        ]
+      },
+      {
+        "frame": 499,
+        "position": [
+          -8.3,
+          -22.93404985737141,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          -3072.551520137744,
+          573.7790536081453,
+          -1913.5704613914395,
+          833.9555145870202
+        ]
+      },
+      {
+        "frame": 500,
+        "position": [
+          -8.3,
+          -24.009972497406515,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          412.0414515135316,
+          839.2182329131091,
+          573.5193671560897,
+          952.659472633442
+        ],
+        "observed_bbox": [
+          414,
+          830,
+          574,
+          938
+        ]
+      },
+      {
+        "frame": 501,
+        "position": [
+          -8.3,
+          -24.96711167987566,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          399.36283756363616,
+          840.9874165263692,
+          554.8147609990278,
+          951.070685608573
+        ]
+      },
+      {
+        "frame": 502,
+        "position": [
+          -8.3,
+          -25.842757845350548,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          388.83792610334785,
+          842.8496100824415,
+          539.1347626257161,
+          950.0327268781558
+        ]
+      },
+      {
+        "frame": 503,
+        "position": [
+          -8.3,
+          -26.659431233479207,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          379.874868678242,
+          844.7790208694479,
+          525.6428203026306,
+          949.3928047850234
+        ]
+      },
+      {
+        "frame": 504,
+        "position": [
+          -8.3,
+          -27.43965208390968,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          371.98155745906877,
+          846.754246910547,
+          513.651382545638,
+          949.0253020776207
+        ]
+      },
+      {
+        "frame": 505,
+        "position": [
+          -8.3,
+          -28.20594063629,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          364.7411529203804,
+          848.757184266709,
+          502.5841044314307,
+          948.8248408490558
+        ]
+      },
+      {
+        "frame": 506,
+        "position": [
+          -8.3,
+          -28.9808171302682,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          357.79695670900645,
+          850.7723542871432,
+          491.9525806398761,
+          948.7020237921648
+        ]
+      },
+      {
+        "frame": 507,
+        "position": [
+          -8.3,
+          -29.78680180549232,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          350.8437813711968,
+          852.7865215888568,
+          481.34299093067517,
+          948.5810008387989
+        ]
+      },
+      {
+        "frame": 508,
+        "position": [
+          -8.3,
+          -30.64641490161039,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          343.62384661407043,
+          854.7885138749543,
+          470.40952611831585,
+          948.3982845774578
+        ],
+        "observed_bbox": [
+          335,
+          846,
+          478,
+          940
+        ]
+      },
+      {
+        "frame": 509,
+        "position": [
+          -8.3,
+          -31.545271661402026,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          336.3698156280354,
+          856.7884474278429,
+          459.4669803954513,
+          948.2116274441288
+        ]
+      },
+      {
+        "frame": 510,
+        "position": [
+          -8.3,
+          -32.45751865670327,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          329.41308524999533,
+          858.8007169073205,
+          448.95861666019135,
+          948.1024854823609
+        ]
+      },
+      {
+        "frame": 511,
+        "position": [
+          -8.3,
+          -33.38847312074686,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          322.6868696705682,
+          860.8224352750456,
+          438.792535762312,
+          948.0547439538118
+        ]
+      },
+      {
+        "frame": 512,
+        "position": [
+          -8.3,
+          -34.34345228676549,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          316.1343930141847,
+          862.8511512821946,
+          428.89112694696394,
+          948.0536057450533
+        ]
+      },
+      {
+        "frame": 513,
+        "position": [
+          -8.3,
+          -35.327773387991904,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          309.7079201616535,
+          864.8848069039385,
+          419.1895702748517,
+          948.0870902326592
+        ]
+      },
+      {
+        "frame": 514,
+        "position": [
+          -8.3,
+          -36.346753657658816,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          303.3679528436627,
+          866.9217021293379,
+          409.63459579292396,
+          948.1454467830956
+        ]
+      },
+      {
+        "frame": 515,
+        "position": [
+          -8.3,
+          -37.40571032899893,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          297.0825433567207,
+          868.960464973401,
+          400.18342623712454,
+          948.2230414886917
+        ],
+        "observed_bbox": [
+          285,
+          856,
+          410,
+          945
+        ]
+      },
+      {
+        "frame": 516,
+        "position": [
+          -8.3,
+          -38.49942679385971,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          290.9197403418185,
+          871.004059855446,
+          390.9252156990844,
+          948.3340198852226
+        ]
+      },
+      {
+        "frame": 517,
+        "position": [
+          -8.3,
+          -39.61911981460572,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          284.96704071175316,
+          873.0562931915761,
+          381.9737181623347,
+          948.499359182359
+        ]
+      },
+      {
+        "frame": 518,
+        "position": [
+          -8.3,
+          -40.764756680245334,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          279.226269401841,
+          875.1172559082681,
+          373.3294505489571,
+          948.7192460872519
+        ]
+      },
+      {
+        "frame": 519,
+        "position": [
+          -8.3,
+          -41.93630467978695,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          273.69839953516356,
+          877.1870021232343,
+          364.9918278198793,
+          948.9936655835871
+        ]
+      },
+      {
+        "frame": 520,
+        "position": [
+          -8.3,
+          -43.133731102238926,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          268.38363878990964,
+          879.2655529167687,
+          356.95929032377137,
+          949.3224238422282
+        ]
+      },
+      {
+        "frame": 521,
+        "position": [
+          -8.3,
+          -44.35700323660965,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          263.2815106211459,
+          881.3528998720348,
+          349.2294219980564,
+          949.7051695034481
+        ]
+      },
+      {
+        "frame": 522,
+        "position": [
+          -8.3,
+          -45.6060883719075,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          258.3909302455225,
+          883.4490083812065,
+          341.79905953035956,
+          950.141413347995
+        ]
+      },
+      {
+        "frame": 523,
+        "position": [
+          -8.3,
+          -46.88095379714086,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          253.71027538365672,
+          885.5538207181282,
+          334.6643926990922,
+          950.6305463943045
+        ]
+      },
+      {
+        "frame": 524,
+        "position": [
+          -8.3,
+          -48.1815668013181,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          249.2374518253418,
+          887.6672588811953,
+          327.82192368671883,
+          951.1718564746732
+        ]
+      },
+      {
+        "frame": 525,
+        "position": [
+          -8.3,
+          -49.507894673447616,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          244.96995393908986,
+          889.7892272125627,
+          321.27141539085386,
+          951.7645433547947
+        ]
+      },
+      {
+        "frame": 526,
+        "position": [
+          -8.3,
+          -50.85990470253777,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          240.90492029148334,
+          891.9196148016455,
+          315.00174233562507,
+          952.4077324692871
+        ]
+      },
+      {
+        "frame": 527,
+        "position": [
+          -8.3,
+          -52.23756417759695,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          237.0391845750629,
+          894.0582976822516,
+          309.0073676505724,
+          953.1004873512793
+        ]
+      },
+      {
+        "frame": 528,
+        "position": [
+          -8.3,
+          -53.64084038763354,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          233.36932206749196,
+          896.2051408336623,
+          303.2824887308958,
+          953.841820837228
+        ]
+      },
+      {
+        "frame": 529,
+        "position": [
+          -8.3,
+          -55.0697006216559,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          229.89169186095387,
+          898.3594080808654,
+          297.8210926222812,
+          954.6307051293536
+        ]
+      },
+      {
+        "frame": 530,
+        "position": [
+          -8.3,
+          -56.52411216867243,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          226.60247511041814,
+          900.521519805586,
+          292.6170055069809,
+          955.4660807977745
+        ],
+        "observed_bbox": [
+          204,
+          894,
+          309,
+          968
+        ]
+      },
+      {
+        "frame": 531,
+        "position": [
+          -8.3,
+          -58.078016729562584,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          223.16961160317027,
+          902.6771249253072,
+          287.24925735431793,
+          956.2693477981366
+        ]
+      },
+      {
+        "frame": 532,
+        "position": [
+          -8.3,
+          -59.73599520370123,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          219.61485460943413,
+          904.827181062767,
+          281.7438670701086,
+          957.0458035723454
+        ]
+      },
+      {
+        "frame": 533,
+        "position": [
+          -8.3,
+          -61.393973677839874,
+          0
+        ],
+        "yaw_radians": 0,
+        "projected_full_bbox": [
+          216.39687974837358,
+          906.9916291911723,
+          276.68283367369025,
+          957.903658185252
+        ],
+        "observed_bbox": [
+          195,
+          902,
+          292,
+          972
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "position_499": [
+      -8.3,
+      -22.93404985737141,
+      0
+    ],
+    "position_500": [
+      -8.3,
+      -24.009972497406515,
+      0
+    ],
+    "cut_has_no_special_transform_or_teleport": true,
+    "reference_hidden_interval": [
+      488,
+      499
+    ],
+    "maximum_inferred_speed_m_per_second": 40.20713000225271,
+    "speed_status": "Numerically continuous authored interpolation. Unseen acceleration is not observed or physically validated."
+  },
+  "remaining_risks": [
+    "A-roof source/model correspondence retains55px residual; primary handle/sill/lower-door pins have~9\u201319px residual. Actual silhouette/occlusion must be checked.",
+    "FrozenS23camera plus this source-model shape retains late projected van width60px versus source~97px at533. This is a recorded camera/source-model residual, not an accepted match.",
+    "Matching both shot timings without a teleport requires acceleration while van is off-screen488\u2013499; direct interpolation is inferred, not a claim about author physics.",
+    "ChangedS22camera changes environment perspective; native frame483 must verify pink facade, palms, window trim, road and the future occupant envelope."
+  ],
+  "validation": "No Blender executed; verified GLB vertex projection only. No PASS or similarity percentage."
+}

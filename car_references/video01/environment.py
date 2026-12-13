@@ -253,9 +253,12 @@ def _export_interactions(vehicle, extras, shot_id, start, end):
             continue
         items.append({
             'interaction_id':name,'shot_id':shot_id,
-            'frame_start':start,'frame_end_inclusive':end,
+            'frame_start':int(obj.get('reference_frame_start',start)),
+            'frame_end_inclusive':int(obj.get('reference_frame_end',end)),
             'object_id':obj.name,'parent_object_id':obj.parent.name if obj.parent else None,
-            'coordinate_system':'vehicle_local' if obj.parent else 'world',
+            'coordinate_system':obj.get('coordinate_space',
+                ('vehicle_local' if vehicle and obj.parent==vehicle['root'] else
+                 'parent_local' if obj.parent else 'world')),
             'matrix_world':[list(row) for row in obj.matrix_world],
             'matrix_local':[list(row) for row in obj.matrix_local],
             'world_position':list(obj.matrix_world.translation),
@@ -404,7 +407,14 @@ def _money_burst(cam, frame):
 
 
 def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
-    if vehicle and name not in vehicle.get('anchors',{}):
+    if not vehicle:return
+    anchors=vehicle.get('anchors',{})
+    aliases={'driver_seat':'seat_driver','passenger_seat':'seat_passenger',
+             'steering_wheel':'steering_center','driver_window':'door_window_driver'}
+    canonical=aliases.get(name,name)
+    if canonical in anchors:
+        extras[name]=anchors[canonical]
+    elif name not in anchors:
         extras[name]=_interaction(name,local,shot_id,start,end,vehicle['root'])
 
 
@@ -478,10 +488,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         return receipt
 
     location_data=common.build_location(environment) or {}
+    if 'lookout_material' in location_data:
+        receipt['lookout_material']=location_data['lookout_material']
+    if 'native_neon_architecture' in location_data:
+        receipt['native_neon_architecture']=location_data['native_neon_architecture']
     mode={'garage':'garage','night_bridge':'night_bridge','neon_street':'neon',
           'mall_lot':'overcast','sunset_road':'sunset','beach':'beach',
           'campus':'day','city_sale':'day'}.get(environment,'golden')
     common.setup_lighting(mode,progress=u if environment=='beach' else 0)
+    if scene.get('coastal_atmosphere_diagnostics_json'):
+        receipt['coastal_atmosphere']=json.loads(scene['coastal_atmosphere_diagnostics_json'])
     position=(0.,0.,0.);yaw=0.;spin=0.;steer=0.
     camera_location=(0,-7,1.0);target=(0,0,1.3);lens=40.;roll=0.;focus=None;shift_y=0.
     extras={}
@@ -549,14 +565,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     elif shot==13:
         position,yaw,spin,steer=_bridge_vehicle_state(u)
         camera_location=(10.2,1.0,.22);target=(.2,0,.83);lens=35
-        smoke.append((_bridge_rear_emitter(u),u,max(.05,u),_bridge_rear_emitter))
+        smoke.append((_bridge_rear_emitter(u),u,3.*max(.05,u),_bridge_rear_emitter))
         receipt['bridge_motion_fit']={
             'turn_completion_progress':.87,'smoke_emission_birth_world_history':True,
+            'smoke_strength_multiplier':3.,'smoke_radius_scale':2.,
             'reference_motion_range':[249,261],
             'status':'CANDIDATE_PENDING_ACTUAL_SPEED_GITHUB_CLIP_QA'}
     elif shot==14:
         position=(0,-.18*u,0);spin=.18*u/.3208
         camera_location=(0,-6.30-.18*u,1.30);target=(-.08,-.18*u,1.05);lens=43
+        focus=5.4
     elif shot==15:
         # F285 vertical corner (27,939)->(189,484) constrains a strong
         # upward wide-angle view.  A car-only 34mm fit could not reproduce
@@ -598,7 +616,20 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         moving=_ease((frame-490)/9)
         travel=.72*moving
         position=(0,-travel,0);spin=travel/.3208
-        camera_location=(3.35,-.04-.34*moving,1.25);target=(.10,-.12-.34*moving,1.02);lens=44
+        # Joint door/ground/van fit. The previous 44mm car-only view placed
+        # the source van's road contact almost on its horizon and ~160px low.
+        # A wider, closer native view retains the primary near-door pins
+        # without elevating the van or changing its scale between cuts.
+        camera_location=(1.846161,-.139956-.34*moving,1.509239)
+        target=(-1.145080,.089120-.34*moving,1.055866)
+        lens=20.279802;shift_y=-.09197365
+        receipt['S22_grounded_camera_van_fit']={
+            'reference_frames':[475,479,483,487,500,508,515,530,533],
+            'van_road_z':0,'van_lane_x':-8.3,
+            'van_scale_unchanged':True,'cross_cut_path_continuous':True,
+            'low_confidence_A_roof_pin_residual_px':55,
+            'remaining_S23_late_silhouette_residual':True,
+            'status':'CANDIDATE_PENDING_NATIVE_SAME_FRAME_AND_MOTION_QA'}
     elif shot==23:
         # Observed departure is a broad slide out into the road, not a
         # straight forward move.  Directly authored yaw intentionally leads
@@ -655,6 +686,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         extras['wheel_grip_R']=_interaction('wheel_grip_R',(local_x,local_y+.13,.60),shot_id,start,end,vehicle['root'])
         extras['wheel_work_bend']=_interaction('wheel_work_bend',(-1.55,-2.1,0),shot_id,start,end)
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==14:
+        cam.data.dof.aperture_fstop=2.8
+        cam.data.dof.aperture_blades=7
+        receipt['neon_native_depth_of_field']={
+            'focus_distance_m':5.4,'aperture_fstop':2.8,'blades':7,
+            'basis':'Sharp car and defocused real facade lights in F270',
+            'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA'}
     if shot in {1,3}:
         from .location_lookout_context import build_lookout_context
         receipt['lookout_shot_context']=build_lookout_context(shot,cam)
@@ -666,10 +704,39 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]
+        before_smoke=set(bpy.data.objects) if shot==13 else None
         if len(emission)==4:
             common.add_smoke(origin,age,strength,origin_at_phase=emission[3])
         else:
             common.add_smoke(origin,age,strength)
+        if shot==13:
+            # R05 F258's visible puffs were small/low and optically thin;
+            # most older large puffs were already outside the right edge.
+            # Scale only this newly created stream. Birth positions, ages,
+            # camera, car and every other shot retain their existing values.
+            puff_records=[]
+            for obj in bpy.data.objects:
+                if obj in before_smoke or 'birth_phase' not in obj:
+                    continue
+                obj.scale=tuple(v*2. for v in obj.scale)
+                obj['reference_smoke_radius_scale']=2.
+                obj['reference_smoke_strength_multiplier']=3.
+                record={'object_id':obj.name,'birth_phase':obj['birth_phase'],
+                        'age_phase':obj['age_phase'],'world_location':list(obj.location),
+                        'volume_scale':list(obj.scale)}
+                if obj.data.materials and obj.data.materials[0].use_nodes:
+                    shader=next((n for n in obj.data.materials[0].node_tree.nodes
+                                 if n.bl_idname=='ShaderNodeVolumePrincipled'),None)
+                    if shader and shader.inputs['Density'].links:
+                        multiplier=shader.inputs['Density'].links[0].from_node
+                        record['density_multiplier_before_noise']=multiplier.inputs[1].default_value
+                puff_records.append(record)
+            receipt['bridge_smoke_native_parameters']={
+                'radius_scale':2.,'strength_multiplier':3.,'current_strength':strength,
+                'emission_age':age,'historical_birth_positions_preserved':True,
+                'source_run_frame':'R05 / F258; camera unchanged',
+                'puffs':puff_records,
+                'status':'CANDIDATE_REQUIRES_F258_AND_249_261_MOTION_QA'}
     if shot==23:
         rubber=common.mat('Reference departure skid rubber',(.018,.019,.018),.95)
         for x in [-.74,.74]:
@@ -727,6 +794,23 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                        ('buyer_elbow_sill',(.83,-.10,.84))]:
         _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras)
 
+    if shot in {3,4,6}:
+        from .remaining_hand_props import build_handheld_phone
+        held_phone=build_handheld_phone(frame,shot=shot)
+        extras.update(held_phone['anchors'])
+        receipt['handheld_phone']=held_phone['diagnostics']
+        receipt['pending_quality_items'].append('handheld_phone_geometry_pose_and_future_grip_qa')
+    if shot in {19,20,21}:
+        from .remaining_hand_props import build_seller_cash
+        held_cash=build_seller_cash(frame,shot=shot)
+        extras.update(held_cash['anchors'])
+        # Keep one physical anchor, rather than an obsolete approximate point.
+        obsolete=extras.get('seller_cash')
+        if obsolete is not None:bpy.data.objects.remove(obsolete,do_unlink=True)
+        extras['seller_cash']=held_cash['anchors']['seller_cash_grip_left']
+        receipt['seller_cash_bundle']=held_cash['diagnostics']
+        receipt['pending_quality_items'].append('seller_cash_bundle_pose_and_future_grip_qa')
+
     phone_info=None
     if shot==7:
         phone_info=_phone(cam,u)
@@ -763,6 +847,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             # are near253.  Raise only the opaque flash field, never the
             # following transparent cabin field or any scene light.
             _camera_plane(cam,'Money transition white field',.51,(1,1,1),16)
+            for node in scene.node_tree.nodes:
+                if node.type=='GLARE':node.mute=True
+            receipt['white_field_glare_bypassed']=True
             receipt['opaque_white_native_field']={
                 'range':[388,392],'emission_strength_candidate':16,
                 'reference_uncovered_median_rgb':[253,253,253],
@@ -801,5 +888,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         'shift_x':cam.data.shift_x,'shift_y':cam.data.shift_y,
         'local_optical_axis_roll_radians':roll,'calibration':'CANDIDATE'}
     receipt['fade_factor']=fade
+    receipt['palm_geometry']=[json.loads(obj['pwa_geometry_diagnostics_json'])
+        for obj in scene.objects if obj.get('pwa_geometry_diagnostics_json')]
     scene['interaction_manifest']=json.dumps(receipt['interactions'])
     return receipt

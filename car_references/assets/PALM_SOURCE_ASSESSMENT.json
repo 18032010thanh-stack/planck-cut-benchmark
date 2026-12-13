@@ -1,0 +1,91 @@
+{
+  "scope": "Source and R05 F270/F309/F329 inspection; existing kit and bounded replacement discovery; no new Blender render",
+  "base_asset_search": [
+    "V2/assets/manifest_downloaded.json",
+    "shared/tools/asset_locks_V2.json",
+    "infra/foundation_v3_assets.json",
+    "V1/assets_manifest.json"
+  ],
+  "other_base_palm_found": false,
+  "existing_kit": {
+    "sha256": "28175de1f330404e3c1875267f4685839d467badb1ae859f569a5a89947638df",
+    "license": "CC0-1.0",
+    "source_page": "https://3d.freegameui.net/en/models/nature-palm-kit",
+    "foliage": {
+      "islands": 30,
+      "vertices_per_island": 21,
+      "triangles": 720
+    },
+    "skirt": {
+      "islands": 18,
+      "vertices_per_island": 12,
+      "triangles": 216
+    },
+    "trunk_triangles": 222,
+    "fan_atlas_tile": "Every current PWA green fan uses one shared approximate234x240px tile of the1024px leaf atlas",
+    "issue": "Narrow, nearly planar fans with prominent petiole gaps and an insufficiently layered skirt"
+  },
+  "candidates": [
+    {
+      "title": "Realistic HD Mexican fan palm (2/10)",
+      "author": "PlantCatalog",
+      "url": "https://sketchfab.com/3d-models/realistic-hd-mexican-fan-palm-210-3914b6105cd34f54b37181426b167e4c",
+      "license": "CC-BY-4.0",
+      "license_verification": "Official public model API response saved in PlantCatalog_Washingtonia_metadata.json",
+      "triangles": 207043,
+      "preview": "PlantCatalog_Washingtonia_preview.jpg",
+      "preview_observation": "Broad curved fans and dense long dead-frond skirt; relevant anatomy, juvenile proportions need adaptation",
+      "download_result": "Official download endpoint timed out; no model bytes obtained",
+      "status": "NOT_ASSET_READY"
+    },
+    {
+      "title": "Washingtonia Robusta Palm_02",
+      "author": "Andre Murrugarra",
+      "url": "https://sketchfab.com/3d-models/washingtonia-robusta-palm-02-61df9f8be11a45c0b7048790db2569e8",
+      "license": "CC-BY-4.0",
+      "license_verification": "Official public model API response saved in Andre_Washingtonia_metadata.json",
+      "triangles": 201622,
+      "preview": "Andre_Washingtonia_preview.jpg",
+      "preview_observation": "Dense drooping curved fan crown and textured trunk; skirt less continuous than source F270",
+      "download_result": "Official download endpoint HTTP401; no credentials attempted or model bytes obtained",
+      "status": "NOT_ASSET_READY"
+    },
+    {
+      "title": "Washingtonia robusta Miami Fan Palm Trio",
+      "url": "https://willitblender.dev/assets/01445efe-5024-4977-974b-4f04e582e1f6",
+      "license": "CC0 claimed on primary asset page",
+      "triangles_per_LOD0_tree_reported": 6200,
+      "download_result": "Published signed preview and GLB URLs returnedHTTP403; no model bytes obtained",
+      "status": "NOT_ASSET_READY_NOT_VISUALLY_VERIFIED"
+    }
+  ],
+  "approved_bounded_method": {
+    "module": "car_references/video01/palm_geometry.py",
+    "sha256": "f6fbff63c612f440f2768a0d7f9e5ba3822dc0444ea0c836c3f138c7f357ae95",
+    "source_images_materials_and_trunk_unchanged": true,
+    "foliage_islands": [
+      30,
+      45
+    ],
+    "foliage_triangles": [
+      720,
+      3240
+    ],
+    "skirt_islands": [
+      18,
+      36
+    ],
+    "skirt_triangles": [
+      216,
+      1296
+    ],
+    "native_palm_height_preserved_in_pure_geometry_checks": true,
+    "root_world_transform_changed": false,
+    "source_uv_interpolation": "Original row samples retained, intermediate transverse samples linearly interpolated",
+    "status": "CANDIDATE_PENDING_NATIVE_F270_F309_GITHUB_QA"
+  },
+  "actual_import_test": false,
+  "actual_new_shader_render": false,
+  "ASSET_READY": false,
+  "production_manifest_changed": false
+}
