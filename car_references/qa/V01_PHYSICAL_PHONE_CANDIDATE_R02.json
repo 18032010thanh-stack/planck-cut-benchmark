@@ -1,0 +1,1143 @@
+{
+  "schema": "V01_PHYSICAL_PHONE_CANDIDATE_NUMERIC_QA_R02",
+  "status": "UNHOOKED_CANDIDATE_NO_NATIVE_RENDER_OR_CONTACT_PASS",
+  "production_integration": false,
+  "local_Blender_executed": false,
+  "one_metric": {
+    "height_m": 0.2,
+    "uniform_source_scale": 1.3333333333333335,
+    "case_width_m": 0.09678640000000001,
+    "case_max_depth_m": 0.013721120000000003,
+    "applies_to_shots": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "asset": "Tevy CC0 smartphone",
+    "source_sha256": "9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1",
+    "axes": "Phone rear=+Y,screen=-Y,long=+Z; centre offset originalZ.075"
+  },
+  "frozen_R01_sha256": "b8d8d57f88866dde591d31ce5821feb6562edb1b782120e6b9ccfd05647acce0",
+  "source_pose_data_sha256": "b6e127926f4815f9a8c2f15744e13292c94095c63c2fed09ba8c15c09bff130d",
+  "S05_main_camera_unchanged": {
+    "C": [
+      3.25,
+      -8.75,
+      0.72
+    ],
+    "F": [
+      -0.39833729477237134,
+      0.9172240340153288,
+      0.005241280194373312
+    ],
+    "R": [
+      0.9172366328139149,
+      0.39834276625061443,
+      -0.0
+    ],
+    "U": [
+      0.002087826051321223,
+      -0.0048074941971212376,
+      0.9999862643966287
+    ],
+    "fy": 2186.6666666666665,
+    "cy": 960.0,
+    "loc": [
+      3.25,
+      -8.75,
+      0.72
+    ],
+    "target": [
+      -0.55,
+      0,
+      0.77
+    ],
+    "lens": 41,
+    "shift_y": 0.0
+  },
+  "S03_observed_pose_hold_correction": {
+    "source_baseline_comparison_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+    "source_baseline_comparison_run": 49155049712,
+    "source_clip_window_seconds": [
+      1.125,
+      1.458333334
+    ],
+    "source_absolute_frames": [
+      63,
+      70
+    ],
+    "observation": "Waist-diagonal phone pose remains through66; source drawing/phone switches upright at67 and retains that orientation through69, with small image drift. Baseline smooth66\u201369 rotation lags at67/68.",
+    "preserved_exact_keys": [
+      63,
+      66,
+      69
+    ],
+    "new_keys": [
+      67,
+      68
+    ],
+    "rotation_rule": "Original F69 proper rotation is exactly reused at67/68/69; no smoothing across the observed66\u219267 pose change.",
+    "position_rule": "Only translation67/68 is solved against source-held phone patch drift using each absolute-frame unchanged camera; no new lens/metric/rotation fit.",
+    "patch_evidence_method": "Two independent grayscale source-phone patches,\u00b116px normalized cross-correlation; no reference pixels become render inputs.",
+    "records": [
+      {
+        "frame": 67,
+        "patch_evidence": [
+          {
+            "roi_F69_native_pixels": [
+              517,
+              1027,
+              588,
+              1127
+            ],
+            "offset_from_F69_pixels": [
+              -10,
+              -4
+            ],
+            "normalized_correlation": 0.9644820411822354
+          },
+          {
+            "roi_F69_native_pixels": [
+              542,
+              1035,
+              577,
+              1080
+            ],
+            "offset_from_F69_pixels": [
+              -10,
+              -4
+            ],
+            "normalized_correlation": 0.9700259602750669
+          }
+        ],
+        "position_world_m": [
+          0.5563775625183629,
+          -1.9971325144385212,
+          0.9413447843597254
+        ],
+        "rotation_exactly_equal_to_F69": true,
+        "fixed_rotation_translation_fit_rms_px": 0.050167824149910854,
+        "old_interpolated_position_with_upright_rotation_quad": [
+          [
+            560.0524440766551,
+            1056.7777965207067
+          ],
+          [
+            586.6688303901775,
+            1073.4784882586634
+          ],
+          [
+            549.646309632647,
+            1145.5051434228933
+          ],
+          [
+            522.4358977559561,
+            1129.6373447268597
+          ]
+        ],
+        "target_quad_from_observed_hold": [
+          [
+            547.9100094924213,
+            1025.9885236224495
+          ],
+          [
+            576.0797302919975,
+            1043.998554387274
+          ],
+          [
+            536.9224275637788,
+            1120.047327793456
+          ],
+          [
+            508.08767295233895,
+            1102.9661386325174
+          ]
+        ],
+        "new_projected_quad": [
+          [
+            547.8655981300521,
+            1026.0009990910648
+          ],
+          [
+            576.1504465111241,
+            1044.0526360872796
+          ],
+          [
+            536.9679196655043,
+            1120.036121705218
+          ],
+          [
+            508.0175324156351,
+            1102.9116770711214
+          ]
+        ]
+      },
+      {
+        "frame": 68,
+        "patch_evidence": [
+          {
+            "roi_F69_native_pixels": [
+              517,
+              1027,
+              588,
+              1127
+            ],
+            "offset_from_F69_pixels": [
+              -5,
+              -2
+            ],
+            "normalized_correlation": 0.9782081650675085
+          },
+          {
+            "roi_F69_native_pixels": [
+              542,
+              1035,
+              577,
+              1080
+            ],
+            "offset_from_F69_pixels": [
+              -5,
+              -2
+            ],
+            "normalized_correlation": 0.9896860875489812
+          }
+        ],
+        "position_world_m": [
+          0.5584319487287156,
+          -2.025211747319627,
+          0.9366432220272383
+        ],
+        "rotation_exactly_equal_to_F69": true,
+        "fixed_rotation_translation_fit_rms_px": 0.025091504682612807,
+        "old_interpolated_position_with_upright_rotation_quad": [
+          [
+            559.0114495012241,
+            1043.76106874192
+          ],
+          [
+            586.3824843461166,
+            1061.0933634054393
+          ],
+          [
+            548.3224837876942,
+            1135.076494095103
+          ],
+          [
+            520.3234218291541,
+            1118.6231080512334
+          ]
+        ],
+        "target_quad_from_observed_hold": [
+          [
+            552.9100094924213,
+            1027.9885236224495
+          ],
+          [
+            581.0797302919975,
+            1045.998554387274
+          ],
+          [
+            541.9224275637788,
+            1122.047327793456
+          ],
+          [
+            513.087672952339,
+            1104.9661386325174
+          ]
+        ],
+        "new_projected_quad": [
+          [
+            552.8878006897637,
+            1027.994735296906
+          ],
+          [
+            581.1151190991866,
+            1046.0255863026757
+          ],
+          [
+            541.9451776556956,
+            1122.0417505617445
+          ],
+          [
+            513.0525719072065,
+            1104.9389172190138
+          ]
+        ]
+      }
+    ],
+    "status": "NUMERIC_CANDIDATE_PENDING_NATIVE_F66_F67_F68_F69_MOTION_QA"
+  },
+  "new_F95_observation": {
+    "previous_reference_quad": [
+      [
+        184,
+        856
+      ],
+      [
+        228,
+        858
+      ],
+      [
+        226,
+        941
+      ],
+      [
+        180,
+        940
+      ]
+    ],
+    "rechecked_quad": [
+      [
+        184.0,
+        856.0
+      ],
+      [
+        228.0,
+        858.0
+      ],
+      [
+        226.0,
+        945.0
+      ],
+      [
+        180.0,
+        945.0
+      ]
+    ],
+    "lower_right_corner_occluded": true,
+    "reason": "Adjacent95/96/98/100/101 show similar captured car/skyline, inconsistent with the old23degree rear pitch. Recheck visible lower-left edge around945; keep lower-right uncertainty.",
+    "optical_continuity_regularizer_radians_per_pixel": 0.04,
+    "projected_quad": [
+      [
+        184.597974591453,
+        855.8868181381815
+      ],
+      [
+        227.2968118540968,
+        857.6462800970535
+      ],
+      [
+        223.07595582357942,
+        947.5761589506708
+      ],
+      [
+        180.37009527489977,
+        945.6530776554035
+      ]
+    ],
+    "rms_pixels": 1.4465512998774965,
+    "rotation_from_F101_degrees": 1.6795566062933278,
+    "old_auxiliary": {
+      "lens_world_m": [
+        0.6914627014323745,
+        -4.624336941958665,
+        0.9490802219044334
+      ],
+      "rear_axis_world": [
+        -0.49132869008053265,
+        0.7795236146667684,
+        -0.38850875470265056
+      ],
+      "native_car_bbox_360x640": [
+        198.25223275272833,
+        121.25454257325205,
+        454.0364151443056,
+        297.06761682683305
+      ],
+      "minimum_car_depth_m": 2.1930135752534343
+    },
+    "new_auxiliary": {
+      "lens_world_m": [
+        0.656548997812418,
+        -4.565197708691468,
+        0.9565499933619496
+      ],
+      "rear_axis_world": [
+        -0.31355620357750325,
+        0.9495419066252366,
+        -0.007257737979146949
+      ],
+      "native_car_bbox_360x640": [
+        116.79869595287553,
+        282.1881100800284,
+        330.6358003116284,
+        430.0144449990978
+      ],
+      "minimum_car_depth_m": 2.3297042210040306
+    },
+    "uncertainty": "Small preview does not recover exact phone intrinsics or all hidden corners; native95/101 validation remains required."
+  },
+  "S05_F95_to_96": {
+    "observed_phone_top_drop_px_approx": 18,
+    "observed_sole_drop_px": 2,
+    "do_not_translate_actor_with_phone": true,
+    "physical_phone_translation_m": 0.06594316516397643,
+    "motion": "Absolute key95 then96, followed by small-motion interpolation; no slow six-frame lowering."
+  },
+  "S05_pose_keys": [
+    {
+      "frame": 95,
+      "position": [
+        0.6267556611237379,
+        -4.584639045460886,
+        0.8750849729381985
+      ],
+      "rotation": [
+        [
+          0.9486993056445259,
+          -0.31355620357750325,
+          0.04064645947260394
+        ],
+        [
+          0.31293249241202464,
+          0.9495419066252366,
+          0.02105760564045219
+        ],
+        [
+          -0.045198259506234156,
+          -0.007257737979146949,
+          0.9989516717925014
+        ]
+      ],
+      "auxiliary": {
+        "lens_world_m": [
+          0.656548997812418,
+          -4.565197708691468,
+          0.9565499933619496
+        ],
+        "rear_axis_world": [
+          -0.31355620357750325,
+          0.9495419066252366,
+          -0.007257737979146949
+        ],
+        "native_car_bbox_360x640": [
+          116.79869595287553,
+          282.1881100800284,
+          330.6358003116284,
+          430.0144449990978
+        ],
+        "minimum_car_depth_m": 2.3297042210040306
+      },
+      "thumb_surface": {
+        "pixel": [
+          199.0,
+          920.0
+        ],
+        "world_m": [
+          0.6182234974510963,
+          -4.593237297596267,
+          0.8344118948671173
+        ],
+        "local_m": [
+          -0.006710083414063766,
+          -0.003895420000000206,
+          -0.030868725137738407
+        ]
+      }
+    },
+    {
+      "frame": 96,
+      "position": [
+        0.6477052150210107,
+        -4.631204429120593,
+        0.8333562985287107
+      ],
+      "rotation": [
+        [
+          0.9545691999948035,
+          -0.29729397913072353,
+          0.02034532855232024
+        ],
+        [
+          0.2971824163320958,
+          0.9547840075288704,
+          0.00837319473840039
+        ],
+        [
+          -0.02191469471149136,
+          -0.0019465199025866522,
+          0.9997579493137183
+        ]
+      ],
+      "auxiliary": {
+        "lens_world_m": [
+          0.6761322396106777,
+          -4.613254200206548,
+          0.9156475592675097
+        ],
+        "rear_axis_world": [
+          -0.29729397913072353,
+          0.9547840075288704,
+          -0.0019465199025866522
+        ],
+        "native_car_bbox_360x640": [
+          109.40050674494191,
+          283.7007916107318,
+          318.61206114348954,
+          427.7616306696474
+        ],
+        "minimum_car_depth_m": 2.386966202534027
+      },
+      "thumb_surface": {
+        "pixel": [
+          199.0,
+          937.0
+        ],
+        "world_m": [
+          0.6461054260706205,
+          -4.6372189836693956,
+          0.795802333966066
+        ],
+        "local_m": [
+          -0.0018686590829343431,
+          -0.0038954200000004017,
+          -0.028220837901046226
+        ]
+      }
+    },
+    {
+      "frame": 101,
+      "position": [
+        0.6501931612993365,
+        -4.63522429494501,
+        0.8374804421257943
+      ],
+      "rotation": [
+        [
+          0.9545691999948035,
+          -0.29729397913072353,
+          0.02034532855232024
+        ],
+        [
+          0.2971824163320958,
+          0.9547840075288704,
+          0.00837319473840039
+        ],
+        [
+          -0.02191469471149136,
+          -0.0019465199025866522,
+          0.9997579493137183
+        ]
+      ],
+      "auxiliary": {
+        "lens_world_m": [
+          0.6786201858890034,
+          -4.617274066030965,
+          0.9197717028645933
+        ],
+        "rear_axis_world": [
+          -0.29729397913072353,
+          0.9547840075288704,
+          -0.0019465199025866522
+        ],
+        "native_car_bbox_360x640": [
+          109.37913397011282,
+          284.0628706687121,
+          318.24760666657187,
+          428.10098564508
+        ],
+        "minimum_car_depth_m": 2.3915519853121325
+      },
+      "thumb_surface": {
+        "pixel": [
+          199.0,
+          936.0
+        ],
+        "world_m": [
+          0.648641489520382,
+          -4.6412279451737195,
+          0.7979261512797448
+        ],
+        "local_m": [
+          -0.0017989028715382762,
+          -0.003895420000000771,
+          -0.029719916780594477
+        ]
+      }
+    },
+    {
+      "frame": 107,
+      "position": [
+        0.6642774636258968,
+        -4.657354919081098,
+        0.8397033000047013
+      ],
+      "rotation": [
+        [
+          0.9592018716101326,
+          -0.279430250267233,
+          0.04301749336270287
+        ],
+        [
+          0.2807266002196784,
+          0.9593880788192684,
+          -0.027696392338609047
+        ],
+        [
+          -0.033531260470187146,
+          0.0386425860297265,
+          0.9986903449599459
+        ]
+      ],
+      "auxiliary": {
+        "lens_world_m": [
+          0.6948806745561598,
+          -4.642863850962409,
+          0.921895820738686
+        ],
+        "rear_axis_world": [
+          -0.279430250267233,
+          0.9593880788192684,
+          0.0386425860297265
+        ],
+        "native_car_bbox_360x640": [
+          102.93081856838675,
+          298.38205974460766,
+          311.14157585348335,
+          441.20161517480955
+        ],
+        "minimum_car_depth_m": 2.4055841713582304
+      },
+      "thumb_surface": {
+        "pixel": [
+          199.0,
+          936.0
+        ],
+        "world_m": [
+          0.66168259588706,
+          -4.661826003145185,
+          0.7975354926206284
+        ],
+        "local_m": [
+          -0.0017476608655713423,
+          -0.003895420000000679,
+          -0.03157528043243922
+        ]
+      }
+    }
+  ],
+  "S05_visible_sole": {
+    "keys": [
+      {
+        "frame": 95,
+        "source_pixel": [
+          139.0,
+          1389.0
+        ],
+        "world_Z0_m": [
+          1.1121778118731052,
+          -5.563300080081859,
+          0.0
+        ]
+      },
+      {
+        "frame": 96,
+        "source_pixel": [
+          137.0,
+          1391.0
+        ],
+        "world_Z0_m": [
+          1.1192136288191263,
+          -5.579842284516413,
+          0.0
+        ]
+      },
+      {
+        "frame": 101,
+        "source_pixel": [
+          128.0,
+          1401.0
+        ],
+        "world_Z0_m": [
+          1.1549474256478174,
+          -5.659574896659606,
+          0.0
+        ]
+      },
+      {
+        "frame": 107,
+        "source_pixel": [
+          116.0,
+          1413.0
+        ],
+        "world_Z0_m": [
+          1.1938965603215497,
+          -5.751266233001871,
+          0.0
+        ]
+      }
+    ],
+    "method": "Lower dark shoe-outline endpoint in source x90..230,y1330..1425, then visible-edge review; previous samples sat8\u201312px inside the thick sole line.",
+    "pixel_uncertainty": 3,
+    "not_pelvis": true,
+    "F101_envelope_note": "Original inferred body envelope retained as reference only. Its foot is superseded by the measured outer-sole locator; no full body is moved or approved."
+  },
+  "screen_geometry": {
+    "source_vertices": 60,
+    "source_triangles": 60,
+    "source_screen_has_original_UV": false,
+    "centred_bounds_m": [
+      [
+        -0.03355060850639046,
+        -0.0038499999791383743,
+        -0.07280000001192093
+      ],
+      [
+        0.03355060850639046,
+        -0.0038499999791383743,
+        0.07279999852180481
+      ]
+    ],
+    "original_screen_normals": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "physical_aspect_ratio": 0.4608600115970336,
+    "UV_min_max": [
+      [
+        0.09034665635819233,
+        0.0
+      ],
+      [
+        0.9096533436418077,
+        1.0
+      ]
+    ],
+    "capture_ratio": [
+      360,
+      640
+    ],
+    "horizontal_centre_crop_factor": 0.8193066872836153,
+    "image_mirror": false,
+    "UV_vertical_flip": false,
+    "aspect_preserved": true,
+    "screen_geometry_changed": false
+  },
+  "driver_contract": {
+    "existing_function": "infra.render_job.render_auxiliary",
+    "required_scene_properties": [
+      "auxiliary_camera",
+      "auxiliary_image",
+      "auxiliary_exclude_prefixes"
+    ],
+    "capture": "360x640 FLOAT32 scene-linear OPEN_EXR; image remapped and packed by existing driver",
+    "display_transform": "Exactly once in beauty through emission-strength1; previewPNG is QA only, never texture",
+    "camera": "Unparented unit-scale camera at physical rear lens, -Z aligned to phone +Y, camera up aligned to phone +Z",
+    "intrinsics_candidate": {
+      "lens_mm": 20,
+      "sensor_fit": "VERTICAL",
+      "sensor_height_mm": 36
+    },
+    "no_driver_edit_required": true,
+    "future_character_note": "Audit only photographer hand/foreground occlusion when actors exist; do not exclude car occupants generically."
+  },
+  "minimum_native_frames": [
+    63,
+    69,
+    95,
+    96,
+    101,
+    107
+  ],
+  "minimum_motion_ranges": [
+    [
+      63,
+      69
+    ],
+    [
+      95,
+      107
+    ]
+  ],
+  "remaining": [
+    "Native source/case/material/UV orientation evidence",
+    "Physical capture car-to-screen framing and exposure",
+    "Future actor fingers, phone edge wrap, feet and crouch anatomy"
+  ],
+  "pure_geometry_validation": {
+    "method": "Locked source vertices, exact ray/triangle intersections and quaternion interpolation; no raster renderer or Blender used",
+    "frames_checked": 20,
+    "phone_face_rays_checked": 3060,
+    "source_paint_occluded_rays": 0,
+    "minimum_conservative_phone_to_body_clearance_m": 0.1010075392239755,
+    "maximum_rotation_orthogonality_error": 4.440892098500626e-16,
+    "all_source_car_depths_positive_for_auxiliary": true,
+    "details": [
+      {
+        "shot": 3,
+        "frame": 63,
+        "rotation_orthogonality_max_error": 4.440892098500626e-16,
+        "rotation_determinant": 1.0000000000000004,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          514.4399476776645,
+          1076.560112141945,
+          582.0118982088364,
+          1140.5861356601185
+        ],
+        "whole_phone_sphere_clearance_m": 0.1420149267778711
+      },
+      {
+        "shot": 3,
+        "frame": 64,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 0.9999999999999999,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          516.7736804665492,
+          1077.5604311645118,
+          584.3455693708606,
+          1141.586209746747
+        ],
+        "whole_phone_sphere_clearance_m": 0.1493142156497626
+      },
+      {
+        "shot": 3,
+        "frame": 65,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          519.1072221178416,
+          1078.5606853518668,
+          586.6791427365056,
+          1142.58622627487
+        ],
+        "whole_phone_sphere_clearance_m": 0.1569462415198805
+      },
+      {
+        "shot": 3,
+        "frame": 66,
+        "rotation_orthogonality_max_error": 4.440892098500626e-16,
+        "rotation_determinant": 1.0000000000000007,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          521.4405727698454,
+          1079.5608746678627,
+          589.012618194246,
+          1143.5861852907783
+        ],
+        "whole_phone_sphere_clearance_m": 0.1645791742571751
+      },
+      {
+        "shot": 3,
+        "frame": 67,
+        "rotation_orthogonality_max_error": 4.440892098500626e-16,
+        "rotation_determinant": 1.0000000000000007,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          507.9175925347252,
+          1027.4228755363365,
+          573.8308110452258,
+          1117.8902276026301
+        ],
+        "whole_phone_sphere_clearance_m": 0.1010075392239755
+      },
+      {
+        "shot": 3,
+        "frame": 68,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          512.9397705943535,
+          1029.411411540741,
+          578.7978966527132,
+          1119.8970475186618
+        ],
+        "whole_phone_sphere_clearance_m": 0.10867075359427851
+      },
+      {
+        "shot": 3,
+        "frame": 69,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          517.9620023373219,
+          1031.3999946877814,
+          583.76492498751,
+          1121.9038190041006
+        ],
+        "whole_phone_sphere_clearance_m": 0.11702028229795573
+      },
+      {
+        "shot": 5,
+        "frame": 95,
+        "rotation_orthogonality_max_error": 4.440892098500626e-16,
+        "rotation_determinant": 1.0000000000000007,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          181.11285562118644,
+          856.1832139983501,
+          227.65285983479845,
+          947.359546096471
+        ],
+        "whole_phone_sphere_clearance_m": 2.313319106406518,
+        "auxiliary_minimum_native_car_depth_m": 2.3297042210040306,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000004
+      },
+      {
+        "shot": 5,
+        "frame": 96,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.5887513418802,
+          874.2405742119787,
+          223.64515169345503,
+          965.723193231897
+        ],
+        "whole_phone_sphere_clearance_m": 2.355383521695751,
+        "auxiliary_minimum_native_car_depth_m": 2.386966202534027,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 97,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.58067816401763,
+          873.8471097709115,
+          223.6457938650363,
+          965.3474222107621
+        ],
+        "whole_phone_sphere_clearance_m": 2.3563661931638387,
+        "auxiliary_minimum_native_car_depth_m": 2.3878833590896478,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 98,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.5726018623899,
+          873.45349306679,
+          223.6464362851599,
+          964.9715057719748
+        ],
+        "whole_phone_sphere_clearance_m": 2.3573491116796776,
+        "auxiliary_minimum_native_car_depth_m": 2.3888005156452685,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 99,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.56452243518402,
+          873.0597240112127,
+          223.64707895396958,
+          964.5954438311071
+        ],
+        "whole_phone_sphere_clearance_m": 2.3583322769477064,
+        "auxiliary_minimum_native_car_depth_m": 2.3897176722008906,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 100,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.556439880585,
+          872.6658025157096,
+          223.64772187161054,
+          964.2192363036655
+        ],
+        "whole_phone_sphere_clearance_m": 2.35931568867276,
+        "auxiliary_minimum_native_car_depth_m": 2.390634828756511,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 101,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.54835419677653,
+          872.2717284917428,
+          223.64836503822693,
+          963.8428831050916
+        ],
+        "whole_phone_sphere_clearance_m": 2.360299346560072,
+        "auxiliary_minimum_native_car_depth_m": 2.391551985312132,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 102,
+        "rotation_orthogonality_max_error": 1.1102230246251565e-16,
+        "rotation_determinant": 0.9999999999999998,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.54870514767708,
+          871.9877568058247,
+          223.66852576942642,
+          963.6871582046989
+        ],
+        "whole_phone_sphere_clearance_m": 2.3643180859825392,
+        "auxiliary_minimum_native_car_depth_m": 2.3942349185107985,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 0.9999999999999999
+      },
+      {
+        "shot": 5,
+        "frame": 103,
+        "rotation_orthogonality_max_error": 4.440892098500626e-16,
+        "rotation_determinant": 1.0000000000000004,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.55010319525923,
+          871.7051601960259,
+          223.68767981666986,
+          963.5494708094437
+        ],
+        "whole_phone_sphere_clearance_m": 2.3683380787698805,
+        "auxiliary_minimum_native_car_depth_m": 2.3967809985067836,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000004
+      },
+      {
+        "shot": 5,
+        "frame": 104,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 0.9999999999999998,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.5525498040427,
+          871.4239442364268,
+          223.7058244584004,
+          963.4095745646471
+        ],
+        "whole_phone_sphere_clearance_m": 2.3723593188240972,
+        "auxiliary_minimum_native_car_depth_m": 2.3991895878981615,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 0.9999999999999998
+      },
+      {
+        "shot": 5,
+        "frame": 105,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000004,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.55604638172082,
+          871.1441144179166,
+          223.72295702293786,
+          963.2674622851506
+        ],
+        "whole_phone_sphere_clearance_m": 2.3763818000848134,
+        "auxiliary_minimum_native_car_depth_m": 2.401460058118949,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000004
+      },
+      {
+        "shot": 5,
+        "frame": 106,
+        "rotation_orthogonality_max_error": 2.220446049250313e-16,
+        "rotation_determinant": 1.0000000000000002,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.56059427909742,
+          870.8656761476003,
+          223.73907488880423,
+          963.1231268795419
+        ],
+        "whole_phone_sphere_clearance_m": 2.380405516528998,
+        "auxiliary_minimum_native_car_depth_m": 2.403591789504817,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 1.0000000000000002
+      },
+      {
+        "shot": 5,
+        "frame": 107,
+        "rotation_orthogonality_max_error": 1.1102230246251565e-16,
+        "rotation_determinant": 1.0,
+        "sampled_case_rays": 153,
+        "source_paint_occluded_rays": 0,
+        "full_case_projected_bbox": [
+          178.56619479003166,
+          870.5886347482053,
+          223.75417548504822,
+          962.9765613504767
+        ],
+        "whole_phone_sphere_clearance_m": 2.3844304621706964,
+        "auxiliary_minimum_native_car_depth_m": 2.4055841713582304,
+        "auxiliary_axis_max_error": 0.0,
+        "auxiliary_orientation_determinant": 0.9999999999999999
+      }
+    ],
+    "limits": "No actors, dynamic finger occlusion, imported Blender runtime, material response, native capture appearance or actual-speed motion has been approved."
+  },
+  "source_files": {
+    "video01/physical_phone.py": {
+      "sha256": "a2429133a1234c87e97f19ebafc7f99792709a1d8840f7b9f6ff5863a0f99da0",
+      "bytes": 21770
+    },
+    "video01/physical_phone_pose_data.py": {
+      "sha256": "b6e127926f4815f9a8c2f15744e13292c94095c63c2fed09ba8c15c09bff130d",
+      "bytes": 9776
+    },
+    "video01/physical_phone_contacts.py": {
+      "sha256": "e5f74c440e79d4e34b61059f2c7136bab35fe9688d63d9f6d8a8530283e36a5c",
+      "bytes": 8494
+    }
+  },
+  "integration_contract": {
+    "S03_S05_builder": "build_s03_s05_phone(frame, shot); replace old S03 builder, add only S05, no existing frozen hook changed",
+    "S04_S06_builder": "build_physical_phone_case(frame,shot,position,rotation,interval=None); rotation proper3x3; caller does not scale again",
+    "portrait": "S04/S06 call existing refine_portrait_lookout(frame,shot,phone) once after shared case; S03/S05 do not",
+    "hidden_contacts": "bind_physical_phone_contacts(frame,shot,phone,extras) after canonical extras exist, before export/registry",
+    "contact_receipt": "receipt['physical_phone_contacts'] = returned diagnostics",
+    "prop_receipt": "receipt['handheld_phone'] = phone['diagnostics']; extras.update(phone['anchors'])",
+    "S05_auxiliary": "Existing render_auxiliary consumes declared camera/image/exclusion prefixes; no driver patch needed",
+    "registry_review_needed": [
+      "S05 missing-phone gap must stay until native new phone/capture receipt exists",
+      "photo_crouch now explicitly means nearer-sole floor guide, not pelvis",
+      "S03 earlier legacy body/heel guides remain unresolved; new69 sample does not certify all prior poses"
+    ],
+    "frozen_source_updated": false,
+    "do_not_duplicate": "Never call old build_handheld_phone then new case; duplicate guard intentionally fails"
+  },
+  "S03_visibility_clarification": "Adjacent63/66 show the white shoe toe; heel/lowest sole is partly occluded by splitter. Earlier R01 wording saying feet hidden was too broad; exact full support remains unresolved."
+}

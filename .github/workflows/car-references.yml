@@ -74,7 +74,10 @@ jobs:
             car_references/assets/**/*.exr
             car_references/assets/**/*.npz
             car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
             car_references/assets/**/*.conversion.json
+      - name: Install only required asset codecs
+        run: python car_references/infra/setup_dependencies.py --asset-preparation
       - name: Prepare only the selected locked assets
         run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -131,6 +134,7 @@ jobs:
             car_references/assets/**/*.exr
             car_references/assets/**/*.npz
             car_references/assets/**/*.zip
+            car_references/assets/**/*.gz
             car_references/assets/**/*.conversion.json
       - name: Verify asset cache or recover selected missing inputs
         run: python car_references/infra/prepare_assets.py --plan car_render_plan.json --workers 4

@@ -1,0 +1,491 @@
+{
+  "schema": "V01_APPROACH_YARIS_PURE_PREFLIGHT_R01",
+  "status": "PURE_CODEC_GEOMETRY_MOTION_PASS_ONLY_NOT_NATIVE_VISUAL_PASS",
+  "prepared_glb_sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2",
+  "module_sha256": "417e5832b4842b6385d720dca99810ed19883ad63754d49da4adef089b4d302e",
+  "converter_sha256": "410cb652a8f2aeb9a666e852bc35c762e275195d85cc9f665845a0b63665dba3",
+  "source_gzip_sha256": "3e196d3a273c97acc9ba65bf40cf642c51e9222f4166fe155a89ea13f0879727",
+  "source_glb_sha256": "b32117a9b048e80186cf9ebc55f90d0be2ba92dd7ccc96037ab5da91f88c550f",
+  "native_Blender_executed": false,
+  "source_counts": {
+    "nodes": 10,
+    "meshes": 8,
+    "primitives": 8,
+    "position_elements": 19542,
+    "index_elements": 37686,
+    "skins": [],
+    "animations": [],
+    "materials": 7,
+    "images": 7
+  },
+  "normalization_determinant": 0.017494188618162806,
+  "canonical_dimensions_m": [
+    1.9820927038288085,
+    3.995,
+    1.4332500286517247
+  ],
+  "world_fitted_dimensions_m": [
+    2.332297550593229,
+    4.700854151080462,
+    1.686482940356358
+  ],
+  "source_body_geometry_edited": false,
+  "wheel_partitions": {
+    "rear_left": {
+      "faces": 861,
+      "used_vertices": 1568,
+      "centre_m": [
+        0.7700154748152259,
+        1.3927332223516578,
+        0.30394973271815606
+      ],
+      "bounds_m": [
+        [
+          0.6454550193457788,
+          1.0929137665164326,
+          0.0
+        ],
+        [
+          0.8945759302846732,
+          1.692552678186883,
+          0.6078994654363121
+        ]
+      ]
+    },
+    "front_left": {
+      "faces": 866,
+      "used_vertices": 1575,
+      "centre_m": [
+        0.7702087041430832,
+        -1.173400558913626,
+        0.3040463473820843
+      ],
+      "bounds_m": [
+        [
+          0.6479670006079117,
+          -1.4732200147488512,
+          0.0007729173114256953
+        ],
+        [
+          0.8924504076782548,
+          -0.873581103078401,
+          0.6073197774527429
+        ]
+      ]
+    },
+    "rear_right": {
+      "faces": 863,
+      "used_vertices": 1570,
+      "centre_m": [
+        -0.7699739608685129,
+        1.3927332223516578,
+        0.30394973271815606
+      ],
+      "bounds_m": [
+        [
+          -0.8945344163379602,
+          1.0929137665164326,
+          0.0
+        ],
+        [
+          -0.6454135053990656,
+          1.692552678186883,
+          0.6078994654363121
+        ]
+      ]
+    },
+    "front_right": {
+      "faces": 866,
+      "used_vertices": 1575,
+      "centre_m": [
+        -0.7701671901963703,
+        -1.173400558913626,
+        0.3040463473820843
+      ],
+      "bounds_m": [
+        [
+          -0.8924088937315418,
+          -1.4732200147488512,
+          0.0007729173114256953
+        ],
+        [
+          -0.6479254866611986,
+          -0.873581103078401,
+          0.6073197774527429
+        ]
+      ]
+    }
+  },
+  "source_glass_face_partition": {
+    "front_optics": 105,
+    "rear_optics": 414,
+    "cabin_windows": 57
+  },
+  "existing_path_max_absolute_difference": 0.0,
+  "motion_check_frames_step": 0.5,
+  "rolled_tire_minimum_world_z_range_m": [
+    -1.450361759277749e-05,
+    0.0069974674680041565
+  ],
+  "frame_samples": {
+    "500": {
+      "pose": [
+        -0.305,
+        -41.449,
+        0.0,
+        3.24908
+      ],
+      "wheel_min_z_m": [
+        0.0,
+        0.0009094797376364114,
+        0.0,
+        0.0009094797376364114
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -1.030024038513126,
+            -43.175552670138345,
+            0.35765290682551704
+          ],
+          "travel_m": 0.0,
+          "roll_about_car_positive_x_radians": 0.0,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -1.3541867069406506,
+            -40.173473815598655,
+            0.35776659179272163
+          ],
+          "travel_m": 0.0,
+          "roll_about_car_positive_x_radians": 0.0,
+          "steer_about_car_z_radians": 0.00838077699632045
+        },
+        "rear_right": {
+          "centre_world_m": [
+            0.77159960200282,
+            -42.981151675950755,
+            0.35765290682551704
+          ],
+          "travel_m": 0.0,
+          "roll_about_car_positive_x_radians": 0.0,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            0.44788904904705357,
+            -39.97902403669531,
+            0.35776659179272163
+          ],
+          "travel_m": 0.0,
+          "roll_about_car_positive_x_radians": 0.0,
+          "steer_about_car_z_radians": 0.00838077699632045
+        }
+      }
+    },
+    "508": {
+      "pose": [
+        -1.10674,
+        -34.56057,
+        0.0,
+        3.24908
+      ],
+      "wheel_min_z_m": [
+        0.0005943614818725295,
+        0.002268223703684798,
+        0.0005943614818725295,
+        0.002268223703684798
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -1.8317640385131262,
+            -36.287122670138345,
+            0.35765290682551704
+          ],
+          "travel_m": 6.9349300572881765,
+          "roll_about_car_positive_x_radians": 19.390112382538025,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -2.155926706940651,
+            -33.285043815598655,
+            0.35776659179272163
+          ],
+          "travel_m": 6.9349300572881765,
+          "roll_about_car_positive_x_radians": 19.433352518465952,
+          "steer_about_car_z_radians": 0.008332642629381937
+        },
+        "rear_right": {
+          "centre_world_m": [
+            -0.030140397997180157,
+            -36.092721675950756,
+            0.35765290682551704
+          ],
+          "travel_m": 6.9349300572881765,
+          "roll_about_car_positive_x_radians": 19.390112382538025,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            -0.3538509509529465,
+            -33.09059403669531,
+            0.35776659179272163
+          ],
+          "travel_m": 6.9349300572881765,
+          "roll_about_car_positive_x_radians": 19.433352518465952,
+          "steer_about_car_z_radians": 0.008332642629381937
+        }
+      }
+    },
+    "515": {
+      "pose": [
+        -1.80785,
+        -28.53335,
+        0.0,
+        3.1995
+      ],
+      "wheel_min_z_m": [
+        0.004779661214791755,
+        0.004779712576355506,
+        0.00646450494598277,
+        0.005477988850067532
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -2.617550517247409,
+            -30.221849052873,
+            0.35765290682551704
+          ],
+          "travel_m": 13.050955842377832,
+          "roll_about_car_positive_x_radians": 36.490562758783376,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -2.792532746091576,
+            -27.207393860957694,
+            0.35776659179272163
+          ],
+          "travel_m": 13.046018558634344,
+          "roll_about_car_positive_x_radians": 36.558101598436224,
+          "steer_about_car_z_radians": 0.06923496452185596
+        },
+        "rear_right": {
+          "centre_world_m": [
+            -0.8085063245578548,
+            -30.11697485441001,
+            0.35765290682551704
+          ],
+          "travel_m": 12.961229354937819,
+          "roll_about_car_positive_x_radians": 36.23968687960651,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            -0.9830345757508545,
+            -27.102493344429906,
+            0.35776659179272163
+          ],
+          "travel_m": 12.95618223755228,
+          "roll_about_car_positive_x_radians": 36.30635848320248,
+          "steer_about_car_z_radians": 0.06923496452185596
+        }
+      }
+    },
+    "522": {
+      "pose": [
+        -2.55071,
+        -23.22157,
+        0.0,
+        3.24083
+      ],
+      "wheel_min_z_m": [
+        0.0033134862316940555,
+        0.004579824855062147,
+        0.0025211988276546086,
+        0.005858187980067511
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -3.2899532631269017,
+            -24.94208253326014,
+            0.35765290682551704
+          ],
+          "travel_m": 18.374272117299554,
+          "roll_about_car_positive_x_radians": 51.37459186446245,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -3.5893380303576405,
+            -21.93743153095944,
+            0.35776659179272163
+          ],
+          "travel_m": 18.377838060732895,
+          "roll_about_car_positive_x_radians": 51.49915033190106,
+          "steer_about_car_z_radians": -0.01752511891322328
+        },
+        "rear_right": {
+          "centre_world_m": [
+            -1.4867871437588112,
+            -24.762551381172056,
+            0.35765290682551704
+          ],
+          "travel_m": 18.359309889978558,
+          "roll_about_car_positive_x_radians": 51.3327573734365,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            -1.78571940843442,
+            -21.757855325726126,
+            0.35776659179272163
+          ],
+          "travel_m": 18.362631724860616,
+          "roll_about_car_positive_x_radians": 51.456538498316725,
+          "steer_about_car_z_radians": -0.01752511891322328
+        }
+      }
+    },
+    "530": {
+      "pose": [
+        -2.97446,
+        -15.01387,
+        0.0,
+        3.17697
+      ],
+      "wheel_min_z_m": [
+        0.0033656477197040132,
+        0.003063581768727464,
+        0.0038256960798822163,
+        0.002990628732457891
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -3.82199368897823,
+            -16.68369951981054,
+            0.35765290682551704
+          ],
+          "travel_m": 26.650034820031436,
+          "roll_about_car_positive_x_radians": 74.513681593067,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -3.92902157918917,
+            -13.666067349516517,
+            0.35776659179272163
+          ],
+          "travel_m": 26.657363605969753,
+          "roll_about_car_positive_x_radians": 74.70038484718462,
+          "steer_about_car_z_radians": 0.0517625945701532
+        },
+        "rear_right": {
+          "centre_world_m": [
+            -2.0110459972958,
+            -16.619606254976148,
+            0.35765290682551704
+          ],
+          "travel_m": 26.51937903264522,
+          "roll_about_car_positive_x_radians": 74.14836710828928,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            -2.1176194321745925,
+            -13.601958000547782,
+            0.35776659179272163
+          ],
+          "travel_m": 26.52650287955626,
+          "roll_about_car_positive_x_radians": 74.33368141885758,
+          "steer_about_car_z_radians": 0.0517625945701532
+        }
+      }
+    },
+    "533": {
+      "pose": [
+        -3.32373,
+        -12.60027,
+        0.0,
+        3.18195
+      ],
+      "wheel_min_z_m": [
+        0.001912058435140102,
+        0.0029782494689414465,
+        0.0022106843659268835,
+        0.0015683145050400383
+      ],
+      "wheel_states": {
+        "rear_left": {
+          "centre_world_m": [
+            -4.162937462776325,
+            -14.274299513958539,
+            0.35765290682551704
+          ],
+          "travel_m": 29.08397485513548,
+          "roll_about_car_positive_x_radians": 81.3189947574626,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_left": {
+          "centre_world_m": [
+            -4.284991771914964,
+            -11.257237759519777,
+            0.35776659179272163
+          ],
+          "travel_m": 29.09301983192142,
+          "roll_about_car_positive_x_radians": 81.52568310711028,
+          "steer_about_car_z_radians": 0.10376535081445581
+        },
+        "rear_right": {
+          "centre_world_m": [
+            -2.3523314103006117,
+            -14.20118856166433,
+            0.35765290682551704
+          ],
+          "travel_m": 28.962287236618394,
+          "roll_about_car_positive_x_radians": 80.97875533484147,
+          "steer_about_car_z_radians": 0.0
+        },
+        "front_right": {
+          "centre_world_m": [
+            -2.4739313498410858,
+            -11.184108460112473,
+            0.35776659179272163
+          ],
+          "travel_m": 28.971122067776527,
+          "roll_about_car_positive_x_radians": 81.1840960684132,
+          "steer_about_car_z_radians": 0.10376535081445581
+        }
+      }
+    }
+  },
+  "codec_pixel_hashes": [
+    "2913d749ee6bee7fbf6c3bb767e949253b5236b3b5c6b33b243c1196e863b432",
+    "7ef791f798027444fac80cbda1b6c65986c189881a5bab0ff393ba3790819765",
+    "8069415d0b6145669e49f15b3461ea1d43483ec5505bb6ad766e42b154ac575e",
+    "056bd91bda874720bcdb29aa480cac537088504d86f81ef3c7081610130729d3",
+    "675188f1c772153fd61237f7699e5819278081ea02c6c5a6d3e3c9437004fc2b",
+    "af2560a7b351d62f0c94d446fa410d53dae7322e3f0e3cdc4e2f1e4a40c74acc",
+    "b739fad3efcc5f6768c9b62264f63ef5b8fb433bd923e22c65e011715dc70b6c"
+  ],
+  "native_required": [
+    "Confirm importer recovers original OBJ axes, eight mesh counts and packed textures.",
+    "Confirm exact wheel UV/corner-normal partition and no native ground penetration.",
+    "Compare F515 and F530 against source for body silhouette, gray paint, black wheels and headlamp shape.",
+    "Review full F500-533 approach with unchanged camera and ground path before ASSET_READY."
+  ],
+  "root_preflight_api_correction": {
+    "old": "Mesh.normals_set_custom",
+    "new": "Mesh.normals_split_custom_set",
+    "basis": "https://docs.blender.org/api/4.3/bpy.types.Mesh.html#bpy.types.Mesh.normals_split_custom_set",
+    "native_tested": false,
+    "helper_current_sha256": "417e5832b4842b6385d720dca99810ed19883ad63754d49da4adef089b4d302e"
+  },
+  "pre_integration_module_sha256": "d0d2f3aaaaee13ff693b8458b583c3f3020a98722c9bca82d9b0ae481802b649"
+}

@@ -89,7 +89,7 @@ ROLE={
  'driver_window':'Open driver aperture guide; this point is not a glass plane or sill contact.',
  'buyer_elbow_sill':'Buyer forearm/sill contact candidate; S20 prefers its specific observed forearm guide.',
  'front_bumper_owner_path':'Owner floor/path guide outside car nose; earlier hidden feet are inferred.',
- 'photo_crouch':'Ground support/root candidate for crouching photographer; knee/sole contacts not yet separate.',
+ 'photo_crouch':'Shot-specific ground support guide. S05 physical-phone refinement uses observed near sole; S06 hidden support remains inferred. Never treat this alias as pelvis without its native role.',
  'admire_stand':'Alias of existing observed right-sole guide, not pelvis or geometric midpoint of both feet.',
  'repair_kneel':'Single provisional kneeling root; distinct knee and supporting shoe contacts still missing.',
  'repair_front_contact':'Actual drill tip at upper fender; exact fastener identity remains inferred.',
@@ -202,6 +202,19 @@ def _record(raw,receipt,scene,shot,start,end):
         row['surface_normal_world']=[0.,0.,1.]
         row['surface_tangent_world']=[1.,0.,0.]
         row['surface_normal_basis']='DECLARED_HORIZONTAL_SUPPORT_PLANE; guide contact itself is not automatically accepted.'
+    beach=receipt.get('beach_contact_refinement',{})
+    if beach.get('applied') and name in beach.get('contacts',{}):
+        contact=beach['contacts'][name]
+        row['surface_normal_world']=deepcopy(contact['normal_world'])
+        row['surface_tangent_world']=deepcopy(contact['tangent_world'])
+        row['surface_normal_basis']=contact['surface_normal_basis']
+        for key in ('surface_object_id','surface_polygon_index','source_triangle_index','source_barycentric'):
+            if key in contact:row[key]=deepcopy(contact[key])
+        row['position_provenance']='NATIVE_S16_SOURCE_SURFACE_OR_GROUND_CANDIDATE; anatomy/contact remain unapproved'
+    if shot==5 and name in ('handheld_phone_thumb_surface','phone_shutter') and matrix:
+        row['surface_normal_world']=_transform_direction(matrix,[0.,-1.,0.])
+        row['surface_tangent_world']=_transform_direction(matrix,[1.,0.,0.])
+        row['surface_normal_basis']='PHYSICAL_PHONE_FRONT_PLANE_CANDIDATE; exact finger contact unapproved'
     wheel=receipt.get('repair_wheel_motion',{})
     if name in ('wheel_grip_L','wheel_grip_R','detached_wheel_top'):
         key={'wheel_grip_L':'far_hand','wheel_grip_R':'near_hand','detached_wheel_top':'top'}[name]
@@ -292,13 +305,20 @@ def _native_surfaces(scene):
         for key in selected:groups[key].append(deepcopy(bound))
     return groups
 
-def _known_gaps(shot,frame):
+def _known_gaps(shot,frame,receipt=None):
     gaps=[]
+    receipt=receipt or {}
     def gap(code,detail,required_before):gaps.append({'id':code,'detail':detail,'required_before':required_before})
     if shot==4:
-        gap('S04_PHONE_OCCLUDED_BY_HOOD','Actual D82 phone is hidden behind the foreground hood despite source-visible phone. Existing phone pose is not ready for a hand binding. S06 pose must remain independent.','ENVIRONMENT_PASS')
+        if receipt.get('handheld_phone',{}).get('S04_S06_bundle'):
+            gap('S04_JOINT_PHONE_NATIVE_QA_PENDING','The joint20cm phone/camera/shared-world candidate replaces the known D82 hood occlusion. Numeric body rays are clear, but actual native visibility, context motion and hand envelope still require image/clip review.','ENVIRONMENT_PASS')
+        else:
+            gap('S04_PHONE_OCCLUDED_BY_HOOD','Actual D82 phone is hidden behind the foreground hood despite source-visible phone. Existing phone pose is not ready for a hand binding. S06 pose must remain independent.','ENVIRONMENT_PASS')
     if shot==5:
-        gap('S05_VISIBLE_PHONE_MISSING','Reference95/101/107 contains a small raised phone in the crouched owner hands; no S05 phone/physical grip/capture target is built. Coordinates must be fitted, not borrowed blindly from S06.','ENVIRONMENT_PASS')
+        if receipt.get('handheld_phone',{}).get('front_screen_capture_added'):
+            gap('S05_PHYSICAL_CAPTURE_NATIVE_QA_PENDING','A20cm physical phone and native rear-lens auxiliary capture are declared. Require actual same-frame screen pixels, orientation and95→96 motion review before acceptance; placeholder declaration alone is not proof.','ENVIRONMENT_PASS')
+        else:
+            gap('S05_VISIBLE_PHONE_MISSING','Reference95/101/107 contains a small raised phone in the crouched owner hands; no S05 phone/physical grip/capture target is built. Coordinates must be fitted, not borrowed blindly from S06.','ENVIRONMENT_PASS')
     if shot==10 and frame<206:
         gap('S10_EARLY_POSE_GUIDES','Current measured owner guides are declared206–217; early202–205 pose needs adjacent-frame validation.','CHARACTER_POSE_EXPANSION')
     if shot==11:
@@ -308,7 +328,10 @@ def _known_gaps(shot,frame):
     if shot==15:
         gap('S15_AIRBORNE_POSE','graduation_stand is an inferred landing/shadow point; actual bent legs and height must be recovered from adjacent poses, not grounded by this ID.','CHARACTER_POSE_EXPANSION')
     if shot==16:
-        gap('S16_REAR_QUARTER_CONTACT','Legacy rear_panel_touch(.15,1.65,.75) is too central for the outer-quarter contact. Surface-constrained replacement awaits numeric/source review; do not bind final hand.','CHARACTER_CONTACT_APPROVAL')
+        if receipt.get('beach_contact_refinement',{}).get('applied'):
+            gap('S16_SURFACE_CONTACT_POSE_PENDING','Rear-quarter guide is bound to the exact imported source triangle and seated guide to native ground. Hand shape, anatomical assignment, elbow reach and temporal contact remain unapproved.','CHARACTER_CONTACT_APPROVAL')
+        else:
+            gap('S16_REAR_QUARTER_CONTACT','Legacy rear_panel_touch(.15,1.65,.75) is too central for the outer-quarter contact. Surface-constrained replacement awaits numeric/source review; do not bind final hand.','CHARACTER_CONTACT_APPROVAL')
     if shot in (1,2,8,13,14,19,20,21,22,23):
         gap('CABIN_CONTACT_ENVELOPE','Seat/eye/rim locators are candidate points, not a validated hip/torso/head clearance volume. Identity anchor rotation is not a measured seat or rim surface normal.','CHARACTER_CONTACT_APPROVAL')
     if shot in (7,17,18):
@@ -332,7 +355,7 @@ def build_interaction_registry(receipt,scene=None):
         return {'schema':SCHEMA,'frame':frame,'shot_id':shot_id,'intentional_black_transition':True,
                 'actors':[],'anchors':[],'canonical_groups':[],'issues':[],
                 'status':'INTENTIONAL_TITLE_ONLY_BLACK_FRAME_NO_VISIBLE_INTERACTION'}
-    records={};issues=_known_gaps(shot,frame)
+    records={};issues=_known_gaps(shot,frame,receipt)
     for raw in receipt.get('interactions',[]):
         row=_record(raw,receipt,scene,shot,start,end);name=row['interaction_id']
         if name in records:

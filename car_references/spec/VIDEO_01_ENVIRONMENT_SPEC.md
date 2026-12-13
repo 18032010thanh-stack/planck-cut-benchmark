@@ -1,6 +1,6 @@
 # Video 1 production specification — observed reference
 
-Source: attached `Selling-your-first-car_001_1080p(2).mp4`, SHA256 `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`. 1080×1920, 24 FPS, 623 frames. Frame notation is zero-based; Blender timeline requires +1 if using default frame 1. Container/audio extends to 26.006349 s; image duration 25.958333 s. Do not silently generate 624 images to fill audio padding.
+Source: attached `Selling-your-first-car_001_1080p(2).mp4`, SHA256 `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`. 1080×1920, 24 FPS, 623 frames. Reference and actual production Blender frames are both zero-based 0–622; do not add 1 to the production frame index. Container/audio extends to 26.006349 s; image duration 25.958333 s. Do not silently generate 624 images to fill audio padding.
 
 `VIDEO_01_SHOTS.json` is the shot-level source: 24 shots with exact image intervals, observed black dips, risk frames, environment set, car state and interaction IDs. Camera focal lengths/positions are initial hypotheses, not recovered author settings. Adjust by matching image landmarks; lens, camera position and target must be solved together.
 

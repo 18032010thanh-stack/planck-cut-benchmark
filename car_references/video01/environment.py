@@ -564,10 +564,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'native_F52_horizon_y':1206,
             'vertical_structure_kept_vertical':True,
             'status':'CANDIDATE_PENDING_GITHUB_CAMERA_AND_MOTION_QA'}
-    elif shot==4:
-        # R03 correction: front wheel centre/bottom and side vent are fitted
-        # together, preserving the observed oblique wheel ellipse.
-        camera_location=(-2.371,.177,1.209);target=(-.459,-1.492,1.039);lens=37
+    elif shot in {4,6}:
+        from .lookout_phone_bundle import camera_pose
+        joint_phone_camera=camera_pose(frame,shot)
+        camera_location=joint_phone_camera['location'];target=joint_phone_camera['target']
+        lens=joint_phone_camera['lens_mm'];shift_y=joint_phone_camera['shift_y']
+        focus=joint_phone_camera['focus_distance_m']
+        receipt['joint_lookout_phone_camera']=joint_phone_camera
     elif shot in {5,7,17,18}:
         # R01 F101: the negative-X camera mirrored the observed front/side
         # ordering and put the car ~250 reference pixels too low.  Projecting
@@ -582,12 +585,6 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             lens=52
         elif shot==17 and frame>=355:
             lens=_lerp(41,52,_clamp((frame-354)/4))
-    elif shot==6:
-        from .lookout_portrait import S06_CAMERA
-        camera_location=S06_CAMERA['location'];target=S06_CAMERA['target']
-        lens=S06_CAMERA['lens_mm'];shift_y=S06_CAMERA['shift_y']
-        focus=S06_CAMERA['focus_distance_m']
-        receipt['S06_joint_camera_phone_fit']=dict(S06_CAMERA)
     elif shot==8:
         position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
         lens=38
@@ -748,13 +745,18 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==8:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
-    if shot==6:
-        from .lookout_portrait import S06_CAMERA,S06_ACTOR_GUIDES
-        cam.data.dof.aperture_fstop=S06_CAMERA['aperture_fstop_candidate']
-        for name,guide in S06_ACTOR_GUIDES.items():
-            extras['owner_s06_'+name]=_interaction(
-                'owner_s06_'+name,guide['world_m'],shot_id,start,end,
-                role='observed_pose_at_inferred_crouch_depth')
+    if shot in {4,6}:
+        from .lookout_phone_bundle import actor_guides
+        if shot==6:
+            cam.data.dof.aperture_fstop=joint_phone_camera['aperture_fstop']
+        guide_aliases={'owner_s06_eyes_mid':'owner_s06_eye_midpoint',
+                       'owner_s06_shoulder_left':'owner_s06_left_shoulder',
+                       'owner_s06_shoulder_right':'owner_s06_right_shoulder'}
+        for name,guide in actor_guides(frame,shot).items():
+            name=guide_aliases.get(name,name)
+            extras[name]=_interaction(name,guide['world_m'],shot_id,start,end,
+                                      role=guide['role'])
+            extras[name]['contact_inference']='Joint20cm phone/camera structural candidate; final anatomy and contact unapproved'
     if shot==14:
         cam.data.dof.focus_distance=5.0
         cam.data.dof.aperture_fstop=2.0
@@ -764,8 +766,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'basis':'Balance measured4.16m hood and6.284m seated eye depth; smaller actual tower light patches, then background DOF',
             'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA'}
     if shot in {1,2,3,4,6}:
-        from .location_lookout_context import build_lookout_context
-        receipt['lookout_shot_context']=build_lookout_context(shot,cam)
+        if shot in {4,6}:
+            from .lookout_phone_bundle import build_shared_context
+            receipt['lookout_shot_context']=build_shared_context(frame,shot,cam)
+        else:
+            from .location_lookout_context import build_lookout_context
+            receipt['lookout_shot_context']=build_lookout_context(shot,cam)
         if scene.get('lookout_signs_native_fit_json'):
             receipt['lookout_sign_native_fit']=json.loads(scene['lookout_signs_native_fit_json'])
         if shot in {1,3}:
@@ -846,7 +852,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 tire_emitters_at_phase=_bridge_rear_tire_emitters)
     if shot==23:
         from .departure_smoke_vdb import refine_departure_smoke
-        from .approach_car_refinement import refine_approaching_car
+        from .approach_yaris_refinement import refine_approaching_car
         from .city_facade_refinement import refine_city_facade
         receipt['departure_smoke_refinement']=refine_departure_smoke(
             cam,frame,_departure_pose,
@@ -902,8 +908,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'owner_s03_head_guide',sample_street_motion(S03_OWNER_HEAD_KEYS,frame),
             shot_id,start,end,role='observed_screen_head_track_at_inferred_height_1.8m')
         extras['front_bumper_owner_path']['contact_inference']=(
-            'F69 visible foot (720,1450) backprojected to ground; prior feet are hidden '
-            'by car and inferred from 1.8m head guide, pending pose integration')
+            'F69 visible foot (720,1450) backprojected to ground; earlier shoe toes '
+            'can be visible while heel/sole support is partly hidden by splitter; '
+            'legacy earlier depth is inferred from1.8m head guide, pending pose integration')
     if shot==20:
         extras['seller_head_top']=_interaction('seller_head_top',(1.97916,-.34048,1.90),shot_id,start,end,
                                                role='inferred_1.76m_actor_head_top')
@@ -915,13 +922,26 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                        ('buyer_elbow_sill',(.83,-.10,.84))]:
         _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras)
 
-    if shot in {3,4,6}:
-        from .remaining_hand_props import build_handheld_phone
-        held_phone=build_handheld_phone(frame,shot=shot)
+    if shot==16:
+        from .beach_contacts import refine_s16_contacts
+        receipt['beach_contact_refinement']=refine_s16_contacts(frame,vehicle,extras)
+
+    if shot in {3,4,5,6}:
+        if shot in {3,5}:
+            from .physical_phone import build_s03_s05_phone
+            from .physical_phone_contacts import bind_physical_phone_contacts
+            held_phone=build_s03_s05_phone(frame,shot=shot)
+            receipt['physical_phone_contacts']=bind_physical_phone_contacts(frame,shot,held_phone,extras)
+        else:
+            from .lookout_phone_bundle import build_phone
+            held_phone=build_phone(frame,shot)
         extras.update(held_phone['anchors'])
         receipt['handheld_phone']=held_phone['diagnostics']
-        from .portrait_lookout_refinement import refine_portrait_lookout
-        receipt['portrait_lookout_refinement']=refine_portrait_lookout(frame,shot,held_phone)
+        if shot in {4,6}:
+            from .portrait_lookout_refinement import refine_portrait_lookout
+            from .lookout_phone_bundle import preserve_camera_sky
+            receipt['portrait_lookout_refinement']=refine_portrait_lookout(frame,shot,held_phone)
+            receipt['joint_lookout_camera_sky']=preserve_camera_sky(shot)
         receipt['pending_quality_items'].append('handheld_phone_geometry_pose_and_future_grip_qa')
     if shot in {19,20,21}:
         from .remaining_hand_props import build_seller_cash

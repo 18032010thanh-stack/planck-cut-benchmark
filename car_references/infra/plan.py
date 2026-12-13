@@ -146,6 +146,8 @@ def make_plan(request_path: Path) -> dict:
                     ROOT / "shared/fonts/Montserrat_700Bold.ttf"]
     source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
     decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
+    if any(asset.get("converter")=="approach_yaris_png" for asset in manifest["assets"]):
+        decoder_paths.append(ROOT / "car_references/infra/prepare_approach_yaris.py")
     decoder_paths += sorted((ROOT / "shared/tools/vendor").glob("*"))
     asset_key_payload = {
         "manifest_sha256": sha256(manifest_path),

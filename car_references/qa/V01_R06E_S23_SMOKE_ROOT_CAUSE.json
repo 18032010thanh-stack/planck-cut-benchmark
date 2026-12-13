@@ -1,0 +1,204 @@
+{
+  "status": "READ_ONLY_ROOT_CAUSE_DIAGNOSIS_PENDING_FULL_F500_F533_MOTION",
+  "module_sha256": "f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199",
+  "source_modified": false,
+  "local_Blender_executed": false,
+  "actual_source_commit": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+  "actual_profile": [
+    432,
+    768,
+    16,
+    4
+  ],
+  "full_motion_source_commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+  "full_motion_run": "49155049712",
+  "observed_issues": [
+    "Gray connected foreground sheet rather than white separated billows.",
+    "Two tire wakes lose readable gaps in projection.",
+    "Smooth elevated ridges persist along the late path.",
+    "A broad continuous dark band appears along the curb."
+  ],
+  "confirmed_method_facts": {
+    "envelope": "Maximum of continuous finite capsules along every selected history segment; no discrete lobe birth/space gap mechanism.",
+    "density_noise_floor": 0.18,
+    "noise": "Two positive value-noise layers scale1.25 and3.8 per meter; only modulates interior density, not the finite outer boundary.",
+    "fixed_gain": 4.6,
+    "source_alpha_measurement": "Gain was calibrated to three inferred dense-puff targets, without a paired gap-transmittance constraint.",
+    "color": [
+      0.94,
+      0.95,
+      0.96
+    ],
+    "absorption_color": [
+      0,
+      0,
+      0
+    ],
+    "material_emission": 0.0,
+    "anisotropy": 0.1,
+    "actual_volume_bounces": 0,
+    "voxel_m": 0.04,
+    "native_XYZ_and_float_roundtrip": "Already verified; current scalar hashes match actualE.",
+    "color_to_purewhite_max_single_scatter_weight_gain_percent": [
+      6.382978723404253,
+      5.263157894736836,
+      4.166666666666674
+    ]
+  },
+  "confidence_separation": {
+    "confirmed": [
+      "Field topology and positive floor create connected material support.",
+      "Strong extinction and smoke-only direct-sun attenuation are present at the measured probes.",
+      "Native receipts use zero volume bounces: single scattering according to the pinned Blender 4.3 manual.",
+      "Color is already near white; changing it to pure white alone increases the single-scattering weight by only about 4-6 percent while extinction remains unchanged."
+    ],
+    "inference_needing_native_test": [
+      "Single scattering and continuous self-shadowing materially contribute to the gray appearance.",
+      "Integration through smooth positive-noise cells suppresses projected contrast; denoising at 16 samples may add secondary smoothing."
+    ],
+    "not_demonstrated": [
+      "Exact fraction of grayness caused by missing multiple scattering versus illumination geometry.",
+      "Temporal crawling or birth discontinuities; requires the running full-motion clip.",
+      "Need to change global daylight/camera/exposure; current evidence does not justify it."
+    ]
+  },
+  "proposed_scoped_fix_after_motion": {
+    "first": "Preserve the existing high-density billow cores and exact tire histories. Target the connected basal wings and positive modulation floor so genuine low-density gaps become visible. The current field already has seven high-density components at F515 and sixteen at F530; a new fluid system or another group of overlapping native volumes is not justified.",
+    "fallback_within_same_field": "Only if actual motion shows the existing cores have the wrong birth spacing, fit finite lobes within this same single VDB to the observed tire-history timing.",
+    "calibration": "Use both dense-billow rays and source-visible clear-road gap rays across several actual frames. Preserve useful opacity within a puff while reducing material between puffs; do not fit only dense witnesses.",
+    "light_path": "After topology correction, consider an S23-only volume_bounces 1 or 2 candidate if gray self-shadowing persists. Keep the shared daylight sun/world, camera, exposure, resolution and sample count unchanged.",
+    "avoid": [
+      "Moving the two tire centers or globally shrinking all radii: F515 XY overlap is only 0.12 percent of the union.",
+      "Blindly reducing all density until the visible wake disappears again.",
+      "Changing near-white RGB or adding emission to conceal topology.",
+      "Disabling volume shadows; physical gaps should break the continuous curb shadow.",
+      "Increasing global samples or shrinking voxel spacing before fixing continuous density support."
+    ],
+    "scope": [
+      "departure_smoke_vdb.py density recipe after full motion evidence",
+      "S23-only light-path setting only if remaining native evidence supports it"
+    ],
+    "no_code_change_now": true
+  },
+  "primary_sources": [
+    "https://docs.blender.org/manual/en/4.3/render/materials/components/volume.html",
+    "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/light_paths.html",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/closure.h"
+  ],
+  "compact_numeric_evidence": [
+    {
+      "frame": 515,
+      "field_xyz_sha256": "ed9afc7ac3772ca21d76ee77a73e8e091d5231fafbae530da7022b6995f8543b",
+      "grid_matches_actual": true,
+      "connected_density_components": [
+        {
+          "threshold_per_m": 0.05,
+          "components_at_least10voxels": 1,
+          "largest_voxel_counts": [
+            135837
+          ],
+          "largest_fraction": 1.0
+        },
+        {
+          "threshold_per_m": 0.5,
+          "components_at_least10voxels": 2,
+          "largest_voxel_counts": [
+            34808,
+            34473
+          ],
+          "largest_fraction": 0.5024176902758332
+        },
+        {
+          "threshold_per_m": 1.0,
+          "components_at_least10voxels": 7,
+          "largest_voxel_counts": [
+            21580,
+            9820,
+            7706,
+            2213,
+            451
+          ],
+          "largest_fraction": 0.5160087037612683
+        }
+      ],
+      "track_xy_overlap": {
+        "left_area_m2": 8.974400000000001,
+        "right_area_m2": 7.5440000000000005,
+        "intersection_area_m2": 0.019200000000000002,
+        "intersection_fraction_union": 0.0011636927851047323,
+        "note": "Whole history curves can approach at different birth times; overlap is not determined solely by tire spacing."
+      },
+      "launch_pair": {
+        "same_birth_rear_tire_spacing_m": 1.4787556530000048,
+        "oldest_radius_m": 0.6112346314604054,
+        "remaining_lateral_gap_m": 0.25628639007919407
+      },
+      "strongest_probed_shadow": {
+        "world_m": [
+          1.15,
+          0.5,
+          0.142
+        ],
+        "volume_only_sun_tau": 1.4193368745071282,
+        "volume_only_direct_sun_transmittance": 0.24187435678048183
+      }
+    },
+    {
+      "frame": 530,
+      "field_xyz_sha256": "3e5dabcb6b954bb331ce21a7068d00fa3a7318680989e1269e60bde08ac07e36",
+      "grid_matches_actual": true,
+      "connected_density_components": [
+        {
+          "threshold_per_m": 0.05,
+          "components_at_least10voxels": 1,
+          "largest_voxel_counts": [
+            617296
+          ],
+          "largest_fraction": 1.0
+        },
+        {
+          "threshold_per_m": 0.5,
+          "components_at_least10voxels": 1,
+          "largest_voxel_counts": [
+            313426
+          ],
+          "largest_fraction": 1.0
+        },
+        {
+          "threshold_per_m": 1.0,
+          "components_at_least10voxels": 16,
+          "largest_voxel_counts": [
+            78068,
+            26776,
+            20811,
+            12663,
+            12445
+          ],
+          "largest_fraction": 0.4419610507246377
+        }
+      ],
+      "track_xy_overlap": {
+        "left_area_m2": 30.168000000000003,
+        "right_area_m2": 30.974400000000003,
+        "intersection_area_m2": 0.9536,
+        "intersection_fraction_union": 0.015843479185496306,
+        "note": "Whole history curves can approach at different birth times; overlap is not determined solely by tire spacing."
+      },
+      "launch_pair": {
+        "same_birth_rear_tire_spacing_m": 1.4787556530000048,
+        "oldest_radius_m": 0.7519690713431426,
+        "remaining_lateral_gap_m": -0.02518248968628045
+      },
+      "strongest_probed_shadow": {
+        "world_m": [
+          1.15,
+          0.5,
+          0.142
+        ],
+        "volume_only_sun_tau": 1.9131574941656802,
+        "volume_only_direct_sun_transmittance": 0.14761356102608666
+      }
+    }
+  ],
+  "detailed_research_record_sha256": "fd89fe6db0f381ec5eaeeca7f41090d65d6706412a4b15e632552b0e1732340b"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "V01_YARIS_CANDIDATE_SOURCE_RECORD_R01",
+  "status": "CANDIDATE_REQUIRES_GITHUB_IMPORT_CAMERA_AND_MOTION_VALIDATION",
+  "asset_ready": false,
+  "original_author": {
+    "model_id": "44cb958908b94aa5aad0d856994f35a3",
+    "title": "2020 Toyota GR Yaris",
+    "author": "DisneyCars",
+    "username": "supercarmodels",
+    "profile_url": "https://sketchfab.com/supercarmodels",
+    "page": "https://sketchfab.com/3d-models/2020-toyota-gr-yaris-44cb958908b94aa5aad0d856994f35a3",
+    "public_api": "https://api.sketchfab.com/v3/models/44cb958908b94aa5aad0d856994f35a3",
+    "public_api_snapshot": "car_references/assets/candidates/YARIS_AUTHOR_API.json",
+    "public_api_sha256": "4def722242615522b94313c7518dbc39f4a6f44e36d95c3c937ac3931277345c",
+    "api_license": {
+      "slug": "by",
+      "label": "CC Attribution",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "requirements": "Author must be credited. Commercial use is allowed."
+    },
+    "api_is_downloadable": true,
+    "original_vertex_count": 16672,
+    "original_triangle_count": 26419,
+    "access_note": "The normal model page was not accessible through the search service. Public model API succeeded without login. The original download metadata endpoint required authentication and was not retried or bypassed."
+  },
+  "published_derivative": {
+    "publisher": "Alacars",
+    "license_page": "https://alacars.net/lisanslar",
+    "entry_model": "Toyota Yaris 2020\u20132023; GR Yaris, 3-door",
+    "entry_source_title": "2020 Toyota GR Yaris",
+    "entry_author": "DisneyCars",
+    "entry_license": "CC BY 4.0",
+    "adapted_file_url": "https://alacars.net/assets/vehicles/v2-toyota-yaris.glb.gz",
+    "publisher_changes_paraphrased": "Alacars reduced the source for web use and removed animations/scene helpers; orientation and scale were calibrated.",
+    "page_rights_paraphrased": "The individual adapted model files are offered under their listed source licenses; the Yaris entry links CC BY 4.0.",
+    "evidence_review": "The model-specific publisher entry, original source link, adapted download link and license were observed live; root independently opened the publisher page and primary public API."
+  },
+  "rights": {
+    "video_use": true,
+    "public_asset_redistribution": true,
+    "adaptation": true,
+    "license": "CC-BY-4.0",
+    "conditions": [
+      "Credit DisneyCars and identify the original model.",
+      "Retain CC BY 4.0 link and source/derivative provenance.",
+      "State the publisher and production adaptations."
+    ],
+    "primary_license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_files": {
+    "download_gzip": {
+      "path": "research/assets/yaris_2020_alacars_candidate.glb.gz",
+      "bytes": 466419,
+      "sha256": "3e196d3a273c97acc9ba65bf40cf642c51e9222f4166fe155a89ea13f0879727"
+    },
+    "uncompressed_glb": {
+      "bytes": 533188,
+      "sha256": "b32117a9b048e80186cf9ebc55f90d0be2ba92dd7ccc96037ab5da91f88c550f"
+    },
+    "prepared_glb_local": {
+      "bytes": 1833072,
+      "sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2",
+      "production_path": "car_references/assets/prepared/approaching-yaris-2020.glb"
+    },
+    "codec_receipt": "research/assets/prepared/yaris_2020_alacars_candidate.glb.conversion.json"
+  },
+  "geometry_contract": {
+    "source_geometry_json": "research/video1/approaching_car_audit/YARIS_GEOMETRY_CONTRACT.json",
+    "canonical_front": "-Y",
+    "canonical_left": "+X",
+    "canonical_up": "+Z",
+    "ground_z": 0,
+    "source_front": "+Y, evidenced by hood/front optics at high source Y and rear plate at low source Y",
+    "source_obj_origin": [
+      -74.98061767306811,
+      38.334750175476074,
+      0.0004689319622417365
+    ],
+    "normalization_uniform_scale": 0.25959596327659984,
+    "normalization_z_rotation_radians": 3.141592653589793,
+    "nominal_length_basis_m": 3.995,
+    "nominal_primary_source": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1605890847201029MGRYarisFullRelease.pdf",
+    "camera_fit_uniform_scale": 1.1766843932616924,
+    "world_fit_length_m": 4.700854151080462,
+    "world_fit_is_inference_not_actual_Toyota_size": true,
+    "frozen_existing_S23_motion_path_preserved": true,
+    "wheel_source_mesh": 7,
+    "wheel_material": "Whbodyunrefunblend1004bodyunrefunblend10041Mtl",
+    "wheel_faces_partitioned": {
+      "rear_left": 861,
+      "front_left": 866,
+      "rear_right": 863,
+      "front_right": 866
+    },
+    "wheel_geometry_UV_and_corner_normal_preservation": "Exact source triangles and UV values; native corner-normal copy error guarded. No native verification yet.",
+    "glass_faces_material_partition": {
+      "front_optics_clear": 105,
+      "rear_optics_clear": 414,
+      "cabin_windows_tinted": 57
+    }
+  },
+  "visual_evidence": {
+    "source_frames": [
+      515,
+      530
+    ],
+    "observed_reference_features": [
+      "Short three-door compact body",
+      "Angular narrow lamps and bent bright DRL",
+      "Large black lower intake",
+      "Black wheels and mirrors",
+      "Gray paint"
+    ],
+    "current_Tevy_difference": "Current five-door boxier front, small lower opening and flatter horizontal lamps differ materially.",
+    "author_thumbnail_path": "research/video1/approaching_car_audit/yaris_original_sketchfab_thumbnail.jpg",
+    "author_thumbnail_sha256": "d7330e1ea6f491b62a767765bdc522c5eb587999a19f8d005447402790f67cc0",
+    "author_thumbnail_is_not_native_candidate_render": true,
+    "publisher_reduced_model_still_requires_native_comparison": true
+  },
+  "production_changes": [
+    "Current converter decompresses gzip/meshopt and losslessly stores the exact decoded WebP RGB/RGBA pixels as PNG.",
+    "Candidate helper uses rigid normalization and one uniform world scale, exact wheel triangle partitioning, and source-atlas paint/glass shading adaptations.",
+    "The original shared glass mesh receives separate clear optical-cover materials on 105 front and 414 rear triangles; only 57 cabin-window triangles are tinted. Geometry remains exact."
+  ],
+  "pending_native_checks": [
+    "Blender 4.3 import and reopen with all seven packed maps.",
+    "Actual model basis, 8 meshes/19542 vertices/12562 triangles and wheel partitions.",
+    "F515/F530 comparison using unchanged camera/path, gray paint/black wheel/front shape and ground contact.",
+    "Full F500\u2013533 motion before ASSET_READY."
+  ]
+}

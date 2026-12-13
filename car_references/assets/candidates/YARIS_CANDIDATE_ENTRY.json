@@ -1,0 +1,42 @@
+{
+  "id": "approaching-yaris-2020",
+  "url": "https://alacars.net/assets/vehicles/v2-toyota-yaris.glb.gz",
+  "sha256": "3e196d3a273c97acc9ba65bf40cf642c51e9222f4166fe155a89ea13f0879727",
+  "bytes": 466419,
+  "path": "car_references/assets/approaching-yaris-2020.glb.gz",
+  "decode": false,
+  "converter": "approach_yaris_png",
+  "prepared_path": "car_references/assets/prepared/approaching-yaris-2020.glb",
+  "source_page": "https://sketchfab.com/3d-models/2020-toyota-gr-yaris-44cb958908b94aa5aad0d856994f35a3",
+  "publisher_page": "https://alacars.net/lisanslar",
+  "author": "DisneyCars (https://sketchfab.com/supercarmodels)",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "usage_in_video": true,
+  "redistribution": true,
+  "attribution_file": "car_references/assets/candidates/YARIS_ATTRIBUTION.md",
+  "source_record": "car_references/assets/candidates/YARIS_SOURCE_RECORD.json",
+  "status": "CANDIDATE_REQUIRES_GITHUB_IMPORT_CAMERA_AND_MOTION_VALIDATION",
+  "asset_ready": false,
+  "changes": [
+    "Alacars reduced the source for web use and removed animations/scene helpers; orientation and scale were calibrated.",
+    "Current converter decompresses gzip/meshopt and losslessly stores the exact decoded WebP RGB/RGBA pixels as PNG.",
+    "Candidate helper uses rigid normalization and one uniform world scale, exact wheel triangle partitioning, and source-atlas paint/glass shading adaptations.",
+    "The original shared glass mesh receives separate clear optical-cover materials on 105 front and 414 rear triangles; only 57 cabin-window triangles are tinted. Geometry remains exact."
+  ],
+  "source_geometry": {
+    "meshes": 8,
+    "vertices": 19542,
+    "triangles": 12562,
+    "materials": 7,
+    "embedded_images": 7,
+    "original_author_thumbnail_triangles": 26419,
+    "nominal_canonical_dimensions_m": [
+      1.9820927038288085,
+      3.995,
+      1.4332500286517247
+    ]
+  },
+  "prepared_observed_local_sha256": "e5b0269e52212e43c4cbd38879a8776aa9109b81e355397c3b823bd81ad7cac2",
+  "prepared_identity_rule": "Receipt output hash must match actual bytes and current converter/decoder hashes. Seven reviewed decoded-pixel hashes and every source non-image buffer/structure remain exact; zlib stream bytes may vary by codec build."
+}

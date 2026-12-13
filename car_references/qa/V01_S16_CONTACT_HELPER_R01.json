@@ -1,0 +1,104 @@
+{
+  "schema": "V01_S16_CONTACT_HELPER_PRE_NATIVE_QA_R01",
+  "module_sha256": "cd4c89154a77218978556246e2a97627f8319cab49f9074dccbaeb3ef192a67b",
+  "locked_source_proof": {
+    "source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "mesh_index": 4,
+    "source_topology": [
+      5889,
+      8117,
+      24351
+    ],
+    "triangle_index": 5479,
+    "vertex_ids": [
+      4059,
+      4056,
+      4058
+    ],
+    "source_points_car_local_m": [
+      [
+        0.8174896240234375,
+        1.5004125833511353,
+        0.7172247767448425
+      ],
+      [
+        0.8210800886154175,
+        1.2776317596435547,
+        0.7833309769630432
+      ],
+      [
+        0.8764597773551941,
+        1.4171407222747803,
+        0.6471882462501526
+      ]
+    ],
+    "barycentric": [
+      0.2541559292324084,
+      0.13756445028367106,
+      0.6082796204839206
+    ],
+    "position_car_local_m": [
+      0.8538538867998158,
+      1.4191132857515436,
+      0.6837168456488811
+    ],
+    "normal_car_local": [
+      0.8425687694693786,
+      0.16564925043739978,
+      0.5124823846186177
+    ]
+  },
+  "exact_source_triangle_match": {
+    "native_polygon_index": 5479,
+    "native_vertex_ids_in_source_order": [
+      4059,
+      4056,
+      4058
+    ],
+    "native_points_car_local_m": [
+      [
+        0.8174896240234375,
+        1.5004125833511353,
+        0.7172247767448425
+      ],
+      [
+        0.8210800886154175,
+        1.2776317596435547,
+        0.7833309769630432
+      ],
+      [
+        0.8764597773551941,
+        1.4171407222747803,
+        0.6471882462501526
+      ]
+    ],
+    "source_position_max_error_m": 0.0,
+    "position_car_local_m": [
+      0.8538538867998158,
+      1.4191132857515436,
+      0.6837168456488811
+    ],
+    "normal_car_local": [
+      0.8425687694693786,
+      0.16564925043739978,
+      0.5124823846186177
+    ],
+    "tangent_car_local": [
+      0.01544886604800369,
+      -0.958569849486912,
+      0.28443835218280544
+    ]
+  },
+  "corruption_guard_results": {
+    "point_shift": "S16 selected native rear-quarter source point is missing or moved",
+    "face_removed": "S16 source-point triangle match is absent or ambiguous"
+  },
+  "forbidden_mesh_material_renderer_calls": [],
+  "syntax_valid": true,
+  "bpy_executed": false,
+  "native_runtime_guard_pending": true,
+  "native_pose_contact_qa_pending": true,
+  "integration_call": "receipt['beach_contact_refinement'] = refine_s16_contacts(frame, vehicle, extras)",
+  "integration_timing": "After canonical S16 extras created, before _export_interactions and build_interaction_registry",
+  "registry_contract": "contacts[rear_panel_touch] exposes actual surface_object_id, surface_polygon_index, normal_world, tangent_world and source_barycentric. Preserve deferred character-contact issue but replace obsolete too-central/legacy-position description."
+}

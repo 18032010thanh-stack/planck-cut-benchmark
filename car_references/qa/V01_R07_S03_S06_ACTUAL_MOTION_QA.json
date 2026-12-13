@@ -1,0 +1,292 @@
+{
+  "schema": "V01_R07_S03_S06_ACTUAL_BASELINE_MOTION_QA_R01",
+  "status": "BASELINE_MOTION_DEFECTS_IDENTIFIED_NOT_MOTION_PASS",
+  "baseline": {
+    "commit": "5e8832ef0be79a2b26655c2430afa34e1ee4218c",
+    "run_id": 49155049712,
+    "frame_range": [
+      36,
+      124
+    ],
+    "fps": 24,
+    "native_frame_count": 89,
+    "native_diagnostic_resolution": [
+      432,
+      768
+    ],
+    "candidate_phone_included": false
+  },
+  "evidence": {
+    "comparison_clip": "deliverables/V01_ENV_R07_F0036_F0124_COMPARE.mp4",
+    "comparison_sha256": "e84dd279b81b741a47692bf41cb47af6821cd79374f2df8f0ba678067c480c83",
+    "video_tool_source_ref": "sediment://file_000000007fc4820b9eecfa25372cee37",
+    "comparison_duration_seconds": 3.7083333333333335,
+    "comparison_resolution": [
+      864,
+      808
+    ],
+    "has_audio_track": true,
+    "audio_inspected": false,
+    "frame_mapping": "absolute_frame = 36 + round(clip_time_seconds*24)",
+    "method": "video-understanding overview at3fps, then24fps targeted adjacent-frame windows; existing native PNG hashes retained. No local Blender, no new native render.",
+    "overview_frames": [
+      36,
+      44,
+      52,
+      60,
+      68,
+      76,
+      84,
+      92,
+      100,
+      108,
+      116,
+      124
+    ],
+    "dense_absolute_ranges": [
+      [
+        62,
+        70
+      ],
+      [
+        93,
+        97
+      ],
+      [
+        106,
+        110
+      ]
+    ],
+    "unique_frames_visually_inspected": [
+      36,
+      44,
+      52,
+      60,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      76,
+      84,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      100,
+      106,
+      107,
+      108,
+      109,
+      110,
+      116,
+      124
+    ],
+    "native_proofs": {
+      "62": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000062.png",
+        "sha256": "0a75db604d30f049f4ec14861518adeaa690f1f0e6a973270a4beb53cad2ecc0"
+      },
+      "63": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000063.png",
+        "sha256": "5f172d57aee728e4f039418a77bf21347c9f1bebef48214e64670cbc2b937270"
+      },
+      "66": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000066.png",
+        "sha256": "b6cc8c017d18872f65588092e82ac59854f9ed52e33be5c3c2208d259a3227d2"
+      },
+      "67": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000067.png",
+        "sha256": "1479078b4966d90a2442645df0d5e374d587606fe879cf48a459c7343fae58c7"
+      },
+      "68": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000068.png",
+        "sha256": "341fcbfed786b956e4ac213a46421f694b84ccddac86a9a576ddfa08a6575a74"
+      },
+      "69": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000069.png",
+        "sha256": "d02b4d6e7675e826274ad1c113b41b6c5c955e9ce2ac9794765b01f10e33e803"
+      },
+      "70": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000070.png",
+        "sha256": "b75bb49148a43d966a7f2db12a2f48c5a38eb3b97aea74ad343d47f83db7c8e5"
+      },
+      "82": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000082.png",
+        "sha256": "b4c39cdea94584cb6c31bb48f3c1c12c647699b4d8026bc770c0a5973bac27f8"
+      },
+      "94": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000094.png",
+        "sha256": "8eadfa95f5975c6a5184373c22ee891b7ca5ee9c98c58bce4eeffcb3ed24fcba"
+      },
+      "95": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000095.png",
+        "sha256": "08fcd814082db6fbb5b2ac7f7aa7213f6de8c4b539489babba5d94113fb71427"
+      },
+      "96": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000096.png",
+        "sha256": "ce4543714f597cc203fd63549b54ebe1bfbb6f3fc3fcca3114c63fd433c60b1f"
+      },
+      "107": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000107.png",
+        "sha256": "92d47e895e954e9e6e2b8f9d52cbd9ef202f7716339a1bd2b1a1e9ccffdfc378"
+      },
+      "108": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000108.png",
+        "sha256": "bf60ce3ef943ee429efd43459ed8c8abbbafbe8292ddba7a014c848256cece16"
+      },
+      "114": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000114.png",
+        "sha256": "a73aec3de06ac3ca1851cf4299aff49af59ad903e6f2ef2707faad568de7611a"
+      },
+      "124": {
+        "file": "renders/v01_r07_full_motion/frames/frame_000124.png",
+        "sha256": "5c47a151cd3dc2fac6f9681cbcd8dcc2a6f62d0ed1abc57e1105039350df0dbb"
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "S03_UPRIGHT_PHONE_POSE_LAGS_AT67_68",
+      "severity": "HIGH",
+      "new_in_continuous_review": true,
+      "absolute_frames": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "clip_window_seconds": [
+        1.25,
+        1.4166666666666667
+      ],
+      "source_observation": "Phone remains diagonal at waist through66; source pose changes upright at67 and holds67–69 while the image drifts slightly with the ongoing camera/owner movement.",
+      "actual_baseline": "The phone rotates gradually66→69, visibly remaining diagonal at67 and intermediate at68. This is a prop timing defect independent of missing actor artwork.",
+      "numeric_evidence": "Two source phone patches independently match F67 to F69 at(-10,-4)px and F68 to F69 at(-5,-2)px; correlations.964–.990. The old lerp translation with upright rotation would also leave67 around27px too low.",
+      "action_completed_after_authorization": "Only the unintegrated phone candidate was corrected: preserve63/66/69 keys, use identical uprightR69 at67/68, one translation-only solve for each absolute unchanged camera. No baseline production source changed.",
+      "validation_limit": "New candidate67/68 has0/153 paint-body blocked rays and conservative clearance.1010/.1087m; no native canary yet. Source pose/hand continuity remains a required native test."
+    },
+    {
+      "id": "S04_STATIC_CAMERA_OMITS_SOURCE_MOVE",
+      "severity": "HIGH",
+      "new_in_continuous_review": false,
+      "absolute_frames": [
+        70,
+        94
+      ],
+      "source_observation": "PARK/MILK/Dairy signs move upward and left and the car/near mirror framing changes over the shot.",
+      "actual_baseline": "The environmental composition stays fixed while the phone changes pose/visibility. The missing camera move is apparent in the continuous sequence, not explained by actor absence.",
+      "next_action": "Use the separately fitted base-agent moving-camera/shared-background candidate; require actual70..94 motion comparison before approval."
+    },
+    {
+      "id": "S04_PHONE_DEPTH_OCCLUSION",
+      "severity": "HIGH",
+      "new_in_continuous_review": false,
+      "absolute_frames": [
+        70,
+        76,
+        84,
+        92,
+        94
+      ],
+      "source_observation": "Phone is clearly held above/in front of owner torso throughout the sampled poses.",
+      "actual_baseline": "Only a small upper part is visible at70/76; it disappears behind the hood at84 and becomes partially visible again near92/94.",
+      "next_action": "Already-scoped coupled20cm phone/camera candidate must demonstrate unblocked native visibility and later hand contact. Missing characters are excluded from this judgment."
+    },
+    {
+      "id": "S05_MISSING_PHYSICAL_PHONE_AND_FAST_LOWERING",
+      "severity": "HIGH",
+      "new_in_continuous_review": false,
+      "absolute_frames": [
+        95,
+        96,
+        97,
+        101,
+        107
+      ],
+      "source_observation": "Front-screen phone is present immediately after the95 cut; its top drops about18native pixels95→96, then changes only slightly. Sole motion is much smaller, so this is not a rigid whole-actor translation.",
+      "actual_baseline": "No physical phone or camera-screen preview exists in the entire S05 baseline shot, so baseline cannot demonstrate this action.",
+      "next_action": "New unintegrated helper has explicit95/96 keys and native auxiliary capture. Test95/96/101 and95..107 motion; neither implementation nor numeric ray checks constitute visual approval."
+    },
+    {
+      "id": "S06_CONTINUITY_NO_NEW_SEVERE_POP_OBSERVED",
+      "severity": "OBSERVATION",
+      "new_in_continuous_review": true,
+      "absolute_frames": [
+        108,
+        109,
+        110,
+        116,
+        124
+      ],
+      "source_observation": "Cut108 intentionally shows bronze rear of the phone in a much closer, shallow-focus view. Phone moves only slightly while actor expression changes.",
+      "actual_baseline": "Hard cut108 occurs on the same frame; phone rear remains visible with stable case/lens topology and small motion across sampled frames. No new one-frame disappearance or geometry flip was seen.",
+      "limits": "This is not a motion pass. Existing shared-background/camera and inferred physical stance remain unresolved; the upcoming20cm candidate must preserve this useful projected phone silhouette."
+    }
+  ],
+  "cut_checks": [
+    {
+      "from": 69,
+      "to": 70,
+      "result": "SOURCE_AND_NATIVE_HARD_CUT_ALIGNED",
+      "extra_flash_or_black_observed": false
+    },
+    {
+      "from": 94,
+      "to": 95,
+      "result": "SOURCE_AND_NATIVE_HARD_CUT_ALIGNED",
+      "extra_flash_or_black_observed": false
+    },
+    {
+      "from": 107,
+      "to": 108,
+      "result": "SOURCE_AND_NATIVE_HARD_CUT_ALIGNED",
+      "extra_flash_or_black_observed": false
+    }
+  ],
+  "onset_check": {
+    "frames": [
+      62,
+      63
+    ],
+    "source": "No visible phone at62; visible waist phone at63",
+    "baseline": "Same visibility onset; appearance at63 is intentional source behavior, not an unexplained native pop"
+  },
+  "scope_limits": [
+    "No character artwork/absence penalized",
+    "No audio judgment",
+    "432x768/16sample baseline is diagnostic only; subtle temporal shading/aliasing must be reviewed at production settings",
+    "No VISUAL_PASS, MOTION_PASS or environment pass inferred from file completeness",
+    "Other unrendered candidate modifications are not present in this clip"
+  ],
+  "updated_candidate_hashes": {
+    "video01/physical_phone.py": "a2429133a1234c87e97f19ebafc7f99792709a1d8840f7b9f6ff5863a0f99da0",
+    "video01/physical_phone_pose_data.py": "b6e127926f4815f9a8c2f15744e13292c94095c63c2fed09ba8c15c09bff130d",
+    "video01/physical_phone_contacts.py": "e5f74c440e79d4e34b61059f2c7136bab35fe9688d63d9f6d8a8530283e36a5c",
+    "qa/V01_PHYSICAL_PHONE_CANDIDATE_R02.json": "a2e877eb6ae3f3997b849f607e82f2edd84fa4946f71b6b6655b25fd3ebfb8aa"
+  },
+  "minimum_next_native_motion": [
+    [
+      62,
+      70
+    ],
+    [
+      70,
+      94
+    ],
+    [
+      95,
+      107
+    ],
+    [
+      108,
+      124
+    ]
+  ]
+}

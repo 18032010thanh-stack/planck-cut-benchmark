@@ -70,6 +70,14 @@ def validate_manifest(manifest: dict, root: Path) -> None:
             if output == original or output in paths:
                 raise ValueError("Decoded assets must have distinct output paths")
             paths.add(output)
+        converter=asset.get("converter")
+        if converter is not None:
+            if converter != "approach_yaris_png" or asset.get("decode") or original.suffix.lower() != ".gz":
+                raise ValueError("Only the locked Yaris gzip-to-native converter is supported")
+            output=asset_path(root,asset.get("prepared_path"))
+            if output.suffix.lower() != ".glb" or output==original or output in paths:
+                raise ValueError("Converted Yaris must use a distinct prepared GLB path")
+            paths.add(output)
         if "bytes" in asset and (type(asset["bytes"]) is not int or asset["bytes"] < 1):
             raise ValueError("Optional bytes lock must be a positive integer")
 
@@ -139,6 +147,36 @@ def decode(asset: dict, root: Path) -> dict:
             "decoded_bytes": output.stat().st_size, "conversion_receipt": str(proof_path.relative_to(root))}
 
 
+def prepare_locked_converter(asset: dict, root: Path) -> dict:
+    """One declared codec conversion; no arbitrary manifest commands are run."""
+    if asset.get("converter") != "approach_yaris_png":
+        raise ValueError("Unsupported asset converter")
+    original=asset_path(root,asset["path"])
+    output=asset_path(root,asset["prepared_path"])
+    proof_path=Path(str(output)+".conversion.json")
+    converter=root/"car_references/infra/prepare_approach_yaris.py"
+    decoder=root/"shared/tools/decode_glb.cjs"
+    def valid():
+        if not output.is_file() or not proof_path.is_file():return False
+        try:
+            proof=json.loads(proof_path.read_text())
+            return (proof["input_sha256"]==asset["sha256"]
+                    and proof["output_sha256"]==digest(output)
+                    and proof["converter_sha256"]==digest(converter)
+                    and proof["upstream_decoder_sha256"]==digest(decoder)
+                    and len(proof["image_conversions"])==7
+                    and all(x.get("exact_decoded_pixel_roundtrip") is True for x in proof["image_conversions"]))
+        except (KeyError,ValueError):return False
+    if not valid():
+        subprocess.run(["/usr/bin/python3",str(converter),str(original),str(output)],check=True)
+    if not valid():raise ValueError("Yaris prepared asset or codec proof identity differs")
+    proof=json.loads(proof_path.read_text())
+    return {"converter":asset["converter"],"prepared_path":str(output.relative_to(root)),
+            "prepared_sha256":proof["output_sha256"],"prepared_bytes":output.stat().st_size,
+            "conversion_receipt":str(proof_path.relative_to(root)),
+            "native_visual_ready":False}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", default="car_references/assets/manifest.json")
@@ -186,10 +224,11 @@ def main() -> None:
             save()
     if not receipt["failures"]:
         for asset in manifest["assets"]:
-            if not asset.get("decode"):
+            if not asset.get("decode") and not asset.get("converter"):
                 continue
             try:
-                records[asset["id"]].update(decode(asset, ROOT))
+                records[asset["id"]].update(prepare_locked_converter(asset,ROOT)
+                                           if asset.get("converter") else decode(asset, ROOT))
             except Exception as error:
                 receipt["failures"].append({"id": asset["id"], "phase": "decode", "error": repr(error)})
             save()
