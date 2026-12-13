@@ -1,0 +1,83 @@
+{
+  "status": "READ_ONLY_ACTUAL_C_REVIEW_NOT_VISUAL_PASS",
+  "native_frames": [
+    386,
+    387,
+    388,
+    394,
+    400,
+    402
+  ],
+  "reference": "research/video1/frames/Fxxxx.png; nativeVideo1 hashf701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "receipts": [
+    {
+      "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+      "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+      "run_id": "49148254448",
+      "run_attempt": "1",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "reviewed_frames": [
+        386,
+        387,
+        388
+      ],
+      "receipt": "renders/v01_r06c_recovery/receipts_16689944144/job_receipt.json"
+    },
+    {
+      "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+      "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+      "run_id": "49148254448",
+      "run_attempt": "1",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "reviewed_frames": [
+        394,
+        400,
+        402
+      ],
+      "receipt": "renders/v01_r06c_recovery/receipts_16691281391/job_receipt.json"
+    }
+  ],
+  "primary_next_fix": "Targeted hero paper pose, folding and occlusion layout. Preserve the current coarse transition timeline.",
+  "observations": [
+    {
+      "frames": [
+        386,
+        387,
+        388
+      ],
+      "observed": "Native bills remain mostly front-facing flat rectangles with uniformly bright paper. Source hero sheets have broader folds/curves, edge-on areas and dark rear planes.",
+      "priority": "Adjust selected hero orientations and crease profiles; do not add a sinusoid to every note."
+    },
+    {
+      "frames": [
+        388
+      ],
+      "observed": "Native full obverse note occupies the central white opening behind SOLD. Source has only a thin crossing tail there; lower-right dense group lies farther down.",
+      "priority": "Track/depth/pose placement, not global color."
+    },
+    {
+      "frames": [
+        394
+      ],
+      "observed": "Native dominant crossing diagonal is bright obverse; source crossing note is dark reverse. Native yellow/black title is visibly speckled near the top-right note overlap.",
+      "priority": "Correct face orientation/occlusion; independently inspect actual title-mask pass/compositing."
+    },
+    {
+      "frames": [
+        400,
+        402
+      ],
+      "observed": "Native400 retains too much full-face rectangular imagery near bottom-left compared with source narrow translucent tails. Both are clear by402.",
+      "priority": "Tail pose/coverage before changing the global fade schedule."
+    }
+  ],
+  "timeline_assessment": "Observed387-to388 paper hold, flash-white388, subsequent cabin reveal and clear402 support retaining the coarse timeline. These sparse frames alone are not a motion pass.",
+  "material_assessment": "Native paper reads brighter and warmer; reassess after folds/face directions restore self-shadow. Avoid globally darkening every sheet to conceal wrong geometry.",
+  "recommended_scope": "One bounded correction of dominant tracks plus title occlusion cause, then the coherent623-frame motion diagnostic. No new assets needed.",
+  "source_edited": false,
+  "local_blender_executed": false,
+  "excluded_from_environment_error": [
+    "missing final characters",
+    "missing final caption artwork outside existing title"
+  ]
+}

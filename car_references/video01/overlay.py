@@ -149,11 +149,14 @@ def render_title_overlay(text: str, width: int, height: int, destination: Path, 
         # R03 had the correct width but only48px ink height. The source uses
         # taller lettering; fit both measured axes rather than undersizing Y
         # to the unmodified font's advance width.
-        scale_x=(x1-x0-36*pixel_scale)/(maximum_x-minimum_x)
-        scale_y=72*pixel_scale/(maximum_y-minimum_y)
+        # C82/114/438/483 native ink bbox159..920,291..361 versus
+        # reference157..922,292..359: widen4px, shorten3px and center.5px up.
+        # This adjusts native font geometry; no source raster enters render.
+        scale_x=(x1-x0-32*pixel_scale)/(maximum_x-minimum_x)
+        scale_y=69*pixel_scale/(maximum_y-minimum_y)
         letters.scale=(scale_x,scale_y,1)
         letters.location=((x0+x1)/2-scale_x*(minimum_x+maximum_x)/2,
-                          height*.5-326*height/1920-scale_y*(minimum_y+maximum_y)/2,.02)
+                          height*.5-325.5*height/1920-scale_y*(minimum_y+maximum_y)/2,.02)
         overlay.view_layers[0].update()
         render_start = time.monotonic()
         bpy.ops.render.render(write_still=True, scene=overlay.name)

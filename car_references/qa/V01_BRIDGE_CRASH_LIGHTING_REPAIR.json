@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "CANDIDATE_PENDING_NATIVE_F258_F572_F606",
+  "source_evidence": {
+    "source": "3699e66953e790006829b849b8142f12b10d9008",
+    "run": 49147731439,
+    "attempt": 1,
+    "native_frames": [
+      255,
+      258,
+      572,
+      598,
+      606
+    ],
+    "same_frame_boards": [
+      "R06C_ROAD_BRIDGE_COMPARE.jpg",
+      "R06C_CRASH_COMPARE.jpg"
+    ]
+  },
+  "bridge_changes": {
+    "module": "video01/bridge_lighting_refinement.py",
+    "why": "Front-lit gray foreground/bright red nose and low-contrast steel in C258; source has back-lit darker nose, near deck and steel, warm small fog lamps, moon halo.",
+    "scope": "S13 only; preserve camera, portal, car geometry/path and deck; actual shallow exterior bands, no interiors."
+  },
+  "crash_changes": {
+    "module": "video01/crash_atmosphere_refinement.py",
+    "why": "C572 dust is too white/bright. Excluding source actor/title, left-middle median reference155/126/104 versusC207/195/182 and right glow204/179/159 versusC243/237/229.",
+    "dust_linear_albedo_before": [
+      0.86,
+      0.8,
+      0.69
+    ],
+    "dust_linear_albedo_after": [
+      0.52,
+      0.42,
+      0.31
+    ],
+    "scatter_power_multiplier": 0.18,
+    "preserved": "density, spatial bounds, transition, debris, camera and vignette",
+    "render_seconds_C": {
+      "572": 161.997,
+      "598": 179.811,
+      "606": 181.015
+    },
+    "render_seconds_B": {
+      "572": 134.021,
+      "598": 245.745,
+      "606": 290.523
+    },
+    "timing_scope": "Total three-frame native time declined670.289s to522.823s, butF572 became slower. No blanket speedup or quality pass."
+  },
+  "limitations": [
+    "Proposed physical lighting/albedo values are inference from actual comparisons, not measured source author settings.",
+    "Native image and continuous motion still required.",
+    "No reference pixels or generated image textures used."
+  ]
+}

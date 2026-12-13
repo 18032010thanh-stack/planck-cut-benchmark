@@ -1,0 +1,296 @@
+{
+  "schema": "V01_DIRTY_PAINT_C_BACKED_REPAIR_R02",
+  "status": "CANDIDATE_REQUIRES_NATIVE_F195_F210_F225_NOT_VISUAL_PASS",
+  "actual_baseline": {
+    "commit": "3699e66953e790006829b849b8142f12b10d9008",
+    "frames": [
+      195,
+      210,
+      225
+    ],
+    "module_sha256": "b630ba08a905da69c28f00929948de0785ded413494b7f38481ad6709121ba23",
+    "native_image_sha256": {
+      "195": "db16bffb6b4a834d43ea991870fe6bd153ca4a1acd2f0d8606e80593724024b5",
+      "210": "f1f8c9ec9d7f42b58c96133c88ebc7b69808ee7ac5e75d9e2fc86ac54fa24adf",
+      "225": "d09be688b89cf026f53a171700c58da415b0cb2daccae2ce7807167f0be252a1"
+    },
+    "comparison": "research/video1/R06C_DIRTY_COMPARE.jpg"
+  },
+  "frozen_candidate": {
+    "file": "car_references/video01/dirty_paint_refinement.py",
+    "sha256": "96c39431f14b62a66bcd9b9298eb521fc3586428aceb4d396988c8e4da418488",
+    "API": "refine_dirty_paint(vehicle), unchanged; dirty state only",
+    "parameters": {
+      "coordinate_space": "unit-scale vehicle root; metres; nose -Y, up +Z",
+      "base_red_linear": [
+        [
+          0.28,
+          0.0045,
+          0.004
+        ],
+        [
+          0.49,
+          0.014,
+          0.008
+        ]
+      ],
+      "dust_colour_linear": [
+        0.39,
+        0.335,
+        0.255
+      ],
+      "exposed_wear_colour_linear": [
+        0.5,
+        0.42,
+        0.3
+      ],
+      "runoff_colour_linear": [
+        0.46,
+        0.39,
+        0.28
+      ],
+      "hood_core_colour_linear": [
+        0.52,
+        0.34,
+        0.24
+      ],
+      "coarse_density_frequency_per_m": 5.5,
+      "chip_cluster_frequency_per_m": 28.0,
+      "fine_abrasion_frequency_per_m": 135.0,
+      "lengthwise_scuff_frequencies_per_m": [
+        115.0,
+        14.0,
+        155.0
+      ],
+      "cross_scuff_frequencies_per_m": [
+        185.0,
+        34.0,
+        155.0
+      ],
+      "cross_scuff_xy_rotation_degrees": 32.0,
+      "runoff_frequencies_per_m": [
+        65.0,
+        42.0,
+        2.6
+      ],
+      "lower_body_weight_z_m": [
+        0.24,
+        0.89
+      ],
+      "hood_dust_center_m": [
+        0.0,
+        -1.43,
+        0.93
+      ],
+      "hood_dust_inverse_radii_per_m": [
+        1.35,
+        1.35,
+        5.0
+      ],
+      "background_dust_weights": {
+        "residual": 0.018,
+        "wide_hood": 0.04,
+        "lower_body": 0.055
+      },
+      "abrasion_field_thresholds": [
+        0.565,
+        0.615
+      ],
+      "lower_body_abrasion_field_bias": 0.055,
+      "lengthwise_scuff_thresholds": [
+        0.59,
+        0.65
+      ],
+      "cross_scuff_thresholds": [
+        0.61,
+        0.67
+      ],
+      "runoff_thresholds": [
+        0.59,
+        0.65
+      ],
+      "hood_core_center_xy_m": [
+        -0.06492553,
+        -1.47444074
+      ],
+      "hood_core_radii_xy_m": [
+        0.27997009,
+        0.36570403
+      ],
+      "hood_core_yaw_degrees": 25.05765286,
+      "hood_core_distance_falloff": [
+        0.85,
+        1.02
+      ],
+      "hood_core_surface_height_gate_m": [
+        0.78,
+        0.86
+      ],
+      "hood_core_incidence_remap": {
+        "absolute_normal_dot_incoming": [
+          0.1,
+          0.3
+        ],
+        "film_strength": [
+          0.4,
+          1.0
+        ]
+      },
+      "hood_core_directional_cause": "Inferred dust/reflection combination; one material in all three shots, no frame switch",
+      "bump_distance_m": 0.0001,
+      "bump_strength": 0.16,
+      "scale_note": "Frequencies describe field cells, not a measured original texture or exact scratch widths."
+    }
+  },
+  "confirmed_problem": "The R01 fine-scale field improved fragment size, but residual dust, broad film and several smooth noise thresholds stacked pale color over most painted points. Material contrast and surviving red area failed in actual C renders. No geometry/lighting correction was needed to diagnose this mask cause.",
+  "changed_method": [
+    "Keep existing deep-red substrate and centimetre/millimetre frequencies. Narrow the pale-selection thresholds so most unaffected points remain zero-wear.",
+    "Reduce ubiquitous dust from .075+.49*widehood+.16*lower to .018+.04*widehood+.055*lower before porosity.",
+    "Use sparse high-contrast vertical runoff on side panels instead of a low-opacity warm wash.",
+    "Place one ragged pale hood core at its source210 boundary-ray fit; fine noise only roughens that known local boundary.",
+    "Use a bounded native normal/incoming-ray film strength for that core, because source low views195/225 are less pale than210. Its underlying dust/reflection cause is uncertain; it is one shared car-local material, never a frame-specific color change."
+  ],
+  "coverage_numeric_method": {
+    "sample_count_per_region": 12000,
+    "sampling": "Fixed-seed area-weighted samples on the actual licensed body triangles; same existing dirty hood/bumper displacement formulas.",
+    "noise": "NumPy port of pinned Blender4.3.2 Cycles normalized fBM/Perlin/hash scalar formulas, roughness.68,lacunarity2,distortion0; native shader explicitly declares these.",
+    "precision_limit": "Float64 scalar/vectorized diagnostic versus native float32/SIMD. These statistics approximate actual shader fields, not rendered pixels.",
+    "hood_bound": "New numeric figures use maximum incidence strength1. The runtime .4..1 incidence multiplier can only reduce the hood-core pale blend; other regions are unchanged by that factor.",
+    "interpretation": "Fractions quantify sampled material blending, not percentage visual similarity, segmentation accuracy or pass criteria."
+  },
+  "coverage_before_after": {
+    "driver_door": {
+      "old_mean_pale_blend": 0.41442599442191963,
+      "new_maximum_view_mean_pale_blend": 0.1943474643242516,
+      "old_area_fraction_pale_blend_above_point2": 0.7951666666666667,
+      "new_maximum_view_area_fraction_pale_blend_above_point2": 0.30491666666666667,
+      "new_area_fraction_pale_blend_below_point15": 0.6593333333333333
+    },
+    "passenger_door": {
+      "old_mean_pale_blend": 0.43101932676820426,
+      "new_maximum_view_mean_pale_blend": 0.21078907817073161,
+      "old_area_fraction_pale_blend_above_point2": 0.8015833333333333,
+      "new_maximum_view_area_fraction_pale_blend_above_point2": 0.32516666666666666,
+      "new_area_fraction_pale_blend_below_point15": 0.6408333333333334
+    },
+    "bumper": {
+      "old_mean_pale_blend": 0.5622575501335085,
+      "new_maximum_view_mean_pale_blend": 0.22955443175756154,
+      "old_area_fraction_pale_blend_above_point2": 0.9748333333333333,
+      "new_maximum_view_area_fraction_pale_blend_above_point2": 0.36483333333333334,
+      "new_area_fraction_pale_blend_below_point15": 0.596
+    },
+    "hood": {
+      "old_mean_pale_blend": 0.3751688206888961,
+      "new_maximum_view_mean_pale_blend": 0.2390295283083358,
+      "old_area_fraction_pale_blend_above_point2": 0.7806666666666666,
+      "new_maximum_view_area_fraction_pale_blend_above_point2": 0.316,
+      "new_area_fraction_pale_blend_below_point15": 0.662
+    },
+    "roof": {
+      "old_mean_pale_blend": 0.23367796564290189,
+      "new_maximum_view_mean_pale_blend": 0.08151940257752409,
+      "old_area_fraction_pale_blend_above_point2": 0.4741666666666667,
+      "new_maximum_view_area_fraction_pale_blend_above_point2": 0.13841666666666666,
+      "new_area_fraction_pale_blend_below_point15": 0.8295
+    }
+  },
+  "hood_fit": {
+    "source_frame": 210,
+    "pixel_boundary_to_existing_hood": "research/video1/dirty_paint_r02/HOOD_SOURCE_PIXEL_TO_LOCAL.json",
+    "center_xy_m": [
+      -0.06492553,
+      -1.47444074
+    ],
+    "radii_xy_m": [
+      0.27997009,
+      0.36570403
+    ],
+    "yaw_degrees": 25.05765286,
+    "radial_fit_RMS": 0.1673928935,
+    "surface_gate_z_m": [
+      0.78,
+      0.86
+    ],
+    "source_core_RGB_by_view": {
+      "195": [
+        196,
+        146,
+        132
+      ],
+      "210": [
+        229,
+        186,
+        153
+      ],
+      "225": [
+        209,
+        167,
+        130
+      ]
+    },
+    "C_core_RGB_by_view": {
+      "195": [
+        212,
+        180,
+        165
+      ],
+      "210": [
+        210.5,
+        176,
+        158
+      ],
+      "225": [
+        209,
+        192,
+        175
+      ]
+    },
+    "construction_status": "Inferred material region on a compatible source model, not recovered author geometry or a proven literal paint-peel boundary."
+  },
+  "scope_guards": {
+    "geometry_and_UV": "Existing native before/after mesh fingerprints remain enforced; helper contains no mesh edits.",
+    "material_target": "Only proven Car_Paint_-_All_Colors object slots on dirty vehicle; original material copied.",
+    "other_states": "Clean and bare-metal/repair states remain exact no-op.",
+    "unchanged": "All existing geometry, panel gaps, windshield/headlamp/glass materials, UVs, normals, cameras, world and lights.",
+    "frame_independence": "Native object coordinates in metres plus current shading incidence. No previous frame or new random stream."
+  },
+  "validation": [
+    "In-memory Python compile.",
+    "Actual C195/210/225 and original same-frame visual comparison.",
+    "One bounded mask candidate evaluated numerically on source surfaces; no repeated threshold optimization without native evidence.",
+    "Existing runtime geometry/UV guards retained."
+  ],
+  "required_native_canary": [
+    195,
+    210,
+    225
+  ],
+  "remaining_visual_risks": [
+    "The precise balance of cream material versus reflection on the source hood remains inferred.",
+    "Sparse masks must be inspected at real output scale for speckle density, connected scuffs, streak width and preserved red area.",
+    "Normal-incidence response is bounded but needs actual three-angle proof."
+  ],
+  "primary_noise_source_records": {
+    "noisetex.h": {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/noisetex.h",
+      "sha256": "2deedc55953ddd18bb175ad3a180381eb70608d5023ebc025d1486fbe1b22cc7"
+    },
+    "fractal_noise.h": {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/fractal_noise.h",
+      "sha256": "87ed644943e9d1db5c4a949f851875602150252822aae15409352183b416f875"
+    },
+    "noise.h": {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/noise.h",
+      "sha256": "12419f99f4f80963ddd401d3744380e691dab4d9046223c7ab6b680c3cf9bdcc"
+    },
+    "hash.h": {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/util/hash.h",
+      "sha256": "b9def855aa97d3a8ab7ce7591592bf1ffd69d292fcdf464b01575fa48e738d12"
+    }
+  },
+  "default_normalize_verification": "Pinned source/blender/nodes/shader/nodes/node_shader_tex_noise.cc sets tex->normalize = true.",
+  "research": "research/video1/dirty_paint_r02/audit_masks.py",
+  "local_Blender_executed": false,
+  "reference_images_as_textures": false
+}

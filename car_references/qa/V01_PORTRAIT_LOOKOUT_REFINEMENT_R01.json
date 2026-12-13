@@ -1,0 +1,316 @@
+{
+  "schema": "V01_PORTRAIT_LOOKOUT_REFINEMENT_QA_V1",
+  "status": "CANDIDATE_PENDING_NATIVE_GITHUB_VERIFICATION_NOT_PASS",
+  "actual_baseline": {
+    "source_commit": "3699e66953e790006829b849b8142f12b10d9008",
+    "frame": 114,
+    "native_image_sha256": "00e7dedc655f988cba63aa2f6cbe7be4445ce061fd7073c1943ba733e2cf9577",
+    "comparison": "research/video1/R06C_F0114_COMPARE.jpg"
+  },
+  "owned_production_file": "car_references/video01/portrait_lookout_refinement.py",
+  "module_sha256": "5d5fad0e561996eb5428ac4cf052800efe4d1d83a64dcb502e86a717559526f2",
+  "integration": {
+    "import": "from .portrait_lookout_refinement import refine_portrait_lookout",
+    "call": "receipt['portrait_lookout_refinement'] = refine_portrait_lookout(frame, shot, handheld_phone)",
+    "order": "After scene world/camera creation and build_handheld_phone; pass its returned dictionary. Explicit no-op outside shots4/6.",
+    "dependencies": "No new asset or texture; existing locked Tevy phone and native Blender nodes only."
+  },
+  "observed_phone_evidence": {
+    "adjacent_frames": [
+      72,
+      82,
+      92,
+      108,
+      114,
+      120,
+      124
+    ],
+    "same_frame_outer_pose": "Already close; retained.",
+    "rear_cluster": "Three dark large lenses, slim metal surrounds, dark polished rounded-square pad, pale flash and larger dark lower sensor. Current C pad shares pale case finish, rings under-read and optics reflect cyan.",
+    "four_unobscured_case_samples": [
+      {
+        "reference_box": [
+          330,
+          1000,
+          365,
+          1050
+        ],
+        "source_RGB": [
+          139,
+          93,
+          47
+        ],
+        "native_RGB": [
+          182,
+          143,
+          94
+        ],
+        "source_native_scene_linear_ratio": [
+          0.503365,
+          0.445953,
+          0.484678
+        ]
+      },
+      {
+        "reference_box": [
+          330,
+          1100,
+          365,
+          1130
+        ],
+        "source_RGB": [
+          125,
+          80,
+          39
+        ],
+        "native_RGB": [
+          180,
+          139,
+          88
+        ],
+        "source_native_scene_linear_ratio": [
+          0.435444,
+          0.376807,
+          0.431748
+        ]
+      },
+      {
+        "reference_box": [
+          330,
+          1200,
+          370,
+          1280
+        ],
+        "source_RGB": [
+          99,
+          62,
+          25
+        ],
+        "native_RGB": [
+          176,
+          134,
+          80
+        ],
+        "source_native_scene_linear_ratio": [
+          0.322377,
+          0.282877,
+          0.310618
+        ]
+      },
+      {
+        "reference_box": [
+          340,
+          1320,
+          365,
+          1350
+        ],
+        "source_RGB": [
+          81,
+          50,
+          20
+        ],
+        "native_RGB": [
+          174,
+          130,
+          75
+        ],
+        "source_native_scene_linear_ratio": [
+          0.248155,
+          0.22437,
+          0.260956
+        ]
+      }
+    ],
+    "case_shading_cause": "Unknown in author scene. A native local-height base-color gradient is a bounded appearance approximation; physical lighting and existing rear-case BRDF/normal map stay unchanged.",
+    "structure_crop": "research/video1/portrait_lookout_refinement/LENS_STRUCTURE_COMPARE.jpg"
+  },
+  "phone_geometry_and_scope": {
+    "status": "NUMERIC_STRUCTURE_AND_SCOPE_ONLY_NOT_NATIVE_VISUAL_PASS",
+    "source_original_vertices": 17268,
+    "triangles": 24168,
+    "component_counts": {
+      "upper_left": 16,
+      "lower_left": 16,
+      "middle_right": 16,
+      "flash": 3,
+      "sensor": 4,
+      "mic": 3,
+      "pad": 3
+    },
+    "moved_optical_vertices": 3570,
+    "protected_vertices": 13698,
+    "protected_vertices_exact": true,
+    "outer_bounds_exact": true,
+    "optical_depth_Y_exact": true,
+    "opposed_triangle_normals_introduced": 0,
+    "bounds": [
+      [
+        -0.03629490179929632,
+        -0.0038954211628840964,
+        -0.075
+      ],
+      [
+        0.03629490179929632,
+        0.006395420641343455,
+        0.07500000596046448
+      ]
+    ],
+    "projected_F114_optics": [
+      {
+        "group": "upper_left",
+        "bounds_before_px": [
+          [
+            206.18636923277523,
+            977.3252801893076
+          ],
+          [
+            244.95940136896064,
+            1017.7161349498173
+          ]
+        ],
+        "bounds_after_px": [
+          [
+            203.38296724181515,
+            974.3135805926203
+          ],
+          [
+            247.78898480204833,
+            1020.7347088229375
+          ]
+        ]
+      },
+      {
+        "group": "lower_left",
+        "bounds_before_px": [
+          [
+            208.2961079547373,
+            1025.3929159298896
+          ],
+          [
+            247.15294974034208,
+            1065.8506593791851
+          ]
+        ],
+        "bounds_after_px": [
+          [
+            205.4860324340242,
+            1022.3713398035463
+          ],
+          [
+            249.98904029159098,
+            1068.878857088941
+          ]
+        ]
+      },
+      {
+        "group": "middle_right",
+        "bounds_before_px": [
+          [
+            253.5404324368037,
+            999.0910410109759
+          ],
+          [
+            290.07204205815253,
+            1036.9133973855962
+          ]
+        ],
+        "bounds_after_px": [
+          [
+            250.01567775128177,
+            995.3293909997399
+          ],
+          [
+            293.6246703959953,
+            1040.6834922537482
+          ]
+        ]
+      },
+      {
+        "group": "sensor",
+        "bounds_before_px": [
+          [
+            268.7644108128661,
+            1051.6821204092073
+          ],
+          [
+            279.6053990744417,
+            1062.984584408103
+          ]
+        ],
+        "bounds_after_px": [
+          [
+            264.541184790064,
+            1047.1740325464377
+          ],
+          [
+            283.84161967432993,
+            1067.4974896465872
+          ]
+        ]
+      }
+    ],
+    "module_sha256": "5d5fad0e561996eb5428ac4cf052800efe4d1d83a64dcb502e86a717559526f2"
+  },
+  "sky": {
+    "scope": [
+      4,
+      6
+    ],
+    "method": "Sparse per-shot scene-linear altitude palette, small fixed-world angular cloud groups with bounded procedural noise, wrapped over old world surface using Is Camera Ray.",
+    "cloud_groups_by_shot": {
+      "4": [
+        "left_warm_wisp",
+        "upper_soft_cumulus",
+        "left_faint_wisp",
+        "right_small_cloud"
+      ],
+      "6": [
+        "warm_upper_cluster",
+        "small_warm_satellite",
+        "faint_high_right"
+      ]
+    },
+    "physical_branch": "Old world nodes/links/defaults retained; existing final shader feeds non-camera branch. Sun/light objects, reflection world, display transform/exposure and emissive geometry unchanged.",
+    "reference_colors_are_sparse_numeric_measurements_not_reference_textures": true,
+    "source_sky_reference_frames": [
+      82,
+      114
+    ],
+    "ocio": {
+      "version": "2.4.2",
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
+      "maximum_sparse_roundtrip_error_RGB": 0.00014328956603498755
+    },
+    "frozen_world_directions_not_camera_following": true,
+    "construction_uncertainty": "Each cut uses its observed sparse sky grade/cloud arrangement; this is not a recovered meteorological sky model. Adjacent/cut continuity remains a film QA item."
+  },
+  "runtime_guards": [
+    "Exact source hash and rear optical connected-component counts",
+    "No front screen/source material, UV, topology, case vertex or root/contact transform change",
+    "Identical outer phone bounds and optical Y depth",
+    "Group-wide affine inverse-transpose normals; unselected encoding error bounded .001",
+    "Original world graph unchanged apart from terminal camera-ray wrapper",
+    "Physical light/display state unchanged",
+    "Per-frame idempotence, and explicit shot4/6 scope"
+  ],
+  "validation_performed": [
+    "In-memory Python compile, no Blender",
+    "Pure GLB whole-component classification",
+    "Protected vertex/bounds/depth equality",
+    "Triangle orientation check",
+    "F114 optical projection bounds",
+    "Pinned OCIO sparse-color inversion/roundtrip"
+  ],
+  "required_native_canary": [
+    82,
+    114
+  ],
+  "remaining_risks": [
+    "Actual bronze response may differ from linear material-ratio estimate under reflections.",
+    "Source ring/pad appearance and glass highlights require actual image comparison.",
+    "Procedural cloud edge/breakup and two-shot sky consistency require actual native frames.",
+    "No local Blender build, native import test or rendered pass claimed."
+  ]
+}

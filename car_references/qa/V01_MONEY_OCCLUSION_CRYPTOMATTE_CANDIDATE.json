@@ -1,0 +1,164 @@
+{
+  "status": "SOURCE_RESEARCH_AND_PURE_PREFLIGHT_PASS_NATIVE_CANARY_PENDING_NOT_VISUAL_PASS",
+  "module": "car_references/infra/money_occlusion.py",
+  "module_sha256": "0b8eea50109811e6c44fcde24525035de98958e6ad91aaac3c62ed1976b7a513",
+  "evidence": {
+    "frame": 394,
+    "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "source_commit": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+    "source_plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+    "run_id": "49148254448",
+    "run_attempt": "1",
+    "legacy_mask_sha256": "df60a1e3ebbae5d348bc239d39286f0a7363159cb6e0cd77b773ff4a6f1cb799",
+    "legacy_method": "OWN_NATIVE_OBJECT_INDEX_PASS_FROM_SAME_GITHUB_BEAUTY_RENDER",
+    "samples": 32,
+    "exact_note_objects": 32,
+    "rois": [
+      {
+        "name": "upper_right_note_interior",
+        "box_xyxy": [
+          620,
+          80,
+          680,
+          160
+        ],
+        "pixels": 4800,
+        "zero": 48,
+        "one": 3298,
+        "partial": 1454,
+        "mean_coverage": 0.8361168300653594
+      },
+      {
+        "name": "title_overlap",
+        "box_xyxy": [
+          530,
+          190,
+          600,
+          230
+        ],
+        "pixels": 2800,
+        "zero": 43,
+        "one": 1951,
+        "partial": 806,
+        "mean_coverage": 0.836327731092437
+      }
+    ]
+  },
+  "observed_failure": "Many stochastic holes occur inside continuous note surfaces, including title overlap. IDMask antialiasing only filters the discrete IndexOB data.",
+  "root_cause_assessment": {
+    "confirmed": "The legacy pass is Object Index, not accumulated object coverage; the actual exported mask has interior holes.",
+    "inference_from_scene_and_mask": "The F394 white transition sheet has opacity0.20 at camera distance0.51m. Tilted note portions cross behind it; the roughly0.836 mask mean is consistent with stochastic transparent traversal. New native Cryptomatte output is required to verify this causal fix."
+  },
+  "replacement": {
+    "method": "OWN_NATIVE_CRYPTOMATTE_OBJECT_COVERAGE_FROM_SAME_GITHUB_BEAUTY_RENDER",
+    "exact_names": [
+      "Money burst bill 00 upper_reverse",
+      "Money burst bill 01 upper_right_curl",
+      "Money burst bill 02 upper_middle_wave",
+      "Money burst bill 03 upright_fold",
+      "Money burst bill 04 left_diagonal_tail",
+      "Money burst bill 05 right_edge_back",
+      "Money burst bill 06 lower_left_white_curl",
+      "Money burst bill 07 lower_right_upright",
+      "Money burst bill 08 lower_right_horizontal",
+      "Money burst bill 09 lower_center_diagonal",
+      "Money burst bill 10 middle_downward",
+      "Money burst bill 12 upper_left_dark",
+      "Money burst bill 13 late_narrow_tail",
+      "Money burst bill 14 support_00_upper_reverse",
+      "Money burst bill 15 support_01_upper_right_curl",
+      "Money burst bill 16 support_02_upper_middle_wave",
+      "Money burst bill 17 support_03_upright_fold",
+      "Money burst bill 18 support_04_left_diagonal_tail",
+      "Money burst bill 21 support_07_lower_right_upright",
+      "Money burst bill 22 support_08_lower_right_horizontal",
+      "Money burst bill 24 support_10_middle_downward",
+      "Money burst bill 26 support_12_upper_left_dark",
+      "Money burst bill 27 support_13_late_narrow_tail",
+      "Money burst bill 28 support_14_upper_reverse",
+      "Money burst bill 29 support_15_upper_right_curl",
+      "Money burst bill 30 support_16_upper_middle_wave",
+      "Money burst bill 31 support_17_upright_fold",
+      "Money burst bill 32 support_18_left_diagonal_tail",
+      "Money burst bill 34 support_20_lower_right_horizontal",
+      "Money burst bill 35 support_21_middle_downward",
+      "Money burst bill 36 support_22_upper_left_dark",
+      "Money burst bill 37 support_23_late_narrow_tail"
+    ],
+    "cryptomatte_node": "CompositorNodeCryptomatteV2",
+    "source": "RENDER",
+    "layer_name": "ViewLayer.CryptoObject",
+    "layer_name_evidence": "Pinned4.3.2 RNA dynamic enum reads actual view-layer-prefixed names. Generic API enum labels are static fallbacks.",
+    "accurate": true,
+    "levels": 16,
+    "selection": "Literal comma-delimited names; runtime exact-entry-name and finite-unique encoded ID guards.",
+    "coverage": "Matte output exported rawRGB8, no threshold, blur, dilation, erosion, despeckle or screenshot.",
+    "additional_scene_renders": 0,
+    "preserved": "Beauty compositor links, camera, samples, renderer, note geometry/materials/poses/timing; no special matte scene.",
+    "alpha_rule": "title_alpha * (1 - native_cryptomatte_object_coverage)"
+  },
+  "checks": {
+    "module_ast": "PASS",
+    "actual32_names_round_trip": "PASS",
+    "invalid_selection_rejected": [
+      "duplicate",
+      "comma",
+      "numeric_hash_syntax",
+      "leading_space",
+      "long_name",
+      "empty"
+    ],
+    "local_blender_executed": false,
+    "native_api_execution": "PENDING_GITHUB"
+  },
+  "native_gate": {
+    "required_frames": [
+      394
+    ],
+    "recommended_fractional_alpha_frame": 400,
+    "inspect": [
+      "Exact object-name and encoded-ID receipt; same source/frame/run/attempt/sample profile.",
+      "No title speckling through continuous near-note interiors; correct partial coverage behind translucent white field.",
+      "Actual note edges and transparency preserved without morphological changes.",
+      "Clear and alpha tail frames retain intended title ordering; do not mark visual pass from mask hash alone."
+    ]
+  },
+  "primary_sources": [
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/layers/passes.html",
+      "finding": "Cryptomatte provides anti-aliased matte coverage including transparency and motion blur; ObjectIndex is an ID pass."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/compositing/types/mask/cryptomatte.html",
+      "finding": "Native render source, object selection and Matte output."
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.ViewLayer.html",
+      "finding": "Object Cryptomatte enable, accurate mode, depth2..16."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/nodes/composite/nodes/node_composite_cryptomatte.cc",
+      "downloaded_source_sha256": "cf3a8944c256fd45cd34c096aecd692f190e65e7f1d9ff29000a94885a58a5f4"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/blenkernel/intern/cryptomatte.cc",
+      "downloaded_source_sha256": "f471ec43e2449cd02c7dba00db82c7041e139afa5f5e841a47022307951d7c0f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_nodetree.cc",
+      "downloaded_source_sha256": "d229ada23d43fda094dfe123aa315f6ec25203f82a968baaddc6fedb9f52bee9"
+    }
+  ],
+  "driver_integration_review": {
+    "status": "READ_ONLY_INTEGRATION_REVIEW_PASS_NATIVE394400_PENDING",
+    "driver_sha256": "8963fdc668faedc921e9b46bc6d25b74d36ea414638fe4dc26b5527514c71a8c",
+    "driver_ast": "PASS",
+    "module_import_after_repo_path": true,
+    "exact_declaration_guards_retained": true,
+    "legacy_idmask_node_removed": true,
+    "proof_merged_and_same_beauty_sha_guard_retained": true,
+    "matching_alpha_rule_in_composition_and_parent_verifier": true,
+    "parent_checks_kind_provenance_producer_hash_exact_names_depth_accuracy": true,
+    "source_edits_by_reviewer": false
+  }
+}

@@ -40,7 +40,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 - Evidence: `qa/V01_FRONT_ANCHOR_RECOVERY_TECHNICAL_AUDIT.json`, `qa/V01_FRONT_ANCHOR_INDEPENDENT_VISUAL_QA.json`.
 - Actual three-way front comparison and R06B coast comparison delivered to user. Preview does not wait for approval.
 
-## Current commit: integrated R06C canary
+## Completed R06C diagnostic and clean-source recovery
 
 Request `v01_env_r06c_integrated_environment_canary`: 27 explicit frames
 0,52,82,114,150,166,195,210,225,234,242,255,258,270,329,386,387,388,394,400,402,438,483,515,572,598,606.
@@ -65,17 +65,30 @@ Integrated candidates, all needing native visual/motion confirmation:
 - Run49147731439 reached the scoped door helper and failed clean-car builds on `Expected one original E46 paintbody source object`. The original mesh and derived roof lining inherited identical `sourcePart` via Object.copy(). This was a selector ambiguity, not an asset-download failure.
 - The repair retains exact sourcePart and now additionally requires locked original GLB mesh4 topology5889vertices/8117triangles/24351corners. Derived lining145vertices/176triangles/528corners is explicitly rejected. All exact door-island, coordinate, normal and preservation guards remain intact. No geometry altered and no unchanged-source retry.
 - Fixed module SHA256 `6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620`; evidence `qa/V01_R06C_DOOR_SOURCE_SELECTION_FIX.json`.
-- Valid originalC frames114,234,242 have been independently verified from partial receipts; do not label their jobs successful. Cdirty195/210/225 and crash572/598/606 jobs remain running at this recovery commit.
+- Valid originalC frames114,234,242 are independently verified from partial receipts; their jobs remain FAILED. OriginalCdirty195/210/225 and crash572/598/606 jobs completed successfully and all6PNG/receipt identities were independently verified. Clean recovery also completed: all17frames verified. Total26diagnostic samples exist across the two explicit sources; F515 was deferred. These sources are not mixed into a production movie.
 - This recovery renders only17missing clean frames0,52,82,150,166,255,258,270,329,386,387,388,394,400,402,438,483, same720x1280/Cycles32/4CPU profile,6parallel. F515 is explicitly deferred to the S23smoke-method repair rather than re-render a known failing and expensive old wake. Previously valid114/234/242 are not re-rendered here.
-- Discover this recovery source/run independently; preserve originalC and recovery provenance separately. No wholefilm assembly or quality approval follows from combining these diagnostic samples.
+- Recovery source`56e7c9543baf963e7cc35ccf628ad23ab07add82`,run49148254448/attempt1; preserve originalC and recovery provenance separately. No wholefilm assembly or quality approval follows from combining these diagnostic samples.
+
+## Current candidate: R06D observed root-cause repairs
+
+- Prepared request `v01_env_r06d_observed_root_cause_repairs`:15frames82,114,195,210,225,234,242,258,394,400,515,522,530,572,606,720x1280/Cycles32/4CPU.9explicit cost-bounded chunks,8parallel; expensiveS23frames are separate jobs.35min maximum,5min upload reserve. Dispatch source/run must be recorded after push; noDimage exists at this checkpoint.
+- Clean bumper and clean-door geometry/normal baseline remain intact. S12repair-only source brake/shock/lining now fits the observed unloaded low rotor, preserving detached tire/rim/material/path and outerbody geometry. Contact anchor updated.
+- S04/S06phone rear bronze/optical proportions repaired; fixed-world camera-visible blue sky retains physical scene lighting/reflections. Dirtypaint mask now has sparse true-red gaps and a localized hood film; numerical coverage is not visual acceptance.
+- S23new single bounded world wake uses the actual two rear-tire contact histories and packed authored float data, replacing the expensive overlapping gray puffs. Approaching oversizedSUV replaced with pinnedCC0hatchback, one uniform world scale, grounded path and original wheel pivots. Native scene import/reopen/motion remain pending.
+- S23facade/wall/palm refinement is frozen and integrated. It is scoped to the actual visible world geometry under the existing camera; world dimensions are inferred, not recovered ground truth.
+- S13back-light/dark steel/fogbeams/moonhalo repair and S24lower albedo/scatter repair are grounded in actualCcomparisons. C572wasoverwhite; Cthree-frame dust render cost522.823s versusB670.289s, but572alone became slower. No blanket performance or quality pass.
+- Money’s observed coarse schedule remains; actualC394 exposed stochastic holes in ObjectIndex mask through the translucent whitefield. Same-beauty accurate16-layer Cryptomatte selects only exact real note IDs. No extra scene render or silhouette post-filter. Native394/400 required. Dominant currency pose/face/occlusion differences remain for full-film motion review.
+- Shared native title ink bounds adjusted from measuredC159..920/291..361 toward source157..922/292..359. Licensedfont retained; no raster trace/reference texture.
+- Adaptive chunks now enforce exact ordered frame partition, finite time reservations, and≤256jobs. Independent watchdog review fixed an exited-parent/live-child stdout hang; now PGID termination covers descendants. Atomic frame records retain completed evidence on timeout. Proof is in`qa/V01_ADAPTIVE_INFRA_INDEPENDENT_REVIEW.json`.
+- Audio remux preflight preserved all1120AACpackets, exactPTS/DTS/durations and data hashes,26.006349sduration,zero start offset. Actual listening/transcription was not available; noheard-content claim. Full delivery must repeat these checks.
 
 ## Remaining major risks / next work
 
-1. Recover C artifacts as jobs complete; audit actual recipe/source/run before inspection. Show useful actual previews promptly.
-2. Fix failed root causes, not repeated arbitrary patches. Do not broaden clean bumper deformation again.
-3. S23 smoothgray tire smoke and severe render cost are NOT repaired by C. Read-only diagnosis is assigned; new S24 method is not assumed proven or automatically reused.
-4. Near city facade/tree silhouette, earlycoastcloud structure and mall photographicprint remain visual differences. Assess visible importance with actual movie rather than create unrelated demos.
-5. After graphics foundation resolves major issues, render complete623-frame V1 environment with measured safe chunk/profile. Perform real-time motion and full-film QA; fewstills are not environment acceptance. Do not start V2 or finalcharacters before V1ENV_PASS.
+1. CompleteDsource freeze, commit and dispatch; record exact source/run/attempt. Recover/inspect each actual canary as available. Do not infer quality from numeric projection orGitHubSUCCESS.
+2. After the new methods build/render/reopen, produce one coherent623-frame motion diagnostic at432x768/Cycles16. It is explicitly a diagnostic, cannot satisfy near-final image quality or be reused as1080production frames. This avoids continuing a long sparse-still loop while whole-film movement is unreviewed.
+3. Inspect full movie at real speed and the actual risk windows. Group fixes by root cause, preserve native pose cadence/camera/contacts, and render only affected frames/scenes. Important remaining visual differences include wide-shot sky/cloud structure, near cityfacade/palms, dirtysurface coverage, S23wake, S24dust/paving and selectedmoneyposes.
+4. Produce the actual complete1080x1920 V1environment and perform graphics, motion and synchronizedwholefilmQA. Onlythen mayV1ENV_PASS be recorded andVideo2research begin. Finalcharacters remain after both environments are accepted/locked.
+5. Preserve source/scene/asset manifest, interaction data and actual evidence; no referenceframes/textures or diagnostic-quality frame reuse in finalassembly.
 
 ## Prior reusable evidence
 

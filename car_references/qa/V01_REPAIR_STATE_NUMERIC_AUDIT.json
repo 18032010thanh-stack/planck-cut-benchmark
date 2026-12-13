@@ -1,0 +1,196 @@
+{
+  "status": "NUMERIC_SOURCE_REPLAY_ONLY_NATIVE_SHADER_GEOMETRY_RENDER_PENDING",
+  "module_sha256": "668c35910af553af8586a51bbbe48612cd1a6302d1a316a023ac5922db275140",
+  "source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_frames": [
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    246
+  ],
+  "actual_C_frame234_source": {
+    "plan_id": "8fe1d07e9d4b9bd9dd3bf4948c530ab1a003ae7a291d68ce65008b8a960e3f64",
+    "git_sha": "3699e66953e790006829b849b8142f12b10d9008",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49147731439",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "actual_C_record_sha256": "ee8b72e55cd1077552c138ec4cdd8eff2476f8a1dc1daa0227144dbc17321066",
+  "source_observations": {
+    "rotor_fixed_through_wheel_pass": true,
+    "observed_centre_native_px_approx": [
+      524,
+      1084
+    ],
+    "observed_rotor_bounds_native_px_approx": [
+      451,
+      1009,
+      598,
+      1158
+    ],
+    "uncertainty_px": 6,
+    "broad_vertical_member": "formed inner metal panel, not asserted to be the shock",
+    "exact_hidden_construction": "inferred"
+  },
+  "retained_rotor_source_counts": [
+    2209,
+    2395
+  ],
+  "source_winding_faces_corrected_by_existing_vehicle": 1759,
+  "rotor_before": {
+    "front_centre_car_m": [
+      -0.7525031566619873,
+      -1.476166844367981,
+      0.31781044945819303
+    ],
+    "radius_m": 0.1836908239376568,
+    "hub_radius_m": 0.15550224033732152,
+    "centre_native_projection": [
+      434.5850161656807,
+      965.9923582243512
+    ]
+  },
+  "rotor_candidate": {
+    "front_centre_car_m": [
+      -0.755,
+      -1.603838614,
+      0.145458416
+    ],
+    "radius_m": 0.108,
+    "hub_radius_m": 0.037,
+    "centre_native_projection": [
+      524.0000545169091,
+      1083.999993761293
+    ],
+    "circle_projected_bounds_native_px": [
+      [
+        449.4043810824187,
+        1008.9323725619165
+      ],
+      [
+        597.2130888243651,
+        1158.4375913915867
+      ]
+    ],
+    "source_retained_geometry_bounds_m": [
+      [
+        -0.763,
+        -1.7116737438968055,
+        0.03761247496134179
+      ],
+      [
+        -0.725405638217926,
+        -1.4960034841031946,
+        0.2533043570386582
+      ]
+    ],
+    "minimum_triangle_double_area_m2": 9.77691454871849e-07,
+    "inner_disc_radius_m": 0.07117017701584714,
+    "native_hat_outer_radius_m": 0.08,
+    "hat_overlap_m": 0.008829822984152857,
+    "normal_proof": {
+      "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+      "crease_degrees": 35.0,
+      "faces": 2395,
+      "smooth_fan_count": 3362,
+      "smooth_edge_endpoint_pairs": 3846,
+      "hard_edges_retained": 1152,
+      "nonmanifold_edges_not_smoothed": 0,
+      "max_smooth_edge_normal_vector_gap": 0.0,
+      "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+      "opposed_corners": 0,
+      "corner_face_angle_p95_degrees": 17.3245830288066,
+      "geometry_topology_unchanged": true
+    }
+  },
+  "caliper_candidate": {
+    "source_counts": [
+      443,
+      786
+    ],
+    "bounds_m": [
+      [
+        -0.7719157748784669,
+        -1.5222677251823282,
+        0.07347801752698263
+      ],
+      [
+        -0.7210004132084356,
+        -1.4791130111515272,
+        0.22174249875271937
+      ]
+    ],
+    "normal_proof": {
+      "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+      "crease_degrees": 35.0,
+      "faces": 786,
+      "smooth_fan_count": 941,
+      "smooth_edge_endpoint_pairs": 1444,
+      "hard_edges_retained": 412,
+      "nonmanifold_edges_not_smoothed": 0,
+      "max_smooth_edge_normal_vector_gap": 0.0,
+      "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+      "opposed_corners": 0,
+      "corner_face_angle_p95_degrees": 18.695892416436706,
+      "geometry_topology_unchanged": true
+    }
+  },
+  "source_shock_candidate": {
+    "selected_vertices": 1186,
+    "selected_triangles": 1696,
+    "fixed_upper_z_m": 0.712372362613678,
+    "extension_scale_z": 1.402751148749427,
+    "bounds_m": [
+      [
+        -0.5925816297531128,
+        -1.6170073518883363,
+        0.14545841599999998
+      ],
+      [
+        -0.526759684085846,
+        -1.560669876111664,
+        0.712372362613678
+      ]
+    ],
+    "normal_proof": {
+      "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+      "crease_degrees": 35.0,
+      "faces": 1696,
+      "smooth_fan_count": 1605,
+      "smooth_edge_endpoint_pairs": 3716,
+      "hard_edges_retained": 686,
+      "nonmanifold_edges_not_smoothed": 0,
+      "max_smooth_edge_normal_vector_gap": 0.0,
+      "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+      "opposed_corners": 0,
+      "corner_face_angle_p95_degrees": 24.356218935762282,
+      "geometry_topology_unchanged": true
+    }
+  },
+  "lining_source_selection": {
+    "vertices": 43,
+    "triangles": 21,
+    "other_shell_geometry_and_materials_preserved": true
+  },
+  "detached_wheel_clearance": {
+    "closest_inner_tire_x_at_final_hold_m": -0.88031585,
+    "most_outboard_retained_brake_x_m": -0.763,
+    "minimum_axial_gap_m": 0.11731585,
+    "meaning": "Axial separation; wheel geometry/path kept unchanged, not a full simulation proof"
+  },
+  "protected_source_hashes": {
+    "vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+    "repair_contacts.py": "0541f2502be5b11f97621350a60f9556e89748500c3fc3e9f88c04d35bfa1eb4"
+  },
+  "blender_executed_locally": false,
+  "visual_pass": false,
+  "next_native_frames": [
+    234,
+    236,
+    242
+  ]
+}

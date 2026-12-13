@@ -192,24 +192,48 @@ def audio_packet_hash(path: Path) -> str:
     return value.split("=", 1)[1]
 
 
+def audio_packet_grid(path: Path) -> dict:
+    """Bind original encoded audio to exact PTS/DTS/duration and priming data."""
+    packets = json.loads(command([
+        "ffprobe", "-v", "error", "-select_streams", "a:0", "-show_packets",
+        "-show_data_hash", "sha256", "-show_entries",
+        "packet=pts,dts,duration,size,data_hash,side_data_list", "-of", "json", str(path)
+    ])).get("packets", [])
+    if not packets or any(not all(key in p for key in ("pts", "dts", "duration", "size", "data_hash"))
+                          for p in packets):
+        raise ValueError("Original audio packet timing/data evidence is incomplete")
+    blob = json.dumps(packets, sort_keys=True, separators=(",", ":")).encode()
+    return {"sha256": hashlib.sha256(blob).hexdigest(), "packets": len(packets),
+            "first_pts": packets[0]["pts"], "last_pts": packets[-1]["pts"],
+            "last_duration": packets[-1]["duration"],
+            "summed_packet_duration_ticks": sum(p["duration"] for p in packets)}
+
+
 def verify_audio_copy(source: Path, destination: Path, source_metadata: dict, output_metadata: dict) -> dict:
     original = audio_stream(source_metadata)
     copied = audio_stream(output_metadata)
     if original is None or copied is None:
         raise ValueError("Requested original audio stream is absent")
-    for field in ("codec_name", "sample_rate", "channels", "nb_read_packets"):
+    for field in ("codec_name", "sample_rate", "channels", "nb_read_packets", "time_base"):
         if original.get(field) != copied.get(field):
             raise ValueError(f"Audio passthrough changed {field}")
     expected_hash, actual_hash = audio_packet_hash(source), audio_packet_hash(destination)
     if expected_hash != actual_hash:
         raise ValueError("Audio packet bytes changed; original passthrough did not survive")
+    original_grid, copied_grid = audio_packet_grid(source), audio_packet_grid(destination)
+    if original_grid != copied_grid:
+        raise ValueError("Copied audio changed original PTS/DTS, packet duration, priming or payload")
     start_delta = abs(float(original.get("start_time", 0)) - float(copied.get("start_time", 0)))
-    if start_delta > 1/FPS:
-        raise ValueError("Copied audio starts outside the original frame timing tolerance")
+    sample_period = 1 / int(original["sample_rate"])
+    if start_delta > sample_period:
+        raise ValueError("Copied audio starts outside one original audio sample")
+    if abs(float(original["duration"]) - float(copied["duration"])) > sample_period:
+        raise ValueError("Copied audio truncated or extended the original tail")
     return {"status": "ORIGINAL_PACKET_BYTES_PRESERVED_NOT_LISTENED", "packet_sha256": actual_hash,
             "source_file_sha256": sha(source), "codec": copied["codec_name"],
             "sample_rate": copied.get("sample_rate"), "channels": copied.get("channels"),
             "packet_count": copied.get("nb_read_packets"), "start_time_delta_seconds": start_delta,
+            "exact_packet_timing": copied_grid,
             "source_duration_seconds": original.get("duration"), "output_duration_seconds": copied.get("duration"),
             "perceptual_audio_qa": "NOT_PERFORMED"}
 

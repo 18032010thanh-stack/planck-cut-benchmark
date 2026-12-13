@@ -1,0 +1,796 @@
+{
+  "schema": "V01_APPROACH_COMPACT_CANDIDATE",
+  "status": "NUMERIC_SOURCE_INSPECTION_ONLY_PENDING_GITHUB_F515_F530",
+  "module_sha256": "2447fa552e59f408edcaf205838408e503ea1bcac6d64abc8abdaf235894e604",
+  "source_asset": {
+    "id": "hatchback",
+    "sha256": "cda4c23764d292b6feb2e33e386da1cfdff3e2dee831eebb071d7b5c9f1f4009",
+    "bytes": 696792,
+    "source_page": "https://tevy.dev/models/hatchback",
+    "pinned_url": "https://tevy.dev/models/hatchback/v1/lod0.glb",
+    "license": "CC0-1.0",
+    "native_copyright": "CC0 1.0, https://tevy.dev",
+    "official_page_seen": "Five-Door Hatchback: v1,2026-10-27; CC0; four wheel pivots",
+    "decoded_sha256_numeric_inspection": "5e25c7d143335809bc8998de44a35f3db6fcfa5c36926bc81f321d10fa711be9",
+    "decoder": "shared/tools/decode_glb.cjs",
+    "decode_preserves_geometry_uv_transform_material_structure": true
+  },
+  "reference_analysis": {
+    "frames": [
+      508,
+      515,
+      522,
+      530,
+      533
+    ],
+    "contact_sheet": "research/video1/hatchback_fit/REFERENCE_APPROACH_CROPS.jpg",
+    "observed": "Compact low gray hatchback approaching on the existing road; front white lights, dark glazing, black wheels. It is visibly lower and less bulky than the legacy SUV.",
+    "unseen": "Exact source make, world dimensions and tire phase are not inferred as facts.",
+    "occlusions": "F508 is image-left clipped and behind a white signal pole. At530 and533 smoke partly hides lower wheels; exact contact there has larger uncertainty."
+  },
+  "geometry_method": {
+    "uniform_scale": 1.1473435232618314,
+    "native_dimensions_m": [
+      2.0299999713897705,
+      4.099363088607788,
+      1.4651199296116828
+    ],
+    "fitted_dimensions_m": [
+      2.329107319395756,
+      4.703377689212763,
+      1.6809958620417946
+    ],
+    "no_axis_stretch": true,
+    "no_mesh_or_uv_edits": true,
+    "world_ground_z": 0.0,
+    "scale_limit": "A shared scale under the already frozen camera, not a measured true physical car dimension.",
+    "asset_limitation": "The licensed five-door hatchback has generic rectangular headlamps/grille and different side-window design. It is not an exact model of the reference car."
+  },
+  "numeric_integrity": {
+    "active_frames": [
+      500,
+      533
+    ],
+    "all_34_native_frames_checked_without_Blender": true,
+    "retained_four_wheel_pivots": true,
+    "wheel_travel_monotonic": true,
+    "roll_uses_individual_wheel_world_arc_length": true,
+    "wheel_sampling_substeps_per_reference_frame": 8,
+    "native_right_wheels_have_mirrored_axle_and_receive_opposite_local_spin_sign": true,
+    "minimum_rolled_tire_vertex_z_m": -1.5346330087362088e-05,
+    "maximum_faceted_tire_geometric_gap_m": 0.0008762379331757227,
+    "maximum_root_step_m_per_reference_frame": 1.0973883926275758,
+    "forbidden_other_scene_transform_mutation_guard": "runtime exact matrix comparison"
+  },
+  "outside_scope_guards": [
+    {
+      "status": "SKIPPED_OUTSIDE_S23",
+      "scene_mutated": false,
+      "frame": 499
+    },
+    {
+      "status": "SKIPPED_OUTSIDE_S23",
+      "scene_mutated": false,
+      "frame": 534
+    },
+    {
+      "status": "SKIPPED_OUTSIDE_S23",
+      "scene_mutated": false,
+      "frame": 535
+    },
+    {
+      "status": "SKIPPED_OUTSIDE_S23",
+      "scene_mutated": false,
+      "frame": 560
+    }
+  ],
+  "frames": [
+    {
+      "frame": 500,
+      "state": {
+        "frame": 500.0,
+        "location_m": [
+          -0.305,
+          -41.449,
+          0.0
+        ],
+        "yaw_radians": 3.24908,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -1.333561931015768,
+              -40.15173338074036,
+              0.36256053614058587
+            ],
+            "travel_m": 0.0,
+            "roll_about_car_positive_x_radians": 0.0,
+            "steer_about_car_z_radians": 0.00838077699632045
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              0.4231498570341115,
+              -39.96217852010356,
+              0.36256053614058587
+            ],
+            "travel_m": 0.0,
+            "roll_about_car_positive_x_radians": 0.0,
+            "steer_about_car_z_radians": 0.00838077699632045
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -1.0135342333754853,
+              -43.1176105260612,
+              0.36256053614058587
+            ],
+            "travel_m": 0.0,
+            "roll_about_car_positive_x_radians": 0.0,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              0.7431775546743944,
+              -42.92805566542441,
+              0.36256053614058587
+            ],
+            "travel_m": 0.0,
+            "roll_about_car_positive_x_radians": 0.0,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        -116.97131559555805,
+        838.0484601057099,
+        -3.1009938616507497,
+        909.130070041278
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          -12.443820478116436,
+          907.1258282382076
+        ],
+        "wheel_FR": [
+          -87.6369862948768,
+          909.0728952914951
+        ],
+        "wheel_RL": [
+          -36.06255293141078,
+          901.7140965363151
+        ],
+        "wheel_RR": [
+          -107.27806606969068,
+          903.4400540804188
+        ]
+      }
+    },
+    {
+      "frame": 508,
+      "state": {
+        "frame": 508.0,
+        "location_m": [
+          -1.10674,
+          -34.56057,
+          0.0
+        ],
+        "yaw_radians": 3.24908,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -2.135301931015768,
+              -33.26330338074036,
+              0.36256053614058587
+            ],
+            "travel_m": 6.9349300572881765,
+            "roll_about_car_positive_x_radians": 19.127647307644313,
+            "steer_about_car_z_radians": 0.008332642629381937
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              -0.37859014296588855,
+              -33.073748520103564,
+              0.36256053614058587
+            ],
+            "travel_m": 6.9349300572881765,
+            "roll_about_car_positive_x_radians": 19.127647307644313,
+            "steer_about_car_z_radians": 0.008332642629381937
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -1.8152742333754852,
+              -36.2291805260612,
+              0.36256053614058587
+            ],
+            "travel_m": 6.9349300572881765,
+            "roll_about_car_positive_x_radians": 19.127647307644313,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              -0.05856244532560573,
+              -36.03962566542441,
+              0.36256053614058587
+            ],
+            "travel_m": 6.9349300572881765,
+            "roll_about_car_positive_x_radians": 19.127647307644313,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        -35.366192601777925,
+        861.7094012423787,
+        101.0701707017019,
+        945.2273321909889
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          88.77023706816232,
+          942.5542364115284
+        ],
+        "wheel_FR": [
+          2.774950090832931,
+          945.1459002511054
+        ],
+        "wheel_RL": [
+          56.768557199977465,
+          935.1769334232687
+        ],
+        "wheel_RR": [
+          -23.989858198726324,
+          937.4262795805749
+        ]
+      },
+      "source_pixel_observations": {
+        "bbox": [
+          null,
+          871,
+          101,
+          944
+        ],
+        "contacts": {
+          "FL": [
+            null,
+            944
+          ],
+          "FR": [
+            null,
+            941
+          ]
+        },
+        "sigma": [
+          8,
+          5,
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "frame": 515,
+      "state": {
+        "frame": 515.0,
+        "location_m": [
+          -1.80785,
+          -28.53335,
+          0.0
+        ],
+        "yaw_radians": 3.1995,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -2.7708558654360624,
+              -27.186702299034387,
+              0.36256053614058587
+            ],
+            "travel_m": 13.044868868869283,
+            "roll_about_car_positive_x_radians": 35.97983668717369,
+            "steer_about_car_z_radians": 0.06923496452185596
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              -1.0069085087668217,
+              -27.084442461541663,
+              0.36256053614058587
+            ],
+            "travel_m": 12.95729372599813,
+            "roll_about_car_positive_x_radians": 35.73829042327222,
+            "steer_about_car_z_radians": 0.06923496452185596
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -2.5982093806984707,
+              -30.164795339841074,
+              0.36256053614058587
+            ],
+            "travel_m": 13.049705270373227,
+            "roll_about_car_positive_x_radians": 35.993176256778774,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              -0.83426202402923,
+              -30.06253550234835,
+              0.36256053614058587
+            ],
+            "travel_m": 12.96221323216177,
+            "roll_about_car_positive_x_radians": 35.751859208832926,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        55.68240090108975,
+        883.6680196011094,
+        211.40671298858155,
+        982.6454557069607
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          196.87614434301656,
+          979.3624182367414
+        ],
+        "wheel_FR": [
+          96.63183721050177,
+          982.5436312241814
+        ],
+        "wheel_RL": [
+          160.7108503954135,
+          968.9168480692654
+        ],
+        "wheel_RR": [
+          67.97265749871246,
+          971.5969138886079
+        ]
+      },
+      "source_pixel_observations": {
+        "bbox": [
+          56,
+          882,
+          211,
+          983
+        ],
+        "contacts": {
+          "FR": [
+            95,
+            982
+          ],
+          "FL": [
+            201,
+            980
+          ],
+          "RR": [
+            66,
+            974
+          ]
+        },
+        "sigma": [
+          3,
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "frame": 522,
+      "state": {
+        "frame": 522.0,
+        "location_m": [
+          -2.55071,
+          -23.22157,
+          0.0
+        ],
+        "yaw_radians": 3.24083,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -3.5685345997626943,
+              -21.91586198842232,
+              0.36256053614058587
+            ],
+            "travel_m": 18.377694959286107,
+            "roll_about_car_positive_x_radians": 50.68862477412728,
+            "steer_about_car_z_radians": -0.01752511891322328
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              -1.8103187846111255,
+              -21.740806286386242,
+              0.36256053614058587
+            ],
+            "travel_m": 18.362869964612155,
+            "roll_about_car_positive_x_radians": 50.6477350654902,
+            "steer_about_car_z_radians": -0.01752511891322328
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -3.272986001888674,
+              -24.884278400364582,
+              0.36256053614058587
+            ],
+            "travel_m": 18.374079086213182,
+            "roll_about_car_positive_x_radians": 50.67865161732876,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              -1.5147701867371053,
+              -24.709222698328503,
+              0.36256053614058587
+            ],
+            "travel_m": 18.359485368537218,
+            "roll_about_car_positive_x_radians": 50.63839980767715,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        156.57098371152108,
+        906.6815562975224,
+        360.9794012325624,
+        1025.3630221789913
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          338.6857771317451,
+          1020.388168927921
+        ],
+        "wheel_FR": [
+          224.34731705680298,
+          1025.1557522154133
+        ],
+        "wheel_RL": [
+          278.2319779141003,
+          1006.0978918427267
+        ],
+        "wheel_RR": [
+          173.21030297638538,
+          1010.0017393310585
+        ]
+      },
+      "source_pixel_observations": {
+        "bbox": [
+          157,
+          905,
+          358,
+          1027
+        ],
+        "contacts": {
+          "FR": [
+            230,
+            1024
+          ],
+          "FL": [
+            347,
+            1020
+          ],
+          "RR": [
+            170,
+            1013
+          ]
+        },
+        "sigma": [
+          4,
+          4,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "frame": 530,
+      "state": {
+        "frame": 530.0,
+        "location_m": [
+          -2.97446,
+          -15.01387,
+          0.0
+        ],
+        "yaw_radians": 3.17697,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -3.906884058450847,
+              -13.645869377703988,
+              0.36256053614058587
+            ],
+            "travel_m": 26.655804043840156,
+            "roll_about_car_positive_x_radians": 73.52097486786039,
+            "steer_about_car_z_radians": 0.0517625945701532
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              -2.1410806542453025,
+              -13.58337386458065,
+              0.36256053614058587
+            ],
+            "travel_m": 26.52823675543192,
+            "roll_about_car_positive_x_radians": 73.16912386424414,
+            "steer_about_car_z_radians": 0.0517625945701532
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -3.8013721496001818,
+              -16.62709600536653,
+              0.36256053614058587
+            ],
+            "travel_m": 26.64842056080004,
+            "roll_about_car_positive_x_radians": 73.50061003961747,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              -2.035568745394637,
+              -16.56460049224319,
+              0.36256053614058587
+            ],
+            "travel_m": 26.521017792054366,
+            "roll_about_car_positive_x_radians": 73.14921280756845,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        330.9354460329126,
+        941.5079252290286,
+        631.1543035217527,
+        1115.8905991181468
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          593.641765039991,
+          1106.9908429965162
+        ],
+        "wheel_FR": [
+          433.4500670807875,
+          1115.3107366501972
+        ],
+        "wheel_RL": [
+          495.149158053338,
+          1077.6489684349235
+        ],
+        "wheel_RR": [
+          353.87260506513945,
+          1083.8597703503938
+        ]
+      },
+      "source_pixel_observations": {
+        "bbox": [
+          331,
+          944,
+          630,
+          1110
+        ],
+        "contacts": {
+          "FR": [
+            422,
+            1111
+          ],
+          "FL": [
+            613,
+            1108
+          ],
+          "RR": [
+            350,
+            1091
+          ]
+        },
+        "sigma": [
+          6,
+          4,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "frame": 533,
+      "state": {
+        "frame": 533.0,
+        "location_m": [
+          -3.32373,
+          -12.60027,
+          0.0
+        ],
+        "yaw_radians": 3.18195,
+        "uniform_scale": 1.1473435232618314,
+        "wheels": {
+          "wheel_FL": {
+            "centre_world_m": [
+              -4.262955111169624,
+              -11.236929793768029,
+              0.36256053614058587
+            ],
+            "travel_m": 29.0915845756638,
+            "roll_about_car_positive_x_radians": 80.23924751757298,
+            "steer_about_car_z_radians": 0.10376535081445581
+          },
+          "wheel_FR": {
+            "centre_world_m": [
+              -2.497484829603126,
+              -11.165641390994846,
+              0.36256053614058587
+            ],
+            "travel_m": 28.972754575187377,
+            "roll_about_car_positive_x_radians": 79.91149535282094,
+            "steer_about_car_z_radians": 0.10376535081445581
+          },
+          "wheel_RL": {
+            "centre_world_m": [
+              -4.142598063445749,
+              -14.217594006566355,
+              0.36256053614058587
+            ],
+            "travel_m": 29.08250329235794,
+            "roll_about_car_positive_x_radians": 80.2141998843971,
+            "steer_about_car_z_radians": 0.0
+          },
+          "wheel_RR": {
+            "centre_world_m": [
+              -2.377127781879251,
+              -14.146305603793172,
+              0.36256053614058587
+            ],
+            "travel_m": 28.96384499872318,
+            "roll_about_car_positive_x_radians": 79.88692131460283,
+            "steer_about_car_z_radians": 0.0
+          }
+        },
+        "native_dimensions_m": [
+          2.0299999713897705,
+          4.099363088607788,
+          1.4651199296116828
+        ],
+        "fitted_dimensions_m": [
+          2.329107319395756,
+          4.703377689212763,
+          1.6809958620417946
+        ],
+        "frame_range": [
+          500,
+          533
+        ],
+        "status": "CANDIDATE_PENDING_NATIVE_F515_F530_AND_MOTION_QA"
+      },
+      "projected_original_mesh_bbox_px1080": [
+        424.5787966862765,
+        955.7780098027802,
+        790.3939949617522,
+        1157.6979773597147
+      ],
+      "projected_source_contact_points_px1080": {
+        "wheel_FL": [
+          740.2701744510395,
+          1145.9301133353533
+        ],
+        "wheel_FR": [
+          562.3170379787246,
+          1156.8551751953346
+        ],
+        "wheel_RL": [
+          607.9165546410909,
+          1108.2381268110628
+        ],
+        "wheel_RR": [
+          452.8196811429251,
+          1116.0753355701854
+        ]
+      },
+      "source_pixel_observations": {
+        "bbox": [
+          427,
+          951,
+          790,
+          null
+        ],
+        "contacts": {},
+        "sigma": [
+          10,
+          5,
+          9,
+          25
+        ]
+      }
+    }
+  ],
+  "integration": {
+    "api": "refine_approaching_car(cam,frame)",
+    "placement": "After city and its traffic have been built, after the actual camera exists, before scene packing.",
+    "receipt_key": "approaching_compact_car",
+    "replaced_root_name": "Sale distant approaching dark SUV",
+    "replaced_asset_id": "suv",
+    "keep_original_manifest_entry_for_old_commits": true,
+    "environment_common_location_city_edited": false
+  },
+  "native_required": [
+    "GitHub F515 andF530 body/ground/wheel/material comparison at same source timestamp.",
+    "Packed scene reopen and all four wheel pivot phase receipts.",
+    "Actual-speed F500-F533 approach to check body motion, contact and wheel roll."
+  ],
+  "quality_claims": {
+    "ASSET_READY": false,
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "rendered_locally": false
+  }
+}

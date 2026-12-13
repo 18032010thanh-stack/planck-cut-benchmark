@@ -733,8 +733,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         wheel_contact=apply_s12_repair_motion(frame,vehicle)
         extras.update(wheel_contact['anchors'])
         receipt['repair_wheel_motion']=wheel_contact['diagnostics']
+        from .repair_state_refinement import refine_repair_state
+        repair_state=refine_repair_state(vehicle)
+        extras.update(repair_state['anchors'])
+        receipt['repair_state_refinement']=repair_state['diagnostics']
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==13:
+        from .bridge_lighting_refinement import refine_bridge_lighting
+        receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
     if shot==8:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
@@ -835,6 +842,14 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 new_puffs,u,_bridge_rear_emitter,camera=cam,
                 tire_emitters_at_phase=_bridge_rear_tire_emitters)
     if shot==23:
+        from .departure_smoke_refinement import refine_departure_smoke
+        from .approach_car_refinement import refine_approaching_car
+        from .city_facade_refinement import refine_city_facade
+        receipt['departure_smoke_refinement']=refine_departure_smoke(
+            cam,frame,_departure_pose,
+            legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
+        receipt['approaching_compact_car']=refine_approaching_car(cam,frame)
+        receipt['city_facade_refinement']=refine_city_facade(cam,frame)
         from .tire_traces import build_tire_trace
         for x in [-.74,.74]:
             points=[]
@@ -902,6 +917,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         held_phone=build_handheld_phone(frame,shot=shot)
         extras.update(held_phone['anchors'])
         receipt['handheld_phone']=held_phone['diagnostics']
+        from .portrait_lookout_refinement import refine_portrait_lookout
+        receipt['portrait_lookout_refinement']=refine_portrait_lookout(frame,shot,held_phone)
         receipt['pending_quality_items'].append('handheld_phone_geometry_pose_and_future_grip_qa')
     if shot in {19,20,21}:
         from .remaining_hand_props import build_seller_cash

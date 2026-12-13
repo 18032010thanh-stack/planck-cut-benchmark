@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "status": "READ_ONLY_RENDER_PLANNING_REVIEW_NOT_DISPATCH_READY",
+  "scope": "V1 environment623frames and conditional native1080 capacity; no source edits, no local Blender, no quality setting change.",
+  "reviewed_source_sha256": {
+    "car_references/infra/plan.py": "bc89897071d801d506b647db17f4a13b533eb36348c22713b8f973920a13a0f6",
+    ".github/workflows/car-references.yml": "c812e0d33f296f243f9169a230ff8f34178109d1598c5b9a8d2d3b1cc27bbede",
+    "car_references/infra/render_job.py": "554a551d2b9745941c10a6d0400be34bde846fd786293602e4c2ab67f33fc9bf",
+    "car_references/infra/assemble_video.py": "2a8c5087120cfd60c5aecab10fde53be638c4c18da0a1ca41ac439a94ef0b072",
+    "car_references/infra/assemble_motion.py": "78909ac1d19db0c07a9cca8573f4bc75ee07812b529580bc1cde838327d95501",
+    "car_references/video01/environment.py": "bde0770ae40246c3952bad3edd164a8f69f6ed82d0065093f3b5c4b172da36f7",
+    "car_references/video01/common.py": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388"
+  },
+  "measured_B": {
+    "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+    "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+    "run_id": "49143039566",
+    "attempt": 1,
+    "unique_frames": 27,
+    "unique_jobs": 9,
+    "quality": [
+      720,
+      1280,
+      32,
+      4
+    ],
+    "quality_columns": [
+      "width",
+      "height",
+      "Cycles_samples",
+      "CPU_threads"
+    ],
+    "ordinary_before500_beauty_seconds": {
+      "count": 20,
+      "minimum": 28.379,
+      "median": 52.493,
+      "maximum": 79.402
+    },
+    "legacy_S23_beauty_seconds": {
+      "515": 375.935,
+      "522": 535.436,
+      "530": 750.518
+    },
+    "legacy_S24_beauty_seconds": {
+      "560": 26.327,
+      "572": 134.021,
+      "598": 245.745,
+      "606": 290.523
+    },
+    "maximum_job_peak_RSS_GiB": 1.998,
+    "measurement_limits": "Beauty time excludes scene build, packed scene save/reopen, auxiliary phone view, title and finishing; planner uses these separately. Hosted setup/cache/upload time was not measured by render receipts."
+  },
+  "new_method_timing_status": {
+    "S23": "Diagnosis only as confirmed by audit_dream_base. C still uses legacy smoke; no replacement or speedup measured. Old visual/performance problem is a full-run gate.",
+    "S24": "C uses the new bounded single-volume helper; no paired timing consumed by this review. Keep legacy reserve until C572/598/606 quality/time and late622 have actual proof.",
+    "1080": "No1080 calibration supplied. Pixel ratio2.25 is an estimate; sample scaling and memory must be checked at the selected final profile.64samples case is sensitivity only, not a prescribed quality change."
+  },
+  "current_infra_findings": [
+    "plan.py slices one sorted frame list by uniform chunk_size; it already rejects more than256jobs. Adaptive variable contiguous chunks are not implemented.",
+    "assemble_video.py requires one complete immutable0..622 plan, successful complete job receipts and exact PNG hashes; do not silently merge independent plans or competing attempts.",
+    "Producer plan_artifact_name correctly retains the original successful plan artifact on failed-job reruns; frame/scene/receipt artifact names include run_id/run_attempt/job_id.",
+    "Render source commit and all source hashes are verified. Frame build resets scene and evaluates absolute frame; smoke/paths are analytic, but actual boundary/order proof is still required for new motion helpers.",
+    "No internal soft deadline exists. Hard workflow timeout may interrupt the finally block and leave a RUNNING receipt, so always-upload is not a sufficient recovery guarantee.",
+    "save_blend=True saves one snapshot per shot per job, causing repeated packed scenes across long shots. Current driver also requires at least one valid saved scene per such job.",
+    "No assembly/delivery job is present in car-references.yml. Separate verified assembly and source/asset packaging are still needed.",
+    "Audio mux correctly avoids-shortest; final verifier checks AAC payload hash/count and start tolerance, but does not yet enforce full original PTS/DTS/duration canonical hash or exact tail. Apply the existing stronger audio audit at final packaging."
+  ],
+  "recommended_adaptive_policy": {
+    "one_frozen_plan": "Keep frames exactly0..622. Add deterministic explicit variable jobs inside that plan; each frame appears once. Adaptive timings are planning metadata, not a changed rendering profile.",
+    "calibration_profile_columns": [
+      "720p_render_work_seconds",
+      "fixed_build_pack_finish_seconds"
+    ],
+    "calibration_profiles_by_shot": {
+      "V01_S01": [
+        72.975,
+        17.688
+      ],
+      "V01_S02": [
+        51.926,
+        17.797
+      ],
+      "V01_S03": [
+        62.934,
+        14.262
+      ],
+      "V01_S04": [
+        53.214,
+        13.308
+      ],
+      "V01_S19": [
+        79.444,
+        37.6
+      ],
+      "V01_S20": [
+        62.519,
+        30.389
+      ],
+      "V01_S21": [
+        58.43,
+        31.031
+      ],
+      "V01_S22": [
+        65.146,
+        31.878
+      ],
+      "V01_S23": [
+        750.518,
+        35.28
+      ],
+      "V01_S24": [
+        290.523,
+        33.72
+      ],
+      "V01_S05": [
+        43.197,
+        9.021
+      ],
+      "V01_S06": [
+        34.248,
+        10.681
+      ],
+      "V01_S07": [
+        41.773,
+        7.304
+      ],
+      "V01_S08": [
+        43.225,
+        5.0
+      ],
+      "V01_S09": [
+        41.254,
+        7.09
+      ],
+      "V01_S10": [
+        50.464,
+        9.267
+      ],
+      "V01_S11": [
+        73.588,
+        5.0
+      ],
+      "V01_S12": [
+        53.098,
+        5.0
+      ],
+      "V01_S13": [
+        79.402,
+        5.0
+      ],
+      "V01_S14": [
+        57.267,
+        11.038
+      ],
+      "V01_S15": [
+        45.476,
+        6.624
+      ],
+      "V01_S16": [
+        38.716,
+        5.0
+      ],
+      "V01_S17": [
+        54.507,
+        6.94
+      ],
+      "V01_S18": [
+        85.218,
+        15.285
+      ]
+    },
+    "crossfade144_151_profile": [
+      84.998,
+      14.156
+    ],
+    "preimpact534_559_unmeasured_profile": [
+      80,
+      40
+    ],
+    "formula": "frame_estimate=render_work720*(width*height/(720*1280))*(samples/32)+fixed_overhead; frame_reservation=1.7*frame_estimate. Fixed overhead floor5s; measured per-scene maxima are planning anchors, not proven upper bounds.",
+    "greedy_chunk_rule": "Append consecutive frames until the next frame would exceed2700reserved render seconds, a shot/motion hint begins, or24frames at720/12frames at1080. A costly singleton may exceed2700; give it its calculated timeout, never lower samples.",
+    "timeout": "Reserve600seconds per job (300setup/cache +300verification/upload). Timeout=max(60min,round_up_to5min((600+sum(frame_reservation))/60)). Guard against the hosted6h ceiling; root may cap production jobs lower.",
+    "boundary_start_hints": [
+      0,
+      15,
+      36,
+      70,
+      95,
+      108,
+      125,
+      144,
+      152,
+      188,
+      202,
+      219,
+      234,
+      249,
+      264,
+      279,
+      293,
+      335,
+      358,
+      383,
+      393,
+      403,
+      423,
+      456,
+      475,
+      500,
+      534,
+      560,
+      598,
+      607
+    ],
+    "soft_stop": "Before starting another frame, compare remaining job time to its reserved frame cost plus upload reserve. Stop between frames, write/validate partial receipts and exit before the hard deadline. Preserve per-frame records atomically. A watchdog may be needed if one frame itself hangs.",
+    "not_a_quality_trade": "Keep renderer, source, samples, denoising, volumes, textures, lighting and resolution fixed for a frozen plan. No render-time estimate constitutes image acceptance."
+  },
+  "capacity_scenarios": [
+    {
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "status": "HISTORICAL_SHOT_MAXIMA_CAPACITY_SCENARIO",
+      "jobs": 70,
+      "job_counts_by_region": {
+        "ordinary_and_preimpact": 36,
+        "S23_legacy": 17,
+        "S24_post560_legacy_reserve": 17
+      },
+      "frame_chunk_minmax": [
+        1,
+        24
+      ],
+      "maximum_job_timeout_minutes": 60,
+      "matrix_limit_pass": true,
+      "exact_623_frame_contiguous_coverage": true,
+      "model_runner_hours_before_headroom": 24.03,
+      "reserved_runner_hours_with_headroom_and_10min_per_job": 52.52,
+      "ideal_reservation_hours_at_9_simultaneous_jobs_not_eta": 5.84,
+      "example_S23_chunk": [
+        500,
+        501
+      ],
+      "example_S24_chunk": [
+        560,
+        563
+      ],
+      "dispatch_ready": false
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "status": "UNMEASURED_RESOLUTION_SCALE_CAPACITY_SCENARIO",
+      "jobs": 134,
+      "job_counts_by_region": {
+        "ordinary_and_preimpact": 68,
+        "S23_legacy": 34,
+        "S24_post560_legacy_reserve": 32
+      },
+      "frame_chunk_minmax": [
+        1,
+        12
+      ],
+      "maximum_job_timeout_minutes": 60,
+      "matrix_limit_pass": true,
+      "exact_623_frame_contiguous_coverage": true,
+      "model_runner_hours_before_headroom": 50.0,
+      "reserved_runner_hours_with_headroom_and_10min_per_job": 107.34,
+      "ideal_reservation_hours_at_9_simultaneous_jobs_not_eta": 11.93,
+      "example_S23_chunk": [
+        500,
+        500
+      ],
+      "example_S24_chunk": [
+        560,
+        561
+      ],
+      "dispatch_ready": false
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "samples": 64,
+      "status": "UNMEASURED_RESOLUTION_SCALE_CAPACITY_SCENARIO",
+      "jobs": 211,
+      "job_counts_by_region": {
+        "ordinary_and_preimpact": 114,
+        "S23_legacy": 34,
+        "S24_post560_legacy_reserve": 63
+      },
+      "frame_chunk_minmax": [
+        1,
+        9
+      ],
+      "maximum_job_timeout_minutes": 110,
+      "matrix_limit_pass": true,
+      "exact_623_frame_contiguous_coverage": true,
+      "model_runner_hours_before_headroom": 96.75,
+      "reserved_runner_hours_with_headroom_and_10min_per_job": 199.65,
+      "ideal_reservation_hours_at_9_simultaneous_jobs_not_eta": 22.18,
+      "example_S23_chunk": [
+        500,
+        500
+      ],
+      "example_S24_chunk": [
+        560,
+        560
+      ],
+      "dispatch_ready": false
+    }
+  ],
+  "calibration_and_dispatch_gate": [
+    "Fix deterministic C clean-body selector failure and inspect actual recovered native frames before full-film dispatch.",
+    "Calibrate approved S23 replacement at515/522/530 and near533; do not budget an invented speedup.",
+    "Use C572/598/606 plus late622 to validate new S24 haze, occlusion and timing before replacing legacy reserve.",
+    "At intended1080 samples, measure representative ordinary hero view, phone auxiliary, crossfade, money-mask peak, bridge smoke, S23peak and S24peak. Log total render-step time, setup/upload, peakRSS and output bytes.",
+    "Verify the actual continuous motion spans already required by QA, especially boundary frames; no extra unrelated demo. Then freeze source/manifest/quality and render one coherent complete environment."
+  ],
+  "recovery_and_identity": [
+    "Keep fail-fast:false. Retry a transient failed job only, with the same immutable plan/source. Do not rerun deterministic errors without a source fix.",
+    "Current assembler accepts successful whole-job receipts only. Its supported incremental unit is the small job; re-render that job after failure. Per-frame salvage needs an explicit reviewed provenance index, not synthetic success receipts.",
+    "Select one accepted artifact attempt per job. Validate API artifact run/source, exact artifact name, archive digest, plan/request/git IDs, job frame list, width/height/samples/FPS, PNG hashes and all auxiliary/title/transition dependencies.",
+    "Download only completed selected artifacts; do not use a wildcard that merges old attempts. Retain partial files as evidence, never accept them merely because a hash exists.",
+    "A code/asset/visual change creates a new source identity. Reuse across sources needs an explicit affected-scope review and lineage manifest; current single-plan assembler deliberately refuses automatic cross-plan reuse."
+  ],
+  "concurrency_and_budget": {
+    "recommended_start_max_parallel": 9,
+    "CPU_threads_each": 4,
+    "rule": "Count all active runs across commits; concurrency.group includes SHA and does not impose an account-wide cap. Keep reserve slots for plan/assets/recovery; increase only after actual runner availability and owner limit are known.",
+    "account_free_plan_documented_limit": 20,
+    "account_actual_plan_and_other_usage": "NOT_QUERIED",
+    "compute": "Existing public repository, standardubuntu-24.04 only. Do not switch to paid/larger runners. Runner-hour reservation is capacity, not a price or promised elapsed-time estimate.",
+    "polling": "Use bounded run/job status checks and fetch a completed artifact once. Work on QA/assembly preparation during renders; no busy polling or whole-log downloads."
+  },
+  "artifact_and_delivery_split": {
+    "existing_good_split": [
+      "car-frames-run-attempt-job",
+      "car-scenes-run-attempt-job",
+      "car-receipts-run-attempt-job",
+      "producer plan and asset receipt"
+    ],
+    "B_measured_PNG_bytes_min_median_max": [
+      622824,
+      1114069,
+      1562234
+    ],
+    "estimated_1080_PNG_set_GB": "Approximately1.56GB if the B median scales by pixel count; compression/content can differ. Measure actual1080 output before final sizing.",
+    "working_disk": "Assembly downloads selected frames+receipts only, not every packed scene or prepared asset. Check free disk against ZIP+extracted inputs+MP4/comparison/boards with20%reserve before download.",
+    "snapshot_policy": "Preserve one accepted packed/reopened canonical snapshot for every actual shot/state and required transition component, plus procedural source/interaction data. Root can add explicit snapshot-frame selection; otherwise deduplicate delivery deliberately. Do not disable the only existing scene proof.",
+    "delivery_packages": [
+      "VIDEO_01_ENVIRONMENT.mp4 in its own small ZIP",
+      "matching timestamp comparison video ZIP",
+      "large paired contact-sheet ZIP",
+      "QA/provenance/checkpoint ZIP",
+      "production-source ZIP",
+      "licensed asset/texture ZIP with manifest and attribution",
+      "canonical Blender scenes ZIP, split by set if needed"
+    ],
+    "artifact_size_target": "Prefer below500MiB per downloadable transport package; this is an operational target, not a GitHub hard file-size claim. Split source/assets/scenes independently from videos.",
+    "compression": "Keep upload compression0 for already-compressed PNG/MP4/BLEND/ZIP. Use modest compression for JSON/text receipts separately.",
+    "retention": "Workflow currently requests90days. Verify repository cap; artifacts are not permanent project memory. Preserve accepted source/checkpoint and authorized licensed assets via existing repository/delivery before expiry.",
+    "publication_rights": "Do not upload original reference video/audio to the public repository merely for assembly. Produce private comparison/delivery from the supplied source, or use only specifically authorized public redistribution."
+  },
+  "official_references": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/limits",
+      "facts": [
+        "matrix256",
+        "hostedjob6hours",
+        "Freeplan20concurrent",
+        "limitscanchange"
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "facts": [
+        "publicstandardrunnersfree",
+        "ubuntu24.04public4CPU16GBRAM14GBSSD"
+      ]
+    },
+    {
+      "url": "https://github.com/actions/upload-artifact",
+      "facts": [
+        "v4artifactsimmutable",
+        "namesmustbeunique",
+        "500artifactsperjob",
+        "compression0forcompresseddata"
+      ]
+    }
+  ],
+  "calibration_receipts": [
+    {
+      "path": "renders/v01_r04/receipts_13/frame_records.json",
+      "sha256": "9a6803d49b26f473e1647a46d583001ecabdc92c7467fae48e25a28ed0a0893c"
+    },
+    {
+      "path": "renders/v01_r04/receipts_7/frame_records.json",
+      "sha256": "d5eae29e4c726bbe273d0779865d89b071b3c47168ece0f2b355c65855c89336"
+    },
+    {
+      "path": "renders/v01_r04/receipts_9/frame_records.json",
+      "sha256": "aedf1c7946e267d5120f9b43ae6da02d2ce80d3b714551450b4fd7107f771fe1"
+    },
+    {
+      "path": "renders/v01_r05/receipts_2/frame_records.json",
+      "sha256": "c6e624fefe7464f03fcfadc17adfe0229bb97a07175d70851562a03613c803ee"
+    },
+    {
+      "path": "renders/v01_r05/receipts_3/frame_records.json",
+      "sha256": "7a900f8d4345207c303a0bb760b6461c4a01ceb73de64c350ca7ee01116cd603"
+    },
+    {
+      "path": "renders/v01_r05/receipts_4/frame_records.json",
+      "sha256": "a1d13c1246a49c2aa14fa9e19a63a253fa38f4e190d50468c6eca430649956e3"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_0/frame_records.json",
+      "sha256": "651c78bd242715811edd3fbac75f22c5516376478185659799b7aa6df5652269"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_1/frame_records.json",
+      "sha256": "1153f49b7b6a71db9e8a2c19635a3e160b5cd6a9da5709ce178550ffb69f4ec4"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_2/frame_records.json",
+      "sha256": "0fd28fcba9ab760c9d38c5731dc5fb684d1ee825608b2baad3089c60e869c320"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_3/frame_records.json",
+      "sha256": "d8c1a2604d1afe751791d3d1f0006959d45eb46d6dc9703bf9a50cc87eed0484"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_4/frame_records.json",
+      "sha256": "cf4d7d05590b6b884ec511b2fff9a8399d88dc50cfcfbfb4e05730ec3986360b"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_5/frame_records.json",
+      "sha256": "a109a3b5884f250d1daa9bab4f684b69482bbb32a3aa6316f67f4cbcb61b7005"
+    },
+    {
+      "path": "renders/v01_r06_money_motion/receipts_6/frame_records.json",
+      "sha256": "2004558eaf7b5104867b638ce888509390234f6af222d9a2dc8593f4fd1ec395"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_1/frame_records.json",
+      "sha256": "028bdfd97ca96641638b637af25c99cff43a27c531b537901f8c4a4094d0dfe7"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16688859908/frame_records.json",
+      "sha256": "4d9b3e9d222dc71672226840e97f7547e83261c0a14334a3676abb5083d90ced"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16688878428/frame_records.json",
+      "sha256": "18b537e288eb82b3668ec48171e83b297cf097260a9b10c4c37266eda5ffb853"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16688936629/frame_records.json",
+      "sha256": "4600049bbe886a12c62cdd489ca16dcbe29178e9d955551a25a7f634b3468f8c"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16689391280/frame_records.json",
+      "sha256": "3ff441e000bf75178233ec07c3a25c8bbf568616f7a6dab28d6bc595350366cc"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16689712507/frame_records.json",
+      "sha256": "af490c8a79c13a02b89fe661c0e89e99125dc8a293dcb63c251e01d6404dd795"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16689830632/frame_records.json",
+      "sha256": "0be97f1f55109cedeae2d2799fe540a4d73a255dea19701eee94bdb8f436b819"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_16689975094/frame_records.json",
+      "sha256": "70bd6fb2e6f17df497f9250d65d06fa125da9df878de12d0e1eb064d717a83a4"
+    },
+    {
+      "path": "renders/v01_r06b/receipts_2/frame_records.json",
+      "sha256": "ce58030d37c0d88ed7e3e6379f96277fe52e40d2d5e687bbfe822f7ad7748499"
+    }
+  ],
+  "production_source_edited": false,
+  "blender_executed_locally": false
+}

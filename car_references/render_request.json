@@ -1,33 +1,126 @@
 {
-  "request_id": "v01_env_r06c_missing_clean_frames_recovery",
+  "request_id": "v01_env_r06d_observed_root_cause_repairs",
   "stage": "env_canary",
   "frames": [
-    0,
-    52,
     82,
-    150,
-    166,
-    255,
+    114,
+    195,
+    210,
+    225,
+    234,
+    242,
     258,
-    270,
-    329,
-    386,
-    387,
-    388,
     394,
     400,
-    402,
-    438,
-    483
+    515,
+    522,
+    530,
+    572,
+    606
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 6,
+  "max_parallel": 8,
   "threads": 4,
   "chunk_size": 3,
   "save_blend": true,
-  "render_timeout_minutes": 40,
+  "render_timeout_minutes": 35,
+  "chunks": [
+    {
+      "frames": [
+        82,
+        114
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        180,
+        180
+      ]
+    },
+    {
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        200,
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        234,
+        242
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        210,
+        210
+      ]
+    },
+    {
+      "frames": [
+        258
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        300
+      ]
+    },
+    {
+      "frames": [
+        394,
+        400
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        300,
+        240
+      ]
+    },
+    {
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "frames": [
+        522
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "frames": [
+        572,
+        606
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        450,
+        450
+      ]
+    }
+  ],
   "asset_manifest": "car_references/assets/manifest.json"
 }

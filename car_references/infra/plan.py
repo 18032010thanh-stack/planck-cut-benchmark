@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -60,7 +61,7 @@ def validate_request(request: dict) -> dict:
         raise ValueError("save_blend must be boolean")
     request["threads"] = integer(request.get("threads", 4), "threads", 1, 8)
     request["render_timeout_minutes"] = integer(
-        request.get("render_timeout_minutes", 40), "render_timeout_minutes", 5, 350
+        request.get("render_timeout_minutes", 40), "render_timeout_minutes", 10, 350
     )
     if request["stage"] == "env_full" and "chunk_size" not in request:
         raise ValueError("env_full requires an explicitly calibrated chunk_size")
@@ -71,7 +72,59 @@ def validate_request(request: dict) -> dict:
         integer(request["frame_count"], "frame_count", 1, 1000000)
         if frames[-1] >= request["frame_count"]:
             raise ValueError("Requested frame lies outside frame_count")
+    if "chunks" in request:
+        chunks = request["chunks"]
+        if not isinstance(chunks, list) or not chunks:
+            raise ValueError("chunks must be a nonempty explicit partition")
+        flattened = []
+        checked = []
+        for chunk in chunks:
+            if not isinstance(chunk, dict) or set(chunk) - {"frames", "timeout_minutes", "frame_reservation_seconds"}:
+                raise ValueError("Each chunk must declare only frames, timeout and frame reservations")
+            values = chunk.get("frames")
+            if not isinstance(values, list) or not 1 <= len(values) <= request["chunk_size"]:
+                raise ValueError("Explicit chunk length exceeds the calibrated maximum")
+            for value in values:
+                integer(value, "chunk frame", 0, 999999)
+            timeout = integer(chunk.get("timeout_minutes", request["render_timeout_minutes"]),
+                              "chunk timeout_minutes", 10, 350)
+            reservations = chunk.get("frame_reservation_seconds")
+            if (not isinstance(reservations, list) or len(reservations) != len(values)
+                    or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                           or not math.isfinite(v) or v <= 0 for v in reservations)):
+                raise ValueError("Each explicit frame requires a finite positive time reservation")
+            # Ten minutes cover setup and output verification/upload. This
+            # is capacity planning only; rendering quality never changes.
+            if sum(reservations) + 600 > timeout * 60:
+                raise ValueError("Chunk reservation leaves insufficient setup/upload headroom")
+            flattened.extend(values)
+            checked.append({"frames": list(values), "timeout_minutes": timeout,
+                            "frame_reservation_seconds": list(reservations)})
+        if flattened != frames:
+            raise ValueError("Explicit chunks must partition the requested frames exactly, in order")
+        if len(checked) > 256:
+            raise ValueError("Explicit chunks exceed the 256-job matrix")
+        request["chunks"] = checked
     return request
+
+
+def make_jobs(request: dict) -> list[dict]:
+    """Keep adaptive chunks within one immutable source/quality/coverage plan."""
+    chunks = request.get("chunks")
+    if chunks is None:
+        chunks = [{"frames": request["frames"][offset:offset + request["chunk_size"]],
+                   "timeout_minutes": request["render_timeout_minutes"]}
+                  for offset in range(0, len(request["frames"]), request["chunk_size"])]
+    jobs = []
+    for number, chunk in enumerate(chunks):
+        frames = chunk["frames"]
+        jobs.append({"id": f"v01-{number:03d}-{frames[0]:06d}-{frames[-1]:06d}",
+                     **chunk})
+    if len(jobs) > 256:
+        raise ValueError("Request exceeds the 256-job matrix; calibrate larger safe chunks")
+    if [frame for job in jobs for frame in job["frames"]] != request["frames"]:
+        raise ValueError("Planned coverage differs from the explicit request")
+    return jobs
 
 
 def make_plan(request_path: Path) -> dict:
@@ -99,12 +152,7 @@ def make_plan(request_path: Path) -> dict:
         "preparation_source": {str(p.relative_to(ROOT)): sha256(p) for p in decoder_paths if p.is_file()},
     }
     asset_digest = hashlib.sha256(json.dumps(asset_key_payload, sort_keys=True).encode()).hexdigest()
-    jobs = []
-    for number, offset in enumerate(range(0, len(request["frames"]), request["chunk_size"])):
-        frames = request["frames"][offset:offset + request["chunk_size"]]
-        jobs.append({"id": f"v01-{number:03d}-{frames[0]:06d}-{frames[-1]:06d}", "frames": frames})
-    if len(jobs) > 256:
-        raise ValueError("Request exceeds GitHub's 256-job matrix; use explicit independent batches")
+    jobs = make_jobs(request)
     plan = {
         "schema": 1, "request": request, "request_path": str(request_path.relative_to(ROOT)),
         "request_sha256": sha256(request_path), "git_sha": git_sha,
@@ -127,7 +175,8 @@ def main() -> None:
     output = ROOT / args.output
     output.write_text(json.dumps(plan, indent=2) + "\n")
     outputs = {
-        "matrix": json.dumps({"include": [{"id": job["id"]} for job in plan["jobs"]]}, separators=(",", ":")),
+        "matrix": json.dumps({"include": [{"id": job["id"], "timeout_minutes": job["timeout_minutes"]}
+                                           for job in plan["jobs"]]}, separators=(",", ":")),
         "parallel": str(plan["request"]["max_parallel"]),
         "timeout": str(plan["request"]["render_timeout_minutes"]),
         "asset_cache_key": plan["asset_cache_key"],

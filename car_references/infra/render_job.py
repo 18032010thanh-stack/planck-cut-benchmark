@@ -6,16 +6,95 @@ import argparse
 import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import resource
 import shutil
+import signal
 import struct
 import subprocess
+import threading
 import time
 import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def job_render_deadline(job: dict, request: dict, now: float | None = None) -> dict:
+    """Reserve output recovery time before the hosted job's hard deadline."""
+    now = time.time() if now is None else now
+    raw = os.environ.get("CAR_JOB_STARTED_EPOCH")
+    start = float(raw) if raw is not None else now - 300
+    if not math.isfinite(start) or start > now + 5 or start < now - 21600:
+        raise ValueError("Invalid render-job deadline clock")
+    timeout = int(job.get("timeout_minutes", request["render_timeout_minutes"]))
+    if not 10 <= timeout <= 350:
+        raise ValueError("Invalid render-job timeout")
+    deadline = start + timeout * 60 - 300
+    if deadline <= now:
+        raise RuntimeError("Render budget exhausted during setup; preserve time for receipts/uploads")
+    return {"job_started_epoch": start, "timeout_minutes": timeout,
+            "upload_reserve_seconds": 300, "render_deadline_epoch": deadline,
+            "clock_source": "FIRST_WORKFLOW_STEP" if raw is not None else "CONSERVATIVE_STEP_FALLBACK"}
+
+
+def run_with_deadline(command: list[str], log_path: Path, deadline_epoch: float) -> int:
+    """Bound a hung render as well as orderly between-frame stopping.
+
+    A process group includes Blender's auxiliary FFmpeg processes. The normal
+    finally verifier still checks saved PNGs/records after a timeout; this
+    function never turns partial output into a successful receipt.
+    """
+    remaining = deadline_epoch - time.time()
+    if remaining <= 0:
+        raise TimeoutError("No remaining render budget")
+    timed_out = threading.Event()
+    completed = threading.Event()
+    timers = []
+    with log_path.open("w") as log:
+        process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True, bufsize=1,
+                                   start_new_session=True)
+
+        def kill_group(sig):
+            # The leader can exit while a child still holds stdout or renders.
+            # Its session/PGID remains valid until every descendant has gone.
+            try:
+                os.killpg(process.pid, sig)
+            except ProcessLookupError:
+                pass
+
+        def terminate():
+            if completed.is_set():
+                return
+            timed_out.set()
+            kill_group(signal.SIGTERM)
+            force = threading.Timer(10, kill_group, args=(signal.SIGKILL,))
+            force.daemon = True
+            timers.append(force)
+            force.start()
+
+        watchdog = threading.Timer(remaining, terminate)
+        watchdog.daemon = True
+        timers.append(watchdog)
+        watchdog.start()
+        try:
+            for line in process.stdout:
+                log.write(line)
+                if line.startswith(("CAR_REFERENCE_", "Error:", "Traceback", "RuntimeError", "Blender ")):
+                    print(line.rstrip(), flush=True)
+            code = process.wait()
+        finally:
+            completed.set()
+            for timer in timers:
+                timer.cancel()
+            kill_group(signal.SIGKILL)
+            if process.poll() is None:
+                process.wait()
+    if timed_out.is_set():
+        raise TimeoutError("Blender stopped before hard job timeout; partial evidence retained")
+    return code
 
 
 def digest(path: Path) -> str:
@@ -165,6 +244,7 @@ config = json.loads(config_path.read_text())
 root = Path(config['root'])
 sys.path.insert(0, str(root))
 module = importlib.import_module(config['builder_module'])
+money_occlusion = importlib.import_module('car_references.infra.money_occlusion')
 request = config['request']
 output = Path(config['output'])
 records_path = output / 'receipts' / 'frame_records.json'
@@ -458,56 +538,13 @@ def prepare_title_occlusion(scene, frame, shot, title_visible):
              'source_commit': config['git_sha'], 'width': request['width'], 'height': request['height'],
              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
              'samples': request['samples'], 'source_camera': camera_state(scene),
-             'provenance': 'OWN_NATIVE_OBJECT_INDEX_PASS_FROM_SAME_GITHUB_BEAUTY_RENDER',
+             'provenance': money_occlusion.PROVENANCE,
              'additional_scene_renders': 0}
     if not title_visible:
         return {**proof, 'status': 'MASK_NOT_REQUIRED_TITLE_ABSENT'}
-    if not scene.use_nodes or not scene.render.use_compositing:
-        raise RuntimeError('Native title occlusion requires the existing beauty compositor to be active')
-    layer = bpy.context.view_layer
-    layer.use_pass_object_index = True
-    bpy.context.view_layer.update()
-    nodes, links = scene.node_tree.nodes, scene.node_tree.links
-    source = nodes.new('CompositorNodeRLayers')
-    source.name = 'V01 native title occlusion render layer'
-    source.scene = scene
-    source.layer = layer.name
-    mask = nodes.new('CompositorNodeIDMask')
-    mask.name = 'V01 native title occlusion ID mask'
-    mask.index = index
-    mask.use_antialiasing = True
-    links.new(source.outputs['IndexOB'], mask.inputs[0])
-    sink = nodes.new('CompositorNodeOutputFile')
-    sink.name = 'V01 native title occlusion PNG'
-    directory = output / 'receipts' / 'title_occlusion'
-    directory.mkdir(parents=True, exist_ok=True)
-    sink.base_path = str(directory)
-    sink.format.file_format = 'PNG'
-    sink.format.color_mode = 'RGB'
-    sink.format.color_depth = '8'
-    sink.format.color_management = 'OVERRIDE'
-    sink.format.display_settings.display_device = 'sRGB'
-    sink.format.view_settings.view_transform = 'Raw'
-    sink.format.view_settings.look = 'None'
-    sink.format.view_settings.exposure = 0
-    sink.format.view_settings.gamma = 1
-    sink.save_as_render = True
-    slot = sink.file_slots[0]
-    slot.use_node_format = True
-    slot.save_as_render = True
-    slot.path = 'frame_%06d_%s_' % (frame, shot)
-    links.new(mask.outputs['Alpha'], sink.inputs[0])
-    # Blender appends the current frame to a file-output slot. An explicit
-    # source-frame prefix avoids ambiguous outputs even in a multi-frame job.
-    expected = directory / (slot.path + '%04d.png' % frame)
-    if expected.exists():
-        expected.unlink()
-    proof.update(file=str(expected.relative_to(output)), view_layer=layer.name,
-                 antialiasing=True, color_management='RAW_DATA_OVERRIDE_NO_AGX',
-                 nodes=[source.name, mask.name, sink.name],
-                 status='AWAITING_SAME_BEAUTY_RENDER_MASK')
+    proof.update(money_occlusion.prepare_money_occlusion(scene, output, frame, names, shot=shot))
     scene['native_title_occlusion_producer'] = json.dumps(proof, sort_keys=True)
-    scene['native_snapshot_finishing'] = 'Native title overlay and same-beauty Object Index mask feed FFmpeg alpha composition after display transform'
+    scene['native_snapshot_finishing'] = 'Native title overlay and same-beauty Cryptomatte coverage feed FFmpeg alpha composition after display transform'
     return proof
 
 def finish_title_occlusion(proof, beauty_png):
@@ -585,7 +622,7 @@ def composite_title(png, title, occlusion=None):
     return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': sha(png),
             'composite_seconds': round(time.monotonic()-start, 3),
             'occlusion_mask': occlusion,
-            'alpha_rule': 'title_alpha * (1 - native_object_index_mask)' if occlusion and occlusion['enabled'] else 'native_title_alpha',
+            'alpha_rule': money_occlusion.ALPHA_RULE if occlusion and occlusion['enabled'] else 'native_title_alpha',
             'status': 'OWN_NATIVE_TITLE_COMPOSITED_AFTER_DISPLAY_TRANSFORM_NOT_VISUAL_PASS'}
 
 def build_native_scene(frame, shot_override=None):
@@ -690,7 +727,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                         'resources_after_reopen': packed_after,
                         'status': 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF',
                         'finishing': ('Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
-                                      if transition else 'Native title overlay, same-beauty Object Index mask and FFmpeg alpha composition required'
+                                      if transition else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(shot)
@@ -762,7 +799,13 @@ def composite_crossfade(png, recipe, components, frame):
             'mixed_png_sha256_before_title': sha(png),
             'status': 'NATIVE_SAME_FRAME_CROSSFADE_CANDIDATE_NOT_VISUAL_PASS'}
 
-for frame in config['frames']:
+for frame_index, frame in enumerate(config['frames']):
+    reservations = config.get('frame_reservation_seconds')
+    reserve = (float(reservations[frame_index]) if reservations is not None else
+               max(120., 1.5 * max((r['total_seconds'] for r in records), default=80.)))
+    deadline = config.get('render_deadline_epoch')
+    if deadline is not None and time.time() + reserve > deadline:
+        raise RuntimeError('CAR_REFERENCE_SOFT_DEADLINE before frame %d; validated earlier frames retained' % frame)
     start = time.monotonic()
     scene, result = build_native_scene(frame)
     recipe = crossfade_recipe(result, frame)
@@ -806,7 +849,9 @@ for frame in config['frames']:
               'transition_composite_seconds': transition_record['composite_seconds'] if transition_record else 0,
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
     records.append(record)
-    records_path.write_text(json.dumps(records, indent=2, allow_nan=False) + '\n')
+    records_temporary = records_path.with_suffix('.json.tmp')
+    records_temporary.write_text(json.dumps(records, indent=2, allow_nan=False) + '\n')
+    os.replace(records_temporary, records_path)
     print('CAR_REFERENCE_FRAME ' + json.dumps({'frame': frame, 'file': png.name, 'render_seconds': record['render_seconds']}), flush=True)
 print('CAR_REFERENCE_CHUNK_COMPLETE ' + json.dumps({'frames': len(records), 'snapshots': len(saved_keys)}), flush=True)
 '''
@@ -855,6 +900,8 @@ def main() -> None:
     log_path = output / "receipts" / "blender_tail.log"
     try:
         verify_plan(plan)
+        deadline = job_render_deadline(job, request)
+        receipt['deadline'] = deadline
         manifest_path = ROOT / request["asset_manifest"]
         shutil.copy2(manifest_path, output / "receipts" / "asset_manifest.json")
         if request["save_blend"]:
@@ -883,7 +930,9 @@ def main() -> None:
                 if font_license.is_file():
                     shutil.copy2(font_license, credits / font_license.name)
         config = {"root": str(ROOT), "output": str(output), "builder_module": plan["builder_module"],
-                  "request": request, "frames": job["frames"], "plan_id": plan["plan_id"], "git_sha": plan["git_sha"]}
+                  "request": request, "frames": job["frames"], "plan_id": plan["plan_id"], "git_sha": plan["git_sha"],
+                  "render_deadline_epoch": deadline['render_deadline_epoch'],
+                  "frame_reservation_seconds": job.get('frame_reservation_seconds')}
         config_path = output / "receipts" / "driver_config.json"
         config_path.write_text(json.dumps(config, indent=2) + "\n")
         driver_path = output / "receipts" / "blender_driver.py"
@@ -891,14 +940,7 @@ def main() -> None:
         command = ["blender", "--background", "--disable-autoexec", "--threads", str(request["threads"]),
                    "--python-exit-code", "1", "--python", str(driver_path), "--", str(config_path)]
         receipt["command"] = command
-        with log_path.open("w") as log:
-            process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                       text=True, bufsize=1)
-            for line in process.stdout:
-                log.write(line)
-                if line.startswith(("CAR_REFERENCE_", "Error:", "Traceback", "RuntimeError", "Blender ")):
-                    print(line.rstrip(), flush=True)
-            receipt["blender_exit_code"] = process.wait()
+        receipt["blender_exit_code"] = run_with_deadline(command, log_path, deadline['render_deadline_epoch'])
         if receipt["blender_exit_code"]:
             raise RuntimeError(f"Blender exited {receipt['blender_exit_code']}; inspect retained log tail")
     except Exception as error:
@@ -945,6 +987,13 @@ def main() -> None:
                             occlusion.get("frame_zero_based") != frame or occlusion.get("samples") != request["samples"] or
                             occlusion.get("object_index") != 1901 or occlusion.get("additional_scene_renders") != 0):
                         raise ValueError("Native title mask has inconsistent frame/source/pass quality")
+                    if (occlusion.get("mask_kind") != "CRYPTOMATTE_OBJECT_COVERAGE" or
+                            occlusion.get("provenance") != "OWN_NATIVE_CRYPTOMATTE_OBJECT_COVERAGE_FROM_SAME_GITHUB_BEAUTY_RENDER" or
+                            occlusion.get("producer", {}).get("module") != "car_references.infra.money_occlusion" or
+                            occlusion.get("producer", {}).get("module_sha256") != digest(ROOT / "car_references/infra/money_occlusion.py") or
+                            set(occlusion.get("crypto_selected_ids", {})) != set(occlusion["object_names"]) or
+                            not occlusion.get("crypto_accurate") or occlusion.get("crypto_depth") != 16):
+                        raise ValueError("Native title mask changed its reviewed Cryptomatte producer or exact note selection")
                     mask_path = (output / occlusion["file"]).resolve()
                     if not mask_path.is_relative_to(output / "receipts" / "title_occlusion"):
                         raise ValueError("Native title mask leaves its evidence directory")
@@ -953,7 +1002,7 @@ def main() -> None:
                             request["width"], request["height"], 3) or mask_info["sha256"] != occlusion["sha256"]:
                         raise ValueError("Native title mask PNG identity or shape changed")
                     if (not title or not title.get("visible") or title.get("occlusion_mask") != occlusion or
-                            title.get("alpha_rule") != "title_alpha * (1 - native_object_index_mask)" or
+                            title.get("alpha_rule") != "title_alpha * (1 - native_cryptomatte_object_coverage)" or
                             occlusion["native_beauty_sha256"] != title.get("raw_beauty_sha256")):
                         raise ValueError("Finished title is not linked to its same-beauty native occlusion mask")
                     receipt.setdefault("title_occlusion_files", []).append({"frame_zero_based": frame,
@@ -962,7 +1011,8 @@ def main() -> None:
                         "nonzero_pixels": occlusion["nonzero_pixels"],
                         "partial_coverage_pixels": occlusion["partial_coverage_pixels"],
                         "title_bounds_nonzero_pixels": occlusion["title_bounds_nonzero_pixels"],
-                        "color_management": occlusion["color_management"], "provenance": occlusion["provenance"]})
+                        "color_management": occlusion["color_management"], "provenance": occlusion["provenance"],
+                        "mask_kind": occlusion["mask_kind"], "producer": occlusion["producer"]})
                 auxiliary_records = [record["auxiliary"]] if record.get("auxiliary") else []
                 transition = record.get("transition")
                 transition_summary = None

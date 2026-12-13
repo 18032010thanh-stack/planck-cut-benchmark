@@ -1,0 +1,64 @@
+{
+  "status": "PURE_INFRA_REVIEW_PASS_NO_LOCAL_BLENDER_NOT_RENDER_QUALITY_PROOF",
+  "read_only": true,
+  "blender_executed": false,
+  "tests": {
+    "full_frame_coverage": 623,
+    "adaptive_jobs": 51,
+    "distinct_job_ids": true,
+    "malformed_rejected": [
+      "duplicate",
+      "nan",
+      "bool",
+      "headroom",
+      "extrakey"
+    ],
+    "matrix256_accepted257_rejected": true,
+    "driver_syntax": "PASS",
+    "atomic_record_old_file_survives_partial_tmp": "PASS",
+    "atomic_replace_complete_file": "PASS",
+    "clock_starts_first_step": "PASS",
+    "watchdog_fixed": [
+      {
+        "test": "normal_child",
+        "deadline_seconds": 1.0,
+        "timeout_raised": false,
+        "return_code": 0,
+        "elapsed_seconds": 0.018
+      },
+      {
+        "test": "exited_leader_child_holds_stdout",
+        "deadline_seconds": 0.2,
+        "timeout_raised": true,
+        "return_code": null,
+        "elapsed_seconds": 0.201
+      },
+      {
+        "test": "exited_leader_SIGTERM_resistant_child",
+        "deadline_seconds": 0.3,
+        "timeout_raised": true,
+        "return_code": null,
+        "elapsed_seconds": 10.302
+      }
+    ],
+    "uniform_5minute_request_and_runtime_both_rejected": true,
+    "descendant_deadline_retested_after_minimum_timeout_fix": true
+  },
+  "review": {
+    "adaptive_partition": "PASS exact ordered request partition and shared immutable plan",
+    "partial_frame_flush": "PASS records atomic; matching PNG and native evidence required before valid receipt",
+    "provenance": "PASS existing exact commit, plan canonical hash, source hashes, run/attempt metadata preserved; no new cross-plan merge",
+    "watchdog": "PASS reproduced original exited-leader bug, then verified independent-PGID correction, normal exit and SIGKILL escalation on current source"
+  },
+  "source_hashes": {
+    "car_references/infra/plan.py": "8d62e9278f7dae4d6e717a418f1a16f84b7c6b37b40639799fe41f4599d31459",
+    "car_references/infra/render_job.py": "14ae57dabf5e55d3d8244f4477cd0aba0cdec90d3d879ff4df563cdc3be3d245",
+    ".github/workflows/car-references.yml": "eeffe5bedb7423e95ad3f1952da2e9c374ac8a786397cc32a8b5d86a38c19759"
+  },
+  "original_watchdog_bug": {
+    "source_sha256": "16e77e46c9ae4f8f5a841f845eea64b61891a312774f3c9646ca1795cd36ff12",
+    "proof": "ADAPTIVE_DEADLINE_DESCENDANT_REVIEW.json",
+    "fixed": true
+  },
+  "minor_note": "Minimum-timeout mismatch was corrected: request and runtime now both reject values below10 minutes."
+}

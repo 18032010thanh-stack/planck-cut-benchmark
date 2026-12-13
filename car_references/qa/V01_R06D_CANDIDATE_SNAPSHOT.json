@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "candidate": "R06D",
+  "status": "FROZEN_PENDING_NATIVE_CANARY",
+  "parent_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+  "request_id": "v01_env_r06d_observed_root_cause_repairs",
+  "frames": [
+    82,
+    114,
+    195,
+    210,
+    225,
+    234,
+    242,
+    258,
+    394,
+    400,
+    515,
+    522,
+    530,
+    572,
+    606
+  ],
+  "quality": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "threads": 4
+  },
+  "jobs": [
+    {
+      "id": "v01-000-000082-000114",
+      "frames": [
+        82,
+        114
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        180,
+        180
+      ]
+    },
+    {
+      "id": "v01-001-000195-000225",
+      "frames": [
+        195,
+        210,
+        225
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        200,
+        240,
+        240
+      ]
+    },
+    {
+      "id": "v01-002-000234-000242",
+      "frames": [
+        234,
+        242
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        210,
+        210
+      ]
+    },
+    {
+      "id": "v01-003-000258-000258",
+      "frames": [
+        258
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        300
+      ]
+    },
+    {
+      "id": "v01-004-000394-000400",
+      "frames": [
+        394,
+        400
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        300,
+        240
+      ]
+    },
+    {
+      "id": "v01-005-000515-000515",
+      "frames": [
+        515
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "id": "v01-006-000522-000522",
+      "frames": [
+        522
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "id": "v01-007-000530-000530",
+      "frames": [
+        530
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        1100
+      ]
+    },
+    {
+      "id": "v01-008-000572-000606",
+      "frames": [
+        572,
+        606
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        450,
+        450
+      ]
+    }
+  ],
+  "source_hashes": {
+    ".github/workflows/car-references.yml": "eeffe5bedb7423e95ad3f1952da2e9c374ac8a786397cc32a8b5d86a38c19759",
+    "car_references/assets/manifest.json": "d0c1bcc96c1441df49b6401a1a356ba36be4eea47d563bf45ebc50816b3e2007",
+    "car_references/infra/assemble_video.py": "b79bf4b3f084ec9f22b8453f1ff07381b576ddcf1635c5f66905a476f14fc7ab",
+    "car_references/infra/money_occlusion.py": "0b8eea50109811e6c44fcde24525035de98958e6ad91aaac3c62ed1976b7a513",
+    "car_references/infra/plan.py": "8d62e9278f7dae4d6e717a418f1a16f84b7c6b37b40639799fe41f4599d31459",
+    "car_references/infra/render_job.py": "8963fdc668faedc921e9b46bc6d25b74d36ea414638fe4dc26b5527514c71a8c",
+    "car_references/video01/approach_car_refinement.py": "2447fa552e59f408edcaf205838408e503ea1bcac6d64abc8abdaf235894e604",
+    "car_references/video01/bridge_lighting_refinement.py": "34eaf41d6e163b2cc3510dd2c62ea163828b96c0d55d4ea57483639261f797ce",
+    "car_references/video01/city_facade_refinement.py": "4c760af1eff10ad81c9e8de37b8d244ba8298edb212f751362e5b9cce2e0f5b6",
+    "car_references/video01/crash_atmosphere_refinement.py": "d77c8401851c8de47136a89a84353631532ecd85e10cb136e185425220913cf1",
+    "car_references/video01/departure_smoke_refinement.py": "9914b68f03e5bfd22e74b3d3805f9f68de6a011250ab4acf4d86145d780c93e8",
+    "car_references/video01/dirty_paint_refinement.py": "96c39431f14b62a66bcd9b9298eb521fc3586428aceb4d396988c8e4da418488",
+    "car_references/video01/environment.py": "53e956e6f580602887a1b6059031ae675862b0e49d3b132d8562af39c85572e9",
+    "car_references/video01/overlay.py": "6e084a54f6e3ef0d829c84635d456dd98e3fa7f150ea309eeb5c550a1d32c41f",
+    "car_references/video01/portrait_lookout_refinement.py": "5d5fad0e561996eb5428ac4cf052800efe4d1d83a64dcb502e86a717559526f2",
+    "car_references/video01/repair_state_refinement.py": "668c35910af553af8586a51bbbe48612cd1a6302d1a316a023ac5922db275140"
+  },
+  "all_native_blender_execution": "GITHUB_ACTIONS_ONLY",
+  "no_pass_claim": true,
+  "expected_next": "RecoverDnative proof then one whole623frame motion diagnostic; environment/final approval not implied."
+}

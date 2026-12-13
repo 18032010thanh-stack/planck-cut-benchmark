@@ -20,11 +20,11 @@ import json
 from pathlib import Path
 
 
-VERSION = 'V01_S24_POST_IMPACT_ATMOSPHERE_V1'
+VERSION = 'V01_S24_POST_IMPACT_ATMOSPHERE_V2_C_IMAGE_REPAIR'
 FIRST_FRAME = 560
 LAST_FRAME = 622
 NEAR_CLEARANCE_M = 0.24
-DUST_COLOR = (0.86, 0.80, 0.69, 1.)
+DUST_COLOR = (0.52, 0.42, 0.31, 1.)
 LIGHT_COLOR = (1., 0.82, 0.62)
 # frame, density coefficient, full-density height, clear height, scatter watts
 ATMOSPHERE_KEYS = (
@@ -74,7 +74,7 @@ def crash_atmosphere_state(frame, reaction=(2.1, -.3, .14)):
         'noise_density_range': [.72, 1.14],
         'light_world_m': [rx+.98, ry+4., rz+1.60],
         'light_target_world_m': [rx+.83, ry+.40, rz+1.30],
-        'light_size_m': [2.8, 2.6], 'light_power_watts': power,
+        'light_size_m': [2.8, 2.6], 'light_power_watts': power*.18,
         'near_clearance_from_actor_anchor_m': NEAR_CLEARANCE_M,
     }
 
