@@ -245,7 +245,7 @@ def _replace_material(ob,material):
     ob.data.materials.append(material)
 
 
-def _volume_material(name,color,density,emission,noise_scale=2.5):
+def _volume_material(name,color,density,emission,noise_scale=2.5,edge_fill=0.0):
     m,ns,ls=_material(name)
     tc=_node(ns,'ShaderNodeTexCoord')
     sub=_node(ns,'ShaderNodeVectorMath','CENTER_VOLUME')
@@ -258,6 +258,8 @@ def _volume_material(name,color,density,emission,noise_scale=2.5):
     falloff=_math(ns,ls,'SUBTRACT',.90,radius.outputs['Value'])
     falloff=_math(ns,ls,'MULTIPLY',falloff,1.30)
     falloff=_math(ns,ls,'MAXIMUM',falloff,0)
+    if edge_fill:
+        falloff=_math(ns,ls,'ADD',edge_fill,_math(ns,ls,'MULTIPLY',falloff,.68))
     noise=_node(ns,'ShaderNodeTexNoise','VARIANT_CLOUD_STRUCTURE')
     noise.inputs['Scale'].default_value=noise_scale
     noise.inputs['Detail'].default_value=2
@@ -338,19 +340,19 @@ def _build_quark_zoom(film):
     h=build_micro('quarks',film)
     _remove(h,lambda o:o.get('micro_role')=='quark')
     material=_volume_material('VAR_%s_WARM_QUARK_ZOOM'%film,
-                              (.82,.70,.58),2.35,.72,noise_scale=1.65)
+                              (.86,.66,.50),2.35,.72,noise_scale=1.65,edge_fill=.22)
     # Source S2400 is still a warm, dense close-up. By S2550 the same field
     # has faded into thin blue/brown mottling; retaining the entry material
     # throughout was the conspicuous beige block in actual R04 motion.
     ns=material.node_tree.nodes;ls=material.node_tree.links
     noise=ns['VARIANT_CLOUD_STRUCTURE']
     palette=_node(ns,'ShaderNodeValToRGB','QUARK_LATE_CLOUD_PALETTE')
-    palette.color_ramp.elements[0].position=.25;palette.color_ramp.elements[0].color=(.42,.22,.10,1)
-    palette.color_ramp.elements[1].position=.80;palette.color_ramp.elements[1].color=(.13,.17,.30,1)
-    warm_mid=palette.color_ramp.elements.new(.60);warm_mid.color=(.54,.34,.20,1)
+    palette.color_ramp.elements[0].position=.30;palette.color_ramp.elements[0].color=(.42,.22,.10,1)
+    palette.color_ramp.elements[1].position=.65;palette.color_ramp.elements[1].color=(.13,.17,.30,1)
+    warm_mid=palette.color_ramp.elements.new(.48);warm_mid.color=(.54,.34,.20,1)
     ls.new(noise.outputs['Fac'],palette.inputs[0])
     color=_node(ns,'ShaderNodeMixRGB','QUARK_ZOOM_COLOR_PROGRESS')
-    color.inputs[0].default_value=0; color.inputs[1].default_value=(.82,.70,.58,1)
+    color.inputs[0].default_value=0; color.inputs[1].default_value=(.86,.66,.50,1)
     ls.new(palette.outputs[0],color.inputs[2])
     ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Color'])
     ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Emission Color'])
@@ -389,10 +391,14 @@ def _early_red_material(film):
     ls.new(noise.outputs['Fac'],ramp.inputs[0])
     p=_node(ns,'ShaderNodeBsdfPrincipled')
     ls.new(ramp.outputs['Color'],p.inputs['Base Color'])
-    p.inputs['Roughness'].default_value=.24
-    p.inputs['IOR'].default_value=1.38
-    p.inputs['Transmission Weight'].default_value=.13
-    p.inputs['Subsurface Weight'].default_value=.065
+    # The source steel pass remains visible through the red cell interior.
+    # Two mostly opaque interfaces previously removed it entirely. A mildly
+    # refracting, tinted fluid transmits the native geometry behind the face;
+    # broad color variation and all cream/tan wall geometry stay unchanged.
+    p.inputs['Roughness'].default_value=.22
+    p.inputs['IOR'].default_value=1.12
+    p.inputs['Transmission Weight'].default_value=.60
+    p.inputs['Subsurface Weight'].default_value=.03
     p.inputs['Subsurface Radius'].default_value=(.35,.15,.10)
     p.inputs['Coat Weight'].default_value=.45
     p.inputs['Coat Roughness'].default_value=.16

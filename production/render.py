@@ -21,6 +21,11 @@ from knife_asset import build_knife,fit_blade_screen_scale
 from steel_knife_controller import SteelKnifeController
 from late_beam_controller import LateBeamController
 from late_z_departure import apply_late_z_departure
+from cell_reflections import apply_cell_reflections
+from fragment_pose_controller import apply_fragment_pose
+from fragment_visibility_controller import apply_fragment_visibility
+from fiber_cage_visibility import apply_fiber_cage_visibility
+from strawberry_departure import apply_strawberry_departure
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
 
 FALLBACK={
@@ -306,7 +311,7 @@ class Film:
   profile_frame=getattr(self,'fruit_profile_frame',0) if profile_frame is None else profile_frame
   profile_active=self.film=='strawberry' and stage=='fruit'
   if profile_active:
-   from strawberry_profile import profile_weight,quarter_growth,prepare_profile,present_mesh,display_plane
+   from strawberry_profile import profile_weight,quarter_growth,prepare_profile,present_mesh,display_plane,make_rind_surface,attach_achenes_to_rind
   key=(stage,count,final,force_cut,(profile_weight(profile_frame),quarter_growth(profile_frame)) if profile_active else None)
   if key==self.current_key:return
   self.delete_slices();self.current_key=key;h=self.source(stage)
@@ -317,7 +322,7 @@ class Film:
   stage_reset=False  # Source S72/W81 visibly performs the normal Z split.
   previous=0 if stage_reset else max(0,count-1);axis=[1,0,2][previous%3]
   keep_negative=micro_keep_negative(self.film,stage,count,axis) if stage!='fruit' else fruit_keep_negative(self.film,previous,axis)
-  originals=[]
+  originals=[];rind_surface=None
   instances=[]
   for src in h['objects']:
    first_molecular_z=stage in ('molecules','chains_transition') and count==molecule_start and str(src.get('micro_role','')).startswith('atom_')
@@ -333,6 +338,9 @@ class Film:
     tissue=self.source('tissue')
     cap=tissue['objects'][0].data.materials[0]
     prepare_profile(m,cap,count,profile_frame)
+    if count>=5 and profile_weight(profile_frame)>0:
+     if 'Strawberry_Body' in src.name:rind_surface=make_rind_surface(m)
+     elif 'Strawberry_Achenes' in src.name:attach_achenes_to_rind(m,rind_surface,count,profile_frame)
    if stage in ('tissue','cells') and m.attributes.get('source_generated'):
     # Keep one continuous material domain through Y+, X-, Z- octant cuts.
     # Per-mesh attributes also preserve the correct phase on older fragments.
@@ -665,6 +673,13 @@ class Film:
   else:
    self.rim.location=(-2,4,3);look_at(self.rim,(0,0,0))
    self.rim.data.shape='DISK';self.rim.data.size=3;self.rim.data.color=(.66,.84,1)
+  apply_cell_reflections(self.rim,self.film,display_count,display_phase,stage)
+  # Source molecular spheres have two broad reflections. The small fruit
+  # glint lamp otherwise creates a third sharp white point on every atom.
+  molecular_light=1.0 if stage in ('molecules','atom') else (smooth((display_count+display_phase-transition_start-4.0)/2.0) if stage=='chains_transition' else 0.0)
+  self.front.data.energy=95*(1-molecular_light)
+  self.keylight.data.color=tuple((1-molecular_light)*a+molecular_light*b for a,b in zip((1,.88,.72),(1,.98,.95)))
+  self.fill.data.color=tuple((1-molecular_light)*a+molecular_light*b for a,b in zip((.78,.9,1),(.94,.97,1)))
   shift=0 if self.film=='watermelon' else -1.6
   def linrgb(c):return tuple(linear(x/255) for x in c)+(1,)
   if macro:
@@ -749,6 +764,15 @@ class Film:
   for history in self.history.values():
    if history['axis']==2:
     apply_late_z_departure(history['parent'],self.film,history['count'],history['age'])
+  if not self.iswhole:
+   apply_fragment_pose(self.discard,self.film,count,frame)
+   apply_fragment_visibility([ob for ob in self.slices if ob.parent==self.discard],self.film,count,frame)
+  for history in self.history.values():
+   apply_fragment_pose(history['parent'],self.film,history['count'],frame)
+   apply_fragment_visibility(history['objects'],self.film,history['count'],frame)
+  apply_fiber_cage_visibility(self.slices,self.film,count,stage)
+  for history in self.history.values():
+   apply_fiber_cage_visibility(history['objects'],self.film,history['count'],history['stage'])
   for ob in self.slices:
    if ob.get('secondary_nucleon'):
     q=count-(129 if self.film=='strawberry' else 138)
@@ -761,6 +785,12 @@ class Film:
    local_zmin=(1-progress)*self.pre_cut_min_z+progress*self.kept_min_z
    zmin=local_zmin*self.retain.scale.z+self.retain.location.z;dz=-1.074-zmin
    self.retain.location.z+=dz;self.discard.location.z+=dz
+  # Measured upper-third-cut pose uses the same owner age in current/history.
+  if self.axis==2 and not self.iswhole:
+   apply_strawberry_departure(self.discard,self.film,count,phase)
+  for history in self.history.values():
+   if history['axis']==2:
+    apply_strawberry_departure(history['parent'],self.film,history['count'],history['age'])
   usebeam=stage in ('molecules','atom','empty','nucleus','proton','quarks','quark_zoom','unknown','planck') or (stage=='chains_transition' and transition['use_beam'])
   latebeam=stage in ('empty','nucleus','proton','quarks','quark_zoom','unknown','planck')
   self.knife.hide_render=usebeam or final;self.beam.hide_render=not usebeam or final or latebeam;self.late_beam.hide_render=not latebeam or final

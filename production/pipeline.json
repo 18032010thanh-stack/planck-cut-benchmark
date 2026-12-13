@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R08-OPTICS-PROBE-native-c16",
+  "request_id": "R08-native-c16-integrated-source-corrections",
   "fps": 60,
   "size": [
     1080,
@@ -22,6 +22,7 @@
         180,
         195,
         240,
+        360,
         660,
         820,
         900,
@@ -36,6 +37,7 @@
         1650,
         1658,
         1800,
+        1950,
         2100,
         2400,
         2550,
@@ -81,7 +83,7 @@
     "evidence": []
   },
   "limits": {
-    "max_parallel": 9,
+    "max_parallel": 20,
     "max_qa_jobs": 20,
     "chunk_frames": 20,
     "chunk_timeout_seconds": 6300
@@ -93,41 +95,83 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Isolated R08_OPTICS_PROBE: 9 native full-resolution Cycles16 stills, one per job, testing frozen R07-base material changes and stable native object volume coordinates. This probe is distinct from the eventual integrated R08 source. No motion/full acceptance or final-cache reuse is implied.",
-  "canary_batch_frames": 1,
+  "notes": "Thirty actual full-resolution stills in16jobs. Tests the merged bounded R08 fixes, preservation anchors and two previously unmeasured resource stages. No motion/full-production acceptance. Dispatch only after root final freeze receipt; this file is currently a proposal. Root authorizes this reversible still-only QA gate on the frozen47-file source after10preliminary and12completed final native state comparisons. Additional reverse-seek teaser comparison is still running; no full-production acceptance.",
+  "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      1658,
-      60,
       120,
+      108,
+      162,
+      168,
       240,
+      660,
+      820,
+      900,
+      1495,
+      1524,
+      1658,
       1800,
-      2550
+      1200,
+      1470,
+      2550,
+      2400,
+      0,
+      60,
+      150,
+      360,
+      1950
     ],
     "watermelon": [
       480,
+      780,
+      1140,
+      1500,
+      1722,
       2400,
-      3120
+      2700,
+      3120,
+      150
     ]
   },
   "paired_benchmarks": false,
   "quality_selection": {
     "selected_profile": "CYCLES16",
-    "reason": "CYCLES16 selected from prior same-host paired image evidence; optics probe only, temporal acceptance remains pending.",
+    "reason": "Cycles16 based on seven native paired16/32 comparisons, actual R06 motion review, and full-size R07/R08 stills; final source motion gate remains required.",
     "final_temporal_acceptance": false
   },
   "canary_frames": {
     "strawberry": [
+      0,
       60,
+      108,
       120,
+      150,
+      162,
+      168,
       240,
+      360,
+      660,
+      820,
+      900,
+      1200,
+      1470,
+      1495,
+      1524,
       1658,
       1800,
+      1950,
+      2400,
       2550
     ],
     "watermelon": [
+      150,
       480,
+      780,
+      1140,
+      1500,
+      1722,
       2400,
+      2700,
       3120
     ]
   }

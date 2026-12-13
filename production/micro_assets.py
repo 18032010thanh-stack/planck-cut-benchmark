@@ -77,10 +77,17 @@ def _principled(name, color, roughness=0.24, metallic=0.0, emission=0.0, rim=Fal
     bsdf.inputs['Emission Color'].default_value = (*color, 1)
     bsdf.inputs['Emission Strength'].default_value = emission
     if rim:
-        layer = _node(ns, 'ShaderNodeLayerWeight')
-        layer.inputs['Blend'].default_value = 0.36
-        rim_factor = _math(ns, ls, 'MULTIPLY', layer.outputs['Fresnel'], 0.6)
-        bsdf.inputs['Emission Color'].default_value = (0.33, 0.55, 0.85, 1)
+        # A Fresnel floor gave even the face-on dark carbon a blue glow.
+        # The source instead has a dark core and a pale cool outer contour.
+        geometry=_node(ns,'ShaderNodeNewGeometry','MOLECULAR_RIM_GEOMETRY')
+        facing=_node(ns,'ShaderNodeVectorMath','MOLECULAR_RIM_FACING')
+        facing.operation='DOT_PRODUCT'
+        ls.new(geometry.outputs['Normal'],facing.inputs[0])
+        ls.new(geometry.outputs['Incoming'],facing.inputs[1])
+        cosine=_math(ns,ls,'ABSOLUTE',facing.outputs['Value'])
+        edge=_math(ns,ls,'SUBTRACT',1.0,cosine)
+        rim_factor=_math(ns,ls,'POWER',edge,3.0,name='MOLECULAR_PALE_RIM')
+        bsdf.inputs['Emission Color'].default_value = (0.65, 0.75, 0.95, 1)
         ls.new(rim_factor, bsdf.inputs['Emission Strength'])
     ls.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
     mat.diffuse_color = (*color, 1)
@@ -477,24 +484,39 @@ def _wall_material(stage, film):
     # sections; the formerly blank3D-sphere failure cannot recur.
     transverse=_fiber_reference_projection(ns,ls,tex.outputs['Generated'])
     coord=_fiber_coordinate_warp(ns,ls,transverse,
-                                flow_coordinate=tex.outputs['Generated'],amplitude=.055)
+                                flow_coordinate=tex.outputs['Generated'],amplitude=.085)
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
     big.voronoi_dimensions='2D'
     big.feature = 'F1'
     big.distance = 'EUCLIDEAN'
-    big.inputs['Randomness'].default_value = 0.50
+    big.inputs['Randomness'].default_value = 0.68
     ls.new(coord, big.inputs['Vector'])
-    ls.new(scale.outputs[0], big.inputs['Scale'])
-    circles = _ramp(ns, ls, big.outputs['Distance'], [
-        (0.25, (1,1,1,1)), (0.29, (0,0,0,1))], 'ELLIPTIC_PORE_MASK')
+    # Source S1200 contains about twice the native spatial periods. Mature
+    # wall requires denser connected strands, while retaining one3D axis.
+    density = 1.6 if stage == 'cell_wall' else 2.0
+    effective = _math(ns,ls,'MULTIPLY',scale.outputs[0],density,
+                      name='FIBER_OBSERVED_DENSITY_CORRECTION')
+    ls.new(effective, big.inputs['Scale'])
+    variation = _node(ns,'ShaderNodeTexNoise','FIBER_CONNECTED_BUNDLE_WIDTH')
+    variation.noise_dimensions='3D';variation.inputs['Scale'].default_value=5.0
+    variation.inputs['Detail'].default_value=2.0
+    variation.inputs['Roughness'].default_value=.65
+    ls.new(tex.outputs['Generated'],variation.inputs['Vector'])
+    widening = _math(ns,ls,'MULTIPLY',variation.outputs['Fac'],.08)
+    distance = _math(ns,ls,'SUBTRACT',big.outputs['Distance'],widening,
+                     name='FIBER_CONTINUOUS_SECTION_DISTANCE')
+    inner,outer = (.34,.46) if stage == 'cell_wall' else (.28,.36)
+    circles = _ramp(ns, ls, distance, [
+        (inner, (1,1,1,1)), (outer, (0,0,0,1))], 'ELLIPTIC_PORE_MASK')
     mix = _node(ns, 'ShaderNodeMixRGB')
     ls.new(circles, mix.inputs[0])
-    # Actual R06 clean-face medians were too bright: W1140 luma144 vs115,
-    # S1200 luma145 vs104. Keep the source's subdued warm cut sections.
-    substrate=(.185,.115,.050,1) if stage=='cell_wall' else (.185,.105,.032,1)
-    pale=(.45,.39,.26,1) if stage=='cell_wall' else (.40,.31,.15,1)
+    # R07 actual W1140 median was already close, but its pale/base contrast
+    # was about4x the source. Broaden the cream field without brightening all
+    # surfaces. S1200 keeps its warm palette; density supplies missing detail.
+    substrate=(.205,.127,.047,1) if stage=='cell_wall' else (.185,.105,.032,1)
+    pale=(.31,.205,.10,1) if stage=='cell_wall' else (.40,.31,.15,1)
     mix.inputs[1].default_value = substrate
     mix.inputs[2].default_value = pale
     pigment = mix.outputs[0]
@@ -526,14 +548,14 @@ def _wall_material(stage, film):
     p = _node(ns, 'ShaderNodeBsdfPrincipled')
     ls.new(pigment, p.inputs['Base Color'])
     p.inputs['Roughness'].default_value = 0.3
-    p.inputs['Coat Weight'].default_value = 0.55
-    p.inputs['Coat Roughness'].default_value = 0.16
+    p.inputs['Coat Weight'].default_value = 0.42
+    p.inputs['Coat Roughness'].default_value = 0.26
     broad=_node(ns,'ShaderNodeTexNoise','FIBER_MATRIX_UNDULATION')
     broad.noise_dimensions='3D';broad.inputs['Scale'].default_value=8.
     broad.inputs['Detail'].default_value=3.;broad.inputs['Roughness'].default_value=.65
     ls.new(tex.outputs['Generated'],broad.inputs['Vector'])
     relief=_node(ns,'ShaderNodeBump','FIBER_WAVY_GOLD_RELIEF')
-    relief.inputs['Strength'].default_value=.22;relief.inputs['Distance'].default_value=.007
+    relief.inputs['Strength'].default_value=.30;relief.inputs['Distance'].default_value=.010
     ls.new(broad.outputs['Fac'],relief.inputs['Height'])
     grain=_node(ns,'ShaderNodeTexNoise','FIBER_LONGITUDINAL_MICROGRAIN')
     grain.noise_dimensions='2D';grain.inputs['Scale'].default_value=90.
@@ -542,16 +564,18 @@ def _wall_material(stage, film):
     fine=_node(ns,'ShaderNodeBump','FIBER_FINE_GOLD_RELIEF')
     fine.inputs['Strength'].default_value=.15;fine.inputs['Distance'].default_value=.0022
     ls.new(grain.outputs['Fac'],fine.inputs['Height']);ls.new(relief.outputs[0],fine.inputs['Normal'])
-    rough=_math(ns,ls,'ADD',.26,_math(ns,ls,'MULTIPLY',broad.outputs['Fac'],.10))
+    rough=_math(ns,ls,'ADD',.32,_math(ns,ls,'MULTIPLY',broad.outputs['Fac'],.12))
     ls.new(rough,p.inputs['Roughness'])
     bump = _node(ns, 'ShaderNodeBump','FIBER_CUT_SECTION_RELIEF')
-    bump.inputs['Strength'].default_value = 0.085
-    bump.inputs['Distance'].default_value = 0.006
+    bump.inputs['Strength'].default_value = 0.12
+    bump.inputs['Distance'].default_value = 0.004
     ls.new(circles, bump.inputs['Height'])
     ls.new(fine.outputs[0],bump.inputs['Normal'])
     ls.new(bump.outputs[0], p.inputs['Normal'])
     ls.new(p.outputs[0], out.inputs['Surface'])
-    mat.diffuse_color = (0.55, 0.42, 0.2, 1)
+    mat.diffuse_color = substrate
+    mat['fiber_density_correction'] = density
+    mat['fiber_reference_direction_unchanged'] = True
     return mat
 
 
@@ -591,6 +615,13 @@ def _fog_material(stage, film):
     ls.new(subtract.outputs[0], length.inputs[0])
     falloff = _math(ns, ls, 'SUBTRACT', 0.86, length.outputs['Value'])
     falloff = _math(ns, ls, 'MAXIMUM', falloff, 0)
+    if stage=='atom':
+        # Actual S1800 has a broad pale field, not a bright central ball.
+        # Preserve the early clumpy cloud; mature atoms fill the cage edges.
+        flat=_math(ns,ls,'ADD',.20,_math(ns,ls,'MULTIPLY',falloff,.50))
+        uniform=_node(ns,'ShaderNodeMixRGB','ATOM_CLOUD_UNIFORMITY')
+        uniform.inputs[0].default_value=0.0
+        ls.new(falloff,uniform.inputs[1]);ls.new(flat,uniform.inputs[2]);falloff=uniform.outputs[0]
     noise = _node(ns, 'ShaderNodeTexNoise', 'MICRO_CLOUDS')
     noise.inputs['Scale'].default_value = 5.5 if stage == 'unknown' else (4.2 if stage=='atom' else 3.5)
     noise.inputs['Detail'].default_value = 3
@@ -670,6 +701,15 @@ def _fog_material(stage, film):
         d = _math(ns, ls, 'ADD', base, edge_strength)
         e = _math(ns, ls, 'MULTIPLY', edge, .95)
         e = _math(ns, ls, 'ADD', e, 0.015)
+        # Source outro contains blue and violet regions, rather than one cyan.
+        tint_noise=_node(ns,'ShaderNodeTexNoise','FOAM_BROAD_COLOR_FIELD')
+        tint_noise.inputs['Scale'].default_value=1.55
+        tint_noise.inputs['Detail'].default_value=2.0
+        ls.new(flow.outputs[0],tint_noise.inputs['Vector'])
+        tint=_ramp(ns,ls,tint_noise.outputs['Fac'],[
+            (.28,(.19,.20,.38,1)),(.50,(.25,.31,.40,1)),
+            (.72,(.29,.24,.44,1))],'FOAM_BLUE_VIOLET_PALETTE')
+        ls.new(tint,volume.inputs['Color']);ls.new(tint,volume.inputs['Emission Color'])
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
         e = _math(ns, ls, 'MULTIPLY', mottled, emissive, name='ATOM_CLOUD_EMISSION' if stage=='atom' else None)
@@ -895,10 +935,12 @@ def set_carbon_transition(handle,count,phase=0.0):
             ns['ATOM_CLOUD_CENTER'].inputs[1].default_value=(.5,.5,center)
             ns['ATOM_CLOUD_CENTER_HEIGHT'].inputs[1].default_value=center
             ns['ATOM_CLOUD_HEIGHT_WIDTH'].inputs[1].default_value=width
-            ns['ATOM_CLOUD_EMISSION'].inputs[1].default_value=.45+.75*mix
+            ns['ATOM_CLOUD_EMISSION'].inputs[1].default_value=.38+.82*mix
+            ns['ATOM_CLOUD_UNIFORMITY'].inputs[0].default_value=mix
+            ns['MICRO_CLOUDS'].inputs['Scale'].default_value=3.6+.6*mix
             lumpiness=ns.get('ATOM_CLOUD_LUMPINESS')
             if lumpiness:lumpiness.inputs[0].default_value=1.0-mix
-            color=tuple(a+(b-a)*mix for a,b in zip((.18,.32,.65,1),(.75,.77,.82,1)))
+            color=tuple(a+(b-a)*mix for a,b in zip((.16,.27,.62,1),(.75,.77,.82,1)))
             volume=ns['ATOM_CLOUD_VOLUME']
             volume.inputs['Color'].default_value=color;volume.inputs['Emission Color'].default_value=color
 
@@ -926,8 +968,8 @@ def set_fiber_material_detail(mat,scale):
         pores.outputs[0].default_value=p
         circles=mat.node_tree.nodes.get('ELLIPTIC_PORE_MASK')
         if circles:
-            circles.color_ramp.elements[0].position=.25+.14*p
-            circles.color_ramp.elements[-1].position=.29+.14*p
+            circles.color_ramp.elements[0].position=.28+.14*p
+            circles.color_ramp.elements[-1].position=.36+.14*p
 
 
 def set_flesh_progress(handle, count, phase=0.0):
@@ -948,7 +990,7 @@ def set_flesh_progress(handle, count, phase=0.0):
     strawberry = film == 'strawberry'
     controls = {
         'MICRO_SCALE': 16.0,  # Constant: root owns absolute selected-octant coordinates.
-        'CELL_WEB_VISIBILITY': smooth_between(6.0, 9.0, q),
+        'CELL_WEB_VISIBILITY': (smooth_between(7.0, 10.0, q) if strawberry else smooth_between(6.0, 9.0, q)),
         'CELL_MATURITY': smooth_between(17.0, 25.0, q),
         # Clipping performs most core removal; this late residual fade is a
         # fallback and remains explicitly adjustable after native-image QA.

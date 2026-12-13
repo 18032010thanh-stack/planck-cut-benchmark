@@ -44,7 +44,7 @@ FIELD_FITS = {'watermelon': {'center': [3.78125, -1.953125, 0.84375],
                 'outer_density_ratio': 1.0}}
 
 
-def cell_boundary_field(nodes, links, coordinate, film, baseline_distance):
+def cell_boundary_field(nodes, links, coordinate, film, baseline_distance, surface_normal=None):
     """Native scalar field; reusable in Geometry Nodes for numerical QA."""
     settings=FIELD_FITS[film]
     def node(kind,name):
@@ -83,6 +83,20 @@ def cell_boundary_field(nodes, links, coordinate, film, baseline_distance):
         nearest=math_node('MINIMUM',nearest,distance);site1=next_first_site;site2=next_second_site
     separation=math_node('MAXIMUM',.00001,vector_node('DISTANCE',site1,site2))
     distance=math_node('DIVIDE',math_node('SUBTRACT',second,nearest),math_node('MULTIPLY',2.,separation),'R07_FITTED_CELL_BOUNDARY_DISTANCE')
+    if surface_normal is not None:
+        # R07 actual: nearly parallel bisectors made the strawberry front wall
+        # 78px wide versus source18px. Preserve the fitted zero-contours and
+        # the already-matched other faces. This is a native cut-face thickness,
+        # with a fixed per-film calibration, never a camera/frame mask.
+        delta=vector_node('SUBTRACT',site1,site2,'R08_CELL_SITE_DIFFERENCE')
+        tangent=node('ShaderNodeVectorMath','R08_CELL_FRONT_TANGENT');tangent.operation='MULTIPLY';links.new(delta,tangent.inputs[0]);tangent.inputs[1].default_value=(0.,1.,1.)
+        tangent_separation=math_node('MAXIMUM',.00001,vector_node('LENGTH',tangent.outputs[0]),'R08_CELL_TANGENT_SEPARATION')
+        width_factor=1.05 if film=='watermelon' else .70
+        front_distance=math_node('DIVIDE',math_node('SUBTRACT',second,nearest),math_node('MULTIPLY',2.*width_factor,tangent_separation),'R08_FRONT_SURFACE_WALL_DISTANCE')
+        normal_abs=vector_node('ABSOLUTE',surface_normal,name='R08_CELL_WIDTH_NORMAL')
+        normal_xyz=node('ShaderNodeSeparateXYZ','R08_CELL_WIDTH_NORMAL_XYZ');links.new(normal_abs,normal_xyz.inputs[0])
+        front=math_node('GREATER_THAN',normal_xyz.outputs['X'],math_node('MAXIMUM',normal_xyz.outputs['Y'],normal_xyz.outputs['Z']),'R08_CELL_FRONT_WIDTH_SCOPE')
+        distance=math_node('ADD',math_node('MULTIPLY',front_distance,front),math_node('MULTIPLY',distance,math_node('SUBTRACT',1.,front)),'R08_CELL_NATIVE_SURFACE_THICKNESS')
     absolute=vector_node('ABSOLUTE',local);xyz=node('ShaderNodeSeparateXYZ','R07_CELL_SPATIAL_REGION');links.new(absolute,xyz.inputs[0])
     radius=math_node('MAXIMUM',xyz.outputs['X'],math_node('MAXIMUM',xyz.outputs['Y'],xyz.outputs['Z']))
     envelope=node('ShaderNodeMapRange','R07_CELL_STATIC_SPATIAL_BLEND');envelope.clamp=True;envelope.interpolation_type='SMOOTHERSTEP';links.new(radius,envelope.inputs['Value']);envelope.inputs['From Min'].default_value=.55;envelope.inputs['From Max'].default_value=1.25;envelope.inputs['To Min'].default_value=1.;envelope.inputs['To Max'].default_value=0.
@@ -108,12 +122,12 @@ def configure_cell_flesh(material, film):
         return n.outputs[0]
     density=math_node('MULTIPLY',nodes['MICRO_SCALE'].outputs[0],settings['outer_density_ratio'],'R07_OBSERVED_OUTER_CELL_DENSITY')
     links.new(density,nodes['CELL_BOUNDARIES'].inputs['Scale'])
-    field=cell_boundary_field(nodes,links,nodes['CELL_MATERIAL_POSITION'].outputs['Vector'],film,nodes['CELL_BOUNDARIES'].outputs['Distance'])
-    links.new(field,nodes['CELL_WALL_WIDTH'].inputs['Fac'])
     # The large optical bias is on longitudinal faces. Preserve strawberry's
     # already-matched front and the early strawberry fruit/pith calibration.
     geometry=node('ShaderNodeNewGeometry','R07_CELL_CUT_FACE_GEOMETRY')
     normal=node('ShaderNodeVectorTransform','R07_CELL_CUT_FACE_NORMAL');normal.vector_type='NORMAL';normal.convert_from='WORLD';normal.convert_to='OBJECT';links.new(geometry.outputs['Normal'],normal.inputs[0])
+    field=cell_boundary_field(nodes,links,nodes['CELL_MATERIAL_POSITION'].outputs['Vector'],film,nodes['CELL_BOUNDARIES'].outputs['Distance'],normal.outputs[0])
+    links.new(field,nodes['CELL_WALL_WIDTH'].inputs['Fac'])
     absolute=node('ShaderNodeVectorMath','R07_CELL_ABSOLUTE_NORMAL');absolute.operation='ABSOLUTE';links.new(normal.outputs[0],absolute.inputs[0])
     xyz=node('ShaderNodeSeparateXYZ','R07_CELL_NORMAL_XYZ');links.new(absolute.outputs[0],xyz.inputs[0])
     longitudinal=math_node('GREATER_THAN',xyz.outputs['Y'],math_node('MAXIMUM',xyz.outputs['X'],xyz.outputs['Z']),'R07_CELL_LONGITUDINAL_FACE')
@@ -134,6 +148,8 @@ def configure_cell_flesh(material, film):
     scoped=node('ShaderNodeMixRGB','R07_CELL_SCOPED_GAIN');links.new(visibility,scoped.inputs[0]);scoped.inputs[1].default_value=(1,1,1,1);links.new(oriented.outputs[0],scoped.inputs[2])
     wall=nodes['VISIBLE_CELL_BOUNDARIES'];original=wall.inputs[1].links[0].from_socket
     color=node('ShaderNodeMixRGB','R07_CELL_MEASURED_FLESH');color.blend_type='MULTIPLY';color.use_clamp=True;color.inputs[0].default_value=1.;links.new(original,color.inputs[1]);links.new(scoped.outputs[0],color.inputs[2]);links.new(color.outputs[0],wall.inputs[1])
+    material['R08_CELL_FRONT_WALL_WIDTH_FACTOR']=1.05 if film=='watermelon' else .70
+    material['R08_CELL_WIDTH_EVIDENCE']='R07 actual main diagonal: W35px vs source30.5px; S78px vs source18px. Native front-face tangent distance; other face widths and zero-contours preserved.'
     material['R07_CELL_FIELD_CALIBRATED']=True
     material['R07_CELL_EFFECTIVE_REFERENCE_DENSITY']=16*settings['outer_density_ratio']
     material['R07_CELL_COLOR_EVIDENCE']='Reference/R06 face medians; longitudinal color lift, no emission or light changes. Appearance still requires rendered QA.'

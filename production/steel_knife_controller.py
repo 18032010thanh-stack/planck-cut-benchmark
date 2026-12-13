@@ -41,6 +41,24 @@ SOURCE_PASSES={
  },
 }
 
+# S3's visible edges constrain a horizontal strip in the fixed native cutting
+# plane. The source pass travels behind the quarter, then withdraws rapidly;
+# the generic Y-only sweep placed the whole blade in the foreground. These
+# sparse native-pose controls use both observed edges at96/102/108 and the
+# unobscured pointed end at114. Z remains the actual fruit cut plane.
+STRAWBERRY_Z3_STRIP=(
+ (96.,.2013765859,-2.0229145111,-.2003842876,1.2330020303),
+ (102.,.4312190861,-.7871676383,-.2310181380,1.0982666001),
+ (108.,.9307129998,.8954874382,-.3215528664,1.1289646758),
+ (114.,-.0434219599,6.2725092471,-.1530306235,2.0644514223),
+)
+
+# Measured center-line deviations for the first broad wall Y pass. Endpoints
+# rejoin the existing approach/return law with zero additional displacement.
+STRAWBERRY_Y34_CORRECTION=((.30,0.),(.35,0.),(.4482758621,-50.73945040),
+ (.5862068966,-48.89039069),(.7241379310,40.47685808),
+ (.8620689655,66.06706242),(1.,0.),(1.10,0.))
+
 def _endpoint(h0,h1,d0,d1):
     m=((2*h0+h1)*d0-h0*d1)/(h0+h1)
     if m*d0<=0:return 0
@@ -156,7 +174,27 @@ class SteelKnifeController:
             else:
                 curve=FIRST_Y_CURVE if owner==1 else X_CURVE if axis==0 else Y_CURVE
                 target=curve_value(curve,st['progress']);mode='source_axis_curve'
+            if self.film=='strawberry' and owner==34 and .35<st['progress']<1.:
+                target+=curve_value(STRAWBERRY_Y34_CORRECTION,st['progress'])
             anchor_x=1000. if self.film=='strawberry' and owner==4 else 540.
+            if self.film=='strawberry' and owner==5:
+                # A vertical-only fit put the entire blade below the board
+                # at162. The observed thin edge remains on the board. As the
+                # stroke reaches it, withdraw toward the camera in the normal
+                # direction while preserving that measured optical edge. This
+                # modifies only the knife return path, never the cutting mesh.
+                span=curve_value(((146.,350.),(150.,350.),(156.,339.44),
+                                 (164.,339.44),(166.,346.28),(168.,414.14),
+                                 (170.,420.),(174.,420.)),float(frame))
+                rr=camrot@Vector(((anchor_x-540.)/focal,
+                                 (960.-target+span/2.)/focal,-1.))
+                upper=camera.location+rr*((plane+.0135-camera.location[axis])/rr[axis])
+                clearance=-1.06;gap=clearance-upper.z
+                if gap>0.:
+                    contact=camera.location+rr*((clearance-camera.location.z)/rr.z)
+                    q=min(1.,gap/.06);blend=q*q*(3.-2.*q)
+                    plane+=(contact[axis]-.0135-plane)*blend
+                    st['board_return_withdrawal']=True
             ray=camrot@Vector(((anchor_x-540.)/focal,(960.-target)/focal,-1.))
             factor=(plane-camera.location[axis])/ray[axis]
             hit=camera.location+ray*factor
@@ -197,6 +235,12 @@ class SteelKnifeController:
                     _,shift,roll,ambient=self._calibration(depth,axis)
                 st['source_span_px']=span
             st['target_center_y']=target;st['anchor_x']=anchor_x;st['motion_mode']=mode
+        if self.film=='strawberry' and owner==3:
+            loc.x=curve_value(tuple((r[0],r[1])for r in STRAWBERRY_Z3_STRIP),float(frame))
+            loc.y=curve_value(tuple((r[0],r[2])for r in STRAWBERRY_Z3_STRIP),float(frame))
+            roll=curve_value(tuple((r[0],r[3])for r in STRAWBERRY_Z3_STRIP),float(frame))
+            width=max(.40,curve_value(tuple((r[0],r[4])for r in STRAWBERRY_Z3_STRIP),float(frame)))
+            st['motion_mode']='source_z3_horizontal_strip'
         ob.location=loc
         ob.rotation_euler=(basis@Matrix.Rotation(roll,3,'Z')).to_euler()
         # Native tip length follows camera distance as the fruit is magnified.
@@ -206,10 +250,17 @@ class SteelKnifeController:
         optical_blend=optical_blend*optical_blend*(3-2*optical_blend)
         length_factor=.44-(.18*optical_blend if axis==0 else 0.)
         half_length=max(1.4,min(6.5,length_factor*depth))
+        if self.film=='strawberry' and owner==3:half_length=6.5
         if axis==1 and optical_blend:
             # In the source microscopic Y passes the square heel is visible
             # near x930; the pointed end is beyond the opposite frame edge.
             ob.location+=(basis@Matrix.Rotation(roll,3,'Z')).col[0]*(.30*depth*optical_blend)
+        if self.film=='strawberry' and owner==34:
+            # Source820/824/828/832 heel endpoints independently recover
+            # X=1.59…1.63. Keep that finite native heel fixed during the pass;
+            # the previous length-relative offset put it about250px too far
+            # left. The Y cutting plane and optical center line are unchanged.
+            ob.location.x=1.60-half_length*cos(roll)
         ob.scale=(half_length/4.,width/.88,1.)
         node=ob.data.materials[0].node_tree.nodes.get('BRUSHED_AMBIENT_STRENGTH')
         if node:node.outputs[0].default_value=ambient

@@ -1,0 +1,97 @@
+{
+  "schema": "native-fragment-visibility/1",
+  "native_base_commit": "4d8d1d7db9e600072e7e9ec4e2385ebfa4e84b1f",
+  "records": [
+    {
+      "film": "watermelon",
+      "owner_count": 215,
+      "axis": "X",
+      "native_discard_sign": -1,
+      "cut_start_frame": 2694,
+      "cut_end_frame": 2697,
+      "last_visible_source_frame": 2697,
+      "visible_until_frame_exclusive": 2698,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "pose_override": false,
+      "source_original_video_id": "KjDnfJ_6ILE",
+      "evidence_frames": [
+        {
+          "frame": 2697,
+          "source_sha256": "902fd341987dcfcc0ee0eadc164033a10292219755a27cf4c0ab896567bfd653"
+        },
+        {
+          "frame": 2698,
+          "source_sha256": "d054719c572fac9addeab8db6b555a26083280009ccb6e491966894be19fbb64"
+        }
+      ],
+      "native_history_owner_at_first_absent_frame": 215,
+      "native_bbox_at_first_absent_frame": [
+        -126.83128148317337,
+        93.01094055175781,
+        591.7240405082703,
+        1195.3079795837402
+      ],
+      "ownership_evidence": "Continuous source lower/left cage from the current cut into the immediately following cut. Native cut axis, discarded side and owner match. Earlier native parents remain visible in this bbox although source edges are absent.",
+      "rule_scope": "Only this film and owner. No global age/fade rule inferred."
+    },
+    {
+      "film": "watermelon",
+      "owner_count": 216,
+      "axis": "Z",
+      "native_discard_sign": -1,
+      "cut_start_frame": 2697,
+      "cut_end_frame": 2699,
+      "last_visible_source_frame": 2699,
+      "visible_until_frame_exclusive": 2700,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "pose_override": false,
+      "source_original_video_id": "KjDnfJ_6ILE",
+      "evidence_frames": [
+        {
+          "frame": 2699,
+          "source_sha256": "8d0301b2f6ae7c7a543f16863655f69f4ae7a0479a39f5ca0bb9b085825c5014"
+        },
+        {
+          "frame": 2700,
+          "source_sha256": "27fc4d596e4c6fa9939b3a7c5ac34c9f032a2937bd6f4e69771a193e274128da"
+        }
+      ],
+      "native_history_owner_at_first_absent_frame": 216,
+      "native_bbox_at_first_absent_frame": [
+        289.7817313671112,
+        1357.4347114562988,
+        1225.3890323638916,
+        2501.2300872802734
+      ],
+      "ownership_evidence": "Continuous source lower/left cage from the current cut into the immediately following cut. Native cut axis, discarded side and owner match. Earlier native parents remain visible in this bbox although source edges are absent.",
+      "rule_scope": "Only this film and owner. No global age/fade rule inferred."
+    },
+    {
+      "film": "watermelon",
+      "owner_count": 33,
+      "axis": "Z",
+      "cut_start_frame": 746,
+      "cut_end_frame": 764,
+      "last_visible_source_frame": 772,
+      "visible_until_frame_exclusive": 773,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "source_pose_record_sha256": "b957839caf8af7696b817a1d5ab1f3db1f2e498a34b1f87800c69d5d23d00422",
+      "rule_scope": "Only this film and owner. No global age/fade rule inferred."
+    },
+    {
+      "film": "strawberry",
+      "owner_count": 173,
+      "axis": "X",
+      "cut_start_frame": 2538,
+      "cut_end_frame": 2543,
+      "last_visible_source_frame": 2544,
+      "visible_until_frame_exclusive": 2545,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "source_pose_record_sha256": "6a53f341ff761333771ca2188945b3e475323f5889e4013d9695124bdf782a08",
+      "rule_scope": "Only this film and owner; no generic phase/age change."
+    }
+  ],
+  "unmeasured_owner_policy": "no_op",
+  "render_performed": false,
+  "applies_to": "Every child of the matching discarded/history parent; never the retained parent or other owners."
+}

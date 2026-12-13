@@ -73,8 +73,8 @@ def calibrate_juice_material(material):
     # Nine native ellipsoids form the five principal vascular patch clusters.
     # Centers/radii are source195 pixel ellipses mapped into the stable 3D cap.
     blobs=[
-        ((1,-.700800211,.873309168),(.45,.144951006,.059644429),2.946647682),
-        ((1,-.550824746,.794274330),(.45,.199141548,.046966903),2.964631246),
+        ((1,-.700800211,.873309168),(.45,.144951006,.041),2.946647682),
+        ((1,-.550824746,.794274330),(.45,.199141548,.028),2.964631246),
         ((1,.269560121,.504106237),(.45,.147721093,.088195277),2.807718872),
         ((1,-.269245659,.141566834),(.45,.209370810,.094004389),2.860336352),
         ((1,-.283635361,.251493555),(.45,.088308525,.043593775),2.853758608),
@@ -83,9 +83,20 @@ def calibrate_juice_material(material):
         ((1,-.976183741,.578419083),(.45,.083339991,.028398269),2.928120940),
         ((1,-.321422778,.361466861),(.45,.068045349,.037678408),2.836376639),
     ]
+    # Actual R07 stills preserve smooth ovals despite fine edge grain. A low
+    # frequency native 3D warp creates the source's larger vascular lobes;
+    # the two upper regions stay separated by a narrow red interval.
+    lobe_noise=node('ShaderNodeTexNoise','R08_VASCULAR_LOBE_WARP')
+    lobe_noise.inputs['Scale'].default_value=8.5
+    lobe_noise.inputs['Detail'].default_value=2.2
+    lobe_noise.inputs['Roughness'].default_value=.65
+    ls.new(rest,lobe_noise.inputs['Vector'])
+    centered=node('ShaderNodeVectorMath','R08_VASCULAR_LOBE_CENTER');centered.operation='SUBTRACT';centered.inputs[1].default_value=(.5,.5,.5);ls.new(lobe_noise.outputs['Color'],centered.inputs[0])
+    displacement=node('ShaderNodeVectorMath','R08_VASCULAR_LOBE_AMPLITUDE');displacement.operation='MULTIPLY';displacement.inputs[1].default_value=(.012,.07,.054);ls.new(centered.outputs[0],displacement.inputs[0])
+    warped=node('ShaderNodeVectorMath','R08_VASCULAR_LOBED_POSITION');warped.operation='ADD';ls.new(rest,warped.inputs[0]);ls.new(displacement.outputs[0],warped.inputs[1])
     distance=None
     for i,(center,radii,angle) in enumerate(blobs):
-        delta=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_CENTER'%i);delta.operation='SUBTRACT';delta.inputs[1].default_value=center;ls.new(rest,delta.inputs[0])
+        delta=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_CENTER'%i);delta.operation='SUBTRACT';delta.inputs[1].default_value=center;ls.new(warped.outputs[0],delta.inputs[0])
         rotate=node('ShaderNodeVectorRotate','R06_VASCULAR_PATCH_%02d_AXIS'%i);rotate.rotation_type='AXIS_ANGLE';rotate.inputs['Axis'].default_value=(1,0,0);rotate.inputs['Angle'].default_value=-angle;ls.new(delta.outputs[0],rotate.inputs['Vector'])
         relative=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_RADII'%i);relative.operation='DIVIDE';relative.inputs[1].default_value=radii;ls.new(rotate.outputs[0],relative.inputs[0])
         length=node('ShaderNodeVectorMath','R06_VASCULAR_PATCH_%02d_DISTANCE'%i);length.operation='LENGTH';ls.new(relative.outputs[0],length.inputs[0])
@@ -126,6 +137,17 @@ def calibrate_juice_material(material):
     wet_rough=math_node('ADD',.19,math_node('MULTIPLY',wet.outputs['Fac'],.12))
     rough=math_node('ADD',math_node('MULTIPLY',old_rough,math_node('SUBTRACT',1.,pith)),math_node('MULTIPLY',wet_rough,pith))
     ls.new(rough,surface.inputs['Roughness']);ls.new(math_node('SUBTRACT',.23,math_node('MULTIPLY',.04,pith)),surface.inputs['Coat Roughness'])
+    # Source white caps show broad wet microrelief, not only fine color grain.
+    # This normal layer is restricted to the original upper pith plane and
+    # disappears with that region; all microscopic material normals stay intact.
+    cap_noise=node('ShaderNodeTexNoise','R08_UPPER_CAP_MICRORELIEF')
+    cap_noise.inputs['Scale'].default_value=18.;cap_noise.inputs['Detail'].default_value=2.3;cap_noise.inputs['Roughness'].default_value=.6;ls.new(rest,cap_noise.inputs['Vector'])
+    old_normal=surface.inputs['Normal'].links[0].from_socket
+    cap_bump=node('ShaderNodeBump','R08_UPPER_CAP_WET_RELIEF')
+    cap_bump.inputs['Distance'].default_value=.010
+    ls.new(math_node('MULTIPLY',.20,math_node('MULTIPLY',math_node('MULTIPLY',top,upper),pith)),cap_bump.inputs['Strength'])
+    ls.new(cap_noise.outputs['Fac'],cap_bump.inputs['Height']);ls.new(old_normal,cap_bump.inputs['Normal']);ls.new(cap_bump.outputs['Normal'],surface.inputs['Normal'])
+    material['R08_CAP_EVIDENCE']='R07 S180/S195/S240: strong early white cell network, smooth oval vascular marks, missing coarse wet top relief'
     material['R07_SOURCE185_CALIBRATION']='ragged/translucent vascular flecks, pink near-edge cap strip, lighter longitudinal face; base red unchanged'
     material['R06_JUICE_CAP_CALIBRATED']=True
     material['R06_JUICE_REFERENCE']='Source195 native cap field; finite upper plane, longitudinal pith, nine vascular lobes, two strands.'

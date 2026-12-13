@@ -90,12 +90,113 @@ def _late_floor_point(point):
     if z>=high:return point.copy()
     c=max(-1.,min(1.,(.10-y)/1.30))
     radius=1.04*math.sqrt(max(0.,1-c*c))*(.93+.25*c)
-    natural_floor=-math.sqrt(max(.0001,radius*radius-x*x))
+    # The retained wedge uses the measured lower floor. Across its X5 seam,
+    # retain the original radial arc of the departing outer rind. Dividing by
+    # each outer vertex's own radial floor would map every skin point (and its
+    # original achene) onto a hidden underside, erasing the visible curved
+    # surface at162/168. A shared seam denominator keeps that outer arc open
+    # while leaving all retained X<=X5 positions exactly unchanged.
+    # Preserve a narrow untouched seam band as well: native triangulated
+    # edges crossing the cut then interpolate to exactly the old boundary.
+    floor_x=min(x,LEGACY_PLANES[4]+.06)
+    natural_floor=-math.sqrt(max(.0001,radius*radius-floor_x*floor_x))
     if natural_floor>=high-.0001:return point.copy()
     u=max(0.,min(.999,(y-LEGACY_PLANES[0])/(LEGACY_PLANES[3]-LEGACY_PLANES[0])))
     floor=PRE_SIXTH_FLOOR+(high-PRE_SIXTH_FLOOR)*_juice_floor(u)
     relative=max(0.,min(1.03,(high-z)/(high-natural_floor)))
     return Vector((x,y,high-relative*(high-floor)))
+
+def _carry_outer_achenes(mesh,weight):
+    """Carry the authored outer-rind seed islands through the same loft.
+
+    The quarter's longitudinal domain contracts from1.11 to.51 units during
+    the loft. Cropping the unmapped source islands discarded most of the
+    observed outer seeds. Transport their surface parameters, preserving
+    each original island's native shape and identity. Retained-side islands
+    and every pre-loft frame remain unchanged.
+    """
+    if weight<=0 or not mesh.materials or not mesh.materials[0] or not mesh.materials[0].name.startswith('S_Achenes_'):return
+    neighbors=[[] for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a,b=edge.vertices;neighbors[a].append(b);neighbors[b].append(a)
+    seen=set();low=LEGACY_PLANES[0];seam=LEGACY_PLANES[4]
+    ratio=(LEGACY_PLANES[3]-low)/(CANONICAL_Y4-low)
+    for index in range(len(mesh.vertices)):
+        if index in seen:continue
+        todo=[index];seen.add(index);island=[]
+        while todo:
+            i=todo.pop();island.append(i)
+            for j in neighbors[i]:
+                if j not in seen:seen.add(j);todo.append(j)
+        if len(island)<8:continue
+        center=sum((mesh.vertices[i].co for i in island),Vector())/len(island)
+        x,y,z=center
+        if x<=seam+.05 or not low<y<CANONICAL_Y4 or z>=PHYSICAL_Z3_AT_CONTACT:continue
+        old_radius,_=_radial_floor(y)
+        new_y=low+(y-low)*(1+weight*(ratio-1))
+        new_radius,_=_radial_floor(new_y)
+        if min(old_radius,new_radius)<=seam+.02:continue
+        phi=math.atan2(z,x)
+        old_low=-math.acos(min(1.,seam/old_radius))
+        old_high=math.asin(max(-1.,min(1.,PHYSICAL_Z3_AT_CONTACT/old_radius)))
+        fraction=max(.025,min(.975,(phi-old_low)/max(.001,old_high-old_low)))
+        new_low=-math.acos(min(1.,seam/new_radius))
+        new_high=math.asin(max(-1.,min(1.,LEGACY_PLANES[2]/new_radius)))
+        target_phi=new_low+(new_high-new_low)*fraction
+        angle=phi+(target_phi-phi)*weight
+        inset_radius=math.hypot(x,z)*new_radius/old_radius
+        destination=Vector((inset_radius*math.cos(angle),new_y,inset_radius*math.sin(angle)))
+        def normal(yy,aa):
+            r0,_=_radial_floor(yy-.001);r1,_=_radial_floor(yy+.001)
+            return Vector((math.cos(aa),-(r1-r0)/.002,math.sin(aa))).normalized()
+        rotation=normal(y,phi).rotation_difference(normal(new_y,angle))
+        for i in island:mesh.vertices[i].co=destination+rotation@(mesh.vertices[i].co-center)
+
+def make_rind_surface(mesh):
+    """Immutable per-prepare native skin surface, before any clipping."""
+    from mathutils.bvhtree import BVHTree
+    points=[v.co.copy() for v in mesh.vertices]
+    bounded=[p.x for p in points if LEGACY_PLANES[0]-1e-5<=p.y<=CANONICAL_Y4+1e-5 and p.z<=CANONICAL_Z3+1e-5]
+    return (BVHTree.FromPolygons(points,[tuple(p.vertices) for p in mesh.polygons],
+                                all_triangles=False),max(p.x for p in points),max(bounded))
+
+def attach_achenes_to_rind(mesh,surface,count,frame):
+    """Attach carried original islands to the exposed outer X rind.
+
+    The source copy's native skin supplies every attachment point and normal.
+    The helper is independent of camera, frame evaluation order and render.
+    It runs before all normal Boolean cuts, so current/history ownership is
+    still assigned by the same authoritative planes.
+    """
+    w=profile_weight(frame)
+    if count<5 or w<=0 or not surface:return
+    if not mesh.materials or not mesh.materials[0] or not mesh.materials[0].name.startswith('S_Achenes_'):return
+    tree,max_x,rind_limit=surface;neighbors=[[] for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a,b=edge.vertices;neighbors[a].append(b);neighbors[b].append(a)
+    seen=set();q=min(1.,w/.15);blend=q*q*(3-2*q)
+    for index in range(len(mesh.vertices)):
+        if index in seen:continue
+        todo=[index];seen.add(index);island=[]
+        while todo:
+            i=todo.pop();island.append(i)
+            for j in neighbors[i]:
+                if j not in seen:seen.add(j);todo.append(j)
+        if len(island)<8:continue
+        center=sum((mesh.vertices[i].co for i in island),Vector())/len(island)
+        if center.x<=LEGACY_PLANES[4]+.02 or not LEGACY_PLANES[0]<center.y<CANONICAL_Y4 or center.z>=CANONICAL_Z3-.01:continue
+        hit=tree.ray_cast(Vector((max_x+1.,center.y,center.z)),Vector((-1,0,0)))
+        if hit[0] is None or hit[0].x<=LEGACY_PLANES[4]+.02 or hit[1].x<=.05:continue
+        nearest=tree.find_nearest(center)
+        if nearest[0] is None:continue
+        destination=hit[0]+hit[1]*.004
+        rotation=nearest[1].rotation_difference(hit[1])
+        from mathutils import Quaternion
+        rotation=Quaternion().slerp(rotation,blend)
+        transformed=[center+(destination-center)*blend+rotation@(mesh.vertices[i].co-center) for i in island]
+        # A transported seed must not change the fruit's framing bounds.
+        excess=max(0.,max(p.x for p in transformed)-rind_limit)
+        for i,p in zip(island,transformed):mesh.vertices[i].co=p-Vector((excess,0,0))
 
 def prepare_profile(mesh,material,count,frame):
     """Author the current canonical profile and cap field before native clips.
@@ -107,6 +208,7 @@ def prepare_profile(mesh,material,count,frame):
     if not mesh.vertices or count<3:return
     calibrate_juice_material(material)
     w=profile_weight(frame)
+    if count>=5:_carry_outer_achenes(mesh,w)
     early_low=Vector((LEGACY_PLANES[1],LEGACY_PLANES[0],PRE_SIXTH_FLOOR))
     # Early quarter still spans the full positive-X flesh. Its two strands
     # must not be compressed into the future X5 interval before that cut.

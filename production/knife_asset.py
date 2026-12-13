@@ -10,21 +10,26 @@ from steel_knife_controller import blade_profile
 
 
 def build_knife():
-    material=mat('BRUSHED_STEEL_KNIFE',(.55,.58,.61,1),.27,.86)
+    material=mat('BRUSHED_STEEL_KNIFE',(.55,.58,.61,1),.34,.86)
     ns=material.node_tree.nodes;ls=material.node_tree.links;p=ns.get('Principled BSDF')
     tc=ns.new('ShaderNodeTexCoord');mapping=ns.new('ShaderNodeVectorMath')
     mapping.operation='MULTIPLY';mapping.inputs[1].default_value=(.65,60,130)
     noise=ns.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=6
     noise.inputs['Detail'].default_value=2;noise.inputs['Roughness'].default_value=.55
     ls.new(tc.outputs['Generated'],mapping.inputs[0]);ls.new(mapping.outputs[0],noise.inputs[0])
-    bump=ns.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.28
-    bump.inputs['Distance'].default_value=.003
+    bump=ns.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.32
+    bump.inputs['Distance'].default_value=.004
     ls.new(noise.outputs['Fac'],bump.inputs['Height']);ls.new(bump.outputs[0],p.inputs['Normal'])
     # Broad reflected ambient light remains visible in the vertical blade.
     # The two endpoints also make the brushed streaks resolvable at1080px.
     ambient=ns.new('ShaderNodeValToRGB');ambient.name='MEASURED_BRUSHED_AMBIENT'
-    ambient.color_ramp.elements[0].color=(.14,.13,.105,1)
-    ambient.color_ramp.elements[1].color=(.32,.29,.23,1)
+    # Actual S60's unobscured steel is warmer and has more brushed contrast
+    # than R07 (source high-pass sigma2.25/255 versus1.35/255). Compressing
+    # the native noise ramp exposes its existing directional grain.
+    ambient.color_ramp.elements[0].position=.22
+    ambient.color_ramp.elements[0].color=(.08,.055,.035,1)
+    ambient.color_ramp.elements[1].position=.78
+    ambient.color_ramp.elements[1].color=(.28,.205,.145,1)
     ls.new(noise.outputs['Fac'],ambient.inputs[0]);ls.new(ambient.outputs[0],p.inputs['Emission Color'])
     light_path=ns.new('ShaderNodeLightPath')
     strength=ns.new('ShaderNodeValue');strength.name='BRUSHED_AMBIENT_STRENGTH';strength.outputs[0].default_value=1
