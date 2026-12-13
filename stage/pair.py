@@ -16,7 +16,8 @@ def speaker(f,notes):
  t=f-367
  red=m.ground(419,1018,.006)
  green=m.ground(108,1040,.006)
- player(f,'Host',red,.636,-.76,'lean','smug',tilt=-.097+.016*sin(.2*t))
+ ink.viseme=""
+ player(f,'Host',red,.636,-.84,'lean','smug',tilt=-.097+.016*sin(.2*t))
  x,y=m.screen(green);s=.691;h=y-823*s
  cel=m.Cel(f,'Guest',m.depth(green))
  z=key(t,(0,0),(8,.11),(15,.42),(22,.82),(29,1),(38,.76),(46,.55))
