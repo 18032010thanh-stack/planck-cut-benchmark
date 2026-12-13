@@ -1,0 +1,29 @@
+name: Astra | lossless scene bundle
+on:
+  push:
+    branches: [astra-ink-599-20261213]
+    paths: [pack.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u pack.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm install --ignore-scripts --no-save @actions/artifact@2
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {DefaultArtifactClient} = require('@actions/artifact')
+            const fs=require('fs'), files=fs.readdirSync('.').filter(f=>f.startsWith('ENV-')).sort()
+            const client=new DefaultArtifactClient()
+            for(let i=0;i<files.length;i+=4) {
+              await Promise.all(files.slice(i,i+4).map(f=>client.uploadArtifact(f,[f],'.',{compressionLevel:0,retentionDays:1})))
+            }
