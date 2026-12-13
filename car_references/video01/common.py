@@ -286,6 +286,12 @@ def setup_lighting(mode='golden', progress=0):
     if mode in ['night','neon','night_bridge']:
         bg.inputs[0].default_value=(.008,.016,.045,1);bg.inputs[1].default_value=.22
         color=(.34,.46,1);energy=.22;angle=10
+        if mode=='night_bridge':
+            hdr=ASSETS/'sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr'
+            env=n.new('ShaderNodeTexEnvironment');env.image=bpy.data.images.load(str(hdr),check_existing=True)
+            tint=n.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
+            tint.inputs[2].default_value=(.025,.05,.10,1)
+            l.new(env.outputs[0],tint.inputs[1]);l.new(tint.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.35
     elif mode=='garage':
         bg.inputs[0].default_value=(.22,.20,.145,1);bg.inputs[1].default_value=.3
         color=(1,.88,.64);energy=.15;angle=32
@@ -293,7 +299,9 @@ def setup_lighting(mode='golden', progress=0):
         sky=n.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=True
         if mode in ['sunset','beach']:
             elevation=11-16*progress if mode=='beach' else 9
-            color=(1,.51,.21);energy=max(.25,1.75-1.4*progress);angle=elevation
+            color=(1,.68-.46*progress,.32-.24*progress)
+            energy=(2*(1-progress)**1.4 if elevation>0 else 0) if mode=='beach' else 1.75
+            angle=elevation
             sky.air_density=1.3;sky.dust_density=2.4
         elif mode in ['overcast','mall_lot']:
             elevation=38;color=(1,.94,.8);energy=1.4;angle=elevation
@@ -301,7 +309,7 @@ def setup_lighting(mode='golden', progress=0):
         else:
             elevation=8 if mode=='golden' else 38
             color=(1,.68,.35) if mode=='golden' else (1,.88,.67)
-            energy=3.5 if mode=='golden' else 2.7;angle=elevation
+            energy=2.4 if mode=='golden' else 2.7;angle=elevation
             sky.air_density=1.15;sky.dust_density=1.3
         sky.sun_elevation=math.radians(max(-4,elevation));sky.sun_rotation=math.radians(130)
         sky.sun_intensity=.65;sky.altitude=50
@@ -313,24 +321,59 @@ def setup_lighting(mode='golden', progress=0):
         if hdr.exists():
             env=n.new('ShaderNodeTexEnvironment');env.image=bpy.data.images.load(str(hdr),check_existing=True)
             coords=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeMapping')
-            mapping.inputs['Rotation'].default_value.z=1.25
+            mapping.inputs['Rotation'].default_value.z=1.25+(.08*progress if mode=='beach' else 0)
             l.new(coords.outputs['Generated'],mapping.inputs['Vector']);l.new(mapping.outputs['Vector'],env.inputs['Vector'])
             tint=n.new('ShaderNodeMixRGB');tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1
             tint.inputs[2].default_value=(*(color if mode in ['sunset','beach'] else (1,.93,.82)),1)
             l.new(env.outputs[0],tint.inputs[1])
             mix=n.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.22
             l.new(tint.outputs[0],mix.inputs[1]);l.new(sky.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],bg.inputs[0])
+            if mode=='beach':
+                # The film's time lapse ends in strong orange/magenta at the
+                # horizon with a lavender upper sky. Native directional color
+                # grading retains the photographed cloud detail as it moves.
+                sep=n.new('ShaderNodeSeparateXYZ');l.new(coords.outputs['Generated'],sep.inputs[0])
+                dusk=n.new('ShaderNodeValToRGB');r=dusk.color_ramp
+                for e in list(r.elements)[1:]:r.elements.remove(e)
+                values=[(0.,(.26,.006,.10,1)),(.06,(1,.10,.006,1)),(.20,(.52,.26,.28,1)),(.43,(.25,.25,.42,1)),(1.,(.10,.14,.30,1))]
+                r.elements[0].position=values[0][0];r.elements[0].color=values[0][1]
+                for pos,col in values[1:]:r.elements.new(pos).color=col
+                l.new(sep.outputs['Z'],dusk.inputs[0])
+                cloud_bw=n.new('ShaderNodeRGBToBW');l.new(env.outputs[0],cloud_bw.inputs[0])
+                cloud=n.new('ShaderNodeMapRange');cloud.inputs['From Min'].default_value=0
+                cloud.inputs['From Max'].default_value=1;cloud.inputs['To Min'].default_value=.72;cloud.inputs['To Max'].default_value=1.25
+                l.new(cloud_bw.outputs[0],cloud.inputs[0])
+                shade=n.new('ShaderNodeMixRGB');shade.blend_type='MULTIPLY';shade.inputs[0].default_value=1
+                l.new(dusk.outputs[0],shade.inputs[1]);l.new(cloud.outputs[0],shade.inputs[2])
+                timeline=n.new('ShaderNodeMixRGB');timeline.inputs[0].default_value=max(0,min(1,(progress-.35)/.60))
+                l.new(mix.outputs[0],timeline.inputs[1]);l.new(shade.outputs[0],timeline.inputs[2]);l.new(timeline.outputs[0],bg.inputs[0])
         else:l.new(sky.outputs[0],bg.inputs[0])
-        bg.inputs[1].default_value=.28 if mode=='golden' else .42
+        bg.inputs[1].default_value=.55 if mode=='golden' else .42
+        if mode=='golden':
+            # Reference car remains readable against the low sun. A separate
+            # environment-light strength retains sky exposure while restoring
+            # open-sky fill/reflections on the camera-facing red panels.
+            lighting=n.new('ShaderNodeBackground');lighting.name='Open sky lighting'
+            if bg.inputs[0].is_linked:l.new(bg.inputs[0].links[0].from_socket,lighting.inputs[0])
+            lighting.inputs[1].default_value=.85
+            rays=n.new('ShaderNodeLightPath');mix_bg=n.new('ShaderNodeMixShader')
+            l.new(rays.outputs['Is Camera Ray'],mix_bg.inputs[0])
+            l.new(lighting.outputs[0],mix_bg.inputs[1]);l.new(bg.outputs[0],mix_bg.inputs[2])
+            l.new(mix_bg.outputs[0],out.inputs[0])
     sun_data=bpy.data.lights.new('Directional sunlight','SUN');sun_data.energy=energy
     sun_data.color=color;sun_data.angle=math.radians(2.0 if mode=='golden' else 1.0)
     sun=bpy.data.objects.new(sun_data.name,sun_data);scene.collection.objects.link(sun)
-    ray=Vector((400,-600,-90)) if mode=='golden' else Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
+    ray=Vector((449,-600,-92)) if mode=='golden' else Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
+    if mode=='beach':ray=Vector((-80,600,-max(.1,115-150*progress)))
     sun.rotation_euler=ray.to_track_quat('-Z','Y').to_euler()
     if mode=='golden':
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(-400,600,90))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(-449,600,92))
         disc=bpy.context.object;disc.name='Low warm sun disc';disc.visible_shadow=False
-        disc.data.materials.append(mat('Low sun luminous disc',(1,.65,.31),1,emission=12))
+        disc.data.materials.append(mat('Low sun luminous disc',(1,.65,.31),1,emission=75))
+    if mode=='beach':
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(80,-600,115-150*progress))
+        disc=bpy.context.object;disc.name='Beach setting sun';disc.visible_shadow=False
+        disc.data.materials.append(mat('Beach sunset solar disc',(1,.62,.27),1,emission=35))
     return world
 
 
@@ -370,31 +413,39 @@ def skyline():
     # R01 showed nearby office blocks swallowing the sky. The source instead
     # has a distant compact downtown cluster behind the car at F101. Preserve
     # metre dimensions and move it to its observed angular scale (~0.15H).
-    for x,y,h in [(-320,670,42),(-260,760,49),(-90,760,55),(60,780,40),
-                  (115,690,47),(-600,40,52),(-650,180,65),(-520,-90,44)]:
+    for x,y,h in [(-350,670,42),(-310,760,49),(-210,760,55),(-85,780,40),
+                  (-30,690,47),(-600,40,52),(-650,180,65),(-520,-90,44),
+                  (-132,490,32),(-248,480,28),(-310,500,25),(-75,510,26)]:
         import_asset('office-tower',(x,y,0),height=h,yaw=.22)
     glass=mat('Downtown charcoal glass',(.023,.026,.025),.32,.35)
     trim=mat('Downtown pale vertical edges',(.33,.31,.27),.68,.15)
     # Specific octagonal/slab silhouettes are reconstructed as geometry.
-    for x,y,h,r in [(-164,610,88,13),(-105,650,96,14),(-23,625,92,13.5)]:
-        cylinder('Downtown dark octagonal tower',(x,y,h/2),r,h,glass,8)
+    # Back-projected from F101 roof centres through the corrected actual
+    # portrait camera, all at y625m. These world-space anchors also parallax
+    # correctly when other shots view the same cluster.
+    for x,y,h,r in [(-234.54,625,109.15,9.84),(-208.86,625,107.51,13.02),
+                      (-179.31,625,78.97,8.30),(-147.19,625,103.28,12.96)]:
+        tower=cylinder('Downtown dark octagonal tower',(x,y,h/2),r,h,glass,8)
+        for poly in tower.data.polygons:poly.use_smooth=False
         for j in range(8):
             a=math.tau*j/8
             box('Downtown vertical edge',(x+(r+.05)*math.cos(a),y+(r+.05)*math.sin(a),h/2),(.27,.27,h),trim)
-        for z in range(4,int(h),4):cylinder('Subtle downtown floor seam',(x,y,z),r+.01,.07,trim,8)
+        for z in range(4,int(h),4):
+            seam=cylinder('Subtle downtown floor seam',(x,y,z),r+.01,.07,trim,8)
+            for poly in seam.data.polygons:poly.use_smooth=False
         cylinder('Downtown rooftop rim',(x,y,h+.4),r+.3,.8,trim,8)
     # The lower ochre building under construction is distinct from the dark
     # towers. Frame, slab edges and crane are real native geometry.
     ochre=mat('Construction yellow sheeting',(.40,.25,.055),.88)
     concrete=mat('Distant construction concrete',(.26,.24,.20),.9)
-    x,y=-230,590
-    box('Ochre construction upper wrap',(x,y,49),(26,23,31),ochre)
-    for z in range(4,65,4):box('Exposed construction slab',(x,y,z),(28,25,.6),concrete)
+    x,y=-288.33,625
+    box('Ochre construction upper wrap',(x,y,64),(26,23,43),ochre)
+    for z in range(4,86,4):box('Exposed construction slab',(x,y,z),(28,25,.6),concrete)
     for dx in [-12,0,12]:
-        for dy in [-10,10]:box('Construction frame column',(x+dx,y+dy,34),(.7,.7,68),concrete)
+        for dy in [-10,10]:box('Construction frame column',(x+dx,y+dy,43),(.7,.7,86),concrete)
     metal=mat('Distant tower crane',(.31,.30,.24),.7,.25)
-    rod('Crane mast',(x-4,y,65),(x-4,y,83),.25,metal)
-    rod('Crane jib',(x-4,y,81),(x+35,y,81),.22,metal)
+    rod('Crane mast',(x-4,y,85),(x-4,y,101),.25,metal)
+    rod('Crane jib',(x-4,y,99),(x+35,y,99),.22,metal)
 
 
 def parking_lines(xmin=-15,xmax=16,ymin=-16,ymax=28):
@@ -421,6 +472,8 @@ def lookout():
     for pos,h,var in [((10,5,0),15,'PWA'),((18,-9,0),18,'PRY'),((-13,8,0),17,'PWA'),((25,18,0),16,'PDT'),((-20,-24,0),14,'PWA')]:palm(pos,h,.6,var)
     root,objs=import_asset('plane-tree',(10,10,0),height=11);foliage_materials(objs)
     root,objs=import_asset('plane-tree',(-17,-16,0),height=9);foliage_materials(objs)
+    for loc,h in [((-13.5,22,-.7),3.7),((-15.5,25,-.5),3.0),((-12,25,-.6),3.1)]:
+        root,objs=import_asset('plane-tree',loc,height=h);foliage_materials(objs)
     for loc,yaw in [((-10,5,0),0),((22,-5,0),.1),((26,-28,0),0)]:import_asset('utility-pole',loc,height=10,yaw=yaw)
     metal=mat('Sign frame steel',(.10,.10,.08),.65,.5)
     for x,y,label,col in [(15,-5,'PARK\nHERE',(.02,.12,.25)),(22,-6,'MILK',(.25,.12,.075))]:
@@ -433,6 +486,7 @@ def lookout():
 
 
 def street(city=True,neon=False):
+    if not city:return sunset_road()
     ground(100,380)
     pavement=photo_material('concrete_floor_02','Pale sidewalk',2.8)
     paint=mat('Centerline yellow',(.65,.4,.055),.85)
@@ -463,6 +517,26 @@ def street(city=True,neon=False):
     return {'ground_z':0,'seller_stand':(2.1,-.3,0),'seller_reaction_stand':(6.0,2.0,.17)}
 
 
+def sunset_road():
+    """Open boulevard in the memory shot, separate from the parked-car street."""
+    ground(190,650)
+    paint=mat('Sunset road yellow lines',(.69,.42,.035),.88)
+    for x in [1.55,1.72]:box('Sunset double yellow',(x,0,.005),(.09,600,.008),paint)
+    white=mat('Sunset road faded white lines',(.55,.52,.43),.9)
+    for y in range(-280,300,8):box('Sunset dashed lane stripe',(-3.3,y,.006),(.10,3.3,.008),white)
+    concrete=mat('Boulevard low parapet',(.37,.33,.25),.9)
+    for x in [-7.8,8.2]:
+        box('Boulevard pavement',(x,0,.10),(3.0,610,.2),photo_material('concrete_floor_02','Boulevard pavement map',3))
+        box('Boulevard shallow retaining curb',(x+(-1.55 if x>0 else 1.55),0,.2),(.18,610,.4),concrete,.02)
+    for x,y,h in [(-65,170,38),(-42,240,49),(-60,310,42),(42,180,56),(55,270,67),(30,320,52)]:
+        import_asset('office-tower',(x,y,0),height=h,yaw=.2 if x<0 else -.15)
+    for side in [-1,1]:
+        for i,y in enumerate([25,65,110,155,205]):
+            palm((side*11,y,0),12+i%3,.3*i,'PWA')
+            if i%2==0:import_asset('street-lamp',(side*7.1,y-12,0),height=8,yaw=side*math.pi/2)
+    return {'ground_z':0,'lane_center_x':0,'double_yellow_x':[1.55,1.72]}
+
+
 def mall():
     ground(240,220)
     white=mat('Faded white parking markings',(.60,.58,.51),.9)
@@ -481,20 +555,25 @@ def mall():
 
 def garage():
     floor=photo_material('damaged_concrete_floor_03','Garage stained floor',2.6)
-    plaster=photo_material('concrete_floor_02','Garage aged plaster',2.5,True)
+    # R02's pavement texture made the vertical wall read as mottled stone.
+    # The observed workshop has low cream ceiling panels and dark plain walls.
+    plaster=mat('Garage plain aged plaster',(.21,.18,.105),.92)
+    ceiling=mat('Garage cream ceiling panels',(.46,.43,.30),.90)
     box('Garage floor',(0,1,-.1),(13,15,.2),floor)
-    for loc,size in [((-6.4,1,2.25),(.25,15,4.5)),((6.4,1,2.25),(.25,15,4.5)),((0,8.4,2.25),(13,.25,4.5)),((0,1,4.6),(13,15,.18))]:box('Garage shell',loc,size,plaster)
+    for loc,size in [((-6.4,1,1.325),(.25,15,2.65)),((6.4,1,1.325),(.25,15,2.65)),((0,8.4,1.325),(13,.25,2.65))]:box('Garage shell',loc,size,plaster)
+    box('Garage low ceiling',(0,1,2.72),(13,15,.16),ceiling)
     beam=mat('Garage dark beams',(.07,.055,.038),.78)
-    for y in [-4,0,4,8]:box('Overhead structure',(0,y,4.3),(12.6,.18,.26),beam)
+    for y in [-4,0,4,8]:box('Overhead structure',(0,y,2.57),(12.6,.13,.14),beam)
+    for y in [-5,-3,-1,1,3,5,7]:box('Ceiling panel seam',(0,y,2.631),(12.6,.016,.012),beam)
     glow=mat('Warm fluorescent diffuser',(1,.83,.50),.4,emission=3.2)
     for x,y in [(-3,-3),(2,-3),(-3,3),(2,3)]:
-        box('Fluorescent ceiling fixture',(x,y,4.35),(.36,2.6,.08),glow,.02)
-        area_light('Garage practical',(x,y,4.23),(x,y,0),420,2.5,(1,.88,.63),.35)
+        box('Fluorescent ceiling fixture',(x,y,2.55),(.36,2.6,.08),glow,.02)
+        area_light('Garage practical',(x,y,2.49),(x,y,0),105,2.5,(1,.88,.63),.35)
     window=mat('Garage window daylight',(.8,.88,1),.2,emission=2)
-    box('Small garage rear window',(3.8,8.24,2.65),(2.0,.02,1.2),window)
-    for x in [3.1,3.8,4.5]:box('Window mullion',(x,8.20,2.65),(.04,.045,1.2),beam)
-    area_light('Rear window fill',(3.8,8,2.65),(0,0,1),120,2,(.75,.82,1))
-    area_light('Garage broad reflected practical',(-2,-2,3.8),(0,0,.8),240,5,(1,.88,.62))
+    box('Small garage rear window',(3.8,8.24,1.85),(2.0,.02,.8),window)
+    for x in [3.1,3.8,4.5]:box('Window mullion',(x,8.20,1.85),(.04,.045,.8),beam)
+    area_light('Rear window fill',(3.8,8,1.85),(0,0,1),60,2,(.75,.82,1))
+    area_light('Garage broad reflected practical',(-2,-2,2.40),(0,0,.8),80,5,(1,.88,.62))
     return {'ground_z':0,'repair_kneel':(1.45,-1.2,0)}
 
 
@@ -504,8 +583,17 @@ def bridge():
     # Position asset deck by its actual top surface during QA; this initial
     # offset remains a candidate, and all car contact stays on explicit road.
     box('Bridge continuous driving deck',(0,0,-.06),(8.8,70,.12),photo_material('concrete_floor_02','Bridge worn deck',1.8,True))
-    moon=mat('Moon diffuse glow',(.6,.7,1),1,.0,1.7)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=3,location=(-35,100,48));bpy.context.object.data.materials.append(moon)
+    moon=mat('Moon diffuse glow',(.72,.67,.49),1,.0,1.7)
+    nodes,links=moon.node_tree.nodes,moon.node_tree.links
+    noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=6.5;noise.inputs['Detail'].default_value=4
+    ramp=nodes.new('ShaderNodeValToRGB');ramp.color_ramp.elements[0].color=(.25,.23,.16,1);ramp.color_ramp.elements[1].color=(.82,.78,.58,1)
+    links.new(noise.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs[0],nodes.get('Principled BSDF').inputs['Emission Color'])
+    # Exact upper-left ray through the observed low camera; no image card.
+    cam=Vector((7.5,1,.48));forward=(Vector((0,-1.7,1.03))-cam).normalized()
+    right=forward.cross(Vector((0,0,1))).normalized();up=right.cross(forward)
+    point=cam+180*(forward+right*((240-540)/(1920*32/36))+up*((960-180)/(1920*32/36)))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=4.75,location=point)
+    bpy.context.object.name='Observed full moon';bpy.context.object.data.materials.append(moon)
     return {'ground_z':0}
 
 
@@ -533,6 +621,9 @@ def campus():
 
 
 def build_location(env_name):
+    if env_name=='city_sale':
+        from .location_city import build_city_sale
+        return build_city_sale()
     builders={'lookout':lookout,'sunset_road':lambda:street(False), 'mall_lot':mall,
               'garage':garage,'night_bridge':bridge,'neon_street':lambda:street(True,True),
               'campus':campus,'beach':beach,'city_sale':street}
@@ -607,40 +698,5 @@ def add_title(cam, value):
 
 
 def add_phone(cam, source_camera=None, progress=0, sold=False):
-    """A physical phone and a Blender-rendered screen, never reference pixels.
-
-    render_job prepares the same-frame auxiliary camera before the main view.
-    All UI text and geometry are authored natively below.
-    """
-    dist=.55;width,height=_view_dimensions(cam,dist)
-    u=.5;v=.51-.015*math.sin(progress*math.pi);w=.56;h=.59
-    bezel=mat('Phone black anodized body',(.008,.008,.009),.25,.5)
-    body=_overlay_rect(cam,'Phone body',u,v,w+.027,h+.027,bezel,dist)
-    bevel=body.modifiers.new('Phone rounded corners','BEVEL');bevel.width=.012;bevel.segments=6
-    screen_mat=bpy.data.materials.new('Same-frame Blender phone capture');screen_mat.use_nodes=True
-    nodes=screen_mat.node_tree.nodes;links=screen_mat.node_tree.links;nodes.clear()
-    out=nodes.new('ShaderNodeOutputMaterial');em=nodes.new('ShaderNodeEmission');texture=nodes.new('ShaderNodeTexImage')
-    texture.name='Auxiliary screen render'
-    image=bpy.data.images.new('V01_PENDING_AUXILIARY_CAPTURE',360,640)
-    image.generated_color=(.0,.0,.0,1);texture.image=image
-    links.new(texture.outputs['Color'],em.inputs['Color']);links.new(em.outputs[0],out.inputs[0])
-    screen=_overlay_rect(cam,'Phone live camera screen',u,v,w,h,screen_mat,dist-.002)
-    # The cube's native UVs supply a correct front rectangle; rendered screen
-    # will be replaced before the main render by the infrastructure helper.
-    if source_camera is None:
-        data=cam.data.copy();source_camera=bpy.data.objects.new('V01 phone capture camera',data)
-        bpy.context.scene.collection.objects.link(source_camera);source_camera.matrix_world=cam.matrix_world.copy()
-        source_camera.data.lens=cam.data.lens*.91;source_camera.data.dof.use_dof=False
-    scene=bpy.context.scene;scene['auxiliary_camera']=source_camera.name
-    scene['auxiliary_image']=image.name;scene['auxiliary_exclude_prefixes']=json.dumps(['Phone','Reference title','Title yellow'])
-    for label,uu,vv,sz in [('SellRaze',.51,.265,.038),('Capture item',.5,.59,.016),('Photo',.46,.778,.012),('Video',.56,.778,.012)]:
-        dd=dist-.004;ww,hh=_view_dimensions(cam,dd)
-        ob=text3d('Phone UI '+label,label,(0,0,0),sz*hh,mat('Phone UI white',(1,1,1),1,emission=1),rotation=(0,0,0))
-        ob.data.extrude=0
-        ob.parent=cam;ob.location=((uu-.5)*ww,(.5-vv)*hh,-dd);ob.visible_shadow=False
-    _overlay_rect(cam,'Phone top notch',.5,.223,.18,.019,bezel,dist-.005)
-    if sold:
-        dd=dist-.006;ww,hh=_view_dimensions(cam,dd)
-        ob=text3d('Phone SOLD stamp','SOLD',(0,0,0),.06*hh,mat('Sold red',(1,.008,.008),1,emission=1),rotation=(0,0,-.13))
-        ob.parent=cam;ob.location=(0,0,-dd);ob.visible_shadow=False
-    return {'body':body,'screen':screen,'camera':source_camera}
+    from .phone import build_phone
+    return build_phone(cam,source_camera,progress,sold)

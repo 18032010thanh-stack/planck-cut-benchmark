@@ -1,0 +1,345 @@
+"""Actual E46 debris in Video 1's off-screen-crash ending, F568-F622.
+
+No intact vehicle or rigid-body simulation is rendered here. Licensed original
+hood/nose, headlamp/grille, bumper and wheel geometry is extracted from the
+verified E46 build. A small license plate is authored because the source GLB
+does not contain one. Plate lettering is provisional: it is not confidently
+legible in the reference. No reference image is used as a texture.
+
+Observed timing: plate overhead F570; two wheels visible simultaneously F582;
+red panel above right F594; hood/grille piece low-right F598; pieces resting
+F606+. Paths below interpolate these actual poses deterministically. Spatial
+coordinates between samples and the elevated panel/hedge support are inferred
+and must pass the final-camera canary.
+"""
+from pathlib import Path
+import hashlib
+import json
+import math
+import struct
+
+import bpy
+import bmesh
+from mathutils import Euler, Matrix, Vector
+
+from .vehicle import build_vehicle, ASSET_SHA256, SOURCE_URL, AUTHOR
+
+
+REFERENCE_FRAMES = (534, 546, 558, 570, 582, 594, 598, 606, 618)
+
+# (frame, local position, XYZ degrees). +X screen right, +Y farther away.
+POSES = {
+    'wheel_airborne': [
+        (574, (-1.15,-2.1,3.4), (0,20,-70)),
+        (578, (-1.00,-2.5,2.75), (180,12,-72)),
+        (582, (-.80,-2.5,1.95), (420,-8,-77)),
+        (588, (-1.05,-.65,.85), (690,9,-35)),
+        (594, (-1.25,.60,.320332), (850,0,0)),
+        (598, (-1.35,1.40,.320332), (707,0,0)),
+        (606, (-1.40,2.30,.320332), (546,0,0)),
+        (618, (-1.45,2.90,.320332), (439,0,0)),
+        (622, (-1.45,2.92,.320332), (435,0,0)),
+    ],
+    'wheel_foreground': [
+        (578, (-.52,-3.4,.320332), (0,0,0)),
+        (582, (-.72,-3.8,.320332), (72,0,0)),
+        (586, (-1.00,-3.2,.320332), (-35,0,0)),
+        (590, (-1.55,-2.9,.320332), (-89,0,0)),
+    ],
+    'front_assembly': [
+        (590, (2.35,-.30,3.10), (95,26,-38)),
+        (594, (1.85,-.10,2.15), (76,20,-30)),
+        (598, (1.40,.05,.70), (20,15,-25)),
+        (602, (1.45,.30,.29), (4,-6,-10)),
+        (606, (1.45,.30,.25), (0,3,-7)),
+        (622, (1.45,.30,.25), (0,3,-7)),
+    ],
+    'red_bumper_panel': [
+        (588, (1.65,1.4,2.1), (75,12,16)),
+        (594, (1.35,1.6,1.15), (26,-5,18)),
+        (598, (1.30,1.6,.83), (10,-9,13)),
+        (606, (1.30,1.6,.75), (8,-9,13)),
+        (622, (1.30,1.6,.75), (8,-9,13)),
+    ],
+    'plate': [
+        (568, (-.12,-1.2,3.9), (65,28,-32)),
+        (570, (.05,-1.7,3.1), (55,15,-28)),
+        (576, (.50,-1.0,2.1), (72,40,-8)),
+        (582, (.95,-.2,1.0), (78,65,5)),
+        (590, (.90,-.4,.35), (52,32,-6)),
+        (598, (.90,-.4,.10), (24,10,-12)),
+        (604, (.90,-.4,.009), (0,0,-12)),
+        (622, (.90,-.4,.009), (0,0,-12)),
+    ],
+}
+
+
+def _empty(name, parent=None):
+    obj = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.parent = parent
+    obj.empty_display_size = .08
+    obj.hide_render = True
+    return obj
+
+
+def _source_name(mat):
+    return mat.get('v01_source_material', mat.name) if mat else ''
+
+
+def _painted_island_faces(obj, kind):
+    mesh = obj.data
+    adjacency = [set() for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    selected, seen = set(), set()
+    for start in range(len(mesh.vertices)):
+        if start in seen:
+            continue
+        stack, component = [start], []
+        seen.add(start)
+        while stack:
+            vi = stack.pop()
+            component.append(vi)
+            for other in adjacency[vi]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        points = [obj.matrix_world @ mesh.vertices[vi].co for vi in component]
+        lo = [min(p[k] for p in points) for k in range(3)]
+        hi = [max(p[k] for p in points) for k in range(3)]
+        hood = (len(component) > 300 and lo[0] < -.6 and hi[0] > .6
+                and lo[1] < -2.1 and -1.0 < hi[1] < -.7
+                and lo[2] > .49 and .85 < hi[2] < 1.03)
+        bumper = (len(component) > 300 and lo[1] < -2.15
+                  and hi[1] < -1.7 and hi[2] < .56)
+        if (kind == 'hood' and hood) or (kind == 'bumper' and bumper):
+            selected.update(component)
+    return {p.index for p in mesh.polygons if all(vi in selected for vi in p.vertices)}
+
+
+def _fragment(obj, faces, name, parent):
+    if not faces:
+        return None
+    result = obj.copy()
+    result.data = obj.data.copy()
+    result.name = name
+    bpy.context.scene.collection.objects.link(result)
+    bm = bmesh.new()
+    bm.from_mesh(result.data)
+    bm.faces.ensure_lookup_table()
+    remove = [face for face in bm.faces if face.index not in faces]
+    if remove:
+        bmesh.ops.delete(bm, geom=remove, context='FACES')
+    loose = [v for v in bm.verts if not v.link_faces]
+    if loose:
+        bmesh.ops.delete(bm, geom=loose, context='VERTS')
+    bm.to_mesh(result.data)
+    bm.free()
+    # Bake only the existing source transform; each piece then gets a clean
+    # local pivot. No silhouette replacement or card/image proxy is used.
+    result.data.transform(obj.matrix_world)
+    result.data.update()
+    result.parent = parent
+    result.matrix_parent_inverse = Matrix.Identity(4)
+    result.matrix_basis = Matrix.Identity(4)
+    result['asset_source'] = SOURCE_URL
+    result['asset_author'] = AUTHOR
+    result['asset_license'] = 'CC-BY-4.0'
+    result['asset_source_sha256'] = ASSET_SHA256
+    result['derivation'] = 'Selected original E46 geometry for observed detached crash debris'
+    return result
+
+
+def _recenter(piece):
+    meshes = [obj for obj in piece.children if obj.type == 'MESH']
+    points = [v.co.copy() for obj in meshes for v in obj.data.vertices]
+    if not points:
+        raise RuntimeError('Missing actual source geometry for ' + piece.name)
+    lo = Vector([min(p[k] for p in points) for k in range(3)])
+    hi = Vector([max(p[k] for p in points) for k in range(3)])
+    center = (lo + hi) * .5
+    for obj in meshes:
+        obj.data.transform(Matrix.Translation(-center))
+        obj.data.update()
+    piece['original_source_center'] = list(center)
+    piece['source_dimensions'] = list(hi-lo)
+
+
+def _mat(name, color, roughness=.6, metallic=0):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    shader = mat.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value = (*color,1)
+    shader.inputs['Roughness'].default_value = roughness
+    shader.inputs['Metallic'].default_value = metallic
+    return mat
+
+
+def _plate_rect(name, width, height, z, material, parent):
+    mesh = bpy.data.meshes.new(name+' mesh')
+    mesh.from_pydata([(-width/2,-height/2,z),(width/2,-height/2,z),
+                      (width/2,height/2,z),(-width/2,height/2,z)],[],[(0,1,2,3)])
+    mesh.materials.append(material)
+    mesh.update()
+    obj = bpy.data.objects.new(name,mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.parent = parent
+    return obj
+
+
+def _make_plate(parent):
+    piece = _empty('V01_CRASH_plate', parent)
+    border = _mat('V01 crash plate dark frame',(.018,.019,.022),.48,.25)
+    white = _mat('V01 crash plate weathered white',(.58,.59,.55),.61)
+    blue = _mat('V01 crash plate blue band',(.015,.035,.14),.55)
+    black = _mat('V01 crash plate characters',(.008,.009,.011),.6)
+    base = _plate_rect('V01 authored plate frame',.53,.115,0,border,piece)
+    solid = base.modifiers.new('Thin plate edge','SOLIDIFY')
+    solid.thickness = .003
+    _plate_rect('V01 authored plate face',.508,.095,.002,white,piece)
+    band = _plate_rect('V01 authored plate blue top band',.508,.019,.003,blue,piece)
+    band.location.y = .038
+    data = bpy.data.curves.new('V01 provisional plate lettering','FONT')
+    data.body = 'LUCAN 3D'
+    data.align_x = 'CENTER'
+    data.align_y = 'CENTER'
+    data.size = .056
+    font_path = Path(__file__).resolve().parents[2] / 'shared' / 'fonts' / 'Montserrat_700Bold.ttf'
+    if font_path.is_file():
+        data.font = bpy.data.fonts.load(str(font_path),check_existing=True)
+    data.materials.append(black)
+    text = bpy.data.objects.new('V01 provisional plate text',data)
+    bpy.context.scene.collection.objects.link(text)
+    text.parent = piece
+    text.location = (0,-.010,.004)
+    bpy.context.view_layer.update()
+    if text.dimensions.x > .435:
+        factor = .435/text.dimensions.x
+        text.scale.x = factor
+    piece['source'] = 'Authored geometry and text; original E46 GLB contains no plate'
+    piece['text_status'] = 'PROVISIONAL_LUCAN_3D; rear F515 clearer, possible thin I remains uncertain'
+    return piece
+
+
+def _pose_at(name, frame):
+    keys = POSES[name]
+    if frame <= keys[0][0]:
+        return Vector(keys[0][1]), Euler(tuple(math.radians(v) for v in keys[0][2]),'XYZ')
+    if frame >= keys[-1][0]:
+        return Vector(keys[-1][1]), Euler(tuple(math.radians(v) for v in keys[-1][2]),'XYZ')
+    for a,b in zip(keys,keys[1:]):
+        if a[0] <= frame <= b[0]:
+            t = (frame-a[0])/(b[0]-a[0])
+            position = Vector(a[1]).lerp(Vector(b[1]),t)
+            # Authored unwrapped angles preserve visible spinning between keys.
+            rotation = Euler(tuple(math.radians(x+(y-x)*t) for x,y in zip(a[2],b[2])),'XYZ')
+            return position,rotation
+    raise RuntimeError('Unreachable debris pose interval')
+
+
+def _floor_height(piece):
+    rotation = piece.rotation_euler.to_matrix()
+    points = [rotation @ v.co for obj in piece.children if obj.type=='MESH'
+              for v in obj.data.vertices]
+    return min((p.z for p in points),default=0)
+
+
+def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
+    """Return root/pieces/anchors/diagnostics, evaluated independently by frame.
+
+    origin is the background crash/landing anchor from the city environment;
+    its Z is the local pavement plane. +X is screen right for the S24 camera.
+    No pieces are created before F568. Dust/flash belong to the environment.
+    """
+    root = _empty('V01_CRASH_DEBRIS_ROOT')
+    root.location = origin
+    root.rotation_euler.z = float(yaw)
+    root['frame_independent'] = True
+    root['source_asset_sha256'] = ASSET_SHA256
+    root['reference_frames'] = list(REFERENCE_FRAMES)
+    diagnostics = {'status':'EXTRACTED_SOURCE_GEOMETRY_PENDING_FINAL_CAMERA_QA',
+                   'frame':int(frame),'origin':list(origin),'yaw':float(yaw),
+                   'intact_car_rendered':False,'simulation':'none; deterministic source-frame poses',
+                   'two_wheels_evidence':'Both visible simultaneously in native F582',
+                   'plate_text_status':'PROVISIONAL_LUCAN_3D; F515 supports blue horizontal top band and ending 3D',
+                   'red_panel_support':'Observed elevated strip at F606; hedge contact inferred',
+                   'pieces':{}}
+    if frame < 568:
+        return {'root':root,'pieces':{},'anchors':{},'diagnostics':diagnostics}
+
+    source = build_vehicle(state='clean')
+    pieces = {name:_empty('V01_CRASH_'+name,root)
+              for name in ('front_assembly','red_bumper_panel','wheel_airborne','wheel_foreground')}
+    for obj in source['objects']:
+        if obj.type != 'MESH':
+            continue
+        source_part = obj.get('sourcePart','')
+        if any(_source_name(m)=='Car_Paint_-_All_Colors' for m in obj.data.materials):
+            for kind,key in [('hood','front_assembly'),('bumper','red_bumper_panel')]:
+                _fragment(obj,_painted_island_faces(obj,kind),'V01_CRASH_'+kind+'_source',pieces[key])
+        elif any(token in source_part for token in
+                 ('/front-grill','/headlight','/angel-eyes','/glass-side-front','/front-bumper-grill')):
+            selected = set()
+            for poly in obj.data.polygons:
+                points = [obj.matrix_world @ obj.data.vertices[vi].co for vi in poly.vertices]
+                center = sum(points,Vector())/len(points)
+                if center.y < -1.65 and .48 < center.z < .95:
+                    selected.add(poly.index)
+            _fragment(obj,selected,'V01_CRASH_front_'+obj.name,pieces['front_assembly'])
+    for key,physical in [('wheel_airborne','front_left'),('wheel_foreground','rear_left')]:
+        obj = source['wheels'][physical]['spin']
+        rolling = {i for i,slot in enumerate(obj.material_slots)
+                   if slot.material and (_source_name(slot.material)=='tire-low'
+                                         or slot.material.get('vehicle_component')=='rim')}
+        selected = {p.index for p in obj.data.polygons if p.material_index in rolling}
+        _fragment(obj,selected,'V01_CRASH_'+key+'_source',pieces[key])
+    for piece in pieces.values():
+        _recenter(piece)
+    pieces['plate'] = _make_plate(root)
+
+    # Broken light assemblies remain physical reflective lenses, not glowing.
+    for piece in pieces.values():
+        for obj in piece.children:
+            if obj.type!='MESH':
+                continue
+            for material in obj.data.materials:
+                if material and material.use_nodes:
+                    for node in material.node_tree.nodes:
+                        if node.type=='BSDF_PRINCIPLED' and node.inputs.get('Emission Strength'):
+                            node.inputs['Emission Strength'].default_value = 0
+    # Every original intact source object is removed from the scene; only the
+    # separately parented extracted pieces above remain.
+    for obj in list(source['root'].children_recursive):
+        bpy.data.objects.remove(obj,do_unlink=True)
+    bpy.data.objects.remove(source['root'],do_unlink=True)
+
+    anchors = {}
+    for key,piece in pieces.items():
+        position,rotation = _pose_at(key,frame)
+        piece.rotation_euler = rotation
+        if key=='front_assembly' and frame>=602:
+            position.z = max(position.z,-_floor_height(piece)+.008)
+        piece.location = position
+        visible = frame >= POSES[key][0][0]
+        if key=='wheel_foreground' and frame>590:
+            visible = False
+        for obj in piece.children_recursive:
+            obj.hide_render = not visible
+        anchor = _empty('V01_CRASH_ANCHOR_'+key,root)
+        anchor.location = position
+        anchors[key] = anchor
+        meshes = [obj for obj in piece.children if obj.type=='MESH']
+        vertices = sum(len(obj.data.vertices) for obj in meshes)
+        faces = sum(len(obj.data.polygons) for obj in meshes)
+        signature = hashlib.sha256(b''.join(struct.pack('<3f',*v.co)
+                                           for obj in meshes for v in obj.data.vertices)).hexdigest()
+        diagnostics['pieces'][key] = {'visible':visible,'position':list(position),
+            'rotation_xyz_radians':list(rotation),'vertices':vertices,'faces':faces,
+            'mesh_names':[obj.name for obj in meshes],'geometry_sha256':signature,
+            'source_dimensions':list(piece.get('source_dimensions',(.53,.115,.003)))}
+    root['debris_diagnostics_json'] = json.dumps(diagnostics,sort_keys=True)
+    bpy.context.view_layer.update()
+    return {'root':root,'pieces':pieces,'anchors':anchors,'diagnostics':diagnostics}

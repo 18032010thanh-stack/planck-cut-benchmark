@@ -286,6 +286,109 @@ def _separate_headlamp_lens(obj):
     return count
 
 
+def _add_source_roof_lining(source, root):
+    """Opaque cabin lining derived only from the original curved roof island.
+
+    R02 F410's exterior viewpoint exposed the windscreen; it did not prove a
+    transparent body. GLB audit separately confirms no broad interior lining.
+    This derived surface stays below/inside the existing roof, with one small
+    front header visible in the reference. Exterior source geometry is intact.
+    """
+    mesh = source.data
+    source_hash_before = _position_hash(mesh)
+    adjacency = [set() for _ in mesh.vertices]
+    for edge in mesh.edges:
+        a, b = edge.vertices
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    roof, seen = set(), set()
+    for start in range(len(mesh.vertices)):
+        if start in seen:
+            continue
+        stack, component = [start], []
+        seen.add(start)
+        while stack:
+            vi = stack.pop()
+            component.append(vi)
+            for other in adjacency[vi]:
+                if other not in seen:
+                    seen.add(other)
+                    stack.append(other)
+        points = [source.matrix_world @ mesh.vertices[vi].co for vi in component]
+        lo = [min(p[k] for p in points) for k in range(3)]
+        hi = [max(p[k] for p in points) for k in range(3)]
+        if (len(component)>100 and lo[0]<-.45 and hi[0]>.45
+                and lo[1]<-.20 and hi[1]>.90 and lo[2]>1.24 and hi[2]<1.40):
+            roof.update(component)
+    if not roof:
+        raise RuntimeError('Cannot identify original E46 roof for interior lining')
+    lining = source.copy()
+    lining.data = mesh.copy()
+    lining.name = 'V01_E46_DERIVED_ROOF_LINING'
+    bpy.context.scene.collection.objects.link(lining)
+    bm = bmesh.new()
+    bm.from_mesh(lining.data)
+    remove = [vert for vert in bm.verts if vert.index not in roof]
+    bmesh.ops.delete(bm,geom=remove,context='VERTS')
+    bm.to_mesh(lining.data)
+    bm.free()
+    lining.data.transform(source.matrix_world)
+    for vertex in lining.data.vertices:
+        vertex.co.x *= .96
+        vertex.co.z -= .032
+    lining.data.update()
+    lining.parent = root
+    lining.matrix_parent_inverse.identity()
+    lining.matrix_basis.identity()
+    mat = bpy.data.materials.new('V01_OPAQUE_CHARCOAL_HEADLINER')
+    _set(mat,'Base Color',(.055,.052,.048,1))
+    _set(mat,'Metallic',0)
+    _set(mat,'Roughness',.92)
+    _set(mat,'Specular IOR Level',.14)
+    _set(mat,'Coat Weight',0)
+    _set(mat,'Transmission Weight',0)
+    _set(mat,'Alpha',1)
+    mat.use_backface_culling = False
+    lining.data.materials.clear()
+    lining.data.materials.append(mat)
+    for poly in lining.data.polygons:
+        poly.material_index = 0
+    lining['asset_source'] = SOURCE_URL
+    lining['asset_author'] = AUTHOR
+    lining['asset_license'] = 'CC-BY-4.0'
+    lining['derivation'] = 'Original roof island inset 32mm, width reduced 4%, opaque matte cabin material; outer body unchanged'
+
+    # Small rounded front header beneath the source roof's leading edge.
+    sx, sy, sz = .49,.075,.028
+    header_mesh = bpy.data.meshes.new('V01_INTERIOR_FRONT_HEADER_MESH')
+    header_mesh.from_pydata([(-sx,-sy,-sz),(sx,-sy,-sz),(sx,sy,-sz),(-sx,sy,-sz),
+                             (-sx,-sy,sz),(sx,-sy,sz),(sx,sy,sz),(-sx,sy,sz)],[],
+                            [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),
+                             (2,3,7,6),(3,0,4,7)])
+    header_mesh.materials.append(mat)
+    header_mesh.update()
+    header = bpy.data.objects.new('V01_INTERIOR_FRONT_HEADER',header_mesh)
+    bpy.context.scene.collection.objects.link(header)
+    header.parent = root
+    header.location = (0,-.195,1.252)
+    bevel = header.modifiers.new('Padded header edge','BEVEL')
+    bevel.width = .019
+    bevel.segments = 3
+    header['derivation'] = 'Authored visible padded header inside original roof envelope; no exterior replacement'
+    points = [v.co for v in lining.data.vertices]
+    if source_hash_before != _position_hash(source.data):
+        raise RuntimeError('Derived roof lining changed original exterior geometry')
+    record = {'source_roof_vertices':len(roof),'lining_vertices':len(lining.data.vertices),
+              'lining_faces':len(lining.data.polygons),'lining_position_sha256':_position_hash(lining.data),
+              'lining_car_local_bounds':[[min(p[k] for p in points) for k in range(3)],
+                                         [max(p[k] for p in points) for k in range(3)]],
+              'source_roof_position_sha256_unchanged':source_hash_before,
+              'header_car_local_center':list(header.location),
+              'opacity':1.0,'transmission':0.0,
+              'status':'DERIVED_INTERIOR_PENDING_CORRECTED_CAMERA_QA'}
+    return [lining,header],record
+
+
 def _paint(mat, state):
     _set(mat, 'Base Color', (0.62, 0.006, 0.008, 1), unlink=True)
     _set(mat, 'Metallic', 0.36)
@@ -743,6 +846,7 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
     diagnostics = {'schema': 'E46_CANARY_R02', 'state': state,
                    'source_sha256': digest, 'wheel_winding': [],
                    'panel_normals': [], 'headlamp_cover_faces': 0,
+                   'interior_lining': [],
                    'motion_status': 'AXES_REPORTED_PENDING_ACTUAL_MOTION_QA'}
     for mat in materials:
         name = _source_material_name(mat)
@@ -773,6 +877,7 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
         elif name == 'Glass-clear':
             _set(mat, 'Emission Color', (1.0, 0.76, 0.32, 1))
             _set(mat, 'Emission Strength', 3.0 if state == 'clean' else 0)
+    interior_additions = []
     for obj in imported:
         if obj.type != 'MESH':
             continue
@@ -785,6 +890,10 @@ def build_vehicle(location=(0, 0, 0), yaw=0, state='clean',
             diagnostics['panel_normals'].append(_repair_visible_panel_normals(obj))
             if state == 'dirty':
                 _damage_painted_body(obj)
+            additions,lining_record = _add_source_roof_lining(obj,root)
+            interior_additions.extend(additions)
+            diagnostics['interior_lining'].append(lining_record)
+    imported.extend(interior_additions)
     wheels = {}
     for physical, native in [('front_left', 'front-right'),
                              ('front_right', 'front-left'),

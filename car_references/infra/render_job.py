@@ -67,7 +67,7 @@ def png_info(path: Path) -> dict:
 
 
 DRIVER = r'''"""Generated immutable per-job Blender driver; execution restricted to GitHub."""
-import hashlib, importlib, json, math, os, re, sys, time
+import hashlib, importlib, json, math, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 import bpy
 
@@ -83,6 +83,7 @@ output = Path(config['output'])
 records_path = output / 'receipts' / 'frame_records.json'
 records = []
 saved_keys = set()
+title_cache = {}
 
 def sha(path):
     h = hashlib.sha256()
@@ -227,6 +228,64 @@ def render_auxiliary(scene, frame):
     print('CAR_REFERENCE_AUXILIARY ' + json.dumps({'frame': frame, 'render_seconds': record['render_seconds'], 'file': record['file']}), flush=True)
     return record
 
+def prepare_title(scene):
+    """Keep title art outside scene DOF, AgX grading and black-dip exposure."""
+    hidden = []
+    for ob in scene.objects:
+        if ob.type != 'CAMERA' and ob.name.startswith(('Title yellow', 'Reference title')):
+            ob.hide_render = True
+            hidden.append(ob.name)
+    text = scene.get('title_text')
+    if not isinstance(text, str) or not text.strip():
+        scene['sharp_title_overlay_visible'] = False
+        return {'visible': False, 'hidden_legacy_title_objects': hidden,
+                'rendered_now': False, 'render_seconds_this_frame': 0}
+    if shutil.which('ffmpeg') is None:
+        raise RuntimeError('Sharp native title finishing requires FFmpeg on the GitHub runner')
+    producer = importlib.import_module('car_references.video01.overlay')
+    identity = producer.producer_identity()
+    key = hashlib.sha256(json.dumps({'text': text, 'width': request['width'], 'height': request['height'],
+                                    'producer': identity}, sort_keys=True).encode()).hexdigest()
+    rendered_now = key not in title_cache
+    if rendered_now:
+        path = output / 'receipts' / 'overlays' / ('title_' + key[:20] + '.png')
+        proof = producer.render_title_overlay(text, request['width'], request['height'], path,
+                                              threads=request['threads'])
+        title_cache[key] = {**proof, 'file': str(path.relative_to(output)),
+                            'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT']}
+        print('CAR_REFERENCE_TITLE ' + json.dumps({'file': str(path.relative_to(output)),
+              'render_seconds': proof['render_seconds'], 'sha256': proof['sha256']}), flush=True)
+    proof = title_cache[key]
+    if not (output / proof['file']).is_file() or sha(output / proof['file']) != proof['sha256']:
+        raise RuntimeError('Cached native title image is missing or changed')
+    scene['sharp_title_overlay_visible'] = True
+    scene['sharp_title_overlay_producer'] = identity['module']
+    scene['sharp_title_overlay_module_sha256'] = identity['module_sha256']
+    scene['sharp_title_overlay_png_sha256'] = proof['sha256']
+    scene['native_snapshot_finishing'] = 'Main beauty requires native title overlay producer and FFmpeg RGB composition after display transform'
+    return {'visible': True, **proof, 'hidden_legacy_title_objects': hidden, 'rendered_now': rendered_now,
+            'render_seconds_this_frame': proof['render_seconds'] if rendered_now else 0}
+
+def composite_title(png, title):
+    raw_hash = sha(png)
+    if not title['visible']:
+        return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': raw_hash,
+                'composite_seconds': 0, 'status': 'TITLE_ABSENT_BY_SCENE_DECLARATION'}
+    start = time.monotonic()
+    overlay_path = output / title['file']
+    temporary = png.with_name(png.stem + '.title-composite.png')
+    command = ['ffmpeg', '-v', 'error', '-y', '-i', str(png), '-i', str(overlay_path),
+               '-filter_complex', '[0:v][1:v]overlay=0:0:format=rgb:alpha=straight[finished]',
+               '-map', '[finished]', '-frames:v', '1', '-pix_fmt', 'rgb24', '-c:v', 'png',
+               '-threads', '1', str(temporary)]
+    completed = subprocess.run(command, capture_output=True, text=True)
+    if completed.returncode or not temporary.is_file():
+        raise RuntimeError('Native title RGB finishing failed: ' + completed.stderr[-3000:])
+    os.replace(temporary, png)
+    return {**title, 'raw_beauty_sha256': raw_hash, 'final_png_sha256': sha(png),
+            'composite_seconds': round(time.monotonic()-start, 3),
+            'status': 'OWN_NATIVE_TITLE_COMPOSITED_AFTER_DISPLAY_TRANSFORM_NOT_VISUAL_PASS'}
+
 for frame in config['frames']:
     start = time.monotonic()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -259,6 +318,7 @@ for frame in config['frames']:
     scene['car_reference_stage'] = request['stage']
     scene['quality_gate'] = 'ENVIRONMENT_RENDER_NOT_VISUAL_ACCEPTANCE'
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
+    title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame)
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
     blend_record = None
@@ -281,17 +341,20 @@ for frame in config['frames']:
         blend_record = {'file': target.name, 'sha256': blend_sha, 'bytes': target.stat().st_size,
                         'state_sha256': before, 'resources_before_save': packed_before,
                         'resources_after_reopen': packed_after,
-                        'status': 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'}
+                        'status': 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF',
+                        'finishing': 'Native title overlay and FFmpeg RGB composition required' if title_record['visible'] else 'No title overlay declared'}
         saved_keys.add(shot)
     png = output / 'frames' / ('frame_%06d.png' % frame)
     scene.render.filepath = str(png)
     render_start = time.monotonic()
     bpy.ops.render.render(write_still=True)
+    beauty_render_seconds = time.monotonic()-render_start
     if not png.is_file() or not png.stat().st_size:
         raise RuntimeError('Blender did not write the requested PNG')
+    title_record = composite_title(png, title_record)
     record = {'frame_zero_based': frame, 'blender_frame': scene.frame_current, 'file': png.name,
               'sha256': sha(png), 'bytes': png.stat().st_size, 'shot': shot,
-              'render_seconds': round(time.monotonic()-render_start, 3),
+              'render_seconds': round(beauty_render_seconds, 3),
               'total_seconds': round(time.monotonic()-start, 3),
               'camera': camera_state(scene), 'objects': len(scene.objects),
               'fps': scene.render.fps / scene.render.fps_base,
@@ -300,6 +363,9 @@ for frame in config['frames']:
               'builder_metadata': metadata, 'scene_snapshot': blend_record,
               'auxiliary': auxiliary_record,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
+              'title_overlay': title_record,
+              'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
+              'title_composite_seconds': title_record['composite_seconds'],
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
     records.append(record)
     records_path.write_text(json.dumps(records, indent=2, allow_nan=False) + '\n')
@@ -374,6 +440,9 @@ def main() -> None:
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(source, destination)
             (credits / "ATTRIBUTIONS.txt").write_text("\n".join(attribution_lines) + "\n")
+            title_license = ROOT / "shared/fonts/LuckiestGuy-LICENSE.txt"
+            if title_license.is_file():
+                shutil.copy2(title_license, credits / title_license.name)
         config = {"root": str(ROOT), "output": str(output), "builder_module": plan["builder_module"],
                   "request": request, "frames": job["frames"], "plan_id": plan["plan_id"], "git_sha": plan["git_sha"]}
         config_path = output / "receipts" / "driver_config.json"
@@ -417,7 +486,25 @@ def main() -> None:
                 receipt["frames"].append({"frame_zero_based": frame, "file": path.name, **info,
                                           "render_seconds": record["render_seconds"], "samples": record["samples"],
                                           "fps": record["fps"], "shot": record["shot"],
-                                          "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0)})
+                                          "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
+                                          "title_overlay_render_seconds": record.get("title_overlay_render_seconds", 0),
+                                          "title_composite_seconds": record.get("title_composite_seconds", 0),
+                                          "raw_beauty_sha256": record.get("title_overlay", {}).get("raw_beauty_sha256")})
+                title = record.get("title_overlay")
+                if title and title.get("visible"):
+                    title_path = (output / title["file"]).resolve()
+                    if not title_path.is_relative_to(output):
+                        raise ValueError("Title overlay path leaves this job")
+                    title_info = png_info(title_path)
+                    if (title_info["width"], title_info["height"], title_info["channels"]) != (request["width"], request["height"], 4):
+                        raise ValueError("Title overlay is not a matching transparent RGBA image")
+                    if title_info["sha256"] != title["sha256"] or title["final_png_sha256"] != info["sha256"]:
+                        raise ValueError("Native title overlay or composited frame identity changed")
+                    existing = {value["file"] for value in receipt.get("title_overlay_files", [])}
+                    if title["file"] not in existing:
+                        receipt.setdefault("title_overlay_files", []).append({"file": title["file"], **title_info,
+                            "module_sha256": title["module_sha256"], "font_sha256": title["font_sha256"],
+                            "render_seconds": title["render_seconds"], "provenance": title["provenance"]})
                 auxiliary = record.get("auxiliary")
                 if auxiliary:
                     auxiliary_path = (output / auxiliary["file"]).resolve()

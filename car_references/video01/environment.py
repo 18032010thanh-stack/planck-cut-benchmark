@@ -15,6 +15,8 @@ from mathutils import Vector
 
 from . import common
 from .vehicle import build_vehicle, set_detached_wheel_motion
+from .currency import build_banknote_material, NOTE_ASPECT_RATIO
+from .crash_debris import build_crash_debris
 
 FPS = 24
 FRAME_COUNT = 623
@@ -155,28 +157,13 @@ def _camera_plane(cam,name,distance,color,emission=1):
 
 
 def _banknote_material():
-    # Authored physical line/oval motif, not a downloaded or reference texture.
-    material=common.mat('V01 authored grayscale note paper',(.32,.36,.32),.85)
-    nodes,links=material.node_tree.nodes,material.node_tree.links
-    p=nodes.get('Principled BSDF')
-    tex=nodes.new('ShaderNodeTexCoord')
-    sep=nodes.new('ShaderNodeSeparateXYZ');links.new(tex.outputs['UV'],sep.inputs[0])
-    wave=nodes.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='X'
-    wave.inputs['Scale'].default_value=39;wave.inputs['Distortion'].default_value=3
-    links.new(tex.outputs['UV'],wave.inputs['Vector'])
-    ramp=nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color=(.11,.14,.115,1)
-    ramp.color_ramp.elements[1].color=(.60,.64,.58,1)
-    links.new(wave.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs['Color'],p.inputs['Base Color'])
-    material['provenance']='Original Blender procedural motif; no reference pixels'
-    material['quality_status']='CANDIDATE_NOT_REFERENCE_MATCHED_CURRENCY'
-    return material
+    return build_banknote_material()
 
 
 def _money_burst(cam, frame):
-    if not 382 <= frame <= 402:
+    if not 383 <= frame <= 402:
         return []
-    age=(frame-382)/20.
+    age=(frame-383)/19.
     material=_banknote_material()
     rng=random.Random(382553)
     result=[]
@@ -192,7 +179,7 @@ def _money_burst(cam, frame):
         u=.5+math.cos(angle)*radial*.67
         v=.48+math.sin(angle)*radial*1.05+.18*p*p
         scale=(.035+.17*p)*rng.uniform(.7,1.35)
-        note_w=scale*width;note_h=note_w*.44
+        note_w=scale*width;note_h=note_w/NOTE_ASPECT_RATIO
         vertices=[];faces=[]
         for j in range(5):
             x=(j/4-.5)*note_w
@@ -288,6 +275,9 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         if shot in {7,18}:
             camera_location=_add(camera_location,(.025*math.sin(u*math.pi*2),0,.015*math.sin(u*math.pi)))
             roll=.006*math.sin(u*math.pi*2)
+            lens=52
+        elif shot==17 and frame>=355:
+            lens=_lerp(41,52,_clamp((frame-354)/4))
     elif shot==6:
         camera_location=(-2.25,-4.85,1.52);target=(-2.0,-3.2,1.47);lens=57;focus=1.68
     elif shot==8:
@@ -329,30 +319,46 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         position=(-.90,0,0)
         camera_location=(.2,5.9,1.10);target=(.2,0,1.30);lens=43
     elif shot==19:
-        camera_location=(-.57,-1.02,1.18);target=(.36,-.02,1.02);lens=24
+        # R02 was in front of the windshield.  At passenger x=-.5, the
+        # source glass is around y=-.53,z=1.14.  This moves the camera into
+        # the cabin instead of looking through reflective exterior glass.
+        camera_location=(-.48,-.50,1.09);target=(.36,-.15,1.01);lens=24
     elif shot==20:
         camera_location=(4.2,-2.28,2.08);target=(.55,-.12,1.16);lens=41
     elif shot==21:
-        camera_location=(-.16,-.91,1.17);target=(.62,-.02,1.10);lens=28
+        # Lower inside-cabin close-up: owner seen through the far window,
+        # roof/header above, steering rim at the right edge (F466 evidence).
+        camera_location=(-.35,-.20,.95);target=(2.1,-.20,1.58);lens=28
     elif shot==22:
         moving=_ease((frame-490)/9)
         travel=.72*moving
         position=(0,-travel,0);spin=travel/.3208
-        camera_location=(3.8,-.05-.34*moving,1.32);target=(.10,-.15-.34*moving,1.15);lens=44
+        camera_location=(3.35,-.04-.34*moving,1.25);target=(.10,-.12-.34*moving,1.02);lens=44
     elif shot==23:
-        travel=.72+17*u*u
-        position=(-.12*math.sin(u*math.pi),-travel,0)
-        yaw=-.09*math.sin(u*math.pi);spin=travel/.3208;steer=-.045*math.sin(u*math.pi)
-        camera_location=(4.1,5.8,1.85);target=(.9,-8.4,1.45);lens=32
+        # Observed departure is a broad slide out into the road, not a
+        # straight forward move.  Directly authored yaw intentionally leads
+        # the path during the tire-smoke moment; no physical sim is assumed.
+        travel=.72+35*u*u
+        position=(-7.5*_ease(u),-travel,0)
+        yaw=-1.22*math.sin(u*math.pi);spin=travel/.3208;steer=-.22*math.sin(u*math.pi)
+        camera_location=(2.65,3.45,2.30);target=(-4.2,-14,1.10);lens=32
         smoke.append((_point_with_car((0,1.35,.07),position,yaw),u,1.2))
         smoke.append(((.5,-1.2,.07),u,.9*(1-.40*u)))
     elif shot==24:
-        reaction=tuple(location_data.get('seller_reaction_stand',(6.0,2.0,.17)))
-        camera_location=_add(reaction,(0,-6.1+1.15*u,1.45));target=_add(reaction,(0,0,1.25));lens=43
-        strength=max(0,1.15-1.65*u)
+        reaction=tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))
+        camera_location=_add(reaction,(0,-3.70+.55*u,1.45));target=_add(reaction,(0,0,1.35));lens=43
+        # Departure haze builds before the actual crash flash around F570.
+        # Afterward dust and licensed detached mesh parts remain in the shot.
+        if frame<=558:
+            strength=_lerp(.20,1.12,_clamp((frame-534)/24))
+        else:
+            strength=_lerp(1.12,.14,_clamp((frame-558)/42))
         if strength:
-            smoke.append(((reaction[0]-2.2,reaction[1]-1.6,.1),u,strength))
-        scene.view_settings.exposure=.40*math.exp(-((u-.30)/.16)**2)
+            smoke.append(((reaction[0]-1.4,reaction[1]-.9,.1),u,strength))
+        if frame>=568:
+            smoke.append((_add(tuple(location_data.get('crash_origin',(2.1,3.2,.14))),
+                               (0,.5,.08)),_clamp((frame-568)/54),.55))
+        scene.view_settings.exposure=3.2*math.exp(-((frame-570)/2.15)**2)
 
     vehicle=build_vehicle(position,yaw,state,spin,steer) if state else None
     if vehicle:
@@ -377,8 +383,19 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     if shot==23:
         rubber=common.mat('Reference departure skid rubber',(.018,.019,.018),.95)
         for x in [-.74,.74]:
-            common.path_curve('Departure tire trace',[(x,1.15,.008),(x,-4,.008),
-                 (x-.12,-min(16,.72+17*u*u),.008)],.027,rubber)
+            points=[]
+            for i in range(18):
+                t=u*i/17
+                path=(-7.5*_ease(t),-(.72+35*t*t),0)
+                points.append(_point_with_car((x,1.25,.008),path,
+                                               -1.22*math.sin(t*math.pi)))
+            if u>0:
+                common.path_curve('Departure tire trace',points,.027,rubber)
+    if shot==24:
+        debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
+        receipt['crash_debris']=debris['diagnostics']
+        extras.update({'crash_'+name:obj for name,obj in debris.get('anchors',{}).items()})
+        receipt['pending_quality_items'].append('crash_flash_piece_trajectory_and_settling_qa')
 
     # Structural placement only: none of these empties render.
     for name,position_extra in [
@@ -390,8 +407,8 @@ def build_scene(frame, width=1080, height=1920, samples=64):
         ('beach_sit',tuple(location_data.get('beach_sit',(1.6,2,0)))),
         ('rear_panel_touch',(.15,1.65,.75)),
         ('seller_stand',tuple(location_data.get('seller_stand',(2.1,-.3,0)))),
-        ('seller_cash',(1.65,-.20,1.07)),
-        ('seller_reaction_stand',tuple(location_data.get('seller_reaction_stand',(6,2,.17)))),
+        ('seller_cash',tuple(location_data.get('seller_cash',(1.72,-.05,1.24)))),
+        ('seller_reaction_stand',tuple(location_data.get('seller_reaction_stand',(2.1,-.3,.14)))),
     ]:
         applies={
             'front_bumper_owner_path':{3,4},'photo_crouch':{5,6,7,17,18},
@@ -412,16 +429,16 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     elif shot==17 and frame>=355:
         phone_info=_phone(cam,u,rise=(frame-354)/4)
     elif shot==18:
-        phone_info=_phone(cam,u,sold=frame>=382)
+        phone_info=_phone(cam,u,sold=frame>=383)
     if phone_info:
         extras['phone_camera']=phone_info['camera']
         extras['phone_hold']=_interaction('phone_hold',(0,-.10,-.55),shot_id,start,end,parent=cam)
         extras['phone_shutter']=_interaction('phone_shutter',(0,-.14,-.54),shot_id,start,end,parent=cam)
         receipt['phone_screen_render']='REQUIRES_SAME_FRAME_BLENDER_AUXILIARY_PASS'
 
-    if 382 <= frame <=402:
+    if 383 <= frame <=402:
         _money_burst(cam,frame)
-        receipt['pending_quality_items'].append('authored_banknote_artwork_reference_match')
+        receipt['pending_quality_items'].append('licensed_banknote_burst_reference_motion_qa')
         if 388 <= frame <=392:
             _camera_plane(cam,'Money transition white field',.51,(1,1,1),1)
         if scene.get('auxiliary_exclude_prefixes'):

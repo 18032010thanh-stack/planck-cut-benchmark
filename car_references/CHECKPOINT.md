@@ -11,7 +11,7 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: COMPLETE_INITIAL_OBSERVATION — 24 shots; 623 frames; 1080×1920; 24 FPS. Camera reconstruction values remain hypotheses until rendered.
-VIDEO_01_ENVIRONMENT: IMPLEMENTATION / R02_REPAIR_CANARY_QUEUED.
+VIDEO_01_ENVIRONMENT: IMPLEMENTATION / R03_BROAD_CANARY_QUEUED.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
 VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED.
@@ -51,3 +51,11 @@ Exact framing, skyline, source-model material and headlights, interior topology/
 6. Three final QA rounds per film, requested final videos/comparisons/contact boards, downloadable independent video/source/asset packages and verified Production Master.
 
 Never infer a quality PASS from workflow success, complete coverage, or inherited checkpoint labels. If two fixes do not improve the same defect, investigate and change method. Only rerender affected frames/scenes/layers.
+
+## Actual R02 result and current repair
+
+Run 49130404169 / attempt1 / commit824863ae93a8ba179c98db112824f208d357ee99 rendered all four F52,F101,F242,F410 successfully. Wheel winding diagnostics report zero remaining opposed faces; original vertex positions preserved. Exact-camera placement and wheel readability improved. Graphics still FAIL: skyline/frame composition, garage architecture, cabin viewpoint and title require fixes. No motion or whole-video gate passed.
+
+R03 adds actual-camera corrections, source-derived headliner, complete phone UI with own-render screen, public-domain banknote scan materials, actual ending crash debris and curb/sidewalk/facade relationships. The final-shot punchline was re-observed: flying wheels and nose/bumper pieces after offscreen collision, not a red bench. Native sharp title rendering and verified assembly tooling are implemented but await GitHub evidence.
+
+R03 request: 19 real scene frames82/101/114/137/166/195/225/242/258/270/285/329/385/410/438/466/483/515/598, 540×960 CPU24, oneframe/job,12parallel. All locations plus title/phone/cabin/debris risks; visual acceptance pending actual artifacts.

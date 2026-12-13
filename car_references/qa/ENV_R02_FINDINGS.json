@@ -1,0 +1,57 @@
+{
+  "stage": "VIDEO_01_ENVIRONMENT",
+  "round": "GRAPHICS_R02_REPAIR_CANARY",
+  "source_commit": "824863ae93a8ba179c98db112824f208d357ee99",
+  "run_id": 49130404169,
+  "run_attempt": 1,
+  "frames": [
+    52,
+    101,
+    242,
+    410
+  ],
+  "technical": "FOUR_RENDERED_PACKED_REOPENED_FRAMES",
+  "visual": "FAIL_REPAIRS_REQUIRED",
+  "motion": "NOT_REVIEWED",
+  "environment_pass": false,
+  "observed_improvements": [
+    "F101 correct front-side orientation and measured placement",
+    "F242 detached wheel position/size and silver rim readable",
+    "Both wheel sides have zero faces contradicting corner normals after repair",
+    "Hood/fender reflected faceting reduced",
+    "F410 infrastructure recovered and first actual interior evidence obtained"
+  ],
+  "remaining": [
+    {
+      "id": "LOOKOUT_COMPOSITION",
+      "cause": "Skyline positions were not reprojected after camera side change; low sun overly darkened camera-facing body",
+      "fix": "Reproject roof landmarks, separate sky lighting/camera exposure and retune sun"
+    },
+    {
+      "id": "GARAGE_ARCHITECTURE",
+      "cause": "4.6m ceiling and noisy pavement wall material disagree with compact plain workshop",
+      "fix": "2.7m ceiling, visible practicals and plain aged plaster"
+    },
+    {
+      "id": "CABIN_CAMERA",
+      "cause": "Camera y=-1.02 is ahead of windscreen; roof source lacks interior lining",
+      "fix": "Move inside y=-.50, derive matte lining from source roof without exterior changes"
+    },
+    {
+      "id": "TITLE_COLOR_DOF",
+      "cause": "World illumination and AgX alter title; DOF scene omits title",
+      "fix": "Separate native Blender Standard/sRGB title pass and RGB composite"
+    },
+    {
+      "id": "UNSAMPLED_SCENES",
+      "cause": "Remaining locations and transitions not yet rendered",
+      "fix": "Next broad risk frame request before motion/full render"
+    },
+    {
+      "id": "ENDING_MISINTERPRETATION",
+      "cause": "Final red background object initially mistaken for bench; actual offscreen crash scatters car pieces",
+      "fix": "Add actual E46 detached parts at observed timestamps; no bench"
+    }
+  ],
+  "evidence": "car-frames/car-receipts artifacts from run49130404169 attempt1; reference frame n matched to render frame n; no similarity score invented"
+}

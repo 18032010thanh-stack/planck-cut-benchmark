@@ -1,0 +1,74 @@
+{
+  "scope": "Video1 money-burst F382-F402; decorative animated currency, not a print reproduction",
+  "status": "SOURCE_VERIFIED_MATERIAL_IMPLEMENTED_PENDING_GITHUB_FRAME_AND_FLIP_QA",
+  "assets": [
+    {
+      "id": "currency_usd1_obverse_2009",
+      "path": "car_references/assets/maps/currency/currency_usd1_obverse_2009.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_obverse,_series_2009.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/US_one_dollar_bill%2C_obverse%2C_series_2009.jpg",
+      "size_bytes": 217715,
+      "resolution": [
+        1216,
+        519
+      ],
+      "sha256": "2f16ecf19b8c86c21512508de6e3bb5d96e47694f874c7e8e19201b61115e46a",
+      "commons_sha1_verified": true,
+      "copyright_status": "Public domain (PD-USGov-money); not CC0",
+      "credit": "U.S. Government currency design; scan uploaded by ESEMES; Wikimedia Commons crop history preserved at source",
+      "license_evidence": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "license_restrictions_metadata": {
+        "value": "currency",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "visual_inspection": "Clear engraving and full rectangular bill; no SPECIMEN overlay or watermark. Reverse includes central ONE and two detailed seal medallions. Slight paper wear and off-white background retained."
+    },
+    {
+      "id": "currency_usd1_reverse_2009",
+      "path": "car_references/assets/maps/currency/currency_usd1_reverse_2009.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:US_one_dollar_bill,_reverse,_series_2009.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/US_one_dollar_bill%2C_reverse%2C_series_2009.jpg",
+      "size_bytes": 411880,
+      "resolution": [
+        1225,
+        523
+      ],
+      "sha256": "afaf28076de72a0fc90f0d7c6182686207dd7c7d0ca8701dc39a74a71f2311db",
+      "commons_sha1_verified": true,
+      "copyright_status": "Public domain (PD-USGov-money); not CC0",
+      "credit": "U.S. Government currency design; scan uploaded by ESEMES; Wikimedia Commons crop history preserved at source",
+      "license_evidence": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "license_restrictions_metadata": {
+        "value": "currency",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "visual_inspection": "Clear engraving and full rectangular bill; no SPECIMEN overlay or watermark. Reverse includes central ONE and two detailed seal medallions. Slight paper wear and off-white background retained."
+    }
+  ],
+  "copyright_redistribution": "Commons identifies both images as public-domain U.S. Government currency artwork; copyright permits reuse/modification/redistribution. Do not label CC0. Metadata distinguishes this from non-copyright currency-image conditions.",
+  "source_evidence_file": "car_references/assets/CURRENCY_COMMONS_IMAGEINFO.json",
+  "official_currency_image_guidance": "https://www.uscurrency.gov/media/currency-image-use",
+  "source_guidance_note": "Official page describes separate conditions for currency illustrations. This record is copyright provenance, not an assertion that all possible currency reproductions are unrestricted. Intended use is monochrome decorative animation as observed in reference.",
+  "production_recommendation": "Use reverse as primary face; apply monochrome conversion in Blender shader so paper engraving remains real scan detail. Keep original image resolution; 1225px width exceeds note size in shot. Obverse is optional only if actual rotation exposes it.",
+  "changes_made": "Original JPEGs unchanged; manifest locks exact hashes and download URLs. Blender shader chooses actual reverse/obverse with Geometry Backfacing, mirrors back U to keep text readable, converts to monochrome, and adds only microscopic paper roughness. No reference-video textures and no generated images.",
+  "material_module": "car_references/video01/currency.py",
+  "dimension_source": "https://www.uscurrency.gov/denominations/1",
+  "physical_note_dimensions": {
+    "length_inches": 6.14,
+    "height_inches": 2.61,
+    "aspect_ratio": 2.3524904214559386,
+    "length_m": 0.15595599999999998,
+    "height_m": 0.06629399999999999,
+    "note": "Official nominal dimensions; scan crop ratios differ slightly. Full scans mapped over this physical paper ratio."
+  }
+}

@@ -103,7 +103,7 @@ jobs:
           path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
           key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
       - name: Install CPU rendering libraries
-        run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
+        run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0 ffmpeg
       - run: bash car_references/infra/setup_blender.sh
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         if: needs.plan.outputs.has_assets == 'true'
