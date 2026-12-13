@@ -278,7 +278,13 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     elif shot==4:
         camera_location=(-2.48,-1.10,1.12);target=(.20,-1.88,1.30);lens=37
     elif shot in {5,7,17,18}:
-        camera_location=(-2.2,-7.1,1.10);target=(0,.12,1.48);lens=41
+        # R01 F101: the negative-X camera mirrored the observed front/side
+        # ordering and put the car ~250 reference pixels too low.  Projecting
+        # the source GLB vertices through the actual portrait gate gives
+        # (263,822)..(948,1178) at 1080x1920 for this correction; reference
+        # silhouette is approximately (240,838)..(956,1170).  The phone shots
+        # photograph this same view and therefore share the corrected camera.
+        camera_location=(3.25,-8.75,.72);target=(-.55,0,.77);lens=41
         if shot in {7,18}:
             camera_location=_add(camera_location,(.025*math.sin(u*math.pi*2),0,.015*math.sin(u*math.pi)))
             roll=.006*math.sin(u*math.pi*2)
@@ -303,7 +309,11 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     elif shot==11:
         camera_location=(-4.65,-5.55,1.43);target=(0,-.05,1.25);lens=35
     elif shot==12:
-        camera_location=(-3.0,-1.18,.76);target=(-.45,-1.24,1.05);lens=35
+        # R01 F242 wheel centre was (915,1624), diameter ~650x675 px.  Using
+        # the known detached-wheel centre/radius, this pose projects it to
+        # (580,990), diameter ~524x536, matching the observed ~530 px wheel.
+        # No mesh scaling or local Blender rendering is used to obtain fit.
+        camera_location=(-3.249,-1.05,.60);target=(-.70,-1.640,.310);lens=35
     elif shot==13:
         progress=_ease(u)
         position=(.38*progress,.5-1.15*progress,0)
@@ -347,6 +357,7 @@ def build_scene(frame, width=1080, height=1920, samples=64):
     vehicle=build_vehicle(position,yaw,state,spin,steer) if state else None
     if vehicle:
         vehicle['root']['shot_id']=shot_id
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     if shot==12 and vehicle:
         # Reference removed wheel lies on the camera-near passenger side (-X).
         # Front points screen-right, so it rolls screen-left toward the arch.

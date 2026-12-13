@@ -299,7 +299,9 @@ def setup_lighting(mode='golden', progress=0):
             elevation=38;color=(1,.94,.8);energy=1.4;angle=elevation
             sky.air_density=2.3;sky.dust_density=3
         else:
-            elevation=17 if mode=='golden' else 38;color=(1,.79,.55);energy=2.7;angle=elevation
+            elevation=8 if mode=='golden' else 38
+            color=(1,.68,.35) if mode=='golden' else (1,.88,.67)
+            energy=3.5 if mode=='golden' else 2.7;angle=elevation
             sky.air_density=1.15;sky.dust_density=1.3
         sky.sun_elevation=math.radians(max(-4,elevation));sky.sun_rotation=math.radians(130)
         sky.sun_intensity=.65;sky.altitude=50
@@ -319,12 +321,16 @@ def setup_lighting(mode='golden', progress=0):
             mix=n.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.22
             l.new(tint.outputs[0],mix.inputs[1]);l.new(sky.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],bg.inputs[0])
         else:l.new(sky.outputs[0],bg.inputs[0])
-        bg.inputs[1].default_value=.42
+        bg.inputs[1].default_value=.28 if mode=='golden' else .42
     sun_data=bpy.data.lights.new('Directional sunlight','SUN');sun_data.energy=energy
     sun_data.color=color;sun_data.angle=math.radians(2.0 if mode=='golden' else 1.0)
     sun=bpy.data.objects.new(sun_data.name,sun_data);scene.collection.objects.link(sun)
-    ray=Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
+    ray=Vector((400,-600,-90)) if mode=='golden' else Vector((.8,-.45,-math.tan(math.radians(max(1,angle)))))
     sun.rotation_euler=ray.to_track_quat('-Z','Y').to_euler()
+    if mode=='golden':
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5,location=(-400,600,90))
+        disc=bpy.context.object;disc.name='Low warm sun disc';disc.visible_shadow=False
+        disc.data.materials.append(mat('Low sun luminous disc',(1,.65,.31),1,emission=12))
     return world
 
 
@@ -361,26 +367,43 @@ def hills():
 
 
 def skyline():
-    # Actual modular buildings for rectangular background masses.
-    for x,y,h in [(-82,135,54),(-65,155,65),(-25,180,80),(9,190,58),(48,172,67),(-120,80,45)]:
+    # R01 showed nearby office blocks swallowing the sky. The source instead
+    # has a distant compact downtown cluster behind the car at F101. Preserve
+    # metre dimensions and move it to its observed angular scale (~0.15H).
+    for x,y,h in [(-320,670,42),(-260,760,49),(-90,760,55),(60,780,40),
+                  (115,690,47),(-600,40,52),(-650,180,65),(-520,-90,44)]:
         import_asset('office-tower',(x,y,0),height=h,yaw=.22)
-    glass=mat('Downtown charcoal glass',(.035,.055,.06),.22,.6)
-    concrete=mat('Downtown stone bands',(.25,.24,.22),.75,.1)
-    # Three cylindrical towers have reference-specific silhouettes; no kit
-    # is deformed into them.  Rings and mullions are physical mesh surfaces.
-    for x,y,h,r in [(-43,138,88,8.2),(-18,156,102,8.5),(5,150,92,7.8)]:
-        cylinder('Downtown circular tower',(x,y,h/2),r,h,glass,48)
-        for z in range(3,int(h),3):cylinder('Downtown floor band',(x,y,z),r+.13,.28,concrete,48)
-        for j in range(24):
-            a=math.tau*j/24
-            box('Downtown vertical mullion',(x+(r+.08)*math.cos(a),y+(r+.08)*math.sin(a),h/2),(.12,.12,h),concrete)
-        cylinder('Downtown rooftop crown',(x,y,h+.7),r*.88,1.4,concrete,48)
+    glass=mat('Downtown charcoal glass',(.023,.026,.025),.32,.35)
+    trim=mat('Downtown pale vertical edges',(.33,.31,.27),.68,.15)
+    # Specific octagonal/slab silhouettes are reconstructed as geometry.
+    for x,y,h,r in [(-164,610,88,13),(-105,650,96,14),(-23,625,92,13.5)]:
+        cylinder('Downtown dark octagonal tower',(x,y,h/2),r,h,glass,8)
+        for j in range(8):
+            a=math.tau*j/8
+            box('Downtown vertical edge',(x+(r+.05)*math.cos(a),y+(r+.05)*math.sin(a),h/2),(.27,.27,h),trim)
+        for z in range(4,int(h),4):cylinder('Subtle downtown floor seam',(x,y,z),r+.01,.07,trim,8)
+        cylinder('Downtown rooftop rim',(x,y,h+.4),r+.3,.8,trim,8)
+    # The lower ochre building under construction is distinct from the dark
+    # towers. Frame, slab edges and crane are real native geometry.
+    ochre=mat('Construction yellow sheeting',(.40,.25,.055),.88)
+    concrete=mat('Distant construction concrete',(.26,.24,.20),.9)
+    x,y=-230,590
+    box('Ochre construction upper wrap',(x,y,49),(26,23,31),ochre)
+    for z in range(4,65,4):box('Exposed construction slab',(x,y,z),(28,25,.6),concrete)
+    for dx in [-12,0,12]:
+        for dy in [-10,10]:box('Construction frame column',(x+dx,y+dy,34),(.7,.7,68),concrete)
+    metal=mat('Distant tower crane',(.31,.30,.24),.7,.25)
+    rod('Crane mast',(x-4,y,65),(x-4,y,83),.25,metal)
+    rod('Crane jib',(x-4,y,81),(x+35,y,81),.22,metal)
 
 
 def parking_lines(xmin=-15,xmax=16,ymin=-16,ymax=28):
     yellow=mat('Worn yellow parking paint',(.57,.35,.055),.9)
-    for x in range(xmin,xmax,3):box('Yellow parking bay line',(x,(ymin+ymax)/2,.004),(.09,ymax-ymin,.006),yellow)
-    for y in range(ymin,ymax+1,6):box('Yellow parking cross line',((xmin+xmax)/2,y,.006),(xmax-xmin,.08,.006),yellow)
+    # Actual parking bays, not an unbroken grid crossing the parked car or
+    # the whole foreground. The car sits between the first two stall lines.
+    for x in range(xmin,xmax,3):
+        for y in [2,16]:box('Yellow parking bay line',(x+1.5,y,.004),(.075,7,.006),yellow)
+    for y in [5.5,19.5]:box('Yellow parking back line',((xmin+xmax)/2,y,.006),(xmax-xmin,.075,.006),yellow)
 
 
 def fence(a,b,height=1.1):
@@ -466,11 +489,12 @@ def garage():
     glow=mat('Warm fluorescent diffuser',(1,.83,.50),.4,emission=3.2)
     for x,y in [(-3,-3),(2,-3),(-3,3),(2,3)]:
         box('Fluorescent ceiling fixture',(x,y,4.35),(.36,2.6,.08),glow,.02)
-        area_light('Garage practical',(x,y,4.23),(x,y,0),210,2.5,(1,.83,.58),.35)
+        area_light('Garage practical',(x,y,4.23),(x,y,0),420,2.5,(1,.88,.63),.35)
     window=mat('Garage window daylight',(.8,.88,1),.2,emission=2)
     box('Small garage rear window',(3.8,8.24,2.65),(2.0,.02,1.2),window)
     for x in [3.1,3.8,4.5]:box('Window mullion',(x,8.20,2.65),(.04,.045,1.2),beam)
     area_light('Rear window fill',(3.8,8,2.65),(0,0,1),120,2,(.75,.82,1))
+    area_light('Garage broad reflected practical',(-2,-2,3.8),(0,0,.8),240,5,(1,.88,.62))
     return {'ground_z':0,'repair_kneel':(1.45,-1.2,0)}
 
 
@@ -564,12 +588,18 @@ def add_title(cam, value):
         return None
     yellow=mat('Reference title yellow',(1,1,.005),.7,emission=1)
     black=mat('Reference title black',(.001,.001,.001),1)
-    _overlay_rect(cam,'Title yellow band',.5,.168,.74,.042,yellow)
+    band=_overlay_rect(cam,'Title yellow band',.5,.170,.74,.047,yellow)
+    width0,height0=_view_dimensions(cam,.12)
+    rounded=band.modifiers.new('Title rounded corners','BEVEL')
+    rounded.width=.047*height0*.14;rounded.segments=5
     width,height=_view_dimensions(cam,.119)
     font=REPO/'shared/fonts/LuckiestGuy-Regular.ttf'
     if not font.exists():
         fonts=list((REPO/'shared/fonts').glob('*.ttf'));font=fonts[0] if fonts else None
     ob=text3d('Reference title',value,(0,0,0),.035*height,black,rotation=(0,0,0),font=font)
+    # Title is flat printed lettering. The previous 1mm text extrusion at a
+    # camera distance of 119mm produced overlapping black sides in R01.
+    ob.data.extrude=0
     ob.parent=cam;ob.location=(0,(.5-.169)*height,-.119);ob.visible_shadow=False
     bpy.context.view_layer.update()
     if ob.dimensions.x>0:ob.scale=(.70*width/ob.dimensions.x,)*3
@@ -606,6 +636,7 @@ def add_phone(cam, source_camera=None, progress=0, sold=False):
     for label,uu,vv,sz in [('SellRaze',.51,.265,.038),('Capture item',.5,.59,.016),('Photo',.46,.778,.012),('Video',.56,.778,.012)]:
         dd=dist-.004;ww,hh=_view_dimensions(cam,dd)
         ob=text3d('Phone UI '+label,label,(0,0,0),sz*hh,mat('Phone UI white',(1,1,1),1,emission=1),rotation=(0,0,0))
+        ob.data.extrude=0
         ob.parent=cam;ob.location=((uu-.5)*ww,(.5-vv)*hh,-dd);ob.visible_shadow=False
     _overlay_rect(cam,'Phone top notch',.5,.223,.18,.019,bezel,dist-.005)
     if sold:

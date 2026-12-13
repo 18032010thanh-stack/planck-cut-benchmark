@@ -88,7 +88,7 @@ def make_plan(request_path: Path) -> dict:
         if path.is_file() and path.suffix in {".py", ".json", ".md"}
         and "__pycache__" not in path.parts and "assets" not in path.relative_to(ROOT / "car_references").parts
     )
-    source_paths += [ROOT / "infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path]
+    source_paths += [ROOT / "car_references/infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path]
     source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
     decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
     decoder_paths += sorted((ROOT / "shared/tools/vendor").glob("*"))
@@ -131,6 +131,12 @@ def main() -> None:
         "asset_cache_key": plan["asset_cache_key"],
         "has_assets": str(bool(plan["asset_count"])).lower(),
         "request_id": plan["request"]["request_id"],
+        # Captured only when this producer job actually executes. A failed
+        # render rerun inherits this output from the earlier successful plan;
+        # its current GITHUB_RUN_ATTEMPT must not rename the old artifact.
+        "plan_artifact_name": "car-plan-{}-{}".format(
+            os.environ.get("GITHUB_RUN_ID", "local"), os.environ.get("GITHUB_RUN_ATTEMPT", "0")
+        ),
     }
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as stream:

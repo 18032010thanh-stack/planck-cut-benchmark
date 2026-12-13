@@ -11,9 +11,9 @@
 ## Current actual state
 
 VIDEO_01_SPECIFICATION: COMPLETE_INITIAL_OBSERVATION — 24 shots; 623 frames; 1080×1920; 24 FPS. Camera reconstruction values remain hypotheses until rendered.
-VIDEO_01_ENVIRONMENT: IMPLEMENTATION / FIRST_CANARY_PENDING.
+VIDEO_01_ENVIRONMENT: IMPLEMENTATION / R02_REPAIR_CANARY_QUEUED.
 VIDEO_01_ENVIRONMENT_PASS: FALSE.
-VIDEO_01_ENV_QA_GRAPHICS: NOT_PASSED.
+VIDEO_01_ENV_QA_GRAPHICS: ROUND1_FAIL_REPAIRS_IN_PROGRESS.
 VIDEO_01_ENV_QA_MOTION: NOT_STARTED.
 VIDEO_01_ENV_QA_FULL_COMPARISON: NOT_STARTED.
 VIDEO_02_SPECIFICATION: NOT_STARTED (ordered gate).
@@ -33,7 +33,9 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 ## Current render request
 
-v01_env_r01_canary_3: F101 exterior hero; F242 bare-metal wheel repair; F410 in-car viewpoint. 540×960, Cycles CPU24, three independent jobs, packed scene save/reopen. No run launched at time of writing.
+v01_env_r01_canary_3: F101 exterior hero; F242 bare-metal wheel repair; F410 in-car viewpoint. 540×960, Cycles CPU24, three independent jobs, packed scene save/reopen. GitHub run 49129442657, attempt1, immutable source commit157dec5ff59f6070688ae8ebb1fb15ffdfe878b6. Actual result: F101 and F242 technically passed and were visually reviewed; both require repairs. F410 did not render: first download403, then partial-rerun plan artifact identity bug. No blind retry; workflow identity repaired before next request. Run URL: https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49129442657 .
+
+R02 request: v01_env_r02_camera_wheels_cabin, F52/F101/F242/F410, same 540×960 CPU24. Corrected measured camera projections, mirrored wheel face winding, targeted panel normals, thin-sheet lamp glass, distant skyline, low warm sun, flat title, partial-rerun artifact identity and verified official Blender mirror fallback. Rendered quality remains unverified until artifacts exist.
 
 ## Known unvalidated risks
 

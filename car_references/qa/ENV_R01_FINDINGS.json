@@ -1,0 +1,63 @@
+{
+  "stage": "VIDEO01_ENVIRONMENT_GRAPHICS",
+  "round": 1,
+  "status": "FAIL_REQUIRES_REPAIR",
+  "run_id": 49129442657,
+  "source_commit": "157dec5ff59f6070688ae8ebb1fb15ffdfe878b6",
+  "frames": [
+    101,
+    242
+  ],
+  "character_regions_excluded": true,
+  "accepted_environment": false,
+  "technical": [
+    {
+      "frame": 101,
+      "status": "TECHNICAL_PASS",
+      "render_seconds": 18.897
+    },
+    {
+      "frame": 242,
+      "status": "TECHNICAL_PASS",
+      "total_seconds": 38.169
+    },
+    {
+      "frame": 410,
+      "status": "NOT_RENDERED",
+      "failure_attempt1": "Blender archive download HTTP403",
+      "failure_attempt2": "plan artifact name used current run_attempt although dependency plan was retained from attempt1"
+    }
+  ],
+  "root_causes": [
+    {
+      "id": "CAMERA_SIDE_AND_FRAMING",
+      "severity": "critical",
+      "evidence": "F101 reference nose left, candidate nose right; F101/F242 car features too large/low in frame",
+      "repair_owner": "video1_reference"
+    },
+    {
+      "id": "MIRRORED_WHEEL_TOPOLOGY",
+      "severity": "critical",
+      "evidence": "Near passenger wheel nearly black; source primitive winding contradicts original normals for 99.57 percent of rim triangles",
+      "repair_owner": "video1_assets"
+    },
+    {
+      "id": "SKYLINE_DISTANCE",
+      "severity": "major",
+      "evidence": "R01 foreground office blocks cover large sky area; reference compact distant tower cluster behind car",
+      "repair_owner": "root"
+    },
+    {
+      "id": "ILLUMINATION_AND_TITLE",
+      "severity": "major",
+      "evidence": "No low warm left sun; garage underlit; title extrusion visible at 119mm camera distance",
+      "repair_owner": "root"
+    },
+    {
+      "id": "PARTIAL_RERUN_PLAN_IDENTITY",
+      "severity": "critical",
+      "evidence": "attempt2 dependent-only rerun requested car-plan-49129442657-2, which does not exist",
+      "repair_owner": "audit_dream_base"
+    }
+  ]
+}
