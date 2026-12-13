@@ -618,7 +618,7 @@ def _fog_material(stage, film):
     if stage=='atom':
         # Actual S1800 has a broad pale field, not a bright central ball.
         # Preserve the early clumpy cloud; mature atoms fill the cage edges.
-        flat=_math(ns,ls,'ADD',.20,_math(ns,ls,'MULTIPLY',falloff,.50))
+        flat=_math(ns,ls,'ADD',.44,_math(ns,ls,'MULTIPLY',falloff,.20))
         uniform=_node(ns,'ShaderNodeMixRGB','ATOM_CLOUD_UNIFORMITY')
         uniform.inputs[0].default_value=0.0
         ls.new(falloff,uniform.inputs[1]);ls.new(flat,uniform.inputs[2]);falloff=uniform.outputs[0]
@@ -707,8 +707,8 @@ def _fog_material(stage, film):
         tint_noise.inputs['Detail'].default_value=2.0
         ls.new(flow.outputs[0],tint_noise.inputs['Vector'])
         tint=_ramp(ns,ls,tint_noise.outputs['Fac'],[
-            (.28,(.19,.20,.38,1)),(.50,(.25,.31,.40,1)),
-            (.72,(.29,.24,.44,1))],'FOAM_BLUE_VIOLET_PALETTE')
+            (.35,(.18,.32,.43,1)),(.48,(.23,.29,.42,1)),
+            (.61,(.29,.23,.46,1))],'FOAM_BLUE_VIOLET_PALETTE')
         ls.new(tint,volume.inputs['Color']);ls.new(tint,volume.inputs['Emission Color'])
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)

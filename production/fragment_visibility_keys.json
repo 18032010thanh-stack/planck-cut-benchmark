@@ -89,9 +89,72 @@
       "visibility_mode": "source_observed_hard_cutoff",
       "source_pose_record_sha256": "6a53f341ff761333771ca2188945b3e475323f5889e4013d9695124bdf782a08",
       "rule_scope": "Only this film and owner; no generic phase/age change."
+    },
+    {
+      "film": "strawberry",
+      "owner_count": 149,
+      "axis": "X",
+      "cut_start_frame": 2380,
+      "cut_end_frame": 2388,
+      "last_visible_source_frame": 2391,
+      "visible_until_frame_exclusive": 2392,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "pose_override": false,
+      "evidence_frames": [
+        {
+          "frame": 2391,
+          "source_sha256": "127aa2316a2dcfae8023dc98e706fc923e6fe9746d7294706b78e1857d7da6ed"
+        },
+        {
+          "frame": 2392,
+          "source_sha256": "635fb30c293580d30a1002a5ca13eb69cf23d0107fa0e5c58e54af03eaa66d3b"
+        }
+      ],
+      "rule_scope": "Only this observed owner; exact source shows the left X149 cage at2391 and absence at2392."
+    },
+    {
+      "film": "strawberry",
+      "owner_count": 72,
+      "axis": "Z",
+      "cut_start_frame": 1470,
+      "cut_end_frame": 1495,
+      "last_visible_source_frame": 1505,
+      "visible_until_frame_exclusive": 1506,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "evidence_frames": [
+        {
+          "frame": 1505,
+          "source_sha256": "c944b9d8a17fdd535208c8733f392a27e85ba9f934a2961fe84aab145b9cdb0a"
+        },
+        {
+          "frame": 1506,
+          "source_sha256": "700eb920b0f216f95d82cb446d251d3b578a69d2036489eb7f88f717792b84d0"
+        }
+      ],
+      "rule_scope": "Source upper molecular block explicitly present1505 and absent1506; one-frame-earlier override of the inferred interval default."
+    },
+    {
+      "film": "watermelon",
+      "owner_count": 155,
+      "visible_until_frame_exclusive": 2402,
+      "evidence": "Exact source2401 visible;2402/2403 absent. Owner-specific observation."
+    },
+    {
+      "film": "watermelon",
+      "owner_count": 54,
+      "axis": "Z",
+      "cut_start_frame": 1117,
+      "cut_end_frame": 1133,
+      "last_visible_source_frame": 1139,
+      "visible_until_frame_exclusive": 1140,
+      "visibility_mode": "source_observed_hard_cutoff",
+      "pose_override": false,
+      "evidence_receipt": "analysis/R09_history_lifetime_source_check/source_findings.json",
+      "evidence_receipt_sha256": "5dc38705d298fb27cd6b3a7120b3e802f3e35c7253be0539b0bc7f7023510608",
+      "rule_scope": "Exact source lower Z54 fragment remains on-screen1139 and is absent1140 while the current Y55 persists. One-frame-earlier override of inferred history default."
     }
   ],
-  "unmeasured_owner_policy": "no_op",
+  "unmeasured_owner_policy": "inferred floor1.5ownerinterval cutoff for history construction; current half unaffected; actual QA required",
   "render_performed": false,
   "applies_to": "Every child of the matching discarded/history parent; never the retained parent or other owners."
 }

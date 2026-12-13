@@ -59,6 +59,17 @@ STRAWBERRY_Y34_CORRECTION=((.30,0.),(.35,0.),(.4482758621,-50.73945040),
  (.5862068966,-48.89039069),(.7241379310,40.47685808),
  (.8620689655,66.06706242),(1.,0.),(1.10,0.))
 
+# The exposed Y55 heel and its silver end face are visible in the source
+# at1194/1197/1200. The prior distance-relative heel sat inside the block.
+# These are observed front-face heel endpoints in source pixels. Their
+# monotone downward continuation follows the source exit at1203–1206;
+# this particular pass does not reverse upward through the retained block.
+STRAWBERRY_Y55_HEEL=(
+ (1194.,1056.,397.,1017.,833.),
+ (1197.,1019.,786.,984.,1166.),
+ (1200.,944.,1205.,918.,1519.),
+)
+
 def _endpoint(h0,h1,d0,d1):
     m=((2*h0+h1)*d0-h0*d1)/(h0+h1)
     if m*d0<=0:return 0
@@ -251,6 +262,7 @@ class SteelKnifeController:
         length_factor=.44-(.18*optical_blend if axis==0 else 0.)
         half_length=max(1.4,min(6.5,length_factor*depth))
         if self.film=='strawberry' and owner==3:half_length=6.5
+        if self.film=='watermelon' and owner==6:half_length=max(half_length,3.8)
         if axis==1 and optical_blend:
             # In the source microscopic Y passes the square heel is visible
             # near x930; the pointed end is beyond the opposite frame edge.
@@ -261,6 +273,36 @@ class SteelKnifeController:
             # the previous length-relative offset put it about250px too far
             # left. The Y cutting plane and optical center line are unchanged.
             ob.location.x=1.60-half_length*cos(roll)
+        if self.film=='strawberry' and owner==55:
+            # Unproject the two actual front-face heel endpoints into the
+            # unchanged native Y cutting plane. Preserve that front plane
+            # while giving the observed exposed end face its measured depth.
+            points=[]
+            for column in (1,3):
+                xx=curve_value(tuple((r[0],r[column])for r in STRAWBERRY_Y55_HEEL),float(frame))
+                yy=curve_value(tuple((r[0],r[column+1])for r in STRAWBERRY_Y55_HEEL),float(frame))
+                rr=camrot@Vector(((xx-540.)/focal,(960.-yy)/focal,-1.))
+                points.append(camera.location+rr*((plane-.0135-camera.location[axis])/rr[axis]))
+            side=points[0]-points[1]
+            from math import atan2
+            roll=atan2(-side.dot(basis.col[0]),side.dot(basis.col[1]))
+            width=side.length
+            rotation=basis@Matrix.Rotation(roll,3,'Z')
+            ob.rotation_euler=rotation.to_euler()
+            ob.location=(points[0]+points[1])*.5+norm*.0135+rotation.col[0]*half_length
+            st['motion_mode']='source_y55_front_heel_downward_pass'
+            st['source_heel_endpoints_px']=[
+                [curve_value(tuple((r[0],r[c])for r in STRAWBERRY_Y55_HEEL),float(frame)),
+                 curve_value(tuple((r[0],r[c+1])for r in STRAWBERRY_Y55_HEEL),float(frame))]
+                for c in (1,3)]
+        # Reset the closed profile every update, including backward seeks.
+        # Source1200's silver end-face lower edge reaches x1080 at y1464,
+        # requiring at least0.409 native depth from its measured front seam.
+        # Keep the front cutting face at local−.0135 and extend only the back.
+        profile_count=len(ob.data.vertices)//2
+        back=.4265 if self.film=='strawberry' and owner==55 else .0135
+        for i,v in enumerate(ob.data.vertices):v.co.z=-.0135 if i<profile_count else back
+        ob.data.update()
         ob.scale=(half_length/4.,width/.88,1.)
         node=ob.data.materials[0].node_tree.nodes.get('BRUSHED_AMBIENT_STRENGTH')
         if node:node.outputs[0].default_value=ambient

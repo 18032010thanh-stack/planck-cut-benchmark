@@ -91,6 +91,8 @@ def flesh():
  m['core_center_normalized_original_object']=(.03279279,.01078865,-.34093749)
  m['core_transition_radii']=(.628,.662)
  m['source_flesh_rgb']=(235,90,59);m['source_pith_rgb']=(217,202,185)
+ from watermelon_cut_optics import configure_watermelon_cut_optics
+ configure_watermelon_cut_optics(m)
  return m
 
 def build_watermelon():

@@ -153,3 +153,5 @@ def configure_cell_flesh(material, film):
     material['R07_CELL_FIELD_CALIBRATED']=True
     material['R07_CELL_EFFECTIVE_REFERENCE_DENSITY']=16*settings['outer_density_ratio']
     material['R07_CELL_COLOR_EVIDENCE']='Reference/R06 face medians; longitudinal color lift, no emission or light changes. Appearance still requires rendered QA.'
+    from cell_face_optics import configure_cell_face_optics
+    configure_cell_face_optics(material,film)

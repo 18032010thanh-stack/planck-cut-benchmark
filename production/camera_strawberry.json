@@ -45,6 +45,75 @@
     },
     {
       "film": "strawberry",
+      "frame": 360,
+      "time_s": 6.0,
+      "camera": {
+        "location": [
+          5.0825922793574385,
+          -2.3343052412986767,
+          2.861584401455934
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0111360676518657,
+          0.024443065157149956,
+          1.1255787319497625
+        ],
+        "focal_length_mm": 84.5896987915039
+      },
+      "original_camera": {
+        "location": [
+          4.888352394104004,
+          -2.419196605682373,
+          3.2322158813476562
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0639722347259521,
+          0.00022593636822421104,
+          1.1374326944351196
+        ],
+        "focal_length_mm": 84.5896987915039
+      },
+      "source_control_pixels": {
+        "0": [
+          54,
+          566
+        ],
+        "2": [
+          310,
+          879
+        ],
+        "3": [
+          1072,
+          692
+        ]
+      },
+      "rms_before_px": 240.8964023066088,
+      "rms_after_px": 2.3005183263052142,
+      "predicted_cut_corners": [
+        [
+          54.10798028443344,
+          564.7134905703763
+        ],
+        [
+          689.7440091269661,
+          438.682791151659
+        ],
+        [
+          310.1512734164452,
+          881.558259287119
+        ],
+        [
+          1071.5184889565637,
+          688.8962266842806
+        ]
+      ],
+      "annotation_uncertainty_px": 4,
+      "render_performed": false,
+      "method": "Three visible retained cap corners and short back-left edge. Curved skin points are a held-out silhouette, never treated as cube corners.",
+      "note": "Retained cap fit. Native curved floor silhouette held out and still differs; contact-fit alternative rejected. No claim of complete shape match."
+    },
+    {
+      "film": "strawberry",
       "frame": 660,
       "time_s": 11.0,
       "camera": {
@@ -1047,6 +1116,184 @@
     },
     {
       "film": "strawberry",
+      "frame": 1950,
+      "time_s": 32.5,
+      "camera": {
+        "location": [
+          4.672626916053142,
+          -2.964143116325271,
+          3.0084705812742256
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0641172579686362,
+          -0.00011787773536601883,
+          1.007182689758918
+        ],
+        "focal_length_mm": 85.0
+      },
+      "rms_edge_distance_px": 0.16151890673429575,
+      "max_edge_distance_px": 0.44692890108058236,
+      "predicted_corners": {
+        "TL": [
+          57.289919986004634,
+          268.05299229317654
+        ],
+        "TB": [
+          636.1765852038963,
+          185.9708605807997
+        ],
+        "TR": [
+          1060.9970517392267,
+          326.4858801913965
+        ],
+        "TF": [
+          403.2011107643414,
+          452.01894984936865
+        ],
+        "BL": [
+          158.63985232598566,
+          1379.430945780066
+        ],
+        "BR": [
+          944.4743392611435,
+          1494.368593252368
+        ],
+        "BF": [
+          437.2870809641247,
+          1729.1888603647985
+        ]
+      },
+      "lines": [
+        {
+          "names": [
+            "TL",
+            "TF"
+          ],
+          "abc": [
+            0.4695314510243745,
+            -0.8829157471123423,
+            209.84965614727543
+          ],
+          "inliers": 1678,
+          "rms_px": 1.1483904783645829
+        },
+        {
+          "names": [
+            "TF",
+            "TR"
+          ],
+          "abc": [
+            -0.18732942110145848,
+            -0.9822971485196282,
+            519.5595316882451
+          ],
+          "inliers": 2881,
+          "rms_px": 1.2036376627375178
+        },
+        {
+          "names": [
+            "TF",
+            "BF"
+          ],
+          "abc": [
+            -0.999643225326781,
+            0.026709961779655955,
+            391.0246049937847
+          ],
+          "inliers": 4192,
+          "rms_px": 1.0918010007263768
+        },
+        {
+          "names": [
+            "TL",
+            "BL"
+          ],
+          "abc": [
+            -0.9958674688906642,
+            0.09081841446150582,
+            32.847007220979876
+          ],
+          "inliers": 4129,
+          "rms_px": 0.9631263279672021
+        },
+        {
+          "names": [
+            "BL",
+            "BF"
+          ],
+          "abc": [
+            -0.7819720136421972,
+            0.6233135405880155,
+            -735.8107210535236
+          ],
+          "inliers": 1097,
+          "rms_px": 0.8967122365986234
+        },
+        {
+          "names": [
+            "BF",
+            "BR"
+          ],
+          "abc": [
+            -0.4197271306958028,
+            -0.9076503378272209,
+            1753.0778854758908
+          ],
+          "inliers": 564,
+          "rms_px": 0.764612717678913
+        },
+        {
+          "names": [
+            "TR",
+            "BR"
+          ],
+          "abc": [
+            -0.9950363612501152,
+            -0.0995120082710133,
+            1088.0470007431065
+          ],
+          "inliers": 3951,
+          "rms_px": 1.072812580150347
+        },
+        {
+          "names": [
+            "TL",
+            "TB"
+          ],
+          "abc": [
+            -0.1404793602535589,
+            -0.9900836072487773,
+            273.4158653575486
+          ],
+          "inliers": 1179,
+          "rms_px": 1.0449035067947985
+        },
+        {
+          "names": [
+            "TB",
+            "TR"
+          ],
+          "abc": [
+            0.3136394492417066,
+            -0.9495421506596529,
+            -23.01502749821939
+          ],
+          "inliers": 1622,
+          "rms_px": 1.0563170196002112
+        }
+      ],
+      "status": "R09_NATIVE_GEOMETRY_SOURCE_EDGE_FIT_UNRENDERED",
+      "note": "Editable perspective camera fitted to measured long source-cage edges after separating zoom from cut-recenter clocks. Source pixels used only for measurement, never rendered as assets.",
+      "rms_before_px": 14.143104213463666,
+      "phase_only_fit": {
+        "original_phase": 0.6,
+        "best_phase": 0.871113500855328,
+        "rms_px": 12.205875208442135
+      },
+      "source": "analysis/reference_frames/strawberry/frame_001950.png"
+    },
+    {
+      "film": "strawberry",
       "frame": 2100,
       "time_s": 35,
       "camera": {
@@ -1707,6 +1954,184 @@
         "sign_override_applied": false
       },
       "required_runtime_signs": {}
+    },
+    {
+      "film": "strawberry",
+      "frame": 2550,
+      "time_s": 42.5,
+      "camera": {
+        "location": [
+          4.861580089994811,
+          -2.04240154619236,
+          2.8981844268812615
+        ],
+        "rotation_euler_xyz_radians": [
+          1.0647178788589748,
+          0.0004442192190651738,
+          1.1380500699252678
+        ],
+        "focal_length_mm": 84.76177978515625
+      },
+      "rms_edge_distance_px": 0.42794180469639653,
+      "max_edge_distance_px": 0.9303253759629833,
+      "predicted_corners": {
+        "TL": [
+          122.49680714413529,
+          356.337720591451
+        ],
+        "TB": [
+          554.8718145838694,
+          304.25197594135466
+        ],
+        "TR": [
+          1080.2110909043022,
+          595.5571251609977
+        ],
+        "TF": [
+          515.6532336268649,
+          698.3410709142812
+        ],
+        "BL": [
+          187.14686944123758,
+          1155.824471324785
+        ],
+        "BR": [
+          977.4420716365357,
+          1541.8141793056463
+        ],
+        "BF": [
+          521.1471383281934,
+          1697.1193740228846
+        ]
+      },
+      "lines": [
+        {
+          "names": [
+            "TL",
+            "TF"
+          ],
+          "abc": [
+            0.6555868427764293,
+            -0.7551197862448271,
+            188.68797209408086
+          ],
+          "inliers": 2235,
+          "rms_px": 1.1894622404069188
+        },
+        {
+          "names": [
+            "TF",
+            "TR"
+          ],
+          "abc": [
+            -0.17846966565628694,
+            -0.9839454143602343,
+            778.8786655950702
+          ],
+          "inliers": 2423,
+          "rms_px": 1.1631562738554042
+        },
+        {
+          "names": [
+            "TF",
+            "BF"
+          ],
+          "abc": [
+            -0.9999757125648773,
+            0.006969525117683372,
+            510.21935895958546
+          ],
+          "inliers": 2939,
+          "rms_px": 1.2239114520731031
+        },
+        {
+          "names": [
+            "TL",
+            "BL"
+          ],
+          "abc": [
+            -0.9968021271120716,
+            0.07990944490389942,
+            93.94986903318205
+          ],
+          "inliers": 2929,
+          "rms_px": 0.9820634585224437
+        },
+        {
+          "names": [
+            "BL",
+            "BF"
+          ],
+          "abc": [
+            -0.8507779740223955,
+            0.5255252980764561,
+            -448.3093799361531
+          ],
+          "inliers": 1110,
+          "rms_px": 0.9128908693655317
+        },
+        {
+          "names": [
+            "BF",
+            "BR"
+          ],
+          "abc": [
+            -0.32288779332245016,
+            -0.9464372525019071,
+            1774.9749427022546
+          ],
+          "inliers": 716,
+          "rms_px": 0.752811144970372
+        },
+        {
+          "names": [
+            "TR",
+            "BR"
+          ],
+          "abc": [
+            -0.9941120662680685,
+            -0.10835681658405763,
+            1138.2708670946172
+          ],
+          "inliers": 3740,
+          "rms_px": 1.1218609460852684
+        },
+        {
+          "names": [
+            "TL",
+            "TB"
+          ],
+          "abc": [
+            -0.12011019167999092,
+            -0.9927605662266185,
+            368.36684688760533
+          ],
+          "inliers": 753,
+          "rms_px": 0.9159189912135942
+        },
+        {
+          "names": [
+            "TB",
+            "TR"
+          ],
+          "abc": [
+            0.48651902724970797,
+            -0.8736699812423441,
+            -4.292541426990768
+          ],
+          "inliers": 2133,
+          "rms_px": 1.065965164923137
+        }
+      ],
+      "status": "R09_NATIVE_GEOMETRY_SOURCE_EDGE_FIT_UNRENDERED",
+      "note": "Editable perspective camera fitted to measured long source-cage edges after separating zoom from cut-recenter clocks. Source pixels used only for measurement, never rendered as assets.",
+      "rms_before_px": 60.96556080221103,
+      "phase_only_fit": {
+        "original_phase": 0.4,
+        "best_phase": 0.8,
+        "rms_px": 66.36551247937918
+      },
+      "source": "analysis/reference_frames/strawberry/frame_002550.png"
     },
     {
       "film": "strawberry",

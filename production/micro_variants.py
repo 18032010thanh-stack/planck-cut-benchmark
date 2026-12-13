@@ -169,6 +169,8 @@ def _build_chains_transition(film):
             for material in ob.data.materials:
                 _chain_alpha_material(material,1.0)
                 material['chain_component']='fiber'
+                from hybrid_fiber_optics import configure_chain_fiber_optics
+                configure_chain_fiber_optics(material)
                 scale=material.node_tree.nodes.get('MICRO_SCALE')
                 if scale:scale.outputs[0].default_value=2.25
                 pores=material.node_tree.nodes.get('FIBER_PORE_VISIBILITY')
@@ -309,7 +311,7 @@ def _build_empty(film):
     h=build_micro('atom',film)
     _remove(h,lambda ob:bool(ob.get('atom_entry_shell')))
     material=_volume_material('VAR_%s_ALMOST_EMPTY_SPACE'%film,
-                              (.57,.64,.84),.68,.24,noise_scale=2.7)
+                              (.75,.77,.82),1.85,1.10,noise_scale=2.7,edge_fill=.60)
     for ob in h['objects']:
         if ob.get('micro_role')=='volume':_replace_material(ob,material)
     warm=_principled('VAR_%s_TINY_NUCLEUS_PEACH'%film,(.94,.66,.43),
@@ -323,10 +325,12 @@ def _build_empty(film):
     center=Vector((-.13,-.13,-.25))
     for i,(x,y,z) in enumerate([(-1,-1,-1),(1,-1,-1),(-1,1,-1),(1,1,-1),
                                (-1,-1,1),(1,-1,1),(-1,1,1),(1,1,1)]):
-        pos=center+Vector((x*.036,y*.036,z*.036))
+        pos=center+Vector((x*.144,y*.144,z*.144))
         ob=_sphere('VAR_%s_EMERGING_NUCLEON_%02d'%(film,i),meshes[i%2],
-                   h['root'],tuple(pos),.045,'emerging_nucleon')
-        ob['variant_max_radius']=.045
+                   h['root'],tuple(pos),.180,'emerging_nucleon')
+        ob['variant_max_radius']=.180
+        ob['variant_cluster_center']=tuple(center)
+        ob['variant_rest_offset']=tuple(pos-center)
         particles.append(ob)
     h['objects'].extend(particles)
     h['nucleus_objects']=particles
@@ -388,6 +392,13 @@ def _early_red_material(film):
     ramp.color_ramp.elements[0].color=(.34,.038,.027,1)
     ramp.color_ramp.elements[1].position=.88
     ramp.color_ramp.elements[1].color=(.69,.16,.12,1)
+    if film=='strawberry':
+        # Actual R08 S900 red ROI is141/63/57 versus source160/83/78.
+        # Standard-view linear RGB ratios lift the tinted interface without
+        # reducing its0.60 transmission or changing the pale wall materials.
+        gain=(1.32,1.74,1.86)
+        for element in ramp.color_ramp.elements:
+            element.color=tuple(min(1.,element.color[i]*gain[i])for i in range(3))+(1.,)
     ls.new(noise.outputs['Fac'],ramp.inputs[0])
     p=_node(ns,'ShaderNodeBsdfPrincipled')
     ls.new(ramp.outputs['Color'],p.inputs['Base Color'])
@@ -395,8 +406,11 @@ def _early_red_material(film):
     # Two mostly opaque interfaces previously removed it entirely. A mildly
     # refracting, tinted fluid transmits the native geometry behind the face;
     # broad color variation and all cream/tan wall geometry stay unchanged.
-    p.inputs['Roughness'].default_value=.22
-    p.inputs['IOR'].default_value=1.12
+    # S820's mesh already spans the broad observed blade interval; only
+    # its passage through this red interface disappears. Reduce scattering
+    # and refraction there, while retaining the R08 transmission amount.
+    p.inputs['Roughness'].default_value=.11 if film=='strawberry' else .22
+    p.inputs['IOR'].default_value=1.04 if film=='strawberry' else 1.12
     p.inputs['Transmission Weight'].default_value=.60
     p.inputs['Subsurface Weight'].default_value=.03
     p.inputs['Subsurface Radius'].default_value=(.35,.15,.10)
@@ -553,13 +567,16 @@ def set_variant_progress(handle,progress):
     handle['variant_progress']=p
     if handle.get('variant')!='empty':return
     m=handle['volume_material'];ns=m.node_tree.nodes
-    ns['VARIANT_DENSITY'].outputs[0].default_value=1.65*(1-p)+.16*p
-    ns['VARIANT_EMISSION'].outputs[0].default_value=.60*(1-p)+.065*p
-    reveal=max(0,min(1,(p-.35)/.65))
-    reveal=reveal*reveal*(3-2*reveal)
+    # Exact source1845/1880/1915/1950 stays brightly filled. Clearing occurs
+    # near1980..2015, with a growing nucleus, not a stage-long linear fade.
+    fade=max(0,min(1,(p-.64)/.30));fade=fade*fade*(3-2*fade)
+    ns['VARIANT_DENSITY'].outputs[0].default_value=1.85*(1-fade)+.008*fade
+    ns['VARIANT_EMISSION'].outputs[0].default_value=1.10*(1-fade)+.002*fade
+    reveal=max(0,min(1,(p-.55)/.40))**2
     for ob in handle['nucleus_objects']:
         r=ob['variant_max_radius']*max(.001,reveal)
         ob.scale=(r,r,r)
+        ob.location=Vector(ob['variant_cluster_center'])+Vector(ob['variant_rest_offset'])*max(.001,reveal)
 
 
 def build_variant(asset,film='watermelon'):
