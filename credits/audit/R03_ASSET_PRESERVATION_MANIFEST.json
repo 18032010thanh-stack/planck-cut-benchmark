@@ -1,0 +1,2378 @@
+{
+  "schema": 1,
+  "status": "ALLOWLIST_COMPLETE_EXISTING_BYTES_VERIFIED_NOT_UPLOADED",
+  "scope": "CurrentV2 runtime asset closure plus the exact originals/preparation dependencies needed for an offline cold-cache restore. This is an additive preservationmanifest, not a production source change or a legal ownership guarantee.",
+  "native_variant_source_sha256": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "native_render_commit": "8e69f7c0b3e824784ed55511f44cab95e5d440e1",
+  "native_render_run_id": "49094850530",
+  "plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",
+  "qa_checkpoint_commit": "TO_BE_BOUND_BY_RELEASE_WORKFLOW",
+  "files": [
+    {
+      "path": "V2/assets/bookshelf-speaker.glb",
+      "bytes": 697876,
+      "sha256": "0cfc202259e8dd9ca2bf036fa9e484056e5624e3944571a626ee6a46cb6e9148",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "bookshelf-speaker",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/bookshelf-speaker",
+      "download_url": "https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb",
+      "attribution": "Bookshelf Speaker; source https://tevy.dev/models/bookshelf-speaker; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/cnc-machine-set.glb",
+      "bytes": 2693324,
+      "sha256": "60e0244ecd4c965f96749df8f0d0b5f9bdb8cecbeba152110c8fe00e26b39c71",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "cnc-machine-set",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/cnc-machine-set",
+      "download_url": "https://tevy.dev/models/cnc-machine-set/v1/lod0.glb",
+      "attribution": "CNC Machine Set; source https://tevy.dev/models/cnc-machine-set; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: imported mechanical workpieces and drill housing"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/decoded/bookshelf-speaker.glb",
+      "bytes": 1196084,
+      "sha256": "103abdd540caef8abcc3af4276de348029fab192b846a525a53b795381b1d9dc",
+      "role": "runtime_decoded_model",
+      "asset_id": "bookshelf-speaker",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/bookshelf-speaker",
+      "download_url": "https://tevy.dev/models/bookshelf-speaker/v1/lod0.glb",
+      "attribution": "Bookshelf Speaker; source https://tevy.dev/models/bookshelf-speaker; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/bookshelf-speaker.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/bookshelf-speaker.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/cnc-machine-set.glb",
+      "bytes": 3926636,
+      "sha256": "9112dba4ba9deccd5fe9caea45555adb0dfd3a5e4b8a73e482d029135a09eda8",
+      "role": "runtime_decoded_model",
+      "asset_id": "cnc-machine-set",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/cnc-machine-set",
+      "download_url": "https://tevy.dev/models/cnc-machine-set/v1/lod0.glb",
+      "attribution": "CNC Machine Set; source https://tevy.dev/models/cnc-machine-set; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/cnc-machine-set.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: imported mechanical workpieces and drill housing"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/cnc-machine-set.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/desktop-monitor.glb",
+      "bytes": 2511852,
+      "sha256": "3f66681101457341e6da69379a6b1526102dafedede676b0bbde99e47a295829",
+      "role": "runtime_decoded_model",
+      "asset_id": "desktop-monitor",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/desktop-monitor",
+      "download_url": "https://tevy.dev/models/desktop-monitor/v1/lod0.glb",
+      "attribution": "Desktop Monitor; source https://tevy.dev/models/desktop-monitor; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/desktop-monitor.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/desktop-monitor.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/dumbbell-rack.glb",
+      "bytes": 711236,
+      "sha256": "aaca47c185d5337c4e70a83c84afb3adbc193ff70409a17f5b263a65eeea286f",
+      "role": "runtime_decoded_model",
+      "asset_id": "dumbbell-rack",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/dumbbell-rack",
+      "download_url": "https://tevy.dev/models/dumbbell-rack/v1/lod0.glb",
+      "attribution": "Dumbbell Rack; source https://tevy.dev/models/dumbbell-rack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/dumbbell-rack.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/dumbbell-rack.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/lying-book-stack.glb",
+      "bytes": 135528,
+      "sha256": "aadf0ce524a32d103e49a9adb897809583a047c41feba05f6a382a1dab44d13d",
+      "role": "runtime_decoded_model",
+      "asset_id": "lying-book-stack",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/lying-book-stack",
+      "download_url": "https://tevy.dev/models/lying-book-stack/v1/lod0.glb",
+      "attribution": "Lying Book Stack; source https://tevy.dev/models/lying-book-stack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/lying-book-stack.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/lying-book-stack.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/mansion.glb",
+      "bytes": 4376148,
+      "sha256": "27ce3b82e4b0936f44f0541fa291be79c29dceaf116fde765814b3aa8b27c1b3",
+      "role": "prepared_optional_decoded_model",
+      "asset_id": "mansion",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://grab3d.com/models/buildings/mansion",
+      "download_url": "https://grab3d.com/dl/mansion/mansion.glb",
+      "attribution": "mansion; source https://grab3d.com/models/buildings/mansion; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/mansion_LICENSE.txt",
+        "V2/assets/decoded/mansion.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "version": "2.0"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "Prepared optional dependency only. Current exteriors_v3.mansion defaults to authored clean_reuse; licensed candidate is not selected."
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/mansion.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/modern-house.glb",
+      "bytes": 1485516,
+      "sha256": "a178cf9c9b20d4d54c4e068f75ae25f72a6580fac9c24027e2d39ff22f809475",
+      "role": "runtime_decoded_model",
+      "asset_id": "modern-house",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://grab3d.com/models/buildings/modern-house",
+      "download_url": "https://grab3d.com/dl/modern-house/modern-house.glb",
+      "attribution": "modern-house; source https://grab3d.com/models/buildings/modern-house; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/modern-house_LICENSE.txt",
+        "V2/assets/decoded/modern-house.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "version": "2.0"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py and exteriors_v3.py: licensed background houses; foreground modern house is authored"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/modern-house.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/nissan_gtr_r35.glb",
+      "bytes": 5370512,
+      "sha256": "7b37906f02f083008556cce74c6afc04f7598e82c01a7aab0511e38a428618ad",
+      "role": "runtime_decoded_model",
+      "asset_id": "nissan_gtr_r35",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC-BY-4.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC BY4.0 evidence; package includes author/source/license attribution and conversion/modification notes.",
+      "source_url": "https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2",
+      "download_url": "https://www.hotwheelsaua.com/models/gtr.glb",
+      "attribution": "Nissan Skyline GTR r35 by Black Snow (https://sketchfab.com/BlackSnow02), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2. Downloaded from credited public GLB mirror at https://www.hotwheelsaua.com/models/gtr.glb. Modified for this recreation; changes documented per variant.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/nissan_gtr_r35_LICENSE.json",
+        "V2/assets/nissan_gtr_r35_ATTRIBUTION.txt",
+        "V2/assets/nissan_gtr_r35_SOURCE.json",
+        "V2/assets/decoded/nissan_gtr_r35.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "glTF-Transform v4.4.2",
+        "version": "2.0",
+        "extras": {
+          "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2",
+          "title": "Nissan Skyline GTR r35"
+        }
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/candidatecar_v3/hero_cars.py: final grey car"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/nissan_gtr_r35.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/office-chair.glb",
+      "bytes": 635324,
+      "sha256": "04deb1ef3f473a12e411b16c12286071b9195de3244f16c6ebe542e6c790a901",
+      "role": "runtime_decoded_model",
+      "asset_id": "office-chair",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/office-chair",
+      "download_url": "https://tevy.dev/models/office-chair/v1/lod0.glb",
+      "attribution": "Office Chair; source https://tevy.dev/models/office-chair; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/office-chair.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/office-chair.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/office-desk.glb",
+      "bytes": 464168,
+      "sha256": "1c3feafd935e35a02c1f1e7633ce2f138799d1621283119b3df0d569e766a530",
+      "role": "runtime_decoded_model",
+      "asset_id": "office-desk",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/office-desk",
+      "download_url": "https://tevy.dev/models/office-desk/v2/lod0.glb",
+      "attribution": "Office Desk; source https://tevy.dev/models/office-desk; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/office-desk.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/office-desk.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/plane-tree.glb",
+      "bytes": 6702780,
+      "sha256": "516aacc94970318c49f7de8c357ac5ccd1841d082218211e89e9499e8499de12",
+      "role": "runtime_decoded_model",
+      "asset_id": "plane-tree",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/plane-tree",
+      "download_url": "https://tevy.dev/models/plane-tree/v1/lod0.glb",
+      "attribution": "Plane Tree; source https://tevy.dev/models/plane-tree; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/plane-tree.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py, exteriors_v3.py, film_environment.py: trees"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/plane-tree.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/potted-houseplant.glb",
+      "bytes": 1201020,
+      "sha256": "4a926d8ffec90db417be539407cf0f9217737af7ce819d4a8c9351efbc819b0c",
+      "role": "runtime_decoded_model",
+      "asset_id": "potted-houseplant",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/potted-houseplant",
+      "download_url": "https://tevy.dev/models/potted-houseplant/v1/lod0.glb",
+      "attribution": "Potted Houseplant; source https://tevy.dev/models/potted-houseplant; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/potted-houseplant.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/potted-houseplant.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/power-rack.glb",
+      "bytes": 1269116,
+      "sha256": "b14951dfa0ea845753e1c9f0b718bf1f29b4f28efd65110f3d8e5495105cde23",
+      "role": "runtime_decoded_model",
+      "asset_id": "power-rack",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/power-rack",
+      "download_url": "https://tevy.dev/models/power-rack/v1/lod0.glb",
+      "attribution": "Power Rack; source https://tevy.dev/models/power-rack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/power-rack.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/power-rack.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/red-cottage.glb",
+      "bytes": 1716188,
+      "sha256": "48df6fbb02ab143e190f297f4cb739144458b192dd6c0b4c580afb87a4d48d47",
+      "role": "runtime_decoded_model",
+      "asset_id": "red-cottage",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/red-cottage/v2/lod0.glb",
+      "attribution": "Falu Red Cottage; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/red-cottage.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py and exteriors_v3.py: background neighborhood"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/red-cottage.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/rumpled-single-bed.glb",
+      "bytes": 10597628,
+      "sha256": "a1763d85bc931fc9dd9a8616e31f647cabb369df2bd10ee2d2ce0390d368a6bf",
+      "role": "runtime_decoded_model",
+      "asset_id": "rumpled-single-bed",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/rumpled-single-bed",
+      "download_url": "https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb",
+      "attribution": "Single Bed with Rumpled Bedding; source https://tevy.dev/models/rumpled-single-bed; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/rumpled-single-bed.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/rumpled-single-bed.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/silver-birch.glb",
+      "bytes": 7417956,
+      "sha256": "d56892e0ff809fc8c01358181578a3d5aaea5551251487262cd167110b047de4",
+      "role": "runtime_decoded_model",
+      "asset_id": "silver-birch",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/silver-birch",
+      "download_url": "https://tevy.dev/models/silver-birch/v1/lod0.glb",
+      "attribution": "Silver Birch; source https://tevy.dev/models/silver-birch; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/silver-birch.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py, exteriors_v3.py, film_environment.py: trees"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/silver-birch.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/smartphone.glb",
+      "bytes": 1259180,
+      "sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+      "role": "runtime_decoded_model",
+      "asset_id": "smartphone",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/smartphone",
+      "download_url": "https://tevy.dev/models/smartphone/v1/lod0.glb",
+      "attribution": "Smartphone; source https://tevy.dev/models/smartphone; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/smartphone.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/smartphone.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/steam-pipe-run.glb",
+      "bytes": 1312400,
+      "sha256": "c8ac1f85b2bf527d2bafd8ad06e9cd702e8b731b0155fefc98df59eae0037fe1",
+      "role": "runtime_decoded_model",
+      "asset_id": "steam-pipe-run",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/steam-pipe-run/v1/lod0.glb",
+      "attribution": "Steam Pipe Run; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/steam-pipe-run.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: pipework and window-side equipment"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/steam-pipe-run.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/traffic-light.glb",
+      "bytes": 755924,
+      "sha256": "c8d7dba057857b6c4f7db70305fe7929425691e82d3bed975904df0ecdf8c47f",
+      "role": "runtime_decoded_model",
+      "asset_id": "traffic-light",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/traffic-light/v1/lod0.glb",
+      "attribution": "Traffic Light; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/traffic-light.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/film_environment.py: park traffic signal"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/traffic-light.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/utility-pole.glb",
+      "bytes": 729508,
+      "sha256": "651156adfd29924e76a7567dbe3bcea660f7d60166c3b7d1408ee8c6fcd2d8e4",
+      "role": "runtime_decoded_model",
+      "asset_id": "utility-pole",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/utility-pole/v1/lod0.glb",
+      "attribution": "Wooden Utility Pole; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/utility-pole.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/film_environment.py: park utility pole"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/utility-pole.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/weight-bench.glb",
+      "bytes": 552740,
+      "sha256": "8cc97b4d30953fc1873b89b813e6cdd2798fba19b2eac321f2bad6bd8596caa4",
+      "role": "runtime_decoded_model",
+      "asset_id": "weight-bench",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/weight-bench",
+      "download_url": "https://tevy.dev/models/weight-bench/v1/lod0.glb",
+      "attribution": "Adjustable Weight Bench; source https://tevy.dev/models/weight-bench; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/weight-bench.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/weight-bench.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/decoded/wrecked-sedan.glb",
+      "bytes": 3571408,
+      "sha256": "37559a9870bdf078f84565c4d1a4f4dcc13589e65a98cdf55f828058e8151844",
+      "role": "runtime_decoded_model",
+      "asset_id": "wrecked-sedan",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/wrecked-sedan",
+      "download_url": "https://tevy.dev/models/wrecked-sedan/v1/lod0.glb",
+      "attribution": "Burnt-Out Sedan; source https://tevy.dev/models/wrecked-sedan; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/decoded/wrecked-sedan.glb.conversion.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: rear blue wreck"
+      ],
+      "git_tracked": false,
+      "derived_from": "V2/assets/wrecked-sedan.glb",
+      "derivation": "Existing deterministic GLB decompression/transcode. Conversion receipt binds exact input/output; scene geometry edits remain in versioned source."
+    },
+    {
+      "path": "V2/assets/desktop-monitor.glb",
+      "bytes": 2371324,
+      "sha256": "9ebf01e10c083652f30c5e4bce298ebdeed0b46f846dcef7dae8b5827e9f09ac",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "desktop-monitor",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/desktop-monitor",
+      "download_url": "https://tevy.dev/models/desktop-monitor/v1/lod0.glb",
+      "attribution": "Desktop Monitor; source https://tevy.dev/models/desktop-monitor; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/dumbbell-rack.glb",
+      "bytes": 614804,
+      "sha256": "404969b1cac2c653d5399d2885215633cb656b828d30dedddc9d84bf5ceb0947",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "dumbbell-rack",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/dumbbell-rack",
+      "download_url": "https://tevy.dev/models/dumbbell-rack/v1/lod0.glb",
+      "attribution": "Dumbbell Rack; source https://tevy.dev/models/dumbbell-rack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/honda_nsx_1990.glb",
+      "bytes": 6604608,
+      "sha256": "16828f079ff8581ed716b1cb5253d27cdaf35cbf95116fa11fbf628d1f44f379",
+      "role": "runtime_model",
+      "asset_id": "honda_nsx_1990",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC-BY-4.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC BY4.0 evidence; package includes author/source/license attribution and conversion/modification notes.",
+      "source_url": "https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d",
+      "download_url": "https://raw.githubusercontent.com/edwinpaul121/Deliverift-Midnight-Noodles/eea34776a150fd4a3a6f44f6de560d2ac35797f5/public/models/car-meridian-sprint.glb",
+      "attribution": "\"Honda NSX 1990\" by Lexyc16\nhttps://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d\nAuthor: https://sketchfab.com/Lexyc16\nLicensed under Creative Commons Attribution4.0 International:\nhttps://creativecommons.org/licenses/by/4.0/\n\nOriginal authored model states Blender2.90. Public redistribution mirror:\nhttps://raw.githubusercontent.com/edwinpaul121/Deliverift-Midnight-Noodles/eea34776a150fd4a3a6f44f6de560d2ac35797f5/public/models/car-meridian-sprint.glb\n\nChanges in this recreation, when applied: body/seat material adjustments, source roof geometry edited to an open targa configuration, headlamp animation state selected, placement and scale adapted to the scene. V1 and V2 each begin from their own identical pristine downloaded source and apply edits independently. No endorsement by the author or vehicle manufacturer is implied.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/honda_nsx_1990_LICENSE.json",
+        "V2/assets/honda_nsx_1990_ATTRIBUTION.txt",
+        "V2/assets/honda_nsx_1990_SOURCE.json"
+      ],
+      "embedded_asset_metadata": {
+        "extras": {
+          "author": "Lexyc16 (https://sketchfab.com/Lexyc16)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d",
+          "title": "Honda NSX 1990"
+        },
+        "generator": "Sketchfab-12.81.0",
+        "version": "2.0"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/candidatecar_v3/hero_cars.py: final white car",
+        "V2/foundation/ruin_v3.py: damaged near coupe"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/lying-book-stack.glb",
+      "bytes": 123264,
+      "sha256": "8a86021e385682ab461aa4ed5e337281b0a68d4fcbf3bb0c720e44866b02b17c",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "lying-book-stack",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/lying-book-stack",
+      "download_url": "https://tevy.dev/models/lying-book-stack/v1/lod0.glb",
+      "attribution": "Lying Book Stack; source https://tevy.dev/models/lying-book-stack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/mansion.glb",
+      "bytes": 4376148,
+      "sha256": "27ce3b82e4b0936f44f0541fa291be79c29dceaf116fde765814b3aa8b27c1b3",
+      "role": "prepared_optional_model_original",
+      "asset_id": "mansion",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://grab3d.com/models/buildings/mansion",
+      "download_url": "https://grab3d.com/dl/mansion/mansion.glb",
+      "attribution": "mansion; source https://grab3d.com/models/buildings/mansion; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/mansion_LICENSE.txt"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "version": "2.0"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "Prepared optional dependency only. Current exteriors_v3.mansion defaults to authored clean_reuse; licensed candidate is not selected."
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/modern-house.glb",
+      "bytes": 1485516,
+      "sha256": "a178cf9c9b20d4d54c4e068f75ae25f72a6580fac9c24027e2d39ff22f809475",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "modern-house",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://grab3d.com/models/buildings/modern-house",
+      "download_url": "https://grab3d.com/dl/modern-house/modern-house.glb",
+      "attribution": "modern-house; source https://grab3d.com/models/buildings/modern-house; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/modern-house_LICENSE.txt"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "Khronos glTF Blender I/O v5.2.39",
+        "version": "2.0"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py and exteriors_v3.py: licensed background houses; foreground modern house is authored"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/nissan_gtr_r35.glb",
+      "bytes": 2755940,
+      "sha256": "dd608ba7de5d39914e093159e50d4293753f133ff12d880cc4a585538ce49506",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "nissan_gtr_r35",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC-BY-4.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC BY4.0 evidence; package includes author/source/license attribution and conversion/modification notes.",
+      "source_url": "https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2",
+      "download_url": "https://www.hotwheelsaua.com/models/gtr.glb",
+      "attribution": "Nissan Skyline GTR r35 by Black Snow (https://sketchfab.com/BlackSnow02), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2. Downloaded from credited public GLB mirror at https://www.hotwheelsaua.com/models/gtr.glb. Modified for this recreation; changes documented per variant.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json",
+        "V2/assets/nissan_gtr_r35_LICENSE.json",
+        "V2/assets/nissan_gtr_r35_ATTRIBUTION.txt",
+        "V2/assets/nissan_gtr_r35_SOURCE.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "glTF-Transform v4.4.2",
+        "version": "2.0",
+        "extras": {
+          "author": "Black Snow (https://sketchfab.com/BlackSnow02)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/nissan-skyline-gtr-r35-7b142ea3376e4811a326256c59bbc7a2",
+          "title": "Nissan Skyline GTR r35"
+        }
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/candidatecar_v3/hero_cars.py: final grey car"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/office-chair.glb",
+      "bytes": 436548,
+      "sha256": "afb893f580fc71bcec661f0da12e5899c04c40786ee5c877bc7ef7c8d4de4087",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "office-chair",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/office-chair",
+      "download_url": "https://tevy.dev/models/office-chair/v1/lod0.glb",
+      "attribution": "Office Chair; source https://tevy.dev/models/office-chair; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/office-desk.glb",
+      "bytes": 404904,
+      "sha256": "38f07e25dd2203823b25746d7761b0155c87a0049637beda513d11e023fda1ef",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "office-desk",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/office-desk",
+      "download_url": "https://tevy.dev/models/office-desk/v2/lod0.glb",
+      "attribution": "Office Desk; source https://tevy.dev/models/office-desk; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/plane-tree.glb",
+      "bytes": 4209764,
+      "sha256": "c32b9fe0ec875a7adaca31fb5e0b5a7a7afb042d5518515c6de5813c7459f2cc",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "plane-tree",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/plane-tree",
+      "download_url": "https://tevy.dev/models/plane-tree/v1/lod0.glb",
+      "attribution": "Plane Tree; source https://tevy.dev/models/plane-tree; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py, exteriors_v3.py, film_environment.py: trees"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/potted-houseplant.glb",
+      "bytes": 889512,
+      "sha256": "7710c5725a9c2c0001e9ea3422d02d76afe5b7f0f0bc96695d9a89e7c4a5e2cf",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "potted-houseplant",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/potted-houseplant",
+      "download_url": "https://tevy.dev/models/potted-houseplant/v1/lod0.glb",
+      "attribution": "Potted Houseplant; source https://tevy.dev/models/potted-houseplant; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/power-rack.glb",
+      "bytes": 988012,
+      "sha256": "fe69326d575119281635b9cf3e9589156a896a53f6d7f1803df895b62b1951f5",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "power-rack",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/power-rack",
+      "download_url": "https://tevy.dev/models/power-rack/v1/lod0.glb",
+      "attribution": "Power Rack; source https://tevy.dev/models/power-rack; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/red-cottage.glb",
+      "bytes": 1099092,
+      "sha256": "d497aab37944c6aa103beade4cae9371af5c6ecf327c264c3029fc9b9fb61fc5",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "red-cottage",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/red-cottage/v2/lod0.glb",
+      "attribution": "Falu Red Cottage; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py and exteriors_v3.py: background neighborhood"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/rumpled-single-bed.glb",
+      "bytes": 6009916,
+      "sha256": "649ddbc255f49725f23b78b2400b084335e14ba98f6fe65e56a6952ad66e4414",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "rumpled-single-bed",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/rumpled-single-bed",
+      "download_url": "https://tevy.dev/models/rumpled-single-bed/v1/lod0.glb",
+      "attribution": "Single Bed with Rumpled Bedding; source https://tevy.dev/models/rumpled-single-bed; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/silver-birch.glb",
+      "bytes": 4651496,
+      "sha256": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "silver-birch",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/silver-birch",
+      "download_url": "https://tevy.dev/models/silver-birch/v1/lod0.glb",
+      "attribution": "Silver Birch; source https://tevy.dev/models/silver-birch; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/street_v3.py, exteriors_v3.py, film_environment.py: trees"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/smartphone.glb",
+      "bytes": 916916,
+      "sha256": "9f9c02d87206947a692e5a66c7b8f66fe3bdbd44f345d5ac5af540b9500b75a1",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "smartphone",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/smartphone",
+      "download_url": "https://tevy.dev/models/smartphone/v1/lod0.glb",
+      "attribution": "Smartphone; source https://tevy.dev/models/smartphone; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/steam-pipe-run.glb",
+      "bytes": 906740,
+      "sha256": "1d679e4951079c6395027733384ebad376104a223b4c60efb03ee1754e1d14ce",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "steam-pipe-run",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/steam-pipe-run/v1/lod0.glb",
+      "attribution": "Steam Pipe Run; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: pipework and window-side equipment"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/traffic-light.glb",
+      "bytes": 643256,
+      "sha256": "55137e75d784fb2cbc1b24832da86472a5f3f9b117de7ee2b9cf2926fc762397",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "traffic-light",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/traffic-light/v1/lod0.glb",
+      "attribution": "Traffic Light; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/film_environment.py: park traffic signal"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/utility-pole.glb",
+      "bytes": 617064,
+      "sha256": "5f2892c97e2dcc0fd75fccdcae9fe1bf8bcda444ed771c112fdf655824c6c262",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "utility-pole",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev",
+      "download_url": "https://tevy.dev/models/utility-pole/v1/lod0.glb",
+      "attribution": "Wooden Utility Pole; source https://tevy.dev; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/film_environment.py: park utility pole"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/weight-bench.glb",
+      "bytes": 488484,
+      "sha256": "244121ed2d8786e9ae308db4e66d2a1b8b7a92d2f7cf3e21a99ef3c4e635f0ae",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "weight-bench",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/weight-bench",
+      "download_url": "https://tevy.dev/models/weight-bench/v1/lod0.glb",
+      "attribution": "Adjustable Weight Bench; source https://tevy.dev/models/weight-bench; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/interiors_v3.py: imported furniture/desk/gym asset"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/assets/wrecked-sedan.glb",
+      "bytes": 2322728,
+      "sha256": "fc0c296c6cb89b8a68ed0f3c2a4088448cc84c36cebcc37d665beb43622d0e14",
+      "role": "source_original_for_runtime_dependency",
+      "asset_id": "wrecked-sedan",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 dedication; public copying and redistribution permitted.",
+      "source_url": "https://tevy.dev/models/wrecked-sedan",
+      "download_url": "https://tevy.dev/models/wrecked-sedan/v1/lod0.glb",
+      "attribution": "Burnt-Out Sedan; source https://tevy.dev/models/wrecked-sedan; CC0-1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_model_locks.json"
+      ],
+      "embedded_asset_metadata": {
+        "generator": "tevy.dev",
+        "version": "2.0",
+        "copyright": "CC0 1.0, https://tevy.dev"
+      },
+      "external_file_uris": [],
+      "source_usage": [
+        "V2/foundation/ruin_v3.py: rear blue wreck"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/derived_assets/bed_duvet_simulation_v4.npz",
+      "bytes": 67108,
+      "sha256": "975def934d622f37956ea73e8f9dadad9edd0f451389a990e0d8fe0d265be720",
+      "role": "runtime_project_authored_cloth_cache",
+      "asset_id": "owned-bed-cloth-v4",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "PROJECT-AUTHORED",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Project-authored deterministic cloth geometry; user explicitly requested preserving project source/resources onGitHub. No third-party reference pixels. No CC0 or other blanket license is invented for project code.",
+      "source_url": null,
+      "attribution": "Dream HouseV2 project-authored cloth simulation.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/derived_assets/BED_DUVET_SIMULATION_V4_RECEIPT.json",
+        "V2/foundation/bake_bed_cloth_v4.py"
+      ],
+      "git_tracked": true
+    },
+    {
+      "path": "V2/foundation/exterior_assets/sky/kloofendal_48d_partly_cloudy_puresky.jpg",
+      "bytes": 22162150,
+      "sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+      "role": "source_original_for_sky_derivative",
+      "asset_id": "sky-kloofendal_48d_partly_cloudy_puresky.jpg",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/exterior_assets/sky/SKY_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/exterior_assets/sky/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "bytes": 5451493,
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+      "role": "runtime_sky",
+      "asset_id": "sky-kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+      "attribution": "Poly Haven; https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/exterior_assets/sky/SKY_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/exterior_assets/sky/kloofendal_48d_partly_cloudy_puresky_camera_4k.jpg",
+      "bytes": 1405817,
+      "sha256": "9af94e6350e25476f618820fcbf19fabb1dfe4099c509a20373ae8da6a401184",
+      "role": "runtime_derived_sky",
+      "asset_id": "sky-camera-4k",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Derived solely from retained CC0 sky asset, deterministic resize recipe recorded.",
+      "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "attribution": "Kloofendal48d Partly Cloudy(PureSky), Greg Zaal and Jarod Guest, Poly Haven, CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/exterior_assets/sky/SKY_SOURCE_MANIFEST.json"
+      ],
+      "derived_from": "V2/foundation/exterior_assets/sky/kloofendal_48d_partly_cloudy_puresky.jpg",
+      "source_sha256": "2bdd7abe32f1d2f7a626e0a6e45bb808313f29bd41d758eacbdba91560e93f04",
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/ambientcg_ground111/Ground111_2K-JPG_Color.jpg",
+      "bytes": 7561605,
+      "sha256": "645743b4e675e92c94ccc9ae50d68bd06e51c82d469a0113a46bc3e693703e61",
+      "role": "runtime_material_map",
+      "asset_id": "ambientcg-Ground111",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 asset source manifest. Exact selected archive member retained.",
+      "source_url": "https://ambientcg.com/view?id=Ground111",
+      "download_url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "attribution": "ambientCG Ground111, CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/ambientcg_ground111/SOURCE.json"
+      ],
+      "derived_from_archive_sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/ambientcg_ground111/Ground111_2K-JPG_Displacement.jpg",
+      "bytes": 1641432,
+      "sha256": "f5811300f3b5274acf9b17bac934a36b87d6313e9106533cd54b36a01602260e",
+      "role": "runtime_material_map",
+      "asset_id": "ambientcg-Ground111",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 asset source manifest. Exact selected archive member retained.",
+      "source_url": "https://ambientcg.com/view?id=Ground111",
+      "download_url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "attribution": "ambientCG Ground111, CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/ambientcg_ground111/SOURCE.json"
+      ],
+      "derived_from_archive_sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/ambientcg_ground111/Ground111_2K-JPG_Roughness.jpg",
+      "bytes": 3194070,
+      "sha256": "bdf15d178cc444c0174b3a6dcbd7a99cf2f3c2d34233fdc82bfeafed8a02d74e",
+      "role": "runtime_material_map",
+      "asset_id": "ambientcg-Ground111",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 asset source manifest. Exact selected archive member retained.",
+      "source_url": "https://ambientcg.com/view?id=Ground111",
+      "download_url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "attribution": "ambientCG Ground111, CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/ambientcg_ground111/SOURCE.json"
+      ],
+      "derived_from_archive_sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+      "bytes": 3310792,
+      "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_floor_02-Diffuse",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_floor_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_floor_02; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_floor_02/concrete_floor_02_disp_2k.jpg",
+      "bytes": 438795,
+      "sha256": "42d7bc227614d6a12a7d0d4f009bd17db478965957b9b23b87daceaa10eb1d08",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_floor_02-Displacement",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_floor_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_disp_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_floor_02; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_floor_02/concrete_floor_02_rough_2k.jpg",
+      "bytes": 1417673,
+      "sha256": "cb539b0f8fdc8c63241683e01c923eb040fa701ec4c60cff27b674294746ae67",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_floor_02-Rough",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_floor_02",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_rough_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_floor_02; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+      "bytes": 2666189,
+      "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_wall_008-Diffuse",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_wall_008",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_wall_008; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+      "bytes": 777437,
+      "sha256": "95d38f253bdd8767a2b4b2ce9dcf832355c71fd03627a42a24f8373df801465a",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_wall_008-Displacement",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_wall_008",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_wall_008; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+      "bytes": 1458273,
+      "sha256": "f88aab6f11e0cbe3d366a2beb4ea1e50468e8e31da32bf1ea4a098b3be2f984e",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-concrete_wall_008-Rough",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/concrete_wall_008",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/concrete_wall_008; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/damaged_concrete_floor_03/damaged_concrete_floor_03_diff_2k.jpg",
+      "bytes": 2499905,
+      "sha256": "882e8034e0cdce5127ddf7f58c6ad5652872f914eb35895e2b7d9a148184228f",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-damaged_concrete_floor_03-Diffuse",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/damaged_concrete_floor_03",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damaged_concrete_floor_03/damaged_concrete_floor_03_diff_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/damaged_concrete_floor_03; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/damaged_concrete_floor_03/damaged_concrete_floor_03_disp_2k.jpg",
+      "bytes": 696657,
+      "sha256": "666ac68c3c0154f91f2243be13815f63dab9b16895c3e58642e998c710ef7a78",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-damaged_concrete_floor_03-Displacement",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/damaged_concrete_floor_03",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damaged_concrete_floor_03/damaged_concrete_floor_03_disp_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/damaged_concrete_floor_03; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/damaged_concrete_floor_03/damaged_concrete_floor_03_rough_2k.jpg",
+      "bytes": 2527552,
+      "sha256": "bd198dd8ee77f94b8184cdf250e9fef2ab2f9f5eed963d3614b4dec35a151f21",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-damaged_concrete_floor_03-Rough",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/damaged_concrete_floor_03",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damaged_concrete_floor_03/damaged_concrete_floor_03_rough_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/damaged_concrete_floor_03; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/rubble/rubble_diff_2k.jpg",
+      "bytes": 3004880,
+      "sha256": "81a931b8cf6d448f030ea21cd2089dc492cd560ce0508e651c8d7c28dab23b91",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-rubble-Diffuse",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/rubble",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_diff_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/rubble; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/rubble/rubble_disp_2k.jpg",
+      "bytes": 1328135,
+      "sha256": "2a7ac899a650e9c81bb8b5a57ce95d7007e3824988afc139fe7d8d77b9abafd8",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-rubble-Displacement",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/rubble",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_disp_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/rubble; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/materials/maps/rubble/rubble_rough_2k.jpg",
+      "bytes": 1451231,
+      "sha256": "0aa465607f588db6cbafbe2b3cf949ae8331304b00df0466c29f29ec460194a7",
+      "role": "prepared_unused_material_channel",
+      "asset_id": "polyhaven-rubble-Rough",
+      "used_in_active_render": false,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/rubble",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubble/rubble_rough_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/rubble; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/bark_debris_01.bin",
+      "bytes": 4869268,
+      "sha256": "c22b98d6c42741cf9002b237c386d62e10fb90ce11210d974ae179bba9490a17",
+      "role": "runtime_scan_model",
+      "asset_id": "polyhaven-bark-bark_debris_01.bin",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/bark_debris_01/bark_debris_01.bin",
+      "attribution": "Poly Haven; https://polyhaven.com/a/bark_debris_01; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/bark_debris_01_2k.gltf",
+      "bytes": 7646,
+      "sha256": "c2c414e9e7753f27cefae9b7c4836ff5ffd1d878cd0230fc6555175d11945ac5",
+      "role": "runtime_scan_model",
+      "asset_id": "polyhaven-bark-bark_debris_01_2k.gltf",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/bark_debris_01/bark_debris_01_2k.gltf",
+      "attribution": "Poly Haven; https://polyhaven.com/a/bark_debris_01; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_arm_2k.jpg",
+      "bytes": 3592125,
+      "sha256": "8e95b2e46ddd4cb86db2a780fe52d469f257d1300e65a9679feb3513c8fe29c8",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-bark-textures-bark_debris_01_arm_2k.jpg",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_arm_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/bark_debris_01; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_diff_2k.jpg",
+      "bytes": 3606750,
+      "sha256": "3b76826f9e544bdbeab91512d8342973e344e42e15cc5a8d4e33accaf02ef3f6",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-bark-textures-bark_debris_01_diff_2k.jpg",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_diff_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/bark_debris_01; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/textures/bark_debris_01_nor_gl_2k.jpg",
+      "bytes": 4595313,
+      "sha256": "548cdd16ab944d31c35e3c1e83c4a5f4ae5acf44cb3a4064267dee0766e5f53f",
+      "role": "runtime_material_map",
+      "asset_id": "polyhaven-bark-textures-bark_debris_01_nor_gl_2k.jpg",
+      "used_in_active_render": true,
+      "required_by_current_preparation": true,
+      "license": "CC0-1.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Existing CC0 source manifest; public redistribution allowed.",
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "download_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/bark_debris_01/bark_debris_01_nor_gl_2k.jpg",
+      "attribution": "Poly Haven; https://polyhaven.com/a/bark_debris_01; CC0 1.0.",
+      "evidence_paths": [
+        "infra/foundation_v3_assets.json",
+        "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json"
+      ],
+      "git_tracked": false
+    },
+    {
+      "path": "shared/fonts/LuckiestGuy-Regular.ttf",
+      "bytes": 73320,
+      "sha256": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+      "role": "runtime_finish_font",
+      "asset_id": "Luckiest Guy",
+      "used_in_active_render": true,
+      "required_by_current_preparation": false,
+      "license": "Apache-2.0",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Unmodified font distributed with its existing full license/copyright notice; no standalonefont sale or relicensing.",
+      "source_url": "https://github.com/google/fonts/tree/main/apache/luckiestguy",
+      "attribution": "Copyright2010 Brian J. Bonislawsky DBA Astigmatic(AOETI). Licensed under Apache2.0; full existing license and copyright notice included.",
+      "evidence_paths": [
+        "shared/fonts/FONT_MANIFEST.json",
+        "shared/fonts/LuckiestGuy-LICENSE.txt"
+      ],
+      "git_tracked": true
+    },
+    {
+      "path": "shared/fonts/Montserrat_700Bold.ttf",
+      "bytes": 335788,
+      "sha256": "7fa93d7daa5c2f881a6727229c211782de6b76008fbd6346b3d7664e8fc83f43",
+      "role": "runtime_finish_font",
+      "asset_id": "Montserrat",
+      "used_in_active_render": true,
+      "required_by_current_preparation": false,
+      "license": "SIL-OFL-1.1",
+      "public_redistribution_allowed": true,
+      "redistribution_basis": "Unmodified font distributed with its existing full license/copyright notice; no standalonefont sale or relicensing.",
+      "source_url": "https://github.com/google/fonts/tree/main/ofl/montserrat",
+      "attribution": "Copyright2011 The Montserrat Project Authors (Julieta Ulanovsky). Licensed under SIL Open Font License1.1; full existing notice included.",
+      "evidence_paths": [
+        "shared/fonts/FONT_MANIFEST.json",
+        "shared/fonts/Montserrat-OFL.txt"
+      ],
+      "git_tracked": true
+    }
+  ],
+  "support_files": [
+    {
+      "path": "V2/assets/decoded/bookshelf-speaker.glb.conversion.json",
+      "bytes": 3641,
+      "sha256": "1919f8b054ea90cced4ee2d359542a302512c098ecd51939bf9911980e763244",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/bookshelf-speaker.glb.conversion.json",
+      "preserved_copy_sha256": "1919f8b054ea90cced4ee2d359542a302512c098ecd51939bf9911980e763244",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/cnc-machine-set.glb.conversion.json",
+      "bytes": 9408,
+      "sha256": "2bf005920551bd103307e117c3b7151f35473fc14a2e05bdcdeb21f5b3920f3f",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/cnc-machine-set.glb.conversion.json",
+      "preserved_copy_sha256": "2bf005920551bd103307e117c3b7151f35473fc14a2e05bdcdeb21f5b3920f3f",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/desktop-monitor.glb.conversion.json",
+      "bytes": 5354,
+      "sha256": "94f4e7b6339da35b97f5da559d5df9900fc6613d2111f287f976b40d4ff2648e",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/desktop-monitor.glb.conversion.json",
+      "preserved_copy_sha256": "94f4e7b6339da35b97f5da559d5df9900fc6613d2111f287f976b40d4ff2648e",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/dumbbell-rack.glb.conversion.json",
+      "bytes": 6915,
+      "sha256": "212c1efaacf91931684a26bdc36bfcfaed94134eca064603acd62867adac530e",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/dumbbell-rack.glb.conversion.json",
+      "preserved_copy_sha256": "212c1efaacf91931684a26bdc36bfcfaed94134eca064603acd62867adac530e",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/lying-book-stack.glb.conversion.json",
+      "bytes": 3819,
+      "sha256": "947337de8976020fc9319fbf1e1ce534bdf053270de0c6f4bccd6bf61a3db9cf",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/lying-book-stack.glb.conversion.json",
+      "preserved_copy_sha256": "947337de8976020fc9319fbf1e1ce534bdf053270de0c6f4bccd6bf61a3db9cf",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/mansion.glb.conversion.json",
+      "bytes": 1702,
+      "sha256": "78f002499b4cd16e77cc6a6012b6a1768b98c5edeac5be8918187b5e8966a149",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/mansion.glb.conversion.json",
+      "preserved_copy_sha256": "78f002499b4cd16e77cc6a6012b6a1768b98c5edeac5be8918187b5e8966a149",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/modern-house.glb.conversion.json",
+      "bytes": 1712,
+      "sha256": "424f4c8732f13ddbd4e5089d90f8ed8b5e1ba949867e450bf562971960b184fb",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/modern-house.glb.conversion.json",
+      "preserved_copy_sha256": "424f4c8732f13ddbd4e5089d90f8ed8b5e1ba949867e450bf562971960b184fb",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/nissan_gtr_r35.glb.conversion.json",
+      "bytes": 129072,
+      "sha256": "f35e02ad651231255eb7767259fde6c7b04f531cbd9255543375492efc954ab4",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/nissan_gtr_r35.glb.conversion.json",
+      "preserved_copy_sha256": "f35e02ad651231255eb7767259fde6c7b04f531cbd9255543375492efc954ab4",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/office-chair.glb.conversion.json",
+      "bytes": 4236,
+      "sha256": "31cc9c33e4f7d81de571184f558a359c4f659762d4cac1134544cc920d7e26b1",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/office-chair.glb.conversion.json",
+      "preserved_copy_sha256": "31cc9c33e4f7d81de571184f558a359c4f659762d4cac1134544cc920d7e26b1",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/office-desk.glb.conversion.json",
+      "bytes": 4002,
+      "sha256": "8af820ebdd84f111fc3b94dccd07635b77a688b9ee2dde9e4ebefabc700c044a",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/office-desk.glb.conversion.json",
+      "preserved_copy_sha256": "8af820ebdd84f111fc3b94dccd07635b77a688b9ee2dde9e4ebefabc700c044a",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/plane-tree.glb.conversion.json",
+      "bytes": 6604,
+      "sha256": "7007c6c307907e3d783241ef9f480964adf44a07eb6ea22e52d6099cbc34006c",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/plane-tree.glb.conversion.json",
+      "preserved_copy_sha256": "7007c6c307907e3d783241ef9f480964adf44a07eb6ea22e52d6099cbc34006c",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/potted-houseplant.glb.conversion.json",
+      "bytes": 5603,
+      "sha256": "badc53a42f82b95b33477656f98c41efb263472941ec63bde4d0157ae32116e2",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/potted-houseplant.glb.conversion.json",
+      "preserved_copy_sha256": "badc53a42f82b95b33477656f98c41efb263472941ec63bde4d0157ae32116e2",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/power-rack.glb.conversion.json",
+      "bytes": 4232,
+      "sha256": "0cf40b0208eb250bedc980bb7349769cb429f9a8e853eb0a2d74759b693697de",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/power-rack.glb.conversion.json",
+      "preserved_copy_sha256": "0cf40b0208eb250bedc980bb7349769cb429f9a8e853eb0a2d74759b693697de",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/red-cottage.glb.conversion.json",
+      "bytes": 3827,
+      "sha256": "7a169c2dfa9091ae7bdaa7d0142dac59a4ad46feffbc6416bd89d01f55913aca",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/red-cottage.glb.conversion.json",
+      "preserved_copy_sha256": "7a169c2dfa9091ae7bdaa7d0142dac59a4ad46feffbc6416bd89d01f55913aca",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/rumpled-single-bed.glb.conversion.json",
+      "bytes": 10213,
+      "sha256": "4ca9e30fa8c01e6c4d5c3edf8a4f3c94865522e3fd992b41bcc171434ff51e5b",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/rumpled-single-bed.glb.conversion.json",
+      "preserved_copy_sha256": "4ca9e30fa8c01e6c4d5c3edf8a4f3c94865522e3fd992b41bcc171434ff51e5b",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/silver-birch.glb.conversion.json",
+      "bytes": 7728,
+      "sha256": "90318e2484ff762bdad986863702fc62c5ee06c508e74e2fed3bdc7f5a3d9755",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/silver-birch.glb.conversion.json",
+      "preserved_copy_sha256": "90318e2484ff762bdad986863702fc62c5ee06c508e74e2fed3bdc7f5a3d9755",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/smartphone.glb.conversion.json",
+      "bytes": 4020,
+      "sha256": "2a649861ca8dd997df66a0463e404af131b65614dc2590df29c6868a30cb4912",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/smartphone.glb.conversion.json",
+      "preserved_copy_sha256": "2a649861ca8dd997df66a0463e404af131b65614dc2590df29c6868a30cb4912",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/steam-pipe-run.glb.conversion.json",
+      "bytes": 3607,
+      "sha256": "98a06e444f3c51ec438985b8f9619208eefd89aaae41b4da538953c4914b3792",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/steam-pipe-run.glb.conversion.json",
+      "preserved_copy_sha256": "98a06e444f3c51ec438985b8f9619208eefd89aaae41b4da538953c4914b3792",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/traffic-light.glb.conversion.json",
+      "bytes": 4718,
+      "sha256": "f30dc6961bba7f0957d1f5357779f641f4a55014622c0b520bf184fd1ea4c29d",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/traffic-light.glb.conversion.json",
+      "preserved_copy_sha256": "f30dc6961bba7f0957d1f5357779f641f4a55014622c0b520bf184fd1ea4c29d",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/utility-pole.glb.conversion.json",
+      "bytes": 4688,
+      "sha256": "127150431e0f44b150d09aa288c327c8d80cb7d36cd1faa4ee4c348c14654243",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/utility-pole.glb.conversion.json",
+      "preserved_copy_sha256": "127150431e0f44b150d09aa288c327c8d80cb7d36cd1faa4ee4c348c14654243",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/weight-bench.glb.conversion.json",
+      "bytes": 4233,
+      "sha256": "6b33f5de6b1e1a2b602a0314b6da1a00335650a5fc3d06e6780b51eb1dc2a8d5",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/weight-bench.glb.conversion.json",
+      "preserved_copy_sha256": "6b33f5de6b1e1a2b602a0314b6da1a00335650a5fc3d06e6780b51eb1dc2a8d5",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/decoded/wrecked-sedan.glb.conversion.json",
+      "bytes": 8045,
+      "sha256": "a64782bac13fb7487e7f228255bd4302201e170c4ce4e6f5be9880d60c5aaf66",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/decoded/wrecked-sedan.glb.conversion.json",
+      "preserved_copy_sha256": "a64782bac13fb7487e7f228255bd4302201e170c4ce4e6f5be9880d60c5aaf66",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/assets/honda_nsx_1990_ATTRIBUTION.txt",
+      "bytes": 863,
+      "sha256": "ea0fa8a899bbd115db70d6f4db5f16ff156d60b3f2a2d8f9339ae8436ea119c8",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/honda_nsx_1990_LICENSE.json",
+      "bytes": 1663,
+      "sha256": "09d1e97d3892cfaf76d2a0b0423226be665d6428b921db60a62104a746a9c9de",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/honda_nsx_1990_SOURCE.json",
+      "bytes": 6636,
+      "sha256": "afe94cae24101b1e7821f6b7689570736d3f3d6253094214856d450fb440c9fd",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/mansion_LICENSE.txt",
+      "bytes": 760,
+      "sha256": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/modern-house_LICENSE.txt",
+      "bytes": 760,
+      "sha256": "01908a56d6cada52704b20c5094c2aa16c9d8be6f124349c986764067abfd921",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/nissan_gtr_r35_ATTRIBUTION.txt",
+      "bytes": 391,
+      "sha256": "8d5f812db79ded6b2ef68310927130bb584f3a986821d67b4bb282deed7ce57b",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/nissan_gtr_r35_LICENSE.json",
+      "bytes": 1132,
+      "sha256": "968a94c76c96513cfc63543bb188116bde8080e6b8cb2d8bbbcd9857d75e1033",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/nissan_gtr_r35_SOURCE.json",
+      "bytes": 6143,
+      "sha256": "5f182256e58d49b6e189035753590a0069a7cb4323d86bc96a3c9bbfc092455f",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/assets/preparation_receipt.json",
+      "bytes": 13315,
+      "sha256": "c957a5f4b822360b92d0b150a2db5e0e3c6a930f7947a91b2248254cb2186635",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/assets/preparation_receipt.json",
+      "preserved_copy_sha256": "c957a5f4b822360b92d0b150a2db5e0e3c6a930f7947a91b2248254cb2186635",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/foundation/bake_bed_cloth_v4.py",
+      "bytes": 4380,
+      "sha256": "d3d5d378aedf8b3b31527fb339d0bbfc43100645fb4b054f2032009a8d40cae5",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/foundation/derived_assets/BED_DUVET_SIMULATION_V4_RECEIPT.json",
+      "bytes": 582,
+      "sha256": "a6f3783195b0e7599bc882e6343ffdf48fe83b87c8008a7e0a5995dabd1b3ee2",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/foundation/exterior_assets/sky/SKY_SOURCE_MANIFEST.json",
+      "bytes": 2177,
+      "sha256": "df326921c27375008d86a191271f156867d30944708cd16a139e75c14922a422",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/foundation/materials/MATERIAL_SOURCE_MANIFEST.json",
+      "bytes": 10498,
+      "sha256": "c7e282e01d2729b5a3b7269a82807b2ba9302eb71ebb3695e0d24d2fbff1fde8",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/foundation/materials/ambientcg_ground111/SOURCE.json",
+      "bytes": 2287,
+      "sha256": "7ecb63a92085734f6cfd980b259f45d75b1a2dddb19131b0ffc72fad09ae9481",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "V2/foundation/preparation_receipt.json",
+      "bytes": 12400,
+      "sha256": "e0b51d8f4311cf8e5d39ce69fe3308c300a85ecc846a09d1a41ff8586f983256",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": false,
+      "preserved_copy_path": "audit/preservation_evidence/V2/foundation/preparation_receipt.json",
+      "preserved_copy_sha256": "e0b51d8f4311cf8e5d39ce69fe3308c300a85ecc846a09d1a41ff8586f983256",
+      "historical_metadata": true,
+      "preservation_reason": "Generated preparation/conversion receipt has runtime timestamps, elapsed times or absolute scratch paths. Package these exact historicalbytes from the versionedcopy; independently verify freshCI binaryhashes."
+    },
+    {
+      "path": "V2/foundation/ruin_assets/bark_debris_01/SOURCE.json",
+      "bytes": 1920,
+      "sha256": "4c52fef4e60ee18507a79a8663121706766c138d346336e0295b4b1b2cab589e",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "infra/foundation_v3_assets.json",
+      "bytes": 12245,
+      "sha256": "63329d23557d19403eb6cdad92010936563d284f321a088abde8e5768771113d",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "infra/foundation_v3_dependencies.json",
+      "bytes": 4113,
+      "sha256": "9bc76e98ee98d254e4507602a69224b381429802cd2313a858ce8e742d6f46df",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "infra/foundation_v3_model_locks.json",
+      "bytes": 11590,
+      "sha256": "cce294b0cb8d7d9428bd54898cb564f5e962ae815f8c57f26ae1496a022d444b",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "shared/fonts/FONT_MANIFEST.json",
+      "bytes": 524,
+      "sha256": "8f0339a163f3a89c2d9b8d1682547570ea335b196dd79299ba12811dfaa1eddc",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "shared/fonts/LuckiestGuy-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    },
+    {
+      "path": "shared/fonts/Montserrat-OFL.txt",
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "role": "license_source_integrity_evidence",
+      "git_tracked": true,
+      "historical_metadata": false
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "shared/audio/REFERENCE_AUDIO.m4a",
+      "bytes": 405547,
+      "sha256": "920991e756ad45972bc2e731214ac6e107052752cef38a8fc9be766b1db50202",
+      "reason": "Rights scope is user-supplied reconstruction/comparison only. Existing SOURCE_AUDIO.json does not assert independent public asset redistribution. Excluded from reusable asset ZIP; no requested movie edit or deletion.",
+      "category": "OMIT_BY_RIGHTS_SCOPE",
+      "evidence_paths": [
+        "shared/audio/SOURCE_AUDIO.json"
+      ]
+    },
+    {
+      "path": "V2/foundation/materials/ambientcg_ground111/Ground111_2K-JPG.zip",
+      "bytes": 34401646,
+      "sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+      "reason": "Disposable download container omitted to avoid duplicating34.4MB. All3exact selectedruntime members included and verified; current preparer explicitly accepts thosemembers.",
+      "category": "OMIT_REDUNDANT_CACHE_NOT_RIGHTS"
+    },
+    {
+      "path_pattern": "reference MP4s, source frame PNG/JPGs, handoff comparison boards and private additional_reference inputs",
+      "reason": "Reference evidence is not a licensed public reusable asset input; none is copied into thisasset allowlist.",
+      "category": "OMIT_BY_RIGHTS_SCOPE"
+    },
+    {
+      "path_pattern": "Unused legacy/rejected GLBs outside infra/foundation_v3_model_locks.json; oldcharacter/face textures, alternative skies, preview renders",
+      "reason": "Outside currentV2 runtime/preparation closure. No newsearch/import or rejectedCcharacter assets included.",
+      "category": "OMIT_UNUSED_SCOPE"
+    }
+  ],
+  "summary": {
+    "file_count": 71,
+    "file_bytes": 184347492,
+    "support_file_count": 44,
+    "support_bytes": 347516,
+    "active_runtime_file_count": 46,
+    "model_original_count": 23,
+    "decoded_model_count": 22,
+    "actual_selected_model_count": 22,
+    "prepared_optional_model_ids": [
+      "mansion"
+    ],
+    "licenses": {
+      "CC0-1.0": 65,
+      "CC-BY-4.0": 3,
+      "PROJECT-AUTHORED": 1,
+      "Apache-2.0": 1,
+      "SIL-OFL-1.1": 1
+    },
+    "source_files_modified": false,
+    "all_file_sha256_verified": true,
+    "all_glb_external_uris_embedded_or_absent": true,
+    "scan_external_uris_all_allowlisted": true,
+    "historical_generated_support_count": 24,
+    "historical_generated_support_bytes": 263094,
+    "all_original_and_decoded_glb_external_uris_checked": 45
+  },
+  "archive_recommendation": {
+    "filename": "DREAM_HOUSE_V2_R03_REUSABLE_ASSETS.zip",
+    "contents": "Allfiles andsupport_files at their existing repository-relativepaths; plus thismanifest, a consolidatedattribution notice and an archive SHA256receipt. Nothingelse is globbed.",
+    "reproducibility": "Sorted paths; fixed ZIP timestamps/permissions; deterministic compression settings and pinned Python/zlib environment. Hash everymember beforepackaging and after extraction. If byte-identical ZIP is required acrossmachines, use ZIP_STORED; otherwise pin compressor and record it.",
+    "release_binding": "Release metadata includes native rendercommit, final QAcheckpointcommit, native variant sourceID, finalmovieSHA and threeactual QAverdicts. Tag must notmislabel pending evidence as passed.",
+    "restore": "Extract into the exactnative sourcecheckout, verify manifest hashes, then run current infra/prepare_foundation_v3.py --verify-only. Alloriginals/decodedoutputs/sourcemaps needed for thischeck are in theallowlist except the explicitlyskippableGround111ZIP.",
+    "license_notice": "Keep fullApache/OFL notices andbothCC-BY author/source/license/changes notices. Do not relicense thirdpartyassets as projectowned.",
+    "publication_state": "Preparationonly; workflowowner controlsfinal upload after requestedgates.",
+    "historical_support_rule": "For every support entry with preserved_copy_path, readbytes from that versionedcopy but archive at path. Verify SHA/size against the sameentry. Do not demand freshCI conversion/preparation timestamps or absolute paths match historicalreceiptbytes. Validate current decodedbinary hashes independently."
+  },
+  "evidence_limit": "License decisions rely on existing source/license/embeddedmetadata already preserved in theproject. No newasset research, downloads, imports, nativebuild orrender was performed."
+}
