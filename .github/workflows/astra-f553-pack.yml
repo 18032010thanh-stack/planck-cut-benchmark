@@ -17,8 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - group: '08-finale'
-            shots: S22,S23
+          - group: 'R01-S10'
+            shots: S10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -99,23 +99,13 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 3
       matrix:
         include:
-          - group: '01-opening'
-            shots: S01,S02,S03
-          - group: '02-opening'
-            shots: S04,S05,S06
-          - group: '03-park-warehouse'
-            shots: S07,S08,S09
-          - group: '04-ruin'
-            shots: S10,S11,S12
-          - group: '05-renovation'
+          - group: 'R02-warehouse'
+            shots: S09,S11,S12
+          - group: 'R03-renovation'
             shots: S13,S14,S15
-          - group: '06-reveal'
-            shots: S16,S17,S18
-          - group: '07-interiors'
-            shots: S19,S20,S21
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

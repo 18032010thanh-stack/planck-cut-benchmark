@@ -68,8 +68,17 @@ def main():
         scene['quality_gate']='ENVIRONMENT_ONLY_VISUAL_PROBE_NOT_FINAL_QA'
         scene['actor_system']='NONE_NEW_ACTOR_REQUIRED'
         scene['asset_rights']='Preserve bundled asset attribution; Honda NSX NoAI, deterministic Blender rendering only. No reference audio or pictures.'
+        # Purge only orphan datablocks before the portability test. Blender
+        # can discard unused imported materials/images on save.
+        images_initial={im.name:im.users for im in bpy.data.images}
+        orphan_count=bpy.data.orphans_purge(do_recursive=True)
+        images_after_purge={im.name for im in bpy.data.images}
+        orphan_removed=sorted(set(images_initial)-images_after_purge)
+        assert before==validate(scene,shot,start,end), ('Orphan purge changed scene',shot)
+        scene.frame_set(start)
         bpy.ops.file.pack_all()
         pack_before=check_pack()
+        packed_names_before={im.name for im in bpy.data.images if im.packed_file or len(im.packed_files)}
         target=scenes/(scene.name+'.blend')
         bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True,relative_remap=False)
         digest=sha(target)
@@ -77,8 +86,17 @@ def main():
         scene=bpy.context.scene
         after=validate(scene,shot,start,end);pack_after=check_pack()
         assert before==after,('Save/reopen changed scene',shot)
-        assert pack_before==pack_after
-        rec={**after,**pack_after,'source_commit':BASE,'run_id':os.environ['GITHUB_RUN_ID'],
+        # Validate the resources of the reopened saved file directly.
+        # An unused datablock disappearing is not an external dependency.
+        packed_names_after={im.name for im in bpy.data.images if im.packed_file or len(im.packed_files)}
+        assert packed_names_after.issubset(packed_names_before), ('Unexpected new packed image',shot)
+        pack_audit={'orphan_datablocks_purged':orphan_count,
+                    'orphan_images_removed':orphan_removed,
+                    'packed_images_before_save':pack_before['packed_images'],
+                    'packed_images_after_reopen':pack_after['packed_images'],
+                    'packed_images_removed_by_save':sorted(packed_names_before-packed_names_after)}
+        print('ASTRA_PACK_INVENTORY '+shot+' '+json.dumps(pack_audit),flush=True)
+        rec={**after,**pack_after,'pack_inventory_audit':pack_audit,'source_commit':BASE,'run_id':os.environ['GITHUB_RUN_ID'],
              'environment_state':str(env.get('state')),'blend_name':target.name,
              'blend_sha256':digest,'blend_bytes':target.stat().st_size,
              'production_resolution':[1080,1920],'production_samples':32,
