@@ -1,0 +1,248 @@
+{
+  "status": "HOLD_CORRECTION_REQUIRED_299_314",
+  "run_id": 49091680447,
+  "checkpoint": "0f4a3a15b4caa5a8d93c88d8a16f4353bcce56ed",
+  "variant_source_sha256": "d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2",
+  "verified_index": "/workspace/scratch/231011631f2a/r03_risk04/VERIFIED_FRAME_INDEX.json",
+  "review_scope": "Actual GitHub environment/source comparison, corrective round3; no scene edits during frozen source. Native checks are preparation, not visual PASS.",
+  "priority_checks": {
+    "185": "S09 DOF: background visibly softened while authored face/hands stay crisp; original entry path preserved.",
+    "220": "Changed engine staging and new cast-base palette in full ruin context; rubble, car direction and lighting remain coherent.",
+    "299": "Intact engine close to two wrists without obscuring torso/knees; rightward rear-kneel stance and feet assessed from actual pixels, not just anchors.",
+    "305": "Downward head/neck against actual source; car-body relationship and visible wrist/arm silhouette after contact preservation.",
+    "314": "Right-front knee/left trailing shin; specifically inspect thin flywheel stand overlap with near wrist and knee. No automatic work-contact pass.",
+    "321": "New base reads dark cast metal with sparse rust; casing, hands, kneel direction and unchanged geometry remain legible.",
+    "366": "Raised near palm/waist-height far hand and right-front knee during flash transition. No contact with foreground engine claimed; compare raw/finished state separately.",
+    "540": "Existing car front/wheel lower-left and grounded wheeled chair at right; gym proportions, room continuity and whole-scene depth after approved camera change."
+  },
+  "s05_scope": "Review actual69–85 camera blur/background continuity if available; actor trajectory has separate owner.",
+  "reviewed_frames": [
+    {
+      "frame": 73,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-002-1/V2/V2-002/frame_0073.png",
+      "sha256": "005248d8564934b7570810c3c18b42f8129d502274f94beaa874e82875912242",
+      "status": "PASS_S05_ENVIRONMENT_SAMPLE",
+      "observations": [
+        "The real building, tree and road layers show strong horizontal sweep blur while the foreground figure remains legible."
+      ],
+      "residuals": [
+        "Existing architecture, glazing, sky and foliage-shadow differences remain."
+      ],
+      "limits": "Separate still sample of environment continuity; no full motion or actor-path pass asserted.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0073_source_actual.jpg"
+    },
+    {
+      "frame": 76,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-003-1/V2/V2-003/frame_0076.png",
+      "sha256": "a3c67041a9fc4a941c48f5b3d589f8189104387becc64eaf63ffe210dbfd4669",
+      "status": "PASS_S05_ENVIRONMENT_SAMPLE",
+      "observations": [
+        "Modern-house entry, road and sidewalk retain coherent depth during the blurred sweep."
+      ],
+      "residuals": [
+        "Existing architecture, glazing, sky and foliage-shadow differences remain."
+      ],
+      "limits": "Separate still sample of environment continuity; no full motion or actor-path pass asserted.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0076_source_actual.jpg"
+    },
+    {
+      "frame": 81,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-006-1/V2/V2-006/frame_0081.png",
+      "sha256": "342810b2a3874fdc91674463dea2b45504b00258d8b4bd35c29519f38e87e107",
+      "status": "PASS_S05_ENVIRONMENT_SAMPLE",
+      "observations": [
+        "The house view is resolved after the sweep; facade, road and sidewalk remain coherent without a clipping hole."
+      ],
+      "residuals": [
+        "Existing architecture, glazing, sky and foliage-shadow differences remain."
+      ],
+      "limits": "Separate still sample of environment continuity; no full motion or actor-path pass asserted.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0081_source_actual.jpg"
+    },
+    {
+      "frame": 85,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-008-1/V2/V2-008/frame_0085.png",
+      "sha256": "5a7cfb4f7c033f8ad8a5fa23c30ce8cf75d1d619c18fbb1d50c112eabe7b4111",
+      "status": "PASS_ENVIRONMENT_CONTINUITY",
+      "observations": [
+        "House, road and sidewalk remain separate coherent depth layers; no new empty gap, clipping hole or foreground obstruction."
+      ],
+      "residuals": [
+        "Windows remain darker and more opaque than the source; foliage shadow pattern is weaker."
+      ],
+      "limits": "Environment-only still inspection; S05 trajectory and actor pose reviewed separately.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0085_source_actual.jpg"
+    },
+    {
+      "frame": 185,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-013-1/V2/V2-013/frame_0185.png",
+      "sha256": "bf6761367e646c89cc15e7ab44fcddfc06d7ec4b6bb9f5e4bd16174959f62f32",
+      "status": "PASS_TARGETED_DOF_CORRECTION",
+      "observations": [
+        "Background trees, houses and road are visibly softened while authored face and outlines remain crisp.",
+        "Original entry view retains coherent road/sky depth without a new focus artifact."
+      ],
+      "residuals": [
+        "Wider sky opening and simplified distant horizon remain reference-fidelity differences."
+      ],
+      "limits": "This passes the missing-focus correction, not an exact backdrop match.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0185_source_actual.jpg"
+    },
+    {
+      "frame": 220,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-014-1/V2/V2-014/frame_0220.png",
+      "sha256": "fbc4e2b1fce175cfa37daadaf0100c66505d6b528f133f333c5339b0a3784103",
+      "status": "PASS_NO_NEW_CONTEXT_FAILURE",
+      "observations": [
+        "Near wreck, layered rubble and stationary machinery retain a coherent ruin layout after the engine/base-material changes."
+      ],
+      "residuals": [
+        "Engine is more tightly cropped than source; room is darker and less hazy."
+      ],
+      "limits": "No new physical failure found in this wide context. F299 is checked separately and does fail foot clearance.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0220_source_actual.jpg"
+    },
+    {
+      "frame": 299,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-015-1/V2/V2-015/frame_0299.png",
+      "sha256": "8b9bb716fcb851f187d5e303c70fd4060ae492c30b67d8bac7fc149d0c7526bc",
+      "status": "FAIL_ENGINE_BASE_FOOT_OCCLUSION",
+      "observations": [
+        "Hand-to-rib proximity improved, but engine plinth hides most lower shoe contours and splits the rear sole into a small disconnected visible fragment.",
+        "Actual image makes the kneeling figure read as partly inside the machine."
+      ],
+      "residuals": [
+        "Reference knees and sole sit outside the machine foot."
+      ],
+      "limits": "Native22.7/24.0mm wrist distances are not sufficient. Root requested a physically supported lower, narrower base candidate while preserving ribs, engine root and hand contacts; investigation pending.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0299_source_actual.jpg"
+    },
+    {
+      "frame": 305,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-015-1/V2/V2-015/frame_0305.png",
+      "sha256": "ba0cd1cd0bb2ded6bd456e78099efe305db850f51d83bdf28fcb2933ec0d24b5",
+      "status": "LIMITED_PASS_PHYSICAL_CAR_STAGING_WITH_ARM_VISIBILITY_RESIDUAL",
+      "observations": [
+        "Car and figure remain grounded; torso and both legs are visible."
+      ],
+      "residuals": [
+        "Near forearm/hand is largely covered by the car edge; source exposes more diagonal forearm.",
+        "Bowed-head expression remains less pronounced than source; character owner assesses the pose."
+      ],
+      "limits": "Native18/14mm wrist distances support contact only, not complete arm visibility. No unreviewed rigid car move recommended.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0305_source_actual.jpg"
+    },
+    {
+      "frame": 314,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-016-1/V2/V2-016/frame_0314.png",
+      "sha256": "b7e51910385d21f4926c784d677a3af36bb4c0cf91b5779472ba0b9d9a2a47ae",
+      "status": "FAIL_STAND_AND_WHEEL_OCCLUSION",
+      "observations": [
+        "Actual stand covers near wrist and front knee; enlarged view also shows the wheel crossing part of the head contour."
+      ],
+      "residuals": [
+        "Source figure is more clearly separated left of the machine, hands low over the debris/work area."
+      ],
+      "limits": "Native near wrist is about0.538m from stand and column is about0.72m closer to camera. Do not infer contact from image overlap. A grounded actor placement candidate is being investigated without moving the stationary flywheel or changing308/309.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0314_source_actual.jpg"
+    },
+    {
+      "frame": 321,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-016-1/V2/V2-016/frame_0321.png",
+      "sha256": "72eaec4ac3787daf965f84fa0c8f7c7dfaf9b521a6a8aa5ef9008cbd68207954",
+      "status": "PASS_TARGETED_CAST_BASE_AND_CONTACT_READING",
+      "observations": [
+        "New housing reads dark cast metal with sparse rust rather than a brown cabinet.",
+        "Rightward kneel, lower hands at casing and distinct feet remain readable."
+      ],
+      "residuals": [
+        "Base is broader/blockier than reference; room finish remains cleaner/cooler."
+      ],
+      "limits": "Native19/16mm true-mesh wrist proximity supports the actual working-pose reading. No exact all-shoe-floor claim.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0321_source_actual.jpg"
+    },
+    {
+      "frame": 366,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-017-1/V2/V2-017/frame_0366.png",
+      "sha256": "255bbcf218614a77f96cacc39925a5bbf8ff9e24565634ba40337b5223328324",
+      "status": "PASS_ENVIRONMENT_OCCLUSION_WITH_GESTURE_LIMIT",
+      "observations": [
+        "Restored foreground engine is visible at right without a new overlap across the actor.",
+        "Rightward front knee and trailing left shin are legible; raised near hand and head contours remain visible."
+      ],
+      "residuals": [
+        "Room materials and machinery silhouettes remain simpler than reference."
+      ],
+      "limits": "Raised hand is reviewed as a visible gesture, not asserted machine contact. The source frame is under flash fade; raw PNG lacks post-production flash and title, so finished-frame validation remains separate. No claim of exact shoe-floor contact.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0366_source_actual.jpg",
+      "finished_flash_check": {
+        "status": "PASS_AFTER_POST_ONLY_CHROMA_CORRECTION",
+        "post_source_sha256": "9563e2cff94807dbbc388aecc50fefded10ce0e9179ae15df444e868c2639a0c",
+        "evidence": "qa/r03/flash_chroma_native_validation.json",
+        "note": "Original finish lost red/yellow chroma. Corrected same-native-frame diagnostic preserves pale hoodie/title under measured wash; full flash sequence still requires final review."
+      }
+    },
+    {
+      "frame": 423,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-018-1/V2/V2-018/frame_0423.png",
+      "sha256": "e22171a5874bd07c054ebf740c745854c246a73812624974f3b196106ce74a6c",
+      "status": "PASS_NO_NEW_ENVIRONMENT_FAILURE",
+      "observations": [
+        "Doorway and paving structure remain coherent and both figures are visible."
+      ],
+      "residuals": [
+        "Simplified green horizon, less reflective road and foreground rail remain inherited source differences."
+      ],
+      "limits": "No new environment changes were introduced for this corrective frame; actor and effects checks are separate.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0423_source_actual.jpg"
+    },
+    {
+      "frame": 540,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-019-1/V2/V2-019/frame_0540.png",
+      "sha256": "92e589fba301a729d934c48e8c6cce4a146e2e20d0a5d64b7235c8aa9cde5fe7",
+      "status": "PASS_TARGETED_FOREGROUND_COMPOSITION",
+      "observations": [
+        "Existing gray car nose and wheel now enter the lower-left foreground.",
+        "Grounded office chair occupies the right edge while gym rack, bench and dumbbell stand remain readable.",
+        "Camera and movable-chair correction restore layered room composition without floating objects or visible intersections."
+      ],
+      "residuals": [
+        "Car crop remains slightly narrower than source.",
+        "Back-wall light hotspot is stronger and wall/ceiling finish cleaner than source."
+      ],
+      "limits": "Actual single-frame composition check; endpoint continuity is supported by separate native checks but full motion still needs rendered sequence.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0540_source_actual.jpg"
+    },
+    {
+      "frame": 599,
+      "image_path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-020-1/V2/V2-020/frame_0599.png",
+      "sha256": "a2f94804fa8b26c4efceed644f111ed0d4be3633f45143f713b1b19dc0721a8c",
+      "status": "PASS_ENVIRONMENT_OCCLUSION_ONLY",
+      "observations": [
+        "Intact glazing; no tall gym-rack post through either figure.",
+        "Foreground bench reaches the hero trailing-heel region without a new large obstruction across shoe contours."
+      ],
+      "residuals": [
+        "Inherited room/furniture material and arrangement differences remain."
+      ],
+      "limits": "This does not establish final-step motion or exact shoe-floor contact; those require adjacent frames and character QA.",
+      "comparison_board": "/workspace/scratch/231011631f2a/r03_risk04/environment_review/F0599_source_actual.jpg"
+    }
+  ],
+  "limitations": [
+    "No final video or whole-motion pass from still images.",
+    "No F366 machine-contact claim without positive source/actual evidence.",
+    "A floor anchor is not proof that every shoe contour exactly touches the floor."
+  ],
+  "prior_evidence": [
+    "audit/R03_ENVIRONMENT_RISK02_ACTUAL.md",
+    "qa/r03/corrective_batch_native_contacts.json",
+    "qa/r03/corrective314_366_native_supplement.json",
+    "audit/evidence/r03/S20_BATCH_NATIVE_ENDPOINTS.json"
+  ],
+  "remaining_priority_frames": [],
+  "blocking_findings": [
+    299,
+    314
+  ]
+}

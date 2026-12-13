@@ -21,6 +21,7 @@ jobs:
       request_id: ${{ steps.plan.outputs.request_id }}
       variants: ${{ steps.plan.outputs.variants }}
       dependency_profile: ${{ steps.plan.outputs.dependency_profile }}
+      production_partition: ${{ steps.plan.outputs.production_partition }}
       assets_cache_key: ${{ steps.plan.outputs.assets_cache_key }}
       plan_artifact_name: ${{ steps.plan.outputs.plan_artifact_name }}
     steps:
@@ -179,7 +180,7 @@ jobs:
       - name: Decode frames, verify coverage, encode and verify video
         run: python infra/assemble.py
       - name: Finish the complete V2 with native effects, typography and exact supplied audio
-        if: needs.plan.outputs.stage != 'probe'
+        if: needs.plan.outputs.stage != 'probe' && needs.plan.outputs.production_partition != 'true'
         run: python infra/finish_delivery.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

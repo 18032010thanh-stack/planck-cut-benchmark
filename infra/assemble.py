@@ -59,6 +59,29 @@ def encode_motion_probes(links,frames,output,variant,request):
                   'audio':'none; diagnostic picture motion only','interpolated_frames':0})
  return records
 
+def encode_partition_masters(links,frames,hashes,output,variant,request):
+ """Keep real frame indices and lossless pixels in separate ready segments."""
+ groups=[]
+ for frame in frames:
+  if groups and frame==groups[-1][-1]+1:groups[-1].append(frame)
+  else:groups.append([frame])
+ records=[]
+ for group in groups:
+  first,last=group[0],group[-1]
+  target=output/f'PICTURE_PARTITION_{variant}_F{first:04d}_F{last:04d}.mp4'
+  subprocess.run(['ffmpeg','-y','-v','error','-framerate',str(request['fps']),
+                  '-start_number',str(first),'-i',str(links/'frame_%04d.png'),
+                  '-frames:v',str(len(group)),'-an','-c:v','libx264rgb','-preset','medium',
+                  '-crf','0','-pix_fmt','rgb24','-threads',str(request.get('threads',4)),
+                  '-r',str(request['fps']),'-movflags','+faststart',str(target)],check=True)
+  verify_lossless(target,{f:hashes[f]for f in group},(request['width'],request['height']))
+  records.append({'path':target.name,'sha256':digest(target),'bytes':target.stat().st_size,
+                  'first_frame':first,'last_frame':last,'frame_count':len(group),
+                  'fps':request['fps'],'source_start_seconds':(first-1)/request['fps'],
+                  'rgb_lossless_verified_frames':len(group),'audio':'none',
+                  'status':'PRODUCTION_PARTITION_PICTURES_FULL_VIDEO_PENDING'})
+ return records
+
 def main():
  plan=json.loads(Path('render_plan.json').read_text());r=plan['request'];out=Path('delivery');out.mkdir(exist_ok=True)
  approvals=freeze_approvals(r,plan['source_hashes'],plan['variant_source_ids'],dependency_hashes=plan.get('variant_dependency_hashes'))
@@ -71,7 +94,14 @@ def main():
          'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'variants':{},'visual_review':'NOT_REVIEWED',
          'deliverable_type':'RGB_LOSSLESS_PICTURE_MASTER_REQUIRES_SHARED_FINISHING','approved_reuse_audit':audits,
          'source_frame_storage':'Original PNGs retained in dreamhouse-frames artifacts; delivery contains their full hash/provenance ledger.'}
- expected=sorted(set(r['frames']))if r['stage']=='probe'else list(range(1,r['total_frames']+1))
+ partition=r.get('production_partition')
+ if partition:
+  assert plan['active_scope_decision']['mode']=='V2_PARTITIONED_PRODUCTION'
+  assert plan['active_scope_decision']['partition_id']==partition['id']
+  report['deliverable_type']='NATIVE_PRODUCTION_PARTITION_FULL_VIDEO_PENDING'
+  report['production_partition']=partition
+  report['full_video_complete']=False
+ expected=sorted(set(r['frames']))if r['stage']=='probe'or partition else list(range(1,r['total_frames']+1))
  for variant in r['variants']:
   accepted=[];files={};seen=set()
   for receipt_path in sorted(Path('downloaded').rglob('receipt.json')):
@@ -153,6 +183,12 @@ def main():
   vr['frame_manifest']={'path':str(ledger.relative_to(out)),'sha256':digest(ledger),'entries':len(manifest)}
   if r['stage']=='probe':
    vr['motion_clips']=encode_motion_probes(links,expected,vout,variant,r)
+   continue
+  if partition:
+   vr['partition_complete']=vr['complete']
+   vr['full_video_complete']=False
+   vr['pending_full_timeline_frames']=sorted(set(range(1,r['total_frames']+1))-set(expected))
+   vr['picture_partition_masters']=encode_partition_masters(links,expected,rgb_hashes,vout,variant,r)
    continue
   master=out/f'PICTURE_MASTER_{variant}.mp4'
   cmd=['ffmpeg','-y','-hide_banner','-loglevel','warning','-framerate',str(r['fps']),'-start_number','1','-i',str(links/'frame_%04d.png'),

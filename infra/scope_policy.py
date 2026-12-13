@@ -5,6 +5,70 @@ import re
 from pathlib import Path
 
 
+def partition_frames(ranges, total):
+    if not isinstance(ranges, list) or not ranges:
+        raise ValueError('Production partitions require explicit inclusive ranges')
+    frames = set()
+    previous = 0
+    for item in ranges:
+        if (not isinstance(item, list) or len(item) != 2
+                or any(type(value) is not int for value in item)):
+            raise ValueError('Invalid production partition range')
+        first, last = item
+        if not previous < first <= last <= total:
+            raise ValueError('Partition ranges must be ordered, bounded and disjoint')
+        frames.update(range(first, last + 1))
+        previous = last
+    return frames
+
+
+def validate_partition(request, scope, decision):
+    partition = request.get('production_partition')
+    if partition is None:
+        return None
+    if not isinstance(partition, dict):
+        raise ValueError('production_partition must be an explicit object')
+    if (request.get('stage') != 'preview'
+            or request.get('dependency_profile') != 'foundation_v3'
+            or [request.get(k) for k in ('total_frames', 'fps', 'width', 'height', 'samples')]
+               != [599, 24, 1080, 1920, 32]):
+        raise ValueError('Partition production retains the exact native599/24/1080x1920/32 profile')
+    identifier = partition.get('id')
+    authorization = scope.get('production_partitions', {}).get(identifier, {})
+    if authorization.get('authorized') is not True:
+        raise ValueError('This production partition has no explicit current authorization')
+    if len(authorization.get('user_instruction', '').strip()) < 60:
+        raise ValueError('Record the concrete user instruction authorizing independent production')
+    for key in ('frame_ranges', 'pending_frame_ranges'):
+        if partition.get(key) != authorization.get(key):
+            raise ValueError('Partition coverage differs from the reviewed authorized scope')
+    ready = partition_frames(partition['frame_ranges'], request['total_frames'])
+    pending = partition_frames(partition['pending_frame_ranges'], request['total_frames'])
+    if ready & pending or ready | pending != set(range(1, request['total_frames'] + 1)):
+        raise ValueError('Ready and pending partitions must cover599 exactly once')
+    if request.get('frames') != sorted(ready):
+        raise ValueError('Explicit requested frames must equal the authorized ready partition')
+    source_id = authorization.get('source_id')
+    if not isinstance(source_id, str) or not re.fullmatch('[a-f0-9]{64}', source_id):
+        raise ValueError('Partition authorization must bind one native scene source')
+    evidence = authorization.get('evidence', [])
+    if not evidence:
+        raise ValueError('A production partition requires actual evidence references')
+    for item in evidence:
+        path = Path(item['path'])
+        if path.is_absolute() or '..' in path.parts or not path.is_file():
+            raise ValueError('Partition evidence must be a present repository file')
+        if hashlib.sha256(path.read_bytes()).hexdigest() != item.get('sha256'):
+            raise ValueError('Partition evidence changed after review')
+    decision.update({'mode': 'V2_PARTITIONED_PRODUCTION', 'partition_id': identifier,
+                     'frame_count': len(ready), 'pending_frame_count': len(pending),
+                     'frame_ranges': partition['frame_ranges'],
+                     'pending_frame_ranges': partition['pending_frame_ranges'],
+                     'global_final_video_ready': False,
+                     'required_source_ids': {'V2': source_id}, 'evidence': evidence})
+    return decision
+
+
 def validate_production_scope(request, scope_path=Path('shared/production_scope.json'), operation='render'):
     if operation in {'read_only_archive', 'read_only_assembly'}:
         return {'mode': operation, 'new_render_jobs_authorized': False}
@@ -24,6 +88,9 @@ def validate_production_scope(request, scope_path=Path('shared/production_scope.
                 'new_render_jobs_authorized': True}
     if type(scope.get('foundation_stage_only')) is not bool:
         raise ValueError('Foundation phase must be explicitly true or false')
+    partition_decision = validate_partition(request, scope, decision)
+    if partition_decision is not None:
+        return partition_decision
     if scope['foundation_stage_only'] or request.get('stage') == 'probe':
         if request.get('stage') != 'probe':
             raise ValueError('Foundation overhaul is active: full preview/final requests are blocked until the visual phase gate changes')

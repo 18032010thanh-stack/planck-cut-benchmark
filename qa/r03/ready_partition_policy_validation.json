@@ -1,0 +1,159 @@
+{
+  "status": "READY_PARTITION_SCOPE_VALIDATION_PASS_NO_RENDER",
+  "decision": {
+    "scope_file": "shared/production_scope.json",
+    "scope_sha256": "c4dfb82e697be074624bb86bf06c8c2b747fd42cf816fda43169b2bc8c9c9a09",
+    "active_variants": [
+      "V2"
+    ],
+    "custom_geometry_allowed": true,
+    "new_render_jobs_authorized": true,
+    "mode": "V2_PARTITIONED_PRODUCTION",
+    "partition_id": "r03-ready-c73-01",
+    "frame_count": 467,
+    "pending_frame_count": 132,
+    "frame_ranges": [
+      [
+        1,
+        68
+      ],
+      [
+        70,
+        184
+      ],
+      [
+        315,
+        365
+      ],
+      [
+        367,
+        599
+      ]
+    ],
+    "pending_frame_ranges": [
+      [
+        69,
+        69
+      ],
+      [
+        185,
+        314
+      ],
+      [
+        366,
+        366
+      ]
+    ],
+    "global_final_video_ready": false,
+    "required_source_ids": {
+      "V2": "c73b6673df3ee8ab9752801a152e6b84a181d34b0f38283b7e5748c1d2659b93"
+    },
+    "evidence": [
+      {
+        "path": "qa/r03/ready_partition_evidence/round2_motion_root.json",
+        "sha256": "ce74ae201bb09644259c4a7625833fe4547ba6749191225eb5f5e2f2b15451fc"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/round3_actual_root.json",
+        "sha256": "a97942e837a1387e000bbd47e9fb3fab6e270bb42a06960aa42c1b511b415d6c"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/round3_environment_actual.json",
+        "sha256": "5083006524d06963181c9784b45e2d435a4740ec4aca2ebd7fe20f5a46e567de"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/render_artifact_verification_risk02.json",
+        "sha256": "1285368589479ad0d7be6f36bb7ade3c387af961eaec4124122be0d915363f8e"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/render_artifact_verification_risk03.json",
+        "sha256": "9468a44f3f0a30681b18e93e73e7729f8ad969ad9c61352939ceca53b27c0f19"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/render_artifact_verification_risk04.json",
+        "sha256": "dff742dc24057f06617a1d8014007790ed0703ad1b43589e0bd38a874857413c"
+      },
+      {
+        "path": "qa/r03/ready_partition_evidence/render_artifact_verification_risk05.json",
+        "sha256": "baa31401cfa7ef6ef8806003cd68b457e1f4f6c759750a964e9ca4f9ff70c727"
+      }
+    ]
+  },
+  "negative_cases": [
+    {
+      "case": "include_pending69",
+      "rejected": true,
+      "reason": "Explicit requested frames must equal the authorized ready partition"
+    },
+    {
+      "case": "unknown_partition",
+      "rejected": true,
+      "reason": "This production partition has no explicit current authorization"
+    },
+    {
+      "case": "claim_final",
+      "rejected": true,
+      "reason": "Partition production retains the exact native599/24/1080x1920/32 profile"
+    },
+    {
+      "case": "lower_samples",
+      "rejected": true,
+      "reason": "Partition production retains the exact native599/24/1080x1920/32 profile"
+    },
+    {
+      "case": "activateV1",
+      "rejected": true,
+      "reason": "V1 is archived. New render requests must contain only V2; old dual manifests are historical evidence."
+    },
+    {
+      "case": "ordinary_full_still_gated",
+      "rejected": true,
+      "reason": "Foundation overhaul is active: full preview/final requests are blocked until the visual phase gate changes"
+    },
+    {
+      "case": "wrong_native_source",
+      "rejected": true,
+      "reason": "Visual gate belongs to a different scene/source revision; do not carry approval forward silently"
+    }
+  ],
+  "global_gate_unchanged": true,
+  "new_native_render_invoked": false,
+  "actual_input_lossless_segmentation": {
+    "input_frames": [
+      73,
+      74,
+      81,
+      82
+    ],
+    "input_source": "d8 native verified Risk04 PNGs; validation of partition packaging only",
+    "segments": [
+      {
+        "path": "PICTURE_PARTITION_V2_F0073_F0074.mp4",
+        "sha256": "f4ed7b1cc8a5189a72e5c9e413b2b667a7f6435556075b63e74fa1d6929e7f33",
+        "bytes": 2366739,
+        "first_frame": 73,
+        "last_frame": 74,
+        "frame_count": 2,
+        "fps": 24,
+        "source_start_seconds": 3.0,
+        "rgb_lossless_verified_frames": 2,
+        "audio": "none",
+        "status": "PRODUCTION_PARTITION_PICTURES_FULL_VIDEO_PENDING"
+      },
+      {
+        "path": "PICTURE_PARTITION_V2_F0081_F0082.mp4",
+        "sha256": "a3297ef0b1116db81df937279a8ce1b400e7f143e72ec7c2ae13d1d6940dae1f",
+        "bytes": 2051005,
+        "first_frame": 81,
+        "last_frame": 82,
+        "frame_count": 2,
+        "fps": 24,
+        "source_start_seconds": 3.3333333333333335,
+        "rgb_lossless_verified_frames": 2,
+        "audio": "none",
+        "status": "PRODUCTION_PARTITION_PICTURES_FULL_VIDEO_PENDING"
+      }
+    ],
+    "no_gap_filling_or_interpolation": true
+  }
+}

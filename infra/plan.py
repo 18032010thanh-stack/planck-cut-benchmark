@@ -28,7 +28,7 @@ if r['stage']=='final':
   assert gate[variant]['graphics']=='PASS' and gate[variant]['motion']=='PASS' and gate[variant]['full_preview']=='PASS',f'{variant} needs actual visual and motion review.'
  assert r.get('quality_gate_evidence'), 'Final needs evidence references.'
 frames=r.get('frames')
-if r['stage']=='probe':
+if r['stage']=='probe' or r.get('production_partition'):
  assert isinstance(frames,list) and frames and all(isinstance(f,int) and 1<=f<=r['total_frames'] for f in frames)
  frames=sorted(set(frames))
 else:
@@ -86,6 +86,7 @@ plan={'request':r,'source_hashes':source,'source_id':source_id,'variant_source_i
 Path('render_plan.json').write_text(json.dumps(plan,indent=2))
 output={'matrix':json.dumps({'include':[{'id':j['id'],'variant':j['variant']} for j in jobs]},separators=(',',':')),'variants':json.dumps(r['variants'],separators=(',',':')),'parallel':r['max_parallel'],'render_timeout_minutes':r['render_timeout_minutes'],'stage':r['stage'],'request_id':r['request_id']}
 output['dependency_profile']=r.get('dependency_profile','legacy_dual_v2')
+output['production_partition']='true' if r.get('production_partition') else 'false'
 output['plan_artifact_name']='dreamhouse-plan-'+os.environ.get('GITHUB_RUN_ID','local')+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','0')
 if output['dependency_profile']=='foundation_v3':
  from foundation_v3 import asset_cache_key
