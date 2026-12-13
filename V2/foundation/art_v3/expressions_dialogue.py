@@ -13,7 +13,7 @@ from expressions import keyed_curve_shape
 from hands import palm_up
 
 PERFECT_MOUTHS=[(155,164,'teeth'),(165,166,'closed'),(167,170,'teeth'),
- (171,173,'pinched'),(174,176,'oval'),(177,178,'small'),(179,184,'teeth')]
+ (171,173,'pinched'),(174,176,'oval'),(177,178,'teeth'),(179,184,'teeth')]
 FRIEND_MOUTHS=[(367,368,'closed'),(369,370,'small'),(371,374,'open'),
  (375,378,'small'),(379,382,'teeth'),(383,384,'open'),(385,386,'teeth'),
  (387,388,'pursed'),(389,390,'teeth'),(391,394,'open'),(395,398,'teeth'),
@@ -192,7 +192,26 @@ def _friend_dialogue(d):
     s('D14 profile teeth opening','M 111 145 C 122 142 133 148 144 143 C 148 151 141 164 128 165 C 117 163 112 155 111 145 Z','ink',47)
     s('D14 profile white teeth','M 115 148 C 125 147 135 151 142 147 C 143 152 138 156 133 156 L 139 155 C 135 160 124 161 119 155 Z','white',48)
     _show(d.layers[before:],[(413,413)])
+    _dialogue_profile_projected_palms(d)
     d.root['observed_gesture_intervals']='367–368 hanging;369–370 hip preparation;371–392 waist;393–394 far hand rising;395–412 two open palms+lean;413 profile turn'
+
+def _dialogue_profile_projected_palms(d):
+    #413 is a separate profile exposure. Its two hands project outward and
+    #remain separated; the former near palm pointed back at the sternum.
+    #Keep the profile skull, torso and short sleeves. Draw complete bare-arm
+    #projections from those retained cuffs to newly constructed open palms.
+    _show(_names(d,['dialogue profile extended near forearm']),[])
+    _show(_names(d,['dialogue raised far palmup arm','dialogue far open palm']),[(393,412)])
+    before=len(d.layers)
+    s,ln=_draw_tools(d,lambda x,y:(x,y),'D14 final projected arms',(105,670))
+    s('D14 profile far continuous forearm and palm','M 183 627 L 200 640 C 215 628 230 610 240 597 L 258 585 C 264 581 264 575 258 575 L 248 582 L 260 569 C 265 564 260 559 255 563 L 244 575 L 255 559 C 259 554 253 550 249 555 L 237 568 L 241 554 C 245 549 239 546 235 550 L 227 563 L 224 578 L 226 590 C 216 605 203 620 191 625 Z','tan',4,4)
+    ln('D14 profile far finger fold','M 237 567 L 232 581 L 236 588',5,1.5)
+    s('D14 profile near continuous forearm and palm','M 73 654 L 99 646 L 118 684 C 148 665 180 647 211 630 L 229 612 L 235 600 C 239 594 245 597 243 604 L 240 616 L 255 607 L 268 595 C 273 591 278 596 273 602 L 261 616 L 276 605 C 282 601 287 606 282 612 L 269 624 L 281 618 C 287 615 291 622 285 626 L 268 639 C 256 646 248 645 241 640 C 210 659 181 683 149 707 C 135 720 119 726 106 716 L 86 687 Z','tan',9,4)
+    ln('D14 profile near thumb fold','M 229 612 C 226 624 234 632 241 640',10,1.6)
+    ln('D14 profile near finger fold','M 255 607 L 249 620 L 253 629',10,1.4)
+    _show(d.layers[before:],[(413,413)])
+    d.root['profile413_arm_construction']='Retained cuff/upper-sleeve and body; fresh continuous bent bare arms with separated forward/upward palms. No old-hand translation or rotation.'
+    d.root['profile413_B_landmarks_canvas']=[84,652,118,704,239,635,264,615,194,628,215,614,233,590,247,573]
 
 def _reverse(d):
     oldhead=[ob for ob in d.layers if ob.parent==d.groups.get('friend head')]

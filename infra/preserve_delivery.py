@@ -23,6 +23,7 @@ MAX_RELEASE_ASSET_BYTES = 2 * 1024 ** 3
 POST_PATHS = {
     'infra/finish_delivery.py', 'shared/finish_video.py',
     'shared/tools/post_effects.py', 'shared/reference_effects.json',
+    'shared/tools/actor_protected_radial.py', 'shared/finishing/s09_native_actor_masks.json',
     'shared/reference_spec.json', 'shared/fonts/LuckiestGuy-Regular.ttf',
     'shared/fonts/Montserrat_700Bold.ttf',
 }

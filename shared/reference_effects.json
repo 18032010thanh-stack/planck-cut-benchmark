@@ -7,7 +7,7 @@
   "source_pixels_in_output": false,
   "measurement": "Reference RGB decoded at270x480 for scalar measurements; frame contacts visually inspected. No reference bitmap is used by the renderer or postprocessor.",
   "dissolve": {
-    "observed": "Hero alone fades over warehouse141\u2013150. Park replaces warehouse152\u2013161; hero remains opaque. Title remains opaque throughout.",
+    "observed": "Hero alone fades over warehouse141–150. Park replaces warehouse152–161; hero remains opaque. Title remains opaque throughout.",
     "hero_alpha": {
       "141": 0.1,
       "142": 0.2,
@@ -79,17 +79,17 @@
       0.89865,
       1.0
     ],
-    "estimation_notes": "Hero red-chroma ROI native-scaled[113,300,151,360], normalized frame140\u2192150. Background least-squares fit excludes title and central actor; residual151=.04473 includes camera drift. Reconstructed intended ramps are linear ten-frame fades.",
+    "estimation_notes": "Hero red-chroma ROI native-scaled[113,300,151,360], normalized frame140→150. Background least-squares fit excludes title and central actor; residual151=.04473 includes camera drift. Reconstructed intended ramps are linear ten-frame fades.",
     "required_passes": [
       "hero_plates/frame_0141.png through frame_0161.png RGBA, isolated actor with S08 camera",
       "park_plate_0155.png RGB/RGBA, identical camera and actor hidden",
       "warehouse_plates/frame_0155.png through frame_0161.png, continued S07 camera"
     ],
-    "implementation": "Use own main warehouse frames141\u2013154 and own continued S07 camera plates155\u2013161, blend to own clean park plate, then composite own isolated hero141\u2013161. The same timeline/alpha data applies to both independent variants.",
-    "remaining_difference": "The former seven-frame outgoing-camera hold was resolved in R03: independently rendered warehouse plates155\u2013161 continue the observed S07 camera. Exact original shader/asset pixels are not claimed. Current-source hero/park/warehouse plates remain mandatory."
+    "implementation": "Use own main warehouse frames141–154 and own continued S07 camera plates155–161, blend to own clean park plate, then composite own isolated hero141–161. The same timeline/alpha data applies to both independent variants.",
+    "remaining_difference": "The former seven-frame outgoing-camera hold was resolved in R03: independently rendered warehouse plates155–161 continue the observed S07 camera. Exact original shader/asset pixels are not claimed. Current-source hero/park/warehouse plates remain mandatory."
   },
   "renovation_flash": {
-    "observed": "Global pale-white wash includes title/captions357\u2013367; solidwhite364\u2013365, exterior scene begins367, clear368.",
+    "observed": "Global pale-white wash includes title/captions357–367; solidwhite364–365, exterior scene begins367, clear368.",
     "target_rgb": [
       252,
       252,
@@ -112,7 +112,7 @@
     "order": "after title and captions"
   },
   "impact": {
-    "observed": "Scene-only black/gray anime impact589\u2013597 with expanding radial wedges; normal scene returns598. Title remains full-color and unflashed. Gray plateau RGB~210. Repeated pairs589/590,592/593,595/596.",
+    "observed": "Scene-only black/gray anime impact589–597 with expanding radial wedges; normal scene returns598. Title remains full-color and unflashed. Gray plateau RGB~210. Repeated pairs589/590,592/593,595/596.",
     "threshold": 78,
     "vertical_bias": 145,
     "light_value": 210,
@@ -212,5 +212,30 @@
     "enabled": false,
     "reason": "Shared shot specification and both builders corrected to first exterior frame367; no duplicated candidate frame is needed."
   },
-  "audio": "Retain complete original AAC stream byte-identically for both variants; video remains599 frames24fps, full audio25.007891seconds."
+  "audio": "Retain complete original AAC stream byte-identically for both variants; video remains599 frames24fps, full audio25.007891seconds.",
+  "s09_background_radial": {
+    "enabled": true,
+    "frames": [
+      186,
+      192
+    ],
+    "native_actor_masks": "shared/finishing/s09_native_actor_masks.json",
+    "native_actor_masks_sha256": "a9deb55a029e5880ed20e8f714c875e47765e00997e7103d71f1cad7160c3e81",
+    "native_source_id": "f5537064fdccd890982f7cc90f0d0ee5661b68764290b3e49e98bdb58aa885dd",
+    "center_normalized": [
+      0.5,
+      0.57
+    ],
+    "samples": 97,
+    "zoom_spread_by_frame": {
+      "186": 0.14,
+      "187": 0.2,
+      "188": 0.24,
+      "189": 0.24,
+      "190": 0.18,
+      "191": 0.12,
+      "192": 0.04
+    },
+    "inference": "Source186–191 has a strong background-only radial motion streak, easing192 and gone193. This bounded zoom convolution approximates the unknown original shutter/effect; actor/title remain sharp. It does not correct the separate door-framing residual. No reference image pixels are sampled."
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "revision": "R03_A_CANDIDATE_2",
-  "status": "ROUND1_ACTUAL_VISUAL_REVIEW_COMPLETE_MATERIAL_REPAIRS_PENDING_RERENDER",
+  "revision": "R03_CONSOLIDATED_ACTION_CANDIDATE_2",
+  "status": "AUTHORING_COMPLETE_NATIVE_CHECKS_RECORDED_SEPARATELY_PENDING_GITHUB_PRODUCTION_VISUAL_QA",
   "scope": "One V2 film, 599 frames / 24 fps; 2D final characters in a 3D Blender environment",
   "method": {
     "A": "Authored cubic Bezier silhouettes and flat fills with separate ink curves",
@@ -35,7 +35,7 @@
       "notes": "Cartoon construction targets for new compatible poses, not rigid rescales of existing drawings. Foreshortening and exact source views override a generic standing ratio."
     },
     "required_views": {
-      "front": "F175 happy, F185\u2013199 grimace / worry",
+      "front": "F175 happy, F185–199 grimace / worry",
       "left_threequarter": "F395 listener and F440 remote; compatible calibrated turn",
       "right_threequarter_high": "F255 kneeling jackpot",
       "rear_threequarter": "S01 / S03 / S05 houses",
@@ -44,7 +44,11 @@
       "work_views": "Separate action contours with structural support authored by the A+B pose module",
       "left_threequarter_mild": "F60 dismissal; fuller crown and authored mild turn",
       "left_threequarter_strong": "F100 tense shrug; compressed far side and independent jaw/nose construction",
-      "left_threequarter_down_work": "F281\u2013283 low sweeping; pitched crown, low gaze, connected neck and hood"
+      "left_threequarter_down_work": "F281–283 low sweeping; pitched crown, low gaze, connected neck and hood",
+      "right_threequarter_down_tub": "F310–311 accepted independently authored down/right head, retained with new visible rim-reaching arms",
+      "right_threequarter_low_floor_crouch": "F352–353 independently authored low crouch face/crown/neck coherent with flexed knees and forward forearms",
+      "rear_right_down_floorwork": "F312–314 fresh leaning back/chest and rear/right/down crown following a low rubble surface",
+      "mild_front_shrug_late": "F113–117 fresh milder face plane and cupped hands; correct late expression phases"
     },
     "face": {
       "turn_canvas": [
@@ -91,8 +95,8 @@
     "views": [
       "right_threequarter dialogue",
       "high reverse threequarter",
-      "frontal question F428\u2013432",
-      "frontal distant F506\u2013531",
+      "frontal question F428–432",
+      "frontal distant F506–531",
       "left profile high-five"
     ],
     "face": {
@@ -125,7 +129,18 @@
       175,
       395
     ],
-    "reuse_limits": "Reuse only for compatible action/view. Draw new grip silhouettes for broom, machinery, beam, remote and high-five."
+    "reuse_limits": "Reuse only for compatible action/view. Draw new grip silhouettes for broom, machinery, beam, remote and high-five.",
+    "action_specific_additions": [
+      "tucked rear hand10–11",
+      "lower-cheek curled hand54–55",
+      "lowered relaxed terminal hands68",
+      "cupped late-shrug hands113–117",
+      "exterior car pushing palms303–305",
+      "visible folded-rim palms310–311",
+      "low-fragment working palms312–314",
+      "low-crouch forward palms352–353",
+      "final-step shared high-five contact599"
+    ]
   },
   "line_weight": {
     "units": "canvas units before shot placement",
@@ -172,13 +187,550 @@
       "consistent recognition at playback size"
     ],
     "motion": [
-      "F54\u201368 dismissal",
-      "F89\u2013117 shrug",
-      "F162\u2013184 speech",
-      "F391\u2013399 dialogue gesture",
-      "F414\u2013432 reverse",
-      "F582\u2013599 high-five"
-    ]
+      "F54–68 dismissal",
+      "F89–117 shrug",
+      "F162–184 speech",
+      "F391–399 dialogue gesture",
+      "F414–432 reverse",
+      "F582–599 high-five"
+    ],
+    "three_visual_rounds": [
+      "graphics, characters, environment and details",
+      "motion, interactions, camera and pacing",
+      "whole film, content, effects, lighting and audio"
+    ],
+    "technical_prerequisite": "Plan/source/dependency/PNG provenance checks are additional prerequisites and do not count as a visual round"
   },
-  "rights": "Source/reference images are private comparison evidence only. This JSON contains independent structural observations and authored geometry references; no source raster is included."
+  "rights": "Source/reference images are private comparison evidence only. This JSON contains independent structural observations and authored geometry references; no source raster is included.",
+  "native_archive_policy": {
+    "entry": "qa/r03/archive_character_library.py",
+    "source_binding": "Exact final immutable render plan closure and source ID, with all local art sources embedded as SOURCE_SNAPSHOT",
+    "historical_archive": "Prior c00 archive is preserved as historical; it must not be relabelled as the consolidated final source",
+    "external_contacts": "Rebuild actual shot context for named prop surfaces; generic character-only reload does not automatically bind to another prop"
+  },
+  "authored_action_phases": [
+    {
+      "id": "S01_terminal",
+      "frames": [
+        10,
+        11
+      ],
+      "module": "terminal_actions.py",
+      "action": "continuous bent near sleeve, tucked hand edge; held head/body",
+      "construction": "shoulder77,548; elbow168,709; wrist136,799; hand123,814 in native canvas"
+    },
+    {
+      "id": "S02_entry",
+      "frames": [
+        12,
+        14
+      ],
+      "module": "terminal_actions.py",
+      "action": "weighted open eyes plus separately authored low annoyed brows; original mouth/head preserved"
+    },
+    {
+      "id": "S02_terminal",
+      "frames": [
+        33,
+        35
+      ],
+      "module": "terminal_actions.py",
+      "action": "weighted open eyes, high arched brows and teeth grin;15–32 closed-eye phase preserved"
+    },
+    {
+      "id": "S03_terminal",
+      "frames": [
+        53,
+        53
+      ],
+      "module": "terminal_actions.py",
+      "action": "independent raised rear crown/nape/ear/neck and extended continuous near sleeve"
+    },
+    {
+      "id": "S04_entry",
+      "frames": [
+        54,
+        55
+      ],
+      "module": "terminal_actions.py",
+      "action": "curled hand in front of lower cheek on a newly drawn bent sleeve"
+    },
+    {
+      "id": "S04_mouth",
+      "frames": [
+        54,
+        68
+      ],
+      "module": "terminal_actions.py",
+      "phases": {
+        "54-59": "teeth grin",
+        "60-63": "small open",
+        "64-66": "closed downturned",
+        "67-68": "open grin"
+      },
+      "reuse": "held arm56–67 preserved"
+    },
+    {
+      "id": "S04_terminal",
+      "frames": [
+        68,
+        68
+      ],
+      "module": "terminal_actions.py",
+      "action": "two complete lowered arm/hand drawings and coherent22px whole-drawing translation"
+    },
+    {
+      "id": "S06_cross_entry",
+      "frames": [
+        86,
+        88
+      ],
+      "module": "terminal_actions.py",
+      "action": "Fresh continuous lower hoodie and curved hem over trousers; unchanged crossed arms and skull;87–88 weighted open eyes with low brows",
+      "source_review": "All32 source/native S06 frames directly inspected at native24FPS"
+    },
+    {
+      "id": "S06_middle_visibility",
+      "frames": [
+        89,
+        112
+      ],
+      "module": "terminal_actions.py",
+      "phases": {
+        "89": "accepted grin",
+        "90-92": "accepted closed mouth",
+        "93-112": "accepted grin",
+        "104-105": "coherent closed lids and accompanying brows"
+      },
+      "changed_frames": [
+        90,
+        91,
+        92,
+        95,
+        96,
+        97,
+        104,
+        105,
+        106,
+        107
+      ],
+      "reuse": "Accepted anatomy, head construction and hands89–112 retained; later113–117 fresh view unchanged"
+    },
+    {
+      "id": "S06_late_shrug",
+      "frames": [
+        113,
+        117
+      ],
+      "module": "terminal_actions.py",
+      "phases": {
+        "113-114": "mild/front head, narrow grin and higher cupped hands",
+        "115-117": "same head, closed downturned mouth and independently drawn lower cupped hands"
+      }
+    },
+    {
+      "id": "S23_final_step",
+      "frames": [
+        599,
+        599
+      ],
+      "module": "highfive_final_step.py",
+      "action": "purpose-drawn inward step and shared hand contact;582–598 preserved by native sampled proof"
+    },
+    {
+      "id": "S08_observed_teeth_177_178",
+      "frames": [
+        177,
+        178
+      ],
+      "module": "expressions_dialogue.py",
+      "action": "Reuses established teeth-grin drawing at the observed phase. All155–176/179–184 art retained; no141–161 auxiliary change."
+    },
+    {
+      "id": "S11_clasp_entry",
+      "frames": [
+        249,
+        250
+      ],
+      "module": "terminal_actions.py",
+      "action": "Independent complete forward-lean head/torso, interlocking clasp, long front leg and folded rear leg; no mechanical body-part turn.",
+      "support": {
+        "canvas_anchor": [
+          374.9775838852,
+          776.1539840698
+        ],
+        "surface_object": "V2 photographed splinter 155",
+        "clearance_m": 0.003,
+        "support_kind": "existing outer-sole ink point on the exposed rubble surface; uniform camera-depth fit preserves the drawing projection",
+        "folded_rear_leg": "lifted; no false floor-contact claim"
+      }
+    },
+    {
+      "id": "S11_kneel_phases",
+      "frames": [
+        251,
+        262
+      ],
+      "module": "terminal_actions.py",
+      "phases": {
+        "251-252": "hands beside face; closed eyes and open grin; exposed short right shin/shoe",
+        "253-254": "temple hands; weighted eyes and open grin",
+        "255-257": "original worried eye/brow and closed mouth",
+        "258-260": "worried eyes/brows; open warm grin",
+        "261-262": "worried eyes/brows; teeth grin"
+      },
+      "retained": "Validated later skull/view/torso/knee support; original shoulder/hip center retained.",
+      "support": {
+        "canvas_anchor": [
+          216,
+          836
+        ],
+        "surface_object": "V2 continuous layered debris terrain",
+        "clearance_m": 0.005,
+        "support_kind": "left knee"
+      },
+      "occlusion": "Pale left folded heel visible251–262; right shoe genuinely hidden by sideways knee253–262; no artificial reveal."
+    },
+    {
+      "id": "S14_profile_projected_palms",
+      "frames": [
+        413,
+        413
+      ],
+      "module": "expressions_dialogue.py",
+      "action": "Fresh continuous bare-arm and separated forward/upward palm projections from existing short-sleeve cuffs; retained accepted profile head/body.",
+      "construction_canvas": {
+        "near_cuff": [
+          84,
+          652
+        ],
+        "near_elbow": [
+          118,
+          704
+        ],
+        "near_wrist": [
+          239,
+          635
+        ],
+        "near_palm": [
+          264,
+          615
+        ],
+        "far_cuff": [
+          194,
+          628
+        ],
+        "far_elbow": [
+          215,
+          614
+        ],
+        "far_wrist": [
+          233,
+          590
+        ],
+        "far_palm": [
+          247,
+          573
+        ]
+      },
+      "source_review": "Exact413 source+native and414 cut context directly inspected; terminal semantic gesture correction only."
+    }
+  ],
+  "new_work_pose_registry": {
+    "floorworkkneel": {
+      "frames": [
+        312,
+        314
+      ],
+      "art_module": "poses_ab.py",
+      "support_module": "pose_support.py",
+      "support_record": "pose_support.json:poses.floorworkkneel",
+      "view": "rear right down, torso leaning over low floor fragment",
+      "contact_kind": "left trailing knee and right front planted foot; two palms at exposed low rubble fragment",
+      "sole_canvas": [
+        160,
+        356
+      ],
+      "grips_canvas": [
+        [
+          289.71,
+          274.64
+        ],
+        [
+          330.95,
+          266.56
+        ]
+      ],
+      "joints": {
+        "head": [
+          190,
+          77
+        ],
+        "neck": [
+          191,
+          127
+        ],
+        "chest": [
+          172,
+          184
+        ],
+        "hip": [
+          151,
+          248
+        ],
+        "shoulder_far": [
+          151,
+          149
+        ],
+        "elbow_far": [
+          210,
+          232
+        ],
+        "wrist_far": [
+          289.71,
+          274.64
+        ],
+        "shoulder_near": [
+          213,
+          153
+        ],
+        "elbow_near": [
+          245,
+          234
+        ],
+        "wrist_near": [
+          330.95,
+          266.56
+        ],
+        "knee_near": [
+          150,
+          339
+        ],
+        "foot_near": [
+          82,
+          329
+        ],
+        "knee_far": [
+          206,
+          278
+        ],
+        "foot_far": [
+          219,
+          351
+        ]
+      },
+      "final_art": "native flat 2D Bezier fills and ink; hidden construction does not render",
+      "target_mesh": "R03 retained local flywheel exposed working fragment",
+      "target_world": [
+        [
+          0.54,
+          10.023804,
+          0.263
+        ],
+        [
+          0.67,
+          10.019592,
+          0.289
+        ]
+      ],
+      "native_contact_gap_m": [
+        0.000669,
+        0.000122
+      ],
+      "fit_basis": "Frozen c00 kneelright body-fit box retained; new reach never recentered or resized planted legs"
+    },
+    "tubkneel": {
+      "frames": [
+        310,
+        311
+      ],
+      "art_module": "poses_ab.py",
+      "support_module": "pose_support.py",
+      "support_record": "pose_support.json:poses.tubkneel",
+      "view": "front right three quarter, bowed coherent head and newly bent forearms reaching upper/back tub rim",
+      "contact_kind": "front planted foot and rear knee; fresh palms on exposed upper/back rim",
+      "sole_canvas": [
+        145,
+        323
+      ],
+      "grips_canvas": [
+        [
+          81.712342,
+          199.476641
+        ],
+        [
+          172.997319,
+          202.572153
+        ]
+      ],
+      "joints": {
+        "head": [
+          127,
+          58
+        ],
+        "neck": [
+          136,
+          115
+        ],
+        "chest": [
+          139,
+          164
+        ],
+        "hip": [
+          143,
+          245
+        ],
+        "shoulder_far": [
+          91,
+          133
+        ],
+        "elbow_far": [
+          75,
+          172
+        ],
+        "wrist_far": [
+          81.712342,
+          199.476641
+        ],
+        "shoulder_near": [
+          179,
+          139
+        ],
+        "elbow_near": [
+          194,
+          176
+        ],
+        "wrist_near": [
+          172.997319,
+          202.572153
+        ],
+        "knee_near": [
+          171,
+          314
+        ],
+        "foot_near": [
+          218,
+          306
+        ],
+        "knee_far": [
+          103,
+          270
+        ],
+        "foot_far": [
+          77,
+          321
+        ]
+      },
+      "final_art": "native flat 2D Bezier fills and ink; hidden construction does not render",
+      "exterior_contact": {
+        "frames": [
+          310,
+          311
+        ],
+        "object": "V4 cleanup tub folded rim.002",
+        "clearance_m": 0.002,
+        "arms": [
+          {
+            "group": "tub far arm",
+            "shoulder": "shoulder_far",
+            "elbow": "elbow_far",
+            "wrist": "wrist_far"
+          },
+          {
+            "group": "tub near arm",
+            "shoulder": "shoulder_near",
+            "elbow": "elbow_near",
+            "wrist": "wrist_near"
+          }
+        ]
+      },
+      "binding_limits": "Fresh flat sleeve/palm group has uniform perspective compensation toward actual visible prop ray intersection; hidden elbow/wrist form spatial support. This is not full shoulder-depth equality or a3D final character."
+    },
+    "floorcrouch": {
+      "frames": [
+        352,
+        353
+      ],
+      "art_module": "poses_ab.py",
+      "support_module": "pose_support.py",
+      "support_record": "pose_support.json:poses.floorcrouch",
+      "view": "right three quarter low crouch, looking down along forward working forearms",
+      "contact_kind": "deep crouch supported by two flexed legs and planted soles",
+      "sole_canvas": [
+        115,
+        350
+      ],
+      "grips_canvas": [
+        [
+          233,
+          217
+        ],
+        [
+          234,
+          225
+        ]
+      ],
+      "joints": {
+        "head": [
+          163,
+          64
+        ],
+        "neck": [
+          155,
+          115
+        ],
+        "chest": [
+          128,
+          165
+        ],
+        "hip": [
+          112,
+          228
+        ],
+        "shoulder_far": [
+          164,
+          136
+        ],
+        "elbow_far": [
+          191,
+          188
+        ],
+        "wrist_far": [
+          233,
+          217
+        ],
+        "shoulder_near": [
+          128,
+          141
+        ],
+        "elbow_near": [
+          164,
+          192
+        ],
+        "wrist_near": [
+          234,
+          225
+        ],
+        "knee_near": [
+          159,
+          254
+        ],
+        "foot_near": [
+          115,
+          346
+        ],
+        "knee_far": [
+          195,
+          258
+        ],
+        "foot_far": [
+          187,
+          344
+        ]
+      },
+      "final_art": "native flat 2D Bezier fills and ink; hidden construction does not render",
+      "target": "Low floor work gesture, no invented machinery grip",
+      "placement": "Original S13_FLOOR_REPAIR target rectangle, one uniform fit; no tub arm/depth override"
+    }
+  }
 }

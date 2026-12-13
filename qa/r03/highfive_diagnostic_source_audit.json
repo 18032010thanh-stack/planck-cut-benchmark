@@ -1,0 +1,62 @@
+{
+  "status": "COMPLETE_SOURCE_VISIBILITY_AUDIT_READY_ROOT_APPROVAL_PENDING",
+  "proof_path": "qa/r03/reuse_risk02_highfive_risk04_diagnostic_proof.json",
+  "proof_sha256": "040add7dbb69623bd59aa4501956779dd172a8078fb4cb80c2b2e36a6f3ad033",
+  "plan_path": "qa/r03/highfive_risk04_diagnostic_plan.draft.json",
+  "plan_sha256": "79b41098bd31eabae236bc7f769f528bdcebf958dcdbf2f5fea63111b25b960f",
+  "old_count": 50,
+  "new_count": 51,
+  "changed_count": 12,
+  "old_frames": [
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598
+  ],
+  "new_frame": 599,
+  "native_rounded_precision_m": 1e-07,
+  "underlying_current_run_id": "49091680447",
+  "underlying_current_plan_sha256": "819623a3d5ebd5999cee785560043b60ecd3d5e9c6e28c90c6a5f0170d6beb70",
+  "derived_run_id": null,
+  "jobs": 0,
+  "full_changed_dependency_check": {
+    "prior_run_id": 49088707772,
+    "prior_source_id": "3a07c16e80d2eeb1827d35e294e84c25bfec0a873adffc66d371868ba07ea6cd",
+    "frame_ranges": [
+      [
+        582,
+        598
+      ]
+    ],
+    "dependency_proof_sha256": "040add7dbb69623bd59aa4501956779dd172a8078fb4cb80c2b2e36a6f3ad033",
+    "changed_dependency_files": [
+      "V2/foundation/art_v3/film_actors.py",
+      "V2/foundation/art_v3/hands.py",
+      "V2/foundation/art_v3/highfive_final_step.py",
+      "V2/foundation/art_v3/motion.py",
+      "V2/foundation/art_v3/pose_support.json",
+      "V2/foundation/art_v3/poses.py",
+      "V2/foundation/art_v3/poses_ab.py",
+      "V2/foundation/build_v3.py",
+      "V2/foundation/cameras_v3.py",
+      "V2/foundation/film_environment.py",
+      "V2/foundation/opening_motion_v3.py",
+      "infra/foundation_v3_dependencies.json"
+    ],
+    "rationale": "Diagnostic-only assembly of actual prior582\u2013598 and actual newly drawn599. The changed S23 controller installs independently authored final-step contours and sole/head targets only after the598.5 boundary. Earlier action, contacts, floor binding, environment, camera and rendering quality remain the existing reviewed582\u2013598 state. No new rendering, live request or quality gate is authorized by this derived document.",
+    "include_auxiliary": false
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "schema": 1,
+  "status": "NATIVE_CHARACTER_SCOPE_AND_TOPOLOGY_PASS_REQUIRES_GITHUB_VISUAL_QA",
+  "rendered": false,
+  "input_sha256": {
+    "baseline_combined_native.json": "3f98a7660a85eda49f10228d2faeb83f13a8bac2542cf16ec6033fd0ee8cadf1",
+    "proposal_combined_native.json": "ebd6027829f3aef701843320ab9f2ba0571d94b281ae31ac33ba16f27c5b4668",
+    "baseline_s02_entry_native.json": "be1c6ea05ba90c9e08b2fe70658bb109e1567acb55084cf13d33661966904cac",
+    "proposal_s02_entry_native.json": "1a36b71802ed7df5dcc0f9242d4a4af4235d9ef05c784fa881f7c8c286c7c40a"
+  },
+  "composition": "Complete23-shot baseline/proposal plus fresh exactS02 baseline/proposal after bounded12\u201314 addition; no unseen synthetic image or interpolated frame",
+  "all_shots": 23,
+  "integer_frames": 599,
+  "evaluated_samples": 1255,
+  "expected_character_scope": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    33,
+    34,
+    35,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    113,
+    114,
+    115,
+    116,
+    117,
+    310,
+    311,
+    312,
+    313,
+    314,
+    352,
+    353
+  ],
+  "changed_integer_frames": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    33,
+    34,
+    35,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    113,
+    114,
+    115,
+    116,
+    117,
+    310,
+    311,
+    312,
+    313,
+    314,
+    352,
+    353
+  ],
+  "outside_scope_integer_changes": [],
+  "outside_scope_subframe_changes": [
+    [
+      "S12",
+      315,
+      -0.225
+    ],
+    [
+      "S13",
+      354,
+      -0.225
+    ]
+  ],
+  "motion_blur_enabled_by_shot": {
+    "S01": [
+      false
+    ],
+    "S02": [
+      false
+    ],
+    "S03": [
+      false
+    ],
+    "S04": [
+      false
+    ],
+    "S05": [
+      true
+    ],
+    "S06": [
+      false
+    ],
+    "S07": [
+      false
+    ],
+    "S08": [
+      false
+    ],
+    "S09": [
+      false
+    ],
+    "S10": [
+      false
+    ],
+    "S11": [
+      false
+    ],
+    "S12": [
+      false
+    ],
+    "S13": [
+      false
+    ],
+    "S14": [
+      false
+    ],
+    "S15": [
+      false
+    ],
+    "S16": [
+      false
+    ],
+    "S17": [
+      false
+    ],
+    "S18": [
+      false
+    ],
+    "S19": [
+      false
+    ],
+    "S20": [
+      false
+    ],
+    "S21": [
+      false
+    ],
+    "S22": [
+      false
+    ],
+    "S23": [
+      false
+    ]
+  },
+  "subframe_qualification": "Every disclosed outside-scope off-center difference is in an actual shot with motion blur disabled. Those off-center states do not contribute to its center-only beauty; they are not claimed identical. All outside-scope samples in motion-blurred shots remain identical. Re-enable blur only after a new source-bound reuse assessment.",
+  "camera_changes": [],
+  "active_root_changes": [
+    [
+      "S04",
+      54,
+      0
+    ],
+    [
+      "S04",
+      54,
+      0.225
+    ],
+    [
+      "S04",
+      55,
+      0
+    ],
+    [
+      "S04",
+      55,
+      -0.225
+    ],
+    [
+      "S04",
+      55,
+      0.225
+    ],
+    [
+      "S04",
+      56,
+      0
+    ],
+    [
+      "S04",
+      56,
+      -0.225
+    ],
+    [
+      "S04",
+      56,
+      0.225
+    ],
+    [
+      "S04",
+      57,
+      0
+    ],
+    [
+      "S04",
+      58,
+      0
+    ],
+    [
+      "S04",
+      59,
+      0
+    ],
+    [
+      "S04",
+      60,
+      0
+    ],
+    [
+      "S04",
+      61,
+      0
+    ],
+    [
+      "S04",
+      62,
+      0
+    ],
+    [
+      "S04",
+      63,
+      0
+    ],
+    [
+      "S04",
+      63,
+      -0.225
+    ],
+    [
+      "S04",
+      63,
+      0.225
+    ],
+    [
+      "S04",
+      64,
+      0
+    ],
+    [
+      "S04",
+      64,
+      -0.225
+    ],
+    [
+      "S04",
+      64,
+      0.225
+    ],
+    [
+      "S04",
+      65,
+      0
+    ],
+    [
+      "S04",
+      65,
+      -0.225
+    ],
+    [
+      "S04",
+      65,
+      0.225
+    ],
+    [
+      "S04",
+      66,
+      0
+    ],
+    [
+      "S04",
+      66,
+      -0.225
+    ],
+    [
+      "S04",
+      66,
+      0.225
+    ],
+    [
+      "S04",
+      67,
+      0
+    ],
+    [
+      "S04",
+      67,
+      -0.225
+    ],
+    [
+      "S04",
+      67,
+      0.225
+    ],
+    [
+      "S04",
+      68,
+      0
+    ],
+    [
+      "S04",
+      68,
+      -0.225
+    ],
+    [
+      "S04",
+      68,
+      0.225
+    ],
+    [
+      "S13",
+      352,
+      0
+    ],
+    [
+      "S13",
+      352,
+      0.225
+    ],
+    [
+      "S13",
+      353,
+      0
+    ],
+    [
+      "S13",
+      353,
+      -0.225
+    ],
+    [
+      "S13",
+      353,
+      0.225
+    ],
+    [
+      "S13",
+      354,
+      -0.225
+    ],
+    [
+      "S02",
+      12,
+      -0.225
+    ]
+  ],
+  "outside_scope_active_root_changes": [],
+  "state_cache_order_changes": [],
+  "state_table_unchanged": true,
+  "late_source_delta": [
+    "V2/foundation/art_v3/terminal_actions.py",
+    "V2/foundation/art_v3/character_bible.json"
+  ],
+  "late_source_delta_scope": {
+    "terminal_actions.py": "Only S02entry12\u201314 lids/brows, preserving all mouth/head geometry and the existing33\u201335phase",
+    "character_bible.json": "Registry metadata only; included in SOURCE_SNAPSHOT, never imported or executed by scene construction"
+  },
+  "final_embedded_source_sha256": {
+    "V2/foundation/build_v3.py": "b6a6e9a01e04427f376e06e66c8e94e6cb0ae592eddc15e587b9f0045305e7bc",
+    "V2/foundation/cameras_v3.py": "82f9fa866649c7e947bbf6e9e921f6197579c43429e96e8b7d1682d86b160886",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "dec3b4b51114b11f1e0a90c5378d5ab294f1b5aabbc279f9014a237449a928f7",
+    "V2/foundation/film_environment.py": "7eab802abf16aacb1c54eddcc012a888f8131fa877446b8695aba308de986f8f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "47abbce3850d1d946d5eb44c2b2501192ab073f3c11128d4cb84a3b4504c7e84",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "fb3479f88e7ed7313e9a35a3dabdbcf143651d15abaf72d5efd3c29f9e89e718",
+    "V2/foundation/exteriors_v3.py": "05f739dd4ece2aa1a15c54a133ceac9e36ba0bac38d279f17baae6ff564a5174",
+    "V2/foundation/interiors_v3.py": "3f5311954c28bd6f7b57c632ffe59fefec9440ad07dcf2e890e5aa934da34321",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "771f0ec6a1fc461fdcf699a2458ecc3edab622366834a2167475e78c779a51b7",
+    "V2/foundation/art_v3/highfive_final_step.py": "72cf853d253354c1acf5ad009fb9797a682d89a0896f320217c80a13adb5e757",
+    "V2/foundation/art_v3/poses.py": "36ebc4407fa74e20d410b9faf661a362b0d8e1d96a152b28d6d9238811910a9e",
+    "V2/foundation/art_v3/terminal_actions.py": "a3a837406c1776c98b7fa5c53355e0bb79d1abdd29c829e3b31fdd2a2a8bbcc7",
+    "V2/foundation/art_v3/film_actors.py": "685f067ad7ad3066be6a108bd50dd2c1a04a9f8bc4a0d065f976dc41b9a3ddc5",
+    "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+    "V2/foundation/art_v3/views.py": "ee783ac58295a3bfec9d3a13780c70a2125677eb689341f635b25669aa6670f5",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "e9b764f6c406f46b1feec4f19a42b711d0d50ea54a445c0f0a641526c3adcb48",
+    "V2/foundation/art_v3/pose_support.py": "508606f15ad992e8b6ae429bb61556d3cb421784ddd432940f68893ff16d0ed8",
+    "V2/foundation/art_v3/pose_support.json": "54b3dfcdfe54cdf6eb6fee096de49e621fc1a85ba6d926a3521b78b41527e358",
+    "V2/foundation/art_v3/hands.py": "ebbf1bc719a3ae72536001769f77c3126b4b2c25e38e45c30c1141f7ed864a15",
+    "V2/foundation/art_v3/character_bible.json": "8d77157e04b8f17b6be8d63c370ee06d904a0c211c0d8f01610423f8ba1a8bfc"
+  },
+  "new_fill_topology": [
+    {
+      "label": "S01 terminal continuous bent sleeve",
+      "area": 15174.070288387338,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S01 terminal sleeve warm plane",
+      "area": 8124.926965784125,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S01 terminal tucked hand edge",
+      "area": 421.9199640721563,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal extended near sleeve",
+      "area": 6947.631438078795,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal extended sleeve light",
+      "area": 4273.517086829706,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal connected neck",
+      "area": 810.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal raised rear crown",
+      "area": 9843.42975983797,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal crown side plane",
+      "area": 2525.930549527402,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal coherent rear skull and nape",
+      "area": 3832.2770152150697,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S03 terminal side ear",
+      "area": 225.98890817901702,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 cheek continuous sleeve",
+      "area": 13502.548162012918,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 cheek sleeve light",
+      "area": 5875.276294849529,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 cheek curled hand in front of cheek",
+      "area": 4730.773892626348,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth teeth grin opening",
+      "area": 2680.6783701441163,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth teeth grin upper",
+      "area": 1419.2258875730913,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth teeth grin lower",
+      "area": 185.82521259927307,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth final open grin",
+      "area": 3032.7079537857862,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth final upper teeth",
+      "area": 1060.618546748352,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 authored mouth final warm interior",
+      "area": 264.16459561971715,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered continuous near sleeve",
+      "area": 10264.07861629533,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered near sleeve light",
+      "area": 4482.926604094304,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered inward open palm",
+      "area": 5805.362220293231,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered far hanging sleeve",
+      "area": 20979.385552300417,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered far sleeve light",
+      "area": 4901.569908613019,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S04 lowered far loose hand",
+      "area": 3506.3099139177357,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late connected neck",
+      "area": 4089.5,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late near ear",
+      "area": 574.1096161265305,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late continuous cheek and jaw",
+      "area": 17803.619562596374,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late cheek broad light",
+      "area": 6635.673457392935,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late near jaw side plane",
+      "area": 906.7668246045359,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late angular mild crown",
+      "area": 9463.5,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late mild crown side plane",
+      "area": 2718.5,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late far level weighted brow",
+      "area": 279.8729956356183,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late near level weighted brow",
+      "area": 445.7488847896311,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late far weighted eye",
+      "area": 464.3038345148816,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late near weighted eye",
+      "area": 719.2407347125773,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late nose underside",
+      "area": 38.47926010318042,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late narrow teeth grin",
+      "area": 454.0656919125613,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 late narrow teeth",
+      "area": 141.93480239683413,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup left continuous sleeve",
+      "area": 11930.22098042052,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup left sleeve warm plane",
+      "area": 5651.464858820407,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup right continuous sleeve",
+      "area": 11265.8188898535,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup right sleeve warm plane",
+      "area": 5095.799241054396,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup left cupped palm",
+      "area": 3502.440502025449,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 cup right cupped palm",
+      "area": 4086.673855251749,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup left continuous sleeve",
+      "area": 12375.431007667838,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup left sleeve warm plane",
+      "area": 6108.330997419991,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup right continuous sleeve",
+      "area": 11916.820749541977,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup right sleeve warm plane",
+      "area": 5453.714346426452,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup left cupped palm",
+      "area": 3851.2413586275143,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S06 low cup right cupped palm",
+      "area": 3815.44049298318,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB tub rim far continuous sleeve",
+      "area": 1511.3592514226439,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB tub rim far cupped palm",
+      "area": 264.91147641782027,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB tub rim near continuous sleeve",
+      "area": 2101.9615523726734,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB tub rim near cupped palm",
+      "area": 352.79151596257725,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork far continuous sleeve",
+      "area": 6113.043728298608,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork leaning torso",
+      "area": 9146.63302348573,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork torso side plane",
+      "area": 596.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork far working palm",
+      "area": 332.68012755592645,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork near continuous sleeve",
+      "area": 6356.407895688664,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork near sleeve light",
+      "area": 2735.658552758485,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork near working palm",
+      "area": 412.29150692031544,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork connected neck",
+      "area": 1621.5,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork coherent rear skull",
+      "area": 4282.427448037235,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork lowered rear crown",
+      "area": 4502.360803674763,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork crown side plane",
+      "area": 1400.825352044756,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork near ear",
+      "area": 288.2212305893154,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork draped rear hood",
+      "area": 2473.071457851089,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floorwork hood inner fold",
+      "area": 396.8844220196788,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far flexed thigh",
+      "area": 5117.813723717196,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far planted shoe",
+      "area": 1362.9416202498105,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near flexed thigh",
+      "area": 6183.387155791845,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near planted shoe",
+      "area": 1876.053279923808,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far diagonal sleeve",
+      "area": 2833.7236026716855,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch inclined torso",
+      "area": 8204.520266685953,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch side cloth",
+      "area": 1015.5,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch connected neck",
+      "area": 1314.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch draped hood",
+      "area": 1744.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near diagonal sleeve",
+      "area": 4105.966462311927,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near sleeve light",
+      "area": 1557.5632957175858,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far curled palm",
+      "area": 349.49758270638995,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near curled palm",
+      "area": 535.4211154513832,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near ear",
+      "area": 221.9621340904714,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch right three quarter face",
+      "area": 4916.63293909144,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near cheek plane",
+      "area": 2704.5953052662076,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far jaw plane",
+      "area": 235.4777138792433,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch right crown",
+      "area": 3001.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch crown side",
+      "area": 555.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near brow",
+      "area": 156.71919909818644,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far brow",
+      "area": 46.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch near eye",
+      "area": 258.43490487557756,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "AB floor crouch far eye",
+      "area": 67.0,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal far weighted eye",
+      "area": 865.355064862968,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal near weighted eye",
+      "area": 972.4047218604683,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal entry low far brow",
+      "area": 475.7164171006807,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal entry low near brow",
+      "area": 579.0235490209743,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal far relaxed weighted brow",
+      "area": 317.91605782214174,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal near relaxed weighted brow",
+      "area": 389.8215573157795,
+      "positive_area": true,
+      "strict_self_intersections": []
+    },
+    {
+      "label": "S02 terminal open grin warm interior",
+      "area": 212.8773479696829,
+      "positive_area": true,
+      "strict_self_intersections": []
+    }
+  ],
+  "limitations": [
+    "Geometry/material/visibility/camera hashes and sampled paths are native build evidence, not a visual approval.",
+    "S12 contact/occlusion comes from the separate combined environment report with real prop meshes.",
+    "Final root integration has separate camera/environment patches and requires its own exact source closure/reuse binding."
+  ]
+}

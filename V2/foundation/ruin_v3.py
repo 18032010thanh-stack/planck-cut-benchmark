@@ -388,6 +388,63 @@ def wispy_hanging_vegetation(roof,holes,entry=False):
         result.extend([stalks,foliage])
     return result
 
+def local_flywheel_cleanup_mound(rubble, damaged, plaster, brick):
+    """Low retained pile worked on312–314, distinct from the bulk floor layer."""
+    rng=random.Random(314_315)
+    cx,cy,rx,ry=1.02,10.86,.68,.58
+    def footprint(x,y):
+        return min(((x-cx)/rx)**2+((y-cy)/ry)**2,
+                   ((x-.63)/.22)**2+((y-10.26)/.31)**2)
+    def height(x,y):
+        q=((x-cx)/rx)**2+((y-cy)/ry)**2
+        tail=((x-.63)/.22)**2+((y-10.26)/.31)**2
+        return .004+max(.22*max(0,1-q)**.70,.12*max(0,1-tail)**.70)
+    # An irregular left tongue reaches the low working fragment. The wider
+    # gravel body stays behind the established308/309 planted-shoe area.
+    nx,ny=47,51;vertices=[];faces=[]
+    for j in range(ny):
+        for i in range(nx):
+            x=.32+i*1.40/(nx-1);y=9.93+j*1.54/(ny-1)
+            vertices.append((x,y,height(x,y)))
+    for j in range(ny-1):
+        for i in range(nx-1):
+            x=.32+(i+.5)*1.40/(nx-1);y=9.93+(j+.5)*1.54/(ny-1)
+            if footprint(x,y)>1:continue
+            a=j*nx+i;faces.append((a,a+1,a+1+nx,a+nx))
+    bed=mesh_object('R03 retained local flywheel dark rubble bed',vertices,faces,rubble)
+    objects=[bed];vv=[];ff=[];material_ids=[]
+    for i in range(190):
+        a=rng.random()*math.tau;r=math.sqrt(rng.random())*.96
+        x=(.63+.22*r*math.cos(a))if i%7==0 else cx+rx*r*math.cos(a)
+        y=(10.26+.31*r*math.sin(a))if i%7==0 else cy+ry*r*math.sin(a)
+        size=rng.uniform(.028,.085);count=rng.choice([4,5,6]);base=len(vv)
+        outline=[(x+math.cos(k*math.tau/count)*size*rng.uniform(.65,1.2),
+                  y+math.sin(k*math.tau/count)*size*rng.uniform(.45,.85))for k in range(count)]
+        for top in (False,True):
+            for xx,yy in outline:vv.append((xx,yy,height(xx,yy)+(.006+rng.uniform(.012,.032)if top else .002)))
+        ff.extend([tuple(base+k for k in reversed(range(count))),tuple(base+k for k in range(count,count*2))]+
+                  [(base+k,base+(k+1)%count,base+(k+1)%count+count,base+k+count)for k in range(count)])
+        material_ids.extend([0 if i%10<7 else 1 if i%10<9 else 2]*(count+2))
+    chips=mesh_object('R03 retained local flywheel angular aggregate',vv,ff,damaged)
+    chips.data.materials.append(plaster);chips.data.materials.append(brick)
+    for poly,index in zip(chips.data.polygons,material_ids):poly.material_index=index
+    objects.append(chips)
+    # A grounded irregular fragment at the near-left edge supplies real low
+    # working surfaces. This is actual debris, never a floating grip card.
+    outline=[(.50,10.0251),(.75,10.0170),(.79,10.10),(.68,10.23),(.53,10.18)]
+    top=[.255,.305,.315,.30,.28];k=len(outline)
+    vertices=[(x,y,max(.004,height(x,y)-.01))for x,y in outline]+[(x,y,z)for (x,y),z in zip(outline,top)]
+    faces=[tuple(reversed(range(k)))]+[(k,k+i,k+i+1)for i in range(1,k-1)]+[(i,(i+1)%k,(i+1)%k+k,i+k)for i in range(k)]
+    work=mesh_object('R03 retained local flywheel exposed working fragment',vertices,faces,damaged)
+    work['intended_work_contact']='Fresh low-work hands312–314 meet this grounded fragment; never the high flywheel shaft.'
+    objects.append(work)
+    for ob in objects:
+        ob['source_visible_basis']='Local mound remains after bulk clearance283 through314; absent315. Independent retained target.'
+        ob['first_visible_source_frame']=283;ob['first_absent_source_frame']=315
+        ob['independent_rng_seed']=314_315
+    return objects
+
+
 def build_ruin(shell):
     rng=random.Random(220_281)
     rubble=photographic_material('Ground111','V2 real scanned demolition dirt and aggregate',2.8,.97,.055,tint=(1.0,.94,.90),gray_range=(.025,.17),gray_input=(.045,.35))
@@ -588,6 +645,9 @@ def build_ruin(shell):
     window_root,window_objects=source_cleanup_equipment('window_equipment',(3.12,9.65,.025))
     machine_parts.extend(pipe_objects+riser_objects+window_objects)
     cover_root=cleanup_control('cover',cover_parts,(2.4,4.6,0))
+    local_mound_parts=local_flywheel_cleanup_mound(rubble,damaged,plaster,brick)
+    local_mound_root=cleanup_control('local_mound',local_mound_parts,(0,0,0))
+    machine_parts.extend(local_mound_parts)
     engine_root=cleanup_control('engine',engine_parts,(2.25,8.85,0))
     flywheel_root=cleanup_control('flywheel',flywheel_parts,(-.2,12.55,0))
     side_wheel_root=cleanup_control('near_side_wheel',near_side_wheel,(3.13,8.88,0))
@@ -597,11 +657,12 @@ def build_ruin(shell):
                     'flywheel':[flywheel_root]+flywheel_parts,
                     'pipe_bank':[pipe_root]+pipe_objects,
                     'pipe_riser':[riser_root]+riser_objects,
-                    'window_equipment':[window_root]+window_objects,'masonry':masonry_parts}
+                    'window_equipment':[window_root]+window_objects,
+                    'local_mound':[local_mound_root]+local_mound_parts,'masonry':masonry_parts}
     cleanup_roots={'cover':cover_root,'engine':engine_root,'near_side_wheel':side_wheel_root,
-                   'lathe':machine,'flywheel':flywheel_root,'pipe_bank':pipe_root,'pipe_riser':riser_root,'window_equipment':window_root}
+                   'lathe':machine,'flywheel':flywheel_root,'pipe_bank':pipe_root,'pipe_riser':riser_root,'window_equipment':window_root,'local_mound':local_mound_root}
     first_absent={'near_side_wheel':311,'cover':312,'engine':314,'lathe':320,
-                  'window_equipment':322,'flywheel':324,'pipe_bank':326,'pipe_riser':327}
+                  'window_equipment':322,'flywheel':324,'pipe_bank':326,'pipe_riser':327,'local_mound':315}
     for key,group in cleanup_groups.items():
         for ob in group:
             ob['cleanup_group']=key
@@ -647,7 +708,7 @@ def build_ruin(shell):
         if i%3!=2:o.hide_render=True
     result={'debris':debris,'wrecks':wrecks,'machine_roots':[machine],'machine_parts':machine_parts,
             'cleanup_groups':cleanup_groups,'cleanup_roots':cleanup_roots,
-            'cleanup_first_absent':first_absent,'roof':roof_objects,'roof_partial':[partial],
+            'cleanup_first_absent':first_absent,'cleanup_first_visible':{'local_mound':283},'roof':roof_objects,'roof_partial':[partial],
             'early_clean_source_names':early_clean,'vines':vines,
             'dirty_floor':dirty_floor_objects,'dirty_floor_objects':dirty_floor_objects,'dirty_floor_material':dirty_floor}
     return result

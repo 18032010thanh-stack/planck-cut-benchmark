@@ -173,11 +173,14 @@ def main():
              'global_white_flash_frames':list(map(int,effects_spec['renovation_flash']['alpha'])),
              'effect_limitations':([effects_spec['dissolve']['remaining_difference']] if not warehouse_plates else [])+[effects_spec['impact']['inference']]+([processor.plate_receipt['hero_motion']] if not hero_sequence else []),
              'depth_atmosphere':processor.depth_composite.receipt if processor.depth_composite else None,
+             's09_background_radial':processor.radial.receipt if processor.radial else None,
              'depth_compositor_source_sha256':sha(BASE/'tools/depth_composite.py') if processor.depth_composite else None,
              'status':'TECHNICAL_PASS_REQUIRES_VISUAL_QA','elapsed_seconds':time.monotonic()-started,
              'audio_rights':'Supplied reference soundtrack reused for this requested private comparison. No independent commercial rights established.'}
     if processor.depth_composite:
         receipt['postproduction']+=' Warehouse atmosphere uses this variant\'s own native Blender depth/actor-ID/roof-scope passes with exact source binding and a fixed fade; no reference image is sampled.'
+    if processor.radial:
+        receipt['postproduction']+=' S09 background radial motion uses own native-curve coverage and normalized actor-excluding resampling of own Blender pixels; the actor core is preserved exactly before typography.'
         receipt['effect_limitations'].append('Depth haze and image-space skylight glow approximate atmosphere; they do not simulate shadowed light shafts or multiple volumetric scattering.')
     out.with_suffix('.receipt.json').write_text(json.dumps(receipt,indent=2))
     print(json.dumps(receipt,indent=2))

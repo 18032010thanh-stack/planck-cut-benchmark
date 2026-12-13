@@ -8,7 +8,7 @@ from drawing import Drawing
 from motion import transform_path
 from pose_support import attach,check_construction
 
-SUPPORTED={'kneelrear','kneelwork','kneelright','machinekneel','repairkneel','frontkneel','sidepush','flywheelpush','pushstand','beamdangle','beamcrouch','beamsit'}
+SUPPORTED={'floorcrouch','tubkneel','floorworkkneel','kneelrear','kneelwork','kneelright','machinekneel','repairkneel','frontkneel','sidepush','flywheelpush','pushstand','beamdangle','beamcrouch','beamsit'}
 
 def authored_pose(scene,depth,pose,frame):
     from poses import head,omit_joint_closing_ink
@@ -17,7 +17,80 @@ def authored_pose(scene,depth,pose,frame):
         return d.shape(n,p,c,l,group,(145,220),outline=ink)
     def ln(n,p,l,width=1.7,group='work body'):
         return d.stroke(n,p,l,width,group,(145,220))
-    if pose=='kneelrear':
+    if pose=='floorcrouch':
+        # Exact352–353 is a low rightward crouch with both knees flexed,
+        # chest inclined over the thighs and forearms reaching together.
+        # These continuous contours are authored for that action; neither
+        # the upright frontkneel nor the rim-bound tub arms is repurposed.
+        s('AB floor crouch far flexed thigh','M 129 217 C 151 218 180 228 195 242 C 206 252 208 264 199 278 L 180 307 L 175 330 L 151 333 L 150 309 L 164 274 L 136 259 L 115 242 Z','grey',1,4.1,'work legs')
+        s('AB floor crouch far planted shoe','M 156 326 C 167 321 179 321 188 328 L 207 331 C 216 333 220 338 219 344 L 215 348 L 156 348 C 149 343 149 334 156 326 Z','shoe',3,3.4,'work legs')
+        s('AB floor crouch near flexed thigh','M 98 216 C 116 214 142 223 164 238 C 178 246 179 258 168 271 L 139 299 L 121 327 L 91 327 L 99 296 L 119 274 L 94 260 C 83 254 78 244 80 233 Z','grey',2,4.1,'work legs')
+        s('AB floor crouch near planted shoe','M 91 320 C 102 316 114 318 126 325 L 142 330 C 151 334 155 341 150 348 L 144 352 C 121 356 97 351 82 346 L 82 334 Z','shoe',4,3.5,'work legs')
+        ln('AB floor crouch near instep','M 91 325 C 104 326 116 330 123 336',5,1.2,'work legs')
+        s('AB floor crouch far diagonal sleeve','M 158 126 C 174 131 181 146 187 166 L 201 185 L 229 205 L 219 222 L 188 207 C 174 199 165 184 159 169 L 146 143 Z','red_shade',5.5,3.7,'work arms')
+        s('AB floor crouch inclined torso','M 111 111 C 127 107 149 114 164 129 L 171 164 L 150 194 L 146 227 C 124 237 99 237 80 228 L 81 201 L 91 163 L 96 133 Z','red',6,4.3)
+        s('AB floor crouch side cloth','M 106 121 L 101 156 L 94 199 L 94 229 L 81 228 L 82 200 L 92 161 L 97 132 Z','red_shade',7,0)
+        s('AB floor crouch connected neck','M 143 91 L 176 94 L 178 120 L 158 133 L 135 118 Z','skin',8,2.5)
+        s('AB floor crouch draped hood','M 108 108 L 132 105 L 146 115 L 162 121 L 176 113 L 181 127 L 159 144 L 135 133 L 119 122 L 112 142 L 99 130 Z','red',9,3.2)
+        s('AB floor crouch near diagonal sleeve','M 121 133 C 135 131 149 142 157 158 L 174 180 L 225 207 L 217 229 L 163 208 C 146 202 132 188 121 171 L 110 150 Z','red',10,4,'work arms')
+        s('AB floor crouch near sleeve light','M 129 144 C 139 147 146 157 151 169 L 170 191 L 218 213 L 215 220 L 165 201 C 149 195 138 182 130 168 L 120 150 Z','red_lit',10.5,0,'work arms')
+        s('AB floor crouch far curled palm','M 222 205 C 229 202 237 205 242 212 L 244 220 L 238 225 L 232 222 L 223 218 L 218 212 Z','skin',12,2.3,'work arms')
+        s('AB floor crouch near curled palm','M 218 209 C 227 207 237 214 243 221 L 246 230 L 241 236 L 235 232 L 227 232 L 219 227 L 214 219 Z','skin',13,2.4,'work arms')
+        ln('AB floor crouch finger fold','M 225 215 C 231 217 236 223 237 229',14,1.1,'work arms')
+        # A coherent right three-quarter face: the far eye is compressed
+        # beside the nose; the near cheek, brow and mouth share one yaw.
+        s('AB floor crouch near ear','M 129 60 C 120 55 118 65 124 76 L 132 82 L 136 73 Z','skin',29,2.1,'head')
+        s('AB floor crouch right three quarter face','M 138 39 C 156 32 182 37 198 48 L 201 65 L 207 79 L 201 85 L 196 86 L 194 102 C 184 114 171 122 158 116 L 139 106 L 129 88 L 128 64 Z','skin',30,2.6,'head')
+        s('AB floor crouch near cheek plane','M 139 43 C 151 38 163 40 175 45 L 172 66 L 178 87 L 183 110 C 174 117 164 112 153 107 L 137 91 L 130 68 Z','skin_lit',31,0,'head')
+        s('AB floor crouch far jaw plane','M 196 87 L 194 101 C 187 111 176 119 166 118 L 181 107 L 189 92 Z','skin_shade',32,0,'head')
+        s('AB floor crouch right crown','M 121 38 L 132 16 L 153 9 L 179 13 L 200 23 L 204 46 L 198 57 L 185 52 L 176 45 L 165 51 L 151 49 L 140 62 L 130 62 Z','hair',33,3,'head')
+        s('AB floor crouch crown side','M 121 38 L 132 16 L 140 13 L 139 34 L 134 49 L 140 62 L 130 62 Z','hair_shade',34,0,'head')
+        s('AB floor crouch near brow','M 148 63 C 158 61 171 64 180 68 L 179 72 C 168 68 158 67 148 68 Z','ink',35,0,'head')
+        s('AB floor crouch far brow','M 190 66 L 200 69 L 201 73 L 190 71 Z','ink',35,0,'head')
+        s('AB floor crouch near eye','M 149 73 L 178 76 L 177 83 C 169 86 158 84 150 82 Z','ink',36,0,'head')
+        s('AB floor crouch far eye','M 191 76 L 201 78 L 200 84 L 191 84 Z','ink',36,0,'head')
+        ln('AB floor crouch nose bridge','M 184 70 L 187 85 L 183 90',37,1.2,'head')
+        ln('AB floor crouch nose underside','M 181 92 L 188 92',37,1,'head')
+        ln('AB floor crouch working mouth','M 159 100 C 169 103 180 104 190 99',38,1.5,'head')
+        ln('AB floor crouch lower lip','M 170 111 L 180 111',38,.65,'head')
+        d.root['head_view']='right3_low_floor_crouch'
+        d.root['floor_crouch_method']='Independent low crouch, flexed knees and continuous reaching arms; no tub rim override or part rotation'
+    elif pose=='floorworkkneel':
+        # The proven right-front knee and left trailing sole are reused
+        # verbatim. A fixed body placement box prevents the newly reaching
+        # arms from recentering or narrowing that planted lower body.
+        s('AB rightward forward bent thigh','M 149 234 C 169 231 192 242 208 259 C 221 272 221 288 216 305 L 215 340 L 192 341 L 185 298 C 168 291 151 280 139 263 Z','grey',1,4.6,'work legs')
+        s('AB rightward forward planted shoe','M 191 330 C 200 334 210 335 218 330 L 234 337 C 244 337 253 342 257 350 L 253 356 C 232 362 210 361 193 355 Z','shoe',3,3.6,'work legs')
+        s('AB rightward grounded knee and left folded shin','M 125 235 L 159 242 C 165 264 171 291 169 317 L 164 338 C 153 351 136 355 118 351 L 86 343 L 83 316 L 121 322 L 119 286 L 112 264 Z','grey',2,4.6,'work legs')
+        s('AB rightward left upturned sole','M 83 298 C 73 298 67 310 64 324 L 57 341 C 57 350 65 357 76 359 C 85 358 93 348 98 337 L 108 313 C 108 305 97 300 83 298 Z','shoe',4,3.8,'work legs')
+        ln('AB rightward rear sole inset','M 83 306 C 76 308 73 318 71 327 L 65 342 C 65 348 70 351 76 352',5,1.5,'work legs')
+        # A new leaning back/chest, bent upper arms and extended forearms
+        # follow a low target in front/right of the knee. They do not grip
+        # the tall flywheel shaft or translate the old resting wrists.
+        s('AB floorwork far continuous sleeve','M 149 140 C 165 144 178 161 192 183 L 218 219 L 286 260 L 276 282 L 209 252 C 190 242 176 228 165 210 L 139 174 Z','red_shade',5.5,4,'floor far arm')
+        s('AB floorwork leaning torso','M 143 134 C 163 126 185 128 206 142 L 214 172 L 200 213 L 192 244 C 173 258 146 258 125 247 L 118 218 L 129 180 L 133 151 Z','red',6,4.7)
+        s('AB floorwork torso side plane','M 198 145 L 209 172 L 195 213 L 184 248 L 192 243 L 201 213 L 214 173 L 207 148 Z','red_shade',7,0)
+        s('AB floorwork far working palm','M 277 261 C 284 260 291 264 296 270 L 297 278 L 291 282 L 286 278 L 278 278 L 273 272 Z','skin',12,2.5,'floor far arm')
+        ln('AB floorwork far thumb fold','M 281 268 L 289 273 L 291 278',13,1.2,'floor far arm')
+        s('AB floorwork near continuous sleeve','M 202 140 C 222 141 235 158 238 181 L 250 222 L 322 252 L 316 276 L 239 254 C 224 248 213 234 206 217 L 188 170 Z','red',10,4.2,'floor near arm')
+        s('AB floorwork near sleeve light','M 212 151 C 225 158 229 173 231 189 L 244 232 L 317 259 L 314 267 L 242 246 C 225 240 218 221 214 205 L 200 170 Z','red_lit',10.5,0,'floor near arm')
+        s('AB floorwork near working palm','M 318 253 C 326 251 335 256 341 263 L 344 272 L 338 277 L 332 273 L 327 270 L 321 270 L 316 263 Z','skin',13,2.5,'floor near arm')
+        ln('AB floorwork near finger fold','M 327 259 C 332 261 336 267 337 272',14,1.2,'floor near arm')
+        s('AB floorwork connected neck','M 176 112 L 213 114 L 218 139 L 185 153 L 161 138 Z','skin',9,2.7)
+        # Authored rear/right/down skull: a lower crown and sloping nape
+        # aim toward the floor target. No visible frontal face is required.
+        s('AB floorwork coherent rear skull','M 157 73 C 176 61 210 62 230 77 L 236 96 L 243 105 L 237 112 L 231 115 L 229 127 C 211 137 190 131 172 118 L 159 99 Z','skin',14,3.5)
+        s('AB floorwork lowered rear crown','M 151 55 L 160 35 L 186 26 L 216 31 L 236 48 L 232 80 C 211 93 180 96 156 85 Z','hair',15,3.6)
+        s('AB floorwork crown side plane','M 217 33 L 234 49 L 230 80 C 219 87 208 90 199 91 L 202 52 Z','hair_shade',15.5,0)
+        s('AB floorwork near ear','M 228 88 C 237 86 241 95 237 105 L 232 115 L 225 111 L 224 100 Z','skin',16,2.2)
+        ln('AB floorwork ear fold','M 232 94 C 236 96 232 103 230 106',17,1.1)
+        s('AB floorwork draped rear hood','M 146 128 L 164 118 C 178 128 192 131 204 125 L 217 137 C 208 155 191 171 171 169 C 153 164 141 147 146 128 Z','red',18,3.6)
+        s('AB floorwork hood inner fold','M 158 128 C 176 138 193 140 207 132 L 207 141 C 190 150 172 144 160 136 Z','red_shade',19,0)
+        d.root['placement_canvas_bbox']=[56.999995,10.000049,200.000008,349.999966]
+        d.root['placement_body_basis']='Frozen c00 kneelright body-fit box; new arm reach never recenters or scales the planted legs'
+        d.root['floorwork_surface_object']='R03 retained local flywheel exposed working fragment'
+        d.root['floorwork_contact_method']='Fresh low working contours with projection-matched mesh targets; art-plane layer clearance is measured separately from hidden support'
+    elif pose=='kneelrear':
         # F298–299 are viewed almost directly from behind. This is an
         # independently drawn projection: the front knee is raised beside
         # the pelvis and the rear shin recedes behind the upturned sole.
@@ -87,17 +160,28 @@ def authored_pose(scene,depth,pose,frame):
         ln('AB rear profile visible eye','M 181 72 L 185 74',17,1.7)
         s('AB draped rear hood','M 120 111 C 131 106 145 111 154 112 L 175 106 L 186 123 C 179 143 163 154 148 152 C 132 147 121 133 116 119 Z','red',18,3.7)
         s('AB hood inside fold','M 126 115 C 140 120 159 121 178 113 L 176 125 C 157 131 142 128 128 122 Z','red_shade',19,0)
-    elif pose=='frontkneel':
+    elif pose in {'frontkneel','tubkneel'}:
         s('AB front kneel far thigh','M 120 225 C 102 233 82 251 80 273 L 69 311 L 96 320 L 113 283 L 147 263 Z','grey',1,4.4,'work legs')
         s('AB front kneel far foot','M 65 306 L 94 311 L 98 324 C 86 332 65 329 54 322 Z','shoe',3,3.4,'work legs')
         s('AB front kneel rear knee','M 146 233 L 177 229 C 183 254 185 280 180 298 L 210 296 L 219 315 C 202 325 176 330 161 319 L 145 286 L 127 263 Z','grey',2,4.4,'work legs')
         s('AB front kneel folded shoe','M 209 290 C 220 290 230 306 227 319 L 217 324 L 207 315 L 202 301 Z','shoe',4,3.4,'work legs')
         s('AB front kneel torso','M 100 116 C 119 105 147 108 171 119 L 184 161 L 179 240 C 155 257 125 256 103 244 L 95 188 L 86 147 Z','red',6,4.6)
         s('AB front kneel right fabric','M 161 121 L 175 128 L 183 161 L 178 240 L 158 248 L 154 195 Z','red_shade',7,0)
-        s('AB front kneel far sleeve','M 96 127 C 82 133 74 152 72 175 L 71 214 L 91 220 L 101 175 L 118 143 Z','red_shade',8,4,'work arms')
-        s('AB tub far hand','M 72 210 L 90 215 L 90 232 L 82 239 L 73 231 Z','skin',13,2.5,'work arms')
-        s('AB front kneel near sleeve','M 164 127 C 182 130 195 151 199 176 L 192 216 L 176 235 L 161 223 L 174 205 L 173 177 L 151 147 Z','red',9,4,'work arms')
-        s('AB tub near hand','M 162 221 C 168 218 176 222 179 228 L 179 239 L 173 246 L 166 244 L 164 235 L 158 233 Z','skin',13,2.5,'work arms')
+        if pose=='tubkneel':
+            # Fresh continuous bent arms finish on the real upper/back rim.
+            # Their flat artwork is depth-bound to that visible exterior;
+            # the validated bowed head, torso and planted legs stay intact.
+            s('AB tub rim far continuous sleeve','M 96 127 C 81 132 71 149 71 167 L 73 185 C 76 195 80 198 89 198 L 98 192 L 90 179 L 91 160 L 113 142 Z','red_shade',8,4,'tub far arm')
+            s('AB tub rim far cupped palm','M 76 189 C 82 187 89 192 92 199 L 90 207 L 84 209 L 78 206 L 74 202 Z','skin',13,2.5,'tub far arm')
+            ln('AB tub rim far finger fold','M 80 194 C 86 195 88 201 86 205',14,1.1,'tub far arm')
+            s('AB tub rim near continuous sleeve','M 164 127 C 183 132 198 150 201 168 C 204 184 197 194 185 201 L 174 205 L 161 194 L 174 181 L 177 166 L 151 147 Z','red',9,4,'tub near arm')
+            s('AB tub rim near cupped palm','M 163 193 C 170 190 178 194 181 201 L 181 210 L 175 215 L 168 213 L 165 206 L 158 204 Z','skin',13,2.5,'tub near arm')
+            ln('AB tub rim near thumb web','M 165 198 L 173 203 L 175 210',14,1.1,'tub near arm')
+        else:
+            s('AB front kneel far sleeve','M 96 127 C 82 133 74 152 72 175 L 71 214 L 91 220 L 101 175 L 118 143 Z','red_shade',8,4,'work arms')
+            s('AB tub far hand','M 72 210 L 90 215 L 90 232 L 82 239 L 73 231 Z','skin',13,2.5,'work arms')
+            s('AB front kneel near sleeve','M 164 127 C 182 130 195 151 199 176 L 192 216 L 176 235 L 161 223 L 174 205 L 173 177 L 151 147 Z','red',9,4,'work arms')
+            s('AB tub near hand','M 162 221 C 168 218 176 222 179 228 L 179 239 L 173 246 L 166 244 L 164 235 L 158 233 Z','skin',13,2.5,'work arms')
         tub_down=frame in (310,311)
         neck_path=('M 115 101 L 147 103 L 154 121 L 133 134 L 112 119 Z' if tub_down else
                    'M 112 94 L 150 94 L 154 121 L 133 134 L 112 119 Z')

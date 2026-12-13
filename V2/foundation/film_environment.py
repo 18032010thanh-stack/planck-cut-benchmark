@@ -58,6 +58,35 @@ def soften_foliage(objects):
         p.inputs['Emission Strength'].default_value=.10
         p.inputs['Roughness'].default_value=.83;mat['v2_foliage_adjusted']=True
 
+def build_s08_terminal_crossing(mats):
+    """Static close crossing geometry revealed by the four-frame camera move.
+
+    Its post is behind the native2D actor plane and initially off-left. A
+    grounded curb/road corner makes the near/far parallax a coherent place,
+    without moving the already-retained distant signal or utility pole.
+    """
+    objects=[];x,y=-1.1785714626,-3.5198512077
+    steel=material('V2 S08 close crossing galvanized post',(.18,.20,.19),.51,.35)
+    dark=material('V2 S08 rear signal housings',(.075,.083,.078),.67,.20)
+    def add(ob):objects.append(ob);return ob
+    add(rod('V2 S08 close crossing post',(x,y,.06),(x,y,4.6),.023,steel,16))
+    add(box('V2 S08 crossing post foot',(x,y,.09),(.16,.16,.06),steel,.012))
+    # The source sees the rear/side of the close signal, so no invented lit
+    # red/green face is added to this post. Existing distant lamps stay intact.
+    add(box('V2 S08 near signal rear plate',(x+.12,y+.035,2.26),(.20,.10,.58),dark,.035))
+    for z in [2.08,2.26,2.44]:
+        add(rod('V2 S08 signal side hood',(x+.17,y+.04,z),(x+.28,y+.11,z),.071,dark,20))
+    add(rod('V2 S08 crossing bracket',(x,y,3.22),(x-1.6,y,4.05),.019,steel,12))
+    # A near street edge joins the retained quiet road atY10.5. The post is
+    # fixed on the raised sidewalk, never floating in the lawn.
+    add(box('V2 S08 terminal street corner',(-7.75,.9,.0125),(12.5,19.8,.025),mats['asphalt']))
+    add(box('V2 S08 terminal raised sidewalk',(-1.25,.9,.0325),(.5,19.8,.065),mats['pavement'],.012))
+    native_visibility(objects,[(0,False),(180,False),(180.5,True),(184.5,True),(185,False),(600,False)])
+    for ob in objects:
+        ob['source_observed_context']='S08 terminal181–184 close crossing post/curb enters while the far wooden pole moves oppositely'
+        ob['scoped_render_visibility']='Outside held-shot view; existing155–180 and hero/park auxiliary pixels remain authorized for reuse'
+    return objects
+
 def build_park(shot='S02'):
     mats=shell_materials()
     grass=material('V2 park grass muted green',(.13,.20,.075),.98)
@@ -100,6 +129,7 @@ def build_park(shot='S02'):
         signal,signal_objects=import_asset('traffic-light',(-2.45,3.6,0),target_height=3.25,rotation=.12)
         pole['observed_role']='S08 background utility pole to screen-right'
         signal['observed_role']='S08 left crossing signal background landmark'
+        build_s08_terminal_crossing(mats)
     environment(rotation=2.2,lighting_strength=.72,camera_haze_mix=.55,add_sun=True)
     setup_park_fill()
     return {'state':'PARK_NEW_FOUNDATION','source_geometry':'licensed trees and authored land/path'}
@@ -170,11 +200,13 @@ def build_wheel_display(car_objects):
 def shutter_animation():
     root=bpy.data.objects.get('V2 rolling shutter control')
     if root:
-        # The low, level S17 camera now observes the source .70m opening.
-        # Raising the door to conceal a wrong camera would break S19 continuity.
-        move_keys(root,[(1,(0,0,0)),(445,(0,0,0)),(446,(0,0,.02)),
-                        (452,(0,0,.20)),(461,(0,0,.70)),(475,(0,0,1.10)),(599,(0,0,1.10))])
-        root['source_observation']='F461 bumpers and wheels visible; shared continuous reveal through475, then hold'
+        # The remote press starts the real door lift at441, before the cut.
+        # Continue across446, then converge to the accepted .70m opening461.
+        # All motion through440 and from461 onward remains exactly unchanged.
+        move_keys(root,[(1,(0,0,0)),(440,(0,0,0)),(445,(0,0,.25)),
+                        (446,(0,0,.30)),(452,(0,0,.44)),(461,(0,0,.70)),
+                        (475,(0,0,1.10)),(599,(0,0,1.10))])
+        root['source_observation']='Remote reaction441–445; tire arcs visible446, lower bodies452; accepted461 and later reveal preserved'
 
 def personnel_door_open(angle=108):
     door=bpy.data.objects.get('V2 personnel door')
@@ -342,6 +374,21 @@ def build_cleanup(shot):
             if 'shutter' in ob.name:
                 ob.data.materials.clear();ob.data.materials.append(aged_shutter)
     setup_lighting('ruin' if shot!='S13' else 'clean',220)
+    if shot=='S13':
+        # This installation cut sees a second middle-row lamp. Reuse the
+        # existing front-right assembly that lies above/outside this camera,
+        # together with its own area light. Later finished-room shots keep
+        # their accepted original fixture layout and illumination.
+        fixture=[o for o in clean_copies
+                 if any(t in o.name for t in ['pendant','diffuser','suspension'])
+                 and abs(o.location.y-3.5)<.10 and o.location.x>0]
+        lights=[o for o in scene.objects if o.type=='LIGHT' and 'pendant illumination' in o.name
+                and abs(o.location.y-3.5)<.01 and abs(o.location.x-1.9)<.01]
+        if len(fixture)!=5 or len(lights)!=1:
+            raise ValueError('S13 requires the intact five-part front-right pendant and matching light')
+        for ob in fixture+lights:
+            ob.location+=Vector((-.5,6.85,0))
+            ob['r03_s13_reused_pendant']='Existing complete front-right assembly placed at right-middle for installation cut only; first visible/energized359.'
     if shot=='S11':
         # The now-real closed shutter correctly blocks the old doorway proxy.
         # Supply observed daylight at the nearest actual right-wall aperture;
@@ -355,17 +402,29 @@ def build_cleanup(shot):
     # Each restored surface replaces only its matching ruined surface.
     def restored_frame(name):
         if 'foundation floor' in name:return 364
-        if any(t in name for t in ['pendant','diffuser','suspension']):return 356
-        if 'conduit' in name:return 354
+        if 'conduit' in name:return 353
         if 'continuous clean ceiling' in name:return 339
         if 'structural concrete beam' in name or 'structural pilaster' in name:return 335
         if 'left wall' in name:return 343
         if 'back wall' in name:return 345
         if 'clear glazing' in name:return 349
         return 348
+    def fixture_install_frame(ob):
+        if ob.location.y>16:return 355 if ob.location.x<0 else 357
+        if ob.location.y>9:return 358 if ob.location.x<0 else 359
+        return 359
     for clean in clean_copies:
         switch=int(clean.get('source_restore_frame',restored_frame(clean.name)))
+        if any(t in clean.name for t in ['pendant','diffuser','suspension']):
+            # Source installs separate physical lamps, never an invisible
+            # all-room illumination fade: rear-left355, rear-right357,
+            # middle-left358, remaining front fixtures359.
+            switch=fixture_install_frame(clean)
         native_visibility([clean],[(1,False),(switch-1,False),(switch,True),(599,True)])
+        if 'foundation floor' in clean.name:
+            # Exact366 is a one-frame old-equipment/floor flashback after
+            # white364–365. Keep the normal clean floor on every other frame.
+            native_visibility([clean],[(1,False),(363,False),(364,True),(365,True),(366,False),(367,True),(599,True)])
         if 'continuous clean ceiling' in clean.name:
             # The completed front bay ends on the actualY9.25 cross-beam.
             # A .70fraction ended atY12.6: it fabricated a second middle slab
@@ -434,20 +493,25 @@ def build_cleanup(shot):
     # Source cuts between held work locations. Independent explicit groups
     # remain present under the hands until their exact removal boundary.
     for name,first_absent in ruin['cleanup_first_absent'].items():
-        events=[(1,True),(first_absent-1,True),(first_absent,False)]
-        if name in {'engine','lathe','flywheel'}:
+        first_visible=ruin.get('cleanup_first_visible',{}).get(name,1)
+        events=[(1,True),(first_absent-1,True),(first_absent,False)] if first_visible==1 else [(1,False),(first_visible-1,False),(first_visible,True),(first_absent-1,True),(first_absent,False)]
+        if name in {'engine','lathe','flywheel','local_mound'}:
             # The source flash exposes the old equipment for exactly366.
             events += [(365,False),(366,True),(367,False)]
         events.append((599,False))
         native_visibility(ruin['cleanup_groups'][name],events)
     native_visibility(ruin['cleanup_groups']['masonry'],[(1,True),(345,True),(346,False),(599,False)])
     if ruin.get('dirty_floor'):
-        native_visibility(ruin['dirty_floor'],[(1,True),(363,True),(364,False),(599,False)])
+        native_visibility(ruin['dirty_floor'],[(1,True),(363,True),(364,False),(365,False),(366,True),(367,False),(599,False)])
     # Light state changes are native keys, not Python handlers.
     for ob in scene.objects:
         if ob.type=='LIGHT' and 'pendant illumination' in ob.name:
             power=ob.data.energy
-            for f,e in [(1,0),(354,0),(356,power),(599,power)]:ob.data.energy=e;ob.data.keyframe_insert('energy',frame=f)
+            switch=fixture_install_frame(ob)
+            for f,e in [(1,0),(switch-1,0),(switch,power),(599,power)]:ob.data.energy=e;ob.data.keyframe_insert('energy',frame=f)
+            for fc in ob.data.animation_data.action.fcurves:
+                if fc.data_path=='energy':
+                    for key in fc.keyframe_points:key.interpolation='CONSTANT'
     return {'state':'RUIN_TO_RENOVATED_NATIVE_STATES','shell':shell,'ruin':ruin,
             'clean_objects':clean_copies,'interaction_status':'ACTOR_PROP_CONTACT_REQUIRES_INTEGRATED_MOTION_QA'}
 

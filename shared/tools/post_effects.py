@@ -11,6 +11,7 @@ import math
 import subprocess
 
 from PIL import Image, ImageDraw, ImageOps
+from actor_protected_radial import ActorProtectedRadial
 
 
 def sha256(path):
@@ -60,6 +61,10 @@ class CandidateEffects:
         self.used_frames = []
         self.depth_composite = None
         self.plate_receipt = {}
+        radial = spec.get('s09_background_radial', {})
+        self.radial = ActorProtectedRadial(self.size, radial) if radial.get('enabled') else None
+        if self.radial:
+            self.plate_receipt['s09_background_radial'] = self.radial.receipt
         self.hero_dir = Path(hero_plates) if hero_plates else None
         self.hero_path = Path(hero_plate) if hero_plate else None
         self.park_path = Path(park_plate) if park_plate else None
@@ -168,6 +173,9 @@ class CandidateEffects:
     def process(self, picture, frame):
         if picture.size != self.size:
             raise ValueError('Picture size changed within the candidate master')
+        if self.radial is not None and self.radial.applies(frame):
+            picture = self.radial.process(picture, frame)
+            self.used_frames.append(frame)
         if self.depth_composite is not None and self.depth_composite.applies(frame):
             picture = self.depth_composite.process(picture, frame)
             self.used_frames.append(frame)
@@ -235,7 +243,9 @@ def stream_frames(picture_master, sink, processor, frame_count=599, fps=24):
                     raise RuntimeError('Missing candidate exterior frame368')
                 raw = cached
             depth = getattr(processor, 'depth_composite', None)
+            radial = getattr(processor, 'radial', None)
             if (141 <= frame <= 161 or 589 <= frame <= 597 or
+                    (radial is not None and radial.applies(frame)) or
                     (depth is not None and depth.applies(frame))):
                 raw = processor.process(Image.frombytes('RGB', (width, height), raw), frame).tobytes()
             sink.write(raw)

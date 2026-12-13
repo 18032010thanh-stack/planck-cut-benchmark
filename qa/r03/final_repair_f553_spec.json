@@ -1,0 +1,196 @@
+{
+  "source_status": "FROZEN_NATIVE_SOURCE_READY_FOR_REUSE_REVIEW",
+  "source_id": "f5537064fdccd890982f7cc90f0d0ee5661b68764290b3e49e98bdb58aa885dd",
+  "baseline_source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "baseline_plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",
+  "request_id": "v2-r03-full-native-repair-f553-01",
+  "candidate_id": "r03-full-native-repair-f553-01",
+  "affected_frame_ranges": [
+    [
+      10,
+      14
+    ],
+    [
+      33,
+      35
+    ],
+    [
+      53,
+      68
+    ],
+    [
+      86,
+      88
+    ],
+    [
+      90,
+      92
+    ],
+    [
+      95,
+      97
+    ],
+    [
+      104,
+      107
+    ],
+    [
+      113,
+      117
+    ],
+    [
+      177,
+      178
+    ],
+    [
+      181,
+      184
+    ],
+    [
+      249,
+      262
+    ],
+    [
+      283,
+      314
+    ],
+    [
+      352,
+      353
+    ],
+    [
+      355,
+      366
+    ],
+    [
+      413,
+      413
+    ],
+    [
+      441,
+      460
+    ]
+  ],
+  "changed_dependency_files": [
+    "V2/foundation/art_v3/character_bible.json",
+    "V2/foundation/art_v3/expressions_dialogue.py",
+    "V2/foundation/art_v3/film_actors.py",
+    "V2/foundation/art_v3/pose_support.json",
+    "V2/foundation/art_v3/pose_support.py",
+    "V2/foundation/art_v3/poses_ab.py",
+    "V2/foundation/art_v3/terminal_actions.py",
+    "V2/foundation/build_v3.py",
+    "V2/foundation/cameras_v3.py",
+    "V2/foundation/film_environment.py",
+    "V2/foundation/ruin_v3.py",
+    "infra/foundation_v3_dependencies.json"
+  ],
+  "priority_frames": [
+    249,
+    310,
+    312,
+    413,
+    181,
+    86,
+    64,
+    352,
+    355,
+    446,
+    10,
+    12,
+    33,
+    53,
+    90,
+    95,
+    104,
+    113,
+    177,
+    255,
+    261,
+    283,
+    299,
+    353,
+    366,
+    441,
+    452
+  ],
+  "dependency_evidence": "Root reviewed the complete12-file c00-to-final native diff and preserved the52-file quality-bound closure. The new terminal_actions module is explicitly declared, import-audited and embedded by build_v3; no external asset, preparation, texture, existing material, font or render-profile bytes changed. character_bible is metadata embedded in the source snapshot and is not executed by scene construction. The existing state table/cache order, full actor systems and unaffected silhouettes/cameras are retained.\nCharacter chain: the initial23-shot/599-center/1255-sample comparison bounds new art to10–14,33–35,53–68,113–117,310–314,352–353. The S06 incremental80-sample check adds86–88,90–92,95–97,104–107 with unchanged shared layers/cameras. The final512-sample six-shot comparison adds exactly177–178,249–262,413 with zero outside-center or camera changes and unchanged STATES/cache orders. S11 depth changes only249–250: the independently drawn outer sole rests on actual exposed splinter155 at3mm normal clearance, with24926 evaluated fill/ink/body vertices per entry frame clear of terrain, car and other blockers; screen projection remains within.000287px. Later knee support is exact. S08 mouth177–178 uses the existing teeth drawing; F413 uses fresh continuous bare arms and separated palms, preserving profile head/body. Off-center visibility/root differences at explicitly disclosed boundaries are confined to actual shots with motion blur disabled. The only motion-blurred shot,S05, remains unchanged outside the separately inherited prior correction69.\nCamera/environment chain: S08 near crossing assembly and lateral/yaw camera keys act only181–184; actor screen fit is held, center180 and180.225 are unchanged, and all29 original auxiliary contexts are independently identical after the complete integrated freeze. The new grounded post/road corner uses native geometry and existing material logic; its pre-181 render visibility is off. Local rubble uses an independent RNG and existing materials, is visible only283–314 and the existing old-state366; no random consumption or global material edit shifts accepted assets. All32 mound frames were checked against1124 visible curve records/190042 evaluated vertex/extrema samples with zero new-mound occlusion. Fresh310–311 hands meet the real exposed tub rim,312–314 sleeves/palms meet actual fragment surfaces, and352–353 uses a new low floor-work pose. Existing geometry/fixture records outside the modified scope are retained. Conduit visibility353, sequential pendant visibility355/357/358/359, constant synchronized light energy, and one complete existing pendant relocation are restricted to S13; native355–366 is conservatively regenerated, including full-white post frames364–365. Dirty slab only366 replaces its clean copy. The shutter curve changes only441–460, beginning after the440 press and meeting the accepted461 state exactly; all tested outside integer/quarter states are unchanged. Existing lights, shadows, motion profiles and camera state outside these declared branches are retained.\nThe union is129 new native pictures and470 unchanged pictures at their original five leaf identities. This proof authorizes bounded reuse only; geometric evidence is not aesthetic or motion approval. S09 radial finishing186–192 is post-only: all7 final native coverage/geometry rows equal the reviewed97-sample effect control fields, actor core pixels remain untouched, and original GitHub pictures are reused. Three complete corrected-film QA rounds remain mandatory.",
+  "user_instruction": "The user explicitly instructed continuous V2-only production of all23 scenes/599 frames at24FPS1080x1920 using approved A+B, preserve passed work and V1, group common-root repairs, render only affected frames on GitHub, carry independent scenes forward without waiting for approvals, and finish three actual full-film QA rounds before delivery. This source-bound candidate is an implementation step under that authorization, not a final quality declaration.",
+  "evidence": [
+    {
+      "path": "audit/R03_FINAL_REPAIR_SPEC.md",
+      "sha256": "a5644cfaa5642f9db37d1aa8ba2f7b5b326e5a02372ef5aaaac3d9e6fbcbf1e3"
+    },
+    {
+      "path": "qa/r03/consolidated_character_native_report.json",
+      "sha256": "9804db890d8f6cf9a39ed284ff15d74136f715a83090ceb5257198a5d95b544c"
+    },
+    {
+      "path": "qa/r03/s06_incremental_native_report.json",
+      "sha256": "31a4d3797e10cd433ada83095113c64a96e85c126bf7df4601f44df2053469a1"
+    },
+    {
+      "path": "qa/r03/s11_s08_s14_incremental_native_report.json",
+      "sha256": "80f10dd05091677a3b9d7274d483ef6aa7b8f759792fcc6bca90a0b48e02f345"
+    },
+    {
+      "path": "qa/r03/s11_s14_fill_topology.json",
+      "sha256": "00521610113c0b87c8c3ee1933540e49a159dbbcf4bdcfdc9b8548f5833f5a24"
+    },
+    {
+      "path": "qa/r03/s11_fixed_support_native.json",
+      "sha256": "3b67912f6053431ba702ef83654e72ef3957d710f4b82c099fba72ffc161c361"
+    },
+    {
+      "path": "qa/r03/final_repair_evidence/character_native_comparison_archive.json",
+      "sha256": "08dd34a2560e291d30e397198d4e85825c580d432cff58ecae87594d69b4b72a"
+    },
+    {
+      "path": "qa/r03/s08_terminal_camera_native_comparison.json",
+      "sha256": "ee6731dd6bd7a87bae67b2c192c2ec98c9e5a29ab35da6b9673f1d79d68e85de"
+    },
+    {
+      "path": "qa/r03/s08_terminal_camera_native_evidence.json",
+      "sha256": "aa81cfc60e156be993680d24820c45709b67c527ad447988b2ccde62ecf8c743"
+    },
+    {
+      "path": "qa/r03/consolidated_cleanup_native.json",
+      "sha256": "07aaae2124621da322053dd425dbc721a30bdee261d3fe4f657798a4101579da"
+    },
+    {
+      "path": "qa/r03/final_repair_evidence/mound_full_scope_native.json",
+      "sha256": "099231f7f43a5205de5b386c1e26e79e18abb363c25e42c88a81f2b429fc1dbe"
+    },
+    {
+      "path": "qa/r03/shutter_reaction_native.json",
+      "sha256": "3701cbf89b954d305391e76cbb5f0bf02126c1190a98e79e6ef584dcaf1648cd"
+    },
+    {
+      "path": "qa/r03/final_repair_independent_closure.json",
+      "sha256": "71a07d4bae6ab7d5375201f9591b605e74db557728f69f77e14102477193d7f5"
+    },
+    {
+      "path": "qa/r03/s09_final_mask_rebinding.json",
+      "sha256": "9293027fc11b49192c6cdd441971aa28bc7c26119c6b90641696e4d8a999c57f"
+    }
+  ],
+  "auxiliary_preservation": {
+    "unchanged": true,
+    "native_context_count": 29,
+    "dependency_evidence": "The complete final f553 source was built in the exact three production auxiliary setup paths without rendering:21 hero RGBA states141–161, clean park155, continuing warehouse155–161. Every recorded visible object geometry/transform/material assignment, light/color/energy, camera/focus/aperture, transparency, blur/sample/resolution state equals the c00 baseline at the declared7-decimal precision. The baseline is preserved in the lossless camera evidence bundle; the final29 rows and direct comparison are committed. Root also reviewed all12 native file changes: character additions are hidden or uninstantiated in these passes, S08 mouth changes177–178 and camera/environment181–184 occur after them, cleanup/installation/shutter changes do not enter these setups, shared material and preparation bytes are unchanged. Therefore the original29 Risk04 auxiliary images remain eligible through the explicit historical leaf-to-c00 and current c00-to-final proofs. This is native/source preservation evidence, not a new rendered aesthetic PASS.",
+    "evidence": [
+      {
+        "path": "qa/r03/final_auxiliary_native_comparison.json",
+        "sha256": "5fa4672503c170123b2711d8437a17a4991aaed0a77bb514911dc7df6f1ee852"
+      },
+      {
+        "path": "qa/r03/final_repair_evidence/final_auxiliary_native.json",
+        "sha256": "b284a7d5938e031cc9a222c6db083705f089b4d93fc07a5cfe09ff81d4d2e398"
+      },
+      {
+        "path": "qa/r03/s08_terminal_camera_native_evidence.json",
+        "sha256": "aa81cfc60e156be993680d24820c45709b67c527ad447988b2ccde62ecf8c743"
+      }
+    ]
+  }
+}

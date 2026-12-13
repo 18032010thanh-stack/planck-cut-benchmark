@@ -18,6 +18,7 @@ from expressions import front_185_199
 from expressions_dialogue import apply_observed_dialogue
 from views import apply_turn_motion
 from pose_support import world_landmarks,bind_exterior_push_arms
+from terminal_actions import apply_opening_action_phases
 
 _SYSTEMS={}
 
@@ -107,9 +108,9 @@ WORK_BOXES={
  'S13_FALL':[(363,(206,557,111,31)),(365,(206,557,111,31))],
  'S13_MACHINE_KNEEL':[(366,(242,495,58,86))]}
 
-S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'machinekneel'}
+S13_FINISH_MODES={'S13_FLOOR_REPAIR':'floorcrouch','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'machinekneel'}
 
-S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'flywheelpush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelright', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelright', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
+S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'flywheelpush', 'S12_KNEEL_TUB': 'tubkneel', 'S12_KNEEL_CENTER': 'floorworkkneel', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelright', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
 S12_PROP_CUES={'S12_BROOM_FRONT_A': 'broom', 'S12_BROOM_LOW_A': 'broom', 'S12_BROOM_BACK_HIGH': 'broom', 'S12_BROOM_BACK_LOW': 'broom', 'S12_BROOM_FAR_FRONT': 'broom', 'S12_BROOM_FAR_LOW': 'broom', 'S12_BROOM_FRONT_B': 'broom', 'S12_BROOM_LOW_B': 'broom', 'S12_JUMP_READY': 'broom; lower body occluded by wreck', 'S12_JUMP': 'broom', 'S12_LAND_HIGH': 'broom', 'S12_LAND_LOW': 'broom', 'S12_REAR_RAISE': 'wreck; lower body occluded', 'S12_REAR_FAR_WRECK': 'wreck; lower body occluded', 'S12_KNEEL_NEAR_WRECK': 'near wreck/wheel', 'S12_PUSH_MID_WRECK': 'blue wreck', 'S12_PUSH_NEAR_WRECK': 'rose wreck; left hands clipped', 'S12_WORK_PIPE_A': 'left pipe bank', 'S12_PUSH_FLYWHEEL': 'center flywheel', 'S12_KNEEL_TUB': 'metal tub; lower body partly hidden', 'S12_KNEEL_CENTER': 'center floor equipment', 'S12_REAR_STAND': 'transition stand', 'S12_KNEEL_LATHE': 'lathe', 'S12_KNEEL_WINDOW': 'narrow window equipment', 'S12_WORK_PIPE_B': 'left pipe equipment', 'S12_WORK_PIPE_C': 'center pipe equipment', 'S12_WALL_LEFT': 'left wall', 'S12_WALL_RIGHT': 'right wall; actor mostly outside right crop', 'S12_WALL_LEAN': 'left wall'}
 
 def actor_state(frame):
@@ -232,7 +233,7 @@ def _build_state(scene,key,start,end):
     elif key in WORK_BOXES:
         mode=S12_POSE_MODES.get(key) or S13_FINISH_MODES.get(key) or {'S13_BEAM':'beamdangle','S13_BEAM_CROUCH':'beamcrouch','S13_REAR_ROOF':'beamsit','S13_HANG':'hang','S13_REPAIR_KNEEL':'repairkneel','S13_REPAIR':'repair','S13_RUN':'run'}[key]
         d=worker_pose(scene,depth,mode,f,bbox=(0,0,200,380))
-        d.root['design_canvas_bbox']=_authored_actor_bounds(d)
+        d.root['design_canvas_bbox']=list(d.root['placement_canvas_bbox']) if 'placement_canvas_bbox'in d.root else _authored_actor_bounds(d)
         d.root['preserve_drawn_proportions']=True
         d.root['reference_prop_cue']=S12_PROP_CUES.get(key,'S13 exact repair/slip/flash transition')
         d.root['work_motion_basis']='Exact discrete source pose interval; no synthesized travel or idle gait'
@@ -258,6 +259,7 @@ def _build_state(scene,key,start,end):
     if key=='S02_CROSS':_cross_expression(arts[0])
     apply_observed_dialogue(key,arts)
     apply_turn_motion(key,arts)
+    apply_opening_action_phases(key,arts)
     scene.frame_set(f);bpy.context.view_layer.update()
     return arts
 
@@ -327,6 +329,15 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         src,dst,offset,scale=_pose_placement(d,key,frame,ov)
         depth=ov.get('depth_m');surface_contact=None
         sole=d.root.get('sole_canvas_anchor')
+        contact_kind=d.root.get('ground_contact_kind','sole')
+        if key=='S11_KNEEL' and 249<=frame<=250:
+            # Bind the authored outer sole ink to the exposed plank it rests
+            # on, rather than the terrain recessed behind loose fragments.
+            # Changing camera depth with a uniform screen fit preserves every
+            # drawn contour/projection; the later knee support stays intact.
+            sole=d.root.get('clasp_sole_canvas_anchor',sole)
+            ov=dict(ov,ground_surface_object='V2 photographed splinter 155',ground_clearance=.003)
+            contact_kind='extended front shoe outer sole on exposed rubble'
         support=d.root.get('support_canvas_anchor')
         contact_anchor=support if support is not None else sole
         if depth is None and contact_anchor is not None and (support is not None or not d.root.get('airborne',False)):
@@ -377,7 +388,7 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         if bake:
             for prop in ['location','rotation_quaternion','scale']:d.root.keyframe_insert(data_path=prop,frame=int(frame))
         exterior_binding=(bind_exterior_push_arms(d,scene,frame,bake)
-                          if key=='S12_PUSH_NEAR_WRECK' else None)
+                          if key in {'S12_PUSH_NEAR_WRECK','S12_KNEEL_TUB'} else None)
         grips=list(d.root.get('grip_canvas_anchors',[]));world_grips=[]
         for i in range(0,len(grips),2):
             local=Vector(((grips[i]-270)*d.unit,(480-grips[i+1])*d.unit,0))
@@ -389,7 +400,7 @@ def install_actor_for_frame(scene,frame,camera=None,placement=None,*,bake=True,f
         records.append({'actor':actor,'state':key,'drawing_root':d.root.name,'depth_m':float(depth),
                         'source_canvas_bbox':src,'target_canvas_bbox':dst,'native_curves':len(d.layers),
                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
-                        'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
+                        'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':contact_kind,
                         'construction_world_landmarks':world_landmarks(d),
                         'exterior_contact_binding':exterior_binding,
                         'proportions_preserved':bool(d.root.get('preserve_drawn_proportions')),

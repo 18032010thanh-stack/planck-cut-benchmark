@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "FROZEN_INCREMENT_FOR_ROOT_INTEGRATION_NOT_VISUAL_PASS",
+  "baseline_patch_sha256": "135f429f682449b2a6f4fe5bee735e80859c4c7017bc6f4ec864fef9cd49ad8b",
+  "increment_patch": "/workspace/scratch/231011631f2a/r03_terminal_draft/s06_complete_phase_increment.patch",
+  "increment_patch_sha256": "b03b63257cd4360aac3046ab84b7e3c8d3fe6917f77abbe23574623fce5cbcfb",
+  "baseline_files": {
+    "V2/foundation/art_v3/terminal_actions.py": "a3a837406c1776c98b7fa5c53355e0bb79d1abdd29c829e3b31fdd2a2a8bbcc7",
+    "V2/foundation/art_v3/character_bible.json": "8d77157e04b8f17b6be8d63c370ee06d904a0c211c0d8f01610423f8ba1a8bfc"
+  },
+  "final_files": {
+    "V2/foundation/art_v3/terminal_actions.py": "3d1138c2d19a3e7eed76b063e61680e4aa9056545e482466aa78f9a5e3816bb6",
+    "V2/foundation/art_v3/character_bible.json": "fd6f1454cb1acf8acb7f236a216e8904e7815ddd74e8704ca5e400028e7cce63"
+  },
+  "increment_affected_frames": [
+    86,
+    87,
+    88,
+    90,
+    91,
+    92,
+    95,
+    96,
+    97,
+    104,
+    105,
+    106,
+    107
+  ],
+  "combined_character_affected_frames": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    33,
+    34,
+    35,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    86,
+    87,
+    88,
+    90,
+    91,
+    92,
+    95,
+    96,
+    97,
+    104,
+    105,
+    106,
+    107,
+    113,
+    114,
+    115,
+    116,
+    117,
+    310,
+    311,
+    312,
+    313,
+    314,
+    352,
+    353
+  ],
+  "native_report": "qa/r03/s06_incremental_native_report.json",
+  "native_report_sha256": "31a4d3797e10cd433ada83095113c64a96e85c126bf7df4601f44df2053469a1",
+  "unrelated_draft_files_unchanged": true,
+  "full_S06_actual_review": "All32 source/native frames directly inspected; source native24fps timestamps85/24 through117/24; expected entry/middle/late phases recorded",
+  "limitations": [
+    "No local rendering performed. Native topology and bounds are not a visual pass.",
+    "The source has narrower tooth exposures95\u201398/104\u2013112; the accepted existing grin drawing is retained as the same class, per scoped correction.",
+    "The small original palm rise89\u201392 differs from the reference held gesture; recorded residual, unchanged in this patch.",
+    "Only terminal_actions S06 conditional code and Bible registry changed; earlier full23-shot native evidence remains applicable to all other shot-specific code paths."
+  ],
+  "offcenter_changes": [
+    [
+      89,
+      -0.225
+    ],
+    [
+      98,
+      -0.225
+    ],
+    [
+      108,
+      -0.225
+    ]
+  ],
+  "motion_blur_enabled": false
+}

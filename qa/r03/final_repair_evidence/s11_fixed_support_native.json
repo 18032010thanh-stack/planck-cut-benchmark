@@ -1,0 +1,4886 @@
+{
+  "schema": 1,
+  "rendered": false,
+  "status": "FIXED_SOURCE_NATIVE_S11_SUPPORT_EVIDENCE_NOT_VISUAL_PASS",
+  "source_hashes_before": {
+    "V2/foundation/build_v3.py": "b6a6e9a01e04427f376e06e66c8e94e6cb0ae592eddc15e587b9f0045305e7bc",
+    "V2/foundation/cameras_v3.py": "82f9fa866649c7e947bbf6e9e921f6197579c43429e96e8b7d1682d86b160886",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "dec3b4b51114b11f1e0a90c5378d5ab294f1b5aabbc279f9014a237449a928f7",
+    "V2/foundation/film_environment.py": "7eab802abf16aacb1c54eddcc012a888f8131fa877446b8695aba308de986f8f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "47abbce3850d1d946d5eb44c2b2501192ab073f3c11128d4cb84a3b4504c7e84",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "fb3479f88e7ed7313e9a35a3dabdbcf143651d15abaf72d5efd3c29f9e89e718",
+    "V2/foundation/exteriors_v3.py": "05f739dd4ece2aa1a15c54a133ceac9e36ba0bac38d279f17baae6ff564a5174",
+    "V2/foundation/interiors_v3.py": "3f5311954c28bd6f7b57c632ffe59fefec9440ad07dcf2e890e5aa934da34321",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "771f0ec6a1fc461fdcf699a2458ecc3edab622366834a2167475e78c779a51b7",
+    "V2/foundation/art_v3/highfive_final_step.py": "72cf853d253354c1acf5ad009fb9797a682d89a0896f320217c80a13adb5e757",
+    "V2/foundation/art_v3/poses.py": "36ebc4407fa74e20d410b9faf661a362b0d8e1d96a152b28d6d9238811910a9e",
+    "V2/foundation/art_v3/terminal_actions.py": "750bff5f6717300db11ddd852d8890aa7c7df936f4dba110f107b7d55683089c",
+    "V2/foundation/art_v3/film_actors.py": "dd1d59b37e3b9b97ed0eff28f282379b3c8bf07492211b8085a4c13a8a79e209",
+    "V2/foundation/art_v3/expressions_dialogue.py": "5bcc3254f45628d4dc7c1d7ba773f9b51ad49f7e23025ba3c093452faf1e5812",
+    "V2/foundation/art_v3/views.py": "ee783ac58295a3bfec9d3a13780c70a2125677eb689341f635b25669aa6670f5",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "e9b764f6c406f46b1feec4f19a42b711d0d50ea54a445c0f0a641526c3adcb48",
+    "V2/foundation/art_v3/pose_support.py": "508606f15ad992e8b6ae429bb61556d3cb421784ddd432940f68893ff16d0ed8",
+    "V2/foundation/art_v3/pose_support.json": "54b3dfcdfe54cdf6eb6fee096de49e621fc1a85ba6d926a3521b78b41527e358",
+    "V2/foundation/art_v3/hands.py": "ebbf1bc719a3ae72536001769f77c3126b4b2c25e38e45c30c1141f7ed864a15",
+    "V2/foundation/art_v3/character_bible.json": "c09f9b406ed9430f9f0b05f7afbf760abaed7cc5f288a0e4214ec3eeeaa80f4c"
+  },
+  "art_source_root": "/workspace/scratch/231011631f2a/r03_terminal_worktree",
+  "inspector_sha256": "7dbd9cff1069c9ff96b1a27f5e98b0e65aa5430424f653403b0fcc140f6b1825",
+  "helper_sha256": "083e7778b53372e34a2cd644f3d50deeecd6c8e1e16a304750904e5c0dd927a6",
+  "frames": [
+    {
+      "frame": 249,
+      "actor_records": [
+        {
+          "actor": "hero",
+          "state": "S11_KNEEL",
+          "drawing_root": "V2 ART3 HERO JACKPOT KNEEL CONTROLS",
+          "depth_m": 4.154230147209063,
+          "source_canvas_bbox": null,
+          "target_canvas_bbox": null,
+          "native_curves": 133,
+          "grip_canvas_anchors": [],
+          "grip_world_anchors": [],
+          "airborne": false,
+          "contact_world_anchor": [
+            0.015177130699157715,
+            6.049299240112305,
+            0.5665410161018372
+          ],
+          "surface_contact": {
+            "object": "V2 photographed splinter 155",
+            "surface_world": [
+              0.013983511365950108,
+              6.047731876373291,
+              0.563418984413147
+            ],
+            "normal_world": [
+              -0.22877417504787445,
+              0.18361879885196686,
+              0.9560055732727051
+            ],
+            "clearance_m": 0.003,
+            "contact_world": [
+              0.015177249908447266,
+              6.049299716949463,
+              0.5665409564971924
+            ],
+            "polygon_index": 20417
+          },
+          "ground_contact_kind": "extended front shoe outer sole on exposed rubble",
+          "construction_world_landmarks": {},
+          "exterior_contact_binding": null,
+          "proportions_preserved": false,
+          "support_contact_kind": "",
+          "physical_support_object": "",
+          "support_world_anchor": null
+        }
+      ],
+      "environment_signature_unchanged": true,
+      "contours": {
+        "frame": 249,
+        "rendered": false,
+        "method": "Evaluated authored-curve mesh vertex samples, including 3D extrema, ray-tested against visible prop meshes.",
+        "limitation": "Counts are sampled geometry vertices, not screen pixel area or a visual approval.",
+        "depth_tolerance_m": 0.002,
+        "parts": {
+          "shoe_or_sole": {
+            "samples": 1840,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "other": {
+            "samples": 8664,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "leg": {
+            "samples": 462,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "torso_or_neck": {
+            "samples": 6480,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "head": {
+            "samples": 2208,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "hand": {
+            "samples": 5272,
+            "occluded_samples": 0,
+            "occluders": {}
+          }
+        },
+        "curves": [
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel fill",
+            "shape_label": "S11 clasp folded rear heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel ink",
+            "shape_label": "S11 clasp folded rear heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe fill",
+            "shape_label": "S11 clasp extended front shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe ink",
+            "shape_label": "S11 clasp extended front shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front shoe top fill",
+            "shape_label": "S11 clasp front shoe top",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous asymmetric trou",
+            "shape_label": "S11 clasp continuous asymmetric trousers",
+            "part": "other",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous asymmetric ",
+            "shape_label": "S11 clasp continuous asymmetric trousers",
+            "part": "other",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front thigh plane fill",
+            "shape_label": "S11 clasp front thigh plane",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear knee crease in",
+            "shape_label": "S11 clasp folded rear knee crease",
+            "part": "leg",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward-lean torso fill",
+            "shape_label": "S11 clasp forward-lean torso",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward-lean torso ink",
+            "shape_label": "S11 clasp forward-lean torso",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward torso warm plane f",
+            "shape_label": "S11 clasp forward torso warm plane",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far continuous bent sleeve",
+            "shape_label": "S11 clasp far continuous bent sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far sleeve outer contour i",
+            "shape_label": "S11 clasp far sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 1310,
+            "sample_count": 1310,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far sleeve warm plane fill",
+            "shape_label": "S11 clasp far sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near continuous clasp slee",
+            "shape_label": "S11 clasp near continuous clasp sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near sleeve outer contour ",
+            "shape_label": "S11 clasp near sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 1150,
+            "sample_count": 1150,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near sleeve warm plane fil",
+            "shape_label": "S11 clasp near sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp connected neck fill",
+            "shape_label": "S11 clasp connected neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp connected neck ink",
+            "shape_label": "S11 clasp connected neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far hood throat fill",
+            "shape_label": "S11 clasp far hood throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far hood throat ink",
+            "shape_label": "S11 clasp far hood throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1440,
+            "sample_count": 1440,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near folded hood fill",
+            "shape_label": "S11 clasp near folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near folded hood ink",
+            "shape_label": "S11 clasp near folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far folded hood fill",
+            "shape_label": "S11 clasp far folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far folded hood ink",
+            "shape_label": "S11 clasp far folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near ear fill",
+            "shape_label": "S11 clasp near ear",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near ear ink",
+            "shape_label": "S11 clasp near ear",
+            "part": "other",
+            "evaluated_vertex_count": 480,
+            "sample_count": 480,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous cheek and chin ",
+            "shape_label": "S11 clasp continuous cheek and chin",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous cheek and c",
+            "shape_label": "S11 clasp continuous cheek and chin",
+            "part": "other",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near cheek light fill",
+            "shape_label": "S11 clasp near cheek light",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp coherent angular crown fil",
+            "shape_label": "S11 clasp coherent angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 192,
+            "sample_count": 192,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp coherent angular crown ink",
+            "shape_label": "S11 clasp coherent angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 1920,
+            "sample_count": 1920,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp crown side plane fill",
+            "shape_label": "S11 clasp crown side plane",
+            "part": "head",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far relaxed brow fill",
+            "shape_label": "S11 clasp far relaxed brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near relaxed brow fill",
+            "shape_label": "S11 clasp near relaxed brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far weighted eye fill",
+            "shape_label": "S11 clasp far weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near weighted eye fill",
+            "shape_label": "S11 clasp near weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp nose bridge ink",
+            "shape_label": "S11 clasp nose bridge",
+            "part": "other",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp nose underside ink",
+            "shape_label": "S11 clasp nose underside",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp tooth grin opening fill",
+            "shape_label": "S11 clasp tooth grin opening",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp tooth grin white fill",
+            "shape_label": "S11 clasp tooth grin white",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp palm fill",
+            "shape_label": "S11 clasp far clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp palm ink",
+            "shape_label": "S11 clasp far clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp upper finger fol",
+            "shape_label": "S11 clasp far clasp upper finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp lower finger fol",
+            "shape_label": "S11 clasp far clasp lower finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp palm fill",
+            "shape_label": "S11 clasp near clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 192,
+            "sample_count": 192,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp palm ink",
+            "shape_label": "S11 clasp near clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 1920,
+            "sample_count": 1920,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp upper finger fo",
+            "shape_label": "S11 clasp near clasp upper finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp lower finger fo",
+            "shape_label": "S11 clasp near clasp lower finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          }
+        ]
+      },
+      "blocked_curves": [],
+      "shoe_contours": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel fill",
+          "shape_label": "S11 clasp folded rear heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel ink",
+          "shape_label": "S11 clasp folded rear heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe fill",
+          "shape_label": "S11 clasp extended front shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe ink",
+          "shape_label": "S11 clasp extended front shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front shoe top fill",
+          "shape_label": "S11 clasp front shoe top",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "frame": 250,
+      "actor_records": [
+        {
+          "actor": "hero",
+          "state": "S11_KNEEL",
+          "drawing_root": "V2 ART3 HERO JACKPOT KNEEL CONTROLS",
+          "depth_m": 4.154230147209063,
+          "source_canvas_bbox": null,
+          "target_canvas_bbox": null,
+          "native_curves": 133,
+          "grip_canvas_anchors": [],
+          "grip_world_anchors": [],
+          "airborne": false,
+          "contact_world_anchor": [
+            0.015177130699157715,
+            6.049299240112305,
+            0.5665410161018372
+          ],
+          "surface_contact": {
+            "object": "V2 photographed splinter 155",
+            "surface_world": [
+              0.013983511365950108,
+              6.047731876373291,
+              0.563418984413147
+            ],
+            "normal_world": [
+              -0.22877417504787445,
+              0.18361879885196686,
+              0.9560055732727051
+            ],
+            "clearance_m": 0.003,
+            "contact_world": [
+              0.015177249908447266,
+              6.049299716949463,
+              0.5665409564971924
+            ],
+            "polygon_index": 20417
+          },
+          "ground_contact_kind": "extended front shoe outer sole on exposed rubble",
+          "construction_world_landmarks": {},
+          "exterior_contact_binding": null,
+          "proportions_preserved": false,
+          "support_contact_kind": "",
+          "physical_support_object": "",
+          "support_world_anchor": null
+        }
+      ],
+      "environment_signature_unchanged": true,
+      "contours": {
+        "frame": 250,
+        "rendered": false,
+        "method": "Evaluated authored-curve mesh vertex samples, including 3D extrema, ray-tested against visible prop meshes.",
+        "limitation": "Counts are sampled geometry vertices, not screen pixel area or a visual approval.",
+        "depth_tolerance_m": 0.002,
+        "parts": {
+          "shoe_or_sole": {
+            "samples": 1840,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "other": {
+            "samples": 8664,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "leg": {
+            "samples": 462,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "torso_or_neck": {
+            "samples": 6480,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "head": {
+            "samples": 2208,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "hand": {
+            "samples": 5272,
+            "occluded_samples": 0,
+            "occluders": {}
+          }
+        },
+        "curves": [
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel fill",
+            "shape_label": "S11 clasp folded rear heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel ink",
+            "shape_label": "S11 clasp folded rear heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe fill",
+            "shape_label": "S11 clasp extended front shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe ink",
+            "shape_label": "S11 clasp extended front shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front shoe top fill",
+            "shape_label": "S11 clasp front shoe top",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous asymmetric trou",
+            "shape_label": "S11 clasp continuous asymmetric trousers",
+            "part": "other",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous asymmetric ",
+            "shape_label": "S11 clasp continuous asymmetric trousers",
+            "part": "other",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front thigh plane fill",
+            "shape_label": "S11 clasp front thigh plane",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear knee crease in",
+            "shape_label": "S11 clasp folded rear knee crease",
+            "part": "leg",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward-lean torso fill",
+            "shape_label": "S11 clasp forward-lean torso",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward-lean torso ink",
+            "shape_label": "S11 clasp forward-lean torso",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp forward torso warm plane f",
+            "shape_label": "S11 clasp forward torso warm plane",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far continuous bent sleeve",
+            "shape_label": "S11 clasp far continuous bent sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far sleeve outer contour i",
+            "shape_label": "S11 clasp far sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 1310,
+            "sample_count": 1310,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far sleeve warm plane fill",
+            "shape_label": "S11 clasp far sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near continuous clasp slee",
+            "shape_label": "S11 clasp near continuous clasp sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near sleeve outer contour ",
+            "shape_label": "S11 clasp near sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 1150,
+            "sample_count": 1150,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near sleeve warm plane fil",
+            "shape_label": "S11 clasp near sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp connected neck fill",
+            "shape_label": "S11 clasp connected neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp connected neck ink",
+            "shape_label": "S11 clasp connected neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far hood throat fill",
+            "shape_label": "S11 clasp far hood throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far hood throat ink",
+            "shape_label": "S11 clasp far hood throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1440,
+            "sample_count": 1440,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near folded hood fill",
+            "shape_label": "S11 clasp near folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near folded hood ink",
+            "shape_label": "S11 clasp near folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far folded hood fill",
+            "shape_label": "S11 clasp far folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far folded hood ink",
+            "shape_label": "S11 clasp far folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near ear fill",
+            "shape_label": "S11 clasp near ear",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near ear ink",
+            "shape_label": "S11 clasp near ear",
+            "part": "other",
+            "evaluated_vertex_count": 480,
+            "sample_count": 480,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous cheek and chin ",
+            "shape_label": "S11 clasp continuous cheek and chin",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp continuous cheek and c",
+            "shape_label": "S11 clasp continuous cheek and chin",
+            "part": "other",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near cheek light fill",
+            "shape_label": "S11 clasp near cheek light",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp coherent angular crown fil",
+            "shape_label": "S11 clasp coherent angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 192,
+            "sample_count": 192,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp coherent angular crown ink",
+            "shape_label": "S11 clasp coherent angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 1920,
+            "sample_count": 1920,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp crown side plane fill",
+            "shape_label": "S11 clasp crown side plane",
+            "part": "head",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far relaxed brow fill",
+            "shape_label": "S11 clasp far relaxed brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near relaxed brow fill",
+            "shape_label": "S11 clasp near relaxed brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far weighted eye fill",
+            "shape_label": "S11 clasp far weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near weighted eye fill",
+            "shape_label": "S11 clasp near weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp nose bridge ink",
+            "shape_label": "S11 clasp nose bridge",
+            "part": "other",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp nose underside ink",
+            "shape_label": "S11 clasp nose underside",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp tooth grin opening fill",
+            "shape_label": "S11 clasp tooth grin opening",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp tooth grin white fill",
+            "shape_label": "S11 clasp tooth grin white",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp palm fill",
+            "shape_label": "S11 clasp far clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp palm ink",
+            "shape_label": "S11 clasp far clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 1600,
+            "sample_count": 1600,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp upper finger fol",
+            "shape_label": "S11 clasp far clasp upper finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp far clasp lower finger fol",
+            "shape_label": "S11 clasp far clasp lower finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp palm fill",
+            "shape_label": "S11 clasp near clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 192,
+            "sample_count": 192,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp palm ink",
+            "shape_label": "S11 clasp near clasp palm",
+            "part": "hand",
+            "evaluated_vertex_count": 1920,
+            "sample_count": 1920,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp upper finger fo",
+            "shape_label": "S11 clasp near clasp upper finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp near clasp lower finger fo",
+            "shape_label": "S11 clasp near clasp lower finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          }
+        ]
+      },
+      "blocked_curves": [],
+      "shoe_contours": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel fill",
+          "shape_label": "S11 clasp folded rear heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp folded rear heel ink",
+          "shape_label": "S11 clasp folded rear heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe fill",
+          "shape_label": "S11 clasp extended front shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp extended front shoe ink",
+          "shape_label": "S11 clasp extended front shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 clasp front shoe top fill",
+          "shape_label": "S11 clasp front shoe top",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "frame": 251,
+      "actor_records": [
+        {
+          "actor": "hero",
+          "state": "S11_KNEEL",
+          "drawing_root": "V2 ART3 HERO JACKPOT KNEEL CONTROLS",
+          "depth_m": 3.9084777643718676,
+          "source_canvas_bbox": null,
+          "target_canvas_bbox": null,
+          "native_curves": 133,
+          "grip_canvas_anchors": [],
+          "grip_world_anchors": [],
+          "airborne": false,
+          "contact_world_anchor": [
+            1.0426336526870728,
+            6.004148006439209,
+            0.5079296827316284
+          ],
+          "surface_contact": {
+            "object": "V2 continuous layered debris terrain",
+            "surface_world": [
+              1.0420342683792114,
+              6.001532077789307,
+              0.502763032913208
+            ],
+            "normal_world": [
+              -0.20306257903575897,
+              0.024188725277781487,
+              0.9788669943809509
+            ],
+            "clearance_m": 0.005,
+            "contact_world": [
+              1.0426337718963623,
+              6.004148006439209,
+              0.5079295635223389
+            ],
+            "polygon_index": 9648
+          },
+          "ground_contact_kind": "left knee",
+          "construction_world_landmarks": {},
+          "exterior_contact_binding": null,
+          "proportions_preserved": false,
+          "support_contact_kind": "",
+          "physical_support_object": "",
+          "support_world_anchor": null
+        }
+      ],
+      "environment_signature_unchanged": true,
+      "contours": {
+        "frame": 251,
+        "rendered": false,
+        "method": "Evaluated authored-curve mesh vertex samples, including 3D extrema, ray-tested against visible prop meshes.",
+        "limitation": "Counts are sampled geometry vertices, not screen pixel area or a visual approval.",
+        "depth_tolerance_m": 0.002,
+        "parts": {
+          "leg": {
+            "samples": 3712,
+            "occluded_samples": 74,
+            "occluders": {
+              "V2 photographed splinter 25": 52,
+              "V2 continuous layered debris terrain": 22
+            }
+          },
+          "other": {
+            "samples": 7138,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "torso_or_neck": {
+            "samples": 3328,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "head": {
+            "samples": 2400,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "shoe_or_sole": {
+            "samples": 1904,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "hand": {
+            "samples": 5118,
+            "occluded_samples": 0,
+            "occluders": {}
+          }
+        },
+        "curves": [
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.15547204454510943,
+            "examples": [
+              {
+                "world_m": [
+                  0.9905533194541931,
+                  6.016258716583252,
+                  0.5201542377471924
+                ],
+                "pixel": [
+                  450.0231635570526,
+                  1667.0547580718994
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1331899327602155
+              },
+              {
+                "world_m": [
+                  1.0094363689422607,
+                  6.013218402862549,
+                  0.5141103863716125
+                ],
+                "pixel": [
+                  443.6564791202545,
+                  1669.5638751983643
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15547204454510943
+              },
+              {
+                "world_m": [
+                  1.028664469718933,
+                  6.008543014526367,
+                  0.5100709795951843
+                ],
+                "pixel": [
+                  436.97330474853516,
+                  1671.240634918213
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15060507046007388
+              },
+              {
+                "world_m": [
+                  1.0481716394424438,
+                  6.002207279205322,
+                  0.5081064105033875
+                ],
+                "pixel": [
+                  429.99127864837646,
+                  1672.0562839508057
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.14684646563485693
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 66,
+            "occluders": {
+              "V2 continuous layered debris terrain": 22,
+              "V2 photographed splinter 25": 44
+            },
+            "maximum_depth_margin_m": 0.17197729436803666,
+            "examples": [
+              {
+                "world_m": [
+                  0.9665358066558838,
+                  6.029092788696289,
+                  0.5159416794776917
+                ],
+                "pixel": [
+                  459.2559278011322,
+                  1668.8295936584473
+                ],
+                "occluder": "V2 continuous layered debris terrain",
+                "depth_margin_m": 0.004846787034317401
+              },
+              {
+                "world_m": [
+                  0.9876954555511475,
+                  6.025389194488525,
+                  0.5096208453178406
+                ],
+                "pixel": [
+                  452.08316445350647,
+                  1671.4666557312012
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1470759667993331
+              },
+              {
+                "world_m": [
+                  0.9894851446151733,
+                  6.019804954528809,
+                  0.5161744356155396
+                ],
+                "pixel": [
+                  450.8082890510559,
+                  1668.75394821167
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1392424100285261
+              },
+              {
+                "world_m": [
+                  0.9916900396347046,
+                  6.012884616851807,
+                  0.5242617726325989
+                ],
+                "pixel": [
+                  449.2329525947571,
+                  1665.3965950012207
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.12661358290393476
+              },
+              {
+                "world_m": [
+                  0.9934680461883545,
+                  6.0072712898254395,
+                  0.5307936072349548
+                ],
+                "pixel": [
+                  447.95894622802734,
+                  1662.6769924163818
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1133020359290482
+              },
+              {
+                "world_m": [
+                  0.9941399097442627,
+                  6.005108833312988,
+                  0.5332750082015991
+                ],
+                "pixel": [
+                  447.4728012084961,
+                  1661.6338634490967
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.10848624611051161
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+            "shape_label": "left kneeling thigh light",
+            "part": "leg",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.09404628610575383,
+            "examples": [
+              {
+                "world_m": [
+                  1.0055909156799316,
+                  5.980018615722656,
+                  0.561178982257843
+                ],
+                "pixel": [
+                  440.66001176834106,
+                  1650.152292251587
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.07897494597375143
+              },
+              {
+                "world_m": [
+                  1.0205175876617432,
+                  5.976348400115967,
+                  0.5580982565879822
+                ],
+                "pixel": [
+                  435.4663324356079,
+                  1651.4314556121826
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.09404628610575383
+              },
+              {
+                "world_m": [
+                  1.0358611345291138,
+                  5.971430778503418,
+                  0.5564643144607544
+                ],
+                "pixel": [
+                  429.98255610466003,
+                  1652.1098041534424
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.08563960339600118
+              },
+              {
+                "world_m": [
+                  1.049283742904663,
+                  5.964844703674316,
+                  0.5580946207046509
+                ],
+                "pixel": [
+                  424.8958647251129,
+                  1651.4329433441162
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.0785111522807469
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL folded right hip crease ink",
+            "shape_label": "folded right hip crease",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso fill",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso ink",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 1440,
+            "sample_count": 1440,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel torso red light fill",
+            "shape_label": "kneel torso red light",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck fill",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck ink",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL hood dark throat fill",
+            "shape_label": "hood dark throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood fill",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood ink",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left hood fold shade fill",
+            "shape_label": "left hood fold shade",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood fill",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood ink",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1120,
+            "sample_count": 1120,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right hood turn light fill",
+            "shape_label": "right hood turn light",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear fill",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear ink",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw fill",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw ink",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near cheek light fill",
+            "shape_label": "turn near cheek light",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near jaw side plane fill",
+            "shape_label": "turn near jaw side plane",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown fill",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown ink",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn crown side plane fill",
+            "shape_label": "turn crown side plane",
+            "part": "head",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose warm bridge fill",
+            "shape_label": "turn nose warm bridge",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose fine bridge ink",
+            "shape_label": "turn nose fine bridge",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose underside fill",
+            "shape_label": "turn nose underside",
+            "part": "other",
+            "evaluated_vertex_count": 32,
+            "sample_count": 32,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+            "shape_label": "S11 support folded left heel top",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded right short shin ",
+            "shape_label": "S11 support folded right short shin and shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded right short s",
+            "shape_label": "S11 support folded right short shin and shoe",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support right folded shoe light ",
+            "shape_label": "S11 support right folded shoe light",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left continuous sleeve fi",
+            "shape_label": "S11 raised left continuous sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left sleeve outer contour",
+            "shape_label": "S11 raised left sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 1150,
+            "sample_count": 1150,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left elbow fabric fold in",
+            "shape_label": "S11 raised left elbow fabric fold",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left sleeve warm plane fi",
+            "shape_label": "S11 raised left sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right continuous sleeve f",
+            "shape_label": "S11 raised right continuous sleeve",
+            "part": "other",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right sleeve outer contou",
+            "shape_label": "S11 raised right sleeve outer contour",
+            "part": "other",
+            "evaluated_vertex_count": 990,
+            "sample_count": 990,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right sleeve warm plane f",
+            "shape_label": "S11 raised right sleeve warm plane",
+            "part": "other",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left upright palm fill",
+            "shape_label": "S11 raised left upright palm",
+            "part": "hand",
+            "evaluated_vertex_count": 240,
+            "sample_count": 240,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left upright palm ink",
+            "shape_label": "S11 raised left upright palm",
+            "part": "hand",
+            "evaluated_vertex_count": 2400,
+            "sample_count": 2400,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised left thumb fold ink",
+            "shape_label": "S11 raised left thumb fold",
+            "part": "other",
+            "evaluated_vertex_count": 350,
+            "sample_count": 350,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right open palm fill",
+            "shape_label": "S11 raised right open palm",
+            "part": "hand",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right open palm ink",
+            "shape_label": "S11 raised right open palm",
+            "part": "hand",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right open thumb fold ink",
+            "shape_label": "S11 raised right open thumb fold",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 raised right open finger fold in",
+            "shape_label": "S11 raised right open finger fold",
+            "part": "hand",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase calm far brow fill",
+            "shape_label": "S11 phase calm far brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase calm near brow fill",
+            "shape_label": "S11 phase calm near brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase far closed eyelid fill",
+            "shape_label": "S11 phase far closed eyelid",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase near closed eyelid fill",
+            "shape_label": "S11 phase near closed eyelid",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase open happy mouth fill",
+            "shape_label": "S11 phase open happy mouth",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase happy upper teeth fill",
+            "shape_label": "S11 phase happy upper teeth",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase happy warm interior fill",
+            "shape_label": "S11 phase happy warm interior",
+            "part": "other",
+            "evaluated_vertex_count": 32,
+            "sample_count": 32,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          }
+        ]
+      },
+      "blocked_curves": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 176,
+          "sample_count": 176,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.15547204454510943,
+          "examples": [
+            {
+              "world_m": [
+                0.9905533194541931,
+                6.016258716583252,
+                0.5201542377471924
+              ],
+              "pixel": [
+                450.0231635570526,
+                1667.0547580718994
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1331899327602155
+            },
+            {
+              "world_m": [
+                1.0094363689422607,
+                6.013218402862549,
+                0.5141103863716125
+              ],
+              "pixel": [
+                443.6564791202545,
+                1669.5638751983643
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15547204454510943
+            },
+            {
+              "world_m": [
+                1.028664469718933,
+                6.008543014526367,
+                0.5100709795951843
+              ],
+              "pixel": [
+                436.97330474853516,
+                1671.240634918213
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15060507046007388
+            },
+            {
+              "world_m": [
+                1.0481716394424438,
+                6.002207279205322,
+                0.5081064105033875
+              ],
+              "pixel": [
+                429.99127864837646,
+                1672.0562839508057
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.14684646563485693
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 1760,
+          "sample_count": 1760,
+          "occluded_samples": 66,
+          "occluders": {
+            "V2 continuous layered debris terrain": 22,
+            "V2 photographed splinter 25": 44
+          },
+          "maximum_depth_margin_m": 0.17197729436803666,
+          "examples": [
+            {
+              "world_m": [
+                0.9665358066558838,
+                6.029092788696289,
+                0.5159416794776917
+              ],
+              "pixel": [
+                459.2559278011322,
+                1668.8295936584473
+              ],
+              "occluder": "V2 continuous layered debris terrain",
+              "depth_margin_m": 0.004846787034317401
+            },
+            {
+              "world_m": [
+                0.9876954555511475,
+                6.025389194488525,
+                0.5096208453178406
+              ],
+              "pixel": [
+                452.08316445350647,
+                1671.4666557312012
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1470759667993331
+            },
+            {
+              "world_m": [
+                0.9894851446151733,
+                6.019804954528809,
+                0.5161744356155396
+              ],
+              "pixel": [
+                450.8082890510559,
+                1668.75394821167
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1392424100285261
+            },
+            {
+              "world_m": [
+                0.9916900396347046,
+                6.012884616851807,
+                0.5242617726325989
+              ],
+              "pixel": [
+                449.2329525947571,
+                1665.3965950012207
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.12661358290393476
+            },
+            {
+              "world_m": [
+                0.9934680461883545,
+                6.0072712898254395,
+                0.5307936072349548
+              ],
+              "pixel": [
+                447.95894622802734,
+                1662.6769924163818
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1133020359290482
+            },
+            {
+              "world_m": [
+                0.9941399097442627,
+                6.005108833312988,
+                0.5332750082015991
+              ],
+              "pixel": [
+                447.4728012084961,
+                1661.6338634490967
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.10848624611051161
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+          "shape_label": "left kneeling thigh light",
+          "part": "leg",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.09404628610575383,
+          "examples": [
+            {
+              "world_m": [
+                1.0055909156799316,
+                5.980018615722656,
+                0.561178982257843
+              ],
+              "pixel": [
+                440.66001176834106,
+                1650.152292251587
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.07897494597375143
+            },
+            {
+              "world_m": [
+                1.0205175876617432,
+                5.976348400115967,
+                0.5580982565879822
+              ],
+              "pixel": [
+                435.4663324356079,
+                1651.4314556121826
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.09404628610575383
+            },
+            {
+              "world_m": [
+                1.0358611345291138,
+                5.971430778503418,
+                0.5564643144607544
+              ],
+              "pixel": [
+                429.98255610466003,
+                1652.1098041534424
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.08563960339600118
+            },
+            {
+              "world_m": [
+                1.049283742904663,
+                5.964844703674316,
+                0.5580946207046509
+              ],
+              "pixel": [
+                424.8958647251129,
+                1651.4329433441162
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.0785111522807469
+            }
+          ]
+        }
+      ],
+      "shoe_contours": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+          "shape_label": "S11 support folded left heel top",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded right short shin ",
+          "shape_label": "S11 support folded right short shin and shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded right short s",
+          "shape_label": "S11 support folded right short shin and shoe",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support right folded shoe light ",
+          "shape_label": "S11 support right folded shoe light",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 64,
+          "sample_count": 64,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        }
+      ],
+      "later_support_exactly_unchanged_from_diagnostic": true
+    },
+    {
+      "frame": 253,
+      "actor_records": [
+        {
+          "actor": "hero",
+          "state": "S11_KNEEL",
+          "drawing_root": "V2 ART3 HERO JACKPOT KNEEL CONTROLS",
+          "depth_m": 3.9084777643718676,
+          "source_canvas_bbox": null,
+          "target_canvas_bbox": null,
+          "native_curves": 133,
+          "grip_canvas_anchors": [],
+          "grip_world_anchors": [],
+          "airborne": false,
+          "contact_world_anchor": [
+            1.0426336526870728,
+            6.004148006439209,
+            0.5079296827316284
+          ],
+          "surface_contact": {
+            "object": "V2 continuous layered debris terrain",
+            "surface_world": [
+              1.0420342683792114,
+              6.001532077789307,
+              0.502763032913208
+            ],
+            "normal_world": [
+              -0.20306257903575897,
+              0.024188725277781487,
+              0.9788669943809509
+            ],
+            "clearance_m": 0.005,
+            "contact_world": [
+              1.0426337718963623,
+              6.004148006439209,
+              0.5079295635223389
+            ],
+            "polygon_index": 9648
+          },
+          "ground_contact_kind": "left knee",
+          "construction_world_landmarks": {},
+          "exterior_contact_binding": null,
+          "proportions_preserved": false,
+          "support_contact_kind": "",
+          "physical_support_object": "",
+          "support_world_anchor": null
+        }
+      ],
+      "environment_signature_unchanged": true,
+      "contours": {
+        "frame": 253,
+        "rendered": false,
+        "method": "Evaluated authored-curve mesh vertex samples, including 3D extrema, ray-tested against visible prop meshes.",
+        "limitation": "Counts are sampled geometry vertices, not screen pixel area or a visual approval.",
+        "depth_tolerance_m": 0.002,
+        "parts": {
+          "leg": {
+            "samples": 7052,
+            "occluded_samples": 74,
+            "occluders": {
+              "V2 photographed splinter 25": 52,
+              "V2 continuous layered debris terrain": 22
+            }
+          },
+          "other": {
+            "samples": 3820,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "torso_or_neck": {
+            "samples": 3328,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "head": {
+            "samples": 2400,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "hand": {
+            "samples": 5660,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "shoe_or_sole": {
+            "samples": 960,
+            "occluded_samples": 0,
+            "occluders": {}
+          }
+        },
+        "curves": [
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.15547204454510943,
+            "examples": [
+              {
+                "world_m": [
+                  0.9905533194541931,
+                  6.016258716583252,
+                  0.5201542377471924
+                ],
+                "pixel": [
+                  450.0231635570526,
+                  1667.0547580718994
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1331899327602155
+              },
+              {
+                "world_m": [
+                  1.0094363689422607,
+                  6.013218402862549,
+                  0.5141103863716125
+                ],
+                "pixel": [
+                  443.6564791202545,
+                  1669.5638751983643
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15547204454510943
+              },
+              {
+                "world_m": [
+                  1.028664469718933,
+                  6.008543014526367,
+                  0.5100709795951843
+                ],
+                "pixel": [
+                  436.97330474853516,
+                  1671.240634918213
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15060507046007388
+              },
+              {
+                "world_m": [
+                  1.0481716394424438,
+                  6.002207279205322,
+                  0.5081064105033875
+                ],
+                "pixel": [
+                  429.99127864837646,
+                  1672.0562839508057
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.14684646563485693
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 66,
+            "occluders": {
+              "V2 continuous layered debris terrain": 22,
+              "V2 photographed splinter 25": 44
+            },
+            "maximum_depth_margin_m": 0.17197729436803666,
+            "examples": [
+              {
+                "world_m": [
+                  0.9665358066558838,
+                  6.029092788696289,
+                  0.5159416794776917
+                ],
+                "pixel": [
+                  459.2559278011322,
+                  1668.8295936584473
+                ],
+                "occluder": "V2 continuous layered debris terrain",
+                "depth_margin_m": 0.004846787034317401
+              },
+              {
+                "world_m": [
+                  0.9876954555511475,
+                  6.025389194488525,
+                  0.5096208453178406
+                ],
+                "pixel": [
+                  452.08316445350647,
+                  1671.4666557312012
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1470759667993331
+              },
+              {
+                "world_m": [
+                  0.9894851446151733,
+                  6.019804954528809,
+                  0.5161744356155396
+                ],
+                "pixel": [
+                  450.8082890510559,
+                  1668.75394821167
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1392424100285261
+              },
+              {
+                "world_m": [
+                  0.9916900396347046,
+                  6.012884616851807,
+                  0.5242617726325989
+                ],
+                "pixel": [
+                  449.2329525947571,
+                  1665.3965950012207
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.12661358290393476
+              },
+              {
+                "world_m": [
+                  0.9934680461883545,
+                  6.0072712898254395,
+                  0.5307936072349548
+                ],
+                "pixel": [
+                  447.95894622802734,
+                  1662.6769924163818
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1133020359290482
+              },
+              {
+                "world_m": [
+                  0.9941399097442627,
+                  6.005108833312988,
+                  0.5332750082015991
+                ],
+                "pixel": [
+                  447.4728012084961,
+                  1661.6338634490967
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.10848624611051161
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+            "shape_label": "left kneeling thigh light",
+            "part": "leg",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.09404628610575383,
+            "examples": [
+              {
+                "world_m": [
+                  1.0055909156799316,
+                  5.980018615722656,
+                  0.561178982257843
+                ],
+                "pixel": [
+                  440.66001176834106,
+                  1650.152292251587
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.07897494597375143
+              },
+              {
+                "world_m": [
+                  1.0205175876617432,
+                  5.976348400115967,
+                  0.5580982565879822
+                ],
+                "pixel": [
+                  435.4663324356079,
+                  1651.4314556121826
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.09404628610575383
+              },
+              {
+                "world_m": [
+                  1.0358611345291138,
+                  5.971430778503418,
+                  0.5564643144607544
+                ],
+                "pixel": [
+                  429.98255610466003,
+                  1652.1098041534424
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.08563960339600118
+              },
+              {
+                "world_m": [
+                  1.049283742904663,
+                  5.964844703674316,
+                  0.5580946207046509
+                ],
+                "pixel": [
+                  424.8958647251129,
+                  1651.4329433441162
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.0785111522807469
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL folded right hip crease ink",
+            "shape_label": "folded right hip crease",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso fill",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso ink",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 1440,
+            "sample_count": 1440,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel torso red light fill",
+            "shape_label": "kneel torso red light",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right bent sleeve fill",
+            "shape_label": "kneel right bent sleeve",
+            "part": "leg",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right sleeve light fill",
+            "shape_label": "kneel right sleeve light",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left continuous raised sleeve ",
+            "shape_label": "kneel left continuous raised sleeve",
+            "part": "leg",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left sleeve light fill",
+            "shape_label": "kneel left sleeve light",
+            "part": "leg",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck fill",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck ink",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL hood dark throat fill",
+            "shape_label": "hood dark throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood fill",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood ink",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left hood fold shade fill",
+            "shape_label": "left hood fold shade",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood fill",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood ink",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1120,
+            "sample_count": 1120,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right hood turn light fill",
+            "shape_label": "right hood turn light",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear fill",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear ink",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw fill",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw ink",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near cheek light fill",
+            "shape_label": "turn near cheek light",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near jaw side plane fill",
+            "shape_label": "turn near jaw side plane",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown fill",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown ink",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn crown side plane fill",
+            "shape_label": "turn crown side plane",
+            "part": "head",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose warm bridge fill",
+            "shape_label": "turn nose warm bridge",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose fine bridge ink",
+            "shape_label": "turn nose fine bridge",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose underside fill",
+            "shape_label": "turn nose underside",
+            "part": "other",
+            "evaluated_vertex_count": 32,
+            "sample_count": 32,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left temple palm and fingers fill",
+            "shape_label": "left temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 256,
+            "sample_count": 256,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left temple palm and fingers ink",
+            "shape_label": "left temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 2560,
+            "sample_count": 2560,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left palm thumb fold ink",
+            "shape_label": "left palm thumb fold",
+            "part": "hand",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right temple palm and fingers fill",
+            "shape_label": "right temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 224,
+            "sample_count": 224,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right temple palm and fingers ink",
+            "shape_label": "right temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 2240,
+            "sample_count": 2240,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right palm crease ink",
+            "shape_label": "right palm crease",
+            "part": "hand",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left continuous raised sle",
+            "shape_label": "kneel left continuous raised sleeve visible outer contour",
+            "part": "leg",
+            "evaluated_vertex_count": 1630,
+            "sample_count": 1630,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right bent sleeve visible oute",
+            "shape_label": "kneel right bent sleeve visible outer contour",
+            "part": "leg",
+            "evaluated_vertex_count": 1150,
+            "sample_count": 1150,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+            "shape_label": "S11 support folded left heel top",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase calm far brow fill",
+            "shape_label": "S11 phase calm far brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase calm near brow fill",
+            "shape_label": "S11 phase calm near brow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase far weighted eye fill",
+            "shape_label": "S11 phase far weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase near weighted eye fill",
+            "shape_label": "S11 phase near weighted eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase open happy mouth fill",
+            "shape_label": "S11 phase open happy mouth",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase happy upper teeth fill",
+            "shape_label": "S11 phase happy upper teeth",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase happy warm interior fill",
+            "shape_label": "S11 phase happy warm interior",
+            "part": "other",
+            "evaluated_vertex_count": 32,
+            "sample_count": 32,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          }
+        ]
+      },
+      "blocked_curves": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 176,
+          "sample_count": 176,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.15547204454510943,
+          "examples": [
+            {
+              "world_m": [
+                0.9905533194541931,
+                6.016258716583252,
+                0.5201542377471924
+              ],
+              "pixel": [
+                450.0231635570526,
+                1667.0547580718994
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1331899327602155
+            },
+            {
+              "world_m": [
+                1.0094363689422607,
+                6.013218402862549,
+                0.5141103863716125
+              ],
+              "pixel": [
+                443.6564791202545,
+                1669.5638751983643
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15547204454510943
+            },
+            {
+              "world_m": [
+                1.028664469718933,
+                6.008543014526367,
+                0.5100709795951843
+              ],
+              "pixel": [
+                436.97330474853516,
+                1671.240634918213
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15060507046007388
+            },
+            {
+              "world_m": [
+                1.0481716394424438,
+                6.002207279205322,
+                0.5081064105033875
+              ],
+              "pixel": [
+                429.99127864837646,
+                1672.0562839508057
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.14684646563485693
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 1760,
+          "sample_count": 1760,
+          "occluded_samples": 66,
+          "occluders": {
+            "V2 continuous layered debris terrain": 22,
+            "V2 photographed splinter 25": 44
+          },
+          "maximum_depth_margin_m": 0.17197729436803666,
+          "examples": [
+            {
+              "world_m": [
+                0.9665358066558838,
+                6.029092788696289,
+                0.5159416794776917
+              ],
+              "pixel": [
+                459.2559278011322,
+                1668.8295936584473
+              ],
+              "occluder": "V2 continuous layered debris terrain",
+              "depth_margin_m": 0.004846787034317401
+            },
+            {
+              "world_m": [
+                0.9876954555511475,
+                6.025389194488525,
+                0.5096208453178406
+              ],
+              "pixel": [
+                452.08316445350647,
+                1671.4666557312012
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1470759667993331
+            },
+            {
+              "world_m": [
+                0.9894851446151733,
+                6.019804954528809,
+                0.5161744356155396
+              ],
+              "pixel": [
+                450.8082890510559,
+                1668.75394821167
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1392424100285261
+            },
+            {
+              "world_m": [
+                0.9916900396347046,
+                6.012884616851807,
+                0.5242617726325989
+              ],
+              "pixel": [
+                449.2329525947571,
+                1665.3965950012207
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.12661358290393476
+            },
+            {
+              "world_m": [
+                0.9934680461883545,
+                6.0072712898254395,
+                0.5307936072349548
+              ],
+              "pixel": [
+                447.95894622802734,
+                1662.6769924163818
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1133020359290482
+            },
+            {
+              "world_m": [
+                0.9941399097442627,
+                6.005108833312988,
+                0.5332750082015991
+              ],
+              "pixel": [
+                447.4728012084961,
+                1661.6338634490967
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.10848624611051161
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+          "shape_label": "left kneeling thigh light",
+          "part": "leg",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.09404628610575383,
+          "examples": [
+            {
+              "world_m": [
+                1.0055909156799316,
+                5.980018615722656,
+                0.561178982257843
+              ],
+              "pixel": [
+                440.66001176834106,
+                1650.152292251587
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.07897494597375143
+            },
+            {
+              "world_m": [
+                1.0205175876617432,
+                5.976348400115967,
+                0.5580982565879822
+              ],
+              "pixel": [
+                435.4663324356079,
+                1651.4314556121826
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.09404628610575383
+            },
+            {
+              "world_m": [
+                1.0358611345291138,
+                5.971430778503418,
+                0.5564643144607544
+              ],
+              "pixel": [
+                429.98255610466003,
+                1652.1098041534424
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.08563960339600118
+            },
+            {
+              "world_m": [
+                1.049283742904663,
+                5.964844703674316,
+                0.5580946207046509
+              ],
+              "pixel": [
+                424.8958647251129,
+                1651.4329433441162
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.0785111522807469
+            }
+          ]
+        }
+      ],
+      "shoe_contours": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+          "shape_label": "S11 support folded left heel top",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        }
+      ],
+      "later_support_exactly_unchanged_from_diagnostic": true
+    },
+    {
+      "frame": 262,
+      "actor_records": [
+        {
+          "actor": "hero",
+          "state": "S11_KNEEL",
+          "drawing_root": "V2 ART3 HERO JACKPOT KNEEL CONTROLS",
+          "depth_m": 3.9084777643718676,
+          "source_canvas_bbox": null,
+          "target_canvas_bbox": null,
+          "native_curves": 133,
+          "grip_canvas_anchors": [],
+          "grip_world_anchors": [],
+          "airborne": false,
+          "contact_world_anchor": [
+            1.0426336526870728,
+            6.004148006439209,
+            0.5079296827316284
+          ],
+          "surface_contact": {
+            "object": "V2 continuous layered debris terrain",
+            "surface_world": [
+              1.0420342683792114,
+              6.001532077789307,
+              0.502763032913208
+            ],
+            "normal_world": [
+              -0.20306257903575897,
+              0.024188725277781487,
+              0.9788669943809509
+            ],
+            "clearance_m": 0.005,
+            "contact_world": [
+              1.0426337718963623,
+              6.004148006439209,
+              0.5079295635223389
+            ],
+            "polygon_index": 9648
+          },
+          "ground_contact_kind": "left knee",
+          "construction_world_landmarks": {},
+          "exterior_contact_binding": null,
+          "proportions_preserved": false,
+          "support_contact_kind": "",
+          "physical_support_object": "",
+          "support_world_anchor": null
+        }
+      ],
+      "environment_signature_unchanged": true,
+      "contours": {
+        "frame": 262,
+        "rendered": false,
+        "method": "Evaluated authored-curve mesh vertex samples, including 3D extrema, ray-tested against visible prop meshes.",
+        "limitation": "Counts are sampled geometry vertices, not screen pixel area or a visual approval.",
+        "depth_tolerance_m": 0.002,
+        "parts": {
+          "leg": {
+            "samples": 7052,
+            "occluded_samples": 74,
+            "occluders": {
+              "V2 photographed splinter 25": 52,
+              "V2 continuous layered debris terrain": 22
+            }
+          },
+          "other": {
+            "samples": 3884,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "torso_or_neck": {
+            "samples": 3328,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "head": {
+            "samples": 2400,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "hand": {
+            "samples": 5660,
+            "occluded_samples": 0,
+            "occluders": {}
+          },
+          "shoe_or_sole": {
+            "samples": 960,
+            "occluded_samples": 0,
+            "occluders": {}
+          }
+        },
+        "curves": [
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.15547204454510943,
+            "examples": [
+              {
+                "world_m": [
+                  0.9905533194541931,
+                  6.016258716583252,
+                  0.5201542377471924
+                ],
+                "pixel": [
+                  450.0231635570526,
+                  1667.0547580718994
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1331899327602155
+              },
+              {
+                "world_m": [
+                  1.0094363689422607,
+                  6.013218402862549,
+                  0.5141103863716125
+                ],
+                "pixel": [
+                  443.6564791202545,
+                  1669.5638751983643
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15547204454510943
+              },
+              {
+                "world_m": [
+                  1.028664469718933,
+                  6.008543014526367,
+                  0.5100709795951843
+                ],
+                "pixel": [
+                  436.97330474853516,
+                  1671.240634918213
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.15060507046007388
+              },
+              {
+                "world_m": [
+                  1.0481716394424438,
+                  6.002207279205322,
+                  0.5081064105033875
+                ],
+                "pixel": [
+                  429.99127864837646,
+                  1672.0562839508057
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.14684646563485693
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+            "shape_label": "continuous kneeling trousers",
+            "part": "leg",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 66,
+            "occluders": {
+              "V2 continuous layered debris terrain": 22,
+              "V2 photographed splinter 25": 44
+            },
+            "maximum_depth_margin_m": 0.17197729436803666,
+            "examples": [
+              {
+                "world_m": [
+                  0.9665358066558838,
+                  6.029092788696289,
+                  0.5159416794776917
+                ],
+                "pixel": [
+                  459.2559278011322,
+                  1668.8295936584473
+                ],
+                "occluder": "V2 continuous layered debris terrain",
+                "depth_margin_m": 0.004846787034317401
+              },
+              {
+                "world_m": [
+                  0.9876954555511475,
+                  6.025389194488525,
+                  0.5096208453178406
+                ],
+                "pixel": [
+                  452.08316445350647,
+                  1671.4666557312012
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1470759667993331
+              },
+              {
+                "world_m": [
+                  0.9894851446151733,
+                  6.019804954528809,
+                  0.5161744356155396
+                ],
+                "pixel": [
+                  450.8082890510559,
+                  1668.75394821167
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1392424100285261
+              },
+              {
+                "world_m": [
+                  0.9916900396347046,
+                  6.012884616851807,
+                  0.5242617726325989
+                ],
+                "pixel": [
+                  449.2329525947571,
+                  1665.3965950012207
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.12661358290393476
+              },
+              {
+                "world_m": [
+                  0.9934680461883545,
+                  6.0072712898254395,
+                  0.5307936072349548
+                ],
+                "pixel": [
+                  447.95894622802734,
+                  1662.6769924163818
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.1133020359290482
+              },
+              {
+                "world_m": [
+                  0.9941399097442627,
+                  6.005108833312988,
+                  0.5332750082015991
+                ],
+                "pixel": [
+                  447.4728012084961,
+                  1661.6338634490967
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.10848624611051161
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+            "shape_label": "left kneeling thigh light",
+            "part": "leg",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 4,
+            "occluders": {
+              "V2 photographed splinter 25": 4
+            },
+            "maximum_depth_margin_m": 0.09404628610575383,
+            "examples": [
+              {
+                "world_m": [
+                  1.0055909156799316,
+                  5.980018615722656,
+                  0.561178982257843
+                ],
+                "pixel": [
+                  440.66001176834106,
+                  1650.152292251587
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.07897494597375143
+              },
+              {
+                "world_m": [
+                  1.0205175876617432,
+                  5.976348400115967,
+                  0.5580982565879822
+                ],
+                "pixel": [
+                  435.4663324356079,
+                  1651.4314556121826
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.09404628610575383
+              },
+              {
+                "world_m": [
+                  1.0358611345291138,
+                  5.971430778503418,
+                  0.5564643144607544
+                ],
+                "pixel": [
+                  429.98255610466003,
+                  1652.1098041534424
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.08563960339600118
+              },
+              {
+                "world_m": [
+                  1.049283742904663,
+                  5.964844703674316,
+                  0.5580946207046509
+                ],
+                "pixel": [
+                  424.8958647251129,
+                  1651.4329433441162
+                ],
+                "occluder": "V2 photographed splinter 25",
+                "depth_margin_m": 0.0785111522807469
+              }
+            ]
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL folded right hip crease ink",
+            "shape_label": "folded right hip crease",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso fill",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel long torso ink",
+            "shape_label": "kneel long torso",
+            "part": "leg",
+            "evaluated_vertex_count": 1440,
+            "sample_count": 1440,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel torso red light fill",
+            "shape_label": "kneel torso red light",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right bent sleeve fill",
+            "shape_label": "kneel right bent sleeve",
+            "part": "leg",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right sleeve light fill",
+            "shape_label": "kneel right sleeve light",
+            "part": "leg",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left continuous raised sleeve ",
+            "shape_label": "kneel left continuous raised sleeve",
+            "part": "leg",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left sleeve light fill",
+            "shape_label": "kneel left sleeve light",
+            "part": "leg",
+            "evaluated_vertex_count": 144,
+            "sample_count": 144,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck fill",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL connected warm neck ink",
+            "shape_label": "connected warm neck",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL hood dark throat fill",
+            "shape_label": "hood dark throat",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood fill",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left folded hood ink",
+            "shape_label": "left folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 960,
+            "sample_count": 960,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left hood fold shade fill",
+            "shape_label": "left hood fold shade",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 128,
+            "sample_count": 128,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood fill",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right folded hood ink",
+            "shape_label": "right folded hood",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 1120,
+            "sample_count": 1120,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right hood turn light fill",
+            "shape_label": "right hood turn light",
+            "part": "torso_or_neck",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear fill",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn visible near ear ink",
+            "shape_label": "turn visible near ear",
+            "part": "other",
+            "evaluated_vertex_count": 640,
+            "sample_count": 640,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw fill",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 176,
+            "sample_count": 176,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn continuous cheek and jaw ink",
+            "shape_label": "turn continuous cheek and jaw",
+            "part": "other",
+            "evaluated_vertex_count": 1760,
+            "sample_count": 1760,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near cheek light fill",
+            "shape_label": "turn near cheek light",
+            "part": "other",
+            "evaluated_vertex_count": 160,
+            "sample_count": 160,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near jaw side plane fill",
+            "shape_label": "turn near jaw side plane",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown fill",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 208,
+            "sample_count": 208,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn angular crown ink",
+            "shape_label": "turn angular crown",
+            "part": "head",
+            "evaluated_vertex_count": 2080,
+            "sample_count": 2080,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn crown side plane fill",
+            "shape_label": "turn crown side plane",
+            "part": "head",
+            "evaluated_vertex_count": 112,
+            "sample_count": 112,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn far excited eyebrow fill",
+            "shape_label": "turn far excited eyebrow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near excited eyebrow fill",
+            "shape_label": "turn near excited eyebrow",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn far excited eye fill",
+            "shape_label": "turn far excited eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near excited eye fill",
+            "shape_label": "turn near excited eye",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn far excited glint fill",
+            "shape_label": "turn far excited glint",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn near excited glint fill",
+            "shape_label": "turn near excited glint",
+            "part": "other",
+            "evaluated_vertex_count": 48,
+            "sample_count": 48,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose warm bridge fill",
+            "shape_label": "turn nose warm bridge",
+            "part": "other",
+            "evaluated_vertex_count": 96,
+            "sample_count": 96,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose fine bridge ink",
+            "shape_label": "turn nose fine bridge",
+            "part": "other",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL turn nose underside fill",
+            "shape_label": "turn nose underside",
+            "part": "other",
+            "evaluated_vertex_count": 32,
+            "sample_count": 32,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left temple palm and fingers fill",
+            "shape_label": "left temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 256,
+            "sample_count": 256,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left temple palm and fingers ink",
+            "shape_label": "left temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 2560,
+            "sample_count": 2560,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL left palm thumb fold ink",
+            "shape_label": "left palm thumb fold",
+            "part": "hand",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right temple palm and fingers fill",
+            "shape_label": "right temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 224,
+            "sample_count": 224,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right temple palm and fingers ink",
+            "shape_label": "right temple palm and fingers",
+            "part": "hand",
+            "evaluated_vertex_count": 2240,
+            "sample_count": 2240,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL right palm crease ink",
+            "shape_label": "right palm crease",
+            "part": "hand",
+            "evaluated_vertex_count": 190,
+            "sample_count": 190,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel left continuous raised sle",
+            "shape_label": "kneel left continuous raised sleeve visible outer contour",
+            "part": "leg",
+            "evaluated_vertex_count": 1630,
+            "sample_count": 1630,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL kneel right bent sleeve visible oute",
+            "shape_label": "kneel right bent sleeve visible outer contour",
+            "part": "leg",
+            "evaluated_vertex_count": 1150,
+            "sample_count": 1150,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+            "shape_label": "S11 support folded left heel",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 800,
+            "sample_count": 800,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+            "shape_label": "S11 support folded left heel top",
+            "part": "shoe_or_sole",
+            "evaluated_vertex_count": 80,
+            "sample_count": 80,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase narrow teeth grin fill",
+            "shape_label": "S11 phase narrow teeth grin",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          },
+          {
+            "object": "V2 ART3 HERO JACKPOT KNEEL S11 phase narrow white teeth fill",
+            "shape_label": "S11 phase narrow white teeth",
+            "part": "other",
+            "evaluated_vertex_count": 64,
+            "sample_count": 64,
+            "occluded_samples": 0,
+            "occluders": {},
+            "maximum_depth_margin_m": 0,
+            "examples": []
+          }
+        ]
+      },
+      "blocked_curves": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers fill",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 176,
+          "sample_count": 176,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.15547204454510943,
+          "examples": [
+            {
+              "world_m": [
+                0.9905533194541931,
+                6.016258716583252,
+                0.5201542377471924
+              ],
+              "pixel": [
+                450.0231635570526,
+                1667.0547580718994
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1331899327602155
+            },
+            {
+              "world_m": [
+                1.0094363689422607,
+                6.013218402862549,
+                0.5141103863716125
+              ],
+              "pixel": [
+                443.6564791202545,
+                1669.5638751983643
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15547204454510943
+            },
+            {
+              "world_m": [
+                1.028664469718933,
+                6.008543014526367,
+                0.5100709795951843
+              ],
+              "pixel": [
+                436.97330474853516,
+                1671.240634918213
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.15060507046007388
+            },
+            {
+              "world_m": [
+                1.0481716394424438,
+                6.002207279205322,
+                0.5081064105033875
+              ],
+              "pixel": [
+                429.99127864837646,
+                1672.0562839508057
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.14684646563485693
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL continuous kneeling trousers ink",
+          "shape_label": "continuous kneeling trousers",
+          "part": "leg",
+          "evaluated_vertex_count": 1760,
+          "sample_count": 1760,
+          "occluded_samples": 66,
+          "occluders": {
+            "V2 continuous layered debris terrain": 22,
+            "V2 photographed splinter 25": 44
+          },
+          "maximum_depth_margin_m": 0.17197729436803666,
+          "examples": [
+            {
+              "world_m": [
+                0.9665358066558838,
+                6.029092788696289,
+                0.5159416794776917
+              ],
+              "pixel": [
+                459.2559278011322,
+                1668.8295936584473
+              ],
+              "occluder": "V2 continuous layered debris terrain",
+              "depth_margin_m": 0.004846787034317401
+            },
+            {
+              "world_m": [
+                0.9876954555511475,
+                6.025389194488525,
+                0.5096208453178406
+              ],
+              "pixel": [
+                452.08316445350647,
+                1671.4666557312012
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1470759667993331
+            },
+            {
+              "world_m": [
+                0.9894851446151733,
+                6.019804954528809,
+                0.5161744356155396
+              ],
+              "pixel": [
+                450.8082890510559,
+                1668.75394821167
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1392424100285261
+            },
+            {
+              "world_m": [
+                0.9916900396347046,
+                6.012884616851807,
+                0.5242617726325989
+              ],
+              "pixel": [
+                449.2329525947571,
+                1665.3965950012207
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.12661358290393476
+            },
+            {
+              "world_m": [
+                0.9934680461883545,
+                6.0072712898254395,
+                0.5307936072349548
+              ],
+              "pixel": [
+                447.95894622802734,
+                1662.6769924163818
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.1133020359290482
+            },
+            {
+              "world_m": [
+                0.9941399097442627,
+                6.005108833312988,
+                0.5332750082015991
+              ],
+              "pixel": [
+                447.4728012084961,
+                1661.6338634490967
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.10848624611051161
+            }
+          ]
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL left kneeling thigh light fill",
+          "shape_label": "left kneeling thigh light",
+          "part": "leg",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 4,
+          "occluders": {
+            "V2 photographed splinter 25": 4
+          },
+          "maximum_depth_margin_m": 0.09404628610575383,
+          "examples": [
+            {
+              "world_m": [
+                1.0055909156799316,
+                5.980018615722656,
+                0.561178982257843
+              ],
+              "pixel": [
+                440.66001176834106,
+                1650.152292251587
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.07897494597375143
+            },
+            {
+              "world_m": [
+                1.0205175876617432,
+                5.976348400115967,
+                0.5580982565879822
+              ],
+              "pixel": [
+                435.4663324356079,
+                1651.4314556121826
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.09404628610575383
+            },
+            {
+              "world_m": [
+                1.0358611345291138,
+                5.971430778503418,
+                0.5564643144607544
+              ],
+              "pixel": [
+                429.98255610466003,
+                1652.1098041534424
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.08563960339600118
+            },
+            {
+              "world_m": [
+                1.049283742904663,
+                5.964844703674316,
+                0.5580946207046509
+              ],
+              "pixel": [
+                424.8958647251129,
+                1651.4329433441162
+              ],
+              "occluder": "V2 photographed splinter 25",
+              "depth_margin_m": 0.0785111522807469
+            }
+          ]
+        }
+      ],
+      "shoe_contours": [
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel fill",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel ink",
+          "shape_label": "S11 support folded left heel",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 800,
+          "sample_count": 800,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        },
+        {
+          "object": "V2 ART3 HERO JACKPOT KNEEL S11 support folded left heel top fil",
+          "shape_label": "S11 support folded left heel top",
+          "part": "shoe_or_sole",
+          "evaluated_vertex_count": 80,
+          "sample_count": 80,
+          "occluded_samples": 0,
+          "occluders": {},
+          "maximum_depth_margin_m": 0,
+          "examples": []
+        }
+      ],
+      "later_support_exactly_unchanged_from_diagnostic": true
+    }
+  ],
+  "limitations": [
+    "Every evaluated visible authored-curve vertex is tested against visible environment meshes. This is geometry, not pixel-area or actual-image approval.",
+    "The static S11 environment BVH is built once; each checked frame must retain the exact mesh/object matrix/visibility signature.",
+    "Existing later-knee occlusion is recorded separately; new folded shoes are not falsely claimed to contact the ground."
+  ],
+  "environment_mesh_count": 797,
+  "environment_static_signature": "bfa137e008aa76049cab8cb70e5279bbb584ae5e5a2ef8ec58a39804d1004d7a",
+  "uniform_depth_screen_projection_max_delta_px": 0.000286102294921875,
+  "source_hashes_after": {
+    "V2/foundation/build_v3.py": "b6a6e9a01e04427f376e06e66c8e94e6cb0ae592eddc15e587b9f0045305e7bc",
+    "V2/foundation/cameras_v3.py": "82f9fa866649c7e947bbf6e9e921f6197579c43429e96e8b7d1682d86b160886",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "dec3b4b51114b11f1e0a90c5378d5ab294f1b5aabbc279f9014a237449a928f7",
+    "V2/foundation/film_environment.py": "7eab802abf16aacb1c54eddcc012a888f8131fa877446b8695aba308de986f8f",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "47abbce3850d1d946d5eb44c2b2501192ab073f3c11128d4cb84a3b4504c7e84",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "fb3479f88e7ed7313e9a35a3dabdbcf143651d15abaf72d5efd3c29f9e89e718",
+    "V2/foundation/exteriors_v3.py": "05f739dd4ece2aa1a15c54a133ceac9e36ba0bac38d279f17baae6ff564a5174",
+    "V2/foundation/interiors_v3.py": "3f5311954c28bd6f7b57c632ffe59fefec9440ad07dcf2e890e5aa934da34321",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "771f0ec6a1fc461fdcf699a2458ecc3edab622366834a2167475e78c779a51b7",
+    "V2/foundation/art_v3/highfive_final_step.py": "72cf853d253354c1acf5ad009fb9797a682d89a0896f320217c80a13adb5e757",
+    "V2/foundation/art_v3/poses.py": "36ebc4407fa74e20d410b9faf661a362b0d8e1d96a152b28d6d9238811910a9e",
+    "V2/foundation/art_v3/terminal_actions.py": "750bff5f6717300db11ddd852d8890aa7c7df936f4dba110f107b7d55683089c",
+    "V2/foundation/art_v3/film_actors.py": "dd1d59b37e3b9b97ed0eff28f282379b3c8bf07492211b8085a4c13a8a79e209",
+    "V2/foundation/art_v3/expressions_dialogue.py": "5bcc3254f45628d4dc7c1d7ba773f9b51ad49f7e23025ba3c093452faf1e5812",
+    "V2/foundation/art_v3/views.py": "ee783ac58295a3bfec9d3a13780c70a2125677eb689341f635b25669aa6670f5",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "e9b764f6c406f46b1feec4f19a42b711d0d50ea54a445c0f0a641526c3adcb48",
+    "V2/foundation/art_v3/pose_support.py": "508606f15ad992e8b6ae429bb61556d3cb421784ddd432940f68893ff16d0ed8",
+    "V2/foundation/art_v3/pose_support.json": "54b3dfcdfe54cdf6eb6fee096de49e621fc1a85ba6d926a3521b78b41527e358",
+    "V2/foundation/art_v3/hands.py": "ebbf1bc719a3ae72536001769f77c3126b4b2c25e38e45c30c1141f7ed864a15",
+    "V2/foundation/art_v3/character_bible.json": "c09f9b406ed9430f9f0b05f7afbf760abaed7cc5f288a0e4214ec3eeeaa80f4c"
+  },
+  "source_stable_during_check": true,
+  "changed_source_paths": [],
+  "elapsed_seconds": 40.10652542400021,
+  "early_all_contours_clear": true,
+  "all_new_shoes_clear": true,
+  "later_support_unchanged": true
+}

@@ -33,6 +33,9 @@ def main():
     master = delivery / variant['picture_master']['name']
     if sha(master) != variant['picture_master']['sha256']:
         raise ValueError('Picture master changed after verified assembly')
+    radial=json.loads(Path('shared/reference_effects.json').read_text()).get('s09_background_radial',{})
+    if radial.get('enabled') and radial['native_source_id']!=plan['variant_source_ids']['V2']:
+        raise ValueError('Native actor coverage does not belong to this final source')
     audio_manifest_path = Path('shared/audio/SOURCE_AUDIO.json')
     audio_manifest = json.loads(audio_manifest_path.read_text())
     source_identity = json.loads(Path('shared/source_identity.json').read_text())
@@ -66,6 +69,8 @@ def main():
             'infra/finish_delivery.py',
             'shared/finish_video.py',
             'shared/tools/post_effects.py',
+            'shared/tools/actor_protected_radial.py',
+            'shared/finishing/s09_native_actor_masks.json',
             'shared/reference_effects.json',
             'shared/reference_spec.json',
             'shared/fonts/LuckiestGuy-Regular.ttf',

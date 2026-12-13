@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "status": "SCOPED_ACTUAL_FINISHING_PASS_NOT_FULL_FILM_APPROVAL",
+  "reviewers": [
+    "root",
+    "environment_audit"
+  ],
+  "input_native_source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "mask_native_source_id": "9d5e0d8a633e37146791df3ae33f5772f4ddd135e21edd3d7c61533c4161577e",
+  "clip": {
+    "output": "V2_F0185_F0199_FINISHED_DIAGNOSTIC.mp4",
+    "sha256": "501328df8742ae32dd56de0476e1da02ade461f1831b2c2494fe801f855c5b4d",
+    "bytes": 535847,
+    "frame_count": 15,
+    "fps": 24,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "source_frame_range": [
+      185,
+      199
+    ]
+  },
+  "method": {
+    "native_geometry_sha256": "c8c9d4965c959a710d1012249e12373eaab4efca8de4cd828518ee8b6335c7bd",
+    "native_source_id": "9d5e0d8a633e37146791df3ae33f5772f4ddd135e21edd3d7c61533c4161577e",
+    "frames": [
+      {
+        "frame": 186,
+        "zoom_spread": 0.14,
+        "sample_count": 97,
+        "protected_actor_pixels": 532226,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1232727
+      },
+      {
+        "frame": 187,
+        "zoom_spread": 0.2,
+        "sample_count": 97,
+        "protected_actor_pixels": 528214,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1288497
+      },
+      {
+        "frame": 188,
+        "zoom_spread": 0.24,
+        "sample_count": 97,
+        "protected_actor_pixels": 524704,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1316602
+      },
+      {
+        "frame": 189,
+        "zoom_spread": 0.24,
+        "sample_count": 97,
+        "protected_actor_pixels": 521328,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1320942
+      },
+      {
+        "frame": 190,
+        "zoom_spread": 0.18,
+        "sample_count": 97,
+        "protected_actor_pixels": 518343,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1279083
+      },
+      {
+        "frame": 191,
+        "zoom_spread": 0.12,
+        "sample_count": 97,
+        "protected_actor_pixels": 518343,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1249393
+      },
+      {
+        "frame": 192,
+        "zoom_spread": 0.04,
+        "sample_count": 97,
+        "protected_actor_pixels": 669725,
+        "actor_max_channel_delta_8bit": 0,
+        "changed_background_pixels": 1028515
+      }
+    ],
+    "method": "Normalized masked zoom sampling; own Blender actor coverage and original GitHub pixels only; typography follows effect",
+    "inference": "Source186–191 has a strong background-only radial motion streak, easing192 and gone193. This bounded zoom convolution approximates the unknown original shutter/effect; actor/title remain sharp. It does not correct the separate door-framing residual. No reference image pixels are sampled."
+  },
+  "post_modified_scene_frames": [
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192
+  ],
+  "finishing_source_hashes": {
+    "shared/tools/post_effects.py": "c33b7cfe8b0a6a3148f6771fc493ef3e2c75f7ef463e852fbe35b7c200919241",
+    "shared/finish_video.py": "4017ffab868fb00f936181899677189dcd2e24029d1229cdf9235e96076427b8",
+    "shared/reference_effects.json": "9b22f58d12389f5109b545700e9ab1c73d048231ee80907c5dbe73bd3f09a250",
+    "shared/reference_spec.json": "664e81710fb8ee19fb0e67a5de8fda74e754ebfcf4a036fa428cdbf5d4027b7f",
+    "shared/fonts/LuckiestGuy-Regular.ttf": "cfbdd68a039f92df51cf3721506af6242e64594c6325fe0bedbeff3fe385d980",
+    "shared/fonts/Montserrat_700Bold.ttf": "7fa93d7daa5c2f881a6727229c211782de6b76008fbd6346b3d7664e8fc83f43",
+    "qa/r03/finish_diagnostic_clips.py": "98bd617695d670fcf4cd43404512b62c1f83efb8c264d27f242d6e3d4e451b0a",
+    "shared/tools/actor_protected_radial.py": "957f285da2dfa93a9daef29837291dc3713f4939602f2510cc170a987fc9808e",
+    "shared/finishing/s09_native_actor_masks.json": "c8c9d4965c959a710d1012249e12373eaab4efca8de4cd828518ee8b6335c7bd"
+  },
+  "direct_visual_review": {
+    "root": "Viewed maximum smear189 at720 pixels after increasing samples from25 to97: discrete step bands removed; face/ink/title remain crisp.",
+    "environment_audit": "Reviewed the complete15-frame effect at24FPS360 pixels: grows186–189, eases190–192, gone193; no red ghost, contour jump, visible radial bands or echoed sky.",
+    "limitation": "Door framing remains higher/later than source in the native camera. This correction does not claim recovery of the unknown original effect or a whole-film verdict. Audio absent."
+  },
+  "coverage_guard": {
+    "all_7_actor_max_channel_deltas_zero": true,
+    "requires_final_native_mask_rebinding": false,
+    "rebind_rule": "After final native freeze, re-export actual S09 curves and prove all seven coverage SHA256 values unchanged before carrying this scoped effect verdict. Preserve the exact97-sample module and parameters.",
+    "final_rebinding": {
+      "path": "qa/r03/s09_final_mask_rebinding.json",
+      "sha256": "9293027fc11b49192c6cdd441971aa28bc7c26119c6b90641696e4d8a999c57f"
+    }
+  },
+  "receipt_evidence": {
+    "path": "qa/r03/final_repair_evidence/s09_97sample_original_receipt.json",
+    "sha256": "bb25cb704d6221042357ff760a54e5aa39bcdac99f47d3b15e145c84daf9c256"
+  },
+  "user_delivered_library_id": "libfile_dbe553ea3b1881918c03c7114e3a64c0"
+}

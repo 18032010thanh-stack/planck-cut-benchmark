@@ -1,5 +1,5 @@
 {
-  "request_id": "v2-r03-full-native-candidate-c00a-01",
+  "request_id": "v2-r03-full-native-repair-f553-01",
   "authorized": true,
   "dependency_profile": "foundation_v3",
   "stage": "preview",
@@ -32,82 +32,87 @@
     }
   },
   "reuse_run_ids": [],
-  "notes": "User-authorized full native production candidate. Render132 corrective frames on frozen c00a source; recover467 ready frames at their original leaf run/source identities (386 ready-run +33R02+21R03+27R04), plus29R04 auxiliary images. All599 real pictures must pass strict coverage/hash/source gates before normal complete-video finishing. New corrections have native geometry checks but actual visual/motion QA is still pending. Producing this candidate grants no global visual/audio/final PASS. Three complete final QA rounds follow; promote identical finished bytes only if all pass.",
+  "notes": "User-authorized full599 V2 production repair. Render129 source-affected pictures on frozen f553 A+B source; reuse470 source-eligible native pictures at five immutable original leaf identities plus29 original Risk04 auxiliary images. All599 actual pictures must pass strict coverage/quality/source/hash gates before production finishing, including the source-bound S09 background-only effect and unchanged supplied AAC. Three complete corrected-film QA rounds remain pending; this request does not grant final quality acceptance.",
   "chunk_by_shot": true,
   "priority_frames": [
-    69,
-    299,
-    303,
+    249,
+    310,
     312,
-    366
+    413,
+    181,
+    86,
+    64,
+    352,
+    355,
+    446,
+    10,
+    12,
+    33,
+    53,
+    90,
+    95,
+    104,
+    113,
+    177,
+    255,
+    261,
+    283,
+    299,
+    353,
+    366,
+    441,
+    452
   ],
   "render_frames": {
     "V2": [
-      69,
-      185,
-      186,
-      187,
-      188,
-      189,
-      190,
-      191,
-      192,
-      193,
-      194,
-      195,
-      196,
-      197,
-      198,
-      199,
-      200,
-      201,
-      202,
-      203,
-      204,
-      205,
-      206,
-      207,
-      208,
-      209,
-      210,
-      211,
-      212,
-      213,
-      214,
-      215,
-      216,
-      217,
-      218,
-      219,
-      220,
-      221,
-      222,
-      223,
-      224,
-      225,
-      226,
-      227,
-      228,
-      229,
-      230,
-      231,
-      232,
-      233,
-      234,
-      235,
-      236,
-      237,
-      238,
-      239,
-      240,
-      241,
-      242,
-      243,
-      244,
-      245,
-      246,
-      247,
-      248,
+      10,
+      11,
+      12,
+      13,
+      14,
+      33,
+      34,
+      35,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      86,
+      87,
+      88,
+      90,
+      91,
+      92,
+      95,
+      96,
+      97,
+      104,
+      105,
+      106,
+      107,
+      113,
+      114,
+      115,
+      116,
+      117,
+      177,
+      178,
+      181,
+      182,
+      183,
+      184,
       249,
       250,
       251,
@@ -122,26 +127,6 @@
       260,
       261,
       262,
-      263,
-      264,
-      265,
-      266,
-      267,
-      268,
-      269,
-      270,
-      271,
-      272,
-      273,
-      274,
-      275,
-      276,
-      277,
-      278,
-      279,
-      280,
-      281,
-      282,
       283,
       284,
       285,
@@ -174,7 +159,41 @@
       312,
       313,
       314,
-      366
+      352,
+      353,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      413,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455,
+      456,
+      457,
+      458,
+      459,
+      460
     ]
   },
   "prior_wait_timeout_seconds": 3600,
@@ -196,10 +215,6 @@
         [
           24,
           24
-        ],
-        [
-          60,
-          60
         ],
         [
           100,
@@ -250,9 +265,9 @@
           598
         ]
       ],
-      "rationale": "Reuse exactly33 source-eligible native frames from risk02 in the full599 candidate, keeping their original artifact/source identities. The132 known correction frames are newly rendered. No global visual/final approval is inferred from this draft.",
-      "dependency_proof_path": "qa/r03/reuse_risk02_full_c00_proof.json",
-      "dependency_proof_sha256": "739c0361ac29c57873d8b33ab24caa8d9cacfb20f44e6a681d41a86d6756f2df",
+      "rationale": "Reuse exactly32 native pictures from leaf run49088707772, excluding every historical and newly declared affected frame. Root approved the complete direct old-to-final dependency proof, not an actual visual PASS.",
+      "dependency_proof_path": "qa/r03/final_repair_f553/reuse_49088707772_proof.json",
+      "dependency_proof_sha256": "88e256f156500d323cb0465327f84b2b688dbe5a8b4be258d9741850c4fd9cac",
       "include_auxiliary": false
     },
     {
@@ -279,9 +294,9 @@
           345
         ]
       ],
-      "rationale": "Reuse exactly21 source-eligible native frames from risk03 in the full599 candidate, keeping their original artifact/source identities. The132 known correction frames are newly rendered. No global visual/final approval is inferred from this draft.",
-      "dependency_proof_path": "qa/r03/reuse_risk03_full_c00_proof.json",
-      "dependency_proof_sha256": "95d8fb2044c3af4ab545303ee09ec738e9708a7ea089c54ebb5c4a1941ecd6b3",
+      "rationale": "Reuse exactly21 native pictures from leaf run49088819077, excluding every historical and newly declared affected frame. Root approved the complete direct old-to-final dependency proof, not an actual visual PASS.",
+      "dependency_proof_path": "qa/r03/final_repair_f553/reuse_49088819077_proof.json",
+      "dependency_proof_sha256": "6f53af43043c381a618da2a861f0964fbdecb71f070c7b71e78d0d60b76c0d52",
       "include_auxiliary": false
     },
     {
@@ -316,9 +331,9 @@
           599
         ]
       ],
-      "rationale": "Reuse exactly27 source-eligible native frames from risk04 in the full599 candidate, keeping their original artifact/source identities. The132 known correction frames are newly rendered. No global visual/final approval is inferred from this draft.",
-      "dependency_proof_path": "qa/r03/reuse_risk04_full_c00_proof.json",
-      "dependency_proof_sha256": "f706f1b115f7c7c486de48b216bd0b2f4cf238f854d788eb98f19d4a310878bf",
+      "rationale": "Reuse exactly27 native pictures from leaf run49091680447, excluding every historical and newly declared affected frame. Root approved the complete direct old-to-final dependency proof, not an actual visual PASS.",
+      "dependency_proof_path": "qa/r03/final_repair_f553/reuse_49091680447_proof.json",
+      "dependency_proof_sha256": "2efad5678f4d9a411d0372b615b3af1b05fc4cec183de9bbe2e988f17e100d02",
       "include_auxiliary": true
     },
     {
@@ -334,22 +349,42 @@
         ],
         [
           8,
+          9
+        ],
+        [
+          15,
           23
         ],
         [
           25,
-          59
+          32
         ],
         [
-          61,
-          68
+          36,
+          52
         ],
         [
-          86,
+          89,
+          89
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          98,
           99
         ],
         [
           101,
+          103
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          118,
           134
         ],
         [
@@ -358,7 +393,11 @@
         ],
         [
           162,
-          184
+          176
+        ],
+        [
+          179,
+          180
         ],
         [
           315,
@@ -370,7 +409,11 @@
         ],
         [
           346,
-          365
+          351
+        ],
+        [
+          354,
+          354
         ],
         [
           367,
@@ -378,6 +421,10 @@
         ],
         [
           396,
+          412
+        ],
+        [
+          414,
           422
         ],
         [
@@ -386,7 +433,7 @@
         ],
         [
           440,
-          460
+          440
         ],
         [
           462,
@@ -413,9 +460,34 @@
           581
         ]
       ],
-      "rationale": "Reuse exactly386 source-eligible native frames from ready01 in the full599 candidate, keeping their original artifact/source identities. The132 known correction frames are newly rendered. No global visual/final approval is inferred from this draft.",
-      "dependency_proof_path": "qa/r03/reuse_ready01_full_c00_proof.json",
-      "dependency_proof_sha256": "5526ee13cedb75b685d425ccfa97ea07e2f04a441e96d3aa4efc2301d1f30a61",
+      "rationale": "Reuse exactly305 native pictures from leaf run49093945263, excluding every historical and newly declared affected frame. Root approved the complete direct old-to-final dependency proof, not an actual visual PASS.",
+      "dependency_proof_path": "qa/r03/final_repair_f553/reuse_49093945263_proof.json",
+      "dependency_proof_sha256": "0ecc617d45d694c290b1535b420ba53a3923c28057836e9dc3bf8506af955323",
+      "include_auxiliary": false
+    },
+    {
+      "approved": true,
+      "approved_by": "root",
+      "variant": "V2",
+      "prior_run_id": 49094850530,
+      "prior_source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+      "frame_ranges": [
+        [
+          69,
+          69
+        ],
+        [
+          185,
+          248
+        ],
+        [
+          263,
+          282
+        ]
+      ],
+      "rationale": "Reuse exactly85 native pictures from leaf run49094850530, excluding every historical and newly declared affected frame. Root approved the complete direct old-to-final dependency proof, not an actual visual PASS.",
+      "dependency_proof_path": "qa/r03/final_repair_f553/reuse_49094850530_proof.json",
+      "dependency_proof_sha256": "d60c66054e42491c8de5770f50d1cde832a025f2a79eb6722e7d09f145adf8e1",
       "include_auxiliary": false
     }
   ],
@@ -1021,36 +1093,140 @@
     599
   ],
   "full_candidate": {
-    "id": "r03-full-candidate-c00a-01",
+    "id": "r03-full-native-repair-f553-01",
     "new_frame_ranges": [
       [
-        69,
-        69
+        10,
+        14
       ],
       [
-        185,
+        33,
+        35
+      ],
+      [
+        53,
+        68
+      ],
+      [
+        86,
+        88
+      ],
+      [
+        90,
+        92
+      ],
+      [
+        95,
+        97
+      ],
+      [
+        104,
+        107
+      ],
+      [
+        113,
+        117
+      ],
+      [
+        177,
+        178
+      ],
+      [
+        181,
+        184
+      ],
+      [
+        249,
+        262
+      ],
+      [
+        283,
         314
       ],
       [
-        366,
+        352,
+        353
+      ],
+      [
+        355,
         366
+      ],
+      [
+        413,
+        413
+      ],
+      [
+        441,
+        460
       ]
     ],
     "reused_frame_ranges": [
       [
         1,
-        68
+        9
       ],
       [
-        70,
-        184
+        15,
+        32
+      ],
+      [
+        36,
+        52
+      ],
+      [
+        69,
+        85
+      ],
+      [
+        89,
+        89
+      ],
+      [
+        93,
+        94
+      ],
+      [
+        98,
+        103
+      ],
+      [
+        108,
+        112
+      ],
+      [
+        118,
+        176
+      ],
+      [
+        179,
+        180
+      ],
+      [
+        185,
+        248
+      ],
+      [
+        263,
+        282
       ],
       [
         315,
-        365
+        351
+      ],
+      [
+        354,
+        354
       ],
       [
         367,
+        412
+      ],
+      [
+        414,
+        440
+      ],
+      [
+        461,
         599
       ]
     ],

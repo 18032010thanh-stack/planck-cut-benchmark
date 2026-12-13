@@ -5,6 +5,7 @@ audio-listening PASS is performed. Run once the GitHub delivery archive has
 passed its API SHA256/size and ZIP checks.
 """
 import argparse
+import ast
 import hashlib
 import json
 import subprocess
@@ -30,6 +31,39 @@ def local_file(root, relative, expected):
 
 def command_json(command):
     return json.loads(subprocess.check_output(command))
+
+
+def finishing_paths(source):
+    """Read the committed finisher's declared closure without executing its code."""
+    tree = ast.parse(source)
+    matches = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assign):
+            continue
+        if any(isinstance(target, ast.Subscript)
+               and isinstance(target.slice, ast.Constant)
+               and target.slice.value == 'postproduction_source_hashes'
+               for target in node.targets):
+            matches.append(node.value)
+    assert len(matches) == 1 and isinstance(matches[0], ast.DictComp), 'Unrecognized committed postproduction closure'
+    assert len(matches[0].generators) == 1
+    expression = matches[0].generators[0].iter
+    if isinstance(expression, ast.Name):
+        literals = [node.value for node in tree.body if isinstance(node, ast.Assign)
+                    and any(isinstance(t, ast.Name) and t.id == expression.id for t in node.targets)]
+        assert len(literals) == 1, 'Postproduction path constant must be an explicit top-level literal'
+        expression = literals[0]
+    paths = ast.literal_eval(expression)
+    assert isinstance(paths, (tuple, list)) and paths
+    assert all(isinstance(p, str) and not Path(p).is_absolute() and '..' not in Path(p).parts for p in paths)
+    assert len(set(paths)) == len(paths) and 'infra/finish_delivery.py' in paths
+    return set(paths)
+
+
+def validate_finishing_paths(source, receipt_hashes):
+    expected = finishing_paths(source)
+    assert set(receipt_hashes) == expected, 'Finishing receipt omits or adds a committed dependency'
+    return expected
 
 
 def main():
@@ -105,6 +139,8 @@ def main():
     assert finish['source_commit'] == plan['git_sha'] and finish['source_id'] == source_id
     assert str(finish['run_id']) == str(plan['run_id'])
     assert finish['visual_review'] == 'PENDING_DIRECT_THREE_ROUND_QA'
+    committed_finisher = subprocess.check_output(['git', '-C', str(repo), 'show', plan['git_sha'] + ':infra/finish_delivery.py'])
+    expected_post_paths = validate_finishing_paths(committed_finisher, finish['postproduction_source_hashes'])
     for path, expected in finish['postproduction_source_hashes'].items():
         blob = subprocess.check_output(['git', '-C', str(repo), 'show', plan['git_sha'] + ':' + path])
         assert hashlib.sha256(blob).hexdigest() == expected, path
@@ -135,6 +171,7 @@ def main():
         'full_decode_success': True, 'frame_origin_counts': dict(counts),
         'exact_leaf_provenance_verified': True, 'auxiliary_count': 29,
         'postproduction_committed_bytes_verified': finish['postproduction_source_hashes'],
+        'postproduction_declared_closure_verified': sorted(expected_post_paths),
         'audio_packet_payload_hash': packet_hash, 'audio_timing': timing,
         'visual_qa': 'NOT_ASSIGNED_BY_THIS_SCRIPT', 'audio_listening_qa': 'NOT_ASSIGNED_BY_THIS_SCRIPT',
     }

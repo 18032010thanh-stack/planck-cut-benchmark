@@ -1,0 +1,21 @@
+--- a/V2/foundation/film_environment.py
++++ b/V2/foundation/film_environment.py
+@@ -170,11 +170,13 @@
+ def shutter_animation():
+     root=bpy.data.objects.get('V2 rolling shutter control')
+     if root:
+-        # The low, level S17 camera now observes the source .70m opening.
+-        # Raising the door to conceal a wrong camera would break S19 continuity.
+-        move_keys(root,[(1,(0,0,0)),(445,(0,0,0)),(446,(0,0,.02)),
+-                        (452,(0,0,.20)),(461,(0,0,.70)),(475,(0,0,1.10)),(599,(0,0,1.10))])
+-        root['source_observation']='F461 bumpers and wheels visible; shared continuous reveal through475, then hold'
++        # The remote press starts the real door lift at441, before the cut.
++        # Continue across446, then converge to the accepted .70m opening461.
++        # All motion through440 and from461 onward remains exactly unchanged.
++        move_keys(root,[(1,(0,0,0)),(440,(0,0,0)),(445,(0,0,.25)),
++                        (446,(0,0,.30)),(452,(0,0,.44)),(461,(0,0,.70)),
++                        (475,(0,0,1.10)),(599,(0,0,1.10))])
++        root['source_observation']='Remote reaction441–445; tire arcs visible446, lower bodies452; accepted461 and later reveal preserved'
+ 
+ def personnel_door_open(angle=108):
+     door=bpy.data.objects.get('V2 personnel door')

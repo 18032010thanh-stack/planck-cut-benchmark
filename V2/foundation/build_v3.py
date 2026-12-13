@@ -31,6 +31,7 @@ SOURCE_NAMES=[
     'V2/foundation/art_v3/drawing.py','V2/foundation/art_v3/expressions.py',
     'V2/foundation/art_v3/motion.py','V2/foundation/art_v3/highfive_final_step.py',
     'V2/foundation/art_v3/poses.py',
+    'V2/foundation/art_v3/terminal_actions.py',
     'V2/foundation/art_v3/film_actors.py','V2/foundation/art_v3/expressions_dialogue.py',
     'V2/foundation/art_v3/views.py','shared/tools/render_profile.py',
     'shared/measurements/warehouse_layout.json',
@@ -103,6 +104,14 @@ def build_shot(shot, args):
         scene.render.use_motion_blur=True
         scene.render.motion_blur_shutter=.45
     actor_records=film_actors.bake_film_actors(scene,range(row[1],row[2]+1),camera,character_placement)
+    if shot=='S08':
+        # Match the camera's held180.5 guard. The screen-bound drawing must
+        # not begin drifting while the background camera is still held.
+        scene.frame_set(180);bpy.context.view_layer.update()
+        for group in film_actors._SYSTEMS.get(scene.as_pointer(),{}).values():
+            for drawing in group:
+                for prop in ['location','rotation_quaternion','scale']:
+                    drawing.root.keyframe_insert(data_path=prop,frame=180.5)
     # Filled native art can cast its actual silhouette into the 3D scene. It
     # retains emission/unlit artwork; no face texture or bitmap shadow is used.
     if shot not in {'S01','S02','S03','S04','S05','S06','S08','S09'}:

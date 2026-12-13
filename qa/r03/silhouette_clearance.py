@@ -29,7 +29,8 @@ def environment_bvh(objects, depsgraph):
 
 def contour_part(name):
     name = name.lower()
-    if any(word in name for word in ('shoe', 'sole', 'foot', 'heel', 'toe')):
+    # "flywheel" contains "heel" but names a prop, not a supporting foot.
+    if any(word in name for word in ('shoe', 'sole', 'foot', 'toe')) or ('heel' in name and 'wheel' not in name):
         return 'shoe_or_sole'
     if any(word in name for word in ('leg', 'thigh', 'shin', 'knee')):
         return 'leg'

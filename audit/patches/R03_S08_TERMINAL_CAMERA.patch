@@ -1,0 +1,112 @@
+diff --git a/V2/foundation/build_v3.py b/V2/foundation/build_v3.py
+index 1a43908..e8be70d 100644
+--- a/V2/foundation/build_v3.py
++++ b/V2/foundation/build_v3.py
+@@ -103,6 +103,14 @@ def build_shot(shot, args):
+         scene.render.use_motion_blur=True
+         scene.render.motion_blur_shutter=.45
+     actor_records=film_actors.bake_film_actors(scene,range(row[1],row[2]+1),camera,character_placement)
++    if shot=='S08':
++        # Match the camera's held180.5 guard. The screen-bound drawing must
++        # not begin drifting while the background camera is still held.
++        scene.frame_set(180);bpy.context.view_layer.update()
++        for group in film_actors._SYSTEMS.get(scene.as_pointer(),{}).values():
++            for drawing in group:
++                for prop in ['location','rotation_quaternion','scale']:
++                    drawing.root.keyframe_insert(data_path=prop,frame=180.5)
+     # Filled native art can cast its actual silhouette into the 3D scene. It
+     # retains emission/unlit artwork; no face texture or bitmap shadow is used.
+     if shot not in {'S01','S02','S03','S04','S05','S06','S08','S09'}:
+diff --git a/V2/foundation/cameras_v3.py b/V2/foundation/cameras_v3.py
+index 8e546ef..7da827a 100644
+--- a/V2/foundation/cameras_v3.py
++++ b/V2/foundation/cameras_v3.py
+@@ -29,8 +29,26 @@ def camera_spec(shot, frame):
+     if shot in {'S01','S03','S05'}:
+         return opening_camera_spec(shot,frame)
+     if shot in {'S02','S04','S06','S08'}:
+-        return dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
++        result=dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
+                     focus=3.15,aperture=1.4,status='New park background; drawn actors use measured screen anchors')
++        if shot=='S08' and frame>180.5:
++            # Four source-observed terminal parallax keys, solved against the
++            # retained far pole and a real off-left near crossing post. The
++            # actor stays on its existing camera-bound 3.15m drawing plane.
++            keys=[(180.5,0.,0.),(181,-.3847309128,.0344773181),
++                  (182,-.6765267842,.0633935907),
++                  (183,-1.1038317606,.1084106871),
++                  (184,-1.4504003671,.1474365178)]
++            a=b=keys[-1];t=0.
++            for first,last in zip(keys,keys[1:]):
++                if first[0]<=frame<=last[0]:
++                    a,b=first,last;t=(frame-a[0])/(b[0]-a[0]);break
++            dx=a[1]+(b[1]-a[1])*t;yaw=a[2]+(b[2]-a[2])*t
++            position=Vector((dx,-7.5,1.65))
++            direction=Matrix.Rotation(-yaw,3,'Z')@Vector((0,9.5,.95))
++            result.update(position=tuple(position),target=tuple(position+direction),
++                          status='S08 terminal181–184 inferred 3D lateral/yaw path; static grounded crossing post and far-pole parallax, actual clip QA required')
++        return result
+     if shot=='S07':
+         c=LAYOUT_DATA['shots']['S07_F135']
+         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
+@@ -113,6 +131,12 @@ def install_camera(scene, shot, frame_range=None):
+         data.lens=c['lens'];data.dof.use_dof=bool(c.get('aperture'))
+         data.dof.focus_distance=c.get('focus',3.15);data.dof.aperture_fstop=c.get('aperture',4)
+         camera.keyframe_insert('location',frame=f);camera.keyframe_insert('rotation_euler',frame=f);data.keyframe_insert('lens',frame=f)
++    if shot=='S08':
++        # Preserve the held frame180 and its exposure neighbourhood. These
++        # keys also leave every141–161 auxiliary camera sample unchanged.
++        held=camera_spec('S08',180)
++        camera.location=held['position'];camera.rotation_euler=(Vector(held['target'])-camera.location).to_track_quat('-Z','Y').to_euler()
++        camera.keyframe_insert('location',frame=180.5);camera.keyframe_insert('rotation_euler',frame=180.5)
+     for obj in [camera,data]:
+         if obj.animation_data and obj.animation_data.action:
+             for fc in obj.animation_data.action.fcurves:
+diff --git a/V2/foundation/film_environment.py b/V2/foundation/film_environment.py
+index 2f53768..668ee1f 100644
+--- a/V2/foundation/film_environment.py
++++ b/V2/foundation/film_environment.py
+@@ -58,6 +58,35 @@ def soften_foliage(objects):
+         p.inputs['Emission Strength'].default_value=.10
+         p.inputs['Roughness'].default_value=.83;mat['v2_foliage_adjusted']=True
+ 
++def build_s08_terminal_crossing(mats):
++    """Static close crossing geometry revealed by the four-frame camera move.
++
++    Its post is behind the native2D actor plane and initially off-left. A
++    grounded curb/road corner makes the near/far parallax a coherent place,
++    without moving the already-retained distant signal or utility pole.
++    """
++    objects=[];x,y=-1.1785714626,-3.5198512077
++    steel=material('V2 S08 close crossing galvanized post',(.18,.20,.19),.51,.35)
++    dark=material('V2 S08 rear signal housings',(.075,.083,.078),.67,.20)
++    def add(ob):objects.append(ob);return ob
++    add(rod('V2 S08 close crossing post',(x,y,.06),(x,y,4.6),.023,steel,16))
++    add(box('V2 S08 crossing post foot',(x,y,.09),(.16,.16,.06),steel,.012))
++    # The source sees the rear/side of the close signal, so no invented lit
++    # red/green face is added to this post. Existing distant lamps stay intact.
++    add(box('V2 S08 near signal rear plate',(x+.12,y+.035,2.26),(.20,.10,.58),dark,.035))
++    for z in [2.08,2.26,2.44]:
++        add(rod('V2 S08 signal side hood',(x+.17,y+.04,z),(x+.28,y+.11,z),.071,dark,20))
++    add(rod('V2 S08 crossing bracket',(x,y,3.22),(x-1.6,y,4.05),.019,steel,12))
++    # A near street edge joins the retained quiet road atY10.5. The post is
++    # fixed on the raised sidewalk, never floating in the lawn.
++    add(box('V2 S08 terminal street corner',(-7.75,.9,.0125),(12.5,19.8,.025),mats['asphalt']))
++    add(box('V2 S08 terminal raised sidewalk',(-1.25,.9,.0325),(.5,19.8,.065),mats['pavement'],.012))
++    native_visibility(objects,[(0,False),(180,False),(180.5,True),(184.5,True),(185,False),(600,False)])
++    for ob in objects:
++        ob['source_observed_context']='S08 terminal181–184 close crossing post/curb enters while the far wooden pole moves oppositely'
++        ob['scoped_render_visibility']='Outside held-shot view; existing155–180 and hero/park auxiliary pixels remain authorized for reuse'
++    return objects
++
+ def build_park(shot='S02'):
+     mats=shell_materials()
+     grass=material('V2 park grass muted green',(.13,.20,.075),.98)
+@@ -100,6 +129,7 @@ def build_park(shot='S02'):
+         signal,signal_objects=import_asset('traffic-light',(-2.45,3.6,0),target_height=3.25,rotation=.12)
+         pole['observed_role']='S08 background utility pole to screen-right'
+         signal['observed_role']='S08 left crossing signal background landmark'
++        build_s08_terminal_crossing(mats)
+     environment(rotation=2.2,lighting_strength=.72,camera_haze_mix=.55,add_sun=True)
+     setup_park_fill()
+     return {'state':'PARK_NEW_FOUNDATION','source_geometry':'licensed trees and authored land/path'}

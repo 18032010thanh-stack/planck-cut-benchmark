@@ -1,0 +1,131 @@
+--- a/V2/foundation/art_v3/terminal_actions.py
++++ b/V2/foundation/art_v3/terminal_actions.py
+@@ -1,4 +1,4 @@
+-"""Independently authored opening action phases, limited to29 film frames.
++"""Independently authored opening action phases with exact observed exposures.
+ 
+ The original shot/state cache and successful head/body foundations are kept.
+ New contours are complete drawn projections, not rotated/deformed old limbs.
+@@ -169,6 +169,52 @@
+         fc=next((f for f in ob.animation_data.action.fcurves if f.data_path=='hide_render'),None) if ob.animation_data and ob.animation_data.action else None
+         keys=[(float(k.co.x),not bool(round(k.co.y))) for k in fc.keyframe_points if k.co.x<last+.5] if fc else [(0,False),(89,True)]
+         constant_visibility([ob],keys+[(last+.5,False),(600,False)])
++
++
++def _cross_entry06(d):
++    # The cross-arm library was framed for S02 and ended in a straight crop.
++    # S06 exposes the lower garment. Author its complete curved hem and
++    # trousers here; keep the established shoulder, crossed arms and head.
++    constant_visibility(_family(d,{'continuous hoodie torso','torso side shade'}),[(0,False),(600,False)])
++    before=len(d.layers);sh,st=_tools(d,'S06 entry','torso',(300,665))
++    sh('trousers below curved hem','M 190 915 C 242 929 309 930 366 920 L 379 1015 L 174 1015 Z','grey',0,5)
++    sh('trousers near plane','M 195 922 L 278 939 L 271 1015 L 180 1015 Z','grey_lit',.1)
++    sh('continuous long hoodie','M 226.816 553.233 C 209.995 555.658 193.175 566.974 188.369 584.756 C 181.961 625.169 186.767 676.090 188.369 719.737 L 187 902 C 186 919 188 933 199 940 C 220 954 257 961 291 958 C 327 956 354 946 366 932 C 368 875 369 802 372.592 721.353 L 386.209 648.609 C 393.417 617.086 384.607 587.180 367.786 572.632 C 352.568 561.316 337.350 557.274 316.524 554.850 Z','red',1,5.64)
++    sh('long torso side shade','M 346.160 680.132 C 346.961 724.586 347.762 796.541 346.160 888.665 L 345 947 C 355 943 362 938 366 932 L 367 888 L 370.189 722.162 L 376.597 684.981 Z','red_shade',2)
++    _visible(d.layers[before:],86,88)
++    _visible(_family(d,{'closed left eyelid','closed right eyelid','relaxed left brow','relaxed right brow'}),86,86)
++    before=len(d.layers);sh,st=_tools(d,'S06 entry','head',(302,563))
++    # Same accepted three-quarter face projection, new open eye/brow phase.
++    # Canonical design coordinates are converted to this scene's existing
++    # canvas; none of the old skull, jaw or face pieces is moved or warped.
++    fx=lambda x,y:(214+(x-220)*165/206,335+(y-308)*215/266)
++    def s(n,p,l):return sh(n,transform_path(p,fx),'ink',l)
++    s('low far brow','M 232 434 L 239 425 C 251 425 267 428 280 431 L 280 439 C 262 436 247 436 232 439 Z',27)
++    s('low near brow','M 312 439 C 333 433 354 433 373 438 L 380 447 C 358 441 338 444 315 448 Z',27)
++    s('weighted far eye','M 241 450 C 254 447 271 448 285 450 C 287 456 284 462 281 465 L 275 469 C 261 470 249 468 241 470 L 235 470 C 239 468 242 466 247 465 L 241 464 Z',28)
++    s('weighted near eye','M 317 453 C 336 454 355 461 375 463 C 376 470 371 478 365 478 C 350 477 335 474 325 473 L 319 474 L 324 469 C 319 467 316 462 317 453 Z',28)
++    _visible(d.layers[before:],87,88)
++    d.root['entry_cross_phase']='86 closed lids;87–88 weighted open eyes and low brows; complete authored curved hoodie hem and trousers86–88'
++
++
++def _shrug_middle_timing06(d):
++    # All32 source frames were checked. Reuse the accepted speech/closed
++    # drawings; only correct their exposure sequence. The later113–117
++    # freshly drawn view remains independent and unchanged.
++    mouth=_family(d,{'turn speech mouth','turn speech teeth','turn speech warm interior'})
++    constant_visibility(mouth,[(0,False),(89,True),(89.5,False),(92.5,True),(112.5,False),(600,False)])
++    _visible(_family(d,{'turn held closed mouth'}),90,92)
++    features=_family(d,{'turn far dismissive brow','turn near dismissive brow','turn far weighted eyelid','turn near weighted eyelid'})
++    constant_visibility(features,[(0,False),(89,True),(103.5,False),(105.5,True),(112.5,False),(600,False)])
++    before=len(d.layers);sh,st=_tools(d,'S06 observed blink','head',(296.5,539.25))
++    x,y,w,h=d.root['head_canvas_bbox'];fx=lambda a,b:(x+a*w/200,y+b*h/280)
++    def s(n,p,l):return sh(n,transform_path(p,fx),'ink',l)
++    s('far brow','M 4 143 C 17 145 32 143 46 140 L 46 147 C 31 151 16 152 4 150 Z',37)
++    s('near brow','M 72 144 C 95 144 120 137 142 138 L 155 146 C 131 144 106 152 74 152 Z',37)
++    s('far closed eyelid','M 1 165 C 11 177 29 177 42 164 C 38 178 24 183 12 179 C 6 176 2 171 1 165 Z',38)
++    s('near closed eyelid','M 72 166 C 91 178 117 180 140 169 C 133 184 110 187 93 180 C 83 177 76 172 72 166 Z',38)
++    _visible(d.layers[before:],104,105)
++    d.root['observed_shrug_mouth_schedule']='89 grin;90–92 closed;93–112 grin;104–105 coherent blink;113–117 separately authored late view'
+ 
+ 
+ def _shrug_late_head(d):
+@@ -239,6 +285,7 @@
+ def _shrug06(d):
+     old=[o for o in d.layers if o.get('shape_label','').startswith('turn ') or o.get('shape_label')=='connected warm neck' or(o.get('shape_label','').startswith(('shrug left','shrug right'))and'torso'not in o.get('shape_label',''))]
+     _retain_through(old,112)
++    _shrug_middle_timing06(d)
+     _shrug_late_head(d);_shrug_cupped_phase(d,False);_shrug_cupped_phase(d,True)
+     d.root['late_shrug_phase']='113–114 newly authored mild/front head, narrow grin and cupped palms;115–117 closed mouth and lower cup phase'
+     d.root['late_shrug_support_canvas']=[218,567,164,680,96,630,365,565,443,700,480,650,282,446,280,546]
+@@ -246,7 +293,7 @@
+ 
+ def apply_opening_action_phases(key,arts):
+     """Called after existing state visibility and dialogue setup, once/cache."""
+-    handler={'S01_REAR':_rear_end01,'S02_CROSS':_cross_end02,'S03_REAR':_rear_end03,'S04_DISMISS':_dismiss04,'S06_SHRUG':_shrug06}.get(key)
++    handler={'S01_REAR':_rear_end01,'S02_CROSS':_cross_end02,'S03_REAR':_rear_end03,'S04_DISMISS':_dismiss04,'S06_CROSS':_cross_entry06,'S06_SHRUG':_shrug06}.get(key)
+     if handler is None:return
+     for d in arts:
+         handler(d);d.root['authored_layer_count']=len(d.layers)
+--- a/V2/foundation/art_v3/character_bible.json
++++ b/V2/foundation/art_v3/character_bible.json
+@@ -1,5 +1,5 @@
+ {
+-  "revision": "R03_CONSOLIDATED_ACTION_CANDIDATE_1",
++  "revision": "R03_CONSOLIDATED_ACTION_CANDIDATE_2",
+   "status": "AUTHORING_COMPLETE_NATIVE_CHECKS_RECORDED_SEPARATELY_PENDING_GITHUB_PRODUCTION_VISUAL_QA",
+   "scope": "One V2 film, 599 frames / 24 fps; 2D final characters in a 3D Blender environment",
+   "method": {
+@@ -280,6 +280,43 @@
+       "action": "two complete lowered arm/hand drawings and coherent22px whole-drawing translation"
+     },
+     {
++      "id": "S06_cross_entry",
++      "frames": [
++        86,
++        88
++      ],
++      "module": "terminal_actions.py",
++      "action": "Fresh continuous lower hoodie and curved hem over trousers; unchanged crossed arms and skull;87–88 weighted open eyes with low brows",
++      "source_review": "All32 source/native S06 frames directly inspected at native24FPS"
++    },
++    {
++      "id": "S06_middle_visibility",
++      "frames": [
++        89,
++        112
++      ],
++      "module": "terminal_actions.py",
++      "phases": {
++        "89": "accepted grin",
++        "90-92": "accepted closed mouth",
++        "93-112": "accepted grin",
++        "104-105": "coherent closed lids and accompanying brows"
++      },
++      "changed_frames": [
++        90,
++        91,
++        92,
++        95,
++        96,
++        97,
++        104,
++        105,
++        106,
++        107
++      ],
++      "reuse": "Accepted anatomy, head construction and hands89–112 retained; later113–117 fresh view unchanged"
++    },
++    {
+       "id": "S06_late_shrug",
+       "frames": [
+         113,

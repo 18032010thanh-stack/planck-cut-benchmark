@@ -55,14 +55,14 @@ def world_landmarks(d):
             for name,p in data.items()}
 
 def bind_exterior_push_arms(d,scene,frame,bake=True):
-    """Bind newly authored flat sleeves to the visible car exterior.
+    """Bind newly authored flat sleeves to the visible prop exterior.
 
     A camera-facing drawing is allowed to reach in depth. The source drawing
     remains 2D: each new arm is a flat native fill/ink group, with a single
     uniform perspective compensation. Its projection is unchanged. This is
     not an old limb rotated or stretched into a new pose; the authored paths
     and hidden shoulder/elbow/wrist construction define the actual action.
-    Only F303–305 declares this physical exterior-contact requirement.
+    F303–305 and F310–311 declare this physical exterior-contact requirement.
     """
     spec=DATA['poses'].get(d.root.get('pose_support_id',''),{})
     binding=spec.get('exterior_contact')
@@ -71,7 +71,7 @@ def bind_exterior_push_arms(d,scene,frame,bake=True):
         raise ValueError('Exterior push arm evaluated outside authored interval')
     car=scene.objects.get(binding['object'])
     if car is None or car.type!='MESH':
-        raise ValueError('Required intact outer car mesh missing: '+binding['object'])
+        raise ValueError('Required intact outer prop mesh missing: '+binding['object'])
     bpy.context.view_layer.update()
     camera=scene.camera;cm=camera.matrix_world.copy();ci=cm.inverted()
     origin=cm.translation.copy();root_matrix=d.root.matrix_world.copy()

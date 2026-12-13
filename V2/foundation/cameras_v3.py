@@ -29,8 +29,26 @@ def camera_spec(shot, frame):
     if shot in {'S01','S03','S05'}:
         return opening_camera_spec(shot,frame)
     if shot in {'S02','S04','S06','S08'}:
-        return dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
+        result=dict(position=(0,-7.5,1.65),target=(0,2,2.60),lens=42,
                     focus=3.15,aperture=1.4,status='New park background; drawn actors use measured screen anchors')
+        if shot=='S08' and frame>180.5:
+            # Four source-observed terminal parallax keys, solved against the
+            # retained far pole and a real off-left near crossing post. The
+            # actor stays on its existing camera-bound 3.15m drawing plane.
+            keys=[(180.5,0.,0.),(181,-.3847309128,.0344773181),
+                  (182,-.6765267842,.0633935907),
+                  (183,-1.1038317606,.1084106871),
+                  (184,-1.4504003671,.1474365178)]
+            a=b=keys[-1];t=0.
+            for first,last in zip(keys,keys[1:]):
+                if first[0]<=frame<=last[0]:
+                    a,b=first,last;t=(frame-a[0])/(b[0]-a[0]);break
+            dx=a[1]+(b[1]-a[1])*t;yaw=a[2]+(b[2]-a[2])*t
+            position=Vector((dx,-7.5,1.65))
+            direction=Matrix.Rotation(-yaw,3,'Z')@Vector((0,9.5,.95))
+            result.update(position=tuple(position),target=tuple(position+direction),
+                          status='S08 terminal181–184 inferred 3D lateral/yaw path; static grounded crossing post and far-pole parallax, actual clip QA required')
+        return result
     if shot=='S07':
         c=LAYOUT_DATA['shots']['S07_F135']
         return dict(position=c['position_m'],target=c['target_m'],lens=c['lens_mm'],
@@ -113,6 +131,12 @@ def install_camera(scene, shot, frame_range=None):
         data.lens=c['lens'];data.dof.use_dof=bool(c.get('aperture'))
         data.dof.focus_distance=c.get('focus',3.15);data.dof.aperture_fstop=c.get('aperture',4)
         camera.keyframe_insert('location',frame=f);camera.keyframe_insert('rotation_euler',frame=f);data.keyframe_insert('lens',frame=f)
+    if shot=='S08':
+        # Preserve the held frame180 and its exposure neighbourhood. These
+        # keys also leave every141–161 auxiliary camera sample unchanged.
+        held=camera_spec('S08',180)
+        camera.location=held['position'];camera.rotation_euler=(Vector(held['target'])-camera.location).to_track_quat('-Z','Y').to_euler()
+        camera.keyframe_insert('location',frame=180.5);camera.keyframe_insert('rotation_euler',frame=180.5)
     for obj in [camera,data]:
         if obj.animation_data and obj.animation_data.action:
             for fc in obj.animation_data.action.fcurves:

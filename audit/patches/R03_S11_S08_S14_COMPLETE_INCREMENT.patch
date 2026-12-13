@@ -1,0 +1,311 @@
+--- a/V2/foundation/art_v3/terminal_actions.py
++++ b/V2/foundation/art_v3/terminal_actions.py
+@@ -291,9 +291,135 @@
+     d.root['late_shrug_support_canvas']=[218,567,164,680,96,630,365,565,443,700,480,650,282,446,280,546]
+ 
+ 
++def _jackpot_clasp_entry(d):
++    """A complete forward-lean/clasp projection, observed only249–250."""
++    before=len(d.layers);sh,st=_tools(d,'S11 clasp','S11 clasp body',(219,570))
++    # The extended front leg and folded rear leg are drawn as a single
++    # coherent hip/knee projection. The white shoe belongs to that front
++    # shin; its low contour is the sole used for the real-terrain depth ray.
++    sh('folded rear heel','M 141 603 L 165 610 L 169 636 L 151 646 L 136 630 Z','shoe_shade',0,4)
++    sh('extended front shoe','M 328 721 C 342 718 353 728 359 741 L 374 763 C 379 771 374 777 361 780 C 347 779 330 763 323 747 Z','shoe_shade',.2,4.8)
++    sh('front shoe top','M 331 726 C 344 728 350 740 358 752 L 369 766 C 369 771 364 773 358 772 C 346 767 335 754 329 743 Z','shoe',.3)
++    sh('continuous asymmetric trousers','M 181 584 C 203 600 240 606 263 581 C 280 603 306 640 326 670 L 350 718 C 360 735 352 747 339 750 C 319 748 305 730 292 711 L 269 675 L 241 645 C 216 657 201 668 181 666 C 165 664 153 652 143 637 L 156 609 L 175 619 L 182 600 Z','grey',1,6)
++    sh('front thigh plane','M 243 615 C 260 615 279 635 295 657 L 321 697 C 334 711 346 727 344 737 C 333 740 320 729 309 712 L 280 671 L 247 647 Z','grey_lit',2)
++    st('folded rear knee crease','M 177 619 L 168 639 C 170 648 179 652 187 653',3,2)
++    sh('forward-lean torso','M 119 448 C 143 438 170 431 194 433 L 230 440 C 251 449 266 467 269 493 L 274 578 C 276 595 263 606 244 611 C 225 616 204 611 191 601 L 174 554 L 151 513 L 119 489 Z','red_shade',4,6)
++    sh('forward torso warm plane','M 128 455 C 150 448 174 447 191 449 L 214 471 L 228 540 L 245 601 C 226 609 207 602 197 594 L 179 548 L 156 507 L 126 486 Z','red',5)
++    sh('far continuous bent sleeve','M 212 424 C 240 426 270 438 287 451 C 302 462 310 478 298 487 C 281 497 249 493 225 493 L 199 483 L 190 460 L 215 447 L 236 463 L 264 466 L 240 446 Z','red_shade',6)
++    st('far sleeve outer contour','M 212 424 C 240 426 270 438 287 451 C 302 462 310 478 298 487 C 281 497 249 493 225 493 L 199 483 L 190 460 L 215 447 L 236 463 L 264 466',6,6)
++    sh('far sleeve warm plane','M 227 433 C 253 439 277 450 290 462 C 299 471 300 477 291 481 L 234 483 L 205 475 L 204 462 L 215 456 L 234 471 L 276 474 L 261 455 Z','red',7)
++    sh('near continuous clasp sleeve','M 119 461 C 107 482 102 511 101 540 C 98 560 106 576 122 578 C 147 579 178 555 201 536 L 211 516 L 187 492 L 164 511 L 144 523 L 150 490 Z','red_shade',8)
++    st('near sleeve outer contour','M 119 461 C 107 482 102 511 101 540 C 98 560 106 576 122 578 C 147 579 178 555 201 536 L 211 516 L 187 492 L 164 511 L 144 523',8,6.5)
++    sh('near sleeve warm plane','M 120 479 C 113 504 111 534 111 550 C 110 565 121 570 133 564 C 154 555 176 537 192 523 L 197 515 L 185 502 L 164 521 L 132 543 L 139 502 Z','red',9)
++    sh('connected neck','M 142 430 L 206 423 L 214 447 L 179 469 L 145 454 Z','skin',12,2.6)
++    sh('far hood throat','M 115 430 L 152 453 L 181 465 L 224 436 L 263 448 L 238 462 L 205 477 L 169 478 L 128 454 Z','red_deep',13,3)
++    sh('near folded hood','M 117 432 L 134 449 L 164 469 L 157 482 L 128 462 L 112 444 Z','red',14,2.8)
++    sh('far folded hood','M 214 433 L 239 438 L 224 452 L 190 472 L 180 469 L 198 449 Z','red',14.2,2.8)
++    # Crown, cheek, chin, ear and face marks form a new pitched/mild view.
++    # No old head or facial feature is rotated into this posture.
++    sh('near ear','M 219 377 C 231 374 237 385 234 400 C 230 410 223 414 216 410 Z','skin',30,3)
++    sh('continuous cheek and chin','M 105 351 L 144 353 L 159 361 L 179 353 L 218 356 L 223 382 L 224 411 C 219 435 202 451 179 459 C 159 462 140 452 128 436 C 116 416 110 391 105 367 Z','skin',31,3.5)
++    sh('near cheek light','M 111 358 L 141 359 L 158 368 L 164 415 C 158 426 163 440 178 453 C 157 455 140 444 131 430 C 119 410 115 385 111 358 Z','skin_lit',32)
++    sh('coherent angular crown','M 89 327 L 108 291 L 186 283 L 226 313 L 228 377 L 218 383 L 210 357 L 179 356 L 160 364 L 143 357 L 107 358 L 99 347 Z','hair',34,4.2)
++    sh('crown side plane','M 186 286 L 223 314 L 225 374 L 218 379 L 210 357 L 186 356 Z','hair_shade',35)
++    sh('far relaxed brow','M 113 380 C 126 374 143 376 153 380 L 153 386 C 140 382 127 382 115 386 Z','ink',37)
++    sh('near relaxed brow','M 176 377 C 189 370 204 369 218 375 L 220 381 C 205 378 191 379 177 383 Z','ink',37)
++    sh('far weighted eye','M 120 395 C 132 390 144 392 154 395 L 152 404 C 141 408 130 407 122 404 Z','ink',38)
++    sh('near weighted eye','M 174 392 C 188 387 202 387 216 391 L 213 400 C 202 404 186 404 175 400 Z','ink',38)
++    st('nose bridge','M 160 400 L 156 418 L 163 423',39,1.1)
++    st('nose underside','M 155 425 C 163 429 171 427 176 424',40,1.5)
++    sh('tooth grin opening','M 139 432 C 153 441 175 440 196 428 C 202 435 197 447 185 453 C 167 460 149 452 139 442 Z','ink',41)
++    sh('tooth grin white','M 143 435 C 158 442 176 441 195 432 C 192 442 178 449 164 449 C 154 447 147 442 143 440 Z','white',42)
++    # Two distinct continuous palms overlap in front of the chin, with
++    # thumb and finger folds meeting at the shared clasp—not floating dots.
++    sh('far clasp palm','M 164 467 L 182 452 C 192 444 203 443 214 449 L 228 456 C 235 463 230 472 218 479 L 208 492 L 196 488 L 188 480 L 176 482 L 164 475 Z','skin',44,3)
++    st('far clasp upper finger fold','M 177 468 L 194 454 L 205 454',45,1.8)
++    st('far clasp lower finger fold','M 189 479 L 206 463 L 218 465',45,1.8)
++    sh('near clasp palm','M 174 515 C 169 507 171 496 178 489 L 191 475 L 205 467 C 214 463 224 468 220 476 L 209 489 L 223 479 C 231 476 236 483 230 489 L 216 501 L 224 498 C 232 496 235 503 228 508 L 210 524 C 197 531 182 525 174 515 Z','skin',46,3.2)
++    st('near clasp upper finger fold','M 184 509 L 200 493 L 209 489',47,1.8)
++    st('near clasp lower finger fold','M 192 519 L 210 505 L 216 501',47,1.8)
++    _visible(d.layers[before:],249,250)
++    d.root['clasp_sole_canvas_anchor']=[374.9775838852,776.1539840698]
++    d.root['clasp_support_kind']='outer sole ink on exposed V2 photographed splinter 155 at3mm normal clearance; folded rear leg lifted'
++    d.root['clasp_B_landmarks_canvas']=[172,384,179,459,190,515,227,590,271,646,323,716,360,780,181,643,151,622,115,549,192,511,296,475,207,463]
++
++
++def _jackpot_raise_hands(d):
++    before=len(d.layers);sh,st=_tools(d,'S11 raised','body',(270,650))
++    sh('left continuous sleeve','M 176 489 L 184 511 L 178 535 L 158 579 C 150 596 134 608 119 606 C 101 603 95 590 103 571 L 129 520 L 151 490 Z','red_shade',6)
++    st('left sleeve outer contour','M 176 489 L 184 511 L 178 535 L 158 579 C 150 596 134 608 119 606 C 101 603 95 590 103 571 L 129 520 L 151 490',6,6)
++    st('left elbow fabric fold','M 141 550 L 151 526',8,1.5)
++    sh('left sleeve warm plane','M 155 500 L 172 500 L 174 510 L 147 578 C 140 592 127 599 116 592 C 105 587 108 576 113 566 L 140 518 Z','red',7)
++    sh('right continuous sleeve','M 287 508 C 310 512 329 510 333 500 L 324 465 L 355 458 L 367 502 C 373 526 363 536 345 537 L 292 539 L 276 526 Z','red_shade',6)
++    st('right sleeve outer contour','M 287 508 C 310 512 329 510 333 500 L 324 465 L 355 458 L 367 502 C 373 526 363 536 345 537 L 292 539',6,6)
++    sh('right sleeve warm plane','M 338 471 L 349 469 L 359 505 C 363 521 351 525 337 525 L 296 528 L 290 519 C 316 523 339 518 341 506 Z','red',7)
++    sh('left upright palm','M 154 499 C 149 488 152 467 154 448 L 158 419 C 158 413 165 413 166 420 L 166 444 L 174 427 C 178 422 184 424 181 431 L 173 452 L 182 439 C 186 435 192 440 188 446 L 175 468 L 184 458 C 190 454 194 459 190 465 L 181 479 L 176 499 C 169 507 158 507 154 499 Z','skin',42,3)
++    st('left thumb fold','M 165 487 L 174 468 L 175 457',43,1.4)
++    sh('right open palm','M 326 467 L 309 450 C 304 446 302 440 307 437 L 320 444 L 309 426 L 301 413 C 297 407 302 403 306 407 L 320 423 L 314 410 C 312 403 318 400 322 406 L 337 426 L 347 438 C 355 447 358 458 353 465 C 347 472 335 473 326 467 Z','skin',42,3)
++    st('right open thumb fold','M 320 444 L 332 455',43,1.5)
++    st('right open finger fold','M 320 423 L 332 437',43,1.5)
++    _visible(d.layers[before:],251,252)
++
++
++def _jackpot_expression_phases(d):
++    eyes={'turn far excited eyebrow','turn near excited eyebrow','turn far excited eye','turn near excited eye','turn far excited glint','turn near excited glint'}
++    _visible(_family(d,eyes),255,262)
++    mouths={'turn delighted mouth','turn far smile dimple','turn near smile dimple','turn soft lower lip'}
++    _visible(_family(d,mouths),255,257)
++    # The validated high/right head is retained251–262. These feature
++    # drawings share its full face construction and precisely the same axis.
++    x,y,w,h=(168,344,133,185);fx=lambda a,b:(x+(200-a)*w/200,y+b*h/280)
++    sh,st=_tools(d,'S11 phase','head',(x+w*.5,y+h*.95))
++    def s(n,p,c,l):return sh(n,transform_path(p,fx),c,l)
++    before=len(d.layers)
++    s('calm far brow','M 26 143 C 40 141 55 137 68 136 L 68 142 C 54 145 40 149 27 149 Z','ink',37)
++    s('calm near brow','M 103 140 C 120 143 142 142 163 138 L 164 145 C 144 150 122 151 103 147 Z','ink',37)
++    _visible(d.layers[before:],251,254)
++    before=len(d.layers)
++    s('far closed eyelid','M 27 164 C 39 176 56 174 67 163 C 60 179 41 183 29 173 Z','ink',38)
++    s('near closed eyelid','M 102 163 C 121 175 142 173 159 162 C 149 181 124 185 106 174 Z','ink',38)
++    _visible(d.layers[before:],251,252)
++    before=len(d.layers)
++    s('far weighted eye','M 28 162 C 41 158 55 158 68 161 L 65 172 C 54 177 42 177 31 173 Z','ink',38)
++    s('near weighted eye','M 102 162 C 120 157 141 158 159 161 L 156 172 C 140 178 121 178 106 173 Z','ink',38)
++    _visible(d.layers[before:],253,254)
++    before=len(d.layers)
++    s('open happy mouth','M 44 218 C 65 229 95 231 129 216 C 136 221 130 238 120 245 C 101 259 70 254 54 240 C 46 233 42 225 44 218 Z','ink',41)
++    s('happy upper teeth','M 49 222 C 70 232 98 233 127 220 C 124 230 113 236 100 238 C 81 239 62 235 51 228 Z','white',42)
++    s('happy warm interior','M 69 246 C 80 240 100 241 113 247 C 99 253 83 253 69 246 Z','red_shade',42)
++    constant_visibility(d.layers[before:],[(0,False),(250.5,True),(254.5,False),(257.5,True),(260.5,False),(600,False)])
++    before=len(d.layers)
++    s('narrow teeth grin','M 50 226 C 71 234 97 233 125 223 C 129 230 121 239 107 243 C 86 248 65 242 53 235 Z','ink',41)
++    s('narrow white teeth','M 54 229 C 75 237 98 235 122 227 C 118 234 104 238 92 239 C 77 239 65 236 56 233 Z','white',42)
++    _visible(d.layers[before:],261,262)
++
++
++def _jackpot11(d):
++    # The original cache contained only the later temple pose. Keep that
++    # successful later view, but expose it only where that action exists.
++    original=list(d.layers);_visible(original,251,262)
++    old_arms={n for n in ('kneel right bent sleeve','kneel right bent sleeve visible outer contour','kneel right sleeve light','kneel left continuous raised sleeve','kneel left continuous raised sleeve visible outer contour','kneel left sleeve light','left temple palm and fingers','left palm thumb fold','right temple palm and fingers','right palm crease')}
++    _visible(_family(d,old_arms),253,262)
++    constant_visibility(_family(d,{'folded far ankle'}),[(0,False),(600,False)])
++    before=len(d.layers);sh,st=_tools(d,'S11 support','body',(270,650))
++    # Pale folded LEFT heel is visible behind the supporting thigh in all
++    # later frames. The right short shin/shoe is exposed only251–252; the
++    # sideways knee genuinely hides it253–262 in the reference.
++    sh('folded left heel','M 181 681 C 169 685 163 700 166 720 L 173 749 L 187 744 L 199 700 Z','shoe_shade',0,4)
++    sh('folded left heel top','M 181 688 C 171 692 168 704 173 718 L 179 729 L 185 721 L 192 699 Z','shoe',.1)
++    _visible(d.layers[before:],251,262)
++    before=len(d.layers)
++    sh('folded right short shin and shoe','M 325 707 C 340 710 357 713 371 708 L 368 748 C 367 760 357 769 346 765 C 334 762 324 746 320 733 Z','shoe_shade',.2,4.5)
++    sh('right folded shoe light','M 329 724 C 342 731 355 733 366 727 L 363 749 C 360 758 353 759 346 754 C 338 748 332 736 329 724 Z','shoe',.3)
++    _visible(d.layers[before:],251,252)
++    _jackpot_clasp_entry(d);_jackpot_raise_hands(d);_jackpot_expression_phases(d)
++    d.root['observed_jackpot_phases']='249–250 complete forward lean, clasp and asymmetric legs;251–252 hands beside face/closed eyes;253–254 temple hands/weighted eyes;255–257 worried closed;258–260 open warm grin;261–262 teeth grin'
++    d.root['jackpot_B_support_note']='249–250 exposed front-sole ink ray(374.9775838852,776.1539840698) on splinter155;251–262 original left-knee ray(216,836), visible folded shoes are not falsely grounded'
++
++
+ def apply_opening_action_phases(key,arts):
+     """Called after existing state visibility and dialogue setup, once/cache."""
+-    handler={'S01_REAR':_rear_end01,'S02_CROSS':_cross_end02,'S03_REAR':_rear_end03,'S04_DISMISS':_dismiss04,'S06_CROSS':_cross_entry06,'S06_SHRUG':_shrug06}.get(key)
++    handler={'S01_REAR':_rear_end01,'S02_CROSS':_cross_end02,'S03_REAR':_rear_end03,'S04_DISMISS':_dismiss04,'S06_CROSS':_cross_entry06,'S06_SHRUG':_shrug06,'S11_KNEEL':_jackpot11}.get(key)
+     if handler is None:return
+     for d in arts:
+         handler(d);d.root['authored_layer_count']=len(d.layers)
+--- a/V2/foundation/art_v3/film_actors.py
++++ b/V2/foundation/art_v3/film_actors.py
+@@ -329,6 +329,15 @@
+         src,dst,offset,scale=_pose_placement(d,key,frame,ov)
+         depth=ov.get('depth_m');surface_contact=None
+         sole=d.root.get('sole_canvas_anchor')
++        contact_kind=d.root.get('ground_contact_kind','sole')
++        if key=='S11_KNEEL' and 249<=frame<=250:
++            # Bind the authored outer sole ink to the exposed plank it rests
++            # on, rather than the terrain recessed behind loose fragments.
++            # Changing camera depth with a uniform screen fit preserves every
++            # drawn contour/projection; the later knee support stays intact.
++            sole=d.root.get('clasp_sole_canvas_anchor',sole)
++            ov=dict(ov,ground_surface_object='V2 photographed splinter 155',ground_clearance=.003)
++            contact_kind='extended front shoe outer sole on exposed rubble'
+         support=d.root.get('support_canvas_anchor')
+         contact_anchor=support if support is not None else sole
+         if depth is None and contact_anchor is not None and (support is not None or not d.root.get('airborne',False)):
+@@ -391,7 +400,7 @@
+         records.append({'actor':actor,'state':key,'drawing_root':d.root.name,'depth_m':float(depth),
+                         'source_canvas_bbox':src,'target_canvas_bbox':dst,'native_curves':len(d.layers),
+                         'grip_canvas_anchors':grips,'grip_world_anchors':world_grips,'airborne':bool(d.root.get('airborne',False)),
+-                        'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':d.root.get('ground_contact_kind','sole'),
++                        'contact_world_anchor':contact_world,'surface_contact':surface_contact,'ground_contact_kind':contact_kind,
+                         'construction_world_landmarks':world_landmarks(d),
+                         'exterior_contact_binding':exterior_binding,
+                         'proportions_preserved':bool(d.root.get('preserve_drawn_proportions')),
+--- a/V2/foundation/art_v3/expressions_dialogue.py
++++ b/V2/foundation/art_v3/expressions_dialogue.py
+@@ -13,7 +13,7 @@
+ from hands import palm_up
+ 
+ PERFECT_MOUTHS=[(155,164,'teeth'),(165,166,'closed'),(167,170,'teeth'),
+- (171,173,'pinched'),(174,176,'oval'),(177,178,'small'),(179,184,'teeth')]
++ (171,173,'pinched'),(174,176,'oval'),(177,178,'teeth'),(179,184,'teeth')]
+ FRIEND_MOUTHS=[(367,368,'closed'),(369,370,'small'),(371,374,'open'),
+  (375,378,'small'),(379,382,'teeth'),(383,384,'open'),(385,386,'teeth'),
+  (387,388,'pursed'),(389,390,'teeth'),(391,394,'open'),(395,398,'teeth'),
+@@ -192,7 +192,26 @@
+     s('D14 profile teeth opening','M 111 145 C 122 142 133 148 144 143 C 148 151 141 164 128 165 C 117 163 112 155 111 145 Z','ink',47)
+     s('D14 profile white teeth','M 115 148 C 125 147 135 151 142 147 C 143 152 138 156 133 156 L 139 155 C 135 160 124 161 119 155 Z','white',48)
+     _show(d.layers[before:],[(413,413)])
++    _dialogue_profile_projected_palms(d)
+     d.root['observed_gesture_intervals']='367–368 hanging;369–370 hip preparation;371–392 waist;393–394 far hand rising;395–412 two open palms+lean;413 profile turn'
++
++def _dialogue_profile_projected_palms(d):
++    #413 is a separate profile exposure. Its two hands project outward and
++    #remain separated; the former near palm pointed back at the sternum.
++    #Keep the profile skull, torso and short sleeves. Draw complete bare-arm
++    #projections from those retained cuffs to newly constructed open palms.
++    _show(_names(d,['dialogue profile extended near forearm']),[])
++    _show(_names(d,['dialogue raised far palmup arm','dialogue far open palm']),[(393,412)])
++    before=len(d.layers)
++    s,ln=_draw_tools(d,lambda x,y:(x,y),'D14 final projected arms',(105,670))
++    s('D14 profile far continuous forearm and palm','M 183 627 L 200 640 C 215 628 230 610 240 597 L 258 585 C 264 581 264 575 258 575 L 248 582 L 260 569 C 265 564 260 559 255 563 L 244 575 L 255 559 C 259 554 253 550 249 555 L 237 568 L 241 554 C 245 549 239 546 235 550 L 227 563 L 224 578 L 226 590 C 216 605 203 620 191 625 Z','tan',4,4)
++    ln('D14 profile far finger fold','M 237 567 L 232 581 L 236 588',5,1.5)
++    s('D14 profile near continuous forearm and palm','M 73 654 L 99 646 L 118 684 C 148 665 180 647 211 630 L 229 612 L 235 600 C 239 594 245 597 243 604 L 240 616 L 255 607 L 268 595 C 273 591 278 596 273 602 L 261 616 L 276 605 C 282 601 287 606 282 612 L 269 624 L 281 618 C 287 615 291 622 285 626 L 268 639 C 256 646 248 645 241 640 C 210 659 181 683 149 707 C 135 720 119 726 106 716 L 86 687 Z','tan',9,4)
++    ln('D14 profile near thumb fold','M 229 612 C 226 624 234 632 241 640',10,1.6)
++    ln('D14 profile near finger fold','M 255 607 L 249 620 L 253 629',10,1.4)
++    _show(d.layers[before:],[(413,413)])
++    d.root['profile413_arm_construction']='Retained cuff/upper-sleeve and body; fresh continuous bent bare arms with separated forward/upward palms. No old-hand translation or rotation.'
++    d.root['profile413_B_landmarks_canvas']=[84,652,118,704,239,635,264,615,194,628,215,614,233,590,247,573]
+ 
+ def _reverse(d):
+     oldhead=[ob for ob in d.layers if ob.parent==d.groups.get('friend head')]
+--- a/V2/foundation/art_v3/character_bible.json
++++ b/V2/foundation/art_v3/character_bible.json
+@@ -336,6 +336,104 @@
+       ],
+       "module": "highfive_final_step.py",
+       "action": "purpose-drawn inward step and shared hand contact;582–598 preserved by native sampled proof"
++    },
++    {
++      "id": "S08_observed_teeth_177_178",
++      "frames": [
++        177,
++        178
++      ],
++      "module": "expressions_dialogue.py",
++      "action": "Reuses established teeth-grin drawing at the observed phase. All155–176/179–184 art retained; no141–161 auxiliary change."
++    },
++    {
++      "id": "S11_clasp_entry",
++      "frames": [
++        249,
++        250
++      ],
++      "module": "terminal_actions.py",
++      "action": "Independent complete forward-lean head/torso, interlocking clasp, long front leg and folded rear leg; no mechanical body-part turn.",
++      "support": {
++        "canvas_anchor": [
++          374.9775838852,
++          776.1539840698
++        ],
++        "surface_object": "V2 photographed splinter 155",
++        "clearance_m": 0.003,
++        "support_kind": "existing outer-sole ink point on the exposed rubble surface; uniform camera-depth fit preserves the drawing projection",
++        "folded_rear_leg": "lifted; no false floor-contact claim"
++      }
++    },
++    {
++      "id": "S11_kneel_phases",
++      "frames": [
++        251,
++        262
++      ],
++      "module": "terminal_actions.py",
++      "phases": {
++        "251-252": "hands beside face; closed eyes and open grin; exposed short right shin/shoe",
++        "253-254": "temple hands; weighted eyes and open grin",
++        "255-257": "original worried eye/brow and closed mouth",
++        "258-260": "worried eyes/brows; open warm grin",
++        "261-262": "worried eyes/brows; teeth grin"
++      },
++      "retained": "Validated later skull/view/torso/knee support; original shoulder/hip center retained.",
++      "support": {
++        "canvas_anchor": [
++          216,
++          836
++        ],
++        "surface_object": "V2 continuous layered debris terrain",
++        "clearance_m": 0.005,
++        "support_kind": "left knee"
++      },
++      "occlusion": "Pale left folded heel visible251–262; right shoe genuinely hidden by sideways knee253–262; no artificial reveal."
++    },
++    {
++      "id": "S14_profile_projected_palms",
++      "frames": [
++        413,
++        413
++      ],
++      "module": "expressions_dialogue.py",
++      "action": "Fresh continuous bare-arm and separated forward/upward palm projections from existing short-sleeve cuffs; retained accepted profile head/body.",
++      "construction_canvas": {
++        "near_cuff": [
++          84,
++          652
++        ],
++        "near_elbow": [
++          118,
++          704
++        ],
++        "near_wrist": [
++          239,
++          635
++        ],
++        "near_palm": [
++          264,
++          615
++        ],
++        "far_cuff": [
++          194,
++          628
++        ],
++        "far_elbow": [
++          215,
++          614
++        ],
++        "far_wrist": [
++          233,
++          590
++        ],
++        "far_palm": [
++          247,
++          573
++        ]
++      },
++      "source_review": "Exact413 source+native and414 cut context directly inspected; terminal semantic gesture correction only."
+     }
+   ],
+   "new_work_pose_registry": {

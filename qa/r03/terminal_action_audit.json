@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewer": "character_audit",
-  "status": "CONSOLIDATED_DRAFT_NO_SOURCE_EDITS_OR_RENDER_REQUEST",
+  "status": "COMPLETE_CONFIRMED_ART_SCOPE_DRAFT_IMPLEMENTED_ACTUAL_REPAIR_QA_PENDING",
   "target_source_id": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
   "full_plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",
   "reference": "handoff/reference/REFERENCE.mp4",
@@ -10,6 +10,9 @@
   "confirmed_affected_union": [
     10,
     11,
+    12,
+    13,
+    14,
     33,
     34,
     35,
@@ -28,9 +31,51 @@
     65,
     66,
     67,
-    68
+    68,
+    86,
+    87,
+    88,
+    90,
+    91,
+    92,
+    95,
+    96,
+    97,
+    104,
+    105,
+    106,
+    107,
+    113,
+    114,
+    115,
+    116,
+    117,
+    177,
+    178,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    310,
+    311,
+    312,
+    313,
+    314,
+    352,
+    353,
+    413
   ],
-  "confirmed_affected_count": 21,
+  "confirmed_affected_count": 66,
   "spec": "audit/R03_TERMINAL_ACTION_CORRECTION_SPEC.md",
   "rows": [
     {
@@ -81,7 +126,8 @@
       "confirmed_correction_scope": [
         10,
         11
-      ]
+      ],
+      "scope_encoding": "explicit frame list"
     },
     {
       "shot": "S02",
@@ -121,9 +167,14 @@
         35
       ],
       "confirmed_correction_scope": [
+        12,
+        13,
+        14,
         33,
+        34,
         35
-      ]
+      ],
+      "scope_encoding": "explicit frame list"
     },
     {
       "shot": "S03",
@@ -178,9 +229,9 @@
         53
       ],
       "confirmed_correction_scope": [
-        53,
         53
-      ]
+      ],
+      "scope_encoding": "explicit frame list"
     },
     {
       "shot": "S04",
@@ -233,8 +284,22 @@
       ],
       "confirmed_correction_scope": [
         54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
         68
-      ]
+      ],
+      "scope_encoding": "explicit frame list"
     },
     {
       "shot": "S05",
@@ -269,15 +334,59 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "SCOPED_CHARACTER_TRANSITION_PASS",
       "verified_terminal_frames": [
         83,
         84,
         85
       ],
-      "directly_observed_native_frames": [],
+      "directly_observed_native_frames": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
       "confirmed_correction_scope": null,
-      "note": "Prior Risk04 actual70–85 reviewed; current unchanged reuse supported. New69 independently authored crown waits corrected132 actual. Carry prior terminal83–85 by explicit provenance, not a new whole-scene PASS."
+      "note": "Prior Risk04 actual70–85 reviewed; current unchanged reuse supported. New69 independently authored crown waits corrected132 actual. Carry prior terminal83–85 by explicit provenance, not a new whole-scene PASS.",
+      "new_direct_review_frames": [
+        69,
+        70,
+        71
+      ],
+      "carried_prior_accepted_native_frames": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "native_clip": "r03_full01/motion_review/finished/V2_F0069_F0085_FINISHED_DIAGNOSTIC.mp4",
+      "native_source_ref": "sediment://file_00000000e6a4820bb69ad07e717c7d3b",
+      "review_notes": "New69 has independently authored lower rear crown and coherent nape/ear.69→70 thinking-to-crossed action agrees with source;70–85 same approved native bytes. No extra change requested."
     },
     {
       "shot": "S06",
@@ -312,12 +421,72 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL32_FRAME_PHASE_REVIEW_COMPLETE_INCREMENT_IMPLEMENTED",
       "verified_terminal_frames": [
+        115,
+        116,
         117
       ],
-      "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "directly_observed_native_frames": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "confirmed_correction_scope": [
+        86,
+        87,
+        88,
+        90,
+        91,
+        92,
+        95,
+        96,
+        97,
+        104,
+        105,
+        106,
+        107,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "source_phase_boundary": 113,
+      "source_phase_notes": "111–112 preserve strong-left view;113–114 mild/front coherent head and cupped palms with narrow grin;115–117 same head, slightly lowered palms and closed downturned mouth. Actual cache keeps strong-left head/open palms throughout;mouth114 and116–117 mismatched.",
+      "native_clip": "r03_full01/motion_review/finished/V2_F0086_F0117_FINISHED_DIAGNOSTIC.mp4",
+      "native_source_ref": "sediment://file_00000000a794820b8f126c70e83c01d7",
+      "scope_encoding": "explicit frame list",
+      "note": "86–88 lower hoodie/trouser coverage,87–88 weighted eyes/low brows;90–92closed mouth;95–97 and104–107 cadence corrected using accepted art. Late113–117 fresh down-view and cups. No change89–112 accepted anatomy."
     },
     {
       "shot": "S07",
@@ -373,10 +542,56 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
-      "verified_terminal_frames": [],
-      "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "status": "FULL30_FRAME_PHASE_REVIEW_COMPLETE_177178_REPAIR_IMPLEMENTED",
+      "verified_terminal_frames": [
+        182,
+        183,
+        184
+      ],
+      "directly_observed_native_frames": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184
+      ],
+      "confirmed_correction_scope": [
+        177,
+        178
+      ],
+      "new_direct_review_frames": [
+        182,
+        183,
+        184
+      ],
+      "review_notes": "Exactsource182–184 holds frontal happy face/relaxed hanging hands; native matches phase, no end-action omission found. Background/camera difference delegated to environment reviewer; full lip timeline pending.",
+      "scope_encoding": "explicit frame list",
+      "note": "155–160 warm-interior versus white-grin is disclosed same-happy-open styling residual; preserve all141–161 auxiliary bytes. Exact177–178 small-to-teeth timing corrected.181–184 camera correction owned by root, separate from art."
     },
     {
       "shot": "S09",
@@ -404,10 +619,27 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL15_FRAME_CHARACTER_PHASE_SCOPED_PASS",
       "verified_terminal_frames": [],
-      "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "directly_observed_native_frames": [
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "confirmed_correction_scope": null,
+      "note": "185–191grimace,192–193hands close,194–195grimace,196–199worried closed. Minor eyebrow crest at199 retained."
     },
     {
       "shot": "S10",
@@ -458,10 +690,42 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL14_FRAME_REFERENCE_AND_ACTUAL_FAIL_REPAIR_IMPLEMENTED",
       "verified_terminal_frames": [],
-      "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "directly_observed_native_frames": [
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "confirmed_correction_scope": [
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "scope_encoding": "explicit frame list",
+      "note": "249–250 fresh forward lean/clasp/extended front shoe/folded rear leg.251–252 raised hands/closed eyes/open grin/right shoe visible.253–254temple hands/weighted eyes/grin.255–257worried closed;258–260open warm grin;261–262tooth grin. Pale left heel remains visible251–262; right shoe is naturally occluded by horizontal knee253–262. Old actual held temple/frown and gray ankle throughout, so no old-actual action pass."
     },
     {
       "shot": "S12",
@@ -697,7 +961,14 @@
         335
       ],
       "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "confirmed_correction_scope": [
+        310,
+        311,
+        312,
+        313,
+        314
+      ],
+      "scope_encoding": "explicit frame list"
     },
     {
       "shot": "S13",
@@ -809,10 +1080,15 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL_PHASE_COVERAGE_CROUCH_REPAIR_IMPLEMENTED",
       "verified_terminal_frames": [],
       "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null
+      "confirmed_correction_scope": [
+        352,
+        353
+      ],
+      "scope_encoding": "explicit frame list",
+      "note": "352–353 fresh right3/4 low floor-work crouch replaces upright hanging arms. Source lamp/pipe event repair is environment-owned. Later stride/slip/fall/flash/raised-palm366 character phases directly inspected; no additional art defect."
     },
     {
       "shot": "S14",
@@ -840,11 +1116,61 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL_PHASE_COVERAGE_413_ARM_REPAIR_IMPLEMENTED",
       "verified_terminal_frames": [],
-      "directly_observed_native_frames": [],
-      "confirmed_correction_scope": null,
-      "note": "Source has explicit profile413 and authored far/near arm visibility; verify actual411–413 before concluding."
+      "directly_observed_native_frames": [
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        413
+      ],
+      "confirmed_correction_scope": [
+        413
+      ],
+      "note": "Character agent viewed every frame367–390 directly at24FPS. Root reviewed391–413 at12FPS; no extra middle-phase mismatch. Exact413 profile hands incorrectly bunched on chest; fresh continuous bare forearms/palms project forward from retained cuffs. Profile head/body/timing retained.",
+      "scope_encoding": "explicit frame list",
+      "root_additional_source_native_review": {
+        "frames": [
+          391,
+          393,
+          395,
+          397,
+          399,
+          401,
+          403,
+          405,
+          407,
+          409,
+          411,
+          413
+        ],
+        "fps": 12,
+        "separate_exact_boundary": [
+          413,
+          414
+        ]
+      }
     },
     {
       "shot": "S15",
@@ -904,11 +1230,25 @@
           ]
         }
       ],
-      "status": "PENDING_COMPLETE_ACTUAL_TERMINAL_REVIEW",
+      "status": "FULL13_FRAME_CHARACTER_PHASE_SCOPED_PASS",
       "verified_terminal_frames": [],
-      "directly_observed_native_frames": [],
+      "directly_observed_native_frames": [
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445
+      ],
       "confirmed_correction_scope": null,
-      "note": "Thumb rest433–439/press440–443/release444–445 are explicit; verify actual443–445."
+      "note": "All433–445 directly inspected source/native. Calm down-gaze/closed smile; thumb press440–443, release444–445. Environment shutter441–460 repaired separately; no overall scene pass from character evidence alone."
     },
     {
       "shot": "S17",
@@ -1119,5 +1459,36 @@
       "confirmed_correction_scope": null,
       "note": "Full18 actual frames and raw589/598/599 observed. New599 inward step/clasp passes scoped action check; bench partially occludes trailing foot. No repeated review needed unless source/hash changes."
     }
-  ]
+  ],
+  "additional_action_scope_pending_combined_target": [
+    312,
+    313,
+    314
+  ],
+  "scope_kind": "Character art/mouth/hand changes only. Integrated camera/environment repair mask is maintained separately by root.",
+  "latest_increment": {
+    "patch": "r03_terminal_draft/s11_s08_s14_complete_increment.patch",
+    "sha256": "0de00c2b8b4845ac082840abce048859ace5b891697393af9d422e61ea4777dc",
+    "frames": [
+      177,
+      178,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      413
+    ],
+    "count": 17,
+    "native_only": "No local rendering; source frozen, six-shot preservation proof and integrated production validation remain distinct."
+  }
 }

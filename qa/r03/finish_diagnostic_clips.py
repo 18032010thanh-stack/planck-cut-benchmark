@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'shared'))
 sys.path.insert(0, str(ROOT / 'shared/tools'))
 sys.path.insert(0, str(ROOT / 'infra'))
 from finish_video import title_overlay, write_ass
-from post_effects import CandidateEffects, flash_filters, sha256
+from post_effects import CandidateEffects, flash_filters, sha256, ActorProtectedRadial
 from reuse_policy import freeze_approvals, validate_prior_plan, classify_receipt
 
 
@@ -32,8 +32,14 @@ class ImpactOnly:
         self.impact_cache = None
         self.used_frames = []
         self.plate_receipt = {}
+        radial=spec.get('s09_background_radial',{})
+        self.radial=ActorProtectedRadial(size,radial) if radial.get('enabled') else None
+        if self.radial:self.plate_receipt['s09_background_radial']=self.radial.receipt
 
     def process(self, picture, frame):
+        if self.radial is not None and self.radial.applies(frame):
+            picture=self.radial.process(picture,frame)
+            self.used_frames.append(frame)
         if 589 <= frame <= 597:
             picture = CandidateEffects._impact(self, picture, frame)
             self.used_frames.append(frame)
@@ -243,6 +249,8 @@ def encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output
                     'shared/reference_effects.json', 'shared/reference_spec.json',
                     'shared/fonts/LuckiestGuy-Regular.ttf', 'shared/fonts/Montserrat_700Bold.ttf',
                     'qa/r03/finish_diagnostic_clips.py']
+    if processor.radial:
+        source_files += ['shared/tools/actor_protected_radial.py', 'shared/finishing/s09_native_actor_masks.json']
     receipt = {'status': 'TECHNICAL_PASS_REQUIRES_DIRECT_MOTION_EFFECT_REVIEW',
                'deliverable_type': 'SILENT_FINISHED_DIAGNOSTIC_EXCERPT_NOT_FINAL',
                'source_id': plan['variant_source_ids']['V2'],
