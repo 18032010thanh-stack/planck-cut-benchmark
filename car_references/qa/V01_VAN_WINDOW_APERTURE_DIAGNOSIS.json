@@ -1,0 +1,871 @@
+{
+  "status": "SOURCE_GEOMETRY_DIAGNOSIS_AND_NUMERIC_APERTURE_PROOF_NATIVE_RENDER_PENDING",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "module": "car_references/video01/van_glass_refinement.py",
+  "module_sha256": "89540366f9cdb4cb2eda5d582ffeaf8fd322dd6a68b9aaaa8f2455326d643a32",
+  "source_asset_id": "kei-van",
+  "source_sha256": "543d6fbabe256106fbb85f0775cf27217b20f44dda4814866d8c7f9bc339b6dc",
+  "reference_frames": [
+    475,
+    479,
+    483,
+    487
+  ],
+  "native_evidence": "renders/v01_r06/frames/frame_000483.png",
+  "source_findings": [
+    "Eight glass primitives are open curved sheets; boundary edges prove they are not closed solid panes.",
+    "Original glass baseColor(.20,.22,.23) and refractive transmission1 contribute dark tint.",
+    "Broad opaque inner lining triangles cross side/rear window areas, preventing actual see-through even if glass is brightened.",
+    "Seats, dashboard, steering and cargo already exist; no new cabin parts are needed for this correction."
+  ],
+  "glass_geometry": [
+    {
+      "object": "door_FL_body",
+      "material": "interior",
+      "vertices": 419,
+      "triangles": 578,
+      "bbox": [
+        [
+          0.6204135454391893,
+          -1.2956961010774797,
+          0.24609896232995815
+        ],
+        [
+          0.7521498270091107,
+          -0.39964438330324237,
+          1.7809020281883963
+        ]
+      ],
+      "merged_vertices": 368,
+      "edge_face_count": {
+        "1": 158,
+        "2": 788
+      },
+      "enclosed_volume_m3": 0.15130788591059233
+    },
+    {
+      "object": "glass_door_L",
+      "material": "glass",
+      "vertices": 28,
+      "triangles": 36,
+      "bbox": [
+        [
+          0.6772812911595147,
+          -1.00152949620349,
+          1.0821697889783506
+        ],
+        [
+          0.7326546933328126,
+          -0.4664379926115592,
+          1.7036358536264773
+        ]
+      ],
+      "merged_vertices": 28,
+      "edge_face_count": {
+        "1": 18,
+        "2": 45
+      },
+      "enclosed_volume_m3": 0.059434591506085314
+    },
+    {
+      "object": "door_FR_body",
+      "material": "interior",
+      "vertices": 419,
+      "triangles": 578,
+      "bbox": [
+        [
+          -0.7521532439494674,
+          -1.295696279891414,
+          0.24609896232995815
+        ],
+        [
+          -0.6204169623795459,
+          -0.3996445621171767,
+          1.7809020281883963
+        ]
+      ],
+      "merged_vertices": 368,
+      "edge_face_count": {
+        "1": 158,
+        "2": 788
+      },
+      "enclosed_volume_m3": 0.1513160355287523
+    },
+    {
+      "object": "glass_door_R",
+      "material": "glass",
+      "vertices": 28,
+      "triangles": 36,
+      "bbox": [
+        [
+          -0.73265724600582,
+          -1.0015294813023288,
+          1.0821697889783506
+        ],
+        [
+          -0.6772838438325222,
+          -0.466437977710398,
+          1.7036358536264773
+        ]
+      ],
+      "merged_vertices": 28,
+      "edge_face_count": {
+        "1": 18,
+        "2": 45
+      },
+      "enclosed_volume_m3": 0.05943272192261503
+    },
+    {
+      "object": "door_slide_L_body",
+      "material": "interior",
+      "vertices": 192,
+      "triangles": 280,
+      "bbox": [
+        [
+          0.6476059399514951,
+          -0.361212682960202,
+          0.24653791486771287
+        ],
+        [
+          0.7207718804666461,
+          0.5008852305390137,
+          1.7802483787383312
+        ]
+      ],
+      "merged_vertices": 189,
+      "edge_face_count": {
+        "1": 98,
+        "2": 371
+      },
+      "enclosed_volume_m3": 0.2098260497498106
+    },
+    {
+      "object": "glass_slide_L",
+      "material": "glass",
+      "vertices": 42,
+      "triangles": 60,
+      "bbox": [
+        [
+          0.6841476464202785,
+          -0.25253324768408414,
+          1.0852595780704313
+        ],
+        [
+          0.7332368000946632,
+          0.39751349947317716,
+          1.7003682077960578
+        ]
+      ],
+      "merged_vertices": 42,
+      "edge_face_count": {
+        "1": 22,
+        "2": 79
+      },
+      "enclosed_volume_m3": 0.10888509980913243
+    },
+    {
+      "object": "door_slide_R_body",
+      "material": "interior",
+      "vertices": 192,
+      "triangles": 280,
+      "bbox": [
+        [
+          -0.7207754166162923,
+          -0.361212682960202,
+          0.24653791486771287
+        ],
+        [
+          -0.6476094761011413,
+          0.5008852305390137,
+          1.7802483787383312
+        ]
+      ],
+      "merged_vertices": 189,
+      "edge_face_count": {
+        "1": 98,
+        "2": 371
+      },
+      "enclosed_volume_m3": 0.20982596671870266
+    },
+    {
+      "object": "glass_slide_R",
+      "material": "glass",
+      "vertices": 42,
+      "triangles": 60,
+      "bbox": [
+        [
+          -0.7332441211392526,
+          -0.25253324768408414,
+          1.0852595780704313
+        ],
+        [
+          -0.6841549674648679,
+          0.39751349947317716,
+          1.7003682077960578
+        ]
+      ],
+      "merged_vertices": 42,
+      "edge_face_count": {
+        "1": 22,
+        "2": 79
+      },
+      "enclosed_volume_m3": 0.10888055140302945
+    },
+    {
+      "object": "glass_quarter_L",
+      "material": "glass",
+      "vertices": 48,
+      "triangles": 70,
+      "bbox": [
+        [
+          0.6861286616044882,
+          0.637507864621778,
+          1.0852928736066383
+        ],
+        [
+          0.7338449056660336,
+          1.42750304064403,
+          1.7003547346287804
+        ]
+      ],
+      "merged_vertices": 48,
+      "edge_face_count": {
+        "1": 24,
+        "2": 93
+      },
+      "enclosed_volume_m3": 0.13193537911535486
+    },
+    {
+      "object": "glass_quarter_R",
+      "material": "glass",
+      "vertices": 48,
+      "triangles": 70,
+      "bbox": [
+        [
+          -0.7338493656876738,
+          0.637507864621778,
+          1.0852928736066383
+        ],
+        [
+          -0.6861331216261284,
+          1.42750304064403,
+          1.7003547346287804
+        ]
+      ],
+      "merged_vertices": 48,
+      "edge_face_count": {
+        "1": 24,
+        "2": 93
+      },
+      "enclosed_volume_m3": 0.13193464106198113
+    },
+    {
+      "object": "glass_windscreen",
+      "material": "glass",
+      "vertices": 77,
+      "triangles": 120,
+      "bbox": [
+        [
+          -0.5968713270925562,
+          -1.1982088305673888,
+          1.062349114965526
+        ],
+        [
+          0.5968678207452324,
+          -0.7186666511400075,
+          1.7326038174778446
+        ]
+      ],
+      "merged_vertices": 77,
+      "edge_face_count": {
+        "1": 32,
+        "2": 164
+      },
+      "enclosed_volume_m3": 0.5016123541509383
+    },
+    {
+      "object": "interior",
+      "material": "seat",
+      "vertices": 1536,
+      "triangles": 1728,
+      "bbox": [
+        [
+          -0.660017475205214,
+          -1.3478258848190308,
+          0.6699806643333821
+        ],
+        [
+          0.6600139688578902,
+          0.3624484387832969,
+          1.462972750398577
+        ]
+      ],
+      "merged_vertices": 896,
+      "edge_face_count": {
+        "2": 2592
+      },
+      "enclosed_volume_m3": 0.25815509280859206
+    },
+    {
+      "object": "interior",
+      "material": "interior",
+      "vertices": 362,
+      "triangles": 362,
+      "bbox": [
+        [
+          -0.6800275983840113,
+          -1.3374570028081996,
+          0.42003603480913415
+        ],
+        [
+          0.6800240920366875,
+          1.6325000524520874,
+          1.7999159381979135
+        ]
+      ],
+      "merged_vertices": 198,
+      "edge_face_count": {
+        "1": 10,
+        "2": 538
+      },
+      "enclosed_volume_m3": 0.5400491305208462
+    },
+    {
+      "object": "interior",
+      "material": "cardboard",
+      "vertices": 144,
+      "triangles": 132,
+      "bbox": [
+        [
+          -0.5499617977218297,
+          0.8181789941804019,
+          0.4089395119554375
+        ],
+        [
+          0.5250365925063677,
+          1.4525908540536294,
+          0.9876413697967867
+        ]
+      ],
+      "merged_vertices": 72,
+      "edge_face_count": {
+        "2": 198
+      },
+      "enclosed_volume_m3": 0.14389346286838692
+    },
+    {
+      "object": "steering_wheel_mesh",
+      "material": "seat",
+      "vertices": 576,
+      "triangles": 576,
+      "bbox": [
+        [
+          -0.5260017611606843,
+          -1.1041244074309637,
+          0.9167964859796673
+        ],
+        [
+          -0.1340017714126832,
+          -0.8784998133476682,
+          1.2255249925760268
+        ]
+      ],
+      "merged_vertices": 288,
+      "edge_face_count": {
+        "2": 864
+      },
+      "enclosed_volume_m3": 0.0007949385771876729
+    },
+    {
+      "object": "steering_wheel_mesh",
+      "material": "interior",
+      "vertices": 168,
+      "triangles": 144,
+      "bbox": [
+        [
+          -0.49499300315943856,
+          -1.1085217185931104,
+          1.0476050853224625
+        ],
+        [
+          -0.16501052941392896,
+          -0.9790355550868068,
+          1.2151529994054624
+        ]
+      ],
+      "merged_vertices": 80,
+      "edge_face_count": {
+        "2": 216
+      },
+      "enclosed_volume_m3": 0.0006302781091522651
+    },
+    {
+      "object": "glass_rear",
+      "material": "glass",
+      "vertices": 54,
+      "triangles": 80,
+      "bbox": [
+        [
+          -0.5061578166023887,
+          1.6447579560253798,
+          1.1350160906069788
+        ],
+        [
+          0.5061543102550649,
+          1.6651105873170078,
+          1.6902200130493774
+        ]
+      ],
+      "merged_vertices": 54,
+      "edge_face_count": {
+        "1": 26,
+        "2": 107
+      },
+      "enclosed_volume_m3": 0.31515191956107097
+    },
+    {
+      "object": "tailgate_body",
+      "material": "interior",
+      "vertices": 366,
+      "triangles": 486,
+      "bbox": [
+        [
+          -0.6022452177441721,
+          1.611797111687867,
+          0.49062964320182806
+        ],
+        [
+          0.6022419498154273,
+          1.6811423128269034,
+          1.8209775388240814
+        ]
+      ],
+      "merged_vertices": 343,
+      "edge_face_count": {
+        "1": 200,
+        "2": 629
+      },
+      "enclosed_volume_m3": 0.5081699228034369
+    }
+  ],
+  "aperture_changes": [
+    {
+      "primitive_face": 353,
+      "wall": "right",
+      "removed_area": 0.37186874265064196,
+      "pieces": 38
+    },
+    {
+      "primitive_face": 354,
+      "wall": "right",
+      "removed_area": 0.7108474861398971,
+      "pieces": 66
+    },
+    {
+      "primitive_face": 356,
+      "wall": "left",
+      "removed_area": 0.5050433773843845,
+      "pieces": 60
+    },
+    {
+      "primitive_face": 357,
+      "wall": "left",
+      "removed_area": 0.5776728485384286,
+      "pieces": 41
+    },
+    {
+      "primitive_face": 358,
+      "wall": "rear",
+      "removed_area": 0.0903092169281321,
+      "pieces": 10
+    },
+    {
+      "primitive_face": 359,
+      "wall": "rear",
+      "removed_area": 0.46530173519555496,
+      "pieces": 19
+    }
+  ],
+  "total_removed_inner_lining_area_m2": 2.721043406837039,
+  "part_changes": "Only six source interior-material triangles are clipped at the original glazing outlines; all other source faces/materials/transforms preserved.",
+  "new_assets": 0,
+  "new_interior_parts": 0,
+  "ray_model": "Exact source triangles, grounded native van transform and actual R06 camera; straight visibility rays before shader refraction.",
+  "ray_results": [
+    {
+      "native_reference_pixels": [
+        110,
+        630
+      ],
+      "before": [
+        {
+          "object": "glass_slide_L",
+          "material": "glass",
+          "distance_m": 9.848279
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.876241
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 10.768986
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.080329
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.356227
+        },
+        {
+          "object": "body",
+          "material": "paint_body",
+          "distance_m": 11.379948
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_slide_L",
+          "material": "glass",
+          "distance_m": 9.848279
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 10.768986
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.080329
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.356227
+        },
+        {
+          "object": "body",
+          "material": "paint_body",
+          "distance_m": 11.379948
+        }
+      ]
+    },
+    {
+      "native_reference_pixels": [
+        210,
+        630
+      ],
+      "before": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.637492
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.665866
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.114325
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "interior",
+          "distance_m": 11.115677
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "paint_body",
+          "distance_m": 11.139251
+        },
+        {
+          "object": "glass_slide_R",
+          "material": "trim_gloss",
+          "distance_m": 11.143465
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.637492
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.114325
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "interior",
+          "distance_m": 11.115677
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "paint_body",
+          "distance_m": 11.139251
+        },
+        {
+          "object": "glass_slide_R",
+          "material": "trim_gloss",
+          "distance_m": 11.143465
+        }
+      ]
+    },
+    {
+      "native_reference_pixels": [
+        300,
+        630
+      ],
+      "before": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.503593
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.532356
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 10.960808
+        },
+        {
+          "object": "glass_quarter_R",
+          "material": "glass",
+          "distance_m": 10.990472
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.503593
+        },
+        {
+          "object": "glass_quarter_R",
+          "material": "glass",
+          "distance_m": 10.990472
+        }
+      ]
+    },
+    {
+      "native_reference_pixels": [
+        110,
+        660
+      ],
+      "before": [
+        {
+          "object": "glass_slide_L",
+          "material": "glass",
+          "distance_m": 9.836518
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.885824
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 10.811785
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.153052
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.216923
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.234687
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.367245
+        },
+        {
+          "object": "body",
+          "material": "panel_gap",
+          "distance_m": 11.382904
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_slide_L",
+          "material": "glass",
+          "distance_m": 9.836518
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 10.811785
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.153052
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.216923
+        },
+        {
+          "object": "interior",
+          "material": "seat",
+          "distance_m": 11.234687
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.367245
+        },
+        {
+          "object": "body",
+          "material": "panel_gap",
+          "distance_m": 11.382904
+        },
+        {
+          "object": "door_FR_body",
+          "material": "panel_gap",
+          "distance_m": 11.394059
+        }
+      ]
+    },
+    {
+      "native_reference_pixels": [
+        215,
+        660
+      ],
+      "before": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.615935
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.664872
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.113184
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "interior",
+          "distance_m": 11.138177
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "paint_body",
+          "distance_m": 11.161743
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.615935
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 11.113184
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "interior",
+          "distance_m": 11.138177
+        },
+        {
+          "object": "door_slide_R_body",
+          "material": "paint_body",
+          "distance_m": 11.161743
+        }
+      ]
+    },
+    {
+      "native_reference_pixels": [
+        310,
+        660
+      ],
+      "before": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.479094
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 9.5277
+        },
+        {
+          "object": "interior",
+          "material": "interior",
+          "distance_m": 10.955455
+        },
+        {
+          "object": "glass_quarter_R",
+          "material": "glass",
+          "distance_m": 11.008073
+        }
+      ],
+      "after": [
+        {
+          "object": "glass_quarter_L",
+          "material": "glass",
+          "distance_m": 9.479094
+        },
+        {
+          "object": "glass_quarter_R",
+          "material": "glass",
+          "distance_m": 11.008073
+        }
+      ]
+    }
+  ],
+  "shader_candidate": {
+    "kind": "Transparent plus dielectric reflection for open thin sheets",
+    "ior": 1.45,
+    "transparent_tint": [
+      0.95,
+      0.96,
+      0.965,
+      1.0
+    ],
+    "reflection_roughness": 0.035,
+    "backface_eta_compensated": true,
+    "face_on_reflectance": 0.033735943356934604
+  },
+  "root_integration": "from .van_glass_refinement import refine_scene_vans\nreceipt['van_glazing'] = refine_scene_vans(frame)\n# Run after common.build_location creates the city and its van, before rendering.",
+  "pending": [
+    "Actual GitHub F479/F483 view-through and exposed seat/trim color",
+    "Continuous van motion475..487 and distant S23 view",
+    "No quality pass from numeric geometry or successful import alone"
+  ]
+}

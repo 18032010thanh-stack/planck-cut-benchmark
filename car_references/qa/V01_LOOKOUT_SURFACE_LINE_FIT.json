@@ -1,0 +1,259 @@
+{
+  "schema": "S01_S03_NATIVE_GROUND_LINE_PROJECTION",
+  "status": "NUMERICAL_CANDIDATE_NO_VISUAL_PASS",
+  "ground_plane_z": 0,
+  "native_paint_z": 0.0013,
+  "reference_texture": false,
+  "model": "Fixed3D paint and concrete joint lines, original camera unchanged",
+  "observations": [
+    {
+      "shot": 1,
+      "line": "joint",
+      "observed_pixel": [
+        0,
+        1745
+      ],
+      "world_m": [
+        0.7351663228906617,
+        -0.8770192716904781,
+        0.0
+      ],
+      "projected_pixel": [
+        -2.2737367544323206e-13,
+        1745.0000000000002
+      ],
+      "residual_px": 3.2155493553843715e-13
+    },
+    {
+      "shot": 1,
+      "line": "joint",
+      "observed_pixel": [
+        1080,
+        1870
+      ],
+      "world_m": [
+        1.0588047642736158,
+        0.4669362077019845,
+        0.0
+      ],
+      "projected_pixel": [
+        1080.0000000000002,
+        1870.0
+      ],
+      "residual_px": 2.2737367544323206e-13
+    },
+    {
+      "shot": 1,
+      "line": "paint",
+      "observed_pixel": [
+        149,
+        1620
+      ],
+      "world_m": [
+        0.2885307885221775,
+        -0.7624624897816338,
+        0.0
+      ],
+      "projected_pixel": [
+        148.99999999999983,
+        1620.0
+      ],
+      "residual_px": 1.7053025658242404e-13
+    },
+    {
+      "shot": 1,
+      "line": "paint",
+      "observed_pixel": [
+        188,
+        1715
+      ],
+      "world_m": [
+        0.6351933444545081,
+        -0.6462014399412911,
+        0.0
+      ],
+      "projected_pixel": [
+        187.99999999999994,
+        1714.9999999999998
+      ],
+      "residual_px": 2.3437142008433856e-13
+    },
+    {
+      "shot": 3,
+      "line": "joint",
+      "observed_pixel": [
+        507,
+        1580
+      ],
+      "world_m": [
+        -0.49743178809849065,
+        -1.928932404437952,
+        0.0
+      ],
+      "projected_pixel": [
+        506.99999999999994,
+        1579.9999999999998
+      ],
+      "residual_px": 2.3437142008433856e-13
+    },
+    {
+      "shot": 3,
+      "line": "joint",
+      "observed_pixel": [
+        800,
+        1919
+      ],
+      "world_m": [
+        -1.886772305352221,
+        -2.5952335673980786,
+        0.0
+      ],
+      "projected_pixel": [
+        800.0000000000001,
+        1919.0
+      ],
+      "residual_px": 1.1368683772161603e-13
+    },
+    {
+      "shot": 3,
+      "line": "paint",
+      "observed_pixel": [
+        130,
+        1910
+      ],
+      "world_m": [
+        -2.0205064592100705,
+        -2.0071681672430928,
+        0.0
+      ],
+      "projected_pixel": [
+        130.0000000000001,
+        1910.0
+      ],
+      "residual_px": 1.1368683772161603e-13
+    },
+    {
+      "shot": 3,
+      "line": "paint",
+      "observed_pixel": [
+        1080,
+        1690
+      ],
+      "world_m": [
+        -1.0004677117017606,
+        -2.8546729866344482,
+        0.0
+      ],
+      "projected_pixel": [
+        1079.9999999999998,
+        1690.0
+      ],
+      "residual_px": 2.2737367544323206e-13
+    }
+  ],
+  "max_anchor_residual_px": 3.2155493553843715e-13,
+  "inferred": [
+    "paint width.095m",
+    "slab parallel spacing2.8m",
+    "unseen line continuation finite8/13m"
+  ],
+  "independent_review_fix": "Clip both joint lip and central slit to finite terrace. Previous13m strips overran S03 edge6m and floated0.2\u20130.3m above the apron.",
+  "clipped_strips": [
+    {
+      "shot": 1,
+      "line": "paint",
+      "offset_m": 0,
+      "actual_length_m": 8.0,
+      "corner_depths_m": [
+        7.045345987436038,
+        7.074088498048363,
+        -0.5797151665393292,
+        -0.5509726559270033
+      ]
+    },
+    {
+      "shot": 1,
+      "line": "joint",
+      "offset_m": -2.8,
+      "actual_length_m": 13.0,
+      "corner_depths_m": [
+        1.7139520816695464,
+        1.7197617881714975,
+        -1.534104820549481,
+        -1.5282951140475307
+      ]
+    },
+    {
+      "shot": 1,
+      "line": "joint",
+      "offset_m": 0,
+      "actual_length_m": 13.0,
+      "corner_depths_m": [
+        4.425148449246424,
+        4.430958155748375,
+        1.1770915470273962,
+        1.1829012535293468
+      ]
+    },
+    {
+      "shot": 1,
+      "line": "joint",
+      "offset_m": 2.8,
+      "actual_length_m": 13.0,
+      "corner_depths_m": [
+        7.136344816823301,
+        7.142154523325252,
+        3.8882879146042737,
+        3.8940976211062237
+      ]
+    },
+    {
+      "shot": 3,
+      "line": "paint",
+      "offset_m": 0,
+      "actual_length_m": 8.0,
+      "corner_depths_m": [
+        -0.22973071341705886,
+        -0.15232896243406857,
+        4.408709329842605,
+        4.4861110808255935
+      ]
+    },
+    {
+      "shot": 3,
+      "line": "joint",
+      "offset_m": -2.8,
+      "actual_length_m": 10.596233949237035,
+      "corner_depths_m": [
+        5.97887776955779,
+        5.98,
+        -4.430360219921346,
+        -4.429237989479136
+      ]
+    },
+    {
+      "shot": 3,
+      "line": "joint",
+      "offset_m": 0,
+      "actual_length_m": 10.063118305495165,
+      "corner_depths_m": [
+        5.97887776955779,
+        5.98,
+        -3.906652680222954,
+        -3.9055304497807435
+      ]
+    },
+    {
+      "shot": 3,
+      "line": "joint",
+      "offset_m": 2.8,
+      "actual_length_m": 9.530002661753294,
+      "corner_depths_m": [
+        5.97887776955779,
+        5.98,
+        -3.3829451405245625,
+        -3.3818229100823514
+      ]
+    }
+  ]
+}

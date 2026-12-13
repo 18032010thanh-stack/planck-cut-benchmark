@@ -1,0 +1,177 @@
+{
+  "status": "OBSERVATIONS_AND_BOUNDED_CANDIDATES_ONLY_NO_VISUAL_OR_MOTION_PASS",
+  "scope": "Read-only Video1 S08 camera, sky, motion blur and incoming transition; no production-code edits, no local Blender.",
+  "source_ref": "sediment://file_000000009ab8820bb0dbb42ddb67a945",
+  "source_format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frame_numbering": "zero-based"
+  },
+  "inspection": {
+    "method": "video-understanding video_view; sparse6fps across144..185, dense24fps143..152 after observed ambiguity, exact185 endpoint. No new local contact sheet.",
+    "unique_source_frames_viewed": [
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      185
+    ],
+    "native_frames_compared": [
+      "renders/v01_r06b/frames/frame_000150.png",
+      "renders/v01_r06b/frames/frame_000166.png"
+    ],
+    "additional_numeric_source": "Existing exact research/video1/frames/F0166.png; appearance-only ROI summaries, never a production texture."
+  },
+  "transition": {
+    "classification": "Outgoing S07 phone/lookout crossfade with moving incoming S08; F150 smear contains explicit ghost imagery, not merely camera shutter blur.",
+    "evidence_by_frame": {
+      "143": "Outgoing phone/UI clear, full handset outline and hand remain; incoming road is not yet a distinct visible layer.",
+      "144": "First weak incoming road/cloud blend; phone still dominates.",
+      "145": "Warm incoming clouds/road become clear; strong outgoing handset borders and UI remain.",
+      "146": "Outgoing handset borders, Capture item and skyline remain substantially visible under incoming scene.",
+      "147": "Outgoing phone silhouettes, app remnants and left outgoing-car fragment are explicit.",
+      "148": "Residual phone border and doubled skyline are still obvious.",
+      "149": "Phone/car fragments and skyline ghost diminish but remain recognizable.",
+      "150": "Faint outgoing silhouette/skyline remnants explain the apparent car/background smear.",
+      "151": "Nearly clear incoming scene, with only weak outgoing residual.",
+      "152": "First inspected clean incoming frame; no identifiable phone silhouette."
+    },
+    "first_clean_inspected_frame": 152,
+    "candidate_incoming_s08_alpha": {
+      "143": 0.0,
+      "144": 0.1,
+      "145": 0.24,
+      "146": 0.43,
+      "147": 0.64,
+      "148": 0.8,
+      "149": 0.9,
+      "150": 0.96,
+      "151": 0.99
+    },
+    "after_range_alpha": 1.0,
+    "after_range_starts_frame": 152,
+    "candidate_status": "CANDIDATE_VISUAL_ESTIMATE_NOT_RECOVERED_AUTHOR_ALPHA",
+    "limits": "Weights are an initial visual fit to outgoing outlines, not measured original compositor settings. Layer brightness and overlapping geometry make apparent opacity spatially nonuniform.",
+    "implementation_recommendation": "Extend existing same-absolute-frame two-scene native composite through151. Continue both motions at their real absolute frame; apply the title once. Do not replace the residual by blurring or freezing one scene."
+  },
+  "motion": {
+    "observed": "Across152..184 the grille/headlamp rings/body silhouette remain readable while near-road texture stretches along travel. Car, road and camera progress continuously; no evidence that held character drawings cause the full-frame ghosting.",
+    "author_method": "Unknown from final compressed footage; visible travel streaks support native tracking-camera blur, but original shutter is not recoverable from this inspection.",
+    "native_shutter_candidate_frames": 0.35,
+    "native_shutter_candidate_seconds": 0.014583333333333332,
+    "recommendation": "Retain current .35-frame centered shutter for first continuous proof. Do not increase it to reproduce F150 crossfade ghosts. Judge clean152..180 road streaks and tracked-car readability separately.",
+    "ending": "F184 starts darkening and F185 is clearly darker while title stays bright; preserve the existing endpoint fade rather than reading this as a sky-light change."
+  },
+  "sky": {
+    "observed_clear_sky": "Muted teal/blue-green upper and middle gaps, grading gently toward pale warm yellow near the low left horizon. Clear regions remain visible between clouds.",
+    "observed_clouds": "Peach/orange sunlit irregular cloud shapes; a prominent bright mass at upper/middle left, with thinner streaks and smaller patches extending right. No heavy dark cloud lid across the top.",
+    "cloud_motion": "Cloud patterns drift with the camera/angle over the short shot. No independent time-lapse or rapid weather evolution is established.",
+    "sun_disc": "No hard-edged solar disc observed in inspected143..185 frames. A broad diffuse bright low-left glow is visible instead.",
+    "native_r06b_mismatch": [
+      "White circular emissive orb visible left inB150/B166, with a strong bright rail spot; source has no corresponding hard orb.",
+      "Native sky changes abruptly from dark teal near the top to a broad ochre/brown field, and most clouds inherit that same hue.",
+      "Source warm cloud is substantially brighter than native, while clear areas retain more green/blue."
+    ],
+    "bounded_repair_recommendation": [
+      "Remove or hide the explicit S08 camera-visible solar mesh; retain independently justified directional sunlight. Check the unsupported sharp reflected rail spot as well.",
+      "Use the licensed sky cloud structure with separate clear-sky and warm-cloud color treatment. A grayscale cloud factor multiplying one height-gradient color cannot preserve distinct orange clouds against teal clear sky.",
+      "Keep a soft broad warm glow low-left, a gradual vertical color change, and the large warm cloud mass toward the left. Avoid a hard horizontal color band.",
+      "Keep the sky fixed in world space during the short shot so camera motion supplies its observed drift; no new cloud animation system is required."
+    ],
+    "roi_note": "8-bit display-referred medians below describe same-frame appearance, not linear world shader values or recovered HDR radiance.",
+    "f166_roi_comparison": {
+      "upper_clear_teal": {
+        "native_reference_box": [
+          600,
+          80,
+          950,
+          220
+        ],
+        "source_median": [
+          69.0,
+          89.0,
+          93.0
+        ],
+        "R06B_median": [
+          57.0,
+          94.0,
+          95.0
+        ]
+      },
+      "right_middle_sky": {
+        "native_reference_box": [
+          650,
+          410,
+          1000,
+          570
+        ],
+        "source_median": [
+          160.0,
+          157.0,
+          131.0
+        ],
+        "R06B_median": [
+          182.0,
+          145.0,
+          98.0
+        ]
+      },
+      "left_warm_cloud": {
+        "native_reference_box": [
+          110,
+          440,
+          280,
+          590
+        ],
+        "source_median": [
+          253.0,
+          208.0,
+          138.0
+        ],
+        "R06B_median": [
+          184.0,
+          149.0,
+          103.0
+        ]
+      },
+      "lower_left_glow": {
+        "native_reference_box": [
+          320,
+          650,
+          480,
+          760
+        ],
+        "source_median": [
+          253.0,
+          238.0,
+          176.0
+        ],
+        "R06B_median": [
+          215.0,
+          170.0,
+          124.0
+        ]
+      }
+    }
+  },
+  "smallest_followup_native_proof": {
+    "transition": "143..152 contiguous frames; compare outgoing handset/skyline decay, then152 clean boundary.",
+    "sky": "F150/F166 stills, keeping current camera and shutter unchanged while sky changes.",
+    "motion": "152..180 actual-speed strip after transition fix; missing final actors excluded."
+  }
+}

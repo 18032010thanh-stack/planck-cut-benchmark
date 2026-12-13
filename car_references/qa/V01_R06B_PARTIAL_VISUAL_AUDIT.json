@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "source_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+  "run_id": 49143039566,
+  "run_attempt": 1,
+  "qa_phase": "VIDEO01_ENVIRONMENT_GRAPHICS",
+  "status": "FAIL",
+  "reviewed_frames": [
+    0,
+    52,
+    69,
+    82,
+    101,
+    114,
+    150,
+    166,
+    181,
+    210,
+    258,
+    270,
+    300,
+    309,
+    329,
+    410,
+    438,
+    466,
+    483,
+    515,
+    522,
+    530,
+    560,
+    572,
+    598,
+    606
+  ],
+  "excluded_from_environment_scoring": [
+    "Final character drawings/animation",
+    "Source dialogue subtitles over characters"
+  ],
+  "issues": [
+    {
+      "severity": "critical",
+      "root_group": "vehicle_front_geometry",
+      "frames": [
+        52,
+        69,
+        101,
+        150,
+        166,
+        270
+      ],
+      "observed": "Broad nonlinear intake deformation folds original source triangles; inherited and independently transported normals also break continuity. Actual bumper is pinched/wrinkled.",
+      "next_step": "Isolated restored-source front at0f9cc5c/run49145942010 successfully rendered69/101/270; folds removed and baseline usable, residual mouth shape differs. See independent visual and technical QA."
+    },
+    {
+      "severity": "major",
+      "root_group": "opening_context_and_atmosphere",
+      "frames": [
+        0
+      ],
+      "observed": "Flat ground hides descending lower city, native sky lacks strong warm left atmosphere, source construction/tower detail differs.",
+      "next_step": "Pending C finite terrace, lower city, clipped ground marks and scoped native haze/sky/sun."
+    },
+    {
+      "severity": "major",
+      "root_group": "low_lookout_context",
+      "frames": [
+        52,
+        69
+      ],
+      "observed": "Utility pole, transformer cluster, curb/barrier and broad foliage differ; finite view lacks source depth.",
+      "next_step": "Pending C source-anchor repair and scoped geometry."
+    },
+    {
+      "severity": "major",
+      "root_group": "portrait_lookout_depth",
+      "frames": [
+        82,
+        114
+      ],
+      "observed": "Palm overlaps PARK backing, MILK discs overlap boards, ridge is much brighter and flatter than source.",
+      "next_step": "Pending C palm clearance, world soil/gullies, real sign-plane fit."
+    },
+    {
+      "severity": "major",
+      "root_group": "sunset_road_sky_and_transition",
+      "frames": [
+        150,
+        166,
+        181
+      ],
+      "observed": "Large ochre sky replaces teal clear sky behind bright orange clouds; unsupported white sun orb. Phone transition ends too early. Buildings are flat white boxes.",
+      "next_step": "Pending C separate clear/cloud shader, no visible disk,144..151 overlap, facade depth."
+    },
+    {
+      "severity": "major",
+      "root_group": "bridge_smoke",
+      "frames": [
+        258
+      ],
+      "observed": "Native wake is a narrow rising jet rather than broad low wheel-height billows.",
+      "next_step": "Pending C delayed two-rear-tire world-history volumes; continuous249..261 proof required."
+    },
+    {
+      "severity": "major",
+      "root_group": "neon_lights_ground",
+      "frames": [
+        270
+      ],
+      "observed": "Large blocky light patches and overtextured/neutral ground differ from small bokeh lights and warm roadway.",
+      "next_step": "Pending C smaller light surfaces, balanced DOF and scoped road/illumination."
+    },
+    {
+      "severity": "major",
+      "root_group": "coast_cloud_structure",
+      "frames": [
+        300,
+        309,
+        329
+      ],
+      "observed": "Sparse cloud-source color repair restores broad sunset/dusk hues but cloud structure is too soft/large at300/309 and nearly absent at329; horizon bands remain a candidate.",
+      "next_step": "C late cloud contrast repair candidate at329; early300/309 cloud layout remains unresolved."
+    },
+    {
+      "severity": "major",
+      "root_group": "body_shading_beyond_bumper",
+      "frames": [
+        0,
+        438
+      ],
+      "observed": "Door below mirror has a large triangular specular indentation, and body reflections show hard unexpected creases.",
+      "next_step": "C scoped source door crease-normal repair prepared; no roof or broad geometry correction."
+    },
+    {
+      "severity": "major",
+      "root_group": "mall_print",
+      "frames": [
+        210
+      ],
+      "observed": "Photographic six-person ad is represented by a provisional native layout; exact visual detail remains unresolved.",
+      "next_step": "C improves observed adult/child layering; no licensed matching photo accepted."
+    },
+    {
+      "severity": "review",
+      "root_group": "cabin_and_sale",
+      "frames": [
+        410,
+        438
+      ],
+      "observed": "Native shell/steering/cash anchors are present; actor absence excluded. Contact, final occlusion and full cabin light need later same-scene review.",
+      "next_step": "Keep environment anchor data; no character acceptance implied."
+    },
+    {
+      "severity": "major",
+      "root_group": "dirty_red_paint",
+      "frames": [
+        210
+      ],
+      "observed": "Broad creamy noise islands replace fine red dust/scratches.",
+      "next_step": "C multiscale bounded red wear shader, actual195/210/225 proof pending."
+    },
+    {
+      "severity": "major",
+      "root_group": "van_window_aperture",
+      "frames": [
+        483
+      ],
+      "observed": "Opaque source inner lining remains behind side/rear glass.",
+      "next_step": "C clips only triangles intersecting observed window apertures and refines thin glass; native proof pending."
+    },
+    {
+      "severity": "major",
+      "root_group": "city_far_context",
+      "frames": [
+        515,
+        522,
+        530,
+        606
+      ],
+      "observed": "Distant street is visibly empty and facade/tree silhouettes differ from reference.",
+      "next_step": "C adds fixed distant exterior context; near facade/tree style still needs scoped review."
+    },
+    {
+      "severity": "major",
+      "root_group": "s23_tire_smoke_method",
+      "frames": [
+        515,
+        522,
+        530
+      ],
+      "observed": "Large smooth gray blanket obscures road in place of thin textured white tire wake. Native render time375.935/535.436/750.518seconds respectively at720x1280/Cycles32/4CPU.",
+      "next_step": "Read-only root-cause analysis assigned; C leaves S23 wake unchanged, no claim of repair."
+    },
+    {
+      "severity": "major",
+      "root_group": "s24_dust_and_debris",
+      "frames": [
+        560,
+        572,
+        598,
+        606
+      ],
+      "observed": "Warm layered haze/visibility differs and oversized front fragment includes unwanted side headlamps and covers606plate.",
+      "next_step": "C bounded dust field and exactsourcehood+kidneyfragment pose candidates; actual572/598/606 and later continuous motion required."
+    },
+    {
+      "severity": "review",
+      "root_group": "loose_wheel_motion",
+      "frames": [
+        598,
+        606
+      ],
+      "observed": "Loosewheel598appears roughly50sourcepixels high and subsequent horizontal travel smaller. Sourceplate inversion during bounce is legitimate.",
+      "next_step": "Review contiguous motion before changing trajectory; do not repair valid sourceplate rotation."
+    }
+  ],
+  "not_claimed": [
+    "Similarity percentage",
+    "Motion pass from still images",
+    "Fullfilm review",
+    "Video1 environment approval",
+    "Video2 work"
+  ],
+  "evidence": "Same absolute reference frame, reference left and native GitHub Blender right; real PNGs verified against receipts",
+  "review_scope": "All recovered canary scenes inspected with actual paired frames; F28 is covered by neighboring opening views, not independently accepted."
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "V01_CLEAN_DOOR_NORMAL_CANDIDATE_NUMERIC_AUDIT",
+  "status": "CANDIDATE_PENDING_GITHUB_F0_F438",
+  "module_sha256": "318b7b21261229003e5f283053246f737e9420b2261bca54416b1e5368a827d9",
+  "frozen_vehicle_sha256": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+  "locked_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "diagnosis_path": "car_references/qa/V01_R06B_DOOR_NORMAL_DIAGNOSIS.json",
+  "diagnosis_sha256": "d51b7deb5a7e933746db13cdc0cf9caa818d16e64e027b418b1de6a574b20db0",
+  "source_part": "Object_12/door_4/GLTF_SceneRootNode/root/Sketchfab_model",
+  "panels": [
+    {
+      "label": "driver_door",
+      "bounds_car_m": [
+        [
+          0.7515288591384888,
+          -0.8398758769035339,
+          0.28503134846687317
+        ],
+        [
+          0.8657156825065613,
+          0.4960888624191284,
+          0.9266464710235596
+        ]
+      ],
+      "source_bound_max_error_m": 0.0,
+      "vertices": 161,
+      "triangles": 231,
+      "outer_faces": 97,
+      "source_outer_angle_p50_p90_max": [
+        5.000167134493405,
+        31.603730072504195,
+        57.358696079126915
+      ],
+      "candidate_outer_angle_p50_p90_max": [
+        2.412937901876279,
+        12.146128217981941,
+        29.418842428707368
+      ],
+      "normal_calculation": {
+        "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+        "crease_degrees": 35.0,
+        "faces": 231,
+        "smooth_fan_count": 241,
+        "smooth_edge_endpoint_pairs": 496,
+        "hard_edges_retained": 85,
+        "nonmanifold_edges_not_smoothed": 0,
+        "max_smooth_edge_normal_vector_gap": 0.0,
+        "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+        "opposed_corners": 0,
+        "corner_face_angle_p95_degrees": 23.63667280920922,
+        "geometry_topology_unchanged": true
+      },
+      "witness_source_triangle_18": {
+        "source_corner_angles_degrees": [
+          2.501760914610605,
+          1.7909017197246033,
+          31.778177439012893
+        ],
+        "candidate_corner_angles_degrees": [
+          2.7852908799909515,
+          1.481315516259697,
+          1.5912743949318644
+        ],
+        "candidate_normals": [
+          [
+            0.9992659264838336,
+            -0.0002887839287110678,
+            0.038308285947667234
+          ],
+          [
+            0.993649744717914,
+            -0.0016770855220445198,
+            0.11250498747245007
+          ],
+          [
+            0.9934548649138198,
+            -0.0068222768121090184,
+            0.11402143622215384
+          ]
+        ]
+      }
+    },
+    {
+      "label": "passenger_door",
+      "bounds_car_m": [
+        [
+          -0.8657849431037903,
+          -0.8400766253471375,
+          0.2853488028049469
+        ],
+        [
+          -0.7515287399291992,
+          0.4961434602737427,
+          0.9252496957778931
+        ]
+      ],
+      "source_bound_max_error_m": 0.0,
+      "vertices": 182,
+      "triangles": 229,
+      "outer_faces": 80,
+      "source_outer_angle_p50_p90_max": [
+        4.271205884518144,
+        32.65703873332231,
+        51.45383475436006
+      ],
+      "candidate_outer_angle_p50_p90_max": [
+        2.7788057094352325,
+        15.946610611468287,
+        37.94312991089424
+      ],
+      "normal_calculation": {
+        "method": "Connected crease-fan angle-weighted normals from actual source geometry",
+        "crease_degrees": 35.0,
+        "faces": 229,
+        "smooth_fan_count": 197,
+        "smooth_edge_endpoint_pairs": 536,
+        "hard_edges_retained": 61,
+        "nonmanifold_edges_not_smoothed": 0,
+        "max_smooth_edge_normal_vector_gap": 0.0,
+        "reported_normal_space": "Calculated target corner directions before native Blender encoding",
+        "opposed_corners": 0,
+        "corner_face_angle_p95_degrees": 27.782610995119448,
+        "geometry_topology_unchanged": true
+      }
+    }
+  ],
+  "selected_source_faces": 460,
+  "selected_source_loops": 1380,
+  "unselected_source_faces": 7657,
+  "unselected_corner_normal_targets_byte_identical": true,
+  "source_positions_topology_uv_materials_unmodified": true,
+  "non_clean_states_exact_noop": [
+    "dirty",
+    "repair"
+  ],
+  "runtime_preservation_checks": [
+    "all vertex positions",
+    "edge/loop/polygon topology",
+    "all UV layers",
+    "material slot identity and polygon material indices",
+    "polygon smoothing flags",
+    "object transform",
+    "all non-door corner-normal targets",
+    "bounded native re-encoding error outside doors",
+    "no unrelated sharp-edge changes"
+  ],
+  "native_normal_readback_verified": false,
+  "local_blender_executed": false,
+  "required_native_frames": [
+    0,
+    438
+  ],
+  "limits": [
+    "Pure source-geometry replay validates isolation and intended normals, not Blender import or image quality.",
+    "Original roof normals are deliberately untouched because global correction worsened the roof p90 in independent audit.",
+    "No shape changes or lighting adjustments are part of this helper."
+  ]
+}

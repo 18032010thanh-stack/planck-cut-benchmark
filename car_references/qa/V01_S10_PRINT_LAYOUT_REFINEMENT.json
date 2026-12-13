@@ -1,0 +1,302 @@
+{
+  "status": "NATIVE_GROUP_LAYOUT_REFINED_PHOTOGRAPHIC_ASSET_UNRESOLVED",
+  "scope": "S10 fixed-world printed mall advertising only. No final video actors, new camera, architecture, signage or interaction changes.",
+  "reference": {
+    "frame_zero_based": 210,
+    "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "analysis_only_crop": "research/video1/s10_fit/PHOTO_AD_LAYOUT_REFERENCE.jpg",
+    "reference_pixels_used_in_production": false,
+    "observations": "Two broad adult head-and-shoulder portraits at left; blue-clothed father and taller pale-clothed mother behind two smaller children at right. Source yellow title obscures most lower anatomy.",
+    "ambiguous_detail": "A tiny form between the left portraits is not reliably identifiable; no additional person was invented."
+  },
+  "prior_search_record": "car_references/qa/V01_S10_PHOTO_AD_SEARCH.json",
+  "bounded_new_visual_search": {
+    "method": "Image search for a modern pale-background family of four, followed by primary provenance/license checks for promising visible matches; no repeat of prior HTTP403 or Skalgubbar path.",
+    "candidate_limit": 3,
+    "qualified_assets": 0,
+    "new_image_downloads": 0,
+    "new_assets_in_production": 0,
+    "candidates": [
+      {
+        "name": "Family-four pale-background stock image reposted by Centro Integral de Terapias",
+        "page": "https://www.centrointegraldeterapias.cl/",
+        "image_source_hint": "Filename identifies Vecteezy family portrait 56608910.",
+        "preview_viewed": true,
+        "original_creator_or_license_verified": false,
+        "decision": "NOT_QUALIFIED",
+        "reason": "No verified primary CC0/CC-BY or public raw-asset redistribution grant; origin and possible generated-image status were not established."
+      },
+      {
+        "name": "Smiling Family Portrait cutout",
+        "page": "https://wallpapers.com/png/smiling-family-portrait-ob6fp0z07afsljjb.html",
+        "primary_terms": "https://wallpapers.com/terms",
+        "preview_viewed": true,
+        "primary_page_and_terms_read": true,
+        "original_creator_or_license_verified": false,
+        "decision": "NOT_QUALIFIED",
+        "reason": "Free download/attribution labels coexist with personal-use language, and original photographic provenance plus a clear public-repository asset redistribution grant were not established. No broader rights were assumed."
+      },
+      {
+        "name": "Bartek Wyrobek modern family portrait",
+        "page": "https://www.bartekwyrobek.pl/",
+        "preview_viewed": true,
+        "original_creator_or_license_verified": false,
+        "decision": "NOT_QUALIFIED",
+        "reason": "Photographer portfolio with no verified open redistribution grant; outdoor arrangement also differs from the observed pale studio advertisement."
+      }
+    ],
+    "conclusion": "No candidate satisfied both visual composition and source-asset redistribution requirements; search stopped at the authorized bound."
+  },
+  "authorized_fallback": {
+    "file": "car_references/video01/location_mall_context.py",
+    "sha256_before": "c3bc5da9186500dcad5373f8312af8a1b17ade9d90e7f95b00f4fbba6b27b48b",
+    "sha256_after": "bb49376393175f786cf3be1dc6e1b01cd9990d1c68c261822e5ae3dbc247db54",
+    "changed_functions": [
+      "_provisional_print_layout"
+    ],
+    "other_change": "build_mall_context poster_gap receipt wording updated; existing API and poster_status preserved.",
+    "changes": [
+      "Left figures are broader portrait clothing masses, not identical full-height standing silhouettes.",
+      "Right adults have distinct seated/leaning clothing shapes and rear-layer arms; child bodies are narrower and layered in front.",
+      "Observed six head centres and relative head dimensions are retained. Mother shoulder is higher, children shoulders lower; no full lower limbs invented behind the source title.",
+      "Blue father shirt, pale undershirt, teal child shirt, pale child/mother tones and broad hair/face planes replace six interchangeable color cutouts.",
+      "Printed surfaces do not cast geometric cutout shadows. They remain fixed-world facade meshes, not camera billboards."
+    ],
+    "no_ai_images": true,
+    "no_reference_textures": true,
+    "photographic_quality_claim": false
+  },
+  "numeric_checks": {
+    "scope": "Pure Python geometry/anchoring checks only; no local Blender execution or visual-pass claim",
+    "source_sha256_after": "bb49376393175f786cf3be1dc6e1b01cd9990d1c68c261822e5ae3dbc247db54",
+    "shape_count": 45,
+    "roles": [
+      {
+        "role": "portrait_male",
+        "group": "left_portraits",
+        "name": "S10 provisional printed portrait_male clothing mass",
+        "source_head_center_pixels": [
+          382,
+          244
+        ],
+        "source_head_width_height_pixels": [
+          28,
+          39
+        ],
+        "source_shoulder_y_candidate": 270,
+        "shoulder_width_candidate_pixels": 61,
+        "body_bbox_pixels": [
+          343,
+          263,
+          419,
+          439
+        ],
+        "facade_depth_offset_m": -0.094,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      },
+      {
+        "role": "portrait_female",
+        "group": "left_portraits",
+        "name": "S10 provisional printed portrait_female clothing mass",
+        "source_head_center_pixels": [
+          465,
+          242
+        ],
+        "source_head_width_height_pixels": [
+          31,
+          43
+        ],
+        "source_shoulder_y_candidate": 274,
+        "shoulder_width_candidate_pixels": 74,
+        "body_bbox_pixels": [
+          423,
+          263,
+          510,
+          441
+        ],
+        "facade_depth_offset_m": -0.095,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      },
+      {
+        "role": "family_father",
+        "group": "family_rear",
+        "name": "S10 provisional printed family_father clothing mass",
+        "source_head_center_pixels": [
+          621,
+          210
+        ],
+        "source_head_width_height_pixels": [
+          29,
+          39
+        ],
+        "source_shoulder_y_candidate": 238,
+        "shoulder_width_candidate_pixels": 67,
+        "body_bbox_pixels": [
+          579,
+          230,
+          670,
+          350
+        ],
+        "facade_depth_offset_m": -0.096,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      },
+      {
+        "role": "family_mother",
+        "group": "family_rear",
+        "name": "S10 provisional printed family_mother clothing mass",
+        "source_head_center_pixels": [
+          820,
+          186
+        ],
+        "source_head_width_height_pixels": [
+          28,
+          39
+        ],
+        "source_shoulder_y_candidate": 220,
+        "shoulder_width_candidate_pixels": 56,
+        "body_bbox_pixels": [
+          789,
+          205,
+          865,
+          351
+        ],
+        "facade_depth_offset_m": -0.097,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      },
+      {
+        "role": "family_child_left",
+        "group": "family_front",
+        "name": "S10 provisional printed family_child_left clothing mass",
+        "source_head_center_pixels": [
+          690,
+          235
+        ],
+        "source_head_width_height_pixels": [
+          26,
+          35
+        ],
+        "source_shoulder_y_candidate": 260,
+        "shoulder_width_candidate_pixels": 42,
+        "body_bbox_pixels": [
+          667,
+          250,
+          718,
+          343
+        ],
+        "facade_depth_offset_m": -0.116,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      },
+      {
+        "role": "family_child_right",
+        "group": "family_front",
+        "name": "S10 provisional printed family_child_right clothing mass",
+        "source_head_center_pixels": [
+          761,
+          232
+        ],
+        "source_head_width_height_pixels": [
+          27,
+          36
+        ],
+        "source_shoulder_y_candidate": 258,
+        "shoulder_width_candidate_pixels": 45,
+        "body_bbox_pixels": [
+          731,
+          249,
+          789,
+          345
+        ],
+        "facade_depth_offset_m": -0.117,
+        "geometry_status": "NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED"
+      }
+    ],
+    "native_head_projection_checks": [
+      {
+        "role": "portrait_male",
+        "projected_head_center": [
+          382.00000000000006,
+          243.9999999999999
+        ],
+        "error_px": 1.2710574864626038e-13,
+        "world_head_center": [
+          45.070313641492795,
+          27.791468217605793,
+          4.947208981932473
+        ]
+      },
+      {
+        "role": "portrait_female",
+        "projected_head_center": [
+          465.0,
+          241.99999999999977
+        ],
+        "error_px": 2.2737367544323206e-13,
+        "world_head_center": [
+          46.073744271258235,
+          25.984175050088844,
+          4.9999268254063916
+        ]
+      },
+      {
+        "role": "family_father",
+        "projected_head_center": [
+          621.0,
+          210.0
+        ],
+        "error_px": 0.0,
+        "world_head_center": [
+          47.95524143433876,
+          22.59718492214027,
+          5.76675824386099
+        ]
+      },
+      {
+        "role": "family_mother",
+        "projected_head_center": [
+          819.9999999999999,
+          185.99999999999977
+        ],
+        "error_px": 2.5421149729252077e-13,
+        "world_head_center": [
+          50.34300446982314,
+          18.29939062450394,
+          6.3434736454238925
+        ]
+      },
+      {
+        "role": "family_child_left",
+        "projected_head_center": [
+          690.0,
+          235.0
+        ],
+        "error_px": 0.0,
+        "world_head_center": [
+          48.774341327265326,
+          21.08240652038458,
+          5.178890064900838
+        ]
+      },
+      {
+        "role": "family_child_right",
+        "projected_head_center": [
+          760.9999999999999,
+          231.9999999999999
+        ],
+        "error_px": 1.6077746776921858e-13,
+        "world_head_center": [
+          49.63010548076138,
+          19.540774638054845,
+          5.254385386476523
+        ]
+      }
+    ],
+    "print_cast_shadows": false,
+    "accepted_photo_assets_added": 0,
+    "render_status": "PENDING_GITHUB_NATIVE_S10_CANARY"
+  },
+  "residual": {
+    "photographic_texture": "UNRESOLVED: real facial/fabric/skin tonal detail remains absent in the native printed layout.",
+    "visual_pass": false,
+    "requires": "Actual GitHub native S10 F210 canary and adjacent camera-motion view. Retain as an explicit quality gap unless a real licensed matching photo is acquired."
+  }
+}

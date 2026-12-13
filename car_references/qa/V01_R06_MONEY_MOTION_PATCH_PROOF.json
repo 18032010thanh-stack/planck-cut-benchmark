@@ -1,0 +1,2388 @@
+{
+  "status": "NUMERIC_GEOMETRY_AND_TIMING_CHECKS_ONLY_NATIVE_RENDER_PENDING",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "module": "car_references/video01/currency_motion.py",
+  "before_sha256": "21d6a7ff28a502c6932029efd9467b40d0469a4e4dbeb58e2ec98a0334638c96",
+  "after_sha256": "3dac23deb8923d77f00d89283e98f5fe4e3f7dc4ec01c5f0580a9421c73e5584",
+  "source_audit": "car_references/qa/V01_R06_MONEY_MOTION_VISUAL_AUDIT.json",
+  "reference_sampling": "Video Tool continuous24fps382..402, focused full-resolution386/390/394/396/397/399",
+  "unchanged": [
+    "licensed currency texture/material source",
+    "38 configured native note ids",
+    "physical UV aspect ratio",
+    "native Object Index1901 title occlusion contract",
+    "environment.py and camera definitions",
+    "whitefield runtime owned by root"
+  ],
+  "changes": [
+    "Six exact observed paper-pose holds; alpha still uses absolute frame",
+    "Eight selected existing hero trajectories corrected; supporting sheets retain their id and follow each parent correction continuously",
+    "Persistent flat/crease/end-fold native paper topology plus selected soft curved note, replacing universal sinusoidal ribbons",
+    "F399 remains opaque andF400 uses same pose withcandidate alpha.30; all flying notes clearF401",
+    "SOLD candidate fade through397 andclear398"
+  ],
+  "paper_shape_count": 38,
+  "ids_consistent_all_frames": true,
+  "native_vertex_count_per_note": 75,
+  "native_quad_count_per_note": 48,
+  "centreline_arc_length_by_profile": {
+    "flat": 1.0,
+    "crease": 1.0000000000000004,
+    "end_fold": 1.0,
+    "soft_curve": 1.0
+  },
+  "held_pose_evidence": [
+    {
+      "frames": [
+        384,
+        385
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 1.0
+    },
+    {
+      "frames": [
+        387,
+        388
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 1.0
+    },
+    {
+      "frames": [
+        390,
+        391
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 1.0
+    },
+    {
+      "frames": [
+        393,
+        394
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 1.0
+    },
+    {
+      "frames": [
+        396,
+        397
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 1.0
+    },
+    {
+      "frames": [
+        399,
+        400
+      ],
+      "identical_geometry_pose": true,
+      "alpha_a": 1.0,
+      "alpha_b": 0.30000000000000004
+    }
+  ],
+  "visible_note_depth_range_m": [
+    0.21858525846465648,
+    0.48433491009327184
+  ],
+  "camera_clip_guard_m": 0.02875,
+  "whitefield_depth_m": 0.51,
+  "whitefield_does_not_cut_any_visible_note": true,
+  "SOLD_tail_opacity_candidate": {
+    "395": 0.24,
+    "396": 0.11,
+    "397": 0.035,
+    "398": 0
+  },
+  "frame_records": [
+    {
+      "frame": 383,
+      "pose_frame": 383,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.31,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.450066,
+            0.329289,
+            0.5644,
+            0.409613
+          ],
+          "depth_range_m": [
+            0.287438,
+            0.292539
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.435135,
+            0.379387,
+            0.561419,
+            0.438381
+          ],
+          "depth_range_m": [
+            0.310703,
+            0.317388
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.486327,
+            0.363535,
+            0.533815,
+            0.421351
+          ],
+          "depth_range_m": [
+            0.325106,
+            0.326772
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.535903,
+            0.516194,
+            0.642325,
+            0.574085
+          ],
+          "depth_range_m": [
+            0.37059,
+            0.376221
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.409002,
+            0.547057,
+            0.536842,
+            0.581626
+          ],
+          "depth_range_m": [
+            0.391733,
+            0.401952
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.490955,
+            0.466894,
+            0.57165,
+            0.497854
+          ],
+          "depth_range_m": [
+            0.406917,
+            0.413124
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            0.405945,
+            0.554571,
+            0.454108,
+            0.571047
+          ],
+          "depth_range_m": [
+            0.282841,
+            0.29718
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            0.411448,
+            0.351696,
+            0.527398,
+            0.41054
+          ],
+          "depth_range_m": [
+            0.300497,
+            0.303799
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 384,
+      "pose_frame": 384,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.34,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.294928,
+            0.078658,
+            0.607855,
+            0.292028
+          ],
+          "depth_range_m": [
+            0.283122,
+            0.296816
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.274387,
+            0.240917,
+            0.64378,
+            0.403292
+          ],
+          "depth_range_m": [
+            0.305946,
+            0.321647
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.431265,
+            0.185562,
+            0.569372,
+            0.348096
+          ],
+          "depth_range_m": [
+            0.324505,
+            0.327313
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.581441,
+            0.665942,
+            0.866186,
+            0.836764
+          ],
+          "depth_range_m": [
+            0.368734,
+            0.378835
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.219925,
+            0.741868,
+            0.572844,
+            0.863706
+          ],
+          "depth_range_m": [
+            0.385955,
+            0.407192
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.444022,
+            0.496279,
+            0.675455,
+            0.599058
+          ],
+          "depth_range_m": [
+            0.403654,
+            0.418342
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            0.19213,
+            0.744626,
+            0.349971,
+            0.863012
+          ],
+          "depth_range_m": [
+            0.270356,
+            0.309616
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            0.217987,
+            0.156707,
+            0.552518,
+            0.307516
+          ],
+          "depth_range_m": [
+            0.298442,
+            0.305564
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 385,
+      "pose_frame": 384,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.37,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.294928,
+            0.078658,
+            0.607855,
+            0.292028
+          ],
+          "depth_range_m": [
+            0.283122,
+            0.296816
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.274387,
+            0.240917,
+            0.64378,
+            0.403292
+          ],
+          "depth_range_m": [
+            0.305946,
+            0.321647
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.431265,
+            0.185562,
+            0.569372,
+            0.348096
+          ],
+          "depth_range_m": [
+            0.324505,
+            0.327313
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.581441,
+            0.665942,
+            0.866186,
+            0.836764
+          ],
+          "depth_range_m": [
+            0.368734,
+            0.378835
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.219925,
+            0.741868,
+            0.572844,
+            0.863706
+          ],
+          "depth_range_m": [
+            0.385955,
+            0.407192
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.444022,
+            0.496279,
+            0.675455,
+            0.599058
+          ],
+          "depth_range_m": [
+            0.403654,
+            0.418342
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            0.19213,
+            0.744626,
+            0.349971,
+            0.863012
+          ],
+          "depth_range_m": [
+            0.270356,
+            0.309616
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            0.217987,
+            0.156707,
+            0.552518,
+            0.307516
+          ],
+          "depth_range_m": [
+            0.298442,
+            0.305564
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 386,
+      "pose_frame": 386,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.4,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.207298,
+            0.017781,
+            0.828009,
+            0.181032
+          ],
+          "depth_range_m": [
+            0.284453,
+            0.293506
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.215579,
+            0.136916,
+            0.93238,
+            0.396588
+          ],
+          "depth_range_m": [
+            0.303386,
+            0.324567
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.416512,
+            0.098484,
+            0.604926,
+            0.357902
+          ],
+          "depth_range_m": [
+            0.313876,
+            0.337138
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.622884,
+            0.751145,
+            1.055321,
+            1.013288
+          ],
+          "depth_range_m": [
+            0.353842,
+            0.383101
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.059217,
+            0.776841,
+            0.616071,
+            1.106158
+          ],
+          "depth_range_m": [
+            0.375826,
+            0.411807
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.351523,
+            0.406843,
+            0.942026,
+            0.726456
+          ],
+          "depth_range_m": [
+            0.401007,
+            0.433184
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.041185,
+            0.82877,
+            0.307318,
+            1.07675
+          ],
+          "depth_range_m": [
+            0.257984,
+            0.321214
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.037985,
+            -0.044122,
+            0.631885,
+            0.117646
+          ],
+          "depth_range_m": [
+            0.295489,
+            0.308522
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 387,
+      "pose_frame": 387,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.42000000000000004,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.240507,
+            -0.002648,
+            0.934813,
+            0.247658
+          ],
+          "depth_range_m": [
+            0.28414,
+            0.293675
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.199283,
+            0.237992,
+            1.004818,
+            0.521526
+          ],
+          "depth_range_m": [
+            0.301726,
+            0.326058
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.450651,
+            0.109352,
+            0.631474,
+            0.366484
+          ],
+          "depth_range_m": [
+            0.313714,
+            0.337394
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.612517,
+            0.776555,
+            1.061102,
+            1.045792
+          ],
+          "depth_range_m": [
+            0.351871,
+            0.385052
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.139809,
+            0.778907,
+            0.693038,
+            1.134215
+          ],
+          "depth_range_m": [
+            0.375445,
+            0.41183
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.326219,
+            0.380412,
+            0.947503,
+            0.682019
+          ],
+          "depth_range_m": [
+            0.40127,
+            0.433145
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.097818,
+            0.883114,
+            0.332402,
+            1.126038
+          ],
+          "depth_range_m": [
+            0.257766,
+            0.321301
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.029342,
+            -0.002336,
+            0.633394,
+            0.17263
+          ],
+          "depth_range_m": [
+            0.294806,
+            0.309205
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 388,
+      "pose_frame": 387,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.44,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.240507,
+            -0.002648,
+            0.934813,
+            0.247658
+          ],
+          "depth_range_m": [
+            0.28414,
+            0.293675
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.199283,
+            0.237992,
+            1.004818,
+            0.521526
+          ],
+          "depth_range_m": [
+            0.301726,
+            0.326058
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.450651,
+            0.109352,
+            0.631474,
+            0.366484
+          ],
+          "depth_range_m": [
+            0.313714,
+            0.337394
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.612517,
+            0.776555,
+            1.061102,
+            1.045792
+          ],
+          "depth_range_m": [
+            0.351871,
+            0.385052
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.139809,
+            0.778907,
+            0.693038,
+            1.134215
+          ],
+          "depth_range_m": [
+            0.375445,
+            0.41183
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.326219,
+            0.380412,
+            0.947503,
+            0.682019
+          ],
+          "depth_range_m": [
+            0.40127,
+            0.433145
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.097818,
+            0.883114,
+            0.332402,
+            1.126038
+          ],
+          "depth_range_m": [
+            0.257766,
+            0.321301
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.029342,
+            -0.002336,
+            0.633394,
+            0.17263
+          ],
+          "depth_range_m": [
+            0.294806,
+            0.309205
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 389,
+      "pose_frame": 389,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.46499999999999997,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.366003,
+            -0.032128,
+            1.090693,
+            0.369904
+          ],
+          "depth_range_m": [
+            0.283557,
+            0.29397
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.169852,
+            0.441744,
+            1.150854,
+            0.775436
+          ],
+          "depth_range_m": [
+            0.294425,
+            0.3291
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.520056,
+            0.132372,
+            0.683366,
+            0.382612
+          ],
+          "depth_range_m": [
+            0.313582,
+            0.337724
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.598593,
+            0.828071,
+            1.064858,
+            1.108063
+          ],
+          "depth_range_m": [
+            0.34815,
+            0.389038
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.316066,
+            0.787159,
+            0.834422,
+            1.18498
+          ],
+          "depth_range_m": [
+            0.374835,
+            0.412437
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.292766,
+            0.335183,
+            0.943211,
+            0.583674
+          ],
+          "depth_range_m": [
+            0.401912,
+            0.43296
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.199514,
+            1.004033,
+            0.376658,
+            1.209304
+          ],
+          "depth_range_m": [
+            0.257525,
+            0.321316
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.032373,
+            0.05643,
+            0.672357,
+            0.308786
+          ],
+          "depth_range_m": [
+            0.293473,
+            0.310538
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 390,
+      "pose_frame": 390,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.49,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.463928,
+            -0.034892,
+            1.133945,
+            0.419005
+          ],
+          "depth_range_m": [
+            0.283297,
+            0.294088
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.157252,
+            0.543848,
+            1.224558,
+            0.905145
+          ],
+          "depth_range_m": [
+            0.290264,
+            0.330639
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.555126,
+            0.144473,
+            0.708887,
+            0.390207
+          ],
+          "depth_range_m": [
+            0.313623,
+            0.337787
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.595717,
+            0.853866,
+            1.062172,
+            1.137891
+          ],
+          "depth_range_m": [
+            0.346461,
+            0.391007
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.412223,
+            0.793916,
+            0.89839,
+            1.207035
+          ],
+          "depth_range_m": [
+            0.374598,
+            0.413497
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.285187,
+            0.31254,
+            0.933088,
+            0.530146
+          ],
+          "depth_range_m": [
+            0.402298,
+            0.432809
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.242177,
+            1.070627,
+            0.394017,
+            1.243784
+          ],
+          "depth_range_m": [
+            0.25753,
+            0.321224
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.02591,
+            0.088021,
+            0.684229,
+            0.374785
+          ],
+          "depth_range_m": [
+            0.29282,
+            0.311192
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 391,
+      "pose_frame": 390,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.53,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.463928,
+            -0.034892,
+            1.133945,
+            0.419005
+          ],
+          "depth_range_m": [
+            0.283297,
+            0.294088
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.157252,
+            0.543848,
+            1.224558,
+            0.905145
+          ],
+          "depth_range_m": [
+            0.290264,
+            0.330639
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.555126,
+            0.144473,
+            0.708887,
+            0.390207
+          ],
+          "depth_range_m": [
+            0.313623,
+            0.337787
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.595717,
+            0.853866,
+            1.062172,
+            1.137891
+          ],
+          "depth_range_m": [
+            0.346461,
+            0.391007
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.412223,
+            0.793916,
+            0.89839,
+            1.207035
+          ],
+          "depth_range_m": [
+            0.374598,
+            0.413497
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.285187,
+            0.31254,
+            0.933088,
+            0.530146
+          ],
+          "depth_range_m": [
+            0.402298,
+            0.432809
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.242177,
+            1.070627,
+            0.394017,
+            1.243784
+          ],
+          "depth_range_m": [
+            0.25753,
+            0.321224
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.02591,
+            0.088021,
+            0.684229,
+            0.374785
+          ],
+          "depth_range_m": [
+            0.29282,
+            0.311192
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 392,
+      "pose_frame": 392,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 1.0,
+        "width_uv": 0.57,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.562436,
+            -0.125738,
+            1.25773,
+            0.382369
+          ],
+          "depth_range_m": [
+            0.287164,
+            0.292716
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.450851,
+            0.402541,
+            1.278041,
+            0.747822
+          ],
+          "depth_range_m": [
+            0.301604,
+            0.327147
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.529221,
+            0.142753,
+            0.616221,
+            0.340136
+          ],
+          "depth_range_m": [
+            0.31604,
+            0.335574
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.653144,
+            0.749059,
+            1.202219,
+            1.055768
+          ],
+          "depth_range_m": [
+            0.347312,
+            0.390122
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.463082,
+            0.874924,
+            0.87941,
+            1.2856
+          ],
+          "depth_range_m": [
+            0.370925,
+            0.415991
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.314066,
+            0.307011,
+            0.921893,
+            0.50254
+          ],
+          "depth_range_m": [
+            0.401333,
+            0.433142
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.292057,
+            1.111276,
+            0.448709,
+            1.223306
+          ],
+          "depth_range_m": [
+            0.257632,
+            0.320909
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.02865,
+            0.139897,
+            0.69816,
+            0.4659
+          ],
+          "depth_range_m": [
+            0.29212,
+            0.311893
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 393,
+      "pose_frame": 393,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 0.8,
+        "width_uv": 0.6,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.610713,
+            -0.183611,
+            1.336168,
+            0.364025
+          ],
+          "depth_range_m": [
+            0.279306,
+            0.300359
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.61528,
+            0.336721,
+            1.315172,
+            0.660562
+          ],
+          "depth_range_m": [
+            0.285487,
+            0.33823
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.51335,
+            0.134409,
+            0.570577,
+            0.318526
+          ],
+          "depth_range_m": [
+            0.30712,
+            0.344232
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.687976,
+            0.716555,
+            1.279055,
+            0.998132
+          ],
+          "depth_range_m": [
+            0.317367,
+            0.407797
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.488352,
+            0.921328,
+            0.849755,
+            1.384294
+          ],
+          "depth_range_m": [
+            0.335526,
+            0.441547
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.325811,
+            0.306342,
+            0.897829,
+            0.48839
+          ],
+          "depth_range_m": [
+            0.390348,
+            0.460265
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.360911,
+            1.102854,
+            0.473901,
+            1.254875
+          ],
+          "depth_range_m": [
+            0.220757,
+            0.355913
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.0513,
+            0.162471,
+            0.696399,
+            0.510238
+          ],
+          "depth_range_m": [
+            0.279838,
+            0.324193
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 394,
+      "pose_frame": 393,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 0.48,
+        "width_uv": 0.65,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.610713,
+            -0.183611,
+            1.336168,
+            0.364025
+          ],
+          "depth_range_m": [
+            0.279306,
+            0.300359
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.61528,
+            0.336721,
+            1.315172,
+            0.660562
+          ],
+          "depth_range_m": [
+            0.285487,
+            0.33823
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.51335,
+            0.134409,
+            0.570577,
+            0.318526
+          ],
+          "depth_range_m": [
+            0.30712,
+            0.344232
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.687976,
+            0.716555,
+            1.279055,
+            0.998132
+          ],
+          "depth_range_m": [
+            0.317367,
+            0.407797
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.488352,
+            0.921328,
+            0.849755,
+            1.384294
+          ],
+          "depth_range_m": [
+            0.335526,
+            0.441547
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.325811,
+            0.306342,
+            0.897829,
+            0.48839
+          ],
+          "depth_range_m": [
+            0.390348,
+            0.460265
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.360911,
+            1.102854,
+            0.473901,
+            1.254875
+          ],
+          "depth_range_m": [
+            0.220757,
+            0.355913
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.0513,
+            0.162471,
+            0.696399,
+            0.510238
+          ],
+          "depth_range_m": [
+            0.279838,
+            0.324193
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 395,
+      "pose_frame": 395,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 0.24,
+        "width_uv": 0.7,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.755652,
+            0.102113,
+            1.422487,
+            0.595524
+          ],
+          "depth_range_m": [
+            0.2764,
+            0.303292
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.654516,
+            0.462593,
+            1.445481,
+            0.810574
+          ],
+          "depth_range_m": [
+            0.272565,
+            0.344813
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.514315,
+            0.23905,
+            0.583096,
+            0.463763
+          ],
+          "depth_range_m": [
+            0.300949,
+            0.350236
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.727761,
+            0.800697,
+            1.305694,
+            1.016471
+          ],
+          "depth_range_m": [
+            0.315508,
+            0.409089
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.492171,
+            0.901531,
+            0.791038,
+            1.41125
+          ],
+          "depth_range_m": [
+            0.327694,
+            0.451979
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            0.094842,
+            0.390067,
+            0.74984,
+            0.584323
+          ],
+          "depth_range_m": [
+            0.388343,
+            0.467164
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.318743,
+            1.134144,
+            0.550784,
+            1.229769
+          ],
+          "depth_range_m": [
+            0.227787,
+            0.348932
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.143753,
+            0.284127,
+            0.628534,
+            0.565902
+          ],
+          "depth_range_m": [
+            0.280393,
+            0.323641
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 396,
+      "pose_frame": 396,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 0.10999999999999999,
+        "width_uv": 0.75,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.826909,
+            0.243144,
+            1.466107,
+            0.712141
+          ],
+          "depth_range_m": [
+            0.275122,
+            0.304583
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.674909,
+            0.53155,
+            1.508151,
+            0.880596
+          ],
+          "depth_range_m": [
+            0.265416,
+            0.348226
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.515119,
+            0.292099,
+            0.588916,
+            0.535565
+          ],
+          "depth_range_m": [
+            0.297742,
+            0.353364
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.749154,
+            0.842766,
+            1.317308,
+            1.025492
+          ],
+          "depth_range_m": [
+            0.315075,
+            0.409318
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.493048,
+            0.889938,
+            0.75959,
+            1.423471
+          ],
+          "depth_range_m": [
+            0.324303,
+            0.457103
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            -0.039487,
+            0.414632,
+            0.692771,
+            0.655399
+          ],
+          "depth_range_m": [
+            0.387546,
+            0.470363
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.328297,
+            1.131501,
+            0.583443,
+            1.2236
+          ],
+          "depth_range_m": [
+            0.233146,
+            0.343778
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.182759,
+            0.347256,
+            0.588332,
+            0.591043
+          ],
+          "depth_range_m": [
+            0.280655,
+            0.32338
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 397,
+      "pose_frame": 396,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": true,
+        "opacity": 0.035,
+        "width_uv": 0.8,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.826909,
+            0.243144,
+            1.466107,
+            0.712141
+          ],
+          "depth_range_m": [
+            0.275122,
+            0.304583
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.674909,
+            0.53155,
+            1.508151,
+            0.880596
+          ],
+          "depth_range_m": [
+            0.265416,
+            0.348226
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.515119,
+            0.292099,
+            0.588916,
+            0.535565
+          ],
+          "depth_range_m": [
+            0.297742,
+            0.353364
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.749154,
+            0.842766,
+            1.317308,
+            1.025492
+          ],
+          "depth_range_m": [
+            0.315075,
+            0.409318
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.493048,
+            0.889938,
+            0.75959,
+            1.423471
+          ],
+          "depth_range_m": [
+            0.324303,
+            0.457103
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            -0.039487,
+            0.414632,
+            0.692771,
+            0.655399
+          ],
+          "depth_range_m": [
+            0.387546,
+            0.470363
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.328297,
+            1.131501,
+            0.583443,
+            1.2236
+          ],
+          "depth_range_m": [
+            0.233146,
+            0.343778
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.182759,
+            0.347256,
+            0.588332,
+            0.591043
+          ],
+          "depth_range_m": [
+            0.280655,
+            0.32338
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 398,
+      "pose_frame": 398,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": false,
+        "opacity": 0.0,
+        "width_uv": 0.8,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            0.949928,
+            0.655752,
+            1.446891,
+            1.0501
+          ],
+          "depth_range_m": [
+            0.268564,
+            0.311193
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.786182,
+            0.839066,
+            1.524187,
+            1.036105
+          ],
+          "depth_range_m": [
+            0.268867,
+            0.347579
+          ],
+          "visible": true
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.527779,
+            0.424012,
+            0.615725,
+            0.698451
+          ],
+          "depth_range_m": [
+            0.295339,
+            0.355622
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.784786,
+            1.009762,
+            1.387319,
+            1.130484
+          ],
+          "depth_range_m": [
+            0.311214,
+            0.413749
+          ],
+          "visible": false
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.206504,
+            0.946591,
+            0.937392,
+            1.332203
+          ],
+          "depth_range_m": [
+            0.319929,
+            0.469523
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            -0.219257,
+            0.600616,
+            0.501173,
+            0.801048
+          ],
+          "depth_range_m": [
+            0.366995,
+            0.479349
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.341338,
+            1.013046,
+            0.657278,
+            1.140081
+          ],
+          "depth_range_m": [
+            0.232667,
+            0.345503
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.28711,
+            0.545423,
+            0.466057,
+            0.758558
+          ],
+          "depth_range_m": [
+            0.277467,
+            0.326566
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 399,
+      "pose_frame": 399,
+      "paper_opacity": 1.0,
+      "SOLD": {
+        "visible": false,
+        "opacity": 0.0,
+        "width_uv": 0.8,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            1.026972,
+            0.899762,
+            1.427602,
+            1.248432
+          ],
+          "depth_range_m": [
+            0.264999,
+            0.314783
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.868917,
+            1.050656,
+            1.57607,
+            1.191434
+          ],
+          "depth_range_m": [
+            0.265444,
+            0.349339
+          ],
+          "visible": false
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.546902,
+            0.58829,
+            0.627161,
+            0.856574
+          ],
+          "depth_range_m": [
+            0.296655,
+            0.354353
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.812927,
+            1.101015,
+            1.399497,
+            1.230987
+          ],
+          "depth_range_m": [
+            0.311656,
+            0.419906
+          ],
+          "visible": false
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.090008,
+            0.992703,
+            0.941364,
+            1.347129
+          ],
+          "depth_range_m": [
+            0.317889,
+            0.47333
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            -0.316707,
+            0.76911,
+            0.444035,
+            0.914414
+          ],
+          "depth_range_m": [
+            0.348628,
+            0.473413
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.365428,
+            0.960831,
+            0.712328,
+            1.12958
+          ],
+          "depth_range_m": [
+            0.230876,
+            0.347577
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.321413,
+            0.655352,
+            0.40259,
+            0.830379
+          ],
+          "depth_range_m": [
+            0.277397,
+            0.326634
+          ],
+          "visible": true
+        }
+      ]
+    },
+    {
+      "frame": 400,
+      "pose_frame": 399,
+      "paper_opacity": 0.30000000000000004,
+      "SOLD": {
+        "visible": false,
+        "opacity": 0.0,
+        "width_uv": 0.8,
+        "clear_from_frame": 398,
+        "alpha_status": "AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW"
+      },
+      "selected_notes": [
+        {
+          "name": "upper_reverse",
+          "bounds_uv": [
+            1.026972,
+            0.899762,
+            1.427602,
+            1.248432
+          ],
+          "depth_range_m": [
+            0.264999,
+            0.314783
+          ],
+          "visible": false
+        },
+        {
+          "name": "upper_middle_wave",
+          "bounds_uv": [
+            0.868917,
+            1.050656,
+            1.57607,
+            1.191434
+          ],
+          "depth_range_m": [
+            0.265444,
+            0.349339
+          ],
+          "visible": false
+        },
+        {
+          "name": "upright_fold",
+          "bounds_uv": [
+            0.546902,
+            0.58829,
+            0.627161,
+            0.856574
+          ],
+          "depth_range_m": [
+            0.296655,
+            0.354353
+          ],
+          "visible": true
+        },
+        {
+          "name": "lower_right_upright",
+          "bounds_uv": [
+            0.812927,
+            1.101015,
+            1.399497,
+            1.230987
+          ],
+          "depth_range_m": [
+            0.311656,
+            0.419906
+          ],
+          "visible": false
+        },
+        {
+          "name": "lower_center_diagonal",
+          "bounds_uv": [
+            0.090008,
+            0.992703,
+            0.941364,
+            1.347129
+          ],
+          "depth_range_m": [
+            0.317889,
+            0.47333
+          ],
+          "visible": true
+        },
+        {
+          "name": "middle_downward",
+          "bounds_uv": [
+            -0.316707,
+            0.76911,
+            0.444035,
+            0.914414
+          ],
+          "depth_range_m": [
+            0.348628,
+            0.473413
+          ],
+          "visible": true
+        },
+        {
+          "name": "bottom_left_edge",
+          "bounds_uv": [
+            -0.365428,
+            0.960831,
+            0.712328,
+            1.12958
+          ],
+          "depth_range_m": [
+            0.230876,
+            0.347577
+          ],
+          "visible": true
+        },
+        {
+          "name": "upper_left_dark",
+          "bounds_uv": [
+            -0.321413,
+            0.655352,
+            0.40259,
+            0.830379
+          ],
+          "depth_range_m": [
+            0.277397,
+            0.326634
+          ],
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No local Blender execution. Numeric checks do not prove appearance or motion quality.",
+    "Projection/rigid orientation of individual source notes amid heavy overlap is inferred; notes retain native per-id continuity.",
+    "New helper still requires native same-frame and full382..402 strip review.",
+    "Foreground paper lighting across the cabin switch remains a separate recheck; roof/camera unchanged."
+  ],
+  "root_environment_patch_required": {
+    "frame": 387,
+    "purpose": "Observed partial phone bleaching before opaque388..392",
+    "insert_before_existing_388_392_condition": "if frame == 387:\n    _camera_plane(cam, 'Money transition white field', .51, (1,1,1), 1, .60)\nelif 388 <= frame <= 392:\n    # keep existing opaque-white block\n",
+    "opacity_status": "BOUNDED_CANDIDATE_NOT_MEASURED_ALPHA",
+    "keep_title_visible_at_387": true,
+    "no_environment_change_needed_for_SOLD_tail": true
+  }
+}

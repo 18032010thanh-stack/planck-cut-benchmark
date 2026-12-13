@@ -34,6 +34,12 @@ REFERENCE_FRAMES = (534, 553, 560, 564, 571, 572, 574, 582, 586, 594, 598, 606, 
 # the new door bounding-box centre; changing it would move every keyed pose.
 DOOR_ANIMATION_PIVOT = (.735553652, -.101176113, .776070788)
 
+# Preserve the original rig origin when excluding unrelated headlamp parts.
+# This is the exact pre-correction source-assembly bbox centre, not the centre
+# of the narrower hood/kidney selection.  Existing early keys keep their basis.
+FRONT_ASSEMBLY_ANIMATION_PIVOT = (
+    -.00003606081008911133, -1.5167762339115143, .7347226440906525)
+
 # (frame, local position, XYZ degrees). +X screen right, +Y farther away.
 POSES = {
     'wheel_airborne': [
@@ -56,10 +62,17 @@ POSES = {
     'front_assembly': [
         (590, (2.35,-.30,3.10), (95,26,-38)),
         (594, (1.85,-.10,2.15), (76,20,-30)),
-        (598, (1.40,.05,.70), (20,15,-25)),
-        (602, (1.45,.30,.29), (4,-6,-10)),
-        (606, (1.45,.30,.25), (0,3,-7)),
-        (622, (1.45,.30,.25), (0,3,-7)),
+        # F598 is the slanted kidney face; F600+ has the shallow hood
+        # silhouette.  The farther resting depth leaves the independently
+        # authored plate visible.  No plate/wheel/door key is displaced.
+        (598, (1.483145558,.141428206,.416715972),
+              (-13.13359158,26.84747259,-52.49085211)),
+        (602, (1.791018586,1.479065970,.080415817),
+              (-13.44009805,1.30921088,-75.78932114)),
+        (606, (1.791018586,1.479065970,.080415817),
+              (-13.44009805,1.30921088,-75.78932114)),
+        (622, (1.791018586,1.479065970,.080415817),
+              (-13.44009805,1.30921088,-75.78932114)),
     ],
     'door_panel': [
         (564, (1.20,-2.2,3.40), (25,50,-50)),
@@ -305,6 +318,39 @@ def _wheel_ground(world_x):
     return SIDEWALK_Z*t*t*(3-2*t)
 
 
+def _front_plate_ray_evidence(front, plate, camera):
+    """Native mesh rays for this specific occluder, not a whole-scene pass."""
+    from mathutils.bvhtree import BVHTree
+    vertices, faces = [], []
+    for obj in front.children_recursive:
+        if obj.type != 'MESH' or obj.hide_render:
+            continue
+        offset = len(vertices)
+        vertices.extend(obj.matrix_world @ v.co for v in obj.data.vertices)
+        faces.extend(tuple(offset+i for i in p.vertices) for p in obj.data.polygons)
+    if not faces or camera is None:
+        return {'status': 'NOT_EVALUATED_NO_VISIBLE_FRONT_OR_CAMERA'}
+    tree = BVHTree.FromPolygons(vertices, faces, all_triangles=False, epsilon=1e-6)
+    origin = camera.matrix_world.translation
+    rays = []
+    for x in (-.22, 0., .22):
+        for y in (-.035, 0., .035):
+            target = plate.matrix_world @ Vector((x,y,.002))
+            vector = target-origin
+            distance = vector.length
+            hit, normal, index, hit_distance = tree.ray_cast(
+                origin, vector.normalized(), max(0.,distance-.0015))
+            rays.append({'plate_local_sample': [x,y,.002],
+                         'world_target': list(target),
+                         'front_occluded': hit is not None,
+                         'front_hit_distance': hit_distance if hit is not None else None})
+    return {'status': 'FRONT_OCCLUSION_ONLY_NOT_WHOLE_SCENE_VISIBILITY_PASS',
+            'method': 'Native transformed fragment mesh BVH; nine plate face rays',
+            'samples': rays, 'front_occluded_samples': sum(r['front_occluded'] for r in rays),
+            'camera': camera.name, 'reference_frames': [598,602,604,606],
+            'plate_pose_unchanged': True}
+
+
 def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
     """Return root/pieces/anchors/diagnostics, evaluated independently by frame.
 
@@ -333,6 +379,10 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                    'door_pose_evidence':'F571 pale edge; F572 mirror and diagonal edge; F574 foreshortened panel; F586-F606 shallow red leaf. Entire inner face color is not established',
                    'door_geometry_correction':'Excluded only isolated 3-vertex roof chip above Z1.10; original door/mirror/inner-trim vertices remain unchanged',
                    'door_animation_pivot_car_local':list(DOOR_ANIMATION_PIVOT),
+                   'front_animation_pivot_car_local':list(FRONT_ASSEMBLY_ANIMATION_PIVOT),
+                   'front_fragment_scope':'Original complete painted hood plus central kidney frames/bars only; no side headlamp bowls, rings, bulbs, lenses or indicator assemblies',
+                   'front_fragment_evidence':'Adjacent F596/F598/F600/F602/F604/F606 expose shallow hood/nose and central kidneys. Some extreme-left content is actor-occluded; absence is not claimed for unseen parts of the crash.',
+                   'front_pose_fit':'Rigid F598/F606 grille-and-silhouette fit; fixed source scale, unchanged plate data, floor-contact settle; native image/motion proof pending',
                    'door_pose_status':'R05_SOURCE_VERTEX_FIT_CANDIDATE_PENDING_NATIVE_IMAGE_AND_ACTUAL_SPEED_QA',
                    'pieces':{}}
     if frame < 564:
@@ -357,12 +407,12 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
                     selected.add(poly.index)
             _fragment(obj,selected,'V01_CRASH_original_inner_door',pieces['door_panel'])
         elif any(token in source_part for token in
-                 ('/front-grill','/headlight','/angel-eyes','/glass-side-front','/front-bumper-grill')):
+                 ('/front-grill.001_','/front-bumper-grill_')):
             selected = set()
             for poly in obj.data.polygons:
                 points = [obj.matrix_world @ obj.data.vertices[vi].co for vi in poly.vertices]
                 center = sum(points,Vector())/len(points)
-                if center.y < -1.65 and .48 < center.z < .95:
+                if abs(center.x)<.32 and center.y < -2.04 and .50 < center.z < .75:
                     selected.add(poly.index)
             _fragment(obj,selected,'V01_CRASH_front_'+obj.name,pieces['front_assembly'])
     for key,physical in [('wheel_airborne','front_left'),('wheel_foreground','rear_left')]:
@@ -373,7 +423,9 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
         selected = {p.index for p in obj.data.polygons if p.material_index in rolling}
         _fragment(obj,selected,'V01_CRASH_'+key+'_source',pieces[key])
     for key,piece in pieces.items():
-        _recenter(piece,DOOR_ANIMATION_PIVOT if key=='door_panel' else None)
+        pivot = (DOOR_ANIMATION_PIVOT if key=='door_panel' else
+                 FRONT_ASSEMBLY_ANIMATION_PIVOT if key=='front_assembly' else None)
+        _recenter(piece,pivot)
     pieces['plate'] = _make_plate(root)
 
     # Broken light assemblies remain physical reflective lenses, not glowing.
@@ -431,6 +483,15 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
             diagnostics['pieces'][key]['ground_world_z']=support
             diagnostics['pieces'][key]['minimum_geometry_world_z']=origin[2]+position.z+_floor_height(piece)
             diagnostics['pieces'][key]['support_surface']='road' if support<.001 else 'sidewalk' if support>.139 else 'curb_transition'
+        elif key=='front_assembly':
+            diagnostics['pieces'][key]['minimum_geometry_world_z']=origin[2]+position.z+_floor_height(piece)
+            diagnostics['pieces'][key]['support_surface']='sidewalk; rigid pose with floor guard from602'
+            diagnostics['pieces'][key]['ground_world_z']=origin[2]
+            diagnostics['pieces'][key]['animation_pivot_preserved']=True
+    bpy.context.view_layer.update()
+    if frame>=598:
+        diagnostics['front_plate_occlusion']=_front_plate_ray_evidence(
+            pieces['front_assembly'],pieces['plate'],bpy.context.scene.camera)
     root['debris_diagnostics_json'] = json.dumps(diagnostics,sort_keys=True)
     bpy.context.view_layer.update()
     return {'root':root,'pieces':pieces,'anchors':anchors,'diagnostics':diagnostics}

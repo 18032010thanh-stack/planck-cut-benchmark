@@ -14,6 +14,20 @@ import random
 import bpy
 
 
+REVISION = 'S14_NATIVE_LIGHT_SCALE_AND_SURFACE_V2'
+REFERENCE_QA = {
+    'basis': 'Actual R06 F270, run49139974291 attempt1, source97bc8f4cb307b4e305076a850ddb0c1ee5f7125d',
+    'source_isolated_tower_light_size_px_1080': [10, 14],
+    'R06_unoccluded_light_panes_px_1080': {'width':[21,26],'height':[32,34]},
+    'near_road_median_rgb': {'source':[166,70,40],'R06':[112,73,45]},
+    'left_road_pool_median_rgb': {'source':[207,130,68],'R06':[107,72,32]},
+    'right_road_median_rgb': {'source':[64,46,45],'R06':[59,62,62]},
+    'root_causes': ['Whole large office panes emitted instead of smaller light areas',
+                    '512px road derivative and unfiltered bump retained excessive fine grain',
+                    'Warm red street spill was deficient while green/blue road levels were closer'],
+}
+
+
 def _window_field(common,name,origin,u_axis,columns,rows,width,height,materials,seed):
     """One native mesh for recessed glass panels on an opaque building shell."""
     rng=random.Random(seed);verts=[];faces=[];indices=[]
@@ -33,6 +47,66 @@ def _window_field(common,name,origin,u_axis,columns,rows,width,height,materials,
     for poly,idx in zip(mesh.polygons,indices):poly.material_index=idx
     ob=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(ob)
     return ob
+
+
+def _tower_window_field(name,origin,u_axis,width,height,materials,seed,reverse=False):
+    """Fine dark curtain wall with smaller real luminous areas within panes.
+
+    The full tower shell/position stays unchanged. A source-sized lamp patch
+    can become a small defocused highlight without making the whole window
+    an oversized white rectangle or blurring the foreground vehicle.
+    """
+    rng=random.Random(seed);vertices=[];faces=[];indices=[];lit_sizes=[]
+    columns=max(5,round(width/.90));rows=max(5,round(height/1.35))
+    pitch_x,pitch_z=width/columns,height/rows
+    ox,oy,oz=origin;ux,uy=u_axis
+    normal=(-uy,ux) if reverse else (uy,-ux)
+    def quad(center_x,center_z,w,h,material,offset=0.):
+        start=len(vertices)
+        for x,z in [(center_x-w/2,center_z-h/2),(center_x+w/2,center_z-h/2),
+                    (center_x+w/2,center_z+h/2),(center_x-w/2,center_z+h/2)]:
+            vertices.append((ox+ux*x+normal[0]*offset,oy+uy*x+normal[1]*offset,oz+z))
+        face=tuple(range(start,start+4));faces.append(tuple(reversed(face)) if reverse else face)
+        indices.append(material)
+    for row in range(rows):
+        for column in range(columns):
+            cx=(column+.5)*pitch_x-width/2;cz=(row+.5)*pitch_z
+            q=rng.random()
+            quad(cx,cz,pitch_x*.87,pitch_z*.86,1 if q<.18 else 0)
+            corner_light=column in (0,columns-1) and (row+seed)%4==1
+            if corner_light or q<.045:
+                lamp_w=.34+.10*rng.random();lamp_h=.36+.10*rng.random()
+                quad(cx,cz,min(lamp_w,pitch_x*.65),min(lamp_h,pitch_z*.65),2,.003)
+                lit_sizes.append((lamp_w,lamp_h))
+    mesh=bpy.data.meshes.new(name+' fine panes and smaller light areas')
+    mesh.from_pydata(vertices,[],faces);mesh.update()
+    for material in materials:mesh.materials.append(material)
+    for face,index in zip(mesh.polygons,indices):face.material_index=index
+    obj=bpy.data.objects.new(name,mesh);bpy.context.scene.collection.objects.link(obj)
+    return {'object_id':obj.name,'columns':columns,'rows':rows,'pane_count':columns*rows,
+            'cell_pitch_m':[pitch_x,pitch_z],'lit_patch_count':len(lit_sizes),
+            'lit_patch_width_m':[min(v[0] for v in lit_sizes),max(v[0] for v in lit_sizes)],
+            'lit_patch_height_m':[min(v[1] for v in lit_sizes),max(v[1] for v in lit_sizes)],
+            'facade_origin':list(origin),'facade_axis':list(u_axis),'outward_normals':True}
+
+
+def _warm_ground_spill(common,receivers):
+    """Native local spill linked to the road/sidewalk, retaining car lighting."""
+    collection=bpy.data.collections.new('S14 warm street-spill receivers')
+    for obj in receivers:collection.objects.link(obj)
+    # CollectionObject defaults to INCLUDE in pinned4.3.2. The collection is
+    # referenced by this emitter; it need not change the scene's hierarchy.
+    light=common.area_light('S14 broad warm ground spill',(-2.5,-4.3,3.2),(0,-3.3,-.01),
+                            320.,4.5,(1.,.04,.012),3.5)
+    light.light_linking.receiver_collection=collection
+    light.visible_camera=False
+    return {'object_id':light.name,'receiver_collection':collection.name,
+            'receivers':[obj.name for obj in receivers],'receiver_mode':'INCLUDE',
+            'world_location':list(light.location),'target_world':[0.,-3.3,-.01],
+            'energy_watts':light.data.energy,'color_linear':list(light.data.color),
+            'size_m':[light.data.size,light.data.size_y],'existing_car_lights_changed':False,
+            'method':'Native area-light reconstruction; linked receivers preserve direct vehicle lighting',
+            'status':'CANDIDATE_PENDING_ACTUAL_ROAD_COLOR_AND_SHADOW_QA'}
 
 
 def _polyline(common,name,points,radius,material):
@@ -101,26 +175,28 @@ def build_neon_architecture(common):
     # concrete albedo under actual warm shop lighting. No exposure change.
     from .lookout_material import _diffuse_derivative
     road=common.photo_material('concrete_floor_02','S14 filtered concrete road',3.8,False)
-    filtered,texture_proof=_diffuse_derivative(common.ASSETS/'maps/concrete_floor_02/concrete_floor_02_diff_2k.jpg')
+    filtered,texture_proof=_diffuse_derivative(common.ASSETS/'maps/concrete_floor_02/concrete_floor_02_diff_2k.jpg',factor=16)
     for node in road.node_tree.nodes:
-        if node.type=='TEX_IMAGE' and node.image and '_diff_' in node.image.filepath:node.image=filtered
+        if node.type=='TEX_IMAGE' and node.image and '_diff_' in node.image.filepath:
+            node.image=filtered;node.interpolation='Cubic'
         if node.type=='MAP_RANGE':
-            node.inputs['To Min'].default_value=.45;node.inputs['To Max'].default_value=.70
+            node.inputs['To Min'].default_value=.55;node.inputs['To Max'].default_value=.70
         if node.type=='BUMP':
-            node.inputs['Strength'].default_value=.10;node.inputs['Distance'].default_value=.0015
-    common.box('S14 continuous road surface',(3.2,150,-.09),(10,400,.16),road)
+            node.inputs['Strength'].default_value=.04;node.inputs['Distance'].default_value=.0006
+    receivers=[common.box('S14 continuous road surface',(3.2,150,-.09),(10,400,.16),road)]
     walk=common.photo_material('concrete_floor_02','S14 licensed sidewalk',3.8,False)
     for node in walk.node_tree.nodes:
         if node.type=='TEX_IMAGE' and node.image and '_diff_' in node.image.filepath:node.image=filtered
     curb=common.mat('S14 warm concrete curb',(.30,.27,.22),.78)
     for x,width in [(-3.6,3.6),(10.3,4.2)]:
-        common.box('S14 continuous raised sidewalk',(x,150,.09),(width,400,.18),walk)
+        walk_obj=common.box('S14 continuous raised sidewalk',(x,150,.09),(width,400,.18),walk)
         cx=x+width/2 if x<0 else x-width/2
-        common.box('S14 physical street curb',(cx,150,.13),(.16,400,.26),curb,.025)
+        curb_obj=common.box('S14 physical street curb',(cx,150,.13),(.16,400,.26),curb,.025)
+        if x<0:receivers.extend([walk_obj,curb_obj])
     joint=common.mat('S14 concrete expansion joint',(.085,.072,.052),.92)
-    common.box('S14 observed longitudinal paving joint',(-.15,100,-.006),(.017,300,.008),joint)
+    receivers.append(common.box('S14 observed longitudinal paving joint',(-.15,100,-.006),(.017,300,.008),joint))
     for y in range(-3,161,5):
-        common.box('S14 sidewalk transverse joint',(-3.6,y,.184),(3.55,.018,.008),joint)
+        receivers.append(common.box('S14 sidewalk transverse joint',(-3.6,y,.184),(3.55,.018,.008),joint))
     # Dimensions fitted to visible F270 roof lines, returning storefronts and
     # perspective. The far gaps are filled with lower annexes at real depth.
     configs=[(9,18,-5.5,7.0,8.2,(.18,.32,.17),(.10,1,.07),False),
@@ -138,12 +214,15 @@ def build_neon_architecture(common):
     # solid box with only a few large luminous squares.
     tower=common.mat('S14 highrise pale concrete ribs',(.12,.14,.17),.72)
     glass=common.mat('S14 highrise unlit blue glazing',(.012,.022,.033),.28,.35)
-    dim=common.mat('S14 highrise dim office windows',(.12,.16,.19),.52,emission=.28)
+    dim=common.mat('S14 highrise dim office windows',(.12,.16,.19),.52,emission=.06)
     lit=common.mat('S14 highrise white office lights',(.75,.77,.70),.62,emission=3.2)
+    tower_fields=[]
     for j,(x,y,w,d,h) in enumerate([(14.5,130,19,12,29),(10.3,116,16.5,12,18.5),(20,143,12,14,23)]):
         common.box('S14 stepped real highrise mass '+str(j),(x,y,h/2),(w,d,h),tower,.08)
-        _window_field(common,'S14 tower front curtain wall '+str(j),(x,y-d/2-.025,.55),(1,0),max(5,round(w/1.7)),max(5,round(h/2.4)),w-.7,h-1.0,[glass,dim,lit],901+j)
-        _window_field(common,'S14 tower visible side glazing '+str(j),(x-w/2-.025,y,.55),(0,1),max(5,round(d/1.7)),max(5,round(h/2.4)),d-.7,h-1.0,[glass,dim,lit],951+j)
+        tower_fields.append(_tower_window_field('S14 tower front curtain wall '+str(j),
+            (x,y-d/2-.025,.55),(1,0),w-.7,h-1.0,[glass,dim,lit],901+j))
+        tower_fields.append(_tower_window_field('S14 tower visible side glazing '+str(j),
+            (x-w/2-.025,y,.55),(0,1),d-.7,h-1.0,[glass,dim,lit],951+j,reverse=True))
         for z in range(3,int(h),3):
             common.box('S14 highrise floor strip',(x,y-d/2-.06,z),(w,.12,.12),tower)
         common.box('S14 highrise roof parapet',(x,y,h-.10),(w+.15,d+.15,.25),tower)
@@ -161,11 +240,18 @@ def build_neon_architecture(common):
         common.area_light('S14 local lamp pool',(x-1.3,y,h),(x-1.3,y,0),85,1.1,(1,.69,.32))
     common.area_light('S14 warm near storefront reflection',(-3.2,-2.5,4.4),(0,-1,.65),380,5,(1,.52,.22),3)
     common.area_light('S14 cool narrow opposite facade reflection',(4,2.5,4),(0,0,.9),130,4,(.46,.63,1),2)
-    proof={'schema':'S14_NATIVE_ARCHITECTURE_R06','reference_frame':270,
+    ground_spill=_warm_ground_spill(common,receivers)
+    proof={'schema':REVISION,'reference_frame':270,
         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'observed_changes':['Filled and returning shop fronts','Continuous ground-level street depth',
                             'Pointed pale arches and luminous Art Deco trim','Dense stepped highrise facade',
                             'Foreground palm rooted at extreme left'],
         'shops':shops,'palm_roots':palm_positions,'texture_derivative':texture_proof,
+        'actual_R06_qa':REFERENCE_QA,'tower_window_fields':tower_fields,
+        'road_surface':{'world_tile_m':3.8,'filtered_diffuse_size':[128,128],
+                        'roughness_range':[.55,.70],'bump_strength':.04,'bump_distance_m':.0006},
+        'warm_ground_spill':ground_spill,
+        'later_camera_recommendation_not_applied_here':{'focus_m':5.,'fstop':2.,
+            'basis':'Front depth4.160m and proposed driver-eye depth6.284m; approximately2px CoC each at1080x1920'},
         'reference_pixels_used':False,'status':'CANDIDATE_PENDING_GITHUB_IMAGE_AND_MOTION_QA'}
     return {'ground_z':0,'left_curb_x':-1.8,'native_neon_architecture':proof}

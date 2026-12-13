@@ -1,0 +1,260 @@
+{
+  "status": "CANDIDATE_PENDING_NATIVE_GITHUB_F150_F166_F181_QA",
+  "module_sha256": "1fbbf5e840f10422e064b77d156dd175a8dc9be0ccff6c7fa0870dde1f7b97a0",
+  "baseline_sha256": "978e41c7fb43e558f16e5ada03bc62317440095c7878f90dcb94b03d53cb4845",
+  "reference_evidence": {
+    "frames": [
+      150,
+      166
+    ],
+    "video_tool_source_ref": "sediment://file_000000009ab8820bb0dbb42ddb67a945",
+    "actual_B_frames": "renders/v01_r06b/frames/frame_000150.png and frame_000166.png"
+  },
+  "root_cause": "Single repeated square-window grid, blank visible sides, flat bright wall finish erased the reference facade-specific layers",
+  "changed_existing_functions": [
+    "build_sunset_context"
+  ],
+  "added_functions": [
+    "_facade_finish",
+    "_visible_side_front",
+    "_facade_detail_boxes",
+    "_build_facade_detail"
+  ],
+  "frozen_global_constants_exactly_preserved": true,
+  "road_rail_shore_palms_build_sections_exactly_preserved": true,
+  "motion_subframes_identical": 411,
+  "facade_base_masses_footprints_anchor_roof_positions_unchanged": true,
+  "native_decorative_box_count_excluding_existing_roofcaps_and_upper_salmon": 1850,
+  "facades": [
+    {
+      "id": "left_gray_horizontal",
+      "fixed_width_height_depth": [
+        25.489757792044344,
+        18.0,
+        16.0
+      ],
+      "front_boxes_by_group": {
+        "glazing": 8,
+        "shadow": 8,
+        "slab": 9,
+        "frame": 9
+      },
+      "visible_side": "left",
+      "side_boxes_by_group": {
+        "glazing": 8,
+        "shadow": 8,
+        "slab": 9,
+        "frame": 6
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "left_cream_front_a",
+      "fixed_width_height_depth": [
+        10.451885694036525,
+        21.0,
+        8.5
+      ],
+      "front_boxes_by_group": {
+        "glazing": 40,
+        "shadow": 40,
+        "slab": 44,
+        "frame": 80,
+        "warm_panel": 2,
+        "rail": 40
+      },
+      "visible_side": "right",
+      "side_boxes_by_group": {
+        "glazing": 32,
+        "shadow": 32,
+        "slab": 36,
+        "frame": 64,
+        "warm_panel": 2,
+        "rail": 32
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "left_white_vertical_core",
+      "fixed_width_height_depth": [
+        29.467902401442565,
+        36.0,
+        5.4
+      ],
+      "front_boxes_by_group": {
+        "glazing": 4,
+        "shadow": 4,
+        "frame": 52,
+        "warm_panel": 1
+      },
+      "visible_side": "left",
+      "side_boxes_by_group": {
+        "glazing": 2,
+        "shadow": 2,
+        "frame": 26,
+        "warm_panel": 1
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "left_cream_front_b",
+      "fixed_width_height_depth": [
+        60.306340287066455,
+        22.0,
+        5.8
+      ],
+      "front_boxes_by_group": {
+        "glazing": 54,
+        "shadow": 54,
+        "slab": 58,
+        "frame": 108,
+        "warm_panel": 2,
+        "rail": 54
+      },
+      "visible_side": "left",
+      "side_boxes_by_group": {
+        "glazing": 18,
+        "shadow": 18,
+        "slab": 22,
+        "frame": 36,
+        "warm_panel": 2,
+        "rail": 18
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "right_red_crown_office",
+      "fixed_width_height_depth": [
+        14.114914483606087,
+        32.0,
+        4.0
+      ],
+      "front_boxes_by_group": {
+        "glazing": 6,
+        "shadow": 6,
+        "slab": 15,
+        "frame": 6
+      },
+      "visible_side": "left",
+      "side_boxes_by_group": {
+        "glazing": 2,
+        "shadow": 2,
+        "slab": 15,
+        "frame": 2
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "right_tan_narrow_tower",
+      "fixed_width_height_depth": [
+        13.281286394080572,
+        49.0,
+        7.0
+      ],
+      "front_boxes_by_group": {
+        "glazing": 17,
+        "shadow": 17,
+        "slab": 18,
+        "frame": 5,
+        "warm_panel": 17,
+        "rail": 17
+      },
+      "visible_side": "right",
+      "side_boxes_by_group": {
+        "glazing": 17,
+        "shadow": 17,
+        "slab": 18,
+        "frame": 3,
+        "warm_panel": 17,
+        "rail": 17
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "right_brown_striped_tower",
+      "fixed_width_height_depth": [
+        14.425071597470916,
+        43.0,
+        17.0
+      ],
+      "front_boxes_by_group": {
+        "slab": 17,
+        "frame": 6
+      },
+      "visible_side": "left",
+      "side_boxes_by_group": {
+        "slab": 17,
+        "frame": 7
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "right_salmon_stepped_tower",
+      "fixed_width_height_depth": [
+        21.009681269593166,
+        56.0,
+        14.5
+      ],
+      "front_boxes_by_group": {
+        "glazing": 133,
+        "shadow": 19,
+        "slab": 20,
+        "warm_panel": 57,
+        "rail": 19
+      },
+      "visible_side": "right",
+      "side_boxes_by_group": {
+        "glazing": 95,
+        "shadow": 19,
+        "slab": 20,
+        "warm_panel": 57,
+        "rail": 19
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    },
+    {
+      "id": "right_low_boathouse",
+      "fixed_width_height_depth": [
+        25.0413132623999,
+        5.0,
+        9.0
+      ],
+      "front_boxes_by_group": {
+        "glazing": 5,
+        "shadow": 6,
+        "slab": 2,
+        "frame": 20,
+        "warm_panel": 2
+      },
+      "visible_side": "right",
+      "side_boxes_by_group": {
+        "glazing": 5,
+        "shadow": 6,
+        "slab": 2,
+        "frame": 16,
+        "warm_panel": 2
+      },
+      "side_visibility_stable_F150_F166_F181": true,
+      "roof_and_anchor_projection_exactly_unchanged": true
+    }
+  ],
+  "existing_material_source": "Locked Poly Haven concrete_floor_02 CC0 maps; limited18% tint variation and warm mineral albedo",
+  "existing_model": "Locked Tevy office-tower CC0, original mesh/materials retained with shallow exterior floor bands",
+  "new_assets": false,
+  "interiors": false,
+  "reference_images_used_as_textures": false,
+  "preservation_note": "Small facade ledges/frames are added around the existing surface; base footprints and roof silhouettes are unchanged",
+  "remaining_risks": [
+    "Actual color under final S08 lighting must be judged from native render",
+    "All facade appearances remain candidates; no ASSET_READY or ENVIRONMENT_PASS",
+    "Root-owned sky, road blur, broader vegetation and camera/vehicle fits are outside this patch"
+  ]
+}

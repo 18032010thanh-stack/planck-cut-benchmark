@@ -1,0 +1,61 @@
+{
+  "schema": "V01_FRONT_ANCHOR_INDEPENDENT_VISUAL_QA_R01",
+  "source_commit": "0f9cc5c1902d98e8c855ae29421b650fc06c6f0a",
+  "github_run_id": 49145942010,
+  "frames_inspected": [
+    101,
+    270
+  ],
+  "frame69_inspected": false,
+  "status": "CLEAN_BASELINE_RESTORATION_SUPPORTED; NOT_VISUAL_PASS",
+  "method": "Exact reference vs R06B vs restored native frames. Fullframe first, then equal720x1280 displayscale crops. Context/camera unchanged betweenB and restoration; only front restoration evaluated.",
+  "findings": [
+    {
+      "element": "Fog pockets and lower front corners",
+      "severity_before": "FOUNDATIONAL",
+      "result": "The sharp diagonal pinches and triangular facets visible inB are removed in both101 and270. Restored rounded paint surfaces meet plausible fog apertures; no comparable new folded patch is visible."
+    },
+    {
+      "element": "Central lower intake",
+      "result": "Restoration removes the tall red inward floor and deep rectangular-looking distortion ofB. A shallow grille opening and coherent rounded lower rim return. The restored lower corners taper somewhat more than reference; source also has rounded lower corners, so this is a bounded silhouette residual rather than a different semantic part."
+    },
+    {
+      "element": "Paint under headlamps",
+      "result": "Some scalloped contours around original washer-cover forms remain. They are not the severe B fog-pocket fold and are not newly introduced. Their exact source-model match is still imperfect."
+    },
+    {
+      "element": "Fog lamps",
+      "result": "Both lamps sit within their restored pockets without visible floating gaps or panel intersections in these frames. Native lamp edge appears slightly angular and light spill differs from source; not caused by this restoration."
+    },
+    {
+      "element": "Upper kidney grille",
+      "result": "Same placement and coherent body surround acrossB/restoration. Source grille has stronger readable detail/highlights; native remains darker. No new geometric contact failure is evident."
+    },
+    {
+      "element": "Lower grille",
+      "result": "The opening reads as a dark mesh grille, no exposed folded red floor. Reference mesh is more visible. Lighting/material contrast remains a residual."
+    },
+    {
+      "element": "Splitter and support stays",
+      "result": "Thin black lip follows the lower bumper without a clear separating gap. Two stays reach the lip at the opening sides; no unsupported endpoint is visible. Reference lip has a more prominent outward ledge and more readable stays, especially270. Do not infer ground clearance or body lowering from these perspective images alone."
+    }
+  ],
+  "recommendation": {
+    "keep_restored_baseline": true,
+    "new_local_remodel_required_now": false,
+    "reason": "Recovered source geometry is structurally usable in these hero views. The U-mouth residual is moderate and does not justify another broad nonlinear warp. Preserve this baseline while completing other actual scene defects.",
+    "if_refinement_later": "Only a separately retained local intake/rim adaptation with source topology and all-angle proof; no whole-bumper coordinate warp or normal camouflage.",
+    "remaining_evidence": "Review69 when available and later actual-speed shot ranges; two stills cannot establish motion or full visual acceptance."
+  },
+  "quality_pass_claimed": false,
+  "similarity_percentage_claimed": null,
+  "production_files_changed": [],
+  "boards": [
+    "research/video1/front_anchor_qa/F0101_BUMPER_COMPARE.png",
+    "research/video1/front_anchor_qa/F0270_BUMPER_COMPARE.png"
+  ],
+  "native_frame_sha256": {
+    "101": "4d590245497a04b4f045ab36121ef7b2f53e9621cf5e15cab3318d3e9eec5c58",
+    "270": "4798e9e11deed0180e61157cb3a82ea423f8e55ecd128aad021016ba5ccc74eb"
+  }
+}

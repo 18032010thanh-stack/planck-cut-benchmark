@@ -1,0 +1,323 @@
+{
+  "schema": "V01_R06B_BOUNDED_DOOR_NORMAL_DIAGNOSIS",
+  "status": "SOURCE_NORMAL_FAILURE_CONFIRMED_SCOPED_NATIVE_REPAIR_PENDING",
+  "actuals": [
+    {
+      "frame": 0,
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_png_sha256": "26d3876f2c6efdbab643b7309249f90ccee79359e87adb0946af178810213770",
+      "receipt_png_sha256": "26d3876f2c6efdbab643b7309249f90ccee79359e87adb0946af178810213770",
+      "png_hash_verified": true,
+      "reference_png_sha256": "4c0126093109871fee509cbd9c32f7da29a2a9b08e785d250c6123108d29d9f3",
+      "receipt_path": "renders/v01_r06b/receipts_16689391280/frame_records.json",
+      "receipt_sha256": "3ff441e000bf75178233ec07c3a25c8bbf568616f7a6dab28d6bc595350366cc",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.0162141,
+          -0.0888133,
+          0.9959163,
+          3.7,
+          0.9998686,
+          -0.0014401,
+          0.01615,
+          -0.12,
+          -2e-07,
+          0.9960473,
+          0.088825,
+          1.3,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 44.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_corrected_panel_kinds": [
+        "hood",
+        "front_fender",
+        "front_fender"
+      ]
+    },
+    {
+      "frame": 438,
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "native_png_sha256": "8f9c3342b5505b9fc7e85927c46ea3018901a977eaa27d29d4f31df75a4a4712",
+      "receipt_png_sha256": "8f9c3342b5505b9fc7e85927c46ea3018901a977eaa27d29d4f31df75a4a4712",
+      "png_hash_verified": true,
+      "reference_png_sha256": "9164c917a506870ee2b1a4b0ba83b18e7323241202862897f4020e070260d7ec",
+      "receipt_path": "renders/v01_r06b/receipts_16688859908/frame_records.json",
+      "receipt_sha256": "4d9b3e9d222dc71672226840e97f7547e83261c0a14334a3676abb5083d90ced",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.6721474,
+          -0.262689,
+          0.6922516,
+          3.2004299,
+          0.7404174,
+          0.2384679,
+          -0.6284228,
+          -2.0299301,
+          -0.0,
+          0.9349478,
+          0.3547851,
+          2.27669,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 49.3356018,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_corrected_panel_kinds": [
+        "hood",
+        "front_fender",
+        "front_fender"
+      ]
+    }
+  ],
+  "locked_asset": {
+    "path": "car_references/assets/road-bmw-m3-e46.glb",
+    "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e"
+  },
+  "source_unchanged": true,
+  "blender_executed_locally": false,
+  "vehicle_code_edited": false,
+  "frozen_B_vehicle_sha256": "4461cd0065b93c0f9435b4d712d9de57eee069422d98f25235ae46e001ff55c6",
+  "numeric_candidate_function_ast_sha256": "55469d4323671fc36b76f6a1ff02d863596d41e374d4f76aed5f7feb7a128262",
+  "finding": "F0 bright triangular door wedge aligns with original large triangle boundaries. Source edge normals include a substantial fore-aft direction from the rolled seam, interpolated over the nearly flat outer door. No broad panel indentation is required to produce the observed defect. Current native correction covers hood/front fenders only.",
+  "wedge_triangle": {
+    "mesh": 4,
+    "component": 0,
+    "source_triangle_index": 18,
+    "vertex_indices": [
+      21,
+      23,
+      22
+    ],
+    "vertices_car_metres": [
+      [
+        0.8651478290557861,
+        -0.7320740222930908,
+        0.5891954302787781
+      ],
+      [
+        0.8584221005439758,
+        0.08072720468044281,
+        0.6865825653076172
+      ],
+      [
+        0.8583226799964905,
+        -0.833543598651886,
+        0.6650236248970032
+      ]
+    ],
+    "geometric_face_normal": [
+      0.9962247457434852,
+      -0.002154760884842634,
+      0.08678486604159573
+    ],
+    "source_corner_normals": [
+      [
+        0.9990643216075271,
+        -0.0005798576721774193,
+        0.04324517378820194
+      ],
+      [
+        0.9930251334584405,
+        -0.0030213748390430536,
+        0.11786414049204416
+      ],
+      [
+        0.8393287751094892,
+        -0.5232147632026567,
+        0.14755852682916165
+      ]
+    ],
+    "candidate_corner_normals": [
+      [
+        0.9992659264838336,
+        -0.0002887839287110678,
+        0.038308285947667234
+      ],
+      [
+        0.993649744717914,
+        -0.0016770855220445198,
+        0.11250498747245007
+      ],
+      [
+        0.9934548649138198,
+        -0.0068222768121090184,
+        0.11402143622215384
+      ]
+    ],
+    "source_corner_error_degrees": [
+      2.5017670559458445,
+      1.7908844005478355,
+      31.778176420800897
+    ],
+    "candidate_corner_error_degrees": [
+      2.7852908799909515,
+      1.481315516259697,
+      1.5912743949318644
+    ],
+    "actual_720x1280_projected_vertices": [
+      [
+        54.25769556749873,
+        885.9538665139322
+      ],
+      [
+        493.9936834401386,
+        834.882035182247
+      ],
+      [
+        -0.27291537797424326,
+        844.6304216829769
+      ]
+    ]
+  },
+  "measurements": [
+    {
+      "component": 0,
+      "label": "driver_door",
+      "source_vertices": 161,
+      "source_faces": 231,
+      "outer_face_filter": "abs(face_normal.x)>.90, area>.0002m2",
+      "outer_faces": 97,
+      "source_angle_degrees_p50_p90_max": [
+        5.000161596830942,
+        31.60372977418786,
+        57.358695634137476
+      ],
+      "candidate_angle_degrees_p50_p90_max": [
+        2.412937901876279,
+        12.146128217981941,
+        29.418842428707368
+      ],
+      "candidate_hard_edges_retained": 85,
+      "candidate_opposed_corners": 0,
+      "interpretation": "Scoped diagnostic; source geometry/topology/material untouched."
+    },
+    {
+      "component": 1,
+      "label": "passenger_door",
+      "source_vertices": 182,
+      "source_faces": 229,
+      "outer_face_filter": "abs(face_normal.x)>.90, area>.0002m2",
+      "outer_faces": 80,
+      "source_angle_degrees_p50_p90_max": [
+        4.271188181498374,
+        32.65703827035838,
+        51.453834862884946
+      ],
+      "candidate_angle_degrees_p50_p90_max": [
+        2.7788057094352325,
+        15.946610611468287,
+        37.94312991089424
+      ],
+      "candidate_hard_edges_retained": 61,
+      "candidate_opposed_corners": 0,
+      "interpretation": "Scoped diagnostic; source geometry/topology/material untouched."
+    },
+    {
+      "component": 14,
+      "label": "roof_outer",
+      "source_vertices": 145,
+      "source_faces": 176,
+      "outer_face_filter": "face_normal.z>.90, area>.0002m2",
+      "outer_faces": 112,
+      "source_angle_degrees_p50_p90_max": [
+        3.0599139848140062,
+        9.189620801226926,
+        72.26138089978869
+      ],
+      "candidate_angle_degrees_p50_p90_max": [
+        2.8909690455974104,
+        14.380518680167377,
+        26.69612518753133
+      ],
+      "candidate_hard_edges_retained": 18,
+      "candidate_opposed_corners": 0,
+      "interpretation": "Numeric comparison only; not a visual pass. Roof P90 worsens, rejecting indiscriminate whole-body replacement."
+    },
+    {
+      "component": 18,
+      "label": "rear_quarter_shell",
+      "source_vertices": 694,
+      "source_faces": 883,
+      "outer_face_filter": "abs(face_normal.x)>.90, area>.0002m2",
+      "outer_faces": 288,
+      "source_angle_degrees_p50_p90_max": [
+        10.85470292113962,
+        42.913114260576236,
+        155.13248810578142
+      ],
+      "candidate_angle_degrees_p50_p90_max": [
+        5.764449104850418,
+        19.455840642103976,
+        63.939780774329996
+      ],
+      "candidate_hard_edges_retained": 291,
+      "candidate_opposed_corners": 0,
+      "interpretation": "Scoped diagnostic; source geometry/topology/material untouched."
+    }
+  ],
+  "minimum_repair": "Use connected crease-fan, angle-weighted corner normals only on explicitly selected door islands, preserving sharp folds/source mesh/UV/material/silhouette. First native proof F0 plus existing F438 camera; do not change geometry or global paint to hide source-normal problem. Existing bumper work remains separate.",
+  "F438_interpretation": "Same driver-door island is visible. Much of its hard reflection follows real road/building contrast, which also occurs in reference. Image alone does not justify a second geometric body repair.",
+  "limits": [
+    "No Blender rendering or evaluated-native-corner readback performed in this audit.",
+    "Pure NumPy normals are a candidate; final Blender split-normal encoding and image must be checked on GitHub.",
+    "Rear-quarter numeric discrepancies are not sufficient evidence to rewrite that uninspected shell.",
+    "Whole-body smoothing explicitly rejected: roof P90 metric worsens in this diagnostic."
+  ],
+  "private_analysis_image": "research/video1/door_root_cause/F0000_native_source_triangle_overlay.png"
+}

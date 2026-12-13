@@ -102,23 +102,118 @@ def _text(common,name,value,rect,material,offset=-.12):
     return ob
 
 def _provisional_print_layout(common):
-    """Preserve six-person print layout while the photographic asset is unresolved."""
-    colors=[(.29,.30,.25),(.28,.115,.082),(.066,.108,.116),(.38,.33,.23),(.13,.17,.16),(.43,.36,.27)]
-    ink=[common.mat('S10 provisional ad ink '+str(i),c,.94)for i,c in enumerate(colors)]
-    skin=common.mat('S10 provisional pale skin ink',(.41,.37,.29),.96)
-    hair=common.mat('S10 provisional dark hair ink',(.075,.084,.073),.96);records=[]
-    for i,(cx,cy,hw,hh,shoulder)in enumerate([(382,244,28,39,278),(465,242,31,43,280),
-            (621,210,29,39,249),(690,235,26,35,271),(761,232,27,36,266),(820,186,28,39,227)]):
-        ob=_surface('S10 provisional printed figure %02d body'%i,
-            [(cx-24,shoulder),(cx+23,shoulder),(cx+35,355),(cx+23,370),(cx+18,443),
-             (cx-19,443),(cx-22,360),(cx-34,358)],ink[i],-.094)
-        ellipse=[(cx+hw*.5*math.cos(a*math.tau/24),cy+hh*.5*math.sin(a*math.tau/24))for a in range(24)]
-        _surface('S10 provisional printed figure %02d face'%i,ellipse,skin,-.10)
-        _surface('S10 provisional printed figure %02d hair'%i,
-            [(cx-hw*.53,cy-2),(cx-hw*.42,cy-hh*.45),(cx,cy-hh*.57),
-             (cx+hw*.43,cy-hh*.39),(cx+hw*.53,cy+3),(cx+hw*.25,cy-hh*.24),(cx-hw*.25,cy-hh*.20)],hair,-.11)
+    """Fixed-world ad ink: two portraits, then parents behind two children.
+
+    These source-positioned printed shapes only repair the group composition.
+    They are not a substitute for the still-unresolved photographic asset,
+    and they are not final video actors. Lower anatomy hidden by the source
+    title is deliberately left as broad clothing masses rather than invented.
+    """
+    palette={
+        'portrait_green':(.29,.30,.25),'portrait_red':(.28,.115,.082),
+        'father_blue':(.073,.132,.153),'child_blue':(.12,.18,.18),
+        'child_cream':(.42,.39,.31),'mother_pale':(.47,.44,.35),
+        'skin':(.43,.395,.315),'skin_shadow':(.36,.335,.266),
+        'portrait_skin':(.36,.38,.31),'portrait_shadow':(.30,.33,.27),
+        'dark_hair':(.075,.084,.073),'brown_hair':(.25,.235,.18),
+        'light_hair':(.36,.32,.235),'pale_shirt':(.42,.45,.395),
+        'blue_shadow':(.060,.105,.12),'soft_detail':(.285,.28,.225)}
+    ink={key:common.mat('S10 provisional printed ink '+key,color,.97)
+         for key,color in palette.items()}
+    records=[]
+
+    def print_shape(role,part,points,material,offset):
+        ob=_surface('S10 provisional printed '+role+' '+part,points,ink[material],offset)
+        ob.visible_shadow=False
+        ob['environment_role']='S10 billboard printed ink; not a scene actor'
         ob['quality_status']='PHOTOGRAPHIC_POSTER_ASSET_UNRESOLVED'
-        records.append({'source_head_center_pixels':[cx,cy],'name':ob.name})
+        ob['printed_group_role']=role
+        return ob
+
+    # The two left portraits have broad shoulders. The family adults form a
+    # separate rear layer; the narrower children are visibly in front.
+    people=[
+        {'role':'portrait_male','group':'left_portraits','head':(382,244,28,39),
+         'body':[(370,263),(356,270),(345,290),(343,330),(352,367),(353,439),
+                 (407,439),(410,357),(419,321),(416,290),(403,270),(392,264)],
+         'body_ink':'portrait_green','hair':'dark_hair','skin':'portrait_skin',
+         'shoulder_y':270,'shoulder_width':61,'depth':-.094,'long_hair':False},
+        {'role':'portrait_female','group':'left_portraits','head':(465,242,31,43),
+         'body':[(452,264),(434,273),(423,297),(425,344),(438,368),(438,441),
+                 (490,441),(499,383),(508,350),(510,300),(496,274),(478,263)],
+         'body_ink':'portrait_red','hair':'dark_hair','skin':'portrait_skin',
+         'shoulder_y':274,'shoulder_width':74,'depth':-.095,'long_hair':True},
+        {'role':'family_father','group':'family_rear','head':(621,210,29,39),
+         'body':[(608,230),(596,234),(585,248),(579,280),(585,311),(597,323),
+                 (608,350),(649,350),(659,312),(670,287),(662,253),(647,237),(635,230)],
+         'body_ink':'father_blue','hair':'dark_hair','skin':'skin',
+         'shoulder_y':238,'shoulder_width':67,'depth':-.096,'long_hair':False},
+        {'role':'family_mother','group':'family_rear','head':(820,186,28,39),
+         'body':[(808,205),(796,216),(789,234),(791,259),(802,280),(803,316),
+                 (799,351),(850,351),(859,313),(865,281),(855,250),(851,226),(835,211)],
+         'body_ink':'mother_pale','hair':'light_hair','skin':'skin',
+         'shoulder_y':220,'shoulder_width':56,'depth':-.097,'long_hair':True},
+        {'role':'family_child_left','group':'family_front','head':(690,235,26,35),
+         'body':[(681,250),(672,257),(667,274),(668,301),(676,321),(676,343),
+                 (706,343),(711,317),(718,300),(717,274),(708,258),(698,251)],
+         'body_ink':'child_cream','hair':'brown_hair','skin':'skin',
+         'shoulder_y':260,'shoulder_width':42,'depth':-.116,'long_hair':False},
+        {'role':'family_child_right','group':'family_front','head':(761,232,27,36),
+         'body':[(751,249),(740,256),(733,271),(731,298),(739,321),(742,345),
+                 (777,345),(782,320),(789,301),(789,274),(780,256),(770,249)],
+         'body_ink':'child_blue','hair':'brown_hair','skin':'skin',
+         'shoulder_y':258,'shoulder_width':45,'depth':-.117,'long_hair':False}]
+    for spec in people:
+        role=spec['role'];cx,cy,hw,hh=spec['head'];depth=spec['depth']
+        body=print_shape(role,'clothing mass',spec['body'],spec['body_ink'],depth)
+        # Small hair silhouette behind the face, without a cartoon outline.
+        if spec['long_hair']:
+            hair_points=[(cx-hw*.58,cy+hh*.60),(cx-hw*.66,cy+hh*.10),
+                (cx-hw*.59,cy-hh*.36),(cx-hw*.24,cy-hh*.62),
+                (cx+hw*.32,cy-hh*.59),(cx+hw*.59,cy-hh*.31),
+                (cx+hw*.65,cy+hh*.13),(cx+hw*.57,cy+hh*.68),
+                (cx+hw*.28,cy+hh*.62),(cx-hw*.28,cy+hh*.61)]
+        else:
+            hair_points=[(cx-hw*.53,cy+hh*.12),(cx-hw*.57,cy-hh*.20),
+                (cx-hw*.37,cy-hh*.47),(cx-hw*.06,cy-hh*.58),
+                (cx+hw*.32,cy-hh*.49),(cx+hw*.51,cy-hh*.29),
+                (cx+hw*.53,cy+hh*.12)]
+        print_shape(role,'hair silhouette',hair_points,spec['hair'],depth-.001)
+        print_shape(role,'neck',[(cx-hw*.20,cy+hh*.32),(cx+hw*.21,cy+hh*.32),
+            (cx+hw*.24,cy+hh*.72),(cx-hw*.23,cy+hh*.70)],spec['skin'],depth-.002)
+        # A tapered oval keeps the source head proportions; low-contrast face
+        # planes remain provisional printed tone, not invented expressions.
+        face=[(cx+hw*.47*math.cos(a*math.tau/24)*(1-.10*max(0,math.sin(a*math.tau/24))),
+               cy+hh*.48*math.sin(a*math.tau/24))for a in range(24)]
+        print_shape(role,'face tone',face,spec['skin'],depth-.003)
+        shadow='portrait_shadow'if spec['group']=='left_portraits'else'skin_shadow'
+        print_shape(role,'face side tone',[(cx+hw*.27,cy-hh*.37),(cx+hw*.45,cy-hh*.16),
+            (cx+hw*.41,cy+hh*.25),(cx+hw*.17,cy+hh*.45),(cx+hw*.07,cy+hh*.21),
+            (cx+hw*.17,cy-hh*.12)],shadow,depth-.004)
+        print_shape(role,'hairline',[(cx-hw*.47,cy-hh*.15),(cx-hw*.37,cy-hh*.43),
+            (cx+hw*.20,cy-hh*.50),(cx+hw*.44,cy-hh*.30),(cx+hw*.39,cy-hh*.12),
+            (cx+hw*.15,cy-hh*.27),(cx-hw*.21,cy-hh*.29)],spec['hair'],depth-.005)
+        records.append({'role':role,'group':spec['group'],'name':body.name,
+            'source_head_center_pixels':[cx,cy],'source_head_width_height_pixels':[hw,hh],
+            'source_shoulder_y_candidate':spec['shoulder_y'],
+            'shoulder_width_candidate_pixels':spec['shoulder_width'],
+            'body_bbox_pixels':[min(p[0]for p in spec['body']),min(p[1]for p in spec['body']),
+                                max(p[0]for p in spec['body']),max(p[1]for p in spec['body'])],
+            'facade_depth_offset_m':depth,'geometry_status':'NATIVE_LAYOUT_CANDIDATE_PHOTOGRAPH_UNRESOLVED'})
+    # Source clothing masses that distinguish the right group from four
+    # equal-height cutouts: open blue shirt, pale undershirt, smaller collars,
+    # and adults' arms behind the front children's shoulder silhouettes.
+    details=[
+        ('family_father','pale open shirt',[(613,232),(628,232),(640,285),(605,285)],'pale_shirt',-.102),
+        ('family_father','left shirt fold',[(600,238),(609,236),(602,285),(591,284)],'blue_shadow',-.103),
+        ('family_father','near forearm',[(648,271),(660,269),(670,281),(677,284),(674,294),(657,289)],'skin',-.104),
+        ('family_mother','pale near sleeve',[(801,221),(811,220),(817,253),(805,271),(794,268),(797,244)],'child_cream',-.103),
+        ('family_mother','near forearm',[(800,257),(807,264),(795,281),(779,285),(776,278),(789,268)],'skin',-.104),
+        ('family_child_left','pale collar',[(679,255),(687,260),(696,253),(701,263),(689,270),(677,262)],'mother_pale',-.123),
+        ('family_child_left','shirt print accent',[(681,271),(688,273),(687,282),(681,279)],'soft_detail',-.124),
+        ('family_child_right','pale open collar',[(752,252),(761,257),(769,252),(774,263),(762,271),(750,262)],'pale_shirt',-.124),
+        ('family_child_right','blue shirt fold',[(742,269),(748,270),(750,299),(741,298)],'blue_shadow',-.125)]
+    for role,part,points,material,depth in details:print_shape(role,part,points,material,depth)
     return records
 
 def build_mall_context(shot,camera,frame=None):
@@ -186,7 +281,7 @@ def build_mall_context(shot,camera,frame=None):
         'actual_frame':frame,'facade_center_world':FACADE_CENTER,'ground_world_z':0,
         'camera_motion_range':[202,217],'world_space_fixed':True,'camera_parented_objects':False,
         'poster_status':'NATIVE_PRINT_LAYOUT_PROXY_PHOTOGRAPHIC_ASSET_UNRESOLVED',
-        'poster_gap':'Source six-person photographic advertisement is not matched by a licensed photo; printed shapes retain layout only. This is not a visual pass.',
+        'poster_gap':'No suitable photograph with verified public-asset redistribution was found. Native printed ink now separates two broad left portraits from a taller mother and blue-clothed father behind two shorter children. Photographic faces, fabric and tonal detail remain unresolved; this is not a visual pass.',
         'poster_layout':printed,'owner_bent_pose_height_m':1.4393788,
         'owner_pose_note':'Standing height1.65..1.85m inferred. Hidden left shoe/knee depth unknown. No hand/car contact.',
         'interaction_locators':locators,'created_object_ids':[ob.name for ob in bpy.context.scene.objects if ob not in before],

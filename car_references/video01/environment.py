@@ -14,7 +14,7 @@ import bpy
 from mathutils import Quaternion, Vector
 
 from . import common
-from .vehicle import build_vehicle, set_detached_wheel_motion
+from .vehicle import build_vehicle
 from .currency import build_banknote_material
 from .currency_motion import build_money_burst
 from .crash_debris import build_crash_debris
@@ -24,7 +24,9 @@ FPS = 24
 FRAME_COUNT = 623
 TITLE = 'SELLING YOUR FIRST CAR:'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
-PHONE_ROAD_BLEND_WEIGHTS = {143:.10,144:.25,145:.44,146:.63,147:.80,148:.93}
+# Dense source review: F143 remains clean S07, faint outgoing silhouettes
+# persist through151, and152 is clean S08. These are visual alpha estimates.
+PHONE_ROAD_BLEND_WEIGHTS = {144:.10,145:.24,146:.43,147:.64,148:.80,149:.90,150:.96,151:.99}
 WHITE_CABIN_OPACITY = {393:.55,394:.20,395:.035}
 TITLE_OCCLUDER_PASS_INDEX = 1901
 BLACK_FRAMES = {186,187,201,218,233,247,248,262,263,277,278,291,292,333,334}
@@ -143,6 +145,14 @@ def _bridge_vehicle_state(progress):
 def _bridge_rear_emitter(progress):
     position,yaw,_,_=_bridge_vehicle_state(progress)
     return _point_with_car((0,1.5,.1),position,yaw)
+
+
+def _bridge_rear_tire_emitters(progress):
+    position,yaw,_,_=_bridge_vehicle_state(progress)
+    return {
+        'driver_rear':_point_with_car((.7379,1.2492,.025),position,yaw),
+        'passenger_rear':_point_with_car((-.7379,1.2492,.025),position,yaw),
+    }
 
 
 def _sunset_road_state(frame):
@@ -428,7 +438,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if type(shot_override) is not int or shot_override not in {7,8}:
             raise ValueError('Only shot_override=7 or 8 is supported for the phone/road transition')
         if frame not in PHONE_ROAD_BLEND_WEIGHTS:
-            raise ValueError('Shot override is only defined at absolute reference frames143..148')
+            raise ValueError('Shot override is only defined at absolute reference frames144..151')
         row=next(row for row in SHOT_ROWS if row[0]==shot_override)
     else:
         row=_shot(frame)
@@ -460,19 +470,19 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['transition_component']={
             'shot_override':shot_override,'absolute_reference_frame':frame,
             'evaluation_progress':raw_progress,'native_shot_range':[start,end],
-            'transition_evaluation_range':[143,148],
+            'transition_evaluation_range':[144,151],
             'motion_basis':'CONTINUOUS_ABSOLUTE_FRAME_EVALUATION_NOT_HELD_STILL',
         }
         scene['transition_component_shot_override']=shot_override
     elif frame in PHONE_ROAD_BLEND_WEIGHTS:
         receipt['transition_recipe']={
-            'type':'crossfade','range':[143,148],
+            'type':'crossfade','range':[144,151],
             'from_shot':'V01_S07','to_shot':'V01_S08',
             'from_shot_override':7,'to_shot_override':8,
             'alpha':PHONE_ROAD_BLEND_WEIGHTS[frame],
             'weights_by_frame':{str(k):v for k,v in PHONE_ROAD_BLEND_WEIGHTS.items()},
-            'weight_status':'CANDIDATE_PENDING_REFERENCE_QA',
-            'weight_basis':'EXPLICIT_INITIAL_FIT_NOT_MEASURED_SIMILARITY',
+            'weight_status':'CANDIDATE_VISUAL_ESTIMATE_NOT_RECOVERED_AUTHOR_ALPHA',
+            'weight_basis':'Dense source143..152: visible phone/UI remnants and doubled skyline; native motion QA pending',
             'requires_final_composite':True,
         }
         receipt['pending_quality_items'].append('S07_S08_crossfade_same_frame_composite_qa')
@@ -495,6 +505,16 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['sunset_world_context']=location_data['s08_context_diagnostics']
     else:
         location_data=common.build_location(environment) or {}
+    if environment=='garage':
+        from .garage_refinement import build_garage_refinement
+        location_data.update(build_garage_refinement())
+        receipt['garage_refinement']=location_data['garage_refinement_diagnostics']
+        receipt['garage_reference_locators']=[{'object_id':ob.get('object_id',name),'role':ob.get('role'),'world_metres':list(ob.location),'frame_range':[start,end]} for name,ob in location_data['garage_reference_locators'].items()]
+    if environment=='city_sale':
+        from .van_glass_refinement import refine_scene_vans
+        receipt['van_glazing']=refine_scene_vans(frame)
+        from .city_distance_refinement import build_city_distance_refinement
+        receipt['city_distance_refinement']=build_city_distance_refinement(frame)
     if 'lookout_material' in location_data:
         receipt['lookout_material']=location_data['lookout_material']
     if 'native_neon_architecture' in location_data:
@@ -579,11 +599,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     elif shot==11:
         camera_location=(-5.1,-6.1,1.52);target=(.2,-.15,.92);lens=35
     elif shot==12:
-        # R01 F242 wheel centre was (915,1624), diameter ~650x675 px.  Using
-        # the known detached-wheel centre/radius, this pose projects it to
-        # (580,990), diameter ~524x536, matching the observed ~530 px wheel.
-        # No mesh scaling or local Blender rendering is used to obtain fit.
-        camera_location=(-3.249,-1.05,.60);target=(-.70,-1.640,.310);lens=35
+        from .repair_contacts import (S12_CAMERA_LOCATION,S12_CAMERA_TARGET,
+                                      S12_LENS_MM,S12_SHIFT_Y)
+        # Joint rigid-wheel/frustum fit preserves the source tire dimensions
+        # and ground contact without moving it through the body panel.
+        camera_location=S12_CAMERA_LOCATION;target=S12_CAMERA_TARGET
+        lens=S12_LENS_MM;shift_y=S12_SHIFT_Y
     elif shot==13:
         position,yaw,spin,steer=_bridge_vehicle_state(u)
         camera_location=(10.2,1.0,.22);target=(.2,0,.83);lens=35
@@ -691,23 +712,32 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if vehicle:
         vehicle['root']['shot_id']=shot_id
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+        if state=='clean':
+            from .body_normal_refinement import refine_clean_door_normals
+            receipt['clean_door_normal_refinement']=refine_clean_door_normals(vehicle)
+        if state=='dirty':
+            from .dirty_paint_refinement import refine_dirty_paint
+            receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
     if shot==11 and vehicle:
         from .hand_props import build_s11_drill
+        from .repair_contacts import attach_s11_drill_contact
         drill=build_s11_drill(frame,parent=vehicle['root'])
         receipt['repair_drill']=drill['diagnostics']
         extras.update(drill.get('anchors',{}))
+        drill_contact=attach_s11_drill_contact(drill,vehicle)
+        extras.update(drill_contact['anchors'])
+        receipt['repair_drill_contact']=drill_contact['diagnostics']
         receipt['pending_quality_items'].append('drill_high_wheel_arch_contact_and_grip_qa')
     if shot==12 and vehicle:
-        # Reference removed wheel lies on the camera-near passenger side (-X).
-        # Front points screen-right, so it rolls screen-left toward the arch.
-        local_y=_lerp(-1.94,-1.47,_ease(u))
-        local_x=_lerp(-1.28,-1.06,_ease(u))
-        set_detached_wheel_motion(vehicle,location=(local_x,local_y,.320332),
-                                 wheel_spin=-(local_y+1.94)/.320332)
-        extras['wheel_grip_L']=_interaction('wheel_grip_L',(local_x,local_y-.13,.60),shot_id,start,end,vehicle['root'])
-        extras['wheel_grip_R']=_interaction('wheel_grip_R',(local_x,local_y+.13,.60),shot_id,start,end,vehicle['root'])
-        extras['wheel_work_bend']=_interaction('wheel_work_bend',(-1.55,-2.1,0),shot_id,start,end)
+        from .repair_contacts import apply_s12_repair_motion
+        wheel_contact=apply_s12_repair_motion(frame,vehicle)
+        extras.update(wheel_contact['anchors'])
+        receipt['repair_wheel_motion']=wheel_contact['diagnostics']
+        receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==8:
+        from .sunset_sky import refine_sunset_sky
+        receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
     if shot==6:
         from .lookout_portrait import S06_CAMERA,S06_ACTOR_GUIDES
         cam.data.dof.aperture_fstop=S06_CAMERA['aperture_fstop_candidate']
@@ -716,15 +746,24 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 'owner_s06_'+name,guide['world_m'],shot_id,start,end,
                 role='observed_pose_at_inferred_crouch_depth')
     if shot==14:
-        cam.data.dof.aperture_fstop=2.8
+        cam.data.dof.focus_distance=5.0
+        cam.data.dof.aperture_fstop=2.0
         cam.data.dof.aperture_blades=7
         receipt['neon_native_depth_of_field']={
-            'focus_distance_m':5.4,'aperture_fstop':2.8,'blades':7,
-            'basis':'Sharp car and defocused real facade lights in F270',
+            'focus_distance_m':5.0,'aperture_fstop':2.0,'blades':7,
+            'basis':'Balance measured4.16m hood and6.284m seated eye depth; smaller actual tower light patches, then background DOF',
             'status':'CANDIDATE_PENDING_GITHUB_IMAGE_QA'}
     if shot in {1,2,3,4,6}:
         from .location_lookout_context import build_lookout_context
         receipt['lookout_shot_context']=build_lookout_context(shot,cam)
+        if scene.get('lookout_signs_native_fit_json'):
+            receipt['lookout_sign_native_fit']=json.loads(scene['lookout_signs_native_fit_json'])
+        if shot in {1,3}:
+            from .lookout_surface_details import build_lookout_surface_details
+            receipt['lookout_near_surface_details']=build_lookout_surface_details(shot)
+        if shot==1:
+            from .opening_atmosphere import refine_opening_atmosphere
+            receipt['opening_atmosphere']=refine_opening_atmosphere(cam)
     if shot==10:
         from .location_mall_context import build_mall_context
         mall_context=build_mall_context(shot,cam,frame)
@@ -793,7 +832,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                        if obj not in before_smoke and 'birth_phase' in obj]
             receipt['bridge_smoke_native_parameters']['legacy_before_refinement']=True
             receipt['bridge_smoke_refinement']=refine_bridge_smoke(
-                new_puffs,u,_bridge_rear_emitter,camera=cam)
+                new_puffs,u,_bridge_rear_emitter,camera=cam,
+                tire_emitters_at_phase=_bridge_rear_tire_emitters)
     if shot==23:
         from .tire_traces import build_tire_trace
         for x in [-.74,.74]:
@@ -807,7 +847,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']
-        receipt['crash_atmosphere']=_crash_atmosphere(cam,frame,reaction)
+        from .crash_atmosphere_refinement import refine_crash_atmosphere
+        legacy_crash_atmosphere=_crash_atmosphere(cam,frame,reaction)
+        receipt['crash_atmosphere']=refine_crash_atmosphere(
+            cam,frame,reaction,legacy_diagnostics=legacy_crash_atmosphere)
         extras.update({'crash_'+name:obj for name,obj in debris.get('anchors',{}).items()})
         receipt['pending_quality_items'].append('crash_flash_piece_trajectory_and_settling_qa')
 
@@ -831,7 +874,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             'beach_sit':{16},'rear_panel_touch':{16},'seller_stand':{19,20,21,22,23},
             'seller_cash':{19,20,21},'seller_reaction_stand':{24},
         }[name]
-        if shot in applies:
+        if shot in applies and name not in extras:
             if name=='photo_crouch' and shot==6:
                 from .lookout_portrait import S06_CROUCH_FLOOR
                 position_extra=S06_CROUCH_FLOOR
@@ -902,7 +945,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 'status':'REQUIRES_NATIVE_INDEX_MASK_CONSUMPTION',
             }
             receipt['pending_quality_items'].append('currency_occludes_title_mask_qa')
-        if 388 <= frame <=392:
+        if frame == 387:
+            _camera_plane(cam,'Money transition white field',.51,(1,1,1),1,.60)
+            receipt['phone_to_white_onset']={'frame':387,'opacity_candidate':.60,'source':'R06 continuous money visual audit','status':'PENDING_NATIVE_MOTION_QA'}
+        elif 388 <= frame <= 392:
             # Emission1 becomes mid-gray under AgX; source uncovered pixels
             # are near253.  Raise only the opaque flash field, never the
             # following transparent cabin field or any scene light.

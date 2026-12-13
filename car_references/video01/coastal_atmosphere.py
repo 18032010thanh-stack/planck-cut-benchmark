@@ -14,6 +14,14 @@ import bpy
 from mathutils import Vector
 
 SOLAR_OBSERVATIONS=[(300,480.,572.),(309,570.,700.),(316,636.,791.)]
+# Independent licensed Belfast HDR's broad clear-light field. Dividing its
+# luminance by these sparse altitude levels retains wisps that a saturation
+# mask almost erased. This is a scalar texture statistic, not source footage.
+LATE_CLOUD_LUMA_BASE=[
+    (0.,2.5258674),(.00812505,2.5258674),(.05574276,3.3431631),
+    (.11155435,1.3559544),(.17884215,1.0804583),(.24378499,1.0736905),
+    (.30567714,1.0956546),(.34976925,1.1811778),(.39168912,1.2790948),
+    (1.,1.2790948)]
 
 
 def solar_state(progress):
@@ -63,14 +71,27 @@ def setup_coastal_atmosphere(common,progress):
         mapping=n.new('ShaderNodeMapping');mapping.inputs['Rotation'].default_value.z=rotation
         l.new(coords.outputs['Generated'],mapping.inputs['Vector'])
         l.new(mapping.outputs['Vector'],env.inputs['Vector'])
-        hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV'
-        l.new(env.outputs['Color'],hsv.inputs[0])
         mask=n.new('ShaderNodeMapRange');mask.clamp=True
-        mask.inputs['From Min'].default_value=.12
-        mask.inputs['From Max'].default_value=.53
-        mask.inputs['To Min'].default_value=1
-        mask.inputs['To Max'].default_value=0
-        l.new(hsv.outputs[1],mask.inputs['Value']);cloud_masks.append(mask)
+        if filename.startswith('belfast'):
+            gray=n.new('ShaderNodeRGBToBW');l.new(env.outputs['Color'],gray.inputs[0])
+            base=_ramp(n,[(z,(level,level,level)) for z,level in LATE_CLOUD_LUMA_BASE])
+            l.new(split.outputs['Z'],base.inputs[0])
+            ratio=n.new('ShaderNodeMath');ratio.operation='DIVIDE'
+            l.new(gray.outputs[0],ratio.inputs[0]);l.new(base.outputs[0],ratio.inputs[1])
+            mask.inputs['From Min'].default_value=.75
+            mask.inputs['From Max'].default_value=1.25
+            mask.inputs['To Min'].default_value=0
+            mask.inputs['To Max'].default_value=1
+            l.new(ratio.outputs[0],mask.inputs['Value'])
+        else:
+            hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV'
+            l.new(env.outputs['Color'],hsv.inputs[0])
+            mask.inputs['From Min'].default_value=.12
+            mask.inputs['From Max'].default_value=.53
+            mask.inputs['To Min'].default_value=1
+            mask.inputs['To Max'].default_value=0
+            l.new(hsv.outputs[1],mask.inputs['Value'])
+        cloud_masks.append(mask)
     cloud_mix=n.new('ShaderNodeMixRGB')
     dusk_mix=max(0,min(1,(progress-.55)/.30))
     cloud_mix.inputs[0].default_value=dusk_mix
@@ -78,8 +99,8 @@ def setup_coastal_atmosphere(common,progress):
     l.new(cloud_masks[1].outputs['Result'],cloud_mix.inputs[2])
     cloud_value=n.new('ShaderNodeRGBToBW');l.new(cloud_mix.outputs[0],cloud_value.inputs[0])
     radiance=n.new('ShaderNodeMapRange');radiance.clamp=True
-    radiance.inputs['To Min'].default_value=.67+.16*dusk_mix
-    radiance.inputs['To Max'].default_value=1.27-.12*dusk_mix
+    radiance.inputs['To Min'].default_value=.67-.02*dusk_mix
+    radiance.inputs['To Max'].default_value=1.27+.08*dusk_mix
     l.new(cloud_value.outputs[0],radiance.inputs['Value'])
     shaped=n.new('ShaderNodeMixRGB');shaped.blend_type='MULTIPLY'
     shaped.inputs[0].default_value=1
@@ -114,7 +135,9 @@ def setup_coastal_atmosphere(common,progress):
         'dusk_ambient_mix':night_mix,'single_sun_disk':True,'camera_and_car_unchanged':True,
         'reference_pixels_used':False,'reference_textures_used':False,
         'palette_source':'Sparse observed RGB, numeric Blender4.3.2 AgX inversion',
-        'palette_keys':[300,309,316,324,329],'cloud_mask':'HSV saturation, bounded luminance modulation',
+        'palette_keys':[300,309,316,324,329],
+        'cloud_mask':'Early HSV saturation; late licensed HDR luminance divided by sparse altitude base',
+        'late_cloud_failure_repaired':'Saturation mask had only0.05 spread across upper-sky cloud detail; native contrast candidate remains unapproved',
         'late_cloud_asset':'Belfast Sunset Pure Sky / CC0',
         'previous_failure_removed':'neutral HDR-brightness cloud mix washing out dusk chroma',
         'status':'CANDIDATE_PENDING_F300_F309_F329_AND_CONTINUOUS_QA'}

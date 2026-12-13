@@ -1,0 +1,220 @@
+{
+  "schema": "V01_NATIVE_MILK_DAIRY_OCCLUSION_REPAIR_V1",
+  "status": "CANDIDATE_NUMERIC_ONLY_PENDING_GITHUB_F82_F114",
+  "common_sha256": "9339ee20d1f8f9f7f691598f93fad4ac77ad8bddd1a4cf4f3ed0f765f3473388",
+  "context_sha256": "8752fea9c039bbd9dcbe9a8287c587262f9ea512c9a312e49d2fa48735033c99",
+  "only_common_function_changed": [
+    "lookout_signs"
+  ],
+  "world_plaque_centres_before_and_after": [
+    [
+      20.076,
+      -26.504,
+      9.1
+    ],
+    [
+      20.076,
+      -26.504,
+      7.819999999999999
+    ],
+    [
+      20.076,
+      -26.504,
+      6.539999999999999
+    ],
+    [
+      20.076,
+      -26.504,
+      5.26
+    ]
+  ],
+  "measured_F82_outer_Dairy_corners_approx": [
+    [
+      883,
+      350
+    ],
+    [
+      1058,
+      389
+    ],
+    [
+      1058,
+      550
+    ],
+    [
+      882,
+      520
+    ]
+  ],
+  "outer_native_board_projection": {
+    "82": {
+      "Dairy": {
+        "bounds_min": [
+          883.4523147124792,
+          352.9285010100322
+        ],
+        "bounds_max": [
+          1058.4069470716297,
+          549.878881233753
+        ]
+      },
+      "Drinks": {
+        "bounds_min": [
+          885.5786039703005,
+          561.4653986375899
+        ],
+        "bounds_max": [
+          1070.2872413674213,
+          692.8091602757531
+        ]
+      }
+    },
+    "114": {
+      "Dairy": {
+        "bounds_min": [
+          890.2525422414768,
+          489.8415579428922
+        ],
+        "bounds_max": [
+          1107.461029675247,
+          728.8025870149281
+        ]
+      },
+      "Drinks": {
+        "bounds_min": [
+          897.3867695736257,
+          739.1835798693786
+        ],
+        "bounds_max": [
+          1127.820649486818,
+          902.2530711971855
+        ]
+      }
+    }
+  },
+  "occlusion_geometry_samples": {
+    "82": {
+      "R06B": {
+        "M": {
+          "blocked_samples": 93,
+          "total_samples": 129
+        },
+        "I": {
+          "blocked_samples": 123,
+          "total_samples": 129
+        },
+        "L": {
+          "blocked_samples": 123,
+          "total_samples": 129
+        },
+        "K": {
+          "blocked_samples": 114,
+          "total_samples": 129
+        }
+      },
+      "candidate": {
+        "M": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "I": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "L": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "K": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        }
+      }
+    },
+    "114": {
+      "R06B": {
+        "M": {
+          "blocked_samples": 93,
+          "total_samples": 129
+        },
+        "I": {
+          "blocked_samples": 123,
+          "total_samples": 129
+        },
+        "L": {
+          "blocked_samples": 123,
+          "total_samples": 129
+        },
+        "K": {
+          "blocked_samples": 114,
+          "total_samples": 129
+        }
+      },
+      "candidate": {
+        "M": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "I": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "L": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        },
+        "K": {
+          "blocked_samples": 0,
+          "total_samples": 129
+        }
+      }
+    }
+  },
+  "occlusion_scope": "Dairy/Drinks opaque boxes and timber mast only; intentional title overlap excluded",
+  "shared_board_yaw_rad": -1.59507378365942,
+  "Dairy_native_body": {
+    "center": [
+      18.47072695039457,
+      -27.83074426725962,
+      7.529538478853446
+    ],
+    "size": [
+      4.31030121772576,
+      0.28,
+      2.7490437114601356
+    ]
+  },
+  "Drinks_native_body": {
+    "center": [
+      18.216050788258276,
+      -27.730165255703717,
+      4.560720228591268
+    ],
+    "size": [
+      3.8,
+      0.9,
+      1.9
+    ]
+  },
+  "support_xy": [
+    18.8311949131816,
+    -28.63973304827217
+  ],
+  "context_lower_extension_xy": [
+    18.8311949131816,
+    -28.63973304827217
+  ],
+  "text_clearance_m": {
+    "MILK_face": 0.0045,
+    "Dairy_cream": 0.0125,
+    "Drinks_outline": 0.0075,
+    "Drinks_main": 0.0225
+  },
+  "limitations": [
+    "Native Blender visibility/font/physical highlights still require F82/F114 actual renders",
+    "F114 residual position versus source not certified exact; disc world centres are intentionally preserved",
+    "No local Blender executed"
+  ],
+  "no_reference_pixels_as_texture": true,
+  "VISUAL_PASS": false
+}

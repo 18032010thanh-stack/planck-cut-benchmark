@@ -151,6 +151,170 @@ def _front_grid(name,front,glass,trim,columns,rows,window_ratio=(.48,.57),bands=
         _batch_boxes(name+' horizontal floor ledges',boxes,trim)
 
 
+def _facade_finish(C,name,color):
+    """Subtle sourced mineral finish, with reference-specific warm albedo."""
+    material=C.photo_material('concrete_floor_02',name,4.0)
+    nodes,links=material.node_tree.nodes,material.node_tree.links
+    shader=nodes.get('Principled BSDF')
+    source=shader.inputs['Base Color'].links[0].from_socket
+    value=nodes.new('ShaderNodeRGBToBW');value.name='Licensed mineral finish value only'
+    links.new(source,value.inputs['Color'])
+    ramp=nodes.new('ShaderNodeValToRGB');ramp.name='Restrained warm facade tint, no white clipping'
+    ramp.color_ramp.elements[0].position=.12
+    ramp.color_ramp.elements[0].color=tuple(c*.88 for c in color)+(1,)
+    ramp.color_ramp.elements[1].position=.80
+    ramp.color_ramp.elements[1].color=tuple(c*1.04 for c in color)+(1,)
+    links.new(value.outputs[0],ramp.inputs[0]);links.new(ramp.outputs[0],shader.inputs['Base Color'])
+    material['reference_role']='Warm mineral facade; original CC0 map adds restrained surface variation'
+    return material
+
+
+def _visible_side_front(front):
+    """The single physical side visible from the locked S08 camera."""
+    camera=world_to_road(camera_basis(166)[0])
+    center=_point(front,front['width']/2,front['base']+front['height']/2,front['depth']/2)
+    right=_dot(tuple(a-b for a,b in zip(camera,center)),front['tangent'])>0
+    edge=_point(front,front['width'] if right else 0,front['base']+front['height'])
+    result=dict(front)
+    result['left']=edge
+    result['right']=tuple(edge[i]+front['inward'][i]*front['depth'] for i in range(3))
+    result['width']=front['depth'];result['depth']=front['width']
+    result['tangent']=front['inward']
+    result['inward']=tuple((-1 if right else 1)*q for q in front['tangent'])
+    result['source_visible_side']='right' if right else 'left'
+    return result
+
+
+def _facade_detail_boxes(front,style,columns,rows,secondary=False):
+    """Pure fixed-world detail specification; masses/roof anchors stay intact.
+
+    Reference F150/F166 shows continuous slab/glazing bands on gray and tan
+    blocks, narrow residential bays on cream blocks, vertical core slots,
+    salmon balcony bands, and a differentiated low roadside facade. Generic
+    equal black squares on all nine buildings were an actual R06B failure.
+    Details occupy the existing faces; no interior or extra building is made.
+    """
+    w,h,base=front['width'],front['height'],front['base']
+    yaw=math.atan2(front['tangent'][1],front['tangent'][0])
+    groups={name:[] for name in ('glazing','shadow','slab','frame','warm_panel','rail')}
+    def add(group,x,z,width,height,depth=.08,inset=-.06):
+        if min(width,height,depth)<=0:raise ValueError('Invalid facade detail dimensions')
+        groups[group].append((_point(front,x,z,inset),(width,depth,height),yaw))
+    floor=(h-1.0)/rows;start=base+.40
+    if style in ('gray','tan','office_asset'):
+        # Glass ribbons and projecting slab edges carry the source's dominant
+        # horizontal rhythm. The licensed office keeps its original glazing.
+        for row in range(rows):
+            z=start+row*floor
+            if style!='office_asset':
+                add('shadow',w/2,z+floor*.53,w*.975,floor*.78,.06,-.035)
+                add('glazing',w/2,z+floor*.56,w*.950,floor*.59,.045,-.078)
+            add('slab',w/2,z+.10,w+.10,.20 if style=='gray' else .24,.30,-.12)
+            if style=='tan':
+                add('warm_panel',w/2,z+floor*.23,w*.97,floor*.20,.13,-.14)
+                add('rail',w/2,z+floor*.35,w*.97,.075,.07,-.215)
+        for column in range(columns+1):
+            add('frame',w*column/columns,base+h/2,.12 if style=='gray' else .15,h-.25,.11,-.105)
+        add('slab',w/2,base+h-.18,w+.10,.27,.30,-.12)
+    elif style=='cream':
+        bay=w/columns
+        for row in range(rows):
+            z=start+row*floor
+            for column in range(columns):
+                x=(column+.5)*bay
+                add('shadow',x,z+floor*.55,bay*.49,floor*.75,.055,-.035)
+                add('glazing',x,z+floor*.58,bay*.32,floor*.62,.045,-.078)
+                # Shallow balcony/ledge front, jambs and dark recess differ
+                # from a black square pasted directly on a flat white block.
+                add('slab',x,z+floor*.17,bay*.75,.15,.32,-.13)
+                add('rail',x,z+floor*.30,bay*.70,.07,.07,-.225)
+                for side in (-1,1):
+                    add('frame',x+side*bay*.265,z+floor*.54,max(.10,bay*.075),floor*.79,.14,-.11)
+            if row in (0,rows//2,rows-1):
+                add('slab',w/2,z+.06,w+.12,.17,.24,-.095)
+        for fraction in (0.,1.):
+            add('warm_panel',w*fraction,base+h/2,max(.16,w*.025),h,.18,-.075)
+        add('slab',w/2,base+h-.34,w+.12,.18,.30,-.12)
+    elif style=='white_core':
+        count=2 if secondary else 4
+        for index in range(count):
+            x=w*(.24+index*.53/max(1,count-1))
+            width=w*(.11 if secondary else .075)
+            add('shadow',x,base+h*.55,width*1.15,h*.86,.05,-.035)
+            add('glazing',x,base+h*.55,width*.80,h*.84,.045,-.078)
+            for side in (-1,1):
+                add('frame',x+side*width*.61,base+h*.55,max(.12,width*.16),h*.87,.13,-.115)
+            for row in range(2,rows):
+                add('frame',x,base+row*h/rows,width*1.16,.16,.14,-.105)
+        # The narrow pale edge remains legible beside the dark vertical slots.
+        add('warm_panel',w*.06,base+h/2,w*.10,h,.12,-.04)
+    elif style=='crown':
+        bay=w/columns
+        for column in range(columns):
+            x=(column+.5)*bay
+            add('shadow',x,base+h*.49,bay*.62,h*.93,.05,-.035)
+            add('glazing',x,base+h*.49,bay*.46,h*.91,.045,-.078)
+            add('frame',column*bay,base+h/2,max(.13,bay*.13),h-.10,.16,-.11)
+        for row in range(rows+1):
+            add('slab',w/2,base+.20+row*(h-.5)/rows,w,.14,.16,-.10)
+        add('slab',w/2,base+h-.30,w+.12,.24,.30,-.12)
+    elif style=='salmon':
+        bay=w/columns
+        for row in range(rows):
+            z=start+row*floor
+            add('shadow',w/2,z+floor*.56,w*.975,floor*.65,.05,-.035)
+            for column in range(columns):
+                x=(column+.5)*bay
+                add('glazing',x,z+floor*.58,bay*.82,floor*.46,.045,-.078)
+                if column%3==1:
+                    add('warm_panel',x-bay*.40,z+floor*.52,bay*.12,floor*.83,.19,-.12)
+            add('slab',w/2,z+.12,w+.14,.29,.32,-.13)
+            add('warm_panel',w/2,z+floor*.28,w*.97,floor*.20,.13,-.15)
+            add('rail',w/2,z+floor*.39,w*.97,.08,.07,-.23)
+        add('slab',w/2,base+h-.15,w+.14,.27,.32,-.13)
+    elif style=='boathouse':
+        # Source: thick warm upper fascia, a glazing ribbon with narrow
+        # uprights, a dark lower bay and a pale lower office with small windows.
+        add('warm_panel',w/2,base+h-.47,w,.94,.15,-.08)
+        add('slab',w/2,base+h-.03,w+.12,.18,.30,-.12)
+        add('shadow',w/2,base+h*.66,w*.96,h*.28,.05,-.035)
+        add('glazing',w/2,base+h*.67,w*.925,h*.21,.045,-.078)
+        ribbon_columns=max(8,columns+4)
+        for column in range(ribbon_columns+1):
+            add('frame',w*(.03+.94*column/ribbon_columns),base+h*.66,.12,h*.29,.15,-.105)
+        add('slab',w/2,base+h*.49,w+.10,.19,.30,-.12)
+        add('shadow',w*.27,base+h*.25,w*.37,h*.48,.055,-.04)
+        for fraction in (.10,.22,.34,.46):
+            add('frame',w*fraction,base+h*.25,.10,h*.48,.13,-.105)
+        add('warm_panel',w*.71,base+h*.25,w*.43,h*.49,.20,-.09)
+        for column in range(4):
+            x=w*(.565+.095*column)
+            add('shadow',x,base+h*.36,w*.066,h*.16,.045,-.21)
+            add('glazing',x,base+h*.365,w*.051,h*.12,.035,-.24)
+        for fraction in (.015,.49,.99):
+            add('frame',w*fraction,base+h/2,.23,h,.28,-.12)
+    return {group:boxes for group,boxes in groups.items() if boxes}
+
+
+def _build_facade_detail(C,name,front,style,columns,rows,palette):
+    record={'reference_frames':[150,166],'style':style,'front':{},'visible_side':{}}
+    surfaces=[('front',front,columns)]
+    side=_visible_side_front(front)
+    pixels=[project_world(road_to_world(p)) for p in (side['left'],side['right'])]
+    if math.dist(*pixels)>3:
+        surfaces.append(('visible_side',side,max(2,round(columns*side['width']/front['width']))))
+    for label,surface,count in surfaces:
+        groups=_facade_detail_boxes(surface,style,count,rows,label!='front')
+        for group,boxes in groups.items():
+            obj=_batch_boxes(name+' '+label+' '+group,boxes,palette[group])
+            obj['reference_role']='S08 observed exterior facade layering at fixed world depth'
+            obj['facade_detail_group']=group
+            obj['source_pixels_used']=False
+        record[label]={'visible_side':surface.get('source_visible_side'),
+                       'boxes_by_material':{key:len(value) for key,value in groups.items()}}
+    return record
+
+
 # Native F166 visible roof silhouettes. Some roofs expose a side face, so the
 # modeled front edge is inset from this envelope before its real depth is
 # added. Treating the whole image envelope as the front edge made the side
@@ -215,17 +379,30 @@ def build_sunset_context():
     C.box('S08 far-bank promenade',(-137,430,-2.63),(190,360,.25),shore)
 
     wallmats={
-        'gray':C.mat('S08 pale gray horizontal block',(.40,.42,.39),.82),
-        'cream':C.mat('S08 warm cream residential facades',(.63,.56,.42),.88),
-        'white_core':C.mat('S08 pale vertical tower',(.72,.68,.55),.86),
-        'crown':C.mat('S08 beige red-crown office',(.55,.52,.39),.85),
-        'tan':C.mat('S08 tan narrow tower',(.53,.43,.30),.84),
-        'salmon':C.mat('S08 stepped salmon masonry',(.61,.29,.18),.88),
-        'boathouse':C.mat('S08 ochre low waterfront facade',(.54,.35,.18),.9),
+        'gray':_facade_finish(C,'S08 gray-green mineral slab block',(.25,.28,.235)),
+        'cream':_facade_finish(C,'S08 warm residential mineral facades',(.48,.37,.24)),
+        'white_core':_facade_finish(C,'S08 pale mineral vertical core',(.52,.49,.38)),
+        'crown':_facade_finish(C,'S08 warm beige crown office',(.43,.36,.25)),
+        'tan':_facade_finish(C,'S08 tan layered narrow tower',(.43,.32,.20)),
+        'salmon':_facade_finish(C,'S08 salmon layered masonry',(.43,.21,.12)),
+        'boathouse':_facade_finish(C,'S08 ochre roadside mineral facade',(.44,.29,.15)),
     }
-    glass=C.mat('S08 muted dark window recesses',(.055,.065,.057),.29,.12)
-    trim=C.mat('S08 pale horizontal facade bands',(.65,.59,.46),.83)
+    glass=C.mat('S08 gray-green facade glazing',(.095,.135,.12),.34,.22)
+    bronze_glass=C.mat('S08 warm bronze facade glazing',(.12,.095,.066),.38,.20)
+    shadow=C.mat('S08 deep warm architectural reveals',(.065,.058,.041),.72)
+    trim=C.mat('S08 restrained limestone slab bands',(.50,.43,.30),.83)
+    residential_trim=C.mat('S08 residential cream bay surrounds',(.57,.46,.30),.84)
+    brown_trim=C.mat('S08 tower warm horizontal slab edges',(.38,.28,.17),.82)
+    pale_panel=C.mat('S08 low roadside pale office panel',(.58,.43,.25),.86)
+    dark_rail=C.mat('S08 muted facade rail metal',(.14,.115,.075),.58,.22)
     rust=C.mat('S08 red terracotta crowns',(.38,.095,.042),.85)
+    palettes={}
+    for style in (*wallmats,'office_asset'):
+        palettes[style]={'glazing':glass if style in ('gray','white_core') else bronze_glass,
+            'shadow':shadow,'slab':brown_trim if style=='office_asset' else trim,
+            'frame':residential_trim if style in ('cream','crown','white_core') else brown_trim,
+            'warm_panel':pale_panel if style=='boathouse' else wallmats.get(style,brown_trim),
+            'rail':dark_rail}
     records=[]
     for name,left,right,height,base,depth,style,columns,rows in FACADE_SPECS:
         front=_front(left,right,height,base,depth)
@@ -236,28 +413,18 @@ def build_sunset_context():
             native=asset['native_dimensions'];asset.scale=(front['width']/native[0],depth/native[1],height/native[2])
             asset['source_geometry_adaptation']='Nonuniform mass proportions fitted to observed narrow banded facade; native windows retained'
             front['asset']='Tevy office-tower, CC0, locked existing asset'
+            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style])
         else:
             _mass(C,'S08 '+name,front,wallmats[style])
-            if style=='white_core':
-                _front_grid('S08 '+name,front,glass,trim,columns,rows,(.28,.58))
-                stripes=[];yaw=math.atan2(front['tangent'][1],front['tangent'][0])
-                for k in range(4):stripes.append((_point(front,front['width']*(.12+k*.18),base+height*.65,-.14),(front['width']*.063,.15,height*.65),yaw))
-                _batch_boxes('S08 tall dark vertical core strips',stripes,glass)
-            elif style=='boathouse':
-                # Long upper window ribbon and distinct lower square openings;
-                # no interior is built behind this distant exterior.
-                _front_grid('S08 '+name,front,glass,trim,columns,2,(.68,.49),True)
-                yaw=math.atan2(front['tangent'][1],front['tangent'][0])
-                _batch_boxes('S08 boathouse lower gate frames',[
-                    (_point(front,front['width']*q,base+1.1,-.13),(front['width']*.17,.14,1.9),yaw) for q in (.17,.49,.81)],trim)
-            else:_front_grid('S08 '+name,front,glass,trim,columns,rows,(.45,.55),style in ('gray','tan','salmon'))
+            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style])
             if style in ('cream','crown'):
                 cap=C.box('S08 '+name+' terracotta parapet',_point(front,front['width']/2,base+height-.10,depth/2),(front['width']+.25,depth+.25,.45),rust,.03,rotation=math.atan2(-front['inward'][0],front['inward'][1]))
             if style=='crown':
                 C.box('S08 visible red office crown',_point(front,front['width']*.55,base+height+1.5,depth*.45),(front['width']*.74,depth*.60,3.0),rust,.05,rotation=math.atan2(-front['inward'][0],front['inward'][1]))
             if style=='salmon':
                 upper=dict(front);upper['left']=_point(front,front['width']*.13,base+height,depth*.10);upper['right']=_point(front,front['width']*.87,base+height,depth*.10);upper['width']=front['width']*.74;upper['base']=base+height;upper['height']=9.5;upper['depth']=depth*.76
-                _mass(C,'S08 salmon stepped upper block',upper,wallmats[style]);_front_grid('S08 salmon upper',upper,glass,trim,5,3,(.47,.53),True)
+                _mass(C,'S08 salmon stepped upper block',upper,wallmats[style])
+                details['upper_block']=_build_facade_detail(C,'S08 salmon upper',upper,style,5,3,palettes[style])
                 front['upper_height_m']=9.5
             if style=='gray':
                 for k in range(4):
@@ -265,6 +432,7 @@ def build_sunset_context():
                     C.rod('S08 left roof projecting construction rods',start,(start[0],start[1],start[2]+5.5),.045,rust)
                 C.rod('S08 left roof horizontal construction beam',_point(front,front['width']*.04,base+height+2.6,depth*.18),_point(front,front['width']*.76,base+height+2.6,depth*.18),.045,rust)
         records.append({'id':name,**front,'reference_roof_envelope_pixels':FACADE_ROOF_ENVELOPES[name],
+                        'facade_detail_candidate':details,
                         'status':'SOURCE_SILHOUETTE_CANDIDATE_DEPTH_AND_BASE_INFERRED'})
 
     # Source feathery palms occupy the distant banks/right low block; no giant
@@ -294,6 +462,14 @@ def build_sunset_context():
                  'camera_offset_world_axes':list(CAMERA_OFFSET),'camera_offset_rotated':False,
                  'camera_aim_z_candidate_keys':list(AIM_Z_KEYS),'lateral_car_keys':list(LATERAL_KEYS),
                  'facades':records,'palms':palm_records,
+                 'facade_appearance_revision':{
+                     'cause':'Actual R06B repeated black-square grids, blank exposed sides and bright flat blocks',
+                     'method':'Source-specific native exterior slab/balcony/window/core/ribbon layers at the frozen building anchors',
+                     'source_reference_frames':[150,166],
+                     'material_reuse':'Existing locked CC0 concrete_floor_02 maps, restrained mineral tint; Tevy office asset retained',
+                     'new_assets':False,'interiors_built':False,
+                     'road_camera_motion_building_mass_specs_unchanged':True,
+                     'status':'PENDING_ACTUAL_NATIVE_F150_F166_F181_VISUAL_AND_MOTION_QA'},
                  'rail_reference_native_F166':{'x0_top_y':974,'x0_mid_y':1007,'x0_base_y':1050},
                  'rail_road_local_x':-6.5,'yellow_curb_road_local_x':-2.91,
                  'shoreline_elevation_inferred_m':-2.5,

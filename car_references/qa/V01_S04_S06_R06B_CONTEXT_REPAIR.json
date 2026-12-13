@@ -1,0 +1,134 @@
+{
+  "schema": "V01_S04_S06_R06B_CONTEXT_REPAIR_V1",
+  "module_sha256": "848f75e9cb17f0bbd4bb152fd6ae0c33a30a758de144a2e32c8b283bf8f971f1",
+  "status": "CANDIDATE_PENDING_GITHUB_F82_F114",
+  "actual_evidence_paths": [
+    "renders/v01_r06b/frames/frame_000082.png",
+    "renders/v01_r06b/frames/frame_000114.png"
+  ],
+  "actual_frame_png_sha256": {
+    "82": "033ac5407abed2826d80ea5d73f94449b721b384300de68179cef99a7689198e",
+    "114": "e57d82d999fc64895a3929dd1bc39fae8634744008678c5b11290c148279c515"
+  },
+  "preserved_S01_S03_function_AST": {
+    "anchor_basis": true,
+    "placement_from_top": true,
+    "_project_anchor": true,
+    "_s01_s03_ground": true,
+    "_tower": true,
+    "_s01": true,
+    "_s03_utility_pole": true,
+    "_s03": true
+  },
+  "other_shot_scope": "All new ridge/weather/fence/house/garden changes are conditional on shared layout4. S02 geometry/material parameters retained. F101 still excluded.",
+  "palm": {
+    "old_center_depth_m": 39,
+    "new_center_depth_m": 52,
+    "board_center_depth_m": 38.87923036466477,
+    "old_height_m": 12.365546831890137,
+    "new_height_m": 16.237062442520184,
+    "top_uv_preserved": [
+      0.185,
+      0.187
+    ],
+    "height_over_depth_relative_change": -0.015183315590686308,
+    "runtime_check": "Minimum depth of all transformed native tree bounds must exceed farthest actual PARK board corner by more than1m",
+    "reference_angular_shape": "Top target and near-equal full height/depth retained; exact source crown still requires visual QA"
+  },
+  "ridge": {
+    "clear_roi_bounds_1080": [
+      [
+        280,
+        635,
+        470,
+        735
+      ],
+      [
+        530,
+        675,
+        720,
+        765
+      ],
+      [
+        810,
+        735,
+        925,
+        810
+      ]
+    ],
+    "reference_median_rgb": [
+      [
+        59,
+        42,
+        24
+      ],
+      [
+        59,
+        42,
+        22
+      ],
+      [
+        53,
+        36,
+        17
+      ]
+    ],
+    "R06B_median_rgb": [
+      [
+        119,
+        105,
+        85
+      ],
+      [
+        115,
+        100,
+        81
+      ],
+      [
+        112,
+        98,
+        77
+      ]
+    ],
+    "old_cause": "Unconnected Noise Vector used Generated bounds, stretching4.1 cycles across the whole ridge; soil reflectance too bright/neutral",
+    "new_coordinate_space": "World identity Object coordinate in metres",
+    "new_noise_scales_per_m": [
+      0.035,
+      0.28,
+      0.85
+    ],
+    "base_color_limits_linear": [
+      [
+        0.02,
+        0.0075,
+        0.0023
+      ],
+      [
+        0.055,
+        0.024,
+        0.006
+      ]
+    ],
+    "mesh_grid": [
+      121,
+      81
+    ],
+    "measured_crest_preserved": true,
+    "maximum_sampled_erosion_depth_m": 23.96108769761477,
+    "three_nonperiodic_gully_depth_candidates_m": [
+      24,
+      15,
+      17
+    ],
+    "calibration_limit": "sRGB-linear ratio is only an initial reflectance correction under AgX; actual native pixels must judge it"
+  },
+  "near_context": {
+    "fence_height_m": 1.42,
+    "house_roof_positions_preserved": true,
+    "added": "Low planted front-garden strips and projecting roof eaves; world-space warm plaster/roof/fence wear",
+    "no_micro_props": true
+  },
+  "no_local_Blender": true,
+  "no_reference_pixels_in_materials": true,
+  "VISUAL_PASS": false
+}

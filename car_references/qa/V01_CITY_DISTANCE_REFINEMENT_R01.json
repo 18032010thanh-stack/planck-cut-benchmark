@@ -1,0 +1,939 @@
+{
+  "schema": "V01_CITY_DISTANCE_FIXED_CONTEXT_QA_R01",
+  "status": "CANDIDATE_PENDING_GITHUB_F515_F606_CONTEXT_QA",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_frames": [
+    515,
+    598,
+    606
+  ],
+  "reviewed_native": "R06B actual515/572/598/606; root schedulesC515/606",
+  "observed_gaps": [
+    "515: far left window-grid facade and layered palm/green crowns are missing; native has a broad grey end-of-city void.",
+    "598/606: missing small pale aqua banded corner building at image left, smaller receding palms, pale blue-grey stepped mass between existing right palms.",
+    "Existing far office was too wide/tall, occluding the source left building rather than merely lacking more assets."
+  ],
+  "scope": {
+    "only_new_production_module": "car_references/video01/city_distance_refinement.py",
+    "api": "build_city_distance_refinement(frame) -> receipt; call after city location build",
+    "frame_controls_geometry": false,
+    "same_layout_shots": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "near_architecture_road_camera_vehicle_interactions_unchanged": true,
+    "authorized_existing_change": "Far office west edge/roof plus coherent parapet and5windows only. Existing materials retained.",
+    "world_backdrop_or_camera_card": false,
+    "new_interiors": false,
+    "new_assets": false,
+    "reference_pixels_as_textures": false
+  },
+  "layout": {
+    "buildings": [
+      {
+        "id": "departure_grid",
+        "xy": [
+          -27.0,
+          -205.0
+        ],
+        "size_xy": [
+          14.0,
+          12.0
+        ],
+        "height": 50.0,
+        "floors": 15,
+        "style": "white_window_grid",
+        "observed": "F515 far left rectangular window-grid building behind foliage"
+      },
+      {
+        "id": "reaction_aqua_corner",
+        "xy": [
+          -23.0,
+          102.0
+        ],
+        "size_xy": [
+          10.0,
+          12.0
+        ],
+        "height": 8.2,
+        "floors": 3,
+        "style": "aqua_bands",
+        "observed": "F598/F606 small white/aqua horizontal-banded building at left edge"
+      },
+      {
+        "id": "reaction_blue_midrise",
+        "xy": [
+          12.8,
+          150.0
+        ],
+        "size_xy": [
+          14.0,
+          16.0
+        ],
+        "height": 32.0,
+        "floors": 10,
+        "style": "pale_blue_step",
+        "observed": "F598/F606 pale grey-blue vertical exterior behind the right palms"
+      }
+    ],
+    "palms": [
+      [
+        -18.7,
+        -74.0,
+        14.2,
+        0.45,
+        "PDT"
+      ],
+      [
+        -19.0,
+        -92.0,
+        14.0,
+        1.35,
+        "PRY"
+      ],
+      [
+        -18.7,
+        -112.0,
+        13.0,
+        2.2,
+        "PDT"
+      ],
+      [
+        -18.8,
+        -137.0,
+        12.0,
+        -0.7,
+        "PRY"
+      ],
+      [
+        -19.1,
+        -162.0,
+        13.5,
+        0.8,
+        "PRY"
+      ],
+      [
+        -19.0,
+        -180.0,
+        17.0,
+        2.9,
+        "PDT"
+      ],
+      [
+        -18.5,
+        88.0,
+        11.0,
+        -0.9,
+        "PDT"
+      ],
+      [
+        -18.5,
+        165.0,
+        13.5,
+        0.65,
+        "PRY"
+      ],
+      [
+        -18.8,
+        220.0,
+        15.0,
+        1.85,
+        "PDT"
+      ],
+      [
+        -18.3,
+        300.0,
+        18.0,
+        -0.15,
+        "PRY"
+      ],
+      [
+        5.9,
+        120.0,
+        17.0,
+        2.1,
+        "PRY"
+      ],
+      [
+        6.1,
+        188.0,
+        19.0,
+        -0.5,
+        "PDT"
+      ]
+    ],
+    "broadleaf": {
+      "xy": [
+        -24.0,
+        -135.0
+      ],
+      "height": 17.0,
+      "yaw": 0.38,
+      "asset": "plane-tree",
+      "observed": "F515 irregular green crown between left palms and distant grid facade"
+    },
+    "road_walk_extensions_y_m": [
+      [
+        -240.0,
+        -90.0
+      ],
+      [
+        90.0,
+        330.0
+      ]
+    ],
+    "far_office_correction": {
+      "x_bounds_m": [
+        -10.0,
+        -0.8
+      ],
+      "body_y_bounds_m": [
+        57.5,
+        64.5
+      ],
+      "body_top_z_m": 2.5,
+      "parapet_top_z_m": 2.64
+    },
+    "new_building_and_trunk_x_exclusion_m": [
+      -17.15,
+      1.15
+    ]
+  },
+  "layout_sha256": "d18c947435b87ecc988b4dd0d79bfc48c3a40dd1790ad54f8693b0ac42d93c7b",
+  "far_office_projected_proof": {
+    "515": {
+      "old_west_roof": {
+        "xy_native": [
+          -1159.4867499522884,
+          912.1886641197754
+        ],
+        "depth_m": -41.754190856184316,
+        "in_front": false
+      },
+      "new_west_roof": {
+        "xy_native": [
+          -639.4208357711295,
+          863.4980150959323
+        ],
+        "depth_m": -45.61839924268597,
+        "in_front": false
+      },
+      "old_parapet_top": {
+        "xy_native": [
+          -442.94235966881274,
+          908.6112591896975
+        ],
+        "depth_m": -47.14376287031898,
+        "in_front": false
+      },
+      "new_parapet_top": {
+        "xy_native": [
+          -444.6167768352892,
+          863.1066194111943
+        ],
+        "depth_m": -47.063591246495875,
+        "in_front": false
+      }
+    },
+    "606": {
+      "old_west_roof": {
+        "xy_native": [
+          -321.601582895972,
+          806.2463492800313
+        ],
+        "depth_m": 60.953153262340486,
+        "in_front": true
+      },
+      "new_west_roof": {
+        "xy_native": [
+          85.00957091527295,
+          849.9345713097083
+        ],
+        "depth_m": 60.98882868625338,
+        "in_front": true
+      },
+      "old_parapet_top": {
+        "xy_native": [
+          256.6408422864802,
+          802.3089687109709
+        ],
+        "depth_m": 60.70034982737156,
+        "in_front": true
+      },
+      "new_parapet_top": {
+        "xy_native": [
+          256.82090544905674,
+          849.7720617399596
+        ],
+        "depth_m": 60.738946945484216,
+        "in_front": true
+      }
+    }
+  },
+  "world_projection_candidates": {
+    "500": {
+      "departure_grid": {
+        "bbox_native_if_visible": [
+          [
+            2.373382792069947,
+            384.09047917271425
+          ],
+          [
+            148.72754882430434,
+            832.667640466583
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "reaction_aqua_corner": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "reaction_blue_midrise": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "palm_crown_centres": [
+        {
+          "xy_native": [
+            302.36794749353174,
+            551.8169832140807
+          ],
+          "depth_m": 78.75266010235919,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            222.29481878291955,
+            601.0647871086464
+          ],
+          "depth_m": 95.38153733521325,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            151.40657357864268,
+            650.3541525513566
+          ],
+          "depth_m": 113.67677598008856,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            95.50512806731899,
+            690.4041632319543
+          ],
+          "depth_m": 136.71026366917457,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            57.280922962068814,
+            691.9940483904018
+          ],
+          "depth_m": 159.60844968739644,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            32.14555809191921,
+            669.071464040467
+          ],
+          "depth_m": 175.76484570703195,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            -747.8915484712045,
+            1031.562596892634
+          ],
+          "depth_m": -69.50232023351742,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -465.88684306715527,
+            952.1700888184046
+          ],
+          "depth_m": -140.27545165013498,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -395.6849720977974,
+            929.0368587284805
+          ],
+          "depth_m": -190.6859423821392,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -334.4187573514249,
+            916.2975883756271
+          ],
+          "depth_m": -264.4464261199472,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -127.25178693303485,
+            1047.157389611536
+          ],
+          "depth_m": -108.88212462708475,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -147.67629834752347,
+            981.9472638475492
+          ],
+          "depth_m": -171.4435522740577,
+          "in_front": false
+        }
+      ]
+    },
+    "515": {
+      "departure_grid": {
+        "bbox_native_if_visible": [
+          [
+            61.79267043382515,
+            427.43463357913834
+          ],
+          [
+            202.5024412648392,
+            869.5542186910618
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "reaction_aqua_corner": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "reaction_blue_midrise": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "palm_crown_centres": [
+        {
+          "xy_native": [
+            357.8641432070325,
+            589.9938312380222
+          ],
+          "depth_m": 78.96330010628033,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            277.69335217997815,
+            639.4063369390523
+          ],
+          "depth_m": 95.80652780847892,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            206.96011441591412,
+            688.6202752507727
+          ],
+          "depth_m": 114.33996072739966,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            151.28901143525673,
+            728.5125125347397
+          ],
+          "depth_m": 137.6639941960157,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            113.4929634583429,
+            730.2233165287311
+          ],
+          "depth_m": 160.90125492437167,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            88.89152221048465,
+            707.6619399506118
+          ],
+          "depth_m": 177.36225669094617,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            -669.1562441510553,
+            1062.5017621080326
+          ],
+          "depth_m": -71.39469423282347,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -398.93805068701465,
+            986.2898267435436
+          ],
+          "depth_m": -143.0833510863317,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -331.03772981877376,
+            963.8454855375425
+          ],
+          "depth_m": -194.16188508377485,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -271.6667121719406,
+            951.5098736907153
+          ],
+          "depth_m": -268.85165434965194,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -71.58593599271023,
+            1080.6280318441982
+          ],
+          "depth_m": -110.40196889427196,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -90.76664103463736,
+            1016.4820067718688
+          ],
+          "depth_m": -173.77108964480888,
+          "in_front": false
+        }
+      ]
+    },
+    "533": {
+      "departure_grid": {
+        "bbox_native_if_visible": [
+          [
+            130.57918981349843,
+            478.09468958511377
+          ],
+          [
+            265.86205031642896,
+            913.7343263087133
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "reaction_aqua_corner": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "reaction_blue_midrise": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "palm_crown_centres": [
+        {
+          "xy_native": [
+            423.2675513257569,
+            634.9988683313493
+          ],
+          "depth_m": 79.06191827195438,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            342.80471339940686,
+            684.7391275316018
+          ],
+          "depth_m": 96.1334850636124,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            272.1173361057163,
+            733.9889902889884
+          ],
+          "depth_m": 114.9210952261143,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            216.6155573481396,
+            773.7938073654163
+          ],
+          "depth_m": 138.55387498496287,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            179.20980834069252,
+            775.6512163994269
+          ],
+          "depth_m": 162.15806608616904,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            155.1187213455931,
+            753.4594784094735
+          ],
+          "depth_m": 178.9561488263759,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            -579.4235944235688,
+            1100.3280147070914
+          ],
+          "depth_m": -73.5617853787648,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -321.85957042788027,
+            1027.5370891267548
+          ],
+          "depth_m": -146.2264023211279,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -256.43484905131095,
+            1005.8317610293606
+          ],
+          "depth_m": -198.01919751420078,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -199.09010771596616,
+            993.9314053308382
+          ],
+          "depth_m": -273.696277410616,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -6.388356922823391,
+            1121.2776166681567
+          ],
+          "depth_m": -112.05295734857155,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            -24.302784107142543,
+            1058.2405763384572
+          ],
+          "depth_m": -176.2828387824815,
+          "in_front": false
+        }
+      ]
+    },
+    "598": {
+      "departure_grid": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "reaction_aqua_corner": {
+        "bbox_native_if_visible": [
+          [
+            -154.81064587268736,
+            734.6205088337067
+          ],
+          [
+            126.92643985075523,
+            923.9078537215844
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "reaction_blue_midrise": {
+        "bbox_native_if_visible": [
+          [
+            592.5180739851893,
+            405.79078738370765
+          ],
+          [
+            820.7039617062973,
+            913.3579540528825
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "palm_crown_centres": [
+        {
+          "xy_native": [
+            1214.186768394398,
+            1303.9582753626291
+          ],
+          "depth_m": -70.75388537650466,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            1085.2960162066183,
+            1214.9887646841312
+          ],
+          "depth_m": -88.73956877579337,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            978.8342965185354,
+            1134.296528503425
+          ],
+          "depth_m": -108.70010323206023,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            898.6058706205978,
+            1071.6068966819632
+          ],
+          "depth_m": -133.658343584054,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            846.3706594324547,
+            1064.724912916925
+          ],
+          "depth_m": -158.6923067526497,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            813.710712893535,
+            1092.3133593181137
+          ],
+          "depth_m": -176.79005992050924,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            22.37828466585995,
+            650.4294919660388
+          ],
+          "depth_m": 91.26871085029758,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            259.05730017911515,
+            726.091772864412
+          ],
+          "depth_m": 168.15765882789,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            325.1480865441033,
+            751.1471663102632
+          ],
+          "depth_m": 223.08698999092482,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            385.57667666472037,
+            765.1678372366216
+          ],
+          "depth_m": 302.959416942633,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            610.8093299958516,
+            600.6128099427797
+          ],
+          "depth_m": 123.07229382310517,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            588.0328231245297,
+            679.66430091326
+          ],
+          "depth_m": 190.98051575170956,
+          "in_front": true
+        }
+      ]
+    },
+    "606": {
+      "departure_grid": {
+        "bbox_native_if_visible": null,
+        "all_in_front": false,
+        "occlusion_not_tested": true
+      },
+      "reaction_aqua_corner": {
+        "bbox_native_if_visible": [
+          [
+            -155.19224804284192,
+            733.4635229135208
+          ],
+          [
+            126.73798667995476,
+            922.8561939554965
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "reaction_blue_midrise": {
+        "bbox_native_if_visible": [
+          [
+            592.534851416375,
+            404.4925076997547
+          ],
+          [
+            820.8326575072028,
+            912.2971932957508
+          ]
+        ],
+        "all_in_front": true,
+        "occlusion_not_tested": true
+      },
+      "palm_crown_centres": [
+        {
+          "xy_native": [
+            1213.663945441521,
+            1302.5743706679696
+          ],
+          "depth_m": -70.80879666503417,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            1084.960942269609,
+            1213.7248348298942
+          ],
+          "depth_m": -88.79413106525654,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            978.6171573482427,
+            1133.110210891712
+          ],
+          "depth_m": -108.75391565100264,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            898.4637506459662,
+            1070.468545448621
+          ],
+          "depth_m": -133.71133505213197,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            846.2677268911809,
+            1063.5997035845921
+          ],
+          "depth_m": -158.74564114272877,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            813.6260389461639,
+            1091.184645105004
+          ],
+          "depth_m": -176.84476784336294,
+          "in_front": false
+        },
+        {
+          "xy_native": [
+            22.062055253305402,
+            649.2102534707878
+          ],
+          "depth_m": 91.21298631590203,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            258.96039390606813,
+            724.963569086094
+          ],
+          "depth_m": 168.09967578333695,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            325.09080306133967,
+            750.0388752716269
+          ],
+          "depth_m": 223.0275267388724,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            385.5450692269577,
+            764.071247077697
+          ],
+          "depth_m": 302.8974197576438,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            610.843276079224,
+            599.4005571077066
+          ],
+          "depth_m": 123.0133210796331,
+          "in_front": true
+        },
+        {
+          "xy_native": [
+            588.0481373349182,
+            678.5249262020111
+          ],
+          "depth_m": 190.9196452172716,
+          "in_front": true
+        }
+      ]
+    }
+  },
+  "validation": {
+    "python_compile": "PASS",
+    "pure_import_without_bpy": "PASS",
+    "new_building_footprints_outside_carriageway": "PASS",
+    "new_palm_trunks_outside_carriageway": "PASS",
+    "road_extensions_do_not_overlap_existing_y_span": "PASS",
+    "runtime_protected_object_transform_hash_check": "IMPLEMENTED_NOT_EXECUTED_LOCALLY",
+    "local_blender_executed": false,
+    "native_visibility_verified": false,
+    "visual_pass": false
+  },
+  "actual_next_canary": [
+    515,
+    606
+  ],
+  "remaining_risks": [
+    "Final visibility and occlusion require nativeC renders; box projection is not rendered proof.",
+    "World depths/heights and crown variety are inferred from observed silhouette, not recovered author geometry.",
+    "Preserved near hedge, near tower facade, pavement material and smoke still have separately tracked differences.",
+    "Check road/walk joins atY\u00b190 under render lighting; no near surface was modified."
+  ],
+  "helper_sha256": "0b65383f9c6cb480c5d9f73a13cc01e680d4226ef90c574db264a5448a154c02"
+}

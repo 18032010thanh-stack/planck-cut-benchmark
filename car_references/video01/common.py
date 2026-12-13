@@ -756,25 +756,54 @@ def lookout_signs():
               [(-1.31,-1.39),(.78,-1.39),(.78,-1.12),(1.37,-1.62),(.78,-2.01),(.78,-1.76),(-1.31,-1.76)]]
     mesh=bpy.data.meshes.new('PARK right arrow mesh');mesh.from_pydata(vertices,[],[tuple(range(7))]);mesh.materials.append(red)
     ob=bpy.data.objects.new('Observed PARK arrow points right',mesh);bpy.context.scene.collection.objects.link(ob)
-    milk=(20.076,-26.504,7.1);yaw=-2.442
-    box('Dairy tall timber sign pole',(milk[0]+.35,milk[1]+.3,5.1),(.40,.40,10.2),brown)
+    # Actual R06B exposed a depth/pose error: the nearly frontal boards and
+    # their thick mast covered the letter plaques. Keep every plaque centre
+    # fixed, while fitting the real receding board plane to F82 corners.
+    # F114 uses this same fixed world geometry, not a per-camera replacement.
+    dairy=(18.47072695039457,-27.83074426725962,7.529538478853446)
+    board_yaw=-1.59507378365942
+    support=_sign_point(dairy,board_yaw,x=.8,y=.38)
+    box('Dairy tall timber sign pole',(support[0],support[1],5.1),(.40,.40,10.2),brown)
+    milk=(20.076,-26.504,7.1);yaw=board_yaw;plaque_centres=[]
+    # A thin rear stem carries the separate plaques; the main timber mast
+    # sits behind the larger boards instead of across the letter stack.
+    rod('MILK thin rear supporting stem',_sign_point(milk,yaw,y=.15,z=-2.55),
+        _sign_point(milk,yaw,y=.15,z=2.75),.034,brown,8)
     for letter,z in zip('MILK',[2.0,.72,-.56,-1.84]):
         center=_sign_point(milk,yaw,z=z)
         disc=cylinder('MILK octagonal sign border',center,.67,.16,brown,8);disc.rotation_euler=(math.pi/2,0,yaw)
         face=cylinder('MILK ivory octagonal face',_sign_point(center,yaw,y=-.10),.58,.035,ivory,8);face.rotation_euler=(math.pi/2,0,yaw)
-        _sign_text('MILK letter '+letter,letter,center,yaw,.94,red)
-    dairy=(18.340,-27.599,7.55);yaw=-2.501
-    box('Dairy board dark frame',dairy,(4.40,.28,3.45),brown,.025,rotation=yaw)
-    box('Dairy board cream field',_sign_point(dairy,yaw,y=-.16),(4.13,.035,3.20),cream,rotation=yaw)
-    _sign_text('Dairy shop name',"Dolly's\nDairy",dairy,yaw,.69,green,z=.33)
-    _sign_text('Dairy goods line','EGGS  MILK  CHEESES',dairy,yaw,.20,brown,z=-1.13)
-    drinks=(dairy[0],dairy[1],4.58)
-    box('Drinks sign dark surround',drinks,(4.35,.32,2.20),brown,.02,rotation=yaw)
-    box('Drinks sign blue top',_sign_point(drinks,yaw,y=-.19,z=.46),(4.10,.04,1.06),blue,rotation=yaw)
-    box('Drinks sign yellow bottom',_sign_point(drinks,yaw,y=-.19,z=-.57),(4.10,.04,.93),mat('Drinks yellow field',(.70,.47,.08),.9),rotation=yaw)
-    _sign_text('Drinks red heading','DRINKS',drinks,yaw,.62,red,z=.58,border=ivory)
-    _sign_text('Drinks small goods','WINES AND LIQUOR',drinks,yaw,.22,ivory,z=.03)
-    _sign_text('Drinks lower small print','PAY DAY ADVANCES\nREASONABLE RATES',drinks,yaw,.23,brown,z=-.61)
+        for ob in [disc,face]:
+            for poly in ob.data.polygons:poly.use_smooth=False
+        # Ivory face ends at localY-.1175; letters are physically attached,
+        # rather than the former .1425m gap in front of that face.
+        text3d('MILK letter '+letter,letter,_sign_point(center,yaw,y=-.122),.94,red,
+               rotation=(math.pi/2,0,yaw),font=REPO/'shared/fonts/Montserrat_700Bold.ttf')
+        plaque_centres.append({'letter':letter,'world':center,'border_object':disc.name})
+    yaw=board_yaw
+    box('Dairy board dark frame',dairy,(4.31030121772576,.28,2.7490437114601356),brown,.025,rotation=yaw)
+    box('Dairy board cream field',_sign_point(dairy,yaw,y=-.16),(4.05,.035,2.50),cream,rotation=yaw)
+    textbase=_sign_point(dairy,yaw,y=.07)
+    _sign_text('Dairy shop name',"Dolly's\nDairy",textbase,yaw,.69,green,z=.29)
+    _sign_text('Dairy goods line','EGGS  MILK  CHEESES',textbase,yaw,.20,brown,z=-1.02)
+    # The observed DRINKS panel is a thick projecting lightbox. Its visible
+    # side has real depth; a thin frontal card had both wrong silhouette and
+    # wrong occlusion of the bottom letter plaque.
+    drinks=(18.216050788258277,-27.730165255703716,4.560720228591268)
+    box('Drinks sign dark surround',drinks,(3.80,.90,1.90),brown,.02,rotation=yaw)
+    box('Drinks sign blue top',_sign_point(drinks,yaw,y=-.47,z=.40),(3.57698652551275,.035,.86),blue,rotation=yaw)
+    box('Drinks sign yellow bottom',_sign_point(drinks,yaw,y=-.47,z=-.43),(3.57698652551275,.035,.78),mat('Drinks yellow field',(.70,.47,.08),.9),rotation=yaw)
+    textbase=_sign_point(drinks,yaw,y=-.25)
+    _sign_text('Drinks red heading','DRINKS',textbase,yaw,.50,red,z=.55,border=ivory)
+    _sign_text('Drinks small goods','WINES AND LIQUOR',textbase,yaw,.17,ivory,z=.13)
+    _sign_text('Drinks lower small print','PAY DAY ADVANCES\nREASONABLE RATES',textbase,yaw,.20,brown,z=-.43)
+    bpy.context.scene['lookout_signs_native_fit_json']=json.dumps({
+        'schema':'MILK_DAIRY_NATIVE_DEPTH_REPAIR_R06C','status':'CANDIDATE_PENDING_GITHUB_F82_F114',
+        'plaque_centres_world_unchanged':plaque_centres,'shared_board_yaw_rad':board_yaw,
+        'dairy_board_center':dairy,'dairy_board_size_m':[4.31030121772576,.28,2.7490437114601356],
+        'drinks_board_center':drinks,'drinks_board_size_m':[3.80,.90,1.90],
+        'main_support_xy':support[:2],'letter_front_depth_m':.122,
+        'reference_pixels_as_texture':False,'camera_parented':False},sort_keys=True)
 
 
 def lookout():

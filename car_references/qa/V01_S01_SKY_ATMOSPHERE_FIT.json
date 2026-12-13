@@ -1,0 +1,538 @@
+{
+  "schema": "S01_OBSERVED_SKY_DIRECTION_AND_COLOR_CANDIDATE",
+  "source_frame": 0,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_sun_observation": "Strong offscreen-left warm glow; current global sun projects far right inS01 though it fitsS05. Reconstructed cuts are spatially independent and need an explicit S01 orientation.",
+  "old_sun_world": [
+    -449,
+    600,
+    92
+  ],
+  "candidate_sun_world": [
+    -449,
+    -600,
+    92
+  ],
+  "camera_right_world": [
+    -0.016214084482568704,
+    0.9998685430917368,
+    0.0
+  ],
+  "basis": [
+    "1",
+    "dot(direction,anchor_camera_right)",
+    "world_direction_z",
+    "right_dot*world_direction_z"
+  ],
+  "log_scene_rgb_coefficients": [
+    [
+      0.8794046491838491,
+      0.7648310499583707,
+      0.40528853206620996
+    ],
+    [
+      -6.6686407373804295,
+      -5.854500358440218,
+      -3.0960143785560192
+    ],
+    [
+      -5.009163608180322,
+      -4.554612462258147,
+      -3.339621060878753
+    ],
+    [
+      8.591739224068368,
+      9.73745879107887,
+      4.557548908338239
+    ]
+  ],
+  "roi_count": 13,
+  "rms_display_channel_residual_255": 2.399517196101753,
+  "maximum_display_channel_residual_255": 7.355026543140411,
+  "scope": "Numerical sparse-colour approximation only; actual native sky, lighting and volumetric city haze remain candidates.",
+  "reference_pixels_as_scene_texture": false,
+  "local_blender_execution": false,
+  "observations": [
+    {
+      "roi": [
+        35,
+        47,
+        76,
+        74
+      ],
+      "world_ray": [
+        -0.9411848114839441,
+        -0.20476261922711206,
+        0.268781361703496
+      ],
+      "right_dot": -0.18947525171914942,
+      "world_altitude": 0.268781361703496,
+      "target_rgb_255": [
+        221.0,
+        214.0,
+        204.0
+      ],
+      "scene_linear": [
+        1.498649544524028,
+        1.2474785550677707,
+        0.8780638506762215
+      ],
+      "roundtrip_rgb_255": [
+        221.00000202655792,
+        213.99992644786835,
+        204.00003343820572
+      ],
+      "maximum_channel_error_255": 7.355213165693986e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        219.7120839357376,
+        211.9665491580963,
+        203.36261004209518
+      ]
+    },
+    {
+      "roi": [
+        380,
+        47,
+        421,
+        74
+      ],
+      "world_ray": [
+        -0.9592870211410146,
+        -0.07118001834063553,
+        0.2733163296611192
+      ],
+      "right_dot": -0.05561670043168227,
+      "world_altitude": 0.2733163296611192,
+      "target_rgb_255": [
+        197.0,
+        192.0,
+        189.0
+      ],
+      "scene_linear": [
+        0.7634784586962322,
+        0.6780052957570536,
+        0.627921280536934
+      ],
+      "roundtrip_rgb_255": [
+        197.00001865625381,
+        191.99991255998611,
+        188.9999583363533
+      ],
+      "maximum_channel_error_255": 8.744001388283351e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        198.01049083471298,
+        195.50987541675568,
+        191.61420285701752
+      ]
+    },
+    {
+      "roi": [
+        740,
+        47,
+        781,
+        74
+      ],
+      "world_ray": [
+        -0.9594279749778564,
+        0.07165290249606301,
+        0.2726973091062312
+      ],
+      "right_dot": 0.08719972946826357,
+      "world_altitude": 0.2726973091062312,
+      "target_rgb_255": [
+        174.0,
+        177.0,
+        180.0
+      ],
+      "scene_linear": [
+        0.45749060324908825,
+        0.4848364026240369,
+        0.518773992867761
+      ],
+      "roundtrip_rgb_255": [
+        174.00002002716064,
+        177.0000046491623,
+        179.99998927116394
+      ],
+      "maximum_channel_error_255": 2.0027160639868313e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        170.04747211933136,
+        175.51922410726547,
+        179.5089340209961
+      ]
+    },
+    {
+      "roi": [
+        980,
+        47,
+        1021,
+        74
+      ],
+      "world_ray": [
+        -0.9488830411797481,
+        0.16466973238499047,
+        0.2692672527392224
+      ],
+      "right_dot": 0.18003335520485175,
+      "world_altitude": 0.2692672527392224,
+      "target_rgb_255": [
+        152.0,
+        164.0,
+        173.0
+      ],
+      "scene_linear": [
+        0.30076903754238,
+        0.3745079523278031,
+        0.4482481196710072
+      ],
+      "roundtrip_rgb_255": [
+        152.00003653764725,
+        164.00006622076035,
+        173.0000352859497
+      ],
+      "maximum_channel_error_255": 6.62207603335796e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        148.59210580587387,
+        160.93103170394897,
+        171.5645331144333
+      ]
+    },
+    {
+      "roi": [
+        40,
+        167,
+        81,
+        194
+      ],
+      "world_ray": [
+        -0.9521721524056723,
+        -0.20601323206643246,
+        0.22566953803447032
+      ],
+      "right_dot": -0.19054755048282884,
+      "world_altitude": 0.22566953803447032,
+      "target_rgb_255": [
+        228.0,
+        222.0,
+        212.0
+      ],
+      "scene_linear": [
+        1.921361197722514,
+        1.6272824480720554,
+        1.0945943122467805
+      ],
+      "roundtrip_rgb_255": [
+        227.999986410141,
+        221.99998676776886,
+        212.00009375810623
+      ],
+      "maximum_channel_error_255": 9.37581062204762e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        228.1142234802246,
+        220.3966248035431,
+        210.49943268299103
+      ]
+    },
+    {
+      "roi": [
+        340,
+        167,
+        381,
+        194
+      ],
+      "world_ray": [
+        -0.9693459810401823,
+        -0.08832557836871567,
+        0.22927485960540567
+      ],
+      "right_dot": -0.0725969097318388,
+      "world_altitude": 0.22927485960540567,
+      "target_rgb_255": [
+        207.0,
+        202.0,
+        197.0
+      ],
+      "scene_linear": [
+        0.990045416876723,
+        0.873123409110641,
+        0.7533473167971013
+      ],
+      "roundtrip_rgb_255": [
+        207.0001396536827,
+        202.00000315904617,
+        196.99989706277847
+      ],
+      "maximum_channel_error_255": 0.0001396536827080741,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        210.02283185720444,
+        206.35563343763351,
+        199.82867807149887
+      ]
+    },
+    {
+      "roi": [
+        630,
+        167,
+        671,
+        194
+      ],
+      "world_ray": [
+        -0.9728499489733561,
+        0.02866810540561339,
+        0.2296543413806741
+      ],
+      "right_dot": 0.04443820804662765,
+      "world_altitude": 0.2296543413806741,
+      "target_rgb_255": [
+        181.0,
+        185.0,
+        187.0
+      ],
+      "scene_linear": [
+        0.5279687683971755,
+        0.5738403965154226,
+        0.6000950492199868
+      ],
+      "roundtrip_rgb_255": [
+        180.9999132156372,
+        184.99992817640305,
+        186.99992805719376
+      ],
+      "maximum_channel_error_255": 8.678436280107338e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        188.3550265431404,
+        189.81729447841644,
+        189.4240915775299
+      ]
+    },
+    {
+      "roi": [
+        950,
+        167,
+        991,
+        194
+      ],
+      "world_ray": [
+        -0.9614826797565396,
+        0.15574504912838125,
+        0.22648297110419044
+      ],
+      "right_dot": 0.1713141367638446,
+      "world_altitude": 0.22648297110419044,
+      "target_rgb_255": [
+        159.0,
+        171.0,
+        180.0
+      ],
+      "scene_linear": [
+        0.33971835946696877,
+        0.4260097395151168,
+        0.5154959197182474
+      ],
+      "roundtrip_rgb_255": [
+        158.9999297261238,
+        170.99998980760574,
+        179.99997407197952
+      ],
+      "maximum_channel_error_255": 7.027387619151781e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        159.39535170793533,
+        168.92511874437332,
+        177.98708528280258
+      ]
+    },
+    {
+      "roi": [
+        60,
+        417,
+        101,
+        444
+      ],
+      "world_ray": [
+        -0.9703351631377451,
+        -0.20356432983142328,
+        0.13042712447466337
+      ],
+      "right_dot": -0.1878044735824685,
+      "world_altitude": 0.13042712447466337,
+      "target_rgb_255": [
+        243.0,
+        237.0,
+        227.0
+      ],
+      "scene_linear": [
+        3.6824234723320695,
+        2.968638503220611,
+        1.751658669360162
+      ],
+      "roundtrip_rgb_255": [
+        242.99998551607132,
+        237.0000010728836,
+        227.00006246566772
+      ],
+      "maximum_channel_error_255": 6.246566773837614e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        242.45649307966232,
+        235.63950687646866,
+        224.0565276145935
+      ]
+    },
+    {
+      "roi": [
+        280,
+        417,
+        321,
+        444
+      ],
+      "world_ray": [
+        -0.9845095718057987,
+        -0.11524536622579369,
+        0.13213405536138548
+      ],
+      "right_dot": -0.09926729505510122,
+      "world_altitude": 0.13213405536138548,
+      "target_rgb_255": [
+        233.0,
+        227.0,
+        217.0
+      ],
+      "scene_linear": [
+        2.332498479586234,
+        1.9599652736999875,
+        1.2705337591741552
+      ],
+      "roundtrip_rgb_255": [
+        233.00006210803986,
+        227.00006246566772,
+        216.99994146823883
+      ],
+      "maximum_channel_error_255": 6.246566773837614e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        230.8405315876007,
+        225.60033917427063,
+        215.9191882610321
+      ]
+    },
+    {
+      "roi": [
+        50,
+        547,
+        91,
+        574
+      ],
+      "world_ray": [
+        -0.9746630971188741,
+        -0.2095280313101883,
+        0.07829336632129677
+      ],
+      "right_dot": -0.19369721760427028,
+      "world_altitude": 0.07829336632129677,
+      "target_rgb_255": [
+        249.0,
+        243.0,
+        231.0
+      ],
+      "scene_linear": [
+        5.026154752085116,
+        4.029737816525937,
+        1.9490176403625485
+      ],
+      "roundtrip_rgb_255": [
+        249.00004595518112,
+        242.99998551607132,
+        231.00000143051147
+      ],
+      "maximum_channel_error_255": 4.595518112882058e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        249.697445333004,
+        242.96989113092422,
+        231.24954164028168
+      ]
+    },
+    {
+      "roi": [
+        260,
+        547,
+        301,
+        574
+      ],
+      "world_ray": [
+        -0.9890269899888021,
+        -0.12462700902729365,
+        0.0793329798671437
+      ],
+      "right_dot": -0.10857445877478177,
+      "world_altitude": 0.0793329798671437,
+      "target_rgb_255": [
+        241.0,
+        234.0,
+        223.0
+      ],
+      "scene_linear": [
+        3.2999084711720728,
+        2.614770260789319,
+        1.5086268539828018
+      ],
+      "roundtrip_rgb_255": [
+        241.00004643201828,
+        233.99992525577545,
+        222.9999715089798
+      ],
+      "maximum_channel_error_255": 7.474422453801477e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        239.554543197155,
+        233.92867147922516,
+        223.39770376682281
+      ]
+    },
+    {
+      "roi": [
+        20,
+        627,
+        61,
+        654
+      ],
+      "world_ray": [
+        -0.973894438964889,
+        -0.22238145334649037,
+        0.045564360642577316
+      ],
+      "right_dot": -0.2065614130576978,
+      "world_altitude": 0.045564360642577316,
+      "target_rgb_255": [
+        253.0,
+        247.0,
+        235.0
+      ],
+      "scene_linear": [
+        6.680052393523952,
+        5.071219451811782,
+        2.2056825625819823
+      ],
+      "roundtrip_rgb_255": [
+        253.00004571676254,
+        246.99998527765274,
+        235.00003159046173
+      ],
+      "maximum_channel_error_255": 4.571676253561918e-05,
+      "scope": "COLOR_TRANSFORM_ROUNDTRIP_ONLY_NOT_SCENE_VISUAL_PASS",
+      "smooth_world_field_display_rgb": [
+        253.79654377698898,
+        247.88059562444687,
+        236.25493705272675
+      ]
+    }
+  ]
+}

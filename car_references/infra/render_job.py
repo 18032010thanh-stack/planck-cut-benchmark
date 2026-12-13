@@ -629,15 +629,15 @@ def crossfade_recipe(result, frame):
     if not recipe or recipe.get('type') != 'crossfade':
         return None
     recipe = record_json(recipe)
-    if recipe.get('range') != [143, 148] or not 143 <= frame <= 148:
+    if recipe.get('range') != [144, 151] or not 144 <= frame <= 151:
         raise RuntimeError('Unexpected crossfade range; no generic transition is inferred')
     if (recipe.get('from_shot'), recipe.get('to_shot'), recipe.get('from_shot_override'),
             recipe.get('to_shot_override')) != ('V01_S07', 'V01_S08', 7, 8):
         raise RuntimeError('Crossfade shot identities/overrides differ from the declared production contract')
     weights = recipe.get('weights_by_frame')
-    if not isinstance(weights, dict) or set(weights) != {str(f) for f in range(143, 149)}:
-        raise RuntimeError('Crossfade requires all six explicit per-frame candidate weights')
-    ordered = [weights[str(f)] for f in range(143, 149)]
+    if not isinstance(weights, dict) or set(weights) != {str(f) for f in range(144, 152)}:
+        raise RuntimeError('Crossfade requires all eight explicit per-frame candidate weights')
+    ordered = [weights[str(f)] for f in range(144, 152)]
     if any(isinstance(value, bool) or not isinstance(value, (int, float)) or
            not math.isfinite(value) or not 0 < value < 1 for value in ordered):
         raise RuntimeError('Crossfade weights must be finite interior fractions')

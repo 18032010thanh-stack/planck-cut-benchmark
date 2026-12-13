@@ -1,0 +1,76 @@
+{
+  "status": "SMOKE_METHOD_CORRECTED_CANDIDATE_PENDING_GITHUB_VISUAL_AND_MOTION_PROOF",
+  "reference_source_ref": "sediment://file_000000009ab8820bb0dbb42ddb67a945",
+  "fps": 24,
+  "range": [
+    249,
+    261
+  ],
+  "source_video_view_frames": [
+    249,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    261
+  ],
+  "observed_timeline": {
+    "249..253": "No substantial visible plume.",
+    "254": "First weak wisps at near wheel/side and far rear-right crop.",
+    "255..256": "Low billows develop around wheel height and along the car side; upper wisps reach toward roof.",
+    "257..258": "Broad broken cloud behind/around car, touching road and extending roughly to roof/just above it.",
+    "261": "Broad cloud persists while whole image fades."
+  },
+  "actual_failure": "R06B F258 has a lifted tapered bright jet and narrow separate track instead of a broad low wake.",
+  "confirmed_source_causes": [
+    "One centre emitter at local(0,1.5,.1), not the two rear tire contacts.",
+    "Old exponential rise places older puff centres up to1.55m and leaves their lowest bounds roughly.2.. .76m off the road at258.",
+    "Near-identical aligned lobes and a noise minimum.55 form an overly coherent core; this is not only insufficient density."
+  ],
+  "patch": {
+    "helper": "car_references/video01/bridge_refinement.py",
+    "sha256_before": "933b592e6016cee7d822ac7aeb9d6e319e7d7c5661df853fe4a03a7a76a2599f",
+    "sha256_after": "987c2e55d2ca4035cb75dff6844c65228b0d42a9701c5ecf00ed4f72694d7f22",
+    "scope": "Smoke timing, two-track birth history, low expansion, breakup, density-floor and container-edge falloff. Deck material, car, camera, trajectory and volume-only fill unchanged.",
+    "new_api_keyword": "tire_emitters_at_phase",
+    "callback_keys": [
+      "driver_rear",
+      "passenger_rear"
+    ],
+    "callback_added_by_root": "environment._bridge_rear_tire_emitters(progress), using existing _bridge_vehicle_state and real local rear wheel coordinates\u00b1.7379,1.2492,.025.",
+    "emission_birth_phase_min": 0.25,
+    "active_puff_counts_by_frame": {
+      "249": 0,
+      "250": 0,
+      "251": 0,
+      "252": 0,
+      "253": 4,
+      "254": 8,
+      "255": 12,
+      "256": 16,
+      "257": 20,
+      "258": 24,
+      "259": 28,
+      "260": 28,
+      "261": 28
+    },
+    "deterministic": true,
+    "prior_frame_simulation_required": false
+  },
+  "numeric_evidence": "research/video1/bridge_smoke_r06b/LOW_WAKE_NUMERIC_AUDIT.json",
+  "actual_render_required": [
+    249,
+    254,
+    255,
+    258,
+    261
+  ],
+  "motion_required": "249..261 at source24fps, verify delayed onset, growth, soft overlap and no puff teleport; missing characters excluded.",
+  "unresolved_until_render": "Density, boundary breakup and exact source silhouette are candidates; projected volume envelopes are not visual opacity measurements.",
+  "visual_pass": false,
+  "motion_pass": false,
+  "local_blender_executed": false
+}

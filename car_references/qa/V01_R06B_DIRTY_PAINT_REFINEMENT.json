@@ -1,0 +1,217 @@
+{
+  "schema": "V01_DIRTY_PAINT_OBSERVATION_AND_PATCH_R01",
+  "status": "CANDIDATE_PENDING_GITHUB_F195_F210_F225_VISUAL_QA",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_frames_zero_based": [
+    195,
+    210,
+    225
+  ],
+  "native_failure_frame": "/workspace/scratch/3b41a2ea166a/renders/v01_r06b/frames/frame_000210.png",
+  "comparison_board": "/workspace/scratch/3b41a2ea166a/research/video1/R06B_ROAD_MALL_COMPARE.jpg",
+  "direct_observations": [
+    {
+      "frames": [
+        195,
+        225
+      ],
+      "finding": "Red remains on most upper door/fender fields; pale vertical streaks and irregular fine fragments run down door panels. Lower bumper and sill have heavier pale wear with many red interruptions."
+    },
+    {
+      "frames": [
+        210
+      ],
+      "finding": "Hood centre has a soft dusty film; adjacent hood and fender surfaces carry dense short irregular pale scuffs and scratch-like flecks. Red seams and patches remain distinct. Some side/hood zones look grey under dust; this is not one uniform cream repaint."
+    },
+    {
+      "frames": [
+        "R06B210"
+      ],
+      "finding": "Native front bumper has broad smooth opaque cream islands, and most hood is smooth salmon-pink with isolated low-frequency cloud patches. It lacks the source colour-level fine breakup."
+    }
+  ],
+  "diagnosis": {
+    "source_function_sha256": "7f30a566bc36719de3710060748fb39f6c3ed01c3bc7d4c1f4e53492c3700ebe",
+    "old_broad_frequency_per_m": 2.7,
+    "old_beige_opacity_max": 0.94,
+    "old_scuff_selection": [
+      0.7,
+      0.81
+    ],
+    "old_scuff_opacity_factor_range": [
+      0.16,
+      0.45
+    ],
+    "old_fine_noise_frequency_per_m": 125,
+    "old_fine_noise_colour_connection": false,
+    "cause": "Large near-opaque low-frequency beige mask; rare attenuated scuffs; highest frequency affects bump only. The field spectrum and layer roles are wrong, not just too little Noise detail."
+  },
+  "new_material_parameters": {
+    "coordinate_space": "unit-scale vehicle root; metres; nose -Y, up +Z",
+    "base_red_linear": [
+      [
+        0.28,
+        0.0045,
+        0.004
+      ],
+      [
+        0.49,
+        0.014,
+        0.008
+      ]
+    ],
+    "dust_colour_linear": [
+      0.39,
+      0.335,
+      0.255
+    ],
+    "exposed_wear_colour_linear": [
+      0.54,
+      0.47,
+      0.35
+    ],
+    "coarse_density_frequency_per_m": 5.5,
+    "chip_cluster_frequency_per_m": 28.0,
+    "fine_abrasion_frequency_per_m": 135.0,
+    "lengthwise_scuff_frequencies_per_m": [
+      115.0,
+      14.0,
+      155.0
+    ],
+    "cross_scuff_frequencies_per_m": [
+      185.0,
+      34.0,
+      155.0
+    ],
+    "cross_scuff_xy_rotation_degrees": 32.0,
+    "runoff_frequencies_per_m": [
+      65.0,
+      42.0,
+      2.6
+    ],
+    "lower_body_weight_z_m": [
+      0.24,
+      0.89
+    ],
+    "hood_dust_center_m": [
+      0.0,
+      -1.43,
+      0.93
+    ],
+    "hood_dust_inverse_radii_per_m": [
+      1.35,
+      1.35,
+      5.0
+    ],
+    "bump_distance_m": 0.0001,
+    "bump_strength": 0.16,
+    "scale_note": "Frequencies describe field cells, not a measured original texture or exact scratch widths."
+  },
+  "new_layer_roles": [
+    "Deep red base with subtle broad value variation.",
+    "Localized continuous hood dust film with small porosity; thinner lower-body film.",
+    "Centimetre abrasion clusters explicitly broken by millimetre-scale colour variation.",
+    "Two unequal short scuff families, one lengthwise and another at32deg in XY.",
+    "Separate long sparse downward runoff restricted to side panels.",
+    "Exposure controls roughness, metallic loss and coat loss; bump limited to0.1mm with no displacement."
+  ],
+  "coordinate_scale_check": {
+    "195": {
+      "hood_sample_metres": [
+        0.0,
+        -1.43,
+        0.93
+      ],
+      "camera_depth_m": 6.831638175669733,
+      "local_fronto_parallel_pixels_per_m_at1080x1920": 296.65895859128756,
+      "field_cell_pixels": {
+        "old_2p7_frequency": 109.87368836714353,
+        "chip28_frequency": 10.594962806831699,
+        "fine135_frequency": 2.1974737673428706,
+        "scuff_width115_frequency": 2.579643118185109,
+        "scuff_length14_frequency": 21.189925613663398
+      },
+      "caveat": "Fronto-parallel local scale estimate, not measured scratch width; actual panel foreshortening and procedural thresholds reduce visible widths."
+    },
+    "210": {
+      "hood_sample_metres": [
+        0.0,
+        -1.43,
+        0.93
+      ],
+      "camera_depth_m": 2.7596765166607087,
+      "local_fronto_parallel_pixels_per_m_at1080x1920": 781.6274740594409,
+      "field_cell_pixels": {
+        "old_2p7_frequency": 289.49165705905216,
+        "chip28_frequency": 27.91526693069432,
+        "fine135_frequency": 5.789833141181044,
+        "scuff_width115_frequency": 6.796760643995139,
+        "scuff_length14_frequency": 55.83053386138864
+      },
+      "caveat": "Fronto-parallel local scale estimate, not measured scratch width; actual panel foreshortening and procedural thresholds reduce visible widths."
+    },
+    "225": {
+      "hood_sample_metres": [
+        0.0,
+        -1.43,
+        0.93
+      ],
+      "camera_depth_m": 6.904273185422349,
+      "local_fronto_parallel_pixels_per_m_at1080x1920": 270.36396395900704,
+      "field_cell_pixels": {
+        "old_2p7_frequency": 100.1348014662989,
+        "chip28_frequency": 9.655855855678823,
+        "fine135_frequency": 2.002696029325978,
+        "scuff_width115_frequency": 2.350990990947887,
+        "scuff_length14_frequency": 19.311711711357646
+      },
+      "caveat": "Fronto-parallel local scale estimate, not measured scratch width; actual panel foreshortening and procedural thresholds reduce visible widths."
+    }
+  },
+  "scope_and_invariants": {
+    "api": "refine_dirty_paint(vehicle) -> receipt",
+    "only_state": "dirty",
+    "source_material_selector": "v01_source_material starts Car_Paint_-_All_Colors; Calipers excluded",
+    "object_material_slot_override": true,
+    "original_material_graphs_preserved_by_copy": true,
+    "geometry_and_uv_hashes_before_after": "Implemented in native runtime; not executed locally",
+    "source_mesh_uv_normals_camera_transforms_changed": false,
+    "new_assets_or_reference_textures": false,
+    "clean_repair_states_changed": false
+  },
+  "validation": {
+    "python_compile": "PASS",
+    "module_import_without_bpy": "PASS",
+    "local_blender_executed": false,
+    "native_material_graph_executed": false,
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "required_next_native_evidence": {
+    "frames": [
+      195,
+      210,
+      225
+    ],
+    "checks": [
+      "Fine scuffs survive native resolution/denoising and differ from uniform grain.",
+      "Red remains visible between small pale fragments; lower bumper does not form cream slabs.",
+      "Hood dust stays a film with readable panel reflections instead of opaque beige paint.",
+      "Vertical door streaks remain visible in both parking-lot and garage lighting.",
+      "Root-local material remains rigidly attached through the actual camera moves.",
+      "Runtime geometry/UV hash equality, unique object-slot overrides and unchanged clean/repair states."
+    ]
+  },
+  "residual_uncertainties": [
+    "Exact original dirt map distribution is not recovered; all frequencies and masks are candidates.",
+    "Source pale outlines at individual panel seams are not separately traced by this procedural material.",
+    "Lighting/AgX/denoising can change observed colour and fine wear; source RGB was not treated as linear shader colour."
+  ],
+  "primary_api_reference": {
+    "noise": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/textures/noise.html",
+    "coordinates": "https://docs.blender.org/manual/vi/4.3/render/shader_nodes/input/texture_coordinate.html",
+    "lookup": "Official search snippets retrieved; direct page fetch unavailable. Existing pinned4.3 production node patterns retained."
+  },
+  "helper_file": "car_references/video01/dirty_paint_refinement.py",
+  "helper_sha256": "b630ba08a905da69c28f00929948de0785ded413494b7f38481ad6709121ba23"
+}

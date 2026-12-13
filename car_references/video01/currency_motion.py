@@ -3,7 +3,7 @@
 This is an authored candidate, not a recovered particle simulation or an exact
 bill count. Positions/widths describe the observed screen envelope: compact
 F383, the F384 expansion, large foreground paper by F386, then downward exits.
-The three observed pose holds affect paper only; SOLD has its own timeline.
+The six observed pose holds affect paper only; SOLD has its own timeline.
 No reference pixels, generated images, new scans, or new font assets are used.
 
 The pure trajectory functions can be checked without importing Blender. The
@@ -19,8 +19,101 @@ import random
 ASPECT_RATIO = 6.14 / 2.61
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
 SEED = 382553
-POSE_HOLDS = {385: 384, 391: 390, 397: 396}
+POSE_HOLDS = {385:384, 388:387, 391:390, 394:393, 397:396, 400:399}
 KEY_FRAMES = (386, 388, 394, 398, 400)
+
+# The R06 continuous comparison exposes poses missed by the first sparse audit.
+# These are selected, visible foreground tracks, not a recovered particle count.
+# u/v/width are referenced to the full portrait image.  Euler values are the
+# inferred rigid orientation needed to present the observed paper silhouette.
+# Frame-to-frame identity through dense overlaps remains inferred.  Each native
+# mesh nevertheless retains one id, one UV layout and one crease topology.
+TRACK_POSE_CORRECTIONS = {
+    'upper_reverse': (
+        (386,(.52,.10,.60),(.08,-.10,3.24)),
+        (390,(.80,.19,.77),(.12,-.06,4.18)),
+        (393,(.96,.10,.86),(.05,.10,4.28)),
+        (396,(1.13,.48,.76),(.15,.12,4.34)),
+        (398,(1.18,.85,.65),(.32,.16,4.50)),
+        (399,(1.21,1.07,.60),(.40,.20,4.65)),
+    ),
+    'upper_middle_wave': (
+        (386,(.57,.27,.70),(.10,.08,-.24)),
+        (390,(.68,.71,1.04),(.14,-.08,-.19)),
+        (393,(.94,.50,.66),(.18,.12,-.55)),
+        (396,(1.06,.70,.80),(.32,.20,-.60)),
+        (398,(1.12,.92,.68),(.48,.18,-.42)),
+        (399,(1.18,1.12,.65),(.64,.20,-.20)),
+    ),
+    'upright_fold': (
+        (386,(.51,.23,.42),(.80,.15,1.42)),
+        (390,(.63,.27,.40),(1.12,.10,1.34)),
+        (393,(.54,.23,.28),(1.25,.08,1.48)),
+        (396,(.55,.42,.40),(1.26,.10,1.48)),
+        (398,(.57,.56,.45),(1.25,.08,1.46)),
+        (399,(.585,.71,.43),(1.25,.08,1.46)),
+    ),
+    'upper_left_dark': (
+        (386,(.30,.035,.65),(3.02,.10,.08)),
+        (390,(.34,.23,.66),(2.88,.12,-.40)),
+        (393,(.35,.34,.69),(2.96,.18,-.55)),
+        (396,(.23,.47,.70),(2.92,.16,-.22)),
+        (398,(.12,.65,.67),(2.74,.14,-.18)),
+        (399,(.07,.74,.65),(2.66,.12,-.08)),
+    ),
+    'middle_downward': (
+        (386,(.66,.55,.62),(2.92,.15,.78)),
+        (390,(.63,.41,.65),(2.95,.12,.25)),
+        (393,(.65,.39,.62),(3.05,.20,.15)),
+        (396,(.38,.54,.76),(2.95,.15,-.17)),
+        (398,(.20,.69,.70),(2.40,.12,-.12)),
+        (399,(.13,.82,.69),(1.65,.10,-.08)),
+    ),
+    'lower_right_upright': (
+        (386,(.84,.87,.52),(.20,.25,-1.02)),
+        (390,(.84,.98,.63),(.60,.20,-1.15)),
+        (393,(.98,.84,.65),(.45,.20,-.92)),
+        (396,(1.03,.91,.59),(.65,.25,-.78)),
+        (398,(1.08,1.05,.58),(.85,.28,-.55)),
+        (399,(1.10,1.16,.55),(1.05,.30,-.40)),
+    ),
+    'lower_center_diagonal': (
+        (386,(.34,.93,.58),(.30,.30,.74)),
+        (390,(.65,.99,.68),(.40,.22,1.16)),
+        (393,(.67,1.11,.67),(.55,.30,1.30)),
+        (396,(.62,1.10,.70),(.90,.28,1.40)),
+        (398,(.55,1.08,.76),(1.32,.20,.55)),
+        (399,(.50,1.11,.80),(1.40,.18,.35)),
+    ),
+    'bottom_left_edge': (
+        (386,(.15,.94,.60),(.18,1.15,.10)),
+        (390,(.10,1.15,.65),(.48,.85,-.20)),
+        (393,(.10,1.17,.72),(.65,.60,-.30)),
+        (396,(.16,1.16,.78),(.95,.25,-.15)),
+        (398,(.20,1.07,.84),(1.25,.15,-.18)),
+        (399,(.22,1.035,.90),(1.32,.12,-.20)),
+    ),
+}
+
+# Most source silhouettes are broad planar panels joined by a crease, with a
+# few softer curved notes. The first candidate used a two-wave sinusoid on
+# every sheet, shortening its projected span and giving repeated ribbon forms.
+PAPER_PROFILES = {
+    'upper_reverse':('flat',.10),
+    'upper_right_curl':('end_fold',.68),
+    'upper_middle_wave':('crease',.74),
+    'upright_fold':('flat',.10),
+    'left_diagonal_tail':('flat',.10),
+    'right_edge_back':('end_fold',.70),
+    'lower_left_white_curl':('soft_curve',.52),
+    'lower_right_upright':('crease',.60),
+    'lower_right_horizontal':('flat',.12),
+    'lower_center_diagonal':('crease',.52),
+    'middle_downward':('end_fold',.58),
+    'bottom_left_edge':('flat',.10),
+    'upper_left_dark':('flat',.08),
+    'late_narrow_tail':('flat',.10),
+}
 
 # Each tuple is (id, five (screen u, screen v, nominal long-edge width) keys,
 # Euler XYZ at F386, angular increment per four observed frames, curl, twist).
@@ -94,46 +187,85 @@ def _track_rows():
     return rows
 
 
+def _base_track_pose(name, positions, rotation, spin, pose_frame):
+    u0,v0,w0=positions[0]
+    compact=(.51+(u0-.50)*.23,.45+(v0-.45)*.23,w0*.21)
+    expanded=(.50+(u0-.50)*.65,.44+(v0-.44)*.72,w0*.58)
+    if name=='upper_reverse':expanded=(.455,.185,.37)
+    if name=='right_edge_back':expanded=(.31,.18,.55)
+    keys=((383,compact),(384,expanded))+tuple(zip(KEY_FRAMES,positions))
+    position=_curve(keys,pose_frame)
+    phase=(pose_frame-386)/4.
+    angles=tuple(a+b*phase for a,b in zip(rotation,spin))
+    if name=='upper_reverse' and pose_frame<=384:angles=(.18,.25,1.04)
+    return position,angles
+
+
+def _corrected_parent_pose(parent, pose_frame):
+    name,positions,rotation,spin,_,_=parent
+    old_position,old_angles=_base_track_pose(name,positions,rotation,spin,pose_frame)
+    if name not in TRACK_POSE_CORRECTIONS or pose_frame<=384:
+        return old_position,old_angles,old_position,old_angles
+    initial_position,initial_angles=_base_track_pose(name,positions,rotation,spin,384)
+    rows=((384,initial_position,initial_angles),)+TRACK_POSE_CORRECTIONS[name]
+    position=_curve(tuple((frame,pos) for frame,pos,_ in rows),pose_frame)
+    angles=_curve(tuple((frame,angle) for frame,_,angle in rows),pose_frame)
+    return old_position,old_angles,position,angles
+
+
 def evaluate_money_tracks(frame):
     """Return deterministic candidate poses; fully clear from F401 onward."""
     frame = int(frame)
     if not 383 <= frame <= 400:
         return []
     pose_frame = POSE_HOLDS.get(frame,frame)
-    opacity = _curve(((383,1.),(398,1.),(399,.72),(400,.24),(401,0.)),frame)
+    # F399 still presents solid sheets; F400 repeats those same poses with
+    # reduced opacity. F401 is clear. Alpha uses absolute frame, not held pose.
+    opacity = _curve(((383,1.),(399,1.),(400,.30),(401,0.)),frame)
+    parents={row[0]:row for row in HERO_TRACKS}
     result = []
     for i,(name,positions,rotation,spin,curl,twist) in enumerate(_track_rows()):
-        u0,v0,w0=positions[0]
-        compact=(.51+(u0-.50)*.23,.45+(v0-.45)*.23,w0*.21)
-        expanded=(.50+(u0-.50)*.65,.44+(v0-.44)*.72,w0*.58)
-        if name=='upper_reverse':
-            expanded=(.455,.185,.37)
-        if name=='right_edge_back':
-            expanded=(.31,.18,.55)
-        keys=((383,compact),(384,expanded))+tuple(zip(KEY_FRAMES,positions))
-        u,v,width=_curve(keys,pose_frame)
+        (u,v,width),angles=_base_track_pose(name,positions,rotation,spin,pose_frame)
+        parent_name=name.split('_',2)[2] if name.startswith('support_') else name
+        old_pos,old_ang,new_pos,new_ang=_corrected_parent_pose(parents[parent_name],pose_frame)
+        u+=new_pos[0]-old_pos[0];v+=new_pos[1]-old_pos[1]
+        width*=new_pos[2]/max(1e-8,old_pos[2])
+        angles=tuple(a+(new-old) for a,new,old in zip(angles,new_ang,old_ang))
         phase=(pose_frame-386)/4.
-        angles=tuple(a+b*phase for a,b in zip(rotation,spin))
-        if name=='upper_reverse' and pose_frame<=384:
-            angles=(.18,.25,1.04)
+        profile,curl=PAPER_PROFILES[parent_name]
+        if name.startswith('support_'):
+            # Fixed per-note variations, never a new random bend each frame.
+            profile=('flat','crease','end_fold')[i%3]
+            curl=(.10,.58,.64)[i%3]
+        twist*=.18 if profile=='flat' else .42
         # Each note keeps its depth rank. Scale is explicit, so the new burst
         # cannot silently regress to canceled perspective growth.
         distance=.29+(i%11)*.012
         result.append({'id':i,'name':name,'u':u,'v':v,'width':width,
                        'distance':distance,'rotation':angles,'curl':curl,
                        'curl_phase':i*.71+phase*.57,'twist':twist,
+                       'paper_profile':profile,'parent_track':parent_name,
                        'opacity':opacity,'pose_frame':pose_frame,
                        'status':'AUTHORED_CANDIDATE_PENDING_GITHUB_FRAME_AND_MOTION_QA'})
     return result
 
 
-def _unit_paper(curl, phase, twist):
+def _unit_paper(curl, phase, twist, profile='soft_curve'):
     """Integrate a bent center line so curling preserves its paper arc length."""
-    sections=20
+    sections=24
     points=[(0.,0.)]
     for j in range(sections):
         s=(j+.5)/sections
-        angle=curl*math.sin(math.tau*s+phase)+.22*curl*math.sin(2*math.tau*s-phase)
+        if profile=='flat':
+            angle=curl*(s-.5)+.025*math.sin(phase)
+        elif profile=='crease':
+            angle=(-.55*curl if s<.5 else .55*curl)+.035*math.sin(phase)
+        elif profile=='end_fold':
+            angle=(-.18*curl if s<.75 else 1.10*curl)+.035*math.sin(phase)
+        elif profile=='soft_curve':
+            angle=curl*math.sin(math.pi*(s-.5)+phase*.12)
+        else:
+            raise ValueError('Unknown persistent paper profile: '+profile)
         x,z=points[-1]
         points.append((x+math.cos(angle)/sections,z+math.sin(angle)/sections))
     mean_x=sum(p[0] for p in points)/len(points)
@@ -168,7 +300,7 @@ def project_paper(pose, gate):
     """Geometry/projection data, usable for bounds checks without Blender."""
     left,right,bottom,top=gate;distance=pose['distance']
     scale=(right-left)*distance*pose['width']
-    unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'])
+    unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'],pose['paper_profile'])
     vertices=[tuple(v*scale for v in p) for p in unit]
     location=((left+pose['u']*(right-left))*distance,
               (top-pose['v']*(top-bottom))*distance,-distance)
@@ -242,15 +374,25 @@ def _stamp_shapes():
     return polygons
 
 
+def evaluate_sold(frame):
+    """Independent stamp timeline; the source retains a faint F397 tail."""
+    opacity=_curve(((383,1.),(392,1.),(393,.80),(394,.48),
+                    (395,.24),(396,.11),(397,.035),(398,0.)),frame)
+    visible=383<=frame<=397 and opacity>0
+    width=_curve(((383,.31),(384,.34),(386,.40),(388,.44),(390,.49),
+                  (392,.57),(393,.60),(394,.65),(395,.70),(396,.75),(397,.80)),frame)
+    return {'visible':visible,'opacity':opacity if visible else 0.,'width_uv':width,
+            'clear_from_frame':398,'alpha_status':'AUTHORED_TAIL_CANDIDATE_FROM_VISUAL_REVIEW'}
+
+
 def _build_sold(cam, frame, gate):
     import bpy
     from mathutils import Vector
     from mathutils.geometry import tessellate_polygon
-    opacity=_curve(((383,1.),(392,1.),(393,.80),(394,.48),(395,.16),(396,0.)),frame)
-    if not 383<=frame<=395 or opacity<=0:
+    timing=evaluate_sold(frame);opacity=timing['opacity']
+    if not timing['visible']:
         return {'visible':False,'opacity':0.}
-    width=_curve(((383,.31),(384,.34),(386,.40),(388,.44),(390,.49),
-                  (392,.57),(393,.60),(394,.65),(395,.70)),frame)
+    width=timing['width_uv']
     material=bpy.data.materials.new('Money SOLD stencil candidate red');material.use_nodes=True
     n,l=material.node_tree.nodes,material.node_tree.links;n.clear()
     out=n.new('ShaderNodeOutputMaterial');em=n.new('ShaderNodeEmission')
@@ -294,7 +436,8 @@ def _build_sold(cam, frame, gate):
     obj['native_stencil_geometry']=True
     return {'visible':True,'object':obj.name,'opacity':opacity,'width_uv':width,
             'center_uv':[.525,.49],'rotation_radians':.20,'distance_m':distance,
-            'color_status':material['color_status']}
+            'color_status':material['color_status'],'clear_from_frame':398,
+            'alpha_status':timing['alpha_status']}
 
 
 def build_money_burst(cam, frame, material=None, pass_index=1901):
@@ -325,7 +468,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
         mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
         layer=mesh.uv_layers.new(name='Verified physical paper UV')
         for face in mesh.polygons:
-            face.use_smooth=True
+            face.use_smooth=pose['paper_profile']=='soft_curve'
             for li in face.loop_indices:layer.data[li].uv=uv[mesh.loops[li].vertex_index]
         obj=bpy.data.objects.new('Money burst bill %02d %s'%(pose['id'],pose['name']),mesh)
         scene.collection.objects.link(obj);obj.parent=cam;obj.location=location;obj.rotation_euler=pose['rotation']
@@ -334,15 +477,19 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
         obj.pass_index=pass_index;obj['note_id']=pose['id'];obj['deterministic_seed']=SEED
         obj['reference_composite_role']='foreground_above_title'
         obj['absolute_reference_frame']=frame;obj['paper_pose_frame']=pose['pose_frame']
+        obj['persistent_paper_profile']=pose['paper_profile']
         obj['motion_status']=pose['status'];objects.append(obj)
         records.append({'id':pose['id'],'object':obj.name,'bounds_uv':[round(v,5) for v in bounds],
                         'nearest_camera_distance_m':round(depths[0],6),'nominal_width_uv':round(pose['width'],5),
-                        'center_uv':[round(pose['u'],5),round(pose['v'],5)]})
+                        'center_uv':[round(pose['u'],5),round(pose['v'],5)],
+                        'paper_profile':pose['paper_profile'],'parent_track':pose['parent_track']})
     sold=_build_sold(cam,frame,gate)
     diagnostics={'status':'AUTHORED_CANDIDATE_PENDING_GITHUB_FRAME_AND_MOTION_QA',
                  'reference_sha256':REFERENCE_SHA256,'reference_frame':frame,
                  'paper_pose_frame':POSE_HOLDS.get(frame,frame),'pose_holds':POSE_HOLDS,
                  'configured_track_count':len(_track_rows()),'visible_note_objects':len(objects),
+                 'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
+                 'paper_form_basis':'Broad planar/creased source silhouettes; selected softer bends, fixed crease topology per note',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',
