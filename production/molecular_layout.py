@@ -6,6 +6,7 @@ The reference is a space-filling illustration; this is not a validated chemical
 conformer or a molecular simulation. All coordinates are native editable data.
 """
 import math
+from molecular_reprojection import calibrated_atom
 
 FOCUS_CENTER=(-0.4375, -0.8125, -0.0625)
 RADII={'C':.150,'O':.130,'H':.092}  # R13 source ROI: red coverage too low, pale coverage high
@@ -99,6 +100,7 @@ def molecular_layout(film='strawberry'):
             # This is one fixed native bond pose, not a frame visibility fix.
             if cluster==13 and i==7:p=_add(FOCUS_CENTER,(.040,-.112,-.060))
             radius=.073 if cluster==13 and i==7 else (.110 if cluster==13 and a['kind']=='O' else RADII[a['kind']])
+            p,radius=calibrated_atom(cluster,i,a['kind'],p,radius)
             result.append({'kind':a['kind'],'position':p,'radius':radius,
                            'molecule_id':cluster,'atom_id':i,'bonded_to':neighbors[i],
                            'focus':focus})

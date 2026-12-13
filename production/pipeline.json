@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R14-hierarchical-cellulose-and-particle-coverage",
+  "request_id": "R15-source-multiframe-native-molecule-landmarks",
   "fps": 60,
   "size": [
     1080,
@@ -46,6 +46,15 @@
         1502,
         1506,
         1524,
+        1525,
+        1530,
+        1534,
+        1539,
+        1540,
+        1544,
+        1548,
+        1555,
+        1585,
         1630,
         1644,
         1650,
@@ -80,11 +89,21 @@
         1405,
         1448,
         1500,
+        1543,
+        1567,
+        1581,
+        1596,
+        1601,
         1605,
         1609,
+        1610,
+        1614,
         1617,
         1621,
+        1624,
         1625,
+        1653,
+        1695,
         1714,
         1716,
         1720,
@@ -130,35 +149,41 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "R13 source ROI audit: S1198 top median RGB179/144/91 vs125/104/66; W1609 red pixel coverage22.5% vs10.7% on fixed crop. R14 pure fiber hierarchy + tinted transparent matrix, film-specific fragment orientation, bounded O/H coverage correction. Preserve chain and macro scope; test at native quality. Static compile before runner fan-out; no full production authorization.",
+  "notes": "R14 completed15/15. R15 replaces parameter-only iteration with sparse canonical 3D landmark fit from W1609/W1617; paired S1539/S1548 cage correction measured separately. Analytic projected cage RMS W1617 68.56->2.36px; S1548 56.48->1.68px; 12 fitted particle landmarks 198.02->13.63px with corrected camera, all same first future discard owner, focus unchanged. Upper fragment anchors approximate. Native render confirmation pending; do not bypass production gate.",
   "canary_batch_frames": 2,
   "canary_priority_frames": {
     "strawberry": [
-      1176,
-      1186,
       1198,
-      1202,
-      1233,
-      1279,
-      1324,
-      1370,
-      1494,
-      1498,
+      1470,
+      1495,
       1506,
+      1525,
+      1530,
+      1534,
+      1539,
+      1540,
+      1544,
+      1548,
+      1555,
+      1585,
+      1630,
       1652
     ],
     "watermelon": [
-      1264,
       1285,
-      1288,
-      1318,
-      1362,
-      1405,
-      1448,
+      1543,
+      1567,
+      1581,
+      1596,
+      1601,
       1605,
       1609,
+      1610,
+      1614,
       1617,
-      1621,
+      1624,
+      1653,
+      1695,
       1716
     ]
   },
@@ -170,49 +195,59 @@
   },
   "canary_frames": {
     "strawberry": [
-      1176,
-      1186,
       1198,
-      1202,
-      1233,
-      1279,
-      1324,
-      1370,
-      1494,
-      1498,
+      1470,
+      1495,
       1506,
+      1525,
+      1530,
+      1534,
+      1539,
+      1540,
+      1544,
+      1548,
+      1555,
+      1585,
+      1630,
       1652
     ],
     "watermelon": [
-      1264,
       1285,
-      1288,
-      1318,
-      1362,
-      1405,
-      1448,
+      1543,
+      1567,
+      1581,
+      1596,
+      1601,
       1605,
       1609,
+      1610,
+      1614,
       1617,
-      1621,
+      1624,
+      1653,
+      1695,
       1716
     ]
   },
   "motion_ranges": {
     "strawberry": [
       [
-        1196,
-        1199
+        1538,
+        1541
       ],
       [
-        1201,
-        1202
+        1547,
+        1548
       ]
     ],
     "watermelon": [
       [
-        1285,
-        1288
+        1608,
+        1611
+      ],
+      [
+        1616,
+        1617
       ]
     ]
   },
@@ -220,62 +255,37 @@
     "native_motion_windows": {
       "strawberry": [
         [
-          1196,
-          1199
+          1538,
+          1541
         ],
         [
-          1201,
-          1202
+          1547,
+          1548
         ]
       ],
       "watermelon": [
         [
-          1285,
-          1288
+          1608,
+          1611
+        ],
+        [
+          1616,
+          1617
         ]
       ]
     },
-    "requested_still_count": 24,
-    "motion_native_frames": 10,
-    "expected_unique_native_frames": 30,
-    "expected_jobs": 15,
+    "requested_still_count": 30,
+    "motion_native_frames": 12,
+    "expected_unique_native_frames": 36,
+    "expected_jobs": 18,
     "cost_reference_runs": [
+      49135505880,
       49134667802,
-      49132889186,
-      49125836760
+      49132889186
     ],
+    "analytic_landmark_fit": "production/molecular_reprojection.json",
     "no_full_production_authorization": true,
-    "new_identity_required": true,
-    "source_roi_measurement": {
-      "strawberry_1198_top": {
-        "reference_median_rgb": [
-          179,
-          144,
-          91
-        ],
-        "r13_median_rgb": [
-          125,
-          104,
-          66
-        ],
-        "box": [
-          220,
-          500,
-          560,
-          625
-        ]
-      },
-      "watermelon_1609": {
-        "reference_red_area_percent": 22.5,
-        "r13_red_area_percent": 10.7,
-        "box": [
-          120,
-          400,
-          960,
-          1350
-        ]
-      }
-    }
+    "new_identity_required": true
   },
   "qa_motion_chunk_frames": 2,
   "qa_measured_frame_seconds": {

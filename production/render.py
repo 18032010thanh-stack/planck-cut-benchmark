@@ -30,6 +30,7 @@ from fiber_cage_visibility import apply_fiber_cage_visibility
 from fiber_field import attach_fiber_domain, field_progress
 from cellulose_departure import apply_first_cellulose_departure
 from molecular_beam_fit import apply_measured_molecular_beam
+from molecular_reprojection import apply_molecular_camera,apply_upper_molecular_fragment
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -746,6 +747,8 @@ class Film:
    self.cam.location=tuple((1-u)*a+u*b for a,b in zip(ca['location'],cb['location']))
    self.cam.rotation_euler=tuple((1-u)*a+u*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
    self.cam.data.lens=(1-u)*ca['focal_length_mm']+u*cb['focal_length_mm']
+  if stage in ('chains_transition','molecules'):
+   apply_molecular_camera(self.cam,self.film,frame)
   if stage=='fruit':
    u=smooth(t/2.7);angle=math.radians(60.53165765000904+5.5*u);distance=9.80983455607697-3.61*u;elevation=math.radians(25.928860690461725+3.1*u)
    self.cam.location=(distance*math.cos(elevation)*math.sin(angle),-distance*math.cos(elevation)*math.cos(angle),distance*math.sin(elevation));self.cam.data.lens=85;look_at(self.cam,(-.03480886962*(1-u),0,-.19946452492+.06446*u))
@@ -813,12 +816,16 @@ class Film:
    if stage=='cellulose' and self.axis==2:
     top_z=self.retained_box[1].z*self.retain.scale.z+self.retain.location.z
     apply_first_cellulose_departure(self.discard,self.film,count,phase,top_z,screen_right,self.cam,frame)
+   if stage in ('chains_transition','molecules'):
+    apply_upper_molecular_fragment(self.discard,self.cam,self.film,count,frame)
    if apply_fragment_pose(self.discard,self.film,count,frame):
     preserve_measured_projection(self.discard,self.cam,self.film,frame,'fragment',count)
    apply_fragment_visibility([ob for ob in self.slices if ob.parent==self.discard],self.film,count,frame)
   for history in self.history.values():
    if history['stage']=='cellulose' and history['axis']==2:
     apply_first_cellulose_departure(history['parent'],self.film,history['count'],history['age'],1.,screen_right,self.cam,frame)
+   if history['stage'] in ('chains_transition','molecules'):
+    apply_upper_molecular_fragment(history['parent'],self.cam,self.film,history['count'],frame)
    if apply_fragment_pose(history['parent'],self.film,history['count'],frame):
     preserve_measured_projection(history['parent'],self.cam,self.film,frame,'fragment',history['count'])
    apply_fragment_visibility(history['objects'],self.film,history['count'],frame)
