@@ -1,0 +1,110 @@
+name: Astra f553 isolated bridge and movie recovery
+on:
+  push:
+    branches: [astra-f553-env-verify-20261213]
+    paths: ['.github/workflows/astra-f553-verify.yml','V2/foundation/astra_environment_verify.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: astra-f553-verify-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  recover_movie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download only the existing immutable delivery (no rerender)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: dreamhouse-delivery-49102580068-1
+          run-id: '49102580068'
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Verify exact official movie and make small recovery artifact
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,shutil
+          files=list(Path('recovered').rglob('DREAM_HOUSE_V2_PREVIEW.mp4'))
+          assert len(files)==1,files
+          src=files[0]
+          expected='c15719b6afab09cf5a718c5545a044395d454d7f905be86589a34ee5ae633290'
+          assert src.stat().st_size==24821531
+          assert hashlib.sha256(src.read_bytes()).hexdigest()==expected
+          out=Path('movie_recovery');out.mkdir()
+          shutil.copy2(src,out/src.name)
+          receipt=src.with_suffix('.receipt.json')
+          if receipt.is_file():shutil.copy2(receipt,out/receipt.name)
+          (out/'recovery_receipt.json').write_text(json.dumps({'source_run':49102580068,'source_artifact':16671879948,'sha256':expected,'bytes':src.stat().st_size,'status':'EXACT_EXISTING_VIDEO_RECOVERED_NOT_VISUAL_PASS'},indent=2))
+          PY
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          ffprobe -v error -count_frames -show_streams -show_format -of json movie_recovery/DREAM_HOUSE_V2_PREVIEW.mp4 > movie_recovery/ffprobe.json
+          ffmpeg -v error -i movie_recovery/DREAM_HOUSE_V2_PREVIEW.mp4 -map 0:a:0 -c:a copy -f hash -hash sha256 - > movie_recovery/audio_packet_sha.txt
+          grep -Fx 'SHA256=f7ba047c93d30e948f44305e006c7c5c7c10b0d03634a3d75e1b64ed61e38edd' movie_recovery/audio_packet_sha.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: f553-official-movie-recovery
+          path: movie_recovery
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  bridge_build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: opening
+            shots: S01,S02,S03,S04,S05,S06,S07,S08
+          - group: ruin
+            shots: S09,S10,S11,S12,S13
+          - group: reveal
+            shots: S14,S15,S16,S17,S18
+          - group: interiors
+            shots: S19,S20,S21,S22,S23
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
+      - run: bash infra/setup_blender.sh
+      - run: python -m pip install --disable-pip-version-check -r infra/foundation_v3_requirements.txt
+      - run: python infra/prepare_foundation_v3.py --workers 4
+      - name: Remove old actor placement code and art from the isolated checkout
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil,re
+          p=Path('V2/foundation/opening_motion_v3.py')
+          s=p.read_text()
+          s,n=re.subn(r'(?ms)^# Exact source head-core measurements.*?^S01_POP=', 'S01_POP=',s)
+          assert n==1
+          s,n=re.subn(r'(?ms)^def opening_actor_placement\(.*?(?=^def _empty\()', '',s)
+          assert n==1
+          s=s.replace('  opening_actor_placement(shot, frame) -> film_actors placement or None\n','')
+          p.write_text(s)
+          shutil.rmtree('V2/foundation/art_v3')
+          PY
+      - name: Build and reopen actual Blender environment shots (no rendering)
+        env:
+          SHOTS: ${{ matrix.shots }}
+        run: |
+          set -euo pipefail
+          mkdir -p bridge_receipts
+          blender -b -t 4 --python-exit-code 1 --python V2/foundation/astra_environment_verify.py -- --output bridge_receipts --shots "$SHOTS" 2>&1 | tee bridge_receipts/build.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: astra-bridge-${{ matrix.group }}
+          path: bridge_receipts
+          if-no-files-found: warn
+          retention-days: 7
