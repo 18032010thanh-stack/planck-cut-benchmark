@@ -14,9 +14,11 @@ from hud import HUD,linear
 from fruit_strawberry import build_strawberry
 from environment import build_macro_environment
 from watermelon import build_watermelon
-from micro_assets import build_micro,set_material_detail,set_flesh_progress,set_fiber_material_detail,set_volume_time
+from micro_assets import build_micro,set_material_detail,set_flesh_progress,set_fiber_material_detail,set_volume_time,set_carbon_transition,set_early_wall_pores
 from particle_batching import merge_atom_meshes
 from background_controls import SOFT_LIGHTS,update_soft_lights,transition_colors
+from knife_asset import build_knife,fit_blade_screen_scale
+OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
 
 FALLBACK={
 'watermelon':[0,2,4,7,9,12,15,17,20,22,25,29,31,34,38,41,44,47,51,55,58,62,66,70,74,78,81,85,89,93,98,103,110,121,132,135,139,142,146,150,156,163,173,185,197,217,253,307,342],
@@ -29,12 +31,26 @@ def smooth(x):x=max(0,min(1,x));return x*x*(3-2*x)
 def fruit_keep_negative(film,index,axis):
  # The watermelon initially leaves rind facing the camera; the strawberry
  # exposes flesh. Both subsequently retain the inner octant of the fruit.
+ if film=='strawberry' and index==8:return True
  first=(axis!=1) if film=='strawberry' else (axis!=0)
  return first if index<3 else not first
 def micro_keep_negative(film,stage,count,axis):
  # Source S73 / W82 molecular cubes retain the negative Y side; W55's
  # cell-wall cut retains positive Y. Keep these observed stages separate.
  molecular_start=72 if film=='strawberry' else 81
+ if axis==2:
+  observed=OBSERVED_CUT_SIGNS.get(film,{}).get('z',{}).get(str(count))
+  if observed is not None:return bool(observed)
+ if stage=='cell_wall_early':
+  canonical=count-(9 if film=='watermelon' else 0)
+  if axis==1:
+   y_cut=((max(1,canonical)-1)//3)*3+1
+   if y_cut in (34,37,40):return True
+   if y_cut==43:return False
+  if axis==2 and canonical in (36,39,42):return False
+ if film=='strawberry' and stage in ('tissue','cells') and axis==0 and ((count-1)//3)*3+2==8:return False
+ if film=='watermelon' and stage in ('tissue','cells') and axis==0 and ((count-1)//3)*3+2==20:return False
+ if axis==2 and count in ({78,81,84,216,219} if film=='strawberry' else {87,90,93}):return False
  if stage in ('molecules','atom','empty') or (stage=='chains_transition' and count>=molecular_start):return True
  if axis==1 and stage in ('tissue','cells'):
   y_cut=((max(1,count)-1)//3)*3+1
@@ -45,12 +61,14 @@ def cell_material_domain(film,previous):
  offset=9 if film=='watermelon' else 0;cycle=(previous-offset)//3
  extent=2.0**(4-cycle)
  if cycle<0:return extent,Vector((0,1-extent,0))
- origin_y=-15.;span=16.
+ origin_x=0.;origin_y=-15.;span=16.
  for c in range(cycle):
   y_cut=offset+3*c+1
   if not micro_keep_negative(film,'cells',y_cut,1):origin_y+=span*.5
+  x_cut=offset+3*c+2
+  if not micro_keep_negative(film,'cells',x_cut,0):origin_x+=span*.5
   span*=.5
- return extent,Vector((0,origin_y,0))
+ return extent,Vector((origin_x,origin_y,0))
 def molecular_motion_phase(film,count,phase):
  # Begin the advance at the observed fiber-to-molecule Z cut as well.
  start,stop=(69,84) if film=='strawberry' else (78,93)
@@ -58,17 +76,20 @@ def molecular_motion_phase(film,count,phase):
   display=count+phase
   offset=.332*smooth(display-(start-1))*(1-smooth(display-stop))
   q=display+offset
-  return int(q),q-int(q),True
+  # The source starts each new cut on its displayed counter frame. The
+  # transform is already advanced at that first frame, and continues growing
+  # past phase1 before the next cut: topology and zoom are separate clocks.
+  return count,q-count,True
  return count,phase,False
 def molecular_zoom(phase):
  return 2**((phase+.069184880551*math.sin(math.pi*phase)**2+.040277914047*math.sin(2*math.pi*phase))/3)
 def departing_distance(stage,axis,age):
- if stage=='fruit':return 1.35+1.25*age
+ if stage=='fruit':return 1.35+1.25*age+.65*max(0,age-1)**2
  return .20+(.40 if axis==2 else .75)*age
 def departing_tilt(stage,axis):
  return .19 if stage=='fruit' else (0.0 if axis==2 else .28)
-def departing_lift(stage,axis):
- return .55 if axis==2 else (-.28 if stage=='fruit' else -.02)
+def departing_lift(stage,axis,sign=1):
+ return .55*sign if axis==2 else (-.28 if stage=='fruit' else -.02)
 def round_particle(ob):
  role=ob.get('micro_role','')
  return role.startswith('atom_') or role in ('nucleon','single_nucleon','emerging_nucleon')
@@ -131,7 +152,8 @@ class Film:
  def __init__(self,args):
   self.args=args;self.film=args.film;self.timeline=Timeline(args.film);self.sources={};self.slices=[];self.current_key=None;self.camera_fit=json.loads((ROOT/'camera_fit.json').read_text())['camera'] if (ROOT/'camera_fit.json').exists() else None;self.camera_keys=json.loads((ROOT/'camera_keyframes.json').read_text())['frames'] if (ROOT/'camera_keyframes.json').exists() else []
   if self.film=='strawberry' and (ROOT/'camera_strawberry.json').exists():
-   self.camera_keys=[self.camera_keys[0]]+json.loads((ROOT/'camera_strawberry.json').read_text())['frames']
+   strawberry_cameras=json.loads((ROOT/'camera_strawberry.json').read_text())
+   self.camera_keys=[strawberry_cameras.get('fallback_camera',self.camera_keys[0])]+strawberry_cameras['frames']
   self.camera_keys.sort(key=lambda row:row['time_s'])
   self.final_camera_keys=json.loads((ROOT/'final_camera_keys.json').read_text())['frames'] if (ROOT/'final_camera_keys.json').exists() else []
   bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -170,13 +192,17 @@ class Film:
   r=n.new('ShaderNodeValToRGB');r.color_ramp.interpolation='EASE';r.color_ramp.elements[0].position=.30;r.color_ramp.elements[0].color=(1,1,1,1);r.color_ramp.elements[1].position=.5;r.color_ramp.elements[1].color=(0,0,0,1)
   e=n.new('ShaderNodeEmission');e.name='BOKEH_EMISSION';e.inputs[0].default_value=(.68,.62,.53,1)
   alpha=n.new('ShaderNodeMath');alpha.operation='MULTIPLY';alpha.name='BOKEH_ALPHA';alpha.inputs[1].default_value=1
+  edge=n.new('ShaderNodeMapRange');edge.name='BOKEH_LOWER_EDGE';edge.interpolation_type='SMOOTHSTEP';edge.clamp=True
+  edge.inputs['From Min'].default_value=-.10;edge.inputs['From Max'].default_value=-.05
+  clipped=n.new('ShaderNodeMath');clipped.operation='MULTIPLY'
   tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');out=n.new('ShaderNodeOutputMaterial');l=m.node_tree.links
   l.new(tc.outputs['Generated'],xy.inputs[0]);l.new(xy.outputs['X'],flat.inputs['X']);l.new(xy.outputs['Y'],flat.inputs['Y']);l.new(flat.outputs[0],v.inputs[0]);l.new(v.outputs['Value'],r.inputs[0]);l.new(r.outputs[0],alpha.inputs[0]);l.new(alpha.outputs[0],mix.inputs[0]);l.new(tr.outputs[0],mix.inputs[1]);l.new(e.outputs[0],mix.inputs[2]);l.new(mix.outputs[0],out.inputs[0]);m.surface_render_method='DITHERED'
+  l.new(xy.outputs['Y'],edge.inputs['Value']);l.new(r.outputs[0],clipped.inputs[0]);l.new(edge.outputs['Result'],clipped.inputs[1]);l.new(clipped.outputs[0],alpha.inputs[0])
   o=mesh('BOKEH_%d'%i,[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],m,self.cam)
   o['screen_x']=x;o['screen_y']=y;o['screen_radius']=radius
   return o
  def make_knife(self):
-  m=mat('BRUSHED_STEEL_KNIFE',(.55,.58,.61,1),.22,.86);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');tex=n.new('ShaderNodeTexCoord');mp=n.new('ShaderNodeVectorMath');mp.operation='MULTIPLY';mp.inputs[1].default_value=(2,500,130);no=n.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=6;no.inputs['Detail'].default_value=2;l.new(tex.outputs['Generated'],mp.inputs[0]);l.new(mp.outputs[0],no.inputs[0]);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.28;b.inputs['Distance'].default_value=.003;l.new(no.outputs['Fac'],b.inputs['Height']);l.new(b.outputs[0],p.inputs['Normal']);o=cube('STEEL_CUTTING_BLADE',(8,.88,.027),material=m,bevel=.012);return o
+  return build_knife()
  def make_beam(self):return cube('LIGHT_CUTTER',(8,.055,.022),material=emission('CYAN_CUTTER',(.55,.88,.87),1.15),bevel=.004)
  def make_late_beam(self):
   m=bpy.data.materials.new('LATE_PURPLE_SOFT_LIGHT_CUTTER');m.use_nodes=True;ns=m.node_tree.nodes;ns.clear();ls=m.node_tree.links
@@ -247,13 +273,23 @@ class Film:
   key=(stage,count,final,force_cut)
   if key==self.current_key:return
   self.delete_slices();self.current_key=key;h=self.source(stage)
+  if stage=='cell_wall_early':
+   from micro_variants import prepare_early_wall_source
+   prepare_early_wall_source(h,count)
   molecule_start=72 if self.film=='strawberry' else 81
   stage_reset=stage in ('molecules','chains_transition') and count==molecule_start and not force_cut
   previous=0 if stage_reset else max(0,count-1);axis=[1,0,2][previous%3]
   keep_negative=micro_keep_negative(self.film,stage,count,axis) if stage!='fruit' else fruit_keep_negative(self.film,previous,axis)
   originals=[]
   for src in h['objects']:
+   if src.get('late_carbon_cloud') and count<(81 if self.film=='strawberry' else 90):continue
+   if src.get('atom_entry_shell') and count>(84 if self.film=='strawberry' else 93):continue
    m=self.baked_mesh(src,stage)
+   if self.film=='strawberry' and stage=='fruit' and count>=4:
+    from strawberry_juice import prepare_juice_cap
+    tissue=self.source('tissue')
+    cap=tissue['objects'][0].data.materials[0]
+    prepare_juice_cap(m,cap,self.fruit_planes)
    if stage in ('tissue','cells') and m.attributes.get('source_generated'):
     # Keep one continuous material domain through Y+, X-, Z- octant cuts.
     # Per-mesh attributes also preserve the correct phase on older fragments.
@@ -299,7 +335,7 @@ class Film:
     m['particle_center']=tuple(Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3))))
    if stage=='fruit':
     # Successive planes move toward the center after the first octant.
-    for k in range(min(previous,8)):
+    for k in range(min(previous,9)):
      if not m.vertices:break
      ax=[1,0,2][k%3]
      # Body is the geometric authority for identical planes across seed meshes.
@@ -326,6 +362,7 @@ class Film:
   if not points:raise RuntimeError('Empty retained geometry for '+str(key))
   low=Vector(tuple(min(v[i] for v in points) for i in range(3)));high=Vector(tuple(max(v[i] for v in points) for i in range(3)));center=(low+high)*.5
   scale=2**(previous/3) if stage=='fruit' else (1.0 if final else 2**((previous%3)/3))
+  if stage_reset:scale=2**(-1/3)
   # Keep macro fruit compact initially; cubes occupy more of the portrait.
   if stage=='fruit' and previous==0:scale=1.0
   cut=self.fruit_planes[previous] if stage=='fruit' else (low[axis]+high[axis])*.5
@@ -407,7 +444,7 @@ class Film:
     kept_z=self.recenter_vector.z*zoom
     lift=-1.074-(min(v.z for v in points)*zoom+kept_z)
   for ob in objects:ob.parent=parent;self.slices.remove(ob)
-  self.history[key]={'parent':parent,'objects':objects,'axis':self.axis,'sign':self.separation_sign,'half_size':self.half_size,'recenter':tuple(self.recenter_vector),'lift':lift,'stage':stage,'count':count}
+  self.history[key]={'motion_stage':('tissue' if self.film=='strawberry' and stage=='fruit' and count>=6 else stage),'parent':parent,'objects':objects,'axis':self.axis,'sign':self.separation_sign,'half_size':self.half_size,'recenter':tuple(self.recenter_vector),'lift':lift,'stage':stage,'count':count}
   self.current_key=None
 
  def prepare_previous_fragment(self,stage,count,phase,final,frame,motion_q=None):
@@ -426,8 +463,20 @@ class Film:
     age=(motion_q-old) if motion_q is not None else (frame-start)/max(1,end-start)
     if not 1.0<=age<4.1:continue
     _,_,entry=self.timeline.state(start);oldstage=entry[2]
+    if self.film=='strawberry' and old<10:oldstage='fruit'
     if transition_start<=old<transition_start+9:oldstage='chains_transition'
     wanted[(oldstage,old)]=age
+  # A fresh chunk may create these old materials after their stage has ended.
+  # Restore the last active state before either reusing or building history.
+  history_stages={key[0] for key in wanted}
+  if 'empty' in history_stages:
+   from micro_variants import set_variant_progress
+   start,end=(1843,2026) if self.film=='strawberry' else (1898,2074)
+   set_variant_progress(self.source('empty'),(min(frame,end-1)-start)/max(1,end-start))
+  if 'cell_wall' in history_stages:
+   wall_start,wall_last=(45,53) if self.film=='strawberry' else (54,62)
+   detail=max(3.0,48*2**(-(min(count,wall_last)-wall_start)/3))
+   set_material_detail(self.source('cell_wall'),detail)
   for key in list(self.history):
    if key not in wanted:
     item=self.history.pop(key)
@@ -445,9 +494,9 @@ class Film:
    if key not in self.history:continue
    item=self.history[key];parent=item['parent'];axis=item['axis'];sign=item['sign'];zoom=2**(1/3)
    parent.scale=(zoom,)*3;parent.location=Vector(item['recenter'])*zoom+Vector((0,0,item['lift']));parent.rotation_euler=(0,0,0)
-   parent.location[axis]+=sign*departing_distance(item['stage'],axis,age)
-   parent.location.z+=departing_lift(item['stage'],axis)
-   parent.rotation_euler[(axis+1)%3]=sign*departing_tilt(item['stage'],axis)
+   parent.location[axis]+=sign*departing_distance(item.get('motion_stage',item['stage']),axis,age)
+   parent.location.z+=departing_lift(item.get('motion_stage',item['stage']),axis,sign)
+   parent.rotation_euler[(axis+1)%3]=sign*departing_tilt(item.get('motion_stage',item['stage']),axis)
    item['age']=age
    for ob in item['objects']:ob.hide_render=False
   self.ghost_slices=[ob for item in self.history.values() for ob in item['objects']]
@@ -480,7 +529,7 @@ class Film:
  def init_fruit_planes(self):
   import itertools
   h=self.source('fruit');meshes=[self.baked_mesh(ob,'fruit') for ob in h['objects']];self.fruit_planes=[]
-  for k in range(8):
+  for k in range(9):
    ax=[1,0,2][k%3];points=[v.co.copy() for m in meshes for v in m.vertices]
    if k==0 and h.get('framing_bounds'):
     rotation=Matrix.Rotation(math.pi/2,4,'X' if self.film=='strawberry' else 'Z')
@@ -500,6 +549,7 @@ class Film:
    stage=self.timeline.state(self.cut_frames[count])[2][2]
   transition_start=66 if self.film=='strawberry' else 75
   if transition_start<=count<transition_start+9:stage='chains_transition'
+  if self.film=='strawberry' and count<10:stage='fruit'
   if final:stage='planck'
   if stage=='empty':
    from micro_variants import set_variant_progress
@@ -508,13 +558,21 @@ class Film:
    self.current_key=None
   self.prepare_previous_fragment(stage,count,phase,final,frame,count+phase if molecular_motion else None)
   self.prepare(stage,count,final)
-  for handle in self.sources.values():set_volume_time(handle,t)
+  for handle in self.sources.values():
+   set_volume_time(handle,t)
+   set_carbon_transition(handle,display_count,display_phase)
+   if handle.get('variant')=='quark_zoom':
+    from micro_variants import set_quark_zoom_progress
+    set_quark_zoom_progress(handle,display_count,display_phase)
+   if handle.get('variant')=='cell_wall_early':
+    for material in {m for o in handle['wall_objects'] for m in o.data.materials if m}:
+     set_early_wall_pores(material,display_count,display_phase)
   self.update_chain_particle_sizes(frame)
   if stage=='chains_transition':
    from micro_variants import chain_transition_state
    transition=chain_transition_state(self.film,display_count,display_phase)
   if self.chain_materials:
-   from micro_variants import chain_transition_state,set_chain_opacity
+   from micro_variants import chain_transition_state,set_chain_opacity,set_chain_gloss
    for (_,half,owner_count),material in self.chain_materials.items():
     if not material.users:continue
     start=self.cut_frames.get(owner_count,frame);end=self.cut_frames.get(owner_count+1,start+1)
@@ -522,6 +580,15 @@ class Film:
     appearance=chain_transition_state(self.film,owner_count,owner_phase)
     component=material.get('chain_component','fiber');set_chain_opacity(material,appearance[half][component])
     set_fiber_material_detail(material,appearance['fiber_detail'])
+    set_chain_gloss(material,appearance['particle_gloss_progress'])
+   # Fully invisible components contribute no surface, shadow or reflection.
+   # Do not skip any partially visible material or cage with a different shader.
+   for ob in self.slices+self.ghost_slices:
+    materials=[m for m in ob.data.materials if m] if ob.type=='MESH' else []
+    if materials and all('chain_visible_opacity' in m for m in materials):
+     ob.hide_render=all(float(m['chain_visible_opacity'])<=.000001 for m in materials)
+  if self.film=='strawberry' and stage=='fruit' and 'tissue' in self.sources:
+   set_flesh_progress(self.sources['tissue'],display_count,display_phase)
   if stage in ('tissue','cells'):
    set_flesh_progress(self.sources[stage],count,phase)
   for history in self.history.values():
@@ -548,7 +615,8 @@ class Film:
   shift=0 if self.film=='watermelon' else -1.6
   def linrgb(c):return tuple(linear(x/255) for x in c)+(1,)
   if macro:
-   top=(59,40,26) if t<.7 else (151,107,69);bottom=(151,107,69)
+   fade=smooth((frame-(60 if self.film=='strawberry' else 120))/30)
+   top=tuple((1-fade)*a+fade*b for a,b in zip((59,40,26),(151,107,69)));bottom=(151,107,69)
   elif t<18.5+shift:top=(174,182,189);bottom=(123,141,156)
   elif t<20+shift:
    k=smooth((t-18.5-shift)/1.5);top=tuple((1-k)*a+k*b for a,b in zip((174,182,189),(0,61,77)));bottom=tuple((1-k)*a+k*b for a,b in zip((123,141,156),(0,13,25)))
@@ -587,27 +655,32 @@ class Film:
     ca,cb=before['camera'],after['camera'];k=smooth((frame-before['frame'])/max(1,after['frame']-before['frame']))
     if frame>keys[-1]['frame']:
      ca=keys[-1]['camera']
-     if self.film=='watermelon':cb=ca;k=0
+     if self.film=='watermelon' or self.opening_config.get('hold_after_last_key'):cb=ca;k=0
      else:
       cb={'location':tuple(self.cam.location),'rotation_euler_xyz_radians':tuple(self.cam.rotation_euler),'focal_length_mm':85};k=smooth((frame-keys[-1]['frame'])/max(1,162-keys[-1]['frame']))
     self.cam.location=tuple((1-k)*a+k*b for a,b in zip(ca['location'],cb['location']))
     self.cam.rotation_euler=tuple((1-k)*a+k*b for a,b in zip(ca['rotation_euler_xyz_radians'],cb['rotation_euler_xyz_radians']))
     self.cam.data.lens=(1-k)*ca['focal_length_mm']+k*cb['focal_length_mm']
   for root in [self.retain,self.discard]:root.location=(0,0,0);root.rotation_euler=(0,0,0);root.scale=(1,1,1)
-  progress=smooth((phase-.06)/.50) if stage=='fruit' else smooth(phase/(.78 if molecular_motion else .66))
+  motion_stage='tissue' if self.film=='strawberry' and stage=='fruit' and count>=6 else stage
+  progress=smooth((phase-.06)/.50) if motion_stage=='fruit' else smooth(phase/(.78 if molecular_motion else .66))
   if not self.iswhole:
    zoom=molecular_zoom(phase) if molecular_motion else 1+(2**(1/3)-1)*progress
    self.retain.scale=(zoom,)*3;self.discard.scale=(zoom,)*3
    self.retain.location=self.recenter_vector*zoom*progress
    self.discard.location=self.retain.location.copy()
-   self.discard.location[self.axis]+=self.separation_sign*departing_distance(stage,self.axis,phase)*progress
-   self.discard.location.z+=departing_lift(stage,self.axis)*progress
-   self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(stage,self.axis)*progress
+   self.discard.location[self.axis]+=self.separation_sign*departing_distance(motion_stage,self.axis,phase)*progress
+   self.discard.location.z+=departing_lift(motion_stage,self.axis,self.separation_sign)*progress
+   self.discard.rotation_euler[(self.axis+1)%3]=self.separation_sign*departing_tilt(motion_stage,self.axis)*progress
+  elif molecular_motion:
+   # The newly revealed complete molecule field also grows during its whole
+   # cube interval; its base2^(-1/3) scale joins the next cut continuously.
+   self.retain.scale=(molecular_zoom(phase),)*3
   screen_right=self.cam.rotation_euler.to_matrix()@Vector((1,0,0))
-  if stage!='fruit' and self.axis==2 and not self.iswhole:
+  if motion_stage!='fruit' and self.axis==2 and not self.iswhole:
    self.discard.location+=screen_right*(.94*(phase-1)*smooth((phase-.8)/.15))
   for history in self.history.values():
-   if history['stage']!='fruit' and history['axis']==2:
+   if history.get('motion_stage',history['stage'])!='fruit' and history['axis']==2:
     age=history['age'];history['parent'].location+=screen_right*(.94*(age-1)*smooth((age-.8)/.15))
   for ob in self.slices:
    if ob.get('secondary_nucleon'):
@@ -643,6 +716,7 @@ class Film:
    if molecular_motion and count!=display_count:
     center=self.retain.location-self.recenter_vector*self.retain.scale.x*progress
    cutter.location=center+sweep*(leading_offset+2.4*(1-cutter_phase))
+  if cutter==self.knife:fit_blade_screen_scale(cutter,self.cam,cutaxis,sweep)
   if count==0 and phase<.03:cutter.hide_render=True
   if final:
    self.retain.location=(0,0,0);self.retain.rotation_euler=(0,0,0);self.retain.scale=(1,1,1)
@@ -659,8 +733,8 @@ class Film:
     self.cam.location=self.camera_fit['location'];self.cam.rotation_euler=self.camera_fit['rotation_euler_xyz_radians'];self.cam.data.lens=self.camera_fit['focal_length_mm']
   bw=35*self.cam.data.sensor_width/self.cam.data.lens;self.bg.scale=(bw/30,bw*1920/1080/60,1)
   for o in self.bokeh:
-   w=29*self.cam.data.sensor_width/self.cam.data.lens
-   o.location=((o['screen_x']-.5)*w,(.5-o['screen_y'])*w*1920/1080,-29);o.scale=(o['screen_radius']*w,o['screen_radius']*w,1)
+   depth=float(o.get('camera_depth',29));w=depth*self.cam.data.sensor_width/self.cam.data.lens
+   o.location=((o['screen_x']-.5)*w,(.5-o['screen_y'])*w*1920/1080,-depth);o.scale=(o['screen_radius']*w,o['screen_radius']*w,1)
   self.hud.update(t,display_count,label,size_text(self.film,display_count),col,self.film,self.timeline.final_start)
   bpy.context.scene.frame_set(output_frame);bpy.context.view_layer.update()
   return {'frame':output_frame,'time':output_frame/60,'scene_frame':frame,'count':display_count,'phase':display_phase,'geometry_count':count,'geometry_phase':phase,'molecular_preroll':molecular_motion,'label':label,'stage':stage,'objects':len(self.slices),'history_objects':len(self.ghost_slices),'atom_instances':sum(o.get('atom_batch_count',int(o.get('micro_role','').startswith('atom_'))) for o in self.slices)}

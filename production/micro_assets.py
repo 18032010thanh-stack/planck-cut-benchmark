@@ -87,6 +87,36 @@ def _principled(name, color, roughness=0.24, metallic=0.0, emission=0.0, rim=Fal
     return mat
 
 
+def _carbon_shell_material(material, glass=0.0, visibility=1.0):
+    """Keep early opaque atoms, then reveal their translucent blue outer shell.
+
+    This wraps the native sphere surface; the sphere is deliberately not cut at
+    the cage boundary. The reference shows that outer rim outside the cage.
+    """
+    ns=material.node_tree.nodes;ls=material.node_tree.links
+    out=next(n for n in ns if n.type=='OUTPUT_MATERIAL')
+    surface=out.inputs['Surface'].links[0].from_socket
+    control=_node(ns,'ShaderNodeValue','CARBON_GLASS_PROGRESS')
+    control.outputs[0].default_value=glass
+    visible=_node(ns,'ShaderNodeValue','CARBON_SHELL_VISIBILITY')
+    visible.outputs[0].default_value=visibility
+    layer=_node(ns,'ShaderNodeLayerWeight','CARBON_SHELL_FRESNEL')
+    layer.inputs['Blend'].default_value=.36
+    rim=_math(ns,ls,'MULTIPLY',layer.outputs['Fresnel'],.85)
+    rim=_math(ns,ls,'ADD',rim,.025)
+    opaque=_math(ns,ls,'SUBTRACT',1.0,control.outputs[0])
+    shell=_math(ns,ls,'MULTIPLY',rim,control.outputs[0])
+    alpha=_math(ns,ls,'ADD',opaque,shell)
+    alpha=_math(ns,ls,'MULTIPLY',alpha,visible.outputs[0])
+    transparent=_node(ns,'ShaderNodeBsdfTransparent','CARBON_TRANSPARENT_INTERIOR')
+    mix=_node(ns,'ShaderNodeMixShader','OPAQUE_TO_CARBON_SHELL')
+    ls.new(alpha,mix.inputs[0]);ls.new(transparent.outputs[0],mix.inputs[1])
+    ls.new(surface,mix.inputs[2]);ls.new(mix.outputs[0],out.inputs['Surface'])
+    if hasattr(material,'surface_render_method'):material.surface_render_method='DITHERED'
+    material['late_carbon_control']=True
+    return material
+
+
 def _nucleon_material(name, warm=True):
     """Soft pastel reference nucleons: low contrast, no hard glossy spots.
 
@@ -291,6 +321,100 @@ def _flesh_material(stage, film):
 
 
 
+def _fiber_coordinate_warp(nodes, links, coordinate, prefix='FIBER'):
+    """Small continuous 2D flow; face orientation and base density are kept."""
+    noise=_node(nodes,'ShaderNodeTexNoise',prefix+'_CONTINUOUS_FLOW')
+    noise.noise_dimensions='2D'
+    noise.inputs['Scale'].default_value=2.5
+    noise.inputs['Detail'].default_value=2.0
+    noise.inputs['Roughness'].default_value=.55
+    links.new(coordinate,noise.inputs['Vector'])
+    center=_node(nodes,'ShaderNodeVectorMath',prefix+'_CENTERED_FLOW')
+    center.operation='SUBTRACT';center.inputs[1].default_value=(.5,.5,.5)
+    links.new(noise.outputs['Color'],center.inputs[0])
+    amount=_node(nodes,'ShaderNodeVectorMath',prefix+'_FLOW_AMPLITUDE')
+    amount.operation='SCALE';amount.inputs['Scale'].default_value=.012
+    links.new(center.outputs[0],amount.inputs[0])
+    warped=_node(nodes,'ShaderNodeVectorMath',prefix+'_WARPED_FACE_COORDINATE')
+    warped.operation='ADD';links.new(coordinate,warped.inputs[0]);links.new(amount.outputs[0],warped.inputs[1])
+    return warped.outputs[0]
+
+
+def _face_tangent_position(nodes,links,coordinate,prefix):
+    """Use the current cut face's two tangent axes from one stable 3D field."""
+    xyz=_node(nodes,'ShaderNodeSeparateXYZ',prefix+'_REFERENCE_AXES')
+    links.new(coordinate,xyz.inputs[0]);tangents=[]
+    for face,axes in [('Z',('X','Y')),('Y',('X','Z')),('X',('Y','Z'))]:
+        pair=_node(nodes,'ShaderNodeCombineXYZ',prefix+'_FACE_'+face)
+        links.new(xyz.outputs[axes[0]],pair.inputs['X']);links.new(xyz.outputs[axes[1]],pair.inputs['Y'])
+        tangents.append(pair.outputs[0])
+    geometry=_node(nodes,'ShaderNodeNewGeometry',prefix+'_GEOMETRY')
+    normal=_node(nodes,'ShaderNodeVectorTransform',prefix+'_OBJECT_NORMAL')
+    normal.vector_type='NORMAL';normal.convert_from='WORLD';normal.convert_to='OBJECT'
+    links.new(geometry.outputs['Normal'],normal.inputs[0])
+    absolute=_node(nodes,'ShaderNodeVectorMath',prefix+'_ABS_NORMAL');absolute.operation='ABSOLUTE'
+    links.new(normal.outputs[0],absolute.inputs[0])
+    axes=_node(nodes,'ShaderNodeSeparateXYZ',prefix+'_NORMAL_AXES');links.new(absolute.outputs[0],axes.inputs[0])
+    use_y=_math(nodes,links,'GREATER_THAN',axes.outputs['Y'],axes.outputs['Z'])
+    yz=_math(nodes,links,'MAXIMUM',axes.outputs['Y'],axes.outputs['Z'])
+    use_x=_math(nodes,links,'GREATER_THAN',axes.outputs['X'],yz)
+    pick_y=_node(nodes,'ShaderNodeMixRGB',prefix+'_SELECT_Y_FACE')
+    links.new(use_y,pick_y.inputs[0]);links.new(tangents[0],pick_y.inputs[1]);links.new(tangents[1],pick_y.inputs[2])
+    pick_x=_node(nodes,'ShaderNodeMixRGB',prefix+'_SELECT_X_FACE')
+    links.new(use_x,pick_x.inputs[0]);links.new(pick_y.outputs[0],pick_x.inputs[1]);links.new(tangents[2],pick_x.inputs[2])
+    return pick_x.outputs[0]
+
+
+def add_early_wall_pores(material, film='watermelon'):
+    """Light pore emergence on broad ivory cream only, leaving substrate intact.
+
+    The geometry owner supplies early_wall_reference_position, in authored
+    S37/W46 unit-cube coordinates. Scale96 gives24 periods across the retained
+    reference span.25 at S44/W53, matching the next stage's effective density.
+    """
+    if not material or not material.use_nodes:return material
+    ns=material.node_tree.nodes;ls=material.node_tree.links
+    if ns.get('EARLY_WALL_PORE_VISIBILITY'):return material
+    p=next((n for n in ns if n.type=='BSDF_PRINCIPLED'),None)
+    if p is None:raise ValueError('Early ivory pores require a Principled cream surface')
+    position=_node(ns,'ShaderNodeAttribute','EARLY_WALL_REFERENCE_POSITION')
+    position.attribute_name='early_wall_reference_position'
+    tangent=_face_tangent_position(ns,ls,position.outputs['Vector'],'EARLY_WALL_PORE')
+    tangent=_fiber_coordinate_warp(ns,ls,tangent,'EARLY_WALL_PORE')
+    vor=_node(ns,'ShaderNodeTexVoronoi','EARLY_WALL_PORE_SECTIONS')
+    vor.voronoi_dimensions='2D';vor.feature='F1';vor.distance='EUCLIDEAN'
+    vor.inputs['Scale'].default_value=96.0;vor.inputs['Randomness'].default_value=.50
+    ls.new(tangent,vor.inputs['Vector'])
+    circles=_ramp(ns,ls,vor.outputs['Distance'],[(.24,(1,1,1,1)),(.31,(0,0,0,1))],'EARLY_WALL_SOFT_PORE_MASK')
+    visible=_node(ns,'ShaderNodeValue','EARLY_WALL_PORE_VISIBILITY');visible.outputs[0].default_value=0.0
+    strength=_math(ns,ls,'MULTIPLY',visible.outputs[0],.12,name='EARLY_WALL_MAX_COLOR_MODULATION')
+    tint=_math(ns,ls,'SUBTRACT',1.0,_math(ns,ls,'MULTIPLY',circles,strength))
+    original=p.inputs['Base Color'].links[0].from_socket if p.inputs['Base Color'].links else None
+    color=_node(ns,'ShaderNodeMixRGB','SUBTLE_PORES_ON_EXISTING_IVORY')
+    color.blend_type='MULTIPLY';color.inputs[0].default_value=1.0
+    if original:ls.new(original,color.inputs[1])
+    else:color.inputs[1].default_value=p.inputs['Base Color'].default_value
+    ls.new(tint,color.inputs[2]);ls.new(color.outputs[0],p.inputs['Base Color'])
+    original_normal=p.inputs['Normal'].links[0].from_socket if p.inputs['Normal'].links else None
+    bump=_node(ns,'ShaderNodeBump','EARLY_WALL_FINE_PORE_RELIEF')
+    bump.inputs['Distance'].default_value=.0025
+    ls.new(_math(ns,ls,'MULTIPLY',visible.outputs[0],.055),bump.inputs['Strength'])
+    ls.new(circles,bump.inputs['Height'])
+    if original_normal:ls.new(original_normal,bump.inputs['Normal'])
+    ls.new(bump.outputs[0],p.inputs['Normal'])
+    material['early_wall_pores_film']=film;material['early_wall_reference_scale']=96.0
+    return material
+
+
+def set_early_wall_pores(material,count,phase=0.0):
+    """Absolute displayed time; call after current/history material preparation."""
+    if not material or not material.use_nodes:return
+    n=material.node_tree.nodes.get('EARLY_WALL_PORE_VISIBILITY')
+    if not n:return
+    q=float(count)+max(0.0,min(1.0,float(phase)))-(9 if material.get('early_wall_pores_film')=='watermelon' else 0)
+    v=max(0.0,min(1.0,(q-41.0)/3.0));n.outputs[0].default_value=v*v*(3-2*v)
+
+
 def _wall_material(stage, film):
     mat, ns, ls = _material('MICRO_%s_%s_FIBERS' % (film, stage))
     tex = _node(ns, 'ShaderNodeTexCoord')
@@ -315,14 +439,14 @@ def _wall_material(stage, film):
     use_x=_math(ns,ls,'GREATER_THAN',components.outputs['X'],yz_max)
     choose_y=_node(ns,'ShaderNodeMixRGB');ls.new(use_y,choose_y.inputs[0]);ls.new(tangents[0],choose_y.inputs[1]);ls.new(tangents[1],choose_y.inputs[2])
     choose_x=_node(ns,'ShaderNodeMixRGB');ls.new(use_x,choose_x.inputs[0]);ls.new(choose_y.outputs[0],choose_x.inputs[1]);ls.new(tangents[2],choose_x.inputs[2])
-    coord=choose_x.outputs[0]
+    coord=_fiber_coordinate_warp(ns,ls,choose_x.outputs[0])
     scale = _node(ns, 'ShaderNodeValue', 'MICRO_SCALE')
     scale.outputs[0].default_value = 8.0 if stage == 'cell_wall' else 3.0
     big = _node(ns, 'ShaderNodeTexVoronoi', 'FIBER_CROSS_SECTIONS')
     big.voronoi_dimensions='2D'
     big.feature = 'F1'
     big.distance = 'EUCLIDEAN'
-    big.inputs['Randomness'].default_value = 0.18
+    big.inputs['Randomness'].default_value = 0.50
     ls.new(coord, big.inputs['Vector'])
     ls.new(scale.outputs[0], big.inputs['Scale'])
     circles = _ramp(ns, ls, big.outputs['Distance'], [
@@ -378,7 +502,7 @@ def _fog_material(stage, film):
     coord = tex.outputs['Generated']
     clock = _node(ns, 'ShaderNodeValue', 'VOLUME_TIME')
     clock.outputs[0].default_value = 0
-    subtract = _node(ns, 'ShaderNodeVectorMath')
+    subtract = _node(ns, 'ShaderNodeVectorMath', 'ATOM_CLOUD_CENTER' if stage=='atom' else None)
     subtract.operation = 'SUBTRACT'
     subtract.inputs[1].default_value = (0.5,0.5,0.78) if stage=='atom' else (0.5,0.5,0.5)
     ls.new(coord, subtract.inputs[0])
@@ -400,8 +524,8 @@ def _fog_material(stage, film):
         # the overall exposure. R04 must be compared at the same engine.
         xyz=_node(ns,'ShaderNodeSeparateXYZ','ATOM_CLOUD_HEIGHT')
         ls.new(coord,xyz.inputs[0])
-        height=_math(ns,ls,'SUBTRACT',xyz.outputs['Z'],.80)
-        height=_math(ns,ls,'DIVIDE',height,.27)
+        height=_math(ns,ls,'SUBTRACT',xyz.outputs['Z'],.80,name='ATOM_CLOUD_CENTER_HEIGHT')
+        height=_math(ns,ls,'DIVIDE',height,.27,name='ATOM_CLOUD_HEIGHT_WIDTH')
         square=_math(ns,ls,'MULTIPLY',height,height)
         exponent=_math(ns,ls,'MULTIPLY',square,-1.0)
         envelope=_math(ns,ls,'EXPONENT',exponent,name='UPPER_ATOM_CLOUD_ENVELOPE')
@@ -410,10 +534,10 @@ def _fog_material(stage, film):
         'atom': ((0.66,0.72,0.94,1), 2.1, 1.25),
         'quarks': ((0.62,0.35,0.16,1), 1.8, 0.24),
         'unknown': ((0.12,0.12,0.29,1), 0.8, 0.2),
-        'planck': ((0.22,0.49,0.71,1), 1.0, 0.4),
+        'planck': ((0.30,0.47,0.72,1), 1.0, 0.4),
     }[stage]
     out = _node(ns, 'ShaderNodeOutputMaterial')
-    volume = _node(ns, 'ShaderNodeVolumePrincipled')
+    volume = _node(ns, 'ShaderNodeVolumePrincipled', 'ATOM_CLOUD_VOLUME' if stage=='atom' else None)
     volume.inputs['Color'].default_value = color
     volume.inputs['Anisotropy'].default_value = 0.1
     volume.inputs['Emission Color'].default_value = color
@@ -434,7 +558,7 @@ def _fog_material(stage, film):
         ls.new(_math(ns,ls,'MULTIPLY',clock.outputs[0],.14),warp_noise.inputs['W'])
         warp = _node(ns, 'ShaderNodeVectorMath')
         warp.operation = 'SCALE'
-        warp.inputs['Scale'].default_value = 0.045
+        warp.inputs['Scale'].default_value = 0.085
         ls.new(warp_noise.outputs['Color'], warp.inputs[0])
         add = _node(ns, 'ShaderNodeVectorMath')
         add.operation = 'ADD'
@@ -442,19 +566,24 @@ def _fog_material(stage, film):
         ls.new(warp.outputs[0], add.inputs[1])
         vor = _node(ns, 'ShaderNodeTexVoronoi', 'QUANTUM_FOAM_WEB')
         vor.feature = 'DISTANCE_TO_EDGE'
-        vor.inputs['Scale'].default_value = 4.8
+        vor.inputs['Scale'].default_value = 7.0
         ls.new(add.outputs[0], vor.inputs['Vector'])
         edge = _ramp(ns, ls, vor.outputs['Distance'], [
             (0.0, (1,1,1,1)), (0.016, (0.65,0.65,0.65,1)),
             (0.035, (0,0,0,1))], 'FOAM_FILAMENT_WIDTH')
         edge_strength = _math(ns, ls, 'MULTIPLY', edge, 1.55)
-        base = _math(ns, ls, 'MULTIPLY', mottled, 0.18)
+        base = _math(ns, ls, 'MULTIPLY', mottled, 0.30)
         d = _math(ns, ls, 'ADD', base, edge_strength)
         e = _math(ns, ls, 'MULTIPLY', edge, 1.10)
         e = _math(ns, ls, 'ADD', e, 0.015)
     else:
         d = _math(ns, ls, 'MULTIPLY', mottled, density)
-        e = _math(ns, ls, 'MULTIPLY', mottled, emissive)
+        e = _math(ns, ls, 'MULTIPLY', mottled, emissive, name='ATOM_CLOUD_EMISSION' if stage=='atom' else None)
+    if stage=='atom':
+        alpha=_node(ns,'ShaderNodeValue','CARBON_CLOUD_ALPHA')
+        alpha.outputs[0].default_value=1.0
+        d=_math(ns,ls,'MULTIPLY',d,alpha.outputs[0])
+        e=_math(ns,ls,'MULTIPLY',e,alpha.outputs[0])
     ls.new(d, volume.inputs['Density'])
     ls.new(e, volume.inputs['Emission Strength'])
     ls.new(volume.outputs['Volume'], out.inputs['Volume'])
@@ -567,6 +696,7 @@ def build_micro(stage, film='watermelon'):
             'O': _principled(tag+'_OXYGEN',(0.68,0.026,0.006),0.19,0.025,rim=True),
             'H': _principled(tag+'_HYDROGEN',(0.75,0.81,0.86),0.23,0.02,rim=True),
         }
+        _carbon_shell_material(materials['C'])
         meshes={kind:_sphere_mesh(tag+'_'+kind,mat) for kind,mat in materials.items()}
         rng=random.Random(342)
         count=0
@@ -576,6 +706,8 @@ def build_micro(stage, film='watermelon'):
                     # Dense space-filling atoms, blue rim against the navy field.
                     selector=(x+5*y+3*z+x//3+2*(z//2))%12
                     kind='H' if selector<4 else ('O' if selector<7 else 'C')
+                    focus=(x,y,z)==(4,4,4)
+                    if focus:kind='C'
                     radius={'C':0.205,'O':0.187,'H':0.13}[kind]*(5/9)*rng.uniform(.96,1.04)
                     pos=[(i-4)*.212+rng.uniform(-.018,.018) for i in (x,y,z)]
                     # Correlated offsets make irregular neighboring molecular
@@ -583,11 +715,26 @@ def build_micro(stage, film='watermelon'):
                     pos[0]+=.026*math.sin(y*1.41+z*.83)
                     pos[1]+=.026*math.sin(z*1.17+x*.61)
                     pos[2]+=.024*math.sin(x*1.31+y*.77)
-                    objects.append(_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,pos,radius,'atom_'+kind))
+                    # The selected atom must survive the observed -Y, -X, +Z
+                    # late cuts. At 8x growth its center is (-.5,-.5,+.5).
+                    if focus:pos=[-.0625,-.0625,.0625];radius=.114
+                    ob=_sphere(tag+'_%s_%03d'%(kind,count),meshes[kind],root,pos,radius,'atom_'+kind)
+                    if focus:ob['focus_carbon']=True
+                    objects.append(ob)
                     count+=1
+        cloud_mat=_fog_material('atom',film)
+        cloud_mat.name=tag+'_LATE_CARBON_CLOUD';cloud_mat['late_carbon_cloud']=True
+        cloud_mat.node_tree.nodes['CARBON_CLOUD_ALPHA'].outputs[0].default_value=0.0
+        cloud=_cube(tag+'_LATE_CARBON_CLOUD',cloud_mat,root,'volume')
+        cloud['late_carbon_cloud']=True;objects.append(cloud)
     elif stage in ('atom','quarks','unknown','planck'):
         objects.append(_cube(tag+'_CLOUD',_fog_material(stage,film),root,'volume'))
         objects.append(_cage(tag+'_EDGE',root))
+        if stage=='atom':
+            material=_carbon_shell_material(_principled(tag+'_CARBON_SHELL',(.012,.019,.034),.2,.06,rim=True),1.0)
+            mesh=_sphere_mesh(tag+'_CARBON_SHELL',material)
+            shell=_sphere(tag+'_CARBON_SHELL',mesh,root,(-.5,-.5,.5),.912,'atom_C')
+            shell['focus_carbon']=True;shell['atom_entry_shell']=True;objects.append(shell)
         if stage=='quarks':
             for i,(pos,color) in enumerate([
                     ((-.23,-.12,-.18),(1,0.22,0.08)),
@@ -612,6 +759,60 @@ def build_micro(stage, film='watermelon'):
             objects.append(_sphere(tag+'_NUCLEON_%02d'%i,meshes[0 if i in warm_indices else 1],root,pos,.215,'nucleon'))
     return {'root':root,'objects':objects,'bounds':((-1,-1,-1),(1,1,1)),
             'stage':stage,'film':film,'native_procedural':True}
+
+
+def carbon_transition_state(film,count,phase=0.0):
+    """Absolute displayed count, so random-access chunks get identical controls.
+
+    R04 S1800 source/actual middle medians186/195/213 versus79/86/104
+    establish that the mature cloud needs substantial lower-body fill. The
+    source entry is translucent blue; it grows pale over the following cuts.
+    """
+    atom_start=84 if film=='strawberry' else 93
+    q=float(count)+float(phase)-atom_start
+    def ease(x):
+        x=max(0.0,min(1.0,x));return x*x*(3-2*x)
+    middle=ease(q/4.0);mature=ease((q-4.0)/6.0)
+    return {'glass':ease((q+6.0)/2.0),
+            'molecular_cloud':ease((q+3.0)/2.0),
+            'entry_shell':1.0-ease(q/.85),
+            'pale_atom_progress':ease(q/5.0),
+            'atom_center_z':.5+.18*middle-.08*mature,
+            'atom_width_z':.55-.10*middle+.15*mature}
+
+
+def set_carbon_transition(handle,count,phase=0.0):
+    """Update shared native materials after prepare(), including live history.
+
+    Root calls for every loaded molecules/atom handle. The chain builder removes
+    the late volume; chain materials stay opaque-to-alpha as before.
+    """
+    if handle.get('stage') not in ('molecules','atom'):return
+    state=carbon_transition_state(handle['film'],count,phase)
+    seen=set()
+    for ob in handle['objects']:
+        if ob.type!='MESH':continue
+        for material in ob.data.materials:
+            if not material or material in seen or not material.use_nodes:continue
+            seen.add(material);ns=material.node_tree.nodes
+            control=ns.get('CARBON_GLASS_PROGRESS')
+            if control:control.outputs[0].default_value=state['glass']
+            visible=ns.get('CARBON_SHELL_VISIBILITY')
+            if visible:visible.outputs[0].default_value=state['entry_shell'] if handle['stage']=='atom' else 1.0
+            alpha=ns.get('CARBON_CLOUD_ALPHA')
+            if not alpha:continue
+            is_late=bool(material.get('late_carbon_cloud'))
+            alpha.outputs[0].default_value=state['molecular_cloud'] if is_late else 1.0
+            mix=0.0 if is_late else state['pale_atom_progress']
+            center=.5 if is_late else state['atom_center_z']
+            width=.55 if is_late else state['atom_width_z']
+            ns['ATOM_CLOUD_CENTER'].inputs[1].default_value=(.5,.5,center)
+            ns['ATOM_CLOUD_CENTER_HEIGHT'].inputs[1].default_value=center
+            ns['ATOM_CLOUD_HEIGHT_WIDTH'].inputs[1].default_value=width
+            ns['ATOM_CLOUD_EMISSION'].inputs[1].default_value=.45+.80*mix
+            color=tuple(a+(b-a)*mix for a,b in zip((.18,.32,.65,1),(.66,.72,.94,1)))
+            volume=ns['ATOM_CLOUD_VOLUME']
+            volume.inputs['Color'].default_value=color;volume.inputs['Emission Color'].default_value=color
 
 
 def set_material_detail(handle, scale):

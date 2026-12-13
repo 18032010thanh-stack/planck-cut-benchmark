@@ -187,15 +187,26 @@ def make_flesh_material():
     bscale = _math(m, 'MULTIPLY', (angle_top, 0), (top, 0))
     angle = _math(m, 'ADD', (ascale, 0), (bscale, 0))
     angle = _math(m, 'MULTIPLY', (angle, 0), 9.0)
-    waviness = _math(m, 'MULTIPLY', (noise, 'Fac'), .35)
+    # Paired R04 Cycles32 already matches the cap/core color. Only soften
+    # the visibly angular, high-contrast spokes into gently varying fibres.
+    fibre_noise = _node(m, 'ShaderNodeTexNoise', 'Broad vascular strand waviness')
+    fibre_noise.inputs['Scale'].default_value = 3.4
+    fibre_noise.inputs['Detail'].default_value = 1.0
+    fibre_noise.inputs['Roughness'].default_value = .45
+    _link(m, tex, 'Vector', fibre_noise, 'Vector')
+    waviness = _math(m, 'MULTIPLY', (fibre_noise, 'Fac'), .15)
     angle = _math(m, 'ADD', (angle, 0), (waviness, 0))
     ray = _math(m, 'SINE', (angle, 0))
     ray = _math(m, 'ABSOLUTE', (ray, 0))
-    # Variable-width strands avoid the R03 cap's uniformly thin wheel spokes.
-    ray_width = _math(m, 'MULTIPLY', (noise, 'Fac'), .070)
-    ray_width = _math(m, 'ADD', (ray_width, 0), .025)
-    ray = _math(m, 'LESS_THAN', (ray, 0), (ray_width, 0))
-    ray = _math(m, 'MULTIPLY', (ray, 0), .76)
+    ray_width = _math(m, 'MULTIPLY', (fibre_noise, 'Fac'), .060)
+    ray_width = _math(m, 'ADD', (ray_width, 0), .035)
+    ray_ratio = _math(m, 'DIVIDE', (ray, 0), (ray_width, 0))
+    feather = _ramp(m, [(.30, (1, 1, 1, 1)),
+                       (1.0, (.15, .15, .15, 1)), (1.5, (0, 0, 0, 1))])
+    feather.name = 'Soft vascular fibre edges'
+    feather.color_ramp.interpolation = 'EASE'
+    _link(m, ray_ratio, 0, feather, 'Fac')
+    ray = _math(m, 'MULTIPLY', (feather, 'Color'), .66)
     fibred = _node(m, 'ShaderNodeMixRGB', 'Irregular pale radial vascular strands')
     _link(m, ray, 0, fibred, 0)
     _link(m, tissue, 0, fibred, 1)
@@ -291,6 +302,12 @@ def build_strawberry():
     for idx, (p, _, _, _, _) in enumerate(seeds):
         kd.insert(p, idx)
     kd.balance()
+    # Use each achene's tangent frame for a longer oval socket. Source S60
+    # has broad crescent recesses, while R04's isotropic holes looked round.
+    socket_frames = []
+    for p, nrm, th, ph, _ in seeds:
+        tangent = (_surface(th+.005, ph)-_surface(th-.005, ph)).normalized()
+        socket_frames.append((tangent, tangent.cross(nrm).normalized(), nrm))
     verts, faces, halos = [], [], []
     rings, segs = 112, 192
     for i in range(rings + 1):
@@ -299,9 +316,13 @@ def build_strawberry():
             phi = 2 * math.pi * j / segs
             p = _surface(theta, phi)
             nrm = _normal(theta, phi)
-            nearest, _, d = kd.find(p)
-            dimple = -.036 * math.exp(-(d / .049) ** 2)
-            rim = .011 * math.exp(-((d - .062) / .019) ** 2)
+            nearest, seed_index, _ = kd.find(p)
+            tangent, across, seed_normal = socket_frames[seed_index]
+            delta = p-nearest
+            d = math.sqrt((delta.dot(tangent)/1.35)**2 +
+                          (delta.dot(across)/1.05)**2 + delta.dot(seed_normal)**2)
+            dimple = -.0432 * math.exp(-(d / .049) ** 2)
+            rim = .010 * math.exp(-((d - .062) / .019) ** 2)
             p += nrm * (dimple + rim)
             verts.append(tuple(p))
             halos.append(.24 * math.exp(-((d - .043) / .027) ** 2))

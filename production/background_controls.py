@@ -66,14 +66,35 @@ SOFT_LIGHTS = {
 
 
 def update_soft_lights(film, frame, objects):
-    for ob, keys in zip(objects, SOFT_LIGHTS[film]):
+    def smooth(q):
+        q=max(0.0,min(1.0,q));return q*q*(3-2*q)
+    for index,(ob, keys) in enumerate(zip(objects, SOFT_LIGHTS[film])):
         x,y,r,red,green,blue,alpha = _lerp_key(keys, frame)
+        edge=-.10
+        ob['camera_depth']=29.0
+        if film=='strawberry':
+            if index==0 and frame<564:
+                ob['camera_depth']=15.0
+                edge=.32*(1-smooth((frame-180)/240))
+                alpha*=1-smooth((frame-155)/20) if frame<180 else smooth((frame-195)/30)
+            elif index==1:alpha*=smooth((frame-540)/24)
+            elif index in (2,3):alpha=0.0
+        else:
+            if index==0:
+                alpha*=1-smooth((frame-115)/15) if frame<150 else smooth((frame-160)/20)
+                if 160<frame<214:edge=.32*(1-smooth((frame-180)/34))
+            elif index==1:
+                alpha*=1-smooth((frame-115)/15) if frame<150 else smooth((frame-636)/24)
+            elif index in (2,3):alpha*=1-smooth((frame-100)/25)
         # The first two strawberry frames are the supplied molecular teaser.
         if film == 'strawberry' and frame < 2:
             alpha = 0
         ob.hide_render = alpha <= 0.000001
         ob['screen_x'],ob['screen_y'],ob['screen_radius'] = x/1080,y/1920,r/1080
         ns = ob.data.materials[0].node_tree.nodes
+        if ns.get('BOKEH_LOWER_EDGE'):
+            ns['BOKEH_LOWER_EDGE'].inputs['From Min'].default_value=edge
+            ns['BOKEH_LOWER_EDGE'].inputs['From Max'].default_value=edge+.05
         ns['BOKEH_EMISSION'].inputs[0].default_value = tuple(linear(c/255) for c in (red,green,blue))+(1,)
         ns['BOKEH_ALPHA'].inputs[1].default_value = alpha
 

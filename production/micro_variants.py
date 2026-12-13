@@ -64,10 +64,50 @@ def clone_chain_material(material, half):
 
 
 def set_chain_opacity(material, value):
-    """Update one cloned fiber/atom material without rebuilding geometry."""
+    """Keep partial fades; bypass unused transparent shader branches at one.
+
+    Root may hide a whole component object when all its material opacities are
+    zero. This helper records the exact clamped value for that visibility test.
+    """
     if material and material.use_nodes:
-        node=material.node_tree.nodes.get('CHAIN_ALPHA')
-        if node:node.outputs[0].default_value=max(0.0,min(1.0,float(value)))
+        ns=material.node_tree.nodes;ls=material.node_tree.links
+        node=ns.get('CHAIN_ALPHA')
+        if node:
+            opacity=max(0.0,min(1.0,float(value)))
+            node.outputs[0].default_value=opacity
+            material['chain_visible_opacity']=opacity
+            mix=ns.get('CHAIN_APPEARANCE')
+            output=next((n for n in ns if n.type=='OUTPUT_MATERIAL'),None)
+            if not mix or not output:return
+            desired=mix.outputs[0]
+            if opacity>=.999999 and mix.inputs[2].links:
+                desired=mix.inputs[2].links[0].from_socket
+                # Chain carbon has a later shell wrapper, but its glass control
+                # remains exactly zero in this earlier stage. Remove that
+                # redundant opaque wrapper only when its controls prove it safe.
+                glass=ns.get('CARBON_GLASS_PROGRESS');visible=ns.get('CARBON_SHELL_VISIBILITY')
+                shell=ns.get('OPAQUE_TO_CARBON_SHELL')
+                if shell and desired.node==shell and glass and visible and glass.outputs[0].default_value==0.0 and visible.outputs[0].default_value==1.0 and shell.inputs[2].links:
+                    desired=shell.inputs[2].links[0].from_socket
+            current=output.inputs['Surface'].links[0].from_socket if output.inputs['Surface'].links else None
+            if current!=desired:ls.new(desired,output.inputs['Surface'])
+
+
+def set_chain_gloss(material, progress):
+    """Apply to each cloned atom material alongside its per-half opacity.
+
+    The early fiber reveal stays soft. By S73.2/W82.2, the unobstructed
+    molecular view recovers the original pure-stage highlight properties.
+    """
+    if not material or not material.use_nodes or not material.get('chain_surface_controls'):return
+    p=max(0.0,min(1.0,float(progress)))
+    for n in material.node_tree.nodes:
+        if n.type!='BSDF_PRINCIPLED':continue
+        for socket,key,soft in [('Roughness','chain_pure_roughness',.32),
+                                ('Specular IOR Level','chain_pure_specular',.22),
+                                ('Coat Weight','chain_pure_coat',.08),
+                                ('Coat Roughness','chain_pure_coat_roughness',.32)]:
+            target=float(material[key]);n.inputs[socket].default_value=soft+(target-soft)*p
 
 
 def chain_transition_state(film, count, phase=0.0):
@@ -104,7 +144,8 @@ def chain_transition_state(film, count, phase=0.0):
             # still show departing steel or an offscreen cutter.
             'use_beam':q+1e-8>=(2.4 if film=='strawberry' else 2.5),
             'retain_outgoing_fiber_for_next_cut':3<=q<4,
-            'visible_particle_radius_scale':.50+.50*ease((q-3)/3)}
+            'visible_particle_radius_scale':.50+.50*ease((q-3)/3),
+            'particle_gloss_progress':ease((q-6.0)/1.2)}
 
 
 def _build_chains_transition(film):
@@ -135,7 +176,7 @@ def _build_chains_transition(film):
         else:wire_objects.append(ob)
     # Keep one cage. Atom surfaces share only three native materials/meshes.
     for ob in list(atom_handle['objects']):
-        if ob.get('micro_role')=='wireframe':
+        if ob.get('micro_role')=='wireframe' or ob.get('late_carbon_cloud'):
             data=ob.data;bpy.data.objects.remove(ob,do_unlink=True)
             if data.users==0:bpy.data.meshes.remove(data)
             continue
@@ -150,6 +191,12 @@ def _build_chains_transition(film):
             # pure-stage molecular source materials are separate datablocks.
             for node in material.node_tree.nodes:
                 if node.type=='BSDF_PRINCIPLED':
+                    if not material.get('chain_surface_controls'):
+                        material['chain_pure_roughness']=float(node.inputs['Roughness'].default_value)
+                        material['chain_pure_specular']=float(node.inputs['Specular IOR Level'].default_value)
+                        material['chain_pure_coat']=float(node.inputs['Coat Weight'].default_value)
+                        material['chain_pure_coat_roughness']=float(node.inputs['Coat Roughness'].default_value)
+                        material['chain_surface_controls']=True
                     node.inputs['Roughness'].default_value=.32
                     node.inputs['Specular IOR Level'].default_value=.22
                     node.inputs['Coat Weight'].default_value=.08
@@ -256,6 +303,7 @@ def _build_proton(film):
 
 def _build_empty(film):
     h=build_micro('atom',film)
+    _remove(h,lambda ob:bool(ob.get('atom_entry_shell')))
     material=_volume_material('VAR_%s_ALMOST_EMPTY_SPACE'%film,
                               (.57,.64,.84),.68,.24,noise_scale=2.7)
     for ob in h['objects']:
@@ -289,10 +337,37 @@ def _build_quark_zoom(film):
     _remove(h,lambda o:o.get('micro_role')=='quark')
     material=_volume_material('VAR_%s_WARM_QUARK_ZOOM'%film,
                               (.82,.62,.40),2.35,.72,noise_scale=1.65)
+    # Source S2400 is still a warm, dense close-up. By S2550 the same field
+    # has faded into thin blue/brown mottling; retaining the entry material
+    # throughout was the conspicuous beige block in actual R04 motion.
+    ns=material.node_tree.nodes;ls=material.node_tree.links
+    noise=ns['VARIANT_CLOUD_STRUCTURE']
+    palette=_node(ns,'ShaderNodeValToRGB','QUARK_LATE_CLOUD_PALETTE')
+    palette.color_ramp.elements[0].position=.25;palette.color_ramp.elements[0].color=(.27,.14,.08,1)
+    palette.color_ramp.elements[1].position=.75;palette.color_ramp.elements[1].color=(.15,.19,.33,1)
+    ls.new(noise.outputs['Fac'],palette.inputs[0])
+    color=_node(ns,'ShaderNodeMixRGB','QUARK_ZOOM_COLOR_PROGRESS')
+    color.inputs[0].default_value=0; color.inputs[1].default_value=(.82,.62,.40,1)
+    ls.new(palette.outputs[0],color.inputs[2])
+    ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Color'])
+    ls.new(color.outputs[0],ns['VARIANT_VOLUME'].inputs['Emission Color'])
     for ob in h['objects']:
         if ob.get('micro_role')=='volume':_replace_material(ob,material)
     h['volume_material']=material
     return _tag(h,'quark_zoom')
+
+
+def set_quark_zoom_progress(handle,count,phase=0.0):
+    """Absolute displayed time also updates any still-visible old fragment."""
+    if handle.get('variant')!='quark_zoom':return
+    start=150 if handle.get('film')=='strawberry' else 159
+    q=(float(count)+max(0,min(1,float(phase)))-start-6)/24
+    q=max(0,min(1,q));q=q*q*(3-2*q)
+    ns=handle['volume_material'].node_tree.nodes
+    ns['QUARK_ZOOM_COLOR_PROGRESS'].inputs[0].default_value=q
+    ns['VARIANT_DENSITY'].outputs[0].default_value=2.35*(1-q)+.8*q
+    ns['VARIANT_EMISSION'].outputs[0].default_value=.72*(1-q)+.20*q
+    ns['VARIANT_CLOUD_STRUCTURE'].inputs['Scale'].default_value=1.65*(1-q)+5.5*q
 
 
 def _early_red_material(film):
@@ -324,11 +399,12 @@ def _early_red_material(film):
     return m
 
 
-def _clipped_slab(name,parent,material,normal,offset,thickness):
+def _clipped_slab(name,parent,material,normal,offset,thickness,existing=None):
     """Build actual cream wall volume clipped to the common unit cube.
 
-    A 0.0015 surface allowance prevents coplanar z fighting with red substrate;
-    the controller's standard cut operation still closes the slab correctly.
+    The outer shell has a 0.0015 allowance. Newly created interior cut caps
+    also need a depth bias: otherwise the cream and red caps share the exact
+    same plane, producing the checker stripe seen in actual R04 S900.
     """
     n=Vector(normal).normalized()
     rotation=Vector((0,0,1)).rotation_difference(n)
@@ -349,9 +425,17 @@ def _clipped_slab(name,parent,material,normal,offset,thickness):
             if edges:bmesh.ops.holes_fill(bm,edges=edges,sides=0)
     bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
     mesh=bpy.data.meshes.new(name+'_MESH');bm.to_mesh(mesh);bm.free()
+    field=mesh.attributes.new('early_wall_reference_position','FLOAT_VECTOR','POINT')
+    field.data.foreach_set('vector',[c for v in mesh.vertices for c in v.co])
     mesh.materials.append(material);mesh.materials.append(material)
-    ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob)
-    ob.parent=parent;ob['micro_role']='broad_cell_wall'
+    if existing is None:
+        ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob)
+        ob.parent=parent
+    else:
+        ob=existing;old=ob.data;ob.data=mesh
+        if old.users==0:bpy.data.meshes.remove(old)
+    ob['micro_role']='broad_cell_wall'
+    ob['cap_depth_bias']=.002
     return ob
 
 
@@ -365,18 +449,80 @@ def _build_cell_wall_early(film):
     bs.inputs['Subsurface Weight'].default_value=.08
     bs.inputs['Transmission Weight'].default_value=.05
     bs.inputs['Coat Weight'].default_value=.24
-    # Three large planes produce just a few broad pale walls; deliberately no
-    # small Voronoi mesh, gold substrate, pores or bundled-fibre dots at this scale.
-    planes=[((.07,.24,1.0),.16,.080),
-            ((1.0,-.17,.24),-.65,.067),
-            ((-.30,1.0,.08),.82,.060)]
+    from micro_assets import add_early_wall_pores
+    add_early_wall_pores(cream,film)
+    tan=_principled('VAR_%s_TAN_MIDDLE_LAMELLA'%film,
+                    (.44,.37,.25),roughness=.33,emission=.012)
+    # The reference37 fit was measured on the opposite Y half. Source motion
+    # proves Y37 retains negative Y; translating the field by -Y preserves
+    # its fully recentered frame900 projection exactly.
+    normal=(0.0,.5455911611462112,.8380514810434553)
+    low=.8409816772249643-normal[1]
+    middle=1.0508503334667652-normal[1]
+    high=1.55-normal[1]
+    spans=[(low,middle-.030,cream),(middle-.030,middle+.030,tan),
+           (middle+.030,high,cream)]
     walls=[]
-    for i,(normal,offset,thickness) in enumerate(planes):
+    for i,(a,b,material) in enumerate(spans):
         walls.append(_clipped_slab('VAR_%s_EARLY_WALL_%d'%(film,i),
-                                   h['root'],cream,normal,offset,thickness))
+                                   h['root'],material,normal,(a+b)*.5,b-a))
     h['objects'].extend(walls)
     h['wall_objects']=walls
+    h['early_wall_reference_normal']=normal
+    h['early_wall_reference_spans']=[(a,b)for a,b,_ in spans]
+    h['early_wall_domain_cycle']=12
+    h['early_wall_domain']={'cycle':12,'span':1.0,'origin':(0.0,0.0,0.0),
+                            'sheet_spans':[(a,b)for a,b,_ in spans]}
+    h['early_wall_reference_count']=37 if film=='strawberry' else 46
     return _tag(h,'cell_wall_early')
+
+
+def prepare_early_wall_source(handle,count):
+    """Set the global sheet domain before copying any current/old cut mesh.
+
+    This is independent of frame order. Call inside Film.prepare, immediately
+    after obtaining the source handle, for retained and historical fragments.
+    Source S34/37/40 retain Y-, S43 Y+; S36/39/42 retain Z+, S33 Z-.
+    The matching watermelon cuts are nine higher. Complete three-axis cuts
+    renormalize the kept octant; transforming the sheet's domain keeps the
+    same wall and scales its thickness continuously across each reset.
+    """
+    if handle.get('variant')!='cell_wall_early':return None
+    film=handle.get('film','watermelon')
+    canonical=int(count)-(9 if film=='watermelon' else 0)
+    cycle=(canonical-1)//3
+    if cycle==handle.get('early_wall_domain_cycle'):
+        return handle.get('early_wall_domain')
+    def reset_translation(c):
+        # p_next=2*p_current+translation for the actually retained octant.
+        y_negative=(3*c+1 in (34,37,40))
+        z_positive=(3*c+3 in (36,39,42))
+        return Vector((1.0,1.0 if y_negative else -1.0,
+                       -1.0 if z_positive else 1.0))
+    if cycle<=12:
+        span=1.0;origin=Vector((0,0,0))
+        for c in range(cycle,12):
+            span*=2.0;origin=2.0*origin+reset_translation(c)
+    else:
+        factor=1.0;translation=Vector((0,0,0))
+        for c in range(12,cycle):
+            factor*=2.0;translation=2.0*translation+reset_translation(c)
+        span=1.0/factor;origin=-translation*span
+    normal=Vector(handle['early_wall_reference_normal'])
+    shift=normal.dot(origin);new_spans=[]
+    for ob,(a,b) in zip(handle['wall_objects'],handle['early_wall_reference_spans']):
+        lo=(a-shift)/span;hi=(b-shift)/span
+        material=ob.data.materials[0]
+        _clipped_slab(ob.name,handle['root'],material,normal,(lo+hi)*.5,hi-lo,
+                      existing=ob)
+        field=ob.data.attributes['early_wall_reference_position']
+        field.data.foreach_set('vector',[c for v in ob.data.vertices
+                                        for c in (v.co*span+origin)])
+        new_spans.append((lo,hi))
+    handle['early_wall_domain_cycle']=cycle
+    handle['early_wall_domain']={'canonical_count':canonical,'cycle':cycle,
+        'span':span,'origin':tuple(origin),'sheet_spans':new_spans}
+    return handle['early_wall_domain']
 
 
 def set_variant_progress(handle,progress):

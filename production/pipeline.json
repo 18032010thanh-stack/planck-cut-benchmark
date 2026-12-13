@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R04-native-quality-and-motion-diagnostics",
+  "request_id": "R05-native-cycles-quality",
   "fps": 60,
   "size": [
     1080,
@@ -15,14 +15,26 @@
         0,
         2,
         60,
+        120,
+        150,
+        180,
+        195,
         240,
         660,
+        820,
         900,
+        1014,
         1200,
+        1470,
         1500,
+        1524,
+        1650,
+        1658,
         1800,
         2100,
         2400,
+        2550,
+        2700,
         3000,
         3120
       ]
@@ -36,9 +48,11 @@
         780,
         1140,
         1500,
+        1722,
         1800,
         2100,
         2400,
+        2700,
         3000,
         3120
       ]
@@ -48,11 +62,11 @@
     "version": "4.3.2",
     "url": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
     "sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
-    "backend": "EEVEE_NEXT-Mesa-llvmpipe"
+    "backend": "Cycles-CPU"
   },
   "quality": {
-    "engine": "BLENDER_EEVEE_NEXT",
-    "samples": 64,
+    "engine": "CYCLES",
+    "samples": 32,
     "resolution_percentage": 100
   },
   "frame_independent": true,
@@ -62,7 +76,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 22,
+    "max_qa_jobs": 20,
     "chunk_frames": 180,
     "chunk_timeout_seconds": 6300
   },
@@ -73,103 +87,38 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "0-based source frame numbering. Exact totals confirmed by ffprobe. Canary only until rendered visual review is confirmed. Audio and reference footage stay outside the public repository.",
+  "notes": "Authorized R05 frozen native source quality check:38 Cycles32 risk cases plus7 same-host Cycles16 comparisons. Adaptive defaults unchanged. No production acceptance; actual quality and subsequent selected-profile motion evidence are required.",
   "canary_batch_frames": 4,
   "benchmark_profiles": [
     {
-      "id": "eevee16",
-      "engine": "BLENDER_EEVEE_NEXT",
-      "samples": 16,
-      "resolution_percentage": 100
-    },
-    {
-      "id": "eevee32",
-      "engine": "BLENDER_EEVEE_NEXT",
-      "samples": 32,
-      "resolution_percentage": 100
-    },
-    {
-      "id": "cycles32",
+      "id": "cycles16",
       "engine": "CYCLES",
-      "samples": 32,
+      "samples": 16,
       "resolution_percentage": 100
     }
   ],
   "benchmark_frames": {
     "strawberry": [
+      0,
       60,
+      1470,
       1800,
       2700
     ],
     "watermelon": [
       0,
-      1800,
-      2700
+      3120
     ]
   },
   "canary_priority_frames": {
     "strawberry": [
-      60
-    ],
-    "watermelon": [
+      60,
       0
-    ]
-  },
-  "paired_benchmarks": true,
-  "benchmark_profile_frames": {
-    "cycles32": {
-      "strawberry": [
-        60
-      ],
-      "watermelon": [
-        0
-      ]
-    }
-  },
-  "diagnostic_ranges": {
-    "strawberry": [
-      [
-        180,
-        199
-      ],
-      [
-        1462,
-        1481
-      ],
-      [
-        1490,
-        1529
-      ],
-      [
-        1650,
-        1669
-      ],
-      [
-        2550,
-        2569
-      ]
     ],
     "watermelon": [
-      [
-        214,
-        233
-      ],
-      [
-        1535,
-        1554
-      ],
-      [
-        1562,
-        1601
-      ],
-      [
-        1714,
-        1733
-      ],
-      [
-        2622,
-        2641
-      ]
+      0,
+      3120
     ]
-  }
+  },
+  "paired_benchmarks": true
 }
