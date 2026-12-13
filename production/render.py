@@ -325,7 +325,14 @@ class Film:
    from strawberry_profile import profile_weight,quarter_growth,prepare_profile,present_mesh,display_plane,make_rind_surface,attach_achenes_to_rind
   key=(stage,count,final,force_cut,(profile_weight(profile_frame),quarter_growth(profile_frame),floor_achene_weight(profile_frame) if count==10 else None) if profile_active else None)
   if key==self.current_key:return
-  self.delete_slices();self.current_key=key;h=self.source('fruit' if fruit_geometry else stage)
+  # At S127 / W136 the HUD advances, but the same twelve native
+  # nucleons split into two retained peach particles and a departing cluster.
+  # Keep their pre-cut rest positions through the Y, X and Z owners. A
+  # replacement sphere at the first counter boundary erased the cluster.
+  first_nucleus_split=127 if self.film=='strawberry' else 136
+  native_nucleus_split=stage=='proton' and first_nucleus_split<=count<=first_nucleus_split+2
+  geometry_stage='nucleus' if native_nucleus_split else stage
+  self.delete_slices();self.current_key=key;h=self.source('fruit' if fruit_geometry else geometry_stage)
   if stage=='cell_wall_early':
    from micro_variants import prepare_early_wall_source
    prepare_early_wall_source(h,count)
@@ -336,6 +343,11 @@ class Film:
   originals=[];rind_surface=None
   instances=[]
   for src in h['objects']:
+   if native_nucleus_split and src.get('micro_role')=='nucleon':
+    index=int(src.name.rsplit('_NUCLEON_',1)[-1].split('.')[0])
+    # The first cut keeps the vertical peach pair (5 and 7); all other
+    # particles belong to its discarded parent and survive in history.
+    if count>first_nucleus_split and index not in (5,7):continue
    first_molecular_z=stage in ('molecules','chains_transition') and count==molecule_start and str(src.get('micro_role','')).startswith('atom_')
    for replica_z in (-1.,1.) if first_molecular_z else (None,):instances.append((src,replica_z))
   for src,replica_z in instances:
@@ -388,9 +400,9 @@ class Film:
      # Mesh metadata survives the subsequent copy and local normalization.
      m['r16_molecule_id']=int(src['molecule_id'])*24+int(src['molecule_atom_id'])+1+(1000 if replica_z==-1. else 2000 if replica_z==1. else 0)
    if stage in ('nucleus','proton','empty') and src.get('micro_role') in ('nucleon','proton','nucleus','particle','single_nucleon','emerging_nucleon'):
-    if stage=='nucleus':
+    if stage=='nucleus' or native_nucleus_split:
      for v in m.vertices:v.co=v.co*1.13539397+Vector((.14704356,-.11534128,-.33329836))
-    if stage=='proton':
+    if stage=='proton' and not native_nucleus_split:
      growth=2**max(0,(count-(127 if self.film=='strawberry' else 136))//3)
      center=Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3)))
      for v in m.vertices:v.co=center+(v.co-center)*growth
@@ -402,7 +414,10 @@ class Film:
     if keep_negative:hi[axis]=middle
     else:lo[axis]=middle
     sz=min(hi-lo)/2;ctr=(lo+hi)/2
-    m.transform(Matrix.Translation(ctr)@Matrix.Scale(sz,4))
+    # The prior Z cut already normalized the retained nucleus into
+    # this canonical cube. Remapping all twelve spheres into the new
+    # retained octant would teleport them and defeat particle ownership.
+    if not native_nucleus_split:m.transform(Matrix.Translation(ctr)@Matrix.Scale(sz,4))
     m['particle_center']=tuple(Vector(tuple((min(v.co[i] for v in m.vertices)+max(v.co[i] for v in m.vertices))/2 for i in range(3))))
    if fruit_geometry:
     # Keep the source curved floor until the observed Y16 cut removes it.
@@ -454,8 +469,16 @@ class Film:
    halves=[(self.retain,keep_negative),(self.discard,not keep_negative)] if not iswhole else [(self.retain,keep_negative)]
    for parent,negative in halves:
     if round_particle(src) and not iswhole:
-     particle_center=Vector(m['particle_center'])
-     if (particle_center[axis]<=cut)!=negative:continue
+     if native_nucleus_split and src.get('micro_role')=='nucleon':
+      index=int(src.name.rsplit('_NUCLEON_',1)[-1].split('.')[0])
+      # Assign whole nucleons to their observed cut owner instead of
+      # clipping them or regenerating their geometry. Y: pair vs cluster;
+      # X: both peach spheres; Z: lower sphere vs upper departing sphere.
+      kept=(index in (5,7)) if count<first_nucleus_split+2 else index==5
+      if (parent==self.retain)!=kept:continue
+     else:
+      particle_center=Vector(m['particle_center'])
+      if (particle_center[axis]<=cut)!=negative:continue
     part=m.copy()
     if not iswhole and not round_particle(src):self.clip(part,axis,cut,negative)
     if not part.vertices:bpy.data.meshes.remove(part);continue
