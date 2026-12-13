@@ -1,0 +1,3299 @@
+{
+  "schema": "V01_R12F_S16_SKY_PIPELINE_AUDIT_R01",
+  "scope": "Existing actual images and pure scalar analysis; no local Blender or render",
+  "visual_pass": false,
+  "motion_pass": false,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "ocio_config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
+  "official_config_text_match_ignoring_final_newline": true,
+  "candidate_module_sha256": "962b0bf6b906d4c384e434522f8735be28720d5c5ef2fa1086640a25d0481bdd",
+  "probe_sha256": "1e3695e38cec293943ee027615188b194592a9b1518a0c4e3b07b7a4c4fc9b62",
+  "glare_bound": {
+    "palette_component_upper": 7.2423064,
+    "cloud_multiplier_upper": 1.35,
+    "camera_background_strength": 1.0,
+    "camera_sky_value_upper": 9.777113640000001,
+    "threshold_candidate": 10.0,
+    "headroom_scene_linear": 0.22288635999999862,
+    "bound_scope": "All palette keys, all convex time/altitude interpolants, all clamped cloud masks",
+    "threshold_metric": "Blender4.3.2 HSV Value=max(R,G,B), not luminance",
+    "palette_keys": [
+      300,
+      309,
+      316,
+      324,
+      329
+    ]
+  },
+  "frames": [
+    {
+      "frame": 300,
+      "timestamp_seconds": 12.5,
+      "native_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-001-000290-000300/frame_000300.png",
+      "native_sha256": "c1123ea316ac2fc7a1baee675f945c01cd79e7a5e364cb01d3cb7a502e7ce895",
+      "source_file": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000300.png",
+      "source_png_sha256": "ae0c3a5574e037673b5cd43c1928599a8d9de9a6e545e4e0eb5ba6ded0e3a7ea",
+      "source_decoded_RGB_sha256": "252e87d9784b9eba1737b93cdd2d19fc623bb98dbf5a38b4092126514a22c774",
+      "exact_reference_frame_verified": true,
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-001-000290-000300/frame_records.json",
+      "receipt_sha256": "11008c37ff3a3d6af2aa9b63e713015e7b790f4d88d8d9b4367195460824f4d1",
+      "source": {
+        "plan_id": "6439483669ea85773fb8e7e56767070b8bac536aecd91a5cfd8f537065a53142",
+        "git_sha": "eacd003392f800e54ec8855c2fa7242089518d54",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49172426522",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "fps": 24.0,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "engine": "CYCLES",
+      "atmosphere_module_sha256": "4bf7f8eb3a01d2b16e9644ac439b8314de007834cdf2f5a826ff6f6456209efd",
+      "cloud_detail_provenance": {
+        "gaussian_sigma_degrees_xy": [
+          8.4375,
+          4.21875
+        ],
+        "input_shape": [
+          1024,
+          2048,
+          3
+        ],
+        "license": "CC0-1.0",
+        "log_residual_full_range": 0.3,
+        "mask_uint8_sha256": "eca9a1403139de9a16aa92ddee3ae2bd2ae4afcad4ca113f40b879d9ae908f35",
+        "method": "local log-luminance residual of licensed HDR",
+        "module_sha256": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d",
+        "native_image": "S16 Belfast licensed cloud-detail scalar R12",
+        "output_shape": [
+          512,
+          1024
+        ],
+        "redistribution": true,
+        "schema": "V01_LICENSED_CLOUD_STRUCTURE_R12",
+        "source_image": "belfast_sunset_puresky_2k.hdr",
+        "source_page": "https://polyhaven.com/a/belfast_sunset_puresky",
+        "source_sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3",
+        "source_video_pixels": false,
+        "status": "CANDIDATE_NATIVE_IMAGE_REOPEN_AND_MOTION_QA_PENDING",
+        "upper_hemisphere_residual_p10_p50_p90": [
+          -0.08504246877332128,
+          -0.005123443740816035,
+          0.0906742328344527
+        ],
+        "visual_pass": false
+      },
+      "display_fade_finishing": {
+        "applied": false,
+        "alpha": 1.0,
+        "input_sha256": "c9c34bb1afd54a9542ec8d66d8d8dd52387ae279e0f125f8f8bb88c271ed44f6",
+        "output_sha256": "c9c34bb1afd54a9542ec8d66d8d8dd52387ae279e0f125f8f8bb88c271ed44f6"
+      },
+      "raw_pre_title_beauty_is_not_a_pre_compositor_AOV": true,
+      "native_image_reopen_evidence": {
+        "resources_before_save": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "source": "FILE",
+          "type": "IMAGE",
+          "filepath": "",
+          "users": 1,
+          "use_fake_user": false,
+          "dimensions": [
+            1024,
+            512
+          ],
+          "channels": 4,
+          "decoded_channels": 4,
+          "decoded_value_count": 2097152,
+          "is_float": false,
+          "colorspace": "Non-Color",
+          "alpha_mode": "STRAIGHT",
+          "use_view_as_render": false,
+          "packed_present": true,
+          "packed_files_count": 1,
+          "packed_payloads": [
+            {
+              "sha256": "31b3e490b66ce461da810f6e8bc7ef5f29d0fea84bf1cb56fa64d18bd0ed4ef1",
+              "bytes": 284087
+            }
+          ],
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "decoded_channel_statistics": [
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "nonzero_values": 524288,
+              "fractional_unit_values": 0
+            }
+          ],
+          "explicitly_expected": true
+        },
+        "resources_after_reopen": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "source": "FILE",
+          "type": "IMAGE",
+          "filepath": "",
+          "users": 1,
+          "use_fake_user": false,
+          "dimensions": [
+            1024,
+            512
+          ],
+          "channels": 4,
+          "decoded_channels": 4,
+          "decoded_value_count": 2097152,
+          "is_float": false,
+          "colorspace": "Non-Color",
+          "alpha_mode": "STRAIGHT",
+          "use_view_as_render": false,
+          "packed_present": true,
+          "packed_files_count": 1,
+          "packed_payloads": [
+            {
+              "sha256": "31b3e490b66ce461da810f6e8bc7ef5f29d0fea84bf1cb56fa64d18bd0ed4ef1",
+              "bytes": 284087
+            }
+          ],
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "decoded_channel_statistics": [
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "nonzero_values": 524288,
+              "fractional_unit_values": 0
+            }
+          ],
+          "explicitly_expected": true
+        },
+        "reopen": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "decoded_pixels_exact": true,
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "packed_payloads_exact": true,
+          "source_before_after": [
+            "FILE",
+            "FILE"
+          ],
+          "filepath_before_after": [
+            "",
+            ""
+          ]
+        }
+      },
+      "roi_scalars": [
+        {
+          "rect_source_px": [
+            500,
+            32,
+            580,
+            49
+          ],
+          "center_direction_z": 0.5106708858484371,
+          "source": {
+            "median": [
+              208.0,
+              189.0,
+              169.0
+            ],
+            "mean": [
+              207.62794117647059,
+              184.37205882352941,
+              162.71323529411765
+            ],
+            "p10": [
+              193.0,
+              151.0,
+              99.0
+            ],
+            "p90": [
+              221.0,
+              208.0,
+              200.0
+            ]
+          },
+          "native": {
+            "median": [
+              202.0,
+              182.0,
+              160.0
+            ],
+            "mean": [
+              202.12037037037038,
+              181.90586419753086,
+              159.8719135802469
+            ],
+            "p10": [
+              199.0,
+              178.0,
+              156.0
+            ],
+            "p90": [
+              205.0,
+              185.0,
+              163.30000000000007
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.9638925,
+            0.6626128,
+            0.3833013
+          ],
+          "palette_OCIO_RGB255": [
+            208.00006359815598,
+            188.99998873472214,
+            169.00000512599945
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            206.9650599360466,
+            187.6744982600212,
+            167.3937401175499
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            206.9650599360466,
+            187.6744982600212,
+            167.3937401175499
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.934975725
+        },
+        {
+          "rect_source_px": [
+            500,
+            132,
+            580,
+            149
+          ],
+          "center_direction_z": 0.46708791418105494,
+          "source": {
+            "median": [
+              228.0,
+              212.0,
+              195.0
+            ],
+            "mean": [
+              225.91029411764706,
+              208.74411764705883,
+              191.71029411764707
+            ],
+            "p10": [
+              214.0,
+              191.0,
+              166.0
+            ],
+            "p90": [
+              235.0,
+              222.0,
+              212.0
+            ]
+          },
+          "native": {
+            "median": [
+              224.0,
+              206.0,
+              188.0
+            ],
+            "mean": [
+              223.26430976430976,
+              205.95454545454547,
+              187.36363636363637
+            ],
+            "p10": [
+              218.3,
+              200.0,
+              180.0
+            ],
+            "p90": [
+              227.70000000000005,
+              211.0,
+              194.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            1.8166406,
+            1.2162862,
+            0.6457098
+          ],
+          "palette_OCIO_RGB255": [
+            228.00004720687866,
+            212.00003296136856,
+            195.0000187754631
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            227.19158738851547,
+            210.9520035982132,
+            193.77947866916656
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            228.111472427845,
+            212.14431881904602,
+            195.1680913567543
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 1.7621413819999998
+        },
+        {
+          "rect_source_px": [
+            500,
+            212,
+            580,
+            229
+          ],
+          "center_direction_z": 0.4294929922519425,
+          "source": {
+            "median": [
+              223.0,
+              205.0,
+              189.0
+            ],
+            "mean": [
+              222.31691176470588,
+              202.5389705882353,
+              182.8566176470588
+            ],
+            "p10": [
+              198.0,
+              162.0,
+              116.9
+            ],
+            "p90": [
+              243.0,
+              234.0,
+              225.0
+            ]
+          },
+          "native": {
+            "median": [
+              220.0,
+              201.0,
+              184.0
+            ],
+            "mean": [
+              220.02469135802468,
+              200.80246913580248,
+              183.34876543209876
+            ],
+            "p10": [
+              218.0,
+              198.0,
+              180.0
+            ],
+            "p90": [
+              222.0,
+              203.0,
+              186.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            1.5156282000000005,
+            0.9845972000000003,
+            0.5749520000000001
+          ],
+          "palette_OCIO_RGB255": [
+            223.00000190734863,
+            205.0000485777855,
+            188.9999583363533
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            222.08484381437302,
+            203.82031828165054,
+            187.6258760690689
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            222.08484381437302,
+            203.82031828165054,
+            187.6258760690689
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 1.4701593540000004
+        },
+        {
+          "rect_source_px": [
+            500,
+            422,
+            580,
+            439
+          ],
+          "center_direction_z": 0.31929775076160893,
+          "source": {
+            "median": [
+              251.0,
+              232.0,
+              209.0
+            ],
+            "mean": [
+              249.81323529411765,
+              232.08823529411765,
+              211.55
+            ],
+            "p10": [
+              244.0,
+              225.0,
+              198.0
+            ],
+            "p90": [
+              255.0,
+              240.0,
+              226.0
+            ]
+          },
+          "native": {
+            "median": [
+              252.0,
+              234.0,
+              212.0
+            ],
+            "mean": [
+              252.39969135802468,
+              234.8827160493827,
+              212.85030864197532
+            ],
+            "p10": [
+              251.0,
+              232.0,
+              209.0
+            ],
+            "p90": [
+              255.0,
+              239.0,
+              218.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            4.689235300000001,
+            2.6656464000000013,
+            0.6328712000000002
+          ],
+          "palette_OCIO_RGB255": [
+            250.99998503923416,
+            232.00001657009125,
+            208.9999571442604
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            250.46272426843643,
+            231.25191271305084,
+            207.87421435117722
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.75658506155014,
+            242.04784780740738,
+            223.42910528182983
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 4.548558241000001
+        },
+        {
+          "rect_source_px": [
+            500,
+            512,
+            580,
+            529
+          ],
+          "center_direction_z": 0.2672374051245835,
+          "source": {
+            "median": [
+              253.0,
+              241.0,
+              219.0
+            ],
+            "mean": [
+              253.11470588235295,
+              241.21838235294118,
+              218.58455882352942
+            ],
+            "p10": [
+              252.0,
+              236.0,
+              211.0
+            ],
+            "p90": [
+              254.0,
+              247.0,
+              228.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              253.0,
+              237.0
+            ],
+            "mean": [
+              255.0,
+              252.97376543209876,
+              236.53395061728395
+            ],
+            "p10": [
+              255.0,
+              251.7,
+              235.0
+            ],
+            "p90": [
+              255.0,
+              254.0,
+              238.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": true,
+          "palette_scene_linear": [
+            5.718673099999999,
+            3.9445391999999986,
+            0.8636843999999998
+          ],
+          "palette_OCIO_RGB255": [
+            252.99989372491837,
+            241.00004643201828,
+            219.0000021457672
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.4807807803154,
+            240.40448158979416,
+            218.03213328123093
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.81498032808304,
+            250.1326283812523,
+            232.5111499428749
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.547112906999999
+        },
+        {
+          "rect_source_px": [
+            500,
+            602,
+            580,
+            619
+          ],
+          "center_direction_z": 0.21262398145002906,
+          "source": {
+            "median": [
+              253.0,
+              243.0,
+              220.0
+            ],
+            "mean": [
+              252.55367647058824,
+              242.9919117647059,
+              221.04485294117646
+            ],
+            "p10": [
+              252.0,
+              240.0,
+              214.0
+            ],
+            "p90": [
+              253.0,
+              247.0,
+              231.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              255.0,
+              238.0
+            ],
+            "mean": [
+              255.0,
+              254.52314814814815,
+              237.9398148148148
+            ],
+            "p10": [
+              255.0,
+              254.0,
+              237.0
+            ],
+            "p90": [
+              255.0,
+              255.0,
+              239.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": true,
+          "palette_scene_linear": [
+            5.9250708,
+            4.3471368,
+            0.8546665
+          ],
+          "palette_OCIO_RGB255": [
+            253.00004571676254,
+            243.00001591444016,
+            219.99997168779373
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.87468284368515,
+            242.40472465753555,
+            219.1221123933792
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            255.00443816184998,
+            251.64069145917892,
+            233.47880601882935
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.747318676
+        },
+        {
+          "rect_source_px": [
+            500,
+            692,
+            580,
+            709
+          ],
+          "center_direction_z": 0.15583548647841322,
+          "source": {
+            "median": [
+              253.5,
+              240.0,
+              214.0
+            ],
+            "mean": [
+              253.47058823529412,
+              240.1705882352941,
+              214.87058823529412
+            ],
+            "p10": [
+              253.0,
+              239.0,
+              213.0
+            ],
+            "p90": [
+              254.0,
+              241.0,
+              217.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              252.0,
+              233.0
+            ],
+            "mean": [
+              255.0,
+              251.9506172839506,
+              232.65740740740742
+            ],
+            "p10": [
+              255.0,
+              251.0,
+              231.0
+            ],
+            "p90": [
+              255.0,
+              253.0,
+              234.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            5.7270416,
+            3.852646,
+            0.5827564
+          ],
+          "palette_OCIO_RGB255": [
+            253.500038087368,
+            239.99987930059433,
+            213.9999720454216
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            253.01919668912888,
+            239.3322855234146,
+            213.00690293312073
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.93891447782516,
+            249.28545624017715,
+            228.5932257771492
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.555230352
+        },
+        {
+          "rect_source_px": [
+            500,
+            772,
+            580,
+            789
+          ],
+          "center_direction_z": 0.10391405076254567,
+          "source": {
+            "median": [
+              254.0,
+              240.0,
+              214.0
+            ],
+            "mean": [
+              253.58529411764707,
+              240.31176470588235,
+              214.4764705882353
+            ],
+            "p10": [
+              252.0,
+              240.0,
+              214.0
+            ],
+            "p90": [
+              255.0,
+              241.0,
+              216.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              250.0,
+              229.0
+            ],
+            "mean": [
+              255.0,
+              249.88888888888889,
+              229.25589225589226
+            ],
+            "p10": [
+              255.0,
+              249.0,
+              229.0
+            ],
+            "p90": [
+              255.0,
+              250.0,
+              230.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            5.8563897,
+            3.8732469,
+            0.5658352
+          ],
+          "palette_OCIO_RGB255": [
+            254.00006085634232,
+            240.00004649162292,
+            213.9999720454216
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            253.51885467767715,
+            239.33249831199646,
+            213.00693333148956
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.96332436800003,
+            249.35476452112198,
+            228.69580507278442
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.680698009
+        },
+        {
+          "rect_source_px": [
+            500,
+            842,
+            580,
+            859
+          ],
+          "center_direction_z": 0.057687119213251814,
+          "source": {
+            "median": [
+              254.0,
+              240.0,
+              214.0
+            ],
+            "mean": [
+              253.70294117647057,
+              240.23235294117646,
+              214.23235294117646
+            ],
+            "p10": [
+              253.0,
+              240.0,
+              214.0
+            ],
+            "p90": [
+              254.0,
+              241.0,
+              215.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              250.0,
+              229.0
+            ],
+            "mean": [
+              255.0,
+              249.71141975308643,
+              229.02777777777777
+            ],
+            "p10": [
+              255.0,
+              249.0,
+              229.0
+            ],
+            "p90": [
+              255.0,
+              250.0,
+              230.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            5.8563897,
+            3.8732469,
+            0.5658352
+          ],
+          "palette_OCIO_RGB255": [
+            254.00006085634232,
+            240.00004649162292,
+            213.9999720454216
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            253.51885467767715,
+            239.33249831199646,
+            213.00693333148956
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.96332436800003,
+            249.35476452112198,
+            228.69580507278442
+          ],
+          "neutral_cloud_forced_by_horizon_gate": true,
+          "max_channel_pre_glare": 5.680698009
+        },
+        {
+          "rect_source_px": [
+            500,
+            892,
+            580,
+            909
+          ],
+          "center_direction_z": 0.024379469579582497,
+          "source": {
+            "median": [
+              253.0,
+              239.0,
+              213.0
+            ],
+            "mean": [
+              253.03529411764706,
+              238.99117647058824,
+              213.00588235294117
+            ],
+            "p10": [
+              253.0,
+              239.0,
+              213.0
+            ],
+            "p90": [
+              253.0,
+              239.0,
+              213.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              249.0,
+              228.0
+            ],
+            "mean": [
+              255.0,
+              248.84848484848484,
+              228.1043771043771
+            ],
+            "p10": [
+              255.0,
+              248.0,
+              228.0
+            ],
+            "p90": [
+              255.0,
+              249.0,
+              229.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            5.532287,
+            3.6816193,
+            0.5759919
+          ],
+          "palette_OCIO_RGB255": [
+            252.9999241232872,
+            238.9999097585678,
+            213.00000250339508
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.5195387005806,
+            238.33213359117508,
+            212.00720697641373
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.95374888181686,
+            248.3707693219185,
+            227.6458302140236
+          ],
+          "neutral_cloud_forced_by_horizon_gate": true,
+          "max_channel_pre_glare": 5.36631839
+        }
+      ],
+      "morphology": {
+        "rect_source_px": [
+          80,
+          24,
+          1000,
+          250
+        ],
+        "comparison_resolution": [
+          720,
+          1280
+        ],
+        "source": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 2.692254211115686,
+            "global_orientation_coherence": 0.35370835260941835,
+            "dominant_tangent_degrees_image_y_down": -31.44461110847604,
+            "detail_rms_rgb8_luma": 6.0176141855492205
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 3.492535568146114,
+            "global_orientation_coherence": 0.33163716933847043,
+            "dominant_tangent_degrees_image_y_down": -32.214714456133805,
+            "detail_rms_rgb8_luma": 8.575468077318023
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 3.7319349536995974,
+            "global_orientation_coherence": 0.32655258932493414,
+            "dominant_tangent_degrees_image_y_down": -32.59605818958721,
+            "detail_rms_rgb8_luma": 10.452469907765945
+          }
+        ],
+        "native": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 0.1001081707518401,
+            "global_orientation_coherence": 0.2793042954294872,
+            "dominant_tangent_degrees_image_y_down": -11.451708692174407,
+            "detail_rms_rgb8_luma": 1.4100242009408173
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 0.15731820785709627,
+            "global_orientation_coherence": 0.3709483177342665,
+            "dominant_tangent_degrees_image_y_down": -10.333013219498582,
+            "detail_rms_rgb8_luma": 2.5931307699846973
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 0.20645528376348474,
+            "global_orientation_coherence": 0.4568098385645904,
+            "dominant_tangent_degrees_image_y_down": -7.796283976111226,
+            "detail_rms_rgb8_luma": 4.37298316791674
+          }
+        ],
+        "limits": "Global gradient orientation descriptor, not perceptual similarity or proof of cloud type."
+      }
+    },
+    {
+      "frame": 309,
+      "timestamp_seconds": 12.875,
+      "native_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-002-000309-000329/frame_000309.png",
+      "native_sha256": "5008ad683336b4a25a1d1692051adac0bf3309c233eb4b7a7d8c947ac793a27b",
+      "source_file": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000309.png",
+      "source_png_sha256": "bace45d8b832b6d5025c1831e090e847c3252789cc924295f71cef679f401e68",
+      "source_decoded_RGB_sha256": "9a547451af4c93968329a260ba01b294a7b4cfda63912e38ea14d2dd5976cae2",
+      "exact_reference_frame_verified": true,
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-002-000309-000329/frame_records.json",
+      "receipt_sha256": "95aec531ea5409be0f007720e08f31df1042025cd3e2c8159742ab0049429d30",
+      "source": {
+        "plan_id": "6439483669ea85773fb8e7e56767070b8bac536aecd91a5cfd8f537065a53142",
+        "git_sha": "eacd003392f800e54ec8855c2fa7242089518d54",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49172426522",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "fps": 24.0,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "engine": "CYCLES",
+      "atmosphere_module_sha256": "4bf7f8eb3a01d2b16e9644ac439b8314de007834cdf2f5a826ff6f6456209efd",
+      "cloud_detail_provenance": {
+        "gaussian_sigma_degrees_xy": [
+          8.4375,
+          4.21875
+        ],
+        "input_shape": [
+          1024,
+          2048,
+          3
+        ],
+        "license": "CC0-1.0",
+        "log_residual_full_range": 0.3,
+        "mask_uint8_sha256": "eca9a1403139de9a16aa92ddee3ae2bd2ae4afcad4ca113f40b879d9ae908f35",
+        "method": "local log-luminance residual of licensed HDR",
+        "module_sha256": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d",
+        "native_image": "S16 Belfast licensed cloud-detail scalar R12",
+        "output_shape": [
+          512,
+          1024
+        ],
+        "redistribution": true,
+        "schema": "V01_LICENSED_CLOUD_STRUCTURE_R12",
+        "source_image": "belfast_sunset_puresky_2k.hdr",
+        "source_page": "https://polyhaven.com/a/belfast_sunset_puresky",
+        "source_sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3",
+        "source_video_pixels": false,
+        "status": "CANDIDATE_NATIVE_IMAGE_REOPEN_AND_MOTION_QA_PENDING",
+        "upper_hemisphere_residual_p10_p50_p90": [
+          -0.08504246877332128,
+          -0.005123443740816035,
+          0.0906742328344527
+        ],
+        "visual_pass": false
+      },
+      "display_fade_finishing": {
+        "applied": false,
+        "alpha": 1.0,
+        "input_sha256": "d4ba7017553c779e76e81283960b461297065a40ba407beef69d49448f579f51",
+        "output_sha256": "d4ba7017553c779e76e81283960b461297065a40ba407beef69d49448f579f51"
+      },
+      "raw_pre_title_beauty_is_not_a_pre_compositor_AOV": true,
+      "native_image_reopen_evidence": {
+        "resources_before_save": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "source": "FILE",
+          "type": "IMAGE",
+          "filepath": "",
+          "users": 1,
+          "use_fake_user": false,
+          "dimensions": [
+            1024,
+            512
+          ],
+          "channels": 4,
+          "decoded_channels": 4,
+          "decoded_value_count": 2097152,
+          "is_float": false,
+          "colorspace": "Non-Color",
+          "alpha_mode": "STRAIGHT",
+          "use_view_as_render": false,
+          "packed_present": true,
+          "packed_files_count": 1,
+          "packed_payloads": [
+            {
+              "sha256": "31b3e490b66ce461da810f6e8bc7ef5f29d0fea84bf1cb56fa64d18bd0ed4ef1",
+              "bytes": 284087
+            }
+          ],
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "decoded_channel_statistics": [
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "nonzero_values": 524288,
+              "fractional_unit_values": 0
+            }
+          ],
+          "explicitly_expected": true
+        },
+        "resources_after_reopen": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "source": "FILE",
+          "type": "IMAGE",
+          "filepath": "",
+          "users": 1,
+          "use_fake_user": false,
+          "dimensions": [
+            1024,
+            512
+          ],
+          "channels": 4,
+          "decoded_channels": 4,
+          "decoded_value_count": 2097152,
+          "is_float": false,
+          "colorspace": "Non-Color",
+          "alpha_mode": "STRAIGHT",
+          "use_view_as_render": false,
+          "packed_present": true,
+          "packed_files_count": 1,
+          "packed_payloads": [
+            {
+              "sha256": "31b3e490b66ce461da810f6e8bc7ef5f29d0fea84bf1cb56fa64d18bd0ed4ef1",
+              "bytes": 284087
+            }
+          ],
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "decoded_channel_statistics": [
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "nonzero_values": 513655,
+              "fractional_unit_values": 502617
+            },
+            {
+              "minimum": 1.0,
+              "maximum": 1.0,
+              "nonzero_values": 524288,
+              "fractional_unit_values": 0
+            }
+          ],
+          "explicitly_expected": true
+        },
+        "reopen": {
+          "name": "S16 Belfast licensed cloud-detail scalar R12",
+          "decoded_pixels_exact": true,
+          "decoded_float32_sha256": "90da683c4f0634a0c9f43e0011a17e616fb88022fdfd9b0ae61b08144f5b9322",
+          "packed_payloads_exact": true,
+          "source_before_after": [
+            "FILE",
+            "FILE"
+          ],
+          "filepath_before_after": [
+            "",
+            ""
+          ]
+        }
+      },
+      "roi_scalars": [
+        {
+          "rect_source_px": [
+            500,
+            32,
+            580,
+            49
+          ],
+          "center_direction_z": 0.5106708858484371,
+          "source": {
+            "median": [
+              195.0,
+              158.0,
+              114.0
+            ],
+            "mean": [
+              196.98529411764707,
+              163.39558823529413,
+              127.60441176470589
+            ],
+            "p10": [
+              191.0,
+              155.0,
+              108.0
+            ],
+            "p90": [
+              206.0,
+              178.0,
+              159.0
+            ]
+          },
+          "native": {
+            "median": [
+              189.0,
+              150.0,
+              103.0
+            ],
+            "mean": [
+              188.61265432098764,
+              149.89043209876544,
+              102.94135802469135
+            ],
+            "p10": [
+              185.0,
+              146.0,
+              98.0
+            ],
+            "p90": [
+              192.0,
+              154.0,
+              108.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.650766,
+            0.3734308,
+            0.1391174
+          ],
+          "palette_OCIO_RGB255": [
+            195.0000187754631,
+            157.9999753832817,
+            114.00003880262375
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            193.65514934062958,
+            156.37313067913055,
+            111.41047015786171
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            193.65514934062958,
+            156.37313067913055,
+            111.41047015786171
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.63124302
+        },
+        {
+          "rect_source_px": [
+            500,
+            132,
+            580,
+            149
+          ],
+          "center_direction_z": 0.46708791418105494,
+          "source": {
+            "median": [
+              212.0,
+              179.0,
+              149.0
+            ],
+            "mean": [
+              211.3875,
+              179.3566176470588,
+              149.1375
+            ],
+            "p10": [
+              204.0,
+              167.0,
+              126.0
+            ],
+            "p90": [
+              219.0,
+              196.0,
+              181.0
+            ]
+          },
+          "native": {
+            "median": [
+              206.0,
+              171.0,
+              139.0
+            ],
+            "mean": [
+              205.40740740740742,
+              170.74747474747474,
+              138.15488215488216
+            ],
+            "p10": [
+              199.0,
+              162.0,
+              127.0
+            ],
+            "p90": [
+              210.0,
+              177.0,
+              147.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.997589,
+            0.5499428,
+            0.24310010000000004
+          ],
+          "palette_OCIO_RGB255": [
+            211.99994176626205,
+            179.000004529953,
+            149.00006711483002
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            210.831778049469,
+            177.5194975733757,
+            146.99111491441727
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            210.831778049469,
+            177.5194975733757,
+            146.99111491441727
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.9676613299999999
+        },
+        {
+          "rect_source_px": [
+            500,
+            212,
+            580,
+            229
+          ],
+          "center_direction_z": 0.4294929922519425,
+          "source": {
+            "median": [
+              211.0,
+              184.0,
+              167.0
+            ],
+            "mean": [
+              207.975,
+              174.7514705882353,
+              144.6691176470588
+            ],
+            "p10": [
+              183.0,
+              119.0,
+              40.0
+            ],
+            "p90": [
+              223.0,
+              199.0,
+              187.0
+            ]
+          },
+          "native": {
+            "median": [
+              207.0,
+              178.0,
+              160.0
+            ],
+            "mean": [
+              206.6712962962963,
+              177.46141975308643,
+              158.0462962962963
+            ],
+            "p10": [
+              203.0,
+              173.0,
+              151.0
+            ],
+            "p90": [
+              210.0,
+              182.0,
+              163.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            1.0192888,
+            0.5859703,
+            0.36845849999999986
+          ],
+          "palette_OCIO_RGB255": [
+            210.9999418258667,
+            184.0000194311142,
+            167.00003564357758
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            210.03161698579788,
+            182.4879589676857,
+            165.2494239807129
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            210.03161698579788,
+            182.4879589676857,
+            165.2494239807129
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.988710136
+        },
+        {
+          "rect_source_px": [
+            500,
+            422,
+            580,
+            439
+          ],
+          "center_direction_z": 0.31929775076160893,
+          "source": {
+            "median": [
+              245.5,
+              209.5,
+              161.5
+            ],
+            "mean": [
+              245.66470588235293,
+              209.45882352941177,
+              161.2235294117647
+            ],
+            "p10": [
+              244.0,
+              208.0,
+              158.0
+            ],
+            "p90": [
+              247.0,
+              210.0,
+              162.0
+            ]
+          },
+          "native": {
+            "median": [
+              242.0,
+              203.0,
+              151.0
+            ],
+            "mean": [
+              242.63888888888889,
+              204.27006172839506,
+              152.40123456790124
+            ],
+            "p10": [
+              239.0,
+              198.0,
+              142.0
+            ],
+            "p90": [
+              247.0,
+              211.30000000000007,
+              165.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            2.809082300000002,
+            1.3444868000000008,
+            0.05206339999999999
+          ],
+          "palette_OCIO_RGB255": [
+            245.500068962574,
+            209.49993431568146,
+            161.50005877017975
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            244.89313513040543,
+            208.39533358812332,
+            159.62262511253357
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            250.84261268377304,
+            218.67556035518646,
+            177.69295066595078
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 2.7248098310000017
+        },
+        {
+          "rect_source_px": [
+            500,
+            512,
+            580,
+            529
+          ],
+          "center_direction_z": 0.2672374051245835,
+          "source": {
+            "median": [
+              253.0,
+              220.0,
+              182.0
+            ],
+            "mean": [
+              253.0,
+              220.1764705882353,
+              182.11764705882354
+            ],
+            "p10": [
+              253.0,
+              220.0,
+              182.0
+            ],
+            "p90": [
+              253.0,
+              220.0,
+              182.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              237.0,
+              210.0
+            ],
+            "mean": [
+              255.0,
+              236.68827160493828,
+              209.01697530864197
+            ],
+            "p10": [
+              255.0,
+              233.0,
+              203.0
+            ],
+            "p90": [
+              255.0,
+              239.0,
+              213.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            4.240397999999998,
+            1.8908884999999993,
+            0.06018959999999995
+          ],
+          "palette_OCIO_RGB255": [
+            253.00004571676254,
+            219.99997168779373,
+            181.99992835521698
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.743361890316,
+            219.11392003297806,
+            180.56422859430313
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.8695757985115,
+            231.6573053598404,
+            201.07461601495743
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 4.113186059999998
+        },
+        {
+          "rect_source_px": [
+            500,
+            602,
+            580,
+            619
+          ],
+          "center_direction_z": 0.21262398145002906,
+          "source": {
+            "median": [
+              253.0,
+              233.0,
+              209.0
+            ],
+            "mean": [
+              252.69191176470588,
+              233.62132352941177,
+              208.57132352941176
+            ],
+            "p10": [
+              251.0,
+              230.0,
+              200.0
+            ],
+            "p90": [
+              255.0,
+              237.10000000000014,
+              217.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              247.0,
+              230.0
+            ],
+            "mean": [
+              255.0,
+              247.2530864197531,
+              229.81944444444446
+            ],
+            "p10": [
+              255.0,
+              246.0,
+              228.0
+            ],
+            "p90": [
+              255.0,
+              248.0,
+              232.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": true,
+          "palette_scene_linear": [
+            5.5864455,
+            2.8428847,
+            0.5185729
+          ],
+          "palette_OCIO_RGB255": [
+            253.00004571676254,
+            233.0000165104866,
+            209.0000331401825
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            253.0003497004509,
+            232.2238853573799,
+            207.8895503282547
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            255.00443816184998,
+            243.53347688913345,
+            224.49678719043732
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.418852135
+        },
+        {
+          "rect_source_px": [
+            500,
+            692,
+            580,
+            709
+          ],
+          "center_direction_z": 0.15583548647841322,
+          "source": {
+            "median": [
+              253.0,
+              248.0,
+              233.0
+            ],
+            "mean": [
+              253.65220588235294,
+              247.37941176470588,
+              235.26470588235293
+            ],
+            "p10": [
+              253.0,
+              240.0,
+              216.0
+            ],
+            "p90": [
+              255.0,
+              253.0,
+              253.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              255.0,
+              248.0
+            ],
+            "mean": [
+              255.0,
+              254.99845679012347,
+              249.39814814814815
+            ],
+            "p10": [
+              255.0,
+              255.0,
+              246.0
+            ],
+            "p90": [
+              255.0,
+              255.0,
+              255.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": true,
+          "palette_scene_linear": [
+            6.6157319999999995,
+            5.415701399999999,
+            1.8845847999999996
+          ],
+          "palette_OCIO_RGB255": [
+            252.9999241232872,
+            248.00027400255203,
+            232.99991011619568
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.51622527837753,
+            247.49052375555038,
+            232.2146138548851
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            255.00443816184998,
+            254.6735367178917,
+            244.1378876566887
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 6.4172600399999995
+        },
+        {
+          "rect_source_px": [
+            500,
+            772,
+            580,
+            789
+          ],
+          "center_direction_z": 0.10391405076254567,
+          "source": {
+            "median": [
+              253.0,
+              239.0,
+              215.0
+            ],
+            "mean": [
+              253.4558823529412,
+              239.26470588235293,
+              215.12941176470588
+            ],
+            "p10": [
+              252.0,
+              238.0,
+              213.0
+            ],
+            "p90": [
+              255.0,
+              240.0,
+              216.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              249.0,
+              230.0
+            ],
+            "mean": [
+              255.0,
+              249.2037037037037,
+              230.44781144781146
+            ],
+            "p10": [
+              255.0,
+              249.0,
+              230.0
+            ],
+            "p90": [
+              255.0,
+              250.0,
+              232.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": true,
+          "palette_scene_linear": [
+            5.558264600000001,
+            3.648659300000001,
+            0.688220200000001
+          ],
+          "palette_OCIO_RGB255": [
+            253.00004571676254,
+            238.9998945593834,
+            215.0000175833702
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            252.51950830221176,
+            238.33195120096207,
+            214.00672048330307
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            254.97037678956985,
+            248.38773161172867,
+            229.22922044992447
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 5.391516662000001
+        },
+        {
+          "rect_source_px": [
+            500,
+            842,
+            580,
+            859
+          ],
+          "center_direction_z": 0.057687119213251814,
+          "source": {
+            "median": [
+              255.0,
+              238.0,
+              215.0
+            ],
+            "mean": [
+              255.0,
+              238.0,
+              214.7
+            ],
+            "p10": [
+              255.0,
+              238.0,
+              213.0
+            ],
+            "p90": [
+              255.0,
+              238.0,
+              215.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              249.0,
+              230.0
+            ],
+            "mean": [
+              255.0,
+              248.56944444444446,
+              230.3858024691358
+            ],
+            "p10": [
+              255.0,
+              248.0,
+              230.0
+            ],
+            "p90": [
+              255.0,
+              249.0,
+              231.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            7.2423064,
+            3.5919542,
+            0.5347895
+          ],
+          "palette_OCIO_RGB255": [
+            255.00069916248322,
+            238.00004661083221,
+            215.0000175833702
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            255.0008511543274,
+            237.30769336223602,
+            214.02061253786087
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            255.00443816184998,
+            248.34462672472,
+            230.316843688488
+          ],
+          "neutral_cloud_forced_by_horizon_gate": true,
+          "max_channel_pre_glare": 7.0250372080000005
+        },
+        {
+          "rect_source_px": [
+            500,
+            892,
+            580,
+            909
+          ],
+          "center_direction_z": 0.024379469579582497,
+          "source": {
+            "median": [
+              252.0,
+              235.0,
+              210.0
+            ],
+            "mean": [
+              252.4029411764706,
+              235.4029411764706,
+              210.4029411764706
+            ],
+            "p10": [
+              252.0,
+              235.0,
+              210.0
+            ],
+            "p90": [
+              253.0,
+              236.0,
+              211.0
+            ]
+          },
+          "native": {
+            "median": [
+              255.0,
+              246.0,
+              226.0
+            ],
+            "mean": [
+              255.0,
+              245.6161616161616,
+              225.7020202020202
+            ],
+            "p10": [
+              255.0,
+              245.0,
+              225.0
+            ],
+            "p90": [
+              255.0,
+              246.0,
+              226.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            5.2130996,
+            3.0808169,
+            0.5565933
+          ],
+          "palette_OCIO_RGB255": [
+            252.00003057718277,
+            235.00003159046173,
+            210.00003308057785
+          ],
+          "neutral_cloud_scalar": 0.97,
+          "neutral_cloud_OCIO_RGB255": [
+            251.56734019517899,
+            234.3248838186264,
+            208.86790663003922
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            255.00443816184998,
+            244.95505660772324,
+            224.87371176481247
+          ],
+          "neutral_cloud_forced_by_horizon_gate": true,
+          "max_channel_pre_glare": 5.056706611999999
+        }
+      ],
+      "morphology": {
+        "rect_source_px": [
+          80,
+          24,
+          1000,
+          250
+        ],
+        "comparison_resolution": [
+          720,
+          1280
+        ],
+        "source": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 6.117405047580894,
+            "global_orientation_coherence": 0.29120506255175593,
+            "dominant_tangent_degrees_image_y_down": -31.760324918349227,
+            "detail_rms_rgb8_luma": 8.565492881594334
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 7.464402498832504,
+            "global_orientation_coherence": 0.2681201850233473,
+            "dominant_tangent_degrees_image_y_down": -34.13701906495416,
+            "detail_rms_rgb8_luma": 11.288119092670748
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 7.764414372138386,
+            "global_orientation_coherence": 0.2598552106176541,
+            "dominant_tangent_degrees_image_y_down": -35.04729130272031,
+            "detail_rms_rgb8_luma": 13.04973980791789
+          }
+        ],
+        "native": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 0.13777842653118155,
+            "global_orientation_coherence": 0.20673712641618283,
+            "dominant_tangent_degrees_image_y_down": -14.396780488277557,
+            "detail_rms_rgb8_luma": 1.556962575284051
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 0.2037219334784205,
+            "global_orientation_coherence": 0.25466280781394035,
+            "dominant_tangent_degrees_image_y_down": -13.915615155677358,
+            "detail_rms_rgb8_luma": 2.6244738029696553
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 0.2422872545960018,
+            "global_orientation_coherence": 0.2881334682859895,
+            "dominant_tangent_degrees_image_y_down": -11.467475776257288,
+            "detail_rms_rgb8_luma": 4.018382059230233
+          }
+        ],
+        "limits": "Global gradient orientation descriptor, not perceptual similarity or proof of cloud type."
+      }
+    },
+    {
+      "frame": 329,
+      "timestamp_seconds": 13.708333333333334,
+      "native_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-002-000309-000329/frame_000329.png",
+      "native_sha256": "a1f791c0b36f0147b2a36ded8a4cd1fea842ffbb87bed78cb898f49fa564c830",
+      "source_file": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000329.png",
+      "source_png_sha256": "54fa79d48d475553541d293b90aa51a0208fbf75ff0fbaa5eccc0046f64a9835",
+      "source_decoded_RGB_sha256": "d2b3395679027a702d2160e2af2adbaa82fcc480f0bd46cf4c6dcf38340411c9",
+      "exact_reference_frame_verified": true,
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-002-000309-000329/frame_records.json",
+      "receipt_sha256": "95aec531ea5409be0f007720e08f31df1042025cd3e2c8159742ab0049429d30",
+      "source": {
+        "plan_id": "6439483669ea85773fb8e7e56767070b8bac536aecd91a5cfd8f537065a53142",
+        "git_sha": "eacd003392f800e54ec8855c2fa7242089518d54",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49172426522",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "fps": 24.0,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "samples": 32,
+      "engine": "CYCLES",
+      "atmosphere_module_sha256": "4bf7f8eb3a01d2b16e9644ac439b8314de007834cdf2f5a826ff6f6456209efd",
+      "cloud_detail_provenance": {
+        "gaussian_sigma_degrees_xy": [
+          8.4375,
+          4.21875
+        ],
+        "input_shape": [
+          1024,
+          2048,
+          3
+        ],
+        "license": "CC0-1.0",
+        "log_residual_full_range": 0.3,
+        "mask_uint8_sha256": "eca9a1403139de9a16aa92ddee3ae2bd2ae4afcad4ca113f40b879d9ae908f35",
+        "method": "local log-luminance residual of licensed HDR",
+        "module_sha256": "f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d",
+        "native_image": "S16 Belfast licensed cloud-detail scalar R12",
+        "output_shape": [
+          512,
+          1024
+        ],
+        "redistribution": true,
+        "schema": "V01_LICENSED_CLOUD_STRUCTURE_R12",
+        "source_image": "belfast_sunset_puresky_2k.hdr",
+        "source_page": "https://polyhaven.com/a/belfast_sunset_puresky",
+        "source_sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3",
+        "source_video_pixels": false,
+        "status": "CANDIDATE_NATIVE_IMAGE_REOPEN_AND_MOTION_QA_PENDING",
+        "upper_hemisphere_residual_p10_p50_p90": [
+          -0.08504246877332128,
+          -0.005123443740816035,
+          0.0906742328344527
+        ],
+        "visual_pass": false
+      },
+      "display_fade_finishing": {
+        "applied": false,
+        "alpha": 1.0,
+        "input_sha256": "209bc7796c5997e6c95f927fe298784183b9310b5bc7da41e05dd36f467f1edf",
+        "output_sha256": "209bc7796c5997e6c95f927fe298784183b9310b5bc7da41e05dd36f467f1edf"
+      },
+      "raw_pre_title_beauty_is_not_a_pre_compositor_AOV": true,
+      "native_image_reopen_evidence": null,
+      "roi_scalars": [
+        {
+          "rect_source_px": [
+            500,
+            32,
+            580,
+            49
+          ],
+          "center_direction_z": 0.5106708858484371,
+          "source": {
+            "median": [
+              99.0,
+              102.0,
+              140.0
+            ],
+            "mean": [
+              99.31176470588235,
+              102.28235294117647,
+              140.28235294117647
+            ],
+            "p10": [
+              98.0,
+              101.0,
+              139.0
+            ],
+            "p90": [
+              101.0,
+              104.0,
+              142.0
+            ]
+          },
+          "native": {
+            "median": [
+              107.0,
+              110.0,
+              148.0
+            ],
+            "mean": [
+              108.4645061728395,
+              111.27623456790124,
+              148.90586419753086
+            ],
+            "p10": [
+              101.0,
+              104.0,
+              141.7
+            ],
+            "p90": [
+              118.0,
+              121.0,
+              158.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.1374406,
+            0.130268,
+            0.2510319
+          ],
+          "palette_OCIO_RGB255": [
+            99.00013089179993,
+            101.99998632073402,
+            139.99999165534973
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            99.00013089179993,
+            101.99998632073402,
+            139.99999165534973
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            99.00013089179993,
+            101.99998632073402,
+            139.99999165534973
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.2510319
+        },
+        {
+          "rect_source_px": [
+            500,
+            132,
+            580,
+            149
+          ],
+          "center_direction_z": 0.46708791418105494,
+          "source": {
+            "median": [
+              114.0,
+              113.0,
+              144.0
+            ],
+            "mean": [
+              114.88602941176471,
+              112.7625,
+              144.3654411764706
+            ],
+            "p10": [
+              113.0,
+              112.0,
+              144.0
+            ],
+            "p90": [
+              118.0,
+              114.0,
+              145.0
+            ]
+          },
+          "native": {
+            "median": [
+              97.0,
+              96.0,
+              126.0
+            ],
+            "mean": [
+              97.58249158249158,
+              96.51178451178451,
+              126.71885521885523
+            ],
+            "p10": [
+              89.0,
+              88.0,
+              117.0
+            ],
+            "p90": [
+              107.0,
+              105.0,
+              136.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.1732701,
+            0.1571272,
+            0.2677138
+          ],
+          "palette_OCIO_RGB255": [
+            113.9999932050705,
+            113.00005406141281,
+            143.99991542100906
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            113.9999932050705,
+            113.00005406141281,
+            143.99991542100906
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            113.9999932050705,
+            113.00005406141281,
+            143.99991542100906
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.2677138
+        },
+        {
+          "rect_source_px": [
+            500,
+            212,
+            580,
+            229
+          ],
+          "center_direction_z": 0.4294929922519425,
+          "source": {
+            "median": [
+              129.0,
+              119.0,
+              146.0
+            ],
+            "mean": [
+              129.01470588235293,
+              119.01470588235294,
+              146.4264705882353
+            ],
+            "p10": [
+              128.0,
+              118.0,
+              146.0
+            ],
+            "p90": [
+              130.0,
+              120.0,
+              147.0
+            ]
+          },
+          "native": {
+            "median": [
+              130.0,
+              120.0,
+              147.0
+            ],
+            "mean": [
+              132.87345679012347,
+              123.00462962962963,
+              149.36882716049382
+            ],
+            "p10": [
+              125.0,
+              115.0,
+              141.0
+            ],
+            "p90": [
+              146.30000000000007,
+              137.0,
+              162.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.21847389999999994,
+            0.17260349999999997,
+            0.2771358
+          ],
+          "palette_OCIO_RGB255": [
+            129.00002270936966,
+            118.99991691112518,
+            145.99997609853745
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            129.00002270936966,
+            118.99991691112518,
+            145.99997609853745
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            129.00002270936966,
+            118.99991691112518,
+            145.99997609853745
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.2771358
+        },
+        {
+          "rect_source_px": [
+            500,
+            422,
+            580,
+            439
+          ],
+          "center_direction_z": 0.31929775076160893,
+          "source": {
+            "median": [
+              164.0,
+              139.0,
+              147.0
+            ],
+            "mean": [
+              164.1330882352941,
+              138.9904411764706,
+              146.90073529411765
+            ],
+            "p10": [
+              159.0,
+              135.0,
+              142.0
+            ],
+            "p90": [
+              169.0,
+              144.0,
+              153.0
+            ]
+          },
+          "native": {
+            "median": [
+              151.0,
+              124.0,
+              132.0
+            ],
+            "mean": [
+              150.39043209876544,
+              123.22376543209876,
+              131.59413580246914
+            ],
+            "p10": [
+              143.0,
+              115.0,
+              123.0
+            ],
+            "p90": [
+              158.0,
+              132.0,
+              140.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.3813367000000001,
+            0.2408735,
+            0.28309529999999994
+          ],
+          "palette_OCIO_RGB255": [
+            163.99999022483826,
+            138.99999171495438,
+            147.00000643730164
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            163.99999022483826,
+            138.99999171495438,
+            147.00000643730164
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            163.99999022483826,
+            138.99999171495438,
+            147.00000643730164
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.3813367000000001
+        },
+        {
+          "rect_source_px": [
+            500,
+            512,
+            580,
+            529
+          ],
+          "center_direction_z": 0.2672374051245835,
+          "source": {
+            "median": [
+              179.0,
+              137.0,
+              138.0
+            ],
+            "mean": [
+              178.66176470588235,
+              137.74705882352941,
+              138.5235294117647
+            ],
+            "p10": [
+              177.0,
+              137.0,
+              138.0
+            ],
+            "p90": [
+              179.0,
+              139.0,
+              140.0
+            ]
+          },
+          "native": {
+            "median": [
+              174.5,
+              131.0,
+              132.0
+            ],
+            "mean": [
+              176.7006172839506,
+              134.1435185185185,
+              134.84259259259258
+            ],
+            "p10": [
+              172.0,
+              128.0,
+              128.0
+            ],
+            "p90": [
+              185.0,
+              145.0,
+              145.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.4879504999999999,
+            0.2311978,
+            0.24220050000000007
+          ],
+          "palette_OCIO_RGB255": [
+            179.000004529953,
+            137.0000222325325,
+            138.0000525712967
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            179.000004529953,
+            137.0000222325325,
+            138.0000525712967
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            179.000004529953,
+            137.0000222325325,
+            138.0000525712967
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.4879504999999999
+        },
+        {
+          "rect_source_px": [
+            500,
+            602,
+            580,
+            619
+          ],
+          "center_direction_z": 0.21262398145002906,
+          "source": {
+            "median": [
+              184.0,
+              123.0,
+              108.0
+            ],
+            "mean": [
+              184.92720588235295,
+              124.09779411764706,
+              108.97426470588235
+            ],
+            "p10": [
+              180.0,
+              119.0,
+              103.0
+            ],
+            "p90": [
+              190.0,
+              132.0,
+              120.0
+            ]
+          },
+          "native": {
+            "median": [
+              181.0,
+              119.0,
+              104.0
+            ],
+            "mean": [
+              181.6898148148148,
+              119.54783950617283,
+              104.3641975308642
+            ],
+            "p10": [
+              172.0,
+              108.0,
+              91.0
+            ],
+            "p90": [
+              192.0,
+              132.0,
+              118.30000000000007
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.5061632,
+            0.1912481,
+            0.1476345
+          ],
+          "palette_OCIO_RGB255": [
+            183.9999434351921,
+            122.99997746944427,
+            108.00000116229057
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            183.9999434351921,
+            122.99997746944427,
+            108.00000116229057
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            183.9999434351921,
+            122.99997746944427,
+            108.00000116229057
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.5061632
+        },
+        {
+          "rect_source_px": [
+            500,
+            692,
+            580,
+            709
+          ],
+          "center_direction_z": 0.15583548647841322,
+          "source": {
+            "median": [
+              204.0,
+              102.0,
+              41.0
+            ],
+            "mean": [
+              205.0610294117647,
+              103.2875,
+              38.24191176470588
+            ],
+            "p10": [
+              199.0,
+              94.0,
+              4.0
+            ],
+            "p90": [
+              211.10000000000014,
+              114.0,
+              69.0
+            ]
+          },
+          "native": {
+            "median": [
+              193.0,
+              89.0,
+              23.0
+            ],
+            "mean": [
+              192.4645061728395,
+              89.36265432098766,
+              24.80246913580247
+            ],
+            "p10": [
+              190.0,
+              88.0,
+              20.0
+            ],
+            "p90": [
+              195.0,
+              91.0,
+              33.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.6601446,
+            0.1425708,
+            0.03830079999999999
+          ],
+          "palette_OCIO_RGB255": [
+            203.99991184473038,
+            101.99998632073402,
+            40.99989116191864
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            203.99991184473038,
+            101.99998632073402,
+            40.99989116191864
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            203.99991184473038,
+            101.99998632073402,
+            40.99989116191864
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.6601446
+        },
+        {
+          "rect_source_px": [
+            500,
+            772,
+            580,
+            789
+          ],
+          "center_direction_z": 0.10391405076254567,
+          "source": {
+            "median": [
+              214.0,
+              96.0,
+              4.0
+            ],
+            "mean": [
+              214.21176470588236,
+              96.60882352941177,
+              4.047058823529412
+            ],
+            "p10": [
+              212.0,
+              95.0,
+              2.0
+            ],
+            "p90": [
+              216.0,
+              98.0,
+              6.0
+            ]
+          },
+          "native": {
+            "median": [
+              213.0,
+              95.0,
+              4.0
+            ],
+            "mean": [
+              213.3148148148148,
+              94.38215488215488,
+              3.9663299663299663
+            ],
+            "p10": [
+              212.0,
+              93.0,
+              3.0
+            ],
+            "p90": [
+              214.0,
+              95.0,
+              4.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.7724550999999998,
+            0.12493460000000002,
+            0.015130800000000019
+          ],
+          "palette_OCIO_RGB255": [
+            213.99992644786835,
+            95.9999942779541,
+            3.999886242672801
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            213.99992644786835,
+            95.9999942779541,
+            3.999886242672801
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            213.99992644786835,
+            95.9999942779541,
+            3.999886242672801
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.7724550999999998
+        },
+        {
+          "rect_source_px": [
+            500,
+            842,
+            580,
+            859
+          ],
+          "center_direction_z": 0.057687119213251814,
+          "source": {
+            "median": [
+              207.0,
+              56.0,
+              1.0
+            ],
+            "mean": [
+              207.13161764705882,
+              52.83455882352941,
+              1.5389705882352942
+            ],
+            "p10": [
+              203.0,
+              39.0,
+              0.0
+            ],
+            "p90": [
+              211.0,
+              63.0,
+              4.0
+            ]
+          },
+          "native": {
+            "median": [
+              207.0,
+              56.0,
+              3.0
+            ],
+            "mean": [
+              206.52777777777777,
+              55.751543209876544,
+              3.5246913580246915
+            ],
+            "p10": [
+              204.0,
+              49.0,
+              2.0
+            ],
+            "p90": [
+              208.0,
+              62.0,
+              7.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.669417,
+            0.048869900000000015,
+            0.0173023
+          ],
+          "palette_OCIO_RGB255": [
+            206.9999572634697,
+            56.00006505846977,
+            1.0000469628721476
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            206.9999572634697,
+            56.00006505846977,
+            1.0000469628721476
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            206.9999572634697,
+            56.00006505846977,
+            1.0000469628721476
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.669417
+        },
+        {
+          "rect_source_px": [
+            500,
+            892,
+            580,
+            909
+          ],
+          "center_direction_z": 0.024379469579582497,
+          "source": {
+            "median": [
+              175.0,
+              0.0,
+              64.0
+            ],
+            "mean": [
+              175.2669117647059,
+              0.011764705882352941,
+              62.24632352941177
+            ],
+            "p10": [
+              167.0,
+              0.0,
+              55.0
+            ],
+            "p90": [
+              184.0,
+              0.0,
+              68.0
+            ]
+          },
+          "native": {
+            "median": [
+              176.0,
+              0.0,
+              64.0
+            ],
+            "mean": [
+              177.16329966329965,
+              0.5067340067340067,
+              62.55892255892256
+            ],
+            "p10": [
+              175.0,
+              0.0,
+              59.0
+            ],
+            "p90": [
+              181.0,
+              1.0,
+              64.0
+            ]
+          },
+          "unobstructed_sky": true,
+          "sun_within_120px": false,
+          "palette_scene_linear": [
+            0.4372759,
+            0.005603800000000004,
+            0.0706945
+          ],
+          "palette_OCIO_RGB255": [
+            174.9999439716339,
+            0.0,
+            64.00001138448715
+          ],
+          "neutral_cloud_scalar": 1.0,
+          "neutral_cloud_OCIO_RGB255": [
+            174.9999439716339,
+            0.0,
+            64.00001138448715
+          ],
+          "neutral_cloud_uniform_glow_OCIO_RGB255": [
+            174.9999439716339,
+            0.0,
+            64.00001138448715
+          ],
+          "neutral_cloud_forced_by_horizon_gate": false,
+          "max_channel_pre_glare": 0.4372759
+        }
+      ],
+      "morphology": {
+        "rect_source_px": [
+          80,
+          24,
+          1000,
+          250
+        ],
+        "comparison_resolution": [
+          720,
+          1280
+        ],
+        "source": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 0.545528803561513,
+            "global_orientation_coherence": 0.8109262580703459,
+            "dominant_tangent_degrees_image_y_down": -16.9866237063724,
+            "detail_rms_rgb8_luma": 2.5855243760524425
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 0.670571747127336,
+            "global_orientation_coherence": 0.7976655448598683,
+            "dominant_tangent_degrees_image_y_down": -16.697755419727116,
+            "detail_rms_rgb8_luma": 3.517696500495338
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 0.7060121901294438,
+            "global_orientation_coherence": 0.7943333473995697,
+            "dominant_tangent_degrees_image_y_down": -16.37146948686518,
+            "detail_rms_rgb8_luma": 4.297127673762726
+          }
+        ],
+        "native": [
+          {
+            "highpass_sigma_native_px": 8.0,
+            "gradient_energy": 0.2714000813478698,
+            "global_orientation_coherence": 0.12879160823600802,
+            "dominant_tangent_degrees_image_y_down": -73.18172883405828,
+            "detail_rms_rgb8_luma": 2.7642632236909312
+          },
+          {
+            "highpass_sigma_native_px": 16.0,
+            "gradient_energy": 0.5604746318061153,
+            "global_orientation_coherence": 0.1471904345752146,
+            "dominant_tangent_degrees_image_y_down": -77.72703198816089,
+            "detail_rms_rgb8_luma": 5.5656081257760945
+          },
+          {
+            "highpass_sigma_native_px": 32.0,
+            "gradient_energy": 0.7931443588863827,
+            "global_orientation_coherence": 0.16810840776484923,
+            "dominant_tangent_degrees_image_y_down": -85.30346170578417,
+            "detail_rms_rgb8_luma": 9.105490545664066
+          }
+        ],
+        "limits": "Global gradient orientation descriptor, not perceptual similarity or proof of cloud type."
+      }
+    }
+  ],
+  "uniform_glow_model": {
+    "threshold": 1.7,
+    "mix": 0.0,
+    "formula": "L_out=L + L*max(0,1-threshold/max(L)); normalized kernel on a constant local field",
+    "limits": "No native pre-compositor AOV is available. Spatial convolution, sun and geometry spill are omitted.",
+    "neutral_early_cloud_scalar": 0.97
+  },
+  "primary_sources": [
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/compositor/operations/COM_GlareThresholdOperation.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/compositor/operations/COM_MixOperation.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/compositor/operations/COM_GlareFogGlowOperation.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/nodes/composite/nodes/node_composite_glare.cc",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/release/datafiles/colormanagement/config.ocio"
+  ],
+  "integer_frame_radiance_bounds": [
+    [
+      293,
+      7.524839916
+    ],
+    [
+      294,
+      7.524839916
+    ],
+    [
+      295,
+      7.524839916
+    ],
+    [
+      296,
+      7.524839916
+    ],
+    [
+      297,
+      7.524839916
+    ],
+    [
+      298,
+      7.524839916
+    ],
+    [
+      299,
+      7.524839916
+    ],
+    [
+      300,
+      7.524839916
+    ],
+    [
+      301,
+      7.510091831946503
+    ],
+    [
+      302,
+      7.659741815060357
+    ],
+    [
+      303,
+      7.893940825037037
+    ],
+    [
+      304,
+      8.171599445112482
+    ],
+    [
+      305,
+      8.463744601887518
+    ],
+    [
+      306,
+      8.741403221962964
+    ],
+    [
+      307,
+      8.975602231939643
+    ],
+    [
+      308,
+      9.137368558418382
+    ],
+    [
+      309,
+      9.197729128
+    ],
+    [
+      310,
+      9.086326067609331
+    ],
+    [
+      311,
+      8.79902343818076
+    ],
+    [
+      312,
+      8.406181067329447
+    ],
+    [
+      313,
+      7.978158782670554
+    ],
+    [
+      314,
+      7.585316411819242
+    ],
+    [
+      315,
+      7.760230938669459
+    ],
+    [
+      316,
+      7.867919189598291
+    ],
+    [
+      317,
+      7.797299700965645
+    ],
+    [
+      318,
+      7.540202472676549
+    ],
+    [
+      319,
+      7.155777737474392
+    ],
+    [
+      320,
+      6.7044808425256415
+    ],
+    [
+      321,
+      6.376204935593716
+    ],
+    [
+      322,
+      6.158825891714476
+    ],
+    [
+      323,
+      6.012562254289964
+    ],
+    [
+      324,
+      5.975595736299145
+    ],
+    [
+      325,
+      5.474989166463863
+    ],
+    [
+      326,
+      4.229707579841845
+    ],
+    [
+      327,
+      2.7393748981200003
+    ],
+    [
+      328,
+      1.5440709002399995
+    ],
+    [
+      329,
+      1.042814385
+    ],
+    [
+      330,
+      1.042814385
+    ],
+    [
+      331,
+      1.042814385
+    ],
+    [
+      332,
+      1.042814385
+    ]
+  ],
+  "angular_sampling": [
+    {
+      "native_image_size": [
+        720,
+        1280
+      ],
+      "reference_center_px": [
+        540.0,
+        40.0
+      ],
+      "late_mask_size": [
+        1024,
+        512
+      ],
+      "native_px_per_late_texel_singular": [
+        6.173320010055382,
+        8.427236525806022
+      ],
+      "final1080_px_per_late_texel_singular": [
+        9.259980015083073,
+        12.640854788709033
+      ],
+      "early2048_px_per_texel_native": [
+        3.086660005027691,
+        4.213618262903011
+      ],
+      "limits": "Angular texel footprint only; interpolation/denoising may add softness."
+    },
+    {
+      "native_image_size": [
+        720,
+        1280
+      ],
+      "reference_center_px": [
+        540.0,
+        430.0
+      ],
+      "late_mask_size": [
+        1024,
+        512
+      ],
+      "native_px_per_late_texel_singular": [
+        6.148219399857831,
+        6.881364425867963
+      ],
+      "final1080_px_per_late_texel_singular": [
+        9.222329099786748,
+        10.322046638801945
+      ],
+      "early2048_px_per_texel_native": [
+        3.0741096999289157,
+        3.4406822129339814
+      ],
+      "limits": "Angular texel footprint only; interpolation/denoising may add softness."
+    },
+    {
+      "native_image_size": [
+        720,
+        1280
+      ],
+      "reference_center_px": [
+        540.0,
+        700.0
+      ],
+      "late_mask_size": [
+        1024,
+        512
+      ],
+      "native_px_per_late_texel_singular": [
+        6.130842077032738,
+        6.29878399115463
+      ],
+      "final1080_px_per_late_texel_singular": [
+        9.196263115549106,
+        9.448175986731943
+      ],
+      "early2048_px_per_texel_native": [
+        3.065421038516369,
+        3.149391995577315
+      ],
+      "limits": "Angular texel footprint only; interpolation/denoising may add softness."
+    },
+    {
+      "native_image_size": [
+        720,
+        1280
+      ],
+      "reference_center_px": [
+        540.0,
+        900.0
+      ],
+      "late_mask_size": [
+        1024,
+        512
+      ],
+      "native_px_per_late_texel_singular": [
+        6.117970115142942,
+        6.124470832392771
+      ],
+      "final1080_px_per_late_texel_singular": [
+        9.176955172714413,
+        9.186706248589157
+      ],
+      "early2048_px_per_texel_native": [
+        3.058985057571471,
+        3.0622354161963856
+      ],
+      "limits": "Angular texel footprint only; interpolation/denoising may add softness."
+    }
+  ]
+}

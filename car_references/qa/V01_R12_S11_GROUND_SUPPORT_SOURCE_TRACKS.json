@@ -1,0 +1,782 @@
+{
+  "schema": "V01_R12_S11_GROUND_SUPPORT_PUBLIC_MEASUREMENT_RECORD",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_image_size": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "frame_range": [
+    219,
+    232
+  ],
+  "anchor_frame": 226,
+  "source_measurement_record_sha256": "96285b50469e17d6011755979a9d201bcba24de81f5f45fcb5bbe810087bedef",
+  "source_tracker_sha256": "977c7749b97fdb6236561c33d0e95f46183a98e6a0fa18dac66d511c5ffe91e9",
+  "source_frames": [
+    {
+      "frame": 219,
+      "time_seconds": 9.125,
+      "PNG_sha256": "8ed48797e6c24be06a32490204143835ed4f45e847ca04ddf8bab602ef664f09"
+    },
+    {
+      "frame": 220,
+      "time_seconds": 9.166666666666666,
+      "PNG_sha256": "95401dbbfbb024bb89a6aa86864b01e8f3e60f0243360ae001ed586e72fe5690"
+    },
+    {
+      "frame": 221,
+      "time_seconds": 9.208333333333334,
+      "PNG_sha256": "81c8cfc6427fac34a067503c30e157c06185976baf939c1345c9d4bfb26dbfe5"
+    },
+    {
+      "frame": 222,
+      "time_seconds": 9.25,
+      "PNG_sha256": "7f8cb5372a48127d77a1f413c6ff61e05aff3f84dc407347296a54b69051dc6b"
+    },
+    {
+      "frame": 223,
+      "time_seconds": 9.291666666666666,
+      "PNG_sha256": "62b2a9a6b523bb8d07f58a2cca845d50a7612615b2a113d156ed61112fb2240e"
+    },
+    {
+      "frame": 224,
+      "time_seconds": 9.333333333333334,
+      "PNG_sha256": "09fc2b0d606ac1911343d5b868319a46846b7247a505d0e5e16489e430b76d0d"
+    },
+    {
+      "frame": 225,
+      "time_seconds": 9.375,
+      "PNG_sha256": "6b596bb8c496dfdd1f64321cac0b3b5b4ef0f772b77d40dec7f6ecf8c24cb99b"
+    },
+    {
+      "frame": 226,
+      "time_seconds": 9.416666666666666,
+      "PNG_sha256": "3ca3a9a8583e948a0914d1b8d0d3ce4e0ba8b32ce4b4edad2caf82d7299cb569"
+    },
+    {
+      "frame": 227,
+      "time_seconds": 9.458333333333334,
+      "PNG_sha256": "1900a79b8ebb749ecd36c405e1776194531cfbb6bd3d1e396ad983b172af8c5e"
+    },
+    {
+      "frame": 228,
+      "time_seconds": 9.5,
+      "PNG_sha256": "4281272a3693050dea5001106eafb66fdd963704293fe9a3230a22e05e723474"
+    },
+    {
+      "frame": 229,
+      "time_seconds": 9.541666666666666,
+      "PNG_sha256": "be2e4e98ebacf4411759fddb30b86b429e85bd56965c9b03da4149cedce76228"
+    },
+    {
+      "frame": 230,
+      "time_seconds": 9.583333333333334,
+      "PNG_sha256": "21a7727eff993fcd51df21af3fe55c1b39de332936a29e9653ca8715e8a450e2"
+    },
+    {
+      "frame": 231,
+      "time_seconds": 9.625,
+      "PNG_sha256": "f0a0956c1b3a648fc581d8d08b2d67f6374645a18eb2c9d49d970b33cb49375a"
+    },
+    {
+      "frame": 232,
+      "time_seconds": 9.666666666666666,
+      "PNG_sha256": "a8f02269e2e1956d4c626742b349348ea7845470888328b126d0861fbaae80a4"
+    }
+  ],
+  "original_tracking": {
+    "frame226_camera": {
+      "location": [
+        -5.1,
+        -6.1,
+        1.52
+      ],
+      "target": [
+        0.2,
+        -0.15,
+        0.92
+      ],
+      "lens": 35.0,
+      "roll": 0.0,
+      "shift_y": 0.0,
+      "schema": "V01_S11_FIXED_WORLD_CAMERA_PUSH_R12",
+      "anchor_frame": 226,
+      "held_key_frame": 226,
+      "source_pose_step": 0.0,
+      "geometry_static": true,
+      "lens_locked": true,
+      "status": "CANDIDATE_PENDING_GITHUB_F219_F226_F232_AND_24FPS_CLIP"
+    },
+    "contacts": [
+      {
+        "name": "owner_s11_knee_floor",
+        "anchor_source_pixel1080": [
+          443.0,
+          1323.0
+        ],
+        "world_ground_metres": [
+          -1.626344259282242,
+          -1.758882886509948,
+          0.0
+        ],
+        "measure_uncertainty_px": 4,
+        "source_correspondence": "Manual bottom silhouette point in exactF226, automated local patch tracking cross-check; not final anatomy",
+        "rows": [
+          {
+            "frame": 219,
+            "predicted": [
+              450.20262564660675,
+              1300.2207684174227
+            ],
+            "matched_template_point": [
+              449.5,
+              1299.5
+            ],
+            "ncc": 0.9808340788720165,
+            "scale": 0.96,
+            "residual_px": 1.006573350940517
+          },
+          {
+            "frame": 220,
+            "predicted": [
+              449.0870210608082,
+              1303.8165355115884
+            ],
+            "matched_template_point": [
+              448.0,
+              1303.0
+            ],
+            "ncc": 0.9950976164327482,
+            "scale": 0.99,
+            "residual_px": 1.359538535064572
+          },
+          {
+            "frame": 221,
+            "predicted": [
+              447.938524792984,
+              1307.4902685159182
+            ],
+            "matched_template_point": [
+              447.0,
+              1307.0
+            ],
+            "ncc": 0.9918587330028672,
+            "scale": 0.99,
+            "residual_px": 1.058863543968865
+          },
+          {
+            "frame": 222,
+            "predicted": [
+              446.7563730289245,
+              1311.243685607606
+            ],
+            "matched_template_point": [
+              446.5,
+              1310.5
+            ],
+            "ncc": 0.9969476437146986,
+            "scale": 0.96,
+            "residual_px": 0.786635501945011
+          },
+          {
+            "frame": 223,
+            "predicted": [
+              446.7563730289245,
+              1311.243685607606
+            ],
+            "matched_template_point": [
+              446.5,
+              1310.5
+            ],
+            "ncc": 0.9969476437146986,
+            "scale": 0.96,
+            "residual_px": 0.786635501945011
+          },
+          {
+            "frame": 224,
+            "predicted": [
+              445.5397791893957,
+              1315.0785559839844
+            ],
+            "matched_template_point": [
+              444.5,
+              1314.5
+            ],
+            "ncc": 0.994177050075574,
+            "scale": 1.02,
+            "residual_px": 1.1899024284808097
+          },
+          {
+            "frame": 225,
+            "predicted": [
+              444.28793307956073,
+              1318.9967017680437
+            ],
+            "matched_template_point": [
+              444.5,
+              1318.5
+            ],
+            "ncc": 0.9959425098458211,
+            "scale": 0.96,
+            "residual_px": 0.5400787212271764
+          },
+          {
+            "frame": 226,
+            "predicted": [
+              443.00000000000006,
+              1323.0
+            ],
+            "matched_template_point": [
+              443.0,
+              1323.0
+            ],
+            "ncc": 0.9999999999999984,
+            "scale": 0.99,
+            "residual_px": 5.684341886080802e-14
+          },
+          {
+            "frame": 227,
+            "predicted": [
+              443.00000000000006,
+              1323.0
+            ],
+            "matched_template_point": [
+              443.0,
+              1323.0
+            ],
+            "ncc": 0.9999999999999984,
+            "scale": 0.99,
+            "residual_px": 5.684341886080802e-14
+          },
+          {
+            "frame": 228,
+            "predicted": [
+              441.6751198172753,
+              1327.090384719475
+            ],
+            "matched_template_point": [
+              442.0,
+              1327.0
+            ],
+            "ncc": 0.9911727887811821,
+            "scale": 0.99,
+            "residual_px": 0.3372188171526184
+          },
+          {
+            "frame": 229,
+            "predicted": [
+              440.31240599188686,
+              1331.2698491431345
+            ],
+            "matched_template_point": [
+              440.0,
+              1332.0
+            ],
+            "ncc": 0.9921569990688769,
+            "scale": 0.99,
+            "residual_px": 0.7941774219582604
+          },
+          {
+            "frame": 230,
+            "predicted": [
+              438.9109445613212,
+              1335.5404479429324
+            ],
+            "matched_template_point": [
+              440.0,
+              1336.0
+            ],
+            "ncc": 0.9898529893666835,
+            "scale": 0.99,
+            "residual_px": 1.1820447714325506
+          },
+          {
+            "frame": 231,
+            "predicted": [
+              437.46979307574827,
+              1339.9042996304229
+            ],
+            "matched_template_point": [
+              438.5,
+              1340.5
+            ],
+            "ncc": 0.9911375507946192,
+            "scale": 1.02,
+            "residual_px": 1.190035813364674
+          },
+          {
+            "frame": 232,
+            "predicted": [
+              437.46979307574827,
+              1339.9042996304229
+            ],
+            "matched_template_point": [
+              438.5,
+              1340.5
+            ],
+            "ncc": 0.9911375507946192,
+            "scale": 1.02,
+            "residual_px": 1.190035813364674
+          }
+        ],
+        "rms_projection_error_px": 0.9220282459341266
+      },
+      {
+        "name": "owner_s11_rear_toe_floor",
+        "anchor_source_pixel1080": [
+          236.0,
+          1324.0
+        ],
+        "world_ground_metres": [
+          -2.1003464637270204,
+          -1.3517024688138406,
+          0.0
+        ],
+        "measure_uncertainty_px": 4,
+        "source_correspondence": "Manual bottom silhouette point in exactF226, automated local patch tracking cross-check; not final anatomy",
+        "rows": [
+          {
+            "frame": 219,
+            "predicted": [
+              252.36895227919433,
+              1301.6773931591565
+            ],
+            "matched_template_point": [
+              255.5,
+              1300.5
+            ],
+            "ncc": 0.9929769983817469,
+            "scale": 0.96,
+            "residual_px": 3.345103059875871
+          },
+          {
+            "frame": 220,
+            "predicted": [
+              249.7809404314612,
+              1305.201000532996
+            ],
+            "matched_template_point": [
+              252.5,
+              1304.5
+            ],
+            "ncc": 0.9918018098749993,
+            "scale": 0.96,
+            "residual_px": 2.807968426553801
+          },
+          {
+            "frame": 221,
+            "predicted": [
+              247.1385486043671,
+              1308.801055875597
+            ],
+            "matched_template_point": [
+              249.0,
+              1308.0
+            ],
+            "ncc": 0.9930039425240287,
+            "scale": 0.99,
+            "residual_px": 2.0264974251482
+          },
+          {
+            "frame": 222,
+            "predicted": [
+              244.4405454432316,
+              1312.4792337129618
+            ],
+            "matched_template_point": [
+              246.0,
+              1312.0
+            ],
+            "ncc": 0.9961402791869248,
+            "scale": 0.99,
+            "residual_px": 1.6314298839560557
+          },
+          {
+            "frame": 223,
+            "predicted": [
+              244.4405454432316,
+              1312.4792337129618
+            ],
+            "matched_template_point": [
+              246.0,
+              1312.0
+            ],
+            "ncc": 0.9961402791869239,
+            "scale": 0.99,
+            "residual_px": 1.6314298839560557
+          },
+          {
+            "frame": 224,
+            "predicted": [
+              241.68566317774747,
+              1316.2372580013166
+            ],
+            "matched_template_point": [
+              243.0,
+              1316.0
+            ],
+            "ncc": 0.9957847768006741,
+            "scale": 0.99,
+            "residual_px": 1.3355795152358485
+          },
+          {
+            "frame": 225,
+            "predicted": [
+              238.87259626970013,
+              1320.0769039622144
+            ],
+            "matched_template_point": [
+              239.0,
+              1320.0
+            ],
+            "ncc": 0.9959762027028802,
+            "scale": 0.99,
+            "residual_px": 0.1488150862600734
+          },
+          {
+            "frame": 226,
+            "predicted": [
+              236.0,
+              1324.0
+            ],
+            "matched_template_point": [
+              236.0,
+              1324.0
+            ],
+            "ncc": 0.9999999999999993,
+            "scale": 0.99,
+            "residual_px": 0.0
+          },
+          {
+            "frame": 227,
+            "predicted": [
+              236.0,
+              1324.0
+            ],
+            "matched_template_point": [
+              236.0,
+              1324.0
+            ],
+            "ncc": 0.9999997699522188,
+            "scale": 0.99,
+            "residual_px": 0.0
+          },
+          {
+            "frame": 228,
+            "predicted": [
+              233.06648899180755,
+              1328.0084297059905
+            ],
+            "matched_template_point": [
+              232.0,
+              1328.0
+            ],
+            "ncc": 0.9966821504945138,
+            "scale": 0.99,
+            "residual_px": 1.0665223061848081
+          },
+          {
+            "frame": 229,
+            "predicted": [
+              230.07063566636913,
+              1332.104133953975
+            ],
+            "matched_template_point": [
+              228.5,
+              1332.5
+            ],
+            "ncc": 0.994510226248504,
+            "scale": 1.02,
+            "residual_px": 1.619755019398397
+          },
+          {
+            "frame": 230,
+            "predicted": [
+              227.0109686279498,
+              1336.2891130919284
+            ],
+            "matched_template_point": [
+              225.0,
+              1337.0
+            ],
+            "ncc": 0.993171256544787,
+            "scale": 0.99,
+            "residual_px": 2.1329217094553643
+          },
+          {
+            "frame": 231,
+            "predicted": [
+              223.88597097403857,
+              1340.5654292351326
+            ],
+            "matched_template_point": [
+              221.5,
+              1341.5
+            ],
+            "ncc": 0.9960508379578218,
+            "scale": 1.02,
+            "residual_px": 2.5624753664180777
+          },
+          {
+            "frame": 232,
+            "predicted": [
+              223.88597097403857,
+              1340.5654292351326
+            ],
+            "matched_template_point": [
+              221.5,
+              1341.5
+            ],
+            "ncc": 0.9960508379578218,
+            "scale": 1.02,
+            "residual_px": 2.5624753664180777
+          }
+        ],
+        "rms_projection_error_px": 1.9226679689192523
+      },
+      {
+        "name": "owner_s11_front_sole_floor",
+        "anchor_source_pixel1080": [
+          563.0,
+          1297.0
+        ],
+        "world_ground_metres": [
+          -1.1470707992526585,
+          -1.7726493680111854,
+          0.0
+        ],
+        "measure_uncertainty_px": 4,
+        "source_correspondence": "Manual bottom silhouette point in exactF226, automated local patch tracking cross-check; not final anatomy",
+        "rows": [
+          {
+            "frame": 219,
+            "predicted": [
+              564.4498662635452,
+              1276.6171553333504
+            ],
+            "matched_template_point": [
+              561.5,
+              1277.5
+            ],
+            "ncc": 0.9813394433309901,
+            "scale": 0.96,
+            "residual_px": 3.0791436598888877
+          },
+          {
+            "frame": 220,
+            "predicted": [
+              564.2554005382028,
+              1279.8366215376827
+            ],
+            "matched_template_point": [
+              561.5,
+              1280.5
+            ],
+            "ncc": 0.9865886005344136,
+            "scale": 0.96,
+            "residual_px": 2.834131808895772
+          },
+          {
+            "frame": 221,
+            "predicted": [
+              564.0426359939819,
+              1283.1251823006353
+            ],
+            "matched_template_point": [
+              562.5,
+              1283.5
+            ],
+            "ncc": 0.9871700477418354,
+            "scale": 0.96,
+            "residual_px": 1.5875182259380671
+          },
+          {
+            "frame": 222,
+            "predicted": [
+              563.8111522618483,
+              1286.4842878696836
+            ],
+            "matched_template_point": [
+              562.5,
+              1286.5
+            ],
+            "ncc": 0.997034480565521,
+            "scale": 0.96,
+            "residual_px": 1.3112464012491976
+          },
+          {
+            "frame": 223,
+            "predicted": [
+              563.8111522618483,
+              1286.4842878696836
+            ],
+            "matched_template_point": [
+              562.5,
+              1286.5
+            ],
+            "ncc": 0.997034480565521,
+            "scale": 0.96,
+            "residual_px": 1.3112464012491976
+          },
+          {
+            "frame": 224,
+            "predicted": [
+              563.5605169946249,
+              1289.9154295122057
+            ],
+            "matched_template_point": [
+              562.5,
+              1289.5
+            ],
+            "ncc": 0.9895757099408763,
+            "scale": 0.96,
+            "residual_px": 1.1389811128810223
+          },
+          {
+            "frame": 225,
+            "predicted": [
+              563.2902854407953,
+              1293.420140973922
+            ],
+            "matched_template_point": [
+              562.5,
+              1293.5
+            ],
+            "ncc": 0.9930667254187593,
+            "scale": 0.96,
+            "residual_px": 0.7943101044171262
+          },
+          {
+            "frame": 226,
+            "predicted": [
+              563.0000000000001,
+              1297.0
+            ],
+            "matched_template_point": [
+              563.0,
+              1297.0
+            ],
+            "ncc": 0.9999999999999998,
+            "scale": 0.99,
+            "residual_px": 1.1368683772161603e-13
+          },
+          {
+            "frame": 227,
+            "predicted": [
+              563.0000000000001,
+              1297.0
+            ],
+            "matched_template_point": [
+              563.0,
+              1297.0
+            ],
+            "ncc": 0.9999999999999998,
+            "scale": 0.99,
+            "residual_px": 1.1368683772161603e-13
+          },
+          {
+            "frame": 228,
+            "predicted": [
+              562.6891897592883,
+              1300.6566299220017
+            ],
+            "matched_template_point": [
+              563.5,
+              1300.5
+            ],
+            "ncc": 0.9923420889895045,
+            "scale": 1.02,
+            "residual_px": 0.8258003262951787
+          },
+          {
+            "frame": 229,
+            "predicted": [
+              562.357370009153,
+              1304.3917013140085
+            ],
+            "matched_template_point": [
+              563.5,
+              1304.5
+            ],
+            "ncc": 0.9930740763433662,
+            "scale": 1.02,
+            "residual_px": 1.1477508010759683
+          },
+          {
+            "frame": 230,
+            "predicted": [
+              562.004041738311,
+              1308.2069337214775
+            ],
+            "matched_template_point": [
+              564.0,
+              1308.0
+            ],
+            "ncc": 0.9887410353746173,
+            "scale": 0.99,
+            "residual_px": 2.0066566590947
+          },
+          {
+            "frame": 231,
+            "predicted": [
+              561.6286911061308,
+              1312.1040974665807
+            ],
+            "matched_template_point": [
+              564.5,
+              1311.5
+            ],
+            "ncc": 0.9905236281458647,
+            "scale": 1.02,
+            "residual_px": 2.9341691350605235
+          },
+          {
+            "frame": 232,
+            "predicted": [
+              561.6286911061308,
+              1312.1040974665807
+            ],
+            "matched_template_point": [
+              564.5,
+              1311.5
+            ],
+            "ncc": 0.9905236281458648,
+            "scale": 1.02,
+            "residual_px": 2.9341691350605235
+          }
+        ],
+        "rms_projection_error_px": 1.8640437940751968
+      }
+    ],
+    "inter_contact_distances_m": {
+      "owner_s11_knee_floor__owner_s11_rear_toe_floor": 0.6248791742198535,
+      "owner_s11_front_sole_floor__owner_s11_knee_floor": 0.4794711310409132,
+      "owner_s11_front_sole_floor__owner_s11_rear_toe_floor": 1.0420800278399427
+    },
+    "method": "Existing camera+world floor; no scene, camera or source pixel modification; no final actor artwork",
+    "native_validation": false
+  },
+  "independent_visual_semantics": {
+    "observed_configuration": "One kneeling limb with trailing shoe tip near floor; other bent limb above a forward shoe sole visible near the tire. Side assignment is not recoverable from this view alone.",
+    "independent_review_frames": [
+      219,
+      226,
+      232
+    ],
+    "knee_semantics": "The chosen pixel is the bottom trouser silhouette at the kneeling knee region, not a knee-joint centre.",
+    "rear_toe_semantics": "The chosen pixel is the bottom tip of the trailing shoe; toe articulation, rear ankle and full contact patch remain underconstrained.",
+    "front_sole_semantics": "The chosen pixel is the visible outer corner of the forward shoe sole, not ankle, heel, pressure centre or entire sole.",
+    "physical_interpretation": "Distances support a plausible one-knee-down stance without requiring stretched limb segments, but endpoints alone do not determine joint lengths, mass centre or load share.",
+    "confidence": {
+      "screen_silhouette_correspondence": "high within4px and compression/line-width limits",
+      "world_floor_depth_hypothesis": "moderate, conditioned on current candidate camera and Z0",
+      "anatomical_joints_or_side": "not established",
+      "weight_distribution": "not established"
+    },
+    "preservation": "Keep source shoe/knee silhouette witnesses fixed in world. Do not pin ankles or knees to these floor points; do not derive pelvis by averaging them."
+  },
+  "reference_pixels_embedded": false,
+  "native_surface_binding_verified": false,
+  "quality_pass": false
+}

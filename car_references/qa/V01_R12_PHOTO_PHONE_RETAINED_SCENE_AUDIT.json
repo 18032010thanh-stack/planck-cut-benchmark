@@ -1,0 +1,272 @@
+{
+  "schema": "V01_R12_S17_S18_RETAINED_PHOTO_SOURCE_AND_NATIVE_METADATA_AUDIT",
+  "status": "STATIC_SCENE_DEPENDENCIES_SUPPORTED_CANDIDATE_NATIVE_EXR_COMPARISON_PENDING",
+  "source_module_sha256": {
+    "video01/environment.py": "88afa8fdd7487d75d5d1a5c69e283312938951c1f6427d714172fa111900000b",
+    "video01/common.py": "5dbe2f2c933d6e340bc4dca6901a2e0e0cde667f0740b726a428c6e03ce2d36a",
+    "video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee",
+    "video01/golden_camera_sky.py": "88c32a011d8e40983a1c7d3d3cd0ef3d2b0df6af013d6e2425b0944931a1b7a7",
+    "video01/lookout_material.py": "9b18a32843d62a87aaeff39bbd13157c2675b645c8d0a553c4f115f4e1b4a710",
+    "video01/vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+    "video01/body_normal_refinement.py": "6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620",
+    "video01/clean_front_fascia.py": "925e18c7df46f05458df63caf89eae1d42b3ed53c3c025fb6119b574d28d5815",
+    "video01/front_intake_geometry.py": "50a9836de8bb128c865a9879e3600ebc7f4a6443231503f8557d663eb7613973",
+    "video01/photo_phone_refinement.py": "0201a13a1ed52d5b05879e47caf7c0ffbbdc50390f294dc678f60206814e4a35",
+    "infra/render_job.py": "bcfb48921a99170c0c0327f7b3bf8c5fde741e6bc78055a13d20009bae7f1e73"
+  },
+  "construction_checks": {
+    "shot_rows": [
+      [
+        17,
+        335,
+        357,
+        "lookout",
+        "clean"
+      ],
+      [
+        18,
+        358,
+        392,
+        "lookout",
+        "clean"
+      ]
+    ],
+    "same_location_builder_without_frame_argument": "common.lookout",
+    "same_lighting": {
+      "mode": "golden",
+      "progress": 0
+    },
+    "same_vehicle": {
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "spin": 0,
+      "steer": 0.25,
+      "state": "clean"
+    },
+    "photo_context_camera_argument_loads": 0,
+    "photo_context_frame_argument_loads": 2,
+    "frame_load_purposes": [
+      "Scope validation only",
+      "Returned main-camera metadata only"
+    ],
+    "context_geometry_basis_default_frame": {
+      "basis": 343,
+      "ray": 343,
+      "ground_point": 343
+    },
+    "world_solar_direction": "One fixed ray from source observation(42,610) at F343; no main-camera following",
+    "world_camera_sky": "World Generated direction with fixed HDR mapping and fixed solar dot. LightPath IsCameraRay selects a branch; it is not a main-camera-local coordinate.",
+    "ground_material": "World-identity texture anchor; fixed physical scale3.8m",
+    "vegetation": "Fixed native roots/matrices; generic imports clear animation; palms are fresh objects from fixed source mesh/matrix snapshots",
+    "scene_randomness": "Fixed local seeds in hills/skyline and no frame seed in scene construction",
+    "vehicle_refiners": {
+      "body_normal_refinement.py": {
+        "arguments": [
+          "vehicle"
+        ],
+        "frame_attribute_reads": 0
+      },
+      "clean_front_fascia.py": {
+        "arguments": [
+          "vehicle"
+        ],
+        "frame_attribute_reads": 0
+      },
+      "front_intake_geometry.py": {
+        "arguments": [
+          "vehicle"
+        ],
+        "frame_attribute_reads": 0
+      }
+    },
+    "factory_reset_per_absolute_frame": true,
+    "compositor_disabled_during_auxiliary": true,
+    "phone_UI_title_money_excluded_during_auxiliary": true,
+    "display_fades_not_auxiliary": true,
+    "fixed_sampling": "Candidate runtime asserts use_animated_seed=False and motion_blur=False; records actual Cycles seed without changing it",
+    "main_camera_motion": "May move outside capture; candidate retained camera has one constant world transform and gate"
+  },
+  "actual_R12C_native_receipt_evidence": [
+    {
+      "frame": 354,
+      "artifact_receipt": "car-receipts-49169932911-1-v01-002-000354-000356/frame_records.json",
+      "receipt_sha256": "5f1231d763a830a798dd57f491f6c593e00a239e83e12d5169d948f0dcf31ddd",
+      "PNG_sha256": "7373dab6fa66ba04e4490beb9a2b2c4b91181958bf79bf5f8d1a1752ce85d4f8",
+      "fixed_groups_sha256": {
+        "vehicle_transform": "9c81acdcecc18965d46b329f5d65bc4e4358e767a8234dea5a87e85a939a052b",
+        "palm_geometry": "4f573f6bab581515da633d116e72b094a731a5d00d4b7c332cca2cb34f2d6bc4",
+        "golden_camera_sky": "35a97e062167cf1296020da433fd5fb37ba14c08976e3cdfbec8fe674ebe92e8",
+        "lookout_material": "a39a25d712f7653bbc1b60fee18c4d1ff62e22468548f43771c8d898e4de1d8c",
+        "photo_return_fixed_context": "338d7235ecac585e229c51f10cdd41cd5e753972c22e6b4e105a34c4988b0041"
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.25,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "main_camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9392931,
+          -0.0321122,
+          0.3416099,
+          3.2363489,
+          0.3430996,
+          0.0781879,
+          -0.9360391,
+          -9.4499607,
+          0.0033485,
+          0.9964213,
+          0.084459,
+          1.2888578,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 41.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "has_saved_reopened_scene": true
+    },
+    {
+      "frame": 356,
+      "artifact_receipt": "car-receipts-49169932911-1-v01-002-000354-000356/frame_records.json",
+      "receipt_sha256": "5f1231d763a830a798dd57f491f6c593e00a239e83e12d5169d948f0dcf31ddd",
+      "PNG_sha256": "1ca1e7ee0fefbe1bb31f0cb5a9a17c9d6298cb625cb58e6f11d62a820b378a7a",
+      "fixed_groups_sha256": {
+        "vehicle_transform": "9c81acdcecc18965d46b329f5d65bc4e4358e767a8234dea5a87e85a939a052b",
+        "palm_geometry": "4f573f6bab581515da633d116e72b094a731a5d00d4b7c332cca2cb34f2d6bc4",
+        "golden_camera_sky": "35a97e062167cf1296020da433fd5fb37ba14c08976e3cdfbec8fe674ebe92e8",
+        "lookout_material": "a39a25d712f7653bbc1b60fee18c4d1ff62e22468548f43771c8d898e4de1d8c",
+        "photo_return_fixed_context": "338d7235ecac585e229c51f10cdd41cd5e753972c22e6b4e105a34c4988b0041"
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.25,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "main_camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9394733,
+          -0.0313108,
+          0.3411885,
+          3.2757537,
+          0.3426034,
+          0.0754238,
+          -0.9364476,
+          -9.5688486,
+          0.0035872,
+          0.9966599,
+          0.0815858,
+          1.2777766,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 41.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "has_saved_reopened_scene": false
+    },
+    {
+      "frame": 360,
+      "artifact_receipt": "car-receipts-49169932911-1-v01-003-000360-000360/frame_records.json",
+      "receipt_sha256": "cb586374ccf53a13de25751c1d0b4886ebc0b4ef27faea28d566571673174a3c",
+      "PNG_sha256": "5ea5962a81243ccb092f00179ff03315a02ec36e89822877bfa8946aea6f2916",
+      "fixed_groups_sha256": {
+        "vehicle_transform": "9c81acdcecc18965d46b329f5d65bc4e4358e767a8234dea5a87e85a939a052b",
+        "palm_geometry": "4f573f6bab581515da633d116e72b094a731a5d00d4b7c332cca2cb34f2d6bc4",
+        "golden_camera_sky": "35a97e062167cf1296020da433fd5fb37ba14c08976e3cdfbec8fe674ebe92e8",
+        "lookout_material": "a39a25d712f7653bbc1b60fee18c4d1ff62e22468548f43771c8d898e4de1d8c",
+        "photo_return_fixed_context": "338d7235ecac585e229c51f10cdd41cd5e753972c22e6b4e105a34c4988b0041"
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.25,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "main_camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9395635,
+          -0.0309113,
+          0.3409766,
+          3.2954562,
+          0.3423548,
+          0.0740415,
+          -0.9366488,
+          -9.628293,
+          0.0037067,
+          0.996776,
+          0.0801493,
+          1.272236,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 41.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "has_saved_reopened_scene": true
+    }
+  ],
+  "actual_R12C_fixed_group_equality": {
+    "vehicle_transform": true,
+    "palm_geometry": true,
+    "golden_camera_sky": true,
+    "lookout_material": true,
+    "photo_return_fixed_context": true
+  },
+  "metadata_normalization": "Removed moving main-camera metadata; sorted only unordered object/node-name inventories. Geometry/numeric values are unaltered.",
+  "limits": [
+    "C evidence predates new phone/constant capture and latest fixed front model derivative; it corroborates shared-world stability, not the new screen image.",
+    "C auxiliary cameras were not constant; their EXRs must not be claimed identical or used as proof of retained-photo pixels.",
+    "The source audit proves the currently scoped dependencies, not a generic guarantee for future changes.",
+    "Native candidate356/358/360/383/387 captures must match in camera/state and decoded EXR pixels within numerical render tolerance; EXR file byte identity is not required.",
+    "Cloud appearance, world similarity, phone UI/pose and final anatomy remain separate native visual gates."
+  ],
+  "Blender_called_locally": false,
+  "reference_pixels_used_at_runtime": false,
+  "native_candidate_pixel_identity_pass": false
+}

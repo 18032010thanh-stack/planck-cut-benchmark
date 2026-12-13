@@ -42,7 +42,7 @@ SHOT_RULES={
  10:(['owner'],'Owner bends excitedly beside damaged hood, both hands against temples. No hand-to-car contact is observed.',
      ['admire_stand','owner_s10_head_top','owner_s10_left_temple','owner_s10_right_temple'],['vehicle_shell']),
  11:(['owner'],'Owner kneels beside the fitted front passenger-side wheel and holds a drill at the upper arch/fender, not central lug bolts.',
-     ['repair_kneel','repair_front_contact','drill_tip','drill_grip','drill_trigger'],['vehicle_shell','repair_drill','vehicle_wheels']),
+     ['repair_kneel','owner_s11_knee_floor','owner_s11_rear_toe_floor','owner_s11_front_sole_floor','repair_front_contact','drill_tip','drill_grip','drill_trigger'],['vehicle_shell','repair_drill','vehicle_wheels']),
  12:(['owner'],'Owner bends over a separate upright wheel; hands grip nearer/farther tread, then owner straightens while wheel holds. No completed mounting.',
      ['wheel_hub','wheel_grip_L','wheel_grip_R','wheel_axis','wheel_ground_contact','wheel_work_bend'],['vehicle_shell','detached_wheel','repair_hub']),
  13:(['owner'],'Owner stays seated during the short bridge pivot/burnout; all cabin contacts follow moving vehicle.',
@@ -53,9 +53,9 @@ SHOT_RULES={
      ['graduation_stand'],['vehicle_shell']),
  16:(['owner'],'Owner sits on ground with back to camera beside rear quarter; screen-right arm reaches to outer panel. Anatomical hand label is intentionally unresolved.',
      ['beach_sit','rear_panel_touch'],['vehicle_shell']),
- 17:(['owner_hand'],'Empty photographic foreground until phone begins rising355; only hand/phone enter near shot end.',
+ 17:(['owner_hand'],'Empty photographic foreground through355; the rigid phone and hand enter356–357 near shot end.',
      ['phone_hold','phone_camera'],['phone_front','vehicle_shell']),
- 18:(['owner_hand'],'Phone held with near thumb at capture area; money starts383 and passes in depth; phone is veiled by387 and white388–392.',
+ 18:(['owner_hand'],'Rigid phone held358–387 with near thumb at capture area; money starts383 in front of it; phone/hand are veiled387 and absent beneath opaque white388–392.',
      ['phone_hold','phone_shutter','phone_camera'],['phone_front','money_notes']),
  19:(['buyer','owner'],'Buyer seated in driver seat, celebrating; owner outside driver window holding the strapped cash bundle. Currency foreground clears by401.',
      ['driver_seat','steering_wheel','driver_window','buyer_elbow_sill','seller_stand','seller_cash'],['vehicle_shell','vehicle_glazing','vehicle_interior','steering_rim','seller_cash','money_notes']),
@@ -94,7 +94,10 @@ ROLE={
  'front_bumper_owner_path':'Owner floor/path guide outside car nose; earlier hidden feet are inferred.',
  'photo_crouch':'Shot-specific ground support guide. S05 physical-phone refinement uses observed near sole; S06 hidden support remains inferred. Never treat this alias as pelvis without its native role.',
  'admire_stand':'Alias of existing observed right-sole guide, not pelvis or geometric midpoint of both feet.',
- 'repair_kneel':'Single provisional kneeling root; distinct knee and supporting shoe contacts still missing.',
+ 'repair_kneel':'Preserved provisional kneeling root; distinct native floor-silhouette guides, when present, are separate and are not joint centres.',
+ 'owner_s11_knee_floor':'Bottom outline of kneeling knee region at floor; not anatomical joint centre, pelvis or pressure centre.',
+ 'owner_s11_rear_toe_floor':'Visible trailing shoe-tip outline at floor; ankle, toe articulation and anatomical side remain unapproved.',
+ 'owner_s11_front_sole_floor':'Visible outer corner of forward shoe sole at floor; not ankle, sole centre or pressure centre.',
  'repair_front_contact':'Actual drill tip at upper fender; exact fastener identity remains inferred.',
  'drill_tip':'Physical drill chuck-tip target, in the original tool coordinate system.',
  'drill_grip':'Physical handle grip candidate; hand wrap/trigger finger require later source pose work.',
@@ -114,8 +117,8 @@ ROLE={
  'seller_head_top':'S20 inferred head top at1.76m above sidewalk; not a measured universal character height.',
  'seller_hanging_hand':'S20 hanging-hand guide; final anatomy and wrist orientation pending.',
  'seller_reaction_stand':'Owner standing root on sidewalk through crash reaction; not parented to smoke/car.',
- 'phone_hold':'Legacy front-phone grip guide; current geometry depth/edge relation still requires correction.',
- 'phone_camera':'Auxiliary capture camera optical frame; it is not the physical handheld phone position.',
+ 'phone_hold':'Phone grip candidate; use explicit native surface binding when present. Legacy S07 guide and final anatomy remain unapproved.',
+ 'phone_camera':'Auxiliary image camera, separate from physical handheld optics. S17/S18 is a fixed-world retained listing photograph.',
  'phone_shutter':'Actual native UI shutter-surface centre when scene binding is available.',
 }
 
@@ -151,9 +154,11 @@ def _axes(parent):
 def _event_range(name,shot,start,end,raw):
     a=int(raw.get('frame_start',start));b=int(raw.get('frame_end_inclusive',end))
     if shot==3 and name.startswith('handheld_phone'):a=max(a,63)
-    if shot==17 and name.startswith('phone_'):a=max(a,355)
+    if shot==17 and name.startswith(('phone_','handheld_phone')):a,b=max(a,356),min(b,357)
+    if shot==18 and name.startswith(('phone_','handheld_phone')):a,b=max(a,358),min(b,387)
     if shot==7 and name.startswith('phone_'):b=max(b,151) # same-absolute-frame outgoing blend component
     if shot==12 and name=='wheel_work_bend':a=max(a,241)
+    if shot==11 and name.startswith('owner_s11_'):a,b=max(a,219),min(b,232)
     if name.startswith('crash_') and name[6:] in DEBRIS_RANGES:a,b=DEBRIS_RANGES[name[6:]]
     return [a,b]
 
@@ -201,6 +206,12 @@ def _record(raw,receipt,scene,shot,start,end):
     if name=='phone_camera' and matrix:
         row['optical_axis_world']=_transform_direction(matrix,[0.,0.,-1.])
         row['camera_up_world']=_transform_direction(matrix,[0.,1.,0.])
+        if shot in (17,18):
+            capture=receipt.get('handheld_phone',{}).get('S17_S18_rigid_photo_phone',{}).get('retained_photo',{})
+            row['capture_mode']=capture.get('mode','RETAINED_LISTING_PHOTO')
+            row['role']='Fixed-world retained listing photograph camera, regenerated from this native scene; not the moving phone rear-lens optical frame.'
+            row['handheld_optical_axis_claimed']=False
+            row['physical_optics_anchor_id']='handheld_phone_lens_center'
     if name in GROUND_GUIDES:
         row['surface_normal_world']=[0.,0.,1.]
         row['surface_tangent_world']=[1.,0.,0.]
@@ -214,6 +225,19 @@ def _record(raw,receipt,scene,shot,start,end):
         for key in ('surface_object_id','surface_polygon_index','source_triangle_index','source_barycentric'):
             if key in contact:row[key]=deepcopy(contact[key])
         row['position_provenance']='NATIVE_S16_SOURCE_SURFACE_OR_GROUND_CANDIDATE; anatomy/contact remain unapproved'
+    support=receipt.get('garage_support_guides',{}).get('contacts',{}).get(name)
+    if shot==11 and support:
+        row['surface_normal_world']=deepcopy(support['normal_world'])
+        row['surface_tangent_world']=deepcopy(support['tangent_world'])
+        row['surface_normal_basis']=support['surface_normal_basis']
+        for key in ('surface_object_id','surface_polygon_index','surface_vertex_indices','surface_gap_m'):
+            row[key]=deepcopy(support[key])
+        row['native_contact_world_m']=deepcopy(support['world_m'])
+        row['measurement_uncertainty_px1080']=support['measurement_uncertainty_px1080']
+        row['joint_centre']=False
+        row['centre_of_pressure']=False
+        row['anatomical_side_assigned']=False
+        row['position_provenance']='Native floor ray-hit at observed silhouette guide; not a solved knee/ankle or anatomical weight approval.'
     if shot==5 and name in ('handheld_phone_thumb_surface','phone_shutter') and matrix:
         row['surface_normal_world']=_transform_direction(matrix,[0.,-1.,0.])
         row['surface_tangent_world']=_transform_direction(matrix,[1.,0.,0.])
@@ -239,6 +263,17 @@ def _record(raw,receipt,scene,shot,start,end):
         row['surface_normal_world']=_transform_direction(matrix,[float(sign),0.,0.])
         row['surface_tangent_world']=_transform_direction(matrix,[0.,0.,1.])
         row['surface_normal_basis']='PROP_EDGE_AXIS_CANDIDATE; this does not certify the final fingertip or curved edge contact.'
+    photo_contact=receipt.get('handheld_phone',{}).get('S17_S18_rigid_photo_phone',{}).get('native_contacts',{}).get(name)
+    if shot in (17,18) and photo_contact:
+        row['surface_normal_world']=deepcopy(photo_contact['normal_world'])
+        row['surface_tangent_world']=deepcopy(photo_contact['tangent_world'])
+        row['surface_normal_basis']=photo_contact['surface_normal_basis']
+        row['surface_object_id']=photo_contact['surface_object_id']
+        row['surface_polygon_index']=photo_contact['surface_polygon_index']
+        row['contact_binding_kind']='ACTUAL_NATIVE_SURFACE_RAY_HIT'
+        row['position_provenance']='Native rigid phone polygon ray hit; anatomical wrap and temporal contact remain unapproved.'
+        row['native_contact_world_m']=deepcopy(photo_contact['world_m'])
+        row['anchor_to_native_surface_distance_m']=math.sqrt(sum((a-b)**2 for a,b in zip(row['world_xyz_m'],photo_contact['world_m'])))
     if name.startswith('crash_'):
         piece=receipt.get('crash_debris',{}).get('pieces',{}).get(name[6:],{})
         row['piece_state']=deepcopy(piece)
@@ -300,7 +335,7 @@ def _native_surfaces(scene):
                 selected.append('detached_wheel' if 'detached' in obj.name.lower() else 'vehicle_wheels')
             if any(x in obj.name for x in ('S12','repair hub')):selected.append('repair_hub')
         if obj.name.startswith('V01 HANDHELD PHONE') or obj.name.startswith('V01 PHONE REAR'):selected.append('handheld_phone')
-        if obj.name.startswith('Phone'):selected.append('phone_front')
+        if obj.name.startswith(('Phone','V01 HANDHELD PHONE','V01 PHONE REAR','V01 PHOTO PHONE UI')):selected.append('phone_front')
         if obj.name.startswith('V01_S11') and obj.type=='MESH':selected.append('repair_drill')
         if obj.name.startswith('V01 USD100'):selected.append('seller_cash')
         if obj.pass_index==1901:selected.append('money_notes')
@@ -325,7 +360,10 @@ def _known_gaps(shot,frame,receipt=None):
     if shot==10 and frame<206:
         gap('S10_EARLY_POSE_GUIDES','Current measured owner guides are declared206–217; early202–205 pose needs adjacent-frame validation.','CHARACTER_POSE_EXPANSION')
     if shot==11:
-        gap('S11_KNEE_AND_SHOE_SUPPORTS','Single repair_kneel point does not separately define supporting knee, foot and floor normal/clearance. Actual drill/fender target is present.','CHARACTER_CONTACT_APPROVAL')
+        if receipt.get('garage_support_guides',{}).get('applied'):
+            gap('S11_NATIVE_SUPPORT_ANATOMY_PENDING','Three distinct floor-silhouette candidates bind actual native floor polygons. Joint centres, shoe contact areas, pelvis, limb sides, weight and hand/drill articulation remain unapproved; require native projection and A/A+B motion QA.','CHARACTER_CONTACT_APPROVAL')
+        else:
+            gap('S11_KNEE_AND_SHOE_SUPPORTS','Single repair_kneel point does not separately define supporting knee, foot and floor normal/clearance. Actual drill/fender target is present.','CHARACTER_CONTACT_APPROVAL')
     if shot==12 and frame<241:
         gap('S12_EARLY_FOOT_DEPTH','wheel_work_bend exists only241–246. Earlier wheel grips are valid native tire intersections, but hidden foot/body-support placement is unresolved.','CHARACTER_CONTACT_APPROVAL')
     if shot==15:
@@ -337,8 +375,10 @@ def _known_gaps(shot,frame,receipt=None):
             gap('S16_REAR_QUARTER_CONTACT','Legacy rear_panel_touch(.15,1.65,.75) is too central for the outer-quarter contact. Surface-constrained replacement awaits numeric/source review; do not bind final hand.','CHARACTER_CONTACT_APPROVAL')
     if shot in (1,2,8,13,14,19,20,21,22,23):
         gap('CABIN_CONTACT_ENVELOPE','The native surface candidates, when exported, are separate from actor locators. Hip/torso/head clearance, anatomical assignment, hand wrap and temporal contact remain unvalidated. Never substitute locator rotation for a surface normal.','CHARACTER_CONTACT_APPROVAL')
-    if shot in (7,17,18):
+    if shot==7:
         gap('FRONT_PHONE_HAND_WRAP','Generic phone_hold remains an approximate camera-space guide. Shutter can be bound to real geometry, but near/far finger edge contacts still require physical phone pose fitting.','CHARACTER_CONTACT_APPROVAL')
+    if shot in (17,18) and 356<=frame<=387:
+        gap('RIGID_PHOTO_PHONE_ANATOMICAL_WRAP','Hold and shutter candidates bind actual native case/glass polygons. Near thumb articulation, far finger wrap, weight and temporal contact still require A/A+B character integration and native motion QA.','CHARACTER_CONTACT_APPROVAL')
     return gaps
 
 def build_interaction_registry(receipt,scene=None):
@@ -372,7 +412,7 @@ def build_interaction_registry(receipt,scene=None):
     if shot==10 and 'owner_s10_right_foot_bottom' in records:
         row=deepcopy(records['owner_s10_right_foot_bottom']);row['interaction_id']='admire_stand'
         row['role']=ROLE['admire_stand'];records['admire_stand']=row
-    shutter=_native_phone_shutter(scene,receipt,shot,start,end) if shot in (7,17,18) else None
+    shutter=_native_phone_shutter(scene,receipt,shot,start,end) if shot==7 else None
     if shutter:
         shutter['supersedes_export_object_id']=records.get('phone_shutter',{}).get('object_id')
         records['phone_shutter']=shutter
@@ -388,7 +428,8 @@ def build_interaction_registry(receipt,scene=None):
     # not missing; an empty required group cannot be labelled a live binding.
     active_depth_groups=[name for name in depth_groups if not (
         (shot==3 and name=='handheld_phone' and frame<63) or
-        (shot==17 and name=='phone_front' and frame<355) or
+        (shot==17 and name=='phone_front' and frame<356) or
+        (shot==18 and name=='phone_front' and frame>387) or
         (shot==18 and name=='money_notes' and frame<383) or
         (shot==19 and name=='money_notes' and frame>400) or
         (shot==24 and name=='crash_debris' and frame<564))]
@@ -416,7 +457,8 @@ def build_interaction_registry(receipt,scene=None):
     active_required=[];missing=[]
     for name in required:
         active=not ((shot==3 and name=='phone_hold' and frame<63)
-                    or (shot==17 and name.startswith('phone_') and frame<355)
+                    or (shot==17 and name.startswith('phone_') and frame<356)
+                    or (shot==18 and name.startswith('phone_') and frame>387)
                     or (shot==12 and name=='wheel_work_bend' and frame<241))
         if not active:continue
         active_required.append(name)
@@ -438,9 +480,9 @@ def build_interaction_registry(receipt,scene=None):
       'evaluated_component':deepcopy(receipt.get('transition_component')),
       'units':'metres; zero-based source frames; exported matrix scale must be retained',
       'actors':[{'id':actor,'render_object_created':False,
-                 'frame_start':355 if shot==17 else start,
-                 'frame_end_inclusive':max(end,151) if shot==7 else end,
-                 'visible_in_picture_expected':not(shot==17 and frame<355)} for actor in actors],
+                 'frame_start':356 if shot==17 else start,
+                 'frame_end_inclusive':max(end,151) if shot==7 else min(end,387) if shot==18 else end,
+                 'visible_in_picture_expected':not((shot==17 and frame<356) or (shot==18 and frame>387))} for actor in actors],
       'expected_pose_and_action':pose,'pose_status':'OBSERVED_ACTION; 3D DEPTH AND ANATOMY REMAIN CANDIDATE',
       'required_interactions':active_required,'source_spec_interaction_ids':source['interaction_ids'],
       'anchors':[records[k] for k in sorted(records)],

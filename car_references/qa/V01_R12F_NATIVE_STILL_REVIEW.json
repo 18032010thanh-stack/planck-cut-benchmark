@@ -1,0 +1,111 @@
+{
+  "schema": "V01_R12F_ACTUAL_NATIVE_STILL_REVIEW_01",
+  "source_commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+  "run_id": 49172426522,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "quality": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "samples": 32,
+    "renderer": "Blender4.3.2 Cycles CPU GitHub"
+  },
+  "frames": [
+    {
+      "frame": 279,
+      "sha256": "0de28760bb9768a494f699133fe0543c4660d83290ff69f5f8f1dc6ab07499b3",
+      "render_seconds": 49.651,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    },
+    {
+      "frame": 285,
+      "sha256": "4d6d30855ccbb544f583d8c58ada602fe66d124390bfd817bdd6db3c361f756f",
+      "render_seconds": 49.353,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    },
+    {
+      "frame": 290,
+      "sha256": "8c4932097f0a055aba817fdae75e826ce2449a762e5b4187e2ab616039b907d6",
+      "render_seconds": 46.753,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    },
+    {
+      "frame": 300,
+      "sha256": "c1123ea316ac2fc7a1baee675f945c01cd79e7a5e364cb01d3cb7a502e7ce895",
+      "render_seconds": 36.94,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    },
+    {
+      "frame": 309,
+      "sha256": "5008ad683336b4a25a1d1692051adac0bf3309c233eb4b7a7d8c947ac793a27b",
+      "render_seconds": 28.0,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    },
+    {
+      "frame": 329,
+      "sha256": "a1f791c0b36f0147b2a36ded8a4cd1fea842ffbb87bed78cb898f49fa564c830",
+      "render_seconds": 27.143,
+      "commit": "eacd003392f800e54ec8855c2fa7242089518d54",
+      "run_id": 49172426522
+    }
+  ],
+  "proof": {
+    "all_six_png_hashes_match_frame_and_job_receipts": true,
+    "all_three_archive_pairs_have_digest_and_CRC_receipts": true,
+    "total_native_beauty_seconds": 237.84,
+    "local_blender_used": false
+  },
+  "actual_review": {
+    "S15": {
+      "frames": [
+        279,
+        285,
+        290
+      ],
+      "scope": "Matched stills at exact frame, not a motion approval",
+      "retained": "Correct frame scopes, authored scene/exterior and existing one-key rig; model trim-normal correction from E remains in F",
+      "open": [
+        "Absolute car/camera residual remains. Native front-view angle/visible side and upper-glass/headlamp proportions differ. Rejected optics fits remain rejected; first source-bound front model K is pending.",
+        "Native warm ground and cream facades remain too grey/dark compared with source centre; corner and centre need separate analysis.",
+        "Native sky broken cloud structure is still too broad/connected in the observed region; source small sparse fragments and warmer sun halo differ.",
+        "Native car hood has a broad high-value white reflection and source largely retains red; material and light response must be isolated.",
+        "F279 source/native fade-in both present; full12frame24FPS comparison still required."
+      ],
+      "not_attributed_to_missing_actors": [
+        "All listed background/car differences remain visible outside actor-covered areas"
+      ],
+      "quality_pass": false,
+      "motion_pass": false
+    },
+    "S16": {
+      "frames": [
+        300,
+        309,
+        329
+      ],
+      "retained": "Rigid new camera, fixed-world palms, unchanged car root/contact and new solar world direction executed; broad composition is improved relative to inherited R07 framing, but not exact",
+      "open": [
+        "Early camera sky is too white near the horizon. A numeric shader/glare investigation is ongoing.",
+        "Late clouds are round and broad instead of elongated wisps; native image pack/reopen integrity does not certify morphology.",
+        "Foreground has excessive mottled/granular contrast and a cooler grey response.",
+        "Rear glass/body brightness, rear model/trim and tire silhouette retain visible residuals; do not solve them by changing character contact.",
+        "No complete current293\u2013332 sequence has yet been reviewed at24FPS."
+      ],
+      "quality_pass": false,
+      "motion_pass": false
+    }
+  },
+  "scope_exclusion": "Final actors remain intentionally absent in this environment phase and are not credited or deducted as an environment pass; reference pixels are comparison evidence only",
+  "whole_environment_pass": false,
+  "round_count_increment": 0,
+  "next_gates": [
+    "S16 isolate glare contribution, then cloud structure method",
+    "Kfrontmodelnative evaluated topology/corner-normal guard52 before broader clean-car canaries",
+    "Complete Hwhole-motion623 diagnostic at24FPS, then rerender only changed scopes"
+  ]
+}

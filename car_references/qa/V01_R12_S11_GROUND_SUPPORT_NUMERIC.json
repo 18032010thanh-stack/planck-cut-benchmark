@@ -1,0 +1,686 @@
+{
+  "schema": "V01_R12_S11_GROUND_SUPPORT_NUMERIC_AUDIT",
+  "status": "PROJECTION_AND_STATIC_SCOPE_CHECKED_NATIVE_FLOOR_GUARD_AND_ANATOMY_PENDING",
+  "input_sha256": "002ee355fab3ea65d97e44119a5f66ad57c11718a386480aa738571482c84978",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_modules": {
+    "garage_support_guides.py": "6f5edef8901df1ecb15c5a960e482b7691cf2be98bdd13d2dc6ba62edcd0eb5e",
+    "garage_camera_motion.py": "696d1648e5019f2b352a358de595e280151ca0bea56d911517346cddba45e37b",
+    "common.py": "5dbe2f2c933d6e340bc4dca6901a2e0e0cde667f0740b726a428c6e03ce2d36a",
+    "garage_refinement.py": "301eeda215db77f0df85608952b5f7e87cc23937e604141710ffb988e0755f44"
+  },
+  "reference_pixels_read_for_retracking": false,
+  "reference_pixels_embedded_or_runtime_input": false,
+  "guide_count": 3,
+  "frame_range": [
+    219,
+    232
+  ],
+  "contacts": {
+    "owner_s11_knee_floor": {
+      "fixed_world_m": [
+        -1.626344259282242,
+        -1.758882886509948,
+        0.0
+      ],
+      "role": "Bottom outline of the kneeling knee region; not the anatomical knee joint centre",
+      "all14_frames": [
+        {
+          "frame": 219,
+          "projected1080": [
+            450.20262564660675,
+            1300.2207684174227
+          ],
+          "measured1080": [
+            449.5,
+            1299.5
+          ],
+          "ncc": 0.9808340788720165,
+          "residual_px": 1.006573350940517
+        },
+        {
+          "frame": 220,
+          "projected1080": [
+            449.0870210608082,
+            1303.8165355115884
+          ],
+          "measured1080": [
+            448.0,
+            1303.0
+          ],
+          "ncc": 0.9950976164327482,
+          "residual_px": 1.359538535064572
+        },
+        {
+          "frame": 221,
+          "projected1080": [
+            447.938524792984,
+            1307.4902685159182
+          ],
+          "measured1080": [
+            447.0,
+            1307.0
+          ],
+          "ncc": 0.9918587330028672,
+          "residual_px": 1.058863543968865
+        },
+        {
+          "frame": 222,
+          "projected1080": [
+            446.7563730289245,
+            1311.243685607606
+          ],
+          "measured1080": [
+            446.5,
+            1310.5
+          ],
+          "ncc": 0.9969476437146986,
+          "residual_px": 0.786635501945011
+        },
+        {
+          "frame": 223,
+          "projected1080": [
+            446.7563730289245,
+            1311.243685607606
+          ],
+          "measured1080": [
+            446.5,
+            1310.5
+          ],
+          "ncc": 0.9969476437146986,
+          "residual_px": 0.786635501945011
+        },
+        {
+          "frame": 224,
+          "projected1080": [
+            445.5397791893957,
+            1315.0785559839844
+          ],
+          "measured1080": [
+            444.5,
+            1314.5
+          ],
+          "ncc": 0.994177050075574,
+          "residual_px": 1.1899024284808097
+        },
+        {
+          "frame": 225,
+          "projected1080": [
+            444.28793307956073,
+            1318.9967017680437
+          ],
+          "measured1080": [
+            444.5,
+            1318.5
+          ],
+          "ncc": 0.9959425098458211,
+          "residual_px": 0.5400787212271764
+        },
+        {
+          "frame": 226,
+          "projected1080": [
+            443.00000000000006,
+            1323.0
+          ],
+          "measured1080": [
+            443.0,
+            1323.0
+          ],
+          "ncc": 0.9999999999999984,
+          "residual_px": 5.684341886080802e-14
+        },
+        {
+          "frame": 227,
+          "projected1080": [
+            443.00000000000006,
+            1323.0
+          ],
+          "measured1080": [
+            443.0,
+            1323.0
+          ],
+          "ncc": 0.9999999999999984,
+          "residual_px": 5.684341886080802e-14
+        },
+        {
+          "frame": 228,
+          "projected1080": [
+            441.6751198172753,
+            1327.090384719475
+          ],
+          "measured1080": [
+            442.0,
+            1327.0
+          ],
+          "ncc": 0.9911727887811821,
+          "residual_px": 0.3372188171526184
+        },
+        {
+          "frame": 229,
+          "projected1080": [
+            440.31240599188686,
+            1331.2698491431345
+          ],
+          "measured1080": [
+            440.0,
+            1332.0
+          ],
+          "ncc": 0.9921569990688769,
+          "residual_px": 0.7941774219582604
+        },
+        {
+          "frame": 230,
+          "projected1080": [
+            438.9109445613212,
+            1335.5404479429324
+          ],
+          "measured1080": [
+            440.0,
+            1336.0
+          ],
+          "ncc": 0.9898529893666835,
+          "residual_px": 1.1820447714325506
+        },
+        {
+          "frame": 231,
+          "projected1080": [
+            437.46979307574827,
+            1339.9042996304229
+          ],
+          "measured1080": [
+            438.5,
+            1340.5
+          ],
+          "ncc": 0.9911375507946192,
+          "residual_px": 1.190035813364674
+        },
+        {
+          "frame": 232,
+          "projected1080": [
+            437.46979307574827,
+            1339.9042996304229
+          ],
+          "measured1080": [
+            438.5,
+            1340.5
+          ],
+          "ncc": 0.9911375507946192,
+          "residual_px": 1.190035813364674
+        }
+      ],
+      "projection_RMS_px1080": 0.9220282459341266,
+      "maximum_projection_error_px1080": 1.359538535064572,
+      "source_pixel_uncertainty_disc_radius_px1080": 4.0,
+      "conditioned_floor_XY_uncertainty_ellipse_semiaxes_m": [
+        0.045077034482701964,
+        0.01209077071569488
+      ],
+      "uncertainty_limit": "Pixel measurement only; systematic camera/floor/anatomy uncertainty is additional.",
+      "static_world_displacement_m": 0.0,
+      "joint_centre_or_pressure_centre_claimed": false
+    },
+    "owner_s11_rear_toe_floor": {
+      "fixed_world_m": [
+        -2.1003464637270204,
+        -1.3517024688138406,
+        0.0
+      ],
+      "role": "Visible trailing shoe-tip outline at floor; not toe joint, ankle or heel",
+      "all14_frames": [
+        {
+          "frame": 219,
+          "projected1080": [
+            252.36895227919433,
+            1301.6773931591565
+          ],
+          "measured1080": [
+            255.5,
+            1300.5
+          ],
+          "ncc": 0.9929769983817469,
+          "residual_px": 3.345103059875871
+        },
+        {
+          "frame": 220,
+          "projected1080": [
+            249.7809404314612,
+            1305.201000532996
+          ],
+          "measured1080": [
+            252.5,
+            1304.5
+          ],
+          "ncc": 0.9918018098749993,
+          "residual_px": 2.807968426553801
+        },
+        {
+          "frame": 221,
+          "projected1080": [
+            247.1385486043671,
+            1308.801055875597
+          ],
+          "measured1080": [
+            249.0,
+            1308.0
+          ],
+          "ncc": 0.9930039425240287,
+          "residual_px": 2.0264974251482
+        },
+        {
+          "frame": 222,
+          "projected1080": [
+            244.4405454432316,
+            1312.4792337129618
+          ],
+          "measured1080": [
+            246.0,
+            1312.0
+          ],
+          "ncc": 0.9961402791869248,
+          "residual_px": 1.6314298839560557
+        },
+        {
+          "frame": 223,
+          "projected1080": [
+            244.4405454432316,
+            1312.4792337129618
+          ],
+          "measured1080": [
+            246.0,
+            1312.0
+          ],
+          "ncc": 0.9961402791869239,
+          "residual_px": 1.6314298839560557
+        },
+        {
+          "frame": 224,
+          "projected1080": [
+            241.68566317774747,
+            1316.2372580013166
+          ],
+          "measured1080": [
+            243.0,
+            1316.0
+          ],
+          "ncc": 0.9957847768006741,
+          "residual_px": 1.3355795152358485
+        },
+        {
+          "frame": 225,
+          "projected1080": [
+            238.87259626970013,
+            1320.0769039622144
+          ],
+          "measured1080": [
+            239.0,
+            1320.0
+          ],
+          "ncc": 0.9959762027028802,
+          "residual_px": 0.1488150862600734
+        },
+        {
+          "frame": 226,
+          "projected1080": [
+            236.0,
+            1324.0
+          ],
+          "measured1080": [
+            236.0,
+            1324.0
+          ],
+          "ncc": 0.9999999999999993,
+          "residual_px": 0.0
+        },
+        {
+          "frame": 227,
+          "projected1080": [
+            236.0,
+            1324.0
+          ],
+          "measured1080": [
+            236.0,
+            1324.0
+          ],
+          "ncc": 0.9999997699522188,
+          "residual_px": 0.0
+        },
+        {
+          "frame": 228,
+          "projected1080": [
+            233.06648899180755,
+            1328.0084297059905
+          ],
+          "measured1080": [
+            232.0,
+            1328.0
+          ],
+          "ncc": 0.9966821504945138,
+          "residual_px": 1.0665223061848081
+        },
+        {
+          "frame": 229,
+          "projected1080": [
+            230.07063566636913,
+            1332.104133953975
+          ],
+          "measured1080": [
+            228.5,
+            1332.5
+          ],
+          "ncc": 0.994510226248504,
+          "residual_px": 1.619755019398397
+        },
+        {
+          "frame": 230,
+          "projected1080": [
+            227.0109686279498,
+            1336.2891130919284
+          ],
+          "measured1080": [
+            225.0,
+            1337.0
+          ],
+          "ncc": 0.993171256544787,
+          "residual_px": 2.1329217094553643
+        },
+        {
+          "frame": 231,
+          "projected1080": [
+            223.88597097403857,
+            1340.5654292351326
+          ],
+          "measured1080": [
+            221.5,
+            1341.5
+          ],
+          "ncc": 0.9960508379578218,
+          "residual_px": 2.5624753664180777
+        },
+        {
+          "frame": 232,
+          "projected1080": [
+            223.88597097403857,
+            1340.5654292351326
+          ],
+          "measured1080": [
+            221.5,
+            1341.5
+          ],
+          "ncc": 0.9960508379578218,
+          "residual_px": 2.5624753664180777
+        }
+      ],
+      "projection_RMS_px1080": 1.9226679689192523,
+      "maximum_projection_error_px1080": 3.345103059875871,
+      "source_pixel_uncertainty_disc_radius_px1080": 4.0,
+      "conditioned_floor_XY_uncertainty_ellipse_semiaxes_m": [
+        0.045465394499921395,
+        0.011916358611501835
+      ],
+      "uncertainty_limit": "Pixel measurement only; systematic camera/floor/anatomy uncertainty is additional.",
+      "static_world_displacement_m": 0.0,
+      "joint_centre_or_pressure_centre_claimed": false
+    },
+    "owner_s11_front_sole_floor": {
+      "fixed_world_m": [
+        -1.1470707992526585,
+        -1.7726493680111854,
+        0.0
+      ],
+      "role": "Visible outer corner of forward shoe sole; not ankle, sole centre or pressure centre",
+      "all14_frames": [
+        {
+          "frame": 219,
+          "projected1080": [
+            564.4498662635452,
+            1276.6171553333504
+          ],
+          "measured1080": [
+            561.5,
+            1277.5
+          ],
+          "ncc": 0.9813394433309901,
+          "residual_px": 3.0791436598888877
+        },
+        {
+          "frame": 220,
+          "projected1080": [
+            564.2554005382028,
+            1279.8366215376827
+          ],
+          "measured1080": [
+            561.5,
+            1280.5
+          ],
+          "ncc": 0.9865886005344136,
+          "residual_px": 2.834131808895772
+        },
+        {
+          "frame": 221,
+          "projected1080": [
+            564.0426359939819,
+            1283.1251823006353
+          ],
+          "measured1080": [
+            562.5,
+            1283.5
+          ],
+          "ncc": 0.9871700477418354,
+          "residual_px": 1.5875182259380671
+        },
+        {
+          "frame": 222,
+          "projected1080": [
+            563.8111522618483,
+            1286.4842878696836
+          ],
+          "measured1080": [
+            562.5,
+            1286.5
+          ],
+          "ncc": 0.997034480565521,
+          "residual_px": 1.3112464012491976
+        },
+        {
+          "frame": 223,
+          "projected1080": [
+            563.8111522618483,
+            1286.4842878696836
+          ],
+          "measured1080": [
+            562.5,
+            1286.5
+          ],
+          "ncc": 0.997034480565521,
+          "residual_px": 1.3112464012491976
+        },
+        {
+          "frame": 224,
+          "projected1080": [
+            563.5605169946249,
+            1289.9154295122057
+          ],
+          "measured1080": [
+            562.5,
+            1289.5
+          ],
+          "ncc": 0.9895757099408763,
+          "residual_px": 1.1389811128810223
+        },
+        {
+          "frame": 225,
+          "projected1080": [
+            563.2902854407953,
+            1293.420140973922
+          ],
+          "measured1080": [
+            562.5,
+            1293.5
+          ],
+          "ncc": 0.9930667254187593,
+          "residual_px": 0.7943101044171262
+        },
+        {
+          "frame": 226,
+          "projected1080": [
+            563.0000000000001,
+            1297.0
+          ],
+          "measured1080": [
+            563.0,
+            1297.0
+          ],
+          "ncc": 0.9999999999999998,
+          "residual_px": 1.1368683772161603e-13
+        },
+        {
+          "frame": 227,
+          "projected1080": [
+            563.0000000000001,
+            1297.0
+          ],
+          "measured1080": [
+            563.0,
+            1297.0
+          ],
+          "ncc": 0.9999999999999998,
+          "residual_px": 1.1368683772161603e-13
+        },
+        {
+          "frame": 228,
+          "projected1080": [
+            562.6891897592883,
+            1300.6566299220017
+          ],
+          "measured1080": [
+            563.5,
+            1300.5
+          ],
+          "ncc": 0.9923420889895045,
+          "residual_px": 0.8258003262951787
+        },
+        {
+          "frame": 229,
+          "projected1080": [
+            562.357370009153,
+            1304.3917013140085
+          ],
+          "measured1080": [
+            563.5,
+            1304.5
+          ],
+          "ncc": 0.9930740763433662,
+          "residual_px": 1.1477508010759683
+        },
+        {
+          "frame": 230,
+          "projected1080": [
+            562.004041738311,
+            1308.2069337214775
+          ],
+          "measured1080": [
+            564.0,
+            1308.0
+          ],
+          "ncc": 0.9887410353746173,
+          "residual_px": 2.0066566590947
+        },
+        {
+          "frame": 231,
+          "projected1080": [
+            561.6286911061308,
+            1312.1040974665807
+          ],
+          "measured1080": [
+            564.5,
+            1311.5
+          ],
+          "ncc": 0.9905236281458647,
+          "residual_px": 2.9341691350605235
+        },
+        {
+          "frame": 232,
+          "projected1080": [
+            561.6286911061308,
+            1312.1040974665807
+          ],
+          "measured1080": [
+            564.5,
+            1311.5
+          ],
+          "ncc": 0.9905236281458648,
+          "residual_px": 2.9341691350605235
+        }
+      ],
+      "projection_RMS_px1080": 1.8640437940751968,
+      "maximum_projection_error_px1080": 3.0791436598888877,
+      "source_pixel_uncertainty_disc_radius_px1080": 4.0,
+      "conditioned_floor_XY_uncertainty_ellipse_semiaxes_m": [
+        0.05005066064033878,
+        0.012766438840863559
+      ],
+      "uncertainty_limit": "Pixel measurement only; systematic camera/floor/anatomy uncertainty is additional.",
+      "static_world_displacement_m": 0.0,
+      "joint_centre_or_pressure_centre_claimed": false
+    }
+  },
+  "inter_guide_distances_m": {
+    "owner_s11_knee_floor__owner_s11_rear_toe_floor": 0.6248791742198535,
+    "owner_s11_front_sole_floor__owner_s11_knee_floor": 0.4794711310409132,
+    "owner_s11_front_sole_floor__owner_s11_rear_toe_floor": 1.0420800278399427
+  },
+  "source_declared_floor_bounds_m": [
+    [
+      -6.5,
+      -6.5,
+      -0.2
+    ],
+    [
+      12.6,
+      8.5,
+      0.0
+    ]
+  ],
+  "native_guard": {
+    "ray_direction": [
+      0,
+      0,
+      -1
+    ],
+    "ray_height_above_candidate_m": 0.25,
+    "ray_maximum_distance_m": 0.5,
+    "allowed_surface_gap_m": 2e-05,
+    "requires_visible_real_floor_polygon_and_upward_normal": true,
+    "requires_matching_existing_camera": true,
+    "preserves_existing_objects_and_floor_mesh": true,
+    "native_executed": false
+  },
+  "independent_source_interpretation": {
+    "observed_configuration": "One kneeling limb with trailing shoe tip near floor; other bent limb above a forward shoe sole visible near the tire. Side assignment is not recoverable from this view alone.",
+    "independent_review_frames": [
+      219,
+      226,
+      232
+    ],
+    "knee_semantics": "The chosen pixel is the bottom trouser silhouette at the kneeling knee region, not a knee-joint centre.",
+    "rear_toe_semantics": "The chosen pixel is the bottom tip of the trailing shoe; toe articulation, rear ankle and full contact patch remain underconstrained.",
+    "front_sole_semantics": "The chosen pixel is the visible outer corner of the forward shoe sole, not ankle, heel, pressure centre or entire sole.",
+    "physical_interpretation": "Distances support a plausible one-knee-down stance without requiring stretched limb segments, but endpoints alone do not determine joint lengths, mass centre or load share.",
+    "confidence": {
+      "screen_silhouette_correspondence": "high within4px and compression/line-width limits",
+      "world_floor_depth_hypothesis": "moderate, conditioned on current candidate camera and Z0",
+      "anatomical_joints_or_side": "not established",
+      "weight_distribution": "not established"
+    },
+    "preservation": "Keep source shoe/knee silhouette witnesses fixed in world. Do not pin ankles or knees to these floor points; do not derive pelvis by averaging them."
+  },
+  "legacy_repair_kneel_replaced": false,
+  "new_actor_artwork": false,
+  "Blender_called_locally": false,
+  "visual_or_anatomical_contact_pass": false,
+  "required_native_checks": [
+    "Build at least F226 on GitHub with native floor/contact guard.",
+    "Check actual219/226/232 receipts and same-frame actor-support projection when integrated.",
+    "Validate final limb lengths, shoe patches, weight and drill-hand contact at A/A+B stage."
+  ]
+}

@@ -997,6 +997,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==16:
         from .beach_contacts import refine_s16_contacts
         receipt['beach_contact_refinement']=refine_s16_contacts(frame,vehicle,extras)
+    if shot==11:
+        from .garage_support_guides import build_s11_ground_support_guides
+        supports=build_s11_ground_support_guides(frame)
+        extras.update(supports['anchors'])
+        receipt['garage_support_guides']=supports['diagnostics']
 
     if shot in {3,4,5,6}:
         if shot in {3,5}:
@@ -1029,18 +1034,25 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     phone_info=None
     if shot==7:
         phone_info=_phone(cam,u)
-    elif shot==17 and frame>=355:
-        phone_info=_phone(cam,u,rise=(frame-354)/4)
-    elif shot==18:
-        phone_info=_phone(cam,u,sold=frame>=383)
-    if phone_info:
-        extras['phone_camera']=phone_info['camera']
         extras['phone_hold']=_interaction('phone_hold',(0,-.10,-.55),shot_id,start,end,parent=cam)
         extras['phone_shutter']=_interaction('phone_shutter',(0,-.14,-.54),shot_id,start,end,parent=cam)
+    elif shot in (17,18):
+        from .photo_phone_refinement import build_photo_phone
+        phone_info=build_photo_phone(frame,cam)
+        receipt['photo_phone_state']=json.loads(scene['photo_phone_refinement_json'])
+        if phone_info:
+            extras.update(phone_info['anchors'])
+            receipt['handheld_phone']=phone_info['diagnostics']
+            receipt['pending_quality_items'].append('rigid_photo_phone_entry_ui_retained_capture_and_anatomical_grip_qa')
+    if phone_info:
+        extras['phone_camera']=phone_info['camera']
         receipt['phone_screen_render']='REQUIRES_SAME_FRAME_BLENDER_AUXILIARY_PASS'
 
     if 383 <= frame <=402:
         bills=_money_burst(cam,frame)
+        if shot in (17,18):
+            from .photo_phone_transition_layers import preserve_photo_currency_layering
+            receipt['photo_phone_currency_layering']=preserve_photo_currency_layering(frame,cam)
         if scene.get('money_motion_diagnostics_json'):
             receipt['money_motion']=json.loads(scene['money_motion_diagnostics_json'])
         receipt['pending_quality_items'].append('licensed_banknote_burst_reference_motion_qa')

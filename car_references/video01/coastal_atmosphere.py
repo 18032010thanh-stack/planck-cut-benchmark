@@ -24,6 +24,66 @@ LATE_CLOUD_LUMA_BASE=[
     (1.,1.2790948)]
 
 
+def sky_glare_radiance_bound():
+    """Pure conservative bound, valid at every S16 frame and sky direction.
+
+    The time and altitude interpolants are convex, the cloud maps are clamped
+    to [0,1], and their radiance multiplier is at most 1.27 + .08 = 1.35.
+    Blender4.3.2 Fog Glow thresholds HSV Value (the largest RGB component).
+    Inverting the final display palette and then adding glare to that whole
+    bright sky double-counted its already observed broad glow in R12F.
+    """
+    from .coastal_palette import COASTAL_PALETTES
+    values=[float(channel) for palette in COASTAL_PALETTES.values()
+            for _,color in palette for channel in color]
+    if not values or any(not math.isfinite(value) or value<0 for value in values):
+        raise RuntimeError('S16 glare bound requires finite nonnegative palette RGB')
+    cloud_multiplier_upper=1.35
+    sky_value_upper=max(values)*cloud_multiplier_upper
+    # Round upward in increments of .5 scene-linear units, leaving at least
+    # .1 headroom for interpolation/float conversion. Current value10.
+    threshold=math.ceil((sky_value_upper+.1)*2.)/2.
+    return {'palette_component_upper':max(values),
+            'cloud_multiplier_upper':cloud_multiplier_upper,
+            'camera_background_strength':1.,
+            'camera_sky_value_upper':sky_value_upper,
+            'threshold_candidate':threshold,
+            'headroom_scene_linear':threshold-sky_value_upper,
+            'bound_scope':'All palette keys, all convex time/altitude interpolants, all clamped cloud masks',
+            'threshold_metric':'Blender4.3.2 HSV Value=max(R,G,B), not luminance',
+            'palette_keys':sorted(COASTAL_PALETTES)}
+
+
+def _isolate_s16_sky_glare(scene,frame,radiance_node):
+    """Change only this rebuilt S16 scene's Fog Glow threshold."""
+    if not 293.<=float(frame)<=332.:
+        raise RuntimeError('S16 sky glare isolation called outside F293--332')
+    bound=sky_glare_radiance_bound()
+    if (not radiance_node.clamp or
+            float(radiance_node.inputs['To Max'].default_value)>
+            bound['cloud_multiplier_upper']+1e-6):
+        raise RuntimeError('S16 camera cloud multiplier exceeds the audited glare bound')
+    nodes=[node for node in scene.node_tree.nodes
+           if node.bl_idname=='CompositorNodeGlare' and node.glare_type=='FOG_GLOW']
+    if len(nodes)!=1:
+        raise RuntimeError('S16 requires one inherited Fog Glow node for bounded isolation')
+    node=nodes[0]
+    protected={key:getattr(node,key) for key in ('glare_type','quality','size','mix')}
+    before=float(node.threshold)
+    node.threshold=bound['threshold_candidate']
+    if protected!={key:getattr(node,key) for key in protected}:
+        raise RuntimeError('S16 glare isolation changed a protected compositor setting')
+    return {'schema':'V01_S16_DISPLAY_PALETTE_GLARE_ISOLATION_R12',
+            'applied':True,'frame_zero_based':float(frame),'frame_scope':[293,332],
+            'node_name':node.name,'threshold_before':before,
+            'threshold_after':float(node.threshold),'protected_node_settings':protected,
+            'radiance_bound':bound,'scene_local_only':True,
+            'common_defaults_changed':False,'palette_or_cloud_texture_changed':False,
+            'solar_emission_strength_preserved':60.,
+            'basis':'R12F native low-sky ROI matches palette plus Blender4.3.2 additive Fog Glow',
+            'status':'CANDIDATE_PENDING_NATIVE_F300_F309_AND_PROTECTED_F329'}
+
+
 def solar_state(progress):
     frame=293+39*progress
     # Fit over the visible interval, then continue the same path behind the
@@ -130,6 +190,7 @@ def setup_coastal_atmosphere(common,progress):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=5.2,location=state['position'])
     disc=bpy.context.object;disc.name='S16 single observed moving solar disc';disc.visible_shadow=False
     disc.data.materials.append(common.mat('S16 warm solar emission',(1,.74,.38),1,emission=60))
+    glare_proof=_isolate_s16_sky_glare(bpy.context.scene,state['frame'],radiance)
     proof={'schema':'S16_COHERENT_SUN_SPARSE_COLOR_R12F','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'measured_centres_native_px':SOLAR_OBSERVATIONS,'fitted_native_pixel':state['solar_pixel_candidate'],
         'world_solar_position':list(state['position']),'elevation_degrees':math.degrees(state['elevation']),
@@ -145,6 +206,7 @@ def setup_coastal_atmosphere(common,progress):
         'palette_altitudes_remapped_for_fixed_new_lens_and_pitch':native_palette,
         'nishita_RNA_rotation_radians':sky.sun_rotation,
         'source_direction':list(state['source_direction']),
+        'glare_isolation':glare_proof,
         'late_cloud_failure_addressed':'Latitude-only division retained broad photographed illumination; new local detail candidate requires native QA',
         'late_cloud_asset':'Belfast Sunset Pure Sky / CC0',
         'previous_failure_removed':'neutral HDR-brightness cloud mix washing out dusk chroma',

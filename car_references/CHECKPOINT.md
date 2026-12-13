@@ -240,3 +240,28 @@ Runs49168579622(R12A) and49169402157(R12B) remain independent and are not cancel
 S02 physical Ackermann parking; fixed garage fixtures and exact-F226-anchored camera push; S13 rigid burnout, tire-history smoke depth and moon illumination; independent S17 root/paint ground repairs. Native canaries requested at F15/24/35/219/226/232/242/253/256/258/343.
 
 The workflow combines planning and asset preparation on one runner while retaining checksum verification and cache. Existing queued R12A/B/C jobs remain intact. Every scene remains unapproved until native same-frame and complete real-time motion QA; no V01 environment lock and no V02/character production begins at this checkpoint.
+
+
+## R12E–M continuing production — 14 December 2026 (Asia/Bangkok)
+
+V01 environment is still NOT PASSED. No current complete three-round QA has been certified, no V02 environment production or final actor integration has begun. Numeric fits, successful Actions and sparse images remain separate from visual/motion acceptance.
+
+| Revision | Commit | Run | Scope / evidence |
+|---|---|---:|---|
+| E | 53cba86b5f1e12f71c0412df697f2fd89f4ce9f5 | 49171571580 | Eight actual frame canaries; original clean-bumper custom-normal derivative verified. Incorrect single-paper identity is retained as a documented rejected fit. |
+| F | eacd003392f800e54ec8855c2fa7242089518d54 | 49172426522 | Six actual coastal/campus stills verified and reviewed; see V01_R12F_NATIVE_STILL_REVIEW.json. |
+| G | 33c333e0321d4af6748cdf200135451bd624a9bc | 49173772206 | Twelve of fourteen stills downloaded/verified/viewed when this checkpoint was written. Dark cabin trim improves, but sky, background, smoke/ground and debris residuals remain. Review546/558 separately when available. |
+| H | 32db8c57e7504fdb5ba210d3fb77ad794262f3d9 | 49174104829 | All623frames diagnostic requested at540×960/Cycles24 in39chunks, up to20free runners. Pinned G-era source, not later corrections. Whole motion not yet reviewed. |
+| I | 8015cc3e0c2141d348df9223d094dfea46a68fbb | 49175241161 | Scoped bridge light/facade and fixed reaction-world corrections; native pending. |
+| J | 9bb0480dd2e1a4e7101462a082fc39fa87154d17 | 49175682740 | Garage analytic-lamp specular reconciliation, preserving diffuse light and visible fixtures; native pending. |
+| K | 9477a1bb530d27e54c9d5fda41cb2f60333c022d | 49176412151 | One high-risk F52 clean-front native geometry/normal guard before wider clean-car canaries; pending. |
+| L | 4ca8d5d169e95743536e14908369728e44a441bb | 49176660609 | Mall195/210 scoped ground/sky/display appearance; native pending. |
+| M | This source-only checkpoint | None | Physical S17/S18 phone, S11 contact metadata, S16 glare isolation, actual F/G review. render_request.json intentionally unchanged; no new render is triggered. |
+
+M integrates the real20cm phone without deforming its case, removes obsolete camera-space grip points fromS17/S18, records exact native polygon normals/tangents and distinguishes the retained listing-photo camera from real handheld optical hardware. Phone visibility/required actor/contact groups now agree at356–387. The source drawing's held entry poses remain; anatomy and native motion still require QA. The383–387 graphic-layer compatibility preserves every projected note vertex and its studio-light response; actual runtime checks use whatever valid pair geometry is later integrated.
+
+M adds three nonrendering S11 floor witnesses, preserving legacyrepair_kneel and every pre-existing visible object. They indicate observed silhouette contacts, not ankle/knee joint centres or recovered pressure. Native ray-hit, actor weight, foot/sliding and drill-hand QA remain open.
+
+ActualF sky pixels expose a shader/compositor cause: scene-linear camera-sky values above the inherited FogGlow threshold receive additive glow on top of a palette already fitted to displayed source brightness. M isolates that contribution only inS16. Cloud morphology is a separate issue, being researched as persistent high filaments plus a low advecting layer; it is not solved by this threshold change.
+
+Currency pair research, higher-level cloud construction and S23 car/ground research remain excluded while active. Preserve the latest frozen modules and queued immutable runs. Download only new frame/receipt scopes; retain all valid frames and use explicit source/profile provenance before assembling a changed-scope video. Do not publish private reference frames/audio or comparison boards as runtime assets.

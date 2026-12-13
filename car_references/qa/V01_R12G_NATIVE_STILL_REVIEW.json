@@ -1,0 +1,181 @@
+{
+  "schema": "V01_R12G_ACTUAL_NATIVE_STILL_REVIEW_01",
+  "source_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+  "run_id": 49173772206,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "samples": 32,
+    "renderer": "Blender4.3.2 Cycles CPU on GitHub"
+  },
+  "reviewed_frames": [
+    {
+      "frame": 166,
+      "sha256": "8e7d3b04d98de75d6052d25c5aeedba2a7a16b8468ff0312b61615c8211f3a5a",
+      "render_seconds": 38.853,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 181,
+      "sha256": "0374c531e7fd665da82f0f4fe4fc4512ec33ae17c4e4f305c72466ff32d9c3e0",
+      "render_seconds": 39.899,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 410,
+      "sha256": "b6e56115dd288c978a056cd5c8b8a3079948b6c3fc1bfab4cd5967741c254b10",
+      "render_seconds": 87.355,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 456,
+      "sha256": "153a0afb2952ed6a5d60b19795367df9f5492f9d8ba34e66354e7b6e34fddb2e",
+      "render_seconds": 89.13,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 515,
+      "sha256": "8a69eab0d7621ae67e31f502c785a15173feffdf63d67aefadf14c795c0d6ec0",
+      "render_seconds": 93.615,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 522,
+      "sha256": "ccbfd8a6a26f3e628543c947a178eb6a5323ac52c8bbfa57f04a7f55b741bdc1",
+      "render_seconds": 103.518,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 530,
+      "sha256": "86473cac5dd59efec9ae859a3e900327ca86444d0b018ab451f339da780e9909",
+      "render_seconds": 95.615,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 534,
+      "sha256": "9f6533c87338babb35be7553e79b56ef19da752849843117a66855af899b4c9e",
+      "render_seconds": 196.685,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 560,
+      "sha256": "4375d1926262ba15dd6f4703ae835221d9d690adddcb466e015dba9f4e31634b",
+      "render_seconds": 28.096,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 578,
+      "sha256": "de368a6b3872da382c644a5a8ecee47ab7c783356dd0d0b493f8d4c331a32dc5",
+      "render_seconds": 110.436,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 606,
+      "sha256": "eef510017e38455781215b02413fe28f2ce5ce795d38207fd5a0314ed3a71789",
+      "render_seconds": 116.042,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    },
+    {
+      "frame": 622,
+      "sha256": "827c7ea296bcdaab3083d5db68658fdd5770b8a7d12b3e3c84b82f31d2aac848",
+      "render_seconds": 116.285,
+      "commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
+      "run_id": 49173772206
+    }
+  ],
+  "not_yet_reviewed_frames": [
+    546,
+    558
+  ],
+  "integrity": {
+    "artifact_digest_and_ZIP_CRC_verified": true,
+    "PNG_SHA_matches_frame_and_job_receipts": true,
+    "source_commit_run_frame_fps_resolution_samples_verified": true,
+    "beauty_seconds_of_reviewed_frames": 1115.529
+  },
+  "actual_findings": [
+    {
+      "scope": "S08",
+      "frames": [
+        166,
+        181
+      ],
+      "observed": "Warm cloud sky and coupled car approach are visible, but the native upper cloud is a broad connected orange band while source is broken wisps. Native hood/bumper specular highlights remain too broad/white; city facade proportions, spacing, road colour and tyre/model proportions retain residuals. K front model is a separate pending candidate.",
+      "retained": "Rigid vehicle/camera trajectory and native frame provenance. Still images cannot approve wheel/steer/contact motion."
+    },
+    {
+      "scope": "S19/S21",
+      "frames": [
+        410,
+        456
+      ],
+      "observed": "Inner roof/window trim now reads dark instead of the previous red strip. Matte overhead housing is present, but its smooth elliptical contour and support differ from the source. Background facade surface is too uniform and exterior lighting/detail still differ.",
+      "retained": "Preserve the corrected dark inner trim and original car geometry. Held cash is intentionally without the future actor; do not mislabel its planned hand support as an environment absence defect."
+    },
+    {
+      "scope": "S23",
+      "frames": [
+        515,
+        522,
+        530
+      ],
+      "observed": "Native wake contains irregular soft clouds from the previous tyre path. Older foreground still reads as a broad pale, low-contrast field. Source has stronger alternation between wisps and dark tyre/shadow regions; source car heading/visible side also differs, especially515.",
+      "root_cause_limit": "Existing ray audit already proves some source-readable-road witnesses have near-zero native optical depth. Grey pavement, missing tyre traces and shadows must be investigated separately from density. No new global smoke reduction is justified by these images alone.",
+      "required": "Independent rigid car/path and ground/shadow audit; actual24FPS500\u2013533 clip. Preserve coherent tyre history and reviewed young-plume support."
+    },
+    {
+      "scope": "S24preimpact",
+      "frames": [
+        534
+      ],
+      "observed": "A soft lower-left veil is visible; existing native street, main mast, palms/tree and surface colour differ. I world correction is pending and is not credited to this G image.",
+      "required": "Remaining G546/558 stills and534\u2013559 real-speed clip; final actor-volume depth remains unapproved."
+    },
+    {
+      "scope": "S24impact/debris",
+      "frames": [
+        560,
+        578,
+        606,
+        622
+      ],
+      "observed": "F560 native scattering is a broader pale/white wash than the browner source. At578 the native background has already cleared more sharply, and foreground tyre/plate orientations differ. The new fixed camera gives stable street depth but does not close world/detail/material or debris contact/orientation quality.",
+      "qualification": "Do not infer missing source objects from the region occluded by the source actor. A door shown airborne in a still is not itself proof of a bad ballistic path; landing/hedge support and the entire path need native sequence inspection.",
+      "required": "H diagnostic534\u2013622; inspect plate/tyre orientation, contact/settling and dust clearance, with I world candidate reviewed separately."
+    }
+  ],
+  "comparison_board": {
+    "name": "R12G_NATIVE_ENVIRONMENT_COMPARE.jpg",
+    "sha256": "81dac6f3ec80f6ccfdf4fbc8b3986817756fdf961fd85e5fa8d58b74d19b6261",
+    "frames": [
+      181,
+      410,
+      515,
+      530,
+      578,
+      622
+    ],
+    "private_reference_comparison_not_public_runtime_asset": true
+  },
+  "actor_absence_excluded_from_environment_scoring": true,
+  "local_blender_used": false,
+  "AI_image_used": false,
+  "reference_pixels_used_as_render_asset": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "whole_environment_pass": false,
+  "complete_QA_round_increment": 0
+}
