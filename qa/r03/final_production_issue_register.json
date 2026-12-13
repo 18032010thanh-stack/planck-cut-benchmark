@@ -157,8 +157,8 @@
       ],
       "source_run_id": 49093945263,
       "status": "OBSERVED_TIMING_DISCREPANCY_PENDING_FULL54_68_CLIP",
-      "observation": "Source lowers raised hand and shifts head/torso right at68 while native67\u201368 is nearly static; source broad grin versus smaller native speech opening. Two-eye face and connected palms remain coherent.",
-      "action": "Evaluate complete54\u201368 motion and consolidate with fullfilmQA; no isolated source patch or micro-render yet."
+      "observation": "Source lowers raised hand and shifts head/torso right at68 while native67–68 is nearly static; source broad grin versus smaller native speech opening. Two-eye face and connected palms remain coherent.",
+      "action": "Evaluate complete54–68 motion and consolidate with fullfilmQA; no isolated source patch or micro-render yet."
     },
     {
       "id": "S08-EXPRESSION-PHASE",
@@ -167,9 +167,47 @@
         152,
         153
       ],
-      "status": "REVIEW_IN_FULL_S08",
-      "observation": "Check blink/mouth phase against exact reference; current dissolve/hand layers passed targeted review.",
-      "action": "Do not infer final motionPASS from6transitionanchors."
+      "status": "SUSPECTED_BLINK_CLOSED_NO_NATIVE_DEFECT",
+      "observation": "Native hero150/151/152/153/155RGBA pixels are identical; directly decoded finished151/152 face crops show identical open eyes. Low-resolution viewing had suggested a blink; no actual blink defect exists.",
+      "action": "No blink correction. FullS08lip/acting comparison remains part of ordinary whole-film QA.",
+      "evidence": "r03_motion_review_risk04/debug_face/EYE_REGION_NATIVE_FINISH_151_152.png"
+    },
+    {
+      "id": "S01-END-GESTURE",
+      "frames": [
+        10,
+        11
+      ],
+      "source_run_id": 49093945263,
+      "status": "OBSERVED_TERMINAL_GESTURE_MISMATCH_FULL_S01_REVIEW",
+      "observation": "Source bends near elbow and withdraws hand toward torso beforeS02crossed-arms cut; actualS01 keeps near arm hanging. Whole11-frame actual clip reviewed by character specialist.",
+      "likely_root_cause": "Terminal-action simplification, grouped withS04endgesture",
+      "action": "Consolidate terminal gesture corrections afterwhole-film firstreview; preserveenvironment andpassing anatomy; no newmicroprobe."
+    },
+    {
+      "id": "S03-END-GESTURE",
+      "frames": [
+        53
+      ],
+      "source_run_id": 49093945263,
+      "status": "OBSERVED_TERMINAL_GESTURE_MISMATCH_FULL_S03_REVIEW",
+      "reported_by": "character_audit",
+      "observation": "Source final53 extends near elbow further screen-right and slightly turns head beforeS04; actual keeps prior rear-arm/head drawing. Full18frameS03 inspected; environment remains coherent.",
+      "likely_root_cause": "Terminal-action state/key simplification shared withS01/S04",
+      "action": "Include in one consolidated terminal-action correction afterfullfirstreview; preservepassing environment and preceding states."
+    },
+    {
+      "id": "S02-END-EXPRESSION",
+      "frames": [
+        33,
+        34,
+        35
+      ],
+      "source_run_id": 49093945263,
+      "status": "CONFIRMED_BY_CHARACTER_AUDIT_PENDING_ROOT_FULLCLIP_REVIEW",
+      "observation": "Source reopens weighted eyes and teeth grin33–35 after closed31–32; actual holds closed eyes and downturned closed mouth through35. Body/crossed hands coherent.",
+      "root_cause": "hero_cross24 cached eyelids and _cross_expression closed-mouth key coverage31–35",
+      "action": "Include in coherent terminal-state repair after first whole-film QA; no isolated render."
     }
   ]
 }

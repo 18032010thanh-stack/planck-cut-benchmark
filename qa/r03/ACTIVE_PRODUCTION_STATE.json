@@ -1,0 +1,89 @@
+{
+  "state": "ACTIVE_CONTINUE_TO_FINAL_NOT_COMPLETED",
+  "repo": "18032010thanh-stack/planck-cut-benchmark",
+  "branch": "dream-house-dual-20261212",
+  "current_commit": "8e69f7c0b3e824784ed55511f44cab95e5d440e1",
+  "current_tree": "52172bb22f4ab0658cd04ef2c7e8f3d3cfdd8654",
+  "current_native_source": "c00a000c0608cb7785fe958409a285f58659e25b10d4fcaff531a9f76dd827c9",
+  "target": {
+    "scenes": 23,
+    "frames": 599,
+    "fps": 24,
+    "width": 1080,
+    "height": 1920
+  },
+  "ready_run": {
+    "id": 49093945263,
+    "commit": "c7f1f11f05d5cdc1946878e73012817adbfdcb1c",
+    "native": "c73b6673df3ee8ab9752801a152e6b84a181d34b0f38283b7e5748c1d2659b93",
+    "new": 386,
+    "reuse": 81,
+    "jobs": 71,
+    "owner": "character_audit",
+    "local": "r03_ready01"
+  },
+  "full_run": {
+    "id": 49094850530,
+    "new": 132,
+    "reuse": 467,
+    "jobs": 26,
+    "new_ranges": [
+      [
+        69,
+        69
+      ],
+      [
+        185,
+        314
+      ],
+      [
+        366,
+        366
+      ]
+    ],
+    "owner": "workflow_audit",
+    "local": "r03_full01",
+    "plan_sha256": "898e552f70dfd62503511fcb65c8f7e45114892f0ec0a0316947220f7edba106",
+    "plan_status": "VERIFIED; assetpreparationqueued"
+  },
+  "known_findings": {
+    "native_only_corrections": "69 rear head, engine base185–313/366, exterior fresh arms303–305, full actor grounding312–314; actual new pictures pending",
+    "actual_new_motion_discrepancies": "Confirmed terminal action/expression group: S01F10–11withdraw-hand; S02F33–35reopen eyes/grin after correctly closed31–32; S03F53arm/headturn; S04F67–68broad grin and68hand lowering/bodyshift. Consolidated audit ongoing; no native edit/microprobe.",
+    "false_alarm_closed": "F152 blink suspicion disproved by identical nativehero150/151/152/153/155RGBA and directly decoded finished151152face crops; no blink patch",
+    "targeted_pass": "Risk04new141–161dissolve/all29aux, current highfive582–599, correctedRGBflash366; final fullfilmQAstillpending"
+  },
+  "three_full_final_reviews": "PENDING actual599finished+exact-timecomparison; previous risk-targeted reviews do not replace fullfilmQA",
+  "native_library": {
+    "path": "r03_character_library/DREAM_HOUSE_V2_R03_CHARACTER_LIBRARIES.zip",
+    "sha256": "4d754c33d3538c6ba861358bdbf63d0f8475328af48f3a35947700c67842f027",
+    "bytes": 10585930,
+    "source": "c00",
+    "scope": "23contexts,18nativecharacterlibrarieswithsource/actions/cameras/support",
+    "publication": "Publish latest after finalsourcefreeze; do not upload twice if terminal gesture fixes change art"
+  },
+  "root_helpers": [
+    "qa/r03/make_synced_video_comparison.py",
+    "qa/r03/make_full_film_review_boards.py"
+  ],
+  "must_continue": [
+    "Receive/verifyremainingnativeframes and29aux",
+    "Assemble599finishedmovieonGitHub withoriginalAAC",
+    "Createframe-exactreference/rendercomparison",
+    "Reviewgraphics thenmotion thenfullview/effects/lighting/audio",
+    "Consolidateandrepairactualmaterialfailures; rerenderonlyaffectedranges",
+    "Promoteapprovedsamevideo bytesFINAL; persistfinalvideos privately andsource/nativeart/QAonGitHub"
+  ],
+  "constraints": [
+    "Blenderpicture renderingGitHubonly",
+    "2DnativeBézier characters+3Denvironment;hiddenBsupports",
+    "NoAIimages;noC/NPR;noV1work",
+    "RootonlyremoteGitwriter; no approval prompts"
+  ],
+  "verified_collection_snapshot": {
+    "new_ready": 107,
+    "approved_reused": 81,
+    "available": 188,
+    "auxiliary": 29,
+    "visual_status": "Only explicitly reviewed scenes/anchors passed; this count is artifact verification, not globalQA."
+  }
+}

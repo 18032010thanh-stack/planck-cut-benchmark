@@ -1,0 +1,360 @@
+{
+  "status": "SCOPED_PASS_DISSOLVE_COMPOSITING_LIGHTING_NOT_FINAL_FILM",
+  "reviewer": "environment_audit",
+  "native_variant_source_sha256": "d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2",
+  "render_run_id": 49091680447,
+  "native_main_reuse": {
+    "frames": [
+      141,
+      154
+    ],
+    "source_sha256": "3a07c16e80d2eeb1827d35e294e84c25bfec0a873adffc66d371868ba07ea6cd",
+    "mode": "APPROVED_RANGE_REUSE",
+    "proof_sha256": "717eed968e5a78f7aa8430b3b92463c18a78181212f4f090b72a6adb51eb7921"
+  },
+  "finished_clip": "/workspace/scratch/231011631f2a/r03_motion_review_risk04/finished/V2_F0141_F0161_FINISHED_DIAGNOSTIC.mp4",
+  "finished_clip_sha256": "88e7913f24185da630308c04498cccfbc22e441c4bd2c3191a33116bc4b3a51b",
+  "finish_receipt": "/workspace/scratch/231011631f2a/r03_motion_review_risk04/finished/V2_F0141_F0161_FINISHED_DIAGNOSTIC.receipt.json",
+  "finish_receipt_sha256": "f7de93e5c28d2c43f4a83ac70d09957bf09df1845f6453080f5ddeb5d8c0706b",
+  "video_tool_source_ref": "sediment://file_000000004e04820b956244424c7f937a",
+  "viewed_source_frames": [
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161
+  ],
+  "fps": 24,
+  "frame_count": 21,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "duration_seconds": 0.875,
+  "audio_present": false,
+  "inspection": "All21 decoded native-time-grid frames inspected via Video Tool at24fps and540px short side, in five non-overlapping windows. Selected native/aux PNGs also inspected separately. No local Blender render.",
+  "observations": [
+    {
+      "source_frames": [
+        141,
+        149
+      ],
+      "clip_seconds": [
+        0,
+        0.3333333333333333
+      ],
+      "finding": "Hero increases opacity over intact warehouse plate; foreground face, sleeves and both complete hands retain a single aligned outline. Underlying road/warehouse visibility is confined to the intended hero fade."
+    },
+    {
+      "source_frames": [
+        150,
+        151
+      ],
+      "clip_seconds": [
+        0.375,
+        0.4166666666666667
+      ],
+      "finding": "Hero is fully opaque before the background dissolve; no background crosses the red hoodie, face or hands."
+    },
+    {
+      "source_frames": [
+        152,
+        160
+      ],
+      "clip_seconds": [
+        0.4583333333333333,
+        0.7916666666666666
+      ],
+      "finding": "Warehouse and park crossfade behind the already opaque hero. Slow plate camera continuation stays coherent; no second hero, cut-out edge, lighting pulse or visible one-frame camera jump."
+    },
+    {
+      "source_frames": [
+        161,
+        161
+      ],
+      "clip_seconds": [
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "finding": "Park resolves completely; warehouse cladding/roof/wires and old road markings have disappeared. Hero remains stable and title position/color are unchanged."
+    }
+  ],
+  "selected_raw_and_aux_visual_checks": {
+    "beauties": [
+      155,
+      156
+    ],
+    "hero_plates": [
+      141,
+      155,
+      161
+    ],
+    "clean_park": 155,
+    "warehouse_plates": [
+      155,
+      161
+    ]
+  },
+  "auxiliary_hash_verification": {
+    "count": 29,
+    "all_match_verified_index": true,
+    "images": [
+      {
+        "relative_path": "hero_plates/frame_0141.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0141.png",
+        "sha256": "0f8241c7b3ff0199f7668ede3739ecab98e426994b746a575e97310afc3880c4",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0142.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0142.png",
+        "sha256": "1261402e75236ee061f6d709d998336f32af97985cf6971faee7514dd373514f",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0143.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0143.png",
+        "sha256": "365597bf6438ffbf6fc747516f5abb76ce81aa607027b380c8e1aea184fc89a0",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0144.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0144.png",
+        "sha256": "693795cb6a9d35821c79a1a6cf353831ddbd111ec6c13cf5ab904060492f557c",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0145.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0145.png",
+        "sha256": "f04628f5e341bbcc3ec684a2c2f09cf77f0d9f27270217c9d8aa8418316dc4e5",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0146.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0146.png",
+        "sha256": "20d71807a0c52dbca3e5e4f47eb903dc00818a68292791fe9e72f92f5a2b4550",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0147.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0147.png",
+        "sha256": "c524ec2f0f1bc0c7e2b7fd80c166e200646b54816bbe61af6c6453c22958d56c",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0148.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0148.png",
+        "sha256": "1666f17834e87348fe5a0c86ad00d4a5bc81494a005358c122a37ab256fb41ac",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0149.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0149.png",
+        "sha256": "75b2378aa1ae3f99e768a2046d353ebb434d20dfbaf28a65c1746ac8028dcd4f",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0150.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0150.png",
+        "sha256": "714295720da7e81e75368ed40c0d6891a55e76ee56e5546a6c2d93d27a43888f",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0151.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0151.png",
+        "sha256": "47d0ff76354bde26b873896e79b7596672932abb2b57b5322a10d6def6664742",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0152.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0152.png",
+        "sha256": "6c5827deb2f5e77897caafe8426ece4b51e30f6f9c160d97c2274df631492322",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0153.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0153.png",
+        "sha256": "0558f845739384f036047799360c0d7b8a513b6b7eb79af6890a3af634027fb3",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0154.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0154.png",
+        "sha256": "dbfa8f1b77d9d0291869d6852de8198c67342331ce9708fe209baceac871347b",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0155.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0155.png",
+        "sha256": "444b418eea14159466fc114baea9c45725db43cbea23f1ea737b815cd21f8402",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0156.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0156.png",
+        "sha256": "3719d66f1595cd25bceec1337956f67169b584e9889dead50cd526fc61654815",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0157.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0157.png",
+        "sha256": "a1b7ef68867a7393cc4e7bb08563ef835089379e1c6d0cf815b9e3d4b03fb136",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0158.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0158.png",
+        "sha256": "d0d72c9006fd554c8cb3b686d8fcffef9b21a9d9f7f9cf6009ee0793ca347e16",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0159.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0159.png",
+        "sha256": "363f233e4ebe428cd0f3de806fc07d24b9bf698f8f3360711efdb242f39c4715",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0160.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0160.png",
+        "sha256": "d77c216a418199487b80e4341635eb4f4de0bba429107826943f91c16377125a",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "hero_plates/frame_0161.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/hero_plates/frame_0161.png",
+        "sha256": "b717bc3b4084c8ec8d22e8cfa616fba40dd4f20e46233244ddc38f516bf179c6",
+        "bytes": 1353570,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "park_plate_0155.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/park_plate_0155.png",
+        "sha256": "6778c9150b1b5fbcb61ab95fc8d606482ad4fe03d153901c3cc889ea26b6c17f",
+        "bytes": 2413519,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0155.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0155.png",
+        "sha256": "ede4cd0a8daa0738988dcb15abe4622a12a1a3a3a4e9265507bcabce246f9357",
+        "bytes": 2565695,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0156.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0156.png",
+        "sha256": "983435454bec095e2b7478ccf18a12160ff8c105a339e9bf80fd73768781dd25",
+        "bytes": 2565562,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0157.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0157.png",
+        "sha256": "f7a9c1d4c988244d69b98c8544ac0dd0a7e9292f13d8e51ce68c15924d5a23ab",
+        "bytes": 2565732,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0158.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0158.png",
+        "sha256": "4d65c0023ee2782156abfbcd889b93bcd81c047b672b94c03b10df44eeb14c45",
+        "bytes": 2565456,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0159.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0159.png",
+        "sha256": "c08bcda3efa6694a125773c2e2592da12f654d923a37766daec5e7df841a5a18",
+        "bytes": 2567464,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0160.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0160.png",
+        "sha256": "afc4f3ecccd827d51f96d54517013838c751a7656cd8d25451e409c5758e662a",
+        "bytes": 2567403,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      },
+      {
+        "relative_path": "warehouse_plates/frame_0161.png",
+        "path": "/workspace/scratch/231011631f2a/r03_risk04/dreamhouse-frames-49091680447-V2-009-1/V2/V2-009/warehouse_plates/frame_0161.png",
+        "sha256": "4b5d03137f44a30eda9c3a4bebc96b116aed538e05e554ff8a192bce7e8304e7",
+        "bytes": 2567402,
+        "artifact_id": 16666644484,
+        "job_id": "V2-009"
+      }
+    ]
+  },
+  "residuals": [
+    "Existing park/sky palette is blue-green rather than the purple-tinted source transition. Foliage arrangement, road and warehouse surface detail remain reference-fidelity differences. No new scene change recommended from this excerpt."
+  ],
+  "limits": [
+    "Silent0.875s excerpt cannot certify audio, full599-frame sequencing, or the completion of the final film.",
+    "The21 finished frames were all viewed; only the listed selected raw/aux PNGs were independently visually inspected. Hash checks are not a claim of individual visual inspection of all29 auxiliary PNGs.",
+    "Scope is compositing, environment continuity and lighting; character expression/fidelity has a separate reviewer."
+  ]
+}
