@@ -852,6 +852,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             obj['coordinate_space']='world'
             extras['owner_s10_'+anchor['role']]=obj
         receipt['pending_quality_items'].append('S10_photographic_poster_asset_and_joint_camera_pose_qa')
+    if shot in {9,10}:
+        from .mall_appearance_refinement import refine_mall_appearance
+        receipt['mall_appearance_refinement']=refine_mall_appearance(cam,frame,shot)
     if shot==8 and vehicle:
         receipt['native_motion_blur']=_s08_native_motion_blur(scene,cam,vehicle,frame)
     if shot in {19,21}:

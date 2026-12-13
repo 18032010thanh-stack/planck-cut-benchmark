@@ -1,0 +1,199 @@
+{
+  "schema": "V01_R12_MALL_APPEARANCE_PURE_VALIDATION",
+  "module_sha256": "3cc373446100873558bd081b4788aee812b74e1da181edc8851929c6ee2179a3",
+  "active_frames": [
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217
+  ],
+  "no_blender_execution": true,
+  "no_actual_native_or_reference_image_processed_locally": true,
+  "synthetic_rgba_alpha_hash_unchanged": true,
+  "idempotent_output_byte_exact": true,
+  "downstream_changed_stage_rejected": true,
+  "outside_shot_and_nonbeauty_exit_before_file_access": true,
+  "display_tone_endpoints": [
+    0.0,
+    1.0
+  ],
+  "minimum_discrete_tone_increment": 6.500349999993826e-05,
+  "vignette_range": [
+    0.49312134466629576,
+    1.0
+  ],
+  "dense_sphere_sky_gain_range_rgb": [
+    [
+      0.4678432280128839,
+      0.5230653431516894,
+      0.27002501183111116
+    ],
+    [
+      3.2,
+      3.2,
+      2.701977879546802
+    ]
+  ],
+  "paving_ramp_after": [
+    [
+      0.504,
+      0.3444,
+      0.135
+    ],
+    [
+      0.882,
+      0.5903999999999999,
+      0.23
+    ]
+  ],
+  "film_max_opacity": 0.06,
+  "film_reverse_order_state_identical": true,
+  "film_S09_observation_residual": {
+    "rows": [
+      {
+        "frame": 194,
+        "observed_column_px1080": 283,
+        "candidate_column_px1080": 279.43272,
+        "residual_px": -3.5672799999999825
+      },
+      {
+        "frame": 195,
+        "observed_column_px1080": 242,
+        "candidate_column_px1080": 241.99992,
+        "residual_px": -7.999999999697138e-05
+      },
+      {
+        "frame": 196,
+        "observed_column_px1080": 198,
+        "candidate_column_px1080": 204.56712,
+        "residual_px": 6.5671199999999885
+      },
+      {
+        "frame": 197,
+        "observed_column_px1080": 168,
+        "candidate_column_px1080": 167.13432,
+        "residual_px": -0.8656799999999976
+      },
+      {
+        "frame": 198,
+        "observed_column_px1080": 128,
+        "candidate_column_px1080": 129.70152,
+        "residual_px": 1.701519999999988
+      },
+      {
+        "frame": 199,
+        "observed_column_px1080": 94,
+        "candidate_column_px1080": 92.26871999999999,
+        "residual_px": -1.7312800000000124
+      }
+    ],
+    "rms_px": 3.2273429295732767
+  },
+  "film_S10_observation_residual": {
+    "rows": [
+      {
+        "frame": 210,
+        "observed_column_px1080": 341,
+        "candidate_column_px1080": 341.39879999999994,
+        "residual_px": 0.3987999999999374
+      },
+      {
+        "frame": 211,
+        "observed_column_px1080": 328,
+        "candidate_column_px1080": 326.7432,
+        "residual_px": -1.2567999999999984
+      },
+      {
+        "frame": 212,
+        "observed_column_px1080": 307,
+        "candidate_column_px1080": 305.80199999999996,
+        "residual_px": -1.198000000000036
+      },
+      {
+        "frame": 213,
+        "observed_column_px1080": 280,
+        "candidate_column_px1080": 278.5752,
+        "residual_px": -1.4248000000000047
+      }
+    ],
+    "rms_px": 1.1405970717128864
+  },
+  "synthetic_finishing_receipt": {
+    "schema": "V01_S09_S10_BOUNDED_APPEARANCE_R12A",
+    "frame_zero_based": 195,
+    "shot": 9,
+    "required": true,
+    "domain": "Display sRGB after native AgX beauty; before display fade and independent title",
+    "tone_formula": "c + k*c*(1-c)",
+    "tone_k": 0.35,
+    "vignette_formula": "exp(-a*nx^2-b*ny^2-c*(nx^2+ny^2)^2)",
+    "vignette_abc": [
+      0.036,
+      0.039,
+      0.158
+    ],
+    "vignette_centre": [
+      0.5,
+      0.5
+    ],
+    "film_streaks": [
+      {
+        "id": "source_observed_S09_band",
+        "centre_x": 0.224074,
+        "sigma_x": 0.0064,
+        "opacity": 0.04074074074074074,
+        "vertical_phase": 0.3
+      }
+    ],
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "input_requirement": "Fresh main-beauty PNG only; never phone auxiliary, title, mask or already finished input",
+    "alpha_preserved": true,
+    "reference_pixels_used": false,
+    "quality_pass": false,
+    "motion_pass": false,
+    "applied": true,
+    "pass_role": "main_beauty",
+    "module_sha256": "3cc373446100873558bd081b4788aee812b74e1da181edc8851929c6ee2179a3",
+    "input_sha256": "0f88c0663f2c97e0b4cc00393873c2084a4a9c41492ebaa6770e6809334308b5",
+    "output_sha256": "26b98898d9ff00062493c88f81c9718c032ccc409cf681ce22dc8e9633642b70",
+    "width": 73,
+    "height": 129,
+    "mode": "RGBA",
+    "transmission_range": [
+      0.5072513420372585,
+      1.0
+    ],
+    "film_only_min_transmission": 0.9611970729785365,
+    "alpha_sha256_before": "556e6d9c51267d28662aa6d819e4cf67bf9da2ca9021308a1c5db3dd2a2e6d91",
+    "alpha_sha256_after": "556e6d9c51267d28662aa6d819e4cf67bf9da2ca9021308a1c5db3dd2a2e6d91",
+    "idempotent_existing_output": false,
+    "status": "DISPLAY_FINISH_APPLIED_NATIVE_AND_MOTION_QA_PENDING"
+  },
+  "visual_pass": false,
+  "motion_pass": false
+}

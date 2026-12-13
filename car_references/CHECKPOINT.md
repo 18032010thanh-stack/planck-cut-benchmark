@@ -24,7 +24,7 @@
 
 The current work is still V1 environment. Missing actors and dialogue subtitles are excluded from environment image evaluation.
 
-## Active checkpoint — R12J native reviews and R12K first geometry guard
+## Active checkpoint — R12K front geometry and R12L mall appearance
 
 As of14December2026 (UTC+7), V01 environment remains NOT PASS. No current complete1080 environment, three completed environment QA rounds, V02 production, final characters or final videos exists. All following work is authorized environment correction.
 
@@ -37,7 +37,9 @@ As of14December2026 (UTC+7), V01 environment remains NOT PASS. No current comple
 - R12H source32db8c57e7504fdb5ba210d3fb77ad794262f3d9 / run49174104829: all623frames,540×960/Cycles24,39bounded chunks, up to20standard free runners. Plan has completed; render jobs are queued. This diagnostic precedes I/J/K; it is necessary for whole-timeline continuity but cannot pass later changed scopes.
 - R12I source8015cc3e0c2141d348df9223d094dfea46a68fbb / run49175241161:253/258 bridge diffuse footprint/exterior plus534/558/609 fixed-world reaction detail canaries. Camera/effect/support invariants and inferred geometry are documented. Queued, not validated.
 - R12J source9bb0480dd2e1a4e7101462a082fc39fa87154d17 / run49175682740:226/232/242 probe of analytic Area reflection contribution. Luminous meshes, glass and diffuse lighting remain; no native result yet.
-- The request in this candidate commit is R12K first native geometry gate52 only. All previous runs remain pinned to their own source and are neither cancelled nor silently relabelled current. After each sparse success, review affected connected ranges at24FPS; only a full reviewed environment can unlock V02.
+- R12K source9477a1bb530d27e54c9d5fda41cb2f60333c022d / run49176412151: first native geometry gate52 only, queued.
+- R12F actual300/309/329 retains the improved broad car/palm composition but does not pass: early sky is too white, late cloud structure is too broad/puffy, and the foreground has excessive granular contrast. A separate shader/glare/colour-domain audit is underway before another cloud patch.
+- The request in this candidate commit is R12L mall appearance195/210: bounded paving reflectance, fixed-world camera-sky correction and explicit main-beauty display finishing before the existing fade/title. One physical SUN, car/UV/materials, supports and context geometry are protected. The native driver and verifier bind the fresh beauty, appearance, fade and title by SHA; no source pixels. The six-person billboard asset remains unresolved. This is a two-frame candidate, not a quality pass. All previous runs remain pinned to their own source and are neither cancelled nor silently relabelled current. After each sparse success, review affected connected ranges at24FPS; only a full reviewed environment can unlock V02.
 
 ## Previous checkpoint — R12F coastal/campus environment candidates
 

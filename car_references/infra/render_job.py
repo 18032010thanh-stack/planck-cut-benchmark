@@ -759,6 +759,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
     if float(result.get('display_fade_factor', 1.)) < 1.:
         scene['native_snapshot_finishing'] = 'Native beauty still needs infra/display_fade.py with scene reference_display_fade_factor, then original independent title overlay'
+    mall_appearance = metadata.get('mall_appearance_refinement') or {}
+    if mall_appearance.get('applied'):
+        if transition or (occlusion_setup and occlusion_setup.get('enabled')):
+            raise RuntimeError('Mall finishing is scoped to a standalone main beauty without currency coverage')
+        scene['native_snapshot_finishing'] = 'Fresh native AgX beauty requires video01/mall_appearance_refinement.finish_mall_display, then display fade, then original independent title overlay; retain all SHA receipts'
     if transition:
         # prepare_title records its own finishing dependency; preserve the
         # wider two-shot dependency in the actual packed component as well.
@@ -807,7 +812,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                         'bundled_volume_sidecars': volume_sidecars,
                         'status': ('PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
-                        'finishing': ('Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
+                        'finishing': ('Native mall display appearance, declared display fade, then independent native title; each finishing stage has a SHA receipt'
+                                      if mall_appearance.get('applied') else 'Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
                                       if transition else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
@@ -915,6 +921,16 @@ for frame_index, frame in enumerate(config['frames']):
     else:
         native = render_native_scene(scene, result, frame, png)
         native_records = [native]
+    native_main_beauty_sha256 = sha(png)
+    mall_display_record = None
+    mall_appearance = (native.get('builder_metadata') or {}).get('mall_appearance_refinement') or {}
+    if mall_appearance.get('applied'):
+        if transition_record or native_main_beauty_sha256 != native['sha256']:
+            raise RuntimeError('Mall appearance requires its fresh, unchanged native main beauty')
+        from car_references.video01.mall_appearance_refinement import finish_mall_display
+        mall_display_record = finish_mall_display(png, frame, pass_role='main_beauty')
+        if not mall_display_record.get('applied') or mall_display_record['input_sha256'] != native_main_beauty_sha256:
+            raise RuntimeError('Mall display finish did not bind to the fresh native beauty')
     from car_references.infra.display_fade import apply_display_fade
     display_fade = float(native.get('builder_metadata', {}).get('display_fade_factor', 1.))
     if display_fade != 1. and (native.get('title_occlusion') or {}).get('enabled', False):
@@ -932,6 +948,8 @@ for frame_index, frame in enumerate(config['frames']):
               'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
               'title_composite_seconds': title_record['composite_seconds'],
               'transition': transition_record,
+              'native_main_beauty_sha256': native_main_beauty_sha256,
+              'mall_display_finishing': mall_display_record,
               'display_fade_finishing': display_fade_record,
               'transition_composite_seconds': transition_record['composite_seconds'] if transition_record else 0,
               'status': 'RENDERED_NOT_VISUALLY_REVIEWED'}
@@ -1051,6 +1069,29 @@ def main() -> None:
                 record = frame_records.get(frame)
                 if record is None or info["sha256"] != record["sha256"]:
                     raise ValueError("PNG lacks its matching Blender frame receipt")
+                appearance = (record.get('builder_metadata') or {}).get('mall_appearance_refinement') or {}
+                mall_finish = record.get('mall_display_finishing')
+                if appearance.get('applied'):
+                    active_shot = 9 if 188 <= frame <= 200 else 10 if 202 <= frame <= 217 else None
+                    module_sha = digest(ROOT / 'car_references/video01/mall_appearance_refinement.py')
+                    if (active_shot is None or appearance.get('shot') != active_shot or
+                            appearance.get('frame') != frame or appearance.get('module_sha256') != module_sha or
+                            not mall_finish or not mall_finish.get('applied') or
+                            mall_finish.get('pass_role') != 'main_beauty' or
+                            mall_finish.get('frame_zero_based') != frame or mall_finish.get('shot') != active_shot or
+                            mall_finish.get('module_sha256') != module_sha or
+                            (mall_finish.get('width'), mall_finish.get('height')) != (request['width'], request['height']) or
+                            mall_finish.get('reference_pixels_used') is not False):
+                        raise ValueError('Mall finishing lacks its matching frame/source/scope receipt')
+                    fade = record.get('display_fade_finishing') or {}
+                    if (mall_finish.get('input_sha256') != record.get('native_main_beauty_sha256') or
+                            mall_finish.get('output_sha256') != fade.get('input_sha256') or
+                            fade.get('output_sha256') != (record.get('title_overlay') or {}).get('raw_beauty_sha256') or
+                            mall_finish.get('alpha_sha256_before') != mall_finish.get('alpha_sha256_after')):
+                        raise ValueError('Mall appearance/fade/title SHA chain or alpha preservation failed')
+                    receipt.setdefault('mall_display_finishing', []).append(mall_finish)
+                elif mall_finish and mall_finish.get('applied'):
+                    raise ValueError('Mall appearance changed a frame outside its builder scope')
                 title = record.get("title_overlay")
                 if title and title.get("visible"):
                     title_path = (output / title["file"]).resolve()
