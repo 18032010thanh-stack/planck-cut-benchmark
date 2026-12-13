@@ -1,0 +1,1260 @@
+{
+  "schema": "V01_R12_S23_CONTACT_HISTORY_PURE_NUMERIC",
+  "status": "CANDIDATE_ONLY_NO_NATIVE_OR_VISUAL_PASS",
+  "module_sha256": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "callback": "Inherited S23 path, unchanged by this candidate",
+  "native_tread_measurements": {
+    "rear_left": {
+      "native_axial_band_m": [
+        0.614313006401062,
+        0.8471482992172241
+      ],
+      "native_width_m": 0.2328352928161621,
+      "native_axial_midpoint_m": 0.7307306528091431,
+      "native_radius_m": 0.32033199071884155,
+      "configured_contact_x_error_m": 1.1920928955078125e-07,
+      "configured_width_error_m": 2.384185791015625e-07
+    },
+    "rear_right": {
+      "native_axial_band_m": [
+        -0.8507623672485352,
+        -0.6179270148277283
+      ],
+      "native_width_m": 0.23283535242080688,
+      "native_axial_midpoint_m": -0.7343446910381317,
+      "native_radius_m": 0.32033199071884155,
+      "configured_contact_x_error_m": 1.1920928955078125e-07,
+      "configured_width_error_m": 3.5762786865234375e-07
+    }
+  },
+  "complete_history_prefix_invariance": {
+    "vertex_max_error_m": 0.0,
+    "uv_max_error": 0.0,
+    "face_prefix_changes": 0
+  },
+  "minimum_triangle_normal_z": 1.0,
+  "arc_length_check": {
+    "rear_left": {
+      "fine_step_frames": 0.015625,
+      "fine_distance_m": 33.57132910391145,
+      "fixed_lattice_distance_error_m": 0.0007043489473304021
+    },
+    "rear_right": {
+      "fine_step_frames": 0.015625,
+      "fine_distance_m": 35.1906914805678,
+      "fixed_lattice_distance_error_m": 0.0007793980150196944
+    }
+  },
+  "legacy_reapproximation_and_texture_drift": [
+    {
+      "wheel": "rear_left",
+      "witness_birth_frame": 504.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            1.2592822167574849,
+            -0.38829419022228695,
+            0.008
+          ],
+          "normalized_v": 0.09530669260180505
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            1.2590102408606985,
+            -0.3868112040030335,
+            0.008
+          ],
+          "normalized_v": 0.05808593144166095
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            1.2321708978513424,
+            -0.4284641154432527,
+            0.008
+          ],
+          "normalized_v": 0.036035332536730254
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            1.2542413639747982,
+            -0.39349823469912043,
+            0.008
+          ],
+          "normalized_v": 0.03208406523761776
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.04955113888318427,
+      "normalized_uv_change": 0.0632226273641873
+    },
+    {
+      "wheel": "rear_left",
+      "witness_birth_frame": 508.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            0.7524185933936931,
+            -2.8906535229769297,
+            0.008
+          ],
+          "normalized_v": 0.32515464919284887
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            0.7504193649226094,
+            -2.8926476178016967,
+            0.008
+          ],
+          "normalized_v": 0.19826031231411315
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            0.7507763113385256,
+            -2.8887603542677116,
+            0.008
+          ],
+          "normalized_v": 0.1186577987019701
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            0.7475041979936244,
+            -2.896072331813983,
+            0.008
+          ],
+          "normalized_v": 0.10891942840572043
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.008010726644884331,
+      "normalized_uv_change": 0.21623522078712842
+    },
+    {
+      "wheel": "rear_left",
+      "witness_birth_frame": 512.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            -0.48380566951698617,
+            -6.203967663517157,
+            0.008
+          ],
+          "normalized_v": 0.6413489102195901
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            -0.5016348376793136,
+            -6.226906118673024,
+            0.008
+          ],
+          "normalized_v": 0.39251607841468217
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            -0.49933229452385364,
+            -6.220558842441544,
+            0.008
+          ],
+          "normalized_v": 0.2351278967474413
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            -0.5239356548087626,
+            -6.246913115012562,
+            0.008
+          ],
+          "normalized_v": 0.21639868237172327
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.058776930199376534,
+      "normalized_uv_change": 0.4249502278478668
+    },
+    {
+      "wheel": "rear_right",
+      "witness_birth_frame": 504.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            -0.1640405464206866,
+            0.013456782524933382,
+            0.008
+          ],
+          "normalized_v": 0.0833237386115523
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            -0.16453148949264088,
+            0.014346202545456078,
+            0.008
+          ],
+          "normalized_v": 0.04270893833131258
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            -0.18612622381652558,
+            -0.020579457407048043,
+            0.008
+          ],
+          "normalized_v": 0.025171027692470357
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            -0.16829922626916016,
+            0.008422282310822836,
+            0.008
+          ],
+          "normalized_v": 0.0225758478527428
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.041062565356259885,
+      "normalized_uv_change": 0.0607478907588095
+    },
+    {
+      "wheel": "rear_right",
+      "witness_birth_frame": 508.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            -0.35342934853173935,
+            -1.90758643300379,
+            0.008
+          ],
+          "normalized_v": 0.29017398195861066
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            -0.3556273729546149,
+            -1.9120851145957265,
+            0.008
+          ],
+          "normalized_v": 0.14870185461827418
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            -0.35578548679568556,
+            -1.9159779420663956,
+            0.008
+          ],
+          "normalized_v": 0.08496884900506906
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            -0.35841512884250604,
+            -1.9168736886431623,
+            0.008
+          ],
+          "normalized_v": 0.07817721560530395
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.010540926079727666,
+      "normalized_uv_change": 0.21199676635330672
+    },
+    {
+      "wheel": "rear_right",
+      "witness_birth_frame": 512.0,
+      "samples": [
+        {
+          "current_frame": 515,
+          "world_m": [
+            -1.1207686346539256,
+            -4.870143793771383,
+            0.008
+          ],
+          "normalized_v": 0.614628029626868
+        },
+        {
+          "current_frame": 522,
+          "world_m": [
+            -1.1299403104143517,
+            -4.892112184026093,
+            0.008
+          ],
+          "normalized_v": 0.3159820528978785
+        },
+        {
+          "current_frame": 530,
+          "world_m": [
+            -1.1310018334542307,
+            -4.886896147775759,
+            0.008
+          ],
+          "normalized_v": 0.18044072373342307
+        },
+        {
+          "current_frame": 533,
+          "world_m": [
+            -1.1456984143025497,
+            -4.91401979333881,
+            0.008
+          ],
+          "normalized_v": 0.1667755561039501
+        }
+      ],
+      "maximum_world_reapproximation_drift_m": 0.050463821212526114,
+      "normalized_uv_change": 0.4478524735229179
+    }
+  ],
+  "frame_rows": [
+    {
+      "frame": 500,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 0.0,
+          "sample_count": 1,
+          "slip_degrees_at_frame": 33.1956446000548,
+          "longitudinal_speed_m_per_s": 5.136804186818511,
+          "lateral_speed_m_per_s": 3.3608728081060235,
+          "width_m_range": [
+            0.23863772446347342,
+            0.23863772446347342
+          ]
+        },
+        "rear_right": {
+          "distance_m": 0.0,
+          "sample_count": 1,
+          "slip_degrees_at_frame": 50.831634714308365,
+          "longitudinal_speed_m_per_s": 2.7380388713539516,
+          "lateral_speed_m_per_s": 3.360954386932386,
+          "width_m_range": [
+            0.2090823604794146,
+            0.2090823604794146
+          ]
+        }
+      }
+    },
+    {
+      "frame": 501,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 0.24615129057283708,
+          "sample_count": 9,
+          "slip_degrees_at_frame": 41.57074988439026,
+          "longitudinal_speed_m_per_s": 4.312714072558881,
+          "lateral_speed_m_per_s": 3.8250713174595514,
+          "width_m_range": [
+            0.2272760532247285,
+            0.23863772446347342
+          ]
+        },
+        "rear_right": {
+          "distance_m": 0.18073216625968958,
+          "sample_count": 9,
+          "slip_degrees_at_frame": 61.2253495354924,
+          "longitudinal_speed_m_per_s": 2.100647350042361,
+          "lateral_speed_m_per_s": 3.825071090139615,
+          "width_m_range": [
+            0.1822004105326539,
+            0.2090823604794146
+          ]
+        }
+      }
+    },
+    {
+      "frame": 502,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 0.4872140705738048,
+          "sample_count": 17,
+          "slip_degrees_at_frame": 42.61937005960807,
+          "longitudinal_speed_m_per_s": 4.335028382487162,
+          "lateral_speed_m_per_s": 3.9889685513888593,
+          "width_m_range": [
+            0.2246614762983464,
+            0.23863772446347342
+          ]
+        },
+        "rear_right": {
+          "distance_m": 0.365017809755762,
+          "sample_count": 17,
+          "slip_degrees_at_frame": 62.39763339982785,
+          "longitudinal_speed_m_per_s": 2.085592045686306,
+          "lateral_speed_m_per_s": 3.988968327399108,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2090823604794146
+          ]
+        }
+      }
+    },
+    {
+      "frame": 503,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 0.7455056790690691,
+          "sample_count": 25,
+          "slip_degrees_at_frame": 37.36031521672128,
+          "longitudinal_speed_m_per_s": 5.271600519650447,
+          "lateral_speed_m_per_s": 4.024660379651474,
+          "width_m_range": [
+            0.2246614762983464,
+            0.23863772446347342
+          ]
+        },
+        "rear_right": {
+          "distance_m": 0.559060262911072,
+          "sample_count": 25,
+          "slip_degrees_at_frame": 55.55316875539813,
+          "longitudinal_speed_m_per_s": 2.7605768829384205,
+          "lateral_speed_m_per_s": 4.024660137621799,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2090823604794146
+          ]
+        }
+      }
+    },
+    {
+      "frame": 504,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 1.052620447669207,
+          "sample_count": 33,
+          "slip_degrees_at_frame": 30.0077231005174,
+          "longitudinal_speed_m_per_s": 7.177107756855255,
+          "lateral_speed_m_per_s": 4.1449950994333875,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24163471624477093
+          ]
+        },
+        "rear_right": {
+          "distance_m": 0.7804193621274805,
+          "sample_count": 33,
+          "slip_degrees_at_frame": 44.75809297507463,
+          "longitudinal_speed_m_per_s": 4.180144394910386,
+          "lateral_speed_m_per_s": 4.1449948316063026,
+          "width_m_range": [
+            0.17697970723351375,
+            0.22166205557956314
+          ]
+        }
+      }
+    },
+    {
+      "frame": 505,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 1.4997392797732882,
+          "sample_count": 41,
+          "slip_degrees_at_frame": 15.06117211956828,
+          "longitudinal_speed_m_per_s": 12.674679936562967,
+          "lateral_speed_m_per_s": 3.4106781604264182,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619088747039003
+          ]
+        },
+        "rear_right": {
+          "distance_m": 1.0956678991259565,
+          "sample_count": 41,
+          "slip_degrees_at_frame": 21.22780419434645,
+          "longitudinal_speed_m_per_s": 8.780611671992899,
+          "lateral_speed_m_per_s": 3.410677800795665,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2460028791195716
+          ]
+        }
+      }
+    },
+    {
+      "frame": 506,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 2.128956187250823,
+          "sample_count": 49,
+          "slip_degrees_at_frame": 14.698894698173829,
+          "longitudinal_speed_m_per_s": 16.2363937384527,
+          "lateral_speed_m_per_s": 4.25920338422839,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619088747039003
+          ]
+        },
+        "rear_right": {
+          "distance_m": 1.5595768688238296,
+          "sample_count": 49,
+          "slip_degrees_at_frame": 19.65526168346814,
+          "longitudinal_speed_m_per_s": 11.924823623619364,
+          "lateral_speed_m_per_s": 4.259202956627689,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 507,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 2.8708860437954122,
+          "sample_count": 57,
+          "slip_degrees_at_frame": 18.937053211897314,
+          "longitudinal_speed_m_per_s": 17.466183654968127,
+          "lateral_speed_m_per_s": 5.992633529262863,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 2.1313226880780447,
+          "sample_count": 57,
+          "slip_degrees_at_frame": 24.389947593618803,
+          "longitudinal_speed_m_per_s": 13.216849597791624,
+          "lateral_speed_m_per_s": 5.9926330788456985,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 508,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 3.6360841211763137,
+          "sample_count": 65,
+          "slip_degrees_at_frame": 25.380534834499873,
+          "longitudinal_speed_m_per_s": 16.146976639429603,
+          "lateral_speed_m_per_s": 7.660426831979812,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 2.7444886053919335,
+          "sample_count": 65,
+          "slip_degrees_at_frame": 31.625277576310637,
+          "longitudinal_speed_m_per_s": 12.439545146017469,
+          "lateral_speed_m_per_s": 7.660426421236758,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 509,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 4.40491221172539,
+          "sample_count": 73,
+          "slip_degrees_at_frame": 29.522551174486647,
+          "longitudinal_speed_m_per_s": 16.6178067086105,
+          "lateral_speed_m_per_s": 9.410538883563866,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 3.3873157598562083,
+          "sample_count": 73,
+          "slip_degrees_at_frame": 35.34885039890029,
+          "longitudinal_speed_m_per_s": 13.266981049396868,
+          "lateral_speed_m_per_s": 9.410538532455694,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 510,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 5.233525306151477,
+          "sample_count": 81,
+          "slip_degrees_at_frame": 32.92965224013739,
+          "longitudinal_speed_m_per_s": 17.419969666553598,
+          "lateral_speed_m_per_s": 11.282276479791772,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 4.102343173725133,
+          "sample_count": 81,
+          "slip_degrees_at_frame": 38.57489258061244,
+          "longitudinal_speed_m_per_s": 14.145772277522783,
+          "lateral_speed_m_per_s": 11.282276149747508,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 511,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 6.141449390427191,
+          "sample_count": 89,
+          "slip_degrees_at_frame": 36.038270862027176,
+          "longitudinal_speed_m_per_s": 18.530097413725443,
+          "lateral_speed_m_per_s": 13.481823722024075,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 4.899106307324,
+          "sample_count": 89,
+          "slip_degrees_at_frame": 41.849092997646075,
+          "longitudinal_speed_m_per_s": 15.052622006164558,
+          "lateral_speed_m_per_s": 13.481823385317666,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 512,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 7.151062803521427,
+          "sample_count": 97,
+          "slip_degrees_at_frame": 39.32189400017545,
+          "longitudinal_speed_m_per_s": 19.841297562242794,
+          "lateral_speed_m_per_s": 16.25257890050051,
+          "width_m_range": [
+            0.2246614762983464,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 5.791844867769348,
+          "sample_count": 97,
+          "slip_degrees_at_frame": 45.66461572225429,
+          "longitudinal_speed_m_per_s": 15.879834504514776,
+          "lateral_speed_m_per_s": 16.252578623230043,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 513,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 8.406950652467675,
+          "sample_count": 105,
+          "slip_degrees_at_frame": 44.26952143123346,
+          "longitudinal_speed_m_per_s": 24.009011137414085,
+          "lateral_speed_m_per_s": 23.404491493920666,
+          "width_m_range": [
+            0.22256759440608875,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 6.893013731033699,
+          "sample_count": 105,
+          "slip_degrees_at_frame": 52.54466894641632,
+          "longitudinal_speed_m_per_s": 17.9299247914571,
+          "lateral_speed_m_per_s": 23.404490910182016,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 514,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 9.849564512635022,
+          "sample_count": 113,
+          "slip_degrees_at_frame": 48.707452011732954,
+          "longitudinal_speed_m_per_s": 22.794416152046832,
+          "lateral_speed_m_per_s": 25.953146393232267,
+          "width_m_range": [
+            0.2137567698818004,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 8.184084144895799,
+          "sample_count": 113,
+          "slip_degrees_at_frame": 55.203507990916656,
+          "longitudinal_speed_m_per_s": 18.035549682334096,
+          "lateral_speed_m_per_s": 25.953145703572922,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 515,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 11.187834418207744,
+          "sample_count": 121,
+          "slip_degrees_at_frame": 46.94027336190001,
+          "longitudinal_speed_m_per_s": 19.49636187362395,
+          "lateral_speed_m_per_s": 20.86364214606471,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 9.4528362420906,
+          "sample_count": 121,
+          "slip_degrees_at_frame": 46.94121635260501,
+          "longitudinal_speed_m_per_s": 19.495718655006243,
+          "lateral_speed_m_per_s": 20.86364214592329,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 516,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 12.375472073134837,
+          "sample_count": 129,
+          "slip_degrees_at_frame": 32.74846056110507,
+          "longitudinal_speed_m_per_s": 23.88169179902591,
+          "lateral_speed_m_per_s": 15.360313223567225,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 10.697722297761041,
+          "sample_count": 129,
+          "slip_degrees_at_frame": 29.598348577398156,
+          "longitudinal_speed_m_per_s": 27.04085662602975,
+          "lateral_speed_m_per_s": 15.360313653267857,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 517,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 13.53581445003979,
+          "sample_count": 137,
+          "slip_degrees_at_frame": 23.474506958564934,
+          "longitudinal_speed_m_per_s": 24.74996708105741,
+          "lateral_speed_m_per_s": 10.748500325675524,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 12.012740928711182,
+          "sample_count": 137,
+          "slip_degrees_at_frame": 19.971337164309972,
+          "longitudinal_speed_m_per_s": 29.5772931892601,
+          "lateral_speed_m_per_s": 10.748500879961579,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461945117512406
+          ]
+        }
+      }
+    },
+    {
+      "frame": 518,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 14.596500642527147,
+          "sample_count": 145,
+          "slip_degrees_at_frame": 23.676981405614576,
+          "longitudinal_speed_m_per_s": 21.683339320610948,
+          "lateral_speed_m_per_s": 9.50793242780701,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 13.270091262193617,
+          "sample_count": 145,
+          "slip_degrees_at_frame": 19.608448668990867,
+          "longitudinal_speed_m_per_s": 26.688923986648813,
+          "lateral_speed_m_per_s": 9.507933053184495,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 519,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 15.551624569565641,
+          "sample_count": 153,
+          "slip_degrees_at_frame": 2.7195888407512006,
+          "longitudinal_speed_m_per_s": 22.47221881619157,
+          "lateral_speed_m_per_s": 1.067463170172891,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 14.496873237283681,
+          "sample_count": 153,
+          "slip_degrees_at_frame": 2.0008624097292262,
+          "longitudinal_speed_m_per_s": 30.554990713366543,
+          "lateral_speed_m_per_s": 1.0674642589454137,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 520,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 16.488427549398182,
+          "sample_count": 161,
+          "slip_degrees_at_frame": -13.705659441389322,
+          "longitudinal_speed_m_per_s": 21.90369831009714,
+          "lateral_speed_m_per_s": -5.341838267821389,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 15.805742003936967,
+          "sample_count": 161,
+          "slip_degrees_at_frame": -9.609935033774692,
+          "longitudinal_speed_m_per_s": 31.54956707000143,
+          "lateral_speed_m_per_s": -5.341837176340334,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 521,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 17.42972458954732,
+          "sample_count": 169,
+          "slip_degrees_at_frame": -20.02598983725264,
+          "longitudinal_speed_m_per_s": 21.247898553148406,
+          "lateral_speed_m_per_s": -7.744519455846733,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619535095289127
+          ]
+        },
+        "rear_right": {
+          "distance_m": 17.141194435298914,
+          "sample_count": 169,
+          "slip_degrees_at_frame": -14.052102580567809,
+          "longitudinal_speed_m_per_s": 30.94167279182298,
+          "lateral_speed_m_per_s": -7.744518567824937,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 522,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 18.38286967906093,
+          "sample_count": 177,
+          "slip_degrees_at_frame": -12.833862360997234,
+          "longitudinal_speed_m_per_s": 22.932078092491388,
+          "lateral_speed_m_per_s": -5.224294884196644,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 18.459940517394703,
+          "sample_count": 177,
+          "slip_degrees_at_frame": -9.51789034719022,
+          "longitudinal_speed_m_per_s": 31.159378902922846,
+          "lateral_speed_m_per_s": -5.22429411764433,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 523,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 19.485378018009122,
+          "sample_count": 185,
+          "slip_degrees_at_frame": -23.69770126982024,
+          "longitudinal_speed_m_per_s": 26.821895725310693,
+          "lateral_speed_m_per_s": -11.77270561349153,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 19.90608998886625,
+          "sample_count": 185,
+          "slip_degrees_at_frame": -18.289577228995253,
+          "longitudinal_speed_m_per_s": 35.61910437625666,
+          "lateral_speed_m_per_s": -11.77270470417956,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 524,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 20.808813598734535,
+          "sample_count": 193,
+          "slip_degrees_at_frame": -33.92760267891562,
+          "longitudinal_speed_m_per_s": 28.195855075699154,
+          "lateral_speed_m_per_s": -18.966551879195556,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 21.55593985139594,
+          "sample_count": 193,
+          "slip_degrees_at_frame": -27.358216159321117,
+          "longitudinal_speed_m_per_s": 36.65558861083103,
+          "lateral_speed_m_per_s": -18.96655111404055,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 525,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 22.29087305062069,
+          "sample_count": 201,
+          "slip_degrees_at_frame": -41.968515228649075,
+          "longitudinal_speed_m_per_s": 27.353757074337913,
+          "lateral_speed_m_per_s": -24.602229469568044,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 23.30910035217028,
+          "sample_count": 201,
+          "slip_degrees_at_frame": -35.43980060185435,
+          "longitudinal_speed_m_per_s": 34.56782015717271,
+          "lateral_speed_m_per_s": -24.602228910227073,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 526,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 23.84148776534119,
+          "sample_count": 209,
+          "slip_degrees_at_frame": -46.31405002452374,
+          "longitudinal_speed_m_per_s": 25.718518703181058,
+          "lateral_speed_m_per_s": -26.926108614854698,
+          "width_m_range": [
+            0.21264213648752653,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 25.054102610076995,
+          "sample_count": 209,
+          "slip_degrees_at_frame": -41.17966399966282,
+          "longitudinal_speed_m_per_s": 30.77948151216263,
+          "lateral_speed_m_per_s": -26.926108177630766,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 527,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 25.635587325972725,
+          "sample_count": 217,
+          "slip_degrees_at_frame": -50.72071750156103,
+          "longitudinal_speed_m_per_s": 29.94294264646691,
+          "lateral_speed_m_per_s": -36.61012764705431,
+          "width_m_range": [
+            0.2093336448909724,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 26.99739555995617,
+          "sample_count": 217,
+          "slip_degrees_at_frame": -46.25698027032456,
+          "longitudinal_speed_m_per_s": 35.038025914705486,
+          "lateral_speed_m_per_s": -36.6101271567208,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 528,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 27.646363545828063,
+          "sample_count": 225,
+          "slip_degrees_at_frame": -55.43354228544767,
+          "longitudinal_speed_m_per_s": 26.97757870335265,
+          "lateral_speed_m_per_s": -39.15524780967273,
+          "width_m_range": [
+            0.19797919982659162,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 29.133134777571605,
+          "sample_count": 225,
+          "slip_degrees_at_frame": -51.38945638090573,
+          "longitudinal_speed_m_per_s": 31.26902224806304,
+          "lateral_speed_m_per_s": -39.15524744784713,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 529,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 29.457248332688483,
+          "sample_count": 233,
+          "slip_degrees_at_frame": -56.9648288208935,
+          "longitudinal_speed_m_per_s": 20.54453002696459,
+          "lateral_speed_m_per_s": -31.59332705294445,
+          "width_m_range": [
+            0.1935594339990903,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 31.029271951078073,
+          "sample_count": 233,
+          "slip_degrees_at_frame": -53.71625607059844,
+          "longitudinal_speed_m_per_s": 23.193808136468284,
+          "lateral_speed_m_per_s": -31.593326861146146,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 530,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 30.651391002524967,
+          "sample_count": 241,
+          "slip_degrees_at_frame": -45.27881595611662,
+          "longitudinal_speed_m_per_s": 12.818153861313222,
+          "lateral_speed_m_per_s": -12.94351775129695,
+          "width_m_range": [
+            0.1935594339990903,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 32.259912327808955,
+          "sample_count": 241,
+          "slip_degrees_at_frame": -44.902952117568034,
+          "longitudinal_speed_m_per_s": 12.98743976729989,
+          "lateral_speed_m_per_s": -12.943517737731206,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 531,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 31.48058199790135,
+          "sample_count": 249,
+          "slip_degrees_at_frame": -3.357172826935297,
+          "longitudinal_speed_m_per_s": 22.795863126165823,
+          "lateral_speed_m_per_s": -1.337225088680345,
+          "width_m_range": [
+            0.1935594339990903,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 33.093810953515394,
+          "sample_count": 249,
+          "slip_degrees_at_frame": -3.343964293480725,
+          "longitudinal_speed_m_per_s": 22.886111790773416,
+          "lateral_speed_m_per_s": -1.3372250796350702,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 532,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 32.52560072304308,
+          "sample_count": 257,
+          "slip_degrees_at_frame": 5.444583514051256,
+          "longitudinal_speed_m_per_s": 26.14412024811751,
+          "lateral_speed_m_per_s": 2.4918737797888557,
+          "width_m_range": [
+            0.1935594339990903,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 34.14185881610846,
+          "sample_count": 257,
+          "slip_degrees_at_frame": 5.431339521899817,
+          "longitudinal_speed_m_per_s": 26.208256099391864,
+          "lateral_speed_m_per_s": 2.4918737863134037,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    },
+    {
+      "frame": 533,
+      "wheels": {
+        "rear_left": {
+          "distance_m": 33.57062475496412,
+          "sample_count": 265,
+          "slip_degrees_at_frame": -3.5847587520207336,
+          "longitudinal_speed_m_per_s": 22.793804419467666,
+          "lateral_speed_m_per_s": -1.42797734283881,
+          "width_m_range": [
+            0.1935594339990903,
+            0.24619537215778634
+          ]
+        },
+        "rear_right": {
+          "distance_m": 35.18991208255278,
+          "sample_count": 265,
+          "slip_degrees_at_frame": -3.5706623870819505,
+          "longitudinal_speed_m_per_s": 22.884026971215924,
+          "lateral_speed_m_per_s": -1.427977449397785,
+          "width_m_range": [
+            0.17697970723351375,
+            0.2461952836173121
+          ]
+        }
+      }
+    }
+  ],
+  "preserved": [
+    "Car path and dimensions",
+    "Intentional tyre slip",
+    "Wheel spin",
+    "Camera",
+    "Smoke",
+    "Daylight",
+    "Curb and asphalt material",
+    "S19\u201322"
+  ],
+  "requires_GitHub": [
+    "Original tire-low native mesh guard",
+    "Rear pivot/radius and root callback equivalence",
+    "Native road BVH contact for every history sample",
+    "No existing object changed",
+    "Actual F508/F515/F522/F530 images",
+    "Full F500\u2013533 24FPS motion comparison"
+  ],
+  "limitations": [
+    "The80mm loaded tyre footprint length is a physical inference, not a recovered author value.",
+    "The unchanged legacy motion has large intentional drift plus possible pose errors; this audit does not approve its kinematics.",
+    "Alpha, road darkness and overlapping drift tracks need native image QA; numeric persistence is not a visual similarity score.",
+    "No local Blender execution/render was used."
+  ]
+}

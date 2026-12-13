@@ -37,17 +37,29 @@ def main():
     if request.get('audit_mode') != 'BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER':
         raise RuntimeError('Explicit construction-only request required')
     frames = request['frames']
-    if frames != [52, 226, 300, 356, 383, 387, 390]:
-        raise RuntimeError('This audit request must match its reviewed seven native guards')
+    recovery = request.get('recovery_of')
+    expected_frames = [52, 226, 300, 356, 383, 387, 390]
+    if recovery:
+        if (recovery.get('run_id') != 49179572027 or
+                recovery.get('git_sha') != '5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c' or
+                recovery.get('retained_verified_frames') != [226]):
+            raise RuntimeError('Native recovery must identify its exact preserved independent scope')
+        retained = root/'car_references/qa/native_r12n/native_F000226.json'
+        if hashlib.sha256(retained.read_bytes()).hexdigest() != recovery['retained_receipt_sha256']:
+            raise RuntimeError('Previously verified garage receipt differs')
+        expected_frames = [52, 300, 356, 383, 387, 390]
+    if frames != expected_frames:
+        raise RuntimeError('This audit request must match the reviewed failed/blocked native scopes')
     for name, digest in plan['source_hashes'].items():
         if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
             raise RuntimeError('Audited source changed after planning: '+name)
     from car_references.video01.environment import build_scene
     output = root/'car_native_audit/receipts'
-    summary = {'schema': 'V01_R12N_NATIVE_CONSTRUCTION_AUDIT_01',
+    summary = {'schema': 'V01_NATIVE_CONSTRUCTION_AUDIT_02',
                'git_sha': commit, 'run_id': os.environ['GITHUB_RUN_ID'],
                'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'plan_id': plan['plan_id'],
                'blender_version': bpy.app.version_string,
+               'request_id': request['request_id'], 'recovery_of': recovery,
                'frames': [], 'beauty_render_count': 0, 'auxiliary_render_count': 0,
                'saved_scene_reopen_checked': False, 'visual_pass': False,
                'motion_pass': False, 'environment_pass': False,

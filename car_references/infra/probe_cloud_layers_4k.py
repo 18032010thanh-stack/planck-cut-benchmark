@@ -23,6 +23,21 @@ def main():
         raise RuntimeError('This bounded acquisition probe is scheduled on GitHub')
     root = Path(__file__).resolve().parents[2]
     request = json.loads((root/'car_references/native_audit_request.json').read_text())
+    if request.get('asset_probe') == 'retain_verified_R12N_cloud_layers_4k':
+        source = root/'car_references/qa/native_r12n/cloud_layers_4k_receipt.json'
+        receipt = json.loads(source.read_text())
+        if (receipt['run_id'] != '49179572027' or receipt['official_bytes'] != EXPECTED_BYTES or
+                receipt['official_MD5'] != EXPECTED_MD5 or receipt['measured_sha256'] !=
+                '1c2433a73ea245e376f0f57471938c3f2a713c3a6101ef962fa6022389ee7e6f'):
+            raise RuntimeError('Retained previously verified asset identity differs')
+        folder=root/'car_native_audit/assets';folder.mkdir(parents=True,exist_ok=True)
+        (folder/'retained_asset_evidence.json').write_text(json.dumps({
+            'status':'PREVIOUS_GITHUB_ASSET_VERIFICATION_RETAINED_NO_REDUNDANT_DOWNLOAD',
+            'source_receipt_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+            'source_receipt':receipt,'current_run_id':os.environ['GITHUB_RUN_ID'],
+            'downloaded_in_current_run':False},indent=2)+'\n')
+        print('Retained exact verified CloudLayers4K evidence; no second asset download')
+        return
     if request.get('asset_probe') != 'cloud_layers_4k_official_CC0':
         raise RuntimeError('No explicit matching asset-resolution request')
     folder = root/'car_native_audit/assets';folder.mkdir(parents=True, exist_ok=True)

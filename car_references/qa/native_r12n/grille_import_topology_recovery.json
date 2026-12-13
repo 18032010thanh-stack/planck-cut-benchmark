@@ -1,0 +1,72 @@
+{
+  "schema": "PINNED_GLB_GRILLE_UNIQUE_TOPOLOGY_BLENDER432",
+  "source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_vertices": 19984,
+  "source_raw_triangles": 16128,
+  "source_unique_triangles": 16124,
+  "four_duplicate_source_pairs": [
+    {
+      "first_source_face": 15278,
+      "duplicate_source_face": 15279,
+      "vertex_ids": [
+        18929,
+        18930,
+        18931
+      ]
+    },
+    {
+      "first_source_face": 15294,
+      "duplicate_source_face": 15295,
+      "vertex_ids": [
+        18968,
+        18969,
+        18970
+      ]
+    },
+    {
+      "first_source_face": 15396,
+      "duplicate_source_face": 15397,
+      "vertex_ids": [
+        18948,
+        18950,
+        19129
+      ]
+    },
+    {
+      "first_source_face": 15996,
+      "duplicate_source_face": 15997,
+      "vertex_ids": [
+        19705,
+        19706,
+        19877
+      ]
+    }
+  ],
+  "duplicates_outside_replaced_region": true,
+  "source_unique_topology_sha256": "5f63f2b69465a57ce4db110eed68660eb7fe20a6a1d95f57d6bef85cd4d474b1",
+  "importer_source": "https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/io_scene_gltf2/blender/imp/mesh.py",
+  "validation_source": "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/mesh_validate.cc",
+  "production_module_sha256": "1ec7977d3f6f563162abd5963753fc757c13518b399a7f202315f5502b3be315",
+  "native_status": "RECOVERY_NATIVE_GUARD_PENDING",
+  "failure_evidence": {
+    "run_id": 49179572027,
+    "git_sha": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+    "retained_verified_frames": [
+      226
+    ],
+    "retained_receipt_sha256": "245030f79e87a0c9639dc83ada9211d395e95ba9068d92335ba2baa62371b89b",
+    "failed_frames": [
+      52
+    ],
+    "blocked_frames": [
+      300,
+      356,
+      383,
+      387,
+      390
+    ],
+    "cause": "Raw GLB grille contains4duplicate triangles outside central mouth; Blender432 importer validates them away. Exact unique topology/vertices/winding now checked."
+  },
+  "preservation": "Original native mesh data remains intact. GN evaluation only removes the intended5644central faces; all surviving normals/UV/geometry still guarded.",
+  "visual_pass": false
+}

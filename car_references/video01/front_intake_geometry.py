@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -492,14 +493,93 @@ def _select_grille(vehicle):
     obj = matches[0]
     to_car = root.matrix_world.inverted() @ obj.matrix_world
     points = [to_car @ v.co for v in obj.data.vertices]
+    source_points, source_faces, import_contract = grille_import_topology_contract()
+    actual_counts = {'vertices':len(obj.data.vertices), 'faces':len(obj.data.polygons)}
+    if actual_counts != {'vertices':19984, 'faces':16124}:
+        raise RuntimeError('Validated original grille counts differ from its source contract: '+
+                           json.dumps(actual_counts,sort_keys=True))
+    native_faces = [tuple(int(v) for v in poly.vertices) for poly in obj.data.polygons]
+    def cycle(face):
+        return min(tuple(face),tuple(face[1:])+tuple(face[:1]),tuple(face[2:])+tuple(face[:2]))
+    native_keys = [tuple(sorted(face)) for face in native_faces]
+    original_keys = {tuple(sorted(int(v) for v in face)) for face in source_faces}
+    original_orientations = {cycle(tuple(int(v) for v in face)) for face in source_faces}
+    if (len(set(native_keys)) != len(native_keys) or set(native_keys) != original_keys or
+            any(len(face)!=3 or cycle(face) not in original_orientations for face in native_faces)):
+        raise RuntimeError('Native grille does not preserve every unique source triangle and winding')
+    position_error = float(np.linalg.norm(np.asarray([tuple(p) for p in points])-
+                                          source_points,axis=1).max())
+    if position_error > SOURCE_COORDINATE_TOLERANCE_M:
+        raise RuntimeError('Native grille vertices differ from the pinned source: '+str(position_error))
     chosen = {i for i, p in enumerate(points) if abs(p.x) < .39 and
               -2.16 < p.y < -2.06 and .21 < p.z < .44}
     faces = [poly.index for poly in obj.data.polygons if any(i in chosen for i in poly.vertices)]
-    if (len(obj.data.vertices) != 19984 or len(obj.data.polygons) != 16128 or
-            len(chosen) != 9752 or len(faces) != 5644 or
+    if (len(chosen) != 9752 or len(faces) != 5644 or
             any(not set(obj.data.polygons[i].vertices) <= chosen for i in faces)):
-        raise RuntimeError('Central grille source scope differs from the audited 9752 vertices / 5644 faces')
+        raise RuntimeError('Central grille source scope differs from its audited region: '+
+                           json.dumps({'vertices':len(chosen),'faces':len(faces)},sort_keys=True))
+    import_contract.update(native_unique_triangles_preserved=True,
+                           native_source_vertex_max_error_m=position_error,
+                           native_counts=actual_counts,
+                           selected_original_vertices=len(chosen),
+                           selected_original_faces=len(faces))
+    obj['front_intake_import_topology_contract']=json.dumps(import_contract,sort_keys=True)
     return obj, faces
+
+
+def grille_import_topology_contract():
+    """Read the locked original GLB, accounting for its four duplicate faces.
+
+    Blender4.3.2's glTF importer calls Mesh.validate(), which removes duplicate
+    polygons. All four duplicate pairs are outside the selected central grille.
+    The runtime guard compares the complete unique native triangle set and
+    oriented source faces, not just a relaxed total-count bound.
+    """
+    path=Path(__file__).resolve().parents[1]/'assets/road-bmw-m3-e46.glb'
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=SOURCE_SHA256:
+        raise RuntimeError('Grille import contract requires the pinned licensed source')
+    size=struct.unpack_from('<I',raw,12)[0]
+    gltf=json.loads(raw[20:20+size]);binary=raw[28+size:]
+    nodes=[n for n in gltf['nodes'] if '/front-bumper-grill_' in
+           n.get('extras',{}).get('sourcePart','')]
+    if len(nodes)!=1:
+        raise RuntimeError('Original GLB grille identity is ambiguous')
+    primitives=gltf['meshes'][nodes[0]['mesh']]['primitives']
+    if len(primitives)!=1:
+        raise RuntimeError('Original GLB grille primitive layout changed')
+    primitive=primitives[0]
+    def accessor(index):
+        a=gltf['accessors'][index];view=gltf['bufferViews'][a['bufferView']]
+        dtype={5126:'<f4',5125:'<u4',5123:'<u2'}[a['componentType']]
+        count={'SCALAR':1,'VEC3':3}[a['type']];width=np.dtype(dtype).itemsize
+        return np.ndarray((a['count'],count),dtype=dtype,buffer=binary,
+            offset=view.get('byteOffset',0)+a.get('byteOffset',0),
+            strides=(view.get('byteStride',width*count),width)).copy()
+    points=accessor(primitive['attributes']['POSITION'])[:,[0,2,1]]*[1,-1,1]
+    faces=accessor(primitive['indices']).reshape(-1,3)
+    seen={};duplicates=[]
+    for index,face in enumerate(faces):
+        key=tuple(sorted(int(v) for v in face))
+        if key in seen:
+            duplicates.append({'first_source_face':seen[key],'duplicate_source_face':index,
+                               'vertex_ids':list(key)})
+        else:seen[key]=index
+    expected_pairs=[(15278,15279),(15294,15295),(15396,15397),(15996,15997)]
+    if (len(points)!=19984 or len(faces)!=16128 or len(seen)!=16124 or
+            [(r['first_source_face'],r['duplicate_source_face']) for r in duplicates]!=expected_pairs):
+        raise RuntimeError('Locked original grille duplicate topology differs')
+    selected=(np.abs(points[:,0])<.39)&(points[:,1]>-2.16)&(points[:,1]<-2.06)&(points[:,2]>.21)&(points[:,2]<.44)
+    if any(selected[faces[row['duplicate_source_face']]].any() for row in duplicates):
+        raise RuntimeError('A source duplicate unexpectedly overlaps the central replacement')
+    proof={'schema':'PINNED_GLB_GRILLE_UNIQUE_TOPOLOGY_BLENDER432',
+           'source_sha256':SOURCE_SHA256,'source_vertices':len(points),
+           'source_raw_triangles':len(faces),'source_unique_triangles':len(seen),
+           'four_duplicate_source_pairs':duplicates,'duplicates_outside_replaced_region':True,
+           'source_unique_topology_sha256':hashlib.sha256(json.dumps(sorted(seen)).encode()).hexdigest(),
+           'importer_source':'https://github.com/blender/blender/blob/v4.3.2/scripts/addons_core/io_scene_gltf2/blender/imp/mesh.py',
+           'validation_source':'https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/mesh_validate.cc'}
+    return points,faces,proof
 
 
 def _new_part(name, vertices, faces, material, root, body, body_snapshot, to_car, data):
@@ -638,6 +718,7 @@ def refine_front_intake_geometry(vehicle):
              'source_coordinate_limit_m': SOURCE_COORDINATE_TOLERANCE_M,
              'body_evaluated_preservation': body_proof,
              'grille_evaluated_preservation': grille_proof,
+             'grille_import_topology_contract': json.loads(grille['front_intake_import_topology_contract']),
              'geometry': geometry_proof, 'component_normal_records': normal_records,
              'new_native_objects': [obj.name for obj in authored],
              'superseded_authored_objects': [obj.name for obj in replacements],

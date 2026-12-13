@@ -794,6 +794,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==8:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
+        from .sunset_physical_sky_alignment import refine_sunset_physical_sky
+        receipt['sunset_physical_sky_alignment']=refine_sunset_physical_sky(frame)
     if shot in {4,6}:
         from .lookout_phone_bundle import actor_guides
         if shot==6:
@@ -929,15 +931,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
         receipt['approaching_compact_car']=refine_approaching_car(cam,frame)
         receipt['city_facade_refinement']=refine_city_facade(cam,frame)
-        from .tire_traces import build_tire_trace
-        for x in [-.74,.74]:
-            points=[]
-            for i in range(18):
-                t=u*i/17
-                path,path_yaw,_=_departure_pose(t)
-                points.append(_point_with_car((x,1.25,.008),path,path_yaw))
-            if u>0:
-                build_tire_trace('Departure tire trace '+str(x),points,.18)
+        from .departure_contact_history import build_departure_tire_deposits
+        deposits=build_departure_tire_deposits(
+            frame,vehicle,
+            lambda absolute_frame:_departure_pose((absolute_frame-500)/33.))
+        receipt['departure_contact_history']=deposits['diagnostics']
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']

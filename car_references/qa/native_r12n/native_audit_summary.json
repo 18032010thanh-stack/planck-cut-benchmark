@@ -1,0 +1,56 @@
+{
+  "schema": "V01_R12N_NATIVE_CONSTRUCTION_AUDIT_01",
+  "git_sha": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+  "run_id": "49179572027",
+  "run_attempt": "1",
+  "plan_id": "0ba04eb7a862341d5ac612f502ab0c19cf94f856a3ed1081babb1569a41dabf7",
+  "blender_version": "4.3.2",
+  "frames": [
+    {
+      "frame": 52,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Central grille source scope differs from the audited 9752 vertices / 5644 faces",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 67, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1117, in build_scene\n    receipt['front_intake_geometry']=refine_front_intake_geometry(vehicle)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/front_intake_geometry.py\", line 588, in refine_front_intake_geometry\n    grille, grille_faces = _select_grille(vehicle)\n                           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/front_intake_geometry.py\", line 501, in _select_grille\n    raise RuntimeError('Central grille source scope differs from the audited 9752 vertices / 5644 faces')\nRuntimeError: Central grille source scope differs from the audited 9752 vertices / 5644 faces\n",
+      "wall_seconds": 11.145
+    },
+    {
+      "frame": 226,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000226.json",
+      "receipt_sha256": "245030f79e87a0c9639dc83ada9211d395e95ba9068d92335ba2baa62371b89b",
+      "wall_seconds": 3.957
+    },
+    {
+      "frame": 300,
+      "status": "BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE",
+      "detail": "First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency."
+    },
+    {
+      "frame": 356,
+      "status": "BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE",
+      "detail": "First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency."
+    },
+    {
+      "frame": 383,
+      "status": "BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE",
+      "detail": "First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency."
+    },
+    {
+      "frame": 387,
+      "status": "BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE",
+      "detail": "First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency."
+    },
+    {
+      "frame": 390,
+      "status": "BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE",
+      "detail": "First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency."
+    }
+  ],
+  "beauty_render_count": 0,
+  "auxiliary_render_count": 0,
+  "saved_scene_reopen_checked": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "status": "FAILED_OR_BLOCKED"
+}

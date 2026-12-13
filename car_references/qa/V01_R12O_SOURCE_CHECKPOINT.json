@@ -1,0 +1,167 @@
+{
+  "schema": "V01_R12O_NATIVE_RECOVERY_AND_SCOPED_SOURCE_CHECKPOINT_01",
+  "parent_commit": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+  "date_Asia_Bangkok": "2026-12-14",
+  "stage": "V01_ENVIRONMENT_NOT_PASSED",
+  "native_recovery": {
+    "run_id": 49179572027,
+    "git_sha": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+    "retained_verified_frames": [
+      226
+    ],
+    "retained_receipt_sha256": "245030f79e87a0c9639dc83ada9211d395e95ba9068d92335ba2baa62371b89b",
+    "failed_frames": [
+      52
+    ],
+    "blocked_frames": [
+      300,
+      356,
+      383,
+      387,
+      390
+    ],
+    "cause": "Raw GLB grille contains4duplicate triangles outside central mouth; Blender432 importer validates them away. Exact unique topology/vertices/winding now checked."
+  },
+  "native_recovery_frames": [
+    52,
+    300,
+    356,
+    383,
+    387,
+    390
+  ],
+  "four_duplicate_faces_explanation": "Pinned Blender432 importer calls Mesh.validate; pinned validator removes duplicate polygon vertex sets. Original GLB has four duplicate pairs, all outside selected central mouth. New native gate requires every unique original triangle and winding, vertex coordinate agreement, unchanged source-mesh data, evaluated UV/material/normal guards. Actual recovery receipt still required.",
+  "preserved_native226_receipt": "car_references/qa/native_r12n/native_F000226.json",
+  "asset_probe_retained_no_second_download": true,
+  "source_only_scopes": {
+    "S08": "Align physical Nishita direction to actual unchanged SUN; camera-sky, materials, direct light, geometry, exposure fingerprint-protected. Native pending. Does not claim to remove valid SUN glints.",
+    "S23": "Fixed absolute1/8-frame rear native-tread deposit history and metric longitudinal UV. Previous car/FX/camera/path/spin preserved in this source. All34pure history prefixes exact; actual native ground/wheel guard and motion pending."
+  },
+  "H_partial_actual_evidence": {
+    "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+    "run_id": 49174104829,
+    "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+    "verified32frame_ranges": [
+      [
+        32,
+        47
+      ],
+      [
+        176,
+        191
+      ]
+    ],
+    "same_frame_pairs_viewed": [
+      32,
+      36,
+      47,
+      176,
+      185,
+      191
+    ],
+    "findings": [
+      "Rear clean state/body reflection and taillight/rim appearance still differ at32.",
+      "Source low-front composition broadly retained, but foliage/pole shape, broad paint sheen and front kit are residuals at36/47; H predatesKfront.",
+      "S08 late car growth and black transition still require full clip review; cloud mass/road warmth/skyline differ at176/185.",
+      "S09 worn-car material/world differences remain at191; H predatesLmall display correction."
+    ],
+    "whole_motion_review_complete": false
+  },
+  "excluded_active_work": [
+    "S16 layered cloud helper",
+    "S23 new rigid pose keys and ground shadow research",
+    "Clean paint AOV probe and material research"
+  ],
+  "main_beauty_request_changed": false,
+  "complete_current_QA_rounds": 0,
+  "V02_production_started": false,
+  "final_characters_started": false,
+  "quality_pass": false,
+  "files": [
+    {
+      "path": "car_references/infra/native_structure_audit.py",
+      "bytes": 9077,
+      "sha256": "61397e877ba7a02a291fc0417d9fee59b952b4fab6dc2ae5770a26c1395a1a0c"
+    },
+    {
+      "path": "car_references/infra/probe_cloud_layers_4k.py",
+      "bytes": 5002,
+      "sha256": "de253d7b50f3be1e9c8300695627f9d0419efb85b5c56a0e568f57dd38b864ba"
+    },
+    {
+      "path": "car_references/native_audit_request.json",
+      "bytes": 1371,
+      "sha256": "8f7e46ec80028d574244317d513d54b59ae072362a629e4d5da6afe3ee73abb7"
+    },
+    {
+      "path": "car_references/video01/front_intake_geometry.py",
+      "bytes": 40541,
+      "sha256": "1ec7977d3f6f563162abd5963753fc757c13518b399a7f202315f5502b3be315"
+    },
+    {
+      "path": "car_references/video01/environment.py",
+      "bytes": 62892,
+      "sha256": "493c56851bde0a8ac7906d7d2966f37a5a58a42ba77adf080e3bd8bfebae923e"
+    },
+    {
+      "path": "car_references/video01/sunset_physical_sky_alignment.py",
+      "bytes": 12166,
+      "sha256": "d32453da7c4fac73b2b618b79990c3dc7e9fad3f812f99f4219c92927e472e6d"
+    },
+    {
+      "path": "car_references/video01/departure_contact_history.py",
+      "bytes": 13916,
+      "sha256": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f"
+    },
+    {
+      "path": "car_references/qa/V01_R12_SHOT_STATUS.json",
+      "bytes": 29075,
+      "sha256": "6df0b07b49b761a3dd2a5ff6f9c2a980c002ac2ba38e2fcddde60c48b36cdf0a"
+    },
+    {
+      "path": "car_references/qa/V01_R12_FRONT_INTAKE_GEOMETRY_NUMERIC.json",
+      "bytes": 30716,
+      "sha256": "7c28bdc7097e75f7cf06d1759330f3a81776487ead876a75a500324349c39aad"
+    },
+    {
+      "path": "car_references/qa/V01_R12_S08_PHYSICAL_SKY_ALIGNMENT_NUMERIC.json",
+      "bytes": 2115,
+      "sha256": "73f60d95594b94ad762eb5030a7da7acdd9aca6e1e9b7002315cfae3645655f4"
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_PERSISTENT_CONTACT_HISTORY_NUMERIC.json",
+      "bytes": 37348,
+      "sha256": "ab3962b08ab9e363379dcdf7471cf4dd2d57352b8fed74cc25721072666f4382"
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_PERSISTENT_CONTACT_HISTORY_NOTE.md",
+      "bytes": 6697,
+      "sha256": "f7e339548aaa920da406603ec9258c70422ac2c056e9903b91bbec351ab41a9b"
+    },
+    {
+      "path": "car_references/qa/audit_v01_s23_departure_contact_history.py",
+      "bytes": 8557,
+      "sha256": "dd84f9cca47d933cb848b5590e206abab5b51568080bf576c945fd4037d1468a"
+    },
+    {
+      "path": "car_references/qa/native_r12n/cloud_layers_4k_receipt.json",
+      "bytes": 893,
+      "sha256": "2398902fdffeab4ef0853b55a9ebd393c93a152c9c8d7d5c245ebced1a231885"
+    },
+    {
+      "path": "car_references/qa/native_r12n/grille_import_topology_recovery.json",
+      "bytes": 2228,
+      "sha256": "90bfd3512834f1ca306680dc0666087d0f318d908224f795e78e578ee1fbbe11"
+    },
+    {
+      "path": "car_references/qa/native_r12n/native_F000226.json",
+      "bytes": 246134,
+      "sha256": "245030f79e87a0c9639dc83ada9211d395e95ba9068d92335ba2baa62371b89b"
+    },
+    {
+      "path": "car_references/qa/native_r12n/native_audit_summary.json",
+      "bytes": 3446,
+      "sha256": "90eac8308d412c8eaf16af846c65fa5ad13ae1e44ea5007f6bbf8d88aac78c70"
+    }
+  ]
+}
