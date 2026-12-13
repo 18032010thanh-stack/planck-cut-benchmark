@@ -23,7 +23,7 @@ VIDEO_02_FINAL_PASS: FALSE.
 
 ## Current execution focus
 
-- Current stage remains Video1 environment only; no environment or final acceptance. Existing DreamHouse branch is preserved. Current remote source `9407aa445ae8f9a243faa97dcf6a8c598f6e3b08` is a rejected smoke sampling proof, not a usable render-quality baseline.
+- Current stage remains Video1 environment only; no environment or final acceptance. Existing DreamHouse branch is preserved. Current remote source `2b99b7fe7d5d8b7d2a9341e452d0badf6b6486cc` failed the initial VDB resource-lifecycle canary before images; relative-sidecar recovery is prepared. Neither this nor the prior invisible-atlas proof is an accepted smoke baseline.
 - Recovery run49151403564/source7757f38eba92b1a630347ac69d67d968d616c9f5 completed all4frames82/114/258/402 with exact artifact verification. Phone-normal and evaluated-camera guards now pass. Direct-city method has native423-box invariants and F402 image equivalence evidence; total90.050s/render56.907s, outside-render33.143s versus105.952s previously.
 - Smoke sampling run49151740166/source9407aa445ae8f9a243faa97dcf6a8c598f6e3b08 completed F515 with actual384.773s render/423.655s total; still nearly invisible. More samples along the ray produced no useful visible gain. Do not expand this atlas method or claim its previous94s cost is usable. Rejection: `qa/V01_S23_SAMPLING_NATIVE_REJECTION.json`.
 - A bounded sparse3D-density/OpenVDB replacement is being implemented in a separate helper. Native515/530 at432x768/Cycles16 will test actual appearance/runtime/packed reopen, matching the first full-motion diagnostic profile. Fixed world lattice, real tyre trajectories, explicit Density wiring, no fluid simulation or reference texture. Dependency preparation selects only S23 jobs; no system installation/Blender run occurred locally.
@@ -136,6 +136,13 @@ Integrated candidates, all needing native visual/motion confirmation:
 
 ## R06E sparse-density proof prepared
 
-- Request`v01_env_r06e_native_sparse_vdb_515_530` uses actualframes515/530,432x768/Cycles16/4CPU,2parallel,25min timeout and900s frame reservation. This matches the planned full-motion diagnostic profile, not final deliverable quality.
+- Request`v01_env_r06e_native_sparse_vdb_515_530` uses actualframes515/530,432x768/Cycles16/4CPU,2parallel,25min timeout and900s frame reservation. Dispatched source`2b99b7fe7d5d8b7d2a9341e452d0badf6b6486cc`,run49153788709/attempt1. This matches the planned full-motion diagnostic profile, not final deliverable quality.
 - New helperSHA`43a8d68123644c80c0ae9f4a315b75bc228cb2423331b9599061df3bfc93107a`; converterSHA`57208f26e8432f557efcddaaa68a55cecf9885457c85aeeeeb97e0798bb0d534`. All34tyre histories unchanged,0.040m world-fixed voxel phase. Field gain4.6 is a declared optical target inference; actual visual/performance approval remains pending.
 - Updated driver checks packed Volume bytes and source hash, actual grid load and exact density grid before saving and after reopening. New registry is read-only scene metadata; actual scene binding is included in this canary.
+
+## R06E resource-lifecycle recovery
+
+- Both515/530 jobs in run49153788709 failed before images on `Packed VDB cannot load after the temporary source is removed`. Import/conversion and initial pack had succeeded; no render or image-quality evidence exists. No unchanged-source retry.
+- Pinned4.3.2 BKE_volume_load requires a disk VDB path. A portable scene bundle may legitimately include a relative sidecar; the earlier memory-only requirement was an assistant implementation assumption, not a user requirement.
+- Recovery helperSHA`f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199` preserves density/noise/grid/material byte identities and writes `scenes/volumes/<frame-and-VDB-sha>.vdb`. Driver validates canonical/source/packed hashes, writes `//volumes/...` before saving, verifies actual reopen, and hashes sidecar files in the final job receipt. ZIP scene artifacts retain the complete relative directory.
+- Recovery request`v01_env_r06e_vdb_relative_bundle_recovery` keeps exactly515/530,432x768/16/4CPU,2jobs. Native image/reopen/runtime still pending.

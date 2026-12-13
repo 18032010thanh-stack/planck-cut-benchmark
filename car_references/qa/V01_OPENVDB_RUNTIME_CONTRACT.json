@@ -9,10 +9,12 @@
   ],
   "apt_sources": "Existing signed official Ubuntu-only job-local source list, signature checks retained",
   "packed_resource_contract": [
-    "File-backed volumes must be packed",
-    "Packed VDB SHA must match source_vdb_sha256 when declared",
-    "VolumeGrids.load/is_loaded/error_message verified before save and after reopen",
-    "Authored tire-wake volume must retain exactly one density grid"
+    "Canonical VDB sidecar under the actual scene artifact volumes/ directory",
+    "Sidecar SHA matches converter source identity and archived packed bytes",
+    "Driver supplies CAR_NATIVE_SCENE_DIR before build",
+    "Set //volumes/name.vdb immediately before save; reopen loads bundled relative sidecar",
+    "VolumeGrids.load/is_loaded/error_message and density grid verified before save and after reopen",
+    "Parent process hashes bundled sidecars and binds them to scene snapshots before SUCCESS"
   ],
   "pure_selection_boundary_check": {
     "phone82_114": false,
@@ -22,9 +24,26 @@
   },
   "pinned_API_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/makesrna/intern/rna_volume.cc",
   "source_sha256": {
-    "car_references/infra/render_job.py": "5e60c695df3ca7f6a35ef3161f6fb95aaad56d7cc84386459483c5904f0d45d9",
+    "car_references/infra/render_job.py": "fb7c935647784ded6746d5e80b831d647ecf80eba2ec53971b7fc95ccc432fdc",
     "car_references/infra/setup_dependencies.py": "1afd931ed780db9c1840a57904b2866a2aec061a9862d4ab00cf5310a7c6a089"
   },
-  "native_status": "PENDING_REAL_GITHUB_515_530",
-  "local_apt_or_blender_executed": false
+  "native_status": "R06E_INITIAL_PACKED_MEMORY_ASSUMPTION_FAILED; RELATIVE_SIDECAR_RECOVERY_PENDING",
+  "local_apt_or_blender_executed": false,
+  "packed_memory_limit_evidence": {
+    "source_commit": "2b99b7fe7d5d8b7d2a9341e452d0badf6b6486cc",
+    "run_id": 49153788709,
+    "jobs": [
+      151206609904,
+      151206609999
+    ],
+    "frames": [
+      515,
+      530
+    ],
+    "valid_images": 0,
+    "error": "Packed VDB cannot load after the temporary source is removed",
+    "pinned_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/blenkernel/intern/volume.cc",
+    "cause": "BKE_volume_load checks resolved filepath existence and reads file cache from disk; packed bytes are serialized but are not selected for grid load.",
+    "resolution": "Keep verified relative sidecar in scene artifact; do not require unsupported memory-only load."
+  }
 }

@@ -1,7 +1,7 @@
 {
-  "status": "NUMERIC_AND_SYNTAX_PASS_NATIVE_IMPORT_PACKING_VISUAL_PERFORMANCE_PENDING",
+  "status": "R02_SIDECAR_RECOVERY_SYNTAX_AND_SCALAR_PRESERVATION_PASS_NATIVE_REOPEN_AND_RENDER_PENDING",
   "module": "car_references/video01/departure_smoke_vdb.py",
-  "module_sha256": "43a8d68123644c80c0ae9f4a315b75bc228cb2423331b9599061df3bfc93107a",
+  "module_sha256": "f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199",
   "converter": "car_references/video01/departure_smoke_vdb_convert.py",
   "converter_sha256": "57208f26e8432f557efcddaaa68a55cecf9885457c85aeeeeb97e0798bb0d534",
   "rejected_source_preserved_sha256": "ab75422f1b04605ab5ed6f3a82fdce0f7f649de4f46a16bc79bb2f5b6caeeb4d",
@@ -632,12 +632,13 @@
     "Roundtrip VDB read/copyToArray must equal fullfloat32hash withmaxerror0",
     "World transform probes origin,unitXYZ,lastindex; peakvoxelwitness",
     "NativeVolumeInfo wiring; clearDensityAttribute prevents densitysquared",
-    "Packall verifiesVDBbytehash; deleteexternalfile then unload/reload",
-    "Rootdriver verifies volumes before save and after reopen"
+    "Rootdriver verifies volumes before save and after reopen",
+    "CanonicaldiskVDBmatchesconverterfullSHA; archivedpackedbytesmatchsameSHA",
+    "Temporaryconverterfilesmaybedeleted; canonicalscenevolumes sidecarremains",
+    "NativeVolume.filepathmatchescanonicalfilebefore save; relativepackagedfilepathanddensitygridvalidatedafterreopen"
   ],
   "native_pending": [
-    "GitHub /usr/bin/python3 import pyopenvdb/numpy and converter runtime",
-    "Actual packed VDB read/reopen and densitygrid visibility",
+    "CorrectedGitHub canonicalsidecarimport andrelative.blendreopen",
     "Actual515/530 images432x768/16 atunchangedrenderer/light/camera",
     "Runtime compared only after visual usefulness established",
     "Full continuous623frame environment diagnostic"
@@ -650,8 +651,38 @@
     "https://raw.githubusercontent.com/blender/blender/v4.3.2/intern/cycles/kernel/svm/closure.h",
     "https://www.openvdb.org/documentation/doxygen/python.html",
     "https://packages.ubuntu.com/jammy/python3-openvdb",
-    "https://packages.ubuntu.com/noble/python3-openvdb"
+    "https://packages.ubuntu.com/noble/python3-openvdb",
+    "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/blenkernel/intern/volume.cc"
   ],
   "local_Blender_executed": false,
-  "native_speedup_claimed": false
+  "native_speedup_claimed": false,
+  "rejected_R01_vdb_helper_sha256": "43a8d68123644c80c0ae9f4a315b75bc228cb2423331b9599061df3bfc93107a",
+  "actual_R01_native_failure": {
+    "source_commit": "2b99b7fe7d5d8b7d2a9341e452d0badf6b6486cc",
+    "run_id": "49153788709",
+    "jobs": [
+      "151206609904",
+      "151206609999"
+    ],
+    "F515_wall_seconds": 35.943,
+    "failure": "Packed VDB cannot load after the temporary source is removed",
+    "phase": "Initial converter,OpenVDBimport,packing andhashchecks preceded failingreload; no image rendered"
+  },
+  "R02_cause_and_repair": {
+    "primary_source": "https://raw.githubusercontent.com/blender/blender/v4.3.2/source/blender/blenkernel/intern/volume.cc",
+    "BKE_volume_load": "Resolves filepath, requiresBLI_exists, calls get_all_grids_from_file(filepath,0); does not consume Volume.packedfile forgridloading",
+    "packed_bytes": "Serialized archive exists independently; it is not a runtimefilesystem substitute in4.3.2",
+    "canonical_sidecar": "scenes/volumes/V01_S23_density_Fxxxxxx_<actualVDBsha20>.vdb",
+    "environment_contract": "CAR_NATIVE_SCENE_DIR is the absolute scenes artifact directory",
+    "Volume_property": "artifact_relative_vdb_path=volumes/<name>.vdb; source_vdb_sha256 unchangedidentity",
+    "initial_import": "Explicitrelative_path=False; loadfromcanonicalabsolutefile",
+    "save_handoff": "Rootchecksabsolute canonicalfile/hashfirst, then sets Volume.filepath=//artifact_relative_vdb_path immediatelybefore save. No gridload afterhandoff until .blend saved/reopened.",
+    "portable_delivery": "Scene artifact recursively includes volumes/ and.blend; noautorun andno temporarypath dependency",
+    "packed_memory_loading_claimed": false,
+    "scalar_field_noise_gain_lattice_unchanged": true,
+    "exact_preserved_field_hashes": {
+      "515": "ed9afc7ac3772ca21d76ee77a73e8e091d5231fafbae530da7022b6995f8543b",
+      "530": "3e5dabcb6b954bb331ce21a7068d00fa3a7318680989e1269e60bde08ac07e36"
+    }
+  }
 }

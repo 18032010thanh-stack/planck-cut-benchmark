@@ -247,6 +247,7 @@ module = importlib.import_module(config['builder_module'])
 money_occlusion = importlib.import_module('car_references.infra.money_occlusion')
 request = config['request']
 output = Path(config['output'])
+os.environ['CAR_NATIVE_SCENE_DIR'] = str((output / 'scenes').resolve())
 records_path = output / 'receipts' / 'frame_records.json'
 records = []
 saved_keys = set()
@@ -341,6 +342,32 @@ def check_resources():
         expected_hash = volume.get('source_vdb_sha256')
         if expected_hash and volume_hash != expected_hash:
             raise RuntimeError('Packed/reopened volume bytes differ from source VDB: ' + volume.name)
+        sidecar = None
+        if expected_hash:
+            relative = volume.get('artifact_relative_vdb_path')
+            if not isinstance(relative, str):
+                raise RuntimeError('Authored VDB has no declared artifact-relative sidecar')
+            relative_path = Path(relative)
+            if (relative_path.is_absolute() or len(relative_path.parts) != 2 or
+                    relative_path.parts[0] != 'volumes' or relative_path.suffix != '.vdb' or
+                    '..' in relative_path.parts):
+                raise RuntimeError('VDB sidecar must be one canonical volumes/name.vdb path')
+            if volume.filepath.startswith('//'):
+                if not bpy.data.filepath:
+                    raise RuntimeError('Relative VDB cannot be resolved before the scene is saved')
+                scene_directory = Path(bpy.data.filepath).resolve().parent
+                actual_path = Path(bpy.path.abspath(volume.filepath)).resolve()
+            else:
+                scene_directory = Path(os.environ['CAR_NATIVE_SCENE_DIR']).resolve()
+                actual_path = Path(volume.filepath).resolve()
+            expected_path = (scene_directory / relative_path).resolve()
+            if actual_path != expected_path or expected_path.parent != (scene_directory / 'volumes').resolve():
+                raise RuntimeError('VDB filepath escapes its packaged scene resource directory')
+            if not actual_path.is_file() or sha(actual_path) != expected_hash:
+                raise RuntimeError('Packaged VDB sidecar is absent or has the wrong bytes')
+            sidecar = {'file': relative_path.as_posix(), 'sha256': expected_hash,
+                       'bytes': actual_path.stat().st_size,
+                       'relative_in_saved_scene': volume.filepath.startswith('//')}
         if not volume.grids.is_loaded and not volume.grids.load():
             raise RuntimeError('Packed/reopened volume grid load failed: ' + volume.name)
         if volume.grids.error_message:
@@ -350,7 +377,9 @@ def check_resources():
             raise RuntimeError('Authored tire-wake VDB lost its exact density grid: ' + volume.name)
         packed_volumes.append({'volume': volume.name, 'packed_vdb_sha256': volume_hash,
                                'source_vdb_sha256': expected_hash, 'grids': grid_names,
-                               'grids_loaded': bool(volume.grids.is_loaded)})
+                               'grids_loaded': bool(volume.grids.is_loaded),
+                               'bundled_sidecar': sidecar,
+                               'grid_read_source': 'HASH_VERIFIED_SCENE_SIDECAR' if sidecar else 'PACKED_OR_NATIVE'})
     for font in bpy.data.fonts:
         if font.filepath and font.filepath != '<builtin>' and not font.packed_file:
             external.append(('font', font.name, font.filepath))
@@ -735,6 +764,19 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         packed_before = check_resources()
         before = state_signature(scene)
         target = output / 'scenes' / ('VIDEO_01_ENV_' + shot + '_F%06d.blend' % frame)
+        # Blender 4.3.2 retains packed VDB bytes, but its grid reader still
+        # opens a disk file. Bundle that exact file beside the scene and
+        # hand off to a relative path immediately before saving. Do not
+        # reload a relative grid while the startup scene has no filepath.
+        volume_sidecars = []
+        for volume in bpy.data.volumes:
+            relative = volume.get('artifact_relative_vdb_path')
+            if relative:
+                if target.parent.resolve() != Path(os.environ['CAR_NATIVE_SCENE_DIR']).resolve():
+                    raise RuntimeError('Scene save directory differs from its VDB artifact directory')
+                volume.filepath = '//' + relative
+                volume_sidecars.append({'volume': volume.name, 'file': relative,
+                                        'sha256': volume['source_vdb_sha256']})
         bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True, relative_remap=False)
         blend_sha = sha(target)
         bpy.ops.wm.open_mainfile(filepath=str(target), load_ui=False, use_scripts=False)
@@ -746,7 +788,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         blend_record = {'file': target.name, 'sha256': blend_sha, 'bytes': target.stat().st_size,
                         'state_sha256': before, 'resources_before_save': packed_before,
                         'resources_after_reopen': packed_after,
-                        'status': 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF',
+                        'bundled_volume_sidecars': volume_sidecars,
+                        'status': ('PACKED_AND_BUNDLED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'
+                                   if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
                         'finishing': ('Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
                                       if transition else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native title overlay and FFmpeg RGB composition required'
@@ -1131,6 +1175,11 @@ def main() -> None:
                 receipt.setdefault("invalid_frames", []).append({"frame_zero_based": frame, "error": repr(error)})
         for path in sorted((output / "scenes").glob("*.blend")):
             receipt["scene_files"].append({"file": path.name, "bytes": path.stat().st_size, "sha256": digest(path)})
+        receipt["scene_resource_files"] = [
+            {"file": path.relative_to(output / "scenes").as_posix(),
+             "bytes": path.stat().st_size, "sha256": digest(path)}
+            for path in sorted((output / "scenes" / "volumes").glob("*.vdb"))
+        ]
         receipt["missing_frames"] = sorted(set(job["frames"]) - {f["frame_zero_based"] for f in receipt["frames"]})
         native_records = list(frame_records.values())
         native_records += [component for value in frame_records.values()
@@ -1142,8 +1191,14 @@ def main() -> None:
             proof["file"] in saved_by_name and proof["sha256"] == saved_by_name[proof["file"]]["sha256"]
             for proof in scene_proofs
         )
+        resources_by_name = {value["file"]: value for value in receipt["scene_resource_files"]}
+        valid_scenes = valid_scenes and all(
+            sidecar["file"] in resources_by_name and
+            sidecar["sha256"] == resources_by_name[sidecar["file"]]["sha256"]
+            for proof in scene_proofs for sidecar in proof.get("bundled_volume_sidecars", [])
+        )
         if request["save_blend"] and not valid_scenes:
-            receipt["scene_error"] = "Requested packed/reopened scene proof is missing or has changed"
+            receipt["scene_error"] = "Requested packed/reopened scene or bundled sidecar proof is missing or has changed"
         passed = not any(key in receipt for key in ("error", "frame_receipt_error", "invalid_frames", "scene_error"))
         passed = passed and receipt.get("blender_exit_code") == 0 and not receipt["missing_frames"]
         receipt["status"] = "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED" if passed else "FAILED_PARTIAL_OUTPUT_PRESERVED"

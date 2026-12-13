@@ -13,6 +13,7 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import time
@@ -20,7 +21,7 @@ import time
 from . import departure_smoke_refinement as history_source
 
 
-VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R01'
+VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R02_PORTABLE_SIDECAR'
 VOXEL_SIZE_M = .040
 DENSITY_GAIN = 4.6  # F515 dense witness median tau1.549; inferred target1.55, not measured source alpha.
 CLEAR_DENSITY_BELOW = 1e-4
@@ -207,25 +208,56 @@ def bake_density(state, gain=None):
 
 
 def validate_packed_volume_resources():
-    """Root driver may call this from check_resources before/after reopen."""
+    """Verify the canonical disk sidecar and its optional archived packed bytes.
+
+    Blender4.3.2 BKE_volume_load requires the filesystem path even when a
+    Volume has packed_file bytes.  Packing is not a replacement for this file.
+    The root driver performs the final relative-path handoff immediately before
+    saving, and validates the packaged relative file after reopening the blend.
+    """
     import bpy
+    scene_dir_value = os.environ.get('CAR_NATIVE_SCENE_DIR')
+    if not scene_dir_value:
+        raise RuntimeError('CAR_NATIVE_SCENE_DIR is required for portable VDB resources')
+    scene_dir = Path(scene_dir_value).resolve()
     results = []
     for volume in bpy.data.volumes:
         if volume.get('departure_smoke_vdb') != VERSION:
             continue
+        relative = volume.get('artifact_relative_vdb_path', '')
+        relative_path = Path(relative)
+        if (relative_path.is_absolute() or '..' in relative_path.parts or
+                len(relative_path.parts) != 2 or relative_path.parts[0] != 'volumes' or
+                relative_path.suffix != '.vdb'):
+            raise RuntimeError('S23 VDB sidecar does not have a canonical artifact-relative path')
+        sidecar = (scene_dir/relative_path).resolve()
+        if not sidecar.is_relative_to(scene_dir/'volumes') or not sidecar.is_file():
+            raise RuntimeError('S23 canonical VDB sidecar is absent from the scene artifact')
+        sidecar_sha = hashlib.sha256(sidecar.read_bytes()).hexdigest()
+        if sidecar_sha != volume.get('source_vdb_sha256'):
+            raise RuntimeError('S23 canonical VDB sidecar differs from the converter identity')
+        runtime_path = Path(bpy.path.abspath(volume.filepath)).resolve()
+        if runtime_path != sidecar:
+            raise RuntimeError('S23 native Volume still points outside its declared canonical sidecar')
         if not volume.packed_file:
             raise RuntimeError('S23 VDB resource is not packed')
         packed_sha = hashlib.sha256(volume.packed_file.data).hexdigest()
-        if packed_sha != volume.get('source_vdb_sha256'):
-            raise RuntimeError('S23 packed VDB differs from the converter identity')
+        if packed_sha != sidecar_sha:
+            raise RuntimeError('S23 archived packed bytes differ from its canonical VDB sidecar')
         if not volume.grids.load():
-            raise RuntimeError('S23 packed VDB grid metadata cannot be loaded')
+            raise RuntimeError('S23 canonical VDB grid load failed: '+volume.grids.error_message)
+        if volume.grids.error_message:
+            raise RuntimeError('S23 canonical VDB reported a grid error: '+volume.grids.error_message)
         grids = list(volume.grids)
         if len(grids) != 1 or grids[0].name != 'density':
             raise RuntimeError('S23 VDB does not expose exactly the density grid')
         results.append({'volume': volume.name, 'grid': grids[0].name,
                         'packed_sha256': packed_sha, 'grid_count': len(grids),
-                        'packed_bytes': volume.packed_file.size})
+                        'packed_bytes': volume.packed_file.size,
+                        'artifact_relative_vdb_path': relative_path.as_posix(),
+                        'sidecar_sha256': sidecar_sha, 'sidecar_bytes': sidecar.stat().st_size,
+                        'runtime_storage': 'DISK_SIDECAR; packed bytes are archival',
+                        'native_filepath_is_relative': volume.filepath.startswith('//')})
     return results
 
 
@@ -282,6 +314,12 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
     density, field_proof = bake_density(state)
     converter = Path(__file__).with_name('departure_smoke_vdb_convert.py')
     python = os.environ.get('CAR_OPENVDB_PYTHON', '/usr/bin/python3')
+    scene_dir_value = os.environ.get('CAR_NATIVE_SCENE_DIR')
+    if not scene_dir_value:
+        raise RuntimeError('CAR_NATIVE_SCENE_DIR must be provided by the render driver')
+    scene_dir = Path(scene_dir_value).resolve()
+    sidecar_dir = scene_dir/'volumes'
+    sidecar_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='s23-native-vdb-') as directory:
         folder = Path(directory)
         array_path, meta_path = folder/'density.npy', folder/'field.json'
@@ -297,7 +335,24 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         conversion = json.loads(proof_path.read_text())
         if conversion['field_xyz_sha256'] != field_proof['field_xyz_sha256']:
             raise RuntimeError('S23 converter returned a different source field')
-        bpy.ops.object.volume_import(filepath=str(vdb_path), use_sequence_detection=False,
+        relative_vdb = ('volumes/V01_S23_density_F%06d_%s.vdb' %
+                        (frame, conversion['vdb_sha256'][:20]))
+        canonical_vdb = scene_dir/relative_vdb
+        if canonical_vdb.exists():
+            if hashlib.sha256(canonical_vdb.read_bytes()).hexdigest() != conversion['vdb_sha256']:
+                raise RuntimeError('S23 canonical VDB filename collides with different serialized bytes')
+        else:
+            pending = canonical_vdb.with_suffix('.pending')
+            try:
+                shutil.copyfile(vdb_path, pending)
+                if hashlib.sha256(pending.read_bytes()).hexdigest() != conversion['vdb_sha256']:
+                    raise RuntimeError('VDB sidecar changed while copying to the artifact directory')
+                os.replace(pending, canonical_vdb)
+            finally:
+                if pending.exists():
+                    pending.unlink()
+        bpy.ops.object.volume_import(filepath=str(canonical_vdb), use_sequence_detection=False,
+            relative_path=False,
             align='WORLD', location=(0., 0., 0.), rotation=(0., 0., 0.), scale=(1., 1., 1.))
         medium = bpy.context.object
         if medium is None or medium.type != 'VOLUME':
@@ -309,6 +364,8 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         volume['departure_smoke_vdb'] = VERSION
         volume['source_vdb_sha256'] = conversion['vdb_sha256']
         volume['source_field_xyz_sha256'] = field_proof['field_xyz_sha256']
+        volume['artifact_relative_vdb_path'] = relative_vdb
+        volume['runtime_requires_disk_sidecar'] = True
         volume.materials.clear(); volume.materials.append(_material())
         if hasattr(volume.render, 'step_size'):
             volume.render.step_size = 0.0  # Native voxel-derived step, not old AABB fallback.
@@ -319,10 +376,11 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         packed_proofs = validate_packed_volume_resources()
         if len(packed_proofs) != 1:
             raise RuntimeError('S23 native packed volume count is not one')
-    # The VDB file is deliberately gone: subsequent scene saves must be portable.
+    # Only the converter's temporary source is gone.  Blender4.3.2 loads grids
+    # from the canonical artifact sidecar, never from Volume.packed_file alone.
     volume.grids.unload()
     if not volume.grids.load():
-        raise RuntimeError('Packed VDB cannot load after the temporary source is removed')
+        raise RuntimeError('Canonical VDB sidecar reload failed: '+volume.grids.error_message)
     packed_proofs = validate_packed_volume_resources()
     for obj in retired:
         mesh = obj.data; materials = list(mesh.materials)
@@ -347,7 +405,11 @@ def refine_departure_smoke(camera, frame, pose_at_progress, legacy_diagnostics=N
         'converter_sha256': hashlib.sha256(converter.read_bytes()).hexdigest(),
         'state': state, 'field': field_proof, 'conversion': conversion,
         'packed_volume_resources': packed_proofs,
-        'packed_reload_after_external_file_removal': True,
+        'canonical_sidecar_reload_after_converter_temp_removal': True,
+        'artifact_relative_vdb_path': relative_vdb,
+        'runtime_requires_disk_sidecar': True,
+        'relative_filepath_handoff': 'Root driver sets //artifact_relative_vdb_path immediately before save; reload only after reopen',
+        'packed_memory_only_loading_claimed': False,
         'native_volume_object': medium.name, 'native_shader_nodes': 3,
         'explicit_density_wiring': 'VolumeInfo.Density -> Principled.Density; Density Attribute empty',
         'density_attribute_double_multiplication': False,
