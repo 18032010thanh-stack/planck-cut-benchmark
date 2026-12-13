@@ -1,0 +1,188 @@
+{
+  "request_id": "v2-r03-ab-risk-04",
+  "authorized": true,
+  "dependency_profile": "foundation_v3",
+  "stage": "probe",
+  "variants": [
+    "V2"
+  ],
+  "total_frames": 599,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "samples": 32,
+  "frames": [
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    185,
+    220,
+    299,
+    305,
+    314,
+    321,
+    366,
+    423,
+    540,
+    599
+  ],
+  "chunk_frames": 2,
+  "probe_frames_per_job": 2,
+  "max_parallel": 20,
+  "threads": 4,
+  "render_timeout_minutes": 60,
+  "save_blend_once": true,
+  "auxiliary_render": true,
+  "foundation_scope": "R03 corrective A+B actual product evidence: complete S05 whole-character motion69\u201385; native dissolve141\u2013161 with newly redrawn relaxed hands and29 regenerated auxiliary images; observed S03 hoodie contour, S09 focus, engine grip/rear kneel/push look direction, machinery palette, reverse dialogue and grounded gym camera corrections. Reuse only proven unchanged S07 main beauty141\u2013154.",
+  "evidence_targets": [
+    "Review all17 consecutive S05 pictures69\u201385 against the exact source gesture and whole-drawing trajectory; no part distortion.",
+    "Review final native dissolve141\u2013161 with new relaxed hands and21 newly rendered RGBA hero pictures plus clean park and seven warehouse continuation pictures.",
+    "Inspect S09 actual185 focus and proportions, corrected F299 engine and two-leg depth, F305 downward head, and F314 lower-leg direction and F321 material/contact; inspect the engine and raised-palm kneel return at366.",
+    "Inspect F220 machinery material context, F423 waist-level dialogue palm, and F540 car/chair/gym foreground.",
+    "Inspect the separately corrected final inward step at599; preserve the reviewed582\u2013598 high-five motion through a complete affected-range proof."
+  ],
+  "variant_config": {
+    "V2": {
+      "builder": "V2/foundation/build_v3.py",
+      "prepare_commands": [
+        [
+          "python",
+          "infra/prepare_foundation_v3.py",
+          "--workers",
+          "4"
+        ]
+      ],
+      "extra_arguments": []
+    }
+  },
+  "reuse_run_ids": [],
+  "notes": "SOURCE-BOUND DRAFT:48expected beauty pictures,34new and14selectively reused S07 main141\u2013154; all29aux regenerate at155. Exact current51-dependency identity is d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2. Root must explicitly approve the bounded reuse entry before installation/dispatch. No phase or quality PASS is set. Current render targets include314/366/599 and omit36/194/199; the remaining pictures are covered in full-candidate QA.",
+  "chunk_by_shot": true,
+  "priority_frames": [
+    155,
+    599,
+    299,
+    305,
+    314,
+    366,
+    423,
+    540,
+    69,
+    70,
+    77,
+    85,
+    185
+  ],
+  "render_frames": {
+    "V2": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      185,
+      220,
+      299,
+      305,
+      314,
+      321,
+      366,
+      423,
+      540,
+      599
+    ]
+  },
+  "auxiliary_probe": {
+    "mode": "NATIVE_DISSOLVE_141_161",
+    "expected_images": 29,
+    "reason": "The approved actual-motion review found the relaxed-hand contour defective in S08 and hero auxiliary141\u2013161. Regenerate the exact29 native auxiliary images through new155, keep all21 expected transition beauty pictures, and inspect the real finished dissolve before full599 production.",
+    "families": {
+      "hero_plates": [
+        141,
+        161
+      ],
+      "park_plate": [
+        155,
+        155
+      ],
+      "warehouse_plates": [
+        155,
+        161
+      ]
+    }
+  },
+  "prior_wait_timeout_seconds": 1800,
+  "approved_reuse": [
+    {
+      "approved": false,
+      "approved_by": null,
+      "variant": "V2",
+      "prior_run_id": 49088819077,
+      "prior_source_id": "3a07c16e80d2eeb1827d35e294e84c25bfec0a873adffc66d371868ba07ea6cd",
+      "frame_ranges": [
+        [
+          141,
+          154
+        ]
+      ],
+      "rationale": "Reuse only Risk03 main warehouse beauty141\u2013154. The approved corrective batch changes character drawings/motion, selected other-shot camera/staging, the window machine palette and the final-step module. S07 has no character drawing; its existing warehouse exterior, materials, lighting, camera trajectory and rendering quality are unchanged. All hero auxiliary141\u2013161 changed through RELAXED and must be regenerated; this approval includes no old auxiliary files.\n",
+      "dependency_proof_path": "qa/r03/reuse_risk03_s07_risk04_proof.json",
+      "dependency_proof_sha256": "717eed968e5a78f7aa8430b3b92463c18a78181212f4f090b72a6adb51eb7921",
+      "include_auxiliary": false
+    }
+  ]
+}

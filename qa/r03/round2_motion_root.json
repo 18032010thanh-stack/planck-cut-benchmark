@@ -1,0 +1,76 @@
+{
+  "reviewer": "root",
+  "round": 2,
+  "status": "ACTUAL_MOTION_REVIEW_WITH_CORRECTIVE_WORK_PENDING",
+  "updated_utc": "2026-12-13T09:06:20.730746+00:00",
+  "source_id": "3a07c16e80d2eeb1827d35e294e84c25bfec0a873adffc66d371868ba07ea6cd",
+  "runs": [
+    49088707772,
+    49088819077
+  ],
+  "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "clips": {
+    "highfive": {
+      "filename": "V2_F0582_F0599_FINISHED_DIAGNOSTIC.mp4",
+      "sha256": "3bb731f5eacac7905f9c27d1da0a754fdec198666c9a397a26135566886d6f24",
+      "native_size": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "audio": "Intentionally absent in short diagnostic; final retains verified source AAC."
+    },
+    "roof": {
+      "filename": "V2_F0335_F0345_FINISHED_DIAGNOSTIC.mp4",
+      "sha256": "620a3640a82afb941846025bdc150c23f14b4009b0c9b7e6177480ab4c7da415",
+      "native_size": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "audio": "Intentionally absent in short diagnostic; final retains verified source AAC."
+    },
+    "push": {
+      "filename": "V2_F0299_F0310_FINISHED_DIAGNOSTIC.mp4",
+      "sha256": "7ebb97e8972a0d009315ed1443a9349006cc6176053ee1a3a6f651d981c427c2",
+      "native_size": [
+        1080,
+        1920
+      ],
+      "fps": 24,
+      "audio": "Intentionally absent in short diagnostic; final retains verified source AAC."
+    }
+  },
+  "review_method": "Video Tool decoded actual native24FPS clips and exact source timestamps. Private source pictures were used only for comparison, never as rendered or composited output.",
+  "findings": [
+    {
+      "range": [
+        335,
+        345
+      ],
+      "status": "TARGETED_EVENT_AND_SUPPORT_PASS",
+      "observed": "Old roof still present335; removal336; actor rear body above near beam336-337, knees folded on beam338; replacement roof correctly hides actor339-340; rear-seated figure and hanging shins341-342; roof closes343 and actor hangs from the rear beam343-345. These states agree with exact source event order.",
+      "residuals": "Source has warmer weathering, larger surface staining and much stronger sky bloom; the render keeps a clean sky and sharper material/light contrast. No claim of pixel identity."
+    },
+    {
+      "range": [
+        582,
+        599
+      ],
+      "status": "MISSING_FINAL_STEP_CONFIRMED_CORRECTION_IN_PROGRESS",
+      "observed": "Wind-up held through588; actual contact and monochrome starburst start589; the flare expands through597;598-599 restore full-color two-person hand clasp. Actual palms remain joined and limbs are connected.",
+      "residuals": "Exact source599 has an inward step and clasp shift. Native controller formerly assigned identical598/599 shapes/soles; specialist confirmed this is a missing action, not merely a stylistic residual. A new599-only drawing and shutter-boundary proof are in progress; old582-598 contact/effect evidence is retained conditionally on that proof."
+    },
+    {
+      "range": [
+        299,
+        310
+      ],
+      "status": "CORRECTIVE_REQUIRED",
+      "observed": "Native actual cuts from rear kneel299 to rear-quarter car push300-302, near car push303-305, cleared foreground306-307, flywheel push308-309, then tub interaction310. Object removal order and 24FPS shot changes are coherent.",
+      "residuals": "299 forward leg looked too standing and native BVH found30-37cm hand-engine gaps.303-305 head gaze was too upright. Both are in the integrated corrective batch; this old clip cannot approve those fixes."
+    }
+  ],
+  "global_quality_gate": "NOT_PASSED_BY_THIS_REPORT",
+  "three_round_final_review": "Pending complete599-frame candidate and its observed review."
+}

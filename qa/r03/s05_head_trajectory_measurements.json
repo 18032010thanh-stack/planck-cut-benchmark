@@ -1,0 +1,430 @@
+{
+  "schema": "R03_S05_head_trajectory_numeric_QA_v1",
+  "measurement_canvas": [
+    540,
+    960
+  ],
+  "coordinate_definition": "Hair-core bounding-box center, integer-pixel color mask excluding outer black ink; same method on reference and actual. Offsets apply to entire drawing, not parts.",
+  "method": {
+    "primary_visual_evidence": "Video Tool exact source frames69,70,72,74,76,77,78\u201385; F69 hand-by-cheek, F70\u201385 crossed fingers. Source79 has visible motion blur and sudden left shift.",
+    "numeric_decode": "FFmpeg sequential decode frames68..84 directly to memory, no images stored; resize1080x1920\u2192540x960 with area filter, fixed RGB predicate +3x3opening to remove thin antialiased skin/ink bridges, connected component restricted to x<290,y515..739",
+    "rgb_predicate": "20<R<145;G<110;B<85;R>G+10;G>B+3",
+    "qa_only": true,
+    "source_pixels_used_for_render": false,
+    "suggested_uncertainty_px": {
+      "ordinary": 2,
+      "frames71_and79_motion_blur": 8
+    }
+  },
+  "actual_baseline": {
+    "frame": 77,
+    "run_id": 49088707772,
+    "path": "/workspace/scratch/231011631f2a/r03_risk02/dreamhouse-frames-49088707772-V2-004-1/V2/V2-004/frame_0077.png",
+    "sha256": "8b10692015664d0e688843f867bf2541f536cccf0b2b3b8b3d31195ba4435138",
+    "head": {
+      "left": 32,
+      "top": 550,
+      "right_exclusive": 177,
+      "bottom_exclusive": 672,
+      "width": 145,
+      "height": 122,
+      "bbox_center_x": 104.5,
+      "bbox_center_y": 611.0,
+      "pixel_centroid_x": 104.43933700174473,
+      "pixel_centroid_y": 611.7655348275399,
+      "area_pixels": 14902
+    },
+    "routing_evidence": "S05 uses rear_hero(small=True); build_v3 placement overrides cover S01/S03 but not S05. Current native drawing has fixed canvas head position; current source is frozen."
+  },
+  "rows": [
+    {
+      "frame": 69,
+      "timestamp_seconds": 2.8333333333333335,
+      "source_head": {
+        "left": 56,
+        "top": 552,
+        "right_exclusive": 176,
+        "bottom_exclusive": 636,
+        "width": 120,
+        "height": 84,
+        "bbox_center_x": 116.0,
+        "bbox_center_y": 594.0,
+        "pixel_centroid_x": 113.90236857307914,
+        "pixel_centroid_y": 592.6142114384749,
+        "area_pixels": 8655
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 11.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 70,
+      "timestamp_seconds": 2.875,
+      "source_head": {
+        "left": 24,
+        "top": 556,
+        "right_exclusive": 166,
+        "bottom_exclusive": 661,
+        "width": 142,
+        "height": 105,
+        "bbox_center_x": 95.0,
+        "bbox_center_y": 608.5,
+        "pixel_centroid_x": 97.32911071700025,
+        "pixel_centroid_y": 608.3286040030403,
+        "area_pixels": 11841
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -9.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 71,
+      "timestamp_seconds": 2.9166666666666665,
+      "source_head": {
+        "left": 64,
+        "top": 558,
+        "right_exclusive": 184,
+        "bottom_exclusive": 666,
+        "width": 120,
+        "height": 108,
+        "bbox_center_x": 124.0,
+        "bbox_center_y": 612.0,
+        "pixel_centroid_x": 112.86119838420107,
+        "pixel_centroid_y": 610.933236086176,
+        "area_pixels": 8912
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 19.5,
+        "y": 0
+      },
+      "measurement_note": "Visible motion-blurred source silhouette; use hair-core center estimate with wider8px tolerance, not width scaling"
+    },
+    {
+      "frame": 72,
+      "timestamp_seconds": 2.9583333333333335,
+      "source_head": {
+        "left": 65,
+        "top": 558,
+        "right_exclusive": 200,
+        "bottom_exclusive": 669,
+        "width": 135,
+        "height": 111,
+        "bbox_center_x": 132.5,
+        "bbox_center_y": 613.5,
+        "pixel_centroid_x": 131.88840496343167,
+        "pixel_centroid_y": 613.4405456487797,
+        "area_pixels": 12169
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 28.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 73,
+      "timestamp_seconds": 3.0,
+      "source_head": {
+        "left": 74,
+        "top": 560,
+        "right_exclusive": 208,
+        "bottom_exclusive": 674,
+        "width": 134,
+        "height": 114,
+        "bbox_center_x": 141.0,
+        "bbox_center_y": 617.0,
+        "pixel_centroid_x": 140.29133597883597,
+        "pixel_centroid_y": 616.8193617724868,
+        "area_pixels": 12096
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 36.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 74,
+      "timestamp_seconds": 3.0416666666666665,
+      "source_head": {
+        "left": 79,
+        "top": 559,
+        "right_exclusive": 215,
+        "bottom_exclusive": 676,
+        "width": 136,
+        "height": 117,
+        "bbox_center_x": 147.0,
+        "bbox_center_y": 617.5,
+        "pixel_centroid_x": 145.62778210116733,
+        "pixel_centroid_y": 617.9212451361868,
+        "area_pixels": 12850
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 42.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 75,
+      "timestamp_seconds": 3.0833333333333335,
+      "source_head": {
+        "left": 78,
+        "top": 559,
+        "right_exclusive": 215,
+        "bottom_exclusive": 676,
+        "width": 137,
+        "height": 117,
+        "bbox_center_x": 146.5,
+        "bbox_center_y": 617.5,
+        "pixel_centroid_x": 145.32224290367614,
+        "pixel_centroid_y": 618.0984178687762,
+        "area_pixels": 12894
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 42.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 76,
+      "timestamp_seconds": 3.125,
+      "source_head": {
+        "left": 78,
+        "top": 559,
+        "right_exclusive": 215,
+        "bottom_exclusive": 677,
+        "width": 137,
+        "height": 118,
+        "bbox_center_x": 146.5,
+        "bbox_center_y": 618.0,
+        "pixel_centroid_x": 144.82061919028962,
+        "pixel_centroid_y": 618.6138127064607,
+        "area_pixels": 13017
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 42.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 77,
+      "timestamp_seconds": 3.1666666666666665,
+      "source_head": {
+        "left": 76,
+        "top": 559,
+        "right_exclusive": 214,
+        "bottom_exclusive": 678,
+        "width": 138,
+        "height": 119,
+        "bbox_center_x": 145.0,
+        "bbox_center_y": 618.5,
+        "pixel_centroid_x": 144.14890055542875,
+        "pixel_centroid_y": 619.3292246823404,
+        "area_pixels": 13143
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 40.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 78,
+      "timestamp_seconds": 3.2083333333333335,
+      "source_head": {
+        "left": 76,
+        "top": 560,
+        "right_exclusive": 214,
+        "bottom_exclusive": 679,
+        "width": 138,
+        "height": 119,
+        "bbox_center_x": 145.0,
+        "bbox_center_y": 619.5,
+        "pixel_centroid_x": 143.82568322512458,
+        "pixel_centroid_y": 619.7482258795108,
+        "area_pixels": 13246
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": 40.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 79,
+      "timestamp_seconds": 3.25,
+      "source_head": {
+        "left": 16,
+        "top": 563,
+        "right_exclusive": 158,
+        "bottom_exclusive": 677,
+        "width": 142,
+        "height": 114,
+        "bbox_center_x": 87.0,
+        "bbox_center_y": 620.0,
+        "pixel_centroid_x": 88.91364066940322,
+        "pixel_centroid_y": 618.3885380486265,
+        "area_pixels": 12668
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -17.5,
+        "y": 0
+      },
+      "measurement_note": "Visible motion-blurred source silhouette; use hair-core center estimate with wider8px tolerance, not width scaling"
+    },
+    {
+      "frame": 80,
+      "timestamp_seconds": 3.2916666666666665,
+      "source_head": {
+        "left": 12,
+        "top": 559,
+        "right_exclusive": 152,
+        "bottom_exclusive": 673,
+        "width": 140,
+        "height": 114,
+        "bbox_center_x": 82.0,
+        "bbox_center_y": 616.0,
+        "pixel_centroid_x": 82.41983535868287,
+        "pixel_centroid_y": 615.680674245394,
+        "area_pixels": 12755
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -22.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 81,
+      "timestamp_seconds": 3.3333333333333335,
+      "source_head": {
+        "left": 26,
+        "top": 560,
+        "right_exclusive": 167,
+        "bottom_exclusive": 670,
+        "width": 141,
+        "height": 110,
+        "bbox_center_x": 96.5,
+        "bbox_center_y": 615.0,
+        "pixel_centroid_x": 96.4392045901124,
+        "pixel_centroid_y": 614.473551835259,
+        "area_pixels": 12723
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -8.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 82,
+      "timestamp_seconds": 3.375,
+      "source_head": {
+        "left": 25,
+        "top": 559,
+        "right_exclusive": 166,
+        "bottom_exclusive": 671,
+        "width": 141,
+        "height": 112,
+        "bbox_center_x": 95.5,
+        "bbox_center_y": 615.0,
+        "pixel_centroid_x": 95.93193676504946,
+        "pixel_centroid_y": 614.8409002414143,
+        "area_pixels": 12841
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -9.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 83,
+      "timestamp_seconds": 3.4166666666666665,
+      "source_head": {
+        "left": 24,
+        "top": 559,
+        "right_exclusive": 166,
+        "bottom_exclusive": 672,
+        "width": 142,
+        "height": 113,
+        "bbox_center_x": 95.0,
+        "bbox_center_y": 615.5,
+        "pixel_centroid_x": 95.08800617045893,
+        "pixel_centroid_y": 615.3525645969919,
+        "area_pixels": 12965
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -9.5,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 84,
+      "timestamp_seconds": 3.4583333333333335,
+      "source_head": {
+        "left": 23,
+        "top": 560,
+        "right_exclusive": 166,
+        "bottom_exclusive": 673,
+        "width": 143,
+        "height": 113,
+        "bbox_center_x": 94.5,
+        "bbox_center_y": 616.5,
+        "pixel_centroid_x": 94.54630266880783,
+        "pixel_centroid_y": 615.890418291657,
+        "area_pixels": 13077
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -10.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    },
+    {
+      "frame": 85,
+      "timestamp_seconds": 3.5,
+      "source_head": {
+        "left": 22,
+        "top": 561,
+        "right_exclusive": 165,
+        "bottom_exclusive": 673,
+        "width": 143,
+        "height": 112,
+        "bbox_center_x": 93.5,
+        "bbox_center_y": 617.0,
+        "pixel_centroid_x": 93.75527394141751,
+        "pixel_centroid_y": 616.4455152526939,
+        "area_pixels": 13178
+      },
+      "suggested_whole_drawing_offset_px": {
+        "x": -11.0,
+        "y": 0
+      },
+      "measurement_note": "Hair-core color component; black ink excluded consistently"
+    }
+  ],
+  "summary": {
+    "source_width_range": [
+      120,
+      143
+    ],
+    "source_top_range": [
+      552,
+      563
+    ],
+    "source_height_range": [
+      84,
+      119
+    ],
+    "recommendation": "Apply per-frame X translation to the entire drawing; keep scale/Y stable unless the17-frame native probe shows an independently measured issue. F69 is a distinct source head/action view; do not turn width variation into anisotropic scale changes."
+  }
+}

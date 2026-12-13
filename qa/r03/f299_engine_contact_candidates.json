@@ -1,0 +1,538 @@
+{
+  "status": "UNAPPLIED_RIGID_ENGINE_CANDIDATE",
+  "rendered": false,
+  "frame": 299,
+  "original_pose": [
+    2.301650047302246,
+    7.113969802856445,
+    -0.3170500099658966
+  ],
+  "preserved_z": -0.13699999451637268,
+  "preserved_scale": 0.7929949760437012,
+  "input_contact_report_sha256": "75dc76f26aa86090ba648c03716a3fe8ad3a02a6620e8135e0101ed33ebde76f",
+  "source_hashes": {
+    "V2/foundation/build_v3.py": "5ff0447243acaaf147b783cdb208586bec17256257c4985be2c4aa3194abc987",
+    "V2/foundation/cameras_v3.py": "82f9fa866649c7e947bbf6e9e921f6197579c43429e96e8b7d1682d86b160886",
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/opening_motion_v3.py": "dec3b4b51114b11f1e0a90c5378d5ab294f1b5aabbc279f9014a237449a928f7",
+    "V2/foundation/film_environment.py": "662381ba20f2dff22c04d52e754717941b7bb8dad89e4e0eec68f3820bb9cc8a",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/asset_import.py": "ce6de5d2ec6a9f1fe1d5fbfc967fdd760e3aa59c9c58ed737a79f0b7ac921274",
+    "V2/foundation/scene_lighting.py": "47abbce3850d1d946d5eb44c2b2501192ab073f3c11128d4cb84a3b4504c7e84",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/ruin_v3.py": "c7671dc3fc984ad9b46886c7844e446e8c21846607bd16b73272c925ddcc60c1",
+    "V2/foundation/exteriors_v3.py": "05f739dd4ece2aa1a15c54a133ceac9e36ba0bac38d279f17baae6ff564a5174",
+    "V2/foundation/interiors_v3.py": "3f5311954c28bd6f7b57c632ffe59fefec9440ad07dcf2e890e5aa934da34321",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "V2/candidatecar_v3/hero_cars.py": "4c864709b6a2643541a8d9b7a140729bd13475c5fbf01372b39ab6c037e91f54",
+    "V2/foundation/art_v3/drawing.py": "8eae8d86eb19f64bbf42d5edb1a51bea79b2ff7e951d8a7b9a5c81885d32a757",
+    "V2/foundation/art_v3/expressions.py": "e11c4a67b8863739d76d7c3b7ececc739013ff10e29b652128114d505bc7cbaf",
+    "V2/foundation/art_v3/motion.py": "414bfaa21fa24f516d2ee257126e24da795ce2a5c6bfbf7a38ea0901dfb5359b",
+    "V2/foundation/art_v3/poses.py": "d36ab3e4118003560761bd7ead3c40650e74818f879da5b243a21f46cee0ea2c",
+    "V2/foundation/art_v3/film_actors.py": "e187d9f6e20ba9df00ab01e402d43819757555d79bf3c3d009c6e6140fe8960f",
+    "V2/foundation/art_v3/expressions_dialogue.py": "ae6148cd56d8b8aa7acb52069360abd4ddec3eab07a260978b42df4b0c84f7ab",
+    "V2/foundation/art_v3/views.py": "ee783ac58295a3bfec9d3a13780c70a2125677eb689341f635b25669aa6670f5",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9",
+    "shared/measurements/warehouse_layout.json": "fef217f8e010fc26f108b45942b24007ad87a26198d2311dcb017f270bdf8599",
+    "V2/foundation/exteriors_evidence/OPENING_HOUSE_CAMERA_MEASUREMENTS.json": "eaaf6d3d95292d5da73588d3c0af6e12aacf5154ef593c07c027ccc474f560dc",
+    "V2/foundation/art_v3/poses_ab.py": "503469789eac470fc9fc0581e7a00f782330926e1e6166734755e5d64cbdf03a",
+    "V2/foundation/art_v3/pose_support.py": "ed346022f7a85f92d25375cc78f992b769e9e65e32c5a0bc0ffedeb93fdc2e2f",
+    "V2/foundation/art_v3/pose_support.json": "278ea09eff0e8025f7fefa5b66ef931245dbdf05f3ccb2fd8bfee210bdb95d89",
+    "V2/foundation/art_v3/hands.py": "ebbf1bc719a3ae72536001769f77c3126b4b2c25e38e45c30c1141f7ed864a15",
+    "V2/foundation/art_v3/character_bible.json": "ec4caefa3357a9bd0109e3e701ec57f0da18bf1de080c585571564ab4d06e5ed"
+  },
+  "candidates": [
+    {
+      "pose": [
+        2.3539999999999996,
+        6.8,
+        -0.055
+      ],
+      "score": 0.0003663102126080202,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9328932762145996,
+            6.234299659729004,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.022688078435093573,
+          "signed_normal_gap_m": 0.02250639202482385
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2183499336242676,
+            6.221927165985107,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.024014044076140273,
+          "signed_normal_gap_m": 0.02401404555320852
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3619999999999997,
+        6.796,
+        -0.06999999999999999
+      ],
+      "score": 0.00038035982700600126,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9324554204940796,
+            6.236679553985596,
+            0.48889389634132385
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.024412653098210058,
+          "signed_normal_gap_m": 0.02400123161691181
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2173032760620117,
+            6.221196174621582,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.02278761511002081,
+          "signed_normal_gap_m": 0.022787615848554932
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3379999999999996,
+        6.808,
+        -0.03
+      ],
+      "score": 0.0003835561749140833,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9311659336090088,
+            6.231949806213379,
+            0.4888937771320343
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.023046140456756348,
+          "signed_normal_gap_m": 0.023038961905083255
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2181243896484375,
+            6.223338603973389,
+            0.44665125012397766
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.024309804836276427,
+          "signed_normal_gap_m": 0.024296650805016196
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3459999999999996,
+        6.803999999999999,
+        -0.045
+      ],
+      "score": 0.00038621319023667743,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9305710792541504,
+            6.234117031097412,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.024578826229964434,
+          "signed_normal_gap_m": 0.02450215752561391
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.217168092727661,
+            6.221754550933838,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.022842858939470467,
+          "signed_normal_gap_m": 0.02284286004727165
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3339999999999996,
+        6.808,
+        -0.03
+      ],
+      "score": 0.0004010079578202755,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.927603006362915,
+            6.232921123504639,
+            0.4888937771320343
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.02668703687434615,
+          "signed_normal_gap_m": 0.026687036135812026
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2141244411468506,
+            6.223338603973389,
+            0.44665125012397766
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.020676556678061786,
+          "signed_normal_gap_m": 0.02055711355439005
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3579999999999997,
+        6.796,
+        -0.06999999999999999
+      ],
+      "score": 0.0004036221067828521,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9284554719924927,
+            6.236679553985596,
+            0.48889389634132385
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.027710275901410952,
+          "signed_normal_gap_m": 0.027580616265952207
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.213705539703369,
+            6.2199931144714355,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.018994076982873587,
+          "signed_normal_gap_m": 0.018994078829208894
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3539999999999996,
+        6.8,
+        -0.06
+      ],
+      "score": 0.0004039810937906063,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.930070161819458,
+            6.236412525177002,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.02620683017119063,
+          "signed_normal_gap_m": 0.02598301260482061
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.216020107269287,
+            6.22099494934082,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.02150745187819858,
+          "signed_normal_gap_m": 0.021507452616732703
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3499999999999996,
+        6.803999999999999,
+        -0.045
+      ],
+      "score": 0.00040974970187950037,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9345710277557373,
+            6.234117031097412,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.021193685656149874,
+          "signed_normal_gap_m": 0.020879444925927304
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2207038402557373,
+            6.2230353355407715,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.026603898611080368,
+          "signed_normal_gap_m": 0.026603900826682736
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3699999999999997,
+        6.792,
+        -0.08499999999999999
+      ],
+      "score": 0.0004097967864301269,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.9321141242980957,
+            6.239185333251953,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.02625533413823611,
+          "signed_normal_gap_m": 0.02552023493769484
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2163467407226562,
+            6.220534324645996,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.021672524594110065,
+          "signed_normal_gap_m": 0.021672524594110065
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    },
+    {
+      "pose": [
+        2.3579999999999997,
+        6.8,
+        -0.06
+      ],
+      "score": 0.0004109948267945638,
+      "grips": [
+        {
+          "mesh": "V2 near engine cooling rib",
+          "nearest_world": [
+            1.934070110321045,
+            6.236412525177002,
+            0.4888938367366791
+          ],
+          "grip_world": [
+            1.9519410133361816,
+            6.221973419189453,
+            0.48889386653900146
+          ],
+          "gap_m": 0.022974625243514346,
+          "signed_normal_gap_m": 0.022386018717424516
+        },
+        {
+          "mesh": "V2 near engine cooling rib.002",
+          "nearest_world": [
+            2.2195932865142822,
+            6.222229957580566,
+            0.4466513693332672
+          ],
+          "grip_world": [
+            2.1956920623779297,
+            6.213970184326172,
+            0.4466513693332672
+          ],
+          "gap_m": 0.025287931244987405,
+          "signed_normal_gap_m": 0.025287934199123896
+        }
+      ],
+      "joint_rays_blocked": {
+        "chest": false,
+        "head": false,
+        "hip": false,
+        "knee_far": false,
+        "knee_near": false
+      },
+      "all_core_joints_clear": true,
+      "world_min_z_unchanged": 0.005739122629165649
+    }
+  ],
+  "seconds": 4.347324314999241
+}

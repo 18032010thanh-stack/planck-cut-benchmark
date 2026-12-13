@@ -18,8 +18,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'shared'))
 sys.path.insert(0, str(ROOT / 'shared/tools'))
+sys.path.insert(0, str(ROOT / 'infra'))
 from finish_video import title_overlay, write_ass
 from post_effects import CandidateEffects, flash_filters, sha256
+from reuse_policy import freeze_approvals, validate_prior_plan, classify_receipt
 
 
 class ImpactOnly:
@@ -46,42 +48,96 @@ def checked_path(folder, entry):
     return path
 
 
-def collect(roots, source_id):
+def validated_reuse(plan, roots):
+    """Use the production proof policy; retain historical source identities."""
+    approvals = freeze_approvals(plan['request'], plan['source_hashes'],
+                                plan['variant_source_ids'], root=ROOT,
+                                dependency_hashes=plan.get('variant_dependency_hashes'))
+    if approvals != plan.get('approved_reuse', []):
+        raise ValueError('Current proof files/request differ from the immutable approved plan')
+    prior_plans = {}
+    for root in roots:
+        for path in Path(root).resolve().rglob('render_plan.json'):
+            prior = json.loads(path.read_text())
+            key = str(prior.get('run_id'))
+            identity = sha256(path)
+            if key in prior_plans and prior_plans[key][1] != identity:
+                raise ValueError('Ambiguous immutable prior plan for run ' + key)
+            prior_plans[key] = (prior, identity)
+    reports = []
+    for approval in approvals:
+        key = str(approval['prior_run_id'])
+        if key not in prior_plans:
+            raise ValueError('Missing actual prior plan for approved reuse run ' + key)
+        prior, identity = prior_plans[key]
+        if approval['proof'].get('prior_plan_sha256') != identity:
+            raise ValueError('Prior plan bytes differ from the reviewed dependency proof')
+        reports.append(validate_prior_plan(approval, prior, plan))
+    return approvals, reports
+
+
+def collect(roots, plan):
+    approvals, reuse_reports = validated_reuse(plan, roots)
+    source_id = plan['variant_source_ids']['V2']
     frames, auxiliary, origins = {}, {}, []
+    audit = {'target_source_id': source_id, 'validated_reuse': reuse_reports,
+             'skipped_mismatched_artifacts': [], 'excluded_unapproved_frames': [],
+             'excluded_unapproved_auxiliary': []}
     for root in roots:
         for verification in sorted(Path(root).resolve().rglob('DOWNLOAD_VERIFICATION.json')):
             verified = json.loads(verification.read_text())
-            if verified['source_id'] != source_id:
-                continue
             if verified.get('zip_crc_verified') is not True:
                 raise ValueError('Artifact archive was not independently verified')
             paths = list(verification.parent.rglob('receipt.json'))
             if len(paths) != 1:
                 raise ValueError('Ambiguous render receipt: ' + str(verification.parent))
             receipt = json.loads(paths[0].read_text())
-            if (receipt['source_id'] != source_id or receipt['variant'] != 'V2'
+            policy = classify_receipt(receipt, 'V2', plan, approvals)
+            if policy is None:
+                audit['skipped_mismatched_artifacts'].append(verified['artifact_name'])
+                continue
+            if (receipt['source_id'] != verified['source_id'] or receipt['variant'] != 'V2'
                     or str(receipt['run_id']) != str(verified['run_id'])
                     or receipt['git_sha'] != verified['commit']
                     or receipt['status'] != 'TECHNICAL_PASS_VISUAL_NOT_REVIEWED'
                     or [receipt['width'], receipt['height'], receipt['fps'], receipt['samples']] != [1080, 1920, 24, 32]):
                 raise ValueError('Artifact receipt does not match verified native source')
             folder = paths[0].parent
+            proof_hash = (policy['approval']['dependency_proof_sha256']
+                          if policy['approval'] else None)
             for entry in receipt['frames']:
                 frame = entry['frame']
-                if frame in frames and frames[frame]['sha256'] != entry['sha256']:
-                    raise ValueError(f'Conflicting exact-source frame bytes: {frame}')
+                if frame not in policy['allowed_frames']:
+                    audit['excluded_unapproved_frames'].append(
+                        {'run_id': receipt['run_id'], 'frame': frame})
+                    continue
+                if frame in frames:
+                    old = frames[frame]
+                    if old['reuse_mode'] == 'EXACT_SOURCE' and policy['mode'] != 'EXACT_SOURCE':
+                        continue
+                    if old['reuse_mode'] == policy['mode'] and old['sha256'] != entry['sha256']:
+                        raise ValueError(f'Conflicting accepted frame bytes: {frame}')
                 frames[frame] = {**entry, 'path': folder / entry['path'], 'folder': folder,
                                  'run_id': receipt['run_id'], 'commit': receipt['git_sha'],
-                                 'job_id': receipt['id']}
+                                 'job_id': receipt['id'], 'source_id': receipt['source_id'],
+                                 'reuse_mode': policy['mode'], 'dependency_proof_sha256': proof_hash}
             for entry in receipt.get('auxiliary_files', []):
+                if not policy['allow_auxiliary']:
+                    audit['excluded_unapproved_auxiliary'].append(
+                        {'run_id': receipt['run_id'], 'path': entry['path']})
+                    continue
                 if entry['path'] in auxiliary and auxiliary[entry['path']]['sha256'] != entry['sha256']:
-                    raise ValueError('Conflicting exact-source auxiliary bytes: ' + entry['path'])
-                auxiliary[entry['path']] = {**entry, 'folder': folder}
+                    raise ValueError('Conflicting accepted auxiliary bytes: ' + entry['path'])
+                auxiliary[entry['path']] = {**entry, 'folder': folder,
+                                          'run_id': receipt['run_id'], 'commit': receipt['git_sha'],
+                                          'source_id': receipt['source_id'], 'reuse_mode': policy['mode'],
+                                          'dependency_proof_sha256': proof_hash}
             origins.append({'artifact_id': verified['artifact_id'],
                             'archive_sha256': verified['archive_sha256'],
                             'run_id': receipt['run_id'], 'commit': receipt['git_sha'],
-                            'job_id': receipt['id']})
-    return frames, auxiliary, origins
+                            'job_id': receipt['id'], 'source_id': receipt['source_id'],
+                            'reuse_mode': policy['mode'], 'dependency_proof_sha256': proof_hash})
+    return frames, auxiliary, origins, audit
 
 
 def make_processor(first, last, auxiliary, spec):
@@ -107,11 +163,11 @@ def filter_path(path):
     return str(path).replace('\\', '\\\\').replace(':', '\\:').replace("'", "\\'")
 
 
-def encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output_dir):
+def encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output_dir, collection_audit=None):
     wanted = list(range(first, last + 1))
     missing = sorted(set(wanted) - frames.keys())
     if missing:
-        raise ValueError('Missing actual consecutive frames: ' + ', '.join(map(str, missing)))
+        raise ValueError('Missing approved actual consecutive frames: ' + ', '.join(map(str, missing)))
     spec_path = ROOT / 'shared/reference_effects.json'
     spec = json.loads(spec_path.read_text())
     processor = make_processor(first, last, auxiliary, spec)
@@ -164,7 +220,9 @@ def encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output
                 encoder.stdin.write(picture.tobytes())
                 inputs.append({'frame': frame, 'png_sha256': item['sha256'],
                                'scene_after_effects_rgb_sha256': hashlib.sha256(picture.tobytes()).hexdigest(),
-                               'run_id': item['run_id'], 'commit': item['commit'], 'job_id': item['job_id']})
+                               'run_id': item['run_id'], 'commit': item['commit'], 'job_id': item['job_id'],
+                               'source_id': item['source_id'], 'reuse_mode': item['reuse_mode'],
+                               'dependency_proof_sha256': item['dependency_proof_sha256']})
             encoder.stdin.close()
             if encoder.wait() != 0:
                 raise RuntimeError('Diagnostic encoder failed; inspect ' + str(work / 'encode.log'))
@@ -193,6 +251,11 @@ def encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output
                'frame_count': len(wanted), 'fps': 24, 'dimensions': [1080, 1920],
                'output': output.name, 'sha256': sha256(output), 'bytes': output.stat().st_size,
                'input_frames': inputs, 'artifact_origins': origins,
+               'collection_audit': collection_audit,
+               'auxiliary_source_records': [
+                   {k: item[k] for k in ['path', 'sha256', 'run_id', 'commit', 'source_id',
+                                         'reuse_mode', 'dependency_proof_sha256']}
+                   for item in auxiliary.values()] if first <= 161 and last >= 141 else [],
                'effect_plate_provenance': processor.plate_receipt,
                'post_modified_scene_frames': processor.used_frames,
                'global_flash_frames': [int(f) for f in spec['renovation_flash']['alpha'] if first <= int(f) <= last],
@@ -216,7 +279,7 @@ def main():
     plan = json.loads(plan_path.read_text())
     if plan['request']['variants'] != ['V2']:
         raise ValueError('Only the active V2 source is accepted')
-    frames, auxiliary, origins = collect(args.artifact_root, plan['variant_source_ids']['V2'])
+    frames, auxiliary, origins, collection_audit = collect(args.artifact_root, plan)
     ranges = []
     for token in args.ranges.split(','):
         if not re.fullmatch(r'\d+-\d+', token):
@@ -228,7 +291,7 @@ def main():
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     for first, last in ranges:
-        encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output)
+        encode_clip(first, last, frames, auxiliary, origins, plan, plan_path, output, collection_audit)
 
 
 if __name__ == '__main__':

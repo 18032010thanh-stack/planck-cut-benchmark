@@ -1,0 +1,16 @@
+--- a/V2/foundation/film_environment.py
++++ b/V2/foundation/film_environment.py
+@@ -201,7 +201,12 @@
+         # whole bed end-on, hiding the kneeling operator behind its headstock.
+         'lathe':(1.70,11.70,-.12,.85,.005),
+         'cover':(1.48910,8.19227,-.11034,1.04773,0),
+-        'engine':(2.30165,7.11397,-.31705,.792995,-.137),
++        # F299 native inspection found an inherited30–37cm empty-air gap.
++        # Move/turn the intact engine to the source-side working position;
++        # both wrists now sit within24mm of actual cooling ribs while every
++        # head/torso/knee ray stays clear. Side wheel follows its real matrix
++        # below; dimensions, floor contact and removal events remain intact.
++        'engine':(2.354,6.800,-.055,.792995,-.137),
+         'flywheel':(.36959,10.27197,-.10377,.89843,-.047),
+         'window_equipment':(2.60960,8.17675,-.14,.88,.025),
+     }

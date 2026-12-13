@@ -201,7 +201,12 @@ def stage_cleanup_props(ruin):
         # whole bed end-on, hiding the kneeling operator behind its headstock.
         'lathe':(1.70,11.70,-.12,.85,.005),
         'cover':(1.48910,8.19227,-.11034,1.04773,0),
-        'engine':(2.30165,7.11397,-.31705,.792995,-.137),
+        # F299 native inspection found an inherited30–37cm empty-air gap.
+        # Move/turn the intact engine to the source-side working position;
+        # both wrists now sit within24mm of actual cooling ribs while every
+        # head/torso/knee ray stays clear. Side wheel follows its real matrix
+        # below; dimensions, floor contact and removal events remain intact.
+        'engine':(2.354,6.800,-.055,.792995,-.137),
         'flywheel':(.36959,10.27197,-.10377,.89843,-.047),
         'window_equipment':(2.60960,8.17675,-.14,.88,.025),
     }
@@ -216,6 +221,18 @@ def stage_cleanup_props(ruin):
     bpy.context.view_layer.update();side.matrix_world=engine.matrix_world@relative
     complete_window_machine_base(ruin)
 
+def stage_gym_view_chair(contents):
+    """S20 source532–548: roll the intact wheeled chair back into the aisle.
+
+    This cut-specific .55m world-X move preserves its casters on the floor,
+    all parented cushions/arms/base, and every other shared room object.
+    The companion camera correction restores the existing car foreground.
+    """
+    chair=contents['desk']['anchors']['chair']
+    bpy.context.view_layer.update();matrix=chair.matrix_world.copy()
+    matrix.translation.x-=.55;chair.matrix_world=matrix
+    chair['r03_s20_staging']='Intact wheeled chair rolled .55m away from desk along world-X; floorZ and shape preserved; S20 only.'
+
 def complete_window_machine_base(ruin):
     """Observed raised cast base and low drive housing of the window machine.
 
@@ -227,6 +244,15 @@ def complete_window_machine_base(ruin):
     """
     root=ruin['cleanup_roots']['window_equipment'];before=set(bpy.data.objects)
     cast=oxidized_metal('R03 window machine aged black cast base',cast=True)
+    # Exact Risk02 F321 reads the low authored casting as a brown cabinet.
+    # Keep every proven contact surface and all existing machine materials;
+    # remap only this new material to dark cast iron with sparse oxidation.
+    palette=next(n for n in cast.node_tree.nodes if n.type=='VALTORGB')
+    colours=[(.20,(.010,.014,.014,1)),(.59,(.019,.026,.024,1)),
+             (.69,(.058,.035,.021,1)),(.82,(.11,.064,.029,1))]
+    for element,(at,colour) in zip(list(palette.color_ramp.elements),colours):
+        element.position=at;element.color=colour
+    cast['r03_material_scope']='Only authored window-machine base, drive casing and support rails; geometry/contact unchanged. Hidden with window_equipment from322.'
     box('R03 window machine cast lower cabinet',(2.46,7.92,.325),(.72,1.16,.65),cast,.035)
     box('R03 window machine stepped casting lid',(2.46,8.015,.675),(.77,.98,.10),cast,.028)
     box('R03 window machine low plinth',(2.46,7.92,.055),(.78,1.22,.11),cast,.018)
@@ -456,6 +482,7 @@ def build_environment(shot, frame):
     is_exterior=shot in {'S07','S14','S15','S16','S17'}
     setup_lighting('reveal' if shot=='S17' else 'exterior' if is_exterior else 'clean',frame)
     contents=build_finished_contents() if shot!='S07' else {}
+    if shot=='S20':stage_gym_view_chair(contents)
     if shot=='S23':stage_highfive_foreground(contents['gym'])
     shutter_animation()
     if shot in {'S14','S15','S16'}:personnel_door_open()

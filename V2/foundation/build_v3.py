@@ -29,7 +29,8 @@ SOURCE_NAMES=[
     'V2/foundation/exteriors_v3.py','V2/foundation/interiors_v3.py',
     'V2/foundation/materials/materials.py','V2/candidatecar_v3/hero_cars.py',
     'V2/foundation/art_v3/drawing.py','V2/foundation/art_v3/expressions.py',
-    'V2/foundation/art_v3/motion.py','V2/foundation/art_v3/poses.py',
+    'V2/foundation/art_v3/motion.py','V2/foundation/art_v3/highfive_final_step.py',
+    'V2/foundation/art_v3/poses.py',
     'V2/foundation/art_v3/film_actors.py','V2/foundation/art_v3/expressions_dialogue.py',
     'V2/foundation/art_v3/views.py','shared/tools/render_profile.py',
     'shared/measurements/warehouse_layout.json',
@@ -61,6 +62,8 @@ def character_placement(frame):
     # override that would erase the accepted attack/recoil root trajectories.
     if 36<=frame<=53:
         return opening_actor_placement('S03',frame)
+    if 69<=frame<=85:
+        return opening_actor_placement('S05',frame)
     if 185<=frame<=199:
         return {'hero':{'depth_m':1.85}}
     if 335<=frame<=338:

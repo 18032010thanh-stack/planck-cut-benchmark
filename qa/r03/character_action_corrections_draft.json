@@ -1,0 +1,439 @@
+{
+  "status": "APPLIED_BY_INTEGRATOR_INTEGRATED_NATIVE_PASS_ACTUAL_RENDER_PENDING",
+  "source_base_sha256": {
+    "V2/foundation/art_v3/poses.py": "eb4b7b881cf8e96bbd93d671cf48747f1f10a98cd5fcd8e85281d0af64c4ad24",
+    "V2/foundation/art_v3/hands.py": "c6c67d1d9d41caffd608ee6089ce343c7c5b0eff7bf1b48e91b28122556e0206",
+    "V2/foundation/art_v3/film_actors.py": "036254693258fd8c01385bd9ca5e2e4d18a4204100e3a352b7df19c9737f8722",
+    "V2/foundation/art_v3/poses_ab.py": "be04f0e96e19a639e9d8f8d65f895dd24cf7e886f313678caad553817c89b5da",
+    "V2/foundation/art_v3/pose_support.json": "92f5a42ca9094138a07b05f61b797325afb81f31c93c23461ae5f23b9432255e"
+  },
+  "draft_sha256": {
+    "V2/foundation/art_v3/poses.py": "d36ab3e4118003560761bd7ead3c40650e74818f879da5b243a21f46cee0ea2c",
+    "V2/foundation/art_v3/hands.py": "ebbf1bc719a3ae72536001769f77c3126b4b2c25e38e45c30c1141f7ed864a15",
+    "V2/foundation/art_v3/film_actors.py": "e187d9f6e20ba9df00ab01e402d43819757555d79bf3c3d009c6e6140fe8960f",
+    "V2/foundation/art_v3/poses_ab.py": "bc9fe7c41eca89a59609effd77ac30df773da66bc1e98c2da881a9c3816993c2",
+    "V2/foundation/art_v3/pose_support.json": "edee14fb253845b73fb3e7cf69deec48990e680b50b47ee4647630f4134071b4"
+  },
+  "changes": [
+    {
+      "change": "S03 inner sleeve ink terminal only",
+      "beauty_frames": [
+        [
+          36,
+          53
+        ]
+      ],
+      "retained": "Hood/fill/body/head/elbow/camera/timing"
+    },
+    {
+      "change": "S05 action-specific raised cheek hand69 and crossed fingers70\u201385",
+      "beauty_frames": [
+        [
+          69,
+          85
+        ]
+      ],
+      "retained": "Rear head/torso/trousers/camera and scene timing"
+    },
+    {
+      "change": "S08 broad relaxed finger group and short thumb web",
+      "beauty_frames": [
+        [
+          155,
+          184
+        ]
+      ],
+      "auxiliary_frames": [
+        [
+          141,
+          161
+        ]
+      ],
+      "main141_154": "No actor in beauty by NO_ACTOR_RANGES; hero auxiliary intentionally uses perfectpose",
+      "retained": "All other hand designs; sleeve/head/body/timing"
+    },
+    {
+      "change": "Reverse near foreshortened forearm and open palm",
+      "beauty_frames": [
+        [
+          416,
+          427
+        ]
+      ],
+      "retained": "Original upper sleeve, head/body/camera; native _reverse visibility intervals"
+    },
+    {
+      "change": "S05 cached-state split: THINK69 only and REAR70\u201385 both route rear_hero",
+      "beauty_frames": [
+        [
+          69,
+          85
+        ]
+      ],
+      "reason": "A single cached S05 drawing would otherwise keep the first69hand in laterframes."
+    },
+    {
+      "change": "kneelrear raised front thigh/short receding shin and farther planted foot",
+      "beauty_frames": [
+        [
+          298,
+          299
+        ]
+      ],
+      "retained": "All upper-body/rear-sole/grip paths and primarysupportanchor; otherA+Bposes unchanged",
+      "source_measurements_native1080": {
+        "head_top_y": 1007,
+        "front_knee_outer_bulge_xy": [
+          880,
+          1184
+        ],
+        "far_toe_bottom_y": 1211,
+        "rear_sole_bottom_y": 1252,
+        "far_toe_depth_fraction_of_actor_height": 0.1673,
+        "uncertainty_pixels": 3
+      }
+    }
+  ],
+  "proof_scope": "No reference pixels or raster dependencies; independently authored native contour instructions. No local image render.",
+  "rendered": false,
+  "native_checks": [
+    {
+      "frame": 36,
+      "kind": "rear",
+      "curves": 27,
+      "visible_curves": 27,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 69,
+      "kind": "rear",
+      "curves": 32,
+      "visible_curves": 32,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 70,
+      "kind": "rear",
+      "curves": 31,
+      "visible_curves": 31,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 77,
+      "kind": "rear",
+      "curves": 31,
+      "visible_curves": 31,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 85,
+      "kind": "rear",
+      "curves": 31,
+      "visible_curves": 31,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 175,
+      "kind": "perfect",
+      "curves": 58,
+      "visible_curves": 48,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 415,
+      "kind": "reverse",
+      "curves": 83,
+      "visible_curves": 43,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 416,
+      "kind": "reverse",
+      "curves": 83,
+      "visible_curves": 44,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 423,
+      "kind": "reverse",
+      "curves": 83,
+      "visible_curves": 44,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 427,
+      "kind": "reverse",
+      "curves": 83,
+      "visible_curves": 44,
+      "visibility_gate": "PASS"
+    },
+    {
+      "frame": 428,
+      "kind": "reverse",
+      "curves": 83,
+      "visible_curves": 40,
+      "visibility_gate": "PASS"
+    }
+  ],
+  "new_filled_silhouette_checks": [
+    {
+      "frame": 69,
+      "shape": "S05 hand beside cheek",
+      "sampled_segments": 112,
+      "self_intersections": 0
+    },
+    {
+      "frame": 70,
+      "shape": "S05 fingers over upper arm",
+      "sampled_segments": 96,
+      "self_intersections": 0
+    },
+    {
+      "frame": 77,
+      "shape": "S05 fingers over upper arm",
+      "sampled_segments": 96,
+      "self_intersections": 0
+    },
+    {
+      "frame": 85,
+      "shape": "S05 fingers over upper arm",
+      "sampled_segments": 96,
+      "self_intersections": 0
+    },
+    {
+      "frame": 175,
+      "shape": "perfect left hanging fingers",
+      "sampled_segments": 72,
+      "self_intersections": 0
+    },
+    {
+      "frame": 416,
+      "shape": "reverse left open arm",
+      "sampled_segments": 144,
+      "self_intersections": 0
+    },
+    {
+      "frame": 423,
+      "shape": "reverse left open arm",
+      "sampled_segments": 144,
+      "self_intersections": 0
+    },
+    {
+      "frame": 427,
+      "shape": "reverse left open arm",
+      "sampled_segments": 144,
+      "self_intersections": 0
+    }
+  ],
+  "loaded_draft_modules": {
+    "poses": "/workspace/scratch/231011631f2a/draft_r03_character_polish/poses.py",
+    "hands": "/workspace/scratch/231011631f2a/draft_r03_character_polish/hands.py"
+  },
+  "kneelrear_native_check": {
+    "status": "NATIVE_GEOMETRY_PASS_VISUAL_PENDING",
+    "rendered": false,
+    "unchanged_contours_except_two_front_leg_fills_and_their_ink": true,
+    "grips_unchanged": true,
+    "primary_support_anchor_unchanged": true,
+    "native_curve_count": 29,
+    "old_bounds": [
+      83.00004027492656,
+      9.999998149166117,
+      136.99990209085325,
+      349.02923251630847
+    ],
+    "draft_bounds": [
+      92.48441929296382,
+      9.999998149166117,
+      127.515523072816,
+      349.02923251630847
+    ],
+    "height_delta": 0.0,
+    "native_center_x_delta": 4.74218950901863,
+    "predicted_other_landmark_screen_x_delta_at120px_actor_height": -1.6304157018012695,
+    "far_foot_joint": [
+      115,
+      300
+    ],
+    "rear_sole_lower_contour_y_approx": 361,
+    "projected_far_toe_lower_contour_y_approx": 305,
+    "depth_difference_fraction_approx": 0.15954415954415954,
+    "construction": {
+      "pose": "kneelrear",
+      "joint_count": 14,
+      "status": "CONSTRUCTION_VALID; render QA required"
+    }
+  },
+  "s05_runtime_state_check": {
+    "status": "FULL_BUILD_SHOT_S05_17_FRAME_NATIVE_BAKE_PASS_VISUAL_PENDING",
+    "rendered": false,
+    "scene_frame_range": [
+      69,
+      85
+    ],
+    "runtime_draft_modules": {
+      "film_actors": "/workspace/scratch/231011631f2a/draft_r03_character_polish/film_actors.py",
+      "poses": "/workspace/scratch/231011631f2a/draft_r03_character_polish/poses.py",
+      "hands": "/workspace/scratch/231011631f2a/draft_r03_character_polish/hands.py"
+    },
+    "integration": "Full production build_shot S05 environment/camera and bake_film_actors; cached states split69and70\u201385; source-module overlay only, no image render or saved production blend. Root S05 X trajectory mapping not included yet.",
+    "rows": [
+      {
+        "frame": 69,
+        "visible_thinking_hand_curves": 2,
+        "visible_crossed_hand_curves": 0,
+        "active_states": [
+          "S05_THINK"
+        ],
+        "visible_authored_curves": 32
+      },
+      {
+        "frame": 70,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 71,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 72,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 73,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 74,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 75,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 76,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 77,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 78,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 79,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 80,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 81,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 82,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 83,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 84,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      },
+      {
+        "frame": 85,
+        "visible_thinking_hand_curves": 0,
+        "visible_crossed_hand_curves": 2,
+        "active_states": [
+          "S05_REAR"
+        ],
+        "visible_authored_curves": 31
+      }
+    ]
+  },
+  "applied_by": "root",
+  "integrated_receipt": "qa/r03/character_integrated_batch_native.json",
+  "frozen_production_files_unchanged_during_draft_checks": true
+}

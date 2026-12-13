@@ -5,9 +5,10 @@ only of native flat Bézier fills/ink. The hidden construction never renders.
 Each design keeps its own proportions at placement: no width/height fitting.
 """
 from drawing import Drawing
+from motion import transform_path
 from pose_support import attach,check_construction
 
-SUPPORTED={'kneelrear','kneelwork','kneelright','repairkneel','frontkneel','sidepush','flywheelpush','pushstand','beamdangle','beamcrouch','beamsit'}
+SUPPORTED={'kneelrear','kneelwork','kneelright','machinekneel','repairkneel','frontkneel','sidepush','flywheelpush','pushstand','beamdangle','beamcrouch','beamsit'}
 
 def authored_pose(scene,depth,pose,frame):
     from poses import head,omit_joint_closing_ink
@@ -21,8 +22,12 @@ def authored_pose(scene,depth,pose,frame):
         # independently drawn projection: the front knee is raised beside
         # the pelvis and the rear shin recedes behind the upturned sole.
         # It is deliberately not an X-compressed three-quarter kneel.
-        s('AB rear-view forward bent thigh','M 120 235 C 108 247 98 262 98 281 L 96 326 L 118 337 L 128 306 L 135 282 L 152 260 Z','grey',1,4.5,'work legs')
-        s('AB rear-view forward planted shoe','M 96 326 C 103 333 114 334 122 329 L 126 347 C 115 358 95 359 83 349 L 86 337 Z','shoe',3,3.6,'work legs')
+        # The front knee is raised beside the pelvis. Its short visible
+        # shin recedes in depth, so the far planted toe ends higher on screen
+        # than the rear sole. This is a fresh bent-leg projection, not a
+        # translated straight leg. Torso, rear shin/sole and grips stay fixed.
+        s('AB rear-view forward bent thigh','M 120 235 C 108 236 98 245 94 257 C 90 268 94 280 105 286 L 102 296 L 127 302 L 137 282 C 137 268 144 258 152 251 Z','grey',1,4.5,'work legs')
+        s('AB rear-view forward planted shoe','M 99 282 C 108 289 120 291 131 287 L 142 300 C 133 306 112 307 96 300 L 94 291 Z','shoe',3,3.6,'work legs')
         s('AB rear-view grounded knee and foreshortened shin','M 146 237 L 188 241 C 194 267 197 302 190 325 L 185 345 C 178 356 158 357 143 346 L 131 325 L 142 290 L 138 265 Z','grey',2,4.5,'work legs')
         s('AB rear-view upturned rear sole','M 146 283 C 158 280 174 285 181 297 C 189 313 188 335 180 349 C 173 360 152 363 140 353 C 129 344 130 322 133 307 C 135 295 138 286 146 283 Z','shoe',4,3.8,'work legs')
         ln('AB rear-view sole inset','M 146 292 C 157 287 172 294 177 305 C 183 319 181 337 174 348',5,1.5,'work legs')
@@ -39,10 +44,10 @@ def authored_pose(scene,depth,pose,frame):
         s('AB rear-view nape','M 123 72 C 143 80 171 81 190 72 L 186 99 C 171 110 146 111 128 99 Z','skin',15,2.8)
         s('AB rear-view hood drape','M 115 116 L 129 109 C 142 113 152 115 160 115 L 179 108 L 191 123 C 180 143 165 153 149 151 C 133 146 121 133 115 116 Z','red',18,3.7)
         s('AB rear-view hood inside fold','M 128 114 C 142 120 161 122 180 113 L 178 125 C 162 131 143 128 130 122 Z','red_shade',19,0)
-    elif pose in {'kneelwork','kneelright','repairkneel'}:
+    elif pose in {'kneelwork','kneelright','machinekneel','repairkneel'}:
         # Front thigh travels forward to one raised knee. The other thigh
         # drops to the floor and its shin folds back; the heel shows its sole.
-        if pose=='kneelright':
+        if pose in {'kneelright','machinekneel'}:
             # F320–321: rightward work, right front knee, left trailing shin.
             # These contours are independently drawn. The torso and both
             # working wrists below are unchanged; no reflected leg card is used.
@@ -59,10 +64,21 @@ def authored_pose(scene,depth,pose,frame):
             ln('AB rear sole inset','M 228 311 C 237 315 245 328 249 340',5,1.5,'work legs')
         s('AB rear turned torso','M 116 117 C 131 107 158 110 178 119 C 193 140 196 168 192 194 L 190 244 C 171 259 146 261 125 249 L 112 190 L 104 143 Z','red',6,4.7)
         s('AB near torso shade','M 172 123 C 184 139 184 174 179 201 L 178 250 L 190 243 L 194 192 L 189 146 Z','red_shade',7,0)
-        s('AB bent far sleeve','M 118 130 C 103 141 106 170 119 192 L 170 244 L 187 230 L 147 183 L 139 143 Z','red_shade',8,4.2,'work arms')
-        s('AB far working grip','M 169 235 C 176 232 184 234 190 241 L 196 253 C 192 259 184 255 178 250 L 169 247 Z','skin',12,2.5,'work arms')
-        s('AB near working sleeve','M 178 130 C 197 134 206 156 210 185 L 219 233 L 199 240 L 186 192 L 165 151 Z','red',10,4.2,'work arms')
-        s('AB near working hand','M 200 233 C 205 228 214 230 218 237 L 223 249 L 217 258 L 211 256 L 208 250 L 204 254 L 199 247 Z','skin',13,2.5,'work arms')
+        if pose=='machinekneel':
+            # Exact366 raises the near palm at chest height, with the far
+            # hand across the waist. No hand is stretched to the distant
+            # foreground engine. These bent sleeves and palms are authored
+            # for this gesture; the established rightward knee is reused.
+            s('AB machine kneel far bent sleeve','M 118 130 C 104 141 108 165 120 182 L 170 214 L 189 205 L 185 190 L 146 170 L 139 143 Z','red_shade',8,4.2,'work arms')
+            s('AB machine kneel far resting palm','M 181 191 C 192 189 201 195 207 202 L 214 208 C 213 214 206 217 201 213 L 189 206 L 181 209 L 175 201 Z','skin',12,2.5,'work arms')
+            s('AB machine kneel near bent sleeve','M 178 130 C 192 127 205 138 207 153 L 209 180 L 227 160 L 242 173 L 222 203 C 212 216 194 220 184 209 L 178 183 L 169 153 Z','red',10,4.2,'work arms')
+            s('AB machine kneel raised palm','M 226 160 L 236 150 L 248 138 C 252 135 256 137 255 141 L 247 153 L 258 146 C 262 145 264 148 261 152 L 247 166 L 243 177 L 231 175 Z','skin',13,2.5,'work arms')
+            ln('AB machine kneel thumb web','M 236 160 L 243 156 L 247 153',14,1.2,'work arms')
+        else:
+            s('AB bent far sleeve','M 118 130 C 103 141 106 170 119 192 L 170 244 L 187 230 L 147 183 L 139 143 Z','red_shade',8,4.2,'work arms')
+            s('AB far working grip','M 169 235 C 176 232 184 234 190 241 L 196 253 C 192 259 184 255 178 250 L 169 247 Z','skin',12,2.5,'work arms')
+            s('AB near working sleeve','M 178 130 C 197 134 206 156 210 185 L 219 233 L 199 240 L 186 192 L 165 151 Z','red',10,4.2,'work arms')
+            s('AB near working hand','M 200 233 C 205 228 214 230 218 237 L 223 249 L 217 258 L 211 256 L 208 250 L 204 254 L 199 247 Z','skin',13,2.5,'work arms')
         s('AB rear neck','M 130 88 L 169 86 L 174 117 L 142 127 L 127 109 Z','skin',9,2.7)
         s('AB turned rear head skin','M 120 42 C 137 28 164 30 177 43 L 184 66 L 196 83 L 190 90 L 184 91 L 181 106 C 166 115 145 112 132 99 L 120 75 Z','skin',14,3.6)
         s('AB rear crown hair','M 113 43 L 126 20 L 148 10 L 173 16 L 187 33 L 183 64 L 170 74 L 166 90 L 153 91 L 145 83 L 130 89 L 120 80 Z','hair',15,3.6)
@@ -136,11 +152,31 @@ def authored_pose(scene,depth,pose,frame):
         s('AB push continuous near arm','M 150 130 C 169 139 174 158 162 177 L 122 214 L 106 214 L 92 201 L 128 165 L 126 140 Z','red',10,4.1,'work arms')
         s('AB push near flat palm','M 103 198 C 97 198 93 203 97 209 L 108 217 L 120 214 L 124 207 L 116 200 Z','skin',14,2.7,'work arms')
         ln('AB push finger separation','M 102 204 L 108 211 L 117 210',15,1.2,'work arms')
-        s('AB push connected neck','M 102 82 L 138 80 L 149 116 L 125 129 L 104 108 Z','skin',9,2.6)
-        s('AB push hood drape','M 105 107 L 123 116 L 145 104 L 163 125 C 155 144 137 151 121 139 L 99 118 Z','red',11,3.4)
-        # Separate downward profile/three-quarter design; the head does not
-        # rotate independently after its neck and hood have been drawn.
-        head(d,'threequarter',(70,4,90,116),'calm',view='left3_high')
+        s('AB push bowed connected neck','M 132 99 L 161 91 L 172 123 L 147 140 L 126 126 Z','skin',9,2.6)
+        s('AB push bowed hood drape','M 108 116 L 126 127 L 155 113 L 174 130 C 164 149 149 155 130 145 L 104 126 Z','red',11,3.4)
+        # F303–305 looks down at the car contact, not toward the viewer.
+        # Reuse the genuinely downward view authored for low sweep, at one
+        # uniform scale, with this pose's separately connected neck/hood.
+        # The crown, face axis and jaw are the drawn view; no group rotation
+        # or anisotropic head scaling is used to manufacture a pitch.
+        def head_xy(a,b):return 55+1.2*a,4+1.2*b
+        def hs(n,p,c,l,ink=0):return s('AB push '+n,transform_path(p,head_xy),c,l,ink*1.2,'head')
+        def hl(n,p,l,width=1.4):return ln('AB push '+n,transform_path(p,head_xy),l,width*1.2,'head')
+        hs('down-view near ear','M 99 50 C 108 44 114 52 110 63 L 104 73 L 99 68 Z','skin',16,2.3)
+        hs('down-view face','M 23 40 C 36 35 56 32 77 33 L 99 42 L 107 58 C 106 75 94 86 79 93 L 60 103 C 51 105 43 99 38 91 L 28 72 L 20 53 Z','skin',17,3.5)
+        hs('down-view face plane','M 25 43 L 47 43 L 58 47 L 53 75 L 62 97 L 55 101 C 45 95 39 90 36 79 L 27 58 Z','skin_lit',18)
+        hs('down-view jaw plane','M 97 71 L 85 79 L 75 95 L 63 101 L 70 95 C 84 85 92 78 97 71 Z','skin_shade',19)
+        hs('lowered crown','M 10 29 L 18 12 L 61 0 L 91 5 L 111 26 L 108 52 L 97 60 L 89 51 L 89 37 L 72 42 L 58 45 L 46 41 L 25 47 L 17 43 Z','hair',20,3.8)
+        hs('crown side plane','M 91 5 L 111 26 L 108 52 L 97 60 L 89 51 L 89 37 Z','hair_shade',21)
+        hs('far working brow','M 30 56 L 40 54 L 45 56 L 45 59 L 32 59 Z','ink',23)
+        hs('near working brow','M 52 54 L 82 48 L 91 52 L 79 53 L 55 58 Z','ink',23)
+        hs('far downward eye','M 31 62 L 43 60 L 46 64 L 45 71 L 36 72 L 33 68 Z','ink',24)
+        hs('near downward eye','M 55 61 L 82 56 L 89 60 L 84 67 L 62 69 L 57 66 Z','ink',24)
+        hl('working nose bridge','M 45 59 L 42 70 L 44 77',25)
+        hl('nose underside','M 44 78 C 49 79 53 78 57 76',25,1.3)
+        hl('closed working mouth','M 49 85 C 58 89 69 86 78 80',25,1.6)
+        hl('lower lip','M 58 93 L 66 92',25,.6)
+        d.root['head_view_method']='Existing authored downward view, uniformly sized; new connected push neck and hood; face looks toward hand/car contact.'
     elif pose=='beamdangle':
         s('AB dangling far leg','M 116 242 L 147 252 L 139 312 L 124 370 L 101 371 L 109 311 Z','grey',1,4.2,'work legs')
         s('AB dangling near leg','M 146 249 L 176 242 L 176 306 L 192 373 L 167 378 L 153 317 Z','grey',2,4.2,'work legs')

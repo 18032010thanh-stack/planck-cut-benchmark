@@ -23,7 +23,7 @@ _SYSTEMS={}
 
 STATES=[
  ('S01_REAR',1,11),('S02_CROSS',12,35),('S03_REAR',36,53),('S04_DISMISS',54,68),
- ('S05_REAR',69,85),('S06_CROSS',86,88),('S06_SHRUG',89,117),
+ ('S05_THINK',69,69),('S05_REAR',70,85),('S06_CROSS',86,88),('S06_SHRUG',89,117),
  ('S08_PERFECT',155,184),('S09_FRONT',185,199),('S11_KNEEL',249,262),
  ('S12_BROOM_FRONT_A',263,265),
  ('S12_BROOM_LOW_A',266,267),
@@ -107,9 +107,9 @@ WORK_BOXES={
  'S13_FALL':[(363,(206,557,111,31)),(365,(206,557,111,31))],
  'S13_MACHINE_KNEEL':[(366,(242,495,58,86))]}
 
-S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'kneelwork'}
+S13_FINISH_MODES={'S13_FLOOR_REPAIR':'frontkneel','S13_LEFT_REPAIR':'rearraise','S13_CENTER_REPAIR':'repair','S13_RUN':'runright','S13_SLIP':'slip','S13_FALL':'fallflat','S13_MACHINE_KNEEL':'machinekneel'}
 
-S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'flywheelpush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelwork', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelright', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
+S12_POSE_MODES={'S12_BROOM_FRONT_A': 'frontsweep', 'S12_BROOM_LOW_A': 'lowsweep', 'S12_BROOM_BACK_HIGH': 'sweep', 'S12_BROOM_BACK_LOW': 'backsweeplow', 'S12_BROOM_FAR_FRONT': 'frontsweep', 'S12_BROOM_FAR_LOW': 'lowsweep', 'S12_BROOM_FRONT_B': 'frontsweep', 'S12_BROOM_LOW_B': 'lowsweep', 'S12_JUMP_READY': 'jumpready', 'S12_JUMP': 'jump', 'S12_LAND_HIGH': 'land', 'S12_LAND_LOW': 'landlow', 'S12_REAR_RAISE': 'rearraise', 'S12_REAR_FAR_WRECK': 'wallpush', 'S12_KNEEL_NEAR_WRECK': 'kneelrear', 'S12_PUSH_MID_WRECK': 'sidepush', 'S12_PUSH_NEAR_WRECK': 'pushstand', 'S12_WORK_PIPE_A': 'sideworkright', 'S12_PUSH_FLYWHEEL': 'flywheelpush', 'S12_KNEEL_TUB': 'frontkneel', 'S12_KNEEL_CENTER': 'kneelright', 'S12_REAR_STAND': 'beam', 'S12_KNEEL_LATHE': 'kneelwork', 'S12_KNEEL_WINDOW': 'kneelright', 'S12_WORK_PIPE_B': 'sideworkright', 'S12_WORK_PIPE_C': 'sidework', 'S12_WALL_LEFT': 'wallleft', 'S12_WALL_RIGHT': 'wallright', 'S12_WALL_LEAN': 'sidelean'}
 S12_PROP_CUES={'S12_BROOM_FRONT_A': 'broom', 'S12_BROOM_LOW_A': 'broom', 'S12_BROOM_BACK_HIGH': 'broom', 'S12_BROOM_BACK_LOW': 'broom', 'S12_BROOM_FAR_FRONT': 'broom', 'S12_BROOM_FAR_LOW': 'broom', 'S12_BROOM_FRONT_B': 'broom', 'S12_BROOM_LOW_B': 'broom', 'S12_JUMP_READY': 'broom; lower body occluded by wreck', 'S12_JUMP': 'broom', 'S12_LAND_HIGH': 'broom', 'S12_LAND_LOW': 'broom', 'S12_REAR_RAISE': 'wreck; lower body occluded', 'S12_REAR_FAR_WRECK': 'wreck; lower body occluded', 'S12_KNEEL_NEAR_WRECK': 'near wreck/wheel', 'S12_PUSH_MID_WRECK': 'blue wreck', 'S12_PUSH_NEAR_WRECK': 'rose wreck; left hands clipped', 'S12_WORK_PIPE_A': 'left pipe bank', 'S12_PUSH_FLYWHEEL': 'center flywheel', 'S12_KNEEL_TUB': 'metal tub; lower body partly hidden', 'S12_KNEEL_CENTER': 'center floor equipment', 'S12_REAR_STAND': 'transition stand', 'S12_KNEEL_LATHE': 'lathe', 'S12_KNEEL_WINDOW': 'narrow window equipment', 'S12_WORK_PIPE_B': 'left pipe equipment', 'S12_WORK_PIPE_C': 'center pipe equipment', 'S12_WALL_LEFT': 'left wall', 'S12_WALL_RIGHT': 'right wall; actor mostly outside right crop', 'S12_WALL_LEAN': 'left wall'}
 
 def actor_state(frame):
@@ -211,7 +211,7 @@ def _authored_actor_bounds(d):
 def _build_state(scene,key,start,end):
     f=scene.frame_current;depth=float(scene.camera.data.dof.focus_distance or 3.0)
     native_visibility=False
-    if key in {'S01_REAR','S03_REAR','S05_REAR'}:
+    if key in {'S01_REAR','S03_REAR','S05_THINK','S05_REAR'}:
         arts=[rear_hero(scene,depth,f,key!='S01_REAR')]
     elif key in {'S02_CROSS','S06_CROSS'}:
         d=hero_cross24(scene,depth);arts=[d]

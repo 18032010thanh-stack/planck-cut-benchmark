@@ -1,0 +1,21 @@
+--- a/V2/foundation/cameras_v3.py
++++ b/V2/foundation/cameras_v3.py
+@@ -39,6 +39,7 @@
+         t=(frame-185)/14
+         y=-1.7+4.9*min(1,t/.62)
+         return dict(position=(-2.65,y,1.65),target=(3.35,y-10,1.92),lens=26,
++                    focus=1.85,aperture=1.4,
+                     status='Observed outward-facing entry: camera retreats under raised shutter, road/trees remain behind actor')
+     if shot=='S10':
+         t=(frame-200)/48
+@@ -74,8 +75,8 @@
+         return dict(position=(-.7,13.8,1.5),target=(-2.8,2.5,.8),lens=21,
+                     status='F516 measured roof/bumper/raised-shutter anchors; physical dimensions retained')
+     if shot=='S20':
+-        return dict(position=(3.1246081231,10.0458917197,1.5),target=(-2.8319046311,18.0699256343,.6328004004),lens=33.5457175737,roll=.01473250795,
+-                    status='Eight actual rack upright anchors and GT-R lamp jointly fitted; candidate6.11px rack RMS; car+Y2.5 common layout')
++        return dict(position=(3.82,8.4330848160,2.30),target=(-1.7957607436,16.5663185421,.7789015718),lens=37.3352486645,roll=.02612607215,
++                    status='R03 full-scene foreground correction: existing car lower-left, grounded chair rolled back .55m for this cut, native rack corner drift23.63px; GitHub visual QA required')
+     if shot=='S21':
+         return dict(position=(-1.4899266,13.9962158,1.2701761),target=(1.1519822,16.8878968,.458697),lens=24,
+                     status='Native bed platform/headboard four-corner hypothesis,12.9px RMS; pending full-room actual')

@@ -236,13 +236,37 @@ def rear_hero(scene,depth,frame=45,small=True,work=False):
     s('rear hood folded underside','M 205 564 C 220 579 241 588 260 591 C 287 594 313 578 339 551 L 344 558 C 328 584 311 601 289 613 C 270 622 247 615 228 606 C 217 595 209 579 205 564 Z','red_shade',19.4)
     line('rear hood lower seam','M 216 589 C 235 612 260 620 283 614 C 307 604 329 581 343 560',19.8,2.3)
     if small:
-        s('rear crossed near sleeve','M 319 553 C 343 561 367 581 384 605 C 394 619 397 635 385 645 C 375 653 363 644 348 635 L 326 617 L 306 579 Z','red',20,6)
-        s('rear crossed sleeve light','M 324 559 C 345 569 364 588 378 608 C 388 623 389 633 383 638 L 356 623 L 335 606 L 316 580 Z','red_lit',21)
-        line('rear crossed elbow crease','M 351 618 C 361 620 370 624 376 632',22,1.8)
-        # The closed fill needs this edge for tessellation, but the sleeve
-        # joins the shoulder here. Its closure is not a visible cloth seam.
-        omit_joint_closing_ink(d,['rear crossed near sleeve'])
-        d.root['rear_action_construction']='Crossed forearms in front of chest; visible near upper arm and elbow only; hood hangs from nape across upper back.'
+        if frame==69:
+            # The first S05 frame finishes the hand-by-cheek action. This
+            # sleeve/forearm/hand projection is authored for that action;
+            # the S03 rear fold cannot stand in for it.
+            s('S05 far relaxed upper sleeve','M 204 562 C 179 575 167 605 164 646 L 160 752 C 174 769 195 775 212 766 L 224 665 L 220 602 Z','red_shade',5,5)
+            s('S05 thinking near upper sleeve','M 319 553 C 344 559 373 582 393 607 C 405 621 407 635 395 645 C 383 654 365 648 352 636 L 324 608 L 308 580 Z','red',20,0)
+            line('S05 thinking upper sleeve outer ink','M 319 553 C 344 559 373 582 393 607 C 405 621 407 635 395 645 C 383 654 365 648 352 636 L 324 608',20,6)
+            s('S05 thinking raised forearm','M 374 617 C 366 595 354 573 346 550 L 345 535 L 360 532 C 366 550 372 568 382 585 L 400 615 C 405 625 401 636 394 640 C 385 641 378 632 374 617 Z','red',21,0)
+            line('S05 thinking forearm visible ink','M 374 617 C 366 595 354 573 346 550 L 345 535 L 360 532 C 366 550 372 568 382 585 L 400 615',21,4.2)
+            s('S05 hand beside cheek','M 346 537 L 342 520 C 340 516 341 511 344 507 L 341 493 C 343 489 347 489 349 494 L 352 506 L 351 484 C 352 480 356 481 358 486 L 361 508 L 365 493 C 367 489 370 492 370 497 L 368 516 L 365 533 L 360 542 Z','skin',24,2.5)
+            line('S05 thinking finger fold','M 352 506 L 357 522 L 357 532',25,1.4)
+            d.root['rear_action_construction']='S05 F69: near hand beside cheek; connected raised forearm and visible far relaxed sleeve.'
+        elif 70<=frame<=85:
+            # The fingers resting over the opposite upper arm are visibly
+            # pale in the source sequence. They are a hand, separate from
+            # the red hood and visible only in this crossed S05 action.
+            s('S05 crossed near upper sleeve','M 319 553 C 347 557 374 575 397 601 C 409 615 413 632 401 645 C 389 658 368 672 347 678 L 327 628 L 308 580 Z','red',20,0)
+            line('S05 crossed near sleeve visible ink','M 319 553 C 347 557 374 575 397 601 C 409 615 413 632 401 645 C 389 658 368 672 347 678 L 327 628',20,6)
+            s('S05 crossed sleeve light','M 328 562 C 349 565 373 583 391 606 C 403 622 402 634 393 641 L 351 661 L 337 624 L 319 582 Z','red_lit',21)
+            s('S05 crossed far cuff edge','M 326 536 C 339 532 349 535 357 544 L 351 557 L 332 553 Z','red_shade',22,2.5)
+            s('S05 fingers over upper arm','M 330 544 C 343 545 357 552 363 561 L 378 579 C 381 584 378 588 374 585 L 361 571 L 371 587 C 372 591 368 592 365 589 L 351 573 L 360 588 C 360 593 356 594 353 590 L 339 575 L 331 570 Z','skin',24,2.5)
+            line('S05 resting finger fold','M 340 554 C 347 559 353 567 357 575',25,1.2)
+            d.root['rear_action_construction']='S05 F70–85: crossed arms; far fingers resting visibly over the near upper arm, separately drawn from the hood.'
+        else:
+            s('rear crossed near sleeve','M 319 553 C 343 561 367 581 384 605 C 394 619 397 635 385 645 C 375 653 363 644 348 635 L 326 617 L 306 579 Z','red',20,0)
+            # Only the visible outer/inner sleeve contour is inked. The
+            # terminal shoulder segment would cross the hood into an X.
+            line('rear crossed near sleeve visible outer contour','M 319 553 C 343 561 367 581 384 605 C 394 619 397 635 385 645 C 375 653 363 644 348 635 L 326 617',20,6)
+            s('rear crossed sleeve light','M 324 559 C 345 569 364 588 378 608 C 388 623 389 633 383 638 L 356 623 L 335 606 L 316 580 Z','red_lit',21)
+            line('rear crossed elbow crease','M 351 618 C 361 620 370 624 376 632',22,1.8)
+            d.root['rear_action_construction']='Crossed forearms in front of chest; visible near upper arm and elbow only; hood hangs from nape across upper back.'
     else:
         s('rear left side sleeve','M 201 565 C 176 578 169 608 166 647 L 163 853 C 177 880 204 884 224 866 L 231 644 Z','red',20,6)
         s('rear relaxed hand','M 372 882 L 399 878 L 393 909 L 372 917 L 362 904 Z','skin',21,3)
@@ -372,7 +396,12 @@ def friend_dialogue(scene,depth,frame=391,reverse=False):
         s('reverse left shoe','M 24 892 C 42 908 65 909 85 895 L 90 914 C 77 934 45 941 19 928 L 16 914 Z','shoe',3,4)
         s('reverse right shoe','M 119 944 C 135 954 155 955 172 945 L 178 972 C 172 998 149 1010 132 996 C 124 984 119 965 119 944 Z','shoe',3,4)
         s('reverse left short sleeve','M 55 557 C 30 568 13 595 7 628 C 6 644 20 654 36 650 L 71 611 Z','green',7,6)
-        s('reverse left open arm','M 16 631 C 13 652 24 678 33 699 L 38 724 L 50 731 L 60 730 L 65 738 L 77 738 L 75 728 L 61 721 L 52 711 L 45 679 L 39 653 C 35 638 25 628 16 631 Z','tan',9,4)
+        # F416–427: the near forearm comes forward, so the palm is seen
+        # foreshortened at the waist. The old straight hanging forearm was
+        # anatomically connected but described a different dialogue gesture.
+        s('reverse left open arm','M 16 631 C 10 642 13 654 23 664 L 35 674 C 36 681 39 688 44 694 L 51 697 C 55 698 57 694 55 691 L 51 684 L 58 693 C 62 697 66 696 67 692 L 64 684 L 70 689 C 74 692 78 689 76 685 L 63 674 L 57 659 C 54 655 50 657 50 661 L 50 669 L 43 664 L 37 650 C 34 639 25 629 16 631 Z','tan',9,4)
+        line('reverse left open arm palm fold','M 37 672 C 42 669 47 672 51 677 L 57 683',10,1.4)
+        d.root['reverse_near_gesture']='F416–427 separately drawn foreshortened forearm and waist-level open palm; original sleeve and observed visibility timing retained.'
         s('reverse right short sleeve','M 145 558 C 163 566 179 594 187 614 C 188 628 176 639 163 638 L 137 605 Z','green',7,6)
         s('reverse right open arm','M 170 615 C 187 620 207 620 222 613 L 247 594 L 253 603 L 238 619 L 255 617 L 265 623 L 263 632 L 249 634 L 260 639 L 257 647 L 244 644 L 248 653 L 241 658 L 226 647 L 218 638 C 201 644 183 646 168 638 Z','tan',9,4)
         d.root['sole_canvas_anchor']=[125,1000]

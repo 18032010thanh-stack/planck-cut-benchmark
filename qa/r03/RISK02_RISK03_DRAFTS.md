@@ -83,7 +83,13 @@ python qa/r03/finish_diagnostic_clips.py \
   --output /absolute/path/to/r03_finished_diagnostics
 ```
 
-The helper requires the same exact variant source ID in every accepted input,
+The helper accepts the exact current variant source ID or explicitly approved
+historical frame ranges. Historical inputs must pass the production
+`freeze_approvals`, `validate_prior_plan` and `classify_receipt` policies against
+the actual immutable prior plan and unchanged proof files. Undeclared old frames
+are excluded; old auxiliary images are excluded unless separately authorized by
+that exact proof. A requested missing/unapproved frame fails rather than being
+filled. Each input retains its real source/run identity and proof hash. The helper
 validates file hashes, preserves24FPS/native dimensions, and records original
 frame indices. It invokes production `CandidateEffects`, `title_overlay`,
 `write_ass` and `flash_filters`. The high-five can be processed before auxiliary

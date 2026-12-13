@@ -354,7 +354,7 @@
       "construction_note": "F300-302 profile contours authored independently at approximately 150 by 380 construction units. Upper body leans toward the contact; foot spacing is projected in profile. Head keeps its accepted uniform 72:73 profile proportion. No width fitting."
     },
     "pushstand": {
-      "view": "left three quarter, stronger forward lean",
+      "view": "left downward three quarter with forward lean",
       "contact_kind": "two braced feet",
       "sole": [
         214,
@@ -372,12 +372,12 @@
       ],
       "joints": {
         "head": [
-          112,
-          55
+          129.4,
+          65.2
         ],
         "neck": [
-          130,
-          112
+          148,
+          122
         ],
         "chest": [
           148,
@@ -428,7 +428,7 @@
           379
         ]
       },
-      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts."
+      "construction_note": "F303-305: independently redrawn far supporting shin and shoe bring both feet beneath the hip mass; 54-unit foot-center separation. Near braced leg and authored forward lean retained. The near working wrist is visible near the middle of the car edge; the far wrist reaches the left crop. Separate forearm contours preserve these different contacts. R03 actual F305 exposed the calm head looking outward. The downward head library is now used at uniform1.2 scale with a newly connected neck/hood; torso, arm grips and both feet are unchanged."
     },
     "beamdangle": {
       "view": "rear view, weight suspended below front beam",
@@ -660,15 +660,16 @@
           327
         ],
         "knee_far": [
-          110,
-          282
+          104,
+          268
         ],
         "foot_far": [
-          105,
-          346
+          115,
+          300
         ]
       },
-      "construction_note": "F298-299: crown and nape only, face features occluded. Rear shin points toward the camera and is foreshortened behind the visible vertical sole. Contact uses knee/front foot, not the lifted sole. No anisotropic fitting."
+      "construction_note": "F298-299: crown and nape only, face features occluded. Rear shin points toward the camera and is foreshortened behind the visible vertical sole. Contact uses knee/front foot, not the lifted sole. No anisotropic fitting.",
+      "far_foot_projection_note": "F299 source toe-bottom near1211 vs rear-sole-bottom1252 on1080x1920: farther toe ends about16.7% of total actor height above the rear sole. New front thigh/shin projection preserves that depth relation without modifying torso, rear sole, grips or uniform placement."
     },
     "flywheelpush": {
       "view": "left working profile with bowed neck and extended forearms",
@@ -906,6 +907,74 @@
         ]
       },
       "authorship": "Independent direction-specific lower-body contours for F320\u2013321; original upper body and both wrist contacts retained."
+    },
+    "machinekneel": {
+      "view": "rear right three quarter; right front knee, left trailing shin, raised near palm",
+      "contact_kind": "left trailing knee and right front planted foot; free hand gesture at chest and waist",
+      "sole": [
+        160,
+        356
+      ],
+      "grips": [],
+      "joints": {
+        "head": [
+          154,
+          57
+        ],
+        "neck": [
+          160,
+          105
+        ],
+        "chest": [
+          158,
+          166
+        ],
+        "hip": [
+          151,
+          248
+        ],
+        "shoulder_far": [
+          120,
+          132
+        ],
+        "elbow_far": [
+          133,
+          178
+        ],
+        "wrist_far": [
+          192,
+          202
+        ],
+        "shoulder_near": [
+          190,
+          141
+        ],
+        "elbow_near": [
+          199,
+          198
+        ],
+        "wrist_near": [
+          235,
+          168
+        ],
+        "knee_near": [
+          150,
+          339
+        ],
+        "foot_near": [
+          82,
+          329
+        ],
+        "knee_far": [
+          206,
+          278
+        ],
+        "foot_far": [
+          219,
+          351
+        ]
+      },
+      "authorship": "F366 exact source: independently authored bent forearms and raised near palm; reuse direction-appropriate kneeling body. Hands are a gesture, not a false claim of contact with a distant engine."
     }
   }
 }

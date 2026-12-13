@@ -1,0 +1,160 @@
+{
+  "status": "SOURCE_AND_REUSE_PROOF_VALIDATED_ROOT_APPROVAL_PENDING",
+  "source_id": "d8f283e4b7604ef07f6d08721b9da400a49bad81bddde78b0a837b8b24a8afc2",
+  "old_dependency_count": 50,
+  "new_dependency_count": 51,
+  "changed_dependency_files": [
+    "V2/foundation/art_v3/film_actors.py",
+    "V2/foundation/art_v3/hands.py",
+    "V2/foundation/art_v3/highfive_final_step.py",
+    "V2/foundation/art_v3/motion.py",
+    "V2/foundation/art_v3/pose_support.json",
+    "V2/foundation/art_v3/poses.py",
+    "V2/foundation/art_v3/poses_ab.py",
+    "V2/foundation/build_v3.py",
+    "V2/foundation/cameras_v3.py",
+    "V2/foundation/film_environment.py",
+    "V2/foundation/opening_motion_v3.py",
+    "infra/foundation_v3_dependencies.json"
+  ],
+  "expected_frames": 48,
+  "new_frames": 34,
+  "selected_reuse_frames": 14,
+  "new_jobs": 21,
+  "new_auxiliary_jobs": [
+    {
+      "id": "V2-009",
+      "variant": "V2",
+      "frames": [
+        155,
+        156
+      ],
+      "start": 155,
+      "end": 156,
+      "auxiliary": true,
+      "save_scene": false
+    }
+  ],
+  "prior_recovery_jobs": {
+    "V2-000": {
+      "variant": "V2",
+      "frames": [
+        141,
+        142
+      ],
+      "auxiliary": false
+    },
+    "V2-001": {
+      "variant": "V2",
+      "frames": [
+        143,
+        144
+      ],
+      "auxiliary": false
+    },
+    "V2-002": {
+      "variant": "V2",
+      "frames": [
+        145,
+        146
+      ],
+      "auxiliary": false
+    },
+    "V2-003": {
+      "variant": "V2",
+      "frames": [
+        147,
+        148
+      ],
+      "auxiliary": false
+    },
+    "V2-004": {
+      "variant": "V2",
+      "frames": [
+        149,
+        150
+      ],
+      "auxiliary": false
+    },
+    "V2-005": {
+      "variant": "V2",
+      "frames": [
+        151,
+        152
+      ],
+      "auxiliary": false
+    },
+    "V2-006": {
+      "variant": "V2",
+      "frames": [
+        153,
+        154
+      ],
+      "auxiliary": false
+    }
+  },
+  "prior_validation": {
+    "prior_run_id": 49088819077,
+    "prior_source_id": "3a07c16e80d2eeb1827d35e294e84c25bfec0a873adffc66d371868ba07ea6cd",
+    "frame_ranges": [
+      [
+        141,
+        154
+      ]
+    ],
+    "dependency_proof_sha256": "717eed968e5a78f7aa8430b3b92463c18a78181212f4f090b72a6adb51eb7921",
+    "changed_dependency_files": [
+      "V2/foundation/art_v3/film_actors.py",
+      "V2/foundation/art_v3/hands.py",
+      "V2/foundation/art_v3/highfive_final_step.py",
+      "V2/foundation/art_v3/motion.py",
+      "V2/foundation/art_v3/pose_support.json",
+      "V2/foundation/art_v3/poses.py",
+      "V2/foundation/art_v3/poses_ab.py",
+      "V2/foundation/build_v3.py",
+      "V2/foundation/cameras_v3.py",
+      "V2/foundation/film_environment.py",
+      "V2/foundation/opening_motion_v3.py",
+      "infra/foundation_v3_dependencies.json"
+    ],
+    "rationale": "Reuse only Risk03 main warehouse beauty141\u2013154. The approved corrective batch changes character drawings/motion, selected other-shot camera/staging, the window machine palette and the final-step module. S07 has no character drawing; its existing warehouse exterior, materials, lighting, camera trajectory and rendering quality are unchanged. All hero auxiliary141\u2013161 changed through RELAXED and must be regenerated; this approval includes no old auxiliary files.\n",
+    "include_auxiliary": false
+  },
+  "scope_decision": {
+    "scope_file": "shared/production_scope.json",
+    "scope_sha256": "f01e1f65fbd34bf79d6810206737cc131e6e07a58fb0d81a388d6c11f4ec2f43",
+    "active_variants": [
+      "V2"
+    ],
+    "custom_geometry_allowed": true,
+    "new_render_jobs_authorized": true,
+    "mode": "V2_FOUNDATION_PROBE",
+    "frame_count": 48,
+    "foundation_scope": "R03 corrective A+B actual product evidence: complete S05 whole-character motion69\u201385; native dissolve141\u2013161 with newly redrawn relaxed hands and29 regenerated auxiliary images; observed S03 hoodie contour, S09 focus, engine grip/rear kneel/push look direction, machinery palette, reverse dialogue and grounded gym camera corrections. Reuse only proven unchanged S07 main beauty141\u2013154.",
+    "evidence_targets": [
+      "Review all17 consecutive S05 pictures69\u201385 against the exact source gesture and whole-drawing trajectory; no part distortion.",
+      "Review final native dissolve141\u2013161 with new relaxed hands and21 newly rendered RGBA hero pictures plus clean park and seven warehouse continuation pictures.",
+      "Inspect S09 actual185 focus and proportions, corrected F299 engine and two-leg depth, F305 downward head, and F314 lower-leg direction and F321 material/contact; inspect the engine and raised-palm kneel return at366.",
+      "Inspect F220 machinery material context, F423 waist-level dialogue palm, and F540 car/chair/gym foreground.",
+      "Inspect the separately corrected final inward step at599; preserve the reviewed582\u2013598 high-five motion through a complete affected-range proof."
+    ]
+  },
+  "approval_gate": "Selective reuse requires explicit root approval",
+  "old_s07_build_receipt_sha256": "f93b7c80d8250ed99e121d60ea53159f61a5e11e67cb5ca9474a69b9a6286f25",
+  "old_s07_actor_entries": 0,
+  "unchanged_s07_render_input_hashes": {
+    "V2/foundation/camera_motion_v3.py": "e3e2e485ea24d72282f4ab0870ad772bebeabc54e418629e66d9a35e13748bcc",
+    "V2/foundation/camera_motion_measurements.json": "3b0eee01043532ebb1fe9eb9b9e39b3e1978ae45cbfff88a7f2c90491f2faf5d",
+    "V2/foundation/architecture_v3.py": "f33521070e5f9e12d9455b0f02d65d1313e12b209a582ac7ec7ec1fabaf9388d",
+    "V2/foundation/exteriors_v3.py": "05f739dd4ece2aa1a15c54a133ceac9e36ba0bac38d279f17baae6ff564a5174",
+    "V2/foundation/street_v3.py": "582753ea8dfaa3fd8b08bb6b8da86e97e70e1c9873d37b40c9852c10b8e7b598",
+    "V2/foundation/scene_lighting.py": "47abbce3850d1d946d5eb44c2b2501192ab073f3c11128d4cb84a3b4504c7e84",
+    "V2/foundation/materials/materials.py": "4eee558ba29322c17b4c1242af51fa61279248fce5515012730e1ec2b2f2f7ab",
+    "shared/tools/render_profile.py": "d69c410e561d92fb60a5409da370369b8a9d48af332387379e8599c935c346c9"
+  },
+  "source_stable_during_binding": true,
+  "request_sha256": "cbad8e63c9e81dd92906818637f822036a0b53332e112753f83b68b5192f40be",
+  "proof_sha256": "717eed968e5a78f7aa8430b3b92463c18a78181212f4f090b72a6adb51eb7921",
+  "visual_approval": "NONE",
+  "blender_invoked": false
+}

@@ -185,7 +185,7 @@ def contact_palm_layer(hero,friend):
     sc=hero.scene;group=hero.groups['contact palm'];group.rotation_mode='QUATERNION'
     for f in range(589,600):
         sc.frame_set(f);bpy.context.view_layer.update();t=min(1,(f-589)/9)
-        xy=(286+11*t,438+8*t);cam_inv=sc.camera.matrix_world.inverted()
+        xy=(304,455) if f==599 else (286+11*t,438+8*t);cam_inv=sc.camera.matrix_world.inverted()
         depth=min(-(cam_inv@d.root.matrix_world.translation).z for d in [hero,friend])-.02
         vv=sc.camera.data.view_frame(scene=sc);unit=2*max(abs(v.y/v.z)for v in vv)*depth/960
         world=sc.camera.matrix_world@Matrix.Translation(((xy[0]-270)*unit,(480-xy[1])*unit,-depth))@Matrix.Scale(unit/hero.unit,4)
@@ -197,6 +197,8 @@ def contact_palm_layer(hero,friend):
 
 
 def highfive_582_599(scene,ground_z=.005):
+    from highfive_final_step import (install_final_step599,hold_final_boundary,
+                                     FINAL_HERO_SOLE,FINAL_FRIEND_SOLE)
     scene.frame_set(588);bpy.context.view_layer.update()
     hero=hero_profile588(scene,ground_depth(scene,[155,692.5],ground_z))
     friend=friend_profile588(scene,ground_depth(scene,[350,720],ground_z))
@@ -265,15 +267,17 @@ def highfive_582_599(scene,ground_z=.005):
     for name in ['near trouser leg with soft knee','near knee and shin light','near broad white sneaker','sneaker upper highlight']:
         family_keys(friend,name,bands([(550,-14,4),(620,-10,0),(690,0,4)]),bands([(550,-21,6),(620,-18,1),(690,5,9)]))
 
+    install_final_step599(hero,friend)
     records={}
-    records['hero']=bind_camera_and_sole(hero,[(582,[155,692.5]),(588,[155,692.5]),(589,[234,686]),(598,[246,699]),(599,[246,699])],range(582,600),ground_z)
-    records['friend']=bind_camera_and_sole(friend,[(582,[350,720]),(588,[350,720]),(589,[350,724]),(598,[354,729]),(599,[354,729])],range(582,600),ground_z)
+    records['hero']=bind_camera_and_sole(hero,[(582,[155,692.5]),(588,[155,692.5]),(589,[234,686]),(598,[246,699]),(599,list(FINAL_HERO_SOLE))],range(582,600),ground_z)
+    records['friend']=bind_camera_and_sole(friend,[(582,[350,720]),(588,[350,720]),(589,[350,724]),(598,[354,729]),(599,list(FINAL_FRIEND_SOLE))],range(582,600),ground_z)
     contact_palm_layer(hero,friend)
+    hold_final_boundary([hero.root,friend.root,hero.groups['contact palm']])
     for d in [hero,friend]:
         d.root['probe_only']=False
         d.root['animation_coverage']='582–599 only; native transform, visibility and Bézier shape-key actions'
         d.root['contact_frame']=589;d.root['recoil_frame']=598
-        d.root['reference_inference']='589 body under impact partially inferred; 588 and598 directly observed. No impact effect used in validation render.'
+        d.root['reference_inference']='589 body under impact partially inferred; 588,598 and599 directly observed.599 is an independently authored final inward step. No impact effect used in validation render.'
         d.root['authored_layer_count']=len(d.layers)
     scene.frame_set(588);bpy.context.view_layer.update()
     return [hero,friend],records

@@ -24,6 +24,14 @@ S05_MANSION_X=24.0
 S03_PULLBACK=[(36,0.0),(38,0.0),(39,.16),(40,.43),(41,.77),(42,1.0),(53,1.0)]
 S05_WHIP=[(69,0.0),(70,0.0),(71,.055),(72,.15),(73,.30),(74,.50),
           (75,.70),(76,.86),(77,.96),(78,1.0),(85,1.0)]
+# Exact source head-core measurements, on the540x960 design canvas, relative
+# to the actual Risk02 F77 drawing center104.5px. These keys translate the
+# complete drawing during the whip. They never stretch or rotate its parts.
+# F79 has a real blurred leftward reposition in the supplied sequence.
+S05_ACTOR_X=[(69,11.5),(70,-9.5),(71,19.5),(72,28.0),(73,36.5),
+             (74,42.5),(75,42.0),(76,42.0),(77,40.5),(78,40.5),
+             (79,-17.5),(80,-22.5),(81,-8.0),(82,-9.0),(83,-9.5),
+             (84,-10.0),(85,-11.0)]
 S01_POP=[(1,(.001,.001,.001)),(2,(.78,.78,.25)),(3,(.90,.90,.68)),
          (4,(1.0,1.0,1.04)),(5,(1.025,1.025,1.025)),
          (6,(1.01,1.01,.99)),(7,(1.0,1.0,1.0)),(11,(1.0,1.0,1.0))]
@@ -77,13 +85,15 @@ def opening_camera_spec(shot,frame):
 
 
 def opening_actor_placement(shot,frame):
-    """Use the accepted rear drawing with measured S03 size change only.
+    """Place the native rear drawings using observed whole-character motion.
 
     The existing small rear artwork has bbox15,548,177,495 on the540x960
     design canvas. Source F36 has a close cropped hero (head top~.366H), while
     F42 has a smaller complete head (top~.555H). The target boxes reproduce that
     change using native placement, without redrawing the stable character.
     """
+    if shot=='S05':
+        return {'hero':{'offset_px':(_row_value(S05_ACTOR_X,frame),0.0)}}
     if shot!='S03':return None
     small=(15.0,548.0,177.0,495.0)
     close=(-113.0,344.0,250.0,784.0)

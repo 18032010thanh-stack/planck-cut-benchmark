@@ -24,9 +24,11 @@ PALM_FAR = {
     'wrist': [54,98], 'palm': [54,74], 'thumb': [82,55],
 }
 RELAXED = {
-    'outline': 'M 21 0 L 78 0 C 82 21 78 41 70 57 C 64 72 54 85 42 96 L 31 91 L 42 76 C 48 65 52 55 53 43 L 45 56 L 34 55 L 32 39 C 31 54 33 71 37 81 L 26 86 C 16 66 12 34 15 15 Z',
-    'folds': ['M 64 24 C 66 45 56 69 43 83'],
-    'wrist': [49,1], 'palm': [48,34], 'thumb': [37,48],
+    # S08 only: one broad relaxed finger group and a short thumb web.
+    # The former return contour split the palm into two thin strips.
+    'outline': 'M 10 0 L 82 4 L 94 52 L 74 60 L 58 32 C 50 42 49 58 55 72 L 68 88 L 54 99 C 38 86 25 70 18 52 C 11 34 8 17 10 0 Z',
+    'folds': ['M 22 40 C 25 61 37 79 53 92'],
+    'wrist': [46,2], 'palm': [43,33], 'thumb': [80,46],
 }
 
 
