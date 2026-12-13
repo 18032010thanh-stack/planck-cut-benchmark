@@ -59,3 +59,5 @@ Run 49130404169 / attempt1 / commit824863ae93a8ba179c98db112824f208d357ee99 rend
 R03 adds actual-camera corrections, source-derived headliner, complete phone UI with own-render screen, public-domain banknote scan materials, actual ending crash debris and curb/sidewalk/facade relationships. The final-shot punchline was re-observed: flying wheels and nose/bumper pieces after offscreen collision, not a red bench. Native sharp title rendering and verified assembly tooling are implemented but await GitHub evidence.
 
 R03 request: 19 real scene frames82/101/114/137/166/195/225/242/258/270/285/329/385/410/438/466/483/515/598, 540×960 CPU24, oneframe/job,12parallel. All locations plus title/phone/cabin/debris risks; visual acceptance pending actual artifacts.
+
+R03 infrastructure recovery: F466 failed BEFORE Blender because apt updated unrelated Microsoft package feed (HTTP403). Separate request v01_env_r03_recover466_ubuntu_sources uses unchanged R03 visual source and authenticated Ubuntu-only dependency sources. Successful frame artifacts from49131641317 are retained; no batch retry.
