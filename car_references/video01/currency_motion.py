@@ -250,7 +250,8 @@ def evaluate_money_tracks(frame):
                        'paper_profile':profile,'parent_track':parent_name,
                        'opacity':opacity,'pose_frame':pose_frame,
                        'status':'AUTHORED_CANDIDATE_PENDING_GITHUB_FRAME_AND_MOTION_QA'})
-    return result
+    from .currency_hero_wave import override_tracks
+    return override_tracks(result)
 
 
 def _unit_paper(curl, phase, twist, profile='soft_curve'):
@@ -267,6 +268,9 @@ def _unit_paper(curl, phase, twist, profile='soft_curve'):
             angle=(-.18*curl if s<.75 else 1.10*curl)+.035*math.sin(phase)
         elif profile=='soft_curve':
             angle=curl*math.sin(math.pi*(s-.5)+phase*.12)
+        elif profile=='hero2_front_wave':
+            from .currency_hero_wave import tangent_angle
+            angle=tangent_angle(s,curl)
         else:
             raise ValueError('Unknown persistent paper profile: '+profile)
         x,z=points[-1]
@@ -473,7 +477,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
         mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
         layer=mesh.uv_layers.new(name='Verified physical paper UV')
         for face in mesh.polygons:
-            face.use_smooth=pose['paper_profile']=='soft_curve'
+            face.use_smooth=pose['paper_profile'] in {'soft_curve','hero2_front_wave'}
             for li in face.loop_indices:layer.data[li].uv=uv[mesh.loops[li].vertex_index]
         obj=bpy.data.objects.new('Money burst bill %02d %s'%(pose['id'],pose['name']),mesh)
         scene.collection.objects.link(obj);obj.parent=cam;obj.location=location;obj.rotation_euler=pose['rotation']
@@ -494,7 +498,8 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'paper_pose_frame':POSE_HOLDS.get(frame,frame),'pose_holds':POSE_HOLDS,
                  'configured_track_count':len(_track_rows()),'visible_note_objects':len(objects),
                  'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
-                 'paper_form_basis':'Broad planar/creased source silhouettes; R12 upper_middle_wave alone uses continuous broad curvature, preserving note IDs/UVs/held poses',
+                 'hero2_refinement':next((p.get('hero2_refinement') for p in poses if p['id']==2),None),
+                 'paper_form_basis':'Broad planar/creased source silhouettes; recovered isolated ID2 two-bend, inverted reverse descent; other37 exact and all held poses/UVs preserved',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',

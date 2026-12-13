@@ -24,7 +24,16 @@
 
 The current work is still V1 environment. Missing actors and dialogue subtitles are excluded from environment image evaluation.
 
-## Immediate next execution
+## Active checkpoint — R12E native corrections
+
+- Parent source d9c3174f09a5155bc0b7c9efccef4510b1c3b2be. R12D run49171029282 is queued; R12A run49168579622 has delivered real F279/F285/F290/F390. All are candidates, no environment pass.
+- R12A F290 confirms two independent front-car defects: unrepaired underlamp trim normals and mismatching intake geometry. R12E changes only exact four original trim/washer normal islands (300 vertices,592 triangles); geometry, UV, materials and contact triangles stay fixed. Intake remains separate pending work.
+- R12A F390 confirms wrong inverted foreground paper orientation, curl and descent. Recover the prior uncommitted physical-paper study as currency_hero_wave.py, scoped to ID2 only after all supporting tracks. All other37 trajectories and projected geometry are byte-identical; all six holds, UV/topology, SOLD/opacity/material stay fixed. This is a numerical candidate, not visual acceptance.
+- R12E canary52/69/258/290/386/390/392/396,720×1280,Cycles32,4CPU,4 bounded two-frame jobs. Render only on GitHub. After native review, check the entire affected intervals at24FPS before counting any QA round.
+- S16 camera/palms and cloud morphology are being audited separately; V02 limited read-only research does not unlock implementation. Both environment gates and all character/final gates remain closed.
+
+## Historical execution notes — superseded by active checkpoint
+
 
 1. Full R07 diagnostic is complete: all623frames and original audio packets verified; both synchronized/native MP4s delivered. Do not redispatch this finished run. It is432x768/Cycles16, predatesR08--R10 and is not the required1080 environment.
 2. R10 run49160782277 is complete: all11jobs succeeded; all15nativeframes independently verified and viewed at20:54UTC. Read qa/V01_R10_NATIVE_TECHNICAL_AUDIT.json and actualreview; no further polling needed.

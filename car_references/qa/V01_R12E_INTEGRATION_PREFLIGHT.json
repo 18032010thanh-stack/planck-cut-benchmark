@@ -1,0 +1,94 @@
+{
+  "status": "SOURCE_PREFLIGHT_ONLY_NATIVE_AND_MOTION_QA_PENDING",
+  "parent_commit": "d9c3174f09a5155bc0b7c9efccef4510b1c3b2be",
+  "request": {
+    "request_id": "v01_env_r12e_front_trim_recovered_currency_canary",
+    "stage": "env_canary",
+    "frames": [
+      52,
+      69,
+      258,
+      290,
+      386,
+      390,
+      392,
+      396
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          52,
+          69
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          258,
+          290
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          386,
+          390
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          392,
+          396
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "source_hashes": {
+    "car_references/video01/environment.py": "e6416ef4041229931216619b4a09046997acce5c1bfaac026e51c7ffc7399a60",
+    "car_references/video01/currency_motion.py": "5eee6fd7ec52286a0f6cd3bd6f0315485713ec6edf2a6df57dd7914d26ec0135",
+    "car_references/video01/currency_hero_wave.py": "67ea85744684cba4077c7c34f6f35f23d7b83a9ddac7c925f7f36e680b189590",
+    "car_references/video01/clean_front_fascia.py": "925e18c7df46f05458df63caf89eae1d42b3ed53c3c025fb6119b574d28d5815",
+    "car_references/qa/V01_R12_CLEAN_FRONT_TRIM_CANDIDATE.md": "4bff072b946c5ebbf92fdfa05f29722493f89497d3ff028f3c6cdcf3e2d1d9b2",
+    "car_references/qa/V01_R12_CLEAN_FRONT_TRIM_NUMERIC.json": "51c8dcdda13de6986b4c369d44eb96771384159c071077b6e96b457bf79508ce",
+    "car_references/qa/V01_R12E_CURRENCY_RECOVERY_QA.json": "1574748720f26d53ba2a579284670642b29f2079f57f1566e0f5025d0f9e87b4",
+    "car_references/qa/currency_hero2_inherited/ONE_PHYSICAL_SHAPE_FIT.json": "7d5f28e848b7bb1775c5eac6735d60d9444cf64d2e80257be913b0bf11b4047e",
+    "car_references/qa/currency_hero2_inherited/TWO_BEND_PHYSICAL_SHAPE_FIT.json": "7b5fd09f82f54ebb829b4109ec9fb8a22eda95eecd7f050cf736b861ab18efa9",
+    "car_references/qa/currency_hero2_inherited/RIGID_POSE_KEYS.json": "615b87bbc60fa9bfb996ef52cdd01ca869327a77a5328ad251f07e7fb3dbdf57",
+    "car_references/render_request.json": "74e60b86f55bf0d337d91df18c71f0098f2ec62da10f44d87a82a41ce33ebf63",
+    "car_references/CHECKPOINT.md": "da7a6d29ec61e036d7815db30ea55f5cd411c2cbcdd610db21a8788ed0396d08"
+  },
+  "scope": [
+    "four original clean headlamp trim/washer islands normals only",
+    "one curved paper ID2 recovered physical descent"
+  ],
+  "no_local_blender": true,
+  "visual_pass": false
+}

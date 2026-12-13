@@ -724,6 +724,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if state=='clean':
             from .body_normal_refinement import refine_clean_door_normals
             receipt['clean_door_normal_refinement']=refine_clean_door_normals(vehicle)
+            from .clean_front_fascia import refine_clean_front_fascia
+            receipt['clean_front_fascia_refinement']=refine_clean_front_fascia(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
