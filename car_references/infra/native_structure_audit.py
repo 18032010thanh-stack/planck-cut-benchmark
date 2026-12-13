@@ -39,7 +39,20 @@ def main():
     frames = request['frames']
     recovery = request.get('recovery_of')
     expected_frames = [52, 226, 300, 356, 383, 387, 390]
-    if recovery:
+    diagnostic_extension = request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
+    if diagnostic_extension:
+        if (not recovery or recovery.get('run_id') != 49180468859 or
+                recovery.get('git_sha') != '2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f' or
+                recovery.get('retained_verified_frames') != [52] or
+                request.get('component_probe_frames') != [181, 290] or
+                request.get('cloud_layer_probe_frames') != [300] or
+                request.get('scene_state_recovery_sequence') != [356, 383, 387, 390]):
+            raise RuntimeError('P audit must preserve the reviewed front and explicitly declare each independent probe')
+        retained = root/'car_references/qa/native_r12o/native_F000052.json'
+        if hashlib.sha256(retained.read_bytes()).hexdigest() != recovery['retained_receipt_sha256']:
+            raise RuntimeError('Previously verified clean-front receipt differs')
+        expected_frames = [181, 290, 300, 356, 383, 387, 390]
+    elif recovery:
         if (recovery.get('run_id') != 49179572027 or
                 recovery.get('git_sha') != '5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c' or
                 recovery.get('retained_verified_frames') != [226]):
@@ -55,7 +68,7 @@ def main():
             raise RuntimeError('Audited source changed after planning: '+name)
     from car_references.video01.environment import build_scene
     output = root/'car_native_audit/receipts'
-    summary = {'schema': 'V01_NATIVE_CONSTRUCTION_AUDIT_02',
+    summary = {'schema': 'V01_NATIVE_CONSTRUCTION_AUDIT_03',
                'git_sha': commit, 'run_id': os.environ['GITHUB_RUN_ID'],
                'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'plan_id': plan['plan_id'],
                'blender_version': bpy.app.version_string,
@@ -91,11 +104,33 @@ def main():
                     raise RuntimeError('Actual clean-front evaluated-mesh and normal guards did not execute')
             if frame == 226 and not receipt.get('garage_support_guides', {}).get('applied'):
                 raise RuntimeError('Actual garage support native guard did not execute')
+            if diagnostic_extension and frame in (181, 290):
+                from car_references.qa.clean_paint_r12.native_component_probe import (
+                    prepare_clean_paint_component_probe,
+                    cancel_clean_paint_component_probe,
+                )
+                probe = prepare_clean_paint_component_probe(frame, root/'car_native_audit/component_api')
+                probe_receipt = cancel_clean_paint_component_probe(probe)
+                if (not probe_receipt.get('applied') or
+                        not probe_receipt.get('temporary_diagnostics_restored') or
+                        probe_receipt.get('render_capture_completed')):
+                    raise RuntimeError('Native component API probe must restore state without rendering')
+                receipt['component_probe_build_only'] = probe_receipt
+                if frame == 181 and not receipt.get('sunset_physical_sky_alignment', {}).get('applied'):
+                    raise RuntimeError('S08 physical sky alignment did not execute before the component probe')
             if frame == 300:
                 glare = receipt.get('coastal_atmosphere', {}).get('glare_isolation', {})
                 if (not glare.get('applied') or not glare.get('scene_local_only') or
                         glare['threshold_after'] <= glare['radiance_bound']['camera_sky_value_upper']):
                     raise RuntimeError('Actual S16 radiance/glare isolation guard did not execute')
+                if diagnostic_extension:
+                    from car_references.infra.generated_image_resources import inspect_generated_image_resources
+                    atmosphere = receipt['coastal_atmosphere']
+                    names = atmosphere.get('expected_native_generated_images')
+                    if names != ['S16 analytic cirrus optical depth 4K R12', 'S16 licensed lower cloud field R12']:
+                        raise RuntimeError('Both reviewed persistent native cloud fields are required')
+                    resources = inspect_generated_image_resources(expected_names=names)
+                    receipt['layered_cloud_build_only_resources'] = resources
             if frame in (356, 383, 387):
                 photo = receipt.get('handheld_phone', {}).get('S17_S18_rigid_photo_phone', {})
                 if set(photo.get('native_contacts', {})) != {'phone_hold', 'phone_shutter'}:

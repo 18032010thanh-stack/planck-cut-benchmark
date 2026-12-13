@@ -53,6 +53,14 @@ def validate_request(request: dict) -> dict:
         integer(frame, "frame", 0, 999999)
     if frames != sorted(set(frames)):
         raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
+    if "component_probe_frames" in request:
+        probes = request["component_probe_frames"]
+        if (not isinstance(probes, list) or probes != sorted(set(probes))
+                or any(isinstance(v, bool) or not isinstance(v, int) for v in probes)
+                or not set(probes).issubset({181, 290})
+                or not set(probes).issubset(frames)
+                or request["stage"] != "env_canary"):
+            raise ValueError("Component probes require explicit F181/F290 canary frames in this request")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

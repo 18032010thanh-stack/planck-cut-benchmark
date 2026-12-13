@@ -1,7 +1,7 @@
 {
   "schema": "r12_v01_live_shot_gate",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
-  "checkpoint": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+  "checkpoint": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
   "fps": 24,
   "frame_index": "zero_based",
   "scope": "Live unresolved defects; no current shot certified from static canaries",
@@ -77,7 +77,7 @@
       "frame_end_inclusive": 69,
       "name": "Chủ xe xuất hiện cạnh mũi",
       "priority": "P0",
-      "known_evidence": "R12E native52/69 preserves original geometry/UV/normals outside300 selected vertices; lower bumper still needs static shape repair. R12K52 tests evaluated topology/normal preservation before multi-angle expansion.",
+      "known_evidence": "O actual native52 confirms unique source grille topology and evaluated body/grille UV/position/normal preservation. Corrected-front appearance still needs P52 beauty; K old immutable guard is superseded.",
       "proposed_fix": "Giữ car/bumper; low front camera, tree/palm/pole; owner foot path và phone anchor; phone chỉ khi nguồn thấy.",
       "required_review": "36–69; 62–70; F36/52/69",
       "acceptance": "Không méo xe, không wheel-spin khi dừng; world path cạnh bumper đủ không gian.",
@@ -90,7 +90,7 @@
         "car_references/qa/V01_R12E_FRONT_TRIM_NATIVE_AUDIT.md"
       ],
       "unresolved_defects": [
-        "R12E native52/69 preserves original geometry/UV/normals outside300 selected vertices; lower bumper still needs static shape repair. R12K52 tests evaluated topology/normal preservation before multi-angle expansion."
+        "O actual native52 confirms unique source grille topology and evaluated body/grille UV/position/normal preservation. Corrected-front appearance still needs P52 beauty; K old immutable guard is superseded."
       ],
       "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
       "tech_pass_scope": "Selected received native stills and receipts only"
@@ -185,7 +185,7 @@
       "frame_end_inclusive": 185,
       "name": "Hồi ức lái xe hoàng hôn",
       "priority": "P0",
-      "known_evidence": "G166/181 and H176/185 native reviewed: rigid motion improved, broad warm cloud band and shape/context/white sheen remain. O/S08 physical-direction alignment is not yet native-rendered. Entire144–185 motion pending.",
+      "known_evidence": "H160–185 continuous24FPS inspected: approach and transition remain continuous, but cloud morphology, warm road, skyline and broad white paint sheen differ. S08 physical sky alignment publishedO; native AOV181 preparation pendingP.",
       "proposed_fix": "Giải joint car root/yaw, camera lens/aim/track, đường/vạch; bánh/blur/sky theo source.",
       "required_review": "144–185; 156–181; F149/166/179/185",
       "acceptance": "Xe lớn/nhỏ và góc nhìn đúng nhịp, road parallax, không jitter/warp.",
@@ -195,10 +195,11 @@
       "motion_pass": false,
       "environment_pass": false,
       "evidence_receipts": [
-        "car_references/qa/V01_R12G_NATIVE_STILL_REVIEW.json"
+        "car_references/qa/V01_R12G_NATIVE_STILL_REVIEW.json",
+        "car_references/qa/V01_R12H_PARTIAL_NATIVE_MOTION_REVIEW.json"
       ],
       "unresolved_defects": [
-        "G166/181 and H176/185 native reviewed: rigid motion improved, broad warm cloud band and shape/context/white sheen remain. O/S08 physical-direction alignment is not yet native-rendered. Entire144–185 motion pending."
+        "H160–185 continuous24FPS inspected: approach and transition remain continuous, but cloud morphology, warm road, skyline and broad white paint sheen differ. S08 physical sky alignment publishedO; native AOV181 preparation pendingP."
       ],
       "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -209,18 +210,20 @@
       "frame_end_inclusive": 200,
       "name": "Mua xe cũ",
       "priority": "P0",
-      "known_evidence": "R11 F195 bãi đỗ tiến bộ; sắc trời, paint, chiều sâu còn lệch.",
+      "known_evidence": "H188–200 actual inspected; paint wear and grading remain open. H193–200 PNGs identical. Independent source tracking now identifies coherent zoom; candidate pending. L display/lighting native stills remain queued.",
       "proposed_fix": "Giữ stock E46; asset lớp xa, mặt đường/đỗ xe, dirty material có vùng.",
       "required_review": "188–200; F192/195/198; board 03",
       "acceptance": "Đúng hình xe cũ, lot có chiều sâu, ánh sáng nhất quán.",
       "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12H_PARTIAL_NATIVE_MOTION_REVIEW.json"
+      ],
       "unresolved_defects": [
-        "Worn car/environment latest source must be compared at188–200; R07 material image is historical, not current acceptance."
+        "H188–200 actual inspected; paint wear and grading remain open. H193–200 PNGs identical. Independent source tracking now identifies coherent zoom; candidate pending. L display/lighting native stills remain queued."
       ],
       "last_verified_commit": null
     },
@@ -230,18 +233,20 @@
       "frame_end_inclusive": 217,
       "name": "Chiêm ngưỡng hood hỏng",
       "priority": "P1",
-      "known_evidence": "Checkpoint ghi dirty panel còn thiếu; R11 không xác minh lại.",
+      "known_evidence": "H202–207 cut timing inspected, native worn front and parking appearance differ. L candidate not yet represented in H.",
       "proposed_fix": "Giữ đúng hood seam/broken bumper geometry; không mở hood tùy ý; chỗ đứng owner.",
       "required_review": "202–217; F203/211/217",
       "acceptance": "Khe hỏng thật, sơn/bụi logic, không sai chi tiết hay pose space.",
       "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
       "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
-      "evidence_receipts": [],
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
+      "evidence_receipts": [
+        "car_references/qa/V01_R12H_PARTIAL_NATIVE_MOTION_REVIEW.json"
+      ],
       "unresolved_defects": [
-        "Damaged hood/ad/scenery latest source must be compared202–217; early actor guide depth unresolved for later character stage."
+        "H202–207 cut timing inspected, native worn front and parking appearance differ. L candidate not yet represented in H."
       ],
       "last_verified_commit": null
     },
@@ -365,7 +370,7 @@
       "frame_end_inclusive": 332,
       "name": "Ngồi bên xe tại biển",
       "priority": "P1",
-      "known_evidence": "F300/309/329 verified. Additive FogGlow contributes excess bright sky over the inverse-display palette; M isolates it, native N construction/beauty pending. Cloud topology/advection is a separate candidate not yet accepted.",
+      "known_evidence": "O300 native glare isolation executed. P replaces old rotating/crossfading masks with two persistent advected cloud layers and actual hash-verified CC0 4K lower source. Native layer construction/save-reopen/300309329 appearance and full40frame motion remain open; scalar spectral residual remains.",
       "proposed_fix": "Giữ world/xe/seat anchor; match time-lapse sky/light F299/311/323/329; rear panel contact.",
       "required_review": "293–332; F299/311/323/329",
       "acceptance": "Đổi sáng liên tục hợp source, không xê dịch xe/điểm ngồi, horizon đúng.",
@@ -378,7 +383,7 @@
         "car_references/qa/V01_R12F_NATIVE_STILL_REVIEW.json"
       ],
       "unresolved_defects": [
-        "F300/309/329 verified. Additive FogGlow contributes excess bright sky over the inverse-display palette; M isolates it, native N construction/beauty pending. Cloud topology/advection is a separate candidate not yet accepted."
+        "O300 native glare isolation executed. P replaces old rotating/crossfading masks with two persistent advected cloud layers and actual hash-verified CC0 4K lower source. Native layer construction/save-reopen/300309329 appearance and full40frame motion remain open; scalar spectral residual remains."
       ],
       "last_verified_commit": "eacd003392f800e54ec8855c2fa7242089518d54",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -389,7 +394,7 @@
       "frame_end_inclusive": 357,
       "name": "Trở lại bãi chụp xe",
       "priority": "P1",
-      "known_evidence": "C354/356 exposed oversized legacy photo phone. M now integrates actual20cm rigid case and native contacts; N construction proof then real canaries and354–392 motion remain pending.",
+      "known_evidence": "O356 native rigid phone and contacts executed. O383/387 failed due retained Scene ID properties in direct sequential builder, while production wrapper already factory-resets each frame. Scoped builder lifecycle correction and actual retry pendingP; visual/continuous motion remains open.",
       "proposed_fix": "Reuse lookout đã đạt; camera nhẹ, phone rise, fade đúng timing.",
       "required_review": "335–357; F342/350/357; 354–359",
       "acceptance": "Continuity với S05/S07, phone rise/fade đúng.",
@@ -403,7 +408,7 @@
         "car_references/qa/V01_R12M_SOURCE_CHECKPOINT.json"
       ],
       "unresolved_defects": [
-        "C354/356 exposed oversized legacy photo phone. M now integrates actual20cm rigid case and native contacts; N construction proof then real canaries and354–392 motion remain pending."
+        "O356 native rigid phone and contacts executed. O383/387 failed due retained Scene ID properties in direct sequential builder, while production wrapper already factory-resets each frame. Scoped builder lifecycle correction and actual retry pendingP; visual/continuous motion remains open."
       ],
       "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -414,7 +419,7 @@
       "frame_end_inclusive": 392,
       "name": "Chụp/bán và tiền bay",
       "priority": "P1",
-      "known_evidence": "N corrects the mistaken single-sheet landmark grouping with ID2/16 two-sheet isometric geometry; other36 tracks preserved. Large engraving/identity residual remains explicit. No native new-pair images or383–400 continuous QA yet.",
+      "known_evidence": "O383/387/390 revealed stale auxiliary/layering Scene ID metadata across direct builds. No producer guard weakened. P tests356→383→387→390 in one process; native full paper pair and title layering still need beauty/motion.",
       "proposed_fix": "Giữ native phone, seed/IDs, SOLD/Cryptomatte; sửa tờ nổi bật và overlap.",
       "required_review": "358–402; F358/369/382/386/390/396/399; board 10",
       "acceptance": "Đúng SOLD, hold/wipe, tờ tiền không tráo ID, title không lỗ giả.",
@@ -428,7 +433,7 @@
         "car_references/qa/V01_R12N_SOURCE_CHECKPOINT.json"
       ],
       "unresolved_defects": [
-        "N corrects the mistaken single-sheet landmark grouping with ID2/16 two-sheet isometric geometry; other36 tracks preserved. Large engraving/identity residual remains explicit. No native new-pair images or383–400 continuous QA yet."
+        "O383/387/390 revealed stale auxiliary/layering Scene ID metadata across direct builds. No producer guard weakened. P tests356→383→387→390 in one process; native full paper pair and title layering still need beauty/motion."
       ],
       "last_verified_commit": "53cba86b5f1e12f71c0412df697f2fd89f4ce9f5",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -553,7 +558,7 @@
       "frame_end_inclusive": 622,
       "name": "Phản ứng và hiệu ứng cuối",
       "priority": "P0",
-      "known_evidence": "AllG534/546/558/560/578/606/622 reviewed: fixed camera+optical trend preserves static context more coherently. Smooth white veil, world/material and debris/background residuals remain. Iworld correction and all continuous534–622 pending.",
+      "known_evidence": "G all seven selected native frames inspected. Source534–559 also has very soft connected smoke and demonstrable attenuation in front of face; do not convert to obvious puff balls or globally thin to compensate ground. Independent26source-frame depth/morphology audit saved. Iworld and continuous motion pending.",
       "proposed_fix": "Preimpact/flash/dust tách; proxy seller, hai wheel IDs, door/hood/plate deterministic, ground support.",
       "required_review": "534–559; 558–606; 574–622; F534/546/558/560/572/578/582/588/590/596/606/622; boards 05/06/08/11/13",
       "acceptance": "Hiệu ứng đúng mốc, mảnh/khói depth đúng, không xuyên/nổi/đổi ID; phần bị che được xác minh.",
@@ -563,16 +568,17 @@
       "motion_pass": false,
       "environment_pass": false,
       "evidence_receipts": [
-        "car_references/qa/V01_R12G_NATIVE_STILL_REVIEW.json"
+        "car_references/qa/V01_R12G_NATIVE_STILL_REVIEW.json",
+        "car_references/qa/V01_R12G_S24_PREIMPACT_DEPTH_MORPHOLOGY_AUDIT.json"
       ],
       "unresolved_defects": [
-        "AllG534/546/558/560/578/606/622 reviewed: fixed camera+optical trend preserves static context more coherently. Smooth white veil, world/material and debris/background residuals remain. Iworld correction and all continuous534–622 pending."
+        "G all seven selected native frames inspected. Source534–559 also has very soft connected smoke and demonstrable attenuation in front of face; do not convert to obvious puff balls or globally thin to compensate ground. Independent26source-frame depth/morphology audit saved. Iworld and continuous motion pending."
       ],
       "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
     }
   ],
-  "candidate_head": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+  "candidate_head": "R12P_PENDING_PUBLISH",
   "review_rounds": {
     "takeover_historical_source_review": "COMPLETED; R07 and handoff evidence only",
     "current_full_environment_visual_rounds_completed": 0,
@@ -580,7 +586,7 @@
     "current_full_environment_integrated_rounds_completed": 0,
     "minimum_required": 3
   },
-  "active_candidate": "R12N build-only native guards; R12O S08 physical sky and S23 persistent trails locally integrated, not rendered",
+  "active_candidate": "R12P corrected front beauty52; scoped native lifecycle recovery, same-render component API181/290, and persistent4K cloud build300; no environment acceptance",
   "whole_current_motion_run": 49174104829,
-  "native_structure_run": 49179572027
+  "native_structure_run": 49180468859
 }

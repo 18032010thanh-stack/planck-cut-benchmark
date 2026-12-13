@@ -1,0 +1,353 @@
+{
+  "schema": "V01_R12_NATIVE_PAINT_PROBE_STATIC_API_SCHEMA_AUDIT_R01",
+  "helper_sha256": "4a59d51202a94b61bc520b10115790aa1935f93cc29d60038b1fa424df502f6e",
+  "pinned_upstream_engine_sha256": "4da94017b332fceee8cd5d9d439dee9a37148e9c9345e6b196e26a53c49cf49a",
+  "verified_pass_sockets": [
+    {
+      "stem": "combined_pre_compositor",
+      "socket": "Image",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGBA",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "noisy_image",
+      "socket": "Noisy Image",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGBA",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "denoising_normal_xyz",
+      "socket": "Denoising Normal",
+      "type": "VECTOR",
+      "upstream": {
+        "channels": "XYZ",
+        "type": "VECTOR"
+      }
+    },
+    {
+      "stem": "denoising_albedo",
+      "socket": "Denoising Albedo",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "normal_xyz",
+      "socket": "Normal",
+      "type": "VECTOR",
+      "upstream": {
+        "channels": "XYZ",
+        "type": "VECTOR"
+      }
+    },
+    {
+      "stem": "position_xyz",
+      "socket": "Position",
+      "type": "VECTOR",
+      "upstream": {
+        "channels": "XYZ",
+        "type": "VECTOR"
+      }
+    },
+    {
+      "stem": "diffuse_direct",
+      "socket": "DiffDir",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "diffuse_indirect",
+      "socket": "DiffInd",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "diffuse_color",
+      "socket": "DiffCol",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "glossy_direct",
+      "socket": "GlossDir",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "glossy_indirect",
+      "socket": "GlossInd",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "glossy_color",
+      "socket": "GlossCol",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "transmission_direct",
+      "socket": "TransDir",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "transmission_indirect",
+      "socket": "TransInd",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "transmission_color",
+      "socket": "TransCol",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "volume_direct",
+      "socket": "VolumeDir",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "volume_indirect",
+      "socket": "VolumeInd",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "emission",
+      "socket": "Emit",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "environment_camera_background",
+      "socket": "Env",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "lightgroup_world",
+      "socket": "Combined_PROBE_WORLD",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "lightgroup_sun",
+      "socket": "Combined_PROBE_SUN",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "lightgroup_other",
+      "socket": "Combined_PROBE_OTHER",
+      "type": "RGBA",
+      "upstream": {
+        "channels": "RGB",
+        "type": "COLOR"
+      }
+    },
+    {
+      "stem": "sample_count_fraction",
+      "socket": "Debug Sample Count",
+      "type": "VALUE",
+      "upstream": {
+        "channels": "X",
+        "type": "VALUE"
+      }
+    }
+  ],
+  "new_compositor_node_types": [
+    "CompositorNodeCryptomatteV2",
+    "CompositorNodeMixRGB",
+    "CompositorNodeOutputFile",
+    "CompositorNodeRLayers"
+  ],
+  "Blender_operators": [
+    "bpy.ops.scene.view_layer_remove_lightgroup"
+  ],
+  "render_operator_calls": 0,
+  "source_frame_or_AI_resources_used": false,
+  "outside_scope_noops_before_bpy_import": [
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 0,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 143,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 180,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 182,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 289,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 291,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    },
+    {
+      "schema": "V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01",
+      "applied": false,
+      "frame": 622,
+      "reason": "Outside F181/F290",
+      "scene_mutated": false
+    }
+  ],
+  "invalid_frames_rejected": [
+    "True",
+    "181.0",
+    "'181'",
+    "None"
+  ],
+  "capture_filenames_F290": [
+    "/job/receipts/paint_components/F000290/combined_pre_compositor_0290.exr",
+    "/job/receipts/paint_components/F000290/noisy_image_0290.exr",
+    "/job/receipts/paint_components/F000290/denoising_normal_xyz_0290.exr",
+    "/job/receipts/paint_components/F000290/denoising_albedo_0290.exr",
+    "/job/receipts/paint_components/F000290/normal_xyz_0290.exr",
+    "/job/receipts/paint_components/F000290/position_xyz_0290.exr",
+    "/job/receipts/paint_components/F000290/diffuse_direct_0290.exr",
+    "/job/receipts/paint_components/F000290/diffuse_indirect_0290.exr",
+    "/job/receipts/paint_components/F000290/diffuse_color_0290.exr",
+    "/job/receipts/paint_components/F000290/glossy_direct_0290.exr",
+    "/job/receipts/paint_components/F000290/glossy_indirect_0290.exr",
+    "/job/receipts/paint_components/F000290/glossy_color_0290.exr",
+    "/job/receipts/paint_components/F000290/transmission_direct_0290.exr",
+    "/job/receipts/paint_components/F000290/transmission_indirect_0290.exr",
+    "/job/receipts/paint_components/F000290/transmission_color_0290.exr",
+    "/job/receipts/paint_components/F000290/volume_direct_0290.exr",
+    "/job/receipts/paint_components/F000290/volume_indirect_0290.exr",
+    "/job/receipts/paint_components/F000290/emission_0290.exr",
+    "/job/receipts/paint_components/F000290/environment_camera_background_0290.exr",
+    "/job/receipts/paint_components/F000290/lightgroup_world_0290.exr",
+    "/job/receipts/paint_components/F000290/lightgroup_sun_0290.exr",
+    "/job/receipts/paint_components/F000290/lightgroup_other_0290.exr",
+    "/job/receipts/paint_components/F000290/sample_count_fraction_0290.exr",
+    "/job/receipts/paint_components/F000290/glare_input_0290.exr",
+    "/job/receipts/paint_components/F000290/glare_output_0290.exr",
+    "/job/receipts/paint_components/F000290/paint_coverage_0290.exr"
+  ],
+  "header_only_fixture_results": [
+    {
+      "case": "float32_zip",
+      "accepted": true
+    },
+    {
+      "case": "float32_long_names",
+      "accepted": true
+    },
+    {
+      "case": "reject_half",
+      "accepted": false
+    },
+    {
+      "case": "reject_lossy_codec",
+      "accepted": false
+    },
+    {
+      "case": "reject_cropped",
+      "accepted": false
+    },
+    {
+      "case": "reject_XYZ_channels",
+      "accepted": false
+    },
+    {
+      "case": "reject_multipart",
+      "accepted": false
+    },
+    {
+      "case": "reject_truncated_header",
+      "accepted": false
+    }
+  ],
+  "actual_Blender_execution": false,
+  "actual_EXR_images_created": false,
+  "status": "STATIC_API_AND_SCHEMA_PASS_NATIVE_BUILD_AND_RENDER_PENDING",
+  "pending": [
+    "Native node/property availability and exact output headers",
+    "RGBA packing preserves actual data values",
+    "Production-scene fingerprint before/after prepare, render and cleanup",
+    "Actual EXR full pixel decode and component analysis"
+  ]
+}

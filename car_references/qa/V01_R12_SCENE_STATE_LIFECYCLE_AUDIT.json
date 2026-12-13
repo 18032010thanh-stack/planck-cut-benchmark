@@ -1,0 +1,765 @@
+{
+  "Blender_executed_locally": false,
+  "actual_original_auxiliary_and_layering_guards_executed_against_mappings": true,
+  "audit_script_sha256": "b9960566092366aced136fb0b17e37d7e8b541e427666c3459bb1a5e21e0ad03",
+  "baseline_commit": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
+  "common_flags_reassigned_and_preserved": [
+    "no_reference_pixels_in_materials",
+    "production_stage"
+  ],
+  "coverage_exact": true,
+  "environment_AST_unchanged_except_registry_helper_entry_call": true,
+  "environment_sha256": "1ea51d204a1d8ea93230bacd83685b9f75afd9d4bbd70b1ded1806f538bd0932",
+  "evidence": {
+    "native_errors": {
+      "383": "Replace the old S17/S18 phone builder; do not stack auxiliary captures",
+      "387": "Replace the old S17/S18 phone builder; do not stack auxiliary captures",
+      "390": "Physical photo phone must be absent after387"
+    },
+    "plan_id": "7e2879c014fc96a64177526b1aeb2f5e094e7abc69c1292d7acddec3c451138e",
+    "run_id": "49180468859",
+    "sha256": "74dabd74ff2150dd835d91688bd74d13023f8037d6807534a46084ed5bd49438",
+    "summary": "car_references/qa/native_r12o/native_audit_summary.json"
+  },
+  "idempotent": true,
+  "in_frame_duplicate_producers_still_rejected": true,
+  "metadata_only_reset_AST_verified": true,
+  "motion_pass": false,
+  "native_audit_loop_sha256": "1161d7076426b37384d06141692fbd5fc712421b99758a8593197b3e3970501a",
+  "native_audit_reuses_scene_in_same_process": true,
+  "native_retry_required": [
+    356,
+    383,
+    387,
+    390
+  ],
+  "native_scene_state_after_fix_verified": false,
+  "partial_failed_build_recovered": [
+    "auxiliary_camera",
+    "photo_phone_currency_layering_json",
+    "photo_phone_refinement_json",
+    "transition_component_shot_override"
+  ],
+  "production_factory_reset_precedes_each_build": true,
+  "production_render_loop_sha256": "8b18e0767ce420da1ad56644dad9b317438a4a966e344550a3db9749a3095311",
+  "registry_key_count": 92,
+  "render_count": 0,
+  "reset_after_object_cleanup_before_frame_construction": true,
+  "root_cause": "Object/compositor deletion retained frame-owned Scene ID properties between direct build_scene calls.",
+  "saved_scene_reopen_checked": false,
+  "schema": "V01_SCENE_STATE_LIFECYCLE_PURE_AUDIT_R12_01",
+  "sequence_replay": [
+    {
+      "current_capture_present": false,
+      "frame": 52,
+      "removed_previous_keys": [],
+      "same_frame_duplicate_capture_still_rejected": false,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": false,
+      "frame": 300,
+      "removed_previous_keys": [
+        "characters_included",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": false,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": true,
+      "frame": 356,
+      "removed_previous_keys": [
+        "characters_included",
+        "coastal_atmosphere_diagnostics_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": true,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": true,
+      "frame": 383,
+      "removed_previous_keys": [
+        "auxiliary_camera",
+        "auxiliary_exclude_prefixes",
+        "auxiliary_image",
+        "characters_included",
+        "photo_phone_capture_mode",
+        "photo_phone_native_capture_required",
+        "photo_phone_refinement_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": true,
+      "same_frame_duplicate_layering_still_rejected": true
+    },
+    {
+      "current_capture_present": true,
+      "frame": 387,
+      "removed_previous_keys": [
+        "auxiliary_camera",
+        "auxiliary_exclude_prefixes",
+        "auxiliary_image",
+        "characters_included",
+        "photo_phone_capture_mode",
+        "photo_phone_currency_layering_json",
+        "photo_phone_native_capture_required",
+        "photo_phone_refinement_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": true,
+      "same_frame_duplicate_layering_still_rejected": true
+    },
+    {
+      "current_capture_present": false,
+      "frame": 390,
+      "removed_previous_keys": [
+        "auxiliary_camera",
+        "auxiliary_exclude_prefixes",
+        "auxiliary_image",
+        "characters_included",
+        "photo_phone_capture_mode",
+        "photo_phone_currency_layering_json",
+        "photo_phone_native_capture_required",
+        "photo_phone_refinement_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": false,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": false,
+      "frame": 69,
+      "removed_previous_keys": [
+        "characters_included",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": false,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": true,
+      "frame": 356,
+      "removed_previous_keys": [
+        "characters_included",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": true,
+      "same_frame_duplicate_layering_still_rejected": false
+    },
+    {
+      "current_capture_present": true,
+      "frame": 383,
+      "removed_previous_keys": [
+        "auxiliary_camera",
+        "auxiliary_exclude_prefixes",
+        "auxiliary_image",
+        "characters_included",
+        "photo_phone_capture_mode",
+        "photo_phone_native_capture_required",
+        "photo_phone_refinement_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": true,
+      "same_frame_duplicate_layering_still_rejected": true
+    },
+    {
+      "current_capture_present": false,
+      "frame": 390,
+      "removed_previous_keys": [
+        "auxiliary_camera",
+        "auxiliary_exclude_prefixes",
+        "auxiliary_image",
+        "characters_included",
+        "photo_phone_capture_mode",
+        "photo_phone_currency_layering_json",
+        "photo_phone_native_capture_required",
+        "photo_phone_refinement_json",
+        "reference_frame",
+        "shot_id"
+      ],
+      "same_frame_duplicate_capture_still_rejected": false,
+      "same_frame_duplicate_layering_still_rejected": false
+    }
+  ],
+  "source_written_key_count": 94,
+  "status": "PURE_STATIC_AND_MAPPING_PROOF_PASSED_NATIVE_RETRY_PENDING",
+  "unchanged_production_files": {
+    "car_references/video01/common.py": "5dbe2f2c933d6e340bc4dca6901a2e0e0cde667f0740b726a428c6e03ce2d36a",
+    "car_references/video01/photo_phone_refinement.py": "0201a13a1ed52d5b05879e47caf7c0ffbbdc50390f294dc678f60206814e4a35",
+    "car_references/video01/photo_phone_transition_layers.py": "deb05c035e02642015a1193b633f0a03d51cc33e7d95b28ced8963408bb33079",
+    "car_references/video01/physical_phone.py": "42a6bbb35f2a59adf877124ad797696f39c9b404a7fca2901f2d5ddb50683fda"
+  },
+  "unknown_caller_metadata_identity_preserved": true,
+  "visual_pass": false,
+  "writer_records": [
+    {
+      "key": "beach_camera_refinement_json",
+      "line": 261,
+      "source": "car_references/video01/beach_camera_refinement.py"
+    },
+    {
+      "key": "bridge_context_refinement_json",
+      "line": 137,
+      "source": "car_references/video01/bridge_context_refinement.py"
+    },
+    {
+      "key": "bridge_lighting_refinement_json",
+      "line": 184,
+      "source": "car_references/video01/bridge_lighting_refinement.py"
+    },
+    {
+      "key": "bridge_deck_refinement_json",
+      "line": 132,
+      "source": "car_references/video01/bridge_refinement.py"
+    },
+    {
+      "key": "bridge_smoke_refinement_json",
+      "line": 441,
+      "source": "car_references/video01/bridge_refinement.py"
+    },
+    {
+      "key": "cabin_inner_trim_refinement_json",
+      "line": 138,
+      "source": "car_references/video01/cabin_inner_trim_refinement.py"
+    },
+    {
+      "key": "cabin_overhead_diagnostics_json",
+      "line": 242,
+      "source": "car_references/video01/cabin_overhead_refinement.py"
+    },
+    {
+      "key": "city_distance_refinement_json",
+      "line": 405,
+      "source": "car_references/video01/city_distance_refinement.py"
+    },
+    {
+      "key": "coastal_atmosphere_diagnostics_json",
+      "line": 179,
+      "source": "car_references/video01/coastal_atmosphere.py"
+    },
+    {
+      "key": "production_stage",
+      "line": 66,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "no_reference_pixels_in_materials",
+      "line": 67,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "lookout_signs_native_fit_json",
+      "line": 810,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "reference_transition_luminance_factor",
+      "line": 1169,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "title_text",
+      "line": 1189,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "title_requires_sharp_overlay",
+      "line": 1191,
+      "source": "car_references/video01/common.py"
+    },
+    {
+      "key": "money_motion_diagnostics_json",
+      "line": 515,
+      "source": "car_references/video01/currency_motion.py"
+    },
+    {
+      "key": "day_light_refinement_json",
+      "line": 412,
+      "source": "car_references/video01/day_light_refinement.py"
+    },
+    {
+      "key": "reference_sha256",
+      "line": 569,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "reference_frame",
+      "line": 570,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "reference_frame_basis",
+      "line": 571,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "shot_id",
+      "line": 572,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "reference_timestamp_seconds",
+      "line": 573,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "characters_included",
+      "line": 574,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "environment_status",
+      "line": 575,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "reference_display_fade_factor",
+      "line": 1225,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "reference_display_fade_requires_finishing",
+      "line": 1226,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "interaction_manifest",
+      "line": 1248,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "interaction_registry_manifest",
+      "line": 1250,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "transition_component_shot_override",
+      "line": 590,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "interaction_registry_manifest",
+      "line": 615,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "interior_camera_requires_pillar_and_roof_occlusion_qa",
+      "line": 987,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "title_occlusion_pass_index",
+      "line": 1179,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "title_occluder_objects",
+      "line": 1180,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "auxiliary_exclude_prefixes",
+      "line": 1220,
+      "source": "car_references/video01/environment.py"
+    },
+    {
+      "key": "garage_emitter_contribution_json",
+      "line": 83,
+      "source": "car_references/video01/garage_emitter_reconciliation.py"
+    },
+    {
+      "key": "s11_ground_support_guides_json",
+      "line": 182,
+      "source": "car_references/video01/garage_support_guides.py"
+    },
+    {
+      "key": "golden_camera_sky_diagnostics_json",
+      "line": 57,
+      "source": "car_references/video01/golden_camera_sky.py"
+    },
+    {
+      "key": "campus_diagnostics_json",
+      "line": 421,
+      "source": "car_references/video01/location_campus.py"
+    },
+    {
+      "key": "campus_appearance_diagnostics_json",
+      "line": 655,
+      "source": "car_references/video01/location_campus.py"
+    },
+    {
+      "key": "city_sale_geometry_status",
+      "line": 367,
+      "source": "car_references/video01/location_city.py"
+    },
+    {
+      "key": "city_sale_curb_x",
+      "line": 368,
+      "source": "car_references/video01/location_city.py"
+    },
+    {
+      "key": "city_sale_sidewalk_top_z",
+      "line": 369,
+      "source": "car_references/video01/location_city.py"
+    },
+    {
+      "key": "lookout_context_diagnostics_json",
+      "line": 806,
+      "source": "car_references/video01/location_lookout_context.py"
+    },
+    {
+      "key": "mall_context_diagnostics_json",
+      "line": 290,
+      "source": "car_references/video01/location_mall_context.py"
+    },
+    {
+      "key": "s02_physical_parking_motion_json",
+      "line": 264,
+      "source": "car_references/video01/location_rear_lookout.py"
+    },
+    {
+      "key": "s02_rear_lookout_diagnostics_json",
+      "line": 575,
+      "source": "car_references/video01/location_rear_lookout.py"
+    },
+    {
+      "key": "lookout_material_diagnostics_json",
+      "line": 251,
+      "source": "car_references/video01/lookout_material.py"
+    },
+    {
+      "key": "joint_lookout_bundle_context_json",
+      "line": 592,
+      "source": "car_references/video01/lookout_phone_bundle.py"
+    },
+    {
+      "key": "lookout_context_diagnostics_json",
+      "line": 593,
+      "source": "car_references/video01/lookout_phone_bundle.py"
+    },
+    {
+      "key": "joint_lookout_bundle_sky_json",
+      "line": 649,
+      "source": "car_references/video01/lookout_phone_bundle.py"
+    },
+    {
+      "key": "lookout_signs_native_fit_json",
+      "line": 586,
+      "source": "car_references/video01/lookout_phone_bundle.py"
+    },
+    {
+      "key": "mall_display_finishing_required",
+      "line": 318,
+      "source": "car_references/video01/mall_appearance_refinement.py"
+    },
+    {
+      "key": "mall_display_finishing_recipe_json",
+      "line": 319,
+      "source": "car_references/video01/mall_appearance_refinement.py"
+    },
+    {
+      "key": "mall_appearance_refinement_json",
+      "line": 339,
+      "source": "car_references/video01/mall_appearance_refinement.py"
+    },
+    {
+      "key": "mall_lighting_refinement_json",
+      "line": 197,
+      "source": "car_references/video01/mall_lighting_refinement.py"
+    },
+    {
+      "key": "mall_open_lot_refinement_json",
+      "line": 547,
+      "source": "car_references/video01/mall_open_lot_refinement.py"
+    },
+    {
+      "key": "opening_atmosphere_json",
+      "line": 141,
+      "source": "car_references/video01/opening_atmosphere.py"
+    },
+    {
+      "key": "opening_context_refinement_json",
+      "line": 599,
+      "source": "car_references/video01/opening_context_refinement.py"
+    },
+    {
+      "key": "opening_tracking_motion_json",
+      "line": 376,
+      "source": "car_references/video01/opening_tracking_motion.py"
+    },
+    {
+      "key": "auxiliary_camera",
+      "line": 127,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "auxiliary_image",
+      "line": 127,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "auxiliary_exclude_prefixes",
+      "line": 128,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "phone_layout_reference",
+      "line": 129,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "phone_font_source",
+      "line": 130,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "phone_font_license",
+      "line": 131,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "phone_font_sha256",
+      "line": 132,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "phone_screen_bounds_reference_px",
+      "line": 177,
+      "source": "car_references/video01/phone.py"
+    },
+    {
+      "key": "auxiliary_camera",
+      "line": 320,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "auxiliary_image",
+      "line": 320,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "auxiliary_exclude_prefixes",
+      "line": 321,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "photo_phone_capture_mode",
+      "line": 322,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "photo_phone_native_capture_required",
+      "line": 323,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "photo_phone_refinement_json",
+      "line": 487,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "photo_phone_refinement_json",
+      "line": 443,
+      "source": "car_references/video01/photo_phone_refinement.py"
+    },
+    {
+      "key": "photo_phone_currency_layering_json",
+      "line": 121,
+      "source": "car_references/video01/photo_phone_transition_layers.py"
+    },
+    {
+      "key": "photo_return_refinement_manifest",
+      "line": 207,
+      "source": "car_references/video01/photo_return_refinement.py"
+    },
+    {
+      "key": "auxiliary_camera",
+      "line": 335,
+      "source": "car_references/video01/physical_phone.py"
+    },
+    {
+      "key": "auxiliary_image",
+      "line": 336,
+      "source": "car_references/video01/physical_phone.py"
+    },
+    {
+      "key": "auxiliary_exclude_prefixes",
+      "line": 337,
+      "source": "car_references/video01/physical_phone.py"
+    },
+    {
+      "key": "physical_phone_capture_required",
+      "line": 338,
+      "source": "car_references/video01/physical_phone.py"
+    },
+    {
+      "key": "physical_phone_capture_frame_zero_based",
+      "line": 339,
+      "source": "car_references/video01/physical_phone.py"
+    },
+    {
+      "key": "physical_phone_contact_diagnostics_json",
+      "line": 140,
+      "source": "car_references/video01/physical_phone_contacts.py"
+    },
+    {
+      "key": "portrait_lookout_refinement_json",
+      "line": 457,
+      "source": "car_references/video01/portrait_lookout_refinement.py"
+    },
+    {
+      "key": "s24_world_details_json",
+      "line": 344,
+      "source": "car_references/video01/reaction_world_details.py"
+    },
+    {
+      "key": "sunset_physical_sky_alignment_json",
+      "line": 213,
+      "source": "car_references/video01/sunset_physical_sky_alignment.py"
+    },
+    {
+      "key": "sunset_sky_diagnostics_json",
+      "line": 108,
+      "source": "car_references/video01/sunset_sky.py"
+    },
+    {
+      "key": "auxiliary_image",
+      "line": 267,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "auxiliary_exr_sha256",
+      "line": 268,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "auxiliary_preview_png_sha256",
+      "line": 269,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "auxiliary_color_pipeline",
+      "line": 270,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "auxiliary_origin",
+      "line": 271,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "auxiliary_source_frame_zero_based",
+      "line": 272,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "sharp_title_overlay_visible",
+      "line": 327,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "sharp_title_overlay_producer",
+      "line": 328,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "sharp_title_overlay_module_sha256",
+      "line": 329,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "sharp_title_overlay_png_sha256",
+      "line": 330,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 331,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_title_occlusion_producer",
+      "line": 365,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 366,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_frame_zero_based",
+      "line": 476,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_plan_id",
+      "line": 477,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_source_commit",
+      "line": 478,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_stage",
+      "line": 479,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "quality_gate",
+      "line": 480,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "sharp_title_overlay_visible",
+      "line": 306,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_transition_recipe",
+      "line": 520,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_transition_component",
+      "line": 521,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "car_reference_transition_component_frame",
+      "line": 522,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 523,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 528,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 533,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    },
+    {
+      "key": "native_snapshot_finishing",
+      "line": 537,
+      "source": "car_references/infra/render_job.py::BLENDER_DRIVER"
+    }
+  ]
+}

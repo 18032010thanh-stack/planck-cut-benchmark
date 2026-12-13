@@ -61,6 +61,123 @@ SHOT_ROWS = [
 ]
 
 
+# These ID properties describe one built frame, not the reusable Scene ID.
+# common.clear_scene removes the previous objects and compositor but retains
+# that Scene ID, including its custom properties.  Keep this explicit ownership
+# set in sync with the pure AST coverage audit; unrelated caller metadata is
+# deliberately preserved.  The two common scene provenance flags are freshly
+# assigned by common.clear_scene and therefore are not reset here.
+_FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
+    'auxiliary_camera',
+    'auxiliary_color_pipeline',
+    'auxiliary_exclude_prefixes',
+    'auxiliary_exr_sha256',
+    'auxiliary_image',
+    'auxiliary_origin',
+    'auxiliary_preview_png_sha256',
+    'auxiliary_source_frame_zero_based',
+    'beach_camera_refinement_json',
+    'bridge_context_refinement_json',
+    'bridge_deck_refinement_json',
+    'bridge_lighting_refinement_json',
+    'bridge_smoke_refinement_json',
+    'cabin_inner_trim_refinement_json',
+    'cabin_overhead_diagnostics_json',
+    'campus_appearance_diagnostics_json',
+    'campus_diagnostics_json',
+    'car_reference_frame_zero_based',
+    'car_reference_plan_id',
+    'car_reference_source_commit',
+    'car_reference_stage',
+    'car_reference_transition_component',
+    'car_reference_transition_component_frame',
+    'car_reference_transition_recipe',
+    'characters_included',
+    'city_distance_refinement_json',
+    'city_sale_curb_x',
+    'city_sale_geometry_status',
+    'city_sale_sidewalk_top_z',
+    'coastal_atmosphere_diagnostics_json',
+    'day_light_refinement_json',
+    'environment_status',
+    'garage_emitter_contribution_json',
+    'golden_camera_sky_diagnostics_json',
+    'interaction_manifest',
+    'interaction_registry_manifest',
+    'interior_camera_requires_pillar_and_roof_occlusion_qa',
+    'joint_lookout_bundle_context_json',
+    'joint_lookout_bundle_sky_json',
+    'lookout_context_diagnostics_json',
+    'lookout_material_diagnostics_json',
+    'lookout_signs_native_fit_json',
+    'mall_appearance_refinement_json',
+    'mall_context_diagnostics_json',
+    'mall_display_finishing_recipe_json',
+    'mall_display_finishing_required',
+    'mall_lighting_refinement_json',
+    'mall_open_lot_refinement_json',
+    'money_motion_diagnostics_json',
+    'native_snapshot_finishing',
+    'native_title_occlusion_producer',
+    'opening_atmosphere_json',
+    'opening_context_refinement_json',
+    'opening_tracking_motion_json',
+    'phone_font_license',
+    'phone_font_sha256',
+    'phone_font_source',
+    'phone_layout_reference',
+    'phone_screen_bounds_reference_px',
+    'photo_phone_capture_mode',
+    'photo_phone_currency_layering_json',
+    'photo_phone_native_capture_required',
+    'photo_phone_refinement_json',
+    'photo_return_refinement_manifest',
+    'physical_phone_capture_frame_zero_based',
+    'physical_phone_capture_required',
+    'physical_phone_contact_diagnostics_json',
+    'portrait_lookout_refinement_json',
+    'quality_gate',
+    'reference_display_fade_factor',
+    'reference_display_fade_requires_finishing',
+    'reference_frame',
+    'reference_frame_basis',
+    'reference_sha256',
+    'reference_timestamp_seconds',
+    'reference_transition_luminance_factor',
+    's02_physical_parking_motion_json',
+    's02_rear_lookout_diagnostics_json',
+    's11_ground_support_guides_json',
+    's24_world_details_json',
+    'sharp_title_overlay_module_sha256',
+    'sharp_title_overlay_png_sha256',
+    'sharp_title_overlay_producer',
+    'sharp_title_overlay_visible',
+    'shot_id',
+    'sunset_physical_sky_alignment_json',
+    'sunset_sky_diagnostics_json',
+    'title_occluder_objects',
+    'title_occlusion_pass_index',
+    'title_requires_sharp_overlay',
+    'title_text',
+    'transition_component_shot_override',
+})
+
+
+def _reset_frame_owned_scene_state(scene):
+    """Forget only frame outputs, after previous scene objects are removed.
+
+    In-frame guards remain strict: this runs once at build_scene's entry, never
+    inside a phone/capture or refinement builder.  A second producer in the
+    same frame must still fail instead of silently replacing its predecessor.
+    This also recovers state left by a previously failed partial construction.
+    """
+    removed = tuple(sorted(key for key in scene.keys()
+                           if key in _FRAME_OWNED_SCENE_ID_PROPERTIES))
+    for key in removed:
+        del scene[key]
+    return removed
+
+
 def _clamp(value, lo=0., hi=1.):
     return min(hi, max(lo, value))
 
@@ -446,6 +563,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     # still, and incoming S08 can be evaluated one frame before its cut.
     u=raw_progress if shot_override is not None else _clamp(raw_progress)
     scene=common.clear_scene(width,height,samples)
+    _reset_frame_owned_scene_state(scene)
     scene.render.use_motion_blur=False
     scene.frame_set(frame)
     scene['reference_sha256']=REFERENCE_SHA256

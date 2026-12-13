@@ -820,9 +820,27 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         saved_keys.add(shot)
     png.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(png)
+    paint_probe = None
+    paint_probe_record = None
+    if frame in request.get('component_probe_frames', []):
+        if transition or shot_override is not None or frame not in (181, 290):
+            raise RuntimeError('Clean paint components require an explicitly requested standalone F181/F290 beauty')
+        from car_references.qa.clean_paint_r12.native_component_probe import (
+            prepare_clean_paint_component_probe,
+            finish_clean_paint_component_probe,
+            cancel_clean_paint_component_probe,
+        )
+        paint_probe = prepare_clean_paint_component_probe(frame, output)
     render_start = time.monotonic()
-    bpy.ops.render.render(write_still=True)
+    try:
+        bpy.ops.render.render(write_still=True)
+    except Exception:
+        if paint_probe is not None:
+            cancel_clean_paint_component_probe(paint_probe, 'RENDER_FAILED_NO_COMPONENT_CAPTURE')
+        raise
     beauty_render_seconds = time.monotonic()-render_start
+    if paint_probe is not None:
+        paint_probe_record = finish_clean_paint_component_probe(paint_probe)
     if not png.is_file() or not png.stat().st_size:
         raise RuntimeError('Blender did not write the requested PNG')
     occlusion_record = finish_title_occlusion(occlusion_setup, png)
@@ -840,6 +858,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
               'title_overlay': title_record,
               'title_occlusion': occlusion_record,
+              'clean_paint_component_probe': paint_probe_record,
               'title_overlay_render_seconds': title_record['render_seconds_this_frame'],
               'title_composited': False,
               'source': {'plan_id': config['plan_id'], 'git_sha': config['git_sha'],

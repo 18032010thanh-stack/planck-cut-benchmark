@@ -55,7 +55,7 @@ jobs:
             car_references/assets/**/*.conversion.json
       - name: Install the selected native construction dependencies
         env:
-          CAR_JOB_ID: v01-000-000052-000390
+          CAR_JOB_ID: ${{ fromJSON(steps.plan.outputs.matrix).include[0].id }}
         run: python car_references/infra/setup_dependencies.py
       - run: bash car_references/infra/setup_blender.sh
       - name: Verify locked native inputs

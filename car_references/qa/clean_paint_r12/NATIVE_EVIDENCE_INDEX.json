@@ -1,0 +1,1480 @@
+{
+  "schema": "V01_R12_CLEAN_PAINT_ACTUAL_EVIDENCE_INDEX_R01",
+  "status": "READ_ONLY_AUDIT_NOT_VISUAL_PASS",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_source_ref": "sediment://file_00000000db708206a40e5162d00c23dd",
+  "frames": [
+    {
+      "revision": "r12g",
+      "frame": 166,
+      "native_png": "/workspace/scratch/59542b6d7087/evidence/r12g/car-frames-49173772206-1-v01-000-000166-000181/frame_000166.png",
+      "native_sha256": "8e7d3b04d98de75d6052d25c5aeedba2a7a16b8468ff0312b61615c8211f3a5a",
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12g/car-receipts-49173772206-1-v01-000-000166-000181/frame_records.json",
+      "receipt_sha256": "dc5aaae20257538ecae69989389f58781df7e98cf5aa4970b210efe81da7bb15",
+      "source_reference_frame_png": "/workspace/scratch/59542b6d7087/evidence/r12g/preview/source_000166.png",
+      "source_frame_sha256": "e4f1f163b33e7f3deba8635761ef2e2da6c8fe912568939f2352d43a18efbc8e",
+      "native_render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU",
+        "shot": "V01_S08",
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9358405,
+            0.0295788,
+            0.3511804,
+            2.8838408,
+            0.3497935,
+            0.0435587,
+            -0.9358137,
+            -9.7733402,
+            -0.0429773,
+            0.9986129,
+            0.0304175,
+            1.1283761,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 38.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "selected_actual_metadata": {
+        "car_state": "clean",
+        "vehicle_transform": {
+          "location": [
+            0.12968857647664195,
+            -2.206243105669734,
+            0.0
+          ],
+          "yaw_radians": 0.1299911920473795,
+          "wheel_spin_radians": 31.780305334225414,
+          "steer_radians": 0.031504374279273516,
+          "axes": "front=-Y,left=+X,up=+Z"
+        },
+        "native_motion_blur": {
+          "enabled": true,
+          "engine": "CYCLES",
+          "shot": "V01_S08",
+          "shutter_frames": 0.35,
+          "shutter_seconds": 0.014583333333333332,
+          "position": "CENTER",
+          "sample_frames": [
+            165.825,
+            166,
+            166.175
+          ],
+          "sample_source": "same analytic S08 car/camera/wheels, including native crossfade continuation",
+          "central_pose_preserved": true,
+          "prior_frame_state_required": false,
+          "cross_shot_geometry_sampled": false,
+          "reference_basis": "F166 tracked car readable while near road has travel streaks",
+          "parameter_status": "CANDIDATE_NOT_RECOVERED_AUTHOR_SHUTTER",
+          "official_api": "https://docs.blender.org/api/4.3/bpy.types.RenderSettings.html",
+          "official_manual": "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/motion_blur.html"
+        },
+        "display_fade_factor": 1.0,
+        "sunset_sky_refinement": {
+          "schema": "S08_BROKEN_CLOUD_LAYERS_R12G",
+          "module_sha256": "d55d00a86ebc9874aa1b3c58c3650657ab1ae0a857ce327bf70328ce69883805",
+          "source_frames": [
+            150,
+            152,
+            166,
+            180
+          ],
+          "status": "CANDIDATE_PENDING_NATIVE_GITHUB_F166_F181_AND_MOTION_QA",
+          "observed": "Teal clear atmosphere behind peach-orange clouds, diffuse low glow, no sharp visible disc",
+          "physical_sun_and_surface_illumination_unchanged": true,
+          "visible_solar_mesh_hidden": true,
+          "reference_image_as_texture": false,
+          "licensed_cloud_source": "Cloud Layers, Greg Zaal, CC0-1.0, manifest-locked asset",
+          "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+          "cloud_source_page": "https://polyhaven.com/a/cloud_layers",
+          "world_cloud_mapping": {
+            "rotation_z_radians": 0.56,
+            "scale": [
+              1.0,
+              1.0,
+              1.2
+            ]
+          },
+          "cloud_source_land_suppressed_below_world_z": 0.1,
+          "actual_previous_native_witness": {
+            "run": 49169402157,
+            "frame": 181,
+            "source_commit": "585bdff6b1b0467f7aed77368e7ad7218c83f745",
+            "png_sha256": "21dda51710dac286e826ec8eeb250937f9cd41a6757046b70506c5e5cdc8c0b5"
+          },
+          "cloud_mapping_basis": "Bounded cloud-coverage observations and licensed HDR mask statistics; native proof required",
+          "display_color_measurements": 10,
+          "color_fit_scope": "Sparse display RGB parameter fit only, not similarity score",
+          "camera_transform_changed": false,
+          "motion_blur_shutter_changed": false,
+          "limitations": [
+            "Cloud silhouette is licensed-source approximation, not recovered original sky",
+            "Native film and changing camera view must be inspected before approval"
+          ]
+        }
+      },
+      "native_hood_and_fender_normal_receipt": [
+        {
+          "mesh": "Object_12",
+          "panels": [
+            {
+              "kind": "hood",
+              "vertices": 531,
+              "bounds": [
+                [
+                  -0.742325484752655,
+                  -2.1670169830322266,
+                  0.5229085087776184
+                ],
+                [
+                  0.742274284362793,
+                  -0.865185558795929,
+                  0.9465367794036865
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 285,
+              "bounds": [
+                [
+                  0.6695480942726135,
+                  -1.9470851421356201,
+                  0.28262555599212646
+                ],
+                [
+                  0.8749131560325623,
+                  -0.7618260383605957,
+                  0.8851515054702759
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 307,
+              "bounds": [
+                [
+                  -0.875359296798706,
+                  -1.9470851421356201,
+                  0.2829499840736389
+                ],
+                [
+                  -0.6695479154586792,
+                  -0.7611867189407349,
+                  0.8851515054702759
+                ]
+              ]
+            }
+          ],
+          "modified_faces": 1523,
+          "crease_degrees": 35,
+          "geometry_topology_uv_unchanged": true,
+          "position_sha256": "8d89b1673f1f6a50cfdcabbb8513aebef2eea1862d7d6f7317ba75d04a2e55a9",
+          "topology_sha256": "b024b1220f9401fb5ffd32648083ddebb753314b44a294e7c0fe3a7c9c573105",
+          "uv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normal_sha256_before": "b7a0c0534bdfcc254d58407022003dffc97d59407f10a1f521267c8c0589eced",
+          "normal_sha256_after": "dd518638d68d53134cdec0f54550143126453403518a93628237d3533059597e"
+        }
+      ]
+    },
+    {
+      "revision": "r12g",
+      "frame": 181,
+      "native_png": "/workspace/scratch/59542b6d7087/evidence/r12g/car-frames-49173772206-1-v01-000-000166-000181/frame_000181.png",
+      "native_sha256": "0374c531e7fd665da82f0f4fe4fc4512ec33ae17c4e4f305c72466ff32d9c3e0",
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12g/car-receipts-49173772206-1-v01-000-000166-000181/frame_records.json",
+      "receipt_sha256": "dc5aaae20257538ecae69989389f58781df7e98cf5aa4970b210efe81da7bb15",
+      "source_reference_frame_png": "/workspace/scratch/59542b6d7087/evidence/r12g/preview/source_000181.png",
+      "source_frame_sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22",
+      "native_render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU",
+        "shot": "V01_S08",
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9280248,
+            0.0227392,
+            0.3718239,
+            4.1269608,
+            0.3712201,
+            0.0268163,
+            -0.9281576,
+            -16.0064449,
+            -0.0310765,
+            0.9993817,
+            0.016445,
+            1.1351647,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 38.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "selected_actual_metadata": {
+        "car_state": "clean",
+        "vehicle_transform": {
+          "location": [
+            1.3543632680724005,
+            -9.048029773296102,
+            0.0
+          ],
+          "yaw_radians": 0.1961446384116048,
+          "wheel_spin_radians": 53.44869533483366,
+          "steer_radians": 0.02133853560079986,
+          "axes": "front=-Y,left=+X,up=+Z"
+        },
+        "native_motion_blur": {
+          "enabled": true,
+          "engine": "CYCLES",
+          "shot": "V01_S08",
+          "shutter_frames": 0.35,
+          "shutter_seconds": 0.014583333333333332,
+          "position": "CENTER",
+          "sample_frames": [
+            180.825,
+            181,
+            181.175
+          ],
+          "sample_source": "same analytic S08 car/camera/wheels, including native crossfade continuation",
+          "central_pose_preserved": true,
+          "prior_frame_state_required": false,
+          "cross_shot_geometry_sampled": false,
+          "reference_basis": "F166 tracked car readable while near road has travel streaks",
+          "parameter_status": "CANDIDATE_NOT_RECOVERED_AUTHOR_SHUTTER",
+          "official_api": "https://docs.blender.org/api/4.3/bpy.types.RenderSettings.html",
+          "official_manual": "https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/motion_blur.html"
+        },
+        "display_fade_factor": 1.0,
+        "sunset_sky_refinement": {
+          "schema": "S08_BROKEN_CLOUD_LAYERS_R12G",
+          "module_sha256": "d55d00a86ebc9874aa1b3c58c3650657ab1ae0a857ce327bf70328ce69883805",
+          "source_frames": [
+            150,
+            152,
+            166,
+            180
+          ],
+          "status": "CANDIDATE_PENDING_NATIVE_GITHUB_F166_F181_AND_MOTION_QA",
+          "observed": "Teal clear atmosphere behind peach-orange clouds, diffuse low glow, no sharp visible disc",
+          "physical_sun_and_surface_illumination_unchanged": true,
+          "visible_solar_mesh_hidden": true,
+          "reference_image_as_texture": false,
+          "licensed_cloud_source": "Cloud Layers, Greg Zaal, CC0-1.0, manifest-locked asset",
+          "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+          "cloud_source_page": "https://polyhaven.com/a/cloud_layers",
+          "world_cloud_mapping": {
+            "rotation_z_radians": 0.56,
+            "scale": [
+              1.0,
+              1.0,
+              1.2
+            ]
+          },
+          "cloud_source_land_suppressed_below_world_z": 0.1,
+          "actual_previous_native_witness": {
+            "run": 49169402157,
+            "frame": 181,
+            "source_commit": "585bdff6b1b0467f7aed77368e7ad7218c83f745",
+            "png_sha256": "21dda51710dac286e826ec8eeb250937f9cd41a6757046b70506c5e5cdc8c0b5"
+          },
+          "cloud_mapping_basis": "Bounded cloud-coverage observations and licensed HDR mask statistics; native proof required",
+          "display_color_measurements": 10,
+          "color_fit_scope": "Sparse display RGB parameter fit only, not similarity score",
+          "camera_transform_changed": false,
+          "motion_blur_shutter_changed": false,
+          "limitations": [
+            "Cloud silhouette is licensed-source approximation, not recovered original sky",
+            "Native film and changing camera view must be inspected before approval"
+          ]
+        }
+      },
+      "native_hood_and_fender_normal_receipt": [
+        {
+          "mesh": "Object_12",
+          "panels": [
+            {
+              "kind": "hood",
+              "vertices": 531,
+              "bounds": [
+                [
+                  -0.742325484752655,
+                  -2.1670169830322266,
+                  0.5229085087776184
+                ],
+                [
+                  0.742274284362793,
+                  -0.865185558795929,
+                  0.9465367794036865
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 285,
+              "bounds": [
+                [
+                  0.6695480942726135,
+                  -1.9470851421356201,
+                  0.28262555599212646
+                ],
+                [
+                  0.8749131560325623,
+                  -0.7618260383605957,
+                  0.8851515054702759
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 307,
+              "bounds": [
+                [
+                  -0.875359296798706,
+                  -1.9470851421356201,
+                  0.2829499840736389
+                ],
+                [
+                  -0.6695479154586792,
+                  -0.7611867189407349,
+                  0.8851515054702759
+                ]
+              ]
+            }
+          ],
+          "modified_faces": 1523,
+          "crease_degrees": 35,
+          "geometry_topology_uv_unchanged": true,
+          "position_sha256": "8d89b1673f1f6a50cfdcabbb8513aebef2eea1862d7d6f7317ba75d04a2e55a9",
+          "topology_sha256": "b024b1220f9401fb5ffd32648083ddebb753314b44a294e7c0fe3a7c9c573105",
+          "uv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normal_sha256_before": "b7a0c0534bdfcc254d58407022003dffc97d59407f10a1f521267c8c0589eced",
+          "normal_sha256_after": "dd518638d68d53134cdec0f54550143126453403518a93628237d3533059597e"
+        }
+      ]
+    },
+    {
+      "revision": "r12f",
+      "frame": 279,
+      "native_png": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-000-000279-000285/frame_000279.png",
+      "native_sha256": "0de28760bb9768a494f699133fe0543c4660d83290ff69f5f8f1dc6ab07499b3",
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-000-000279-000285/frame_records.json",
+      "receipt_sha256": "2388721290034d0f3dc7dc63f2626d524b87dcce1b089ff86d2ad25ea99409ed",
+      "source_reference_frame_png": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000279.png",
+      "source_frame_sha256": "02cf5b4fb1fff98b2c4a89e23be36d48803dbab134c22d70faa9f341b8bdafbd",
+      "native_render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU",
+        "shot": "V01_S15",
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.93453,
+            -0.0619551,
+            0.3504501,
+            1.6521401,
+            0.3035186,
+            -0.3754199,
+            -0.8757491,
+            -5.1185474,
+            0.1858231,
+            0.9247819,
+            -0.3320366,
+            1.2516754,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 18.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": -0.1909,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "selected_actual_metadata": {
+        "car_state": "clean",
+        "vehicle_transform": {
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_radians": 0.0,
+          "wheel_spin_radians": 0.0,
+          "steer_radians": 0.0,
+          "axes": "front=-Y,left=+X,up=+Z"
+        },
+        "display_fade_factor": 0.5,
+        "day_light_refinement": {
+          "schema": "V01_DAY_ONE_PHYSICAL_KEY_R02_CITY_OPEN_SIDE",
+          "applied": true,
+          "shot": 15,
+          "frame": 279,
+          "module_sha256": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+          "profile": {
+            "profile": "campus",
+            "ray_direction": [
+              0.0378673937761052,
+              -0.845876260708978,
+              -0.5320332809680262
+            ],
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "source_azimuth_degrees": 92.56325221541309,
+            "elevation_degrees": 32.142938645295175,
+            "nishita_RNA_rotation_radians": 6.238448116461589,
+            "sun_energy": 2.7,
+            "sun_color": [
+              1.0,
+              0.88,
+              0.67
+            ],
+            "ambient_gain": 1.0,
+            "ambient_tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_basis": "Observed F288 solar-glow centre around850,420 at1080x1920; one fixed ray through the existing native camera, consistent with source ground shadow left/down. Glow-centre precision and original author lighting remain uncertain.",
+            "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530"
+          },
+          "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530_AND_CONNECTED_SHOTS",
+          "hdr_source_sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+          "physical_hdr_channel_cap": 1.2,
+          "physical_background_strength": 0.42,
+          "physical_hdr_weight": 0.78,
+          "physical_hdr_tint": [
+            1.0,
+            0.93,
+            0.82,
+            1.0
+          ],
+          "physical_ambient_gain": 1.0,
+          "physical_ambient_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "physical_nishita_disc_enabled": false,
+          "physical_nishita_elevation_degrees": 32.14293853597171,
+          "physical_nishita_RNA_rotation_degrees": 357.4367493054336,
+          "original_camera_world_graph_preserved": true,
+          "original_camera_graph_nodes": 8,
+          "original_camera_graph_internal_links": 6,
+          "key_before": {
+            "ray_direction": [
+              0.6636989116668701,
+              -0.373330682516098,
+              -0.6481727957725525
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "key_after": {
+            "ray_direction": [
+              0.03786742314696312,
+              -0.8458763957023621,
+              -0.5320330262184143
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "actual_evaluated_city_wall_ray_probes": null,
+          "existing_object_data_and_material_slot_identities_preserved": true,
+          "existing_object_ray_visibility_including_cast_shadows_preserved": true,
+          "existing_object_count_preserved": 433,
+          "mesh_and_material_datablock_membership_preserved": true,
+          "camera_and_exposure_unchanged": true,
+          "additional_geometry_images_materials_or_lights": 0,
+          "reference_pixels_or_ai_used": false,
+          "limits": [
+            "Original camera sky remains blue/insufficiently warm in campus; this helper only addresses physical illumination.",
+            "Key directions are bounded reconstruction hypotheses, not recovered author settings.",
+            "City key is fixed for all six shots. A ground-shadow line constrains azimuth, while caster height/elevation remain inferred.",
+            "R10 showed real37m-building occlusion; this revision changes the inferred key, never hides a building from shadows.",
+            "City ambient gain/white balance is one bounded candidate from actual wall/road brightness and color; no exposure or paint correction.",
+            "Campus physical/camera warmth and clean-paint reflection remain unresolved separate appearance issues; R02 leaves that profile unchanged.",
+            "Clean paint and facade material inputs remain unchanged to isolate lighting in the first native comparison.",
+            "Smoke/dust scattering will respond to the corrected shared world; existing volume-only lights are unchanged.",
+            "Object/data/slot identities are checked; this helper performs no geometry or material write operation.",
+            "R09 mall188/195 validates the mechanism, not appearance approval for these seven other shots."
+          ]
+        },
+        "campus_appearance": {
+          "schema": "V01_S15_CAMPUS_APPEARANCE_R12F",
+          "module_sha256": "fd57f253d791d59c530428cb1531a53038bb7166eed6569ce5aea3fe4e0d9a66",
+          "applied": true,
+          "profile": {
+            "revision": "V01_S15_CAMPUS_APPEARANCE_R12F",
+            "frame": 279,
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "ambient_gain": 1.9,
+            "ambient_tint": [
+              1.3,
+              1.0,
+              0.64
+            ],
+            "camera_background_strength": 1.0,
+            "clear_sky_palette": [
+              [
+                0.0,
+                [
+                  0.5,
+                  0.48,
+                  0.33
+                ]
+              ],
+              [
+                0.15,
+                [
+                  0.24,
+                  0.33,
+                  0.3
+                ]
+              ],
+              [
+                0.35,
+                [
+                  0.075,
+                  0.145,
+                  0.17
+                ]
+              ],
+              [
+                0.65,
+                [
+                  0.052,
+                  0.105,
+                  0.13
+                ]
+              ],
+              [
+                1.0,
+                [
+                  0.038,
+                  0.077,
+                  0.095
+                ]
+              ]
+            ],
+            "cloud_color": [
+              0.72,
+              0.68,
+              0.49
+            ],
+            "cloud_rotation_z": -0.55,
+            "cloud_vertical_scale": 1.2,
+            "solar_halo_power": 95.0,
+            "solar_halo_color": [
+              1.6,
+              1.15,
+              0.4
+            ],
+            "solar_core_power": 1800.0,
+            "solar_core_color": [
+              4.8,
+              3.4,
+              1.3
+            ],
+            "status": "CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290"
+          },
+          "projected_sun_centre_px_1080": [
+            870.2956295013428,
+            411.1042785644531
+          ],
+          "same_key_direction_for_physical_and_camera_sun": true,
+          "key_energy_color_direction_softness_preserved": true,
+          "camera_car_geometry_materials_and_exposure_preserved": true,
+          "physical_environment_solar_cap_retained": true,
+          "reference_pixels_or_ai_used": false,
+          "new_image_resources": 1,
+          "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+          "cloud_source_license": "CC0-1.0",
+          "cloud_source_land_suppressed_below_world_z": 0.1,
+          "cloud_source_image": "cloud_layers_2k.hdr",
+          "reference_frames_inspected": [
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290
+          ],
+          "source_scope": "Supplied video F279--290 plus actual R10 board09; source camera/key settings remain inferred.",
+          "required_native_stills": [
+            279,
+            285,
+            290
+          ],
+          "required_native_motion": [
+            279,
+            290
+          ],
+          "visual_pass": false,
+          "motion_pass": false,
+          "remaining_risks": [
+            "Warmth and brightness are a bounded render candidate, not a recovered author light rig.",
+            "Licensed cloud morphology approximates source cloud coverage; native frame comparison is required.",
+            "Existing static windshield/perspective mismatch is not resolved by this appearance change.",
+            "Do not approve S15 from the bright F285 still alone; inspect the first-frame fade and full interval."
+          ]
+        }
+      },
+      "native_hood_and_fender_normal_receipt": [
+        {
+          "mesh": "Object_12",
+          "panels": [
+            {
+              "kind": "hood",
+              "vertices": 531,
+              "bounds": [
+                [
+                  -0.742325484752655,
+                  -2.1670169830322266,
+                  0.5229085087776184
+                ],
+                [
+                  0.742274284362793,
+                  -0.865185558795929,
+                  0.9465367794036865
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 285,
+              "bounds": [
+                [
+                  0.6695480942726135,
+                  -1.9470851421356201,
+                  0.28262555599212646
+                ],
+                [
+                  0.8749131560325623,
+                  -0.7618260383605957,
+                  0.8851515054702759
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 307,
+              "bounds": [
+                [
+                  -0.875359296798706,
+                  -1.9470851421356201,
+                  0.2829499840736389
+                ],
+                [
+                  -0.6695479154586792,
+                  -0.7611867189407349,
+                  0.8851515054702759
+                ]
+              ]
+            }
+          ],
+          "modified_faces": 1523,
+          "crease_degrees": 35,
+          "geometry_topology_uv_unchanged": true,
+          "position_sha256": "8d89b1673f1f6a50cfdcabbb8513aebef2eea1862d7d6f7317ba75d04a2e55a9",
+          "topology_sha256": "b024b1220f9401fb5ffd32648083ddebb753314b44a294e7c0fe3a7c9c573105",
+          "uv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normal_sha256_before": "b7a0c0534bdfcc254d58407022003dffc97d59407f10a1f521267c8c0589eced",
+          "normal_sha256_after": "dd518638d68d53134cdec0f54550143126453403518a93628237d3533059597e"
+        }
+      ]
+    },
+    {
+      "revision": "r12f",
+      "frame": 285,
+      "native_png": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-000-000279-000285/frame_000285.png",
+      "native_sha256": "4d6d30855ccbb544f583d8c58ada602fe66d124390bfd817bdd6db3c361f756f",
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-000-000279-000285/frame_records.json",
+      "receipt_sha256": "2388721290034d0f3dc7dc63f2626d524b87dcce1b089ff86d2ad25ea99409ed",
+      "source_reference_frame_png": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000285.png",
+      "source_frame_sha256": "54c062bb2bc3ee2c40ef08ae6e8ae4665be5d8227426378afd26f5d46800e693",
+      "native_render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU",
+        "shot": "V01_S15",
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.940862,
+            -0.0674179,
+            0.3320144,
+            1.6206,
+            0.2830105,
+            -0.3823129,
+            -0.879626,
+            -5.1582999,
+            0.1862359,
+            0.9215702,
+            -0.3406237,
+            1.238,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 18.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": -0.1909,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "selected_actual_metadata": {
+        "car_state": "clean",
+        "vehicle_transform": {
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_radians": 0.0,
+          "wheel_spin_radians": 0.0,
+          "steer_radians": 0.0,
+          "axes": "front=-Y,left=+X,up=+Z"
+        },
+        "display_fade_factor": 1.0,
+        "day_light_refinement": {
+          "schema": "V01_DAY_ONE_PHYSICAL_KEY_R02_CITY_OPEN_SIDE",
+          "applied": true,
+          "shot": 15,
+          "frame": 285,
+          "module_sha256": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+          "profile": {
+            "profile": "campus",
+            "ray_direction": [
+              0.0378673937761052,
+              -0.845876260708978,
+              -0.5320332809680262
+            ],
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "source_azimuth_degrees": 92.56325221541309,
+            "elevation_degrees": 32.142938645295175,
+            "nishita_RNA_rotation_radians": 6.238448116461589,
+            "sun_energy": 2.7,
+            "sun_color": [
+              1.0,
+              0.88,
+              0.67
+            ],
+            "ambient_gain": 1.0,
+            "ambient_tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_basis": "Observed F288 solar-glow centre around850,420 at1080x1920; one fixed ray through the existing native camera, consistent with source ground shadow left/down. Glow-centre precision and original author lighting remain uncertain.",
+            "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530"
+          },
+          "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530_AND_CONNECTED_SHOTS",
+          "hdr_source_sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+          "physical_hdr_channel_cap": 1.2,
+          "physical_background_strength": 0.42,
+          "physical_hdr_weight": 0.78,
+          "physical_hdr_tint": [
+            1.0,
+            0.93,
+            0.82,
+            1.0
+          ],
+          "physical_ambient_gain": 1.0,
+          "physical_ambient_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "physical_nishita_disc_enabled": false,
+          "physical_nishita_elevation_degrees": 32.14293853597171,
+          "physical_nishita_RNA_rotation_degrees": 357.4367493054336,
+          "original_camera_world_graph_preserved": true,
+          "original_camera_graph_nodes": 8,
+          "original_camera_graph_internal_links": 6,
+          "key_before": {
+            "ray_direction": [
+              0.6636989116668701,
+              -0.373330682516098,
+              -0.6481727957725525
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "key_after": {
+            "ray_direction": [
+              0.03786742314696312,
+              -0.8458763957023621,
+              -0.5320330262184143
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "actual_evaluated_city_wall_ray_probes": null,
+          "existing_object_data_and_material_slot_identities_preserved": true,
+          "existing_object_ray_visibility_including_cast_shadows_preserved": true,
+          "existing_object_count_preserved": 433,
+          "mesh_and_material_datablock_membership_preserved": true,
+          "camera_and_exposure_unchanged": true,
+          "additional_geometry_images_materials_or_lights": 0,
+          "reference_pixels_or_ai_used": false,
+          "limits": [
+            "Original camera sky remains blue/insufficiently warm in campus; this helper only addresses physical illumination.",
+            "Key directions are bounded reconstruction hypotheses, not recovered author settings.",
+            "City key is fixed for all six shots. A ground-shadow line constrains azimuth, while caster height/elevation remain inferred.",
+            "R10 showed real37m-building occlusion; this revision changes the inferred key, never hides a building from shadows.",
+            "City ambient gain/white balance is one bounded candidate from actual wall/road brightness and color; no exposure or paint correction.",
+            "Campus physical/camera warmth and clean-paint reflection remain unresolved separate appearance issues; R02 leaves that profile unchanged.",
+            "Clean paint and facade material inputs remain unchanged to isolate lighting in the first native comparison.",
+            "Smoke/dust scattering will respond to the corrected shared world; existing volume-only lights are unchanged.",
+            "Object/data/slot identities are checked; this helper performs no geometry or material write operation.",
+            "R09 mall188/195 validates the mechanism, not appearance approval for these seven other shots."
+          ]
+        },
+        "campus_appearance": {
+          "schema": "V01_S15_CAMPUS_APPEARANCE_R12F",
+          "module_sha256": "fd57f253d791d59c530428cb1531a53038bb7166eed6569ce5aea3fe4e0d9a66",
+          "applied": true,
+          "profile": {
+            "revision": "V01_S15_CAMPUS_APPEARANCE_R12F",
+            "frame": 285,
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "ambient_gain": 1.9,
+            "ambient_tint": [
+              1.3,
+              1.0,
+              0.64
+            ],
+            "camera_background_strength": 1.0,
+            "clear_sky_palette": [
+              [
+                0.0,
+                [
+                  0.5,
+                  0.48,
+                  0.33
+                ]
+              ],
+              [
+                0.15,
+                [
+                  0.24,
+                  0.33,
+                  0.3
+                ]
+              ],
+              [
+                0.35,
+                [
+                  0.075,
+                  0.145,
+                  0.17
+                ]
+              ],
+              [
+                0.65,
+                [
+                  0.052,
+                  0.105,
+                  0.13
+                ]
+              ],
+              [
+                1.0,
+                [
+                  0.038,
+                  0.077,
+                  0.095
+                ]
+              ]
+            ],
+            "cloud_color": [
+              0.72,
+              0.68,
+              0.49
+            ],
+            "cloud_rotation_z": -0.55,
+            "cloud_vertical_scale": 1.2,
+            "solar_halo_power": 95.0,
+            "solar_halo_color": [
+              1.6,
+              1.15,
+              0.4
+            ],
+            "solar_core_power": 1800.0,
+            "solar_core_color": [
+              4.8,
+              3.4,
+              1.3
+            ],
+            "status": "CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290"
+          },
+          "projected_sun_centre_px_1080": [
+            849.9999761581421,
+            420.0003433227539
+          ],
+          "same_key_direction_for_physical_and_camera_sun": true,
+          "key_energy_color_direction_softness_preserved": true,
+          "camera_car_geometry_materials_and_exposure_preserved": true,
+          "physical_environment_solar_cap_retained": true,
+          "reference_pixels_or_ai_used": false,
+          "new_image_resources": 1,
+          "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+          "cloud_source_license": "CC0-1.0",
+          "cloud_source_land_suppressed_below_world_z": 0.1,
+          "cloud_source_image": "cloud_layers_2k.hdr",
+          "reference_frames_inspected": [
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290
+          ],
+          "source_scope": "Supplied video F279--290 plus actual R10 board09; source camera/key settings remain inferred.",
+          "required_native_stills": [
+            279,
+            285,
+            290
+          ],
+          "required_native_motion": [
+            279,
+            290
+          ],
+          "visual_pass": false,
+          "motion_pass": false,
+          "remaining_risks": [
+            "Warmth and brightness are a bounded render candidate, not a recovered author light rig.",
+            "Licensed cloud morphology approximates source cloud coverage; native frame comparison is required.",
+            "Existing static windshield/perspective mismatch is not resolved by this appearance change.",
+            "Do not approve S15 from the bright F285 still alone; inspect the first-frame fade and full interval."
+          ]
+        }
+      },
+      "native_hood_and_fender_normal_receipt": [
+        {
+          "mesh": "Object_12",
+          "panels": [
+            {
+              "kind": "hood",
+              "vertices": 531,
+              "bounds": [
+                [
+                  -0.742325484752655,
+                  -2.1670169830322266,
+                  0.5229085087776184
+                ],
+                [
+                  0.742274284362793,
+                  -0.865185558795929,
+                  0.9465367794036865
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 285,
+              "bounds": [
+                [
+                  0.6695480942726135,
+                  -1.9470851421356201,
+                  0.28262555599212646
+                ],
+                [
+                  0.8749131560325623,
+                  -0.7618260383605957,
+                  0.8851515054702759
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 307,
+              "bounds": [
+                [
+                  -0.875359296798706,
+                  -1.9470851421356201,
+                  0.2829499840736389
+                ],
+                [
+                  -0.6695479154586792,
+                  -0.7611867189407349,
+                  0.8851515054702759
+                ]
+              ]
+            }
+          ],
+          "modified_faces": 1523,
+          "crease_degrees": 35,
+          "geometry_topology_uv_unchanged": true,
+          "position_sha256": "8d89b1673f1f6a50cfdcabbb8513aebef2eea1862d7d6f7317ba75d04a2e55a9",
+          "topology_sha256": "b024b1220f9401fb5ffd32648083ddebb753314b44a294e7c0fe3a7c9c573105",
+          "uv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normal_sha256_before": "b7a0c0534bdfcc254d58407022003dffc97d59407f10a1f521267c8c0589eced",
+          "normal_sha256_after": "dd518638d68d53134cdec0f54550143126453403518a93628237d3533059597e"
+        }
+      ]
+    },
+    {
+      "revision": "r12f",
+      "frame": 290,
+      "native_png": "/workspace/scratch/59542b6d7087/evidence/r12f/car-frames-49172426522-1-v01-001-000290-000300/frame_000290.png",
+      "native_sha256": "8c4932097f0a055aba817fdae75e826ce2449a762e5b4187e2ab616039b907d6",
+      "receipt_file": "/workspace/scratch/59542b6d7087/evidence/r12f/car-receipts-49172426522-1-v01-001-000290-000300/frame_records.json",
+      "receipt_sha256": "11008c37ff3a3d6af2aa9b63e713015e7b790f4d88d8d9b4367195460824f4d1",
+      "source_reference_frame_png": "/workspace/scratch/59542b6d7087/evidence/r12f/preview/source_000290.png",
+      "source_frame_sha256": "8e467a3d43f451b8895e15c7dec280463a3f24f12b394c7a9c95df1edec3ef2c",
+      "native_render": {
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "engine": "CYCLES",
+        "device": "CPU",
+        "shot": "V01_S15",
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9458008,
+            -0.0722052,
+            0.3166186,
+            1.5943166,
+            0.2658104,
+            -0.3879791,
+            -0.8825061,
+            -5.1914272,
+            0.1865629,
+            0.9188355,
+            -0.3477581,
+            1.2266039,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 18.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": -0.1909,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        }
+      },
+      "selected_actual_metadata": {
+        "car_state": "clean",
+        "vehicle_transform": {
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_radians": 0.0,
+          "wheel_spin_radians": 0.0,
+          "steer_radians": 0.0,
+          "axes": "front=-Y,left=+X,up=+Z"
+        },
+        "display_fade_factor": 1.0,
+        "day_light_refinement": {
+          "schema": "V01_DAY_ONE_PHYSICAL_KEY_R02_CITY_OPEN_SIDE",
+          "applied": true,
+          "shot": 15,
+          "frame": 290,
+          "module_sha256": "b500201f71610a4c78c6d4cb0fe4c8456c8a548a0b9754de189444260ce4ad76",
+          "profile": {
+            "profile": "campus",
+            "ray_direction": [
+              0.0378673937761052,
+              -0.845876260708978,
+              -0.5320332809680262
+            ],
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "source_azimuth_degrees": 92.56325221541309,
+            "elevation_degrees": 32.142938645295175,
+            "nishita_RNA_rotation_radians": 6.238448116461589,
+            "sun_energy": 2.7,
+            "sun_color": [
+              1.0,
+              0.88,
+              0.67
+            ],
+            "ambient_gain": 1.0,
+            "ambient_tint": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "direction_basis": "Observed F288 solar-glow centre around850,420 at1080x1920; one fixed ray through the existing native camera, consistent with source ground shadow left/down. Glow-centre precision and original author lighting remain uncertain.",
+            "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530"
+          },
+          "status": "CANDIDATE_PENDING_NATIVE_F288_F432_F530_AND_CONNECTED_SHOTS",
+          "hdr_source_sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+          "physical_hdr_channel_cap": 1.2,
+          "physical_background_strength": 0.42,
+          "physical_hdr_weight": 0.78,
+          "physical_hdr_tint": [
+            1.0,
+            0.93,
+            0.82,
+            1.0
+          ],
+          "physical_ambient_gain": 1.0,
+          "physical_ambient_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "physical_nishita_disc_enabled": false,
+          "physical_nishita_elevation_degrees": 32.14293853597171,
+          "physical_nishita_RNA_rotation_degrees": 357.4367493054336,
+          "original_camera_world_graph_preserved": true,
+          "original_camera_graph_nodes": 8,
+          "original_camera_graph_internal_links": 6,
+          "key_before": {
+            "ray_direction": [
+              0.6636989116668701,
+              -0.373330682516098,
+              -0.6481727957725525
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "key_after": {
+            "ray_direction": [
+              0.03786742314696312,
+              -0.8458763957023621,
+              -0.5320330262184143
+            ],
+            "energy": 2.700000047683716,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.6700000166893005
+            ],
+            "angle_radians": 0.01745329238474369
+          },
+          "actual_evaluated_city_wall_ray_probes": null,
+          "existing_object_data_and_material_slot_identities_preserved": true,
+          "existing_object_ray_visibility_including_cast_shadows_preserved": true,
+          "existing_object_count_preserved": 433,
+          "mesh_and_material_datablock_membership_preserved": true,
+          "camera_and_exposure_unchanged": true,
+          "additional_geometry_images_materials_or_lights": 0,
+          "reference_pixels_or_ai_used": false,
+          "limits": [
+            "Original camera sky remains blue/insufficiently warm in campus; this helper only addresses physical illumination.",
+            "Key directions are bounded reconstruction hypotheses, not recovered author settings.",
+            "City key is fixed for all six shots. A ground-shadow line constrains azimuth, while caster height/elevation remain inferred.",
+            "R10 showed real37m-building occlusion; this revision changes the inferred key, never hides a building from shadows.",
+            "City ambient gain/white balance is one bounded candidate from actual wall/road brightness and color; no exposure or paint correction.",
+            "Campus physical/camera warmth and clean-paint reflection remain unresolved separate appearance issues; R02 leaves that profile unchanged.",
+            "Clean paint and facade material inputs remain unchanged to isolate lighting in the first native comparison.",
+            "Smoke/dust scattering will respond to the corrected shared world; existing volume-only lights are unchanged.",
+            "Object/data/slot identities are checked; this helper performs no geometry or material write operation.",
+            "R09 mall188/195 validates the mechanism, not appearance approval for these seven other shots."
+          ]
+        },
+        "campus_appearance": {
+          "schema": "V01_S15_CAMPUS_APPEARANCE_R12F",
+          "module_sha256": "fd57f253d791d59c530428cb1531a53038bb7166eed6569ce5aea3fe4e0d9a66",
+          "applied": true,
+          "profile": {
+            "revision": "V01_S15_CAMPUS_APPEARANCE_R12F",
+            "frame": 290,
+            "source_direction": [
+              -0.0378673937761052,
+              0.845876260708978,
+              0.5320332809680262
+            ],
+            "ambient_gain": 1.9,
+            "ambient_tint": [
+              1.3,
+              1.0,
+              0.64
+            ],
+            "camera_background_strength": 1.0,
+            "clear_sky_palette": [
+              [
+                0.0,
+                [
+                  0.5,
+                  0.48,
+                  0.33
+                ]
+              ],
+              [
+                0.15,
+                [
+                  0.24,
+                  0.33,
+                  0.3
+                ]
+              ],
+              [
+                0.35,
+                [
+                  0.075,
+                  0.145,
+                  0.17
+                ]
+              ],
+              [
+                0.65,
+                [
+                  0.052,
+                  0.105,
+                  0.13
+                ]
+              ],
+              [
+                1.0,
+                [
+                  0.038,
+                  0.077,
+                  0.095
+                ]
+              ]
+            ],
+            "cloud_color": [
+              0.72,
+              0.68,
+              0.49
+            ],
+            "cloud_rotation_z": -0.55,
+            "cloud_vertical_scale": 1.2,
+            "solar_halo_power": 95.0,
+            "solar_halo_color": [
+              1.6,
+              1.15,
+              0.4
+            ],
+            "solar_core_power": 1800.0,
+            "solar_core_color": [
+              4.8,
+              3.4,
+              1.3
+            ],
+            "status": "CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290"
+          },
+          "projected_sun_centre_px_1080": [
+            833.3271718025208,
+            427.2117233276367
+          ],
+          "same_key_direction_for_physical_and_camera_sun": true,
+          "key_energy_color_direction_softness_preserved": true,
+          "camera_car_geometry_materials_and_exposure_preserved": true,
+          "physical_environment_solar_cap_retained": true,
+          "reference_pixels_or_ai_used": false,
+          "new_image_resources": 1,
+          "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+          "cloud_source_license": "CC0-1.0",
+          "cloud_source_land_suppressed_below_world_z": 0.1,
+          "cloud_source_image": "cloud_layers_2k.hdr",
+          "reference_frames_inspected": [
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290
+          ],
+          "source_scope": "Supplied video F279--290 plus actual R10 board09; source camera/key settings remain inferred.",
+          "required_native_stills": [
+            279,
+            285,
+            290
+          ],
+          "required_native_motion": [
+            279,
+            290
+          ],
+          "visual_pass": false,
+          "motion_pass": false,
+          "remaining_risks": [
+            "Warmth and brightness are a bounded render candidate, not a recovered author light rig.",
+            "Licensed cloud morphology approximates source cloud coverage; native frame comparison is required.",
+            "Existing static windshield/perspective mismatch is not resolved by this appearance change.",
+            "Do not approve S15 from the bright F285 still alone; inspect the first-frame fade and full interval."
+          ]
+        }
+      },
+      "native_hood_and_fender_normal_receipt": [
+        {
+          "mesh": "Object_12",
+          "panels": [
+            {
+              "kind": "hood",
+              "vertices": 531,
+              "bounds": [
+                [
+                  -0.742325484752655,
+                  -2.1670169830322266,
+                  0.5229085087776184
+                ],
+                [
+                  0.742274284362793,
+                  -0.865185558795929,
+                  0.9465367794036865
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 285,
+              "bounds": [
+                [
+                  0.6695480942726135,
+                  -1.9470851421356201,
+                  0.28262555599212646
+                ],
+                [
+                  0.8749131560325623,
+                  -0.7618260383605957,
+                  0.8851515054702759
+                ]
+              ]
+            },
+            {
+              "kind": "front_fender",
+              "vertices": 307,
+              "bounds": [
+                [
+                  -0.875359296798706,
+                  -1.9470851421356201,
+                  0.2829499840736389
+                ],
+                [
+                  -0.6695479154586792,
+                  -0.7611867189407349,
+                  0.8851515054702759
+                ]
+              ]
+            }
+          ],
+          "modified_faces": 1523,
+          "crease_degrees": 35,
+          "geometry_topology_uv_unchanged": true,
+          "position_sha256": "8d89b1673f1f6a50cfdcabbb8513aebef2eea1862d7d6f7317ba75d04a2e55a9",
+          "topology_sha256": "b024b1220f9401fb5ffd32648083ddebb753314b44a294e7c0fe3a7c9c573105",
+          "uv_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normal_sha256_before": "b7a0c0534bdfcc254d58407022003dffc97d59407f10a1f521267c8c0589eced",
+          "normal_sha256_after": "dd518638d68d53134cdec0f54550143126453403518a93628237d3533059597e"
+        }
+      ]
+    }
+  ],
+  "qa_only_grid": {
+    "path": "HOOD_BUMPER_MULTIANGLE_ROI_GRID.jpg",
+    "sha256": "c3472070977e9bd460d6ecddf0ea13989601e78458b22eb79c077748b263a530",
+    "crop_native720_coordinates": [
+      50,
+      600,
+      550,
+      900
+    ],
+    "source_resize_only_for_QA": [
+      720,
+      1280
+    ]
+  },
+  "production_parameters_changed": false
+}

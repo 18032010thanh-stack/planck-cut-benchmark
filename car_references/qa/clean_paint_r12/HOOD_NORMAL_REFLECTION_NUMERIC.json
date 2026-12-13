@@ -1,0 +1,1681 @@
+{
+  "schema": "V01_R12_CLEAN_HOOD_PURE_NORMAL_REFLECTION_AUDIT_R01",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_mesh_counts": [
+    5889,
+    8117,
+    24351
+  ],
+  "source_module_vehicle_sha256_at_audit": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+  "no_Blender_execution": true,
+  "rendering_performed": false,
+  "normal_audit": {
+    "hood_vertices": 531,
+    "hood_triangles": 693,
+    "hood_bounds_car_m": [
+      [
+        -0.742325484752655,
+        -2.1670169830322266,
+        0.5229085087776184
+      ],
+      [
+        0.742274284362793,
+        -0.865185558795929,
+        0.9465367794036865
+      ]
+    ],
+    "raw_import_normal_vs_face_degrees_all_corners": {
+      "min": 0.08653273022352312,
+      "p10": 2.1119561195347023,
+      "p50": 15.508916607154374,
+      "p90": 65.25348187700078,
+      "max": 170.78005758300947
+    },
+    "repaired_normal_vs_face_degrees_all_corners": {
+      "min": 0.0,
+      "p10": 0.16657519335369203,
+      "p50": 4.27153583858141,
+      "p90": 16.252139658109098,
+      "max": 33.73587453951578
+    },
+    "raw_import_normal_vs_face_degrees_upward_faces": {
+      "min": 0.08653273022352312,
+      "p10": 1.3562278303261595,
+      "p50": 5.232655403219002,
+      "p90": 36.503993052295975,
+      "max": 108.21772072261535
+    },
+    "repaired_normal_vs_face_degrees_upward_faces": {
+      "min": 0.0,
+      "p10": 0.7795162428301782,
+      "p50": 3.5978365923003115,
+      "p90": 11.93248252254429,
+      "max": 32.52801221453156
+    },
+    "scope": "Hood source component only; 35-degree method reproduced from vehicle._repair_visible_panel_normals",
+    "native_custom_normal_quantization_reproduced": false
+  },
+  "frames": [
+    {
+      "frame": 166,
+      "shot": "V01_S08",
+      "actual_native_sha256": "8e7d3b04d98de75d6052d25c5aeedba2a7a16b8468ff0312b61615c8211f3a5a",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9358405,
+          0.0295788,
+          0.3511804,
+          2.8838408,
+          0.3497935,
+          0.0435587,
+          -0.9358137,
+          -9.7733402,
+          -0.0429773,
+          0.9986129,
+          0.0304175,
+          1.1283761,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 38.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "root_pose": {
+        "location": [
+          0.12968857647664195,
+          -2.206243105669734,
+          0.0
+        ],
+        "yaw_radians": 0.1299911920473795,
+        "wheel_spin_radians": 31.780305334225414,
+        "steer_radians": 0.031504374279273516,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_SUN_source_world": [
+        -0.5315429623219823,
+        0.8413676398138481,
+        0.09778841383337014
+      ],
+      "old_physical_Nishita_source_world": [
+        0.7566131648463098,
+        -0.6348738275664132,
+        0.15643446504023087
+      ],
+      "old_physical_sky_vs_SUN_angle_deg": 157.0781903391432,
+      "upward_facing_hood_centroid_count": 283,
+      "nearest_SUN_reflection_centroid_samples": [
+        {
+          "source_face": 1563,
+          "projected_native_pixel": [
+            195.33655885943705,
+            658.0914973165599
+          ],
+          "point_world_m": [
+            -0.3609504618314896,
+            -3.5531597030250324,
+            0.8597272237141927
+          ],
+          "shade_normal_world": [
+            -0.26256071958801086,
+            -0.17720960156535587,
+            0.9485033609020443
+          ],
+          "geometric_normal_world": [
+            -0.35090411569226143,
+            -0.2072956860233576,
+            0.9131784054314567
+          ],
+          "reflected_view_direction": [
+            -0.49995069082724186,
+            0.8604660006718363,
+            0.09822203637259297
+          ],
+          "SUN_reflection_direction_error_deg": 2.1154187455807403,
+          "SUN_half_vector_normal_error_deg": 12.766538700828265,
+          "view_normal_angle_deg": 85.87408924652806
+        },
+        {
+          "source_face": 1508,
+          "projected_native_pixel": [
+            186.0353916165924,
+            662.1720583857523
+          ],
+          "point_world_m": [
+            -0.3859933993313072,
+            -3.6094523784560053,
+            0.8425615231196085
+          ],
+          "shade_normal_world": [
+            -0.21917478147573616,
+            -0.1669839267317874,
+            0.9612901660676116
+          ],
+          "geometric_normal_world": [
+            -0.14762593362917673,
+            -0.1419504824052907,
+            0.9788036801448079
+          ],
+          "reflected_view_direction": [
+            -0.5051024310708976,
+            0.854566874538308,
+            0.12077661639612612
+          ],
+          "SUN_reflection_direction_error_deg": 2.145298693644404,
+          "SUN_half_vector_normal_error_deg": 12.683151351666789,
+          "view_normal_angle_deg": 85.1752576650139
+        },
+        {
+          "source_face": 1507,
+          "projected_native_pixel": [
+            184.1245333563316,
+            661.7842203917587
+          ],
+          "point_world_m": [
+            -0.4161947517451663,
+            -3.573159384486796,
+            0.8431443572044373
+          ],
+          "shade_normal_world": [
+            -0.19862189590231003,
+            -0.14715591807284348,
+            0.9689656744406948
+          ],
+          "geometric_normal_world": [
+            -0.17007761454874207,
+            -0.143642321952868,
+            0.9749053740611947
+          ],
+          "reflected_view_direction": [
+            -0.49959348724920827,
+            0.8596944998998873,
+            0.106450525316026
+          ],
+          "SUN_reflection_direction_error_deg": 2.168057286674649,
+          "SUN_half_vector_normal_error_deg": 13.942621817937658,
+          "view_normal_angle_deg": 85.64890415906109
+        },
+        {
+          "source_face": 1691,
+          "projected_native_pixel": [
+            185.8774720863055,
+            660.4033208949219
+          ],
+          "point_world_m": [
+            -0.4422447939440946,
+            -3.5042386995218013,
+            0.8469311197598776
+          ],
+          "shade_normal_world": [
+            -0.2098826913054881,
+            -0.13594180289332478,
+            0.968229870493819
+          ],
+          "geometric_normal_world": [
+            -0.14643020273141474,
+            -0.11597771197202394,
+            0.9823987815819862
+          ],
+          "reflected_view_direction": [
+            -0.4935221400770272,
+            0.8663447370823987,
+            0.07669872087212812
+          ],
+          "SUN_reflection_direction_error_deg": 2.873222196081292,
+          "SUN_half_vector_normal_error_deg": 14.315539082064175,
+          "view_normal_angle_deg": 86.5560956905831
+        },
+        {
+          "source_face": 1681,
+          "projected_native_pixel": [
+            178.9894854672604,
+            663.8798942569687
+          ],
+          "point_world_m": [
+            -0.42032279356461894,
+            -3.6219578363756484,
+            0.8353478709856669
+          ],
+          "shade_normal_world": [
+            -0.14348061235426138,
+            -0.1364559825266068,
+            0.9802005298463905
+          ],
+          "geometric_normal_world": [
+            -0.14098892382371003,
+            -0.1375803861284374,
+            0.9804048963116118
+          ],
+          "reflected_view_direction": [
+            -0.4995753875956879,
+            0.8546997334102533,
+            0.1411127131659661
+          ],
+          "SUN_reflection_direction_error_deg": 3.178472517382364,
+          "SUN_half_vector_normal_error_deg": 15.626867175212402,
+          "view_normal_angle_deg": 84.642532668856
+        },
+        {
+          "source_face": 1586,
+          "projected_native_pixel": [
+            212.332874802493,
+            649.9321123918065
+          ],
+          "point_world_m": [
+            -0.3327581226376774,
+            -3.411709206555871,
+            0.8939703504244486
+          ],
+          "shade_normal_world": [
+            -0.25006140707855057,
+            -0.16498592462787112,
+            0.9540696711271047
+          ],
+          "geometric_normal_world": [
+            -0.20424912180671087,
+            -0.13742789009263076,
+            0.9692243658028182
+          ],
+          "reflected_view_direction": [
+            -0.48385810087307124,
+            0.8702365841693723,
+            0.0925722733475195
+          ],
+          "SUN_reflection_direction_error_deg": 3.2081999908573904,
+          "SUN_half_vector_normal_error_deg": 18.62958641377091,
+          "view_normal_angle_deg": 86.23078064095147
+        },
+        {
+          "source_face": 1478,
+          "projected_native_pixel": [
+            197.12103960196038,
+            658.6117209910919
+          ],
+          "point_world_m": [
+            -0.3091947100058043,
+            -3.6331722034992993,
+            0.86028124888738
+          ],
+          "shade_normal_world": [
+            -0.22639234828128257,
+            -0.188900672416136,
+            0.9555433221996887
+          ],
+          "geometric_normal_world": [
+            -0.30660977995426947,
+            -0.21446790728260015,
+            0.9273585927688471
+          ],
+          "reflected_view_direction": [
+            -0.5063403682088072,
+            0.848731194603104,
+            0.15256077749460312
+          ],
+          "SUN_reflection_direction_error_deg": 3.4807077014405605,
+          "SUN_half_vector_normal_error_deg": 14.660389317489699,
+          "view_normal_angle_deg": 84.25598528195573
+        },
+        {
+          "source_face": 1529,
+          "projected_native_pixel": [
+            214.70210198540687,
+            650.3712040690235
+          ],
+          "point_world_m": [
+            -0.2875945745625199,
+            -3.4741909655222174,
+            0.8936219414075216
+          ],
+          "shade_normal_world": [
+            -0.18459357471829022,
+            -0.1570269261813457,
+            0.9701895467519536
+          ],
+          "geometric_normal_world": [
+            -0.16606867728640817,
+            -0.14537224844278243,
+            0.9753399939544327
+          ],
+          "reflected_view_direction": [
+            -0.4824808090331943,
+            0.864585176542081,
+            0.14037357806358347
+          ],
+          "SUN_reflection_direction_error_deg": 3.953630556515537,
+          "SUN_half_vector_normal_error_deg": 22.660465417910014,
+          "view_normal_angle_deg": 84.86580792976652
+        }
+      ],
+      "all_upward_facing_hood_SUN_half_vector_error_deg": {
+        "min": 9.473270778149347,
+        "p10": 12.995365666659808,
+        "p50": 48.10492845092518,
+        "p90": 70.04694721621624,
+        "max": 99.03579040617346
+      },
+      "all_upward_facing_hood_reflection_sky_elevation_deg": {
+        "min": -13.722329467105158,
+        "p10": 5.275511310231273,
+        "p50": 21.903774444071182,
+        "p90": 58.423653791534996,
+        "max": 84.00461094463162
+      },
+      "all_upward_facing_hood_shading_vs_geometric_normal_deg": {
+        "min": 0.08830034890195583,
+        "p10": 0.6809395310799581,
+        "p50": 2.2206659096144707,
+        "p90": 6.480368232252432,
+        "max": 17.83645057378614
+      },
+      "warnings": [
+        "Centroid probes do not solve continuous GGX highlights or physical occlusion.",
+        "32-sample native denoising, source camera mismatch and native normal encoding remain outside this pure audit.",
+        "A direction match supports a potential SUN glint; it does not measure its radiance or prove the broad sheen cause."
+      ]
+    },
+    {
+      "frame": 181,
+      "shot": "V01_S08",
+      "actual_native_sha256": "0374c531e7fd665da82f0f4fe4fc4512ec33ae17c4e4f305c72466ff32d9c3e0",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9280248,
+          0.0227392,
+          0.3718239,
+          4.1269608,
+          0.3712201,
+          0.0268163,
+          -0.9281576,
+          -16.0064449,
+          -0.0310765,
+          0.9993817,
+          0.016445,
+          1.1351647,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 38.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "root_pose": {
+        "location": [
+          1.3543632680724005,
+          -9.048029773296102,
+          0.0
+        ],
+        "yaw_radians": 0.1961446384116048,
+        "wheel_spin_radians": 53.44869533483366,
+        "steer_radians": 0.02133853560079986,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_SUN_source_world": [
+        -0.5315429623219823,
+        0.8413676398138481,
+        0.09778841383337014
+      ],
+      "old_physical_Nishita_source_world": [
+        0.7566131648463098,
+        -0.6348738275664132,
+        0.15643446504023087
+      ],
+      "old_physical_sky_vs_SUN_angle_deg": 157.0781903391432,
+      "upward_facing_hood_centroid_count": 283,
+      "nearest_SUN_reflection_centroid_samples": [
+        {
+          "source_face": 1691,
+          "projected_native_pixel": [
+            165.6884909398414,
+            684.3441707673509
+          ],
+          "point_world_m": [
+            0.8694851772036207,
+            -10.380993980938472,
+            0.8469311197598776
+          ],
+          "shade_normal_world": [
+            -0.2004371453388997,
+            -0.1495187902971234,
+            0.968229870493819
+          ],
+          "geometric_normal_world": [
+            -0.1384431793590002,
+            -0.12540382783312748,
+            0.9823987815819862
+          ],
+          "reflected_view_direction": [
+            -0.5294048037622402,
+            0.8430602646528987,
+            0.09476256601025784
+          ],
+          "SUN_reflection_direction_error_deg": 0.23338786381387877,
+          "SUN_half_vector_normal_error_deg": 0.7332276934359422,
+          "view_normal_angle_deg": 85.88198922181087
+        },
+        {
+          "source_face": 1586,
+          "projected_native_pixel": [
+            194.59661923273433,
+            673.1501909451969
+          ],
+          "point_world_m": [
+            0.9726156825980484,
+            -10.281429242605158,
+            0.8939703504244486
+          ],
+          "shade_normal_world": [
+            -0.23860800889674538,
+            -0.181155404903494,
+            0.9540696711271047
+          ],
+          "geometric_normal_world": [
+            -0.1947176602793244,
+            -0.1506292186445592,
+            0.9692243658028182
+          ],
+          "reflected_view_direction": [
+            -0.5197896199197626,
+            0.846755769626057,
+            0.11324052997338384
+          ],
+          "SUN_reflection_direction_error_deg": 1.154413455658484,
+          "SUN_half_vector_normal_error_deg": 6.587731292138975,
+          "view_normal_angle_deg": 85.48782474714382
+        },
+        {
+          "source_face": 1563,
+          "projected_native_pixel": [
+            176.6021468989505,
+            681.9707254850749
+          ],
+          "point_world_m": [
+            0.9538356238727385,
+            -10.424433998941668,
+            0.8597272237141927
+          ],
+          "shade_normal_world": [
+            -0.2502719324617545,
+            -0.19417861411439014,
+            0.9485033609020443
+          ],
+          "geometric_normal_world": [
+            -0.3364332445931346,
+            -0.23003884842825678,
+            0.9131784054314567
+          ],
+          "reflected_view_direction": [
+            -0.5366506700735565,
+            0.8352587187670716,
+            0.11978702364276717
+          ],
+          "SUN_reflection_direction_error_deg": 1.3404903185759727,
+          "SUN_half_vector_normal_error_deg": 0.6747263821454057,
+          "view_normal_angle_deg": 85.08155809421781
+        },
+        {
+          "source_face": 1656,
+          "projected_native_pixel": [
+            201.07948466819258,
+            669.8372678502061
+          ],
+          "point_world_m": [
+            0.9543114773590373,
+            -10.182117864061041,
+            0.9054636160532633
+          ],
+          "shade_normal_world": [
+            -0.219505796070869,
+            -0.16177149201036653,
+            0.9621056022412685
+          ],
+          "geometric_normal_world": [
+            -0.19627417840970413,
+            -0.14449826941123944,
+            0.9698436456598314
+          ],
+          "reflected_view_direction": [
+            -0.5089502702663754,
+            0.8548814775375282,
+            0.10073371709133118
+          ],
+          "SUN_reflection_direction_error_deg": 1.517818508623578,
+          "SUN_half_vector_normal_error_deg": 10.218870230438126,
+          "view_normal_angle_deg": 85.96656703897331
+        },
+        {
+          "source_face": 1507,
+          "projected_native_pixel": [
+            164.2031395157292,
+            685.8942684994748
+          ],
+          "point_world_m": [
+            0.9000342551408448,
+            -10.448041869434645,
+            0.8431443572044373
+          ],
+          "shade_normal_world": [
+            -0.1884596697458741,
+            -0.1599639791795814,
+            0.9689656744406948
+          ],
+          "geometric_normal_world": [
+            -0.16021009147451146,
+            -0.15457114289650098,
+            0.9749053740611947
+          ],
+          "reflected_view_direction": [
+            -0.5345948465509152,
+            0.8358904678621175,
+            0.12448082494285538
+          ],
+          "SUN_reflection_direction_error_deg": 1.571038703825305,
+          "SUN_half_vector_normal_error_deg": 0.9218345868897609,
+          "view_normal_angle_deg": 84.9712934343637
+        },
+        {
+          "source_face": 1587,
+          "projected_native_pixel": [
+            170.94788337135438,
+            682.1344691058533
+          ],
+          "point_world_m": [
+            0.870378357874943,
+            -10.332029382867008,
+            0.8547276059786478
+          ],
+          "shade_normal_world": [
+            -0.254177261068304,
+            -0.1632776167229809,
+            0.9532755844104467
+          ],
+          "geometric_normal_world": [
+            -0.2893505799767678,
+            -0.15689140684089864,
+            0.9442782049409972
+          ],
+          "reflected_view_direction": [
+            -0.5257205819488449,
+            0.8482644385668426,
+            0.06375979907627702
+          ],
+          "SUN_reflection_direction_error_deg": 2.0172188176314165,
+          "SUN_half_vector_normal_error_deg": 1.3104062844915751,
+          "view_normal_angle_deg": 86.79524984057696
+        },
+        {
+          "source_face": 1592,
+          "projected_native_pixel": [
+            188.0706716383315,
+            674.560067761392
+          ],
+          "point_world_m": [
+            0.924800963293364,
+            -10.259927911894197,
+            0.8867354393005371
+          ],
+          "shade_normal_world": [
+            -0.31748611381204556,
+            -0.1989504342552315,
+            0.927157641529303
+          ],
+          "geometric_normal_world": [
+            -0.4385213533170596,
+            -0.2502404729664945,
+            0.8631794299996263
+          ],
+          "reflected_view_direction": [
+            -0.5208473907612403,
+            0.8513358830085977,
+            0.06281090541601153
+          ],
+          "SUN_reflection_direction_error_deg": 2.1722275410954492,
+          "SUN_half_vector_normal_error_deg": 1.0870062504799582,
+          "view_normal_angle_deg": 86.89168172298902
+        },
+        {
+          "source_face": 1658,
+          "projected_native_pixel": [
+            208.2506693404556,
+            667.5212505291958
+          ],
+          "point_world_m": [
+            0.9740716621229923,
+            -10.144750240493986,
+            0.9147594372431437
+          ],
+          "shade_normal_world": [
+            -0.16676794668758604,
+            -0.13496525380403543,
+            0.9767153281397906
+          ],
+          "geometric_normal_world": [
+            -0.16983907411022114,
+            -0.12539007749536665,
+            0.9774620286083183
+          ],
+          "reflected_view_direction": [
+            -0.49751372431068386,
+            0.860722106058226,
+            0.10787747802579152
+          ],
+          "SUN_reflection_direction_error_deg": 2.316476419510535,
+          "SUN_half_vector_normal_error_deg": 15.799187470613697,
+          "view_normal_angle_deg": 85.86151775817505
+        }
+      ],
+      "all_upward_facing_hood_SUN_half_vector_error_deg": {
+        "min": 0.6747263821454057,
+        "p10": 6.019298128459754,
+        "p50": 44.0477221921402,
+        "p90": 68.25381197184952,
+        "max": 97.59175288402501
+      },
+      "all_upward_facing_hood_reflection_sky_elevation_deg": {
+        "min": -13.505823976039384,
+        "p10": 5.8637333560869935,
+        "p50": 21.908749566526527,
+        "p90": 58.18092947958052,
+        "max": 83.23828160416218
+      },
+      "all_upward_facing_hood_shading_vs_geometric_normal_deg": {
+        "min": 0.08830034890195583,
+        "p10": 0.6809395310798524,
+        "p50": 2.2206659096144707,
+        "p90": 6.450451834749666,
+        "max": 17.83645057378614
+      },
+      "warnings": [
+        "Centroid probes do not solve continuous GGX highlights or physical occlusion.",
+        "32-sample native denoising, source camera mismatch and native normal encoding remain outside this pure audit.",
+        "A direction match supports a potential SUN glint; it does not measure its radiance or prove the broad sheen cause."
+      ]
+    },
+    {
+      "frame": 279,
+      "shot": "V01_S15",
+      "actual_native_sha256": "0de28760bb9768a494f699133fe0543c4660d83290ff69f5f8f1dc6ab07499b3",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.93453,
+          -0.0619551,
+          0.3504501,
+          1.6521401,
+          0.3035186,
+          -0.3754199,
+          -0.8757491,
+          -5.1185474,
+          0.1858231,
+          0.9247819,
+          -0.3320366,
+          1.2516754,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 18.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": -0.1909,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "root_pose": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_SUN_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_Nishita_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_sky_vs_SUN_angle_deg": 0.0,
+      "upward_facing_hood_centroid_count": 282,
+      "nearest_SUN_reflection_centroid_samples": [
+        {
+          "source_face": 1241,
+          "projected_native_pixel": [
+            374.4556336893124,
+            703.4043107797407
+          ],
+          "point_world_m": [
+            0.5927361647288004,
+            -1.3586146434148152,
+            0.8680708209673563
+          ],
+          "shade_normal_world": [
+            0.28263157191882665,
+            -0.16798071779477994,
+            0.9444055659534434
+          ],
+          "geometric_normal_world": [
+            0.3699671580432254,
+            -0.21138860804505732,
+            0.9046762726844295
+          ],
+          "reflected_view_direction": [
+            -0.08365386993153665,
+            0.8472183177157294,
+            0.5246171481875206
+          ],
+          "SUN_reflection_direction_error_deg": 2.6589118807687173,
+          "SUN_half_vector_normal_error_deg": 3.521080879588564,
+          "view_normal_angle_deg": 70.76206794498296
+        },
+        {
+          "source_face": 1337,
+          "projected_native_pixel": [
+            373.6599704232656,
+            710.3247134011629
+          ],
+          "point_world_m": [
+            0.6192921002705892,
+            -1.4461989005406697,
+            0.8430817127227783
+          ],
+          "shade_normal_world": [
+            0.2725958307336473,
+            -0.18185667991805277,
+            0.9447855105979429
+          ],
+          "geometric_normal_world": [
+            0.24049007846260553,
+            -0.17672942965313254,
+            0.9544271742021643
+          ],
+          "reflected_view_direction": [
+            -0.0794406136183815,
+            0.830578361410132,
+            0.551206653139451
+          ],
+          "SUN_reflection_direction_error_deg": 2.765926129410964,
+          "SUN_half_vector_normal_error_deg": 3.942087316598174,
+          "view_normal_angle_deg": 69.63064686418458
+        },
+        {
+          "source_face": 1338,
+          "projected_native_pixel": [
+            367.4928400064109,
+            706.4337824459698
+          ],
+          "point_world_m": [
+            0.5813974142074585,
+            -1.4449145793914795,
+            0.8541932503382365
+          ],
+          "shade_normal_world": [
+            0.2820351161412418,
+            -0.18524576818557587,
+            0.9413501997835514
+          ],
+          "geometric_normal_world": [
+            0.30589657359469546,
+            -0.1860845999044499,
+            0.9337022051711272
+          ],
+          "reflected_view_direction": [
+            -0.07940527882522908,
+            0.8242588827656028,
+            0.5606176021823502
+          ],
+          "SUN_reflection_direction_error_deg": 3.1437195097997477,
+          "SUN_half_vector_normal_error_deg": 4.283752314741638,
+          "view_normal_angle_deg": 69.35039404385664
+        },
+        {
+          "source_face": 1282,
+          "projected_native_pixel": [
+            390.1696647709311,
+            701.7019609061472
+          ],
+          "point_world_m": [
+            0.6380728880564371,
+            -1.1996365388234456,
+            0.8799933791160583
+          ],
+          "shade_normal_world": [
+            0.3101359366025902,
+            -0.14684060845284555,
+            0.939283522977398
+          ],
+          "geometric_normal_world": [
+            0.3774441334371035,
+            -0.1420957848215009,
+            0.9150654151861908
+          ],
+          "reflected_view_direction": [
+            -0.06039529014169207,
+            0.8745404777853379,
+            0.48117705851764553
+          ],
+          "SUN_reflection_direction_error_deg": 3.585808230510347,
+          "SUN_half_vector_normal_error_deg": 1.794385898003261,
+          "view_normal_angle_deg": 72.25309350641372
+        },
+        {
+          "source_face": 1271,
+          "projected_native_pixel": [
+            377.80971122995095,
+            722.2266819603484
+          ],
+          "point_world_m": [
+            0.6864904562632242,
+            -1.5710575580596924,
+            0.8075177073478699
+          ],
+          "shade_normal_world": [
+            0.1995709567852057,
+            -0.1825812430396939,
+            0.9627229730809989
+          ],
+          "geometric_normal_world": [
+            0.12379682218278942,
+            -0.18506379648373117,
+            0.9748978090284495
+          ],
+          "reflected_view_direction": [
+            -0.12408634326096998,
+            0.8328936295354934,
+            0.5393429162372608
+          ],
+          "SUN_reflection_direction_error_deg": 5.014796810007222,
+          "SUN_half_vector_normal_error_deg": 7.171669007940575,
+          "view_normal_angle_deg": 69.97665247475699
+        },
+        {
+          "source_face": 1334,
+          "projected_native_pixel": [
+            388.93177735680376,
+            710.2571339364019
+          ],
+          "point_world_m": [
+            0.6709058284759521,
+            -1.3242371479670207,
+            0.8483532667160034
+          ],
+          "shade_normal_world": [
+            0.24270535330892898,
+            -0.1496248645362505,
+            0.9584917899427708
+          ],
+          "geometric_normal_world": [
+            0.3370731697994546,
+            -0.16282499055839345,
+            0.9272915941876142
+          ],
+          "reflected_view_direction": [
+            -0.10213730930796976,
+            0.8724910219417216,
+            0.47783615045161515
+          ],
+          "SUN_reflection_direction_error_deg": 5.054170117214374,
+          "SUN_half_vector_normal_error_deg": 4.357368750688466,
+          "view_normal_angle_deg": 72.3821758416612
+        },
+        {
+          "source_face": 1347,
+          "projected_native_pixel": [
+            399.800031939043,
+            703.4186065218518
+          ],
+          "point_world_m": [
+            0.6767577528953552,
+            -1.1241424481074016,
+            0.8759701053301493
+          ],
+          "shade_normal_world": [
+            0.3474678686438878,
+            -0.13125875233840337,
+            0.9284595953484673
+          ],
+          "geometric_normal_world": [
+            0.369801624881928,
+            -0.14112320991163518,
+            0.9183305493442557
+          ],
+          "reflected_view_direction": [
+            -0.03223406835958406,
+            0.890364217253345,
+            0.4541062931427266
+          ],
+          "SUN_reflection_direction_error_deg": 5.15311094091398,
+          "SUN_half_vector_normal_error_deg": 4.109954719993306,
+          "view_normal_angle_deg": 72.929333930346
+        },
+        {
+          "source_face": 1435,
+          "projected_native_pixel": [
+            380.8632495543246,
+            725.1658472730782
+          ],
+          "point_world_m": [
+            0.710554281870524,
+            -1.5921388069788616,
+            0.8004720409711202
+          ],
+          "shade_normal_world": [
+            0.1800887967486191,
+            -0.18539489015191948,
+            0.9660210970735537
+          ],
+          "geometric_normal_world": [
+            0.12172160908150638,
+            -0.18523086317419757,
+            0.975127364609542
+          ],
+          "reflected_view_direction": [
+            -0.13270218023565186,
+            0.8318989810977896,
+            0.5388267036897523
+          ],
+          "SUN_reflection_direction_error_deg": 5.508227963058057,
+          "SUN_half_vector_normal_error_deg": 7.8717302596132175,
+          "view_normal_angle_deg": 69.97744914896624
+        }
+      ],
+      "all_upward_facing_hood_SUN_half_vector_error_deg": {
+        "min": 1.794385898003261,
+        "p10": 9.297560984530492,
+        "p50": 33.03983622175064,
+        "p90": 54.38459875469055,
+        "max": 73.31834379460633
+      },
+      "all_upward_facing_hood_reflection_sky_elevation_deg": {
+        "min": -11.128360494686223,
+        "p10": 4.922060320993596,
+        "p50": 23.372557264075134,
+        "p90": 56.4406153796487,
+        "max": 87.55592187751574
+      },
+      "all_upward_facing_hood_shading_vs_geometric_normal_deg": {
+        "min": 0.08830034890195583,
+        "p10": 0.6798906496388737,
+        "p50": 2.2153221676180976,
+        "p90": 6.482771088143254,
+        "max": 17.83645057378614
+      },
+      "warnings": [
+        "Centroid probes do not solve continuous GGX highlights or physical occlusion.",
+        "32-sample native denoising, source camera mismatch and native normal encoding remain outside this pure audit.",
+        "A direction match supports a potential SUN glint; it does not measure its radiance or prove the broad sheen cause."
+      ]
+    },
+    {
+      "frame": 285,
+      "shot": "V01_S15",
+      "actual_native_sha256": "4d6d30855ccbb544f583d8c58ada602fe66d124390bfd817bdd6db3c361f756f",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.940862,
+          -0.0674179,
+          0.3320144,
+          1.6206,
+          0.2830105,
+          -0.3823129,
+          -0.879626,
+          -5.1582999,
+          0.1862359,
+          0.9215702,
+          -0.3406237,
+          1.238,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 18.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": -0.1909,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "root_pose": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_SUN_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_Nishita_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_sky_vs_SUN_angle_deg": 0.0,
+      "upward_facing_hood_centroid_count": 281,
+      "nearest_SUN_reflection_centroid_samples": [
+        {
+          "source_face": 1337,
+          "projected_native_pixel": [
+            366.45380239472956,
+            712.6962921222988
+          ],
+          "point_world_m": [
+            0.6192921002705892,
+            -1.4461989005406697,
+            0.8430817127227783
+          ],
+          "shade_normal_world": [
+            0.2725958307336473,
+            -0.18185667991805277,
+            0.9447855105979429
+          ],
+          "geometric_normal_world": [
+            0.24049007846260553,
+            -0.17672942965313254,
+            0.9544271742021643
+          ],
+          "reflected_view_direction": [
+            -0.0727128690756039,
+            0.8361141521924431,
+            0.5437149650086027
+          ],
+          "SUN_reflection_direction_error_deg": 2.1788538009136067,
+          "SUN_half_vector_normal_error_deg": 3.186995781335607,
+          "view_normal_angle_deg": 70.01221186019349
+        },
+        {
+          "source_face": 1241,
+          "projected_native_pixel": [
+            367.08417176841385,
+            705.8448842948668
+          ],
+          "point_world_m": [
+            0.5927361647288004,
+            -1.3586146434148152,
+            0.8680708209673563
+          ],
+          "shade_normal_world": [
+            0.28263157191882665,
+            -0.16798071779477994,
+            0.9444055659534434
+          ],
+          "geometric_normal_world": [
+            0.3699671580432254,
+            -0.21138860804505732,
+            0.9046762726844295
+          ],
+          "reflected_view_direction": [
+            -0.07724003045967717,
+            0.8524578868784091,
+            0.5170585351711987
+          ],
+          "SUN_reflection_direction_error_deg": 2.4430054729705084,
+          "SUN_half_vector_normal_error_deg": 2.849677207964842,
+          "view_normal_angle_deg": 71.13823491339991
+        },
+        {
+          "source_face": 1338,
+          "projected_native_pixel": [
+            360.31298973168225,
+            708.8402780014176
+          ],
+          "point_world_m": [
+            0.5813974142074585,
+            -1.4449145793914795,
+            0.8541932503382365
+          ],
+          "shade_normal_world": [
+            0.2820351161412418,
+            -0.18524576818557587,
+            0.9413501997835514
+          ],
+          "geometric_normal_world": [
+            0.30589657359469546,
+            -0.1860845999044499,
+            0.9337022051711272
+          ],
+          "reflected_view_direction": [
+            -0.0727886449454031,
+            0.8299332743936719,
+            0.5530936387459271
+          ],
+          "SUN_reflection_direction_error_deg": 2.508951798036512,
+          "SUN_half_vector_normal_error_deg": 3.5212201255342217,
+          "view_normal_angle_deg": 69.73368298565742
+        },
+        {
+          "source_face": 1282,
+          "projected_native_pixel": [
+            382.438682069249,
+            704.177716785669
+          ],
+          "point_world_m": [
+            0.6380728880564371,
+            -1.1996365388234456,
+            0.8799933791160583
+          ],
+          "shade_normal_world": [
+            0.3101359366025902,
+            -0.14684060845284555,
+            0.939283522977398
+          ],
+          "geometric_normal_world": [
+            0.3774441334371035,
+            -0.1420957848215009,
+            0.9150654151861908
+          ],
+          "reflected_view_direction": [
+            -0.05480138588233952,
+            0.8791658060811343,
+            0.47335430020554836
+          ],
+          "SUN_reflection_direction_error_deg": 3.9861265641873618,
+          "SUN_half_vector_normal_error_deg": 2.0821611652584933,
+          "view_normal_angle_deg": 72.63122098965538
+        },
+        {
+          "source_face": 1271,
+          "projected_native_pixel": [
+            370.83485579064416,
+            724.4651809540438
+          ],
+          "point_world_m": [
+            0.6864904562632242,
+            -1.5710575580596924,
+            0.8075177073478699
+          ],
+          "shade_normal_world": [
+            0.1995709567852057,
+            -0.1825812430396939,
+            0.9627229730809989
+          ],
+          "geometric_normal_world": [
+            0.12379682218278942,
+            -0.18506379648373117,
+            0.9748978090284495
+          ],
+          "reflected_view_direction": [
+            -0.1159927240377083,
+            0.8383838350512653,
+            0.5325957501661507
+          ],
+          "SUN_reflection_direction_error_deg": 4.49805982447834,
+          "SUN_half_vector_normal_error_deg": 6.42107270889297,
+          "view_normal_angle_deg": 70.33499157606897
+        },
+        {
+          "source_face": 1435,
+          "projected_native_pixel": [
+            373.91856074723796,
+            727.367726889543
+          ],
+          "point_world_m": [
+            0.710554281870524,
+            -1.5921388069788616,
+            0.8004720409711202
+          ],
+          "shade_normal_world": [
+            0.1800887967486191,
+            -0.18539489015191948,
+            0.9660210970735537
+          ],
+          "geometric_normal_world": [
+            0.12172160908150638,
+            -0.18523086317419757,
+            0.975127364609542
+          ],
+          "reflected_view_direction": [
+            -0.12428703568820906,
+            0.8373513846730471,
+            0.5323489375832063
+          ],
+          "SUN_reflection_direction_error_deg": 4.977111090906558,
+          "SUN_half_vector_normal_error_deg": 7.115717405766005,
+          "view_normal_angle_deg": 70.3278901626788
+        },
+        {
+          "source_face": 1334,
+          "projected_native_pixel": [
+            381.4194373489715,
+            712.6428693107129
+          ],
+          "point_world_m": [
+            0.6709058284759521,
+            -1.3242371479670207,
+            0.8483532667160034
+          ],
+          "shade_normal_world": [
+            0.24270535330892898,
+            -0.1496248645362505,
+            0.9584917899427708
+          ],
+          "geometric_normal_world": [
+            0.3370731697994546,
+            -0.16282499055839345,
+            0.9272915941876142
+          ],
+          "reflected_view_direction": [
+            -0.09524947993225226,
+            0.877189130767047,
+            0.47060255570575493
+          ],
+          "SUN_reflection_direction_error_deg": 5.141425701842799,
+          "SUN_half_vector_normal_error_deg": 3.8531454064836828,
+          "view_normal_angle_deg": 72.74038581138089
+        },
+        {
+          "source_face": 1281,
+          "projected_native_pixel": [
+            356.6688167624019,
+            724.8558002987995
+          ],
+          "point_world_m": [
+            0.6344237923622131,
+            -1.6512279510498047,
+            0.7994908889134725
+          ],
+          "shade_normal_world": [
+            0.2254973284725242,
+            -0.20841891009684413,
+            0.9516892942372516
+          ],
+          "geometric_normal_world": [
+            0.13160035913493526,
+            -0.18172952195442432,
+            0.9745028098090701
+          ],
+          "reflected_view_direction": [
+            -0.1002954944845218,
+            0.8000619454791718,
+            0.5914741728784005
+          ],
+          "SUN_reflection_direction_error_deg": 5.595371009877484,
+          "SUN_half_vector_normal_error_deg": 6.776705738297976,
+          "view_normal_angle_deg": 68.0661897840759
+        }
+      ],
+      "all_upward_facing_hood_SUN_half_vector_error_deg": {
+        "min": 2.0821611652584933,
+        "p10": 8.531483739369259,
+        "p50": 32.548324587816076,
+        "p90": 53.792222995889,
+        "max": 72.66878684859223
+      },
+      "all_upward_facing_hood_reflection_sky_elevation_deg": {
+        "min": -11.339861690638648,
+        "p10": 5.093575472024272,
+        "p50": 23.369480057641294,
+        "p90": 55.931275313410914,
+        "max": 86.80786800538515
+      },
+      "all_upward_facing_hood_shading_vs_geometric_normal_deg": {
+        "min": 0.08830034890195583,
+        "p10": 0.6788417681977893,
+        "p50": 2.209978425621725,
+        "p90": 6.485173944034077,
+        "max": 17.83645057378614
+      },
+      "warnings": [
+        "Centroid probes do not solve continuous GGX highlights or physical occlusion.",
+        "32-sample native denoising, source camera mismatch and native normal encoding remain outside this pure audit.",
+        "A direction match supports a potential SUN glint; it does not measure its radiance or prove the broad sheen cause."
+      ]
+    },
+    {
+      "frame": 290,
+      "shot": "V01_S15",
+      "actual_native_sha256": "8c4932097f0a055aba817fdae75e826ce2449a762e5b4187e2ab616039b907d6",
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9458008,
+          -0.0722052,
+          0.3166186,
+          1.5943166,
+          0.2658104,
+          -0.3879791,
+          -0.8825061,
+          -5.1914272,
+          0.1865629,
+          0.9188355,
+          -0.3477581,
+          1.2266039,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 18.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": -0.1909,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "root_pose": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "actual_SUN_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_Nishita_source_world": [
+        -0.0378673937761052,
+        0.845876260708978,
+        0.5320332809680262
+      ],
+      "old_physical_sky_vs_SUN_angle_deg": 0.0,
+      "upward_facing_hood_centroid_count": 281,
+      "nearest_SUN_reflection_centroid_samples": [
+        {
+          "source_face": 1337,
+          "projected_native_pixel": [
+            360.32926879111784,
+            714.6918010316818
+          ],
+          "point_world_m": [
+            0.6192921002705892,
+            -1.4461989005406697,
+            0.8430817127227783
+          ],
+          "shade_normal_world": [
+            0.2725958307336473,
+            -0.18185667991805277,
+            0.9447855105979429
+          ],
+          "geometric_normal_world": [
+            0.24049007846260553,
+            -0.17672942965313254,
+            0.9544271742021643
+          ],
+          "reflected_view_direction": [
+            -0.06717471376791617,
+            0.8405824989851101,
+            0.5375022048607301
+          ],
+          "SUN_reflection_direction_error_deg": 1.7349575542096094,
+          "SUN_half_vector_normal_error_deg": 2.563063342995481,
+          "view_normal_angle_deg": 70.32726515905004
+        },
+        {
+          "source_face": 1338,
+          "projected_native_pixel": [
+            354.21107263106217,
+            710.8637100282323
+          ],
+          "point_world_m": [
+            0.5813974142074585,
+            -1.4449145793914795,
+            0.8541932503382365
+          ],
+          "shade_normal_world": [
+            0.2820351161412418,
+            -0.18524576818557587,
+            0.9413501997835514
+          ],
+          "geometric_normal_world": [
+            0.30589657359469546,
+            -0.1860845999044499,
+            0.9337022051711272
+          ],
+          "reflected_view_direction": [
+            -0.06734074927453483,
+            0.8345167058475192,
+            0.546851982851438
+          ],
+          "SUN_reflection_direction_error_deg": 1.9991511526994215,
+          "SUN_half_vector_normal_error_deg": 2.886785271745627,
+          "view_normal_angle_deg": 70.05023757609875
+        },
+        {
+          "source_face": 1241,
+          "projected_native_pixel": [
+            360.8265395897185,
+            707.8973628444058
+          ],
+          "point_world_m": [
+            0.5927361647288004,
+            -1.3586146434148152,
+            0.8680708209673563
+          ],
+          "shade_normal_world": [
+            0.28263157191882665,
+            -0.16798071779477994,
+            0.9444055659534434
+          ],
+          "geometric_normal_world": [
+            0.3699671580432254,
+            -0.21138860804505732,
+            0.9046762726844295
+          ],
+          "reflected_view_direction": [
+            -0.07195853347747955,
+            0.8566861693683421,
+            0.5107942606106365
+          ],
+          "SUN_reflection_direction_error_deg": 2.383397979144832,
+          "SUN_half_vector_normal_error_deg": 2.3283866813140186,
+          "view_normal_angle_deg": 71.44877147793174
+        },
+        {
+          "source_face": 1271,
+          "projected_native_pixel": [
+            364.89553544071254,
+            726.35140933168
+          ],
+          "point_world_m": [
+            0.6864904562632242,
+            -1.5710575580596924,
+            0.8075177073478699
+          ],
+          "shade_normal_world": [
+            0.1995709567852057,
+            -0.1825812430396939,
+            0.9627229730809989
+          ],
+          "geometric_normal_world": [
+            0.12379682218278942,
+            -0.18506379648373117,
+            0.9748978090284495
+          ],
+          "reflected_view_direction": [
+            -0.10933024461575888,
+            0.8428063430607773,
+            0.5269956031209158
+          ],
+          "SUN_reflection_direction_error_deg": 4.109328352846147,
+          "SUN_half_vector_normal_error_deg": 5.800375543671398,
+          "view_normal_angle_deg": 70.63098470526685
+        },
+        {
+          "source_face": 1282,
+          "projected_native_pixel": [
+            375.88833313543716,
+            706.2613286129044
+          ],
+          "point_world_m": [
+            0.6380728880564371,
+            -1.1996365388234456,
+            0.8799933791160583
+          ],
+          "shade_normal_world": [
+            0.3101359366025902,
+            -0.14684060845284555,
+            0.939283522977398
+          ],
+          "geometric_normal_world": [
+            0.3774441334371035,
+            -0.1420957848215009,
+            0.9150654151861908
+          ],
+          "reflected_view_direction": [
+            -0.05019658175524294,
+            0.8828943965820185,
+            0.4668809137929741
+          ],
+          "SUN_reflection_direction_error_deg": 4.352200400937608,
+          "SUN_half_vector_normal_error_deg": 2.4695402946385787,
+          "view_normal_angle_deg": 72.94311343061273
+        },
+        {
+          "source_face": 1435,
+          "projected_native_pixel": [
+            368.0028150274054,
+            729.2241540380086
+          ],
+          "point_world_m": [
+            0.710554281870524,
+            -1.5921388069788616,
+            0.8004720409711202
+          ],
+          "shade_normal_world": [
+            0.1800887967486191,
+            -0.18539489015191948,
+            0.9660210970735537
+          ],
+          "geometric_normal_world": [
+            0.12172160908150638,
+            -0.18523086317419757,
+            0.975127364609542
+          ],
+          "reflected_view_direction": [
+            -0.11736055673041357,
+            0.841741363243594,
+            0.52697056571382
+          ],
+          "SUN_reflection_direction_error_deg": 4.571207632267668,
+          "SUN_half_vector_normal_error_deg": 6.489632896876827,
+          "view_normal_angle_deg": 70.61739130497989
+        },
+        {
+          "source_face": 1281,
+          "projected_native_pixel": [
+            350.92015171963567,
+            726.7405490045805
+          ],
+          "point_world_m": [
+            0.6344237923622131,
+            -1.6512279510498047,
+            0.7994908889134725
+          ],
+          "shade_normal_world": [
+            0.2254973284725242,
+            -0.20841891009684413,
+            0.9516892942372516
+          ],
+          "geometric_normal_world": [
+            0.13160035913493526,
+            -0.18172952195442432,
+            0.9745028098090701
+          ],
+          "reflected_view_direction": [
+            -0.09374704344420857,
+            0.8050719516970829,
+            0.5857223270766786
+          ],
+          "SUN_reflection_direction_error_deg": 5.019498793577936,
+          "SUN_half_vector_normal_error_deg": 6.11321871985628,
+          "view_normal_angle_deg": 68.37724762343235
+        },
+        {
+          "source_face": 1242,
+          "projected_native_pixel": [
+            339.37262751432235,
+            712.9592178834057
+          ],
+          "point_world_m": [
+            0.5384332239627838,
+            -1.5747321446736653,
+            0.8405723770459493
+          ],
+          "shade_normal_world": [
+            0.2428213691533639,
+            -0.20440481771193766,
+            0.9482913334933708
+          ],
+          "geometric_normal_world": [
+            0.2857912571624509,
+            -0.21270330589300016,
+            0.9343878536195206
+          ],
+          "reflected_view_direction": [
+            -0.10417926317786522,
+            0.8079439142306685,
+            0.5799769931483002
+          ],
+          "SUN_reflection_direction_error_deg": 5.169415281035575,
+          "SUN_half_vector_normal_error_deg": 6.873033704417802,
+          "view_normal_angle_deg": 68.92789326211687
+        }
+      ],
+      "all_upward_facing_hood_SUN_half_vector_error_deg": {
+        "min": 2.3283866813140186,
+        "p10": 8.470435376768233,
+        "p50": 32.147969103796086,
+        "p90": 53.43834143883497,
+        "max": 72.12524348130029
+      },
+      "all_upward_facing_hood_reflection_sky_elevation_deg": {
+        "min": -11.513774258523817,
+        "p10": 5.246616219813563,
+        "p50": 23.197450441376688,
+        "p90": 55.69254896512255,
+        "max": 86.1768221983388
+      },
+      "all_upward_facing_hood_shading_vs_geometric_normal_deg": {
+        "min": 0.08830034890195583,
+        "p10": 0.6788417681977893,
+        "p50": 2.209978425621725,
+        "p90": 6.485173944034077,
+        "max": 17.83645057378614
+      },
+      "warnings": [
+        "Centroid probes do not solve continuous GGX highlights or physical occlusion.",
+        "32-sample native denoising, source camera mismatch and native normal encoding remain outside this pure audit.",
+        "A direction match supports a potential SUN glint; it does not measure its radiance or prove the broad sheen cause."
+      ]
+    }
+  ],
+  "status": "DIRECTIONAL_DIAGNOSTIC_ONLY_NATIVE_COMPONENT_PROBE_REQUIRED"
+}

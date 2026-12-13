@@ -73,3 +73,11 @@ Derivatives: native physical paper bundle and pale central strap, muted image sa
 - Original 2048×1024 Radiance HDR, 4,563,204 bytes; SHA256 `273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3`.
 - Downloaded bytes also match the official API MD5 `4bb56d6163ef1c7ec762e4a7ef8ede81`.
 - Used only as independently photographed cloud structure; sparse native colour nodes control the observed time lapse. Native image QA remains pending.
+
+## Cloud Layers — persistent S16 lower cloud bank
+
+- Author: Greg Zaal. Source: https://polyhaven.com/a/cloud_layers
+- License: CC0-1.0; use and redistribution: https://polyhaven.com/license
+- Official 4096 × 2048 Radiance HDR, 27,763,254 bytes; SHA256 `1c2433a73ea245e376f0f57471938c3f2a713c3a6101ef962fa6022389ee7e6f`. Actual GitHub download and header verified in run 49179572027.
+- Derivative: native Blender scalar coverage and local log-luminance field, advected through a finite world-space lower cloud bank. Photographed land and horizon are excluded. The upper cirrus layer is a project-authored analytic field. Neither uses reference-video pixels.
+- This candidate replaces the earlier S16 rotating/crossfading cloud chain. The previous Belfast source remains retained for traceability and other approved uses; its old S16 appearance is not an acceptance baseline. Native morphology, spectral appearance, packed-image persistence and continuous motion still require QA.

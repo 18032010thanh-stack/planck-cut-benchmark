@@ -1,0 +1,123 @@
+{
+  "schema": "V01_R12_CLEAN_PAINT_COMPONENT_PROBE_PROPOSAL_R01",
+  "status": "PROPOSAL_AUTHORIZED_AND_IMPLEMENTED_NATIVE_VALIDATION_PENDING",
+  "root_integration_required": true,
+  "production_patch_authorized_by_this_file": false,
+  "helper_proposed_path": "car_references/qa/clean_paint_r12/native_component_probe.py",
+  "API": {
+    "prepare": "prepare_clean_paint_component_probe(frame, output_dir)",
+    "finish": "finish_clean_paint_component_probe(probe)"
+  },
+  "frames_order": [
+    290,
+    181
+  ],
+  "frame181_requires": "Separate S08 actual-SUN/Nishita alignment already integrated and source-frozen",
+  "render_scope": {
+    "resolution": [
+      720,
+      1280
+    ],
+    "samples": 32,
+    "full_frame": true,
+    "renders_per_frame": 1,
+    "reuse_next_required_canary": true,
+    "local_Blender_forbidden": true
+  },
+  "immutable": [
+    "paint BRDF inputs and links",
+    "physical lighting values and directions",
+    "camera sky",
+    "camera matrices/lens/shift",
+    "geometry/topology/normals/UV/contact",
+    "SUN properties",
+    "exposure/AgX/look/gamma",
+    "sampling/seed/denoiser",
+    "production compositor links and Composite output",
+    "S16-only glare recipe"
+  ],
+  "diagnostic_additions": [
+    "built-in ViewLayer passes",
+    "WORLD/SUN/OTHER light-group membership metadata",
+    "sidecar File Output nodes",
+    "native material/geometry metadata capture"
+  ],
+  "lightgroups": {
+    "PROBE_WORLD": "scene.world.lightgroup",
+    "PROBE_SUN": "actual SUN Object.lightgroup",
+    "PROBE_OTHER": "all remaining Objects.lightgroup (only emitting objects contribute)"
+  },
+  "sidecar_channels": [
+    "Combined pre-compositor",
+    "actual glare input",
+    "actual glare output",
+    "Noisy Image",
+    "Denoising Normal",
+    "Denoising Albedo",
+    "Glossy Direct",
+    "Glossy Indirect",
+    "Glossy Color",
+    "Diffuse Direct",
+    "Diffuse Indirect",
+    "Diffuse Color",
+    "Normal",
+    "Position",
+    "Cryptomatte Material",
+    "Emission",
+    "Environment",
+    "Combined PROBE_WORLD",
+    "Combined PROBE_SUN",
+    "Combined PROBE_OTHER"
+  ],
+  "optional_closure_channels": [
+    "Transmission Direct/Indirect/Color",
+    "Volume Direct/Indirect"
+  ],
+  "format": {
+    "linear": "32-bit float EXR ZIP",
+    "visual": "same AgX view for both pre/post-glare previews",
+    "title_overlay": "excluded from diagnostic captures"
+  },
+  "mandatory_guards": [
+    "Blender 4.3.2 pass/property/socket availability (build-only check first)",
+    "no missing Noisy Image silently substituted",
+    "scene physics fingerprint unchanged except diagnostic metadata",
+    "all source mesh/normal/contact guards retained",
+    "production compositor output remains identical link",
+    "render result channel inventory and actual output hashes",
+    "no crop border changes glare convolution"
+  ],
+  "analysis_order": [
+    "pre/post glare delta",
+    "noisy/denoised difference",
+    "glossy/diffuse reconstruction with BSDF Color",
+    "separate light-group contributions",
+    "native Normal/Position/reflection-direction inspection",
+    "only then consider one controlled material diagnostic"
+  ],
+  "forbidden_inferences": [
+    "Environment pass is all world illumination on hood",
+    "Glossy is coat only",
+    "lightgroup times Glossy fraction is exact per-light/per-lobe decomposition",
+    "coat-zero difference is an additive coat-energy AOV",
+    "post-AgX PNG RGB is radiometric energy",
+    "32-sample single-pixel noise is a stable contribution estimate"
+  ],
+  "references": [
+    "https://docs.blender.org/manual/id/4.3/render/layers/passes.html",
+    "https://docs.blender.org/manual/vi/4.3/render/layers/passes.html",
+    "https://docs.blender.org/api/4.3/bpy.types.ViewLayer.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Lightgroups.html",
+    "https://docs.blender.org/api/4.3/bpy.types.Object.html",
+    "https://docs.blender.org/api/4.3/bpy.types.World.html",
+    "https://docs.blender.org/manual/en/4.3/render/shader_nodes/shader/principled.html"
+  ],
+  "implemented_followup": {
+    "helper": "native_component_probe.py",
+    "helper_sha256": "4a59d51202a94b61bc520b10115790aa1935f93cc29d60038b1fa424df502f6e",
+    "integration_note": "NATIVE_COMPONENT_PROBE_INTEGRATION.md",
+    "static_audit": "NATIVE_COMPONENT_PROBE_STATIC_API_AUDIT.json",
+    "native_execution": "PENDING",
+    "production_paint_changed": false
+  }
+}

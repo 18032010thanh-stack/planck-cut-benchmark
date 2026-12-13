@@ -27,8 +27,8 @@ LATE_CLOUD_LUMA_BASE=[
 def sky_glare_radiance_bound():
     """Pure conservative bound, valid at every S16 frame and sky direction.
 
-    The time and altitude interpolants are convex, the cloud maps are clamped
-    to [0,1], and their radiance multiplier is at most 1.27 + .08 = 1.35.
+    The time and altitude interpolants are convex, and the two advected
+    cloud layers have a final radiance multiplier clamped to at most 1.35.
     Blender4.3.2 Fog Glow thresholds HSV Value (the largest RGB component).
     Inverting the final display palette and then adding glare to that whole
     bright sky double-counted its already observed broad glow in R12F.
@@ -118,55 +118,20 @@ def setup_coastal_atmosphere(common,progress):
     # Cloud detail modulates radiance instead of mixing a neutral bright
     # colour into the whole low sky, which erased the orange/magenta bands.
     from .coastal_palette import palette_for_frame
-    from .cloud_structure_refinement import remap_palette_altitudes,build_late_cloud_image,LATE_IMAGE_NAME
+    from .cloud_structure_refinement import remap_palette_altitudes
+    from .layered_cloud_refinement import build_layer_nodes,CLOUD_LAYERS_4K
     native_palette=remap_palette_altitudes(palette_for_frame(state['frame']))
     altitude=_ramp(n,native_palette)
     l.new(split.outputs['Z'],altitude.inputs[0])
-    cloud_masks=[]
-    late_image,late_proof=build_late_cloud_image(common.ASSETS)
-    for filename,rotation in [
-        ('cloud_layers_2k.hdr',2.10+.12*progress),
-        ('belfast_detail',1.25+.10*progress)]:
-        env=n.new('ShaderNodeTexEnvironment')
-        env.image=(late_image if filename=='belfast_detail' else
-                   bpy.data.images.load(str(common.ASSETS/'sky'/filename),check_existing=True))
-        mapping=n.new('ShaderNodeMapping');mapping.inputs['Rotation'].default_value.z=rotation
-        l.new(coords.outputs['Generated'],mapping.inputs['Vector'])
-        l.new(mapping.outputs['Vector'],env.inputs['Vector'])
-        mask=n.new('ShaderNodeMapRange');mask.clamp=True
-        if filename=='belfast_detail':
-            gray=n.new('ShaderNodeRGBToBW');l.new(env.outputs['Color'],gray.inputs[0])
-            l.new(gray.outputs[0],mask.inputs['Value'])
-        else:
-            hsv=n.new('ShaderNodeSeparateColor');hsv.mode='HSV'
-            l.new(env.outputs['Color'],hsv.inputs[0])
-            mask.inputs['From Min'].default_value=.22
-            mask.inputs['From Max'].default_value=.57
-            mask.inputs['To Min'].default_value=1
-            mask.inputs['To Max'].default_value=0
-            l.new(hsv.outputs[1],mask.inputs['Value'])
-        horizon=n.new('ShaderNodeMapRange');horizon.clamp=True
-        horizon.inputs['From Min'].default_value=.10
-        horizon.inputs['From Max'].default_value=.20
-        l.new(split.outputs['Z'],horizon.inputs['Value'])
-        # CloudLayers has photographed land near its horizon; it is never
-        # used as scene scenery. Fade to neutral sky before that angular band.
-        safe=n.new('ShaderNodeMixRGB');safe.inputs[1].default_value=(.5,.5,.5,1)
-        l.new(horizon.outputs['Result'],safe.inputs[0]);l.new(mask.outputs['Result'],safe.inputs[2])
-        cloud_masks.append(safe)
-    cloud_mix=n.new('ShaderNodeMixRGB')
-    dusk_mix=max(0,min(1,(progress-.55)/.30))
-    cloud_mix.inputs[0].default_value=dusk_mix
-    l.new(cloud_masks[0].outputs['Color'],cloud_mix.inputs[1])
-    l.new(cloud_masks[1].outputs['Color'],cloud_mix.inputs[2])
-    cloud_value=n.new('ShaderNodeRGBToBW');l.new(cloud_mix.outputs[0],cloud_value.inputs[0])
-    radiance=n.new('ShaderNodeMapRange');radiance.clamp=True
-    radiance.inputs['To Min'].default_value=.67-.02*dusk_mix
-    radiance.inputs['To Max'].default_value=1.27+.08*dusk_mix
-    l.new(cloud_value.outputs[0],radiance.inputs['Value'])
+    # Persistent world-space fields replace the complete old rotating and
+    # crossfading cloud chain. The licensed lower bank and authored cirrus
+    # move coherently; source-video pixels never enter their packed masks.
+    layers=build_layer_nodes(n,l,coords.outputs['Generated'],state['frame'],
+                             common.ASSETS,source_contract=CLOUD_LAYERS_4K)
+    radiance=layers['radiance_node']
     shaped=n.new('ShaderNodeMixRGB');shaped.blend_type='MULTIPLY'
     shaped.inputs[0].default_value=1
-    l.new(altitude.outputs[0],shaped.inputs[1]);l.new(radiance.outputs['Result'],shaped.inputs[2])
+    l.new(altitude.outputs[0],shaped.inputs[1]);l.new(layers['radiance_multiplier'],shaped.inputs[2])
     camera_bg=n.new('ShaderNodeBackground');camera_bg.name='S16 camera sky'
     camera_bg.inputs['Strength'].default_value=1
     l.new(shaped.outputs[0],camera_bg.inputs['Color'])
@@ -191,7 +156,7 @@ def setup_coastal_atmosphere(common,progress):
     disc=bpy.context.object;disc.name='S16 single observed moving solar disc';disc.visible_shadow=False
     disc.data.materials.append(common.mat('S16 warm solar emission',(1,.74,.38),1,emission=60))
     glare_proof=_isolate_s16_sky_glare(bpy.context.scene,state['frame'],radiance)
-    proof={'schema':'S16_COHERENT_SUN_SPARSE_COLOR_R12F','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    proof={'schema':'S16_COHERENT_SUN_LAYERED_CLOUD_R12P','module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'measured_centres_native_px':SOLAR_OBSERVATIONS,'fitted_native_pixel':state['solar_pixel_candidate'],
         'world_solar_position':list(state['position']),'elevation_degrees':math.degrees(state['elevation']),
         'azimuth_degrees':math.degrees(state['azimuth']),'sun_strength':sun.energy,
@@ -199,17 +164,17 @@ def setup_coastal_atmosphere(common,progress):
         'reference_pixels_used':False,'reference_textures_used':False,
         'palette_source':'Sparse observed RGB, numeric Blender4.3.2 AgX inversion',
         'palette_keys':[300,309,316,324,329],
-        'cloud_mask':'Early licensed CloudLayers HSV; late licensed Belfast local log-luminance detail',
-        'cloud_detail_provenance':late_proof,
-        'expected_native_generated_images':[LATE_IMAGE_NAME],
+        'cloud_mask':'Persistent analytic cirrus plus an advected finite licensed CloudLayers 4K lower bank',
+        'cloud_layer_provenance':layers['proof'],
+        'expected_native_generated_images':layers['proof']['expected_native_generated_images'],
         'palette_RGB_values_preserved':True,
         'palette_altitudes_remapped_for_fixed_new_lens_and_pitch':native_palette,
         'nishita_RNA_rotation_radians':sky.sun_rotation,
         'source_direction':list(state['source_direction']),
         'glare_isolation':glare_proof,
-        'late_cloud_failure_addressed':'Latitude-only division retained broad photographed illumination; new local detail candidate requires native QA',
-        'late_cloud_asset':'Belfast Sunset Pure Sky / CC0',
-        'previous_failure_removed':'neutral HDR-brightness cloud mix washing out dusk chroma',
+        'cloud_failure_addressed':'Rotating crossfade lacked two distinct persistent advection layers; native morphology and motion QA remain pending',
+        'cloud_asset':'Cloud Layers 4K / Greg Zaal / CC0-1.0; native asset receipt from run 49179572027',
+        'remaining_cloud_limitation':'Scalar radiance transfer cannot reproduce all observed early cloud/clear spectral variation',
         'status':'CANDIDATE_PENDING_F300_F309_F329_AND_CONTINUOUS_QA'}
     bpy.context.scene['coastal_atmosphere_diagnostics_json']=json.dumps(proof,sort_keys=True)
     return world

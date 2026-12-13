@@ -1,0 +1,79 @@
+{
+  "schema": "V01_NATIVE_CONSTRUCTION_AUDIT_02",
+  "git_sha": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
+  "run_id": "49180468859",
+  "run_attempt": "1",
+  "plan_id": "7e2879c014fc96a64177526b1aeb2f5e094e7abc69c1292d7acddec3c451138e",
+  "blender_version": "4.3.2",
+  "request_id": "v01_r12o_native_structure_recovery_failed_and_blocked_only",
+  "recovery_of": {
+    "run_id": 49179572027,
+    "git_sha": "5e785d2a340ce1cf43d8c8ca0ad35e1bee049e1c",
+    "retained_verified_frames": [
+      226
+    ],
+    "retained_receipt_sha256": "245030f79e87a0c9639dc83ada9211d395e95ba9068d92335ba2baa62371b89b",
+    "failed_frames": [
+      52
+    ],
+    "blocked_frames": [
+      300,
+      356,
+      383,
+      387,
+      390
+    ],
+    "cause": "Raw GLB grille contains4duplicate triangles outside central mouth; Blender432 importer validates them away. Exact unique topology/vertices/winding now checked."
+  },
+  "frames": [
+    {
+      "frame": 52,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000052.json",
+      "receipt_sha256": "134c48699322746ee6af58300a06814b1e744df35b0e599ae887fbcb717e6320",
+      "wall_seconds": 13.104
+    },
+    {
+      "frame": 300,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000300.json",
+      "receipt_sha256": "efbecbcfc2bc6f154e4bc2d7ea8d98ce9001b7b968165635c080cf98eed77964",
+      "wall_seconds": 5.307
+    },
+    {
+      "frame": 356,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000356.json",
+      "receipt_sha256": "7b3990f75d16e11789a4dde5fcb9d4150e8c2bba978759f20865ddd2a434dcbe",
+      "wall_seconds": 9.633
+    },
+    {
+      "frame": 383,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Replace the old S17/S18 phone builder; do not stack auxiliary captures",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 79, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1039, in build_scene\n    phone_info=build_photo_phone(frame,cam)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_refinement.py\", line 463, in build_photo_phone\n    capture, image, photo_receipt = _prepare_retained_capture(phone, frame)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_refinement.py\", line 272, in _prepare_retained_capture\n    raise RuntimeError('Replace the old S17/S18 phone builder; do not stack auxiliary captures')\nRuntimeError: Replace the old S17/S18 phone builder; do not stack auxiliary captures\n",
+      "wall_seconds": 8.819
+    },
+    {
+      "frame": 387,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Replace the old S17/S18 phone builder; do not stack auxiliary captures",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 79, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1039, in build_scene\n    phone_info=build_photo_phone(frame,cam)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_refinement.py\", line 463, in build_photo_phone\n    capture, image, photo_receipt = _prepare_retained_capture(phone, frame)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_refinement.py\", line 272, in _prepare_retained_capture\n    raise RuntimeError('Replace the old S17/S18 phone builder; do not stack auxiliary captures')\nRuntimeError: Replace the old S17/S18 phone builder; do not stack auxiliary captures\n",
+      "wall_seconds": 8.774
+    },
+    {
+      "frame": 390,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Physical photo phone must be absent after387",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 109, in main\n    raise RuntimeError('Physical photo phone must be absent after387')\nRuntimeError: Physical photo phone must be absent after387\n",
+      "wall_seconds": 9.505
+    }
+  ],
+  "beauty_render_count": 0,
+  "auxiliary_render_count": 0,
+  "saved_scene_reopen_checked": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "status": "FAILED_OR_BLOCKED"
+}
