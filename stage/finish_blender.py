@@ -76,18 +76,18 @@ def sequence(frames,folder='clean'):
  for f in frames[1:]:bg.elements.append(path(f).name)
  bg.frame_final_duration=len(frames)
  sc.frame_start=1;sc.frame_end=len(frames)
- font=[bpy.data.fonts.load(str(Path('fonts/'+n+'.ttf').resolve())) for n in ('Lilita','Montserrat')]
+ font=[bpy.data.fonts.load(str(Path('fonts/'+n+'.ttf').resolve())) for n in ('Lilita','AstraSubHeavy')]
  for v in font:v.pack()
  def text(start,stop,value,title=False):
   if not value or stop<=start:return
   t=seq.new_effect(value,'TEXT',2 if title else 3,start,frame_end=stop)
-  t.text=value;t.font=font[0 if title else 1];t.font_size=73 if title else 46
+  t.text=value;t.font=font[0 if title else 1];t.font_size=65 if title else 48
   t.color=(0,0,0,1) if title else (1,1,1,1)
   t.location=(.5,.831 if title else .333);t.align_x='CENTER';t.align_y='CENTER'
   if title:
-   t.use_box=True;t.box_margin=.008;t.box_color=(1.,.985,.009,1)
+   t.use_box=True;t.box_margin=.012;t.box_color=(1.,.985,.009,1)
   else:
-   t.use_outline=True;t.outline_width=.104;t.outline_color=(0,0,0,1);t.use_bold=True
+   t.use_outline=True;t.outline_width=.104;t.outline_color=(0,0,0,1);t.use_bold=False
   t.blend_type='ALPHA_OVER'
  for title in [True,False]:
   prior=None;start=1
