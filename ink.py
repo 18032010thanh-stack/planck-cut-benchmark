@@ -1,0 +1,248 @@
+"""Analytic ink rig. Half-HD model coordinates. Draw order is also occlusion order."""
+from math import *
+import re, functools
+import cairocffi as cr
+from PIL import Image
+K='060206';W='fffeff'
+SK='e8b1a2';SH='d9998b';BR='c27f55';BS='a35f43'
+R='b50007';L='c32319';B='8a0007';G='5c892d';GL='719d3e';GB='39571e'
+def begin(w=1080,h=1920):
+    global ctx,surf
+    surf=cr.ImageSurface(cr.FORMAT_ARGB32,w,h);ctx=cr.Context(surf);ctx.scale(w/540,h/960)
+    ctx.set_line_cap(cr.LINE_CAP_ROUND);ctx.set_line_join(cr.LINE_JOIN_ROUND)
+def finish():
+    surf.flush()
+    b,g,r,a=Image.frombytes('RGBa',(surf.get_width(),surf.get_height()),bytes(surf.get_data())).convert('RGBA').split()
+    return Image.merge('RGBA',(r,g,b,a))
+def push(x=0,y=0,a=0,s=1,t=None):
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(s or 0.0001,(s if t is None else t) or 0.0001)
+def pop():ctx.restore()
+@functools.lru_cache(200)
+def col(c):return [int(c[i:i+2],16)/255 for i in (0,2,4)]+[int(c[6:8],16)/255 if len(c)==8 else 1]
+def paint(c,w,k):
+    if c:
+        ctx.set_source_rgba(*col(c));ctx.fill_preserve()
+    if w:ctx.set_source_rgba(*col(k));ctx.set_line_width(w);ctx.stroke()
+    else:ctx.new_path()
+@functools.lru_cache(1024)
+def parse(path):
+    return [(q,list(map(float,re.findall(r'[-.0-9]+',nums)))) for q,nums in re.findall('([MLCQZ])([^MLCQZ]*)',path)]
+def p(path,c=None,w=0,k=K):
+    ctx.new_path()
+    for op,v in parse(path):
+        if op=='Z':ctx.close_path()
+        if op=='M':ctx.move_to(*v[:2]);v=v[2:]
+        if op in ('M','L'):
+            for j in range(0,len(v),2):ctx.line_to(*v[j:j+2])
+        if op=='C':
+            for j in range(0,len(v),6):ctx.curve_to(*v[j:j+6])
+        if op=='Q':
+            for j in range(0,len(v),4):
+                x,y=ctx.get_current_point();a,b,d,e=v[j:j+4]
+                ctx.curve_to((x+2*a)/3,(y+2*b)/3,(d+2*a)/3,(e+2*b)/3,d,e)
+    paint(c,w,k)
+def el(x,y,rx,ry,c=K,w=0,k=K):
+    if min(rx,ry)<=0:return
+    push(x,y,0,rx,ry);ctx.new_path();ctx.arc(0,0,1,0,tau);pop();paint(c,w,k)
+def line(a,b,w,c=K):
+    ctx.move_to(*a);ctx.line_to(*b);paint(None,w,c)
+def mix(a,b,t):return a+(b-a)*t
+def sat(t):return min(1,max(0,t))
+def ease(t):t=sat(t);return t*t*(3-2*t)
+def key(f,*keys):
+    if f<=keys[0][0]:return keys[0][1]
+    for (i,a),(j,b) in zip(keys,keys[1:]):
+        if f<=j:return mix(a,b,ease((f-i)/(j-i)))
+    return keys[-1][1]
+def eye(side,mood,blink,look,brow):
+    # in local coordinates, outer corner to the left
+    push(0,0,0,-side,1)
+    arch= -4 if mood in ['wow','beam','shut','gasp'] else 0
+    push(0,arch-brow, .24 if mood in ('mad','squint','doubt','effort') else (-.15 if mood in ('shut','wow','gasp') else .04))
+    if mood in ('mad','squint','effort'):
+        p('M-26 -17 L-21 -25 -13 -26 22 -23 Q28 -20 23 -15 L-15 -19Z',K)
+    else:p('M-27 -14 Q-13 -35 14 -29 Q23 -29 20 -22 C2 -23 -7 -24 -27 -11Z',K)
+    pop()
+    if mood in ('shut','effort') or blink>.86:
+        p('M-23 -3 C-20 6 11 4 21 -6 Q16 13 -14 9 Q-23 8 -23 -3Z',K)
+        if mood=='effort':p('M-21 -6 L18 1 -21 6',None,4)
+    elif mood in ('squint','mad','doubt','smug'):
+        p('M-23 0 Q-18 -8 14 -5 Q25 -4 21 1 L11 2 Q10 9 3 10 L-14 9 Q-22 7 -21 1Z',K)
+        if side==1 or mood=='mad':p('M-21 10 Q-7 4 14 11 Q-4 9 -21 14Z',K)
+    else:
+        op=1-blink
+        if mood in ['wow','gasp','beam']:op*=1.3
+        push(0,1,0,1,op)
+        p('M-23 1 Q-24 -6 -13 -8 Q4 -11 18 -8 Q26 -7 22 1 Q13 -4 -23 1Z',K)
+        el(-side*look*4,1,17.7,10.1,K)
+        p('M-21 14 Q-13 6 17 9 L21 13 Q7 10 -21 14Z',K)
+        if mood!='calm':
+            el(-side*look*6-side*2,1,6.5,4.5,W);el(-side*look*6+side*4,4,2.7,1.7,W)
+        pop()
+    pop()
+def face(mood,op,turn,blink,look,brow,green=False):
+    skin=BR if green else SK;sh=BS if green else SH
+    if mood=='back':
+        p('M-73 -35 L-64 67 Q-36 99 0 98 Q47 100 69 67 L75 -35Z',skin,5)
+        p('M-81 -77 L-46 -115 51 -115 86 -77 71 34 Q29 16 -68 27Z','2b1711',7)
+        p('M-76 -76 L-43 -109 23 -110 -6 -73 -13 19 -66 22Z','351d17')
+        return
+    if turn<0:push(0,0,0,-1,1);flip=True;look=-look;turn=-turn
+    else:flip=False
+    u=turn
+    push(0,0,0,1-.1*u,1)
+    for side in (-1,1):
+        if side==1 and u>.56:continue
+        push(side*74,12+u*6,0,side,1)
+        p('M-6 21 Q14 33 15 1 Q17 -16 -4 -9Z',sh,5);pop()
+    push(0,0,0,1,.99)
+    path=f'M-76 -60 L76 -63 72 21 {68+u*5} 63 Q{42+u*28} 85 {15+u*40} 96 Q{u*42} 103 {-14+u*39} 96 Q{-29+u*22} 91 {-64+u*7} 65 L-73 -1Z'
+    p(path,skin,6)
+    p(f'M-70 -40 L72 -63 69 19 {65+u*5} 62 Q{43+u*28} 80 {15+u*40} 93 L{u*42} 96 L{16+u*25} 44 {4+u*32} 38 Q{4+u*32} -18 {14+u*26} -33Z',sh)
+    if green:
+        p('M-71 9 Q-98 0 -84 -73 Q-74 -121 -10 -116 C70 -118 98 -96 78 -44 L68 -29 4 -43 Q-10 -46 -16 -29 Q-30 -12 -70 -15Z','20100e',7)
+        p('M-73 -86 Q-52 -115 22 -107 Q80 -103 79 -62 Q14 -96 -73 -86','28140e')
+    else:
+        p(f'M-72 -20 L-81 -77 -45 -113 Q0 -117 49 -112 L87 -75 75 -12 68 -14 66 -43 {21+u*23} -47 {1+u*32} -39 {-18+u*22} -47 -64 -45 -66 -16 -72 -17Z','2a1711',7)
+        p(f'M-77 -75 L-43 -108 26 -109 {u*24} -73 {u*30} -45 {-18+u*20} -51 -67 -49 -69 -24Z','361e18')
+    for side in (-1,1):
+        push(31*u+side*(35-7*u),3,0,1-(.47 if side>0 else .05)*u,1)
+        eye(side,mood,blink,look,brow*(1 if side==-1 else .63));pop()
+    push(u*44,0,0,1-.24*u,1)
+    if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
+    p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
+    push(0,54,0, .87 if green else 1,1)
+    if mood in ('doubt','mad','gasp') and op<.1:p('M-23 5 Q-3 0 25 5',None,4.3)
+    elif mood in ('smug','calm','wow') and op<.1:
+        p('M-30 -4 Q-22 6 24 0 L32 -5 M-29 -5 L-29 0 M32 -6 L33 0',None,3.3)
+        p('M-12 14 Q0 9 14 14 Q0 12 -12 14',K)
+    elif mood=='gasp' or (op>.59 and mood!='beam'):
+        push(0,5,0,.51+op*.16,.58+op*.65)
+        p('M-29 -5 Q-8 -2 27 -6 Q34 7 20 15 Q1 25 -23 12Z','2f0811',4)
+        p('M-21 -3 Q-5 1 21 -3 L18 2 Q-2 7 -18 2Z',W);p('M-14 13 Q-3 7 14 14 Q-1 19 -14 13','df777e');pop()
+    else:
+        push(0,3,0,1.05-op*.24,.90+op*.68)
+        p('M-36 5 Q-42 -11 -28 -10 Q-13 -7 17 -9 C36 -12 41 -5 35 6 Q29 15 -6 14 Q-34 14 -36 5Z','33070f',5.5)
+        p(f'M-30 -7 Q-2 -4 26 -7 Q36 -6 30 {2-6*op} Q25 {8-9*op} -23 {4-8*op} Q-33 3 -30 -7Z',W)
+        if op<.46:p('M-26 3 Q0 9 29 4 Q27 12 -5 11 Q-29 11 -26 3Z',W)
+        else:p('M-17 9 Q-4 4 14 10 Q-5 14 -17 9Z','e46a76')
+        pop()
+    pop();pop();pop();pop()
+    if flip:pop()
+def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
+    c=BR if g else SK;h=BS if g else SH
+    push(x,y,a,side*s,s)
+    if kind=='hang':
+        p('M-18 -7 L18 -5 23 31 14 35 6 17 Q0 28 12 52 L3 60 -5 56 -16 42 -21 17Z',c,3)
+        p('M-15 19 L-9 41 2 55 -3 53 -13 40Z',h)
+        p('M-11 31 Q-11 45 3 57',None,1.8)
+    elif kind=='point':
+        p('M-16 2 L-19 -26 -17 -42 -14 -75 Q-11 -84 -4 -78 L0 -46 9 -46 14 -40 Q27 -41 26 -27 L27 -9 12 3Z',c,3.5)
+        p('M0 -44 L1 -27 M13 -38 L13 -26 M23 -28 Q12 -31 0 -20',None,2)
+    elif kind=='grip':
+        p('M-20 3 L-27 -23 Q-22 -51 -11 -48 L3 -52 22 -45 29 -28 19 -4 10 2Z',c,4)
+        p('M-18 -38 L-15 -25 Q-4 -19 0 -27 L0 -44 M0 -29 Q12 -18 14 -27 L13 -41 M-23 -20 Q-3 -26 8 -13',None,2.5)
+    elif kind=='spread':
+        p('M-16 2 L-28 -29 -38 -56 Q-40 -65 -33 -63 L-18 -43 -28 -83 Q-26 -90 -20 -86 L-6 -51 -11 -89 Q-8 -98 -1 -91 L8 -53 10 -84 Q14 -90 20 -83 L23 -32 34 -49 Q41 -51 41 -43 L31 -19 15 2Z',c,3.2)
+        p('M24 -32 Q9 -24 13 -12 M-17 -36 L-8 -30',None,2)
+    else:
+        p('M-18 3 Q-37 -10 -38 -32 L-40 -72 Q-37 -81 -29 -76 L-24 -67 -22 -79 Q-15 -88 -9 -79 L2 -50 17 -39 14 -67 Q20 -74 26 -67 L34 -31 Q32 -10 16 4Z',c,4)
+        p('M-35 -55 Q-21 -65 -17 -52 L-11 -39 Q-3 -48 5 -38 L14 -18 Q13 -13 6 -12 L-8 -18 -19 -23 -30 -35Z',h)
+        p('M-24 -66 L-17 -50 M-34 -54 Q-18 -64 -12 -38 L-8 -23 M-11 -38 Q-1 -49 6 -35 L14 -17 M16 -39 Q23 -28 19 -19',None,2.8)
+    pop()
+def taper(a,b,ra,rb,c,rounded=True):
+    dx=b[0]-a[0];dy=b[1]-a[1];d=hypot(dx,dy)
+    push(*a,atan2(dy,dx))
+    ctx.move_to(0,-ra);ctx.line_to(d,-rb)
+    if rounded:ctx.arc(d,0,rb,-pi/2,pi/2)
+    else:ctx.curve_to(d+rb*.24,-rb*.5,d+rb*.24,rb*.5,d,rb)
+    ctx.line_to(0,ra);ctx.arc(0,0,ra,pi/2,pi*1.5);ctx.close_path();paint(c,0,None);pop()
+def arm(a,e,b,side,g,kind,rot,front=False):
+    skin=BR if g else SK;colr=G if g else (L if side<0 else R)
+    for outer in [True,False]:
+        d=5 if outer else 0;c=K if outer else colr
+        if g:
+            taper(a,e,40+d,24+d,c)
+            taper(e,b,24+d*.69,16+d*.68,K if outer else skin,False)
+            mid=(mix(a[0],e[0],.58),mix(a[1],e[1],.58))
+            if not outer:taper(a,mid,40,34,K,False)
+            taper(a,mid,39+d,31+d,c,False)
+        else:
+            taper(a,e,36+d,33+d,c)
+            taper(e,b,33+d,29+d,c,False)
+    if not g:
+        if side>0:
+            taper((e[0]+8,e[1]),(b[0]+10,b[1]-3),9,4,L,False)
+        else:
+            taper((e[0]-7,e[1]),(b[0]-7,b[1]),10,7,R,False)
+    if kind:
+        if not g and kind!='hang':el(*b,29,21,K)
+        hand(*b,rot,kind,-side,g,.94 if g else 1)
+def leg(a,e,b,side,back=False):
+    c='616063' if side>0 else '777679'
+    for d,v in [(5,K),(0,c)]:
+        taper(a,e,45+d,38+d,v)
+        taper(e,b,38+d,36+d,v,False)
+    push(*b,0,side,1)
+    p('M-31 -6 Q-3 3 29 -12 Q46 9 63 16 Q73 18 70 34 Q64 47 -29 41 Q-40 37 -31 -6Z','e9e6de',4.8)
+    p('M-32 30 Q33 38 69 28 M26 2 L14 13 M36 9 L23 18',None,2.2,'655f62')
+    pop()
+def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0):
+    push(x,y,0,s)
+    back=mood=='back'
+    breath=sin(f*.123)*2.8
+    hip=434
+    if pose=='run':
+        hip=414
+        # Contact foot stays on the ground, heel of passing leg lifts.
+        legs=[((i*48+i*92*sin(phase),584+26*i*cos(phase)),(i*56+i*138*sin(phase-.44),764+18*abs(sin(phase))-104*max(0,i*cos(phase-.44)))) for i in (-1,1)]
+        if back:
+            legs=[((i*57,598+20*i*sin(phase)),(i*61,768-105*max(0,i*sin(phase)))) for i in (-1,1)]
+    if not legs:legs=[((-64,620),(-86,804)),((66,623),(81,804))]
+    if pose=='lean':legs=[((-90,611),(-147,761)),((55,613),(44,805))]
+    for i,(e,b) in enumerate(legs):leg(((i*2-1)*43,hip-9),e,b,i*2-1,back)
+    p('M-89 414 L-85 485 -4 467 76 480 89 411Z','6b696a')
+    push(0,420,lean);push(0,-420+breath)
+    a=[(-91,157),(91,157)]
+    if not arms:
+        arms=[((-133,279),(-159,411),'hang',.08),((130,287),(151,411),'hang',-.06)]
+        if pose in ('offer','shrug','ask','present'):
+            for j,side in enumerate((-1,1)):
+                if j==1 and pose=='offer' or j==0 and pose=='present':continue
+                if pose in ('present','ask'):
+                    arms[j]=((side*136,274),(side*(247+gesture*14),216+gesture*16),'palm',side*(.92+.26*gesture))
+                else:
+                    arms[j]=((side*171,245+gesture*12),(side*(145+gesture*18),116+gesture*26),'palm',side*(.28+gesture*.54))
+        if pose=='lean':arms=[((-123,292),(-98,382),'grip',pi*.77),((132,287),(114,441),'hang',.1)]
+        if pose=='back':arms=[((-112,284),(-112,408),'hang',0),((120,284),(115,411),'hang',0)]
+        if pose=='cross':arms=[((-151,257),(-65,228),None,0),((146,266),(61,229),None,0)]
+        if pose=='head':arms=[((-172,170),(-109,12),'spread',.49),((177,170),(107,11),'spread',-.49)]
+        if pose=='run':arms=[((-136-15*sin(phase),252),(-127-24*sin(phase),287-73*sin(phase)),'grip',pi),((141+12*sin(phase),251),(139+24*sin(phase),287+73*sin(phase)),'grip',pi)]
+    for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r)
+    p('M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z',G if g else R)
+    p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
+    p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
+    if not back:
+        p('M-40 62 L-39 114 1 164 42 109 38 57Z',BR if g else SK,5)
+        p('M-32 113 L30 112 0 174Z',K)
+    if g and back:
+        p('M-54 80 L-57 108 Q-5 94 56 108 L49 79Z',GL,4)
+    elif g:
+        p('M-46 76 L-62 99 -39 160 -26 133 2 163 -36 105Z',G,4)
+        p('M41 80 L57 100 58 147 36 134 8 163 39 107Z',G,4)
+    elif back:
+        p('M-78 103 Q-8 76 76 102 L70 160 Q21 192 -30 205 L-75 158Z',R,7)
+        p('M-69 137 Q-31 175 48 143 L-32 194Z',B)
+    else:
+        p('M-46 75 L-80 91 -76 134 Q-51 159 0 176 L-9 123 Q-43 107 -46 75Z',L,4)
+        p('M44 78 L82 95 78 134 Q52 156 0 176 L10 126 Q43 108 44 78Z',R,4)
+        p('M-38 109 L-13 126 0 174 25 123 63 105 39 131 0 177 -27 152 -25 132Z',B)
+    if pose=='cross':
+        p('M-166 219 L30 164 Q75 159 79 208 L-129 289 Q-188 312 -183 253 Q-182 231 -166 219Z',L,10)
+        p('M-101 204 Q-112 176 -66 176 L59 172 Q90 173 110 209 L74 225Z',SK,4)
+        p('M47 177 Q77 184 87 204 M63 179 Q91 190 96 204',None,3)
+        p('M-54 161 C-103 146 -127 219 -82 236 L108 307 Q170 326 177 268 Q187 206 120 213Z',R,10)
+        p('M-52 167 Q-96 157 -96 203 L-80 220 111 296 Q159 311 171 266 Q177 225 117 218Z',L)
+    push(turn*6,breath+nod,tilt)
+    face(mood,op,turn,blink,look,brow,g)
+    pop();pop();pop();pop()

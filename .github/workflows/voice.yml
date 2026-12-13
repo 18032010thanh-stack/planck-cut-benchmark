@@ -1,0 +1,23 @@
+name: Astra | English dialogue
+on:
+  push:
+    branches: [astra-ink-599-20261213]
+    paths: [voice.queue]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q kokoro-onnx==0.4.9 numpy==2.2.5 scipy==1.15.2
+      - run: python -u voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speech
+          path: export
+          retention-days: 7
