@@ -2,7 +2,8 @@
 
 Local read-only validation:
   python production/optical_probe.py validate --request production/optical_request.json \
-      --collection ../analysis_runs/RUN/collected --output ../analysis_pipeline/optical-validation
+      --collection ../analysis_runs/RUN/collected --legacy-root ../reuse_native \
+      --output ../analysis_pipeline/optical-validation
 
 GitHub Actions only:
   python production/optical_probe.py render --request production/optical_request.json \
@@ -47,6 +48,7 @@ def vector(values, count, label, low=None, high=None):
 
 def validate_effects(request):
     config = finish.effects(request)
+    finish.validate_s07_color_ramp(config)
     dissolve = config['dissolve']
     finish.require([dissolve['start'], dissolve['end']] == [141, 161], 'Wrong S07/S08 transition interval')
     for name in ('actor_fade', 'background_fade'):
@@ -110,7 +112,7 @@ def validate_request(request):
         finish.full_hash(source['zip_sha256'], 'Native artifact ZIP digest')
         finish.require(source.get('receipt_format') in ('native-v1', 'legacy-r5-row'), 'Unsupported optical source receipt format')
         if source['receipt_format'] == 'legacy-r5-row':
-            finish.require(source.get('legacy_kind') == 'nonactor', 'Legacy optical sources are limited to nonactor previous plates')
+            finish.require(source.get('legacy_kind') == 'nonactor', 'Legacy optical sources are limited to verified nonactor scenes')
         finish.require(isinstance(source.get('artifact_name'), str) and source['artifact_name'], 'Pin the artifact name')
         relative_path(source['receipts'], 'Native receipt path')
         if source.get('state_track'):
@@ -138,7 +140,10 @@ def validate_request(request):
             if source['receipt_format'] == 'native-v1':
                 finish.full_hash(binding['dependency_sha256'], 'Bound native dependency digest')
             else:
-                finish.require(role == 'previous' and scene == 'S07', 'Legacy sources are allowed only as S07 previous plates')
+                own_nonactor = role == 'native' and scene in finish.NONACTOR_SCENES and frame == row['frame']
+                previous_s07 = role == 'previous' and scene == 'S07' and frame == min(154, row['frame'])
+                finish.require(pass_name == 'integrated' and (own_nonactor or previous_s07),
+                               'Legacy input must be its own allowlisted nonactor frame or the explicit previous S07 plate')
             if role == 'native':
                 finish.require(frame == row['frame'] and pass_name == 'integrated',
                                'An integrated canary must use its own actual output-frame image')
@@ -182,6 +187,7 @@ def validate_request(request):
         covered.update(interval)
     title = request.get('title', {})
     finish.require(isinstance(title.get('text', ''), str), 'Title must be text')
+    finish.title_scale(title)
     for frame in title.get('hidden_frames', [364, 365]):
         finish.require(type(frame) is int and 1 <= frame <= 599, 'Invalid hidden title frame')
     for size in (title.get('font_size', 65), request.get('caption_font_size', 48)):
@@ -230,8 +236,13 @@ def resolve_rows(request, sources, prepared):
     return resolved
 
 
-def local_sources(request, sources, collections):
-    """Check exact recorded GitHub metadata, immutable ZIPs and native receipts."""
+def local_sources(request, sources, collections, legacy_roots=()):
+    """Check recorded metadata/declarations, immutable ZIPs and native receipts.
+
+    Legacy recovered inputs have old producer rows, not a manufactured native
+    dependency closure. Their explicit recovered source declarations and bytes
+    are verified separately from modern collection metadata.
+    """
     available = {}
     for root in collections:
         root = root.resolve()
@@ -241,8 +252,25 @@ def local_sources(request, sources, collections):
             if aid in available:
                 finish.require(available[aid][1]['metadata'] == item['metadata'], 'Conflicting local artifact metadata')
             available[aid] = root, item, selection['run']
+    legacy = {}
+    for root in legacy_roots:
+        root = root.resolve()
+        for source in finish.read(root / 'reusable_sources.json'):
+            aid = source['artifact_id']
+            finish.require(aid not in legacy or legacy[aid][1] == source, 'Conflicting recovered legacy declarations')
+            legacy[aid] = root, source
     prepared = {}
     for name, source in sources.items():
+        if source['artifact_id'] not in available and source['receipt_format'] == 'legacy-r5-row':
+            finish.require(source['artifact_id'] in legacy, 'Pinned legacy artifact absent from supplied recovered roots')
+            root, declared = legacy[source['artifact_id']]
+            finish.require(source == declared, 'Optical source differs from its verified recovered declaration')
+            folder = root / str(source['artifact_id'])
+            archive = root / f'{source["artifact_id"]}.zip'
+            finish.require(folder.is_dir(), 'Local legacy validation requires the existing verified extraction')
+            finish.unpack_verified(archive, source['zip_sha256'], folder)
+            prepared[name] = folder, finish.native_index(source, folder)
+            continue
         finish.require(source['artifact_id'] in available, 'Pinned artifact absent from supplied collections')
         root, item, run = available[source['artifact_id']]
         metadata = item['metadata']
@@ -262,16 +290,19 @@ def local_sources(request, sources, collections):
     return prepared
 
 
-def inspect(request_path, output, collections):
+def inspect(request_path, output, collections, legacy_roots=()):
     request = finish.read(request_path)
     sources = validate_request(request)
-    prepared = local_sources(request, sources, collections)
+    prepared = local_sources(request, sources, collections, legacy_roots)
     resolved = resolve_rows(request, sources, prepared)
     result = dict(schema='dream-house.optical-probe-validation/v1', scope=SCOPE,
         request_id=request['id'], request_sha256=finish.sha(request_path), scope_sha256=scope_sha256(request, sources),
         selected_positions=[row['frame'] for row in request['frames']],
         title_caption_groups=contiguous_groups([row['frame'] for row in request['frames']]),
-        source_validation='PINNED_RECORDED_GITHUB_METADATA_ZIP_AND_NATIVE_RECEIPTS',
+        source_validation='PINNED_RECORDED_METADATA_OR_LEGACY_DECLARATIONS_ZIP_AND_NATIVE_RECEIPTS',
+        source_validation_scopes={name: ('RECOVERED_DECLARATION_ZIP_OLD_PRODUCER_ROW_NO_POSE_CLOSURE'
+            if source['receipt_format'] == 'legacy-r5-row' else 'RECORDED_GITHUB_METADATA_ZIP_NATIVE_CLOSURE')
+            for name, source in sources.items()},
         render_performed=False, font_validation='PINNED_HASH_DECLARATIONS_ONLY; RENDER_CHECKS_ACTUAL_FONT_BYTES',
         visual_gate='NOT_REVIEWED', frames=[dict(frame=row['frame'], input_bindings=resolved[row['frame']][1],
             specification=finish.frame_finish_specification(row, request)) for row in request['frames']])
@@ -357,11 +388,15 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--collection', type=Path, action='append', default=[],
                         help='Existing collected native artifacts, repeatable for local validation only')
+    parser.add_argument('--legacy-root', type=Path, action='append', default=[],
+                        help='Verified recovered nonactor sources, repeatable for local validation only')
     args = parser.parse_args()
-    finish.require(args.command != 'render' or not args.collection, 'Rendering must resolve source artifacts through GitHub')
-    finish.require(args.command != 'validate' or args.collection, 'Supply actual verified collections for local validation')
+    finish.require(args.command != 'render' or not (args.collection or args.legacy_root),
+                   'Rendering must resolve source artifacts through GitHub')
+    finish.require(args.command != 'validate' or args.collection or args.legacy_root,
+                   'Supply actual verified sources for local validation')
     request_path, output = args.request.resolve(), args.output.resolve()
-    result = inspect(request_path, output, args.collection) if args.command == 'validate' else render(request_path, output)
+    result = inspect(request_path, output, args.collection, args.legacy_root) if args.command == 'validate' else render(request_path, output)
     print(json.dumps({key: result[key] for key in ('request_id', 'scope', 'selected_positions', 'visual_gate')}))
 
 

@@ -32,6 +32,7 @@
         "hidden_frames": {"type": "array", "items": {"$ref": "#/$defs/frameNumber"}, "uniqueItems": true, "default": [364, 365]},
         "font_size": {"type": "integer", "minimum": 1, "default": 65},
         "location": {"$ref": "#/$defs/vector2", "default": [0.5, 0.831]},
+        "scale": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0.25, "maximum": 4}, "default": [1, 1]},
         "box_margin": {"type": "number", "minimum": 0, "default": 0.012},
         "box_color": {"$ref": "#/$defs/rgba", "default": [1, 0.985, 0.009, 1]}
       }
@@ -49,6 +50,7 @@
     "effects": {
       "type": "object", "additionalProperties": false,
       "properties": {
+        "s07_color_ramp": {"$ref": "#/$defs/s07ColorRamp"},
         "dissolve": {
           "type": "object", "additionalProperties": false,
           "required": ["start", "end", "actor_fade", "background_fade"],
@@ -144,6 +146,46 @@
     }
   },
   "$defs": {
+    "s07ColorRamp": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scene", "output_frames", "measured_frames", "hold_curve_frame", "color_space", "interpolation", "mask", "strength", "curves", "measurement_sha256", "evidence_status"],
+      "description": "Measured native S07 RGB curves before actor/title/dissolve. F0150 curve is held through F0161; only the active per-frame curve enters the reusable image closure.",
+      "properties": {
+        "scene": {"const": "S07"}, "output_frames": {"const": [118, 161]},
+        "measured_frames": {"const": [118, 150]}, "hold_curve_frame": {"const": 150},
+        "color_space": {"const": "SCENE_LINEAR_FROM_SRGB"}, "interpolation": {"const": "PIECEWISE_LINEAR"},
+        "measurement_sha256": {"$ref": "#/$defs/sha256"}, "evidence_status": {"type": "string", "minLength": 1},
+        "strength": {"$ref": "#/$defs/opacity"},
+        "mask": {
+          "type": "object", "additionalProperties": false, "required": ["type", "blue_excess", "value"],
+          "properties": {
+            "type": {"const": "BLUE_SKY_VALUE"},
+            "blue_excess": {"$ref": "#/$defs/normalizedPair"}, "value": {"$ref": "#/$defs/normalizedPair"}
+          }
+        },
+        "curves": {
+          "type": "array", "minItems": 33, "maxItems": 33,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["frame", "RGB"],
+            "properties": {
+              "frame": {"type": "integer", "minimum": 118, "maximum": 150},
+              "RGB": {
+                "type": "object", "additionalProperties": false, "required": ["R", "G", "B"],
+                "properties": {
+                  "R": {"$ref": "#/$defs/measuredCurve"}, "G": {"$ref": "#/$defs/measuredCurve"},
+                  "B": {"$ref": "#/$defs/measuredCurve"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "normalizedPair": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/opacity"}},
+    "measuredCurve": {
+      "type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/normalizedPair"},
+      "description": "Monotonic piecewise-linear anchors: [0,0], measured clear sky, measured bright cloud, [1,1]. Runtime validates increasing input coordinates and exact per-frame coverage."
+    },
     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "frameNumber": {"type": "integer", "minimum": 1, "maximum": 599},

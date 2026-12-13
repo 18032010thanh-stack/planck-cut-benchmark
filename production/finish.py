@@ -118,6 +118,79 @@ def effects(request):
     return config
 
 
+def validate_s07_color_ramp(config):
+    """Finite measured S07 grade; no implicit global color treatment."""
+    grade = config.get('s07_color_ramp')
+    if grade is None:
+        return
+    require(isinstance(grade, dict) and set(grade) == {
+        'scene', 'output_frames', 'measured_frames', 'hold_curve_frame', 'color_space',
+        'interpolation', 'mask', 'strength', 'curves', 'measurement_sha256', 'evidence_status'},
+        'S07 color ramp requires the explicit measured-grade contract')
+    require(grade['scene'] == 'S07' and grade['output_frames'] == [118, 161]
+            and grade['measured_frames'] == [118, 150]
+            and type(grade['hold_curve_frame']) is int and grade['hold_curve_frame'] == 150,
+            'S07 grade must use F0118-F0150 evidence and hold its F0150 curve through F0161')
+    require(grade['color_space'] == 'SCENE_LINEAR_FROM_SRGB'
+            and grade['interpolation'] == 'PIECEWISE_LINEAR', 'Unsupported S07 grade color/curve model')
+    full_hash(grade['measurement_sha256'], 'S07 measurement evidence hash')
+    require(isinstance(grade['evidence_status'], str) and grade['evidence_status'], 'Declare S07 grade evidence status')
+    finite(grade['strength'], 'S07 grade strength', 0, 1)
+    mask = grade['mask']
+    require(isinstance(mask, dict) and set(mask) == {'type', 'blue_excess', 'value'}
+            and mask['type'] == 'BLUE_SKY_VALUE', 'S07 grade requires its native blue/high-value mask')
+    for name in ('blue_excess', 'value'):
+        pair = mask[name]
+        require(isinstance(pair, list) and len(pair) == 2, 'S07 mask threshold requires two values')
+        for value in pair:
+            finite(value, 'S07 mask threshold', 0, 1)
+        require(pair[0] < pair[1], 'S07 mask smoothstep thresholds must increase')
+    rows = grade['curves']
+    require(isinstance(rows, list) and [item.get('frame') for item in rows] == list(range(118, 151)),
+            'S07 requires exactly one measured RGB curve for every F0118-F0150')
+    for item in rows:
+        require(set(item) == {'frame', 'RGB'} and type(item['frame']) is int,
+                'Unknown measured S07 curve property')
+        require(isinstance(item['RGB'], dict) and set(item['RGB']) == {'R', 'G', 'B'},
+                'Measured S07 curve must have R, G and B channels')
+        for points in item['RGB'].values():
+            require(isinstance(points, list) and len(points) == 4
+                    and points[0] == [0, 0] and points[-1] == [1, 1],
+                    'S07 curves need shadow zero, clear-sky, bright-cloud and white-one anchors')
+            for point in points:
+                require(isinstance(point, list) and len(point) == 2, 'Invalid S07 curve anchor')
+                for value in point:
+                    finite(value, 'S07 curve anchor', 0, 1)
+            require(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(points, points[1:])),
+                    'S07 curve anchors must have increasing inputs and nondecreasing outputs')
+
+
+def s07_grade_for_row(row, config):
+    """Return only this image's active curve; unrelated frames remain reusable."""
+    grade = config.get('s07_color_ramp')
+    frame = row['frame']
+    if grade is None or not 118 <= frame <= 161 or grade['strength'] == 0:
+        return None
+    kind = row.get('recipe', 'integrated')
+    role = 'previous' if kind == 'dissolve' else ('native' if kind == 'integrated' else None)
+    if role is None or row[role]['scene'] != 'S07':
+        return None
+    curve_frame = min(frame, grade['hold_curve_frame'])
+    measured = grade['curves'][curve_frame - 118]
+    require(measured['frame'] == curve_frame, 'Missing measured S07 curve')
+    return dict(role=role, curve_frame=curve_frame, RGB=measured['RGB'], mask=grade['mask'],
+                strength=grade['strength'], color_space=grade['color_space'],
+                interpolation=grade['interpolation'], method='s07-native-masked-rgb-curves-v1')
+
+
+def title_scale(settings):
+    scale = settings.get('scale', [1., 1.])
+    require(isinstance(scale, list) and len(scale) == 2, 'Title scale requires x/y values')
+    for value in scale:
+        finite(value, 'Title scale', .25, 4.)
+    return scale
+
+
 def frame_bindings(row):
     kind = row.get('recipe', 'integrated')
     names = {'integrated': ('native',), 'layers': ('background', 'foreground'),
@@ -163,6 +236,7 @@ def validate_request(request):
             if source['legacy_kind'] == 'background':
                 require(source.get('unchanged_state_evidence'), 'Legacy background reuse requires explicit unchanged-state evidence')
     config = effects(request)
+    validate_s07_color_ramp(config)
     dissolve = config['dissolve']
     require([dissolve['start'], dissolve['end']] == [141, 161], 'S07/S08 transition must explicitly cover F0141-F0161')
     for name in ('actor_fade', 'background_fade'):
@@ -251,6 +325,7 @@ def validate_request(request):
         caption_frames.update(covered)
     for frame in request.get('title', {}).get('hidden_frames', [364, 365]):
         require(type(frame) is int and 1 <= frame <= COUNT, 'Invalid hidden title frame')
+    title_scale(request.get('title', {}))
     require(request['audio'].get('mode') == 'mix5_stem_remix', 'Use explicit separate stems, not an old baked actor reel mix')
     require(set(request['audio']['stems']) >= {'score', 'sfx', 'voices', 'foley'}, 'Missing pinned audio stems')
     require(set(request['fonts']) == {'title', 'caption'}, 'Pin title and caption fonts')
@@ -397,6 +472,9 @@ def frame_finish_specification(row, request):
     frame = row['frame']
     config = effects(request)
     active = {}
+    s07_grade = s07_grade_for_row(row, config)
+    if s07_grade is not None:
+        active['s07_color_ramp'] = s07_grade
     if row.get('recipe') == 'dissolve':
         active['dissolve'] = config['dissolve']
     flash = config['fall_flash']
@@ -415,6 +493,9 @@ def frame_finish_specification(row, request):
         title = dict(text=text, font_size=settings.get('font_size', 65),
             location=settings.get('location', [.5, .831]), box_margin=settings.get('box_margin', .012),
             box_color=settings.get('box_color', [1., .985, .009, 1.]))
+        scale = title_scale(settings)
+        if scale != [1., 1.]:
+            title['scale'] = scale
         fonts['title'] = request['fonts']['title']['sha256']
     values = [value for a, b, value in request.get('captions', CAPTIONS) if a <= frame <= b]
     require(len(values) <= 1, 'Overlapping caption text intervals')
@@ -555,7 +636,8 @@ def compose_frame(scene, row, images, config, burst, destination):
     kind = row.get('recipe', 'integrated')
     fall = config['fall_flash']
     impact = highfive_profile(config['highfive'], frame)
-    optical = fall['start'] <= frame <= fall['end'] or impact is not None
+    s07_grade = s07_grade_for_row(row, config)
+    optical = fall['start'] <= frame <= fall['end'] or impact is not None or s07_grade is not None
     if kind == 'integrated' and not optical:
         shutil.copyfile(images['native'], destination)
         return
@@ -571,23 +653,66 @@ def compose_frame(scene, row, images, config, burst, destination):
             tree.links.new(value, target.inputs[index])
         else:
             target.inputs[index].default_value = value
-    def read_image(path):
+    def read_image(path, color_space=None):
         item = node('Image')
         item.image = bpy.data.images.load(str(Path(path).resolve()), check_existing=True)
+        if color_space:
+            item.image.colorspace_settings.name = color_space
         return item.outputs[0]
     def mix(left, right, factor, over=False):
         item = node('AlphaOver' if over else 'MixRGB')
         for index, value in enumerate((factor, left, right)):
             connect(item, index, value)
         return item.outputs[0]
+    def math_value(operation, left, right):
+        item = node('Math')
+        item.operation = operation
+        connect(item, 0, left)
+        connect(item, 1, right)
+        return item.outputs[0]
+    def clipped(value):
+        return math_value('MINIMUM', math_value('MAXIMUM', value, 0.), 1.)
+    def smooth_range(value, pair):
+        t = clipped(math_value('DIVIDE', math_value('SUBTRACT', value, pair[0]), pair[1] - pair[0]))
+        return math_value('MULTIPLY', math_value('MULTIPLY', t, t),
+                          math_value('SUBTRACT', 3., math_value('MULTIPLY', 2., t)))
+    def measured_grade(image, specification):
+        # Native compositor Math nodes implement exact piecewise-linear RGB
+        # curves. This avoids Bezier overshoot and keeps every measured anchor.
+        split = node('SeparateColor')
+        split.mode = 'RGB'
+        connect(split, 0, image)
+        combined = node('CombineColor')
+        combined.mode = 'RGB'
+        for channel, name in enumerate(('R', 'G', 'B')):
+            points = specification['RGB'][name]
+            slopes = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(points, points[1:])]
+            mapped = math_value('MULTIPLY', split.outputs[channel], slopes[0])
+            for index in range(1, len(slopes)):
+                hinge = math_value('MAXIMUM', math_value('SUBTRACT', split.outputs[channel], points[index][0]), 0.)
+                mapped = math_value('ADD', mapped, math_value('MULTIPLY', hinge, slopes[index] - slopes[index - 1]))
+            connect(combined, channel, clipped(mapped))
+        connect(combined, 3, split.outputs[3])
+        rg_max = math_value('MAXIMUM', split.outputs[0], split.outputs[1])
+        blue = math_value('SUBTRACT', split.outputs[2], rg_max)
+        value = math_value('MAXIMUM', split.outputs[2], rg_max)
+        mask = math_value('MULTIPLY', smooth_range(blue, specification['mask']['blue_excess']),
+                          smooth_range(value, specification['mask']['value']))
+        mask = math_value('MULTIPLY', mask, specification['strength'])
+        return mix(image, combined.outputs[0], mask)
     if kind == 'integrated':
-        film = read_image(images['native'])
+        film = read_image(images['native'], 'sRGB' if s07_grade else None)
+        if s07_grade is not None:
+            film = measured_grade(film, s07_grade)
     else:
         background = read_image(images['background'])
         if kind == 'dissolve':
             a, b = config['dissolve']['background_fade']
             amount = row.get('background_mix', smooth((frame - a) / (b - a)))
-            background = mix(read_image(images['previous']), background, amount)
+            previous = read_image(images['previous'], 'sRGB' if s07_grade else None)
+            if s07_grade is not None:
+                previous = measured_grade(previous, s07_grade)
+            background = mix(previous, background, amount)
         if row.get('blur'):
             specification = row['blur']
             blur = node('DBlur')
@@ -668,6 +793,13 @@ def title_and_captions(request, start, end, clean, graded):
             item.use_box = True
             item.box_margin = float(title.get('box_margin', .012))
             item.box_color = tuple(title.get('box_color', [1., .985, .009, 1.]))
+            scale = title_scale(title)
+            if scale != [1., 1.]:
+                # Blender 4.3 render.cc multiplies normalized origin by input
+                # image dimensions before transform_pivot_set_m4. Keep the
+                # title's center fixed while refining only its aspect ratio.
+                item.transform.origin = tuple(item.location)
+                item.transform.scale_x, item.transform.scale_y = scale
         else:
             item.use_outline = True
             item.outline_width = float(request.get('caption_outline_width', .104))
