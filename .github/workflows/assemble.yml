@@ -1,0 +1,48 @@
+name: Astra | 599
+on:
+  push:
+    branches: [astra-ink-599-20261213]
+    paths: [edit.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q pillow==11.1.0 cairocffi imageio-ffmpeg scipy numpy
+      - run: mkdir -p export && python music.py
+      - run: python restore.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -u action.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof
+          path: proof
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: movie
+          path: master
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: passes
+          path: aux
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sound
+          path: |
+            export/*.wav
+            export/jaw.json
+          retention-days: 7
