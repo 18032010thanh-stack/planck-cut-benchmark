@@ -19,7 +19,7 @@ import json
 import math
 import struct
 
-REVISION='V01_CABIN_OBSERVED_OVERHEAD_R01'
+REVISION='V01_CABIN_OBSERVED_OVERHEAD_R12_MATTE_MATERIAL'
 STATUS='CANDIDATE_PENDING_NATIVE_F410_F456'
 PREFIX='V01_CABIN_OBSERVED_'
 HOUSING_CENTER=(.13225834430388542,-.25270107160048455,1.2345019684622422)
@@ -175,8 +175,11 @@ def build_cabin_overhead(frame,vehicle):
     camera_before=(tuple(camera.location),tuple(camera.rotation_euler),camera.data.lens,camera.data.shift_x,camera.data.shift_y)
     light_before={o.name:(tuple(v for row in o.matrix_world for v in row),o.data.energy,tuple(o.data.color))for o in bpy.context.scene.objects if o.type=='LIGHT'}
     header.hide_render=True
-    grey=common.mat(PREFIX+'grey curved housing',(.064,.065,.066),.32,.10)
-    grey.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.16
+    # R11 actual F410/F456 is conspicuously glossy/silver relative to the
+    # source's broad grey/brown plastic response. This is a bounded material
+    # correction, retaining the original two-view geometry and light rig.
+    grey=common.mat(PREFIX+'grey curved housing',(.075,.068,.060),.62,0.)
+    grey.node_tree.nodes.get('Principled BSDF').inputs['Coat Weight'].default_value=.025
     rim=common.mat(PREFIX+'thin dark housing seam',(.018,.019,.019),.36,.05)
     black=common.mat(PREFIX+'curved charcoal support',(.027,.024,.021),.45,.08)
     pad=common.mat(PREFIX+'narrow roof edge pad',(.055,.052,.048),.92)
@@ -190,6 +193,29 @@ def build_cabin_overhead(frame,vehicle):
         obj['revision']=REVISION
     objects[-1]['asset_derivation']='Front-edge coordinates derived from licensed E46 roof; original exterior and lining unchanged'
     objects[-1]['source_asset_license']='CC-BY-4.0'
+    # The source-derived interior roof is opaque fabric, not polished body
+    # paint. Low-contrast object-space variation supplies material texture
+    # without changing the original roof envelope, exposure or Fresnel glass.
+    lining_mat=lining.data.materials[0]
+    nodes,links=lining_mat.node_tree.nodes,lining_mat.node_tree.links
+    shader=nodes.get('Principled BSDF')
+    if shader is None:raise RuntimeError('Native lining Principled shader missing')
+    coords=nodes.new('ShaderNodeTexCoord');coords.name='R12 headliner local coordinates'
+    variation=nodes.new('ShaderNodeTexNoise');variation.name='R12 subtle fabric panel variation'
+    variation.inputs['Scale'].default_value=4.8
+    variation.inputs['Detail'].default_value=2.
+    links.new(coords.outputs['Generated'],variation.inputs['Vector'])
+    tones=nodes.new('ShaderNodeValToRGB');tones.name='R12 bounded warm charcoal fabric'
+    tones.color_ramp.elements[0].position=.18
+    tones.color_ramp.elements[0].color=(.060,.043,.029,1.)
+    tones.color_ramp.elements[1].position=.82
+    tones.color_ramp.elements[1].color=(.100,.077,.053,1.)
+    links.new(variation.outputs['Fac'],tones.inputs['Fac'])
+    links.new(tones.outputs['Color'],shader.inputs['Base Color'])
+    shader.inputs['Roughness'].default_value=.90
+    shader.inputs['Metallic'].default_value=0.
+    shader.inputs['Coat Weight'].default_value=0.
+    lining_mat['r12_scope']='S19/S21 interior fabric appearance only; original geometry and optical glass unchanged'
     bpy.context.view_layer.update();after=_geometry_hash(protected)
     if after!=before:raise RuntimeError('Cabin overhead changed protected roof/glass/seat/wheel/anchor geometry or transforms')
     camera_after=(tuple(camera.location),tuple(camera.rotation_euler),camera.data.lens,camera.data.shift_x,camera.data.shift_y)
@@ -205,6 +231,9 @@ def build_cabin_overhead(frame,vehicle):
         'protected_geometry_sha256_before':before,'protected_geometry_sha256_after':after,
         'source_glb_roof_glass_and_seat_wheel_unchanged':True,'contact_anchors_unchanged':True,
         'camera_and_lights_unchanged':True,'observed_frames':[410,411,456,457,466],
+        'r12_material_revision':{'housing_roughness':.62,'housing_metallic':0.,'housing_coat':.025,
+            'headliner':'bounded warm charcoal low-contrast native procedural fabric colour',
+            'new_image_textures':False,'scope':'S19/S21 only','acceptance':'PENDING_GITHUB_F410_F456'},
         'component_interpretation':'Rounded housing/lip/recess and curved mount observed; rear-view mirror identity inferred. Flat brown roof/visor area remains separate.',
         'current_optical_limits':['Highest apparent mount correspondence would triangulate above the real source roof; candidate mount stays inside physical envelope.',
           'S19 upper grey extent is partly title/flat-visor occluded and remains less constrained than the S21 rounded silhouette.',

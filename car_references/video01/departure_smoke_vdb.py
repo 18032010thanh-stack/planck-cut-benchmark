@@ -1,10 +1,9 @@
-"""World-anchored analytic VDB wake, replacing the rejected S23 atlas shader.
+"""World-anchored analytic VDB wake with birth-indexed R12 eddies.
 
-The exact existing two rear-tire histories are retained.  Density morphology
-is a declared new two-scale value-noise recipe, not a claimed 4D Noise bake.
-The R03 correction removes weak connecting density while preserving the
-existing billow cores. Camera, lights, vehicle, samples and voxel spacing stay
-fixed; one explicitly recorded S23 volume bounce allows bounded scattering.
+Original tire histories, native volume resources and portable sidecars are
+retained. Continuous swept capsules and absolute extinction erosion are
+replaced by finite age-driven eddies and coherent spatial air channels.
+Camera, shared lights, vehicle and render profile remain protected.
 """
 
 from __future__ import annotations
@@ -21,18 +20,13 @@ import tempfile
 import time
 
 from . import departure_smoke_refinement as history_source
+from . import departure_smoke_eddies as eddy_source
 
 
-VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R03_SEPARATED_BILLOWS'
+VERSION = 'V01_S23_ANALYTIC_SPARSE_VDB_R12_BIRTH_EDDIES'
 VOXEL_SIZE_M = .040
-DENSITY_GAIN = 4.6  # Retain R02 core gain; R03 carves unsupported inter-billow density.
-CLEAR_DENSITY_BELOW = 1e-4
-# Actual R07 fields at rho1.0/m contain7 lobes in F515 and16 in F530; their
-# .05/.5 supports instead formed the continuous blanket seen in the movie.
-# The largest density due solely to the old positive noise floor is only
-# .18*.86*4.6=.71208/m, so the clear threshold removes that floor completely.
-BILLOW_CLEAR_DENSITY_PER_M = 1.0
-BILLOW_PRESERVE_DENSITY_PER_M = 1.5
+DENSITY_GAIN = 3.2
+CLEAR_DENSITY_BELOW = 1e-4  # Only numerical storage cleanup, not morphology.
 S23_MINIMUM_VOLUME_BOUNCES = 1
 SMOKE_COLOR = (.94, .95, .96, 1.)
 MAX_DENSE_VOXELS = 12000000
@@ -40,9 +34,7 @@ CONVERTER_TIMEOUT_SECONDS = 180
 
 
 def _smooth(values):
-    import numpy as np
-    x = np.clip(values, 0., 1.)
-    return x*x*(3.-2.*x)
+    return eddy_source.smooth(values)
 
 
 def history_identity(state):
@@ -53,7 +45,7 @@ def history_identity(state):
 
 
 def field_state_from_history(state):
-    """Pure new density domain; tire centers and birth times are untouched."""
+    """Compact eddy domain; original tire birth poses remain immutable."""
     import numpy as np
     if state is None:
         return None
@@ -61,69 +53,42 @@ def field_state_from_history(state):
         'frame', 'reference_range', 'birth_frames', 'tire_tracks_world_m',
         'rear_contact_car_local_m', 'oldest_age_seconds', 'segments_per_track',
         'no_fixed_origin_drift_stream', 'preroll_inference')}
-    age = float(state['oldest_age_seconds'])
-    radius = .17+.48*math.sqrt(age)
-    centre = .14+.14*age
-    sigma = .13+.14*age
-    points = np.asarray(state['tire_tracks_world_m']).reshape(-1, 3)
-    low = np.r_[points[:, :2].min(axis=0)-radius-.12, 0.0]
-    high = np.r_[points[:, :2].max(axis=0)+radius+.12, centre+3.5*sigma]
+    for key in ('emission_birth_frames', 'emission_tire_tracks_world_m'):
+        if key in state:
+            result[key] = copy.deepcopy(state[key])
+    result['eddies'] = eddy_source.release_eddies(result)
+    low, high = eddy_source.bounded_support(result, VOXEL_SIZE_M)
     origin = np.floor(low/VOXEL_SIZE_M)*VOXEL_SIZE_M
     shape = np.ceil((high-origin)/VOXEL_SIZE_M).astype(int)+1
     if np.prod(shape) > MAX_DENSE_VOXELS:
         raise RuntimeError('S23 VDB field exceeded its bounded memory budget')
     result.update(recipe=VERSION, history_sha256=history_identity(state),
-                  voxel_size_m=VOXEL_SIZE_M, grid_origin_world_m=origin.tolist(),
-                  shape_xyz=shape.tolist(),
-                  grid_last_sample_world_m=(origin+(shape-1)*VOXEL_SIZE_M).tolist(),
-                  xy_bounds_world_m=[origin[:2].tolist(),
-                      (origin+(shape-1)*VOXEL_SIZE_M)[:2].tolist()],
-                  world_z_bounds_m=[float(origin[2]),
-                      float(origin[2]+(shape[2]-1)*VOXEL_SIZE_M)],
-                  density_profile={'radius': '.17+.48*sqrt(age_seconds)',
-                      'centre_height': '.14+.14*age_seconds',
-                      'vertical_sigma': '.13+.14*age_seconds',
-                      'history_combination': 'MAXIMUM, not additive overlaps',
-                      'purpose': 'Low spreading billows observed in F515 and F530; growth is inferred'},
-                  noise_recipe={'kind': 'Deterministic 3D quintic value noise; two scales',
-                      'coarse_scale_per_m': 1.25, 'fine_scale_per_m': 3.80,
-                      'coarse_weight': .68, 'fine_weight': .32,
-                      'density_modulation': '.18+.82*smoothstep(.30,.72,mix)',
-                      'world_drift_m_per_second': [.07, -.04, .09],
-                      'shader_4D_equivalence_claimed': False},
-                  density_topology_filter={
-                      'kind': 'Core-preserving smooth extinction gate after the world field',
-                      'clear_at_or_below_per_m': BILLOW_CLEAR_DENSITY_PER_M,
-                      'unchanged_at_or_above_per_m': BILLOW_PRESERVE_DENSITY_PER_M,
-                      'noise_floor_only_upper_bound_per_m': .18*.86*DENSITY_GAIN,
-                      'purpose': 'Source-visible road gaps and separated billows; no camera-space mask'},
-                  status='CANDIDATE_PENDING_NATIVE_VDB_IMPORT_PACKING_IMAGE_AND_MOTION')
+        voxel_size_m=VOXEL_SIZE_M, grid_origin_world_m=origin.tolist(),
+        shape_xyz=shape.tolist(),
+        grid_last_sample_world_m=(origin+(shape-1)*VOXEL_SIZE_M).tolist(),
+        xy_bounds_world_m=[origin[:2].tolist(), (origin+(shape-1)*VOXEL_SIZE_M)[:2].tolist()],
+        world_z_bounds_m=[float(origin[2]), float(origin[2]+(shape[2]-1)*VOXEL_SIZE_M)],
+        density_profile={
+            'kind': 'Finite birth-indexed anisotropic eddies with compact smooth support',
+            'history_combination': 'MAXIMUM, not additive overlaps',
+            'release_interval_frames': eddy_source.RELEASE_INTERVAL_FRAMES,
+            'stable_birth_samples': 'Original unsimplified history, no future samples',
+            'continuous_capsule_support_removed': True,
+            'age_growth_advection_and_fade': True},
+        noise_recipe={
+            'kind': 'Coherent world 3D air channels plus finer boundary structure',
+            'coarse_scale_per_m': 1.15, 'fine_scale_per_m': 3.80,
+            'coarse_weight': .76, 'fine_weight': .24,
+            'density_modulation': 'smoothstep(.36,.68,mix); zero floor',
+            'world_drift_m_per_second': [.13, -.035, .07],
+            'shader_4D_equivalence_claimed': False},
+        density_topology_filter={
+            'kind': 'Spatial air channels inside finite soft eddies, independent of density gain',
+            'absolute_density_gate_removed': True,
+            'positive_noise_floor_removed': True,
+            'camera_space_mask_used': False},
+        status='CANDIDATE_PENDING_NATIVE_R12_IMAGE_AND_CONTINUOUS_MOTION')
     return result
-
-
-def _xy_envelope(x, y, state):
-    import numpy as np
-    x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float))
-    density = np.zeros_like(x)
-    centre = np.zeros_like(x)
-    sigma = np.full_like(x, .13)
-    births = state['birth_frames']
-    for track in state['tire_tracks_world_m']:
-        for i, (a, b) in enumerate(zip(track, track[1:])):
-            dx, dy = b[0]-a[0], b[1]-a[1]
-            length2 = dx*dx+dy*dy
-            u = np.clip(((x-a[0])*dx+(y-a[1])*dy)/length2, 0., 1.) if length2 > 1e-12 else np.zeros_like(x)
-            age = np.maximum(0., (state['frame']-(births[i]+u*(births[i+1]-births[i])))/24.)
-            radius = .17+.48*np.sqrt(age)
-            r2 = (x-a[0]-u*dx)**2+(y-a[1]-u*dy)**2
-            radial = np.clip(1.-r2/(radius*radius), 0., 1.)**1.5
-            weight = _smooth(age/.075)*_smooth((1.95-age)/.55)
-            candidate = weight*(.86-.19*np.minimum(age/1.65, 1.))*radial
-            chosen = candidate > density
-            density = np.where(chosen, candidate, density)
-            centre = np.where(chosen, .14+.14*age, centre)
-            sigma = np.where(chosen, .13+.14*age, sigma)
-    return density, centre, sigma
 
 
 def _hash_corner(x, y, z, seed):
@@ -154,82 +119,78 @@ def _value_noise(x, y, z, scale, seed):
 
 
 def _modulation(x, y, z, state):
+    # One coherent world field is shared by all eddies, so overlapping births
+    # cannot fill each other's air channels. No threshold of density is used.
     elapsed = (state['frame']-500)/24.
-    x, y, z = x+.07*elapsed, y-.04*elapsed, z+.09*elapsed
-    mix = .68*_value_noise(x, y, z, 1.25, 10723)+.32*_value_noise(x, y, z, 3.8, 64891)
-    return .18+.82*_smooth((mix-.30)/.42)
-
-
-def _separate_billow_density(values):
-    """Remove connecting wings; dense source-field cores remain exactly equal."""
-    weight=_smooth((values-BILLOW_CLEAR_DENSITY_PER_M)/
-                   (BILLOW_PRESERVE_DENSITY_PER_M-BILLOW_CLEAR_DENSITY_PER_M))
-    return values*weight
+    x, y, z = x-.13*elapsed, y+.035*elapsed, z-.07*elapsed
+    mix = .76*_value_noise(x, y, z, 1.15, 10723)+.24*_value_noise(x, y, z, 3.8, 64891)
+    return _smooth((mix-.36)/.32)
 
 
 def density_at_points(points, state, gain=None):
-    """Pure analytic density probe, including the declared new noise."""
+    """Pure analytic probe of the same finite field used in the VDB bake."""
     import numpy as np
     v = np.asarray(points, dtype=float)
     if state is None:
         return np.zeros(v.shape[:-1])
-    density, centre, sigma = _xy_envelope(v[..., 0], v[..., 1], state)
+    support = eddy_source.support_at_points(v, state['eddies'])
     ground = _smooth((v[..., 2]-.006)/.054)
-    result = density*np.exp(-.5*((v[..., 2]-centre)/sigma)**2)*ground
-    result *= _modulation(v[..., 0], v[..., 1], v[..., 2], state)
+    result = support*ground*_modulation(v[..., 0], v[..., 1], v[..., 2], state)
     result *= DENSITY_GAIN if gain is None else float(gain)
-    result = _separate_billow_density(result)
     lo = np.asarray(state['grid_origin_world_m']); hi = np.asarray(state['grid_last_sample_world_m'])
     return np.where(np.all((v >= lo) & (v <= hi), axis=-1), result, 0.)
 
 
 def bake_density(state, gain=None):
-    """One scalar XYZ field; noise evaluated once per active voxel, not per ray."""
+    """Bake bounded local eddy supports, then evaluate noise at active voxels."""
     import numpy as np
     started = time.perf_counter()
     gain = DENSITY_GAIN if gain is None else float(gain)
     shape = tuple(state['shape_xyz']); origin = np.asarray(state['grid_origin_world_m'])
-    xs = origin[0]+np.arange(shape[0])*VOXEL_SIZE_M
-    ys = origin[1]+np.arange(shape[1])*VOXEL_SIZE_M
-    x, y = np.meshgrid(xs, ys, indexing='ij')
-    peak, centre, sigma = _xy_envelope(x, y, state)
-    active_xy = peak > 0.
-    ax, ay = x[active_xy], y[active_xy]
-    ap, ac, az = peak[active_xy], centre[active_xy], sigma[active_xy]
-    density = np.zeros(shape, dtype=np.float32)
-    for k in range(shape[2]):
-        z = origin[2]+k*VOXEL_SIZE_M
-        ground = float(_smooth((z-.006)/.054))
-        if ground == 0.:
+    support = np.zeros(shape, dtype=np.float32)
+    # Evaluate each cloud only inside its small conservative AABB. A single
+    # full-domain scan per cloud would waste time along the long departure.
+    for eddy in state['eddies']:
+        if eddy['amplitude'] <= 0.:
             continue
-        values = gain*ap*np.exp(-.5*((z-ac)/az)**2)*ground*_modulation(ax, ay, z, state)
-        values = _separate_billow_density(values)
-        values[values < CLEAR_DENSITY_BELOW] = 0.
-        density[:, :, k][active_xy] = values.astype(np.float32)
+        low, high = eddy_source.bounded_support({'eddies': [eddy]}, VOXEL_SIZE_M)
+        first = np.maximum(0, np.floor((low-origin)/VOXEL_SIZE_M).astype(int))
+        last = np.minimum(shape, np.ceil((high-origin)/VOXEL_SIZE_M).astype(int)+1)
+        if np.any(last <= first):
+            continue
+        axes = [origin[i]+np.arange(first[i], last[i])*VOXEL_SIZE_M for i in range(3)]
+        xyz = np.stack(np.meshgrid(*axes, indexing='ij'), axis=-1)
+        local = eddy_source.support_at_points(xyz, [eddy]).astype(np.float32)
+        slices = tuple(slice(int(a), int(b)) for a, b in zip(first, last))
+        np.maximum(support[slices], local, out=support[slices])
+    active = np.nonzero(support > 0.)
+    xyz = [origin[i]+active[i]*VOXEL_SIZE_M for i in range(3)]
+    values = support[active].astype(float)*gain
+    values *= _smooth((xyz[2]-.006)/.054)*_modulation(*xyz, state)
+    values[values < CLEAR_DENSITY_BELOW] = 0.
+    density = np.zeros(shape, dtype=np.float32)
+    density[active] = values.astype(np.float32)
     if not np.isfinite(density).all() or not np.any(density > 0):
         raise RuntimeError('S23 analytic VDB bake is empty or non-finite')
-    active = density > 0
+    positive = density > 0
     proof = {'recipe': VERSION, 'frame_zero_based': int(state['frame']),
-             'history_sha256': state['history_sha256'], 'shape_xyz': list(shape),
-             'grid_origin_world_m': origin.tolist(), 'voxel_size_m': VOXEL_SIZE_M,
-             'field_xyz_sha256': hashlib.sha256(density.tobytes()).hexdigest(),
-             'axis_order': 'array[i,j,k] maps to VDB index(i,j,k) and native world XYZ',
-             'density_gain': gain, 'peak_density_per_m': float(density.max()),
-             'density_volume_integral_m2': float(density.astype(float).sum()*VOXEL_SIZE_M**3),
-             'dense_voxels': int(density.size), 'active_voxels': int(active.sum()),
-             'active_fraction': float(active.mean()), 'dense_bytes': int(density.nbytes),
-             'clear_below_per_m': CLEAR_DENSITY_BELOW,
-             'density_topology_filter': copy.deepcopy(state['density_topology_filter']),
-             'density_calibration': {
-                 'basis': 'R02 core gain retained; R03 topology filter evaluated against dense-billow and clear-road rays. Source alpha is not measurable from one composite.',
-                 'witness_pixels_720': [[300, 1050], [500, 1200], [600, 1050]],
-                 'historical_R02_unscaled_analytic_tau_before_filter': [.525188, .169292, .336732],
-                 'historical_R02_inferred_median_tau_target': 1.55,
-                 'historical_tau_not_claimed_for_R03': True,
-                 'fixed_global_gain': DENSITY_GAIN,
-                 'production_field_camera_dependent': False},
-             'bake_seconds': round(time.perf_counter()-started, 4),
-             'source_pixels_used': False, 'simulation_or_previous_frame_needed': False}
+        'history_sha256': state['history_sha256'], 'shape_xyz': list(shape),
+        'grid_origin_world_m': origin.tolist(), 'voxel_size_m': VOXEL_SIZE_M,
+        'field_xyz_sha256': hashlib.sha256(density.tobytes()).hexdigest(),
+        'axis_order': 'array[i,j,k] maps to VDB index(i,j,k) and native world XYZ',
+        'density_gain': gain, 'peak_density_per_m': float(density.max()),
+        'density_volume_integral_m2': float(density.astype(float).sum()*VOXEL_SIZE_M**3),
+        'dense_voxels': int(density.size), 'active_voxels': int(positive.sum()),
+        'active_fraction': float(positive.mean()), 'dense_bytes': int(density.nbytes),
+        'eddy_count': len(state['eddies']), 'clear_below_per_m': CLEAR_DENSITY_BELOW,
+        'density_topology_filter': copy.deepcopy(state['density_topology_filter']),
+        'density_calibration': {
+            'basis': 'R12 structural candidate: soft finite birth eddies with coherent air channels. No source alpha or visual match claimed from numeric probes.',
+            'fixed_global_gain': DENSITY_GAIN,
+            'production_field_camera_dependent': False,
+            'native_canary_frames': [515, 522, 530]},
+        'bake_seconds': round(time.perf_counter()-started, 4),
+        'source_pixels_used': False, 'simulation_or_previous_frame_needed': False}
     return density, proof
 
 

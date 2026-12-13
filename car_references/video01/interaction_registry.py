@@ -73,9 +73,12 @@ SHOT_RULES={
 
 ALIASES={'seat_driver':'driver_seat','seat_passenger':'passenger_seat',
          'steering_center':'steering_wheel','door_window_driver':'driver_window'}
+# Match crash_debris.POSES and its native visibility rule (first key onward).
+# R11 retained the foreground wheel through622 and moved the hood entry to587;
+# neither event may be truncated by the older metadata intervals.
 DEBRIS_RANGES={'door_panel':(564,622),'plate':(568,622),
-               'wheel_airborne':(574,622),'wheel_foreground':(578,590),
-               'front_assembly':(590,622)}
+               'wheel_airborne':(574,622),'wheel_foreground':(578,622),
+               'front_assembly':(587,622)}
 GROUND_GUIDES={'front_bumper_owner_path','photo_crouch','repair_kneel','wheel_ground_contact',
                'wheel_work_bend','graduation_stand','beach_sit','seller_stand',
                'seller_reaction_stand','owner_s10_right_foot_bottom','admire_stand'}
@@ -105,7 +108,7 @@ ROLE={
  'wheel_work_bend':'Visible late shoe sole guide241–246; earlier supporting foot is not established.',
  'graduation_stand':'Inferred ground landing/shadow guide. Do not pin airborne graduation feet to it.',
  'beach_sit':'Ground seated-root candidate; body width and elbow reach remain unverified.',
- 'rear_panel_touch':'Legacy rear-panel candidate currently too close to centreline; do not bind a final hand yet.',
+ 'rear_panel_touch':'Outer rear-quarter contact target; use the exact native surface receipt when present. Legacy coordinates and final hand contact remain unapproved.',
  'seller_stand':'Owner foot/root guide on sidewalk outside driver door; preserved across departure.',
  'seller_cash':'Owner cash grip alias; physical strapped bundle remains with owner, never buyer.',
  'seller_head_top':'S20 inferred head top at1.76m above sidewalk; not a measured universal character height.',

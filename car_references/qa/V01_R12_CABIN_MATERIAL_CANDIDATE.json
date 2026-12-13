@@ -1,0 +1,38 @@
+{
+  "revision": "R12_CABIN_MATERIAL_CANDIDATE",
+  "status": "CANDIDATE_PENDING_GITHUB",
+  "scope_frames": [
+    [
+      393,
+      422
+    ],
+    [
+      456,
+      474
+    ]
+  ],
+  "reference_evidence": [
+    "R11 comparison board02 same-frame410/456",
+    "reference video16.5s and19.565s"
+  ],
+  "root_cause": "Visible new housing has polished silver highlight absent in reference; source-derived roof lining is near-uniform cold charcoal",
+  "changes": [
+    "housing roughness0.62 metallic0 coat0.025",
+    "subtle warm charcoal native roof-fabric colour"
+  ],
+  "preserved": [
+    "all housing/roof source vertex coordinates",
+    "seat/wheel/contact anchors",
+    "camera",
+    "world",
+    "physical lights",
+    "exposure",
+    "thin-sheet Fresnel glass"
+  ],
+  "canaries": [
+    410,
+    456
+  ],
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false
+}

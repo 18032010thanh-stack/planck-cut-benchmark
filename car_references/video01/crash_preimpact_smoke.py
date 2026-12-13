@@ -4,8 +4,9 @@ R07's finite stream stayed far left and at low optical depth. The reference
 instead shows a broad white veil crossing the seller's lower body, then
 drifting upward/right before impact. This is one bounded reconstruction of
 that observed action, not a claim about the author's original effect setup.
-All source pixels stay outside Blender. The world field uses two soft lobes,
-one medium, deterministic time and one broad scatter-only fill. It replaces
+All source pixels stay outside Blender. The R12 world field uses overlapping
+soft eddies, advected coarse/fine noise, deterministic time and one broad
+scatter-only fill. It replaces
 the legacy pre-impact puffs, preserving the post560 dust, flash and debris.
 """
 from __future__ import annotations
@@ -14,7 +15,7 @@ import hashlib
 import math
 from pathlib import Path
 
-VERSION = 'V01_S24_PREIMPACT_WORLD_HAZE_R01'
+VERSION = 'V01_S24_PREIMPACT_WORLD_HAZE_R12_ADVECTED_EDDIES'
 KEYS = (
     # frame, world x, world y, world z, sigma x/y/z, peak extinction /m
     (534, 1.70, -1.25, .60, .82, .85, .58, .50),
@@ -39,6 +40,7 @@ def smoke_state(frame, reaction=(2.1, -.3, .14)):
     shift = [float(reaction[i])-v for i, v in enumerate((2.1, -.3, .14))]
     x, y, z, sx, sy, sz, peak = values
     center = [x+shift[0], y+shift[1], z+shift[2]]
+    elapsed = (float(frame)-534.)/24.
     return {
         'frame': float(frame), 'reaction_world': list(reaction),
         'bounds_world_m': [[v+s for v, s in zip(p, shift)] for p in BOUNDS],
@@ -46,10 +48,18 @@ def smoke_state(frame, reaction=(2.1, -.3, .14)):
             {'center_world_m': center, 'sigma_m': [sx, sy, sz], 'peak_per_m': peak},
             {'center_world_m': [center[0]+.16, center[1]-.62, .35+shift[2]],
              'sigma_m': [1.20, .68, .45], 'peak_per_m': peak*.46},
+            {'center_world_m': [center[0]-.48, center[1]+.10, center[2]+.18],
+             'sigma_m': [.52, .65, .40], 'peak_per_m': peak*.82},
+            {'center_world_m': [center[0]+.56, center[1]-.28, center[2]-.12],
+             'sigma_m': [.67, .54, .37], 'peak_per_m': peak*.72},
         ],
         'combination': 'MAXIMUM_NOT_SUM',
-        'noise_scale_per_m': 1.45, 'noise_w': (float(frame)-534)*.018,
-        'noise_density_range': [.72, 1.12],
+        'noise_scale_per_m': .85, 'noise_w': 12.5+elapsed*.08,
+        'noise_fine_scale_per_m': 3.1,
+        'noise_drift_world_m': [.20*elapsed, -.05*elapsed, .16*elapsed],
+        'noise_density_range': [.10, 1.55],
+        'coarse_noise_weight': .80, 'fine_noise_weight': .20,
+        'morphology': 'Advected irregular density inside four soft world-depth eddies',
         'height_full_clear_m': [1.10+shift[2], 2.00+shift[2]],
         'scatter_light_world_m': [1.0+shift[0], -1.95+shift[1], 3.40+shift[2]],
         'scatter_target_world_m': [2.15+shift[0], -.95+shift[1], .85+shift[2]],
@@ -122,8 +132,22 @@ def _make_medium(state):
     noise.inputs['Detail'].default_value = 2.2
     noise.inputs['Roughness'].default_value = .55
     noise.inputs['W'].default_value = state['noise_w']
-    links.new(position.outputs['Position'], noise.inputs['Vector'])
-    factor = _range(nodes, links, noise.outputs['Fac'], .2, .8, .72, 1.12, smooth=False)
+    advect = nodes.new('ShaderNodeVectorMath')
+    advect.operation = 'SUBTRACT'
+    links.new(position.outputs['Position'], advect.inputs[0])
+    advect.inputs[1].default_value = state['noise_drift_world_m']
+    links.new(advect.outputs['Vector'], noise.inputs['Vector'])
+    fine = nodes.new('ShaderNodeTexNoise')
+    fine.noise_dimensions = '4D'
+    fine.inputs['Scale'].default_value = state['noise_fine_scale_per_m']
+    fine.inputs['Detail'].default_value = 2.
+    fine.inputs['Roughness'].default_value = .6
+    fine.inputs['W'].default_value = state['noise_w']+4.73
+    links.new(advect.outputs['Vector'], fine.inputs['Vector'])
+    coarse_weighted = _math(nodes, links, 'MULTIPLY', noise.outputs['Fac'], state['coarse_noise_weight'])
+    fine_weighted = _math(nodes, links, 'MULTIPLY', fine.outputs['Fac'], state['fine_noise_weight'])
+    mixed = _math(nodes, links, 'ADD', coarse_weighted, fine_weighted)
+    factor = _range(nodes, links, mixed, .30, .70, *state['noise_density_range'])
     density = _math(nodes, links, 'MULTIPLY', density, factor)
     links.new(density, volume.inputs['Density'])
     links.new(volume.outputs['Volume'], out.inputs['Volume'])
@@ -197,6 +221,6 @@ def refine_preimpact_smoke(camera, frame, reaction):
         'actor_depth': 'World medium lies both before and across the future actor; it is not a backdrop behind the body.',
         'post560_dust_flash_and_debris_unchanged': True,
         'source_pixels_used': False, 'simulation_state_required': False,
-        'construction_inference': 'Two moving Gaussian lobes in one true volume; separate volume-only illumination is inferred from the observed pale foreground veil.',
+        'construction_inference': 'Four moving Gaussian eddies with advected multiscale variation in one true volume; separate volume-only illumination retained from R11. Morphology is a candidate, not recovered author settings.',
         'visual_pass': False, 'motion_pass': False,
     }

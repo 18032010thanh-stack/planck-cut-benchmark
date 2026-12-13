@@ -749,6 +749,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==15 or shot in {19,20,21,22,23,24}:
         from .day_light_refinement import refine_day_light
         receipt['day_light_refinement']=refine_day_light(shot,frame)
+    if shot==15:
+        from .location_campus import refine_campus_appearance
+        receipt['campus_appearance']=refine_campus_appearance(frame)
     if shot in {9,10}:
         from .mall_lighting_refinement import refine_mall_lighting
         receipt['mall_lighting_refinement']=refine_mall_lighting(shot)

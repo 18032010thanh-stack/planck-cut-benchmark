@@ -1,0 +1,141 @@
+{
+  "schema": "V01_R12A_INTEGRATION_PREFLIGHT",
+  "stage": "V01_ENVIRONMENT_NOT_PASSED",
+  "parent_sha": "227ec2f9aa7064697d82bb8ba1a3426732305d1d",
+  "changes": {
+    "S15": "one-world sun visible halo and bounded warm ambient",
+    "S18_S19_transition": "only foreground upper_middle_wave smooth curl, same IDs UVs holds and motion",
+    "S19_S21": "matte overhead housing and bounded warm fabric appearance",
+    "S23": "birth-indexed finite world eddies replace capsules and density clipping",
+    "S24_preimpact": "four soft eddies and advected variations",
+    "S24_registry": "active intervals corrected to actual debris source"
+  },
+  "risk_frames": [
+    279,
+    285,
+    290,
+    390,
+    410,
+    456,
+    515,
+    522,
+    530,
+    534,
+    546,
+    558
+  ],
+  "render": {
+    "request_id": "v01_env_r12a_smoke_campus_curl_cabin_canary",
+    "stage": "env_canary",
+    "frames": [
+      279,
+      285,
+      290,
+      390,
+      410,
+      456,
+      515,
+      522,
+      530,
+      534,
+      546,
+      558
+    ],
+    "frame_count": 623,
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "max_parallel": 8,
+    "threads": 4,
+    "chunk_size": 2,
+    "save_blend": true,
+    "render_timeout_minutes": 30,
+    "chunks": [
+      {
+        "frames": [
+          279,
+          285
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          290,
+          390
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          410,
+          456
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          515,
+          522
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          530,
+          534
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      },
+      {
+        "frames": [
+          546,
+          558
+        ],
+        "timeout_minutes": 30,
+        "frame_reservation_seconds": [
+          550,
+          550
+        ]
+      }
+    ],
+    "asset_manifest": "car_references/assets/manifest.json"
+  },
+  "protected": [
+    "vehicle dimensions and geometry",
+    "R11 shared city daylight",
+    "phone native capture",
+    "SOLD and title Cryptomatte",
+    "VDB sidecar handling",
+    "transition timeline",
+    "source reference not used in textures"
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "new_actor_production": false,
+  "v02_started": false,
+  "pending": [
+    "Native images and continuous scoped motion",
+    "S08 correction runs separately when ready",
+    "Complete V01 environment and 3 QA rounds"
+  ]
+}

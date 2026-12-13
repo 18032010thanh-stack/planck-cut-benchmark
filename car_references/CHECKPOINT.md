@@ -185,3 +185,8 @@ Both environment MP4s, both final MP4s, synchronized final comparisons, large pa
 Remote branch head remains `63856e4cb6cdb0300d149caf0297a987094b41bc`. Run `49163408282` is completed/success, not waiting for dispatch. Its 19 stills are technical/limited image evidence only; V01 environment is NOT PASSED, V02 and final actors are deferred by the required production order. The detailed R12 handoff spec, 24-shot gates, execution/QA and A/A+B contracts are now retained under `car_references/spec/r12/`. Their status is proposal/candidate, never inherited PASS.
 
 Root integration coordinates disjoint camera/world, smoke and campus work. Preserve R11 physical daylight, original vehicle geometry, phone capture and money-axis/occlusion fixes, immutable plans and VDB sidecars. Public repository excludes supplied reference MP4, soundtrack and comparison images containing reference. Source hashes and retrieval scope are recorded separately. See `qa/V01_R12_TAKEOVER.json` and `qa/V01_R12_SHOT_STATUS.json`.
+
+
+## R12A — integrated candidate frozen for GitHub canary
+
+A bounded 12-frame 720×1280 Cycles32 canary covers S15 campus, S18 curl, S19/S21 cabin, S23 smoke and S24 preimpact. Source changes and explicit non-PASS status are recorded in `qa/V01_R12A_INTEGRATION_PREFLIGHT.json`. Six two-frame chunks use up to eight free standard Ubuntu runners. S08 camera/road work is independent and will follow when ready; it is excluded from this candidate. V01 remains NOT PASSED, no V02 environment or final actor work has begun.

@@ -421,3 +421,225 @@ def build_campus():
     bpy.context.scene['campus_diagnostics_json'] = json.dumps(record, sort_keys=True)
     return {'ground_z': 0, 'graduation_stand': actor,
             'campus_diagnostics': record}
+
+
+CAMPUS_APPEARANCE_REVISION = 'V01_S15_CAMPUS_APPEARANCE_R12A'
+
+
+def campus_appearance_profile(frame):
+    """Bounded S15 appearance candidate; numeric data is not a visual pass.
+
+    R10 keeps the physical key but leaves an unrelated day-world camera sky
+    visible. Its shaded cream facades and road also receive a cool, weak
+    non-solar environment. This profile corrects those two independent
+    causes without changing the fixed key, geometry, paint or exposure.
+    """
+    if (isinstance(frame, bool) or not math.isfinite(float(frame)) or
+            int(frame) != float(frame) or not 279 <= int(frame) <= 290):
+        raise ValueError('Campus appearance is restricted to reference frames279--290')
+    from .day_light_refinement import CAMPUS_SOURCE_DIRECTION
+    return {
+        'revision': CAMPUS_APPEARANCE_REVISION,
+        'frame': int(frame),
+        'source_direction': list(_unit(CAMPUS_SOURCE_DIRECTION)),
+        'ambient_gain': 1.9,
+        'ambient_tint': [1.30, 1.0, .64],
+        'camera_background_strength': 1.0,
+        'clear_sky_palette': [
+            [0.0, [.50, .48, .33]],
+            [.15, [.24, .33, .30]],
+            [.35, [.075, .145, .170]],
+            [.65, [.052, .105, .130]],
+            [1.0, [.038, .077, .095]],
+        ],
+        'cloud_color': [.72, .68, .49],
+        'cloud_rotation_z': 1.25,
+        'cloud_vertical_scale': .72,
+        'solar_halo_power': 26.0,
+        'solar_halo_color': [2.4, 1.6, .45],
+        'solar_core_power': 420.0,
+        'solar_core_color': [6.0, 4.2, 1.2],
+        'status': 'CANDIDATE_PENDING_NATIVE_279_285_290_AND_CONTINUOUS_279_290',
+    }
+
+
+def refine_campus_appearance(frame):
+    """Apply after refine_day_light for S15; retain one physical world sun.
+
+    The camera branch uses world direction, licensed HDR cloud structure,
+    and a soft halo centred on the same fixed physical SUN. No camera-facing
+    plate, reference texture, extra light, surface recolor or exposure is used.
+    The warm bounded ambient acts only on the solar-free physical branch.
+    """
+    import bpy
+    import hashlib
+    from pathlib import Path
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view
+
+    profile = campus_appearance_profile(frame)
+    scene = bpy.context.scene
+    world = scene.world
+    if not world or not world.use_nodes or world.name != 'Car reference world':
+        raise RuntimeError('S15 appearance requires the existing native day world')
+    nodes, links = world.node_tree.nodes, world.node_tree.links
+    physical = nodes.get('Day physical lighting without duplicated solar regions')
+    ambient = nodes.get('Day physical bounded ambient sky')
+    split = nodes.get('Day physical sky versus unchanged camera sky')
+    if not physical or not ambient or not split or not scene.camera:
+        raise RuntimeError('S15 appearance must run after the one-key daylight helper')
+    if nodes.get('S15 bounded warm non-solar environment'):
+        raise RuntimeError('S15 appearance was already applied')
+    if (len(physical.inputs['Color'].links) != 1 or
+            physical.inputs['Color'].links[0].from_node != ambient):
+        raise RuntimeError('S15 physical branch differs from the reviewed campus baseline')
+    camera_links = list(split.inputs[2].links)
+    if len(camera_links) != 1 or camera_links[0].from_node.type != 'BACKGROUND':
+        raise RuntimeError('S15 original camera-background branch is missing')
+    camera_bg = camera_links[0].from_node
+    environments = [n for n in nodes if n.type == 'TEX_ENVIRONMENT' and n.image]
+    if len(environments) != 1:
+        raise RuntimeError('S15 expected the one existing licensed cloud source')
+    source_image = environments[0].image
+    suns = [o for o in scene.objects if o.type == 'LIGHT' and o.data.type == 'SUN']
+    if len(suns) != 1:
+        raise RuntimeError('S15 appearance retains exactly one native SUN')
+    sun, camera = suns[0], scene.camera
+    bpy.context.view_layer.update()
+    source = -(sun.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized()
+    if (source-Vector(profile['source_direction'])).length > 1e-6:
+        raise RuntimeError('S15 camera halo and physical key must share a world direction')
+    camera_before = (tuple(v for row in camera.matrix_world for v in row),
+                     camera.data.lens, camera.data.shift_x, camera.data.shift_y)
+    sun_before = (tuple(v for row in sun.matrix_world for v in row),
+                  sun.data.energy, tuple(sun.data.color), sun.data.angle)
+    view_before = (scene.view_settings.exposure, scene.view_settings.view_transform,
+                   scene.view_settings.look, scene.view_settings.gamma)
+    objects_before = set(scene.objects)
+
+    balance = nodes.new('ShaderNodeMixRGB')
+    balance.name = 'S15 bounded warm non-solar environment'
+    balance.blend_type = 'MULTIPLY'
+    balance.inputs[0].default_value = 1.
+    balance.inputs[2].default_value = (
+        *(profile['ambient_gain']*v for v in profile['ambient_tint']), 1.)
+    links.new(ambient.outputs['Color'], balance.inputs[1])
+    links.new(balance.outputs['Color'], physical.inputs['Color'])
+
+    coords = nodes.new('ShaderNodeTexCoord')
+    coords.name = 'S15 fixed-world sky coordinates'
+    direction = nodes.new('ShaderNodeVectorMath')
+    direction.name = 'S15 unit environment direction'
+    direction.operation = 'NORMALIZE'
+    links.new(coords.outputs['Generated'], direction.inputs[0])
+    altitude = nodes.new('ShaderNodeSeparateXYZ')
+    links.new(direction.outputs['Vector'], altitude.inputs[0])
+    clear = nodes.new('ShaderNodeValToRGB')
+    clear.name = 'S15 observed teal clear atmosphere'
+    ramp = clear.color_ramp
+    ramp.interpolation = 'LINEAR'
+    for element in list(ramp.elements)[1:]:
+        ramp.elements.remove(element)
+    values = profile['clear_sky_palette']
+    ramp.elements[0].position = values[0][0]
+    ramp.elements[0].color = (*values[0][1], 1.)
+    for position, color in values[1:]:
+        ramp.elements.new(position).color = (*color, 1.)
+    links.new(altitude.outputs['Z'], clear.inputs[0])
+
+    mapping = nodes.new('ShaderNodeMapping')
+    mapping.name = 'S15 licensed cloud direction without camera anchoring'
+    mapping.inputs['Rotation'].default_value.z = profile['cloud_rotation_z']
+    mapping.inputs['Scale'].default_value = (1., 1., profile['cloud_vertical_scale'])
+    links.new(direction.outputs['Vector'], mapping.inputs['Vector'])
+    cloud_env = nodes.new('ShaderNodeTexEnvironment')
+    cloud_env.name = 'S15 existing licensed cloud image'
+    cloud_env.image = source_image
+    links.new(mapping.outputs['Vector'], cloud_env.inputs['Vector'])
+    cap = nodes.new('ShaderNodeVectorMath')
+    cap.name = 'S15 exclude photographed solar peak from visible cloud mask'
+    cap.operation = 'MINIMUM'
+    cap.inputs[1].default_value = (1.2, 1.2, 1.2)
+    links.new(cloud_env.outputs['Color'], cap.inputs[0])
+    hsv = nodes.new('ShaderNodeSeparateColor')
+    hsv.mode = 'HSV'
+    links.new(cap.outputs['Vector'], hsv.inputs[0])
+    mask = nodes.new('ShaderNodeMapRange')
+    mask.name = 'S15 licensed low-saturation cloud coverage'
+    mask.clamp = True
+    mask.interpolation_type = 'SMOOTHSTEP'
+    mask.inputs['From Min'].default_value = .18
+    mask.inputs['From Max'].default_value = .52
+    mask.inputs['To Min'].default_value = .76
+    mask.inputs['To Max'].default_value = 0.
+    links.new(hsv.outputs[1], mask.inputs['Value'])
+    cloud_mix = nodes.new('ShaderNodeMixRGB')
+    cloud_mix.name = 'S15 sunlit cream clouds over clear atmosphere'
+    cloud_mix.inputs[2].default_value = (*profile['cloud_color'], 1.)
+    links.new(mask.outputs['Result'], cloud_mix.inputs[0])
+    links.new(clear.outputs['Color'], cloud_mix.inputs[1])
+
+    dot = nodes.new('ShaderNodeVectorMath')
+    dot.operation = 'DOT_PRODUCT'
+    dot.inputs[1].default_value = source
+    links.new(direction.outputs['Vector'], dot.inputs[0])
+    positive = nodes.new('ShaderNodeMath')
+    positive.operation = 'MAXIMUM'
+    positive.inputs[1].default_value = 0.
+    links.new(dot.outputs['Value'], positive.inputs[0])
+    color_source = cloud_mix.outputs['Color']
+    for label, exponent, color in [
+            ('halo', profile['solar_halo_power'], profile['solar_halo_color']),
+            ('soft core', profile['solar_core_power'], profile['solar_core_color'])]:
+        power = nodes.new('ShaderNodeMath')
+        power.name = 'S15 world sun '+label+' falloff'
+        power.operation = 'POWER'
+        power.inputs[1].default_value = exponent
+        links.new(positive.outputs[0], power.inputs[0])
+        glow = nodes.new('ShaderNodeMixRGB')
+        glow.name = 'S15 same-key visible '+label
+        glow.blend_type = 'ADD'
+        glow.inputs[2].default_value = (*color, 1.)
+        links.new(power.outputs[0], glow.inputs[0])
+        links.new(color_source, glow.inputs[1])
+        color_source = glow.outputs['Color']
+    links.new(color_source, camera_bg.inputs['Color'])
+    camera_bg.inputs['Strength'].default_value = profile['camera_background_strength']
+
+    if (set(scene.objects) != objects_before or
+            camera_before != (tuple(v for row in camera.matrix_world for v in row),
+                              camera.data.lens, camera.data.shift_x, camera.data.shift_y) or
+            sun_before != (tuple(v for row in sun.matrix_world for v in row),
+                           sun.data.energy, tuple(sun.data.color), sun.data.angle) or
+            view_before != (scene.view_settings.exposure, scene.view_settings.view_transform,
+                            scene.view_settings.look, scene.view_settings.gamma)):
+        raise RuntimeError('S15 appearance modified a protected camera/light/exposure/object')
+    projected = world_to_camera_view(scene, camera, camera.location+source*10000.)
+    receipt = {
+        'schema': CAMPUS_APPEARANCE_REVISION,
+        'module_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'applied': True,
+        'profile': profile,
+        'projected_sun_centre_px_1080': [projected.x*1080., (1-projected.y)*1920.],
+        'same_key_direction_for_physical_and_camera_sun': True,
+        'key_energy_color_direction_softness_preserved': True,
+        'camera_car_geometry_materials_and_exposure_preserved': True,
+        'physical_environment_solar_cap_retained': True,
+        'reference_pixels_or_ai_used': False,
+        'new_image_resources': 0,
+        'cloud_source_image': source_image.name,
+        'reference_frames_inspected': list(range(279, 291)),
+        'source_scope': 'Supplied video F279--290 plus actual R10 board09; source camera/key settings remain inferred.',
+        'required_native_stills': [279, 285, 290],
+        'required_native_motion': [279, 290],
+        'visual_pass': False,
+        'motion_pass': False,
+        'remaining_risks': [
+            'Warmth and brightness are a bounded render candidate, not a recovered author light rig.',
+            'Licensed cloud morphology approximates source cloud coverage; native frame comparison is required.',
+            'Existing static windshield/perspective mismatch is not resolved by this appearance change.',
+            'Do not approve S15 from the bright F285 still alone; inspect the first-frame fade and full interval.',
+        ],
+    }
+    scene['campus_appearance_diagnostics_json'] = json.dumps(receipt, sort_keys=True)
+    return receipt

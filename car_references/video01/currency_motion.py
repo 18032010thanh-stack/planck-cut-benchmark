@@ -101,7 +101,10 @@ TRACK_POSE_CORRECTIONS = {
 PAPER_PROFILES = {
     'upper_reverse':('flat',.10),
     'upper_right_curl':('end_fold',.68),
-    'upper_middle_wave':('crease',.74),
+    # R12 F390: this specific foreground note has a continuous broad curl,
+    # not two stiff planes joined at the centre. Keep its ID/pose/UV and the
+    # other notes' crease choices; the material-axis fix remains untouched.
+    'upper_middle_wave':('soft_curve',1.45),
     'upright_fold':('flat',.10),
     'left_diagonal_tail':('flat',.10),
     'right_edge_back':('end_fold',.70),
@@ -491,7 +494,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'paper_pose_frame':POSE_HOLDS.get(frame,frame),'pose_holds':POSE_HOLDS,
                  'configured_track_count':len(_track_rows()),'visible_note_objects':len(objects),
                  'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
-                 'paper_form_basis':'Broad planar/creased source silhouettes; selected softer bends, fixed crease topology per note',
+                 'paper_form_basis':'Broad planar/creased source silhouettes; R12 upper_middle_wave alone uses continuous broad curvature, preserving note IDs/UVs/held poses',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',

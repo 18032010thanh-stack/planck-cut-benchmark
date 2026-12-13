@@ -81,6 +81,11 @@ def departure_smoke_state(frame, pose_at_progress):
     positions = [pose_at_progress(max(0., (birth-FIRST_FRAME)/33.)) for birth in births]
     tracks = [[_pose_point(contact, pose) for pose in positions]
               for contact in REAR_TIRE_CONTACTS]
+    # The R12 volume releases birth-indexed eddies. Retain the original
+    # integer-frame samples so an older release never moves when adaptive
+    # simplification selects different knots in a later independent frame.
+    emission_births = [float(value) for value in births]
+    emission_tracks = [[list(point) for point in track] for track in tracks]
 
     # Retain the largest spatial path deviations, plus the initial pre-roll.
     # This adapts to the observed drift without twenty-four animated lobes.
@@ -119,6 +124,8 @@ def departure_smoke_state(frame, pose_at_progress):
     return {
         'frame': frame, 'reference_range': [FIRST_FRAME,LAST_FRAME],
         'birth_frames': birth_keys, 'tire_tracks_world_m': tracks,
+        'emission_birth_frames': emission_births,
+        'emission_tire_tracks_world_m': emission_tracks,
         'rear_contact_car_local_m': [list(p) for p in REAR_TIRE_CONTACTS],
         'oldest_age_seconds': oldest,
         'xy_bounds_world_m': [low_xy.tolist(), high_xy.tolist()],
