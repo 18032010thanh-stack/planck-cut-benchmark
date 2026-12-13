@@ -1,0 +1,110 @@
+name: Astra f553 portable environment scenes and proof
+on:
+  push:
+    branches: [astra-f553-env-verify-20261213]
+    paths: ['.github/workflows/astra-f553-pack.yml','V2/foundation/astra_environment_pack.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: astra-f553-pack-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: '01-opening'
+            shots: S01,S02,S03
+          - group: '02-opening'
+            shots: S04,S05,S06
+          - group: '03-park-warehouse'
+            shots: S07,S08,S09
+          - group: '04-ruin'
+            shots: S10,S11,S12
+          - group: '05-renovation'
+            shots: S13,S14,S15
+          - group: '06-reveal'
+            shots: S16,S17,S18
+          - group: '07-interiors'
+            shots: S19,S20,S21
+          - group: '08-finale'
+            shots: S22,S23
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+      - run: sudo apt-get update -qq && sudo apt-get install -y libegl1 libopengl0
+      - run: bash infra/setup_blender.sh
+      - run: python -m pip install --disable-pip-version-check -r infra/foundation_v3_requirements.txt
+      - id: asset_key
+        run: echo "key=$(cd infra && python -c 'from pathlib import Path; from foundation_v3 import asset_cache_key; print(asset_cache_key(Path("..").resolve()))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            V2/assets/**/*.glb
+            V2/assets/**/*.conversion.json
+            V2/foundation/materials/maps/**/*.jpg
+            V2/foundation/materials/ambientcg_ground111/*.jpg
+            V2/foundation/ruin_assets/bark_debris_01/**/*.jpg
+            V2/foundation/ruin_assets/bark_debris_01/*.gltf
+            V2/foundation/ruin_assets/bark_debris_01/*.bin
+            V2/foundation/exterior_assets/sky/*.hdr
+            V2/foundation/exterior_assets/sky/*.jpg
+          key: ${{ steps.asset_key.outputs.key }}
+      - run: python infra/prepare_foundation_v3.py --workers 4
+      - name: Remove previous character system from temporary runner checkout
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil,re
+          p=Path('V2/foundation/opening_motion_v3.py')
+          s=p.read_text()
+          s,n=re.subn(r'(?ms)^# Exact source head-core measurements.*?^S01_POP=', 'S01_POP=',s)
+          assert n==1
+          s,n=re.subn(r'(?ms)^def opening_actor_placement\(.*?(?=^def _empty\()', '',s)
+          assert n==1
+          s=s.replace('  opening_actor_placement(shot, frame) -> film_actors placement or None\n','')
+          p.write_text(s)
+          shutil.rmtree('V2/foundation/art_v3')
+          PY
+      - name: Build portable scenes and actual environment proof
+        env:
+          SHOTS: ${{ matrix.shots }}
+        run: |
+          set -euo pipefail
+          mkdir -p output/proof output/scenes/ASSET_CREDITS
+          cp infra/foundation_v3_assets.json infra/foundation_v3_model_locks.json output/scenes/ASSET_CREDITS/
+          cp V2/assets/honda_nsx_1990_{LICENSE.json,ATTRIBUTION.txt} V2/assets/nissan_gtr_r35_{LICENSE.json,ATTRIBUTION.txt} output/scenes/ASSET_CREDITS/
+          printf '%s\n' 'Actor-free f553 environment. Assets retain individual licenses. Honda NSX NoAI: only deterministic Blender use; no generative model input/training. No original reference audio or pictures included. Source commit 36c87bd727e44c91f6d178616a97a6524497be0b.' > output/scenes/README.txt
+          blender -b -t 4 --python-exit-code 1 --python V2/foundation/astra_environment_pack.py -- --output output --shots "$SHOTS" 2>&1 | tee output/proof/build.log
+      - name: Preserve receipts with packed scenes
+        if: always()
+        run: |
+          if test -f output/proof/scene_receipt.json; then cp output/proof/scene_receipt.json output/scenes/; fi
+          if test -f V2/foundation/preparation_receipt.json; then cp V2/foundation/preparation_receipt.json output/proof/asset_preparation.json; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: astra-packed-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/scenes
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: astra-proof-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/proof
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 0
