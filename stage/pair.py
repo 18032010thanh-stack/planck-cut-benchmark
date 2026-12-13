@@ -79,14 +79,27 @@ def five(f,notes):
  for d,g,home,other in [(1,False,165,247),(-1,True,370,352)]:
   name='Guest' if g else 'Host'
   s=.36;u=ease((f-590)/6)
-  x=mix(home,other,a)
-  lead=home+d*39+d*(51 if not g else 15)*ease((f-589)/4)
-  heel=home-d*32+d*(89 if not g else 19)*ease((f-594)/5)
-  h1=17*sin(pi*ease((f-588)/4));h2=12*sin(pi*ease((f-594)/5))
-  floor_y=707+(17*a if g else 0)
-  feet=[m.ground(heel,floor_y,.005)+Z*.0053*h2,m.ground(lead,floor_y,.005)+Z*.0053*h1]
+  if not g:
+   # Front step and pelvis travel together; the loaded rear sole stays put.
+   # Then the rear foot advances while the front sole supports the clasp.
+   # The 5 px pelvis dip is a knee bend, not a longer shin/thigh.
+   front=ease((f-588)/5);rear=ease((f-593)/6)
+   x=home+39*front+43*rear
+   lead=home+39+51*front;heel=home-12+69*rear
+   h1=14*sin(pi*front);h2=11*sin(pi*rear)
+   floor_y=lead_y=heel_y=707
+   dip=key(f,(588,0),(591,3),(593,5),(596,4),(599,0))
+  else:
+   front=ease((f-589)/4);rear=ease((f-594)/5)
+   travel=front
+   x=mix(home,other,travel)
+   lead=home-39-15*front;heel=home+32-19*rear
+   h1=12*sin(pi*front);h2=9*sin(pi*rear)
+   floor_y=707+17*travel;lead_y=707+17*front;heel_y=707+17*rear
+   dip=3*sin(pi*travel)
+  feet=[m.ground(heel,heel_y,.005)+Z*.0053*h2,m.ground(lead,lead_y,.005)+Z*.0053*h1]
   root=m.ground(x,floor_y,.005)
-  y=floor_y-825*s
+  y=floor_y-825*s+dip
   z=m.depth(root);cel=m.Cel(f,name+' slap',z)
   for toe in feet:cel.mark(toe,23)
   if t>.4:cel.mark(hit,51)

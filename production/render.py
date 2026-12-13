@@ -113,8 +113,11 @@ def source_dependencies(scene_id):
         files.append('stage/warehouse.py')
     if int(scene_id[1:]) >= 14:
         files.append('stage/pair.py')
-    files.extend(str(p.relative_to(ROOT)) for directory in ('motion_master', 'character_profiles')
-                 for p in sorted((ROOT / directory).rglob('*'))
+    # Runtime dependency closure only. Review evidence is not a drawing input.
+    if scene_id in ('S11', 'S12', 'S13'):
+        files.extend(['motion_master/action_templates.py', 'motion_master/solve.py',
+                      'motion_master/library.json', 'motion_master/reference_contracts.json'])
+    files.extend(str(p.relative_to(ROOT)) for p in sorted((ROOT / 'character_profiles').rglob('*'))
                  if p.is_file() and p.suffix in ('.py', '.json'))
     return {name: file_hash(ROOT / name) for name in sorted(set(files)) if (ROOT / name).is_file()}
 
@@ -183,7 +186,7 @@ def render_job():
         scene.render.image_settings.color_mode = 'RGBA'
         scene.cycles.use_denoising = False
     deps = source_dependencies(scene_id)
-    if (ROOT / 'production/environment.py').exists():
+    if (ROOT / 'production/environment.py').exists() and scene_id in ('S11', 'S12', 'S13'):
         deps['production/environment.py'] = file_hash(ROOT / 'production/environment.py')
     render_settings = dict(blender=bpy.app.version_string, build_hash=bpy.app.build_hash.decode(),
                            engine='CYCLES', device='CPU', samples=scene.cycles.samples,

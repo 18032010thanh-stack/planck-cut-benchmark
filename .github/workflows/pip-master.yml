@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: dream-house-master-${{ github.ref }}
+  group: dream-house-master-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   plan:
