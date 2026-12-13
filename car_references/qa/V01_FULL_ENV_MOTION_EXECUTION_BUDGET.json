@@ -1,0 +1,2220 @@
+{
+  "status": "PLANNER_VALID_FULL_MOTION_DIAGNOSTIC_PROPOSAL_NATIVE_S23_TIMING_APPLIED_NOT_DISPATCHED",
+  "request_file": "FULL_ENV_MOTION_REQUEST_PROPOSAL.json",
+  "request_sha256": "ea5e6a99f077460eed77d9ba05e352f694967d9b70f99891490263ca82fc90bb",
+  "coverage": {
+    "first": 0,
+    "last": 622,
+    "frames": 623,
+    "fps": 24,
+    "video_duration_seconds": 25.958333333333332,
+    "each_frame_once": true,
+    "interpolated_frames": 0,
+    "contiguous_chunks": true,
+    "jobs": 64,
+    "matrix_limit": 256,
+    "max_parallel": 8,
+    "profile": [
+      432,
+      768,
+      16,
+      4
+    ],
+    "save_blend": true
+  },
+  "measurement_basis": {
+    "native_profile": "Mixed: legacy 720x1280 / 32 samples / 4 CPU; S23 directly measured at 432x768 / 16 samples / 4 CPU.",
+    "latest_valid_frame_records": 58,
+    "actual_total_time_used": true,
+    "definition": "native frame total_seconds includes native build/pack/render/auxiliary/compositing; retain(total-render) rather than scaling whole total",
+    "pixel_ratio": 0.36,
+    "sample_ratio": 0.5,
+    "optimistic_render_multiplier": 0.18,
+    "conservative_render_multiplier": 0.36,
+    "scaling_limit": "These are planning models, not measured432x768 results. Adaptive rendering may already use8samples at720/32. BVH/texture setup inside render_seconds also need not scale.",
+    "fixed_city_overhead_s": 45.0,
+    "direct_city_speedup_assumed": false,
+    "cached_job_setup_observed_s": {
+      "min": 34.278374910354614,
+      "max": 91.51273202896118
+    },
+    "upload_duration_measured": false,
+    "direct_city_native_proof": {
+      "frame": 402,
+      "run": 49151403564,
+      "total_s": 90.05,
+      "render_s": 56.907,
+      "fixed_s": 33.143,
+      "planning_allowance_s": 45.0,
+      "margin_s": 11.857,
+      "receipt": "renders/v01_r06d_recovery/receipts_16692077572/frame_records.json",
+      "validation": "Root verified423 native boxes float32 geometry/topology/UV/material/world matrix/bounds; image review remains separate."
+    },
+    "recovery_job_setup_observed_s": [
+      91.513,
+      82.568,
+      87.332
+    ],
+    "legacy_native_profile": [
+      720,
+      1280,
+      32,
+      4
+    ],
+    "S23_direct_target_profile": [
+      432,
+      768,
+      16,
+      4
+    ],
+    "S23_native_total_measurements": [
+      {
+        "frame": 515,
+        "shot": "V01_S23",
+        "group": "v01_r06e_sidecar",
+        "run": 49154469314,
+        "attempt": 1,
+        "total": 71.044,
+        "render": 22.111,
+        "overhead": 48.933,
+        "width": 432,
+        "height": 768,
+        "samples": 16,
+        "receipt": "renders/v01_r06e_sidecar/receipts_16692858900/frame_records.json",
+        "source": {
+          "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+          "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49154469314",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+      },
+      {
+        "frame": 530,
+        "shot": "V01_S23",
+        "group": "v01_r06e_sidecar",
+        "run": 49154469314,
+        "attempt": 1,
+        "total": 67.178,
+        "render": 22.975,
+        "overhead": 44.203,
+        "width": 432,
+        "height": 768,
+        "samples": 16,
+        "receipt": "renders/v01_r06e_sidecar/receipts_16693132611/frame_records.json",
+        "source": {
+          "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+          "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49154469314",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+      }
+    ],
+    "S23_render_scaling_applied": false,
+    "E_sidecar_job_setup_observed_s": [
+      62.364,
+      39.605
+    ]
+  },
+  "execution_model": {
+    "per_job_setup_upload_low_assumption_s": 120,
+    "per_job_setup_upload_high_assumption_s": 300,
+    "aggregate_runner_hours_low": 9.218035277777776,
+    "aggregate_runner_hours_high": 15.1363025,
+    "eight_slot_ordered_schedule_hours_low": 1.2011249999999998,
+    "eight_slot_ordered_schedule_hours_high": 1.9655383333333334,
+    "warning": "Excludes queue/account contention and separate planning, asset and assembly jobs. S23 uses two actual target-profile TOTAL samples; preimpact F534-F559 is unmeasured. These are planning models, not an ETA or hard upper bounds."
+  },
+  "reserved_capacity": {
+    "frame_render_reservation_hours": 24.119444444444444,
+    "job_setup_upload_reserve_seconds": 600,
+    "aggregate_with_reserves_runner_hours": 34.78611111111111,
+    "eight_slot_reserved_schedule_hours": 4.461111111111111,
+    "timeout_min_range": [
+      25,
+      50
+    ],
+    "meaning": "Watchdog/start-frame reservations and timeout headroom; unused capacity does not imply billed or executed time."
+  },
+  "category_budget": {
+    "OPENING_TO_MONEY_0_392": {
+      "frames": 393,
+      "jobs": 25,
+      "forecast_low_seconds": 8991.001,
+      "forecast_high_seconds": 12752.232,
+      "reserved_frame_seconds": 27480.0
+    },
+    "CITY_CABIN_393_499": {
+      "frames": 107,
+      "jobs": 9,
+      "forecast_low_seconds": 6826.1720000000005,
+      "forecast_high_seconds": 8837.451000000001,
+      "reserved_frame_seconds": 16050.0
+    },
+    "S23_VDB_MEASURED_TARGET_PROFILE": {
+      "frames": 34,
+      "jobs": 4,
+      "forecast_low_seconds": 2284.0519999999997,
+      "forecast_high_seconds": 2898.602,
+      "reserved_frame_seconds": 4420.0
+    },
+    "S24_PREIMPACT_UNMEASURED": {
+      "frames": 26,
+      "jobs": 13,
+      "forecast_low_seconds": 2529.644,
+      "forecast_high_seconds": 3889.288,
+      "reserved_frame_seconds": 18720.0
+    },
+    "S24_POSTIMPACT": {
+      "frames": 63,
+      "jobs": 13,
+      "forecast_low_seconds": 4874.058,
+      "forecast_high_seconds": 6913.116,
+      "reserved_frame_seconds": 20160.0
+    }
+  },
+  "profiles": [
+    {
+      "range": [
+        0,
+        14
+      ],
+      "frame_count": 15,
+      "shot": 1,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        0
+      ],
+      "measured_max_total_720_32": 78.875,
+      "fixed_seconds_preserved": 23.354,
+      "render_seconds_basis_720_32": 55.521,
+      "forecast_total_seconds_per_frame_low": 33.348,
+      "forecast_total_seconds_per_frame_high": 43.342,
+      "frame_reservation_seconds": 80,
+      "chunk_cap": 22,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        15,
+        35
+      ],
+      "frame_count": 21,
+      "shot": 2,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        28
+      ],
+      "measured_max_total_720_32": 69.723,
+      "fixed_seconds_preserved": 17.797,
+      "render_seconds_basis_720_32": 51.926,
+      "forecast_total_seconds_per_frame_low": 27.144,
+      "forecast_total_seconds_per_frame_high": 36.49,
+      "frame_reservation_seconds": 70,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        36,
+        69
+      ],
+      "frame_count": 34,
+      "shot": 3,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        52,
+        69
+      ],
+      "measured_max_total_720_32": 80.814,
+      "fixed_seconds_preserved": 17.186,
+      "render_seconds_basis_720_32": 63.628,
+      "forecast_total_seconds_per_frame_low": 28.639,
+      "forecast_total_seconds_per_frame_high": 40.092,
+      "frame_reservation_seconds": 80,
+      "chunk_cap": 22,
+      "job_count": 2,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        70,
+        94
+      ],
+      "frame_count": 25,
+      "shot": 4,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        82
+      ],
+      "measured_max_total_720_32": 57.411,
+      "fixed_seconds_preserved": 16.492,
+      "render_seconds_basis_720_32": 40.919,
+      "forecast_total_seconds_per_frame_low": 23.857,
+      "forecast_total_seconds_per_frame_high": 31.223,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 2,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        95,
+        107
+      ],
+      "frame_count": 13,
+      "shot": 5,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        101
+      ],
+      "measured_max_total_720_32": 42.857,
+      "fixed_seconds_preserved": 11.775,
+      "render_seconds_basis_720_32": 31.082,
+      "forecast_total_seconds_per_frame_low": 17.37,
+      "forecast_total_seconds_per_frame_high": 22.965,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        108,
+        124
+      ],
+      "frame_count": 17,
+      "shot": 6,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        114
+      ],
+      "measured_max_total_720_32": 42.812,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 34.942,
+      "forecast_total_seconds_per_frame_low": 14.29,
+      "forecast_total_seconds_per_frame_high": 20.579,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        125,
+        143
+      ],
+      "frame_count": 19,
+      "shot": 7,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        137
+      ],
+      "measured_max_total_720_32": 49.077,
+      "fixed_seconds_preserved": 21.817,
+      "render_seconds_basis_720_32": 27.26,
+      "forecast_total_seconds_per_frame_low": 26.724,
+      "forecast_total_seconds_per_frame_high": 31.631,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        144,
+        151
+      ],
+      "frame_count": 8,
+      "shot": 8,
+      "kind": "phone_road_crossfade",
+      "measured_reference_frames": [
+        144,
+        150
+      ],
+      "measured_max_total_720_32": 94.918,
+      "fixed_seconds_preserved": 28.351,
+      "render_seconds_basis_720_32": 69.244,
+      "forecast_total_seconds_per_frame_low": 40.815,
+      "forecast_total_seconds_per_frame_high": 53.279,
+      "frame_reservation_seconds": 100,
+      "chunk_cap": 8,
+      "job_count": 1,
+      "uncertainties": [
+        "Two actual same-frame native scenes; total measurement already includes the crossfade work."
+      ]
+    },
+    {
+      "range": [
+        152,
+        187
+      ],
+      "frame_count": 36,
+      "shot": 8,
+      "kind": "road_motion",
+      "measured_reference_frames": [
+        166,
+        181
+      ],
+      "measured_max_total_720_32": 47.044,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 41.784,
+      "forecast_total_seconds_per_frame_low": 15.521,
+      "forecast_total_seconds_per_frame_high": 23.042,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 2,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        188,
+        201
+      ],
+      "frame_count": 14,
+      "shot": 9,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        195
+      ],
+      "measured_max_total_720_32": 64.128,
+      "fixed_seconds_preserved": 9.757,
+      "render_seconds_basis_720_32": 54.371,
+      "forecast_total_seconds_per_frame_low": 19.544,
+      "forecast_total_seconds_per_frame_high": 29.331,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        202,
+        218
+      ],
+      "frame_count": 17,
+      "shot": 10,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        210
+      ],
+      "measured_max_total_720_32": 102.269,
+      "fixed_seconds_preserved": 10.973,
+      "render_seconds_basis_720_32": 91.296,
+      "forecast_total_seconds_per_frame_low": 27.406,
+      "forecast_total_seconds_per_frame_high": 43.84,
+      "frame_reservation_seconds": 80,
+      "chunk_cap": 22,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        219,
+        233
+      ],
+      "frame_count": 15,
+      "shot": 11,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        225
+      ],
+      "measured_max_total_720_32": 107.115,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 99.953,
+      "forecast_total_seconds_per_frame_low": 25.992,
+      "forecast_total_seconds_per_frame_high": 43.983,
+      "frame_reservation_seconds": 80,
+      "chunk_cap": 22,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        234,
+        248
+      ],
+      "frame_count": 15,
+      "shot": 12,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        234,
+        242
+      ],
+      "measured_max_total_720_32": 100.067,
+      "fixed_seconds_preserved": 8.386,
+      "render_seconds_basis_720_32": 91.681,
+      "forecast_total_seconds_per_frame_low": 24.889,
+      "forecast_total_seconds_per_frame_high": 41.391,
+      "frame_reservation_seconds": 80,
+      "chunk_cap": 22,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        249,
+        263
+      ],
+      "frame_count": 15,
+      "shot": 13,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        255,
+        258
+      ],
+      "measured_max_total_720_32": 115.135,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 109.901,
+      "forecast_total_seconds_per_frame_low": 27.782,
+      "forecast_total_seconds_per_frame_high": 47.564,
+      "frame_reservation_seconds": 90,
+      "chunk_cap": 20,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        264,
+        278
+      ],
+      "frame_count": 15,
+      "shot": 14,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        270
+      ],
+      "measured_max_total_720_32": 53.18,
+      "fixed_seconds_preserved": 9.855,
+      "render_seconds_basis_720_32": 43.325,
+      "forecast_total_seconds_per_frame_low": 17.654,
+      "forecast_total_seconds_per_frame_high": 25.452,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        279,
+        292
+      ],
+      "frame_count": 14,
+      "shot": 15,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        285
+      ],
+      "measured_max_total_720_32": 52.1,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 45.476,
+      "forecast_total_seconds_per_frame_low": 16.186,
+      "forecast_total_seconds_per_frame_high": 24.371,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        293,
+        334
+      ],
+      "frame_count": 42,
+      "shot": 16,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        300,
+        309,
+        329
+      ],
+      "measured_max_total_720_32": 43.191,
+      "fixed_seconds_preserved": 8.0,
+      "render_seconds_basis_720_32": 38.716,
+      "forecast_total_seconds_per_frame_low": 14.969,
+      "forecast_total_seconds_per_frame_high": 21.938,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 2,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        335,
+        357
+      ],
+      "frame_count": 23,
+      "shot": 17,
+      "kind": "ordinary",
+      "measured_reference_frames": [
+        347
+      ],
+      "measured_max_total_720_32": 61.447,
+      "fixed_seconds_preserved": 9.253,
+      "render_seconds_basis_720_32": 52.194,
+      "forecast_total_seconds_per_frame_low": 18.648,
+      "forecast_total_seconds_per_frame_high": 28.043,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 1,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        358,
+        382
+      ],
+      "frame_count": 25,
+      "shot": 18,
+      "kind": "phone_before_burst",
+      "measured_reference_frames": [
+        382
+      ],
+      "measured_max_total_720_32": 35.936,
+      "fixed_seconds_preserved": 18.415,
+      "render_seconds_basis_720_32": 17.521,
+      "forecast_total_seconds_per_frame_low": 21.569,
+      "forecast_total_seconds_per_frame_high": 24.723,
+      "frame_reservation_seconds": 60,
+      "chunk_cap": 24,
+      "job_count": 2,
+      "uncertainties": []
+    },
+    {
+      "range": [
+        383,
+        392
+      ],
+      "frame_count": 10,
+      "shot": 18,
+      "kind": "money_over_phone",
+      "measured_reference_frames": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392
+      ],
+      "measured_max_total_720_32": 108.886,
+      "fixed_seconds_preserved": 33.27,
+      "render_seconds_basis_720_32": 82.463,
+      "forecast_total_seconds_per_frame_low": 48.113,
+      "forecast_total_seconds_per_frame_high": 62.957,
+      "frame_reservation_seconds": 160,
+      "chunk_cap": 10,
+      "job_count": 1,
+      "uncertainties": [
+        "Cryptomatte mask producer added after the older phone-burst timings; retain160s minimum reservation."
+      ]
+    },
+    {
+      "range": [
+        393,
+        422
+      ],
+      "frame_count": 30,
+      "shot": 19,
+      "kind": "money_then_city_cabin",
+      "measured_reference_frames": [
+        394,
+        400,
+        402,
+        410
+      ],
+      "measured_max_total_720_32": 204.378,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 104.424,
+      "forecast_total_seconds_per_frame_low": 63.796,
+      "forecast_total_seconds_per_frame_high": 82.593,
+      "frame_reservation_seconds": 150,
+      "chunk_cap": 16,
+      "job_count": 2,
+      "uncertainties": [
+        "F402 direct-city total90.050/render56.907 gives33.143s overhead including first packed/reopened scene. Use45s non-render allowance across city; other views still need full-motion proof.",
+        "Retain the measured Dmoney render104.424s as conservative view basis; Cryptomatte quality is a separate gate."
+      ]
+    },
+    {
+      "range": [
+        423,
+        455
+      ],
+      "frame_count": 33,
+      "shot": 20,
+      "kind": "city_cabin",
+      "measured_reference_frames": [
+        438
+      ],
+      "measured_max_total_720_32": 195.736,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 104.424,
+      "forecast_total_seconds_per_frame_low": 63.796,
+      "forecast_total_seconds_per_frame_high": 82.593,
+      "frame_reservation_seconds": 150,
+      "chunk_cap": 16,
+      "job_count": 3,
+      "uncertainties": [
+        "F402 direct-city build is measured;45s non-render allowance includes11.857s margin above its first-frame overhead. Other city views may differ."
+      ]
+    },
+    {
+      "range": [
+        456,
+        474
+      ],
+      "frame_count": 19,
+      "shot": 21,
+      "kind": "city_cabin",
+      "measured_reference_frames": [
+        466
+      ],
+      "measured_max_total_720_32": 89.461,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 104.424,
+      "forecast_total_seconds_per_frame_low": 63.796,
+      "forecast_total_seconds_per_frame_high": 82.593,
+      "frame_reservation_seconds": 150,
+      "chunk_cap": 16,
+      "job_count": 2,
+      "uncertainties": [
+        "F402 direct-city build is measured;45s non-render allowance includes11.857s margin above its first-frame overhead. Other city views may differ."
+      ]
+    },
+    {
+      "range": [
+        475,
+        499
+      ],
+      "frame_count": 25,
+      "shot": 22,
+      "kind": "city_cabin",
+      "measured_reference_frames": [
+        483
+      ],
+      "measured_max_total_720_32": 199.56,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 104.424,
+      "forecast_total_seconds_per_frame_low": 63.796,
+      "forecast_total_seconds_per_frame_high": 82.593,
+      "frame_reservation_seconds": 150,
+      "chunk_cap": 16,
+      "job_count": 2,
+      "uncertainties": [
+        "F402 direct-city build is measured;45s non-render allowance includes11.857s margin above its first-frame overhead. Other city views may differ."
+      ]
+    },
+    {
+      "range": [
+        500,
+        533
+      ],
+      "frame_count": 34,
+      "shot": 23,
+      "kind": "departure_vdb_native_target_profile_measured",
+      "measured_reference_frames": [
+        515,
+        530
+      ],
+      "measured_profile": [
+        432,
+        768,
+        16,
+        4
+      ],
+      "measured_min_total_seconds": 67.178,
+      "measured_max_total_seconds": 71.044,
+      "fixed_seconds_preserved": 48.933,
+      "render_seconds_basis_native": 22.975,
+      "forecast_total_seconds_per_frame_low": 67.178,
+      "forecast_total_seconds_per_frame_high": 85.253,
+      "forecast_basis": "Actual same-profile TOTAL timings; no resolution/sample scaling. Upper model adds a 20 percent variance allowance.",
+      "frame_reservation_seconds": 130,
+      "reservation_basis": "ceil10(1.8 * 71.044) = 130 s. Actual per-frame TOTAL includes build, pack/reopen, render and finishing.",
+      "chunk_cap": 9,
+      "job_count": 4,
+      "chunk_ranges": [
+        [
+          500,
+          508
+        ],
+        [
+          509,
+          517
+        ],
+        [
+          518,
+          525
+        ],
+        [
+          526,
+          533
+        ]
+      ],
+      "uncertainties": [
+        "Only F515 and F530 are measured; other path phases and the larger F533 field remain unmeasured.",
+        "Visible gray continuous smoke is not a visual pass; this budget supports the diagnostic, not final delivery."
+      ]
+    },
+    {
+      "range": [
+        534,
+        559
+      ],
+      "frame_count": 26,
+      "shot": 24,
+      "kind": "preimpact_legacy_smoke_unmeasured",
+      "measured_reference_frames": [
+        560,
+        570,
+        572,
+        598,
+        606
+      ],
+      "measured_max_total_720_32": 279.738,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 290.523,
+      "forecast_total_seconds_per_frame_low": 97.294,
+      "forecast_total_seconds_per_frame_high": 149.588,
+      "frame_reservation_seconds": 720,
+      "chunk_cap": 2,
+      "job_count": 13,
+      "uncertainties": [
+        "No actual534..559 timing. The post560 replacement does not run here; old puff overlap still grows.",
+        "Use old postimpact290.523s as a cost analogue only, plus720s reservation per frame and2-frame chunks.",
+        "The45s fixed allowance uses new F402 city evidence plus11.857s margin; field/geometry-specific overhead outside that view remains uncertain."
+      ]
+    },
+    {
+      "range": [
+        560,
+        622
+      ],
+      "frame_count": 63,
+      "shot": 24,
+      "kind": "postimpact_bounded_volume",
+      "measured_reference_frames": [
+        560,
+        570,
+        572,
+        598,
+        606
+      ],
+      "measured_max_total_720_32": 279.738,
+      "fixed_seconds_preserved": 45.0,
+      "render_seconds_basis_720_32": 179.811,
+      "forecast_total_seconds_per_frame_low": 77.366,
+      "forecast_total_seconds_per_frame_high": 109.732,
+      "frame_reservation_seconds": 320,
+      "chunk_cap": 5,
+      "job_count": 13,
+      "uncertainties": [
+        "Use conservative C598179.811s render and 45s direct-city overhead allowance; D572/606 are measured, remaining postimpact frames are not.",
+        "The45s fixed allowance uses new F402 city evidence plus11.857s margin; field/geometry-specific overhead outside that view remains uncertain."
+      ]
+    }
+  ],
+  "latest_measurements": [
+    {
+      "frame": 0,
+      "shot": "V01_S01",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 78.875,
+      "render": 55.521,
+      "overhead": 23.354,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690717290/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 28,
+      "shot": "V01_S02",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 69.723,
+      "render": 51.926,
+      "overhead": 17.797,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16689391280/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 52,
+      "shot": "V01_S03",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 69.348,
+      "render": 58.672,
+      "overhead": 10.676,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690717290/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 69,
+      "shot": "V01_S03",
+      "group": "v01_front_anchor",
+      "run": 49145942010,
+      "attempt": 1,
+      "total": 80.814,
+      "render": 63.628,
+      "overhead": 17.186,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_front_anchor/receipts_69/frame_records.json",
+      "source": {
+        "plan_id": "3c833883160b447b3d975fe11db5feca175d4a1775bbc201fa3c080afc05ea4f",
+        "git_sha": "0f9cc5c1902d98e8c855ae29421b650fc06c6f0a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49145942010",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 82,
+      "shot": "V01_S04",
+      "group": "v01_r06d_recovery",
+      "run": 49151403564,
+      "attempt": 1,
+      "total": 57.411,
+      "render": 40.919,
+      "overhead": 16.492,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d_recovery/receipts_16692261587/frame_records.json",
+      "source": {
+        "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+        "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49151403564",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 101,
+      "shot": "V01_S05",
+      "group": "v01_front_anchor",
+      "run": 49145942010,
+      "attempt": 1,
+      "total": 42.857,
+      "render": 31.082,
+      "overhead": 11.775,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_front_anchor/receipts_101/frame_records.json",
+      "source": {
+        "plan_id": "3c833883160b447b3d975fe11db5feca175d4a1775bbc201fa3c080afc05ea4f",
+        "git_sha": "0f9cc5c1902d98e8c855ae29421b650fc06c6f0a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49145942010",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 114,
+      "shot": "V01_S06",
+      "group": "v01_r06d_recovery",
+      "run": 49151403564,
+      "attempt": 1,
+      "total": 42.812,
+      "render": 34.942,
+      "overhead": 7.87,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d_recovery/receipts_16692261587/frame_records.json",
+      "source": {
+        "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+        "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49151403564",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 137,
+      "shot": "V01_S07",
+      "group": "v01_r05",
+      "run": 49137133288,
+      "attempt": 1,
+      "total": 49.077,
+      "render": 27.26,
+      "overhead": 21.817,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r05/receipts_2/frame_records.json",
+      "source": {
+        "plan_id": "dadbf468cde711c0ed25472cd72ecaa18bc41b72e18da842ead990722f4d9ec4",
+        "git_sha": "1ebc4badcd81b0b4366c2b117ac2fb22b752d05f",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49137133288",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 144,
+      "shot": "V01_S08",
+      "group": "v01_r05",
+      "run": 49137133288,
+      "attempt": 1,
+      "total": 94.918,
+      "render": 69.244,
+      "overhead": 25.674,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r05/receipts_2/frame_records.json",
+      "source": {
+        "plan_id": "dadbf468cde711c0ed25472cd72ecaa18bc41b72e18da842ead990722f4d9ec4",
+        "git_sha": "1ebc4badcd81b0b4366c2b117ac2fb22b752d05f",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49137133288",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 150,
+      "shot": "V01_S08",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 88.864,
+      "render": 60.513,
+      "overhead": 28.351,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689724555/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 166,
+      "shot": "V01_S08",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 41.543,
+      "render": 38.23,
+      "overhead": 3.313,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689724555/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 181,
+      "shot": "V01_S08",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 47.044,
+      "render": 41.784,
+      "overhead": 5.26,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16688936629/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 195,
+      "shot": "V01_S09",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 64.128,
+      "render": 54.371,
+      "overhead": 9.757,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691762234/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 210,
+      "shot": "V01_S10",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 102.269,
+      "render": 91.296,
+      "overhead": 10.973,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691762234/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 225,
+      "shot": "V01_S11",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 107.115,
+      "render": 99.953,
+      "overhead": 7.162,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691762234/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 234,
+      "shot": "V01_S12",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 100.067,
+      "render": 91.681,
+      "overhead": 8.386,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16692295247/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 242,
+      "shot": "V01_S12",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 94.787,
+      "render": 88.889,
+      "overhead": 5.898,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16692295247/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 255,
+      "shot": "V01_S13",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 43.148,
+      "render": 39.802,
+      "overhead": 3.346,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689724555/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 258,
+      "shot": "V01_S13",
+      "group": "v01_r06d_recovery",
+      "run": 49151403564,
+      "attempt": 1,
+      "total": 115.135,
+      "render": 109.901,
+      "overhead": 5.234,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d_recovery/receipts_16692445796/frame_records.json",
+      "source": {
+        "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+        "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49151403564",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 270,
+      "shot": "V01_S14",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 53.18,
+      "render": 43.325,
+      "overhead": 9.855,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690821961/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 285,
+      "shot": "V01_S15",
+      "group": "v01_r04",
+      "run": 49133805885,
+      "attempt": 1,
+      "total": 52.1,
+      "render": 45.476,
+      "overhead": 6.624,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r04/receipts_7/frame_records.json",
+      "source": {
+        "plan_id": "2121962709e89b3f1a086637ecd8ebb4324d92f95ac91c54f704de4e76be865f",
+        "git_sha": "c5622a0fa78ade473f697b9baf5f7dd24d5ff054",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49133805885",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 300,
+      "shot": "V01_S16",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 43.191,
+      "render": 38.716,
+      "overhead": 4.475,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16688878428/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 309,
+      "shot": "V01_S16",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 42.859,
+      "render": 38.494,
+      "overhead": 4.365,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16688878428/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 329,
+      "shot": "V01_S16",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 30.433,
+      "render": 26.626,
+      "overhead": 3.807,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16690821961/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 347,
+      "shot": "V01_S17",
+      "group": "v01_r04",
+      "run": 49133805885,
+      "attempt": 1,
+      "total": 61.447,
+      "render": 52.194,
+      "overhead": 9.253,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r04/receipts_9/frame_records.json",
+      "source": {
+        "plan_id": "2121962709e89b3f1a086637ecd8ebb4324d92f95ac91c54f704de4e76be865f",
+        "git_sha": "c5622a0fa78ade473f697b9baf5f7dd24d5ff054",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49133805885",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 382,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 35.936,
+      "render": 17.521,
+      "overhead": 18.415,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_0/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 383,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 32.236,
+      "render": 18.512,
+      "overhead": 13.724,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_0/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 384,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 39.697,
+      "render": 26.29,
+      "overhead": 13.407,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_0/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 385,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 85.364,
+      "render": 52.759,
+      "overhead": 32.605,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_1/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 386,
+      "shot": "V01_S18",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 108.886,
+      "render": 75.616,
+      "overhead": 33.27,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689944144/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 387,
+      "shot": "V01_S18",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 107.255,
+      "render": 82.463,
+      "overhead": 24.792,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689944144/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 388,
+      "shot": "V01_S18",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 96.994,
+      "render": 73.106,
+      "overhead": 23.888,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16689944144/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 389,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 51.24,
+      "render": 34.83,
+      "overhead": 16.41,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_2/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 390,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 49.666,
+      "render": 32.341,
+      "overhead": 17.325,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_2/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 391,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 60.377,
+      "render": 38.098,
+      "overhead": 22.279,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_3/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 392,
+      "shot": "V01_S18",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 51.649,
+      "render": 33.669,
+      "overhead": 17.98,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_3/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 393,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 104.148,
+      "render": 74.542,
+      "overhead": 29.606,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_3/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 394,
+      "shot": "V01_S19",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 202.725,
+      "render": 104.424,
+      "overhead": 98.301,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691902001/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 395,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 93.165,
+      "render": 55.565,
+      "overhead": 37.6,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_4/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 396,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 84.46,
+      "render": 53.704,
+      "overhead": 30.756,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_4/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 397,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 109.942,
+      "render": 77.934,
+      "overhead": 32.008,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_5/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 398,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 109.206,
+      "render": 73.442,
+      "overhead": 35.764,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_5/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 399,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 106.955,
+      "render": 72.722,
+      "overhead": 34.233,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_5/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 400,
+      "shot": "V01_S19",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 204.378,
+      "render": 102.375,
+      "overhead": 102.003,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691902001/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 401,
+      "shot": "V01_S19",
+      "group": "v01_r06_money_motion",
+      "run": 49140844298,
+      "attempt": 1,
+      "total": 84.211,
+      "render": 55.851,
+      "overhead": 28.36,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06_money_motion/receipts_6/frame_records.json",
+      "source": {
+        "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+        "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49140844298",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 402,
+      "shot": "V01_S19",
+      "group": "v01_r06d_recovery",
+      "run": 49151403564,
+      "attempt": 1,
+      "total": 90.05,
+      "render": 56.907,
+      "overhead": 33.143,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d_recovery/receipts_16692077572/frame_records.json",
+      "source": {
+        "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+        "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49151403564",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 410,
+      "shot": "V01_S19",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 86.957,
+      "render": 56.416,
+      "overhead": 30.541,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16688859908/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 438,
+      "shot": "V01_S20",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 195.736,
+      "render": 100.762,
+      "overhead": 94.974,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 466,
+      "shot": "V01_S21",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 89.461,
+      "render": 57.017,
+      "overhead": 32.444,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16689830632/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 483,
+      "shot": "V01_S22",
+      "group": "v01_r06c_recovery",
+      "run": 49148254448,
+      "attempt": 1,
+      "total": 199.56,
+      "render": 102.717,
+      "overhead": 96.843,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+      "source": {
+        "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+        "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49148254448",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 515,
+      "shot": "V01_S23",
+      "group": "v01_r06e_sidecar",
+      "run": 49154469314,
+      "attempt": 1,
+      "total": 71.044,
+      "render": 22.111,
+      "overhead": 48.933,
+      "width": 432,
+      "height": 768,
+      "samples": 16,
+      "receipt": "renders/v01_r06e_sidecar/receipts_16692858900/frame_records.json",
+      "source": {
+        "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+        "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49154469314",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+    },
+    {
+      "frame": 522,
+      "shot": "V01_S23",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 173.392,
+      "render": 92.86,
+      "overhead": 80.532,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691861291/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 530,
+      "shot": "V01_S23",
+      "group": "v01_r06e_sidecar",
+      "run": 49154469314,
+      "attempt": 1,
+      "total": 67.178,
+      "render": 22.975,
+      "overhead": 44.203,
+      "width": 432,
+      "height": 768,
+      "samples": 16,
+      "receipt": "renders/v01_r06e_sidecar/receipts_16693132611/frame_records.json",
+      "source": {
+        "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+        "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49154469314",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+    },
+    {
+      "frame": 560,
+      "shot": "V01_S24",
+      "group": "v01_r06b",
+      "run": 49143039566,
+      "attempt": 1,
+      "total": 54.455,
+      "render": 26.327,
+      "overhead": 28.128,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06b/receipts_16689712507/frame_records.json",
+      "source": {
+        "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+        "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49143039566",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 570,
+      "shot": "V01_S24",
+      "group": "v01_r04",
+      "run": 49133805885,
+      "attempt": 1,
+      "total": 131.341,
+      "render": 101.481,
+      "overhead": 29.86,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r04/receipts_13/frame_records.json",
+      "source": {
+        "plan_id": "2121962709e89b3f1a086637ecd8ebb4324d92f95ac91c54f704de4e76be865f",
+        "git_sha": "c5622a0fa78ade473f697b9baf5f7dd24d5ff054",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49133805885",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 572,
+      "shot": "V01_S24",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 221.017,
+      "render": 116.997,
+      "overhead": 104.02,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691887696/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 598,
+      "shot": "V01_S24",
+      "group": "v01_r06c",
+      "run": 49147731439,
+      "attempt": 1,
+      "total": 279.738,
+      "render": 179.811,
+      "overhead": 99.927,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06c/receipts_16690882977/frame_records.json",
+      "source": {
+        "plan_id": "8fe1d07e9d4b9bd9dd3bf4948c530ab1a003ae7a291d68ce65008b8a960e3f64",
+        "git_sha": "3699e66953e790006829b849b8142f12b10d9008",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49147731439",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    },
+    {
+      "frame": 606,
+      "shot": "V01_S24",
+      "group": "v01_r06d",
+      "run": 49150495294,
+      "attempt": 1,
+      "total": 232.111,
+      "render": 132.5,
+      "overhead": 99.611,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "receipt": "renders/v01_r06d/receipts_16691887696/frame_records.json",
+      "source": {
+        "plan_id": "0c9c8aca31eea839a54c5241be29d1617f9152df4ac9464f4d3039b8a5c056f2",
+        "git_sha": "d5c20c51deb762e96aabc347892f0b8c17a3dff8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49150495294",
+        "run_attempt": "1",
+        "shot_override": null
+      }
+    }
+  ],
+  "legacy_visible_smoke_cost_analogue": [
+    {
+      "frame": 522,
+      "render": 535.436,
+      "total": 570.53,
+      "overhead": 35.09399999999994,
+      "receipt": "renders/v01_r06b/receipts_16689712507/frame_records.json"
+    },
+    {
+      "frame": 530,
+      "render": 750.518,
+      "total": 785.798,
+      "overhead": 35.27999999999997,
+      "receipt": "renders/v01_r06b/receipts_16689712507/frame_records.json"
+    },
+    {
+      "frame": 515,
+      "render": 375.935,
+      "total": 410.207,
+      "overhead": 34.27199999999999,
+      "receipt": "renders/v01_r06b/receipts_16689830632/frame_records.json"
+    }
+  ],
+  "planning_constraints": {
+    "ordered_exact_partition": "PASS",
+    "job_count_at_most256": "PASS",
+    "each_explicit_chunk_at_most24": "PASS",
+    "all_reservations_plus600_fit_declared_timeout": "PASS",
+    "immutable_single_plan": "REQUIRED; do not silently reuse frames from previous source plans",
+    "frame_independence_basis": "Existing absolute-frame build/reset audit; no interpolation or stateful solver partition",
+    "source_provenance": "Root copies proposal only after pending native gates, commits selected production source and request, then existing planner creates source/manifest/hash identity.",
+    "status_wrapper_page_fit": "64 render jobs plus the current plan, asset and assembly jobs fit within 100; keep paged retrieval available."
+  },
+  "uncertain_before_dispatch": [
+    "This is a diagnostic render, not an environment or final pass. The S23 gray continuous wake is recorded as an appearance failure to analyze with full motion.",
+    "Only S23 F515/F530 have actual target-profile timing. The 130 s/frame reservation is about 1.83 times the measured maximum TOTAL of 71.044 s.",
+    "F534-F559 is unmeasured and retains legacy preimpact puffs; keep two-frame chunks with a 720 s/frame reservation.",
+    "Other city views use a 45 s non-render allowance from measured F402 plus margin; remaining frame costs are extrapolations."
+  ],
+  "packaging": {
+    "separate_artifacts": [
+      "frames",
+      "receipts",
+      "packed_scenes"
+    ],
+    "assembly_download": [
+      "frames",
+      "receipts"
+    ],
+    "packed_scene_note": "Scene artifacts retain the first shot snapshot per job. S23 requires relative volumes/*.vdb sidecars with SHA validation; packed VDB bytes are archival and do not replace the runtime file. Select canonical snapshots at final packaging. Video assembly needs only frame and receipt artifacts.",
+    "audio": "Owned by root; proposal does not copy, trim or generate audio."
+  },
+  "local_blender_executed": false,
+  "live_request_modified": false,
+  "planner_source_sha256": "8d62e9278f7dae4d6e717a418f1a16f84b7c6b37b40639799fe41f4599d31459",
+  "setup_and_first_save_review": {
+    "cached_D_setup_s": [
+      34.278,
+      59.729
+    ],
+    "latest_recovery_setup_s": [
+      91.513,
+      82.568,
+      87.332
+    ],
+    "definition": "First workflow step to render_job receipt start; includes checkout/assets/dependencies. Upload timing is not measured.",
+    "first_snapshot_rule": "save_blend packs/saves/reopens the first frame of each shot in each job; later same-shot frames omit that snapshot.",
+    "separate_save_duration_recorded": false,
+    "first_vs_later_example": {
+      "D394_first_snapshot_nonrender_s": 98.301,
+      "D400_same_shot_no_snapshot_nonrender_s": 102.003
+    },
+    "conclusion": "Setup is material for1\u20132-frame chunks. The available same-shot pair does not show a first-save-dominated cost; no isolated save-speed claim is possible. F40233.143s already includes a first snapshot.",
+    "job_consolidation": "S23 now has four chunks of 9/9/8/8 frames based on native timing, replacing 34 singletons. The other parts of the previous 94-job partition are unchanged.",
+    "E_sidecar_setup_s": [
+      62.364,
+      39.605
+    ]
+  },
+  "superseded_S23_provisional_profile": {
+    "range": [
+      500,
+      533
+    ],
+    "frame_count": 34,
+    "shot": 23,
+    "kind": "departure_corrected_smoke_uncalibrated",
+    "measured_reference_frames": [
+      515,
+      522,
+      530
+    ],
+    "measured_max_total_720_32": 173.392,
+    "fixed_seconds_preserved": 45.0,
+    "render_seconds_basis_720_32": 750.518,
+    "forecast_total_seconds_per_frame_low": 180.093,
+    "forecast_total_seconds_per_frame_high": 315.186,
+    "frame_reservation_seconds": 1200,
+    "chunk_cap": 1,
+    "job_count": 34,
+    "uncertainties": [
+      "Corrected0.040m material sampling has no native timing yet. D invisible-smoke timing is not an accepted performance basis.",
+      "Legacy B maximum750.518s render is only an analogue, not a bound on the new method.1200s/frame is an operational reservation pending corrected515.",
+      "The45s fixed allowance uses new F402 city evidence plus11.857s margin; field/geometry-specific overhead outside that view remains uncertain."
+    ]
+  },
+  "independent_smoke_QA": {
+    "file": "car_references/qa/V01_R06E_S23_INDEPENDENT_SMOKE_REVIEW.json",
+    "sha256": "b9ae9cfa66ffec6518aac2988ad2abd9c1396ede03b0d3e6e27d753714931481",
+    "visual_status": "NOT_PASS",
+    "motion_status": "NOT_REVIEWED"
+  }
+}

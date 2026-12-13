@@ -1,0 +1,93 @@
+{
+  "schema": "V01_R06E_S23_INDEPENDENT_VISIBLE_SMOKE_REVIEW_R01",
+  "status": "TECHNICAL_FRAMES_PASS_VISUAL_NOT_PASS_MOTION_NOT_REVIEWED",
+  "source_commit": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+  "run_id": "49154469314",
+  "run_attempt": 1,
+  "frames": [
+    515,
+    530
+  ],
+  "profile": [
+    432,
+    768,
+    16,
+    4
+  ],
+  "observations": [
+    {
+      "frame": 515,
+      "reference": "research/video1/frames/F0515.png",
+      "native": "renders/v01_r06e_sidecar/frames/frame_000515.png",
+      "improved": "Smoke is now visible and starts around the rear-tire wake with world-space depth. Body remains above the low wake.",
+      "remaining": "The two tracks merge into a broad smooth gray sheet over most foreground road. Source shows whiter discrete billows, soft holes and exposed road between them. Native curb-side shadow is a strong continuous dark band.",
+      "severity": "MAJOR_APPEARANCE_RESIDUAL"
+    },
+    {
+      "frame": 530,
+      "reference": "research/video1/frames/F0530.png",
+      "native": "renders/v01_r06e_sidecar/frames/frame_000530.png",
+      "improved": "Approaching vehicle and receding hero overlap the low native smoke by depth. Field persists along the actual path.",
+      "remaining": "Foreground wake remains connected and gray; the right distant segment reads as smooth raised ridges. Source retains broken white billows and more open gaps.",
+      "severity": "MAJOR_APPEARANCE_RESIDUAL"
+    }
+  ],
+  "limits": [
+    "Two stills cannot establish motion continuity, temporal noise stability or contact throughout S23.",
+    "Absent foreground actor is excluded from environment comparison.",
+    "No new smoke code change; defer root-cause appearance correction until whole motion evidence.",
+    "No 90 percent similarity score or environment pass is claimed."
+  ],
+  "timing_measurements": [
+    {
+      "frame": 515,
+      "shot": "V01_S23",
+      "group": "v01_r06e_sidecar",
+      "run": 49154469314,
+      "attempt": 1,
+      "total": 71.044,
+      "render": 22.111,
+      "overhead": 48.933,
+      "width": 432,
+      "height": 768,
+      "samples": 16,
+      "receipt": "renders/v01_r06e_sidecar/receipts_16692858900/frame_records.json",
+      "source": {
+        "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+        "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49154469314",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+    },
+    {
+      "frame": 530,
+      "shot": "V01_S23",
+      "group": "v01_r06e_sidecar",
+      "run": 49154469314,
+      "attempt": 1,
+      "total": 67.178,
+      "render": 22.975,
+      "overhead": 44.203,
+      "width": 432,
+      "height": 768,
+      "samples": 16,
+      "receipt": "renders/v01_r06e_sidecar/receipts_16693132611/frame_records.json",
+      "source": {
+        "plan_id": "e5000be2cc9afa73334f80e62e9bedc2ea50360569dac668ad2fe1d07e95df4e",
+        "git_sha": "ceeb7f13b563901bc46c8c84c8707801beae0615",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49154469314",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "performance_scope": "Current candidate full-motion diagnostic; smoke visual pass NOT claimed"
+    }
+  ],
+  "known_storage_result": "Root technical audit and scene530 ZIP confirmed the relative volumes sidecar and .blend, matching SHA/bytes and actual GitHub reopen.",
+  "source_module_sha256": "f0f5f31dd20b0536bcefe7ecaee31ddf96a8fefc9320bbb4c4d5e06d31a42199",
+  "source_modified": false,
+  "next_action": "Dispatch the full 623-frame environment motion diagnostic with measured S23 chunk reservations."
+}
