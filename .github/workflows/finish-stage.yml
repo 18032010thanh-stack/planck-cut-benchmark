@@ -1,0 +1,46 @@
+name: Astra Stage | Blender finish
+on:
+  push:
+    branches: [astra-stage-599-r5]
+    paths: [finish-stage.queue]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      blocks: ${{ steps.keys.outputs.blocks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: stage
+          persist-credentials: false
+      - id: keys
+        run: echo "blocks=$(head -1 finish-stage.queue)" >> "$GITHUB_OUTPUT"
+  compose:
+    runs-on: ubuntu-24.04
+    needs: plan
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        frames: ${{ fromJSON(needs.plan.outputs.blocks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q bpy==4.3.0 numpy==1.26.4 pillow imageio-ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u stage/conform.py ${{ matrix.frames }} > finish.log 2>&1 || { tail -44 finish.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ matrix.frames }}
+          path: conform/
+          compression-level: 0
+          retention-days: 14
