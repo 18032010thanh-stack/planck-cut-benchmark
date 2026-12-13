@@ -1,6 +1,7 @@
 from edit import *
 from figure import *
 from test import close
+import ink as ink_state
 import numpy as np,os,json,sys,hashlib
 from PIL import ImageChops, ImageEnhance
 from pathlib import Path
@@ -120,7 +121,15 @@ def opening(f):
         t=f-54
         actor(287,438+4*sin(t*.51),1.147,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),arms=[((-171,219+9*cos(t*.51)),(-165,96+30*cos(t*.53)),'palm',-.33-.4*sin(t*.43)),((123,265),(154,405),'hang',-.1)])
     elif f<=85:
-        actor(91+48*ease((f-69)/10),657,.624,f,'back','back',tilt=-.099,arms=[((-145,242),(-124,185),None,0),((163,209),(87,117),'grip',-.4)])
+        # Measured rear portrait in the second house swap. The source holds a
+        # large foreground actor, then changes composition at79–80.
+        x=key(f,(69,120),(70,109),(72,142),(74,154),(78,153),(79,95),(80,83),(82,93),(85,92))
+        y=key(f,(69,621),(70,625),(72,630),(74,635),(78,638),(80,634),(85,637))
+        s=.85
+        actor(x,y,s,f,'back','back',tilt=-.099,arms=[((-118,230),(-118,273),None,0),((145,161),(92,117),None,0)],head_scale=(1,.87),breath_scale=0)
+        push(x,y,0,s)
+        p('M77 101 Q90 95 105 103 L120 117 123 130 115 128 106 114 116 129 107 127 97 114 106 127 96 122 86 117 77 117Z',SK,3.1)
+        pop()
     elif f<=117:
         t=f-86;u=ease((t-19)/12)
         actor(284,453+4*sin(.21*t),.951-.07*ease(t/32),f,'cross' if t<4 else 'shrug','shut' if t<6 else 'doubt' if t>23 else 'squint',say(f),turn=-.59+.17*cos(t*.21),tilt=.048*sin(.215*t),blink=blink(t,17),gesture=key(t,(0,-.22),(7,.65),(18,.26),(24,.68),(30,.33)),nod=-u*5)
@@ -128,10 +137,30 @@ def opening(f):
         z=.937+(f-141)*.00212
         actor(263,431,z,f,'idle','beam',(.19 if f<161 else .54*say(f)),turn=.016*sin(.21*f),tilt=.017*sin(.19*f),look=key(f,(141,-.71),(150,-.52),(155,.91),(163,0)),brow=1.28*sin(.31*f),blink=blink(f,161,176))
     elif f>=185:
-        v=key(f,(185,0),(190,.18),(192,.65),(195,1),(199,0))
-        z=key(f,(185,.90),(190,.90),(193,1.15),(195,1.32),(197,1.06),(199,1.035))
-        arms=[((i*(117+10*v),244),(i*(152-8*v),311+68*v+18*sin(1.16*f)*i),'hang',-.11*i) for i in [-1,1]]
-        actor(267,442-28*v+7*sin(f*1.1),z,f,'idle','effort' if f<197 else 'doubt',0,tilt=.015*sin(f*.62),arms=arms,nod=-8*ease((f-196)/3))
+        # Exact exposure families, including the two-frame foreground reach.
+        # Source194–195 is a large strained head and relaxed foreground hands;
+        # source196 changes to the disappointed mouth, not one frame later.
+        if f<=191:
+            s=1.;x=267;y=key(f,(185,450),(188,458),(191,473));head_y=439;hs=(.94,.90)
+            wrists=[(key(f,(185,112),(188,118),(191,132)),key(f,(185,769),(188,753),(191,737))),
+                    (key(f,(185,433),(188,425),(191,413)),key(f,(185,767),(188,754),(191,735)))]
+            elbows=[(-130,230),(130,230)];kind='hang'
+        elif f<=193:
+            s=1.15;x=270;y=418;head_y=424;hs=(.92,.956)
+            wrists=[(110,831),(414,853)];elbows=[(-126,256),(126,267)];kind='soft_down'
+        elif f<=195:
+            s=1.20;x=274;y=400;head_y=432;hs=(1.19,1.26)
+            wrists=[(75,869),(433,915)];elbows=[(-126,248),(125,270)];kind='soft_down'
+        elif f<=197:
+            s=1.10;x=261;y=435.5;head_y=424;hs=(.96,.99)
+            wrists=[(128,860),(403,870)];elbows=[(-123,277),(124,283)];kind='hang'
+        else:
+            s=1.10;x=265;y=441;head_y=424;hs=(.99,1.02)
+            wrists=[(134,902),(392,911)];elbows=[(-122,294),(119,302)];kind='hang'
+        arms=[(elbows[j],((w[0]-x)/s,(w[1]-y)/s),kind,0) for j,w in enumerate(wrists)]
+        before=ink_state.viseme;ink_state.viseme='frown' if f>=196 else ''
+        actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0)
+        ink_state.viseme=before
 def wide(f):
     z=ease((f-414)/14)
     shadow(294,723,66)

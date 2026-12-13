@@ -4,14 +4,37 @@ import action,figure
 from figure import sidebody
 def anchor(cel,p,r):
  cel.mark(p,r);return p
-def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0):
- x,y=m.screen(foot);H=y-846*scale
+def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0,view_y=1,head_scale=(1,1),head_offset=(0,0),lean=0,legs=None,breath_scale=1):
+ x,y=m.screen(foot);H=y-846*scale*view_y
  cel=m.Cel(f,role,m.depth(foot))
- for i in [-1,1]:
-  sole=m.ground(x+i*83*scale,y,foot.z)
+ for j,i in enumerate([-1,1]):
+  sx=x+i*83*scale;sy=y
+  if legs:sx=x+legs[j][1][0]*scale;sy=H+(legs[j][1][1]+42)*scale*view_y
+  sole=m.ground(sx,sy,foot.z)
   cel.mark(sole,65*scale)
- actor(x,H,scale,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=action.blink(f,378,396,438,523))
+ push(x,H,0,scale,scale*view_y)
+ actor(0,0,1,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=action.blink(f,378,396,438,523),head_scale=head_scale,head_offset=head_offset,lean=lean,legs=legs,breath_scale=breath_scale)
+ pop()
  return cel.done()
+def reverse(f,notes):
+ # High-angle foreshortening compresses torso/legs while retaining the drawn
+ # head size. The two soles have distinct depths, as in the reference.
+ g=m.ground(299,678,.003);r=m.ground(158,725,.004)
+ rise=ease((f-428)/4)
+ nw=(key(f,(414,-204),(419,-142),(423,-142),(427,-180),(432,-242)),
+     key(f,(414,250),(419,267),(423,267),(427,260),(432,80)))
+ fw=(key(f,(414,50),(419,135),(423,135),(427,168),(432,185)),
+     key(f,(414,400),(419,270),(423,270),(427,258),(432,134)))
+ ne=(key(f,(414,-145),(423,-150),(432,-206)),key(f,(414,240),(423,223),(432,139)))
+ fe=(key(f,(414,95),(423,107),(432,145)),key(f,(414,320),(423,240),(432,177)))
+ nrot=(-1.9 if f<=416 else 2.1) if rise==0 else mix(2.1,-.45,rise)
+ frot=key(f,(414,-2.5),(419,1.2),(427,1.2),(432,.4))
+ arms=[(ne,nw,'spread' if rise>.5 else 'palm_up',nrot),
+       (fe,fw,'spread' if rise>.5 else 'palm_up',frot)]
+ legs=[((-113,549),(-126,648)),((-24,662),(-20,804))]
+ player(f,'Guest',g,.318,key(f,(414,-.30),(423,-.45),(432,0)),'idle','squint',True,arms=arms,word=action.say(f),tilt=key(f,(414,.17),(423,.07),(432,-.02)),view_y=.88,head_scale=(1.08,1.33),head_offset=(key(f,(414,0),(423,0),(432,-18)),key(f,(414,32),(419,0),(432,0))),legs=legs,breath_scale=0)
+ player(f,'Host',r,.44,0,'back','back',tilt=-.22,view_y=.60,head_scale=(1,1/.60),head_offset=(0,-12),lean=-.30,breath_scale=0)
+ memo(notes,f,'reverse angle, low questioning palms' if f<429 else 'reverse angle, raised questioning palms','sidewalk',[g,r],-Z,'V2 front sidewalk',{})
 def speaker(f,notes):
  t=f-367
  red=m.ground(419,1018,.006)
@@ -145,15 +168,15 @@ def five(f,notes):
  memo(notes,f,'windup' if f<589 else 'slap' if f==589 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
 def act(f,notes):
  if f<=413:return speaker(f,notes)
- if f<=432:
-  a=ease((f-414)/14);g=m.ground(288,729,.003);r=m.ground(87,827,.004)
-  player(f,'Guest',g,.318,-.45,'shrug' if f>422 else 'ask','squint',True,gesture=.34+a*.24,word=action.say(f),tilt=.127-.143*a)
-  player(f,'Host',r,.39,0,'back','back',tilt=-.22)
-  memo(notes,f,'reverse angle','sidewalk',[g,r],-Z,'V2 front sidewalk',{})
+ if f<=432:return reverse(f,notes)
  elif f<=445:remote(f,notes)
  elif f<=475:
-  p=V((.395,-2.043,.003));z=m.depth(p)
-  player(f,'Host',p,1.725/(z*m.unit*960),-.41,'idle','smug',tilt=-.07)
+  # Match the edge crop as the source camera moves across the shutter. The
+  # planted soles are inverse-projected to the actual floor, not drawn floating.
+  px=key(f,(446,501),(461,529),(475,549));py=key(f,(446,568),(461,573),(475,574))
+  p=m.ground(px,py,.003);s=key(f,(446,.193),(461,.204),(475,.204))
+  arms=[((-150,239),(-135,210),'grip',-.12),((126,289),(132,432),'hang',0)]
+  player(f,'Host',p,s,-.41,'idle','smug',tilt=-.07,arms=arms,breath_scale=0)
   memo(notes,f,'shutter lift','V2 rolling shutter control',[p],Z,'V2 front sidewalk',{})
   notes[-1]['shutter_z']=m.scene.objects['V2 rolling shutter control'].matrix_world.translation.z
  elif f<=531:

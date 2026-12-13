@@ -24,7 +24,7 @@ def main():
         ids.add(job['id'])
         assert job['scene'] in manifest
         mode = job.get('mode', 'integrated')
-        assert mode in ('integrated', 'foreground')
+        assert mode in ('integrated', 'foreground', 'background')
         assert type(job.get('save_scene', False)) is bool
         frames = job['frames']
         assert isinstance(frames, list) and frames and all(type(f) is int for f in frames)

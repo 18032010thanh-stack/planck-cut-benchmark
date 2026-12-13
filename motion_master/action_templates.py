@@ -33,7 +33,69 @@ def sample_action(action, phase=0., direction=1):
     if direction not in (-1, 1) or not 0 <= phase <= 1:
         raise ValueError("outside action parameter domain")
     d = direction
-    if action == "floor_work.low_crouch.v02":
+    if action == "broom.floor_sweep.v02":
+        # Two authored exposures; phase is the stroke state, not film-frame time.
+        # A hold never advances this phase merely because another frame renders.
+        import math
+        top0=(-.34*d,-.06,1.55); tip0=(-.32*d,-.06,.055)
+        top1=(-.36*d,-.06,1.02); tip1=(.82*d,-.06,.055)
+        tip=add(mul(tip0,1-phase),mul(tip1,phase))
+        raw=add(mul(top0,1-phase),mul(top1,phase))
+        top=add(tip,mul(unit(sub(raw,tip)),1.55))
+        fractions=(.10-.02*phase,.30-.06*phase)
+        grips=[add(top,mul(sub(tip,top),t)) for t in fractions]
+        if d<0:grips.reverse()
+        p=_pose((0,0,.88),(-.025*d,0,1.38),[(-.16,-.06,0),(.17,.06,0)],grips,
+                head=(-.025*d,0,1.645),look='front',hand_modes=('grip','grip'),
+                support_points=('sole0','sole1'),observation='Two measured upright/return broom exposures; shaft length fixed; source holds remain holds')
+        p['tool']={'top':top,'brush':sub(tip,(0,0,.055)),'shaft_length_m':1.55}
+    elif action == 'broom.overhead_airborne.v02':
+        brush=(1.40*d,-.09,2.94)
+        axis=unit(sub(brush,(.04*d,-.09,1.10)))
+        bottom=sub(brush,mul(axis,1.80))
+        grips=[add(bottom,mul(sub(brush,bottom),t)) for t in (.0,.16)]
+        p=_pose((0,0,.83),(.03*d,0,1.30),[(.44*d,-.06,.10),(-.50*d,.06,.28)],grips,
+                head=(0,0,1.565),hand_modes=('grip','grip'),
+                knee_hints=[(d,-.12,.3),(-d,.12,.1)],support_points=(),
+                observation='Airborne split legs; two hands on diagonal overhead broom; no imagined ladder or planted sole')
+        p['tool']={'top':bottom,'brush':brush,'shaft_length_m':length(sub(brush,bottom))}
+    elif action == 'broom.overhead_planted.v02':
+        # Same 1.8m long broom: standing grip close to its end, landed grip
+        # farther along the shaft. Body/hand states are authored exposure phases.
+        grip=(-( .38+.06*phase)*d,-.08,1.80)
+        brush=(-( .38+.36*phase)*d,-.08,3.24-.59*phase)
+        axis=unit(sub(brush,grip));bottom=sub(brush,mul(axis,1.80))
+        p=_pose((0,0,.88-.18*phase),(.04*d,0,1.40-.22*phase),[(-.15,-.06,0),(.17,.06,0)],
+                [grip,(.20,.08,.94-.20*phase)],head=(.04*d,0,1.70-.255*phase),look='back',hand_modes=('grip','loose'),
+                support_points=('sole0','sole1'),contact_hands=(0,),
+                observation='Standing/landed low exposure phase; one hand holds fixed-length long broom, other hand down')
+        p['tool']={'top':bottom,'brush':brush,'shaft_length_m':1.80}
+        if d<0:
+            p['grips'].reverse();p['hand_modes'].reverse();p['contact_hands']=[1]
+    elif action == "standing.relaxed.v02":
+        p=_pose((0,0,.88),(0,0,1.36),[(-.14,-.04,0),(.14,.04,0)],
+                [(-.20,-.06,.86),(.20,.06,.86)],head=(0,0,1.625),look='back',
+                hand_modes=('loose','loose'),support_points=('sole0','sole1'),contact_hands=(),
+                expression='neutral',observation='Standing pause; arms hang, no invented manipulation')
+    elif action in ('standing.handwork.v02','standing.single_contact.v02'):
+        one=action=='standing.single_contact.v02'
+        p=_pose((0,0,.88),(.06*d,0,1.35),[(-.14*d,-.06,0),(.14*d,.06,0)],
+                [(.48*d,-.11,1.13),(-.15*d,.11,.88) if one else (.49*d,.11,1.22)],
+                head=(.025*d,0,1.615),hand_modes=('press','loose') if one else ('grip','grip'),
+                support_points=('sole0','sole1'),contact_hands=(0,) if one else (0,1),
+                observation='Standing handwork; scene binding selects measured physical target and free hand')
+    elif action == 'support.beam_pullup_hold.v02':
+        p=_pose((0,0,-.44),(0,0,.05),[(-.12,-.04,-1.26),(.14,.04,-1.26)],
+                [(-.23,-.12,.01),(.23,-.12,.01)],head=(0,0,.315),look='back',
+                hand_modes=('press','press'),support_points=('palm0','palm1'),
+                observation='Body behind beam; head above top, legs below soffit; palms bear weight')
+    elif action == 'work.wall_and_head.v02':
+        p=_pose((0,0,.86),(0,0,1.35),[(-.13,-.06,0),(.16,.06,0)],
+                [(-.64,-.02,1.48),(.155,.065,1.735)],head=(.01,0,1.615),look='back',
+                hand_modes=('press','temple'),support_points=('sole0','sole1'),contact_hands=(0,1),
+                elbow_hints=[(-1,-.1,-.4),(.75,.18,.15)],
+                observation='One hand at left column/wall, opposite hand at head; held source exposure')
+    elif action == "floor_work.low_crouch.v02":
         p = _pose((0, 0, .405), (.115*d, 0, .775),
                   [(-.12*d, -.11, 0), (.16*d, .11, 0)],
                   [(.34*d, -.145, .555), (.36*d, .115, .57)],
@@ -44,11 +106,11 @@ def sample_action(action, phase=0., direction=1):
     elif action == "work.hand_to_head.v02":
         p = _pose((0, 0, .86), (.015*d, 0, 1.35),
                   [(-.13*d, -.08, 0), (.16*d, .08, 0)],
-                  [(.155*d, -.065, 1.735), (-.12*d, .09, 1.20)],
+                  [(-.12*d, -.09, 1.20), (.155*d, .065, 1.735)],
                   head=(.01*d, 0, 1.615), look="back", expression="tired",
-                  hand_modes=("temple", "loose"),
-                  elbow_hints=[(.75*d, -.18, .15), (-.70*d, .12, -.20)],
-                  support_points=("sole0", "sole1"), contact_hands=(0,),
+                  hand_modes=("loose", "temple"),
+                  elbow_hints=[(-.70*d, -.12, -.20),(.75*d, .18, .15)],
+                  support_points=("sole0", "sole1"), contact_hands=(1,),
                   observation="F357-358 hand at head, standing hold; no broom visible")
     elif action == "gesture.raised_bilateral.v02":
         p = _pose((0, 0, .89), (0, 0, 1.38),
@@ -94,7 +156,7 @@ def sample_action(action, phase=0., direction=1):
                   knee_hints=[(-d, 0, -.2), (d, 0, .05)],
                   elbow_hints=[(-d, -.2, .2), (-d, .2, -.3)],
                   support_points=("sole1",), contact_hands=(),
-                  observation="F359-361 same running exposure translated in screen space by root motion")
+                  observation="F359-361 same running exposure held in position while white flash rises")
     elif action == "fall.slip_recoil.v02":
         p = _pose((0, 0, .62), (-.27*d, 0, 1.00),
                   [(.45*d, -.08, .09), (.63*d, .06, .31)],
@@ -151,6 +213,9 @@ def placed(p, origin):
         result[k] = [add(v, origin) for v in p[k]]
     if p.get("knee_targets"):
         result["knee_targets"] = [add(v, origin) for v in p["knee_targets"]]
+    if p.get('tool'):
+        result['tool']=dict(p['tool'])
+        for k in ('top','brush'):result['tool'][k]=add(p['tool'][k],origin)
     result["origin"] = tuple(origin)
     return result
 
@@ -168,5 +233,8 @@ def rotated(p, yaw, look=None):
         result[k] = turn(p[k])
     for k in ("feet", "grips", "knee_targets", "knee_hints", "elbow_hints"):
         if p.get(k):result[k] = [turn(v) for v in p[k]]
+    if p.get('tool'):
+        result['tool']=dict(p['tool'])
+        for k in ('top','brush'):result['tool'][k]=turn(p['tool'][k])
     if look is not None:result["look"] = look
     return result

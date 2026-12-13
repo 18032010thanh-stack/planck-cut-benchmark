@@ -165,11 +165,12 @@ def render_job():
     first, last = manifest[scene_id]['frames']
     if scene_id == 'S08':
         first = 141
-    if scene_id not in ('S07', 'S10', 'S18', 'S20', 'S21', 'S22'):
+    mode = job.get('mode', 'integrated')
+    if mode != 'background' and scene_id not in ('S07', 'S10', 'S18', 'S20', 'S21', 'S22'):
         from build import stage
         stage(scene, scene_id, first, last, ())
-    pass_name = 'integrated'
-    if job.get('mode') == 'foreground':
+    pass_name = 'background' if mode == 'background' else 'integrated'
+    if mode == 'foreground':
         pass_name = 'foreground'
         # Collection membership disables every light path, including reflections.
         actor_collection = bpy.data.collections.new('MASTER_ACTOR_ONLY')
@@ -188,6 +189,8 @@ def render_job():
     deps = source_dependencies(scene_id)
     if (ROOT / 'production/environment.py').exists() and scene_id in ('S11', 'S12', 'S13'):
         deps['production/environment.py'] = file_hash(ROOT / 'production/environment.py')
+    if scene_id == 'S12' and (ROOT / 'production/environment_assets.py').exists():
+        deps['production/environment_assets.py'] = file_hash(ROOT / 'production/environment_assets.py')
     render_settings = dict(blender=bpy.app.version_string, build_hash=bpy.app.build_hash.decode(),
                            engine='CYCLES', device='CPU', samples=scene.cycles.samples,
                            denoise=scene.cycles.use_denoising, adaptive_threshold=.075,
@@ -197,6 +200,16 @@ def render_job():
                            transparent=scene.render.film_transparent, pass_name=pass_name)
     receipts = []
     expected = []
+    if mode == 'background':
+        track = []
+        for f in range(first, last+1):
+            scene.frame_set(f)
+            bpy.context.view_layer.update()
+            track.append(dict(frame=f, camera_sha256=canonical_sha256(camera_snapshot(scene)),
+                              state_sha256=canonical_sha256(object_snapshot(scene, False))))
+        write_json(out / 'metadata/background_state_track.json', dict(
+            scope='Camera, transforms, ray visibility and light energy; visual hold still requires review',
+            source_commit=os.environ['GITHUB_SHA'], scene_sha256=manifest[scene_id]['sha'], track=track))
     write_json(out / 'metadata/job.json', dict(job=job, request=request['id'],
                request_sha256=file_hash(ROOT / 'production/request.json'),
                source_commit=os.environ['GITHUB_SHA'], environment=environment,

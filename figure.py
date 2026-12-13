@@ -65,7 +65,7 @@ def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,hea
     sleeve((-36,164),*near[:2],-1,g,*near[2:])
     pop();pop();pop()
 def kneel(f):
-    q=ease((f-249)/3)
+    q=0 if f<=250 else ease((f-249)/3)
     x=169+64*q;y=354+69*q;s=.714
     shadow(238,805,131,-.08)
     push(x,y,-.27*(1-q),s)
@@ -87,15 +87,24 @@ def kneel(f):
     p('M-111 131 Q-49 77 63 101 L101 160 80 330 Q-4 387 -91 344Z',L,8)
     p('M-5 136 L91 124 74 320 Q42 351 -32 357Z',R)
     p('M-105 100 L-64 65 55 78 61 116 3 177Z',R,6)
-    push(6,0,.092*sin(f*.55));face('smug' if f<252 else 'shut' if f<255 else 'beam' if f>258 else 'wow',.11 if f>258 else 0,.25,0,0,3);pop()
-    if f<252:
+    # Source exposures: clasp249–250, open hands251–252, temples253–262.
+    # The pose holds after254; no free-running sinusoid may move the head.
+    head_tilt=key(f,(249,.065),(250,.065),(251,-.015),(252,-.04),(253,-.025),(254,0))
+    expression='smug' if f<=250 else 'shut' if f<=254 else 'wow'
+    mouth_shape='ee' if f<=254 or f>=261 else 'closed' if f<=257 else 'ah'
+    previous_viseme=ink_state.viseme
+    ink_state.viseme=mouth_shape
+    push(6,0,head_tilt)
+    face(expression,.30 if mouth_shape=='ah' else .10,.25,0,0,3)
+    pop();ink_state.viseme=previous_viseme
+    if f<=250:
         sleeve((84,154),(167,162),(22,119),1,False,'grip',-1.07)
         sleeve((-82,147),(-112,238),(5,154),-1,False,'catch',.94)
         p('M-21 141 Q-14 113 25 100 L39 105 12 129 43 112 Q55 110 53 122 L15 153Z',SK,4)
         p('M6 139 L27 122 M17 144 L39 128',None,2)
         pop()
         return
-    u=(1-ease((f-252)/2))*11
+    u=11 if f<=252 else 0
     for i in [-1,1]:
         w=(i*(94+u),8-u)
         sleeve((84*i,150),(156*i,169),w,i,False,None)

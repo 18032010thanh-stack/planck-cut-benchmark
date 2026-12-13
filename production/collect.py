@@ -163,7 +163,7 @@ def collect(selection_path, output):
         jobs[job['id']] = job
         require(job['scene'] in manifest, 'Unknown requested scene')
         mode = job.get('mode', 'integrated')
-        require(mode in ('integrated', 'foreground'), 'Unknown requested pass')
+        require(mode in ('integrated', 'foreground', 'background'), 'Unknown requested pass')
         frames = job['frames']
         require(isinstance(frames, list) and frames and all(type(f) is int for f in frames)
                 and frames == sorted(set(frames)), 'Invalid request frame list')

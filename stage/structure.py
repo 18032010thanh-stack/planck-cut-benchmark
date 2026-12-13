@@ -47,6 +47,23 @@ def support_surface(point,name='V2 foundation floor',clearance=0):
  p=V(point);q,hit=surface(name,p+Z*2,p-Z*2,include_hidden=True)
  if q is None:raise ValueError(('support not found',name,tuple(p)))
  return q+Z*clearance,hit
+def projected_debris_support(x,y):
+ """Bind a drawn sole pixel to an upward physical debris surface on its camera ray.
+
+ FX and generic scene ray hits are excluded. A missing valid surface is returned
+ as missing evidence, never replaced with an unrelated nearest point.
+ """
+ prefixes=('V2 photographed splinter','V2 continuous layered','V2 dense layered','V2 tangled rotted','V2 foundation floor')
+ D=(m.cast(x,y,1)-m.eye).normalized();hits=[]
+ for q in m.scene.objects:
+  if q.type!='MESH' or q.hide_render or not q.name.startswith(prefixes):continue
+  inv=q.matrix_world.inverted_safe();ok,co,no,index=q.ray_cast(inv@m.eye,(inv.to_3x3()@D).normalized())
+  if not ok:continue
+  normal=(inv.to_3x3().transposed()@no).normalized()
+  if normal.z<.30:continue
+  point=q.matrix_world@co;hits.append(((point-m.eye).length,point,q.name,normal))
+ if not hits:return None,None,None
+ _,point,name,normal=min(hits,key=lambda h:h[0]);return point,name,normal
 def surface(name,origin,target,include_hidden=False):
  # Intersect the evaluated object or its entire linked hierarchy, never its projected bounding box.
  o=m.scene.objects[name];D=(target-origin).normalized();h=[]
@@ -100,9 +117,11 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  s=1/(m.depth(chest)*m.unit*520)
  cel=m.Cel(f,label,m.depth(hip))
  for pt in [hip,chest,facecenter,*K1,*feet,*E,*grips]:cel.mark(pt,115*s)
- if label=='broom stroke' or mode=='press':
-  # Finger pads curl around the near half of a 42 mm shaft.
-  for wrist,cp in zip(W,grips):
+ if contact_hands:
+  # Contact depth follows semantic hand roles, not a brittle exact action label.
+  # This also applies to reused broom, wall, self/head and beam grips.
+  for i in contact_hands:
+   wrist,cp=W[i],grips[i]
    for q in (wrist,cp,cp+(cp-wrist)*.73):
     cel.zones.append((*P(q),m.depth(q)-.030,0))
  def bar(a,b,ra,rb,c):

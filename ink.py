@@ -57,6 +57,10 @@ def key(f,*keys):
 def eye(side,mood,blink,look,brow):
     # in local coordinates, outer corner to the left
     push(0,0,0,-side,1)
+    if mood=='grit':
+        # One joined brow/closed-lid wedge in the strained source exposure.
+        p('M-28 -14 L-18 -25 -8 -23 23 -5 28 -11 27 7 1 -1 Q-13 -5 -27 7 Q-23 -5 -12 -8Z',K)
+        pop();return
     arch= -4 if mood in ['wow','beam','shut','gasp'] else 0
     push(0,arch-brow, .24 if mood in ('mad','squint','doubt','effort') else (-.15 if mood in ('shut','wow','gasp') else .04))
     if mood in ('mad','squint','effort'):
@@ -115,7 +119,10 @@ def face(mood,op,turn,blink,look,brow,green=False):
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
     push(0,54,0, .87 if green else 1,1)
-    if viseme=='closed':
+    if viseme=='frown':
+        p('M-35 8 Q-30 -8 -11 -9 Q5 -8 34 6 M-35 1 L-36 10 M34 1 L36 10',None,3.8)
+        p('M-15 13 Q1 7 17 13',None,2)
+    elif viseme=='closed':
         p('M-29 -2 Q-5 7 30 -1 M-10 9 Q0 6 13 9',None,3.3)
     elif viseme=='oo':
         el(2,4,14,10+op*6,'350d0b',4)
@@ -131,6 +138,10 @@ def face(mood,op,turn,blink,look,brow,green=False):
         p('M-33 -7 Q-8 -11 30 -6 Q40 2 25 16 Q1 27 -26 15 Q-40 8 -33 -7Z','33070f',4.5)
         p('M-28 -6 Q-5 -8 27 -5 L24 0 Q1 6 -25 0Z',W)
         p('M-16 15 Q-1 9 16 15 Q1 21 -16 15Z','de6972');pop()
+    elif mood=='grit':
+        p('M-43 -8 Q-43 -23 -30 -17 Q-8 -4 2 -5 Q16 -6 32 -17 Q44 -23 43 -8 L42 14 Q42 23 30 19 Q0 11 -31 18 Q-44 22 -43 -8Z',K)
+        p('M-30 -13 Q-8 1 2 0 Q17 -1 32 -13 L29 -3 35 3 28 9 31 14 Q0 9 -30 14 L-27 7 -34 1 -27 -2Z',W)
+        p('M-13 25 Q0 20 15 25',None,1.8)
     elif mood=='effort':
         p('M-45 -7 Q-46 -21 -32 -14 Q-4 1 32 -14 Q46 -21 45 -6 L44 13 Q44 23 29 19 Q0 12 -33 19 Q-45 23 -45 10Z',K)
         p('M-33 -10 Q-3 3 33 -10 L29 -2 36 1 28 6 32 14 Q2 8 -31 14 L-27 7 -35 2 -28 -1Z',W)
@@ -175,6 +186,11 @@ def hand(x,y,a=0,kind='palm',side=1,g=False,s=1):
         p('M-20 11 Q-38 -10 -38 -28 L-46 -64 Q-45 -72 -38 -68 L-25 -42 -32 -78 Q-29 -86 -23 -80 L-10 -47 -14 -86 Q-12 -95 -5 -90 L4 -48 6 -75 Q10 -84 17 -76 L21 -32 Q29 -52 39 -47 Q46 -42 36 -29 L27 -6 Q24 5 16 12Z',c,4)
         p('M20 -32 Q10 -20 15 -5 Q3 -24 20 -32 M-22 -36 Q-4 -32 6 -37',h,1.8)
         p('M-20 4 Q1 15 20 4',None,2.7)
+    elif kind=='soft_down':
+        # Relaxed fingers in the foreground: the palm and thumb are wider
+        # than the edge-on hanging hand, while the four fingers remain distinct.
+        p('M-28 -11 L27 -10 Q38 6 35 30 L34 49 Q30 56 23 50 L21 28 17 69 Q14 80 7 75 L5 34 0 73 Q-4 82 -10 75 L-11 32 -19 69 Q-24 76 -30 69 L-27 27 -36 57 Q-43 62 -43 52 L-36 17Z',c,3.8)
+        p('M-29 16 L-27 42 M-12 22 L-11 48 M5 23 L6 49 M21 22 L23 40',None,2,h)
     elif kind=='hang':
         p('M-18 -7 L18 -5 23 31 14 35 6 17 Q0 28 12 52 L3 60 -5 56 -16 42 -21 17Z',c,3)
         p('M-15 19 L-9 41 2 55 -3 53 -13 40Z',h)
@@ -230,10 +246,10 @@ def leg(a,e,b,side,back=False):
     p('M-31 -6 Q-3 3 29 -12 Q46 9 63 16 Q73 18 70 34 Q64 47 -29 41 Q-40 37 -31 -6Z','e9e6de',4.8)
     p('M-32 30 Q33 38 69 28 M26 2 L14 13 M36 9 L23 18',None,2.2,'655f62')
     pop()
-def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0)):
+def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0),breath_scale=1):
     push(x,y,0,s)
     back=mood=='back'
-    breath=sin(f*.123)*2.8
+    breath=sin(f*.123)*2.8*breath_scale
     hip=434
     if pose=='run':
         hip=414
@@ -266,8 +282,13 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
     p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
     p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
     if not back:
-        p('M-40 62 L-39 114 1 164 42 109 38 57Z',BR if g else SK,5)
+        nt=min(57,57+head_offset[1])
+        p(f'M-40 {nt+5} L-39 114 1 164 42 109 38 {nt}Z',BR if g else SK,5)
         p('M-32 113 L30 112 0 174Z',K)
+    else:
+        # Keep the neck connected when the back-view head is foreshortened.
+        nt=min(58,58+head_offset[1])
+        p(f'M-39 {nt} L-39 119 42 119 40 {nt}Z',BR if g else SK,4)
     if g and back:
         p('M-54 80 L-57 108 Q-5 94 56 108 L49 79Z',GL,4)
     elif g:
