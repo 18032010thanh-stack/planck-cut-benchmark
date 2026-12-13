@@ -1,6 +1,7 @@
 """Actor staging on a 540 x 960 layout. Joint targets are camera-plane distances."""
 from edit import mouth
 from ink import *
+import ink as ink_state
 def shadow(x,y,w,skew=0):
     push(x,y,skew,w,w)
     for i in range(9):el(0,0,1.03-i*.075,.181-i*.013,'1b101815')
@@ -13,11 +14,24 @@ def prof(g,open_,mood):
     p('M-43 10 C-84 -20 -101 38 -57 45 L-41 46',sk,5)
     push(45,2,.094,-.97,.96);eye(-1,mood,0,0,0);pop()
     p('M47 41 Q57 46 79 42',None,2)
-    if open_>.12 or mood=='smile':
+    shape=ink_state.viseme
+    if shape=='closed':
+        p('M20 59 Q43 69 72 59',None,3)
+    elif shape=='oo':
+        push(66,63,.12,.69,1)
+        el(0,0,15,9+6*open_,'331018',3.6)
+        p('M-8 5 Q2 1 9 6 Q0 11 -8 5Z','ce6364');pop()
+    elif shape=='ee':
+        push(44,61,.11,.86,.69)
+        p('M-27 -8 Q-13 -12 31 -9 L34 9 Q2 29 -24 9Z','331018',5)
+        p('M-24 -6 L29 -7 29 1 Q4 11 -22 2Z',W)
+        p('M-8 17 Q8 10 21 14 Q6 21 -8 17Z','c85d5b');pop()
+    elif shape=='ah' or open_>.12 or mood=='smile':
         push(44,61,.11,.86,.45+open_)
         p('M-27 -8 Q-13 -12 31 -9 L34 9 Q2 29 -24 9Z','331018',5)
         p('M-24 -6 L29 -7 29 0 Q-17 7 -24 -6Z',W)
-        if open_<.35:p('M-18 4 L27 5 Q8 21 -18 4Z',W)
+        if open_<.35 and shape!='ah':p('M-18 4 L27 5 Q8 21 -18 4Z',W)
+        else:p('M-10 15 Q5 9 21 14 Q7 21 -10 15Z','ce6364')
         pop()
     else:p('M20 59 Q41 73 72 60',None,3)
     p('M42 83 Q52 85 66 79',None,2)
@@ -36,16 +50,18 @@ def sleeve(a,e,b,side,g,kind='open',rot=0):
     if kind:
         if not g:el(*b,28,13,K)
         palm(*b,rot,-side,g,kind)
-def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile'):
+def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,head_shift=(0,0)):
     push(x,y,0,flip*s,s)
-    for i,(k,b) in enumerate(legs):leg((-28+i*56,410),k,b,1)
+    for i,(k,b) in enumerate(legs):leg((-28+i*56,410+torso),k,b,1)
     push(0,412,slant);push(0,-412)
     sleeve((28,154),*far[:2],1,g,*far[2:])
+    push(0,110,0,1,1+torso/356);push(0,-110)
     p('M-61 126 Q-9 94 49 113 Q92 136 82 218 L68 408 Q35 466 -83 434 Q-102 343 -98 218 Q-100 158 -61 126Z',G if g else R,9)
     p('M-82 319 Q-68 364 -83 419 L-38 428 -25 332 -45 199Z',GL if g else L)
+    pop();pop()
     p('M-66 127 Q-8 145 49 119 L31 168 7 142 -16 162Z',GL,4) if g else p('M-18 94 Q-95 58 -112 117 L-56 172 -57 133 Q-29 152 56 151 L66 113Z',L,6)
     p('M-18 55 L-28 95 28 126 42 73Z',BR if g else SK,4)
-    push(4,2,tilt);prof(g,op,mood);pop()
+    push(4+head_shift[0],2+head_shift[1],tilt);prof(g,op,mood);pop()
     sleeve((-36,164),*near[:2],-1,g,*near[2:])
     pop();pop();pop()
 def kneel(f):

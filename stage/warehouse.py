@@ -1,6 +1,25 @@
 from structure import *
 from figure import kneel
 import figure
+from pathlib import Path
+from motion_master.action_templates import sample_action,solve_pose,placed,rotated
+_contracts=json.loads((Path(__file__).parents[1]/'motion_master/reference_contracts.json').read_text())['contracts']
+def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contract_id=None,force=-Z):
+ """A single action binding owns the mannequin; world_pose owns native 2D art."""
+ J=solve_pose(pose)
+ contract=next((c for c in _contracts if c['id']==contract_id),None)
+ binding=dict(reference_contract_id=contract_id,template_id=pose['template_id'],template_version=pose['template_version'],
+              reuse_mode='retarget',character_profile_id='dream_house.red_hoodie.hero',phase=pose['phase'],
+              phase_to_frame=contract['exposure_holds'] if contract else [[f,f]],coordinate_space='scene metres; support/object-local retarget',
+              owner='motion_master.action_templates + warehouse binding',status='CANDIDATE_AWAITING_NATIVE_VISUAL_QA',
+              contact_hands=pose['contact_hands'],reason_for_deviation=pose['observation'])
+ world_pose(f,notes,label,target,V(pose['hip']),V(pose['chest']),list(map(V,pose['feet'])),list(map(V,pose['grips'])),
+            pose['direction'],pose['look'],pose['head_tilt'],support=support,force=force,neck=V(pose['head']),
+            pose_joints=J,hand_modes=pose['hand_modes'],expression=pose['expression'],neck_axis=pose['neck_axis'],
+            binding=binding,contact_hands=pose['contact_hands'])
+ notes[-1]['projected_landmarks_540x960']={k:[round(x,3) for x in m.screen(V(v))] for k,v in J.items()}
+ notes[-1]['support_points']=pose['support_points']
+ return notes[-1]
 def jackpot(f,notes):
  q=ease((f-249)/3)
  # The support is an actual mesh in the R03 debris field. The optical axis stays
@@ -30,23 +49,25 @@ def jackpot(f,notes):
  memo(notes,f,'kneel + clasp' if f<252 else 'kneel + temples',board.name,[knee],-Z,board.name,J)
 def sweep(f,notes,origin,d,base=0):
  p=V(origin);p.z=base
+ p,physical_support=support_surface(p)
  z=sin((f-263)*1.39)
  # Grip points and brush are collinear in metric space. Bristles meet the support plane.
  rear=268<=f<=278;low=281<=f<=284
  depthsign=1 if rear else -1
  tip=p+X*d*(.47+.345*z)+.30*Y*depthsign
- top=p-X*d*(.27+.13*z)+.29*Y*depthsign+(1.265 if low else 1.525)*Z
+ raw=p-X*d*(.27+.13*z)+.29*Y*depthsign+(1.265 if low else 1.525)*Z
+ top=tip+Z*.055+(raw-tip-Z*.055).normalized()*(1.38 if low else 1.55)
  stick=prop(f,'ash handle',tip+Z*.055,top,.021,(.43,.235,.067))
  prop(f,'broom shoe',tip+Z*.105,tip+Z*.105,0,(.145,.075,.04),(.39,.085,.06))
  prop(f,'broom bristles',tip+Z*.045,tip+Z*.045,0,(.25,.18,.11),(.37,.08,.09))
  for j in range(-7,8):
   pt=tip+X*.023*j-.043*Y
   prop(f,'sisal',pt,pt+Z*.078,.005,(.50,.35,.16))
- grip=[top.lerp(tip+Z*.055,.223),top.lerp(tip+Z*.055,.473)]
+ grip=[top.lerp(tip+Z*.055,.223),top.lerp(tip+Z*.055,.40)]
  if d<0:grip.reverse()
  hip=p+Z*(.64 if low else .893)-X*d*.046;chest=hip+Z*(.414 if low else .492)-X*d*.038+Y*depthsign*(.19 if low else .092)
  feet=[p-X*.212,p+X*.2+Y*.061]
- world_pose(f,notes,'broom stroke',stick.name,hip,chest,feet,grip,d,'back' if rear else 'front',.125*d+.04*z,force=X*d*cos(f*1.39),support='floor / swept path')
+ world_pose(f,notes,'broom stroke',stick.name,hip,chest,feet,grip,d,'back' if rear else 'front',.125*d+.04*z,force=X*d*cos(f*1.39),support=physical_support,expression='effort')
  notes[-1]['brush']=v(tip)
 def pushcar(f,notes):
  big=303<=f<=305
@@ -69,7 +90,7 @@ def pushcar(f,notes):
   probes=[V((-1.7,6.97,.84)),V((-1.6,7.13,.86))]
  pts=[surface(name,p,p-Z*2) if big else nearest(name,p) for p in probes];g=[item[0] for item in pts]
  a=(g[0]+g[1])*.5;direction=(X+Y*.37).normalized()
- ch=a+direction*(.415 if big else .545)+Z*(.46 if big else .32);hip=ch+direction*(.335 if big else .32)-Z*.405
+ ch=a+direction*(.415 if big else .525)+Z*(.46 if big else .32);hip=ch+direction*(.335 if big else .32)-Z*(.495 if big else .405)
  p=hip.copy();p.z=0
  u=ease((f-299)/6)
  feet=[p-X*.24+Y*.025,p+X*.32+Y*.145]
@@ -79,7 +100,7 @@ def pushcar(f,notes):
  world_pose(f,notes,'push '+name,name,hip,ch,feet,g,-1,'side',.27,'press',force=-direction,neck=ch+Z*.216-X*.19 if big else ch+Z*.244-X*.135)
  notes[-1]['mesh']=[i[1] for i in pts]
 def beam(f,notes):
- front=f<343
+ front=f<=338
  name='RESTORED V2 structural concrete beam.'+('002' if front else '003')
  x=-1.195 if front else -1.033
  y=9.10 if front else 14.35
@@ -87,13 +108,13 @@ def beam(f,notes):
  # beam front vertical face and leading edge
  g=[nearest(name,V((x+t*.242,y,z)))[0] for t in (-1,1)]
  b=(g[0]+g[1])*.5
- if f in (337,338):
+ if f==338 or f in (341,342):
   seat=b+Z*.059-Y*.018
   ch=seat+Z*.475+X*.158
   g=[nearest(name,t)[0] for t in (seat-X*.243-Z*.04,seat+X*.386-Z*.044)]
   feet=[seat+V((-.203,-.343,-.661)),seat+V((.277,-.394,-.585))]
   world_pose(f,notes,'straddle beam',name,seat,ch,feet,g,1,'side',.13,'press',name,-Z)
- elif 339<=f<=342:
+ elif 339<=f<=340:
   # Install underside panel from the second joist.
   name='RESTORED V2 structural concrete beam.003'
   b=V((-1.01,14.20,4.45))
@@ -101,6 +122,13 @@ def beam(f,notes):
   ch=b-Z*.44;hip=ch-Z*.51+X*.057
   feet=[hip+V((-.34,-.28,-.53)),hip+V((.24,.1,-.766))]
   world_pose(f,notes,'fasten ceiling',name,hip,ch,feet,g,1,'back',-.14,'hook',name,Z)
+ elif f>=343:
+  # Source shows one loaded hand and a free arm, not a symmetric two-hand hang.
+  ch=b+X*.13-Z*.56-Y*.12;hip=ch-X*.28-Z*.46
+  feet=[hip+V((-.22,-.08,-.77)),hip+V((.31,-.078,-.53))]
+  g=[g[0],ch+X*.24-Z*.39-Y*.10]
+  world_pose(f,notes,'one-hand beam hang',name,hip,ch,feet,g,1,'side',.14,'hook',name,-Z,
+             neck=ch+X*.05+Z*.23,hand_modes=['hook','loose'],expression='effort',contact_hands=(0,))
  else:
   ch=b-Z*(.564+.029*cos(f*2))-Y*.217;hip=ch-Z*.493+X*.075*sin(f)
   feet=[hip+V((-.22,-.08,-.792)),hip+V((.31,-.078,-.432+.1*cos(f)))]
@@ -115,8 +143,14 @@ def work(f,notes):
  return montage(f,notes)
 def tools(f,notes):
  # Separate poses for rim pull, valve, engine clamp, lathe, press, flywheel and pipe.
+ if 310<=f<=311:
+  target='V4 cleanup tub folded rim.002'
+  pose=rotated(sample_action('machine.kneel_handwork.v02'),-pi/2,look='front')
+  pose=placed(pose,(1.49,9.10,0))
+  pose['grips']=[tuple(nearest(target,V((x,8.80,.49)))[0]) for x in (1.32,1.65)]
+  return library_pose(f,notes,pose,'kneeling handwork at tub',target,contract_id='DH.S12.machine_low')
  cues=[(298,'V2 near engine block',(1.86,6.37,.51),1,'kneel under cover'),
- (308,'V2 near machine hand wheel',(3.055,6.76,.762),-1,'turn wheel'),
+ (308,'V2 rear lathe large flywheel',(.72,10.13,1.12),-1,'turn wheel'),
  (311,'V4 cleanup tub raised handle.001',(1.015,8.1,.63),1,'lift tub'),
  (312,'V2 near engine rounded upper housing',(1.89,6.64,.91),1,'release clamp'),
  (314,'R03 retained local flywheel exposed working fragment',(.37,9.96,.17),1,'squat and lift'),
@@ -128,7 +162,7 @@ def tools(f,notes):
  (326,'V4 pipe_riser sourced steam_pipe_run_body.001',(-1.25,15.44,1.288),-1,'turn pipe')]
  a,name,base,d,label=[r for r in cues if r[0]<=f][-1]
  obj=m.scene.objects[name]
- if f in (308,309,310,322,323):
+ if f in (308,309,322,323):
   obj.rotation_euler.y+=.095*(f-a)
   obj.keyframe_insert('rotation_euler',frame=f)
   bpy.context.view_layer.update()
@@ -139,14 +173,18 @@ def tools(f,notes):
   g.append(nearest(name,q)[0])
  mid=(g[0]+g[1])*.5
  low=mid.z<.71
- p=mid-X*d*(.73 if low else .751)-Y*.172;p.z=.0
+ p=mid-X*d*(.65 if low else .67)-Y*.172;p.z=.0
  feet=[p-X*d*.26-Y*.052,p+X*d*.22+Y*.034]
  ch=p+X*d*(.265+.024*cos(f))+Z*(max(.589,mid.z+.18) if low else max(1.04,mid.z+.11))
- hip=p+Z*(max(.43,ch.z-.349) if low else min(.932,ch.z-.394))
+ hip=p+Z*(max(.43,ch.z-.349) if low else min(.88,ch.z-.394))
  knees=None
  if low:
-  knees=[p+Z*.088+X*d*.061-Y*.15,p+X*d*.366+Z*.435]
-  feet[0]=p-X*d*.36+Y*.013
+  # Kneeling support is constructed from fixed thigh/shin lengths, not arbitrary knees.
+  ax=(Y*.94+X*.34).normalized();hip=p+Z*.43
+  knee_dx=sqrt(.451*.451-(hip.z-.088)**2)
+  shin_dx=sqrt(.442*.442-(.088-.077)**2)
+  knees=[hip+ax*t*.093+X*d*knee_dx-Z*(hip.z-.088) for t in (-1,1)]
+  feet=[k-X*d*shin_dx-Z*.088 for k in knees]
   if mid.z<.32:ch.x+=d*.138
  world_pose(f,notes,label,name,hip,ch,feet,g,d,'side',.28 if low else .16,'grip',force=-X*d if 'pull' in label else Z,knees=knees,neck=ch+Z*.239+X*d*.052)
 def vines(f,notes):
@@ -184,7 +222,14 @@ def finish_work(f,notes):
    return
   dest=V((-4.,p.y,1.77+.205*sin(f)))
  elif f<359:
-  if f in (352,353,357,358):return sweep(f,notes,(-2.38 if f<=353 else -1.68,12.15,0),1)
+  if f in (352,353):
+   origin=support_surface(m.ground(175,535))[0]
+   pose=placed(sample_action('floor_work.low_crouch.v02'),tuple(origin))
+   return library_pose(f,notes,pose,'low floor-work crouch','V2 foundation floor',contract_id='DH.S13.floor_low')
+  if f in (357,358):
+   origin=support_surface(m.ground(188,518))[0]
+   pose=placed(sample_action('work.hand_to_head.v02'),tuple(origin))
+   return library_pose(f,notes,pose,'standing hand to forehead','actor.head',contract_id='DH.S13.hand_head')
   p=V((-.921 if f<=348 else .42 if f<=351 else -2.898,17.325,0))
   dest=p+Y*.68+Z*(.615 if f<=348 else 1.612+.317*sin(f))
  else:return slip(f,notes)
@@ -200,20 +245,21 @@ def finish_work(f,notes):
  world_pose(f,notes,'coat concrete','roller',hip,chest,[p-X*.195,p+X*.221],g,d,'back' if f>334 else 'side',-.092,force=pos-mid)
  notes[-1]['tool_contact']=v(dest)
 def slip(f,notes):
- # Run on 359-361, slip, slide, brace, lift. Draw even under the editorial white frames.
- p=V((-2.18,9.165,0))
+ # Distinct source exposures: held run, recoil, prone impact, white flash, hard cut to kneel.
  if f<=361:
-  j=f-359;hip=p+V((.192*j,0,.851+.056*sin(j*1.6)));ch=hip+V((.242,0,.429))
-  feet=[p+V((-.423+.26*j,.05,.29-.132*j)),p+V((.421,-.04,.0))]
-  g=[ch+V((-.524,-.172,-.143)),ch+V((.367,.1,-.277))]
-  world_pose(f,notes,'stride','floor',hip,ch,feet,g,1,'side',.24,'grip',force=X)
+  action='run.held_stride.v02';xy=(161,555);cid='DH.S13.run';label='held running exposure'
+ elif f==362:
+  action='fall.slip_recoil.v02';xy=(277,578);cid='DH.S13.slip';label='slip recoil'
+ elif f<=365:
+  action='fall.prone_hold.v02';xy=(261,580);cid='DH.S13.prone';label='prone impact hold'
  else:
-  h=p+X*.583;u=ease((f-363)/3)
-  hip=h+Z*(.151+.38*u);ch=hip+X*(-.321+.485*u)+Z*(.369+.074*u)
-  feet=[h+X*(.75-.97*u)+Y*.08,h+X*(.847-.47*u)-Y*.105+Z*.018]
-  g=[h-X*.534+Z*.053+Y*.06,h+V((.36,-.12,.57))]
-  g[0]+=V((.51,0,.73))*u;g[1]+=V((.16,.04,.19))*u
-  world_pose(f,notes,'slide' if f<364 else 'recover','floor',hip,ch,feet,g,1,'side',-.24+.53*u,'press',force=-Z)
+  action='machine.kneel_handwork.v02';xy=(271,580);cid='DH.S13.return_kneel';label='kneeling reaction after cut'
+ origin=support_surface(m.ground(*xy))[0]
+ pose=placed(sample_action(action),tuple(origin))
+ if f==366:
+  pose['contact_hands']=[];pose['hand_modes']=['loose','loose']
+  pose['observation']='F366 kneeling reaction; no asserted grip to distant machinery'
+ return library_pose(f,notes,pose,label,'V2 rear lathe large flywheel' if f==366 else 'V2 foundation floor',contract_id=cid)
 def montage(f,notes):
  if f<=284:
   anchors=[(271,1.276,6.354,1),(273,.663,10.2,1),(276,.817,9.246,-1),(279,1.596,5.641,1),(281,1.485,5.216,-1)]
@@ -221,6 +267,10 @@ def montage(f,notes):
   return sweep(f,notes,(x,y,0),d)
  if f<=293:return vines(f,notes)
  if f<=297:
+  if f<=295:
+   origin=support_surface(m.ground(89,590))[0]
+   pose=placed(sample_action('gesture.raised_bilateral.v02'),tuple(origin))
+   return library_pose(f,notes,pose,'raised arms behind car','V2 original sourced wreck 0',contract_id='DH.S12.raised_car')
   root='V2 original sourced wreck 0'
   v0=V((-3.132 if f<296 else .46,7.493 if f<296 else 6.926,.88))
   g=[nearest(root,v0+V((0,t*.14,.056*t)))[0] for t in [-1,1]]

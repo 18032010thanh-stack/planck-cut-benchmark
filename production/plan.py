@@ -12,32 +12,38 @@ def main():
     assert request['project'] == 'dream-house'
     assert re.fullmatch(r'[a-z0-9-]{6,80}', request['id'])
     assert request['stage'] in ('canary', 'production')
-    assert 1 <= request['parallel'] <= 20
+    assert type(request['parallel']) is int and 1 <= request['parallel'] <= 20
     manifest = json.loads(Path('MANIFEST.json').read_text())
     jobs = request['jobs']
-    assert jobs and len(jobs) <= 256
+    assert isinstance(jobs, list) and jobs and len(jobs) <= 256
     seen = set()
     ids = set()
     for job in jobs:
+        assert isinstance(job, dict), 'each job must be an object'
         assert re.fullmatch(r'[a-z0-9-]+', job['id']) and job['id'] not in ids
         ids.add(job['id'])
         assert job['scene'] in manifest
+        mode = job.get('mode', 'integrated')
+        assert mode in ('integrated', 'foreground')
+        assert type(job.get('save_scene', False)) is bool
         frames = job['frames']
-        assert frames and frames == sorted(set(frames))
+        assert isinstance(frames, list) and frames and all(type(f) is int for f in frames)
+        assert frames == sorted(set(frames))
         lo, hi = manifest[job['scene']]['frames']
         if job['scene'] == 'S08':
             lo = 141  # Required overlapping actor layer for the editorial dissolve.
         assert all(type(f) is int and lo <= f <= hi for f in frames)
         for frame in frames:
-            key = job['scene'], frame
+            key = job['scene'], frame, mode
             assert key not in seen, ('duplicate request', key)
             seen.add(key)
-        assert job.get('mode', 'integrated') in ('integrated', 'foreground')
     if request['stage'] == 'production':
         evidence = request.get('canary_evidence', {})
         assert evidence.get('reviewed') is True and evidence.get('run_id')
         assert evidence.get('review_file') and Path(evidence['review_file']).is_file()
-    snapshot = dict(request, source_commit=os.environ['GITHUB_SHA'],
+    source_commit = os.environ['GITHUB_SHA']
+    assert re.fullmatch(r'[0-9a-f]{40}', source_commit), 'an immutable source commit is required'
+    snapshot = dict(request, source_commit=source_commit,
                     request_sha256=hashlib.sha256(Path('production/request.json').read_bytes()).hexdigest(),
                     visual_gate='NOT_REVIEWED')
     Path('production-lock.json').write_text(json.dumps(snapshot, indent=2))

@@ -1,0 +1,215 @@
+{
+  "version": "0.2.0-candidate",
+  "parent_version": "0.1.0",
+  "baseline_preserved": "library.json + solve.py unchanged",
+  "status": "CANDIDATE_AWAITING_NATIVE_RENDER",
+  "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "style": "native 2D filled/stroked paths triangulated in Blender; hidden structural joint solver",
+  "units": "metres",
+  "actions": [
+    {
+      "id": "floor_work.low_crouch.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "low crouch; floor work; frontal/side",
+      "dream_house_exposures": "F352–353",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "work.hand_to_head.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "standing hand at forehead; rear view",
+      "dream_house_exposures": "F357–358",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "gesture.raised_bilateral.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "raised forearms behind car; rear view",
+      "dream_house_exposures": "F294–295",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "machine.kneel_handwork.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "kneeling support and object-relative handwork",
+      "dream_house_exposures": "F310–311, F366",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "fall.prone_hold.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "horizontal impact hold; face left",
+      "dream_house_exposures": "F363–365",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "run.held_stride.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "held running exposure; no invented smooth gait",
+      "dream_house_exposures": "F359–361",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    },
+    {
+      "id": "fall.slip_recoil.v02",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "description": "slip/recoil pose, transient unsupported feet",
+      "dream_house_exposures": "F362",
+      "coordinate_space": "normalized support-local X/Y/Z with rigid retarget",
+      "parameter_domain": {
+        "phase": [
+          0,
+          1
+        ],
+        "direction": [
+          -1,
+          1
+        ],
+        "retarget": "rigid transform; object grip replacement must remain reachable"
+      },
+      "source": "Measured source action/silhouette plus anatomical inference; no copied pixels",
+      "renderer": "stage.structure.world_pose",
+      "sampler": "motion_master.action_templates.sample_action",
+      "solver": "motion_master.action_templates.solve_pose",
+      "render_evidence": [],
+      "reuse_status": "pending held-out native retarget review"
+    }
+  ],
+  "shared_sources": [
+    "action_templates.py",
+    "reference_contracts.json",
+    "../stage/warehouse.py",
+    "../stage/structure.py"
+  ],
+  "geometry_rule": "fixed upper arm .333, forearm .318, thigh .451, shin .442; unreachable binding raises; contact roles explicit",
+  "render_evidence": [],
+  "approval": "none; numerical checks never grant visual approval",
+  "hand_variants": {
+    "grip": "two-hand shaft grasp from R5, contour requires canary review",
+    "hook": "curled fingers at support edge",
+    "press": "spread hand contact",
+    "open": "reaction open hand",
+    "loose": "relaxed flexed fingers",
+    "temple": "relaxed hand at head"
+  },
+  "interaction_rules": [
+    "physical supports are explicit object names, dust/FX rejected",
+    "scene/object binding owns root and target transforms",
+    "reference measurements are targets, not per-joint competing drivers",
+    "editorial holds preserved; no invented interpolated recovery under white flash"
+  ],
+  "limitations": [
+    "not a full Character Bible yet",
+    "no native visual pass yet",
+    "contact geometry does not prove hand contour",
+    "source environment remains R5 and needs independent reference QA"
+  ]
+}

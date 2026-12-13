@@ -9,7 +9,7 @@ action.phon=json.load(open('audio/jaw.json'))
 if os.path.isfile('stage/mix5/jaw5.json'):action.phon.update(json.load(open('stage/mix5/jaw5.json')))
 def syllable(f):
  # visual closures, spreading and rounded vowels, timed to delivery/line stems
- for a,b,shape in [(12,14,'closed'),(15,20,'ah'),(25,30,'oo'),(32,34,'closed'),(35,39,'ah'),(53,56,'oo'),(57,58,'closed'),(59,64,'ee'),(86,90,'ah'),(91,92,'closed'),(93,97,'ah'),(98,101,'ee'),(102,106,'ah'),(162,165,'ee'),(166,167,'closed'),(168,171,'ah'),(172,175,'ee'),(249,253,'ah'),(254,255,'closed'),(256,260,'ah'),(367,369,'closed'),(370,375,'oo'),(377,381,'oo'),(382,386,'ee'),(391,394,'oo'),(395,398,'ah'),(399,403,'oo'),(404,409,'ah'),(414,418,'oo'),(419,422,'ah'),(423,430,'ee')]:
+ for a,b,shape in [(12,14,'closed'),(15,20,'ah'),(25,30,'oo'),(32,34,'closed'),(35,39,'ah'),(53,56,'ee'),(57,58,'closed'),(59,62,'ah'),(63,68,'closed'),(86,90,'ah'),(91,92,'closed'),(93,97,'ah'),(98,101,'ee'),(102,106,'ah'),(162,165,'ee'),(166,167,'closed'),(168,171,'ah'),(172,175,'ah'),(249,253,'ah'),(254,255,'closed'),(256,260,'ah'),(367,369,'closed'),(370,375,'oo'),(377,381,'oo'),(382,386,'ee'),(391,394,'oo'),(395,398,'ah'),(399,403,'oo'),(404,409,'ah'),(414,418,'oo'),(419,422,'ah'),(423,430,'ee')]:
   if a<=f<=b:return shape
  return ''
 def first(f):
@@ -17,14 +17,22 @@ def first(f):
  cel=m.Cel(f,'Hero',z)
  if 54<=f<=68 or 90<=f<=117:
   left=f<=68;t=f-(54 if left else 86);s=1.126 if left else .942
-  q=key(t,(0,0),(5,1),(13,.63),(20,.82),(31,.21))
-  arms=[]
-  for d in [-1,1]:
-   if d==1 and left:arms.append(((122,281),(145,409),'hang',-.062));continue
-   e=(d*(142+9*q),228-24*q+9*sin(f*.41))
-   w=(d*((144 if left else 168)+15*q),146-43*q+8*sin(f*.41+d*.33))
-   arms.append((e,w,'gesture',d*(.30+.16*q)))
-  actor(279 if left else 294,438 if left else 459,s,f,'idle','squint' if t<20 else 'doubt',action.say(f),turn=-.31 if left else -.62,tilt=.054*sin(.29*t),blink=action.blink(t,17),arms=arms)
+  if left:
+   # Wrist and elbow tracks measured from the source. Fingers curl into a
+   # three-quarter cup; they do not present a five-finger fan to the camera.
+   q=key(t,(0,0),(5,1),(10,1),(14,.97))
+   wx=key(t,(0,-115),(5,-153),(14,-151))
+   wy=key(t,(0,121),(5,98),(14,99))
+   arms=[((-172,190),(wx,wy),'cup',-.17-.20*q),((122,281),(145,393),'hang',-.062)]
+   actor(279,450,s,f,'idle','squint' if t<9 else 'doubt',action.say(f),turn=-.31,tilt=.019+.014*sin(.29*t),blink=action.blink(t,17),arms=arms,head_scale=(1,1.065))
+  else:
+   # The two visible palms have different foreshortening in the three-quarter
+   # view. Raise the wrists after the cross-arm release, then hold the phrase.
+   release=ease((t-3)/4);q=key(t,(4,0),(8,1),(20,.91),(31,.78))
+   leftw=(-202,167);rightw=(181,185)
+   arms=[((-153,246),(mix(-70,leftw[0],release),mix(228,leftw[1],release)),'edge',-.08),
+         ((139,251),(mix(65,rightw[0],release),mix(229,rightw[1],release)),'edge',.12)]
+   actor(294,459-4*ease((t-8)/23),s,f,'idle','squint' if t<23 else 'doubt',action.say(f),turn=-.62,tilt=.012*sin(.17*t),blink=action.blink(t,17),arms=arms)
  elif 141<=f<=184:
   actor(264,431,.937+(f-141)*.00212,f,'idle','beam',.14 if f<161 else .57*action.say(f),turn=.04*sin(f*.21),tilt=.028*sin(f*.2),look=key(f,(141,-.6),(151,-.44),(155,.9),(163,0)),blink=action.blink(f,161,176))
  else:action.opening(f)

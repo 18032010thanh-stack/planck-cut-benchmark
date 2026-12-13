@@ -195,6 +195,7 @@ def render_job():
     receipts = []
     expected = []
     write_json(out / 'metadata/job.json', dict(job=job, request=request['id'],
+               request_sha256=file_hash(ROOT / 'production/request.json'),
                source_commit=os.environ['GITHUB_SHA'], environment=environment,
                environment_archive_sha256=archive_hash, preparation_seconds=time.monotonic()-started,
                full_shot_authoring=[first, last], render_settings=render_settings))

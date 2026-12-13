@@ -1,0 +1,172 @@
+"""Reference-led, metre-space candidate actions for Dream House repair.
+
+These samples describe action/support geometry, not final artwork.  They deliberately
+keep discrete editorial exposures separate from smooth continuous action.  The R5
+renderer remains a Blender-native 2D drawing adapter.  No source pixels are used.
+"""
+from .solve import add, sub, mul, unit, solve_joint, length
+
+VERSION = "0.2.0-candidate"
+LENGTHS = {"upper_arm": .333, "forearm": .318, "palm": .061,
+           "thigh": .451, "shin": .442, "ankle": .077}
+
+
+def _pose(hip, chest, feet, grips, *, head=None, look="side", expression="effort",
+          hand_modes=("grip", "grip"), neck_axis=(0, 0, 1), head_tilt=0,
+          knee_hints=None, elbow_hints=None, knee_targets=None, support_points=(),
+          contact_hands=(0, 1), observation="measured silhouette; hidden depth inferred"):
+    return dict(hip=hip, chest=chest, feet=list(feet), grips=list(grips),
+                head=head or add(chest, (0, 0, .265)), look=look,
+                expression=expression, hand_modes=list(hand_modes),
+                neck_axis=neck_axis, head_tilt=head_tilt,
+                knee_hints=knee_hints, elbow_hints=elbow_hints, knee_targets=knee_targets,
+                support_points=list(support_points), contact_hands=list(contact_hands),
+                observation=observation)
+
+
+def sample_action(action, phase=0., direction=1):
+    """Return an unplaced structural pose. `phase` is action time, never film frame.
+
+    Direction changes body facing only; it does not swap left/right hand identities.
+    A scene binding supplies measured root location, support object and exposure map.
+    """
+    if direction not in (-1, 1) or not 0 <= phase <= 1:
+        raise ValueError("outside action parameter domain")
+    d = direction
+    if action == "floor_work.low_crouch.v02":
+        p = _pose((0, 0, .405), (.115*d, 0, .775),
+                  [(-.12*d, -.11, 0), (.16*d, .11, 0)],
+                  [(.34*d, -.145, .555), (.36*d, .115, .57)],
+                  head=(.17*d, 0, 1.015), hand_modes=("loose", "loose"),
+                  knee_hints=[(d, -.18, 0), (d, .18, 0)],
+                  support_points=("sole0", "sole1"), contact_hands=(),
+                  observation="F352-353 low floor-work hold; long tool not visible")
+    elif action == "work.hand_to_head.v02":
+        p = _pose((0, 0, .86), (.015*d, 0, 1.35),
+                  [(-.13*d, -.08, 0), (.16*d, .08, 0)],
+                  [(.155*d, -.065, 1.735), (-.12*d, .09, 1.20)],
+                  head=(.01*d, 0, 1.615), look="back", expression="tired",
+                  hand_modes=("temple", "loose"),
+                  elbow_hints=[(.75*d, -.18, .15), (-.70*d, .12, -.20)],
+                  support_points=("sole0", "sole1"), contact_hands=(0,),
+                  observation="F357-358 hand at head, standing hold; no broom visible")
+    elif action == "gesture.raised_bilateral.v02":
+        p = _pose((0, 0, .89), (0, 0, 1.38),
+                  [(-.16, 0, 0), (.17, .025, 0)],
+                  [(-.46, -.025, 1.63), (.46, -.025, 1.63)],
+                  look="back", hand_modes=("loose", "loose"),
+                  elbow_hints=[(-1, 0, -.6), (1, 0, -.6)],
+                  support_points=("sole0", "sole1"), contact_hands=(),
+                  observation="F294-295 raised forearms visible above car; lower body intentionally occluded")
+    elif action == "machine.kneel_handwork.v02":
+        import math
+        axis = unit((.34, .94, 0))
+        knee_x = math.sqrt(.451**2 - (.43-.088)**2)
+        shin_x = math.sqrt(.442**2 - (.088-.077)**2)
+        knees = [add(mul(axis, sign*.093), (knee_x*d, 0, .088)) for sign in (-1, 1)]
+        feet = [add(k, (-shin_x*d, 0, -.088)) for k in knees]
+        p = _pose((0, 0, .43), (.14*d, 0, .86),
+                  feet,
+                  [(.47*d, -.12, .68), (.48*d, .12, .78)],
+                  head=(.22*d, 0, 1.10), hand_modes=("grip", "grip"),
+                  knee_hints=[(d, -.18, -.5), (d, .18, -.5)],
+                  knee_targets=knees,
+                  support_points=("knee0", "knee1", "sole0", "sole1"),
+                  observation="F310 low handwork at visible machine/tub; bind hands to actual object")
+    elif action == "fall.prone_hold.v02":
+        p = _pose((0, 0, .15), (-.475, 0, .15),
+                  [(.835, -.095, .025), (.84, .105, .035)],
+                  [(-.52, -.28, .06), (-.48, .24, .06)],
+                  head=(-.775, 0, .14), neck_axis=(-1, 0, 0),
+                  head_tilt=-1.5707963267948966, expression="shut",
+                  hand_modes=("loose", "loose"),
+                  knee_hints=[(0, -.6, .02), (0, .6, .02)],
+                  elbow_hints=[(0, -.7, 0), (0, .7, 0)],
+                  support_points=("chest", "pelvis", "palm0", "palm1"),
+                  contact_hands=(0, 1),
+                  observation="F363 prone horizontal exposure; F364-365 white flash, no invented recovery")
+    elif action == "run.held_stride.v02":
+        p = _pose((0, 0, .84), (.24*d, 0, 1.26),
+                  [(-.51*d, -.08, .20), (.40*d, .06, 0)],
+                  [(-.34*d, -.12, 1.39), (.49*d, .13, 1.24)],
+                  head=(.36*d, 0, 1.53), expression="effort",
+                  hand_modes=("loose", "loose"),
+                  knee_hints=[(-d, 0, -.2), (d, 0, .05)],
+                  elbow_hints=[(-d, -.2, .2), (-d, .2, -.3)],
+                  support_points=("sole1",), contact_hands=(),
+                  observation="F359-361 same running exposure translated in screen space by root motion")
+    elif action == "fall.slip_recoil.v02":
+        p = _pose((0, 0, .62), (-.27*d, 0, 1.00),
+                  [(.45*d, -.08, .09), (.63*d, .06, .31)],
+                  [(-.40*d, -.12, 1.05), (.08*d, .12, 1.13)],
+                  head=(-.40*d, 0, 1.25), expression="surprise",
+                  hand_modes=("open", "open"),
+                  knee_hints=[(d, -.2, .2), (d, .2, .2)],
+                  elbow_hints=[(-d, -.2, -.2), (d, .2, -.2)],
+                  support_points=(), contact_hands=(),
+                  observation="F362 slipping backward, transitional airborne/recoil exposure")
+    else:
+        raise KeyError(action)
+    p.update(template_id=action, template_version=VERSION, phase=phase,
+             direction=direction, status="CANDIDATE")
+    return p
+
+
+def solve_pose(p):
+    """Strict geometry solver shared by diagnostics and the drawing adapter.
+
+    The render adapter may use different art for a hand or head, but cannot silently
+    stretch a limb. Any unreachable target is a binding error to repair.
+    """
+    axis = p.get("shoulder_axis") or ((1, 0, 0) if p["look"] != "side" else unit((.34, .94, 0)))
+    hip, chest = p["hip"], p["chest"]
+    j = {"pelvis": hip, "chest": chest, "head": p["head"]}
+    for i in range(2):
+        sign = 2*i-1
+        shoulder = add(chest, mul(axis, sign*.148))
+        h = add(hip, mul(axis, sign*.093))
+        palm = p["grips"][i]
+        wrist = sub(palm, mul(unit(sub(palm, shoulder)), LENGTHS["palm"]))
+        ankle = add(p["feet"][i], (0, 0, LENGTHS["ankle"]))
+        eh = p.get("elbow_hints") or [(s*.62, -.22, -1) for s in (-1, 1)]
+        kh = p.get("knee_hints") or [(p["direction"]*.83, -.31+k*.63, 0) for k in range(2)]
+        elbow = solve_joint(shoulder, wrist, LENGTHS["upper_arm"], LENGTHS["forearm"], eh[i])
+        knee = (p["knee_targets"][i] if p.get("knee_targets")
+                else solve_joint(h, ankle, LENGTHS["thigh"], LENGTHS["shin"], kh[i]))
+        if abs(length(sub(knee,h))-LENGTHS["thigh"]) > 1.e-6 or abs(length(sub(ankle,knee))-LENGTHS["shin"]) > 1.e-6:
+            raise ValueError(("knee support violates fixed limb lengths", action if "action" in locals() else p["template_id"], i))
+        for name, value in [("shoulder", shoulder), ("elbow", elbow), ("wrist", wrist),
+                            ("palm", palm), ("hip", h), ("knee", knee),
+                            ("ankle", ankle), ("sole", p["feet"][i])]:
+            j[name+str(i)] = value
+    return j
+
+
+def placed(p, origin):
+    """Translate an action once; scene/object adapters own this transform."""
+    result = dict(p)
+    for k in ("hip", "chest", "head"):
+        result[k] = add(p[k], origin)
+    for k in ("feet", "grips"):
+        result[k] = [add(v, origin) for v in p[k]]
+    if p.get("knee_targets"):
+        result["knee_targets"] = [add(v, origin) for v in p["knee_targets"]]
+    result["origin"] = tuple(origin)
+    return result
+
+
+def rotated(p, yaw, look=None):
+    """Rigid retarget in the support plane; do not stretch a drawn template."""
+    import math
+    c, s = math.cos(yaw), math.sin(yaw)
+    def turn(v):
+        return (c*v[0]-s*v[1], s*v[0]+c*v[1], v[2])
+    result = dict(p)
+    axis = p.get("shoulder_axis") or ((1, 0, 0) if p["look"] != "side" else unit((.34, .94, 0)))
+    result["shoulder_axis"] = turn(axis)
+    for k in ("hip", "chest", "head", "neck_axis"):
+        result[k] = turn(p[k])
+    for k in ("feet", "grips", "knee_targets", "knee_hints", "elbow_hints"):
+        if p.get(k):result[k] = [turn(v) for v in p[k]]
+    if look is not None:result["look"] = look
+    return result

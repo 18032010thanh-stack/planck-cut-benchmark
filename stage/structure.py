@@ -35,14 +35,23 @@ def memo(notes,f,action,target,contacts,force,stance,J):
  for i,pnt in enumerate(contacts):pin(f,action+str(i),pnt)
 def joint(a,b,u,l,hint):
  d=b-a;t=d.normalized();n=hint-t*hint.dot(t)
+ if not abs(u-l)+1e-7<d.length<u+l-1e-7:
+  raise ValueError(('unreachable limb; repair action binding, never stretch',tuple(a),tuple(b),d.length,u,l))
  if n.length<.00001:n=t.orthogonal()
  k=(u*u-l*l+d.length_squared)/(2*max(.0001,d.length))
  return a+t*k+n.normalized()*sqrt(max(0,u*u-k*k))
-def surface(name,origin,target):
+def support_surface(point,name='V2 foundation floor',clearance=0):
+ """Contact an explicitly named physical support, excluding FX/actor ray hits."""
+ if any(s in name.lower() for s in ('dust','smoke','volume','actor','astra.')):
+  raise ValueError(('non-physical support role',name))
+ p=V(point);q,hit=surface(name,p+Z*2,p-Z*2,include_hidden=True)
+ if q is None:raise ValueError(('support not found',name,tuple(p)))
+ return q+Z*clearance,hit
+def surface(name,origin,target,include_hidden=False):
  # Intersect the evaluated object or its entire linked hierarchy, never its projected bounding box.
  o=m.scene.objects[name];D=(target-origin).normalized();h=[]
  for q in [o,*o.children_recursive]:
-  if q.type!='MESH' or q.hide_render:continue
+  if q.type!='MESH' or (q.hide_render and not include_hidden):continue
   inv=q.matrix_world.inverted_safe()
   ok,co,no,index=q.ray_cast(inv@origin,(inv.to_3x3()@D).normalized())
   if ok:
@@ -59,7 +68,7 @@ def nearest(name,pt):
    p=q.matrix_world@co;h.append(((p-pt).length,p,q.name))
  if h:return min(h,key=lambda a:a[0])[1:]
  raise ValueError((name,m.scene.frame_current))
-def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False):
+def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1)):
  # In metres. Solve a shoulder girdle in the frontal or turned plane, two-link elbows,
  # an ankle offset from the sole and knees biased to the force direction.
  ax=X if look!='side' else (Y*.94+X*.34).normalized()
@@ -67,14 +76,27 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  facecenter=chest+V((.048*d if look=='side' else 0,0,.265)) if neck is None else neck
  H=[hip+ax*t*.093 for t in (-1,1)]
  A=[chest+ax*t*.148 for t in (-1,1)]
- B=[p+Z*.077 for p in feet]
- K1=knees or [joint(h,b,.451,.442,X*.83*d+Y*(-.31+i*.63)) for i,(h,b) in enumerate(zip(H,B))]
- W=[g-(g-a).normalized()*.061 for g,a in zip(grips,A)]
- E=elbows or [joint(a,w,.333,.318,V(((-1+i*2)*.62,-.22,-1 if mode!='hook' else .22))) for i,(a,w) in enumerate(zip(A,W))]
+ ankles=[p+Z*.077 for p in feet]
+ if pose_joints is not None:
+  H=[V(pose_joints['hip'+str(i)]) for i in range(2)]
+  A=[V(pose_joints['shoulder'+str(i)]) for i in range(2)]
+  ankles=[V(pose_joints['ankle'+str(i)]) for i in range(2)]
+  K1=[V(pose_joints['knee'+str(i)]) for i in range(2)]
+  W=[V(pose_joints['wrist'+str(i)]) for i in range(2)]
+  E=[V(pose_joints['elbow'+str(i)]) for i in range(2)]
+ else:
+  K1=knees or [joint(h,b,.451,.442,X*.83*d+Y*(-.31+i*.63)) for i,(h,b) in enumerate(zip(H,ankles))]
+  W=[g-(g-a).normalized()*.061 for g,a in zip(grips,A)]
+  E=elbows or [joint(a,w,.333,.318,V(((-1+i*2)*.62,-.22,-1 if mode!='hook' else .22))) for i,(a,w) in enumerate(zip(A,W))]
  J={'pelvis':hip,'chest':chest,'head':facecenter}
  for i in range(2):
-  for nm,t in [('shoulder',A),('elbow',E),('wrist',W),('palm',grips),('hip',H),('knee',K1),('ankle',B),('sole',feet)]:J[nm+str(i)]=t[i]
- memo(notes,f,label,objectname,grips,force,support,J)
+  for nm,t in [('shoulder',A),('elbow',E),('wrist',W),('palm',grips),('hip',H),('knee',K1),('ankle',ankles),('sole',feet)]:J[nm+str(i)]=t[i]
+ memo(notes,f,label,objectname,[grips[i] for i in contact_hands],force,support,J)
+ errors=[]
+ for i in range(2):
+  errors += [abs((A[i]-E[i]).length-.333),abs((E[i]-W[i]).length-.318),abs((H[i]-K1[i]).length-.451),abs((K1[i]-ankles[i]).length-.442)]
+ notes[-1]['anatomy']={'max_limb_error_m':max(errors),'status':'GEOMETRY_PASS' if max(errors)<.001 else 'GEOMETRY_FAIL'}
+ if binding is not None:notes[-1]['motion_binding']=binding
  s=1/(m.depth(chest)*m.unit*520)
  cel=m.Cel(f,label,m.depth(hip))
  for pt in [hip,chest,facecenter,*K1,*feet,*E,*grips]:cel.mark(pt,115*s)
@@ -91,7 +113,7 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  def drawleg(i):
   color='767577' if not i else '676668'
   bar(H[i],K1[i],47,39,color)
-  bar(K1[i],B[i],38,32,color)
+  bar(K1[i],ankles[i],38,32,color)
   x,y=P(K1[i]);el(x,y,s*37,s*36,color)
   x,y=P(feet[i])
   push(x,y,0,d*s,s)
@@ -99,14 +121,24 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
   p('M-34 -16 Q30 -9 72 -20 M37 -39 L24 -27 M47 -33 L35 -23',None,3,'6c6868')
   pop()
  def drawarm(i):
+  handmode=hand_modes[i] if hand_modes else mode
   c=L if not i else R
   bar(A[i],E[i],37,32,c);bar(E[i],W[i],32,27,c)
   x,y=P(E[i]);el(x,y,s*30,s*30,c)
   x,y=P(W[i]);u,t=P(grips[i]);angle=atan2(u-x,y-t)
   push(x,y,angle,(1 if i else -1)*s,s)
   p('M-29 10 L-29 -5 27 -6 28 10Z',B,4)
-  if mode=='press':
+  if handmode in ('press','open'):
    p('M-21 0 L-26 -34 -22 -56 Q-18 -69 -12 -63 L-8 -41 -5 -70 Q-2 -78 5 -70 L9 -41 12 -63 Q20 -68 21 -52 L23 -33 Q38 -49 40 -40 Q37 -19 19 0Z',SK,4)
+  elif handmode=='temple':
+   p('M-21 3 L-27 -28 -23 -51 Q-21 -61 -15 -56 L-11 -38 -8 -64 Q-4 -72 2 -65 L5 -38 9 -60 Q15 -67 20 -58 L21 -33 25 -48 Q32 -52 34 -41 L29 -13 17 3Z',SK,4)
+   p('M-12 -37 L-8 -18 M4 -38 L6 -18 M20 -31 L18 -12',None,2.5)
+  elif handmode=='loose':
+   p('M-23 2 Q-27 -10 -22 -29 Q-18 -39 -12 -34 L-8 -25 0 -38 Q7 -41 12 -33 L19 -27 Q28 -28 29 -19 L23 -7 15 3Z',SK,4)
+   p('M-14 -29 L-9 -16 M0 -33 L4 -19 M15 -27 L16 -15',None,2.4)
+  elif handmode=='hook':
+   p('M-22 3 L-27 -22 Q-28 -40 -18 -46 L-7 -50 18 -48 Q31 -44 30 -31 L23 -17 17 -20 19 -35 6 -36 1 -20 -5 2Z',SK,4)
+   p('M-16 -36 L-15 -21 M-5 -39 L-6 -23 M6 -36 L4 -20',None,2.4)
   else:
    p('M-23 0 Q-32 -12 -28 -29 Q-25 -52 -14 -46 L-6 -52 4 -49 Q14 -56 20 -45 Q33 -43 29 -27 L18 -3Z',SK,4)
    p('M-13 -45 L-10 -28 M3 -47 L4 -28 M17 -44 L15 -32 M-24 -19 Q-4 -33 10 -18 L3 -12 -12 -15',None,2.8)
@@ -123,8 +155,9 @@ def world_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='s
  p('M-85 -20 Q-112 -78 -44 -91 L68 -70 79 -31 Q13 35 -39 31Z',L,6)
  if look=='back':p('M-75 -26 Q4 16 69 -34 Q44 37 0 58 Q-62 28 -75 -26Z',R,5)
  pop();pop()
- bar(chest+Z*.061,facecenter-Z*.068,31,38,SK if look!='back' else R)
+ up=V(neck_axis).normalized() if neck_axis is not None else Z
+ bar(chest+up*.061,facecenter-up*.068,31,38,SK if look!='back' else R)
  push(*P(facecenter),bend,d*s,s)
- if look=='side':prof(False,0,'mad')
- else:ink.face('back' if look=='back' else 'mad',.04,.28,0,0,0)
+ if look=='side':prof(False,0,expression)
+ else:ink.face('back' if look=='back' else expression,.04,.28,0,0,0)
  pop();drawarm(0);cel.done()

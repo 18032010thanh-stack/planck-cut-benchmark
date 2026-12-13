@@ -16,20 +16,28 @@ def speaker(f,notes):
  t=f-367
  red=m.ground(419,1018,.006)
  green=m.ground(108,1040,.006)
+ guest_viseme=ink.viseme
  ink.viseme=""
  player(f,'Host',red,.636,-.84,'lean','smug',tilt=-.097+.016*sin(.2*t))
+ ink.viseme=guest_viseme
  x,y=m.screen(green);s=.691;h=y-823*s
  cel=m.Cel(f,'Guest',m.depth(green))
  z=key(t,(0,0),(8,.11),(15,.42),(22,.82),(29,1),(38,.76),(46,.55))
  r=key(t,(0,0),(10,.31),(17,.52),(27,.91),(37,1),(46,.86))
- near=((-93,277),(mix(-17,71,z),mix(407,229,z)),'hang' if t<9 else 'open',.19+z*1.04)
- far=((109,251),(93+121*r,394-217*r),'hang' if t<16 else 'open',.18+.83*r)
+ # Continuous wrist paths follow the spoken question. Near hand comes up to
+ # chest height on "new house", then both palms address the host at the end.
+ nw=(key(t,(0,-17),(8,-10),(16,31),(28,64),(37,88),(46,180)),
+     key(t,(0,407),(8,386),(16,292),(28,266),(37,243),(46,222)))
+ fw=(key(t,(0,93),(10,125),(18,178),(28,183),(38,170),(46,169)),
+     key(t,(0,394),(10,354),(18,240),(28,192),(38,183),(46,174)))
+ near=((-108,314),nw,'hang' if t<9 else 'palm_up',key(t,(0,.19),(9,.9),(28,1.18),(46,.91)))
+ far=((109,251),fw,'hang' if t<16 else 'palm_up',key(t,(0,.18),(16,.63),(28,.85),(46,.91)))
  # The guest rounds OO, spreads EE, closes lips before the /b/ and drops his jaw on house.
  value=action.say(f)
  if t in (0,1,12,18,34):value=.02
  if 3<=t<=7 or 13<=t<=15 or 26<=t<=29:value=.26+.15*value
  if t in (16,17,21,22,23,30,31,32,33,35):value=.52+.38*value
- sidebody(x,h,s,1,True,.126-.211*z,value,near,far,[((-55,599),(-55,781)),((89,607),(86,781))],.036+.048*r,'squint' if t>17 else 'doubt')
+ sidebody(x,h,s,1,True,.126-.211*z,value,near,far,[((-55,617),(-55,781)),((89,625),(86,781))],.036+.048*r,'squint' if t>17 else 'doubt',torso=38)
  cel.done()
  memo(notes,f,'question','Host',[green,red],-Z,'V2 front sidewalk',{'guest':green,'host':red})
 def remote(f,notes):
@@ -37,46 +45,48 @@ def remote(f,notes):
  a=ease((t-1)/4);q=action.key(t,(0,0),(4,0),(5,1),(6,1),(9,0))
  floor=m.ground(409,1143,.004);z=m.depth(floor)
  x,y=m.screen(floor);s=.852;H=y-846*s
- wx=166-5*a;wy=610-8*a+3*q
+ wx=186-2*a;wy=618-2*a+2*q
  w=m.cast(wx,wy,z-.017)
  actorcel=m.Cel(f,'Trigger',z)
  actorcel.mark(w,67)
- actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=action.blink(t,5),arms=[((-153,247),((wx-x)/s,(wy-H)/s),None,0),((126,289),(132,432),'hang',0)])
+ actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=action.blink(t,5),arms=[((-149,211),((wx-x)/s,(wy-H)/s),None,0),((126,289),(132,432),'hang',0)],head_scale=(1.18,1.18))
  actorcel.done()
  # The remote is a physical object. The illustrated hand cups it from the camera side.
  right=m.M.to_3x3()@X;up=m.M.to_3x3()@Y;front=m.M.to_3x3()@Z
  size=(z-.017)*m.unit
- center=w-right*size*11+up*size*5
- body=prop(f,'fob',center,center,0,(.018,.017,.022),(26*size,44*size,12*size))
+ center=w-right*size*14+up*size*10
+ body=prop(f,'fob',center,center,0,(.075,.072,.082),(32*size,19*size,8*size))
  body.rotation_euler=m.C.rotation_euler.copy()
- mod=body.modifiers.new('moulded edge','BEVEL');mod.width=.17;mod.segments=3
- button=center+up*size*11+front*size*(8.3-q*1.8)
- prop(f,'key',button-front*size*2,button+front*size*2,6.3*size,(.77,.018,.008))
+ body.rotation_euler.rotate_axis('Z',.24)
+ mod=body.modifiers.new('moulded edge','BEVEL');mod.width=1.8*size;mod.segments=2
+ button=center+right*size*2+up*size+front*size*(6.3-q*1.8)
+ prop(f,'key',button-front*size*2,button+front*size*2,3.8*size,(.28,.28,.30))
  handcel=m.Cel(f,'Thumb',m.depth(button)-size*2.5)
  push(wx,wy)
- p('M8 13 L-13 17 Q-31 16 -29 5 L-26 -4 -20 1 -8 3 -5 -4 5 -12 10 -9Z',SK,2.1)
- for i in range(3):el(-22,1+5*i,5.7,3.5,SK,1.7)
+ p('M17 15 L-7 22 Q-21 17 -23 7 L-17 0 -9 6 4 1 6 -12 15 -16 19 -4Z',SK,2.1)
+ for i in range(3):el(-23+3*i,4+5*i,5.4,3.2,SK,1.7)
  push(-q*8,0,-.14*q)
- p('M5 10 Q10 -6 3 -18 Q0 -25 -5 -22 Q-9 -19 -6 -10 L-5 2',SK,2.3);pop();pop()
+ p('M8 7 Q11 -7 4 -16 Q-4 -23 -12 -20 Q-19 -18 -14 -12 Q-8 -12 -5 -9 L-2 0',SK,2.3);pop();pop()
  handcel.done()
  memo(notes,f,'remote press' if q else 'hold fob',body.name,[button],-front,'V2 front sidewalk',{'wrist':w,'elbow':m.cast(x-153*s,H+247*s,z),'shoulder':m.cast(x-91*s,H+157*s,z),'foot':floor,'button':button})
  notes[-1]['shutter_z']=m.scene.objects['V2 rolling shutter control'].matrix_world.translation.z
 def five(f,notes):
  # One shared target in world space. Lead sole and trailing sole transfer load on alternate beats.
- t=ease((f-587)/3);a=ease((f-591)/7);wind=ease((f-582)/5)
- recoil=sin(pi*ease((f-590)/7))
- hit=m.cast(274+20*a,463-18*a-26*sin(pi*t)+6*recoil,2.726)
+ t=ease(f-588);a=ease((f-591)/7);wind=ease((f-582)/6)
+ recoil=sin(pi*ease((f-589)/8))
+ hit=m.cast(270+34*a,451+8*a+4*recoil,2.726)
  J={}
- for d,g,home,other in [(1,False,165,220),(-1,True,370,344)]:
+ for d,g,home,other in [(1,False,165,247),(-1,True,370,352)]:
   name='Guest' if g else 'Host'
   s=.36;u=ease((f-590)/6)
   x=mix(home,other,a)
-  lead=home+d*39+d*(41 if not g else 15)*ease((f-588)/4)
-  heel=home-d*32+d*(50 if not g else 19)*ease((f-594)/5)
+  lead=home+d*39+d*(51 if not g else 15)*ease((f-589)/4)
+  heel=home-d*32+d*(89 if not g else 19)*ease((f-594)/5)
   h1=17*sin(pi*ease((f-588)/4));h2=12*sin(pi*ease((f-594)/5))
-  feet=[m.ground(heel,707,.005)+Z*.0053*h2,m.ground(lead,707,.005)+Z*.0053*h1]
-  root=m.ground(x,707,.005)
-  y=707-825*s
+  floor_y=707+(17*a if g else 0)
+  feet=[m.ground(heel,floor_y,.005)+Z*.0053*h2,m.ground(lead,floor_y,.005)+Z*.0053*h1]
+  root=m.ground(x,floor_y,.005)
+  y=floor_y-825*s
   z=m.depth(root);cel=m.Cel(f,name+' slap',z)
   for toe in feet:cel.mark(toe,23)
   if t>.4:cel.mark(hit,51)
@@ -87,7 +97,7 @@ def five(f,notes):
    return V((xx*cos(lean)+yy*sin(lean),-xx*sin(lean)+yy*cos(lean)+offset,0))
   ix,iy=m.screen(hit)
   dest=local(ix-d*8,iy+9)
-  start=V((105 if g else -124,216-182*wind if g else 49-49*wind,0))
+  start=V((100 if g else -72-32*wind,22-39*wind if g else 50-8*wind,0))
   w=start.lerp(dest,t)
   shoulder=V((28,154,0)) if g else V((-36,164,0))
   elbow=joint(shoulder,w,181,171,V((-.95*(1-t),1,0)))
@@ -95,7 +105,7 @@ def five(f,notes):
    xx=q.x*cos(lean)-(q.y-offset)*sin(lean)
    yy=offset+q.x*sin(lean)+(q.y-offset)*cos(lean)
    return m.cast(x+d*s*xx,y+s*yy,z)
-  high=(tuple(elbow)[:2],tuple(w)[:2],'open' if t<.86 else None,.3*t-.18)
+  high=(tuple(elbow)[:2],tuple(w)[:2],('flat' if g else 'open') if t<.86 else None,1.24 if g else .28)
   near,far=high,((117,288),(181-102*a,390),'hang',-.32)
   if g:near,far=((61,276),(105,422),'hang',.26),high
   legs=[]
@@ -119,7 +129,7 @@ def five(f,notes):
   p('M-18 -24 L10 -10 M-27 -16 L5 2 M-34 -6 L-7 10',None,2.7)
   p('M-38 10 L-3 35 -10 43 -46 20Z',K,3)
   pop();cel.done()
- memo(notes,f,'windup' if f<588 else 'swing' if f<590 else 'slap' if f==590 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
+ memo(notes,f,'windup' if f<589 else 'slap' if f==589 else 'settle','opposite palm',[J['HostPalm'],J['GuestPalm']],m.M.to_3x3()@X,'V2 foundation floor',J)
 def act(f,notes):
  if f<=413:return speaker(f,notes)
  if f<=432:

@@ -1,0 +1,429 @@
+{
+  "version": "0.2.0-candidate",
+  "status": "OBSERVED_TARGETS_NOT_VISUAL_APPROVAL",
+  "contracts": [
+    {
+      "id": "DH.S12.raised_car",
+      "shot_id": "S12",
+      "frame_range": [
+        294,
+        295
+      ],
+      "action_id": "gesture.raised_bilateral.v02",
+      "action_beats": [
+        "held rear-view arm raise"
+      ],
+      "target_object_id": "V2 original sourced wreck 0",
+      "visible_landmarks": {
+        "head": [
+          89,
+          472
+        ],
+        "left_hand": [
+          58,
+          479
+        ],
+        "right_hand": [
+          113,
+          479
+        ]
+      },
+      "silhouette_target": "head and raised forearms visible above car; torso/lower body partly hidden",
+      "support_contact": "both feet on foundation; no observed hand contact",
+      "exposure_holds": [
+        [
+          294,
+          295
+        ]
+      ],
+      "occlusion": "car intentionally hides lower body",
+      "observation_confidence": {
+        "pose": "high",
+        "hidden_feet": "medium",
+        "action_purpose": "low"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        12.208333333333334,
+        12.291666666666666
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S12.machine_low",
+      "shot_id": "S12",
+      "frame_range": [
+        310,
+        311
+      ],
+      "action_id": "machine.kneel_handwork.v02",
+      "action_beats": [
+        "lowered handwork at tub/rim"
+      ],
+      "target_object_id": "V4 cleanup tub folded rim.002",
+      "visible_landmarks": {
+        "head": [
+          357,
+          512
+        ],
+        "hands": [
+          354,
+          542
+        ]
+      },
+      "silhouette_target": "low torso behind tub; face visible left of foreground engine",
+      "support_contact": "knees and tucked feet on foundation; hands at evaluated back rim",
+      "exposure_holds": [
+        [
+          310,
+          310
+        ],
+        [
+          311,
+          311
+        ]
+      ],
+      "occlusion": "tub hides lower shins; engine must not hide whole actor",
+      "observation_confidence": {
+        "pose": "high",
+        "grip_purpose": "medium",
+        "hidden_knees": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        12.875,
+        12.958333333333334
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.floor_low",
+      "shot_id": "S13",
+      "frame_range": [
+        352,
+        353
+      ],
+      "action_id": "floor_work.low_crouch.v02",
+      "action_beats": [
+        "low floor-work held pose"
+      ],
+      "target_object_id": "V2 foundation floor",
+      "visible_landmarks": {
+        "head": [
+          179,
+          500
+        ],
+        "hands": [
+          188,
+          518
+        ],
+        "feet": [
+          175,
+          535
+        ]
+      },
+      "silhouette_target": "crouch with folded legs and head below standing height; no long tool visible",
+      "support_contact": "soles on foundation; knees flexed",
+      "exposure_holds": [
+        [
+          352,
+          353
+        ]
+      ],
+      "occlusion": "none material",
+      "observation_confidence": {
+        "low_stance": "high",
+        "tool": "low",
+        "hidden_joint_depth": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        14.625,
+        14.708333333333334
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.hand_head",
+      "shot_id": "S13",
+      "frame_range": [
+        357,
+        358
+      ],
+      "action_id": "work.hand_to_head.v02",
+      "action_beats": [
+        "standing hand near forehead"
+      ],
+      "target_object_id": "actor.head",
+      "visible_landmarks": {
+        "head": [
+          188,
+          471
+        ],
+        "hand": [
+          196,
+          467
+        ],
+        "feet": [
+          188,
+          518
+        ]
+      },
+      "silhouette_target": "standing narrow rear three-quarter silhouette; arm raised to head; no broom",
+      "support_contact": "soles on foundation; hand to head",
+      "exposure_holds": [
+        [
+          357,
+          358
+        ]
+      ],
+      "occlusion": "far arm partly body-hidden",
+      "observation_confidence": {
+        "pose": "high",
+        "expression": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        14.833333333333334,
+        14.916666666666666
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.run",
+      "shot_id": "S13",
+      "frame_range": [
+        359,
+        361
+      ],
+      "action_id": "run.held_stride.v02",
+      "action_beats": [
+        "same running exposure held in place while white flash rises"
+      ],
+      "target_object_id": "V2 foundation floor",
+      "visible_landmarks": {
+        "root": [
+          161,
+          555
+        ],
+        "red_bbox": [
+          137,
+          477,
+          187,
+          521
+        ]
+      },
+      "silhouette_target": "forward lean; front bent knee; trailing lifted foot; reverse arms",
+      "support_contact": "leading foot; preserve observed held exposure, no invented root translation",
+      "exposure_holds": [
+        [
+          359,
+          361
+        ]
+      ],
+      "occlusion": "increasing editorial white flash",
+      "observation_confidence": {
+        "exposure": "high",
+        "root_hold": "high"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        14.916666666666666,
+        15.041666666666666
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.slip",
+      "shot_id": "S13",
+      "frame_range": [
+        362,
+        362
+      ],
+      "action_id": "fall.slip_recoil.v02",
+      "action_beats": [
+        "recoil with feet forward"
+      ],
+      "target_object_id": "V2 foundation floor",
+      "visible_landmarks": {
+        "head": [
+          235,
+          491
+        ],
+        "pelvis": [
+          272,
+          539
+        ]
+      },
+      "silhouette_target": "body tilts backward and legs thrown forward",
+      "support_contact": "transient slip; no invented planted feet",
+      "exposure_holds": [
+        [
+          362,
+          362
+        ]
+      ],
+      "occlusion": "white flash partial",
+      "observation_confidence": {
+        "pose": "high",
+        "depth": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        15.041666666666666,
+        15.083333333333334
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.prone",
+      "shot_id": "S13",
+      "frame_range": [
+        363,
+        365
+      ],
+      "action_id": "fall.prone_hold.v02",
+      "action_beats": [
+        "prone horizontal exposure",
+        "full white flash"
+      ],
+      "target_object_id": "V2 foundation floor",
+      "visible_landmarks": {
+        "head": [
+          211,
+          573
+        ],
+        "hips": [
+          265,
+          576
+        ],
+        "shoe": [
+          312,
+          569
+        ]
+      },
+      "silhouette_target": "fully horizontal head-left prone; cannot remain seated",
+      "support_contact": "front body/forearms at floor; legs extended",
+      "exposure_holds": [
+        [
+          363,
+          363
+        ],
+        [
+          364,
+          365
+        ]
+      ],
+      "occlusion": "F364-365 full white intentionally hides drawing",
+      "observation_confidence": {
+        "pose": "high",
+        "hidden_contacts": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        15.083333333333334,
+        15.208333333333334
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    },
+    {
+      "id": "DH.S13.return_kneel",
+      "shot_id": "S13",
+      "frame_range": [
+        366,
+        366
+      ],
+      "action_id": "machine.kneel_handwork.v02",
+      "action_beats": [
+        "cut to kneeling reaction before machine"
+      ],
+      "target_object_id": "V2 rear lathe large flywheel",
+      "visible_landmarks": {
+        "head": [
+          281,
+          504
+        ],
+        "knees": [
+          277,
+          578
+        ]
+      },
+      "silhouette_target": "kneeling upright, hands forward; restored clutter environment",
+      "support_contact": "knees and toes on foundation; observed gesture not asserted physical grip",
+      "exposure_holds": [
+        [
+          366,
+          366
+        ]
+      ],
+      "occlusion": "white flash fades into restored machinery",
+      "observation_confidence": {
+        "cut": "high",
+        "body": "high",
+        "gesture": "medium"
+      },
+      "source_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+      "coordinate_measurement": "540x960 reference image coordinates; target only, no source pixels",
+      "time_range": [
+        15.208333333333334,
+        15.25
+      ],
+      "actor_id": "dream_house.red_hoodie.hero",
+      "camera": {
+        "owner": "environment",
+        "policy": "unchanged R5 active camera; geometry/inverse projection resolves body placement"
+      },
+      "gaze_expression": "from observed shot, limited confidence at distant scale",
+      "object_state": "existing locked scene timeline; bind evaluated transforms, never arbitrary screen clamp"
+    }
+  ]
+}

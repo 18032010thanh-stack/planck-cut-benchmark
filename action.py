@@ -1,6 +1,6 @@
 from edit import *
 from figure import *
-from test import close,rear
+from test import close
 import numpy as np,os,json,sys,hashlib
 from PIL import ImageChops, ImageEnhance
 from pathlib import Path
@@ -85,6 +85,31 @@ def backdrop(f):
 def blink(f,*values):return max([0]+[sat(1-abs(f-v)*.69) for v in values])
 def say(f):
     return min(.98,.87*phon.get(str(f),0)+.09*phon.get(str(f-1),0))
+def rear(f):
+    """Measured back view through the fast house transition at frames 39–42.
+
+    Frames 36–38 hold, frame 40 still shows the small house, frame 41 shows the
+    incoming house, and 42 reaches the wider composition. Head squash follows
+    this perspective change without changing the character identity.
+    """
+    if f<42:
+        x=key(f,(36,38),(38,38),(39,42),(40,57),(41,73))
+        y=key(f,(36,449),(38,449),(39,463),(40,512),(41,566))
+        s=key(f,(36,.85),(39,.85),(40,.74),(41,.64))
+        hs=(key(f,(36,1),(39,1),(40,1.05),(41,1.10)),key(f,(36,1),(39,1),(40,.92),(41,.94)))
+        ho=(0,key(f,(36,0),(39,0),(40,-8),(41,-15)));elbow=151
+    else:
+        x=key(f,(42,83),(45,87),(49,98),(53,102))
+        y=key(f,(42,599),(45,599),(49,590),(53,589))
+        s=.600;hs=(key(f,(42,1.10),(45,1.10),(53,1.03)),key(f,(42,.94),(45,.94),(53,.88)))
+        ho=(0,0);elbow=key(f,(42,137),(45,137),(49,153),(53,180))
+    actor(x,y,s,f,'back','back',tilt=-.065,
+          arms=[((-118,236),(-117,275),None,0),((elbow,181),(93,141),None,0)],head_scale=hs,head_offset=ho)
+    # The far fingers rest on the opposite shoulder, following the sleeve.
+    if f<49:
+        push(x,y,0,s)
+        p('M76 127 Q87 118 100 123 L118 137 125 153 117 152 108 139 117 153 108 150 98 139 105 150 97 145 86 140 77 141Z',SK,3.2)
+        pop()
 def opening(f):
     if f<=11:
         a=ease((f-9)/3)
