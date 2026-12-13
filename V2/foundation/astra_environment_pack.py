@@ -2,6 +2,8 @@
 import argparse, hashlib, json, math, os, sys, time
 from pathlib import Path
 import bpy
+# Blender --python does not put the script directory on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from astra_environment_verify import validate, SHOTS, build_environment, install_camera, apply_cycles_profile
 
 BASE='36c87bd727e44c91f6d178616a97a6524497be0b'
