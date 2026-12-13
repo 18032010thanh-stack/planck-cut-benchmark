@@ -2,7 +2,7 @@
   "schema": "planck-fruit-pipeline/1",
   "authorized": true,
   "stage": "canary",
-  "request_id": "R19-macro-rind-exit-and-planck-color",
+  "request_id": "R20-continuous-nucleus-proton-quarks-and-empty-optics",
   "fps": 60,
   "size": [
     1080,
@@ -86,11 +86,16 @@
         2057,
         2090,
         2100,
+        2124,
         2139,
         2140,
         2141,
         2142,
+        2156,
+        2199,
+        2254,
         2280,
+        2380,
         2400,
         2500,
         2550,
@@ -166,6 +171,7 @@
         1898,
         1899,
         1950,
+        1995,
         2074,
         2100,
         2101,
@@ -173,13 +179,18 @@
         2103,
         2104,
         2145,
+        2169,
         2183,
         2184,
         2185,
         2186,
+        2200,
+        2241,
+        2294,
         2300,
         2400,
         2402,
+        2407,
         2500,
         2640,
         2700,
@@ -212,7 +223,7 @@
   },
   "limits": {
     "max_parallel": 20,
-    "max_qa_jobs": 12,
+    "max_qa_jobs": 10,
     "chunk_frames": 4,
     "chunk_timeout_seconds": 6300
   },
@@ -223,26 +234,34 @@
     "pixel_format": "yuv420p"
   },
   "ranges": {},
-  "notes": "Independent focused correction using R17 W150 native/source image and exact W139-150 consecutive source frame inspection; approximate 6-point native radial fit r=0.9940+0.2125*x. Scope rind to W5 X-face source domain, add subtle flesh mottling, W5 exact exclusive exit149. Restore Planck lower blue/green using measured R17 frame3120 source ROI. Preserve camera, geometry, particle system, cut signs and native Cycles16. R17/R18 jobs continue pinned to prior commits; no full-production acceptance.",
-  "canary_batch_frames": 2,
+  "notes": "R18 actual S2140/W2184 opaque peach sphere source median RGB78/46/48 and75/39/45 vs native246/213/193; abrupt beige cube at S2141/W2185. R20 uses same native sphere field through physical first Z split, owner-specific inverse octant mapping, smooth late cloud transition, three internal volume emission lobes. W1950 source223/229/239 vs255/255/255 native: bounded empty emission/density and measured background keys. S1800 atom mature emission correction. Keep R19 native macro/Planck changes. No full-production acceptance.",
+  "canary_batch_frames": 3,
   "canary_priority_frames": {
     "strawberry": [
-      3000,
-      3120,
-      3245
+      1800,
+      1843,
+      1950,
+      2124,
+      2140,
+      2141,
+      2142,
+      2156,
+      2199,
+      2254,
+      2380
     ],
     "watermelon": [
-      59,
-      139,
-      145,
-      148,
-      149,
-      150,
-      158,
-      190,
-      3000,
-      3120,
-      3223
+      1898,
+      1950,
+      1995,
+      2169,
+      2184,
+      2185,
+      2186,
+      2200,
+      2241,
+      2294,
+      2407
     ]
   },
   "paired_benchmarks": false,
@@ -253,108 +272,176 @@
   },
   "canary_frames": {
     "strawberry": [
-      3000,
-      3120,
-      3245
+      1800,
+      1843,
+      1950,
+      2124,
+      2140,
+      2141,
+      2142,
+      2156,
+      2199,
+      2254,
+      2380
     ],
     "watermelon": [
-      59,
-      139,
-      145,
-      148,
-      149,
-      150,
-      158,
-      190,
-      3000,
-      3120,
-      3223
+      1898,
+      1950,
+      1995,
+      2169,
+      2184,
+      2185,
+      2186,
+      2200,
+      2241,
+      2294,
+      2407
     ]
   },
   "motion_ranges": {
-    "strawberry": [],
+    "strawberry": [
+      [
+        2140,
+        2142
+      ]
+    ],
     "watermelon": [
       [
-        147,
-        150
+        2184,
+        2186
       ]
     ]
   },
   "review_scope": {
     "reference_runs": [
       49164889507,
-      49166054938
+      49166054938,
+      49166866148
     ],
-    "expected_unique_native_frames": 15,
-    "expected_jobs": 7,
-    "source_w5_exit_exclusive": 149,
-    "w150_rind_fit": {
-      "method": "approximate inverse projection onto the existing native X cap using calibrated camera and current retained-box transform",
-      "normalized_x": [
-        -0.31708,
-        -0.26407,
-        -0.20803,
-        -0.14909,
-        -0.08741,
-        -0.02324
+    "expected_unique_native_frames": 22,
+    "expected_jobs": 8,
+    "motion_native_frames": 6,
+    "native_motion_windows": {
+      "strawberry": [
+        [
+          2140,
+          2142
+        ]
       ],
-      "target_r": [
-        0.92374,
-        0.9367,
-        0.95306,
-        0.96599,
-        0.97679,
-        0.98498
-      ],
-      "radius_slope": 0.2125,
-      "radius_intercept": 0.994
-    },
-    "planck_3120_fixed_roi": {
-      "box": [
-        340,
-        1390,
-        690,
-        1510
-      ],
-      "strawberry_source_median_rgb": [
-        21,
-        55,
-        73
-      ],
-      "watermelon_source_median_rgb": [
-        21,
-        52,
-        72
-      ],
-      "r17_median_rgb": [
-        38,
-        39,
-        55
+      "watermelon": [
+        [
+          2184,
+          2186
+        ]
       ]
     },
-    "no_full_production_authorization": true,
-    "known_unfixed": "W150 seed placement remains unverified; no arbitrary seed relocation."
+    "source_roi_measurements": {
+      "S2140": {
+        "box": [
+          110,
+          660,
+          330,
+          920
+        ],
+        "source_median_rgb": [
+          78,
+          46,
+          48
+        ],
+        "R18_median_rgb": [
+          246,
+          213,
+          193
+        ]
+      },
+      "W2184": {
+        "box": [
+          110,
+          660,
+          330,
+          920
+        ],
+        "source_median_rgb": [
+          75,
+          39,
+          45
+        ],
+        "R18_median_rgb": [
+          245,
+          213,
+          193
+        ]
+      },
+      "W1950": {
+        "box": [
+          350,
+          550,
+          700,
+          1100
+        ],
+        "source_median_rgb": [
+          223,
+          229,
+          239
+        ],
+        "R18_median_rgb": [
+          255,
+          255,
+          255
+        ],
+        "source_near_white_pct": 1.13,
+        "R18_near_white_pct": 99.99
+      },
+      "S1800": {
+        "box": [
+          350,
+          550,
+          700,
+          1100
+        ],
+        "source_median_rgb": [
+          210,
+          220,
+          230
+        ],
+        "R18_median_rgb": [
+          232,
+          245,
+          255
+        ]
+      }
+    },
+    "source_domain": "First Z split preserves existing whole sphere remap; subsequent complete axis cycles use inverse of observed retained octant transforms.",
+    "new_identity_required": true,
+    "no_full_production_authorization": true
   },
-  "qa_motion_chunk_frames": 4,
+  "qa_motion_chunk_frames": 3,
   "qa_measured_frame_seconds": {
     "strawberry": {
-      "3000": 158,
-      "3120": 111,
-      "3245": 158
+      "1800": 180,
+      "1843": 180,
+      "1950": 180,
+      "2124": 65,
+      "2140": 65,
+      "2141": 150,
+      "2142": 150,
+      "2156": 150,
+      "2199": 150,
+      "2254": 150,
+      "2380": 150
     },
     "watermelon": {
-      "59": 100,
-      "139": 85,
-      "145": 85,
-      "147": 85,
-      "148": 85,
-      "149": 60,
-      "150": 60,
-      "158": 85,
-      "190": 100,
-      "3000": 158,
-      "3120": 119,
-      "3223": 158
+      "1898": 180,
+      "1950": 180,
+      "1995": 180,
+      "2169": 65,
+      "2184": 65,
+      "2185": 150,
+      "2186": 150,
+      "2200": 150,
+      "2241": 150,
+      "2294": 150,
+      "2407": 150
     }
   },
   "qa_balance_stills": true,

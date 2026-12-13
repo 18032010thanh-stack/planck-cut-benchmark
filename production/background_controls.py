@@ -100,7 +100,21 @@ def update_soft_lights(film, frame, objects):
 
 
 def transition_colors(film, frame):
-    """Measured gray/teal/blue gradient, with continuous source transition."""
+    """Measured native background color anchors, including Empty Space."""
+    # Exact source frames sampled in fixed unobstructed top/bottom ROIs.
+    # These are sRGB color keys, not source imagery.
+    if film=='strawberry' and 1843<=frame<=2026:
+        keys=[(1843,0,24,55,1,0,7),(1850,0,24,55,1,0,7),
+              (1880,20,22,49,0,0,4),(1915,33,11,46,0,0,2),
+              (2025,33,11,46,0,0,2),(2026,31,9,42,0,0,2)]
+        v=_lerp_key(keys,frame);return v[:3],v[3:]
+    if film=='watermelon' and 1898<=frame<=2074:
+        keys=[(1898,0,20,55,0,0,11),(1905,0,20,55,0,0,11),
+              (1930,15,21,51,0,0,11),(1950,31,11,48,0,0,2),
+              (1975,34,9,48,0,0,2),(1995,34,9,48,0,0,2),
+              (2045,39,21,56,0,0,2),(2073,34,9,48,0,0,2),
+              (2074,31,9,42,0,0,2)]
+        v=_lerp_key(keys,frame);return v[:3],v[3:]
     if film == 'strawberry':
         if not 564 <= frame <= 1524:
             return None

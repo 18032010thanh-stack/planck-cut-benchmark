@@ -33,6 +33,7 @@ from molecular_beam_fit import apply_measured_molecular_beam
 from molecular_reprojection import apply_molecular_camera,apply_upper_molecular_fragment
 from molecular_native_evidence import tag_particle,update_pure_molecule_sizes,coverage_scale,project_molecular_particles
 from molecular_fragment_alignment import align_observed_molecular_fragment
+from proton_field import start_count as proton_field_start,clone_quark_domain,set_terminal_progress,set_quark_progress
 from strawberry_departure import apply_strawberry_departure
 from strawberry_cell_geometry import uses_fruit_geometry,append_cell_cut_planes,apply_cell_domain_handoff,floor_achene_weight,carry_floor_achene
 OBSERVED_CUT_SIGNS=json.loads((ROOT/'cut_signs.json').read_text())['films']
@@ -227,7 +228,7 @@ class Film:
   self.bokeh=[]
   for i,keys in enumerate(SOFT_LIGHTS[self.film]):
    _,x,y,r,*_=keys[0];self.bokeh.append(self.bokeh_disc(i,x/1080,y/1920,r/1080))
-  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.cellulose_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
+  self.hud=HUD(self.cam);self.knife=self.make_knife();self.beam=self.make_beam();self.late_beam=self.make_late_beam();self.retain=empty('RETAINED_HALF');self.discard=empty('DISCARDED_HALF');self.chain_materials={};self.cellulose_materials={};self.quark_field_materials={};self.ghost_slices=[];self.history={};self.cut_frames={r['count']:r['frame'] for r in self.timeline.steps}
   self.late_beam_controller=LateBeamController(self.film,self.cut_frames)
   self.steel_knife_controller=SteelKnifeController(self.film,self.cut_frames)
  def background(self):
@@ -338,6 +339,10 @@ class Film:
    first_molecular_z=stage in ('molecules','chains_transition') and count==molecule_start and str(src.get('micro_role','')).startswith('atom_')
    for replica_z in (-1.,1.) if first_molecular_z else (None,):instances.append((src,replica_z))
   for src,replica_z in instances:
+   if stage=='quarks':
+    entry=count==proton_field_start(self.film)
+    if src.get('r20_early_proton_volume') and not entry:continue
+    if src.get('r20_late_quark_box') and entry:continue
    if src.get('late_carbon_cloud') and count<(81 if self.film=='strawberry' else 90):continue
    if src.get('atom_entry_shell') and count>(84 if self.film=='strawberry' else 93):continue
    m=self.baked_mesh(src,'fruit' if fruit_geometry else stage)
@@ -475,6 +480,15 @@ class Film:
       mk=(material.name,half,count)
       if mk not in self.chain_materials:self.chain_materials[mk]=clone_chain_material(material,half)
       part.materials[mi]=self.chain_materials[mk]
+    if stage=='quarks' and src.get('micro_role')=='volume':
+     # Each owner keeps its exact previous canonical field, even while
+     # its discarded fragment survives into another completed axis cycle.
+     for mi,material in enumerate(part.materials):
+      if not material or not material.get('r20_quark_field'):continue
+      mk=(material.name,count)
+      if mk not in self.quark_field_materials:
+       self.quark_field_materials[mk]=clone_quark_domain(material,self.film,count,micro_keep_negative)
+      part.materials[mi]=self.quark_field_materials[mk]
     if stage=='cellulose':
      # Freeze each departing material at its own cut-owner clock.
      for mi,material in enumerate(part.materials):
@@ -654,12 +668,15 @@ class Film:
   for handle in self.sources.values():
    set_volume_time(handle,t)
    set_carbon_transition(handle,display_count,display_phase)
+   set_terminal_progress(handle,display_count,display_phase)
    if handle.get('variant')=='quark_zoom':
     from micro_variants import set_quark_zoom_progress
     set_quark_zoom_progress(handle,display_count,display_phase)
    if handle.get('variant')=='cell_wall_early':
     for material in {m for o in handle['wall_objects'] for m in o.data.materials if m}:
      set_early_wall_pores(material,display_count,display_phase)
+  for material in self.quark_field_materials.values():
+   if material.users:set_quark_progress(material,self.film,display_count,display_phase)
   self.update_chain_particle_sizes(frame)
   update_pure_molecule_sizes(self,frame)
   if stage=='chains_transition':

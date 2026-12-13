@@ -295,15 +295,17 @@ def _build_proton(film):
     p=next(n for n in material.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
     p.inputs['Coat Weight'].default_value=0.0
     p.inputs['Subsurface Weight'].default_value=0.0
-    # A single substantial sphere, in the same world-space unit cube as the
-    # nucleus cluster. Slightly offset toward retained octants, as in source.
-    mesh=_sphere_mesh('VAR_%s_SINGLE_PROTON'%film,material)
+    # Preserve the early pastel surface. The last nucleus cut reveals a
+    # native spherical volume with the same field as the following Z cut.
+    from proton_field import configure_terminal_sphere
+    configure_terminal_sphere(material)
+    mesh=_sphere_mesh('VAR_%s_SINGLE_PROTON'%film,material,segments=64,rings=40)
     ob=_sphere('VAR_%s_SINGLE_PEACH_SPHERE'%film,mesh,h['root'],
                (-.6430873,-.7094593,.1292948),.3982261,'single_nucleon')
     ob.data.materials.append(material)
     h['objects'].append(ob)
     h['single_sphere']=ob
-    h['reference_note']='Large peach sphere corresponds to terminal nucleus closeup; preserve caption timing separately.'
+    h['reference_note']='Whole native sphere: pastel early, translucent inner volume at final nucleus cut. Preserve caption clock.'
     return _tag(h,'proton')
 
 
@@ -311,7 +313,7 @@ def _build_empty(film):
     h=build_micro('atom',film)
     _remove(h,lambda ob:bool(ob.get('atom_entry_shell')))
     material=_volume_material('VAR_%s_ALMOST_EMPTY_SPACE'%film,
-                              (.75,.77,.82),1.85,1.10,noise_scale=2.7,edge_fill=.60)
+                              (.75,.77,.82),1.50,.66,noise_scale=2.7,edge_fill=.60)
     for ob in h['objects']:
         if ob.get('micro_role')=='volume':_replace_material(ob,material)
     warm=_principled('VAR_%s_TINY_NUCLEUS_PEACH'%film,(.94,.66,.43),
@@ -342,7 +344,7 @@ def _build_empty(film):
 
 def _build_quark_zoom(film):
     h=build_micro('quarks',film)
-    _remove(h,lambda o:o.get('micro_role')=='quark')
+    _remove(h,lambda o:o.get('micro_role')=='quark' or bool(o.get('r20_early_proton_volume')))
     material=_volume_material('VAR_%s_WARM_QUARK_ZOOM'%film,
                               (.86,.66,.50),2.35,.72,noise_scale=1.65,edge_fill=.22)
     # Source S2400 is still a warm, dense close-up. By S2550 the same field
@@ -570,8 +572,10 @@ def set_variant_progress(handle,progress):
     # Exact source1845/1880/1915/1950 stays brightly filled. Clearing occurs
     # near1980..2015, with a growing nucleus, not a stage-long linear fade.
     fade=max(0,min(1,(p-.64)/.30));fade=fade*fade*(3-2*fade)
-    ns['VARIANT_DENSITY'].outputs[0].default_value=1.85*(1-fade)+.008*fade
-    ns['VARIANT_EMISSION'].outputs[0].default_value=1.10*(1-fade)+.002*fade
+    # R18 W1950 source223/229/239; native255/255/255 in a fixed
+    # interior ROI. Lower optical depth and emission, preserve clear endpoint.
+    ns['VARIANT_DENSITY'].outputs[0].default_value=1.50*(1-fade)+.008*fade
+    ns['VARIANT_EMISSION'].outputs[0].default_value=.66*(1-fade)+.002*fade
     reveal=max(0,min(1,(p-.55)/.40))**2
     for ob in handle['nucleus_objects']:
         r=ob['variant_max_radius']*max(.001,reveal)
