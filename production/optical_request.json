@@ -1,0 +1,307 @@
+{
+  "schema": "dream-house.optical-probe/v1",
+  "id": "dream-house-optical-four-frame-canary-01",
+  "authorized": true,
+  "scope": "SCOPED_CANARY_NOT_FINAL",
+  "project": "dream-house",
+  "repository": "18032010thanh-stack/planck-cut-benchmark",
+  "fps": 24,
+  "size": [
+    1080,
+    1920
+  ],
+  "frame_count": 4,
+  "sources": [
+    {
+      "id": "s04_risk",
+      "artifact_id": 16701161767,
+      "artifact_name": "native-master-49171799671-s04-risk-1",
+      "zip_sha256": "b560ba2ca99aede966f2dcdfadaaadc60035f785dd24da76a6d0b7b31838cd46",
+      "run_id": 49171799671,
+      "run_attempt": 1,
+      "source_commit": "c6dc02e637668b2c3d75bcec0d7bfde34fdcde1b",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "s14_risk",
+      "artifact_id": 16701083052,
+      "artifact_name": "native-master-49171799671-s14-risk-1",
+      "zip_sha256": "c21bc95175d8bb51ee01ef949a206aba97544274b012f8e2a20b81ea0abd7978",
+      "run_id": 49171799671,
+      "run_attempt": 1,
+      "source_commit": "c6dc02e637668b2c3d75bcec0d7bfde34fdcde1b",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "s11_risk",
+      "artifact_id": 16700498881,
+      "artifact_name": "native-master-49171799671-s11-risk-1",
+      "zip_sha256": "07882123cf75b0ff0021b6bc9af8be2cdbcc3df10b0fc63503623cb63306b262",
+      "run_id": 49171799671,
+      "run_attempt": 1,
+      "source_commit": "c6dc02e637668b2c3d75bcec0d7bfde34fdcde1b",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    }
+  ],
+  "frames": [
+    {
+      "frame": 60,
+      "recipe": "integrated",
+      "native": {
+        "source": "s04_risk",
+        "scene": "S04",
+        "frame": 60,
+        "pass": "integrated",
+        "png_sha256": "d31d72e3d57e2f20a2047447beaba5480cc7580946b2be4b58e7b0d62d5e9bf4",
+        "dependency_sha256": "5a36b047477661db8d5dece06cb7a91adb4edec674365907c441871f8e0378c7"
+      }
+    },
+    {
+      "frame": 255,
+      "recipe": "integrated",
+      "native": {
+        "source": "s11_risk",
+        "scene": "S11",
+        "frame": 255,
+        "pass": "integrated",
+        "png_sha256": "9f50bb140e6df92b0d6d46125b187811228e4cbf054e29a13ec1eb68add2ab0e",
+        "dependency_sha256": "59b3af3fdd0d1b9d75aecfffdd60ee42903f0612446b8b39d1a62dadc522477f"
+      }
+    },
+    {
+      "frame": 395,
+      "recipe": "integrated",
+      "native": {
+        "source": "s14_risk",
+        "scene": "S14",
+        "frame": 395,
+        "pass": "integrated",
+        "png_sha256": "2ed3d342379a552b4dc8f3b7c2fdaa93047b88f387380cbf2b92688a9ef38bc0",
+        "dependency_sha256": "7527746edee327265460f6778a330577400fd300e2f1c47c3638fefe704c4576"
+      }
+    },
+    {
+      "frame": 413,
+      "recipe": "integrated",
+      "native": {
+        "source": "s14_risk",
+        "scene": "S14",
+        "frame": 413,
+        "pass": "integrated",
+        "png_sha256": "f4b9e309b01e2f582b8acc4abf9fe41993b8bfcb2605e18d05db835e905ba313",
+        "dependency_sha256": "b73ead85305349c2521d0fbc166f21261f078bd814b8c7730759295c72c42536"
+      }
+    }
+  ],
+  "fonts": {
+    "title": {
+      "path": "fonts/Lilita.ttf",
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59"
+    },
+    "caption": {
+      "path": "fonts/AstraSubHeavy.ttf",
+      "sha256": "b5197d9caa4473cf43f7bbb946afae4c6628557464d80127a5302ee25f79d898"
+    }
+  },
+  "title": {
+    "text": "GUY'S DREAM HOUSE:",
+    "font_size": 65,
+    "location": [
+      0.5,
+      0.831
+    ],
+    "box_margin": 0.012,
+    "box_color": [
+      1.0,
+      0.985,
+      0.009,
+      1.0
+    ],
+    "hidden_frames": [
+      364,
+      365
+    ]
+  },
+  "captions": [
+    [
+      12,
+      24,
+      "Nah"
+    ],
+    [
+      25,
+      40,
+      "too small"
+    ],
+    [
+      54,
+      68,
+      "too big"
+    ],
+    [
+      86,
+      109,
+      "not my style"
+    ],
+    [
+      162,
+      181,
+      "It's perfect"
+    ],
+    [
+      201,
+      208,
+      "Oh"
+    ],
+    [
+      209,
+      221,
+      "my"
+    ],
+    [
+      222,
+      241,
+      "God"
+    ],
+    [
+      249,
+      265,
+      "jackpot!"
+    ],
+    [
+      367,
+      376,
+      "BRO!"
+    ],
+    [
+      377,
+      390,
+      "You said"
+    ],
+    [
+      391,
+      413,
+      "you got a new house!"
+    ],
+    [
+      414,
+      431,
+      "what IS this?!"
+    ]
+  ],
+  "caption_font_size": 48,
+  "caption_location": [
+    0.5,
+    0.333
+  ],
+  "caption_outline_width": 0.104,
+  "effects": {
+    "dissolve": {
+      "start": 141,
+      "end": 161,
+      "actor_fade": [
+        140,
+        150
+      ],
+      "background_fade": [
+        150,
+        161
+      ]
+    },
+    "fall_flash": {
+      "start": 359,
+      "end": 367,
+      "strengths": [
+        0.27,
+        0.31,
+        0.385,
+        0.52,
+        0.765,
+        0.972,
+        1.0,
+        0.73,
+        0.23
+      ],
+      "color_linear": [
+        1.0,
+        0.99,
+        0.985,
+        1.0
+      ]
+    },
+    "highfive": {
+      "threshold": 0.2,
+      "gray_srgb": 0.8313725490196079,
+      "center": [
+        276,
+        434
+      ],
+      "profiles": [
+        {
+          "frames": [
+            589,
+            591
+          ],
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "burst": "gray",
+          "threshold_operation": "LESS_THAN"
+        },
+        {
+          "frames": [
+            592,
+            593
+          ],
+          "scale": [
+            4.15,
+            4.15
+          ],
+          "burst": "black",
+          "threshold_operation": "GREATER_THAN"
+        },
+        {
+          "frames": [
+            594,
+            594
+          ],
+          "scale": [
+            6.5,
+            7.2
+          ],
+          "burst": "black",
+          "threshold_operation": "GREATER_THAN"
+        },
+        {
+          "frames": [
+            595,
+            596
+          ],
+          "scale": [
+            6.5,
+            7.2
+          ],
+          "burst": "gray",
+          "threshold_operation": "LESS_THAN"
+        },
+        {
+          "frames": [
+            597,
+            597
+          ],
+          "scale": [
+            11.0,
+            12.0
+          ],
+          "burst": "gray",
+          "threshold_operation": "LESS_THAN"
+        }
+      ],
+      "evidence_status": "CANDIDATE_REQUIRES_VISUAL_QA"
+    }
+  }
+}
