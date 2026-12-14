@@ -1,0 +1,67 @@
+{
+  "status": "NUMERIC_AND_INPUT_GATE_CHECK_ONLY",
+  "source_sha256": "edafcdbdf86919208b8685f320a6fd7194e56ffe97ce8c685f286e2769dc8ed1",
+  "method": "one synthetic four-pixel RGB/RGBA case; no reference or rendered actor pixels",
+  "expected_rgb": [
+    [
+      [
+        9,
+        127,
+        245
+      ],
+      [
+        212,
+        36,
+        8
+      ],
+      [
+        188,
+        188,
+        188
+      ],
+      [
+        187,
+        187,
+        187
+      ]
+    ]
+  ],
+  "actual_rgb": [
+    [
+      [
+        9,
+        127,
+        245
+      ],
+      [
+        212,
+        36,
+        8
+      ],
+      [
+        188,
+        188,
+        188
+      ],
+      [
+        187,
+        187,
+        187
+      ]
+    ]
+  ],
+  "rejections": {
+    "inactive_request": "Inactive actor preparation; both Master gates and actor authoring are required",
+    "missing_dream_master": "Missing future frozen Dream Character/Motion Master file/hash",
+    "missing_author_module": "Missing actual actor-authoring module file/hash",
+    "undeclared_pixel_type": "Need matching RGB8 and straight RGBA8"
+  },
+  "environment_zip_and_scene_timeline_hashes_checked": true,
+  "dream_master_supplied": false,
+  "actor_module_supplied": false,
+  "blender_loaded": false,
+  "actors_loaded_or_bound": false,
+  "renders_performed": 0,
+  "visual_status": "NOT_REVIEWED",
+  "integrated_render_parity_checked": false
+}
