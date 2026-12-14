@@ -182,6 +182,9 @@ def render_job():
         prepare_s10_car(scene, scene_id)
         from production.environment_s10_camera import prepare_s10_camera
         prepare_s10_camera(scene, scene_id)
+    if scene_id == 'S14':
+        from production.environment_s14_camera import prepare_s14_camera
+        prepare_s14_camera(scene, scene_id)
     if scene_id == 'S15':
         from production.environment_s15_camera import prepare_s15_camera
         prepare_s15_camera(scene, scene_id)
@@ -251,6 +254,8 @@ def render_job():
     if scene_id == 'S10':
         deps['production/environment_s10_car.py'] = file_hash(ROOT / 'production/environment_s10_car.py')
         deps['production/environment_s10_camera.py'] = file_hash(ROOT / 'production/environment_s10_camera.py')
+    if scene_id == 'S14':
+        deps['production/environment_s14_camera.py'] = file_hash(ROOT / 'production/environment_s14_camera.py')
     if scene_id == 'S15':
         deps['production/environment_s15_camera.py'] = file_hash(ROOT / 'production/environment_s15_camera.py')
     if scene_id == 'S17':

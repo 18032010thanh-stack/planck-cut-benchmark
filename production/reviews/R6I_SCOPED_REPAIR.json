@@ -1,0 +1,124 @@
+{
+  "schema": "dream-house.scoped-repair-evidence/v1",
+  "status": "FINITE_GEOMETRY_PASS_NATIVE_REVIEW_PENDING",
+  "S14": {
+    "status": "FROZEN_CANDIDATE_REQUIRES_NATIVE_367_395_413",
+    "source_files": {
+      "stage/pair.py": "ba24f21886589f08721926bad6f1be0d439d8130d258760408b2fdac6d6c50ac",
+      "production/environment_s14_camera.py": "c744f8cfb9261cde5cc107b9eaf7d8c7e009ee74c6499aff7b3971403d8ee55f"
+    },
+    "source_guard": {
+      "scene_sha256": "95239e9ccc4bf0ed43dcc687b2053d446e760615e60b7f62e34479539e480398",
+      "camera": "V2 camera S14",
+      "original_object_action_sha256": "fe2e03242ad84e01d4ee18a037d859d873f20c16cf009e746ed8b156c381f024",
+      "original_lens_action_sha256": "40372df71fd4ddea6ed0534fc1e11b34bee2ce239eba5f31d8880b36409cea31"
+    },
+    "affected_frames": [
+      367,
+      413
+    ],
+    "requested_canaries": [
+      367,
+      395,
+      413
+    ],
+    "root_integration": "production.render.main prepare_s14_camera(scene,scene_id) before S14 stage; include helper runtimehash. Root owns render.py.",
+    "art_profile": "host.dialogue.long_trouser_bent_knee.v01",
+    "fixed_leg_lengths": [
+      230,
+      230
+    ],
+    "global_194_192_unchanged": true,
+    "new_lower_body": {
+      "hip_y": 485,
+      "near_knee": [
+        -65,
+        708
+      ],
+      "near_ankle_inferred": [
+        -167,
+        804
+      ],
+      "far_knee": [
+        46,
+        700
+      ],
+      "far_ankle_inferred": [
+        55,
+        804
+      ],
+      "source_source_knee_center_395": [
+        375,
+        930
+      ],
+      "source_center_uncertainty_px": 6,
+      "source_calf_left_boundary_at_bottom_395": [
+        317,
+        960
+      ],
+      "source_foot_visibility": "cropped; no source sole position claimed"
+    },
+    "preserved": [
+      "act",
+      "anchor",
+      "five",
+      "player",
+      "remote",
+      "reverse"
+    ],
+    "S23_five_exact": true,
+    "Host_all47_upper_body_paths_exact": true,
+    "Guest_styles_colors_visemes_and_raw_four_joint_targets_exact": true,
+    "root_and_sole_world_drift_m": {
+      "Host": 0.0,
+      "Guest": 1.3328003749250113e-07,
+      "HostNearSole": 0.0,
+      "HostFarSole": 5.960464477539063e-08,
+      "GuestNearSole": 0.0,
+      "GuestFarSole": 2.457562461863554e-07
+    },
+    "actual_Blender_projection_error_px": 0.00017963499331582957,
+    "scene_state_invariance": {
+      "object_sha": "bab3b88d83f48cf997be0b7b6b8699ec9ac6f36a448706e7f62758f178067f87",
+      "mesh_sha": "f4faa22fff671835abc5e6c0e9cb53a4824247f9d929729c8696a63ef3aa8962",
+      "object_count": 1295,
+      "mesh_count": 1224
+    },
+    "support": {
+      "object": "V2 front sidewalk",
+      "clearance_m": 0.006,
+      "max_clearance_error_m": 6.23464584351835e-08,
+      "retained_root_between_inferred_host_feet_fraction": 0.7547176370645297,
+      "root_distance_to_support_chord_m": 3.244867085428367e-08,
+      "interpretation": "plausible ground support continuation, not a measured source COM or wall-load claim"
+    },
+    "camera_source_fit_only": {
+      "reference395_identity": true,
+      "affine_rate": [
+        0.001967124497186916,
+        -0.2399550929640214,
+        -0.9027650650248077
+      ],
+      "architecture_registration_max_residual_px": 2.8014174347096845,
+      "Host_registration_max_residual_px": 1.5941016894111306,
+      "caution": "residual to source-only feature registrations; not a native-vs-reference similarity metric"
+    },
+    "no_render_or_save": true,
+    "no_ink_action_render_edits": true,
+    "proof_files": [
+      "VECTOR_SCOPE_AND_WORLD_PREFLIGHT.json",
+      "CAMERA_SUPPORT_PREFLIGHT.json",
+      "GEOMETRY_CAMERA_AFTER.json",
+      "SOURCE_SHARED_TRACK_ALL47.json",
+      "COMMON_CAMERA_AFFINE_PROPOSAL.json",
+      "LOWER_KNEE_COORDINATE_CHECK.jpg",
+      "NATIVE_FIVE_INPUTS.json"
+    ]
+  },
+  "native_gate": [
+    367,
+    395,
+    413
+  ],
+  "no_similarity_claim": true
+}

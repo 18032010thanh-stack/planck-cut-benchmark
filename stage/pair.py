@@ -36,20 +36,69 @@ def reverse(f,notes):
  player(f,'Guest',g,.318,key(f,(414,-.30),(423,-.45),(432,0)),'idle','squint',True,arms=arms,word=action.say(f),tilt=key(f,(414,.17),(423,.07),(432,-.02)),view_y=.88,head_scale=(1.08,1.33),head_offset=(key(f,(414,0),(423,0),(432,-18)),key(f,(414,32),(419,0),(432,0))),legs=legs,breath_scale=0)
  player(f,'Host',r,.44,0,'back','back',tilt=-.22,view_y=.60,head_scale=(1,1/.60),head_offset=(0,-12),lean=-.30,breath_scale=0)
  memo(notes,f,'reverse angle, low questioning palms' if f<429 else 'reverse angle, raised questioning palms','sidewalk',[g,r],-Z,'V2 front sidewalk',{})
+def _speaker_host_view(f,arms,chains):
+ # S14-only long-trouser view. The source keeps the near knee in front of
+ # its folded calf; the standard union of two straight tapers loses that
+ # overlap. These are native vector paths, with one fixed230/230 anatomy.
+ # The upper-body paths below are the reviewed relaxed_hoodie/open_fold
+ # paths, copied without geometric changes so other actor views stay exact.
+ near,far=chains
+ a,e,b=far
+ leg(tuple(a)[:2],tuple(e)[:2],tuple(b)[:2],1,False,'relaxed_hoodie')
+ a,e,b=near;a=tuple(a)[:2];e=tuple(e)[:2];b=tuple(b)[:2]
+ for d,c in [(5,K),(0,'777679')]:taper(e,b,45+d,45+d,c,False)
+ push(*b,0,-1,1)
+ p('M-31 -6 Q-3 3 29 -12 Q46 9 63 16 Q73 18 70 34 Q64 47 -29 41 Q-40 37 -31 -6Z','e9e6de',4.8)
+ p('M-32 30 Q33 38 69 28 M26 2 L14 13 M36 9 L23 18',None,2.2,'655f62')
+ pop()
+ for d,c in [(5,K),(0,'777679')]:taper(a,e,48+d,49+d,c)
+ p('M-70 407 L-84 502 -2 495 91 500 105 425Z','6b696a')
+ breath=sin(f*.123)*2.8
+ push(0,420,0);push(0,-420+breath)
+ for j,(e,b,kind,r) in enumerate(arms):arm([(-91,157),(91,157)][j],e,b,j*2-1,False,kind,r,hand_scale=.85)
+ p('M-92 123 Q-16 92 102 123 L127 187 111 258 104 442 C92 486 14 482 -70 423 L-74 269 -119 184Z',R)
+ p('M-92 126 L-31 110 14 166 C-22 234 16 370 5 458 Q-51 454 -65 419 L-74 263 -112 169Z',L)
+ p('M-75 242 L-70 423 C14 482 92 486 104 442 L110 239 M-92 123 L-50 106 M50 105 L102 123',None,9)
+ p('M-40 62 L-39 111 Q-17 137 0 139 Q24 130 42 109 L38 57Z',SK,5)
+ push(-.84*28,0)
+ p('M-44 76 Q-64 76 -78 92 Q-83 107 -72 138 Q-52 158 -3 174 L-11 133 Q-37 116 -44 76Z',L,4)
+ p('M44 78 Q66 77 82 94 L76 127 Q53 154 -3 174 L9 131 Q39 114 44 78Z',R,4)
+ p('M-25 116 Q-11 128 -5 149 L-3 172 7 144 15 124 Q1 132 -25 116Z',B)
+ p('M-11 134 L-3 160 6 134Z',K)
+ pop()
+ push(-.84*6,breath,-.097+.016*sin(.2*(f-367)),1,1)
+ face('smug',0,-.84,0,0,0,False,None)
+ pop();pop();pop()
 def speaker(f,notes):
  t=f-367
- red=m.ground(419,1018,.006)
- green=m.ground(108,1040,.006)
+ from production.environment_s14_camera import VERSION,source_affine
+ if m.scene.get('master_s14_camera_revision')!=VERSION:raise ValueError('S14 requires the measured fixed-origin camera before drawing')
+ zoom,tx,ty=source_affine(f)
+ shift=(270*zoom+tx-270,480*zoom+ty-480)
+ def reference(x,y):return zoom*x+tx,zoom*y+ty
+ def screen(point):
+  x,y=m.screen(point);return x+shift[0],y+shift[1]
+ def ground(x,y,z):return m.ground(x-shift[0],y-shift[1],z)
+ red=ground(*reference(419,1018),.006)
+ green=ground(*reference(108,1040),.006)
  guest_viseme=ink.viseme
  ink.viseme=""
- # The source uses a relaxed, long-sleeve hoodie with a narrow standing base.
- # Keep the reviewed head, root and camera. Only the authored torso/limb view
- # changes. The ankles stay on the same floor plane; shoes are below frame.
+ # Held casual asymmetry measured in all47 source exposures. The default
+ # short pelvis/thigh calibration cannot reach the visible source knee.
+ # This opt-in long-trouser view uses a constant, equal230/230 bone family;
+ # depth supplies foreshortening and never stretches a bone. Cropped feet
+ # are inferred continuation, anchored to the actual sidewalk, not claimed
+ # source measurements. No loaded contact with the door is asserted.
  hostlegs=[]
- for side,ank,pole in [(-1,(-52,804),(-.60,0,-.80)),(1,(75,804),(.30,0,-.95))]:
-  hip=V((side*43,425,0));ankle=V((*ank,0))
-  knee=joint(hip,ankle,194,192,V(pole))
-  hostlegs.append((tuple(knee)[:2],ank))
+ for side,kp,ap in [(-1,(-65,708),(-167,804)),(1,(46,700),(55,804))]:
+  hip=V((side*43,485,0));knee=V((*kp,0));ankle=V((*ap,0))
+  upper_xy=(knee-hip).length;lower_xy=(ankle-knee).length
+  if upper_xy>=230 or lower_xy>=230:raise ValueError(('unreachable S14 long-trouser view',f,side,upper_xy,lower_xy))
+  knee.z=sqrt(230**2-upper_xy**2)
+  ankle.z=knee.z-sqrt(230**2-lower_xy**2)
+  solved=joint(hip,ankle,230,230,knee-hip)
+  if (solved-knee).length>.001:raise ValueError(('S14 knee view mismatch',f,side,list(solved),list(knee)))
+  hostlegs.append((hip,solved,ankle))
  hostarms=[]
  for side,ep,wp in [(-1,(-94,280),(-77,393)),(1,(132,320),(126,485))]:
   shoulder=V((side*91,157,0));elbow=V((*ep,0));wrist=V((*wp,0))
@@ -57,9 +106,17 @@ def speaker(f,notes):
   wrist.z=elbow.z-sqrt(171**2-((wrist.x-elbow.x)**2+(wrist.y-elbow.y)**2))
   elbow=joint(shoulder,wrist,181,171,elbow-shoulder)
   hostarms.append((tuple(elbow)[:2],wp,'tucked_rear',0 if side<0 else .10))
- player(f,'Host',red,.636,-.84,'idle','smug',tilt=-.097+.016*sin(.2*t),hood_profile='open_fold',arms=hostarms,legs=hostlegs,torso_profile='relaxed_hoodie',hand_scale=.85,blink_override=0)
+ x,y=screen(red);s=.636*zoom;h=y-846*s
+ hostcel=m.Cel(f,'Host',m.depth(red));hostsoles=[]
+ for hip,knee,ankle in hostlegs:
+  sole=ground(x+ankle.x*s,h+(ankle.y+42)*s,red.z)
+  hostsoles.append(sole);hostcel.mark(sole,65*s)
+ # meshink's native camera-space builder uses the unshifted optical center.
+ # Translate analytic path coordinates by the physical principal-point offset;
+ # Blender's lens shift restores it at projection. This is not an image warp.
+ push(-shift[0],-shift[1]);push(x,h,0,s,s);_speaker_host_view(f,hostarms,hostlegs);pop();pop();hostcel.done()
  ink.viseme=guest_viseme
- x,y=m.screen(green);s=.691;h=y-823*s
+ x,y=screen(green);s=.691*zoom;h=y-823*s
  cel=m.Cel(f,'Guest',m.depth(green))
  # Source exposure families: hanging367–370, low explanation371–392,
  # rising393–394, paired palms395–412, profile address413. In particular the
@@ -93,11 +150,17 @@ def speaker(f,notes):
   if lo<=f<=hi:ink.viseme=shape;break
  value=action.say(f)
  tilt=.04 if f<=392 else -.08 if f<=412 else -.03
+ # nwp/nep/fwp/fep above are already measured in each source frame. The new
+ # camera-aware local() converts them once; never apply the push-in twice.
+ push(-shift[0],-shift[1])
  sidebody(x,h,s,1,True,tilt,value,near,far,[((-55,617),(-55,781)),((89,625),(86,781))],slant,'squint',torso=58 if f>=395 else 38,head_shift=(0,10 if f==413 else 6),head_profile='dialogue',view=1 if f==413 else 0,near_shoulder=(-70,168))
+ pop()
  ink.viseme=guest_viseme
  cel.done()
  memo(notes,f,'question','Host',[green,red],-Z,'V2 front sidewalk',{'guest':green,'host':red})
  notes[-1]['drawing_landmarks_540x960']={'near_wrist':nwp,'near_elbow':nep,'far_wrist':fwp,'far_elbow':fep,'profile':'guest.dialogue.v02','view':'profile' if f==413 else 'three_quarter'}
+ notes[-1]['host_stance_view']={'profile':'host.dialogue.long_trouser_bent_knee.v01','bone_lengths':[230,230],'hip_local_y':485,'held_source_frames':[367,413],'chains_local':[[list(p) for p in chain] for chain in hostlegs],'sole_world':[list(p) for p in hostsoles],'sole_evidence':'cropped source feet unknown; inferred continuation of visible lower-calf contour on real V2 front sidewalk','door_contact':'not asserted; casual asymmetric stance, not a measured wall load','preserved':'reviewed upper-body paths and head/hand transforms in world view; Host/Guest world roots, Guest gestures and props; shared camera push-in is separately measured'}
+ notes[-1]['s14_camera_binding']={'version':VERSION,'source_affine':[zoom,tx,ty],'physical_principal_offset':list(shift),'canonical_frame':395,'Host_root_world':list(red),'Guest_root_world':list(green),'guest_wrist_evidence':'raw source-frame points converted once through matched intrinsics','native_path_coordinates':'optical-center coordinates; real Blender lens shift supplies final principal point'}
 def remote(f,notes):
  t=f-433
  a=ease((t-1)/4)
