@@ -1,15 +1,8 @@
 {
-  "request_id": "v01_av_exact_at17_after_standalone_planner_repair",
+  "request_id": "v01_aw_s24_geometry_template_scope_recovery",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    145,
-    147,
-    309,
-    393,
-    397,
-    399,
-    400,
     571,
     573,
     576,
@@ -34,48 +27,6 @@
     "ubuntu-24.04"
   ],
   "chunks": [
-    {
-      "frames": [
-        145,
-        147
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        600,
-        600
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        393,
-        397
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        240,
-        240
-      ]
-    },
-    {
-      "frames": [
-        399,
-        400
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        240,
-        240
-      ]
-    },
     {
       "frames": [
         571,
@@ -118,12 +69,7 @@
       ]
     }
   ],
-  "s07_uv_onset_diagnostic_frames": [
-    145,
-    147
-  ],
   "character_method_diagnostic_frames": [
-    309,
     573,
     576,
     622
@@ -159,21 +105,16 @@
     622
   ],
   "quality_scope": {
-    "purpose": "Actual native contact repair309; regional phone opacity145147; currency foreground393397399400; upper mirror rail571573 and hidden red fragment576; same-camera true-contact wheel and front592598599602606614622.",
+    "purpose": "Re-run exact10S24frames after separating reusable currency geometry from S19-specific motion and contact",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0,
-    "remaining_known_risks": [
-      "Wheel598 silhouette differs from source box; native appearance pending.",
-      "Early upper-rail fracture identity and0.65m boundary are inferred.",
-      "Currency A curled exposure and C clipped end remain native visual risks."
-    ],
     "recovery_from": {
-      "run_id": 49372239022,
-      "status": "ALL_SEVEN_JOBS_FAILED_BEFORE_NATIVE_PLANNING",
-      "actual_images": 0,
-      "change": "Lazy native imports only in front/wheel admission wrappers; original geometric candidates, guards and17frames preserved."
+      "run_id": 49373909192,
+      "actual_s24_images": 0,
+      "failure": "S24 geometry construction incorrectly called S19 pose_at outside393\u2013422",
+      "change": "Explicit S24 geometry template API; real S19 pose and contact guards retained; S24 candidate transforms and all geometry unchanged"
     }
   }
 }

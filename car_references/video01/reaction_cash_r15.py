@@ -45,7 +45,7 @@ def build_reaction_cash(frame, scene):
     import bpy
     from mathutils import Matrix, Vector
     from bpy_extras.object_utils import world_to_camera_view
-    from .remaining_hand_props import build_seller_cash, CASH_WIDTH, CASH_THICKNESS
+    from .remaining_hand_props import build_reaction_cash_template, CASH_WIDTH, CASH_THICKNESS
     from .reaction_context_refinement import camera_pose
     from ..characters.s24_editorial_placement_r01 import placement_at
     from ..characters.s24_actor_depth_r03 import prepare as prepare_actor_depth
@@ -104,7 +104,7 @@ def build_reaction_cash(frame, scene):
                         (ymin+sy*(ymax-ymin))/depth,-1.0))
     surface = camera.matrix_world @ (ray_local*surface_depth)
 
-    result = build_seller_cash(frame, shot=19)
+    result = build_reaction_cash_template(frame)
     root = result['root']
     root.name = 'V01_S24_SELLER_CASH_ROOT'
     root.rotation_mode = 'QUATERNION'

@@ -154,7 +154,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,66,73,78,84,92,93,102,116,136,162,209,226,241,273,285,309,358,368,374,410,439,466,500,502,622]
+AVAILABLE_CANONICAL_FRAMES = [6,40,47,52,56,60,66,67,73,78,84,92,93,102,116,136,162,209,226,241,251,253,254,257,259,273,285,309,358,368,374,410,439,466,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -187,9 +187,16 @@ def get_pose_spec(shot_id,frame):
             {"landmark":landmark,"group":group,"clearance_m":.0015,
              "surface":{"owner_root":"V01_E46_ROOT","source_part_contains":"/steering-wheel-rim_"}}
             for landmark,group in spec["contact_groups"].items()]
-    elif shot_id=="V01_S03" and frame==66:
-        from .owner_walk_photo_r03 import pose66
-        spec = pose66()
+    elif shot_id=="V01_S03" and 36<=frame<=69:
+        from .owner_walking_library_r04 import get_pose_spec as walking_spec
+        spec=walking_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id=="V01_S13":
+        from .owner_cabin_library_r03 import get_pose_spec as turning_cabin_spec
+        spec=turning_cabin_spec(shot_id,frame)
+        if spec is None:
+            return None
     elif shot_id=="V01_S04" and 70<=frame<=94:
         from .owner_standing_phone_r04 import get_pose_spec as standing_phone_spec
         spec = standing_phone_spec(shot_id,frame)

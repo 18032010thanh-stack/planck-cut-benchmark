@@ -88,6 +88,15 @@ def resolve_visible_roles(frame, shot_id=None):
         raise ValueError("Actor shot/frame mismatch: "+str(shot_id)+" F"+str(frame))
     shot = next(s for s in _sheet()["shots"] if s["shot_id"]==shot_id)
     number = int(shot_id.rsplit("S",1)[1])
+    if number==2:
+        from .owner_cabin_library_r03 import get_absence_spec
+        evidence=get_absence_spec(shot_id,frame)
+        if evidence is None or evidence.get('drawing_required') is not False:
+            raise RuntimeError('S02 requires affirmative source-occlusion evidence')
+        return {"frame":frame,"shot_id":shot_id,"roles":[],
+                "intentional_actor_absence":True,"absence_reason":"SOURCE_OWNER_FULLY_OCCLUDED_BY_VEHICLE",
+                "source_occlusion_evidence":evidence,"physical_driver_absence_inferred":False,
+                "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
     if number==9 or (number==10 and frame<=203) or (number==17 and frame<=357):
         return {"frame":frame,"shot_id":shot_id,"roles":[],
                 "intentional_actor_absence":True,
@@ -110,6 +119,13 @@ def resolve_visible_roles(frame, shot_id=None):
         if number==1:
             role["expression_state"] = s01_expression_at(frame)
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_BODY_PLACEMENT_STILL_SEPARATE"
+        elif number==3:
+            from .owner_walking_expressions_r04 import expression_at
+            role['expression_state']=expression_at(frame)
+            role['source_state_precision']='ALL34_SOURCE_FRAMES_OBSERVED_SEVEN_BODY_FAMILIES_FOUR_SKULL_VIEWS_AND_INDEPENDENT_EXPOSURE_NATIVE_PENDING'
+        elif number==13:
+            role['expression_state']={'face':'weighted_source_view_no_inferred_hidden_mouth_cycle'}
+            role['source_state_precision']='ALL13_SOURCE_FRAMES_OBSERVED_FIVE_SKULL_VIEWS_WITH_NATIVE_CAR_OCCLUSION_PENDING'
         elif number==4:
             role["expression_state"] = s04_expression_at(frame)
             role["source_state_precision"] = "ALL25_SOURCE_FRAMES_OBSERVED_FIVE_BODY_STATES_AND_INDEPENDENT_HEAD_FACE_EXPOSURE_NATIVE_PENDING"

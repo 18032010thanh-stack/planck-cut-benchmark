@@ -1,0 +1,64 @@
+{
+  "schema": "V01_S24_GEOMETRY_TEMPLATE_CALL_RECOVERY_R21",
+  "run_failure": 49373909192,
+  "actual_failure_frame": 571,
+  "failure_before_beauty": true,
+  "root_cause": "S24 geometry template invoked S19 frame-specific pose before replacing its world transform",
+  "checked_calls": [
+    [
+      393,
+      19,
+      false
+    ],
+    [
+      401,
+      19,
+      false
+    ],
+    [
+      422,
+      19,
+      false
+    ],
+    [
+      534,
+      19,
+      true
+    ],
+    [
+      571,
+      19,
+      true
+    ],
+    [
+      576,
+      19,
+      true
+    ],
+    [
+      622,
+      19,
+      true
+    ]
+  ],
+  "invalid_template_frames_rejected": [
+    "533",
+    "623",
+    "nan",
+    "True"
+  ],
+  "S19_out_of_scope_pose_still_rejected": true,
+  "native_visual_pass": false,
+  "native_rerender_required": [
+    571,
+    573,
+    576,
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ]
+}

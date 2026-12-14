@@ -1,6 +1,6 @@
 {
   "schema": "CAR_V01_EXPOSURE_R01",
-  "status": "RESEARCH_CONTRACT_TWO_CANONICAL_DRAWING_CANDIDATES_NATIVE_QA_PENDING",
+  "status": "SOURCE_COMPONENT_EXPOSURE_CONTRACT_NATIVE_PRODUCTION_NOT_ACCEPTED",
   "reference": {
     "name": "Selling Your First Car",
     "sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
@@ -89,28 +89,42 @@
       "frame_start": 15,
       "frame_end_inclusive": 35,
       "source_frames_inspected": [
+        15,
+        16,
+        17,
         18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
         35
       ],
-      "layers": [
+      "layers": [],
+      "observations": [
+        "All21 source frames directly inspected. No cartoon owner contour is separable from headrests, interior, reflections or background. This is visible occlusion, not evidence that the physical driver is absent."
+      ],
+      "observed_state_events": [
         {
-          "actor": "owner",
-          "part": "mostly occluded seated figure",
-          "view": "rear or cabin fragment",
-          "exposure_handling": "vehicle attachment, retain only visible parts",
-          "gaze_or_expression": "road",
-          "native_contact_dependencies": [
-            "driver_seat",
-            "steering_wheel"
-          ],
-          "native_visual_pass": false,
-          "native_motion_pass": false
+          "frame_start": 15,
+          "frame_end_inclusive": 35,
+          "part": "owner",
+          "state": "SOURCE_OBSERVED_OCCLUSION",
+          "evidence": "qa/owner_cabin_r03/S02_SOURCE_OBSERVED_OCCLUSION.json",
+          "drawing_required": false
         }
       ],
-      "observations": [
-        "Do not invent an on-screen full rear character when car and glazing occlude it."
-      ],
-      "observed_state_events": [],
       "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
     },
     {
@@ -119,23 +133,38 @@
       "frame_end_inclusive": 69,
       "source_frames_inspected": [
         36,
+        37,
         38,
+        39,
         40,
+        41,
         42,
+        43,
         44,
+        45,
         46,
+        47,
         48,
+        49,
         50,
+        51,
         52,
+        53,
         54,
+        55,
         56,
+        57,
         58,
+        59,
         60,
+        61,
         62,
-        64,
-        66,
-        68,
         63,
+        64,
+        65,
+        66,
+        67,
+        68,
         69
       ],
       "layers": [
@@ -154,32 +183,71 @@
         }
       ],
       "observations": [
-        "Torso is mostly hidden by car early. A clearer step and phone occur at63 onward. The forearm is not bent continuously through the whole shot. Do not draw hidden walking feet as accepted source observations."
+        "All34 source frames inspected. Seven body families40/47/52/56/60/66/67; four independent skull views40/47/66/67. Body54\u201357 cannot reuse52 without source contour error.",
+        "No visible phone before63. The63\u201366 shoe is lifted;67\u201369 has a distinct lowered near shoe and upright grip. Hidden far foot is not assigned an invented visible support.",
+        "Face exposures are independent of body; source blink56\u201357. Numeric uniform registration is not anatomy, native contact or motion acceptance."
       ],
       "observed_state_events": [
         {
           "frame_start": 36,
-          "frame_end_inclusive": 46,
+          "frame_end_inclusive": 41,
           "part": "body",
-          "state": "upper torso beyond bonnet, largely concealed feet",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "state": "earlier_threequarter_torso_mostly_hidden",
+          "canonical_source_frame": 40,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
         },
         {
-          "frame_start": 47,
+          "frame_start": 42,
+          "frame_end_inclusive": 47,
+          "part": "body",
+          "state": "more_frontal_torso_and_skull",
+          "canonical_source_frame": 47,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 48,
+          "frame_end_inclusive": 53,
+          "part": "body",
+          "state": "extended_free_arm",
+          "canonical_source_frame": 52,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 54,
+          "frame_end_inclusive": 57,
+          "part": "body",
+          "state": "lower_extended_arm_new_body",
+          "canonical_source_frame": 56,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 58,
           "frame_end_inclusive": 62,
           "part": "body",
-          "state": "near arm swing becomes visible; feet still largely behind car",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "state": "near_vertical_arm_return",
+          "canonical_source_frame": 60,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
         },
         {
           "frame_start": 63,
+          "frame_end_inclusive": 66,
+          "part": "body",
+          "state": "phone_revealed_lifted_near_shoe",
+          "canonical_source_frame": 66,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 67,
           "frame_end_inclusive": 69,
-          "part": "body/prop",
-          "state": "phone revealed and explicit step around car nose",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "part": "body",
+          "state": "upright_grip_lowered_near_shoe_new_head_view",
+          "canonical_source_frame": 67,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
         }
       ],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_component_evidence": "characters/OWNER_WALKING_SOURCE_TRACKS_R04.json",
+      "exact_face_exposure_module": "characters/owner_walking_expressions_r04.py"
     },
     {
       "shot_id": "V01_S04",
@@ -663,31 +731,87 @@
       "frame_start": 249,
       "frame_end_inclusive": 261,
       "source_frames_inspected": [
+        249,
         250,
+        251,
+        252,
+        253,
         254,
+        255,
+        256,
+        257,
         258,
+        259,
+        260,
         261
       ],
       "layers": [
         {
           "actor": "owner",
-          "part": "seated driver",
+          "part": "visible head neck and small collar fragments",
           "view": "profile_to_front_in_cabin",
           "exposure_handling": "vehicle attachment; select authored head view when visible view changes",
           "gaze_or_expression": "road / burnout",
           "native_contact_dependencies": [
             "driver_seat",
-            "steering_wheel"
+            "driver_window",
+            "windshield",
+            "driver_mirror",
+            "A_pillar",
+            "wheel_dashboard_occlusion"
           ],
           "native_visual_pass": false,
           "native_motion_pass": false
         }
       ],
       "observations": [
-        "Do not obtain a frontal face by turning the same flat profile card with the car. Only draw the views visible in this short event."
+        "All13 source frames inspected. Five separate authored skull views; no profile-to-front XY squash. Native glass, mirrors, pillar, wheel and roof own the occlusion.",
+        "No source-visible hands or surface contacts. Hidden seat support and lower contours are not accepted."
       ],
-      "observed_state_events": [],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "observed_state_events": [
+        {
+          "frame_start": 249,
+          "frame_end_inclusive": 252,
+          "part": "head_view",
+          "state": "left_profile",
+          "canonical_source_frame": 251,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 253,
+          "frame_end_inclusive": 253,
+          "part": "head_view",
+          "state": "narrow_mirror_crossing",
+          "canonical_source_frame": 253,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 254,
+          "frame_end_inclusive": 255,
+          "part": "head_view",
+          "state": "narrower_pillar_crossing",
+          "canonical_source_frame": 254,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 256,
+          "frame_end_inclusive": 257,
+          "part": "head_view",
+          "state": "windshield_oblique",
+          "canonical_source_frame": 257,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 258,
+          "frame_end_inclusive": 261,
+          "part": "head_view",
+          "state": "windshield_near_front",
+          "canonical_source_frame": 259,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_component_evidence": "qa/owner_cabin_r03/S13_SOURCE_PLACEMENT_MEASUREMENTS.json"
     },
     {
       "shot_id": "V01_S14",

@@ -316,6 +316,22 @@ def _cuboid(name,half,material,parent):
 
 
 def build_seller_cash(frame,shot=None,asset_directory=None):
+    """Build the S19/S20/S21 prop using that shot's actual world pose."""
+    return _build_cash_bundle(frame,shot,asset_directory,geometry_only=False)
+
+
+def build_reaction_cash_template(frame,asset_directory=None):
+    """Reuse only the verified note geometry for the independently posed S24.
+
+    S24 supplies its own camera, source track and contact proof after this
+    construction step. It never evaluates or claims the S19 pose/probe.
+    """
+    if isinstance(frame,bool) or not math.isfinite(float(frame)) or not 534<=float(frame)<=622:
+        raise ValueError('Reaction cash geometry template is scoped to S24 frames534–622')
+    return _build_cash_bundle(frame,19,asset_directory,geometry_only=True)
+
+
+def _build_cash_bundle(frame,shot=None,asset_directory=None,*,geometry_only=False):
     """Build the actual strapped USD100 bundle, with front/back engravings.
 
     asset_directory is an optional explicit path for staging the two verified
@@ -327,7 +343,7 @@ def build_seller_cash(frame,shot=None,asset_directory=None):
     directory=Path(asset_directory) if asset_directory else ASSETS/'maps'/'currency'
     for filename,expected in CASH_LOCKS.items():_verify(directory/filename,expected)
     record=CASH_POSES[shot]
-    if shot == 19:
+    if shot == 19 and not geometry_only:
         from .seller_cash_pose_r20 import pose_at
         record=pose_at(frame)
     root=_empty('V01_S%02d_SELLER_CASH_ROOT'%shot,record['position'])
@@ -382,7 +398,11 @@ def build_seller_cash(frame,shot=None,asset_directory=None):
                  'motion':'Held pose per observed shot; final grip and hand-driven movement deferred',
                  'uncertainties':['Source series/date unreadable','S20 lower note corners hidden by owner; pose depth inferred','S21 lower half hidden by hand','Thickness and uniform scene scale inferred'],
                  'status':'NOT_ASSET_READY_PENDING_GITHUB_PROP_AND_CHARACTER_OCCLUSION_QA'}
-    if shot == 19:
+    if geometry_only:
+        diagnostics['geometry_template_for_shot']='V01_S24'
+        diagnostics['s19_pose_or_contact_evaluated']=False
+        diagnostics['motion']='Geometry construction only; caller must supply S24 placement and contact'
+    if shot == 19 and not geometry_only:
         from .seller_cash_pose_r20 import probe_native
         bpy.context.view_layer.update()
         obverse=next(ob for ob in objects if ob.name=='V01 USD100 obverse')
