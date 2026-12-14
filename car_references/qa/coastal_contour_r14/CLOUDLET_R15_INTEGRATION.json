@@ -1,0 +1,29 @@
+{
+  "schema": "V01_S16_CLOUDLET_R15_ROOT_INTEGRATION",
+  "applied_by_agent": false,
+  "root_applies_shared_patch": true,
+  "files": {
+    "car_references/video01/coastal_cloud_masses_r13.py": {
+      "before_sha256": "4a610ad18a365a4b9e16b53b7d97e7d8988278e2b05d82af21c2a54fcdff0c3d",
+      "after_sha256": "215fdf2fc2af19dbbdee9f2047ce7125e8d33277960bc14bbfe31c771bf7042f"
+    },
+    "car_references/video01/coastal_radiance_refinement.py": {
+      "before_sha256": "5bb25b545f51170b13c5a1950e23357e5a55c7ab2a0b1bca1f50a15aa7210cd9",
+      "after_sha256": "932123aeb2b642f707262c6546a391ed632fab33b42a934777fb43c640efd190"
+    }
+  },
+  "new_helper_sha256": "82b242488efa0dc5df0bc2862953be4e15007209bce8fb46e0f3a1ea060289fa",
+  "new_helper": "car_references/video01/coastal_cloudlet_density_r15.py",
+  "native_pending": true,
+  "radiance_coefficients_camera_ground_or_physical_lighting_changed": false,
+  "existing_radiance_change": "strict input hash pins only",
+  "canaries": [
+    300,
+    309,
+    316
+  ],
+  "full_motion_after_visual_improvement": [
+    293,
+    332
+  ]
+}

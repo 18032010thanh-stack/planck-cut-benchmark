@@ -53,6 +53,18 @@ def validate_request(request: dict) -> dict:
         integer(frame, "frame", 0, 999999)
     if frames != sorted(set(frames)):
         raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
+    if "character_method_diagnostic_frames" in request:
+        method = request["character_method_diagnostic_frames"]
+        if (not isinstance(method, list) or not method
+                or any(type(v) is not int for v in method)
+                or method != sorted(set(method))
+                or not set(method).issubset({116, 622})
+                or not set(method).issubset(frames)
+                or request["stage"] != "env_canary"
+                or request.get("save_blend") is not True
+                or request.get("audit_mode") or request.get("native_shot_overrides")
+                or set(method).intersection(request.get("component_probe_frames", []))):
+            raise ValueError("Character method research requires saved canonical F116/F622 canaries; it is not production or accepted environment footage")
     if "s07_semantic_transition_frames" in request:
         semantic = request["s07_semantic_transition_frames"]
         if (not isinstance(semantic, list) or not semantic
@@ -218,6 +230,8 @@ def make_plan(request_path: Path) -> dict:
     source_paths += [ROOT / "car_references/infra/setup_blender.sh", ROOT / "shared/tools/render_profile.py", manifest_path,
                     ROOT / "shared/fonts/FONT_MANIFEST.json", ROOT / "shared/fonts/LuckiestGuy-Regular.ttf",
                     ROOT / "shared/fonts/Montserrat_700Bold.ttf"]
+    if request.get("character_method_diagnostic_frames"):
+        source_paths.append(ROOT / "V2/foundation/art_v3/drawing.py")
     source_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in sorted(set(source_paths))}
     decoder_paths = [ROOT / "shared/tools/decode_glb.cjs", ROOT / "car_references/infra/prepare_assets.py"]
     if any(asset.get("converter")=="approach_yaris_png" for asset in manifest["assets"]):

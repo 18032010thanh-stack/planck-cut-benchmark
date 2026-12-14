@@ -93,6 +93,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'car_reference_transition_component_frame',
     'car_reference_transition_recipe',
     'characters_included',
+    'character_method_canary_json',
     'city_distance_refinement_json',
     'city_sale_curb_x',
     'city_sale_geometry_status',
@@ -1032,6 +1033,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_road_warm_material_r14']=apply_warm_road_material(frame)
         from .sunset_left_bank_r13 import refine_sunset_left_bank
         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
+        from .sunset_reflected_fill_r15 import apply_sunset_reflected_fill
+        receipt['sunset_reflected_fill_r15']=apply_sunset_reflected_fill(frame)
     if shot==15:
         from .campus_outward_field_r14 import refine_campus_outward_field
         receipt['campus_outward_field_r14']=refine_campus_outward_field(frame)

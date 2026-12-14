@@ -52,6 +52,8 @@ def load_plan(path: Path) -> dict:
     if actual != expected:
         raise ValueError("Immutable plan identity does not match its contents")
     request = plan["request"]
+    if request.get("character_method_diagnostic_frames"):
+        raise ValueError("Character method research canaries cannot enter whole-video assembly")
     if request.get("s23_pose_diagnostic_frames") or request.get("s23_joint_diagnostic_frames"):
         raise ValueError("Static S23 optics diagnostics cannot enter whole-video assembly")
     if request.get("s23_physical_clock_diagnostic_frames"):

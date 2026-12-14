@@ -78,7 +78,8 @@ def crash_atmosphere_state(frame, reaction=(2.1, -.3, .14)):
         'near_clearance_from_actor_anchor_m': NEAR_CLEARANCE_M,
     }
     from .impact_field_r13 import upper_dust_state
-    return upper_dust_state(state)
+    from .impact_dust_tail_r15 import amend_state
+    return amend_state(upper_dust_state(state))
 
 
 def _smooth_range(value, lo, hi, start, end):
@@ -181,6 +182,8 @@ def _make_medium(state):
     obj['reference_role'] = 'bounded_world_post_impact_dust_behind_seller'
     obj['world_density_uses_camera_coordinates'] = False
     obj['density_coefficient'] = state['density_coefficient']
+    from .impact_dust_tail_r15 import record_medium_witness
+    record_medium_witness(obj, state)
     return obj
 
 

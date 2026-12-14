@@ -1,0 +1,157 @@
+"""Native method proofs on two actual V01 frames, never full-film actors.
+
+Root request gate: character_method_diagnostic_frames in an env_canary request.
+The driver calls this AFTER environment-only leakage checks and BEFORE packing.
+Both outputs are pose_diagnostic_only and must be excluded from assemblers.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+
+from .artwork_r01 import POSES
+from .native_candidate import (
+    LAYER_DEPTH_M, _world_canvas, build_candidate, export_landmarks,
+    move_group_to_camera_depth,
+)
+
+ALLOWED_FRAMES = {116, 622}
+
+
+def _anchor(scene, name):
+    hits = [obj for obj in scene.objects
+            if obj.get("interaction_id") == name or obj.get("object_id") == name]
+    if len(hits) != 1:
+        raise RuntimeError("Expected one native interaction anchor: " + name)
+    return hits[0]
+
+
+def _matrix(obj):
+    return [list(row) for row in obj.matrix_world]
+
+
+def _sha(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _depth(scene, point):
+    return -(scene.camera.matrix_world.inverted() @ point).z
+
+
+def _phone_ray_hit(scene, canvas):
+    import bpy
+    from mathutils import Vector
+    from ..video01.physical_phone import BODY_NAME
+    body = scene.objects.get(BODY_NAME)
+    if body is None or body.type != "MESH":
+        raise RuntimeError("Method canary needs the real preserved S06 phone body")
+    corners = scene.camera.data.view_frame(scene=scene)
+    xs = [v.x / -v.z for v in corners]
+    ys = [v.y / -v.z for v in corners]
+    sx, sy = canvas[0] / 540.0, 1.0 - canvas[1] / 960.0
+    ray = scene.camera.matrix_world.to_3x3() @ Vector(
+        (min(xs) + sx * (max(xs) - min(xs)), min(ys) + sy * (max(ys) - min(ys)), -1.0))
+    origin = scene.camera.matrix_world.translation
+    evaluated = body.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    inv = evaluated.matrix_world.inverted()
+    hit, point, normal, polygon = evaluated.ray_cast(inv @ origin, (inv.to_3x3() @ ray).normalized())
+    if not hit:
+        raise RuntimeError("Authored finger contact ray misses native phone; do not move the phone to fake contact")
+    world = evaluated.matrix_world @ point
+    normal = (evaluated.matrix_world.inverted().transposed().to_3x3() @ normal).normalized()
+    return body, world, normal, int(polygon)
+
+
+def apply_method_canary(scene, result, frame):
+    """Add only the current frame's authored diagnostic and return its receipt.
+
+    The environment camera, phone transforms, atmosphere and lights stay exact.
+    Hand-plane placement binds an actual phone triangle; it is still not a
+    full 3D hand/arm solve, which is explicitly reported as unresolved.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise RuntimeError("Method canaries execute in Blender on GitHub only")
+    if int(frame) != frame or int(frame) not in ALLOWED_FRAMES:
+        raise ValueError("Method proof is restricted to canonical source frames116 and622")
+    frame = int(frame)
+    if int(result.get("frame", frame)) != frame:
+        raise ValueError("Actor and environment source frame disagree")
+    import bpy
+    from mathutils import Vector
+    bpy.context.view_layer.update()
+    camera_before = {"matrix": _matrix(scene.camera), "lens": scene.camera.data.lens,
+                     "shift": [scene.camera.data.shift_x, scene.camera.data.shift_y],
+                     "dof": [scene.camera.data.dof.use_dof, scene.camera.data.dof.focus_distance,
+                             scene.camera.data.dof.aperture_fstop]}
+    native_before = {obj.name: _matrix(obj) for obj in scene.objects}
+    if frame == 116:
+        pose_id = "owner_s06_worried_phone"
+        pose = POSES[pose_id]
+        body, surface, normal, polygon = _phone_ray_hit(scene, pose["contact_landmarks_canvas"]["phone_finger_back"])
+        guide = _anchor(scene, "owner_s06_head_top")
+        support_depth = _depth(scene, guide.matrix_world.translation)
+        # V01 is a layered 2D figure with a real phone.  Its visible flat art
+        # sits just behind the whole native case; the hidden anatomical guide
+        # remains separate.  This keeps the source's sharp line art under the
+        # existing phone-focused DOF without changing the background camera.
+        phone_depths = [_depth(scene, body.matrix_world @ Vector(v))
+                        for v in body.bound_box]
+        art_depth = max(phone_depths) + .006
+        drawing, receipt = build_candidate(scene, frame, pose_id, art_depth, diagnostic=True)
+        hit_depth = _depth(scene, surface)
+        offset = pose["contact_layers"]["phone_finger_back"] * LAYER_DEPTH_M
+        target_group_depth = (hit_depth - .0015) / (1.0 - offset / art_depth)
+        depth_record = move_group_to_camera_depth(drawing, "phone_fingers_near", target_group_depth)
+        bpy.context.view_layer.update()
+        point = _world_canvas(drawing, pose["contact_landmarks_canvas"]["phone_finger_back"],
+                              "phone_fingers_near", pose["contact_layers"]["phone_finger_back"])
+        delta = point - surface
+        receipt["phone_contact_candidate"] = {
+            "native_object": body.name, "evaluated_polygon_index": polygon,
+            "surface_world_m": list(surface), "surface_normal_world": list(normal),
+            "authored_contact_world_m": list(point), "signed_normal_gap_m": delta.dot(normal),
+            "camera_clearance_target_m": .0015, "group_depth": depth_record,
+            "reference_contact_canvas": pose["contact_landmarks_canvas"]["phone_finger_back"],
+            "anatomical_guide_depth_m": support_depth, "visible_art_plane_depth_m": art_depth,
+            "visible_plane_is_metric_skeleton": False, "contact_pass": False,
+            "whole_hand_collision_pass": False,
+            "unresolved": "Whole wrist/sleeve reach, individual fingers, thumb wrap and temporal grip require native QA.",
+        }
+        receipt["landmarks"] = export_landmarks(drawing, pose, receipt["placement"])
+    else:
+        pose_id = "owner_s24_front_deadpan"
+        stand = _anchor(scene, "seller_reaction_stand")
+        drawing, receipt = build_candidate(scene, frame, pose_id,
+                                           _depth(scene, stand.matrix_world.translation), diagnostic=True)
+        receipt["editorial_staging"] = {
+            "source_frame": 622, "whole_pose_placement": "CANONICAL_SOURCE_ARTWORK_NO_INVENTED_RECOIL",
+            "actor_depth_anchor": stand.name, "feet_visible": False,
+            "metric_height_or_support_pass": False,
+            "cash_grip_canvas_540x960": [145, 814],
+            "cash_grip_uv_top_left": [145 / 540.0, 814 / 960.0],
+            "cash_persistence_required": True,
+            "cash_native_present": any(obj.get("object_id") == "seller_cash_grip_left" for obj in scene.objects),
+        }
+    bpy.context.view_layer.update()
+    camera_after = {"matrix": _matrix(scene.camera), "lens": scene.camera.data.lens,
+                    "shift": [scene.camera.data.shift_x, scene.camera.data.shift_y],
+                    "dof": [scene.camera.data.dof.use_dof, scene.camera.data.dof.focus_distance,
+                            scene.camera.data.dof.aperture_fstop]}
+    if _sha(camera_before) != _sha(camera_after):
+        raise RuntimeError("Character method probe changed the native environment camera")
+    changed = [name for name, matrix in native_before.items()
+               if name not in scene.objects or _matrix(scene.objects[name]) != matrix]
+    if changed:
+        raise RuntimeError("Character method probe moved existing native objects: " + repr(changed[:8]))
+    receipt["environment_transforms_unchanged"] = True
+    receipt["environment_camera_sha256"] = _sha(camera_after)
+    receipt["protected_native_object_count"] = len(native_before)
+    receipt["foundation_status"] = "NATIVE_METHOD_CANARY_NOT_ENVIRONMENT_OR_CHARACTER_ACCEPTANCE"
+    result["pose_diagnostic_only"] = True
+    result["character_method_canary"] = receipt
+    result["character_method_pass"] = False
+    drawing.root["canary_receipt_json"] = json.dumps(receipt, sort_keys=True)
+    scene["character_method_canary_json"] = json.dumps(receipt, sort_keys=True)
+    return receipt

@@ -1,0 +1,72 @@
+{
+  "schema": "S24_R15_SHA_DEPENDENCY_AUDIT",
+  "status": "PURE_RUNTIME_PINS_AND_HOOK_SCOPE_PASS_NATIVE_PENDING",
+  "files": [
+    {
+      "path": "car_references/video01/crash_atmosphere_refinement.py",
+      "sha256": "07a8b62bb4a6c3d2bfa47531c4825c82b9b8f29a36efd5dcc2a5d82dfd4a8f9a",
+      "bytes": 15375,
+      "parent_head_sha256": "1c4c8e6485f0fdaccd9e055b9796744568d17081f2aced3ab67ea890e5993054",
+      "parent_hash_references": [
+        "car_references/qa/impact_field_r13/FROZEN_FILES.json"
+      ]
+    },
+    {
+      "path": "car_references/video01/crash_debris.py",
+      "sha256": "4dd453c28754758fcf5253135e675631f68e93efc7c19168b498e1c812e6ca40",
+      "bytes": 32585,
+      "parent_head_sha256": "a5b62055e63356b1293c3483ad9c99b16819945e8136a3793ce24ee850d2e071",
+      "parent_hash_references": [
+        "car_references/qa/debris_r13/DOOR_ACTUAL_I576_ROOT_CAUSE_R14.json",
+        "car_references/qa/debris_r13/SAME_DOOR_RIGID_FEASIBILITY_R13.json",
+        "car_references/qa/production_r13n/INTEGRATION_SCOPE.json"
+      ]
+    },
+    {
+      "path": "car_references/video01/impact_dust_tail_r15.py",
+      "sha256": "8c328ad9ef7e5ae4f0e959fafeda3264bc82d273aa239484f2ffab3e86ec86a3",
+      "bytes": 6093
+    },
+    {
+      "path": "car_references/video01/tire_surface_r15.py",
+      "sha256": "8a9e1c7c9dec95ba7caa6e0e9324c7f86f8630b33499d6a415a1b999b5b1364b",
+      "bytes": 11110
+    }
+  ],
+  "dependencies": {
+    "plate_frozen_data_sha256": "77451679a7d64191ce5d86a0df962f31069e0e89f502f6ebf87bdd61360ae659",
+    "plate_frozen_data_runtime_pin": "77451679a7d64191ce5d86a0df962f31069e0e89f502f6ebf87bdd61360ae659",
+    "plate_runtime_camera_make_plate_and_POSES_guards_pass_at576": true,
+    "plate_original_path_retained592plus": true,
+    "unchanged_AST_functions": [
+      "_make_plate",
+      "_pose_at",
+      "_fragment",
+      "_recenter",
+      "_wheel_ground",
+      "_wheel_support"
+    ],
+    "impact_field_r13_sha256": "80aad41dd99849458271f2511f1028926da700b0f9c9a07cee299d58ecb6359d",
+    "reaction_camera_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "front_R04_frozen_payload_pin_still_valid": true,
+    "front_R04_activated": false,
+    "new_helpers_captured_by_plan_source_hashes": true,
+    "new_third_party_dependencies": false,
+    "whole_module_runtime_hash_guards_for_modified_files_found": false,
+    "native_shader_fingerprint_includes_noise_mode_and_coordinate_binding": true
+  },
+  "historical_certificates_preserved": [
+    "qa/impact_field_r13/FROZEN_FILES.json",
+    "qa/probes/audit_s24_dust_onset_r13.py and qa/r13_recovery/S24_DUST_ONSET_F559_FIX.json",
+    "older candidate snapshots and source-hash reports"
+  ],
+  "historical_guard_scope": "Old onset-only probe asserts H-era full modules unchanged and is not a current dispatch/runtime gate. Do not rewrite that historical proof or claim it passes afterlater revisions. R15 successor records new hashes.",
+  "native_verification_pending": [
+    "Blender node/socket compatibility",
+    "Original wheel slot ownership and native radius/width assertions",
+    "Actual mesh/shader fingerprints before and after save/reopen",
+    "Actual576/592/606 images"
+  ],
+  "no_pin_weakened": true,
+  "door_candidate_in_batch": false
+}

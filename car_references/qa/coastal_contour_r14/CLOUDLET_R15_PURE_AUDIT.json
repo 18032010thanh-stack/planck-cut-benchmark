@@ -1,0 +1,118 @@
+{
+  "schema": "V01_S16_CLOUDLET_R15_PURE_AUDIT",
+  "status": "PURE_CONTRACT_PASS_NATIVE_VISUAL_AND_MOTION_PENDING",
+  "helper_sha256": "82b242488efa0dc5df0bc2862953be4e15007209bce8fb46e0f3a1ea060289fa",
+  "retained_macro_helper_sha256": "f5dbd965cb58a3f4e4921a1ec6ab03aa019bbf47e74eb35807dc47d025418e61",
+  "retained_direct_transport_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+  "retained_macro_data_sha256": "b669c73cd118e2879b3e2402faf5f1d6f7a2c49c2e0fd1940526e3b57f1134ee",
+  "checks": [
+    {
+      "name": "Fixed finite world porosity, real gaps and continuous neighbours",
+      "status": "PASS",
+      "sparse_points": 4096,
+      "empty_points": 1013,
+      "full_points": 1059,
+      "small_world_perturbation_max_change": 7.578595349405637e-05,
+      "frame_specific_seed_or_source_pixels": false
+    },
+    {
+      "name": "Retained macro support, bounded density and exact scene/weather clocks",
+      "status": "PASS",
+      "rows": [
+        {
+          "frame": 293.0,
+          "nonzero_sparse_points": 269,
+          "previous_nonzero_sparse_points": 573,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 1.0
+        },
+        {
+          "frame": 300.0,
+          "nonzero_sparse_points": 447,
+          "previous_nonzero_sparse_points": 963,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 1.0
+        },
+        {
+          "frame": 309.0,
+          "nonzero_sparse_points": 516,
+          "previous_nonzero_sparse_points": 1116,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 1.0
+        },
+        {
+          "frame": 316.0,
+          "nonzero_sparse_points": 516,
+          "previous_nonzero_sparse_points": 1116,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 1.0
+        },
+        {
+          "frame": 324.0,
+          "nonzero_sparse_points": 516,
+          "previous_nonzero_sparse_points": 1116,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 0.18244194768891162
+        },
+        {
+          "frame": 329.0,
+          "nonzero_sparse_points": 516,
+          "previous_nonzero_sparse_points": 1116,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 0.003285171294594102
+        },
+        {
+          "frame": 332.0,
+          "nonzero_sparse_points": 516,
+          "previous_nonzero_sparse_points": 1116,
+          "maximum_extinction_before_licensed_detail": 39.99648647674812,
+          "weather_remaining": 9.489306571701992e-05
+        }
+      ],
+      "same_camera_direct_integrator_functions": true
+    },
+    {
+      "name": "Conservative two-stream boundary solution, bounded normalized source",
+      "status": "PASS",
+      "maximum_flux_conservation_error": 5.551115123125783e-17,
+      "full_multiple_scattering_accuracy_claimed": false
+    },
+    {
+      "name": "Resolved finite detail, persistent memory and unchanged R8 bounds",
+      "status": "PASS",
+      "primary_wavelength_approx_px1080_F309": [
+        51.1373855620032,
+        43.20984629285082
+      ],
+      "finest_wavelength_native_cells_RFZ": [
+        3.5997357765346636,
+        5.711040741947298,
+        3.5250000000000097
+      ],
+      "persistent_density_plus_light_bytes": 39321600,
+      "raw_depth_conservative_upper": 113.74384506160975,
+      "rational_R8_upper": 0.9912849355931634,
+      "source_channel_interval_unchanged": [
+        0.0,
+        1.0
+      ],
+      "existing_radiance_bound_remains_applicable": true
+    }
+  ],
+  "source_frames_visually_inspected": [
+    300,
+    309,
+    316
+  ],
+  "native_comparison_visually_inspected": "V_F316 at frame316; smooth brown cap still fails",
+  "native_candidate_rendered": false,
+  "local_Blender_or_production_table_or_image_bake": false,
+  "reference_pixels_enter_production": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "next_native_canaries": [
+    300,
+    309,
+    316
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "S24_R15_ACTUAL_SOURCE_NATIVE_REVIEW",
+  "status": "OBSERVED_DEFECTS_BOUNDED_SURFACE_CANDIDATE_NATIVE_PENDING",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_indexing": "zero-based 24 fps; exact decoded source frames; no retiming or alignment",
+  "native_images": [
+    {
+      "label": "V560",
+      "artifact_id": 16746923756,
+      "zip_sha256": "1681eada2c94358536c366e74093acf00debabb838197f7137ce4ad71ea1058c",
+      "frame": 560,
+      "png_sha256": "03dbc24f33c6ef74ca37261ed99fdc1297e45daa6654ba3c079abe4da04169ca",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "V562",
+      "artifact_id": 16750370772,
+      "zip_sha256": "31c004427c3509f982e30abd156c0ee76d4a59dee4d090afa55984519cf04cb0",
+      "frame": 562,
+      "png_sha256": "cd1f56d50d20f427fb7bc801a7f37ba559a90a43b1ec2f5012eea57bc542529b",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "V576",
+      "artifact_id": 16748752139,
+      "zip_sha256": "d420474a3b20ff83a1fdb61e29bb64281d3af07ce68a78a7147efda550b5412c",
+      "frame": 576,
+      "png_sha256": "b70dd44749d753758c00ca1f40f161eff93c366c9b13c4ef85a04ed48179577d",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "V598",
+      "artifact_id": 16750762742,
+      "zip_sha256": "dbdb35207603d65c35703bec5cc48367c2f9f9fb012d162f545322f6f58626e4",
+      "frame": 598,
+      "png_sha256": "792c9fe813f6a38bd0fcb0c4df50b41ba191b7549ce57ae65593733a3af1f8c5",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "W592",
+      "artifact_id": 16748784973,
+      "zip_sha256": "5c4ae03f12e37f55675f4355fd1b0aba7c5b291b305907b9503b4677dac8c68b",
+      "frame": 592,
+      "png_sha256": "e2cce154055e83a14eaa6982d4ae549e0952e1899e4ad8c02de0b363ec81020e",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "W593",
+      "artifact_id": 16748959457,
+      "zip_sha256": "52f138b074c196dd26f4ee249553025cbd608bb0cdeef0582791c5ef35ae9340",
+      "frame": 593,
+      "png_sha256": "b7e7ae60323ac9a7371416d55328bcbf2cf79a3f9df9e5a8b6d6943c6e038837",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "W596",
+      "artifact_id": 16751243141,
+      "zip_sha256": "153fecc574ef8d2cb8c3d48050dac3ed0b50a4f5381d184ddf3f0b0aa9633d9e",
+      "frame": 596,
+      "png_sha256": "d60ad04963c16f144c215bcf2f472bcb83c7f717978a3fab448a7c4b1a246bca",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    },
+    {
+      "label": "W606",
+      "artifact_id": 16750553301,
+      "zip_sha256": "d57808cb339496b5af927bea045531d778596e359cedd9a958880dd29db883a6",
+      "frame": 606,
+      "png_sha256": "d0ba4e3ffaf5d6027b1089533b2ee2325d39621675ae9cc62fd3fa748f13e24b",
+      "size": [
+        720,
+        1280
+      ],
+      "archive_verified": true
+    }
+  ],
+  "actually_viewed_native_stills": 8,
+  "dense_source_ranges_inspected": [
+    {
+      "frames": [
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579
+      ],
+      "purpose": "early debris identity, housing and whole-panel visibility"
+    },
+    {
+      "frames": [
+        582,
+        586,
+        590,
+        594,
+        598,
+        602,
+        606,
+        610,
+        614,
+        618,
+        622
+      ],
+      "purpose": "foreground tire surface/rolling face"
+    },
+    {
+      "frames": [
+        580,
+        584,
+        588,
+        592,
+        596,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620
+      ],
+      "purpose": "late red panel silhouette and persistent haze"
+    }
+  ],
+  "findings": [
+    {
+      "scope": "V560/V562",
+      "finding": "Native flash remains a smooth pale central oval; source hotspot is warmer and irregular with darker lower corners.",
+      "candidate_action": "No early-flash change in this bounded tail/surface candidate.",
+      "open": true
+    },
+    {
+      "scope": "V576",
+      "finding": "Broad intact red door face occupies unoccluded space above/left of the future actor. Character insertion does not resolve it.",
+      "candidate_action": "No blind door visibility/trajectory changes; geometry/identity research stays separate.",
+      "open": true
+    },
+    {
+      "scope": "V598/W592/W593/W596/W606",
+      "finding": "Native background clears earlier and looks paler/bluer than reference persistent brown haze.",
+      "candidate_action": "One retained world medium gets a monotone slower density tail572..622; colour, shape, light, camera and actor clearance retained.",
+      "native_verification_pending": true
+    },
+    {
+      "scope": "foreground wheel582..622",
+      "finding": "Dense source shows directional tire treads. Original tire-low GLB material has no base-colour/normal texture; current native tire is smooth.",
+      "candidate_action": "Native object-space 1.8mm bump and modest groove darkening on tire slots; unchanged geometry/path/roll/support. This does not establish pose acceptance.",
+      "native_verification_pending": true
+    },
+    {
+      "scope": "W592/W596/W606",
+      "finding": "R04 front shell is diagnostic-only. F592 tip clips beyond the top versus source inside; F596 tip is about20px right at720 review scale; F606 contact alone cannot validate continuous dynamics.",
+      "candidate_action": "Do not activate the rejected diagnostic trajectory.",
+      "open": true
+    },
+    {
+      "scope": "late actor-overlap region",
+      "finding": "The second flattened wheel overlaps the future actor area. These actorless images do not establish an extra object.",
+      "candidate_action": "No object deletion or visibility trick.",
+      "open": true
+    },
+    {
+      "scope": "native environment",
+      "finding": "Prominent black curb gap, sidewalk grid and facade/foliage differences remain.",
+      "candidate_action": "Outside this surface/density repair.",
+      "open": true
+    }
+  ],
+  "native_canary_gate": {
+    "frames": [
+      576,
+      592,
+      606
+    ],
+    "method": "Ordinary production path, save actual .blend and reopen, verify tire mesh/shader and medium shader/state witnesses before and after. Initial576 checks native API;592/606 check tread/background at later times.",
+    "comparison_rules": [
+      "Compare source at exact same zero-based frame and equal aspect/scale.",
+      "W canaries contain rejected R04 shell, so use them only as prior atmosphere/tire evidence; do not judge ordinary shell regression against W without qualification.",
+      "No overall visual pass while door, early flash or native environment defects remain.",
+      "Only after still scope review render a continuous local motion range; no frame-order-dependent construction."
+    ]
+  },
+  "whole_shot_visual_pass": false,
+  "motion_pass": false,
+  "complete_QA_rounds": 0,
+  "private_source_rasters_in_repository": false
+}

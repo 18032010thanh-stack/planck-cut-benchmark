@@ -1,0 +1,227 @@
+{
+  "schema": "V01_M_ENVIRONMENT_MOTION_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "reviewer": "s14_repair",
+  "status": "VISUAL_FAIL_ENVIRONMENT_MOTION_CONTINUITY_SCOPED_PASS",
+  "scope": {
+    "video": "VIDEO_01",
+    "frame_range_inclusive": [
+      188,
+      246
+    ],
+    "fps": 24,
+    "unique_frames_inspected": 59,
+    "frame_count_expected": 59,
+    "duration_seconds": 2.4583333333333335,
+    "shots": [
+      "V01_S09",
+      "V01_S10",
+      "V01_S11",
+      "V01_S12"
+    ],
+    "actors_intentionally_absent": true,
+    "actor_absence_penalized": false,
+    "actor_anatomy_expression_grip_shadow_reflection_qa": "DEFERRED_TO_CHARACTER_INTEGRATION",
+    "audio": "INTENTIONALLY_SILENT_NOT_REVIEWED",
+    "full_video_qa_rounds_completed": 0,
+    "full_video_quality_pass": false,
+    "complete_stage2_environment_acceptance": false
+  },
+  "provenance": {
+    "run_id": "49241113801",
+    "run_attempt": 1,
+    "git_sha": "65a82491c6119c231420dd90b0e099cac6e8f456",
+    "request_id": "v01_r13m_retained_dirty_purchase_repair_contiguous_motion",
+    "plan_id": "f244e5d243d2944e0687aac9b1a02e9638eb63cff4f9401a7df1a3ae0312a928",
+    "original_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "receipt_chunks": 17,
+    "native_clip": {
+      "file": "V01_M_F188_F246.mp4",
+      "sha256": "cdf7f3622baa83034eec190183cfa11fc731d597e33236eb5aa0f4203ee1b0b4",
+      "dimensions": [
+        720,
+        1280
+      ]
+    },
+    "comparison_clip": {
+      "file": "V01_M_F188_F246_COMPARISON.mp4",
+      "sha256": "94d2e8df58e5297aa3b0e1f6ec72d929c052ec55f2edef217f5b876bd062eead",
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "layout": "ORIGINAL_LEFT_NATIVE_RIGHT"
+    },
+    "clip_hashes_independently_match_assembly_manifest": true,
+    "assembly_manifest": "V01_M_F188_F246.json",
+    "frame_receipt_manifest_evidence": "Assembler recorded all 59 PNG SHA256 values and 17 receipt hashes; reviewer read the manifest and all 59 frame records.",
+    "original_pixels_and_comparison_media_in_repo": false
+  },
+  "inspection": {
+    "primary": "Video Understanding get_metadata followed by video_view of the actual continuous comparison clip",
+    "metadata_success_both_clips": true,
+    "media_errors": [],
+    "fallback_used": false,
+    "dense_pass": {
+      "fps": 24,
+      "resolution_height": 640,
+      "clip_windows_seconds": [
+        [
+          0,
+          1.25
+        ],
+        [
+          1.25,
+          2.4583333333333335
+        ]
+      ],
+      "frames_observed_inclusive": [
+        188,
+        246
+      ],
+      "unique_timestamps": 59,
+      "missing_frames": []
+    },
+    "overview_pass": {
+      "fps": 6,
+      "resolution_height": 960,
+      "whole_clip": true
+    },
+    "detail_pass": {
+      "resolution_height": 1280,
+      "frames": [
+        225,
+        235
+      ]
+    },
+    "no_local_blender_execution": true,
+    "no_ai_images": true,
+    "grading_rule": "PASS_SCOPED covers observed environment timing, camera continuity and prop state only. It does not certify pixel similarity, hidden collision clearance, physical zero slip, character interaction or final-video quality."
+  },
+  "shot_reviews": [
+    {
+      "shot": "V01_S09",
+      "frames": [
+        188,
+        200
+      ],
+      "inspected_frames": 13,
+      "visual_grade": "FAIL",
+      "motion_grade": "PASS_SCOPED",
+      "camera_and_grid": "Three-quarter car placement and gentle push are broadly aligned. Native car/hood stance and parking-line intersections differ; the sparse native horizon does not recover source buildings, trees, lamps and haze.",
+      "dirty_paint_and_geometry": "Source chalky, finely abraded pale-red wear is replaced by more orange paint, broad blank patches and vertical streaks. Raised hood edge, headlamp forms and damaged bumper silhouette/gaps remain visibly different. Native wheel metal is warmer.",
+      "observed_motion": "Fade-in and small camera enlargement remain continuous through every frame and chunk boundary. No unexplained car/body pop or material crawl is visible at inspected resolutions.",
+      "remaining_actions": [
+        "Correct shared dirty-body damage and surface character using source-visible forms.",
+        "Refine the open-lot horizon and parking-grid registration after the car silhouette is stable."
+      ],
+      "final_acceptance": false
+    },
+    {
+      "shot": "V01_S10",
+      "frames": [
+        202,
+        217
+      ],
+      "inspected_frames": 16,
+      "visual_grade": "FAIL",
+      "motion_grade": "PASS_SCOPED",
+      "camera_and_grid": "Close-up framing follows the intended front corner, but hood, lamp and bumper landmarks do not coincide. Mall facade, rail and ground line directions are too crisp/schematic relative to the hazy source.",
+      "dirty_paint_and_geometry": "The continuous black band between body and bumper is too broad and regular. Hood deformation and headlamp construction differ. A broad gray hood patch, flat pink highlights and strong vertical drips do not match the finer scratched pale-red finish and warm source glare.",
+      "observed_motion": "Small camera change is continuous across all four receipt chunks. Static body/paint does not jump. Source actor/reflection changes are intentionally outside this environment grade.",
+      "remaining_actions": [
+        "Repair common hood/headlamp/bumper shape before additional surface tuning.",
+        "Recover finer wear scale and source highlight behavior; then reassess facade softness and parking lines."
+      ],
+      "final_acceptance": false
+    },
+    {
+      "shot": "V01_S11",
+      "frames": [
+        219,
+        232
+      ],
+      "inspected_frames": 14,
+      "visual_grade": "FAIL",
+      "motion_grade": "PASS_SCOPED",
+      "camera_and_grid": "The camera move and low garage composition are coherent. Native ceiling beams/panel lines are too prominent and differ in layout; garage/car are darker and more saturated amber than the source.",
+      "dirty_paint_and_geometry": "Native dirty body is orange rather than pale scratched red, the hood/lamp/bumper shape remains inconsistent, and the dark cabin loses source interior readability.",
+      "fitted_wheel_drill": "Front wheel remains fitted throughout. Drill stays at the upper wheel-arch/fender task region and does not drift to the wheel center. Its eventual hand grip and hand-driven movement are not yet graded.",
+      "observed_motion": "No wheel detachment, camera reset or prop jump across F222/223, F226/227 or F230/231. Slow camera approach is continuous.",
+      "remaining_actions": [
+        "Correct shared dirty-car visual defects and garage illumination/ceiling structure.",
+        "During character integration, validate high-arch bit contact and grip against the actual kneeling hand pose."
+      ],
+      "final_acceptance": false
+    },
+    {
+      "shot": "V01_S12",
+      "frames": [
+        234,
+        246
+      ],
+      "inspected_frames": 13,
+      "visual_grade": "FAIL",
+      "motion_grade": "PASS_SCOPED",
+      "camera_and_grid": "Static low view and wheel travel direction follow the source. Native upper fender contour/height and open-arch proportions still differ. Foreground floor is more sharply mottled; a plain light wall is prominent at right.",
+      "bare_metal_and_support": "Native metal is ochre and diffusely mottled rather than the source's clearer silver forms. Inner arch, tower/strut, brake and support block are very dark; broad box-like members replace the source's more legible narrow formed structure. Support is not clearly readable even though the wheel has a visible floor contact.",
+      "detached_wheel": "Upright wheel moves left in held increments, rotates, stops before mounting and remains detached through F246. Tire bottom stays visually on the ground; no obvious penetration, lift or terminal jump is visible.",
+      "observed_motion": "F236/237 and F239/240 holds and the F241-246 stop are retained. Camera remains stable. Physical zero slip and hidden body/tire clearance are not certified from these images.",
+      "remaining_actions": [
+        "Make the existing inner arch, brake/strut and body support readable under coherent garage lighting.",
+        "Correct fender silhouette and silver material response without altering the accepted leftward timing.",
+        "Retain a separate native contact/clearance check; final hand-tire contact belongs to character integration."
+      ],
+      "final_acceptance": false
+    }
+  ],
+  "black_dips": {
+    "grade": "PASS_SCOPED",
+    "original_frames": [
+      201,
+      218,
+      233
+    ],
+    "local_timestamps_seconds": [
+      0.5416666666666666,
+      1.25,
+      1.875
+    ],
+    "each_duration_frames": 1,
+    "observation": "Both panels show a black scene with yellow title retained at all three exact frame-grid samples. Adjacent shot frames occur in the same order; no unexpected extra black frame observed."
+  },
+  "numeric_receipt_crosschecks": {
+    "all_camera_records_finite_and_read": true,
+    "S09_lens_mm_first_last": [
+      37.0941124,
+      38.6470642
+    ],
+    "S11_lens_mm": 35,
+    "S12_camera_matrix_and_lens_constant": true,
+    "S12_lens_mm": 34.0268707,
+    "S12_reported_ground_path_distance_m": 0.426353279818897,
+    "S12_reported_tire_radius_m": 0.320332,
+    "S12_reported_spin_radians_first_last": [
+      -0.593264551,
+      -1.9242376658274196
+    ],
+    "S12_reported_ground_min_z_m_range": [
+      -1.4901161193847656e-8,
+      0
+    ],
+    "S12_receipt_native_contact_slip_verified": false,
+    "interpretation": "Receipt values support timing/ground placement but are not a substitute for image judgement or a physical no-slip test."
+  },
+  "decision": {
+    "VISUAL_PASS": false,
+    "MOTION_PASS": false,
+    "environment_motion_continuity_scoped_pass": true,
+    "ready_for_character_final_or_delivery": false,
+    "highest_priority": [
+      "Shared dirty-car hood/headlamp/bumper shape and fine wear character.",
+      "Garage light balance and S12 inner-arch/brake/support readability.",
+      "Context layout and frame-grid registration after primary shapes are corrected."
+    ],
+    "next_review": "After a bounded correction, inspect native source-matched canaries and rerun affected continuous shots. Preserve the now-observed cut rhythm and detached-wheel action. Full-video QA remains zero."
+  }
+}

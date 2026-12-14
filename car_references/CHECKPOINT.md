@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AA current production checkpoint
+# CAR REFERENCES — R14AC current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -10,7 +10,13 @@ Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-
 
 ## Stage 2 resumed — actual state
 
-At handover, all seven checked runs AA/Z/Y/X/W/V/M have completed. AA has two successful frames (166,181) and three deterministic S14 transform failures (270,273,276); Z/Y/X/W/V succeeded technically, and M has all 59 requested frames188–246. This is not visual acceptance. Seven returned source/native stills have now been inspected; see `qa/stage2_20261214/ACTUAL_RETURNED_ENVIRONMENT_REVIEW.json`. No complete QA round has been claimed. S14 shear-preserving registration repair, character-method research and evidence/cost review are parallel scoped tasks.
+AB run49315857121, commit a3f644309692ffa7869035b282eb9610b741844b, completed both jobs successfully. S14 frames270/273 have actual visual inspection and a saved/reopened scene; frame276 is available for retrieval. The three prior affine failures are resolved with native transform parents, retaining the original matrix guard. The car, reflections and city context still differ visually; this is not shot acceptance.
+
+M188–246 is fully recovered:59 native frames and17 receipts were hash/CRC checked and assembled at24fps with exact source timing. All59 frames were visually inspected. Motion continuity and the three intended black dips pass within this scope; all four pictured shots still fail visual matching, especially dirty orange paint, arch detail and lighting. See `qa/stage2_20261214/M_MOTION_REVIEW.json`.
+
+AC requests ten native canaries in five bounded jobs: method-only116/622, reflected daylight166/181, porous clouds300/309/316, and dust/tire576/592/606. Method frames are excluded from production assemblers. The two actor drawings are manually authored vector artwork, with native geometry/contact witnesses; no source raster is embedded. The exposure sheet covers all623 frames, including15 deliberate black frames. Accepted actor frames remain0. The S24 cash grip and overall debris path remain unresolved. See `characters/README.md` and `qa/stage2_20261214/R14AC_SCOPE.json`.
+
+Complete current-video QA rounds remain0. V02 production has not started. The numbered revision sections below are historical records; their old pending states do not override this current section.
 
 ## AA preceding native request
 

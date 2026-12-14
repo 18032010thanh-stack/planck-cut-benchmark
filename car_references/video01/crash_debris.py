@@ -518,6 +518,9 @@ def build_crash_debris(frame, origin=(2.1,3.2,.14), yaw=0):
         pivot = (DOOR_ANIMATION_PIVOT if key=='door_panel' else
                  FRONT_ASSEMBLY_ANIMATION_PIVOT if key=='front_assembly' else None)
         _recenter(piece,pivot)
+    from .tire_surface_r15 import apply_to_piece
+    diagnostics['tire_surface_r15'] = {
+        key: apply_to_piece(pieces[key]) for key in ('wheel_airborne', 'wheel_foreground')}
     pieces['plate'] = _make_plate(root)
 
     # Broken light assemblies remain physical reflective lenses, not glowing.

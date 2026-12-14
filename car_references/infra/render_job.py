@@ -802,6 +802,17 @@ def crossfade_recipe(result, frame):
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
+    if frame in request.get('character_method_diagnostic_frames', []):
+        if (request['stage'] != 'env_canary' or frame not in (116, 622)
+                or transition or shot_override is not None
+                or config['builder_module'] != 'car_references.video01.environment'
+                or request.get('save_blend') is not True):
+            raise RuntimeError('Character method research cannot replace production or motion frames')
+        from car_references.characters.method_canary import apply_method_canary
+        apply_method_canary(scene, result, frame)
+        if result.get('pose_diagnostic_only') is not True:
+            raise RuntimeError('Character method canary must retain its explicit assembly exclusion')
+        scene['quality_gate'] = 'CHARACTER_METHOD_DIAGNOSTIC_NOT_PRODUCTION_ACCEPTANCE'
     if frame in request.get('s23_pose_diagnostic_frames', []):
         if request['stage'] != 'env_canary' or transition or shot_override is not None:
             raise RuntimeError('Static S23 optics diagnostics cannot replace production or transition frames')
@@ -833,6 +844,13 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         from car_references.infra.front_shell_diagnostic_r04 import apply_diagnostic
         apply_diagnostic(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
+    s24_surface_before = None
+    if metadata.get('shot_id') == 'V01_S24' and frame >= 572:
+        from car_references.video01 import tire_surface_r15, impact_dust_tail_r15
+        s24_surface_before = {
+            'tread': tire_surface_r15.verify_scene(scene, required=True),
+            'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+        }
     dirty_winding_before = None
     if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
         from car_references.infra.dirty_winding_persistence import verify_scene as verify_dirty_winding
@@ -928,6 +946,18 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
+        if s24_surface_before is not None:
+            s24_surface_after = {
+                'tread': tire_surface_r15.verify_scene(scene, required=True),
+                'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+            }
+            if s24_surface_before != s24_surface_after:
+                raise RuntimeError('Native S24 tread/dust changed after actual save/reopen')
+            metadata['s24_surface_tail_persistence'] = {
+                'actual_native_save_reopen_performed': True,
+                'before': s24_surface_before, 'after': s24_surface_after,
+                'visual_pass': False, 'motion_pass': False,
+            }
         if frame in request.get('s23_joint_diagnostic_frames', []):
             from car_references.video01.departure_joint_native_r15 import verify_s23_joint_candidate
             metadata['s23_joint_native_persistence'] = verify_s23_joint_candidate(scene, frame)
@@ -977,6 +1007,18 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             'actual_native_save_reopen_performed': False,
             'before': dirty_winding_before, 'after': dirty_winding_after,
             'visual_pass': False,
+        }
+    if s24_surface_before is not None and 's24_surface_tail_persistence' not in metadata:
+        s24_surface_after = {
+            'tread': tire_surface_r15.verify_scene(scene, required=True),
+            'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+        }
+        if s24_surface_before != s24_surface_after:
+            raise RuntimeError('Native S24 tread/dust changed before beauty render')
+        metadata['s24_surface_tail_persistence'] = {
+            'actual_native_save_reopen_performed': False,
+            'before': s24_surface_before, 'after': s24_surface_after,
+            'visual_pass': False, 'motion_pass': False,
         }
     if currency_record is not None:
         currency_record['native_binding'] = currency_verification.verify_native_binding(scene, frame, currency_record)

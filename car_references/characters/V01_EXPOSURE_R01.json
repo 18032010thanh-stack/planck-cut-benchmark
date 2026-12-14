@@ -1,0 +1,1240 @@
+{
+  "schema": "CAR_V01_EXPOSURE_R01",
+  "status": "RESEARCH_CONTRACT_TWO_CANONICAL_DRAWING_CANDIDATES_NATIVE_QA_PENDING",
+  "reference": {
+    "name": "Selling Your First Car",
+    "sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "frame_basis": "ZERO_BASED_INCLUSIVE",
+    "fps": 24,
+    "frame_count": 623,
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "user_authorized_order": [
+    "character method research",
+    "V01 environment",
+    "V01 characters",
+    "V01 final",
+    "V02 environment",
+    "V02 characters",
+    "V02 final"
+  ],
+  "supersedes_old_order_in": "car_references/spec/r12/CHARACTER_AB_AND_V02_SPEC.md",
+  "drawing_count_policy": "No predetermined number of full drawings. New view/silhouette/contact/topology states require authored replacement; held body can reuse independent face/hand states. Same-state local motion may use validated2.5D morph.",
+  "priority": [
+    "recognizable consistent form and proportions",
+    "natural anatomy/weight/contact",
+    "aligned eyes and context-appropriate gaze/expression",
+    "clean hands/joints and no penetration",
+    "artist silhouette/contour style",
+    "secondary line-weight refinement"
+  ],
+  "source_review_limits": [
+    "Shot table gives explicit inspected frames; no claim that all623 frames have completed manual actor QA.",
+    "Mouth exposures are visual states unless exact phoneme/audio evidence is recorded; no audio listening is claimed.",
+    "V02 is not produced or accepted by this V01 sheet. Its own views/actions must be observed separately."
+  ],
+  "intentional_title_only_black_frames": [
+    186,
+    187,
+    201,
+    218,
+    233,
+    247,
+    248,
+    262,
+    263,
+    277,
+    278,
+    291,
+    292,
+    333,
+    334
+  ],
+  "shots": [
+    {
+      "shot_id": "V01_S01",
+      "frame_start": 0,
+      "frame_end_inclusive": 14,
+      "source_frames_inspected": [
+        0,
+        14
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "seated upper body",
+          "view": "profile_left",
+          "exposure_handling": "vehicle attachment plus held pose/expression changes",
+          "gaze_or_expression": "road / speaking",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel",
+            "driver_window"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Only visible upper-body artwork is needed. Keep near/far arm and wheel/glass/pillar occlusion. Full lower body is hidden. Mouth states need their own exact exposures."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S02",
+      "frame_start": 15,
+      "frame_end_inclusive": 35,
+      "source_frames_inspected": [
+        18,
+        35
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "mostly occluded seated figure",
+          "view": "rear or cabin fragment",
+          "exposure_handling": "vehicle attachment, retain only visible parts",
+          "gaze_or_expression": "road",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Do not invent an on-screen full rear character when car and glazing occlude it."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S03",
+      "frame_start": 36,
+      "frame_end_inclusive": 69,
+      "source_frames_inspected": [
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        63,
+        69
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "body and head",
+          "view": "front_mild_threequarter",
+          "exposure_handling": "walk root/limb states, independent mouth/eyes",
+          "gaze_or_expression": "talking while approaching photo position",
+          "native_contact_dependencies": [
+            "front_bumper_owner_path",
+            "phone_hold"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Torso is mostly hidden by car early. A clearer step and phone occur at63 onward. The forearm is not bent continuously through the whole shot. Do not draw hidden walking feet as accepted source observations."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 36,
+          "frame_end_inclusive": 46,
+          "part": "body",
+          "state": "upper torso beyond bonnet, largely concealed feet",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 47,
+          "frame_end_inclusive": 62,
+          "part": "body",
+          "state": "near arm swing becomes visible; feet still largely behind car",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 63,
+          "frame_end_inclusive": 69,
+          "part": "body/prop",
+          "state": "phone revealed and explicit step around car nose",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S04",
+      "frame_start": 70,
+      "frame_end_inclusive": 94,
+      "source_frames_inspected": [
+        70,
+        72,
+        74,
+        76,
+        78,
+        80,
+        82,
+        84,
+        86,
+        88,
+        90,
+        92,
+        94
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "standing phone pose",
+          "view": "mild_front_with_head_tilts",
+          "exposure_handling": "reusable body components with observed lean and bent-arm changes",
+          "gaze_or_expression": "smile / speech then brief narrow-eye states",
+          "native_contact_dependencies": [
+            "front_bumper_owner_path",
+            "phone_hold"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Phone back faces camera. The arm holding it is a continuous shoulder/elbow/wrist chain. Head tilt is coherent with eyes, mouth and hair; do not rotate only pupils."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 70,
+          "frame_end_inclusive": 74,
+          "part": "body",
+          "state": "upright phone hold",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 75,
+          "frame_end_inclusive": 81,
+          "part": "body/head",
+          "state": "leans toward hood",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 82,
+          "frame_end_inclusive": 88,
+          "part": "head/eyes",
+          "state": "downward tilted/narrowed gaze",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 89,
+          "frame_end_inclusive": 94,
+          "part": "body",
+          "state": "straightens toward front; far hand changes position",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S05",
+      "frame_start": 95,
+      "frame_end_inclusive": 107,
+      "source_frames_inspected": [
+        95,
+        101,
+        107
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "cropped crouched body",
+          "view": "rear_threequarter",
+          "exposure_handling": "hold with camera framing; new crouch contour",
+          "gaze_or_expression": "toward phone/car",
+          "native_contact_dependencies": [
+            "photo_crouch",
+            "phone_hold",
+            "phone_camera"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Visible bent leg/shoe and raised arms; most head/back at left edge. Do not reuse a front standing body by squeezing it."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S06",
+      "frame_start": 108,
+      "frame_end_inclusive": 124,
+      "source_frames_inspected": [
+        108,
+        116,
+        124
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "portrait body and face",
+          "view": "mild_threequarter_down",
+          "exposure_handling": "near-held pose and expression, small framing/phone motion",
+          "gaze_or_expression": "worried heavy lids and downturned closed mouth",
+          "native_contact_dependencies": [
+            "photo_crouch",
+            "phone_hold"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Canonical native method candidate is F116. Visible hand is a grouped finger fan on phone back; unseen thumb belongs to screen side. Solid heavy-lid eyes have no separately measurable iris target. Existing S06 camera has nonzero lens shift. Art depth and inferred anatomical-guide depth are different and reported separately."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S07",
+      "frame_start": 125,
+      "frame_end_inclusive": 143,
+      "source_frames_inspected": [
+        125,
+        137,
+        143
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "hand only",
+          "view": "phone POV",
+          "exposure_handling": "phone-relative grip; near/far fingers and thumb state independent",
+          "gaze_or_expression": "thumb near shutter",
+          "native_contact_dependencies": [
+            "phone_hold",
+            "phone_shutter"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "There is no on-screen head or torso. Keep thumb in front of phone, far fingers behind. The outgoing same-frame component remains active through151; do not freeze it at143."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S08",
+      "frame_start": 144,
+      "frame_end_inclusive": 185,
+      "source_frames_inspected": [
+        144,
+        147,
+        151,
+        152,
+        166,
+        181
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "outgoing phone hand",
+          "view": "phone POV",
+          "exposure_handling": "continue same-absolute-frame outgoing component144..151",
+          "gaze_or_expression": "outgoing grip",
+          "native_contact_dependencies": [
+            "phone_hold"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "owner",
+          "part": "seated driver",
+          "view": "front_through_windshield",
+          "exposure_handling": "vehicle attachment and observed head state; reveal through native glazing",
+          "gaze_or_expression": "road / mild turn",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "At144..151 both shot components exist. From152 driver remains seated behind windshield. Do not hide actor transmission rays or flatten entire car into an opaque mask."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 144,
+          "frame_end_inclusive": 151,
+          "part": "outgoing phone hand",
+          "state": "participates in corrected native spatial dissolve",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 152,
+          "frame_end_inclusive": 185,
+          "part": "driver",
+          "state": "ordinary driving memory; no independent idle bob",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S09",
+      "frame_start": 188,
+      "frame_end_inclusive": 200,
+      "source_frames_inspected": [
+        188
+      ],
+      "layers": [],
+      "observations": [
+        "No visible full character in the establishing view; actor creation is unnecessary."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S10",
+      "frame_start": 202,
+      "frame_end_inclusive": 217,
+      "source_frames_inspected": [
+        203,
+        211,
+        217
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "bent admiring body",
+          "view": "front_down",
+          "exposure_handling": "held gesture with separate heart-eye expression",
+          "gaze_or_expression": "hearts / delight",
+          "native_contact_dependencies": [
+            "admire_stand",
+            "owner_s10_left_temple",
+            "owner_s10_right_temple"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Both hands touch temples, not car. Match fingers to head silhouette and avoid an elbow bending backward."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S11",
+      "frame_start": 219,
+      "frame_end_inclusive": 232,
+      "source_frames_inspected": [
+        219,
+        220,
+        226,
+        232
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "kneeling repair body",
+          "view": "profile_right_down",
+          "exposure_handling": "near-held body; tool/hand contact may need local motion only",
+          "gaze_or_expression": "focused down toward drill tip",
+          "native_contact_dependencies": [
+            "owner_s11_knee_floor",
+            "owner_s11_rear_toe_floor",
+            "owner_s11_front_sole_floor",
+            "drill_grip",
+            "drill_trigger",
+            "drill_tip"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "F226 retains the fitted wheel. Drill touches upper wheel-arch/headlamp-fender edge. Ground silhouette locators are not knee/ankle joint centres. New kneel pose is needed; old jackpot/kneel artwork has incompatible contacts."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S12",
+      "frame_start": 234,
+      "frame_end_inclusive": 246,
+      "source_frames_inspected": [
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "bending body and two hands",
+          "view": "profile_left_down",
+          "exposure_handling": "separate bend states plus constrained local motion, never whole-body squash",
+          "gaze_or_expression": "toward rolling wheel",
+          "native_contact_dependencies": [
+            "wheel_grip_L",
+            "wheel_grip_R",
+            "wheel_ground_contact",
+            "wheel_work_bend"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Every source frame234..246 inspected. Hands remain on detached tire while body changes. Wheel is still detached at end. L/R anchor labels mean far/near contacts, not anatomical left/right. Early shoe/support remains inferred; do not promote late sole241..246 to earlier observed feet."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 234,
+          "frame_end_inclusive": 235,
+          "part": "body",
+          "state": "initial deep approach over tire",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 236,
+          "frame_end_inclusive": 240,
+          "part": "body/arms",
+          "state": "low chest and bent-arm weight over rolling tire",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 241,
+          "frame_end_inclusive": 246,
+          "part": "body/legs",
+          "state": "straighter upper body with bent knees and planted near shoe",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S13",
+      "frame_start": 249,
+      "frame_end_inclusive": 261,
+      "source_frames_inspected": [
+        250,
+        254,
+        258,
+        261
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "seated driver",
+          "view": "profile_to_front_in_cabin",
+          "exposure_handling": "vehicle attachment; select authored head view when visible view changes",
+          "gaze_or_expression": "road / burnout",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Do not obtain a frontal face by turning the same flat profile card with the car. Only draw the views visible in this short event."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S14",
+      "frame_start": 264,
+      "frame_end_inclusive": 276,
+      "source_frames_inspected": [
+        264,
+        269,
+        273,
+        276
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "driver head/torso",
+          "view": "front_turning_toward_passenger",
+          "exposure_handling": "held seated body with view-specific gaze",
+          "gaze_or_expression": "toward companion",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "companion",
+          "part": "passenger head/torso",
+          "view": "front_mild_turn",
+          "exposure_handling": "held seated body; independent face",
+          "gaze_or_expression": "toward owner / downward smile",
+          "native_contact_dependencies": [
+            "passenger_seat"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Owner screen right, companion screen left. Only visible head/upper-body structure is needed. Both must remain behind actual windshield transmission and pillars."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S15",
+      "frame_start": 279,
+      "frame_end_inclusive": 290,
+      "source_frames_inspected": [
+        279,
+        281,
+        287,
+        290
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "graduate pose",
+          "view": "front",
+          "exposure_handling": "held airborne pose with folded arms and bent legs",
+          "gaze_or_expression": "broad grin",
+          "native_contact_dependencies": [
+            "graduation_stand"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Visible feet are airborne. Marker is only inferred landing/shadow support. Do not attach feet to floor. Source contains a body shadow: inherited no-shadow art settings are not proof of a correct shadow."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S16",
+      "frame_start": 293,
+      "frame_end_inclusive": 332,
+      "source_frames_inspected": [
+        293,
+        299,
+        311,
+        323,
+        329,
+        332
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "rear seated body",
+          "view": "rear",
+          "exposure_handling": "held seated silhouette and contact while lighting changes",
+          "gaze_or_expression": "toward sea",
+          "native_contact_dependencies": [
+            "beach_sit",
+            "rear_panel_touch"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Screen-right arm touches rear quarter throughout. Anatomical side remains a source-construction task, not a legacy anchor-name assumption. Hold pelvis/hand relation; do not add repeated breathing/gait."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S17",
+      "frame_start": 335,
+      "frame_end_inclusive": 357,
+      "source_frames_inspected": [
+        335,
+        354,
+        356,
+        357
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "entering hand only",
+          "view": "phone POV",
+          "exposure_handling": "absent before356; enters with actual phone trajectory",
+          "gaze_or_expression": "grip",
+          "native_contact_dependencies": [
+            "phone_hold"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Empty foreground through355. The whole body is not visible."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 335,
+          "frame_end_inclusive": 355,
+          "part": "hand",
+          "state": "not visible",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 356,
+          "frame_end_inclusive": 357,
+          "part": "hand",
+          "state": "rising phone grip",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S18",
+      "frame_start": 358,
+      "frame_end_inclusive": 392,
+      "source_frames_inspected": [
+        358,
+        369,
+        381,
+        382,
+        383,
+        386,
+        387,
+        388,
+        392
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "phone hand",
+          "view": "phone POV",
+          "exposure_handling": "independent shutter/thumb states; retain native notes/white occlusion",
+          "gaze_or_expression": "tap then withdraw",
+          "native_contact_dependencies": [
+            "phone_hold",
+            "phone_shutter"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "New raised/thumb state358; press and release occur before SOLD383. Exact intermediate thumb exposures still need adjacent-frame annotation. Hand/phone may be veiled387 and are absent beneath opaque white388..392; do not render a floating hand after the white cut."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 358,
+          "frame_end_inclusive": 382,
+          "part": "hand",
+          "state": "phone grip and shutter action; exact thumb sub-boundaries pending",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 383,
+          "frame_end_inclusive": 387,
+          "part": "hand",
+          "state": "held phone behind native bill burst",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 388,
+          "frame_end_inclusive": 392,
+          "part": "hand",
+          "state": "fully hidden by deliberate white field",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S19",
+      "frame_start": 393,
+      "frame_end_inclusive": 422,
+      "source_frames_inspected": [
+        393,
+        395,
+        397,
+        399,
+        401,
+        403,
+        405,
+        407,
+        409,
+        411,
+        413,
+        415,
+        417,
+        419,
+        421,
+        400,
+        410,
+        422
+      ],
+      "layers": [
+        {
+          "actor": "buyer",
+          "part": "seated body and face",
+          "view": "right_threequarter",
+          "exposure_handling": "body/hand gestures separate from mouth; cap/accessory stable with head",
+          "gaze_or_expression": "celebrates then turns",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "owner",
+          "part": "outside standing body",
+          "view": "front",
+          "exposure_handling": "held cash pose, downcast face",
+          "gaze_or_expression": "toward buyer/cash",
+          "native_contact_dependencies": [
+            "seller_stand",
+            "seller_cash"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Buyer has backward textured cap, glasses, goatee, dark sleeveless shirt, necklace and pale trousers. Do not reuse red-hoodie owner artwork. Cap texture/model is not yet a licensed asset in the37-entry manifest. Bills obscure early frames and clear by401."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 393,
+          "frame_end_inclusive": 404,
+          "part": "buyer arms",
+          "state": "open hand forward of torso/wheel while bills clear",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 405,
+          "frame_end_inclusive": 414,
+          "part": "buyer arms/head",
+          "state": "lower forearm and changing head orientation",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 415,
+          "frame_end_inclusive": 420,
+          "part": "buyer face",
+          "state": "broad grin",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 421,
+          "frame_end_inclusive": 422,
+          "part": "buyer head",
+          "state": "stronger turn toward wheel",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S20",
+      "frame_start": 423,
+      "frame_end_inclusive": 455,
+      "source_frames_inspected": [
+        423,
+        425,
+        427,
+        429,
+        431,
+        433,
+        435,
+        437,
+        439,
+        441,
+        443,
+        445,
+        447,
+        449,
+        451,
+        453,
+        455,
+        438,
+        446,
+        455
+      ],
+      "layers": [
+        {
+          "actor": "buyer",
+          "part": "leaning out body",
+          "view": "front_above_tilt",
+          "exposure_handling": "sill-supported arm then explicit pointing gesture; mouth separately held",
+          "gaze_or_expression": "toward owner",
+          "native_contact_dependencies": [
+            "buyer_elbow_sill",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "owner",
+          "part": "foreground cropped body",
+          "view": "rear_threequarter",
+          "exposure_handling": "held listener, cash stays owner",
+          "gaze_or_expression": "toward buyer",
+          "native_contact_dependencies": [
+            "seller_stand",
+            "seller_cash"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Buyer forearm initially rests along real sill. From about435 arm points downward; do not keep elbow contact by stretching forearm. Final finger change453..455 is separate."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 423,
+          "frame_end_inclusive": 433,
+          "part": "buyer arm",
+          "state": "resting/leaning forearm along sill",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 434,
+          "frame_end_inclusive": 434,
+          "part": "buyer arm",
+          "state": "transition boundary requires adjacent-frame check",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 435,
+          "frame_end_inclusive": 452,
+          "part": "buyer hand",
+          "state": "downward pointing gesture",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 453,
+          "frame_end_inclusive": 455,
+          "part": "buyer hand",
+          "state": "two-finger/sideward gesture variant",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S21",
+      "frame_start": 456,
+      "frame_end_inclusive": 474,
+      "source_frames_inspected": [
+        456,
+        460,
+        466,
+        474
+      ],
+      "layers": [
+        {
+          "actor": "buyer",
+          "part": "close seated profile",
+          "view": "right_profile_close",
+          "exposure_handling": "held steering arm and changing mouth/head",
+          "gaze_or_expression": "toward owner then road",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "owner",
+          "part": "outside listener and money",
+          "view": "front",
+          "exposure_handling": "held downcast cash pose",
+          "gaze_or_expression": "toward buyer",
+          "native_contact_dependencies": [
+            "seller_stand",
+            "seller_cash"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Strong perspective near forearm remains a separate view, not a long stretched copy of S19 arm. Wheel rim contact and whole arm must be checked."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S22",
+      "frame_start": 475,
+      "frame_end_inclusive": 499,
+      "source_frames_inspected": [
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499
+      ],
+      "layers": [
+        {
+          "actor": "buyer",
+          "part": "side seated upper body",
+          "view": "left_threequarter_to_profile",
+          "exposure_handling": "observed body/hand/head exposures; car/camera continuous per frame",
+          "gaze_or_expression": "peace-out then road",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "buyer_elbow_sill",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Every frame475..499 inspected. Consecutive pairs commonly hold an actor drawing while environment continues moving. This is evidence for layered exposure scheduling, not a command to animate all shots on twos. One hand remains at steering area; exact anatomical assignments need construction."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 475,
+          "frame_end_inclusive": 476,
+          "part": "hand/head",
+          "state": "low pointing gesture, slight backward head tilt",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 477,
+          "frame_end_inclusive": 478,
+          "part": "hand",
+          "state": "higher pointing variant",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 479,
+          "frame_end_inclusive": 489,
+          "part": "hand",
+          "state": "two-finger peace sign; mouth states independent",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 490,
+          "frame_end_inclusive": 495,
+          "part": "head/hand",
+          "state": "turn toward road and lower gesture",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        },
+        {
+          "frame_start": 496,
+          "frame_end_inclusive": 499,
+          "part": "hand",
+          "state": "return toward steering while car leaves",
+          "evidence": "EVERY_FRAME_INSPECTED"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S23",
+      "frame_start": 500,
+      "frame_end_inclusive": 533,
+      "source_frames_inspected": [
+        500,
+        512,
+        524,
+        533
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "stationary rear body",
+          "view": "rear",
+          "exposure_handling": "world-fixed seller support; camera changes its image",
+          "gaze_or_expression": "watches departure",
+          "native_contact_dependencies": [
+            "seller_stand"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        },
+        {
+          "actor": "buyer",
+          "part": "driver fragments",
+          "view": "rear_cabin",
+          "exposure_handling": "attached to departing vehicle",
+          "gaze_or_expression": "road",
+          "native_contact_dependencies": [
+            "driver_seat",
+            "steering_wheel"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "Owner must not move with departing car or smoke. Native smoke/debris depth remains independent. Source continuity suggests owner keeps cash but rear-body hand visibility is limited; do not infer visible cash shape in every frame."
+      ],
+      "observed_state_events": [],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    },
+    {
+      "shot_id": "V01_S24",
+      "frame_start": 534,
+      "frame_end_inclusive": 622,
+      "source_frames_inspected": [
+        534,
+        538,
+        542,
+        546,
+        550,
+        554,
+        558,
+        562,
+        566,
+        570,
+        574,
+        578,
+        582,
+        586,
+        590,
+        594,
+        598,
+        602,
+        606,
+        610,
+        614,
+        618,
+        622,
+        559,
+        560,
+        561,
+        569,
+        570,
+        572,
+        576,
+        584,
+        590,
+        598,
+        606,
+        614,
+        622
+      ],
+      "layers": [
+        {
+          "actor": "owner",
+          "part": "held front body and face",
+          "view": "front",
+          "exposure_handling": "held deadpan drawing with source editorial magnification; no invented recoil",
+          "gaze_or_expression": "heavy lids / closed mouth / deadpan",
+          "native_contact_dependencies": [
+            "seller_reaction_stand",
+            "seller_cash"
+          ],
+          "native_visual_pass": false,
+          "native_motion_pass": false
+        }
+      ],
+      "observations": [
+        "At source crash560, flash/dust/camera change; sampled actor face/body remains deadpan. Do not add a startled drawing or flinch without source evidence. Cash remains in hanging screen-left hand (clear at534 and622). Source background contracts while actor enlarges: preserve explicit2D editorial scale and separate inferred depth; no fixed-height3D-pose acceptance claim. Feet remain off-screen. Canonical method canary622 tests native front drawing/eyes/debris depth."
+      ],
+      "observed_state_events": [
+        {
+          "frame_start": 534,
+          "frame_end_inclusive": 559,
+          "part": "body/face",
+          "state": "same deadpan state under haze/camera",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 560,
+          "frame_end_inclusive": 569,
+          "part": "body/face",
+          "state": "same held state veiled by native impact flash",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 570,
+          "frame_end_inclusive": 622,
+          "part": "body/face",
+          "state": "same held state as dust/debris clears",
+          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+    }
+  ],
+  "native_method_canaries": [
+    {
+      "frame": 116,
+      "pose_id": "owner_s06_worried_phone",
+      "status": "AUTHORED_WAITING_GITHUB_NATIVE_REVIEW"
+    },
+    {
+      "frame": 622,
+      "pose_id": "owner_s24_front_deadpan",
+      "status": "AUTHORED_WAITING_GITHUB_NATIVE_REVIEW"
+    }
+  ],
+  "production_accepted_actor_frames": 0,
+  "qa_complete_rounds": 0
+}

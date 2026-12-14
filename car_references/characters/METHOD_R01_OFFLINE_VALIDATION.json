@@ -1,0 +1,81 @@
+{
+  "schema": "CAR_CHARACTER_METHOD_R01_OFFLINE_VALIDATION",
+  "status": "OFFLINE_CONSTRUCTION_AND_CONTRACT_CHECKS_ONLY",
+  "checks": [
+    {
+      "name": "equal bones have exact known equilateral solution",
+      "status": "PASS"
+    },
+    {
+      "name": "opposite pole chooses opposite bend without changing lengths",
+      "status": "PASS"
+    },
+    {
+      "name": "fully straight chain keeps exact target",
+      "status": "PASS"
+    },
+    {
+      "name": "out-of-reach target rejected rather than stretched",
+      "status": "PASS"
+    },
+    {
+      "name": "ambiguous bend pole rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "non-finite pose rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "anisotropic full-character scale rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "reflected actor requires a new view contract",
+      "status": "PASS"
+    },
+    {
+      "name": "missing joints remain incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "surface penetration rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "surface tangential slip rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "tilted eye axis accepted against its authored tilt",
+      "status": "PASS"
+    },
+    {
+      "name": "misaligned eyes rejected against same view",
+      "status": "PASS"
+    },
+    {
+      "name": "owner_s24_front_deadpan unique semantic labels and finite supported paths",
+      "status": "PASS",
+      "contours": 33
+    },
+    {
+      "name": "owner_s06_worried_phone unique semantic labels and finite supported paths",
+      "status": "PASS",
+      "contours": 28
+    },
+    {
+      "name": "24 shots +15 intended black frames cover623 positions exactly once",
+      "status": "PASS"
+    }
+  ],
+  "blender_executed_locally": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "native_contact_pass": false,
+  "limitations": [
+    "No local render or local native scene execution occurred.",
+    "These checks reject concrete construction/scheduling failures; they do not establish character beauty, source similarity or natural motion.",
+    "Native canary116622 remains required."
+  ]
+}
