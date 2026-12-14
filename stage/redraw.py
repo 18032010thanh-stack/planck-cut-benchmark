@@ -97,6 +97,8 @@ def folded(f):
  pop()
 def draw(k,fr):
  f=exposure(fr)
+ from keyart import draw_key
+ if draw_key(k,fr,f):return
  if k=='S02':
   cel=m.Cel(fr,'Folded',3.15)
   push(283,428,0,1.115);folded(f);pop();cel.done(False)

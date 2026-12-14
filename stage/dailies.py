@@ -48,8 +48,21 @@ for f in frames:
  sources[path.name]=[k,f,checksum(path),os.environ['GITHUB_SHA'],os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_RUN_ATTEMPT'],sc.camera.name,unique]
 Path('sources.json').write_text(json.dumps(sources))
 from finish_blender import bake
-import imageio_ffmpeg as ff
+
 name=packet[3:]
+if os.getenv('ASTRA_PNG_ONLY')=='1':
+ assert a==b and (k,a) in [('S02',16),('S04',56),('S06',93),('S11',256),('S12',282),('S23',599)]
+ bake([a])
+ dst=Path('stills');dst.mkdir(exist_ok=True)
+ path=Path('graded/%04d.png'%a)
+ with Image.open(path) as im:
+  assert im.format=='PNG' and im.size==(1080,1920)
+  im.verify()
+ sources['output']=[checksum(path),os.environ['GITHUB_SHA'],os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_RUN_ATTEMPT']]
+ (dst/('F%04d.json'%a)).write_text(json.dumps(sources))
+ shutil.copyfile(path,dst/('F%04d.png'%a))
+ sys.exit(0)
+import imageio_ffmpeg as ff
 bake(frames)
 dst=Path('conform');dst.mkdir(exist_ok=True)
 shutil.copy('sources.json',dst/(name+'.json'))

@@ -26,7 +26,7 @@ if __name__=='__main__':
   build(sc,k,a,b)
   for t in list(bpy.data.texts):
    if t.name.endswith('.py') or t.name.startswith('READ ME'):bpy.data.texts.remove(t)
-  for name in ('redraw','paper','meshink','gesture','shop','people'):
+  for name in ('redraw','paper','meshink','gesture','shop','people','keyart'):
    path=Path('stage/'+name+'.py')
    if path.exists():bpy.data.texts.new(path.name).write(path.read_text())
   bpy.data.texts.new('READ ME').write('Drawn • Blender 4.3. Original environment with 2D ink exposures. Select Astra.#### in Outliner. Edit the packed mesh or edit the Python source in the accompanying repository. Captions and opticals are a separate pass. GitHub Actions rendering only.')
