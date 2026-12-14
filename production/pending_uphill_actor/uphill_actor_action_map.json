@@ -1189,18 +1189,43 @@
       "sparse_keys": [
         {
           "frame": 336,
-          "time_seconds": 13.958333,
+          "time_seconds": 13.958333333333334,
           "kind": "observed_state",
-          "description": "X-eye face visible through windshield"
+          "description": "X-shaped squeezed eyes; small firm closed mouth"
         },
         {
-          "frame": 360,
-          "time_seconds": 14.958333,
+          "frame": 359,
+          "time_seconds": 14.916666666666666,
           "kind": "observed_state",
-          "description": "Curved closed eyelids and teeth-visible mouth"
+          "description": "Curved closed eyelids; clenched teeth visible"
         }
       ],
-      "limits_or_inferences": "Exact facial change frame between these samples is unmeasured. Use sparse observed states, not a blink or lip loop."
+      "limits_or_inferences": "Face-state boundary is confirmed by adjacent source frames: F359. Range interiors were sampled sparsely. Existing head drawings are retained; no blink, mouth loop or extra body action is added. Hidden contact and body interpolation remain separately scoped.",
+      "source_exposure_file": "production/pending_uphill_actor/driver-effort-exposures/EXPOSURES.json",
+      "observed_exposures": [
+        {
+          "shot": "U18",
+          "frames": [
+            336,
+            358
+          ],
+          "state": "X-shaped squeezed eyes; small firm closed mouth"
+        },
+        {
+          "shot": "U18",
+          "frames": [
+            359,
+            360
+          ],
+          "state": "Curved closed eyelids; clenched teeth visible"
+        }
+      ],
+      "source_placement_file": "production/pending_uphill_actor/late-driver-landmarks/late_driver_landmarks.json",
+      "body_placement_key_frames": [
+        336,
+        360
+      ],
+      "channel_ownership": "Observed face exposure lookup and observed body-placement endpoints are separate inputs; one later pose adapter owns the final head/body transform."
     },
     {
       "shot": "U19",
@@ -1235,16 +1260,41 @@
           "frame": 361,
           "time_seconds": 15.0,
           "kind": "observed_state",
-          "description": "Compressed teeth-visible effort pose"
+          "description": "Low-angle closed effort eyes; clenched teeth"
         },
         {
-          "frame": 370,
-          "time_seconds": 15.375,
+          "frame": 363,
+          "time_seconds": 15.083333333333334,
           "kind": "observed_state",
-          "description": "Slight head/torso lift and wider open mouth"
+          "description": "Low-angle closed effort eyes; open dark mouth with upper teeth and tongue"
         }
       ],
-      "limits_or_inferences": "This supports a short one-way change, not an idle rocking cycle. Hidden hand contact is provisional."
+      "limits_or_inferences": "Face-state boundary is confirmed by adjacent source frames: F363. Range interiors were sampled sparsely. Existing head drawings are retained; no blink, mouth loop or extra body action is added. Hidden contact and body interpolation remain separately scoped.",
+      "source_exposure_file": "production/pending_uphill_actor/driver-effort-exposures/EXPOSURES.json",
+      "observed_exposures": [
+        {
+          "shot": "U19",
+          "frames": [
+            361,
+            362
+          ],
+          "state": "Low-angle closed effort eyes; clenched teeth"
+        },
+        {
+          "shot": "U19",
+          "frames": [
+            363,
+            370
+          ],
+          "state": "Low-angle closed effort eyes; open dark mouth with upper teeth and tongue"
+        }
+      ],
+      "source_placement_file": "production/pending_uphill_actor/late-driver-landmarks/late_driver_landmarks.json",
+      "body_placement_key_frames": [
+        361,
+        370
+      ],
+      "channel_ownership": "Observed face exposure lookup and observed body-placement endpoints are separate inputs; one later pose adapter owns the final head/body transform."
     },
     {
       "shot": "U20",

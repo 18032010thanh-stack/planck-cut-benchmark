@@ -1,0 +1,22 @@
+{
+  "schema": "uphill.observed-face-exposures/v1",
+  "status": "SOURCE_TIMING_ONLY_NOT_INTEGRATED",
+  "source_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "fps": 24,
+  "frame_origin": "F1=t0; ranges inclusive",
+  "method": "Original video_view frames at 768px: every4 frames, then native24fps only inside the two changed intervals; no audio inspection.",
+  "sparse_frames": [336, 340, 344, 348, 352, 356, 360, 361, 365, 369],
+  "refined_frames": [357, 358, 359, 362, 363, 364],
+  "endpoint_frame": 370,
+  "exposures": [
+    {"shot": "U18", "frames": [336, 358], "state": "X-shaped squeezed eyes; small firm closed mouth"},
+    {"shot": "U18", "frames": [359, 360], "state": "Curved closed eyelids; clenched teeth visible"},
+    {"shot": "U19", "frames": [361, 362], "state": "Low-angle closed effort eyes; clenched teeth"},
+    {"shot": "U19", "frames": [363, 370], "state": "Low-angle closed effort eyes; open dark mouth with upper teeth and tongue"}
+  ],
+  "boundaries": [
+    {"last_old_frame": 358, "first_new_frame": 359, "time_seconds": 14.916666667, "adjacent_frames_observed": true, "ambiguous": false},
+    {"last_old_frame": 362, "first_new_frame": 363, "time_seconds": 15.083333333, "adjacent_frames_observed": true, "ambiguous": false}
+  ],
+  "limits": "Range interiors were sampled sparsely, not exhaustively. This records visible face-state switches only; no new drawings, poses, interpolation, blink/mouth cycles, behavior or scene edits. Existing six head functions remain unchanged."
+}

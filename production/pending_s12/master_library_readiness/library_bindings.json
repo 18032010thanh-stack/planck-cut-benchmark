@@ -1,0 +1,536 @@
+{
+  "purpose": "Small packaging-readiness inventory for three existing actor-only libraries plus planned F303. Not a selection, review, approval, release request or new template.",
+  "source_index": {
+    "path": "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_s12/bounded_release_evidence.json",
+    "sha256": "45386598ac89b94a8b0e295e53288f78892e2c79f8542b79c192566eee319731",
+    "bytes": 24300
+  },
+  "policy_patch": {
+    "path": "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_policy/single-review-release/single_review.patch",
+    "sha256": "b1f337f0145c93142874183ef51ce3d1faae895d4f34e0d06df111a481f2f0e8",
+    "bytes": 15391
+  },
+  "review_policy": "One genuine whole-result review; later patch requires rounds.A1 only. Do not duplicate a review into A1/A2/A3.",
+  "prepared_character_master_selection_found": false,
+  "existing_libraries": [
+    {
+      "scene": "S01",
+      "context_interval": [
+        1,
+        11
+      ],
+      "status": "BYTE_BOUND_ACTOR_MEMBER_NO_VISUAL_OR_RESOURCE_APPROVAL",
+      "artifact": {
+        "artifact_id": 16710020462,
+        "name": "native-master-49191761461-s01-folded-close-r6g-1",
+        "sha256": "315fdd02b3119c5623a6703f488e1ab7fce8673b77ea746d2676c635942785b8",
+        "bytes": 28981057,
+        "run_id": 49191761461,
+        "run_attempt": 1,
+        "head_sha": "3907e3b47b7307d39e2c30d5d4d90ca83d0d0d2c",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "producer_job_id": 151331134623
+      },
+      "archive_digest_origin": "Cached GitHub artifact metadata; full archive not locally verified",
+      "archive_cached_metadata_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish_selected_artifacts.json",
+      "producer_run": {
+        "run_id": 49191761461,
+        "run_attempt": 1,
+        "head_sha": "3907e3b47b7307d39e2c30d5d4d90ca83d0d0d2c",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "repository": "18032010thanh-stack/planck-cut-benchmark",
+        "url": "https://api.github.com/repos/18032010thanh-stack/planck-cut-benchmark/actions/runs/49191761461/attempts/1"
+      },
+      "actor_only_member": {
+        "artifact_id": 16710020462,
+        "member": "S01_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16710020462/S01_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "sha256": "2cf06b2a117f2e1b23f533d4c3679d44975be1b06fe2bacc64758d79cec75629",
+        "bytes": 570977,
+        "zip_member_crc32": "5f0d68cf",
+        "zip_member_crc_verified": true,
+        "zip_member_compressed_bytes": 570977,
+        "archive_size": 28981057,
+        "range_bytes_read": 573480,
+        "whole_archive_sha256_verified": false,
+        "resource_or_visual_review_performed": false
+      },
+      "job_id": "s01-folded-close-r6g",
+      "request": {
+        "id": "dream-house-r6-folded-opening-and-car-view-06g",
+        "path": "production/request.json",
+        "sha256": "d977c6106199adb6927d23963d402e499d9a92030618e36fb9d71a32fa097a4a",
+        "bytes": 599,
+        "local_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/immutable_sources/S01/production/request.json",
+        "immutable_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/3907e3b47b7307d39e2c30d5d4d90ca83d0d0d2c/production/request.json"
+      },
+      "manifest_sha256": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+      "receipts": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16710020462/metadata/receipts.json",
+        "sha256": "0b99f869260b45af0eec8335748902cd94142c6ae1ea6448ec883ba6941a7b51",
+        "bytes": 22851,
+        "member": "metadata/receipts.json"
+      },
+      "job_metadata": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16710020462/metadata/job.json",
+        "sha256": "21df80f122d932d9b707215baf53c184752b3455c4f8c7f1aef329af041831d9",
+        "bytes": 2177,
+        "member": "metadata/job.json"
+      },
+      "expected_all_producer_frames": [
+        {
+          "frame": 1,
+          "pass": "integrated",
+          "dependency_sha256": "741a1e0c876da96ae94a19a8b4c0c16b4c4c5c341846f4926795c5fb4bfda370",
+          "png_sha256": "e0ed05848590c24d800bee6547b0636e086b001ed62dc61b99a12f3c683067dd",
+          "bytes": 2428515
+        },
+        {
+          "frame": 2,
+          "pass": "integrated",
+          "dependency_sha256": "521c9130d971711b11ef4eff2775519d3f5dd9876800bbf161d129e04a6813c9",
+          "png_sha256": "7fce91360b376d939098e2fad33b56f965c28b522768a3185530491c6f08ffd2",
+          "bytes": 2451312
+        },
+        {
+          "frame": 3,
+          "pass": "integrated",
+          "dependency_sha256": "5e4a45a55dfcd66e174bcb155d79cb9d2aabab8aff995f80c7963e1b4c75ddc5",
+          "png_sha256": "9102a16c0fbfe14a3deb1d52e1e20bb6acc257ac6d2f71486bff23dd79bc1df0",
+          "bytes": 2469484
+        },
+        {
+          "frame": 4,
+          "pass": "integrated",
+          "dependency_sha256": "7569f6c6abf379ee756de0f9164d9d5330e43c26136d020f0ef0bb2de3339397",
+          "png_sha256": "920aebb9ee15e6498197ebebef1a67c5eb05cd3dd08e6084351f86d546fbc865",
+          "bytes": 2468959
+        },
+        {
+          "frame": 5,
+          "pass": "integrated",
+          "dependency_sha256": "d360d3510ba92ee040dcf4389b18c7dd5b7d8e1c298a2c7adf91e4a07ad6e389",
+          "png_sha256": "2ba937253a25179d65ca738782928f6fcb8f0c6e348462cb62117254894f6fa8",
+          "bytes": 2468926
+        },
+        {
+          "frame": 7,
+          "pass": "integrated",
+          "dependency_sha256": "3d4f567075be3a0ef79f70afe770d975e55f8b8e6a1621b5083bbc30a7fb1f83",
+          "png_sha256": "8b74b0df54f298ffa1f72dcf5b052a7d8aa07562a1dc92da004378884ed94950",
+          "bytes": 2464532
+        },
+        {
+          "frame": 8,
+          "pass": "integrated",
+          "dependency_sha256": "344a9becbd565d600986a688efac1c1fa4e41f8ae99987f6c83ac0448e783724",
+          "png_sha256": "4230e45dbf34593bd5263e42be52bcb97208fda84b7b1a1a7069dbd3949ba6ec",
+          "bytes": 2463261
+        },
+        {
+          "frame": 9,
+          "pass": "integrated",
+          "dependency_sha256": "24d3a1b71212c7799a47f058c493dcb068d093ea8aeb91e3f8fc7a9406ae0712",
+          "png_sha256": "c5a27fca2cad39441c465e0054953913a48e4c3b7c4aea640ab1567f630d3169",
+          "bytes": 2463439
+        },
+        {
+          "frame": 10,
+          "pass": "integrated",
+          "dependency_sha256": "cff91da2e1a58694f59b5154bc8433d9cff507210de6d40c127dba6bcffced62",
+          "png_sha256": "2767a2dbf97f850bb7e407a59774da2464515ce7359ee9cafaaa6e06ab6539cf",
+          "bytes": 2460123
+        },
+        {
+          "frame": 11,
+          "pass": "integrated",
+          "dependency_sha256": "f8c20e8a9123f2ac86e909c77ad34820f2acdf5b1aee0cd2463f03ba6d1c307c",
+          "png_sha256": "4766b343950747b9bdb24869065c573409f8c686f84f9454a575bb817d706472",
+          "bytes": 2459204
+        }
+      ],
+      "expected_pin_origin": "Exact cached producer receipts; PNG bytes will be checked during existing bundle build, not newly reviewed here.",
+      "representative_frame_binding": {
+        "frame": 1,
+        "png_path": "frames/S01_F0001_integrated.png",
+        "camera_sha256": "7b6e56c9b1a9051d8a0d4902b46d7b5ed12d3aea37518e456e362d699c3e0dc0",
+        "pose_sha256": "68a7ef4b1621b288abda37da5412f6ac19cf7a088c86d462acbef663fb73d397"
+      },
+      "source_dependencies": {
+        "action.py": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+        "production/render.py": "b9145227f2bdae512b63f1c1e0bd5aaa302fdb46eb8d057faca4e3a0adbb9a4b",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "MANIFEST.json": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+        "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc"
+      },
+      "required_runtime_hashes_complete": true,
+      "source_relation_candidate": "ARCHIVED_SAMPLE; measure actual differences against selected final bundled source before making a selection.",
+      "unbound_existing_member_byte_fields": [],
+      "remaining_gate_fields": [
+        "final bundled source/files and measured source_relation",
+        "package path, license and support-document bindings",
+        "real packed-resource review ID/hash binding this exact blend",
+        "real entry/native sequence and archived-to-final source relationship review",
+        "single actual whole-result review bound to final video and selected bundle content scope"
+      ],
+      "deferred_validation": "Existing bundler will verify full ZIP SHA-256, producing job, all requested PNG bytes and final source closure.",
+      "resource_facts_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16710020462/resource_facts.json"
+    },
+    {
+      "scene": "S14",
+      "context_interval": [
+        367,
+        413
+      ],
+      "status": "BYTE_BOUND_ACTOR_MEMBER_NO_VISUAL_OR_RESOURCE_APPROVAL",
+      "artifact": {
+        "artifact_id": 16709593062,
+        "name": "native-master-49193473055-s14-stance-camera-r6i-1",
+        "sha256": "8170794922558689cd5debedd55ce467f5ef9528ce8d7fd5f9835e12537e70cb",
+        "bytes": 14938164,
+        "run_id": 49193473055,
+        "run_attempt": 1,
+        "head_sha": "4806888db73fc885435983ccbe1e8062420488df",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "producer_job_id": 151335126373
+      },
+      "archive_digest_origin": "Cached GitHub artifact metadata; full archive not locally verified",
+      "archive_cached_metadata_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish_selected_artifacts.json",
+      "producer_run": {
+        "run_id": 49193473055,
+        "run_attempt": 1,
+        "head_sha": "4806888db73fc885435983ccbe1e8062420488df",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "repository": "18032010thanh-stack/planck-cut-benchmark",
+        "url": "https://api.github.com/repos/18032010thanh-stack/planck-cut-benchmark/actions/runs/49193473055/attempts/1"
+      },
+      "actor_only_member": {
+        "artifact_id": 16709593062,
+        "member": "S14_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16709593062/S14_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "sha256": "b1d517069fa8f58559b5475704c628f5e690a2151ec77580e65641825ce12d8b",
+        "bytes": 4304847,
+        "zip_member_crc32": "9ee250ed",
+        "zip_member_crc_verified": true,
+        "zip_member_compressed_bytes": 4304847,
+        "archive_size": 14938164,
+        "range_bytes_read": 4305873,
+        "whole_archive_sha256_verified": false,
+        "resource_or_visual_review_performed": false
+      },
+      "job_id": "s14-stance-camera-r6i",
+      "request": {
+        "id": "dream-house-r6-dialogue-stance-shared-camera-06i",
+        "path": "production/request.json",
+        "sha256": "686ffb4af27c12ee86619ba89aad197fea47db82e7a3bdec5588d0e946a69244",
+        "bytes": 368,
+        "local_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/immutable_sources/S14/production/request.json",
+        "immutable_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/4806888db73fc885435983ccbe1e8062420488df/production/request.json"
+      },
+      "manifest_sha256": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+      "receipts": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16709593062/metadata/receipts.json",
+        "sha256": "c2c9c0eea9c07708477301b5dca7585aceaf1ba2fab2111817e4da4523696691",
+        "bytes": 7478,
+        "member": "metadata/receipts.json"
+      },
+      "job_metadata": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16709593062/metadata/job.json",
+        "sha256": "086a296e5e563d3bbbd1e9745c9b8fe0ef7ce35ebb079ccdedabcb4eb43f40c1",
+        "bytes": 2129,
+        "member": "metadata/job.json"
+      },
+      "expected_all_producer_frames": [
+        {
+          "frame": 367,
+          "pass": "integrated",
+          "dependency_sha256": "dcaab342d1ab99e84b902f4db05760d25e775e736b8ee1f310ac293684f36d60",
+          "png_sha256": "0261f414010d355133c91124e722edb513849e2284770fb2fcb6bed5208b20e9",
+          "bytes": 2475682
+        },
+        {
+          "frame": 395,
+          "pass": "integrated",
+          "dependency_sha256": "1ee9c207d78f0c5d144477da20915466cb05316b5c7abdd5bdd94724c412f58e",
+          "png_sha256": "950119db0c06d99e3f6f0d7a0a2290ffa9acefb61aa3986c7cc218080a5f3a01",
+          "bytes": 2506648
+        },
+        {
+          "frame": 413,
+          "pass": "integrated",
+          "dependency_sha256": "3706a196112b6ba6205a1149c37b9f2e013601c4a374fdf5b2f10c3b1410473c",
+          "png_sha256": "c4d59e3432a922b873d13f5f16b5dd3b318f39b90c7259fefcb6b17c1f5357f6",
+          "bytes": 2514452
+        }
+      ],
+      "expected_pin_origin": "Exact cached producer receipts; PNG bytes will be checked during existing bundle build, not newly reviewed here.",
+      "representative_frame_binding": {
+        "frame": 367,
+        "png_path": "frames/S14_F0367_integrated.png",
+        "camera_sha256": "d40ff7f0fc7f32e2295b2284a6b1cd57939bee868bf02a6297b4790e3ea58ba5",
+        "pose_sha256": "7a41e8deb36e5723d956560a983b681b9b8be521ce08613d3b0777eaa1de842d"
+      },
+      "source_dependencies": {
+        "action.py": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+        "production/render.py": "dffbd13eba9190c8ff4a8fcbd4305fa01a685d1d849ebbc8a8c1cfe11df76b4e",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "5ac71059a8f22e0674d8441fb3a386be4fc65ab4d7c0e8eaad68c01be8c36968",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/pair.py": "ba24f21886589f08721926bad6f1be0d439d8130d258760408b2fdac6d6c50ac",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "production/environment_s14_camera.py": "c744f8cfb9261cde5cc107b9eaf7d8c7e009ee74c6499aff7b3971403d8ee55f",
+        "MANIFEST.json": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+        "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc"
+      },
+      "required_runtime_hashes_complete": true,
+      "source_relation_candidate": "ARCHIVED_SAMPLE; measure actual differences against selected final bundled source before making a selection.",
+      "unbound_existing_member_byte_fields": [],
+      "remaining_gate_fields": [
+        "final bundled source/files and measured source_relation",
+        "package path, license and support-document bindings",
+        "real packed-resource review ID/hash binding this exact blend",
+        "real entry/native sequence and archived-to-final source relationship review",
+        "single actual whole-result review bound to final video and selected bundle content scope"
+      ],
+      "deferred_validation": "Existing bundler will verify full ZIP SHA-256, producing job, all requested PNG bytes and final source closure.",
+      "resource_facts_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16709593062/resource_facts.json"
+    },
+    {
+      "scene": "S23",
+      "context_interval": [
+        582,
+        599
+      ],
+      "status": "BYTE_BOUND_ACTOR_MEMBER_NO_VISUAL_OR_RESOURCE_APPROVAL",
+      "artifact": {
+        "artifact_id": 16708791806,
+        "name": "native-master-49186620729-s23-active-arm-r6d-1",
+        "sha256": "70e2bd02565e9c67617575cdbd7f2901ed9e0f225e9bf3e4fbf9972d51c8d749",
+        "bytes": 18105931,
+        "run_id": 49186620729,
+        "run_attempt": 1,
+        "head_sha": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "producer_job_id": 151313516999
+      },
+      "archive_digest_origin": "Cached GitHub artifact metadata; full archive not locally verified",
+      "archive_cached_metadata_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish_selected_artifacts.json",
+      "producer_run": {
+        "run_id": 49186620729,
+        "run_attempt": 1,
+        "head_sha": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+        "head_branch": "pip-dream-house-master-20261214",
+        "workflow_path": ".github/workflows/pip-master.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "repository": "18032010thanh-stack/planck-cut-benchmark",
+        "url": "https://api.github.com/repos/18032010thanh-stack/planck-cut-benchmark/actions/runs/49186620729/attempts/1"
+      },
+      "actor_only_member": {
+        "artifact_id": 16708791806,
+        "member": "S23_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16708791806/S23_EDITABLE_CHARACTER_CANDIDATE.blend",
+        "sha256": "0ee9aeca234790f4805f2e06d6ffda86a3d22b840b26489cf258e80c4628f9d3",
+        "bytes": 1142842,
+        "zip_member_crc32": "c2805b48",
+        "zip_member_crc_verified": true,
+        "zip_member_compressed_bytes": 1142842,
+        "archive_size": 18105931,
+        "range_bytes_read": 1144290,
+        "whole_archive_sha256_verified": false,
+        "resource_or_visual_review_performed": false
+      },
+      "job_id": "s23-active-arm-r6d",
+      "request": {
+        "id": "dream-house-r6-fixed-support-view-calibration-06d",
+        "path": "production/request.json",
+        "sha256": "44189165a58013783a6e9d6302492ce1d531822fdcd00bc075f682db256bcdec",
+        "bytes": 1751,
+        "local_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/immutable_sources/S23/production/request.json",
+        "immutable_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/730ad0e7375f233f5cb7bbff4524a9239a399354/production/request.json"
+      },
+      "manifest_sha256": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+      "receipts": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16708791806/metadata/receipts.json",
+        "sha256": "75d9d73b825e1e4ab3f810ef533535e8bd65be576c563a48830cda6046043757",
+        "bytes": 11892,
+        "member": "metadata/receipts.json"
+      },
+      "job_metadata": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16708791806/metadata/job.json",
+        "sha256": "4ce6128fece146441f6d3db43d505727ac5f02f9273a27d3775f2b05daf56654",
+        "bytes": 2047,
+        "member": "metadata/job.json"
+      },
+      "expected_all_producer_frames": [
+        {
+          "frame": 582,
+          "pass": "integrated",
+          "dependency_sha256": "ccad10bcb9640e90f27f6cc5fb83a0046e61e04c7cb414ce4c5ac026f6c6245d",
+          "png_sha256": "3001e95b8e255e51720c73ef631ec526c03bb10cf663dcd2aab572b94ba4d518",
+          "bytes": 2357205
+        },
+        {
+          "frame": 588,
+          "pass": "integrated",
+          "dependency_sha256": "bbbf82eb90d5b5c2b38bcf36faaf7dbf3e4a2a36d4ee1d4b0e4027571dc5a1de",
+          "png_sha256": "0bc9c0d6b02a8b588e91115f282338de9b2cef6ceeb77ffdde46153f58bd60bb",
+          "bytes": 2358531
+        },
+        {
+          "frame": 589,
+          "pass": "integrated",
+          "dependency_sha256": "b398552324fc47dcb5c5d7777e0ad5d1fb10d04adffd68e7b59c76c5d25a35a2",
+          "png_sha256": "e96bc0437c3f70b7dd89d0d98967cf4c10da67627ff1981546cd39bc863aa02b",
+          "bytes": 2359186
+        },
+        {
+          "frame": 596,
+          "pass": "integrated",
+          "dependency_sha256": "99ac72521c3985e5d1f784f9647a89e596a887e584aa792221e03b04a27edb56",
+          "png_sha256": "5dcce48c3bb196337251e18b3bedc86e1ef71e408630cfd37c43465db93ada0e",
+          "bytes": 2356561
+        },
+        {
+          "frame": 599,
+          "pass": "integrated",
+          "dependency_sha256": "a5a7caafcb811da6f86083a8946a95fb0593e1346a0d6f574e3c29e34828f251",
+          "png_sha256": "29b91869e76f088cdf63be98d356694e79da91eda147477556fde2f2dad5543b",
+          "bytes": 2357102
+        }
+      ],
+      "expected_pin_origin": "Exact cached producer receipts; PNG bytes will be checked during existing bundle build, not newly reviewed here.",
+      "representative_frame_binding": {
+        "frame": 582,
+        "png_path": "frames/S23_F0582_integrated.png",
+        "camera_sha256": "bbc2638249fe718855ecd147724204c27a3701324afa5c70a7c93f3df6775928",
+        "pose_sha256": "8c76f7f47978e326e052f2530184520a308253a2cbbe1784404959d9200f5492"
+      },
+      "source_dependencies": {
+        "action.py": "6fa6599bf9d3637dd899ec21ded14593bb333dd4273c17a890ed5c95ed39c185",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "101d1be1f21d06642884cbebd0be3793418e3e80e885b224eb7ec04c096a9e15",
+        "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+        "production/render.py": "b144b9994b262210d6a6015c18d4ab4b233fae3ad736001b7dee44e9d4a05339",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "MANIFEST.json": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+        "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc"
+      },
+      "required_runtime_hashes_complete": true,
+      "source_relation_candidate": "ARCHIVED_SAMPLE; measure actual differences against selected final bundled source before making a selection.",
+      "unbound_existing_member_byte_fields": [],
+      "remaining_gate_fields": [
+        "final bundled source/files and measured source_relation",
+        "package path, license and support-document bindings",
+        "real packed-resource review ID/hash binding this exact blend",
+        "real entry/native sequence and archived-to-final source relationship review",
+        "single actual whole-result review bound to final video and selected bundle content scope"
+      ],
+      "deferred_validation": "Existing bundler will verify full ZIP SHA-256, producing job, all requested PNG bytes and final source closure.",
+      "resource_facts_path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/16708791806/resource_facts.json"
+    }
+  ],
+  "planned_f303": {
+    "status": "PLANNED_NOT_RENDERED_OR_APPROVED",
+    "request_id": "dream-house-s12-final29-four-canaries-20261214",
+    "draft_request_pin": {
+      "path": "/workspace/scratch/96cf9fbbbff1/production-repo/production/pending_s12/s12_four_canary_request.json",
+      "sha256": "9f7c3464a0e0c7bd323e1db20dd981b0b2077ef165d216151008ad8c18d2a673",
+      "bytes": 783
+    },
+    "expected_committed_request_path": "production/request.json",
+    "job": {
+      "id": "s12-final29-canary-303",
+      "scene": "S12",
+      "frames": [
+        303
+      ],
+      "mode": "integrated",
+      "save_scene": true,
+      "export_actor_library": true
+    },
+    "full_shot_actor_interval": [
+      263,
+      335
+    ],
+    "actor_only_member": "S12_EDITABLE_CHARACTER_CANDIDATE.blend",
+    "integrated_scene_member": "S12_CHARACTER_MASTER_CANDIDATE.blend",
+    "use_for_library": "Only EDITABLE actor-only member is accepted by build_master_bundle; full CHARACTER_MASTER scene is not the actor-only product.",
+    "producer_workflow": ".github/workflows/pip-master.yml",
+    "producer_branch": "pip-dream-house-master-20261214",
+    "artifact_name_pattern": "native-master-{run_id}-s12-final29-canary-303-{run_attempt}",
+    "pending_after_actual_run": [
+      "source_commit",
+      "run_id",
+      "run_attempt",
+      "producer_job_id",
+      "artifact_id",
+      "artifact_name",
+      "artifact_zip_sha256",
+      "artifact_zip_bytes",
+      "actor_only_member_sha256",
+      "actor_only_member_bytes",
+      "manifest_sha256",
+      "metadata/receipts.json sha256 and bytes",
+      "metadata/job.json sha256 and bytes",
+      "F303 PNG sha256 and bytes",
+      "F303 dependency/camera/pose bindings",
+      "complete source_dependencies",
+      "source relation to selected final source",
+      "genuine resource/entry review as applicable"
+    ],
+    "limitation": "Full S12 shot actor cels will be exported, but only F303 has a requested native PNG/receipt. This does not supply same-artifact F300/F308 native evidence or approve standing.handwork.v02.",
+    "stale_historical_scratch_contract": {
+      "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/s12_execution_contract.json",
+      "stale_fields": [
+        "request_job_options.save_scene=false",
+        "request_job_options.export_actor_library=false"
+      ],
+      "action": "Leave historical scratch input unchanged; current production/pending_s12 canary request has true flags for F303."
+    }
+  },
+  "operational_notes": [
+    "Recovered only the three named blend members, with member CRC validation and actual SHA-256. No PNG or reference-video downloads; no Blender/render/scene edits.",
+    "The 18 expected rows are copied from cached producer receipts, not invented or newly visually reviewed.",
+    "The existing bundler downloads each selected full ZIP once and checks archive digest, safe index, all requested PNG bytes and actor blend. Existing three full ZIPs total 62025152 bytes; this preparation range-read 6023643 bytes.",
+    "Exact immutable producer request, MANIFEST.json and test.py snapshots were read only to fill known missing request-size/manifest/runtime hashes; no finish inventory rebuild.",
+    "No current Character Master selection/request was found. Environment/recovery selections are separate products."
+  ],
+  "actual_resource_facts": {
+    "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/master-library-readiness/resource_facts.json",
+    "sha256": "52d2f208b6c602cad7d4349164e85b2ccd4c864e42fa1f0c45b9b8f5400e1df4",
+    "bytes": 64901,
+    "status": "OBSERVED_FACTS_ONLY_NO_REVIEW_OR_APPROVAL",
+    "tool": "/usr/bin/blender 4.3.2; build hash reports Unknown",
+    "rendered": false,
+    "saved_blend": false
+  }
+}
