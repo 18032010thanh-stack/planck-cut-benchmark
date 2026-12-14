@@ -1,113 +1,83 @@
 {
-  "request_id": "v01_ap_uv_onset_currency_seated_method_canaries",
+  "request_id": "v01_aq_single_camera_shallow_haze_and_fragment_canaries",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    141,
-    143,
-    145,
-    147,
-    149,
-    151,
-    309,
-    392,
-    393,
-    397,
-    399,
-    400,
-    401
+    534,
+    546,
+    558,
+    571,
+    573,
+    576
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 5,
+  "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 3,
-  "render_timeout_minutes": 45,
+  "chunk_size": 2,
+  "render_timeout_minutes": 35,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
-  "character_method_diagnostic_frames": [
-    309
-  ],
-  "s07_uv_onset_diagnostic_frames": [
-    141,
-    143,
-    145,
-    147,
-    149,
-    151
-  ],
   "chunks": [
     {
       "frames": [
-        141,
-        143,
-        145
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        450,
-        450,
-        450
-      ]
-    },
-    {
-      "frames": [
-        147,
-        149,
-        151
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        450,
-        450,
-        450
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        400
-      ]
-    },
-    {
-      "frames": [
-        392,
-        393,
-        397
+        534,
+        546
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        300,
-        300,
-        300
+        500,
+        500
       ]
     },
     {
       "frames": [
-        399,
-        400,
-        401
+        558,
+        571
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        300,
-        300,
-        300
+        500,
+        500
+      ]
+    },
+    {
+      "frames": [
+        573,
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        500,
+        500
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Bounded actual native proofs for spatial phone onset, currency correspondence/depth order and seated source anatomy/contact.",
+    "purpose": "Actual native one-camera context, regional preimpact haze, upper impact dust, retained fragment placement and source character occlusion.",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "complete_current_video_QA_rounds": 0
-  }
+    "complete_current_video_QA_rounds": 0,
+    "late_wheel_and_front_bridge": "Not activated in this bounded request."
+  },
+  "s24_single_camera_diagnostic_frames": [
+    534,
+    546,
+    558,
+    571,
+    573,
+    576
+  ],
+  "character_method_diagnostic_frames": [
+    534,
+    546,
+    558,
+    573,
+    576
+  ]
 }

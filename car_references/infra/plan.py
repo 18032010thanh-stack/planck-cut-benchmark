@@ -64,14 +64,26 @@ def validate_request(request: dict) -> dict:
         if (not isinstance(method, list) or not method
                 or any(type(v) is not int for v in method)
                 or method != sorted(set(method))
-                or not set(method).issubset({116, 309, 534, 622})
+                or not set(method).issubset({116, 309, 534, 546, 558, 573, 576, 622})
                 or not set(method).issubset(frames)
                 or request["stage"] != "env_canary"
                 or request.get("save_blend") is not True
                 or request.get("audit_mode") or request.get("native_shot_overrides")
                 or set(method).intersection(request.get("component_probe_frames", []))
                 or set(method).intersection(request.get("s07_uv_onset_diagnostic_frames", []))):
-            raise ValueError("Character method research requires saved F116/F309/F534/F622 canaries; it is not production or accepted environment footage")
+            raise ValueError("Character method research requires saved F116/F309/F534/F546/F558/F573/F576/F622 canaries; it is not production or accepted environment footage")
+    if "s24_single_camera_diagnostic_frames" in request:
+        if __package__:
+            from .s24_single_camera_diagnostic_r18 import validate_request as validate_single_camera
+        else:
+            from s24_single_camera_diagnostic_r18 import validate_request as validate_single_camera
+        validate_single_camera(request)
+    if "s24_front_bridge_diagnostic_frames" in request:
+        if __package__:
+            from .front_bridge_diagnostic_r19 import validate_request_scope as validate_front_bridge
+        else:
+            from front_bridge_diagnostic_r19 import validate_request_scope as validate_front_bridge
+        validate_front_bridge(request)
     if "s07_semantic_transition_frames" in request:
         semantic = request["s07_semantic_transition_frames"]
         if (not isinstance(semantic, list) or not semantic

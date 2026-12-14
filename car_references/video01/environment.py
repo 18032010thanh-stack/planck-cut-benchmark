@@ -181,6 +181,10 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'title_text',
     'transition_component_shot_override',
     's07_uv_onset_diagnostic_json',
+    's24_single_camera_r18_json',
+    's24_atmosphere_r19',
+    's24_other_debris_r19_json',
+    'r19_front_bridge_native_json',
 })
 
 

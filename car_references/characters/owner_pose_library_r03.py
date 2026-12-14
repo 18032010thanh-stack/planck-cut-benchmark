@@ -110,13 +110,9 @@ def s01_pose_spec(frame):
 
 
 def s04_expression_at(frame):
-    if int(frame) != frame or not 70 <= frame <= 94:
-        raise ValueError("S04 expression evidence is scoped to source F70--94")
-    frame = int(frame)
-    return {
-        "eyes": "narrow_down" if 81 <= frame <= 88 else "weighted_open",
-        "mouth": "speech_narrow" if frame in (85, 86) else "closed" if frame in (91, 92) else "toothy_grin",
-    }
+    """Exact source face exposure; standing-body source states live separately."""
+    from .owner_standing_phone_r04 import expression_at
+    return expression_at(frame)
 
 
 def front_skull_component():
@@ -126,7 +122,10 @@ def front_skull_component():
 
 def s04_front_expression_component(frame):
     """Face only in canonical front-head space; no standing body is implied."""
-    state = s04_expression_at(frame)
+    exact = s04_expression_at(frame)
+    state = {"eyes":"narrow_down" if exact["eyes"]=="downward_narrow" else "weighted_open",
+             "mouth":"speech_narrow" if exact["mouth"]=="small_speech_open" else
+                     "closed" if exact["mouth"]=="closed" else "toothy_grin"}
     s = shape
     rows = [
         s("S04 happy left brow", "M 216 404 C 226 398 240 397 255 400 L 257 404 C 243 402 229 402 215 408 Z", "ink", 27, "face"),
@@ -155,7 +154,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,162,209,226,241,273,285,309,358,368,374,410,439,466,500,502,622]
+AVAILABLE_CANONICAL_FRAMES = [6,66,73,78,84,92,93,102,116,136,162,209,226,241,273,285,309,358,368,374,410,439,466,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -191,9 +190,11 @@ def get_pose_spec(shot_id,frame):
     elif shot_id=="V01_S03" and frame==66:
         from .owner_walk_photo_r03 import pose66
         spec = pose66()
-    elif shot_id=="V01_S04" and frame==73:
-        from .owner_phone_poses_r03 import pose73
-        spec = pose73()
+    elif shot_id=="V01_S04" and 70<=frame<=94:
+        from .owner_standing_phone_r04 import get_pose_spec as standing_phone_spec
+        spec = standing_phone_spec(shot_id,frame)
+        if spec is None:
+            return None
     elif shot_id=="V01_S05" and frame==102:
         from .owner_walk_photo_r03 import pose102
         spec = pose102()

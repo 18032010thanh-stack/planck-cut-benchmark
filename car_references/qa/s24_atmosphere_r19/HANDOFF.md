@@ -1,0 +1,15 @@
+# R19 native atmosphere and retained debris candidate
+
+The actual AN F534 image washed out the whole shirt, while the source first veils the left sleeve and lower torso. The source gradually veils the face through F546–559. This candidate uses a shallow world-volume eddy and a weaker connected low trail. Its center moves right and upward; primary optical-mass proxy does not increase after F542. Numeric source contrast is treated as a broad spatial observation, never as recovered alpha. Native rendering remains the radiometric test.
+
+Post-impact F571/573/576 showed an overhead door much more opaque than the visible source fragment. The complete source boundary is hidden by haze, so geometry alone has not been established as the cause. A finite upper near cohort is added to the existing single volume. It remains behind the declared foreground seller and veils more distant fragments. The actual method actor and actual fragment attenuation still require native image review.
+
+The existing medium and scatter light are transformed by the one rigid S24 camera-basis map. Native world Position is evaluated through the inverse basis before the density graph, preserving world-space transport. The actor palette and renderer/camera/color settings are protected. At F572 onward, the original R15 tail graph is verified before deliberate refinement and its witness is retained as history. The refined graph has a separate R19 signature; it is never reported as the unchanged R15 graph. Source pixels, opacity cards and generated images are absent.
+
+`video01/s24_other_debris_r19.py` registers only `door_overhead`, `door_panel`, `plate` and `wheel_airborne`, at exact rigid scale one. Front assembly and foreground rolling wheel are separate work. The retained airborne origin projection must remain within0.025px on the1080 frame. The hidden airborne tyre and late plate have explicitly inferred vertical support bridges, followed by whole evaluated-mesh clearance against the original native pavement. The elevated red door strip retains its inferred foliage support; it is not snapped down to the road.
+
+The actual F573 source crop confirms a blank lower plate field with a blue PARAGUAY band. The candidate adds that band to the existing blank back. It keeps the original flight orientation, scale, front print and blank lower field. This clarifies the earlier face-side diagnosis: a missing back-side country band is supported by the source; changing the flight orientation is not justified.
+
+Driver order is ordinary environment → one S24 camera/context → R19 atmosphere → other debris → optional front bridge → source method actor. Each diagnostic frame is separately saved and actually reopened. Native material, density graph, geometry, world matrices, interaction anchors and applicable ground clearance are checked again before beauty. New scene properties are reset between frames. The diagnostic request and final/motion assembly exclusions remain active.
+
+AQ first tests F534/546/558/571/573/576. The later whole-shot wheel and front bridges remain separate pending work. No whole-video QA pass or final approval is claimed by these pure checks.

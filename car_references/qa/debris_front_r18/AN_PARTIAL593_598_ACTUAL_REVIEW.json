@@ -1,0 +1,137 @@
+{
+  "schema": "AN_FRONT_R18_PARTIAL593_598_ACTUAL_DIAGNOSTIC_REVIEW",
+  "source": {
+    "plan_id": "a1b7fb0fcae6b69fb42b281f4bdc74959308e2dcd8be5788fc9cf99bf15fdb5b",
+    "git_sha": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49351991262",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frames": [
+    593,
+    598
+  ],
+  "unique_actual_frames_reviewed": 6,
+  "source_fps": 24,
+  "method": "Private diagnostic clip made from verified native PNgs and exact original frames; get_metadata then video_view at24fps, all6 samples inspected. No final/ordinary assembler used.",
+  "outputs": [
+    {
+      "file": "AN_FRONT_R18_F0593_F0598_DIAGNOSTIC_24FPS.mp4",
+      "sha256": "f3585efdaf67be661cd5493c44216cb61cb2c1cece9c49162944ccea70cc4e4a",
+      "bytes": 174008
+    },
+    {
+      "file": "AN_FRONT_R18_F0593_F0598_DIAGNOSTIC_24FPS_COMPARISON.mp4",
+      "sha256": "b1553dd393f2519e92fd471bd89f26f09800525bf5ff0529c3901840725a3377",
+      "bytes": 320499
+    }
+  ],
+  "records": [
+    {
+      "frame": 593,
+      "PNG_sha256": "d4fe5e2266b6cb7228d2a869c86e364dfa2d30aaa1226acae282a4df67b33398",
+      "world_min_geometry_z_m": 1.787019968032837,
+      "candidate_contact_gap_m": 2.285929679999862,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": true,
+      "native_witness_equal": true
+    },
+    {
+      "frame": 594,
+      "PNG_sha256": "0a3445bf23514c687fe1ecb7f4d2ad9bff647a54bf23b30bbd42f33b8652851f",
+      "world_min_geometry_z_m": 1.492986798286438,
+      "candidate_contact_gap_m": 1.853251187968468,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": false,
+      "native_witness_equal": true
+    },
+    {
+      "frame": 595,
+      "PNG_sha256": "48937b450fd72e1acd0608982cb76d8d9bcc076ad16c569bc29dc549f819cfa9",
+      "world_min_geometry_z_m": 1.1118613481521606,
+      "candidate_contact_gap_m": 1.2775598537431514,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": false,
+      "native_witness_equal": true
+    },
+    {
+      "frame": 596,
+      "PNG_sha256": "53baab8a634abe3d79b8a6e1b39d8f5323dcf06290dc86474dabb9b3816fb4ea",
+      "world_min_geometry_z_m": 0.7760104537010193,
+      "candidate_contact_gap_m": 0.716350268152309,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": false,
+      "native_witness_equal": true
+    },
+    {
+      "frame": 597,
+      "PNG_sha256": "d8edd383ba0d76b7d4058cdfd84ada5e74a066d0095fef72e897cc7bebdcb144",
+      "world_min_geometry_z_m": 0.44789761304855347,
+      "candidate_contact_gap_m": 0.307897710088075,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": false,
+      "native_witness_equal": true
+    },
+    {
+      "frame": 598,
+      "PNG_sha256": "2af7df2832f1a81860314e7b7d7ddccaa13604aef0e6da192f9cc27776bb338b",
+      "world_min_geometry_z_m": 0.2135334014892578,
+      "candidate_contact_gap_m": 0.07353340150841964,
+      "contact_active": false,
+      "unchanged_mesh_materials": true,
+      "unowned_transforms_preserved": 1529,
+      "actual_save_reopen": false,
+      "native_witness_equal": true
+    }
+  ],
+  "scope": "Only licensed front assembly; door strip/other debris/haze/actor absence not scored as front defects.",
+  "partial_flight_visual_phase_pass": true,
+  "full587_598_flight_pass": false,
+  "physical_motion_pass": false,
+  "late_contact_bridge_included": false,
+  "ordinary_final_use_allowed": false,
+  "complete_current_video_QA_rounds": 0,
+  "findings": [
+    {
+      "frames": [
+        593,
+        594
+      ],
+      "finding": "Upper hood/vent face rotates and descends toward the right edge in the observed source phase. Original front silhouette remains recognizable and stable."
+    },
+    {
+      "frames": [
+        595,
+        596
+      ],
+      "finding": "Thin hood edge transitions into the visible nose/kidney face in the same order.596 native hood slope and nose contour/offset differ moderately; no measured evidence supports mesh stretching or rebuilding."
+    },
+    {
+      "frames": [
+        597,
+        598
+      ],
+      "finding": "Kidney/front nose continues downward toward the sidewalk. No visible mesh pop or ground penetration in these frames.598 min mesh Z.213533m remains.073533m above the declared.14m support. Contact thereafter is not included."
+    }
+  ],
+  "P1_remaining": [
+    "Await587\u2013592 and the592/593 join before accepting the complete flight diagnostic.",
+    "The known598.575/late grounded bridge physical failure remains unresolved. No599+ production path is authorized by this partial clip."
+  ],
+  "P2": [
+    "Licensed front contour/grille details and moderate596 orientation/projection residual."
+  ],
+  "next": "Review remaining6 actual frames, then decide bounded grounded bridge while preserving licensed geometry."
+}

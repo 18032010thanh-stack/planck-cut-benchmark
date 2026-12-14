@@ -187,17 +187,29 @@
       "frame_end_inclusive": 94,
       "source_frames_inspected": [
         70,
+        71,
         72,
+        73,
         74,
+        75,
         76,
+        77,
         78,
+        79,
         80,
+        81,
         82,
+        83,
         84,
+        85,
         86,
+        87,
         88,
+        89,
         90,
+        91,
         92,
+        93,
         94
       ],
       "layers": [
@@ -216,39 +228,128 @@
         }
       ],
       "observations": [
-        "Phone back faces camera. The arm holding it is a continuous shoulder/elbow/wrist chain. Head tilt is coherent with eyes, mouth and hair; do not rotate only pupils."
+        "Phone back faces camera. The arm holding it is a continuous shoulder/elbow/wrist chain. Head tilt is coherent with eyes, mouth and hair; do not rotate only pupils.",
+        "All25 source frames were inspected. Eyes and mouth have independent exact exposures; weighted eyes are not supplemented with pupils.",
+        "Source body92-to93 hold was rejected by below-head residual; final body93 is separately drawn. All source positions use uniform similarity.",
+        "The retained skull is placed by independent head registration composed as B_inverse*A before whole-body B, so camera movement is applied only once.",
+        "Real phone contact, sleeve/wrist depth, car occlusion, hidden support and temporal anatomy remain native QA obligations."
       ],
       "observed_state_events": [
         {
           "frame_start": 70,
-          "frame_end_inclusive": 74,
-          "part": "body",
-          "state": "upright phone hold",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "frame_end_inclusive": 75,
+          "part": "body/grip",
+          "state": "initial bent sleeve and hanging free arm",
+          "reference_frame": 73,
+          "evidence": "ALL_SOURCE_FRAMES_INSPECTED_WITH_BELOW_HEAD_REGISTRATION_AND_INDEPENDENT_HAND_HOLD_CHECK"
         },
         {
-          "frame_start": 75,
-          "frame_end_inclusive": 81,
-          "part": "body/head",
-          "state": "leans toward hood",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "frame_start": 76,
+          "frame_end_inclusive": 80,
+          "part": "body/grip",
+          "state": "deeper leaning body and angled phone grip",
+          "reference_frame": 78,
+          "evidence": "ALL_SOURCE_FRAMES_INSPECTED_WITH_BELOW_HEAD_REGISTRATION_AND_INDEPENDENT_HAND_HOLD_CHECK"
         },
         {
-          "frame_start": 82,
+          "frame_start": 81,
           "frame_end_inclusive": 88,
-          "part": "head/eyes",
-          "state": "downward tilted/narrowed gaze",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "part": "body/grip",
+          "state": "deepest lean and upright phone grip",
+          "reference_frame": 84,
+          "evidence": "ALL_SOURCE_FRAMES_INSPECTED_WITH_BELOW_HEAD_REGISTRATION_AND_INDEPENDENT_HAND_HOLD_CHECK"
         },
         {
           "frame_start": 89,
+          "frame_end_inclusive": 92,
+          "part": "body/grip",
+          "state": "straightened body and free elbow turned inward",
+          "reference_frame": 92,
+          "evidence": "ALL_SOURCE_FRAMES_INSPECTED_WITH_BELOW_HEAD_REGISTRATION_AND_INDEPENDENT_HAND_HOLD_CHECK"
+        },
+        {
+          "frame_start": 93,
           "frame_end_inclusive": 94,
-          "part": "body",
-          "state": "straightens toward front; far hand changes position",
-          "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+          "part": "body/grip",
+          "state": "final upright shoulder and forearm replacement",
+          "reference_frame": 93,
+          "evidence": "ALL_SOURCE_FRAMES_INSPECTED_WITH_BELOW_HEAD_REGISTRATION_AND_INDEPENDENT_HAND_HOLD_CHECK"
         }
       ],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_library": "characters/owner_standing_phone_r04.py",
+      "source_track_evidence": "characters/OWNER_STANDING_PHONE_SOURCE_TRACKS_R04.json",
+      "expression_exposure": {
+        "eyes": [
+          {
+            "first": 70,
+            "last": 80,
+            "state": "early_weighted"
+          },
+          {
+            "first": 81,
+            "last": 88,
+            "state": "downward_narrow"
+          },
+          {
+            "first": 89,
+            "last": 92,
+            "state": "late_angled_weighted"
+          },
+          {
+            "first": 93,
+            "last": 94,
+            "state": "final_weighted"
+          }
+        ],
+        "mouth": [
+          {
+            "first": 70,
+            "last": 71,
+            "state": "wide_white_grin"
+          },
+          {
+            "first": 72,
+            "last": 76,
+            "state": "narrow_toothy_grin"
+          },
+          {
+            "first": 77,
+            "last": 82,
+            "state": "wide_white_grin"
+          },
+          {
+            "first": 83,
+            "last": 84,
+            "state": "narrow_toothy_grin"
+          },
+          {
+            "first": 85,
+            "last": 86,
+            "state": "small_speech_open"
+          },
+          {
+            "first": 87,
+            "last": 88,
+            "state": "narrow_toothy_grin"
+          },
+          {
+            "first": 89,
+            "last": 90,
+            "state": "wide_white_grin"
+          },
+          {
+            "first": 91,
+            "last": 92,
+            "state": "closed"
+          },
+          {
+            "first": 93,
+            "last": 94,
+            "state": "narrow_toothy_grin"
+          }
+        ]
+      }
     },
     {
       "shot_id": "V01_S05",

@@ -60,7 +60,7 @@ def calibrate_palette(scene, palette):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Palette calibration runs in GitHub Blender only")
     import bpy
-    from mathutils import Matrix, Vector
+    from .palette_inverse_solver_r03 import solve_palette,REVISION,TOLERANCE_8BIT
     if scene.view_settings.use_curve_mapping:
         raise ValueError("Custom view curves need an explicit calibration contract")
     actual_exposure = float(scene.view_settings.exposure)
@@ -68,7 +68,7 @@ def calibrate_palette(scene, palette):
             "look": scene.view_settings.look, "exposure": 0.0,
             "gamma": scene.view_settings.gamma,
             "display_device": scene.display_settings.display_device}
-    signature = hashlib.sha256(json.dumps({"view": view, "palette": palette},
+    signature = hashlib.sha256(json.dumps({"view": view, "palette": palette, "solver_revision": REVISION},
                                          sort_keys=True).encode()).hexdigest()
     if signature in _CACHE:
         colors, cached_receipt = _CACHE[signature]
@@ -104,37 +104,10 @@ def calibrate_palette(scene, palette):
                 finally:
                     bpy.data.images.remove(image)
 
-            for iteration in range(14):
-                samples, deltas = [], {}
-                for name in names:
-                    color = linear[name]
-                    samples.append(color[:])
-                    deltas[name] = [max(.0004, abs(v)*.035) for v in color]
-                    for axis in range(3):
-                        changed = color[:]
-                        changed[axis] += deltas[name][axis]
-                        samples.append(changed)
-                output = evaluate(samples)
-                worst = 0.0
-                for index, name in enumerate(names):
-                    base = output[index*4]
-                    error = Vector([target[name][axis]-base[axis] for axis in range(3)])
-                    worst = max(worst, max(abs(v) for v in error))
-                    if max(abs(v) for v in error) < 0.4/255.0:
-                        continue
-                    jacobian = Matrix([[ (output[index*4+axis+1][channel]-base[channel])/deltas[name][axis]
-                                         for axis in range(3)] for channel in range(3)])
-                    if abs(jacobian.determinant()) < 1e-10:
-                        for axis in range(3):
-                            jacobian[axis][axis] += .001
-                    delta = jacobian.inverted() @ error
-                    for axis in range(3):
-                        bound = max(.01, .8*linear[name][axis])
-                        step = min(bound, max(-bound, float(delta[axis])))
-                        linear[name][axis] = min(16.0, max(0.0, linear[name][axis]+step))
-                if worst < 0.4/255.0:
-                    break
-            final = evaluate([linear[name] for name in names])
+            colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)
+            linear={name:list(colors[name]) for name in names}
+            final=[final_by_name[name] for name in names]
+
     finally:
         bpy.data.scenes.remove(calibration_scene)
     if not all(math.isfinite(v) for row in linear.values() for v in row):
@@ -144,9 +117,13 @@ def calibrate_palette(scene, palette):
                    "display_roundtrip_srgb": list(final[index]),
                    "max_channel_error_8bit": 255.0*max(abs(final[index][axis]-target[name][axis]) for axis in range(3))}
             for index,name in enumerate(names)}
-    receipt = {"schema": "CAR_CHARACTER_DISPLAY_CALIBRATION_R02",
+    receipt = {"schema": "CAR_CHARACTER_DISPLAY_CALIBRATION_R03",
                "signature": signature, "view": view, "colors": rows,
                "numeric_strip_evaluations": evaluations,
+               "solver_revision": REVISION,"solver_trace": solver_trace,
+               "all_roles_within_numeric_tolerance": True,
+               "maximum_permitted_channel_error_8bit": TOLERANCE_8BIT,
+               "unresolved_roles_rejected_before_material_creation": True,
                "source_or_generated_picture_used": False,
                "temporary_native_buffers_removed": True,
                "production_scene_view_unchanged": True,

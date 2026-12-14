@@ -1,0 +1,112 @@
+{
+  "schema": "CAR_V01_AN_DOOR_NATIVE_SCOPED_REVIEW",
+  "run_id": 49351991262,
+  "commit": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_frames_reviewed": [
+    571,
+    573,
+    576
+  ],
+  "images": [
+    {
+      "frame": 571,
+      "native_sha256": "eeba44f6bde870d64d8c01c48897c4e0552b33aab1ed823ea9443c4e16068be7",
+      "source_frame_png_sha256": "84d8d5e4bffbdfe7124f894a6cbd7e160bc263593adca22e596ef7576b057dab"
+    },
+    {
+      "frame": 573,
+      "native_sha256": "d26041413ed0652ba8ee66a0a0fb518a950c45c9e817d9874c9a4ced4d6ca5a4",
+      "source_frame_png_sha256": "e2cec75d11c2181858d31299259cd6295d1256fb7e44daea16fcd934bff7ff65"
+    },
+    {
+      "frame": 576,
+      "native_sha256": "00dc21601c94531a5d259687e3e38add8b7c343630a5a820e7fd269c33bd0bf3",
+      "source_frame_png_sha256": "fdd8fba47df7947a34861e0323c7af3bee1a8e6535385983cef13e24592ff553"
+    }
+  ],
+  "native_geometry_proof": [
+    {
+      "frame": 571,
+      "early_geometry_unchanged": true,
+      "late_original_skin": {
+        "vertices": 161,
+        "faces": 231,
+        "bounds_after_preserved_pivot": [
+          [
+            0.015975236892700195,
+            -0.7386997938156128,
+            -0.4910394251346588
+          ],
+          [
+            0.1301620602607727,
+            0.5972650051116943,
+            0.1505756974220276
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 573,
+      "early_geometry_unchanged": true,
+      "late_original_skin": {
+        "vertices": 161,
+        "faces": 231,
+        "bounds_after_preserved_pivot": [
+          [
+            0.015975236892700195,
+            -0.7386997938156128,
+            -0.4910394251346588
+          ],
+          [
+            0.1301620602607727,
+            0.5972650051116943,
+            0.1505756974220276
+          ]
+        ]
+      }
+    },
+    {
+      "frame": 576,
+      "early_geometry_unchanged": true,
+      "late_original_skin": {
+        "vertices": 161,
+        "faces": 231,
+        "bounds_after_preserved_pivot": [
+          [
+            0.015975236892700195,
+            -0.7386997938156128,
+            -0.4910394251346588
+          ],
+          [
+            0.1301620602607727,
+            0.5972650051116943,
+            0.1505756974220276
+          ]
+        ]
+      }
+    }
+  ],
+  "observations": [
+    "The actual BMesh result retains one161-vertex231-face painted skin; the early mirror-bearing assembly retains its original593vertices.",
+    "F573 clearly shows two separate fragments simultaneously; the previous identity conflation is removed.",
+    "The overhead F573 door appears much broader and more opaque than the visible pale/red diagonal in source. Source haze obscures its complete boundary, so the cause is not established as geometry alone.",
+    "The inferred late strip is centered behind the future torso at576; actual character occlusion is required before its visible bounds can be accepted.",
+    "Separate adjacent issue: the loose plate shows the blank back at573 while the source exposes the blue printed band. This face-side observation was missing from the earlier plate key fit."
+  ],
+  "P1_open": [
+    "Overhead fragment visible appearance and dust depth at571\u2013574.",
+    "Missing blue country band on the blank plate back at573.",
+    "Late strip actual actor occlusion and hidden path."
+  ],
+  "action": "Keep rigid asset geometry. Review haze depth and the mapped whole-S24 basis before any new independent door fit; verify actor occlusion with the same source exposure.",
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "full_current_video_QA_rounds": 0,
+  "subsequent_source_clarification": {
+    "actual_F573_plate_crop_viewed": true,
+    "finding": "Blank lower field and blue PARAGUAY band are both visible on the source plate back. Native blank back lacks the observed band. Preserve existing flight orientation and add the missing back-side band.",
+    "prior_face_side_diagnosis_refined": true,
+    "native_fix_not_yet_verified": true
+  }
+}

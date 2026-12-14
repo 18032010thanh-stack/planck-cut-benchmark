@@ -1,0 +1,136 @@
+{
+  "schema": "S24_SINGLE_CAMERA_R18_PURE_CONTRACT_AND_PRIOR_NATIVE_PROOF",
+  "status": "PURE_PASS_NEW_HARDWARE_NATIVE_CANARY_PENDING",
+  "checks": [
+    "all_basis_context_previous_guard_dependency_pins_exact",
+    "planned_AQ_12_frames_and_six_method_frames_admitted",
+    "reject_motion",
+    "reject_final",
+    "reject_unsaved",
+    "reject_bool",
+    "reject_float",
+    "reject_string",
+    "reject_empty",
+    "reject_duplicate",
+    "reject_unsorted",
+    "reject_before_shot",
+    "reject_after_shot",
+    "reject_unrequested",
+    "reject_audit",
+    "reject_override",
+    "reject_actors",
+    "reject_probe",
+    "reject_old_camera",
+    "reject_old_flight",
+    "reject_old_shell",
+    "reject_method_outside_subset",
+    "explicit_new_front_bridge_composition_admitted",
+    "exact_method_allowlist_extended_without_actor_production_activation",
+    "single_static_camera_full_shot_including_fractional_times_unchanged_optics",
+    "licensed_rigid_scale_exact1_and_gravity_preserved",
+    "all89_frame_rigid_projection_preservation_independent_camera_basis",
+    "rigid_flight_velocity_continuity_without_scale_or_new_force",
+    "nonfinite_scope_and_nonaffine_mapping_rejected",
+    "native_application_rejects_local_runtime",
+    "original_context_numeric_FAIL_record_unchanged",
+    "actual_driver_camera_before_actor_and_both_native_reopen_checks",
+    "all12_actual_driver_snapshot_keys_unique",
+    "actual_assemblers_fail_closed_for_single_camera_plan",
+    "AN_three_native_camera_contact_preservation_receipts_independently_rechecked"
+  ],
+  "check_count": 35,
+  "new_native_hardware_executed": false,
+  "native_visual_pass": false,
+  "motion_pass": false,
+  "local_Blender_or_candidate_image_render": false,
+  "max_rigid_projection_error_px1080": 2.5421149729252077e-13,
+  "frozen_dependency_pins": {
+    "reaction_context_refinement.py": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "reaction_world_details.py": "91bc34750b2fe01f78e9887e2672eb7ac7e5334b4186742081f281ce63215446",
+    "s24_metric_camera_r17.py": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1",
+    "s24_camera_basis_r18.py": "ed1ad4fb548a7f2a3274d0405e3445c77c3b97853cd7d04eedab18cacc9271cf"
+  },
+  "source_sha256": {
+    "car_references/video01/s24_camera_basis_r18.py": "ed1ad4fb548a7f2a3274d0405e3445c77c3b97853cd7d04eedab18cacc9271cf",
+    "car_references/video01/s24_single_camera_r18.py": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+    "car_references/infra/s24_single_camera_diagnostic_r18.py": "5ba2db904a1476ed9754a8ab2ee59226880f7d9d82bacb79f007379cdc0d859f",
+    "car_references/infra/plan.py": "cd30a28699e14e449c822f8536fa10515f0a2ec08decd1085c0ef40e9bf8c420",
+    "car_references/infra/render_job.py": "11058d9a1687e610300b84c3a859674d4fc7a8ce1f62792323e78084f041cec7",
+    "car_references/infra/assemble_motion.py": "31267a50cfc7bf621312822c5cda22017636b7a87c49ff5746d16316f3a5f728",
+    "car_references/infra/assemble_video.py": "c3d93a31d5a7c94dd8bf4830dcde6453f0d4dcf0e27c9f38fa221401d7285426",
+    "car_references/video01/environment.py": "80c5a6d4bd02b1afcc23448d7c9b6ccde45f53c9c82ec0d839beeb7cb9257978"
+  },
+  "AN_original_R17_actual_proof": [
+    {
+      "frame": 606,
+      "PNG_sha256": "b35aeb6b1f80a2cdac32cae6ffc558be5081f491de4348da9df1eb655c02946c",
+      "state_sha256": "6fedce8673abfc648c520c1ef48af727f6c4a49f1692c1cb6eaeb2bb7ecfafb6",
+      "native_contact": {
+        "evaluated_vertex_count": 12670,
+        "minimum_surface_gap_m": 2.5019968234119006e-05,
+        "minimum_geometry_world_z_m": 2.5258359528379515e-05,
+        "maximum_wheel_world_x_m": 0.7422431707382202,
+        "penetrating_vertex_count_over_2mm": 0,
+        "support_surface_names": [
+          "Sale road continuous surface"
+        ],
+        "contact_candidate": true,
+        "shadow_contact_visual_pass": false,
+        "source_motion_pass": false
+      },
+      "max_independent_world_equation_error": 0.0,
+      "max_local_roundoff": 4.76837158203125e-07,
+      "seller_cash_scale_change_percent": 5.263665077822366,
+      "context_status": "FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE",
+      "actual_reopen": true
+    },
+    {
+      "frame": 614,
+      "PNG_sha256": "160e4811f95b8ebba4910460f03fa87703000306b73791d2fe79fa4f3c2b42d7",
+      "state_sha256": "48a7c4cd220175385a3640fb92b6feb712edf4cee360b3d4de68fa676c71b6b8",
+      "native_contact": {
+        "evaluated_vertex_count": 12670,
+        "minimum_surface_gap_m": 2.5013232516357675e-05,
+        "minimum_geometry_world_z_m": 2.5251651095459238e-05,
+        "maximum_wheel_world_x_m": 0.6671491861343384,
+        "penetrating_vertex_count_over_2mm": 0,
+        "support_surface_names": [
+          "Sale road continuous surface"
+        ],
+        "contact_candidate": true,
+        "shadow_contact_visual_pass": false,
+        "source_motion_pass": false
+      },
+      "max_independent_world_equation_error": 0.0,
+      "max_local_roundoff": 1.1920928955078125e-07,
+      "seller_cash_scale_change_percent": 5.263665077822366,
+      "context_status": "FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE",
+      "actual_reopen": true
+    },
+    {
+      "frame": 622,
+      "PNG_sha256": "3a6edf28c07f33a4a24b0b58f333b60a106a72242dc30f973be31aa2cc371abf",
+      "state_sha256": "65d012747e580f019e5f031c4ebb9adfcf7043a2c633dcd1e4895721fa283ff7",
+      "native_contact": {
+        "evaluated_vertex_count": 12670,
+        "minimum_surface_gap_m": 2.5011615434777923e-05,
+        "minimum_geometry_world_z_m": 2.5249955797335133e-05,
+        "maximum_wheel_world_x_m": 0.5920547842979431,
+        "penetrating_vertex_count_over_2mm": 0,
+        "support_surface_names": [
+          "Sale road continuous surface"
+        ],
+        "contact_candidate": true,
+        "shadow_contact_visual_pass": false,
+        "source_motion_pass": false
+      },
+      "max_independent_world_equation_error": 0.0,
+      "max_local_roundoff": 1.7881393432617188e-07,
+      "seller_cash_scale_change_percent": 5.263665077822366,
+      "context_status": "FAIL_BACKGROUND_CONTEXT_STILL_SHIFTS_DO_NOT_PROMOTE",
+      "actual_reopen": true
+    }
+  ],
+  "original_context_numeric_FAIL_retained": true,
+  "hardware_foundation_runtime_gate": "Actual evaluated closed plinths must contain their actual native ground interfaces; mast plinth rebuilt using current support rays, no shared surface moved."
+}

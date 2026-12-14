@@ -1,0 +1,54 @@
+{
+  "schema": "CAR_PALETTE_INVERSE_PURE_PREFLIGHT_R03",
+  "passed": true,
+  "solver_revision": "CAR_PALETTE_MONOTONIC_INVERSE_R03",
+  "native_regression_trigger": {
+    "producer_sha": "1f52d7a364de2bcef71f644408534442ede4300b",
+    "run_id": 49356693937,
+    "frame": 309,
+    "role": "hair",
+    "source_target_hex": "905907",
+    "old_numeric_roundtrip_error_8bit": 66.7704280155642,
+    "old_actual_appearance": "olive green instead of observed warm hair"
+  },
+  "quantized_cross_channel_and_clipped_model": {
+    "revision": "CAR_PALETTE_MONOTONIC_INVERSE_R03",
+    "tolerance_8bit": 0.75,
+    "accepted_updates_monotonic_squared_error": true,
+    "newton_rounds": 4,
+    "fallback_roles": {
+      "near_black": {
+        "iterations": 3,
+        "final_error_8bit": 0.4863813229571985
+      }
+    },
+    "initial_errors_8bit": {
+      "near_black": 5.914396887159533,
+      "ochre": 42.69649805447471,
+      "red": 28.82879377431905,
+      "skin": 47.54863813229572
+    },
+    "numeric_strip_evaluations": 14,
+    "final_errors_8bit": {
+      "near_black": 0.4863813229571985,
+      "ochre": 0.03891050583657574,
+      "red": 0.011673151750972721,
+      "skin": 0.035019455252918164
+    },
+    "all_roles_within_numeric_tolerance": true
+  },
+  "nonnegative_bounded_probe_count": 367,
+  "unreachable_colour_rejected": {
+    "impossible": 204.0
+  },
+  "invalid_evaluator_rejections": 2,
+  "production_residual_guard_8bit": 0.75,
+  "source_palette_changed": false,
+  "actual_Blender_AgX_fix_verified": false,
+  "native_visual_pass": false,
+  "local_Blender_execution": false,
+  "files": {
+    "palette_inverse_solver_r03.py": "d21e68e9dc92e7aa1a5153ef922b712134084b1ce295a9e7941e0ed8c1497936",
+    "palette_calibration_r02.py": "92257a1e766d9e6e11eb27c123c7fa42c4c812ffdb006daff58148e4525912ec"
+  }
+}

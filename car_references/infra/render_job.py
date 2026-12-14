@@ -828,7 +828,10 @@ def crossfade_recipe(result, frame):
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
+    single_r18 = frame in request.get('s24_single_camera_diagnostic_frames', [])
     metric_r17 = frame in request.get('s24_metric_camera_diagnostic_frames', [])
+    if result.get('s24_single_camera_r18') or scene.get('s24_single_camera_r18_json'):
+        raise RuntimeError('Single S24 camera research must not leak from an ordinary environment build')
     if result.get('s24_metric_camera_r17') or scene.get('s24_metric_camera_r17_json'):
         raise RuntimeError('R17 research must not leak from an ordinary environment build')
     if metric_r17:
@@ -849,6 +852,30 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         apply_metric_r17(scene, result, frame)
         if result.get('pose_diagnostic_only') is not True:
             raise RuntimeError('R17 research must retain its assembly exclusion')
+    if single_r18:
+        from car_references.infra.s24_single_camera_diagnostic_r18 import validate_request as validate_single_camera
+        validate_single_camera(request)
+        if (transition or shot_override is not None or metric_r17
+                or config['builder_module'] != 'car_references.video01.environment'
+                or config.get('character_activation')):
+            raise RuntimeError('Single S24 camera requires its explicit saved environment diagnostic')
+        from car_references.video01.s24_single_camera_r18 import apply_canary as apply_single_camera
+        from car_references.video01.s24_single_camera_r18 import verify_scene as verify_single_camera
+        apply_single_camera(scene, result, frame)
+        if result.get('pose_diagnostic_only') is not True:
+            raise RuntimeError('Single S24 camera must retain its assembly exclusion')
+        from car_references.video01.s24_atmosphere_r19 import apply_canary as apply_s24_atmosphere
+        from car_references.video01.s24_atmosphere_r19 import verify_scene as verify_s24_atmosphere
+        from car_references.video01.s24_other_debris_r19 import apply_canary as apply_other_debris
+        from car_references.video01.s24_other_debris_r19 import verify_scene as verify_other_debris
+        apply_s24_atmosphere(scene, result, frame)
+        apply_other_debris(scene, result, frame)
+    if frame in request.get('s24_front_bridge_diagnostic_frames', []):
+        from car_references.infra.front_bridge_diagnostic_r19 import validate_request_scope, apply_diagnostic
+        validate_request_scope(request)
+        if not single_r18 or transition or shot_override is not None:
+            raise RuntimeError('R19 front bridge must consume the single S24 camera basis')
+        apply_diagnostic(scene, result, frame)
     if config.get('character_activation'):
         from car_references.infra.character_activation import ACTOR_STAGES, verify_frame_actor_record
         from car_references.characters.production_r03 import build_actors
@@ -859,7 +886,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
         scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
-        if (request['stage'] != 'env_canary' or frame not in (116, 309, 534, 622)
+        if (request['stage'] != 'env_canary' or frame not in (116, 309, 534, 546, 558, 573, 576, 622)
                 or transition or shot_override is not None
                 or config['builder_module'] != 'car_references.video01.environment'
                 or request.get('save_blend') is not True):
@@ -871,6 +898,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         scene['quality_gate'] = 'CHARACTER_METHOD_DIAGNOSTIC_NOT_PRODUCTION_ACCEPTANCE'
     if metric_r17:
         scene['quality_gate'] = 'S24_R17_RESEARCH_CONTEXT_GATE_OPEN_NOT_PRODUCTION_ACCEPTANCE'
+    if single_r18:
+        scene['quality_gate'] = 'S24_R18_SINGLE_CAMERA_CONTEXT_DIAGNOSTIC_NOT_PRODUCTION_ACCEPTANCE'
     if frame in request.get('s23_pose_diagnostic_frames', []):
         if request['stage'] != 'env_canary' or transition or shot_override is not None:
             raise RuntimeError('Static S23 optics diagnostics cannot replace production or transition frames')
@@ -915,7 +944,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         from car_references.video01 import tire_surface_r15, impact_dust_tail_r15
         s24_surface_before = {
             'tread': tire_surface_r15.verify_scene(scene, required=True),
-            'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+            'dust': (verify_s24_atmosphere(scene, required=True) if single_r18
+                     else impact_dust_tail_r15.verify_scene(scene, required=True)),
         }
     dirty_winding_before = None
     if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
@@ -987,6 +1017,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # Every calibrated/holdout frame requires its own actual reopen,
         # including a second ordinary S24 frame in the same chunk.
         snapshot_key += '__metric_camera_r17__f%06d' % frame
+    if single_r18:
+        snapshot_key += '__single_camera_r18__f%06d' % frame
     if frame in request.get('s07_uv_onset_diagnostic_frames', []):
         snapshot_key += '__uv_onset_r18__f%06d' % frame
     if request['save_blend'] and snapshot_key not in saved_keys:
@@ -1000,6 +1032,13 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         resource_prefix = resource_evidence / ('F%06d_' % frame + shot)
         resource_prefix.with_suffix('.before.json').write_text(json.dumps(packed_before, indent=2, allow_nan=False) + '\n')
         metric_r17_before = verify_metric_r17(scene, required=True) if metric_r17 else None
+        single_r18_before = verify_single_camera(scene, required=True) if single_r18 else None
+        s24_refinements_before = ({
+            'atmosphere': verify_s24_atmosphere(scene, required=True),
+            'other_debris': verify_other_debris(scene, required=True),
+        } if single_r18 else None)
+        if single_r18:
+            metadata['s24_single_camera_r18_before_save'] = single_r18_before
         if metric_r17:
             metadata['s24_metric_camera_r17_before_save'] = metric_r17_before
         before = state_signature(scene)
@@ -1038,10 +1077,32 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                 'native_visual_pass': False, 'source_motion_pass': False,
                 'whole_environment_pass': False,
             }
+        if single_r18:
+            single_r18_after = verify_single_camera(scene, required=True)
+            if single_r18_before != single_r18_after:
+                raise RuntimeError('Single S24 camera/hardware/ground/cash changed after actual native save/reopen')
+            metadata['s24_single_camera_r18_persistence'] = {
+                'actual_native_save_reopen_performed': True, 'snapshot_key': snapshot_key,
+                'before': single_r18_before, 'after': single_r18_after,
+                'original_context_numeric_FAIL_retained': True,
+                'new_context_visual_pass': False, 'motion_pass': False,
+            }
+            s24_refinements_after = {
+                'atmosphere': verify_s24_atmosphere(scene, required=True),
+                'other_debris': verify_other_debris(scene, required=True),
+            }
+            if s24_refinements_before != s24_refinements_after:
+                raise RuntimeError('S24 atmosphere/debris native proof changed after actual save/reopen')
+            metadata['s24_refinements_r19_persistence'] = {
+                'actual_native_save_reopen_performed': True, 'snapshot_key': snapshot_key,
+                'before': s24_refinements_before, 'after': s24_refinements_after,
+                'native_visual_pass': False, 'native_motion_pass': False,
+            }
         if s24_surface_before is not None:
             s24_surface_after = {
                 'tread': tire_surface_r15.verify_scene(scene, required=True),
-                'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+                'dust': (verify_s24_atmosphere(scene, required=True) if single_r18
+                         else impact_dust_tail_r15.verify_scene(scene, required=True)),
             }
             if s24_surface_before != s24_surface_after:
                 raise RuntimeError('Native S24 tread/dust changed after actual save/reopen')
@@ -1070,6 +1131,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if frame in request.get('s24_front_flight_diagnostic_frames', []):
             from car_references.infra.front_flight_diagnostic_r18 import verify_scene as verify_front_flight
             metadata['s24_front_flight_native_persistence'] = verify_front_flight(scene, frame, actual_save_reopen=True)
+        if frame in request.get('s24_front_bridge_diagnostic_frames', []):
+            from car_references.infra.front_bridge_diagnostic_r19 import verify_scene as verify_front_bridge
+            metadata['s24_front_bridge_native_persistence'] = verify_front_bridge(scene, frame, actual_save_reopen=True)
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:
@@ -1100,6 +1164,10 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         metadata['s24_front_flight_native_persistence'] = verify_front_flight(scene, frame, actual_save_reopen=False)
     if metric_r17 and not metadata.get('s24_metric_camera_r17_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Every R17 research frame requires its own actual packed/reopened scene')
+    if single_r18 and not metadata.get('s24_single_camera_r18_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Every single S24 camera diagnostic frame requires its own actual saved/reopened scene')
+    if single_r18 and not metadata.get('s24_refinements_r19_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Every S24 atmosphere/debris candidate requires its actual saved/reopened scene')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
         dirty_winding_after = verify_dirty_winding(scene, required=True)
         if dirty_winding_before != dirty_winding_after:
@@ -1112,7 +1180,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     if s24_surface_before is not None and 's24_surface_tail_persistence' not in metadata:
         s24_surface_after = {
             'tread': tire_surface_r15.verify_scene(scene, required=True),
-            'dust': impact_dust_tail_r15.verify_scene(scene, required=True),
+            'dust': (verify_s24_atmosphere(scene, required=True) if single_r18
+                     else impact_dust_tail_r15.verify_scene(scene, required=True)),
         }
         if s24_surface_before != s24_surface_after:
             raise RuntimeError('Native S24 tread/dust changed before beauty render')
