@@ -138,6 +138,74 @@ FAMILIES = {'push303': {'look': 'front',
               'floor_pixels': [[376, 592], [411, 583]],
               'reference_joint_fits': None}}
 
+# Source-visible trouser/ankle measurements, not a guessed ground contact.
+# The pelvis is hidden under the hoodie. Its inferred source range overlaps
+# the fixed-spine pose; the visible hem at435–436 is not a skeletal joint.
+AIRBORNE_LEG_VIEWS = {
+    286: {'hold':[286,287], 'observed_knees':[(236,441),(269,447)],
+          'solved_knee_pixels':[(239,438.5),(269,447)],
+          'ankle_pixels':[(237,458),(290,448)], 'branches':[(1,0),(0,1)]},
+    288: {'hold':[288,289], 'observed_knees':[(235,423),(268,429)],
+          'solved_knee_pixels':[(238.75,420.5),(268.25,428.5)],
+          'ankle_pixels':[(236,440),(289,430)], 'branches':[(1,0),(0,1)]},
+}
+# Two reusable authored shoe views in the same native character vocabulary.
+# These are unloaded airborne contours: no exterior sole point claims floor
+# support. Rigid foot axes and the77mm ankle link remain physical.
+_AIR_SHOES = {
+    0:'M-67 -23 Q-94 -21 -114 1 L-108 49 Q10 65 110 69 Q128 63 124 42 L122 10 Q119 -3 98 -9 Q72 -26 42 -23Z',
+    1:'M-61 -28 Q-61 3 -54 24 Q-48 42 -32 47 L89 41 Q120 32 128 8 L127 -39 Q120 -66 104 -73 L61 -77 Q7 -68 -39 -50Z',
+}
+
+
+def _fixed_ray_sphere(center,radius,pixel):
+    """Actual camera-ray / fixed-radius intersections, with no reach clamp."""
+    eye=tuple(m.eye);d=unit(sub(tuple(m.cast(*pixel,1)),eye));q=sub(center,eye)
+    along=sum(x*y for x,y in zip(q,d));side2=sum(x*x for x in q)-along*along
+    gap=radius*radius-side2
+    if gap<=0:raise ValueError(('source joint ray does not intersect fixed bone sphere',pixel,radius,gap))
+    delta=math.sqrt(gap)
+    return [add(eye,mul(d,t)) for t in (along-delta,along+delta)]
+
+
+def _airborne_legs(f,pose):
+    """A+B running-in-air view: fixed hips/spine and explicit free-leg depth."""
+    p=copy.deepcopy(pose);spec=AIRBORNE_LEG_VIEWS[286 if f<=287 else 288]
+    J=_solve_work(p);feet=[];knees=[];frames=[];evidence=[]
+    right=tuple(m.M[i][0] for i in range(3));camera_up=tuple(m.M[i][1] for i in range(3))
+    for i in range(2):
+        kb,ab=spec['branches'][i];H=J['hip'+str(i)]
+        K=_fixed_ray_sphere(H,.451,spec['solved_knee_pixels'][i])[kb]
+        A=_fixed_ray_sphere(K,.442,spec['ankle_pixels'][i])[ab]
+        up=unit(sub(K,A))
+        # Neutral unloaded ankle follows its shin. Toe directions are inferred
+        # from the visible side sole (front) and trailing plantar view (rear).
+        desired=mul(right,-1) if i==0 else add(mul(right,-.23),mul(camera_up,-.97))
+        forward=unit(sub(desired,mul(up,sum(x*y for x,y in zip(desired,up)))))
+        sole=sub(A,mul(up,.077));feet.append(sole);knees.append(K)
+        frames.append({'up':up,'forward':forward})
+        evidence.append({'leg':i,'source_knee_pixel':spec['observed_knees'][i],
+                         'solved_knee_pixel':spec['solved_knee_pixels'][i],
+                         'source_ankle_pixel':spec['ankle_pixels'][i],
+                         'knee_reference_residual_px':math.dist(spec['observed_knees'][i],spec['solved_knee_pixels'][i]),
+                         'source_joint_uncertainty_px':5,'depth_branches':[kb,ab],
+                         'optical_depths_m':[m.depth(V(H)),m.depth(V(K)),m.depth(V(A))],
+                         'rigid_foot_up':up,'rigid_foot_forward':forward,
+                         'floor_contact':False})
+    p['feet']=feet;p['knee_targets']=knees;p['foot_frames']=frames
+    p['foot_profile']='airborne_running_sole_views.v06';p['support_points']=[]
+    p['derived_from']=pose['template_id'];p['template_id']='broom.airborne_running_legs.v06'
+    p.setdefault('view_retarget',{})['airborne_legs']={
+        'source_hold':spec['hold'],'legs':evidence,'method':'fixed thigh/shin camera-ray spheres; no floor support; rigid neutral unloaded ankle',
+        'preserved_world_keys':['origin','hip','chest','head','grips','tool'],
+        'hidden_pelvis_inference':'source garment hem is not the skeletal root; fixed0.4709565m spine retained; inferred pelvis uncertainty is documented',
+        'old_two_downward_knees_withdrawn':True,'native_visual_status':'PENDING_GITHUB'}
+    p['view_retarget']['overhead_end_grip']['body_head_soles_unchanged']=False
+    p['view_retarget']['overhead_end_grip']['head_chest_hips_hands_tool_unchanged']=True
+    p['observation']+='; source airborne running legs with extended rear shin and unloaded rigid foot views; fixed spine/limbs, no planted-foot claim'
+    return p
+
+
 def _rule(f):
     return next((r for r in VIEW_RULES if r[0][0]<=f<=r[0][1]),None)
 
@@ -221,6 +289,9 @@ def _surface_pixel(name,xy):
 def _solve_work(p):
     axis=p.get('work_shoulder_axis')
     if axis is None:return solve_pose(p)
+    if abs(sum(x*x for x in axis)-1)>1e-6:raise ValueError('work shoulder orientation must preserve fixed girdle width')
+    center=p.get('work_shoulder_center',p['chest'])
+    elbow_hints=p.get('elbow_hints') or [(-.62,-.22,-1),(.62,-.22,-1)]
     # An independently turned shoulder girdle is a normal torso twist. The
     # original hip axes, leg chains, pelvis, soles and chest stay exact.
     base=copy.deepcopy(p)
@@ -228,9 +299,9 @@ def _solve_work(p):
     base['grips']=[add(add(p['chest'],mul(old_axis,(2*i-1)*.148)),(0,0,-.5)) for i in range(2)]
     J=solve_pose(base)
     for i in range(2):
-        A=add(p['chest'],mul(axis,(2*i-1)*.148));P=p['grips'][i]
+        A=add(center,mul(axis,(2*i-1)*.148));P=p['grips'][i]
         W=sub(P,mul(unit(sub(P,A)),.061))
-        E=solve_joint(A,W,.333,.318,p['elbow_hints'][i])
+        E=solve_joint(A,W,.333,.318,elbow_hints[i])
         for key,value in [('shoulder',A),('elbow',E),('wrist',W),('palm',P)]:J[key+str(i)]=value
     return J
 
@@ -256,6 +327,8 @@ def _retarget(f,pose):
         p['hand_modes'][0]='loose';_pole(p,'elbow',0,(80,503))
         p['head_tilt']=-.14
         p['observation']+='; source free sleeve descends behind car; free endpoint depth inferred'
+    elif kind=='overhead_away':
+        p=_airborne_legs(f,p)
     elif kind=='wheel_high_rear':
         palm,evidence=_surface_pixel('V4 cleanup control flywheel',(284,472))
         p['grips'][1]=palm;p['grips'][0]=list(V(p['chest'])+V((-.12,.10,-.52)))
@@ -293,6 +366,7 @@ def _retarget(f,pose):
     p['drawing_view']={'id':'work.v05.'+kind,'source_hold':list(rule[0]),'mouth':'closed_or_source_occluded',
                        'source_view':rule[2],'no_blink':True}
     p['expression']='calm'
+    if kind=='overhead_away':p['drawing_view']['airborne_foot_profiles']='airborne_running_sole_views.v06'
     return p
 
 
@@ -358,6 +432,27 @@ def _view_scope(spec,structure_module,previous_scope):
     kind=spec['id'].split('.')[-1];previous_face=ink.face;previous_profile=structure_module.prof
     previous_viseme=ink.viseme;previous_path=warehouse.p;previous_taper=warehouse.taper;shoe_count=0;neck_drawn=False
     neck_spec=spec.get('neck_before_collar')
+    air_feet=spec.get('airborne_foot_profiles')=='airborne_running_sole_views.v06'
+    previous_structure_path=structure_module.p
+    previous_structure_taper=structure_module.taper;previous_structure_el=structure_module.el
+    air_taper_calls=0
+    # Garment width is an authored loose-trouser view, not a scaled limb.
+    # The guides, bone lengths, world depths and upper-body paths stay exact.
+    trouser_radii={0:((81,78),(78,70)),1:((63,60),(59,49))}
+    def air_taper(a,b,ra,rb,c,*args,**kwargs):
+        nonlocal air_taper_calls
+        if air_feet and shoe_count<2 and c in (ink.K,'767577','676668'):
+            i=1 if shoe_count==0 else 0;segment=(air_taper_calls//2)%2;air_taper_calls+=1
+            outline=5 if c==ink.K else 0
+            scale=ra/((47 if segment==0 else 38)+outline)
+            wa,wb=trouser_radii[i][segment]
+            return previous_structure_taper(a,b,(wa+outline)*scale,(wb+outline)*scale,c,*args,**kwargs)
+        return previous_structure_taper(a,b,ra,rb,c,*args,**kwargs)
+    def air_el(x,y,rx,ry,c,*args,**kwargs):
+        if air_feet and shoe_count<2 and c in ('767577','676668'):
+            i=1 if shoe_count==0 else 0;scale=rx/37;xx,yy=(78,75) if i==0 else (60,55)
+            return previous_structure_el(x,y,xx*scale,yy*scale,c,*args,**kwargs)
+        return previous_structure_el(x,y,rx,ry,c,*args,**kwargs)
     def neck_path():
         nonlocal neck_drawn
         neck_drawn=True;ch,hd=map(V,neck_spec);a=m.screen(ch+structure.Z*.061);b=m.screen(hd-structure.Z*.068)
@@ -373,6 +468,12 @@ def _view_scope(spec,structure_module,previous_scope):
     def path(d,*args,**kwargs):
         nonlocal shoe_count
         if neck_spec and not neck_drawn and d.startswith('M-95 -5 L-100 '):neck_path()
+        if air_feet:
+            if d==_SHOE_LINES:return
+            if d==_SHOE:
+                index=1 if shoe_count==0 else 0;shoe_count+=1
+                ink.p(_AIR_SHOES[index],'e8e6dd',8);return
+            return previous_structure_path(d,*args,**kwargs)
         if kind not in ('kneel_rear','kneel_rear_threequarter') or d not in (_SHOE,_SHOE_LINES):
             return previous_path(d,*args,**kwargs)
         if d==_SHOE_LINES:return
@@ -393,9 +494,11 @@ def _view_scope(spec,structure_module,previous_scope):
         ink.viseme='closed';ink.face=lambda *a,**k:_head(kind)
         structure_module.prof=lambda *a,**k:_head(kind)
         warehouse.p=path;warehouse.taper=taper
+        if air_feet:
+            structure_module.p=path;structure_module.taper=air_taper;structure_module.el=air_el
         yield
     finally:
-        ink.face=previous_face;structure_module.prof=previous_profile;ink.viseme=previous_viseme;warehouse.p=previous_path;warehouse.taper=previous_taper
+        ink.face=previous_face;structure_module.prof=previous_profile;ink.viseme=previous_viseme;warehouse.p=previous_path;warehouse.taper=previous_taper;structure_module.p=previous_structure_path;structure_module.taper=previous_structure_taper;structure_module.el=previous_structure_el
 
 
 def _push(f,notes,original_library):

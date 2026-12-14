@@ -453,10 +453,14 @@ def bind_endgrip_broom(pose, grip, socket, loaded, second_grip=None, *, visible=
     if second_grip is not None:
         result['grips'][second_grip]=add(grip,mul(axis,.08))
         if visible:result['contact_hands'].append(second_grip)
-    result['tool']={'top':tuple(grip),'socket':tuple(socket),'brush':add(socket,mul(axis,.275)),
+    result['tool']={'top':tuple(grip),'socket':tuple(socket),'brush':add(socket,mul(axis,.435)),
                     'profile':'house_overhead_broom.endgrip.v04','shaft_length_m':shaft,
-                    'head_width_m':.40,'rail_height_m':.055,'bristle_height_m':.22,
-                    'head_depth_m':.075,'visible':bool(visible),'loaded_hand':loaded,
+                    'head_width_m':.32,'rail_height_m':.055,'bristle_height_m':.045,
+                    'head_face_height_m':.35,'head_depth_m':.06,
+                    'head_appearance_profile':'house_overhead_broom.backed_flat_brush.v06',
+                    'head_mount_rotation_degrees':(2.3,12.5,-2.),
+                    'head_mount_neck_m':.12,'head_anchor_fraction':.10,
+                    'visible':bool(visible),'loaded_hand':loaded,
                     'second_grip_spacing_m':.08 if second_grip is not None else None}
     return result
 

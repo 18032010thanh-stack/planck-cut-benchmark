@@ -1,0 +1,134 @@
+{
+  "status": "PHYSICAL_GEOMETRY_SCOPE_PASS_NATIVE_VISUAL_REQUIRED",
+  "base_source_commit": "de8449d45dd91110f2c6632a7afd02817a6923cb",
+  "base_tree": "b64a60aee75b3e520b8ec7e9f8f72994fc3e8814",
+  "scene": "S12",
+  "native_scope": [
+    284,
+    286,
+    288,
+    290
+  ],
+  "full_affected_head_interval": [
+    284,
+    292
+  ],
+  "airborne_actor_interval": [
+    286,
+    289
+  ],
+  "problem": "Old brush head was physically obscured by beam/conduit at286/288; density alone did not solve visibility. Airborne lower legs and white-shoe views also differed from source.",
+  "method": "One physically backed flat brush with dark working face and gray rear, constant dimensions/mount/materials. Source-hidden grip depths and one shared strict shoulder-girdle view are inferred for286–289. New native2D airborne leg/foot view preserves fixed anatomy and upper-body anchors.",
+  "no_master_export": true,
+  "no_local_render_or_blend_save": true,
+  "proof_pins": {
+    "head_freeze": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_visual/overhead_head_measure/FROZEN/BACKED_HEAD_FROZEN.json",
+      "sha256": "fc78dd23d6bb18a9ee69605c73f1fd7221afbc66cffcb586e2a9468150a87613"
+    },
+    "head_rays": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_visual/overhead_head_measure/BACKED_HEAD_CANDIDATE_RAYS.json",
+      "sha256": "e0f6bc5286d90277a9682b27e80c63e8324bc2d27fa44ffe383d9c2dac151d37"
+    },
+    "air_freeze": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_motion/s12_airborne_legs/FROZEN_AIRBORNE4/FREEZE_RECEIPT.json",
+      "sha256": "a0f215407dda32647dfe39412a8eae0fea6a2db72c83726d25427d66d34781c1"
+    },
+    "air_geometry": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_motion/s12_airborne_legs/FROZEN_AIRBORNE4/GEOMETRY_PREFLIGHT.json",
+      "sha256": "82ae312e46f79615093d68990b67652815f65a75252b70ee8cd946de6d00b6fc"
+    },
+    "air_native_vectors": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_motion/s12_airborne_legs/FROZEN_AIRBORNE4/NATIVE_VECTOR_PREFLIGHT.json",
+      "sha256": "ffbe2a342f2c319afd45412944de65bd73997f2c2c6c99562c051efdfb47e6fd"
+    },
+    "air_source_measurements": {
+      "path": "/workspace/scratch/68bf490aa6ef/analysis_motion/s12_airborne_legs/FROZEN_AIRBORNE4/SOURCE_MEASUREMENTS.json",
+      "sha256": "39e2962c3c32e78ac730effb88ef60a598ee19d0b7cf7e06a7be80b6d230d38d"
+    }
+  },
+  "physical_evidence": {
+    "head_positions": 9,
+    "structural_collisions": 0,
+    "structural_occlusion_samples": 0,
+    "remaining_thin_foliage_occlusion": "6.91% at286/287,6.85% at288. Original hide cut289 retained; genuine environment depth, not masks.",
+    "strict_scene_positions": 73,
+    "wrapper_outside_scope_exact_positions": 69,
+    "airborne_body_core_preserved_positions": 4,
+    "native_vector_traces": 26,
+    "head_hem_ray_probes": 158,
+    "body_self_occlusions": 0,
+    "fixed_shaft_m": 1.58,
+    "fixed_upper_forearm_palm_m": [
+      0.333,
+      0.318,
+      0.061
+    ]
+  },
+  "frozen_actor_files": {
+    "stage/warehouse.py": "1e32cc4ca0e7f8f37e00690e1b028fd54c29ec1ec2ae573837e40d4ade0a4f66",
+    "motion_master/action_templates.py": "f2e3a041b6a4fbe218ecdbdce338dc48dcacfec651615a6d8baaacd48f794606",
+    "motion_master/reference_contracts.json": "2fde948ef3cf6aad233bb17d2c7ab80e114340d8175127a51a8356d7445ae01e",
+    "stage/work_views.py": "ae6a3492685ef0c00c0f5d4f213d8948cf17d96222ccde6a7e6d8d5685cdcc17"
+  },
+  "unchanged": "All other files are exact committed bytes from parent de8449d4. R6V build/render and grounded-debris hook remain unchanged. No unfinished front-drum/helper or late-contact module is included.",
+  "source_inference": {
+    "head": "One flat backed brush with physical pale gray rear and dark bristle working face, not a measured original 3D asset. Same profile, materials and mount rotation all9positions.",
+    "girdle": "Same hidden shoulder view axis140degrees and60mm camera-horizontal forward protraction for286–289. Chest, hips, head and roots unchanged. Not a measured original3D shoulder pose.",
+    "depth": "286 absolute−.29m vsold+.06,288absolute−.45m vsold−.05. Source palm pixels held;288 shaft attachment corrected from188,314to193.5,313±2px.",
+    "external_brush_load": "No ceiling or vine load/contact claim; unproven."
+  },
+  "preserved": "Camera, environment, props other than this brush head, original holds, head/chest/hip/root anchors and fixed bone/tool lengths. Existing tool hide cut293 remains.",
+  "native_gate": [
+    "Head bbox, dark/pale face, real structural visibility and physical shaft/fist grasp.",
+    "Airborne shoe/knee posture and unchanged torso/head, no new arm/body self-occlusion.",
+    "Held families and existing environment contact/occlusion."
+  ],
+  "limitations": [
+    "Gray/dark face appearance under actual lighting is untested.",
+    "Largest measured silhouette residual4.88px at284right edge; originalblur/edge uncertainty2–3px.",
+    "Native four-frame gate must check arms, wrists, body overlap and head identity with shoulder calibration, plus airborne leg candidate from motion wrapper.",
+    "Source-relative overall similarity and final sequence acceptance remain unproven.",
+    "Local geometry and vector checks are not image acceptance. No final Master export or whole-film similarity score.",
+    "Wrapper unchanged69 proof compares exact same calibrated upstream; full combined changes affect head284–292 and actor286–289 only."
+  ],
+  "producer_inputs": {
+    ".github/workflows/pip-master.yml": "8beb77aff29315beff6714e7d3351af25e57da48be8741e4f03aa62c6856b812",
+    "MANIFEST.json": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+    "action.py": "7e034dba4b84c4ae5b37a9478804dcafc794fcbfda7e36106f1eff8252339f1e",
+    "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+    "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+    "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "motion_master/action_templates.py": "f2e3a041b6a4fbe218ecdbdce338dc48dcacfec651615a6d8baaacd48f794606",
+    "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+    "motion_master/library.json": "6a16d41b35513e47054c1ce23220ff093a97deff0fa3474fa7e4e937671167ce",
+    "motion_master/library_v02.json": "2ab80c1cca8a1387196b592b0c085255bd9c5d684a489638692b6ffb59621670",
+    "motion_master/reference_contracts.json": "2fde948ef3cf6aad233bb17d2c7ab80e114340d8175127a51a8356d7445ae01e",
+    "motion_master/solve.py": "e4ad3f8f53de951e8a1ba40f53a1898cd91b1fefda4ae182b54c217b900468c2",
+    "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+    "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+    "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+    "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+    "production/environment_s12_debris_contact.py": "3a7987731a9b1877eed9a142d6427aefe1f651e27854706d54370ed79c6265bb",
+    "production/environment_s12_flywheel.py": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+    "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0",
+    "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+    "production/plan.py": "370016abec501deed505fa6095112be49fd42624e75f4169ed81bf6d16d16fd1",
+    "production/render.py": "f7773552587b4d593e7d456e909f079a31dac4003612ad2407550fb9ccd62af0",
+    "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+    "production/reviews/R6V_S12_GROUNDED_SHEETS.json": "365bbc4f4eab7dc2fb748e4ff1309463b0d97fc197cfb6b3de196fe0e028a347",
+    "stage/build.py": "4ad77e030052ebe50dc5ad7fbdcf29874366ba094b0bf8b02f354e885de6484a",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+    "stage/provenance.py": "081a94741e1632f468e3498b066d3f8932d0b05b31b9312f3d7e526e511a56d1",
+    "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+    "stage/warehouse.py": "1e32cc4ca0e7f8f37e00690e1b028fd54c29ec1ec2ae573837e40d4ade0a4f66",
+    "stage/work_views.py": "ae6a3492685ef0c00c0f5d4f213d8948cf17d96222ccde6a7e6d8d5685cdcc17",
+    "test.py": "d5bc6b3ca4ba27a397ad5333d1fb01963fb79fbd2a5b1535089e57f4830d54cc"
+  },
+  "final_release": "OPEN",
+  "A1": null,
+  "A2": null,
+  "A3": null
+}

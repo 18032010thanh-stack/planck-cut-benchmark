@@ -115,37 +115,80 @@ def broom_head(f,t):
  tips=[m.screen(V(row['tip'])) for row in evidence]
  return {'profile':'house_sweep_broom.brush_view.v03','rail_yaw_rad':yaw,'rail_endpoints_540x960':[list(m.screen(railcenter-along*width/2)),list(m.screen(railcenter+along*width/2))],'socket':v(socket),'brush_anchor':v(brush),'bundle_count':len(evidence),'max_compression_m':max(row['compression_m'] for row in evidence),'max_fiber_length_error_m':max(row['two_segment_length_error_m'] for row in evidence),'tip_screen_bounds':[list(map(min,zip(*tips))),list(map(max,zip(*tips)))],'fiber_contacts':evidence,'actual_anchor_tip':next(row['tip'] for row in evidence if row['anchor_fiber']),'actual_anchor_surface':next(row['surface'] for row in evidence if row['anchor_fiber']),'status':'GEOMETRY_ONLY_NATIVE_FIBER_APPEARANCE_PENDING'}
 def overhead_broom_head(f,t):
- """One rigid head orientation; fixed rail and separate native bristle mesh."""
- socket=V(t['socket']);axis=(socket-V(t['top'])).normalized()
- across=V(t['head_cross_axis']);depthaxis=axis.cross(across).normalized()
- rotation=Matrix((across,depthaxis,axis)).transposed()
- width=t['head_width_m'];height=t['bristle_height_m'];railheight=t['rail_height_m']
- railcenter=socket+axis*railheight*.5
- rail=prop(f,'overhead broom wood rail',railcenter,railcenter,0,(.19,.13,.075),(width,t['head_depth_m'],railheight))
- rail.rotation_euler=rotation.to_euler()
- bevel=rail.modifiers.new('wood rail edge radius','BEVEL');bevel.width=.006;bevel.segments=2
+ """One physically backed flat brush, with a dark working face and gray rear.
+
+ The source-visible front/back appearance is produced by actual face normals,
+ never by frame-switched colors. The fixed head size and mounting transform are
+ A+B construction inference; the shaft, palm contacts and source holds remain
+ owned by the action binding. No environment depth bypass or source pixels.
+ """
+ from mathutils import Euler
+ socket=V(t['socket']);shaft_axis=(socket-V(t['top'])).normalized()
+ across=V(t['head_cross_axis']);depth_axis=shaft_axis.cross(across).normalized()
+ base_rotation=Matrix((across,depth_axis,shaft_axis)).transposed()
+ angles=t['head_mount_rotation_degrees']
+ rotation=base_rotation@Euler(tuple(math.radians(a) for a in angles),'XYZ').to_matrix()
+ head_across,head_depth,head_up=[rotation.col[i].copy() for i in range(3)]
+ width=t['head_width_m'];height=t['head_face_height_m'];depth=t['head_depth_m']
+ origin=socket+shaft_axis*t['head_mount_neck_m']
+ low=-height*t['head_anchor_fraction'];high=low+height;backing_thickness=.014
+ # A small real mount joins the fixed shaft socket to the rear of the panel.
+ mount=origin+head_depth*(-depth*.5+backing_thickness)
+ prop(f,'overhead brush angled mount',socket,mount,.012,(.035,.030,.024))
+ center=origin+head_up*((low+high)*.5)+head_depth*(-depth*.5+backing_thickness*.5)
+ board=prop(f,'overhead broom backed panel',center,center,0,(.13,.125,.11),(width,backing_thickness,height))
+ board.rotation_euler=rotation.to_euler()
+ palette=[mat('Stage backed brush weathered gray rear',(.13,.125,.11)),
+          mat('Stage backed brush dark working face',(.018,.013,.009)),
+          mat('Stage backed brush worn edge',(.045,.032,.021))]
+ board.data.materials.clear()
+ for material in palette:
+  node=material.node_tree.nodes.get('Principled BSDF');node.inputs['Roughness'].default_value=.92
+  if 'Specular IOR Level' in node.inputs:node.inputs['Specular IOR Level'].default_value=.15
+  board.data.materials.append(material)
+ for polygon in board.data.polygons:
+  polygon.material_index=0 if polygon.normal.y<-.5 else 1 if polygon.normal.y>.5 else 2
+ bevel=board.modifiers.new('worn backing corners','BEVEL');bevel.width=.003;bevel.segments=2
+ # Short, dense fiber bundles grow from the backing's actual working surface.
+ # The physical opaque backing closes gaps; no painted or camera-plane mask.
  vertices=[];faces=[];materials=[];tips=[]
- for row in range(3):
-  for col in range(23):
-   u=(col-11)/22*width*.90;vrow=(row-1)*.022
-   start=socket+across*u+depthaxis*vrow+axis*(railheight-.006)
-   tip=socket+across*(u*1.04)+depthaxis*(vrow*1.05)+axis*(railheight+height-.004*(1+(col*7+row*5)%4))
-   direction=(tip-start).normalized();a=across-direction*across.dot(direction);a.normalize();b=direction.cross(a).normalized()
-   radius=.0052+(col%3)*.0005;first=len(vertices)
+ for row in range(21):
+  for col in range(19):
+   x=((col-9)/18+(0.18 if row%2 else -.18)/18)*width*.90
+   z=low+height*(.05+.90*row/20)
+   start=origin+head_across*x+head_up*z+head_depth*(-depth*.5+backing_thickness-.001)
+   tip=start+head_depth*(t['bristle_height_m']-.002*((col*7+row*5)%3))
+   tip+=head_across*((col%3-1)*.001)+head_up*((row%3-1)*.001)
+   direction=(tip-start).normalized();a=head_across-direction*head_across.dot(direction);a.normalize();b=direction.cross(a).normalized()
+   radius=.006+(col%3)*.0005;first=len(vertices)
    for point,r in ((start,radius*.82),(tip,radius)):
     for k in range(5):vertices.append(tuple(point+(a*cos(k*tau/5)+b*sin(k*tau/5))*r))
    faces.append(tuple(first+i for i in reversed(range(5))));materials.append((row+col)%3)
    faces.append(tuple(first+5+i for i in range(5)));materials.append((row+col)%3)
    for k in range(5):faces.append((first+k,first+(k+1)%5,first+5+(k+1)%5,first+5+k));materials.append((row+col)%3)
    tips.append(tip)
- mesh=bpy.data.meshes.new('overhead broom separate rigid bristles');mesh.from_pydata(vertices,[],faces);mesh.update()
+ mesh=bpy.data.meshes.new('backed flat brush physical bristle bundles');mesh.from_pydata(vertices,[],faces);mesh.update()
  ob=bpy.data.objects.new('Astra.%04d.overhead broom bristles'%f,mesh);m.scene.collection.objects.link(ob)
- for k,color in enumerate(((.042,.027,.015),(.055,.035,.020),(.068,.044,.025))):
-  material=mat('Stage overhead broom fiber '+str(k),color);material.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.94;mesh.materials.append(material)
+ for k,color in enumerate(((.014,.010,.006),(.018,.013,.008),(.023,.017,.011))):
+  material=mat('Stage backed brush dark fiber '+str(k),color);node=material.node_tree.nodes.get('Principled BSDF');node.inputs['Roughness'].default_value=.96
+  if 'Specular IOR Level' in node.inputs:node.inputs['Specular IOR Level'].default_value=.1
+  mesh.materials.append(material)
  for polygon,index in zip(mesh.polygons,materials):polygon.material_index=index
  m.held(ob,f)
+ # This is an actual point on the new head. External load remains unproved.
+ t['brush']=v(max(tips,key=lambda point:head_up.dot(point-origin)))
  pixels=[m.screen(p) for p in tips]
- return {'profile':t['profile'],'fixed_shaft_length_m':t['shaft_length_m'],'rail_endpoints_540x960':[list(m.screen(railcenter-across*width/2)),list(m.screen(railcenter+across*width/2))],'rigid_head_axes':[v(across),v(depthaxis),v(axis)],'fiber_count':len(tips),'tip_screen_bounds':[list(map(min,zip(*pixels))),list(map(max,zip(*pixels)))],'physical_environment_contact':'UNPROVEN; no ceiling/vine load asserted','status':'GEOMETRY_ONLY_NATIVE_APPEARANCE_PENDING'}
+ return {'profile':t['profile'],'head_appearance_profile':t['head_appearance_profile'],
+  'head_dimensions_m':[width,height,depth],'fiber_length_m':t['bristle_height_m'],
+  'fixed_shaft_length_m':t['shaft_length_m'],'rigid_head_axes':[v(head_across),v(head_depth),v(head_up)],
+  'head_mount_neck_m':t['head_mount_neck_m'],'head_mount_origin':v(origin),
+  'head_mount_rotation_degrees':list(angles),'fiber_count':len(tips),
+  'front_back_materials':'physical dark bristle face + weathered gray backing rear; no per-frame color switch',
+  'tip_screen_bounds':[list(map(min,zip(*pixels))),list(map(max,zip(*pixels)))],
+  'actual_brush_top_world':list(t['brush']),
+  'physical_environment_contact':'UNPROVEN; no ceiling/vine load asserted',
+  'status':'GEOMETRY_ONLY_NATIVE_APPEARANCE_PENDING'}
+
 def draw_broom(f,pose):
  t=pose['tool'];top=V(t['top']);brush=V(t['brush'])
  if t.get('profile')=='house_overhead_broom.endgrip.v04':
@@ -690,6 +733,10 @@ def tools(f,notes):
  if unresolved:notes[-1]['unresolved_physical_target']=unresolved
 def reference_overhead_broom(pose,spec):
  """Measured endpoint/limb retarget; same body and actual support anchors."""
+ if spec.get('shoulder_girdle'):
+  pose=dict(pose);girdle=spec['shoulder_girdle']
+  pose['work_shoulder_axis']=tuple(girdle['axis'])
+  pose['work_shoulder_center']=tuple(V(pose['chest'])+V(girdle['offset_m']))
  loaded=spec['loaded_hand'];depth=m.depth(V(pose['grips'][loaded]))+spec.get('grip_depth_offset_m',0)
  grip=m.cast(*spec['grip_xy'],depth);socket_xy=spec['socket_xy'];ray=m.cast(*socket_xy,1)-m.eye
  socket=V(fixed_segment_end_on_ray(tuple(grip),tuple(m.eye),tuple(ray),1.58,spec['depth_branch']))

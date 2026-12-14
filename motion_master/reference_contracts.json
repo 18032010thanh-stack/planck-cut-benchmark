@@ -2097,7 +2097,7 @@
           "loaded_hand": 0,
           "second_hand": 1,
           "depth_branch": 0,
-          "grip_depth_offset_m": 0.06,
+          "grip_depth_offset_m": -0.29,
           "elbows": {
             "0": [
               251,
@@ -2112,7 +2112,22 @@
           "tool_visible": true,
           "visibility_evidence": "Source shaft ends at visible loaded hand; brush/socket above it. No handle below the grip.",
           "source_measurement": "Full original284\u2013293 and source-grid measurements at540x960; palm/socket\u00b13px, elbow centerline\u00b15px. Hidden depth inferred within fixed limb feasibility and existing beam/roof clearance.",
-          "shaft_scale_inference": "One fixed1.58m shaft replaces the old unsupported1.8m nominal guess. Observed end-to-socket rays and human scale bound the fit; existing room mesh clearance rejects the old288 intersection. This is physical inference, not a measured3D source length."
+          "shaft_scale_inference": "One fixed1.58m shaft replaces the old unsupported1.8m nominal guess. Observed end-to-socket rays and human scale bound the fit; existing room mesh clearance rejects the old288 intersection. This is physical inference, not a measured3D source length.",
+          "shoulder_girdle": {
+            "axis": [
+              -0.766044443118978,
+              0.6427876096865394,
+              0.0
+            ],
+            "offset_m": [
+              -0.001841202,
+              -0.059971743,
+              0.0
+            ],
+            "width_m": 0.296,
+            "inference": "Same held upperbody calibration286\u2013289: fixedchest/root/hips;60mm forward scapularprotraction, zeroelevation, sourcehidden shoulderaxis inferred; strict333/318/61mm arms, measuredelbowtargets retained."
+          },
+          "visibility_revision": "Actual native head was behindbeam/conduit. Sourcepalm pixels stayfixed; physicaldepth rebinds with fixed1.58mshaft. Source288 shaft-emergence traced at193.5,313\u00b12px; old188,314 wasbrushbody ratherthan shaftattachment. No environmentdepthoverride."
         },
         "candidate_template_id": "broom.overhead_airborne_endgrip.v04"
       },
@@ -2197,13 +2212,13 @@
             377
           ],
           "socket_xy": [
-            188,
-            314
+            193.5,
+            313
           ],
           "loaded_hand": 0,
           "second_hand": 1,
           "depth_branch": 0,
-          "grip_depth_offset_m": -0.05,
+          "grip_depth_offset_m": -0.45,
           "elbows": {
             "0": [
               250,
@@ -2218,7 +2233,22 @@
           "tool_visible": true,
           "visibility_evidence": "Source shaft ends at visible loaded hand; brush/socket above it. No handle below the grip.",
           "source_measurement": "Full original284\u2013293 and source-grid measurements at540x960; palm/socket\u00b13px, elbow centerline\u00b15px. Hidden depth inferred within fixed limb feasibility and existing beam/roof clearance.",
-          "shaft_scale_inference": "One fixed1.58m shaft replaces the old unsupported1.8m nominal guess. Observed end-to-socket rays and human scale bound the fit; existing room mesh clearance rejects the old288 intersection. This is physical inference, not a measured3D source length."
+          "shaft_scale_inference": "One fixed1.58m shaft replaces the old unsupported1.8m nominal guess. Observed end-to-socket rays and human scale bound the fit; existing room mesh clearance rejects the old288 intersection. This is physical inference, not a measured3D source length.",
+          "shoulder_girdle": {
+            "axis": [
+              -0.766044443118978,
+              0.6427876096865394,
+              0.0
+            ],
+            "offset_m": [
+              -0.001841202,
+              -0.059971743,
+              0.0
+            ],
+            "width_m": 0.296,
+            "inference": "Same held upperbody calibration286\u2013289: fixedchest/root/hips;60mm forward scapularprotraction, zeroelevation, sourcehidden shoulderaxis inferred; strict333/318/61mm arms, measuredelbowtargets retained."
+          },
+          "visibility_revision": "Actual native head was behindbeam/conduit. Sourcepalm pixels stayfixed; physicaldepth rebinds with fixed1.58mshaft. Source288 shaft-emergence traced at193.5,313\u00b12px; old188,314 wasbrushbody ratherthan shaftattachment. No environmentdepthoverride."
         },
         "candidate_template_id": "broom.overhead_airborne_endgrip.v04"
       },
