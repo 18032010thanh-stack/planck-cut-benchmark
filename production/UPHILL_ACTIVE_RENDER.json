@@ -1,0 +1,50 @@
+{
+  "updated_utc": "2026-12-14 10:57:30 UTC",
+  "status": "RENDERS_ACTIVE_ACTUAL_REVISED_FILM_REVIEW_PENDING",
+  "baseline": {
+    "source_commit": "737e1aab3d330730a2f4befe2941b16c7b578d56",
+    "run_id": 49259545758,
+    "request_sha256": "612b190d28de68ece8689a46b3c141fdc99dfbe3e05f27ec764ddc6e998bc04b",
+    "jobs": {
+      "completed:success": 4,
+      "in_progress:pending": 5,
+      "queued:pending": 11
+    }
+  },
+  "repair": {
+    "source_commit": "ec36c0c8cd488d005c3b8355eceb5ebdd98eeb96",
+    "run_id": 49269992389,
+    "request_sha256": "06b4cf4309fafa122ec0a5d38eb2d7dda25537d795ca16eb701d6a93a4ef6617",
+    "outputs": 197,
+    "native_renders": 156,
+    "retained": 257,
+    "archive_worker": "camera-repair-19",
+    "jobs": {
+      "in_progress:pending": 1,
+      "queued:pending": 19
+    }
+  },
+  "bound_proof": "production/camera_replacement/final/CAMERA_REPLACEMENT_PROOF.json",
+  "proof_sha256": "414ca771be87c54ee9cd863e55fbbcf163576b2888e3114b8fed3fc2028b4614",
+  "next": "Select exact successful artifacts from both runs, commit READY selections to trigger declared-repair assembly, review the whole actual movie once and fix concrete defects, freeze ENVIRONMENT_MASTER. Then complete Dream599 and boundedMaster before Uphillactorintegration.",
+  "audio": {
+    "artifact_id": 16727563315,
+    "mix_sha256": "f175601761d181c6555d79a7ae739d6163926a0c0adadad7b1faa678baf4883c",
+    "auditioned": false
+  },
+  "dream": {
+    "branch": "pip-dream-house-master-20261214",
+    "pending_package": "production/pending_s12/dream_completion_pending_package.zip",
+    "pending_outputs": 29,
+    "bound_outputs": 570,
+    "first_native_canaries": [
+      281,
+      303,
+      312,
+      320
+    ]
+  },
+  "visual_pass": false,
+  "environment_frozen": false,
+  "actors_integrated": false
+}
