@@ -10,7 +10,7 @@ from car_references.qa.companion_buyer_r03.audit_libraries import sampled_subpat
 
 FILES=('two_link_ik_r04.py','owner_seated_r03.py','seated_panel_recipe_r04.py',
        'S16_PANEL_RECIPE_EVIDENCE_R04.json','seated_panel_articulation_r04.py',
-       'native_candidate.py','production_r03.py','method_canary.py')
+       'native_candidate.py','production_r03.py','method_canary.py','rigid_wrist_cloth_r04.py')
 BASELINE='1f52d7a364de2bcef71f644408534442ede4300b'
 
 
@@ -42,7 +42,13 @@ def audit():
             assert len(paths)==1 and paths[0][0]==paths[0][-1] and not strict_crossings(paths[0])
             fills+=1
     config=spec['articulated_panel_contact']
-    assert len(config['required_surface_samples_canvas'])==10
+    assert set(config['required_surface_samples_canvas'])=={'thumb_pad','index_pad','middle_pad','ring_pad','little_pad','palm','palm_outer'}
+    assert config['virtual_joint_targets_canvas']=={'wrist':[269.,535.]}
+    assert config['virtual_wrist_target_is_surface_contact_claim'] is False
+    assert config['noncontact_rigid_wrist_cloth_shapes']==['S16 narrow cuff at panel palm']
+    assert config['maximum_noncontact_wrist_cloth_displacement_canvas']==28.
+    cuff=next(r for r in rows if r['name']=='S16 narrow cuff at panel palm')
+    assert cuff['layer']==32 and cuff['outline_width']==0 and not cuff['stroke']
     groups={r['group'] for r in rows}
     assert {config[k] for k in ('upper_arm_group','forearm_group','hand_group')}<=groups
     assert config['surface']==spec['native_plane_contacts'][0]['surface']
@@ -106,6 +112,31 @@ def audit():
     assert av['native_inversion_guard_retained'] and av['no_nearest_point_fallback'] and not av['native_actual_BMesh_or_final_visual_pass']
     legacy=json.loads(Path(__file__).with_name('AV_NEAREST_MAPPING_FAILURE_REPRO.json').read_text())
     assert sum(f['nearest_mapping']['inverted'] for f in legacy['fill_probes'])>0
+    ax=json.loads(Path(__file__).with_name('AX_NATIVE_FAILURE_AND_CUFF_CLASSIFICATION.json').read_text())
+    semantic=json.loads(Path(__file__).with_name('POST_AX_CUFF_SEMANTIC_RECOVERY.json').read_text())
+    classification=ax['independent_locked_geometry_classification']
+    assert ax['archive_sha_size_crc_verified'] and ax['PNG_count']==0 and ax['scene_count']==0
+    assert classification['same_exact_actual_ray_hits_locked_GLb'] is False
+    assert classification['distance_to_cuff_edge_canvas_px']<.004
+    assert classification['distance_to_palm_fill_canvas_px']>2.4
+    assert classification['edge_miss_count']==12
+    assert all(r['normal_ray_hit']for r in classification['edge_endpoints'])
+    assert set(semantic['required_pressure_contacts'])==set(config['required_surface_samples_canvas'])
+    cloth=semantic['selected_rigid_wrist_cloth_probe']
+    assert cloth['sample_count']==2958 and cloth['occluded_or_inside_samples']==0
+    assert cloth['nearest_signed_gap_range_m'][0]>0 and cloth['maximum_source_canvas_deviation']<28.
+    assert semantic['rejected_forearm_plane_continuation_probe']['occluded_or_inside_samples']>0
+    assert semantic['native_BMesh_executed'] is False and semantic['native_contact_pass'] is False
+    prior_ns={}
+    prior=subprocess.check_output(['git','show','4e7e4f29cb5e6425ae7e9bbb6fbe10801a7e0854:car_references/characters/seated_panel_recipe_r04.py'],cwd=root,text=True)
+    exec(compile(prior,'AX_native_recipe','exec'),prior_ns)
+    unchanged=('target_origin_car_local_m','target_basis_car_local','normal_clearance_m',
+        'maximum_local_hand_surface_deformation_m','minimum_required_normal_clearance_m',
+        'maximum_required_normal_clearance_m','maximum_hand_axis_length_fraction_change',
+        'maximum_curve_edge_length_m','minimum_evaluated_hand_normal_clearance_m',
+        'maximum_evaluated_hand_normal_clearance_m','conformed_layer_spacing_m','conformed_ink_offset_m')
+    assert all(RECIPE[k]==prior_ns['RECIPE'][k]for k in unchanged)
+    assert RECIPE['pressure_contact_pad_count']==7 and RECIPE['cuff_surface_contact_claimed'] is False
     from car_references.characters.method_canary import ALLOWED_FRAMES,S24_METHOD_FRAMES
     assert ALLOWED_FRAMES=={116,309,534,546,558,573,576,622}
     assert S24_METHOD_FRAMES=={534,546,558,573,576,622}
@@ -114,6 +145,12 @@ def audit():
         'source_shapes':len(rows),'sampled_closed_fills':fills,'sampled_self_crossings':0,
         'protected_prior_native_source_shapes':protected,'source_palette_and_placement_unchanged':True,
         'required_contact_samples':list(config['required_surface_samples_canvas']),
+        'virtual_wrist_joint_not_counted_as_contact':True,'rigid_cloth_not_counted_as_contact':True,
+        'post_AX_cuff_sample_count_pure':cloth['sample_count'],
+        'post_AX_cuff_occluded_or_inside_samples_pure':cloth['occluded_or_inside_samples'],
+        'post_AX_cuff_source_deviation_max_canvas':cloth['maximum_source_canvas_deviation'],
+        'post_AX_target_patch_and_true_skin_bounds_unchanged':True,
+        'post_AX_exact_failed_cuff_ray_reproduced_in_locked_geometry':True,
         'inverse_kinematics_identity_reachable_tangent_and_failure_checks':8,
         'pure_locked_geometry_two_link_solution':rerun,'recipe_basis_orthonormal_error':orth,
         'recipe_basis_determinant':determinant,'source_curve_local_conformance_max_m':current['maximum_local_deformation_m'],
@@ -123,7 +160,7 @@ def audit():
         'post_AV_required_camera_rays_passed_pure':10,'post_AV_full_source_normal_rays_passed_pure':3276,
         'post_AV_filled_triangles_checked_pure':sum(f['triangles'] for f in probe_av['fill_probes']),
         'post_AV_inverted_fill_triangles_pure':0,'post_AV_native_inversion_guard_retained':True,
-        'geometry_evidence_scope':'PostAV:3276source fill/curve/ink-margin normal rays,3748independent fill triangles,10required camera rays. Historical postASnearest witnesses retained separately. Native evaluated BMesh and beauty remain unproved.',
+        'geometry_evidence_scope':'Historical PostAV sampled mapping missed a subdivided cuff edge exposed by actual AX. Current semantics retain true skin mapping and7pressure-pad rays, separate virtual wrist IK, and move cuff rigidly with explicit collision/visibility/source-deviation witnesses. Pure2958cuff samples support the candidate; exact native BMesh/curves and beauty remain unproved.',
         'post_AS_required_camera_rays_passed':10,'post_AS_required_camera_ray_margin_canvas':.25,
         'post_AS_outer_curve_camera_ray_misses':selected['curve_ray_misses'],
         'all_source_curve_camera_backing_claimed':False,

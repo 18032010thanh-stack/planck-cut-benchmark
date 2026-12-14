@@ -1,0 +1,82 @@
+{
+  "schema": "CAR_S16_AX_NATIVE_FAILURE_CLASSIFICATION_R04",
+  "native_producer": "4e7e4f29cb5e6425ae7e9bbb6fbe10801a7e0854",
+  "run_id": "49376718530",
+  "job_id": 151963994465,
+  "artifact_id": 16802463515,
+  "archive_sha256": "7322a2e1776b485d767abe041c65c607f4298397b91f75473b8e974296f6c347",
+  "archive_bytes": 179304,
+  "archive_sha_size_crc_verified": true,
+  "native_wall_seconds": 10.795,
+  "PNG_count": 0,
+  "scene_count": 0,
+  "job_status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+  "failure_stage": "EVALUATED_CURVE_MESH_FIXED_NORMAL_MAPPING_BEFORE_SAVE_AND_BEAUTY",
+  "blender_tail_sha256": "7ef71c42299d653400323e6014aa8b0e386f0d4dd1df561f9dd85b8fe43eb308",
+  "actual_error": "Bounded fixed-normal hand projection misses actual panel Object_12",
+  "independent_locked_geometry_classification": {
+    "schema": "AX309_INDEPENDENT_READONLY_CUFF_FAILURE_CLASSIFICATION",
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "actual_rigid_point_world_m": [
+      -0.02581164985895157,
+      1.4767452478408813,
+      0.607120931148529
+    ],
+    "actual_normal_world": [
+      0.8751689195632935,
+      0.30568113923072815,
+      0.375017911195755
+    ],
+    "actual_ray_range_m": 0.04,
+    "same_exact_actual_ray_hits_locked_GLb": false,
+    "inverse_source_canvas": [
+      278.3133649679536,
+      541.3808781067605
+    ],
+    "normal_layer_offset_from_palm_pivot_m": 2.0270702352616514e-05,
+    "expected_cuff_layer32_minus_palm30_m": 2e-05,
+    "source_cuff_edge_canvas": [
+      [
+        280,
+        538
+      ],
+      [
+        278,
+        542
+      ]
+    ],
+    "distance_to_cuff_edge_canvas_px": 0.003402420116138359,
+    "distance_to_palm_fill_canvas_px": 2.477912069966352,
+    "semantic_conclusion": "Native subdivided cuff fill edge, not true palm/fingertip pad; cuff has no own outline in artwork. Strong classification by source position plus32vs30 layer offset, not native source-object receipt because the error did not include that name.",
+    "edge_probe_sample_count": 201,
+    "edge_miss_count": 12,
+    "edge_miss_parameter_range": [
+      0.8,
+      0.855
+    ],
+    "edge_endpoints": [
+      {
+        "t": 0.0,
+        "source_canvas": [
+          280.0,
+          538.0
+        ],
+        "normal_ray_hit": true
+      },
+      {
+        "t": 1.0,
+        "source_canvas": [
+          278.0,
+          542.0
+        ],
+        "normal_ray_hit": true
+      }
+    ],
+    "scope": "Only observed ray and one known source cuff edge. No trajectory search, native execution, guard edit or recovered full Blender tessellation.",
+    "repair_direction": "Do not force all cuff cloth into the palm surface-contact constraint. Preserve true pad contacts, wrist/forearm geometry and no-penetration/inversion checks; verify noncontact cuff geometry separately.",
+    "native_source_object_confirmed": false,
+    "native_pass": false
+  },
+  "source_object_name_in_error": false,
+  "native_visual_or_contact_pass": false
+}

@@ -1,25 +1,80 @@
 {
-  "schema": "CAR_S16_POST_AV_FIXED_NORMAL_RECOVERY_FROZEN_R04",
+  "schema": "CAR_S16_POST_AX_SEMANTIC_RECOVERY_FREEZE_R04",
+  "scope": "F309 next native diagnostic; source40frames retained, no native pass",
+  "files": [
+    {
+      "path": "car_references/characters/owner_seated_r03.py",
+      "sha256": "4ce971ed96cbe05c0c1ff1128c963e1b07d1b124fc5d73aa381f5017f06fc513",
+      "bytes": 9655
+    },
+    {
+      "path": "car_references/characters/seated_panel_articulation_r04.py",
+      "sha256": "58948885ecfb59c7aaa7c69647254358f7451d8520da92ffb0307aa33fa52aee",
+      "bytes": 31803
+    },
+    {
+      "path": "car_references/characters/seated_panel_recipe_r04.py",
+      "sha256": "153c415de4e0769f726787cd69e809997dd79850e5c5e4aa8d5021a3c69a356a",
+      "bytes": 4665
+    },
+    {
+      "path": "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json",
+      "sha256": "81047212792537d6c96c459ccb3d23693812df1ddd0ace3910e334074267ef5f",
+      "bytes": 3595
+    },
+    {
+      "path": "car_references/characters/rigid_wrist_cloth_r04.py",
+      "sha256": "5b5c2967ce77471bdb3f5c21b0ec320a221920a68061a9c086265c2e175b8e29",
+      "bytes": 8101
+    },
+    {
+      "path": "car_references/qa/s16_panel_articulation_r04/audit_candidate.py",
+      "sha256": "d6034cf13418c0d02d6bbe539db47b12610f57b1baf1d2e19e835830c5b2b9b2",
+      "bytes": 13511
+    },
+    {
+      "path": "car_references/qa/s16_panel_articulation_r04/PURE_AUDIT.json",
+      "sha256": "56c210cbda6d49d8b5ce0250d90b462bf965514e613f03fe1738978c4cbd3f8d",
+      "bytes": 5427
+    },
+    {
+      "path": "car_references/qa/s16_panel_articulation_r04/HANDOFF.md",
+      "sha256": "a2aaa7a94076e63118d6e05368ce18b0cfce2ced0887e449c154fcd4d8d8c280",
+      "bytes": 4463
+    },
+    {
+      "path": "car_references/qa/s16_panel_articulation_r04/AX_NATIVE_FAILURE_AND_CUFF_CLASSIFICATION.json",
+      "sha256": "8a69a93a0ac9162dd066d459954a194d4b91b465cea545de6871bcc46a7e88c7",
+      "bytes": 2982
+    },
+    {
+      "path": "car_references/qa/s16_panel_articulation_r04/POST_AX_CUFF_SEMANTIC_RECOVERY.json",
+      "sha256": "1badeb4b3481e272f2a0f33e31055c49fd6ccecd47c63f98c286eb94f6ec7fad",
+      "bytes": 9416
+    }
+  ],
+  "unchanged_runtime_dependencies": [
+    {
+      "path": "car_references/characters/two_link_ik_r04.py",
+      "sha256": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644"
+    },
+    {
+      "path": "car_references/characters/native_candidate.py",
+      "sha256": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401"
+    },
+    {
+      "path": "car_references/characters/production_r03.py",
+      "sha256": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03"
+    },
+    {
+      "path": "car_references/characters/method_canary.py",
+      "sha256": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547"
+    }
+  ],
+  "source_geometry_recipe_patch_and_true_contact_bounds_unchanged": true,
+  "required_true_pressure_pad_count": 7,
+  "noncontact_cuff_rigid_and_collision_visibility_guarded": true,
   "native_visual_pass": false,
-  "native_actual_mesh_recovery_unrendered": true,
-  "guards_retained": true,
-  "unchanged_runtime_dependencies": {
-    "car_references/characters/two_link_ik_r04.py": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644",
-    "car_references/characters/owner_seated_r03.py": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
-    "car_references/characters/native_candidate.py": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401",
-    "car_references/characters/production_r03.py": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03",
-    "car_references/characters/method_canary.py": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547"
-  },
-  "next_required_native_frame": 309,
-  "API": "adapt_panel_contact(scene,drawing,spec,binding) unchanged",
-  "files": {
-    "car_references/characters/seated_panel_articulation_r04.py": "c0cdddeae3ea2ce3277dbad167291d4253eeff4efb7d97a5825ac89742a7836a",
-    "car_references/characters/seated_panel_recipe_r04.py": "6aee521998bff3f778b64c4c4feba19ceb8a0d86dd5af64f09aedf9c2b0ef43c",
-    "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json": "21b570cc508098a9e0a4c7801ff5c7e2fa826bf712bf51ce7fa43bfb50986737",
-    "car_references/qa/s16_panel_articulation_r04/audit_candidate.py": "5e5a3b72fe02360da67bce16cf220f727c8cf9dc8811486d29740903d9b6d4f7",
-    "car_references/qa/s16_panel_articulation_r04/PURE_AUDIT.json": "0c6de360353b3c519e543a7507f161da70556b2e62d3ef1fb4ace88505e90eec",
-    "car_references/qa/s16_panel_articulation_r04/HANDOFF.md": "ea93a3d1bae891394dd36709dc0e41dca69592bb70bed0fd1c4c65a34a2e838b",
-    "car_references/qa/s16_panel_articulation_r04/AV_NEAREST_MAPPING_FAILURE_REPRO.json": "0bc34f8f09013a8db8aa7a1e8667d7d09ac2072a07f9d51c6a024977e9a551f3",
-    "car_references/qa/s16_panel_articulation_r04/POST_AV_FIXED_NORMAL_RECOVERY.json": "a66ac4043343a0e938eb5272b48496dd1789f3b37fad3d164584afd5b5b2c5c4"
-  }
+  "native_contact_pass": false,
+  "native_motion_pass": false
 }

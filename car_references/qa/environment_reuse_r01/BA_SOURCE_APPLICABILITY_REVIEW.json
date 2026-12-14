@@ -1,0 +1,1797 @@
+{
+  "schema": "V01_BOUNDED_HISTORICAL_ORDINARY_SOURCE_APPLICABILITY_REVIEW_01",
+  "status": "SOURCE_PATH_REVIEW_COMPLETE_REUSE_APPROVAL_NOT_GRANTED",
+  "target_source_commit": "2b577858e22a53c2296a2119d6a22bec734859ab",
+  "intermediate_AST_target_commit": "a0642823204a3c361314883a3d0beb4d9b69f3b0",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "selection_snapshot_sha256": "1934a4abfec5a6e954e529e7e617215c516e0a3bff375d57fc8c58f459542bfb",
+  "selected_frame_count": 446,
+  "selection_snapshot": [
+    {
+      "group": "AF",
+      "producer": "29f6435a464c969b4042f7630fb6db7248093f17",
+      "intervals": [
+        [
+          0,
+          141
+        ]
+      ]
+    },
+    {
+      "group": "AL",
+      "producer": "05fe63ab18701c8b3efd376b86ad6a49224a8ace",
+      "intervals": [
+        [
+          152,
+          187
+        ],
+        [
+          247,
+          292
+        ]
+      ]
+    },
+    {
+      "group": "AM",
+      "producer": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+      "intervals": [
+        [
+          293,
+          334
+        ],
+        [
+          500,
+          533
+        ]
+      ]
+    },
+    {
+      "group": "AO",
+      "producer": "a9b90a15cf688b508146c46af16275421991aca9",
+      "intervals": [
+        [
+          335,
+          382
+        ],
+        [
+          423,
+          499
+        ]
+      ]
+    },
+    {
+      "group": "AS",
+      "producer": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+      "intervals": [
+        [
+          401,
+          401
+        ],
+        [
+          410,
+          410
+        ],
+        [
+          422,
+          422
+        ]
+      ]
+    },
+    {
+      "group": "AU",
+      "producer": "d314458214c63f7c5387e46c33f3cecd85579251",
+      "intervals": [
+        [
+          188,
+          205
+        ]
+      ]
+    }
+  ],
+  "review_method": "Git blob SHA256 against producer source manifests; pure AST specialization for every selected frame and shot; exact ordinary request configuration inspection; manual changed-module reachability review. No Blender execution or new pixel test.",
+  "environment_AST_evidence": {
+    "method": "Prune only known frame/shot/ordinary diagnostic controls; prove production_onset, early_s08_production and early_s08_static False for selected ranges; omit those three new false assignments and the pure applies import. All remaining build_scene AST statements must match. Strip only appended false s07_uv_onset_diagnostic default from the current signature.",
+    "AZ_to_BA_all_28_function_AST_exact": true,
+    "groups": {
+      "AF": {
+        "frames": 142,
+        "frame_ranges": [
+          [
+            0,
+            141
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "cd5e19d81d6ef8d34e01a991bef9dd47e97a6cb8f7cdc8f7faf121a8ae7e4549"
+      },
+      "AL": {
+        "frames": 82,
+        "frame_ranges": [
+          [
+            152,
+            187
+          ],
+          [
+            247,
+            292
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "1f98952fe0ae2e99c84df33094236fcd82729a4c9f9cc641080ec158240e6da1"
+      },
+      "AM": {
+        "frames": 76,
+        "frame_ranges": [
+          [
+            293,
+            334
+          ],
+          [
+            500,
+            533
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "fb58f0c2bb5d4d9caa8f05fbe83a125d4651b0488747ad89cbecc3da74fdc264"
+      },
+      "AO": {
+        "frames": 125,
+        "frame_ranges": [
+          [
+            335,
+            382
+          ],
+          [
+            423,
+            499
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "ff60e74a427c5f2f744a894f9a085a8b1bce85ff238ba28ba0fbc173695e0433"
+      },
+      "AS": {
+        "frames": 3,
+        "frame_ranges": [
+          [
+            401,
+            401
+          ],
+          [
+            410,
+            410
+          ],
+          [
+            422,
+            422
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "c86a14540b1cdca4e565be0bdc664c96f42c0cc17765cf2fe108b447a2b63374"
+      },
+      "AU": {
+        "frames": 18,
+        "frame_ranges": [
+          [
+            188,
+            205
+          ]
+        ],
+        "specialized_AST_equal": true,
+        "fail_frames": [],
+        "unchanged_module_literal_constants": true,
+        "literal_count": 12,
+        "other_common_functions_exact": 26,
+        "specialized_function_pair_sha256": "4d4b79587ac5f6e97f291cc2a500b84da6f1f06821d8a129af6819261eeb1734"
+      }
+    },
+    "ordinary_branch_constants": {
+      "s07_uv_onset_diagnostic": false,
+      "s23_static_diagnostic": false,
+      "s23_joint_diagnostic": false,
+      "s23_physical_clock_diagnostic": false,
+      "shot_override": null,
+      "production_onset": false,
+      "early_s08_production": false,
+      "early_s08_static": false
+    }
+  },
+  "source_groups": [
+    {
+      "group": "AF",
+      "producer": "29f6435a464c969b4042f7630fb6db7248093f17",
+      "retained_frames": 142,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 202,
+      "native_source_file_count": 214,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/assemble_motion.py",
+          "native_sha256": "13bd62c24521798c9af60a076cb3d4be7e2970b1446b2b2f2317cf79d7403c36",
+          "target_sha256": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f"
+        },
+        {
+          "path": "car_references/infra/assemble_video.py",
+          "native_sha256": "ddfa292985a8778b9ed34ee7ed409a9c014dccdab98382d2fd6485850c8bc678",
+          "target_sha256": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e"
+        },
+        {
+          "path": "car_references/infra/plan.py",
+          "native_sha256": "bc42ae610e82f593e6a29e192d30af67171a3d7ff2b975fac65444534cb85ace",
+          "target_sha256": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "84f37d1331b8936fc70e8ad42b0ba86f7469cb3d5a4e2120eaea920bd32d8a0b",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/infra/setup_dependencies.py",
+          "native_sha256": "dfe29c0a052b32f534c110160e397e9c9732e4af3a0b45bbdfbde091bc3e4b6e",
+          "target_sha256": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08"
+        },
+        {
+          "path": "car_references/video01/crash_debris.py",
+          "native_sha256": "4dd453c28754758fcf5253135e675631f68e93efc7c19168b498e1c812e6ca40",
+          "target_sha256": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "de0b4664c07ea6ac5aa27605275b34e9142507fcb1c4d0b8cc80d49aca478dec",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/departure_smoke_vdb.py",
+          "native_sha256": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+          "target_sha256": "468b40e9a23bf9653bebc68341799d3fbe6038cbc050464ae994b4b19604c8cb"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "a3f835dfbe75a5532d77b0e59f9b6b049c00bf0839dc4466c6812abcfe57e21d",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/location_city.py",
+          "native_sha256": "f531cf3159ff6145285c83878008b2604436bc045cfb84962020cea8f5494592",
+          "target_sha256": "a664d5d599ecc3c4dc300f2897135c2a227033bc2fca8d6c8c55f8f391561d29"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "22dc3148d43b0c65cce16258c62ad781fa344d2d73acf26fc0af8a598714d7c6",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "7a2cf333fc4da3c2c21f1c3894d7e8812d2e9b4e1cfa4a8c9d4db8fed7bc52e6",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        }
+      ],
+      "selected_intervals": [
+        [
+          0,
+          141
+        ]
+      ],
+      "source_manifest_sha256": "0ff903846dfb0a020811f5b48dba9e15d352c87182aadc8e7306318d67ad19ee",
+      "native_plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+      "native_plan_file_sha256": "364ceee01aa8779f70fc360c36b2756c3057b5e7815c8839fd4f7c512569b5ff",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 142,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "ad8d4674fadbbc5e15bce5f09b56247a2dc255c88e618f3b094f10ed0456748f",
+            "selected_frames": [
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "2f49a863e7fd3079f69460a30066831624da33fdcb625f262c85b16b0b8e75ea",
+            "selected_frames": [
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "a076e581892f1d879a77f382b6ca4f15b918e0d3fd6c92ee6a4ecc6431d2c886",
+            "selected_frames": [
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "e1396ec15996ae8cd539b59c6301226f909a06cbfdbf7dfffc55df3d3fef6946",
+            "selected_frames": [
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "eb87847a92a60b097dfd2fee8ea61d2cecced6af0e6ef4fedd2fce701e224d42",
+            "selected_frames": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "71de05178b7ce8d888d0a877a01fdb129947e0f81d16864b28398baf361c9a91",
+            "selected_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "72d2d8fe2ff6f5bd2d232ad18f4b474995a340860b76443d1014df22a9e03520",
+            "selected_frames": [
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "4ec1675e78647fce032df4ec324d6692b9da73f772c8cb8f29161f1637fe8d7e",
+            "selected_frames": [
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "8b499d740d8ed8f3503d2070b31437831085635a59d808cad20c62ae3b9c1160",
+            "selected_frames": [
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    },
+    {
+      "group": "AL",
+      "producer": "05fe63ab18701c8b3efd376b86ad6a49224a8ace",
+      "retained_frames": 82,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 207,
+      "native_source_file_count": 219,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/assemble_motion.py",
+          "native_sha256": "427997f972808fa9ec7b87ce7a9b1e28a1e4aacb0d94733d1452d825f92f84df",
+          "target_sha256": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f"
+        },
+        {
+          "path": "car_references/infra/assemble_video.py",
+          "native_sha256": "e9470213eb5a8854106ac68048e0f1f939c2ef50017de06c6d59cb4df532da73",
+          "target_sha256": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e"
+        },
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56"
+        },
+        {
+          "path": "car_references/infra/plan.py",
+          "native_sha256": "90620de8b9d5c9b2c7e857eee5c351caed985d98554abb6515a8a8e5ed3246e2",
+          "target_sha256": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "61462fb7dbafd63a298d2a15779b6c774ec19840988b79c1c7f8c8ef9a319c22",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/infra/setup_dependencies.py",
+          "native_sha256": "dfe29c0a052b32f534c110160e397e9c9732e4af3a0b45bbdfbde091bc3e4b6e",
+          "target_sha256": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08"
+        },
+        {
+          "path": "car_references/video01/crash_debris.py",
+          "native_sha256": "4dd453c28754758fcf5253135e675631f68e93efc7c19168b498e1c812e6ca40",
+          "target_sha256": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "d168ba842bc35fb9cbfa05970cae14d7988a92ba1fc98d229a8376561674f506",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "05fb1bdde02116032213176904cc70dfb35630b0e33428283c92025a6d799424",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "277e9638b6bf65a7a75731ba247b7c62e5eb7875b54e8fbf07a96ab256d153f6",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "7a2cf333fc4da3c2c21f1c3894d7e8812d2e9b4e1cfa4a8c9d4db8fed7bc52e6",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        },
+        {
+          "path": "car_references/video01/s24_metric_camera_r17.py",
+          "native_sha256": "8f5d240bc3623227e21c9d45f4c0cb38aa2fddcc235f442074b2a76b74eddcf1",
+          "target_sha256": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1"
+        }
+      ],
+      "selected_intervals": [
+        [
+          152,
+          187
+        ],
+        [
+          247,
+          292
+        ]
+      ],
+      "source_manifest_sha256": "5b580fd5e6d24466f4d62e5f6d4942a91a7ff706aed1f95af233a4fd054ac967",
+      "native_plan_id": "ab9fbe01e22d83ae15e24af3105629866c54d676c8bca3b28c69334ac7bfed9b",
+      "native_plan_file_sha256": "acd2be7073f69bb300770d64972a48a8a8398031aa2d1e39e76c6a8ddcb87461",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 82,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "cdec43c1cd9df5f45898f529b2013e82def11049ee499cffdf7c9787744aae0c",
+            "selected_frames": [
+              279,
+              280,
+              281,
+              282,
+              283,
+              284,
+              285,
+              286,
+              287,
+              288,
+              289,
+              290,
+              291,
+              292
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "80652393d8314a25959ceee2708840165940f28930ef31f3febef6218665cd7e",
+            "selected_frames": [
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "6d47e1ed18485930dda60bd98731c479a751a6522de41a2d9317940b38df7218",
+            "selected_frames": [
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              253,
+              254,
+              255
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "53f6fcd10698adbe9f2a9acbe37ac74b21428cef34d14955605a0769776244e4",
+            "selected_frames": [
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "1797b97c8e6a496fcfea84f611163cb8a31fbfa5c779e8f1471667e4bd17c4c6",
+            "selected_frames": [
+              264,
+              265,
+              266,
+              267,
+              268,
+              269,
+              270,
+              271,
+              272,
+              273,
+              274,
+              275,
+              276,
+              277,
+              278
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "fcc0c4bf3f09e6a3fb652cec546883f1f8d73e86ac63e0b37cefeeff7ca390ff",
+            "selected_frames": [
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "2c981c829f9dee708c1a99d2162e7f8d5f8f92fc1a22f505296e6261da31d9db",
+            "selected_frames": [
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "cf6042f116ba6fab9bd6efbdb107c2856b39523a66801e535dff0f4f2c2841d2",
+            "selected_frames": [
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    },
+    {
+      "group": "AM",
+      "producer": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+      "retained_frames": 76,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 208,
+      "native_source_file_count": 219,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/assemble_motion.py",
+          "native_sha256": "427997f972808fa9ec7b87ce7a9b1e28a1e4aacb0d94733d1452d825f92f84df",
+          "target_sha256": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f"
+        },
+        {
+          "path": "car_references/infra/assemble_video.py",
+          "native_sha256": "e9470213eb5a8854106ac68048e0f1f939c2ef50017de06c6d59cb4df532da73",
+          "target_sha256": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e"
+        },
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56"
+        },
+        {
+          "path": "car_references/infra/plan.py",
+          "native_sha256": "90620de8b9d5c9b2c7e857eee5c351caed985d98554abb6515a8a8e5ed3246e2",
+          "target_sha256": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "61462fb7dbafd63a298d2a15779b6c774ec19840988b79c1c7f8c8ef9a319c22",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/video01/crash_debris.py",
+          "native_sha256": "4dd453c28754758fcf5253135e675631f68e93efc7c19168b498e1c812e6ca40",
+          "target_sha256": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "d168ba842bc35fb9cbfa05970cae14d7988a92ba1fc98d229a8376561674f506",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "05fb1bdde02116032213176904cc70dfb35630b0e33428283c92025a6d799424",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "277e9638b6bf65a7a75731ba247b7c62e5eb7875b54e8fbf07a96ab256d153f6",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "7a2cf333fc4da3c2c21f1c3894d7e8812d2e9b4e1cfa4a8c9d4db8fed7bc52e6",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        },
+        {
+          "path": "car_references/video01/s24_metric_camera_r17.py",
+          "native_sha256": "8f5d240bc3623227e21c9d45f4c0cb38aa2fddcc235f442074b2a76b74eddcf1",
+          "target_sha256": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1"
+        }
+      ],
+      "selected_intervals": [
+        [
+          293,
+          334
+        ],
+        [
+          500,
+          533
+        ]
+      ],
+      "source_manifest_sha256": "bdbd73520f99eb1a56f69081e775f3f8ac88b2a8dc09e25fd9043699dd89812d",
+      "native_plan_id": "07aeeee10a4052b00ba90817c736172789ad02ef77f7033a98b5337e4184abe2",
+      "native_plan_file_sha256": "8e4c29049973ac82e9712e1c00c15115eed40348709f1047baa8243d1aeff0b8",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 76,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "0639b0cbe8c9e5ff30793b471130b94ac6eb8ce4909581ce0b94c540770cdd07",
+            "selected_frames": [
+              529,
+              530,
+              531,
+              532,
+              533
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "e51b3ca24d3a1869b54ef2e99617470cc4ed444644e9c3f76a29abdc615bf15c",
+            "selected_frames": [
+              293,
+              294,
+              295,
+              296,
+              297,
+              298,
+              299,
+              300,
+              301,
+              302,
+              303,
+              304,
+              305,
+              306
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "59f0d1bc1b91905ee03efb0188ac395d40f984de7628ae9778d772edaec3a20f",
+            "selected_frames": [
+              518,
+              519,
+              520,
+              521,
+              522,
+              523
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "1a5c3f7d7ea64461937488100373a02d3924a76af4c870eb4fc2ef6938883922",
+            "selected_frames": [
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329,
+              330,
+              331,
+              332,
+              333,
+              334
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "caea63986662ab8e770feca358937bdf63ae483cf16fd7e8baace9cd59fa5579",
+            "selected_frames": [
+              524,
+              525,
+              526,
+              527,
+              528
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "74718a85cf79f08cf7d15e3320699c4e24bbb3ca3a9c017c66d2d7da5c00e32b",
+            "selected_frames": [
+              500,
+              501,
+              502,
+              503,
+              504,
+              505
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "f3e3fd3560153c81c2587376085b1b41e69ac11df073b3e4011a57903b77579d",
+            "selected_frames": [
+              307,
+              308,
+              309,
+              310,
+              311,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "c65ed8d68a4ffb75efbbdef542b18ba952cf84b5156845b510e4b502edabfd6c",
+            "selected_frames": [
+              506,
+              507,
+              508,
+              509,
+              510,
+              511
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "0629f64b43f7668a02f4a01ea912048d4a93184ab583cf126004393b5de8c5ad",
+            "selected_frames": [
+              512,
+              513,
+              514,
+              515,
+              516,
+              517
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    },
+    {
+      "group": "AO",
+      "producer": "a9b90a15cf688b508146c46af16275421991aca9",
+      "retained_frames": 125,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 212,
+      "native_source_file_count": 222,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/assemble_motion.py",
+          "native_sha256": "a6fe2bd8ac095bd902b54ea9924de01f4c757e58f4ea127289ad6f5da9f6b3a4",
+          "target_sha256": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f"
+        },
+        {
+          "path": "car_references/infra/assemble_video.py",
+          "native_sha256": "883b90f2ab5470649bda811b79815de3c6dd82fe0bd38c5d08528c8fb400fb1b",
+          "target_sha256": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e"
+        },
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56"
+        },
+        {
+          "path": "car_references/infra/plan.py",
+          "native_sha256": "0029a636228f76fe3defd75aebd95c4e08da92a10eea967b2a11cd4f2fe72720",
+          "target_sha256": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "a8fcf1476915f5bd2c457b0c8fca076c401f560851603ae0208266cfb1612ea2",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "d168ba842bc35fb9cbfa05970cae14d7988a92ba1fc98d229a8376561674f506",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/data/door_fragments_r18.json",
+          "native_sha256": "ca89ef73934bfa9a587e92fdaffd21ac2267a8710d2a00eeb9c0e337b734c9b6",
+          "target_sha256": "be791e2e5f570c02b050838ccb2c79e75648d1cfe9290983686c0068b68a7afd"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "05fb1bdde02116032213176904cc70dfb35630b0e33428283c92025a6d799424",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "f8bc3c90840b3a09c2178f2a874a8357df3d4704d49aea3706349a01b12b206b",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "7a2cf333fc4da3c2c21f1c3894d7e8812d2e9b4e1cfa4a8c9d4db8fed7bc52e6",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        }
+      ],
+      "selected_intervals": [
+        [
+          335,
+          382
+        ],
+        [
+          423,
+          499
+        ]
+      ],
+      "source_manifest_sha256": "0ab427720bc5fd222bae77ab871f587f983a0e8010eeaf85bd6cb6e89c8ef8a6",
+      "native_plan_id": "bbda31d65d450410c31fd500fd4ba31f7575cdb053709af9bbf9b69178a63670",
+      "native_plan_file_sha256": "dcca27f9a9ef997161ff7bb8af3f006cf211298af20d45258af695ef3ec94438",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 125,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "ab041fb8ff5354ec8c514b7268885e5b9d6c1085402ab2cd99a1adba996710fb",
+            "selected_frames": [
+              466,
+              467,
+              468,
+              469,
+              470,
+              471,
+              472,
+              473,
+              474
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "a999332f4764a231079cd3d82dafe0ac40f2db552ea3d05f3eac72f5882d1bdb",
+            "selected_frames": [
+              475,
+              476,
+              477,
+              478,
+              479
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "32d3da4bc684890cf6a26df9799337c16983c92c18fa869e1d47b56cd7b5f60c",
+            "selected_frames": [
+              423,
+              424,
+              425,
+              426,
+              427,
+              428
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "e613e0a1aac81effad6a77cbaa603d9e5f4db25af07556997982634fe57969c7",
+            "selected_frames": [
+              358,
+              359,
+              360,
+              361,
+              362,
+              363,
+              364,
+              365,
+              366,
+              367,
+              368,
+              369,
+              370
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "caf3c251be1c58a904a272e60ffcce3d1996197275ddc0333dba886679202ca0",
+            "selected_frames": [
+              441,
+              442,
+              443,
+              444,
+              445
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "4b5f9353cc98103032c691acadbd732b8386cbd544c2736553dd83bfa18ebe8e",
+            "selected_frames": [
+              490,
+              491,
+              492,
+              493,
+              494
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "06e7873bc3b0335ea4d0ae3dad8f0a5950a3c0ef098f622dc154c339c3110058",
+            "selected_frames": [
+              480,
+              481,
+              482,
+              483,
+              484
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "68bdbc16ec453a41221b1b911d24ed52d311ac817d0b01874a5dc1845827cf67",
+            "selected_frames": [
+              429,
+              430,
+              431,
+              432,
+              433,
+              434
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "3956a0ca860bf8a1078f07af833e9d0e4fe41c839be7d62bddd1f97f036590f1",
+            "selected_frames": [
+              451,
+              452,
+              453,
+              454,
+              455
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "f5b1f9741cd0a080e3ce820694a353520f25e2e99e641c3e0f332c4c4fbc4881",
+            "selected_frames": [
+              335,
+              336,
+              337,
+              338,
+              339,
+              340,
+              341,
+              342,
+              343,
+              344,
+              345,
+              346
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "031db4cf305bafe728ebbb9d6641f5b053d1d7fc2c339fa342e32bb0537aa26c",
+            "selected_frames": [
+              485,
+              486,
+              487,
+              488,
+              489
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "c398665a37eeb243cb52e6c95f71791a5273abe30d17de6c91bdc5f96fbc3017",
+            "selected_frames": [
+              495,
+              496,
+              497,
+              498,
+              499
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "f2cb49982fd90dbdced9aafae3ecdf9b1870ad7578f839d6c82876202ef4b2d5",
+            "selected_frames": [
+              347,
+              348,
+              349,
+              350,
+              351,
+              352,
+              353,
+              354,
+              355,
+              356,
+              357
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "ad84cf742a7695f63c5ed40ae856457581187743b68801c440f231f16ce9040d",
+            "selected_frames": [
+              371,
+              372,
+              373,
+              374,
+              375,
+              376,
+              377,
+              378,
+              379,
+              380,
+              381,
+              382
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "6636356545520edb91cc8d1f2a9cb586a0deff01dd92c90a7ec36ca0399b0e39",
+            "selected_frames": [
+              435,
+              436,
+              437,
+              438,
+              439,
+              440
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "85e4d60fecd99c19452394643b33f293319766539a896c829628518ba5b61d47",
+            "selected_frames": [
+              446,
+              447,
+              448,
+              449,
+              450
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "f9791a487a5c74be7753fc0acc0497ce60772dc063bebdf43bf086fca3d31e75",
+            "selected_frames": [
+              456,
+              457,
+              458,
+              459,
+              460,
+              461,
+              462,
+              463,
+              464,
+              465
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    },
+    {
+      "group": "AS",
+      "producer": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+      "retained_frames": 3,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 222,
+      "native_source_file_count": 238,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/assemble_motion.py",
+          "native_sha256": "31267a50cfc7bf621312822c5cda22017636b7a87c49ff5746d16316f3a5f728",
+          "target_sha256": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f"
+        },
+        {
+          "path": "car_references/infra/assemble_video.py",
+          "native_sha256": "c3d93a31d5a7c94dd8bf4830dcde6453f0d4dcf0e27c9f38fa221401d7285426",
+          "target_sha256": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e"
+        },
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56"
+        },
+        {
+          "path": "car_references/infra/front_bridge_diagnostic_r19.py",
+          "native_sha256": "e2647ffa93391989e642f7ac7664a28a80c72fba4827373e367a32028b15e37b",
+          "target_sha256": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc"
+        },
+        {
+          "path": "car_references/infra/phone_road_uv_onset_r18.py",
+          "native_sha256": "3511c4f4a8773e7d43154b1529a9f860e0fb5d0f79863836f0f98515a7200088",
+          "target_sha256": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7"
+        },
+        {
+          "path": "car_references/infra/plan.py",
+          "native_sha256": "cd30a28699e14e449c822f8536fa10515f0a2ec08decd1085c0ef40e9bf8c420",
+          "target_sha256": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "cf43fdce1e2002b9915c2f7f2df7a159da2826b379450c474672b54a8e46917a",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/infra/s24_single_camera_diagnostic_r18.py",
+          "native_sha256": "5ba2db904a1476ed9754a8ab2ee59226880f7d9d82bacb79f007379cdc0d859f",
+          "target_sha256": "c9089c6ef0653f3fcb0a62c1634e75610e1d04137dfe5c753da0eaf5ecac7035"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "57c01cd4934674674936e138aa74e79d712e59df46f0fa8431b76c064a6d896b",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/data/door_fragments_r18.json",
+          "native_sha256": "ca89ef73934bfa9a587e92fdaffd21ac2267a8710d2a00eeb9c0e337b734c9b6",
+          "target_sha256": "be791e2e5f570c02b050838ccb2c79e75648d1cfe9290983686c0068b68a7afd"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "c31b713408dbef54421c9cbe67e8e294dabfe6d810ae9123ae4378f75d3f7c6b",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "f8bc3c90840b3a09c2178f2a874a8357df3d4704d49aea3706349a01b12b206b",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "d142889fa78f483d999f601491c6db78fcc2848ab386a1faa758e71f03fb3681",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        },
+        {
+          "path": "car_references/video01/s24_atmosphere_r19.py",
+          "native_sha256": "000e1adbb304698e89817ff1fd710947dc81af3794cef8b45a64e4bfe77798d2",
+          "target_sha256": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06"
+        },
+        {
+          "path": "car_references/video01/s24_other_debris_r19.py",
+          "native_sha256": "a625a215e5cad324accbd0761a46cc749b0e4980f68914a972625c3b5c803cd9",
+          "target_sha256": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250"
+        },
+        {
+          "path": "car_references/video01/s24_single_camera_r18.py",
+          "native_sha256": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+          "target_sha256": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a"
+        }
+      ],
+      "selected_intervals": [
+        [
+          401,
+          401
+        ],
+        [
+          410,
+          410
+        ],
+        [
+          422,
+          422
+        ]
+      ],
+      "source_manifest_sha256": "10bb0d7bbaf607ee188b29f7acfa6c1201f66777035273c74604a25fe40b7d72",
+      "native_plan_id": "4968132d54827101601a4ea372c05b03b83653c047e114ebe5ac5f8871106108",
+      "native_plan_file_sha256": "d8b90d100f8e8511d486f3a1f769a8b36af7ce3116fb58c9c0f0a45aec36f3e4",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 3,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "4d195e9961cd96c58b70677156c49a3dbad1aba9f0c203ba987ff40684682da0",
+            "selected_frames": [
+              401,
+              410,
+              422
+            ],
+            "stage": "env_canary",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    },
+    {
+      "group": "AU",
+      "producer": "d314458214c63f7c5387e46c33f3cecd85579251",
+      "retained_frames": 18,
+      "source_manifest_matches_git": true,
+      "mismatches": {},
+      "unchanged_native_source_file_count": 233,
+      "native_source_file_count": 245,
+      "changed_existing_source_modules": [
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56"
+        },
+        {
+          "path": "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py",
+          "native_sha256": "9b43e3cabcddbab0bcee0258303d1cbd95c842fd260110cf2f62742d17a9015f",
+          "target_sha256": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2"
+        },
+        {
+          "path": "car_references/infra/front_bridge_diagnostic_r19.py",
+          "native_sha256": "827fd1bd93a8b082ad4bb9616e646fddbefee5ce76df2c414118380559a96907",
+          "target_sha256": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc"
+        },
+        {
+          "path": "car_references/infra/phone_road_uv_onset_r18.py",
+          "native_sha256": "397eda96ad58b9705636eed6beb8c792360802dc69888bb7e06a76681a3b8bfe",
+          "target_sha256": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "69e659f4b64fa592513ed20a9c821dc5104eff256049c7d461cfdea0bd80270a",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "de118057feaeb4db62ce386f199b567c3d7543c4096de9c99f9528a985a1360e",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "77dfa9589b214a48e7f1984241b82e6957f1d2b45fbf26aa0375536fa7d96307",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "f8bc3c90840b3a09c2178f2a874a8357df3d4704d49aea3706349a01b12b206b",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "d142889fa78f483d999f601491c6db78fcc2848ab386a1faa758e71f03fb3681",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc"
+        },
+        {
+          "path": "car_references/video01/s24_atmosphere_r19.py",
+          "native_sha256": "000e1adbb304698e89817ff1fd710947dc81af3794cef8b45a64e4bfe77798d2",
+          "target_sha256": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06"
+        },
+        {
+          "path": "car_references/video01/s24_other_debris_r19.py",
+          "native_sha256": "e7fe03339326f8285fa9652edaf7ead1b4c45ef0284b25ba4da4d3011e06e54d",
+          "target_sha256": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250"
+        },
+        {
+          "path": "car_references/video01/s24_single_camera_r18.py",
+          "native_sha256": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+          "target_sha256": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a"
+        }
+      ],
+      "selected_intervals": [
+        [
+          188,
+          205
+        ]
+      ],
+      "source_manifest_sha256": "b6aca8c8809ccc9fe9606214405606e01e90f6afc7840f995badfa472d6c9a79",
+      "native_plan_id": "0cf189c921dd4d45437ce4329c77478f6fd43d03351e7bb63afa14a1b49251ae",
+      "native_plan_file_sha256": "37f5296d0e88ffc3ff0aa6bcd799ad3b2b461936175c810a6775e54db256d553",
+      "native_driver_configuration_evidence": {
+        "selected_frame_count": 18,
+        "configuration_records": [
+          {
+            "driver_config_sha256": "df8f2a138e0c02c35da11d3cd668618b9abb0273c7ace69cfdecc7ae32ad0256",
+            "selected_frames": [
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          },
+          {
+            "driver_config_sha256": "cee110c0e4b2004fcc8df027c621744b686d04d22c80afb3d7aaa7e5fdc61089",
+            "selected_frames": [
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205
+            ],
+            "stage": "env_motion",
+            "actors_or_diagnostic_or_override_enabled": false
+          }
+        ],
+        "all_selected_frames_have_matching_ordinary_environment_config": true
+      }
+    }
+  ],
+  "changed_module_families": {
+    "environment_and_uv_onset": {
+      "paths": [
+        "car_references/video01/environment.py",
+        "car_references/infra/phone_road_transition_r21.py",
+        "car_references/infra/phone_road_uv_onset_r18.py",
+        "car_references/video01/sunset_onset_motion_r21.py",
+        "car_references/video01/sunset_onset_environment_r21.py",
+        "car_references/video01/sunset_early_transition_r19.py"
+      ],
+      "reason": "Ordinary UV applies only142..151, all excluded. AL visible S08 shutter starts151.825, above new motion branch threshold142.825. AL already contains the corrected paint hook after clean_coat. Added scene reset keys affect absent metadata on factory-clean scene IDs.",
+      "not_covered": [
+        142,
+        151
+      ],
+      "BA_file_sha256": {
+        "car_references/video01/environment.py": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+        "car_references/infra/phone_road_transition_r21.py": "5f221ef49c180553685325180e392c0eb80f6b95b783ad34904540e12c1f4293",
+        "car_references/infra/phone_road_uv_onset_r18.py": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7",
+        "car_references/video01/sunset_onset_motion_r21.py": "6cda8ef0a46a4e2bcf43fb64af670b7f1c18fae379e43414632a392d8fcae609",
+        "car_references/video01/sunset_onset_environment_r21.py": "4783486385ee344c6be2117e129694845001067ed8cccc9bfcedaab4037baefd",
+        "car_references/video01/sunset_early_transition_r19.py": "c11e169f7cfd8831a6ab20ef4a938793ea2a2743ff9a38d84c0243e4dbce1f82"
+      }
+    },
+    "currency_motion_and_bounded_note_overrides": {
+      "paths": [
+        "car_references/video01/currency_motion.py",
+        "car_references/video01/currency_upright_r15.py",
+        "car_references/video01/currency_left_bright_r16.py",
+        "car_references/video01/currency_foreground_roles_r17.py",
+        "car_references/video01/currency_bottom_phase_r18.py"
+      ],
+      "reason": "Changed note construction only383..400. At retained AS401 the identical leading evaluate_money_tracks guard returns[] before new overrides. Other retained AS frames skip the optical burst. No reuse proposed for383..400.",
+      "not_covered": [
+        383,
+        400
+      ],
+      "BA_file_sha256": {
+        "car_references/video01/currency_motion.py": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9",
+        "car_references/video01/currency_upright_r15.py": "976ef7fa1bc9e9bb053fe395bfda25dd19db1d962e9816b6419f96597fe8884f",
+        "car_references/video01/currency_left_bright_r16.py": "9415e460a3666b608b88a8b728440323ef984e6314a5d8f342b294bd18f58e5b",
+        "car_references/video01/currency_foreground_roles_r17.py": "41d408bbd73349d4813aa94c76317229bc20b551f1c7d7f3aea4210e6da7210f",
+        "car_references/video01/currency_bottom_phase_r18.py": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb"
+      }
+    },
+    "held_cash_wrapper": {
+      "paths": [
+        "car_references/video01/remaining_hand_props.py",
+        "car_references/video01/seller_cash_pose_r20.py",
+        "car_references/video01/data/seller_cash_pose_r20.json"
+      ],
+      "reason": "AO S20/S21 and AS S19 body ASTs match after resolving build_seller_cash to _build_cash_bundle with geometry_only=False. AS already contains the same R20 S19 pose/probe. New geometry-only branch is S24-only. Old AO393..422 is not selected.",
+      "AS19_specialized_body_AST_sha256": "de5357552d983d7323c448d42d72b60d1ae42e7e64a3dd4f3c3acf9949e067a4",
+      "AO20_and_AO21_specialized_body_AST_sha256": "99c5104cf62cf94dae783cc521132d265a2daec40ecb5d32b377d6eee60b1774",
+      "BA_file_sha256": {
+        "car_references/video01/remaining_hand_props.py": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+        "car_references/video01/seller_cash_pose_r20.py": "aa19b2c79aa4a2bf321b3c3c62252c3b3ab2a5f47c465092a56f616b4a96ba2f",
+        "car_references/video01/data/seller_cash_pose_r20.json": "5b318f2ab290f68330a7082a4c0e9c93a39d6e1eaaa789b8462c5e80cf266c4f"
+      }
+    },
+    "s24_camera_debris_atmosphere_and_cash": {
+      "paths": [
+        "car_references/video01/crash_debris.py",
+        "car_references/video01/reaction_cash_r15.py",
+        "car_references/video01/door_fragments_r18.py",
+        "car_references/video01/data/door_fragments_r18.json",
+        "car_references/video01/door_rail_fracture_r20.py",
+        "car_references/video01/s24_metric_camera_r17.py",
+        "car_references/video01/s24_single_camera_r18.py",
+        "car_references/video01/s24_atmosphere_r19.py",
+        "car_references/video01/s24_other_debris_r19.py",
+        "car_references/infra/front_bridge_diagnostic_r19.py",
+        "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py",
+        "car_references/infra/s24_execution_mode_r22.py",
+        "car_references/infra/s24_production_profile_r22.py"
+      ],
+      "reason": "S24-only. R22 ordinary admission returnsFalse immediately below534. Diagnostic flags absent on retained frames. None of534..622 is covered here. AZ to BA retains all28 environment function ASTs exactly.",
+      "not_covered": [
+        534,
+        622
+      ],
+      "BA_file_sha256": {
+        "car_references/video01/crash_debris.py": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780",
+        "car_references/video01/reaction_cash_r15.py": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece",
+        "car_references/video01/door_fragments_r18.py": "9602f2c9ee873041d6e80f61c3e68c8f6563066f98a743efc85450076e8e9d75",
+        "car_references/video01/data/door_fragments_r18.json": "be791e2e5f570c02b050838ccb2c79e75648d1cfe9290983686c0068b68a7afd",
+        "car_references/video01/door_rail_fracture_r20.py": "89c5716e07f699aa32cb30288cd01a0b21a9d018c704dc121e8867e2e9f14240",
+        "car_references/video01/s24_metric_camera_r17.py": "c54dd6793d966708c3cb2845f4486e570d27be913502504b71063109926c00a1",
+        "car_references/video01/s24_single_camera_r18.py": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a",
+        "car_references/video01/s24_atmosphere_r19.py": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06",
+        "car_references/video01/s24_other_debris_r19.py": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250",
+        "car_references/infra/front_bridge_diagnostic_r19.py": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc",
+        "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
+        "car_references/infra/s24_execution_mode_r22.py": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+        "car_references/infra/s24_production_profile_r22.py": "e5cc7216c5d29915efc27cfbe0c616bc79afe239fb8bfbc12213c8870f744541"
+      }
+    },
+    "city_and_departure_smoke": {
+      "paths": [
+        "car_references/video01/location_city.py",
+        "car_references/video01/departure_smoke_vdb.py"
+      ],
+      "reason": "AF changes belong city/S23, not retained AF0..141. AM native S23 already has the identical current city and departure smoke files; do not infer reuse for earlier S23 versions.",
+      "BA_file_sha256": {
+        "car_references/video01/location_city.py": "a664d5d599ecc3c4dc300f2897135c2a227033bc2fca8d6c8c55f8f391561d29",
+        "car_references/video01/departure_smoke_vdb.py": "468b40e9a23bf9653bebc68341799d3fbe6038cbc050464ae994b4b19604c8cb"
+      }
+    },
+    "coastal_cloud_source": {
+      "paths": [
+        "car_references/video01/coastal_incident_source_r17.py"
+      ],
+      "reason": "AM native293..334 uses the same byte-identical cloud source helper as BA; AF never constructs S16.",
+      "BA_file_sha256": {
+        "car_references/video01/coastal_incident_source_r17.py": "a426c9ee1bbeb1bdcf31c8bbe057e8786e830fd2ca131e72ebc1285013dc9fe5"
+      }
+    },
+    "maintenance_material": {
+      "paths": [
+        "car_references/video01/maintenance_surface_readability_r15.py"
+      ],
+      "reason": "AU native188..205 uses the exact current appearance helper. Historical M59 and AD5 stills are not substituted for current continuous AU frames.",
+      "BA_file_sha256": {
+        "car_references/video01/maintenance_surface_readability_r15.py": "a40efe431295e97500ac4b1a1af63eb99f45d57a05c5b171a9b43339c5238034"
+      }
+    },
+    "driver_and_admission": {
+      "paths": [
+        "car_references/infra/render_job.py",
+        "car_references/infra/plan.py",
+        "car_references/infra/character_activation.py",
+        "car_references/infra/assemble_motion.py",
+        "car_references/infra/assemble_video.py",
+        "car_references/infra/setup_dependencies.py"
+      ],
+      "reason": "Beauty/render/finishing tail and title-mask/resource helpers are AST-identical. New actor/diagnostic/transition branches are inactive for selected configs. AF auxiliary extra exclusions require real actor objects; none are built by these environment paths. Assembler/admission changes do not change selected native pixels. APT changes are timing and authenticated transport with same package selection, not a claim of identical future package versions.",
+      "BA_file_sha256": {
+        "car_references/infra/render_job.py": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6",
+        "car_references/infra/plan.py": "b5db8468cc84a4c065e18a77ca8742ed08138ace0898541baec39b9777227081",
+        "car_references/infra/character_activation.py": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56",
+        "car_references/infra/assemble_motion.py": "f7ac107c561057d10cfaf59014fb6c9a50a35b4d783b01d7bcc1966ee7895f7f",
+        "car_references/infra/assemble_video.py": "03dd24549313815d9be68a939ba36d0c11074b1d8319c8edec9713ea0a26ad3e",
+        "car_references/infra/setup_dependencies.py": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08"
+      }
+    }
+  },
+  "native_driver_AST_evidence": {
+    "AF": {
+      "identical_function_AST_sha256": {
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    },
+    "AL": {
+      "identical_function_AST_sha256": {
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    },
+    "AM": {
+      "identical_function_AST_sha256": {
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    },
+    "AO": {
+      "identical_function_AST_sha256": {
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    },
+    "AS": {
+      "identical_function_AST_sha256": {
+        "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    },
+    "AU": {
+      "identical_function_AST_sha256": {
+        "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+        "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+        "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+        "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+        "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+        "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+        "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+        "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+        "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+        "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+        "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+      },
+      "native_beauty_render_and_finishing_tail_AST_exact": true,
+      "native_beauty_tail_AST_sha256": "6d0035a3925b7321138eb2517c8b63781f0d045ac590a646e1498121333dd10d",
+      "diagnostic_actor_transition_extensions_reviewed_inactive_for_selected_frames": true
+    }
+  },
+  "scope_limits": {
+    "newly_added_AU206_223_and_AX142_143_not_reviewed_here": true,
+    "remaining_AU_frames_not_assumed_rendered_or_accepted": true,
+    "old_AO_S19_cash_not_reused": true,
+    "AS401_410_422_are_three_ordinary_stills_only": true,
+    "diagnostic_pixels_admitted": false,
+    "pixel_byte_identity_from_source_equivalence_claimed": false,
+    "individual_native_save_reopen_for_every_retained_frame_claimed": false,
+    "unseen_native_frame_acceptance_claimed": false,
+    "actual_visual_reviews_repeated": false,
+    "reuse_approval_granted": false,
+    "environment_gate_pass": false,
+    "actor_gate_pass": false,
+    "whole_video_QA_rounds": 0,
+    "CURRENT_COVERAGE_modified": false
+  },
+  "finding": "No source-applicability blocker found for these exact446 selected frames. Parent must make the scoped reuse decision and preserve original producer/PNG/runtime identities; this report cannot relabel any historical or diagnostic image as a new render."
+}

@@ -118,10 +118,10 @@ def _copy_flags(source,target):
         if hasattr(source,key) and hasattr(target,key):setattr(target,key,getattr(source,key))
 
 
-def _prepare_hand_meshes(scene,drawing,group_name,rigid,normal,mesh_name,recipe):
+def _prepare_hand_meshes(scene,drawing,group_name,rigid,normal,mesh_name,recipe,excluded_cloth_shapes):
     import bpy,bmesh
     group=drawing.groups[group_name];deps=bpy.context.evaluated_depsgraph_get();records=[]
-    original_objects=[obj for obj in drawing.layers if obj.parent==group]
+    original_objects=[obj for obj in drawing.layers if obj.parent==group and obj.get('shape_label')not in excluded_cloth_shapes]
     try:
         for obj in original_objects:
             evaluated=obj.evaluated_get(deps)
@@ -149,9 +149,15 @@ def _prepare_hand_meshes(scene,drawing,group_name,rigid,normal,mesh_name,recipe)
             layer_offset=max(0.,float(obj['drawing_layer'])-30.)*recipe['conformed_layer_spacing_m']
             if obj.get('shape_role')=='ink stroke':layer_offset+=recipe['conformed_ink_offset_m']
             clearance=recipe['normal_clearance_m']+layer_offset
-            for point in rigid_points:
-                target,record=_conform(scene,mesh_name,point,normal,clearance,
-                                      recipe['maximum_local_hand_surface_deformation_m'])
+            for index,point in enumerate(rigid_points):
+                try:
+                    target,record=_conform(scene,mesh_name,point,normal,clearance,
+                                          recipe['maximum_local_hand_surface_deformation_m'])
+                except RuntimeError as error:
+                    raise RuntimeError('Native contact-skin projection failed for '+json.dumps({
+                        'source_object':obj.name,'shape_label':obj.get('shape_label'),
+                        'shape_role':obj.get('shape_role'),'drawing_layer':float(obj['drawing_layer']),
+                        'evaluated_vertex_index':index},sort_keys=True)+': '+str(error)) from error
                 targets.append(target);witness.append(record)
             # A local surface fit must not invert a native filled triangle.
             inverted=0;inverted_examples=[];minimum_fill_alignment=1.
@@ -195,8 +201,8 @@ def _prepare_hand_meshes(scene,drawing,group_name,rigid,normal,mesh_name,recipe)
 def _verify_evaluated_hand(scene,objects,surface,samples,recipe):
     """Read generated evaluated meshes, not analytic landmark formulas.
 
-    Every actual vertex and triangle centre is checked against the evaluated
-    licensed surface. Ten camera rays independently hit both the actual hand
+    Every actual contact-skin vertex and triangle centre is checked against the evaluated
+    licensed surface. Seven true pad rays independently hit both the actual hand
     triangles and actual body triangles. Proximity and ray backing are kept
     as separate witnesses; they are not visual/anatomical acceptance.
     """
@@ -344,8 +350,18 @@ def adapt_panel_contact(scene,drawing,spec,binding):
     normal=target_basis.col[2].normalized()
     source_samples={name:_source_world(drawing,_point(point,placement),hand,30.)
                     for name,point in configuration['required_surface_samples_canvas'].items()}
-    samples={};adapted={}
-    for name,world in source_samples.items():
+    joint_targets={}
+    for name,point in configuration['virtual_joint_targets_canvas'].items():
+        source_samples[name]=_source_world(drawing,_point(point,placement),hand,30.)
+        target,record=_conform(scene,mesh.name,rigid@source_samples[name],normal,RECIPE['normal_clearance_m'],
+                              RECIPE['maximum_local_hand_surface_deformation_m'])
+        record.update(name=name,source_canvas=_point(point,placement),actual_canvas=_canvas(scene,target),
+                      target_world_m=list(target),surface_contact_claimed=False,
+                      purpose='VIRTUAL_WRIST_IK_AND_SEAM_TARGET_NOT_A_PRESSURE_PAD')
+        joint_targets[name]=record
+    samples={};adapted={name:Vector(row['target_world_m'])for name,row in joint_targets.items()}
+    for name in configuration['required_surface_samples_canvas']:
+        world=source_samples[name]
         target,record=_conform(scene,mesh.name,rigid@world,normal,RECIPE['normal_clearance_m'],
                               RECIPE['maximum_local_hand_surface_deformation_m'])
         observed=_canvas(scene,target);source_canvas=_point(configuration['required_surface_samples_canvas'][name],placement)
@@ -390,7 +406,8 @@ def adapt_panel_contact(scene,drawing,spec,binding):
             or wrist_deviation>configuration['maximum_wrist_displacement_canvas']
             or maximum_hand_deviation>configuration['maximum_required_hand_displacement_canvas']):
         raise RuntimeError('Native panel adaptation exceeds its source screen-deviation bounds')
-    records=_prepare_hand_meshes(scene,drawing,hand,rigid,normal,mesh.name,RECIPE)
+    records=_prepare_hand_meshes(scene,drawing,hand,rigid,normal,mesh.name,RECIPE,
+                                 configuration['noncontact_rigid_wrist_cloth_shapes'])
     upper_rotation=(source_e-source_s).rotation_difference(elbow-source_s).to_matrix().to_4x4()
     lower_rotation=(source_fw-source_fe).rotation_difference(wrist-elbow).to_matrix().to_4x4()
     upper_delta=Matrix.Translation(source_s)@upper_rotation@Matrix.Translation(-source_s)
@@ -422,6 +439,12 @@ def adapt_panel_contact(scene,drawing,spec,binding):
     group['surface_conform_native_object']=mesh.name;group['surface_conform_rigid_matrix']=_flat(rigid)
     group['surface_conform_normal_world']=list(normal);group['surface_conform_clearance_m']=RECIPE['normal_clearance_m']
     group['surface_conform_maximum_m']=RECIPE['maximum_local_hand_surface_deformation_m']
+    # Cuff cloth is not a panel-pressure pad. It keeps the same proper rigid
+    # hand/wrist rotation, translated to the shared IK wrist endpoint. A pure
+    # forearm-plane continuation was rejected for actual panel intersections.
+    from .rigid_wrist_cloth_r04 import bind_rigid_wrist_cloth
+    cuff_delta=Matrix.Translation(wrist)@rotation.to_4x4()@Matrix.Translation(-source_samples['wrist'])
+    rigid_cuff=bind_rigid_wrist_cloth(scene,drawing,configuration,cuff_delta,mesh.name,source_samples['wrist'],wrist)
     bpy.context.view_layer.update()
     if any(_flat(drawing.groups[name].matrix_world)!=matrix for name,matrix in protected.items()):
         raise RuntimeError('Arm adaptation moved a protected head/torso/source group')
@@ -437,10 +460,14 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         'source_screen_deviation_canvas':{'wrist':wrist_deviation,'elbow':elbow_deviation,
                                          'maximum_required_hand_point':maximum_hand_deviation},
         'required_surface_samples':samples,'all_required_samples_hit_actual_native_panel':True,
+        'virtual_joint_targets_not_contact_claims':joint_targets,'required_true_contact_pad_count':len(samples),
+        'noncontact_rigid_wrist_cloth_witness':rigid_cuff,
+        'cuff_and_virtual_wrist_counted_as_pressure_contacts':False,
         'hand_axis_length_checks':hand_lengths,'hand_meshes':mesh_receipts,
         'evaluated_hand_geometry_witness':evaluated_hand,'actual_rigid_arm_joint_witness':rigid_arm,
         'source_palm_first_moved_rigidly':True,'deep_screen_preserving_hand_wrap_used':False,
-        'surface_mapping':'BOUNDED_FIXED_NORMAL_HEIGHT_FIELD_NO_NEAREST_FALLBACK',
+        'surface_mapping':'CONTACT_SKIN_FIXED_NORMAL_WITH_NONCONTACT_RIGID_WRIST_CLOTH',
+        'pressure_pad_normal_ray_fallback_used':False,
         'original_fill_triangle_orientation_guard_retained':True,
         'source_head_torso_and_free_arm_transforms_unchanged':True,
         'environment_camera_and_geometry_changed':False,'source_palette_changed':False,

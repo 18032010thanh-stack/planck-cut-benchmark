@@ -1,0 +1,304 @@
+{
+  "schema": "CAR_S16_POST_AX_CUFF_SEMANTIC_RECOVERY_R04",
+  "classification_evidence": "AX_NATIVE_FAILURE_AND_CUFF_CLASSIFICATION.json",
+  "target_origin_rotation_and_true_skin_bounds_unchanged": true,
+  "previous_every_cuff_vertex_must_hit_panel_contract_removed": true,
+  "reason": "The exact native failure is on noncontact layer32 cuff fill outside the palm, and a dense source cuff-edge probe shows an actual narrow domain gap. Cloth has thickness/clearance and is not a pressure pad.",
+  "required_pressure_contacts": [
+    "thumb_pad",
+    "index_pad",
+    "middle_pad",
+    "ring_pad",
+    "little_pad",
+    "palm",
+    "palm_outer"
+  ],
+  "virtual_wrist_is_IK_endpoint_not_contact_claim": true,
+  "cuff_policy": "PROPER_RIGID_HAND_ROTATION_AT_SHARED_IK_WRIST_NO_SHAPE_DEFORMATION",
+  "source_cloth_label": "S16 narrow cuff at panel palm",
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_layer_aware_two_link_numeric": {
+    "reachable": true,
+    "shoulder": [
+      0.26978784199864775,
+      1.6063253880374129,
+      0.5623138812133909
+    ],
+    "elbow": [
+      0.1131888032742257,
+      1.5520501130477429,
+      0.47990283179155335
+    ],
+    "wrist": [
+      -0.025193745905989832,
+      1.4460646816244347,
+      0.6332906719757703
+    ],
+    "source_lengths_m": [
+      0.18509631404062563,
+      0.23218628535720706
+    ],
+    "actual_lengths_m": [
+      0.18509631404062554,
+      0.2321862853572071
+    ],
+    "maximum_length_error_m": 8.326672684688674e-17,
+    "target_shoulder_distance_m": 0.3431258312188909,
+    "elbow_displacement_m": 0.021969035297441302,
+    "stretch_applied": false,
+    "source_metric_anatomy_recovered": false
+  },
+  "selected_rigid_wrist_cloth_probe": {
+    "sample_count": 2958,
+    "camera_hits": 1351,
+    "occluded_or_inside_samples": 0,
+    "nearest_signed_gap_range_m": [
+      0.0012263810293632136,
+      0.006297724252340655
+    ],
+    "camera_signed_gap_range_m": [
+      0.00035540922987175114,
+      0.008441268951873845
+    ],
+    "maximum_source_canvas_deviation": 19.33600140750504,
+    "bad_examples": []
+  },
+  "rejected_forearm_plane_continuation_probe": {
+    "sample_count": 2958,
+    "camera_hits": 1465,
+    "occluded_or_inside_samples": 1349,
+    "nearest_signed_gap_range_m": [
+      -0.01740225665927873,
+      0.04468878537763445
+    ],
+    "camera_signed_gap_range_m": [
+      -0.03811941901404268,
+      0.00448818699823403
+    ],
+    "maximum_source_canvas_deviation": 10.424209118247862,
+    "bad_examples": [
+      {
+        "point": [
+          269.7999999999993,
+          533.8000000000011
+        ],
+        "world": [
+          -0.028274087760918803,
+          1.4439805157453927,
+          0.6366755477389439
+        ],
+        "canvas": [
+          278.38837280845394,
+          537.8299442318227
+        ],
+        "source_deviation": 9.486864498273142,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.00012372660690560588,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.00012372660690553676,
+        "nearest_distance_m": 0.00012372660690553676
+      },
+      {
+        "point": [
+          269.99999999999926,
+          533.8000000000011
+        ],
+        "world": [
+          -0.028903377481096282,
+          1.443698318074689,
+          0.6365027618159935
+        ],
+        "canvas": [
+          278.5704815145449,
+          537.872513640378
+        ],
+        "source_deviation": 9.48886298469022,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0008207344400196796,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0008207344400198691,
+        "nearest_distance_m": 0.000820734440019869
+      },
+      {
+        "point": [
+          270.19999999999925,
+          533.8000000000011
+        ],
+        "world": [
+          -0.029532730707467342,
+          1.4434160919253696,
+          0.6363299584559614
+        ],
+        "canvas": [
+          278.7525797405086,
+          537.9150805991173
+        ],
+        "source_deviation": 9.491075205422954,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0015178126132542843,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0015178126132543678,
+        "nearest_distance_m": 0.0015178126132543678
+      },
+      {
+        "point": [
+          269.7999999999993,
+          534.0000000000011
+        ],
+        "world": [
+          -0.028191464569511188,
+          1.4441757785990992,
+          0.6360089655735258
+        ],
+        "canvas": [
+          278.3599976166391,
+          538.0199838897461
+        ],
+        "source_deviation": 9.456946106999235,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0002715678801912063,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0002715678801912413,
+        "nearest_distance_m": 0.00027156788019124135
+      },
+      {
+        "point": [
+          269.99999999999926,
+          534.0000000000011
+        ],
+        "world": [
+          -0.028820752773545455,
+          1.4438935895910554,
+          0.6358361452889439
+        ],
+        "canvas": [
+          278.5421197247574,
+          538.0625507714514
+        ],
+        "source_deviation": 9.458970777136011,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0009685861110058878,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0009685861110056921,
+        "nearest_distance_m": 0.0009685861110056921
+      },
+      {
+        "point": [
+          270.19999999999925,
+          534.0000000000011
+        ],
+        "world": [
+          -0.0294501044838881,
+          1.4436113721051511,
+          0.6356633075637393
+        ],
+        "canvas": [
+          278.72423135125285,
+          538.1051152033168
+        ],
+        "source_deviation": 9.46120980436373,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0016656746832858346,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0016656746832857674,
+        "nearest_distance_m": 0.0016656746832857674
+      },
+      {
+        "point": [
+          270.39999999999924,
+          534.0000000000011
+        ],
+        "world": [
+          -0.03007951971015274,
+          1.4433291261370735,
+          0.6354904523952714
+        ],
+        "canvas": [
+          278.9063324970303,
+          538.1476771855538
+        ],
+        "source_deviation": 9.463663063824733,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0023628336076802576,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0023628336076804927,
+        "nearest_distance_m": 0.0023628336076804927
+      },
+      {
+        "point": [
+          270.5999999999992,
+          534.0000000000011
+        ],
+        "world": [
+          -0.030708998461955295,
+          1.4430468516825123,
+          0.6353175797808996
+        ],
+        "canvas": [
+          279.08842316299445,
+          538.190236718374
+        ],
+        "source_deviation": 9.466330416273967,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0030600628948398,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.003060062894839919,
+        "nearest_distance_m": 0.003060062894839919
+      },
+      {
+        "point": [
+          269.7999999999993,
+          534.2000000000012
+        ],
+        "world": [
+          -0.028108840681553865,
+          1.4443710430989576,
+          0.6353423777885273
+        ],
+        "canvas": [
+          278.3316185024411,
+          538.2100498173899
+        ],
+        "source_deviation": 9.427036321620186,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.00041941039984353995,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.000419410399843734,
+        "nearest_distance_m": 0.0004194103998437341
+      },
+      {
+        "point": [
+          269.99999999999926,
+          534.2000000000012
+        ],
+        "world": [
+          -0.028738127369396987,
+          1.44408886275373,
+          0.6351695231417408
+        ],
+        "canvas": [
+          278.51375401455215,
+          538.2526141711397
+        ],
+        "source_deviation": 9.429087391705963,
+        "camera_panel_hit": true,
+        "camera_signed_gap_m": -0.0011164390285088473,
+        "camera_point_in_front": false,
+        "nearest_signed_gap_m": -0.0011164390285088683,
+        "nearest_distance_m": 0.0011164390285088683
+      }
+    ]
+  },
+  "native_remaining_required_witnesses": [
+    "Skin fixed-normal first actual hit, bounded8mm deformation, planar fill tangent preservation and no inversion",
+    "Skin evaluated vertex/triangle-centre positive proximity0.2\u20133.5mm",
+    "Seven true pad camera rays hit evaluated skin and panel, normal clearance0.5\u20133.5mm",
+    "Rigid cloth proper rotation, unchanged path/topology/edge lengths and shared evaluated wrist endpoint",
+    "Rigid cloth actual mesh-vs-panel triangle collision absent; vertex/centre rays visible or outside panel silhouette; no proximity maximum treated as contact",
+    "Source head/torso/free-arm unchanged; source/cuff deviation bounded; two actual arm segments unchanged and endpoint errors\u226420micrometres"
+  ],
+  "native_BMesh_executed": false,
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "native_motion_pass": false
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "CAR_V01_AX_FULL_UV139_152_ACTUAL_REVIEW",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "run_id": 49376718530,
+  "producer_sha": "4e7e4f29cb5e6425ae7e9bbb6fbe10801a7e0854",
+  "ordinary_AX_frames": [
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151
+  ],
+  "boundary_frames_from_AF_AL": [
+    139,
+    140,
+    141,
+    152
+  ],
+  "actual_frames_reviewed": [
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152
+  ],
+  "review_mode": "All14 source/native pairs viewed at exact24fps research grid in bounded3/3/3/3/2 frame windows; prior truncated output was discarded.",
+  "comparison_clip_sha256": "6bdab5b5d33f11d96fbd137512d66ff87b1afe8c6efe8c4a7c5d80d19606a6fe",
+  "observations": [
+    "139–142 retains interface and car inside phone, with no geometry or sky jump at old/new producer141/142 boundary.",
+    "143–146 incoming road grows from the lower phone and sky/header region progressively; capture text remains through145 and fades after146. The phone does not become an opaque rectangular replacement.",
+    "147–149 central car and incoming road become dominant while stretched side-bezel remnants dissolve. No missing plate or uncovered background hole was observed.",
+    "150–152 road, car tracking and skyline continue smoothly through AX151 to AL152. No reset or one-frame pose/scale jump was observed.",
+    "Transition source/native silhouettes and precise spatial dissolve fields differ modestly; native UI header is stronger at142–143 and source retains more left skyline/crossfade remnants at147–148.",
+    "Hands and incoming driver are intentionally absent in this environment-only render; their final occlusion/contact/motion are not accepted here."
+  ],
+  "remaining_P2": [
+    "Licensed car geometry and paint, road hue/line placement, skyline silhouettes, phone bezel/UI font details differ from source.",
+    "Exact local warp/opacity field differs from source as noted above. These differences are retained in the comparison rather than represented as pixel equivalence."
+  ],
+  "scoped_environment_transition_visual_and_motion_pass": true,
+  "exact_source_pixel_match": false,
+  "actor_contact_or_motion_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 139,
+      "native_sha256": "486dcbb0c4f72db6b6d32528e5e164651a726d998f85f162e5cff0af7c5ccf8b"
+    },
+    {
+      "frame": 140,
+      "native_sha256": "884f3ab1aded74ad43fdf4e6a27776e8a9f7a05dbf5ded435ed6b1f4d85b24f4"
+    },
+    {
+      "frame": 141,
+      "native_sha256": "e7d4613ccc6f7fdf6bc9c29bbc737c5bd1292ad73c0315924d2d918590234718"
+    },
+    {
+      "frame": 142,
+      "native_sha256": "cd2a4c1161a60e38fcc511a9741564882ff34348d4c180087a0fa7569e44fe27"
+    },
+    {
+      "frame": 143,
+      "native_sha256": "ba2e6cce8553f3ba55e38d507d934d94c99dd91c8b53bf422ed0ef578d1f89b0"
+    },
+    {
+      "frame": 144,
+      "native_sha256": "c3225c0914958375b8cadc14b99a3b16bf96c633fc9b43f506bf525ea705767c"
+    },
+    {
+      "frame": 145,
+      "native_sha256": "573b0f54779c828f268318d27700c9931d8e0b64cc5f14e397aa53e99be4d481"
+    },
+    {
+      "frame": 146,
+      "native_sha256": "8205ea33b26ad282321e2d45dfc66ae369415da5e203ce8e9aa7d8d7387160cc"
+    },
+    {
+      "frame": 147,
+      "native_sha256": "afb0dc580f2b07f01d3948359333ea42d0316d089140889227dbd0c300c107a9"
+    },
+    {
+      "frame": 148,
+      "native_sha256": "bcda760986a1f222f95642c9fa71326c996a56183831a65b444d9ba97c15363e"
+    },
+    {
+      "frame": 149,
+      "native_sha256": "a72b6895b3a12a65ce38761c24385bef626fe81e4bd65e05188f7fca9bad19eb"
+    },
+    {
+      "frame": 150,
+      "native_sha256": "13381ec148d3b10ae7c499f70b7e7680cce654a04583302639d1270bccbb216d"
+    },
+    {
+      "frame": 151,
+      "native_sha256": "9652a342746772b8b4077a168f020519cff8d19d0b5f80a2eda18af45e426deb"
+    },
+    {
+      "frame": 152,
+      "native_sha256": "f92a59595326d7e984ddec0c6185ac62a46fac76d4f9cc3c8639773b2d56af5e"
+    }
+  ]
+}
