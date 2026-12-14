@@ -1,0 +1,165 @@
+{
+  "status": "RAY_AND_SHADER_MATH_CONFIRMED_NO_RENDER",
+  "critical_angle_degrees": 43.23021938196582,
+  "proposed_graph": {
+    "geometry_output": "Backfacing",
+    "math_operation": "MULTIPLY_ADD",
+    "math_input1": -0.7750685214996338,
+    "math_input2": 1.4600000381469727,
+    "math_output_to": "Fresnel.IOR",
+    "formula": "1.46 + Backfacing*(1/1.46 - 1.46)"
+  },
+  "front_and_back_effective_eta": 1.4600000381469727,
+  "float32_reciprocal_identity_verified": true,
+  "rays": [
+    {
+      "shot": "F60",
+      "pixel": [
+        300,
+        760
+      ],
+      "angle_degrees": 49.8577,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.05156979135390516,
+      "proposed_transmission_weight": 0.9484302086460948,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F60",
+      "pixel": [
+        700,
+        760
+      ],
+      "angle_degrees": 48.436,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.049203832268102564,
+      "proposed_transmission_weight": 0.9507961677318975,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F60",
+      "pixel": [
+        700,
+        825
+      ],
+      "angle_degrees": 53.3701,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.05904880502310604,
+      "proposed_transmission_weight": 0.940951194976894,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F60",
+      "pixel": [
+        540,
+        900
+      ],
+      "angle_degrees": 58.3736,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.07525508101183824,
+      "proposed_transmission_weight": 0.9247449189881618,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F60",
+      "pixel": [
+        640,
+        900
+      ],
+      "angle_degrees": 58.7351,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.07675850405699737,
+      "proposed_transmission_weight": 0.9232414959430026,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F375",
+      "pixel": [
+        540,
+        60
+      ],
+      "angle_degrees": 38.9961,
+      "backface": true,
+      "before_reflection": 0.12795371119783727,
+      "proposed_reflection": 0.03976593113936072,
+      "proposed_transmission_weight": 0.9602340688606392,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F375",
+      "pixel": [
+        700,
+        120
+      ],
+      "angle_degrees": 41.3973,
+      "backface": true,
+      "before_reflection": 0.2430026679695464,
+      "proposed_reflection": 0.04137976093772879,
+      "proposed_transmission_weight": 0.9586202390622712,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F375",
+      "pixel": [
+        300,
+        150
+      ],
+      "angle_degrees": 43.6007,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.04326036154029216,
+      "proposed_transmission_weight": 0.9567396384597079,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F66_before22mm_camera_shift",
+      "pixel": [
+        540,
+        20
+      ],
+      "angle_degrees": 81.62,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.4414488520975221,
+      "proposed_transmission_weight": 0.5585511479024778,
+      "effective_eta": 1.4600000381469727
+    },
+    {
+      "shot": "F66_before22mm_camera_shift",
+      "pixel": [
+        540,
+        100
+      ],
+      "angle_degrees": 84.1265,
+      "backface": true,
+      "before_reflection": 1.0,
+      "proposed_reflection": 0.5589418063324834,
+      "proposed_transmission_weight": 0.44105819366751664,
+      "effective_eta": 1.4600000381469727
+    }
+  ],
+  "front_face_counterexample": {
+    "shot": "F246 baseline direct headrest",
+    "first_material": "Skyline.Window glass",
+    "first_distance_m": 0.47107,
+    "backface": false,
+    "geometric_incidence_degrees_approx": 67.30869774530464,
+    "reflection_weight_approx": 0.13332063274944345,
+    "note": "Imported pane uses smooth shading; the geometric normal proves front-facing, while the exact shading-normal reflectance may differ. Front-facing eta>1 cannot enter the TIR branch."
+  },
+  "primary_sources": {
+    "cycles_fresnel_v4.3.0.h": {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.0/intern/cycles/kernel/svm/fresnel.h",
+      "sha256": "5d092ff58cf656ea882d7c5b59a864feff4a1ca30be53d7baf80bf0baefe6a6e"
+    },
+    "cycles_bsdf_util_v4.3.0.h": {
+      "url": "https://raw.githubusercontent.com/blender/blender/v4.3.0/intern/cycles/kernel/closure/bsdf_util.h",
+      "sha256": "39aaaf3af00fe326a735e8b9ffd1e84c5bcf55a5ac9938267d48f4cb1f367887"
+    }
+  }
+}

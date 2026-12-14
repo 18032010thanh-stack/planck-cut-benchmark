@@ -1,30 +1,63 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e06-pickup-shape-and-storefront",
+  "id": "uphill-e08-two-sided-glass-cabin-canaries",
   "authorized": true,
-  "authorization_basis": "User authorized Stage2 end-to-end production with dot on2026-12-14; free standard GitHub runners only.",
-  "stage": "scoped-repair",
-  "parallel": 1,
+  "authorization_basis": "User authorized Stage2 end-to-end continuation with dot on2026-12-14. Free standard public GitHub Linux runners only.",
+  "stage": "canary",
+  "parallel": 6,
   "samples": 32,
   "retain_native": true,
   "jobs": [
     {
-      "id": "body-front",
+      "id": "glass-001",
       "frames": [
-        214
+        1
       ],
-      "runner": "ubuntu-22.04",
+      "runner": "ubuntu-24.04",
+      "archive_scene": false
+    },
+    {
+      "id": "glass-060",
+      "frames": [
+        60
+      ],
+      "runner": "ubuntu-24.04",
+      "archive_scene": false
+    },
+    {
+      "id": "glass-066",
+      "frames": [
+        66
+      ],
+      "runner": "ubuntu-24.04",
+      "archive_scene": false
+    },
+    {
+      "id": "glass-167",
+      "frames": [
+        167
+      ],
+      "runner": "ubuntu-24.04",
+      "archive_scene": false
+    },
+    {
+      "id": "glass-246",
+      "frames": [
+        246
+      ],
+      "runner": "ubuntu-24.04",
+      "archive_scene": false
+    },
+    {
+      "id": "glass-375",
+      "frames": [
+        375
+      ],
+      "runner": "ubuntu-24.04",
       "archive_scene": false
     }
   ],
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "review_gate": "Inspect the one actual source-visible pickup/profile/storefront correction before full454 production. Existing E05 other views remain queued and are not canceled.",
-  "observed_fix_basis": {
-    "run_id": 49253343652,
-    "source_commit": "5f0c7105f2355b7a7d9cc6b7c9b19345b3256821",
-    "artifact_id": 16735820997,
-    "frame": 214,
-    "zip_sha256": "d5e7685a8073e6e94f4d6240a5c85e936c635ed8acfd1ed3dba2e834fcd8e700"
-  },
-  "purpose": "Replace visibly boxy pickup front/pillar/door/mirror shapes with source-grounded formed surfaces; correct just the canopy block storefronts. Cameras, controls, actor-free scope and motion unchanged."
+  "purpose": "Verify the corrected two-sided thin-glass material and three observed cabin composition repairs before a coherent full-source environment render. Actor-free.",
+  "review_gate": "Actual canary inspection, followed by whole-film review before environment freeze. No automatic visual approval."
 }

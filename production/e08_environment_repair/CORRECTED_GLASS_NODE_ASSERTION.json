@@ -1,0 +1,401 @@
+{
+  "status": "PASS_NODE_AND_MATH_NO_RENDER",
+  "source_commit": "7420fbae2d0694bbd25fe384694b56e1364cdb51",
+  "vehicles_py_sha256": "364ea6ea7983124e1f1cb020c2f6eee37faf164f265c0aca87b6e486742cdc5f",
+  "blender_version": "4.3.2",
+  "construction": "setup_scene plus build_vehicles only; no city/camera/timeline audit",
+  "vehicle_roots": 20,
+  "glass_material_count": 3,
+  "materials": {
+    "Pickup.Glass": {
+      "graph_assertion": "PASS",
+      "backfacing_node": "Geometry",
+      "math_node": "Math",
+      "math_operation": "MULTIPLY_ADD",
+      "math_coefficient": -0.7750685214996338,
+      "math_addend": 1.4600000381469727,
+      "fresnel_input_front_back": [
+        1.4600000381469727,
+        0.6849315166473389
+      ],
+      "effective_eta_front_back": [
+        1.4600000381469727,
+        1.4600000381469727
+      ],
+      "shader_branches_unchanged": true,
+      "ray_angle_samples": [
+        {
+          "shot": "F60",
+          "pixel": [
+            300,
+            760
+          ],
+          "incidence_degrees": 49.85773196775177,
+          "front_reflection": 0.05156979135390516,
+          "back_reflection": 0.05156979135390516,
+          "straight_transparency_weight": 0.9484302086460948
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            760
+          ],
+          "incidence_degrees": 48.43598705575145,
+          "front_reflection": 0.049203832268102564,
+          "back_reflection": 0.049203832268102564,
+          "straight_transparency_weight": 0.9507961677318975
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            825
+          ],
+          "incidence_degrees": 53.37013942998396,
+          "front_reflection": 0.05904880502310604,
+          "back_reflection": 0.05904880502310604,
+          "straight_transparency_weight": 0.940951194976894
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            540,
+            900
+          ],
+          "incidence_degrees": 58.37362168857965,
+          "front_reflection": 0.07525508101183824,
+          "back_reflection": 0.07525508101183824,
+          "straight_transparency_weight": 0.9247449189881618
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            640,
+            900
+          ],
+          "incidence_degrees": 58.73505389473464,
+          "front_reflection": 0.07675850405699737,
+          "back_reflection": 0.07675850405699737,
+          "straight_transparency_weight": 0.9232414959430026
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            540,
+            60
+          ],
+          "incidence_degrees": 38.99611522607678,
+          "front_reflection": 0.03976593113936072,
+          "back_reflection": 0.03976593113936072,
+          "straight_transparency_weight": 0.9602340688606392
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            700,
+            120
+          ],
+          "incidence_degrees": 41.3973155626301,
+          "front_reflection": 0.04137976093772879,
+          "back_reflection": 0.04137976093772879,
+          "straight_transparency_weight": 0.9586202390622712
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            300,
+            150
+          ],
+          "incidence_degrees": 43.600654869728594,
+          "front_reflection": 0.04326036154029216,
+          "back_reflection": 0.04326036154029216,
+          "straight_transparency_weight": 0.9567396384597079
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            20
+          ],
+          "incidence_degrees": 81.61998221128783,
+          "front_reflection": 0.4414488520975221,
+          "back_reflection": 0.4414488520975221,
+          "straight_transparency_weight": 0.5585511479024778
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            100
+          ],
+          "incidence_degrees": 84.12654581534393,
+          "front_reflection": 0.5589418063324834,
+          "back_reflection": 0.5589418063324834,
+          "straight_transparency_weight": 0.44105819366751664
+        }
+      ]
+    },
+    "Skyline.Window glass": {
+      "graph_assertion": "PASS",
+      "backfacing_node": "Geometry",
+      "math_node": "Math",
+      "math_operation": "MULTIPLY_ADD",
+      "math_coefficient": -0.7750685214996338,
+      "math_addend": 1.4600000381469727,
+      "fresnel_input_front_back": [
+        1.4600000381469727,
+        0.6849315166473389
+      ],
+      "effective_eta_front_back": [
+        1.4600000381469727,
+        1.4600000381469727
+      ],
+      "shader_branches_unchanged": true,
+      "ray_angle_samples": [
+        {
+          "shot": "F60",
+          "pixel": [
+            300,
+            760
+          ],
+          "incidence_degrees": 49.85773196775177,
+          "front_reflection": 0.05156979135390516,
+          "back_reflection": 0.05156979135390516,
+          "straight_transparency_weight": 0.9484302086460948
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            760
+          ],
+          "incidence_degrees": 48.43598705575145,
+          "front_reflection": 0.049203832268102564,
+          "back_reflection": 0.049203832268102564,
+          "straight_transparency_weight": 0.9507961677318975
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            825
+          ],
+          "incidence_degrees": 53.37013942998396,
+          "front_reflection": 0.05904880502310604,
+          "back_reflection": 0.05904880502310604,
+          "straight_transparency_weight": 0.940951194976894
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            540,
+            900
+          ],
+          "incidence_degrees": 58.37362168857965,
+          "front_reflection": 0.07525508101183824,
+          "back_reflection": 0.07525508101183824,
+          "straight_transparency_weight": 0.9247449189881618
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            640,
+            900
+          ],
+          "incidence_degrees": 58.73505389473464,
+          "front_reflection": 0.07675850405699737,
+          "back_reflection": 0.07675850405699737,
+          "straight_transparency_weight": 0.9232414959430026
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            540,
+            60
+          ],
+          "incidence_degrees": 38.99611522607678,
+          "front_reflection": 0.03976593113936072,
+          "back_reflection": 0.03976593113936072,
+          "straight_transparency_weight": 0.9602340688606392
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            700,
+            120
+          ],
+          "incidence_degrees": 41.3973155626301,
+          "front_reflection": 0.04137976093772879,
+          "back_reflection": 0.04137976093772879,
+          "straight_transparency_weight": 0.9586202390622712
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            300,
+            150
+          ],
+          "incidence_degrees": 43.600654869728594,
+          "front_reflection": 0.04326036154029216,
+          "back_reflection": 0.04326036154029216,
+          "straight_transparency_weight": 0.9567396384597079
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            20
+          ],
+          "incidence_degrees": 81.61998221128783,
+          "front_reflection": 0.4414488520975221,
+          "back_reflection": 0.4414488520975221,
+          "straight_transparency_weight": 0.5585511479024778
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            100
+          ],
+          "incidence_degrees": 84.12654581534393,
+          "front_reflection": 0.5589418063324834,
+          "back_reflection": 0.5589418063324834,
+          "straight_transparency_weight": 0.44105819366751664
+        }
+      ]
+    },
+    "Vehicle.Clear slightly green glass": {
+      "graph_assertion": "PASS",
+      "backfacing_node": "Geometry",
+      "math_node": "Math",
+      "math_operation": "MULTIPLY_ADD",
+      "math_coefficient": -0.7750685214996338,
+      "math_addend": 1.4600000381469727,
+      "fresnel_input_front_back": [
+        1.4600000381469727,
+        0.6849315166473389
+      ],
+      "effective_eta_front_back": [
+        1.4600000381469727,
+        1.4600000381469727
+      ],
+      "shader_branches_unchanged": true,
+      "ray_angle_samples": [
+        {
+          "shot": "F60",
+          "pixel": [
+            300,
+            760
+          ],
+          "incidence_degrees": 49.85773196775177,
+          "front_reflection": 0.05156979135390516,
+          "back_reflection": 0.05156979135390516,
+          "straight_transparency_weight": 0.9484302086460948
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            760
+          ],
+          "incidence_degrees": 48.43598705575145,
+          "front_reflection": 0.049203832268102564,
+          "back_reflection": 0.049203832268102564,
+          "straight_transparency_weight": 0.9507961677318975
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            700,
+            825
+          ],
+          "incidence_degrees": 53.37013942998396,
+          "front_reflection": 0.05904880502310604,
+          "back_reflection": 0.05904880502310604,
+          "straight_transparency_weight": 0.940951194976894
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            540,
+            900
+          ],
+          "incidence_degrees": 58.37362168857965,
+          "front_reflection": 0.07525508101183824,
+          "back_reflection": 0.07525508101183824,
+          "straight_transparency_weight": 0.9247449189881618
+        },
+        {
+          "shot": "F60",
+          "pixel": [
+            640,
+            900
+          ],
+          "incidence_degrees": 58.73505389473464,
+          "front_reflection": 0.07675850405699737,
+          "back_reflection": 0.07675850405699737,
+          "straight_transparency_weight": 0.9232414959430026
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            540,
+            60
+          ],
+          "incidence_degrees": 38.99611522607678,
+          "front_reflection": 0.03976593113936072,
+          "back_reflection": 0.03976593113936072,
+          "straight_transparency_weight": 0.9602340688606392
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            700,
+            120
+          ],
+          "incidence_degrees": 41.3973155626301,
+          "front_reflection": 0.04137976093772879,
+          "back_reflection": 0.04137976093772879,
+          "straight_transparency_weight": 0.9586202390622712
+        },
+        {
+          "shot": "F375",
+          "pixel": [
+            300,
+            150
+          ],
+          "incidence_degrees": 43.600654869728594,
+          "front_reflection": 0.04326036154029216,
+          "back_reflection": 0.04326036154029216,
+          "straight_transparency_weight": 0.9567396384597079
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            20
+          ],
+          "incidence_degrees": 81.61998221128783,
+          "front_reflection": 0.4414488520975221,
+          "back_reflection": 0.4414488520975221,
+          "straight_transparency_weight": 0.5585511479024778
+        },
+        {
+          "shot": "F66_before22mm_camera_shift",
+          "pixel": [
+            540,
+            100
+          ],
+          "incidence_degrees": 84.12654581534393,
+          "front_reflection": 0.5589418063324834,
+          "back_reflection": 0.5589418063324834,
+          "straight_transparency_weight": 0.44105819366751664
+        }
+      ]
+    }
+  },
+  "angle_samples_per_material": 10,
+  "render_performed": false,
+  "visual_status": "PENDING_ACTUAL_CANARIES"
+}

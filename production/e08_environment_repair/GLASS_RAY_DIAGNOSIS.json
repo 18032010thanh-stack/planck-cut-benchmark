@@ -1,0 +1,933 @@
+{
+  "critical_angle_degrees": 43.23022078925506,
+  "materials": {
+    "Pickup.Glass": {
+      "fresnel_ior": 1.4600000381469727,
+      "fresnel_normal_linked": false,
+      "principled": {
+        "Transmission Weight": 0.0,
+        "Metallic": 1.0,
+        "Roughness": 0.03500000014901161,
+        "IOR": 1.4600000381469727,
+        "Base Color": [
+          0.699999988079071,
+          0.7599999904632568,
+          0.7300000190734863,
+          1.0
+        ]
+      },
+      "transparent_color": [
+        0.9010000228881836,
+        0.9549999833106995,
+        0.9279999732971191,
+        1.0
+      ],
+      "links": [
+        {
+          "from_type": "FRESNEL",
+          "from_socket": "Fac",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Fac",
+          "to_index": 0
+        },
+        {
+          "from_type": "BSDF_TRANSPARENT",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 1
+        },
+        {
+          "from_type": "BSDF_PRINCIPLED",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 2
+        },
+        {
+          "from_type": "MIX_SHADER",
+          "from_socket": "Shader",
+          "to_type": "OUTPUT_MATERIAL",
+          "to_socket": "Surface",
+          "to_index": 0
+        }
+      ]
+    },
+    "Skyline.Window glass": {
+      "fresnel_ior": 1.4600000381469727,
+      "fresnel_normal_linked": false,
+      "principled": {
+        "Transmission Weight": 0.0,
+        "Metallic": 1.0,
+        "Roughness": 0.03500000014901161,
+        "IOR": 1.4600000381469727,
+        "Base Color": [
+          0.699999988079071,
+          0.7599999904632568,
+          0.7300000190734863,
+          1.0
+        ]
+      },
+      "transparent_color": [
+        0.8899999856948853,
+        0.949999988079071,
+        0.9200000166893005,
+        1.0
+      ],
+      "links": [
+        {
+          "from_type": "FRESNEL",
+          "from_socket": "Fac",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Fac",
+          "to_index": 0
+        },
+        {
+          "from_type": "BSDF_TRANSPARENT",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 1
+        },
+        {
+          "from_type": "BSDF_PRINCIPLED",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 2
+        },
+        {
+          "from_type": "MIX_SHADER",
+          "from_socket": "Shader",
+          "to_type": "OUTPUT_MATERIAL",
+          "to_socket": "Surface",
+          "to_index": 0
+        }
+      ]
+    },
+    "Vehicle.Clear slightly green glass": {
+      "fresnel_ior": 1.4600000381469727,
+      "fresnel_normal_linked": false,
+      "principled": {
+        "Transmission Weight": 0.0,
+        "Metallic": 1.0,
+        "Roughness": 0.03500000014901161,
+        "IOR": 1.4600000381469727,
+        "Base Color": [
+          0.699999988079071,
+          0.7599999904632568,
+          0.7300000190734863,
+          1.0
+        ]
+      },
+      "transparent_color": [
+        0.9559999704360962,
+        0.9800000190734863,
+        0.9679999947547913,
+        1.0
+      ],
+      "links": [
+        {
+          "from_type": "FRESNEL",
+          "from_socket": "Fac",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Fac",
+          "to_index": 0
+        },
+        {
+          "from_type": "BSDF_TRANSPARENT",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 1
+        },
+        {
+          "from_type": "BSDF_PRINCIPLED",
+          "from_socket": "BSDF",
+          "to_type": "MIX_SHADER",
+          "to_socket": "Shader",
+          "to_index": 2
+        },
+        {
+          "from_type": "MIX_SHADER",
+          "from_socket": "Shader",
+          "to_type": "OUTPUT_MATERIAL",
+          "to_socket": "Surface",
+          "to_index": 0
+        }
+      ]
+    }
+  },
+  "cases": {
+    "F60": [
+      {
+        "pixel": [
+          540,
+          350
+        ],
+        "ray_direction_local": [
+          -1.0169327424591756e-07,
+          -0.8251172304153442,
+          0.5649616122245789
+        ],
+        "first_hit": {
+          "distance_m": 0.401,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            0.579128,
+            1.32655
+          ],
+          "normal_local": [
+            0.034033,
+            -0.039615,
+            -0.998635
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          600
+        ],
+        "ray_direction_local": [
+          -7.183217576312018e-08,
+          -0.9368317127227783,
+          0.34978047013282776
+        ],
+        "first_hit": {
+          "distance_m": 0.665016,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            0.286992,
+            1.33261
+          ],
+          "normal_local": [
+            0.0,
+            0.017466,
+            -0.999847
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          720
+        ],
+        "ray_direction_local": [
+          -5.171923689317737e-08,
+          -0.9777829051017761,
+          0.20961999893188477
+        ],
+        "first_hit": {
+          "distance_m": 1.039661,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            -0.106563,
+            1.317934
+          ],
+          "normal_local": [
+            0.0,
+            0.139768,
+            -0.990184
+          ]
+        }
+      },
+      {
+        "pixel": [
+          300,
+          760
+        ],
+        "ray_direction_local": [
+          0.31686097383499146,
+          -0.9365720152854919,
+          0.1497727483510971
+        ],
+        "first_hit": {
+          "distance_m": 1.237398,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            0.392083,
+            -0.248913,
+            1.285329
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 49.85773196775177,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.11524656115507931,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.05156979135390516,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 1.10732,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            0.743267,
+            -0.493301,
+            0.262921
+          ],
+          "normal_local": [
+            0.0,
+            -0.001887,
+            0.999998
+          ]
+        }
+      },
+      {
+        "pixel": [
+          700,
+          760
+        ],
+        "ray_direction_local": [
+          -0.21739055216312408,
+          -0.9638383388519287,
+          0.15413299202919006
+        ],
+        "first_hit": {
+          "distance_m": 1.202393,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            -0.261389,
+            -0.248913,
+            1.285329
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 48.43598705575145,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.09069446701751083,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.049203832268102564,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 1.010574,
+          "object": "Cabin floor",
+          "material": "Cabin.Black plastic",
+          "glass": false,
+          "point_local": [
+            -0.481296,
+            -0.478462,
+            0.325
+          ],
+          "normal_local": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          800
+        ],
+        "ray_direction_local": [
+          -3.6287243432298055e-08,
+          -0.9945650696754456,
+          0.10411746799945831
+        ],
+        "first_hit": {
+          "distance_m": 1.100481,
+          "object": "Mirror glass",
+          "material": "Cabin.Mirror silver",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            -0.1845,
+            1.214579
+          ],
+          "normal_local": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "pixel": [
+          700,
+          825
+        ],
+        "ray_direction_local": [
+          -0.22189611196517944,
+          -0.9727054834365845,
+          0.06786935776472092
+        ],
+        "first_hit": {
+          "distance_m": 1.33704,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            -0.296684,
+            -0.390546,
+            1.190744
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 53.37013942998396,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.17488575382983285,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.05904880502310602,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.447204,
+          "object": "Glovebox",
+          "material": "Cabin.Dashboard",
+          "glass": false,
+          "point_local": [
+            -0.396139,
+            -0.529489,
+            0.776389
+          ],
+          "normal_local": [
+            0.0,
+            0.923876,
+            0.382693
+          ]
+        }
+      },
+      {
+        "pixel": [
+          300,
+          850
+        ],
+        "ray_direction_local": [
+          0.324858695268631,
+          -0.9451985359191895,
+          0.03265965357422829
+        ],
+        "first_hit": {
+          "distance_m": 0.529705,
+          "object": "Driver.Back",
+          "material": "Cabin.Charcoal leather",
+          "glass": false,
+          "point_local": [
+            0.172079,
+            0.409323,
+            1.1173
+          ],
+          "normal_local": [
+            -0.888074,
+            0.263673,
+            0.376564
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          900
+        ],
+        "ray_direction_local": [
+          -1.530671767113745e-08,
+          -0.9993225336074829,
+          -0.036803893744945526
+        ],
+        "first_hit": {
+          "distance_m": 1.521299,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            -0.0,
+            -0.610268,
+            1.04401
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 58.37362168857965,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.25589659413224275,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.07525508101183824,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.096925,
+          "object": "Dashboard upper",
+          "material": "Cabin.Dashboard",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            -0.651092,
+            0.955
+          ],
+          "normal_local": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "pixel": [
+          640,
+          900
+        ],
+        "ray_direction_local": [
+          -0.14290089905261993,
+          -0.989066481590271,
+          -0.03642619773745537
+        ],
+        "first_hit": {
+          "distance_m": 1.537074,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            -0.219649,
+            -0.610268,
+            1.04401
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 58.73505389473464,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.26151174611265565,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.0767585040569974,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.097941,
+          "object": "Dashboard upper",
+          "material": "Cabin.Dashboard",
+          "glass": false,
+          "point_local": [
+            -0.233788,
+            -0.651092,
+            0.955
+          ],
+          "normal_local": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          960
+        ],
+        "ray_direction_local": [
+          -2.2331356763771737e-09,
+          -0.9923772811889648,
+          -0.12323646247386932
+        ],
+        "first_hit": {
+          "distance_m": 1.474665,
+          "object": "Dashboard upper",
+          "material": "Cabin.Dashboard",
+          "glass": false,
+          "point_local": [
+            -0.0,
+            -0.553424,
+            0.918267
+          ],
+          "normal_local": [
+            0.0,
+            0.923879,
+            0.382686
+          ]
+        }
+      }
+    ],
+    "F375": [
+      {
+        "pixel": [
+          540,
+          60
+        ],
+        "ray_direction_local": [
+          0.32896536588668823,
+          -0.8777223229408264,
+          0.34840404987335205
+        ],
+        "first_hit": {
+          "distance_m": 0.772376,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            0.004085,
+            -0.437932,
+            1.159099
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 38.99611522607678,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": 0.07315330946996734,
+        "mix_reflection_factor": 0.12795371119783727,
+        "straight_transparent_factor": 0.8720462888021627,
+        "same_angle_air_to_glass_factor": 0.03976593113936072,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.882363,
+          "object": "Cabin floor",
+          "material": "Cabin.Black plastic",
+          "glass": false,
+          "point_local": [
+            0.294681,
+            -0.450725,
+            0.325
+          ],
+          "normal_local": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "pixel": [
+          700,
+          120
+        ],
+        "ray_direction_local": [
+          0.22177530825138092,
+          -0.9346746802330017,
+          0.2778473198413849
+        ],
+        "first_hit": {
+          "distance_m": 0.800224,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            -0.07253,
+            -0.507949,
+            1.11234
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 41.3973155626301,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": 0.031844243893377144,
+        "mix_reflection_factor": 0.2430026679695464,
+        "straight_transparent_factor": 0.7569973320304536,
+        "same_angle_air_to_glass_factor": 0.04137976093772879,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.2173,
+          "object": "Vent housing.002",
+          "material": "Cabin.Black plastic",
+          "glass": false,
+          "point_local": [
+            -0.024117,
+            -0.530102,
+            0.900633
+          ],
+          "normal_local": [
+            -0.92388,
+            0.0,
+            0.382682
+          ]
+        }
+      },
+      {
+        "pixel": [
+          300,
+          150
+        ],
+        "ray_direction_local": [
+          0.5181289911270142,
+          -0.7806495428085327,
+          0.3494691550731659
+        ],
+        "first_hit": {
+          "distance_m": 0.828931,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            0.179493,
+            -0.407105,
+            1.179686
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 43.600654869728594,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.0064553865362012575,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.04326036154029216,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.371098,
+          "object": "Steering column",
+          "material": "Cabin.Black plastic",
+          "glass": false,
+          "point_local": [
+            0.372288,
+            -0.398288,
+            0.861551
+          ],
+          "normal_local": [
+            -0.987688,
+            -0.063628,
+            0.142912
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          500
+        ],
+        "ray_direction_local": [
+          0.4339945316314697,
+          -0.8996986150741577,
+          0.04680867865681648
+        ],
+        "first_hit": {
+          "distance_m": 0.888001,
+          "object": "Dashboard upper",
+          "material": "Cabin.Dashboard",
+          "glass": false,
+          "point_local": [
+            0.135387,
+            -0.558933,
+            0.931566
+          ],
+          "normal_local": [
+            0.0,
+            0.923879,
+            0.382686
+          ]
+        }
+      },
+      {
+        "pixel": [
+          300,
+          800
+        ],
+        "ray_direction_local": [
+          0.7154902815818787,
+          -0.6765590906143188,
+          -0.17418824136257172
+        ],
+        "first_hit": {
+          "distance_m": 1.432106,
+          "object": "Hero.Source front right door_car_0",
+          "material": "Hero.Graphite metallic paint",
+          "glass": false,
+          "point_local": [
+            0.774658,
+            -0.728904,
+            0.640544
+          ],
+          "normal_local": [
+            0.999999,
+            3.6e-05,
+            -0.001483
+          ]
+        }
+      },
+      {
+        "pixel": [
+          600,
+          1200
+        ],
+        "ray_direction_local": [
+          0.42743727564811707,
+          -0.5979073643684387,
+          -0.6780886054039001
+        ],
+        "first_hit": {
+          "distance_m": 0.442783,
+          "object": "Gear leather gaiter",
+          "material": "Cabin.Charcoal leather",
+          "glass": false,
+          "point_local": [
+            -0.060738,
+            -0.024743,
+            0.589754
+          ],
+          "normal_local": [
+            -0.841601,
+            0.147034,
+            0.5197
+          ]
+        }
+      }
+    ],
+    "F66_before22mm_camera_shift": [
+      {
+        "pixel": [
+          540,
+          20
+        ],
+        "ray_direction_local": [
+          0.032066378742456436,
+          0.7413612604141235,
+          0.6703396439552307
+        ],
+        "first_hit": {
+          "distance_m": 0.074446,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            0.371387,
+            -0.388809,
+            1.191904
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 81.61998221128783,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.5096292891527262,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.4414488520975222,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.248385,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            0.379384,
+            -0.163555,
+            1.298627
+          ],
+          "normal_local": [
+            -0.091177,
+            0.097406,
+            -0.991059
+          ]
+        }
+      },
+      {
+        "pixel": [
+          540,
+          100
+        ],
+        "ray_direction_local": [
+          0.03467019647359848,
+          0.7699103951454163,
+          0.6372095346450806
+        ],
+        "first_hit": {
+          "distance_m": 0.106024,
+          "object": "Hero.Glass Windshield",
+          "material": "Vehicle.Clear slightly green glass",
+          "glass": true,
+          "point_local": [
+            0.372676,
+            -0.362371,
+            1.20956
+          ],
+          "normal_local": [
+            0.0,
+            -0.555361,
+            0.83161
+          ]
+        },
+        "ior": 1.4600000381469727,
+        "backface": true,
+        "incidence_degrees": 84.12654581534393,
+        "effective_eta": 0.6849314889533816,
+        "fresnel_g": -0.5203970851360947,
+        "mix_reflection_factor": 1.0,
+        "straight_transparent_factor": 0.0,
+        "same_angle_air_to_glass_factor": 0.5589418063324834,
+        "first_opaque_along_straight_ray": null,
+        "first_opaque_along_reflected_ray": {
+          "distance_m": 0.181965,
+          "object": "Hero.Source car body_car_0",
+          "material": "Vehicle.Exterior rubber",
+          "glass": false,
+          "point_local": [
+            0.379019,
+            -0.200708,
+            1.295006
+          ],
+          "normal_local": [
+            -0.078265,
+            0.100969,
+            -0.991806
+          ]
+        }
+      }
+    ]
+  },
+  "basis": "Archived E06 native geometry/materials; exact local cameras; no scene rebuild/render. Fresnel math copied from Blender v4.3.0 Cycles sources."
+}

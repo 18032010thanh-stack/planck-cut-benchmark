@@ -1,4 +1,4 @@
-name: Uphill | Pickup body correction
+name: Uphill | Two-sided glass and cabin canaries
 on:
   push:
     branches: [pip-uphill-environment-20261214]
@@ -17,11 +17,21 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 6
       matrix:
         include:
-          - id: body-front
-            runner: ubuntu-22.04
+          - id: glass-001
+            runner: ubuntu-24.04
+          - id: glass-060
+            runner: ubuntu-24.04
+          - id: glass-066
+            runner: ubuntu-24.04
+          - id: glass-167
+            runner: ubuntu-24.04
+          - id: glass-246
+            runner: ubuntu-24.04
+          - id: glass-375
+            runner: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -32,7 +42,7 @@ jobs:
             fonts
       - name: Validate the bounded correction request
         env:
-          EXPECTED_REQUEST_SHA256: ce01855448685251b5127e33e6091bb77054dedb59e82ff7a9bd7c9b07a3b5ec
+          EXPECTED_REQUEST_SHA256: a6fe89f8d5f732a59a03775ea91b0708fdab6c3b926182fa27890c12006dd87d
         run: python3 uphill/plan.py
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -40,6 +50,10 @@ jobs:
           cache: pip
           cache-dependency-path: uphill/requirements.txt
       - run: python -m pip install --disable-pip-version-check -q -r uphill/requirements.txt
+      - name: Install consistent subtitle glyphs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
       - name: Render the combined correction positions
         env:
           GH_TOKEN: ${{ github.token }}

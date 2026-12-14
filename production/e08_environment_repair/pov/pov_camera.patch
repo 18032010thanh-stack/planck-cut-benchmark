@@ -1,0 +1,11 @@
+--- a/uphill/scene.py
++++ b/uphill/scene.py
+@@ -176,7 +176,7 @@
+     elif name=='exterior_low_curb_front':
+         _camera_world(c,(-4.9,-4.7,road_z(-4.7)+.26),(-1.65,-.1,.72),29,math.radians(3))
+     elif name=='driver_pov':
+-        _camera_local(c,cars['hero'],(.39,.21,1.12),(.35,-.72,.77),27)
++        _camera_local(c,cars['hero'],(0.401083,-0.036466,1.212855),(0.696202,-0.915429,0.838249),24.595805,math.radians(-11.811228))
+     elif name=='front_three_quarter_queue':
+         _camera_world(c,(.25,-5.7,2.27),(-1.35,1.9,.82),59)
+     elif name=='pickup_window_high':

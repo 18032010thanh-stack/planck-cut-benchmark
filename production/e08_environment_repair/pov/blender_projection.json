@@ -1,0 +1,264 @@
+{
+  "method": "Current native scene build, world_to_camera_view, and opaque-first ray checks skipping thin vehicle panes; no render",
+  "frame_range": [
+    167,
+    193
+  ],
+  "camera_static": true,
+  "camera_local": [
+    0.4010833908910137,
+    -0.036466485350078306,
+    1.2128552038240608
+  ],
+  "target_local": [
+    0.6962023544707228,
+    -0.915428769811115,
+    0.8382486104081494
+  ],
+  "lens_mm": 24.595805010769258,
+  "roll_degrees": -11.811228369692465,
+  "max_analytic_projection_error_pixels": 0.0008842100217805182,
+  "landmarks": {
+    "hub": [
+      826.235,
+      1360.339,
+      0.296328
+    ],
+    "pillar_foot": [
+      535.843,
+      930.775,
+      0.825589
+    ],
+    "pillar_top": [
+      22.17,
+      87.811,
+      0.128247
+    ],
+    "side_mirror_estimate": [
+      280.031,
+      1116.356,
+      0.608493
+    ],
+    "cluster_speed": [
+      782.843,
+      1044.411,
+      0.515071
+    ],
+    "dashboard_left": [
+      503.82,
+      965.453,
+      0.697586
+    ],
+    "rim_bbox": [
+      401.104,
+      860.146,
+      1435.461,
+      1811.229
+    ]
+  },
+  "mirror_named_mesh_bboxes": {
+    "Interior rear view mirror": [
+      -219337.278,
+      -18384.97,
+      135004.243,
+      74483.064
+    ],
+    "Mirror glass": [
+      -92320.175,
+      -32690.955,
+      208813.228,
+      15490.41
+    ],
+    "Mirror stalk": [
+      -3112.778,
+      -2070.005,
+      12016.953,
+      2782.687
+    ]
+  },
+  "street_opening_rays": [
+    {
+      "pixel": [
+        540,
+        500
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.2664,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "CITY | Weathered gray stone",
+          "distance_m": 31.0688,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        750,
+        500
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.2818,
+          "glass_skipped_for_check": true
+        }
+      ],
+      "termination": "sky_or_beyond_180m"
+    },
+    {
+      "pixel": [
+        950,
+        500
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.3112,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "CITY | Window painted gray frame",
+          "distance_m": 16.5555,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        600,
+        650
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.3327,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "CITY | Vacant shop dark glass",
+          "distance_m": 29.5774,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        800,
+        650
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.3616,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "Sloped street contact surface",
+          "distance_m": 17.0216,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        1000,
+        650
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.4118,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "Sidewalk.001",
+          "distance_m": 8.9945,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        600,
+        800
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.4774,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "Double yellow centre line.001",
+          "distance_m": 6.2171,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    },
+    {
+      "pixel": [
+        850,
+        800
+      ],
+      "hits": [
+        {
+          "object": "Hero.Glass Windshield",
+          "distance_m": 0.5516,
+          "glass_skipped_for_check": true
+        },
+        {
+          "object": "Hero.Source car body_car_0",
+          "distance_m": 1.4532,
+          "glass_skipped_for_check": false
+        }
+      ],
+      "termination": "opaque_geometry"
+    }
+  ],
+  "old_camera_world": {
+    "location": [
+      -1.3100000619888306,
+      0.3843119144439697,
+      1.0727555751800537
+    ],
+    "rotation": [
+      1.3696682453155518,
+      2.9925679712050623e-08,
+      3.100531816482544
+    ],
+    "lens": 27.0
+  },
+  "candidate_camera_world": {
+    "location": [
+      -1.2989166975021362,
+      0.15561111271381378,
+      1.2033839225769043
+    ],
+    "rotation": [
+      1.3327994346618652,
+      0.2004907876253128,
+      -2.881687641143799
+    ]
+  },
+  "source_commit": "7420fbae2d0694bbd25fe384694b56e1364cdb51",
+  "source_files": {
+    "uphill/scene.py": "308eb8919ff2fce10a214baa8b3139a63d54c886bd2356fb8a32195d440232fa",
+    "uphill/vehicles.py": "364ea6ea7983124e1f1cb020c2f6eee37faf164f265c0aca87b6e486742cdc5f",
+    "uphill/cabin.py": "420a336477a78c7eeb0a885d397225118a14570f65b8c6e0a853377e3ec07e48",
+    "uphill/native.py": "e5ec94ab7c411093b1def9e8e68076a2ce797915467677baaf72cc89f11f133d",
+    "uphill/city.py": "a26b6ff7b572dbd92fa67beccf740ecfbf5f4cfccd8b987ba92a763733fc3ad7"
+  },
+  "render_performed": false,
+  "visual_approval": false,
+  "mirror_named_mesh_bboxes_note": "Interior-mirror bounds cross the camera plane and are not usable exterior side-mirror evidence."
+}

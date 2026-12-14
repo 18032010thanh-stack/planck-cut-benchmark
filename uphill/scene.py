@@ -164,7 +164,7 @@ def evaluate(ctx, frame, key=False):
     elif name=='gear_closeup':
         _camera_local(c,cars['hero'],(.181887,.172680,1.123814),(-.033905,-.085583,.550000),46.0,math.radians(-4.0))
     elif name=='backseat_to_dashboard':
-        _camera_local(c,cars['hero'],(0,.91,1.10),(0,-.62,.91),23)
+        _camera_local(c,cars['hero'],(-.018294,.650000,1.025957),(.017748,-.349344,1.022462),28.898995,math.radians(-.734124))
     elif name in ['driver_front_stop','driver_front_held']:
         _camera_local(c,cars['hero'],(.369,-.466,1.142),(.436,.542,.985),25.6,math.radians(1.99))
     elif name=='exterior_rear_right_high_advance':
@@ -176,7 +176,7 @@ def evaluate(ctx, frame, key=False):
     elif name=='exterior_low_curb_front':
         _camera_world(c,(-4.9,-4.7,road_z(-4.7)+.26),(-1.65,-.1,.72),29,math.radians(3))
     elif name=='driver_pov':
-        _camera_local(c,cars['hero'],(.39,.21,1.12),(.35,-.72,.77),27)
+        _camera_local(c,cars['hero'],(0.401083,-0.036466,1.212855),(0.696202,-0.915429,0.838249),24.595805,math.radians(-11.811228))
     elif name=='front_three_quarter_queue':
         _camera_world(c,(.25,-5.7,2.27),(-1.35,1.9,.82),59)
     elif name=='pickup_window_high':
@@ -196,7 +196,7 @@ def evaluate(ctx, frame, key=False):
     elif name=='driver_low_angle':
         _camera_local(c,cars['hero'],(-.18,-.22,.58),(.4,.25,1.03),31,math.radians(-5))
     elif name=='wheel_footwell_and_gear':
-        _camera_local(c,cars['hero'],(-.25,.24,.89),(.24,-.48,.47),27,math.radians(-12))
+        _camera_local(c,cars['hero'],(.030000,.157160,1.161500),(.390527,-.517787,.517708),45.0,math.radians(-3.605185))
     elif name in ['rear_quarter','launch_impact','smoke_airborne_departure']:
         shake=.012 if frame>=391 else 0
         # Low rear-quarter baseline: rear face and foreground pickup share
