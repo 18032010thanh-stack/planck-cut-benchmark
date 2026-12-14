@@ -51,6 +51,7 @@ def inspect_frame_coverage(frame,shot_id):
             supported = {"NATIVE_PHONE_PLANE_CANDIDATE_R02",
                          "NATIVE_RETAINED_CASH_ANCHOR_COMPARISON_REQUIRED",
                          "NO_VISIBLE_SURFACE_CONTACT",
+                         "NATIVE_GROUNDED_VERTICAL_ART_PLANE",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -124,6 +125,9 @@ def _prepare_native_binding(scene,spec):
     from .native_candidate import _point
     binding = {"kind":spec["contact_binding_status"],"planes":[]}
     placement = spec["measured_placement"]
+    if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
+        from .grounded_actor_plane_r03 import prepare
+        return prepare(scene,spec,placement)
     if spec.get("depth_policy")=="BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF":
         from ..video01.physical_phone import BODY_NAME
         point = _point(spec["contact_landmarks_canvas"]["phone_finger_back"],placement)
@@ -202,6 +206,9 @@ def build_actors(scene,result,frame):
         drawing,receipt = build_native_pose(scene,frame,role["actor_id"],spec["drawing_id"],
             spec,binding["depth_m"],spec["measured_placement"],gate["environment_gate_id"])
         contacts = []
+        if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
+            from .grounded_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         for plane in binding["planes"]:
             data = bind_group_to_contact_plane(drawing,plane["group"],plane["point"],
                                               plane["normal"],plane["clearance_m"])

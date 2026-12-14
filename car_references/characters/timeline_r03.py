@@ -116,6 +116,10 @@ def resolve_visible_roles(frame, shot_id=None):
         elif number==6:
             role["expression_state"] = {"face":"worried","upper_lids":"early" if frame<116 else "late"}
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_UPPER_LID_REPLACEMENT_AT_116"
+        elif number in {7,18}:
+            from .owner_pov_poses_r03 import thumb_state
+            role["expression_state"]={"thumb":thumb_state(shot_id,frame)}
+            role["source_state_precision"]="HAND_EVERY_FRAME_OBSERVED_NATIVE_PHONE_RELATIVE_PLACEMENT"
         elif number==21 and actor=="buyer":
             role["expression_state"] = {"mouth":"small_open" if frame<=459 else "wide_toothy" if frame<=464 else "closed_smile"}
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED"

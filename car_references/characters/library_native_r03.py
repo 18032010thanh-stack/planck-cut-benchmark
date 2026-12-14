@@ -149,6 +149,7 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
             obj["drawing_id"] = drawing_id
             obj["character_part"] = row["group"]
             obj["source_semantic_label"] = row.get("semantic_parent",row["name"])
+            obj["exclude_from_phone_capture"] = bool(spec.get("exclude_from_phone_capture",False))
             for flag,value in flags.items():
                 if hasattr(obj,flag):
                     setattr(obj,flag,bool(value))
@@ -175,6 +176,7 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         "display_palette_calibration":color_receipt,
         "environment_gate_id":activation_id,
         "actor_content_included":True,
+        "exclude_from_phone_capture":bool(spec.get("exclude_from_phone_capture",False)),
         "native_visual_pass":False,"native_motion_pass":False,
         "status":"ACTOR_PRODUCTION_CANDIDATE_PENDING_IMAGE_AND_MOTION_QA",
     }

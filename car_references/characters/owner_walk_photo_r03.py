@@ -106,11 +106,21 @@ def pose66():
 
 def pose102():
     spec=_base(102,"cropped_rear_threequarter_photo_crouch",[38,426],[36,573])
+    # The photographer's crouched body is nearer than the extended phone.
+    # Its existing ground/depth guide remains the body reference; only the
+    # visible thumb goes to the actual front screen surface. Reusing the
+    # portrait phone-depth policy here would bury the drawn shoes.
+    spec.pop("depth_policy")
+    spec["depth_anchor"]="photo_crouch"
+    spec["contact_binding_status"]="EXPLICIT_NATIVE_PLANE_CONTACTS"
+    spec["native_plane_contacts"]=[{"landmark":"phone_thumb_front","group":"phone_fingers_near",
+                                   "mesh_name":"V01 HANDHELD PHONE screen","clearance_m":.0015}]
     spec.update(factory=rear_photo102,drawing_id="owner_s05_rear_photo_f102",
+        exclude_from_phone_capture=True,
         intended_shot_frames=[95,107],expression="face_not_visible",
         eye_centres_canvas={},head_landmarks_canvas={"visible_crown":[37,365],"rear_neck":[45,436]},
-        contact_landmarks_canvas={"phone_finger_back":[97,468]},
-        contact_groups={"phone_finger_back":"phone_fingers_near"},contact_layers={"phone_finger_back":36},
+        contact_landmarks_canvas={"phone_thumb_front":[99.5,468]},
+        contact_groups={"phone_thumb_front":"phone_fingers_near"},contact_layers={"phone_thumb_front":36},
         anatomy_landmarks_canvas={"near_knee":[104,578],"near_ankle":[64,667],"near_shoe_lowest":[57,695]},
         native_dependencies=["handheld_phone","phone_camera","photo_crouch","ground"],
         support_status="CROUCHED_THIGH_SHIN_SHOES_DRAWN_SEPARATELY_NATIVE_SOLE_GROUND_BINDING_PENDING",

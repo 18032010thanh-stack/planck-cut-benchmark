@@ -155,7 +155,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,622]
+AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,358,368,374,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -206,6 +206,14 @@ def get_pose_spec(shot_id,frame):
         spec["expression"] = "worried_early_upper_lids" if frame<116 else "worried_late_upper_lids"
         spec["depth_policy"] = "BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF"
         spec["contact_binding_status"] = "NATIVE_PHONE_PLANE_CANDIDATE_R02"
+    elif shot_id in {"V01_S07","V01_S18"}:
+        from .owner_pov_poses_r03 import get_pose_spec as pov_spec
+        spec=pov_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id=="V01_S23" and 500<=frame<=533:
+        from .owner_departure_r03 import get_pose_spec as departure_spec
+        spec=departure_spec(frame)
     elif shot_id=="V01_S24" and 534<=frame<=622:
         from .s24_editorial_placement_r01 import placement_at,receipt_at
         spec = dict(POSES["owner_s24_front_deadpan"])

@@ -419,7 +419,12 @@ def render_auxiliary(scene, frame, component_shot=None):
         raise RuntimeError('Declared phone screen placeholder image is missing')
     if not isinstance(prefixes, list) or not prefixes or any(not isinstance(p, str) or not p for p in prefixes):
         raise RuntimeError('Auxiliary exclusion prefixes must be a nonempty JSON list of names')
-    excluded = [(ob, bool(ob.hide_render)) for ob in scene.objects if ob.name.startswith(tuple(prefixes))]
+    scoped_actor_exclusions = [ob for ob in scene.objects
+                               if bool(ob.get('actor_content_included'))
+                               and bool(ob.get('exclude_from_phone_capture'))]
+    scoped_actor_names = {ob.name for ob in scoped_actor_exclusions}
+    excluded = [(ob, bool(ob.hide_render)) for ob in scene.objects
+                if ob.name.startswith(tuple(prefixes)) or ob.name in scoped_actor_names]
     original = {'camera': scene.camera, 'width': scene.render.resolution_x,
                 'height': scene.render.resolution_y, 'percentage': scene.render.resolution_percentage,
                 'use_nodes': scene.use_nodes, 'use_compositing': scene.render.use_compositing,
@@ -478,6 +483,8 @@ def render_auxiliary(scene, frame, component_shot=None):
         if original['linear_colorspace']:
             scene.render.image_settings.linear_colorspace_settings.name = original['linear_colorspace']
         bpy.context.view_layer.update()
+    if any(bool(ob.hide_render) != hidden for ob, hidden in excluded):
+        raise RuntimeError('Auxiliary capture failed to restore object render visibility')
     image = bpy.data.images.load(str(path), check_existing=False)
     image.name = 'V01_OWN_BLENDER_PHONE_LINEAR_F%06d' % frame
     image.colorspace_settings.name = 'Linear Rec.709'
@@ -531,6 +538,8 @@ def render_auxiliary(scene, frame, component_shot=None):
               'source_plan_id': config['plan_id'], 'source_commit': config['git_sha'],
               'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'source_camera': auxiliary_camera, 'excluded_objects': [ob.name for ob, _ in excluded],
+              'scoped_actor_exclusions': [ob.name for ob in scoped_actor_exclusions],
+              'object_render_visibility_restored': True,
               'compositor_used': False, 'packed_image': image.name,
               'render_seconds': round(render_seconds, 3),
               'total_seconds': round(time.monotonic() - start, 3),

@@ -1,0 +1,32 @@
+{
+  "schema": "CAR_V01_SCOPED_NATIVE_SEQUENCE_REVIEW_V1",
+  "scope": {"video": "V01", "shot": "S05", "frames": [95, 107], "frame_count": 13, "fps": 24, "width": 720, "height": 1280},
+  "run_id": 49329540064,
+  "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+  "plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+  "job_id": "v01-005-000095-000107",
+  "job_receipt_sha256": "cc7b0fecafa33d35adc18b81ec9064751f69717683d94227e3c1514413f02f9f",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_clip_sha256": "0c4338e99466c2937d4fef838b06a46e9099b391e1d2a2756e1d7d3dd369ceba",
+  "comparison_clip_sha256": "44524bf243b40f6a7027644c4c4b0969d1d991816b2e5ae22d236b2d25357696",
+  "review_method": "All 13 consecutive decoded comparison frames were inspected, in source/native pairs, at their original 24 fps timestamps. Full temporal coverage was checked; this was frame-by-frame visual inspection, not audio listening or a final-resolution playback review.",
+  "findings": {
+    "shot_timing_and_camera_continuity": "SCOPED_PASS: no cut, missing image, camera jump or reversed drift observed within 95-107; the native rear-photo view retains the source camera direction and gentle progression.",
+    "environment_temporal_stability": "SCOPED_PASS: body panels, skyline, parked wheels, ground and shadow remain coherent across all 13 frames; no obvious popping or flicker was observed.",
+    "silhouette_readability": "SCOPED_PASS: vehicle body and lights stay readable, without the previous severe glare problem in this shot.",
+    "remaining_visual_differences": [
+      "Native foreground pavement is lighter and its pattern differs from the source.",
+      "Skyline silhouettes, vegetation and cloud distribution differ.",
+      "Licensed native vehicle has residual headlight, grille, wheel and body-shape differences.",
+      "Sun glow, reflections and shadow density remain less intense than the source."
+    ],
+    "remaining_visual_difference_priority": "P2 for final combined review; this scoped temporal pass does not declare pixel equivalence.",
+    "phone_and_actor_contact": "PENDING: actor is intentionally absent from this environment render. S05 pose must use the native photo_crouch depth and bind the observed thumb to the actual phone screen. No hand, shoe, anatomy or interaction acceptance is implied."
+  },
+  "environment_gate_pass": false,
+  "whole_video_qa_rounds_completed": 0,
+  "actor_visual_pass": false,
+  "actor_motion_pass": false,
+  "audio_reviewed": false,
+  "status": "S05_ENVIRONMENT_CONTINUITY_REVIEWED_ACTOR_AND_FINAL_QA_PENDING"
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "CAR_V01_POV_SOURCE_EXPOSURE_R03",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_frames_visually_reviewed": [
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392
+  ],
+  "exposures": [
+    {
+      "shot_id": "V01_S07",
+      "frames": [
+        125,
+        151
+      ],
+      "thumb_state": "pressed_hold",
+      "canonical": 136,
+      "outgoing_native_component": [
+        144,
+        151
+      ],
+      "alpha_owner": "EXISTING_NATIVE_DRIVER"
+    },
+    {
+      "shot_id": "V01_S17",
+      "frames": [
+        335,
+        357
+      ],
+      "visible_hand": false,
+      "correction": "Source356357 show phone top only; hand remains entirely outside frame."
+    },
+    {
+      "shot_id": "V01_S18",
+      "frames": [
+        358,
+        367
+      ],
+      "thumb_state": "raised",
+      "canonical": 358
+    },
+    {
+      "shot_id": "V01_S18",
+      "frames": [
+        368,
+        373
+      ],
+      "thumb_state": "pressed",
+      "canonical": 368
+    },
+    {
+      "shot_id": "V01_S18",
+      "frames": [
+        374,
+        387
+      ],
+      "thumb_state": "withdrawn",
+      "canonical": 374
+    },
+    {
+      "shot_id": "V01_S18",
+      "frames": [
+        388,
+        392
+      ],
+      "thumb_state": "withdrawn_behind_white",
+      "canonical": 374,
+      "occlusion_owner": "EXISTING_NATIVE_DISPLAY_WHITE_AND_CURRENCY"
+    }
+  ],
+  "source_marker_holdouts_reviewed": [
+    125,
+    129,
+    136,
+    141,
+    143,
+    358,
+    360,
+    364,
+    366,
+    368,
+    370,
+    372,
+    374,
+    378,
+    382
+  ],
+  "source_marker_review": "Mapped authored landmarks stay on the observed held thumb/palm edges in these source-only boards. This is an observational consistency check, not a native image/contact pass.",
+  "phone_relative_motion": "Existing native rigid20cm phone and main camera models; scalar metric untouched. Canonical source controls unproject to phone front plane and follow rigid world pose.",
+  "limits": [
+    "S07 phone model continuation after141 remains inferred under optical dissolve.",
+    "Projectively mapped cubic controls approximate exact rational projected curves.",
+    "Thumb hover/press clearance is a native candidate, not a collision or grip acceptance.",
+    "Far palm is an authored layer behind the actual case; unseen anatomy remains unsolved."
+  ],
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "contact_pass": false
+}
