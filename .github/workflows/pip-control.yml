@@ -5,9 +5,12 @@ on:
     paths: [production/control_request.json]
 permissions:
   contents: read
+concurrency:
+  group: dream-house-master-refs/heads/pip-dream-house-master-20261214-1019e5857a63efdd5185f4fb0e97a41853fc485b
+  cancel-in-progress: true
 jobs:
   cancel-superseded:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
