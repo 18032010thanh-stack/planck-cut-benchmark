@@ -180,6 +180,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'title_requires_sharp_overlay',
     'title_text',
     'transition_component_shot_override',
+    's07_uv_onset_diagnostic_json',
 })
 
 
@@ -569,14 +570,21 @@ def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
 
 def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
                 s23_static_diagnostic=False, s23_joint_diagnostic=False,
-                s23_physical_clock_diagnostic=False):
+                s23_physical_clock_diagnostic=False, s07_uv_onset_diagnostic=False):
     frame=int(frame)
     if not 0 <= frame < FRAME_COUNT:
         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
+    if type(s07_uv_onset_diagnostic) is not bool:
+        raise ValueError('s07_uv_onset_diagnostic must be boolean')
+    if s07_uv_onset_diagnostic:
+        from car_references.infra.s07_uv_onset_diagnostic_r18 import CANARY_FRAMES
+        if (frame not in CANARY_FRAMES or s23_static_diagnostic
+                or s23_joint_diagnostic or s23_physical_clock_diagnostic):
+            raise ValueError('R18 UV onset builder requires its isolated explicit six canaries')
     if shot_override is not None:
         if type(shot_override) is not int or shot_override not in {7,8}:
             raise ValueError('Only shot_override=7 or 8 is supported for the phone/road transition')
-        if frame not in PHONE_ROAD_BLEND_WEIGHTS:
+        if frame not in PHONE_ROAD_BLEND_WEIGHTS and not s07_uv_onset_diagnostic:
             raise ValueError('Shot override is only defined at absolute reference frames144..151')
         row=next(row for row in SHOT_ROWS if row[0]==shot_override)
     else:
@@ -649,7 +657,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['transition_component']={
             'shot_override':shot_override,'absolute_reference_frame':frame,
             'evaluation_progress':raw_progress,'native_shot_range':[start,end],
-            'transition_evaluation_range':[144,151],
+            'transition_evaluation_range':[139,152] if s07_uv_onset_diagnostic else [144,151],
             'motion_basis':'CONTINUOUS_ABSOLUTE_FRAME_EVALUATION_NOT_HELD_STILL',
         }
         scene['transition_component_shot_override']=shot_override
@@ -665,6 +673,18 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             'requires_final_composite':True,
         }
         receipt['pending_quality_items'].append('S07_S08_crossfade_same_frame_composite_qa')
+    if s07_uv_onset_diagnostic:
+        from car_references.infra.s07_uv_onset_diagnostic_r18 import SCHEMA, recipe
+        declaration = {'schema':SCHEMA,'frame_zero_based':frame,
+                       'diagnostic_only':True,'ordinary_activation':False,
+                       'same_native_components_before_after':True,
+                       'physical_scene_changes':False,'visual_pass':False,'motion_pass':False}
+        receipt['s07_uv_onset_diagnostic'] = declaration
+        receipt['pose_diagnostic_only'] = True
+        scene['pose_diagnostic_only'] = True
+        scene['s07_uv_onset_diagnostic_json'] = json.dumps(declaration,sort_keys=True)
+        if shot_override is None:
+            receipt['transition_recipe'] = recipe(frame)
     if frame in BLACK_FRAMES:
         common.setup_lighting('night')
         for node in scene.world.node_tree.nodes:

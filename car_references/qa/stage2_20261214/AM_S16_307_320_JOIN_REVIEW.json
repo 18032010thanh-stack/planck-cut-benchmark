@@ -1,0 +1,107 @@
+{
+  "schema": "AM_S16_MIDDLE_307_320_AND_JOIN_ACTUAL_REVIEW_V1",
+  "producer_commit": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+  "plan_id": "07aeeee10a4052b00ba90817c736172789ad02ef77f7033a98b5337e4184abe2",
+  "job_sources": [
+    {
+      "job_id": "v01-001-000307-000320",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "3649657d455015bdc068773edd35aace83c2cfe247440383dfdbbb2500e3fd11"
+    },
+    {
+      "job_id": "v01-002-000321-000334",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "a4967fec500d342e3d8667200df347a56dcfbf0b6049bf50598a25f8a811ee71"
+    }
+  ],
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "new_review_frames": [
+    307,
+    321
+  ],
+  "new_unique_frames": [
+    307,
+    320
+  ],
+  "join_checked": [
+    320,
+    321
+  ],
+  "accumulated_contiguous_review_frames": [
+    307,
+    334
+  ],
+  "primary_review_method": "Actual source/native comparison via get_metadata then video_view at24fps, all15 samples307\u2013321 inspected; tail321\u2013334 reviewed separately.",
+  "clip_outputs": [
+    {
+      "file": "AM_F0307_F0334_NATIVE_24FPS.mp4",
+      "sha256": "301e13d5b5e03cb2e89933e6915b230153411aa341db141212f34ced68f6a8e6",
+      "bytes": 609355,
+      "frames": 28,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 1.1666666666666667
+    },
+    {
+      "file": "AM_F0307_F0334_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "551ebac805715b244c2547aca224317eca885e258b6508dd4ab0b8cf8044fab6",
+      "bytes": 1234485,
+      "frames": 28,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 1.1666666666666667
+    }
+  ],
+  "scoped_motion_pass": true,
+  "scoped_radiance_topology_regression_pass": true,
+  "whole_S16_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "actor_absence_excluded": true,
+  "findings": [
+    {
+      "frames": [
+        307,
+        310
+      ],
+      "finding": "Native white broken cloud field remains present with structured gaps and thin wisps; no return to brown smooth lobes or all-clear sky. Visible cloud drift and descending sun are coherent. Cloud cells are larger, flatter in shading and less finely textured than source."
+    },
+    {
+      "frames": [
+        311,
+        316
+      ],
+      "finding": "Time progression remains stable. Actual holdout316 retains white branches/gaps and avoids the previously failed brown-mass/vanishing-cloud representation. Source has stronger solar wrap/flare and finer clustered cloud shading; native rear paint/lamp/bumper and ground response still differ."
+    },
+    {
+      "frames": [
+        317,
+        320
+      ],
+      "finding": "Sun reaches the car edge and light decreases coherently. No car/camera/palm jump, volume collapse or abrupt opacity switch observed. Source flare footprint is broader; native local specular roof edge is sharper."
+    },
+    {
+      "frames": [
+        320,
+        321
+      ],
+      "finding": "Actual chunk join is visually continuous in clouds, sun/ground exposure and locked foreground geometry. Source and native both continue the same shot; no extra hold or frame jump observed."
+    }
+  ],
+  "new_P1_blockers": [],
+  "P2_retained": [
+    "Cloud branch placement, cell size, soft shading and detailed erosion differ.",
+    "Source solar flare/wrap is stronger than native; rear asset geometry/material and ground remain residuals."
+  ],
+  "remaining_requirements": [
+    "Review current293\u2013306 and306/307 join before assigning a whole42-frame S16 scope.",
+    "This is environment-only and does not approve missing actor, final title/detail match or a whole-film QA round."
+  ]
+}

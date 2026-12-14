@@ -1,0 +1,212 @@
+{
+  "schema": "AM_FULL_S16_293_334_ACTUAL_ENVIRONMENT_SCOPE_REVIEW_V1",
+  "producer_commit": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+  "plan_id": "07aeeee10a4052b00ba90817c736172789ad02ef77f7033a98b5337e4184abe2",
+  "request_id": "v01_r14am_continuous_f293_f334_f500_f533",
+  "job_sources": [
+    {
+      "job_id": "v01-000-000293-000306",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "88394a62e863756050e73e95b15d726496433be5009338528dc6cd21470efc33"
+    },
+    {
+      "job_id": "v01-001-000307-000320",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "3649657d455015bdc068773edd35aace83c2cfe247440383dfdbbb2500e3fd11"
+    },
+    {
+      "job_id": "v01-002-000321-000334",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "a4967fec500d342e3d8667200df347a56dcfbf0b6049bf50598a25f8a811ee71"
+    }
+  ],
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "shot": "V01_S16",
+  "scope_absolute_frames_inclusive": [
+    293,
+    334
+  ],
+  "unique_actual_frames_reviewed": 42,
+  "source_fps": 24,
+  "duration_seconds": 1.75,
+  "primary_review_method": "Actual original/native comparison video via get_metadata then video_view at24fps. Three overlapping timed windows cover every unique frame; no synthetic frames or local Blender.",
+  "review_windows": [
+    [
+      293,
+      307
+    ],
+    [
+      307,
+      321
+    ],
+    [
+      321,
+      334
+    ]
+  ],
+  "joins_directly_viewed": [
+    [
+      306,
+      307
+    ],
+    [
+      320,
+      321
+    ]
+  ],
+  "already_reviewed_overlap_pngs_exact_in_full_assembly": true,
+  "clip_outputs": [
+    {
+      "file": "AM_F0293_F0334_NATIVE_24FPS.mp4",
+      "sha256": "3baaa47623dcd034469b4c4da7bbae214319328b7302ba587cd2d1846846afda",
+      "bytes": 838784,
+      "frames": 42,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 1.75
+    },
+    {
+      "file": "AM_F0293_F0334_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "7e64efbf8f5aa987256e0bb0c9f28f69f64c6dee14d2d4a00a8a26293b1f497a",
+      "bytes": 1735387,
+      "frames": 42,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 1.75
+    }
+  ],
+  "input_png_sha256": {
+    "293": "401361b235f9048ead1e6dd5bc4238f9ec7dad6605e4658faa7e20de77423263",
+    "294": "ed365f16e6fcf080531173282c7ae5c1ea4b9fc34a8f75c94bb3821b50f9790f",
+    "295": "2ec05b90c6e3edfa44f128b0aee6efd16261960f9963387d20001c6bad39b166",
+    "296": "0371eea8d8e11081f9922524d5456754644bc8c1325df886c5c94875db7f05bf",
+    "297": "cc3bdb02a3c5efeee6c6f191120cceb79172a5302b8f4ac42d078a3ce2ff190a",
+    "298": "58cd48adefd5560a4ee5e3636162a54658e04dd61f6f1f847a129ea569fc1de1",
+    "299": "bb5489601ceeddae1734782eca24cfcc18f41e367da089852630931605e5a49d",
+    "300": "35f678307253c541600a9ef6369087540f7c13c38627cb2eab80c8f8d5427edc",
+    "301": "2c40db71c628d0df40b1aa953e5276baa5de73fe924b5712b16c0419149aac5e",
+    "302": "441de9e56ee05d3b8353255cf61b6f80515b02a31ea5996e6960d7bde6a6ad7c",
+    "303": "284f916717a99dc37ad876989a95ce8a3f8cbc8876a3abb5d0c0395f8f3d3ca4",
+    "304": "b95ea8932269dd36d7133018b7da80162d5aa8905326617bcac2b9fbba57cfda",
+    "305": "8d0f400797815f33b353ec7e69d55c8153db351ef7081bcda28f9f6d8af5729a",
+    "306": "92721b99b2f5727c9ab62902e89b8dc125da32b7bc6616ee55b19518255cc98d",
+    "307": "eb7b9ba69472235393315c52d0c2d273b3572281d62f5df797696f1a6c2ccf05",
+    "308": "755355da6e39b1796c93ff1f140a9a45303a6ecdab07f43c9ed1f2ab4aa1f7b3",
+    "309": "e92cafb2d91d515fef958a6f1b9d4e41095ff36762a0497aeb85c1d38ac45015",
+    "310": "db1198384c7027ef20b5d265c770babd07cf1de1d29fdfcd389e1a1dd3f3912c",
+    "311": "1c62d9e58cae61cad1040914d0e404138f3b4c7183b3e8c8006640ba880ebadd",
+    "312": "e1a4b7ac196b19c96d4e88d8e6111d8bb6f1215c386f1cedc144018492e1fb0c",
+    "313": "3caeb8b7acaff797813d97ec5f559b9e466b738d7e9ceda98db774bad157242d",
+    "314": "01eb3111ffa5e33c37fb5f4add8ea69bc68692e2ea8689337fcc6c6c2628f6e6",
+    "315": "c9b93f2330b45b16ce45d43f9bc925fc35403eb87349b154844ceaf7a58844d5",
+    "316": "6ccb0939f305bb331904bea7cac740c674479e0c3b8f54292ce97883214cd4ee",
+    "317": "a79824dfaec186cfee5441f90de612622645b00e8077ff27725dd4152b08dd4a",
+    "318": "9028bd72d95545f5711733ddf9f0d45f232bffc923e2f60c57ccaa0bb2fea377",
+    "319": "8889d9f35113bd381fd7cc9827f3275b9af9ca5fd03fc201cb90875985274db2",
+    "320": "1f57a8f2bdee0e46f6b49fbb4623a6c7593e27a9e9660660fdd8aa37f481efbd",
+    "321": "a3923b08e832645ebb65f0cc4216c7a4e104ea93d42495436c85abd10567c8a6",
+    "322": "0762138e48efa4bd048df4f26fa8daa444e469ce83117fa018e2e89f2ba7dbc4",
+    "323": "7019da387b49b9891a413a5001a8e667a90dcf7da7851a61b56e219f2c88fd9f",
+    "324": "af8f6457580ab3165c591ff42474b9ba5cd0eb47853c4d03bdb9c05ad77f1a9a",
+    "325": "b6907d3bfbaa3a3cdc083a610fce52d839de42970a4124ed449ebde087c3cdab",
+    "326": "56a4808a3e5e61ec8f75c77a230d6c63540bd469777dc7b49eea7f2057efcd27",
+    "327": "ba18cca3497194be320cd58cbeeb632a339616b0a0822b7d8577e9c53aed7628",
+    "328": "a89766bc64807d166cd06c26059325b334923ea842357a1404589d50d341d7e7",
+    "329": "d188922f4f848baf3277ef7c387fd82c8a1c1e92edd4486bf7754ebdb716e016",
+    "330": "6ca646acbfdd01b3a8d26043b8955021bc244c00516a0a29bfa808a2ded2ec99",
+    "331": "1635e9ce75fd2f1ca802813eb062353e0294f5b5d1cc93982c91e8639e619a36",
+    "332": "6542c9ddf9f0d57474d74dc4e9e3d139cc0c5d7259b1f0749fbadee81edc88fb",
+    "333": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea",
+    "334": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea"
+  },
+  "scoped_environment_motion_pass": true,
+  "critical_cloud_radiance_topology_gate_pass": true,
+  "scoped_visual_decision": "ACCEPT_ENVIRONMENT_CONTINUATION_WITH_EXPLICIT_P2_RESIDUALS",
+  "whole_video_environment_pass": false,
+  "character_pass": false,
+  "final_video_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "actor_absence_excluded": true,
+  "audio_reviewed": false,
+  "findings": [
+    {
+      "frames": [
+        293,
+        298
+      ],
+      "finding": "Opening fade increases smoothly with locked title and stable foreground geometry. A visible broken cloud field is present during fade-in; no all-clear baseline regression or dark smooth lobe reappears."
+    },
+    {
+      "frames": [
+        299,
+        306
+      ],
+      "finding": "Sun descends and sky warms continuously. Cloud field remains coherent in world progression; native cells are larger and flatter than the source granular cloud clusters. No camera/car/palm displacement pop observed."
+    },
+    {
+      "frames": [
+        306,
+        307
+      ],
+      "finding": "First render-chunk join retains continuous sun/cloud/ground exposure and fixed camera/car positions. No extra held frame or state restart observed."
+    },
+    {
+      "frames": [
+        307,
+        320
+      ],
+      "finding": "Same-frame actual316 and the surrounding moving sequence retain white branches and structured gaps. Source glare wraps more broadly around the car and cloud shading is finer; native rear material/asset and ground remain different. No new motion/interaction P1 identified."
+    },
+    {
+      "frames": [
+        320,
+        321
+      ],
+      "finding": "Second chunk join is continuous, with coherent cloud drift and decreasing solar illumination."
+    },
+    {
+      "frames": [
+        321,
+        332
+      ],
+      "finding": "Warm sunset progresses to orange/violet dusk and fades without cloud collapse, regrowth flash or foreground jitter. Native horizon colour bands are stronger and more uniform than source."
+    },
+    {
+      "frames": [
+        333,
+        334
+      ],
+      "finding": "Both source and native are black under the retained title. The two native PNGs are an exact held black dip, as expected."
+    }
+  ],
+  "P1_remaining_in_this_scope": [],
+  "P2_retained_with_rationale": [
+    {
+      "item": "Cloud cell shape, placement, fine shading and erosion differ",
+      "rationale": "R17 has removed the critical brown-lobe and vanishing-cloud failures throughout the actual shot. Motion is coherent; no further density or radiance fitting is justified by these residual details."
+    },
+    {
+      "item": "Solar wrap/flare and sunset horizon saturation differ",
+      "rationale": "The continuous descending-sun and dusk sequence reads coherently. Differences are appearance fidelity, without a discontinuity or invalid time path."
+    },
+    {
+      "item": "Rear-body/lamp/bumper shape/material, ground response and palm fine structure differ",
+      "rationale": "Existing licensed asset and environment residuals remain visible but show no new structural/camera/contact failure in this locked shot. Actor-covered regions are not scored."
+    }
+  ],
+  "decision": "Freeze cloud environment candidate for this complete shot and continue the outstanding environment/actor gates; no additional S16 render requested.",
+  "limits": [
+    "This is one complete environment shot, not a full-video QA round.",
+    "No actor anatomy, seated pose, hand-to-car contact or final combined occlusion is accepted here.",
+    "No source-similarity percentage is asserted."
+  ]
+}

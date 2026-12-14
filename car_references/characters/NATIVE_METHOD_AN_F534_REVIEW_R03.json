@@ -1,0 +1,241 @@
+{
+  "schema": "CAR_CHARACTER_AN_F534_ACTUAL_IMAGE_REVIEW_R03",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_frame": 534,
+  "native_evidence": {
+    "commit": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+    "run_id": 49351991262,
+    "job_id": 151875472876,
+    "frame_png_sha256": "8172616249395d37caa9160f0108b59c8728f58d17befd2ace14b1bb0f02142a",
+    "native_image_dimensions": [
+      720,
+      1280
+    ],
+    "pose_diagnostic_only": true,
+    "archive_and_runtime_binding_verified_by": "runner_control"
+  },
+  "actual_images_inspected": [
+    "full source/native at the same534 frame",
+    "registered face crop",
+    "torso crop",
+    "cash-hand crop",
+    "free-hand crop",
+    "bottom crop"
+  ],
+  "findings": [
+    {
+      "priority": "RESOLVED_SCOPED_CROP",
+      "finding": "Previously visible horizontal trouser cutoff is absent; both trouser legs continue through the bottom of native F534. No foot or support acceptance is inferred.",
+      "native_image_observed": true
+    },
+    {
+      "priority": "OBSERVED_METHOD_REUSE",
+      "finding": "Measured534 scale produces the same front skull and heavy-lid expression family at the source location; no obvious new eye misalignment or twisted limb is visible. Complete anatomy and motion acceptance remain open.",
+      "native_image_observed": true
+    },
+    {
+      "priority": "P1_SPATIAL_DUST_COLOUR",
+      "finding": "Native haze desaturates the upper-right collar and torso while the corresponding source regions retain saturated red. The native cash region is clearer than its strongly veiled source counterpart.",
+      "native_image_observed": true
+    },
+    {
+      "priority": "PENDING_FREE_HAND_SILHOUETTE",
+      "finding": "Native inner finger branch reads more separated and the outer hanging finger narrower than the source. Source534 haze makes a full local contact/shape judgment unreliable; compare clear622 before editing.",
+      "native_image_observed": true
+    }
+  ],
+  "appearance_samples": {
+    "hair_main": {
+      "canvas": [
+        281.86159663822275,
+        369.291764709921
+      ],
+      "source_rgb8": [
+        61,
+        34,
+        27
+      ],
+      "native_rgb8": [
+        64,
+        41,
+        35
+      ]
+    },
+    "face_cheek": {
+      "canvas": [
+        293.7231932764455,
+        468.9291764709921
+      ],
+      "source_rgb8": [
+        214,
+        174,
+        160
+      ],
+      "native_rgb8": [
+        215,
+        176,
+        161
+      ]
+    },
+    "collar_right": {
+      "canvas": [
+        305.58478991466825,
+        507.67705882251977
+      ],
+      "source_rgb8": [
+        215,
+        55,
+        41
+      ],
+      "native_rgb8": [
+        211,
+        88,
+        79
+      ]
+    },
+    "right_shoulder": {
+      "canvas": [
+        341.1695798293365,
+        559.077310921485
+      ],
+      "source_rgb8": [
+        209,
+        52,
+        37
+      ],
+      "native_rgb8": [
+        194,
+        98,
+        89
+      ]
+    },
+    "body_right_middle": {
+      "canvas": [
+        313.49252100681673,
+        626.2930252047472
+      ],
+      "source_rgb8": [
+        195,
+        63,
+        58
+      ],
+      "native_rgb8": [
+        193,
+        118,
+        111
+      ]
+    },
+    "body_centre": {
+      "canvas": [
+        277.9077310921485,
+        661.8778151194155
+      ],
+      "source_rgb8": [
+        183,
+        85,
+        84
+      ],
+      "native_rgb8": [
+        194,
+        127,
+        121
+      ]
+    },
+    "body_lower": {
+      "canvas": [
+        281.86159663822275,
+        725.1396638566035
+      ],
+      "source_rgb8": [
+        155,
+        113,
+        114
+      ],
+      "native_rgb8": [
+        190,
+        126,
+        120
+      ]
+    },
+    "left_body_shade": {
+      "canvas": [
+        230.4613445392575,
+        630.2468907508215
+      ],
+      "source_rgb8": [
+        187,
+        93,
+        94
+      ],
+      "native_rgb8": [
+        186,
+        123,
+        118
+      ]
+    },
+    "trousers_right": {
+      "canvas": [
+        317.446386552891,
+        835.8478991466825
+      ],
+      "source_rgb8": [
+        84,
+        82,
+        83
+      ],
+      "native_rgb8": [
+        111,
+        108,
+        104
+      ]
+    },
+    "outer_right_sleeve_ink": {
+      "canvas": [
+        376.08774801293663,
+        638.15462184297
+      ],
+      "source_rgb8": [
+        7,
+        1,
+        2
+      ],
+      "native_rgb8": [
+        101,
+        93,
+        88
+      ]
+    }
+  },
+  "appearance_sampling": "Median3x3 RGB after both images were resized to the same540x960 canvas; local comparison only, not a radiometric calibration.",
+  "intrinsic_vs_dust_reasoning": {
+    "right_outer_sleeve_ink_source_rgb8": [
+      7,
+      1,
+      2
+    ],
+    "right_outer_sleeve_ink_native_rgb8": [
+      101,
+      93,
+      88
+    ],
+    "inference": "Strong native lifting of ink as well as red supports a spatial haze mismatch. Changing only the intrinsic red would not restore dark outlines or correct the left/right veil distribution.",
+    "native_depth_ratio_from_stand": 1.0,
+    "depth_change_caused_this534_haze": false,
+    "palette_changed_during_review": false
+  },
+  "cash_anchor_measurement": {
+    "projection_error_canvas": 0.0025745040089566805,
+    "cash_behind_hand_camera_depth_m": 0.0014998912811279297,
+    "point_separation_world_m": 0.001533057057254543,
+    "surface_triangle_verified": false,
+    "contact_pass": false,
+    "whole_hand_collision_pass": false
+  },
+  "next_action": "Retain artwork and palette until the spatial dust candidate is compared with native622. Keep the lower crop guard and shared cash-depth registration.",
+  "environment_pass": false,
+  "character_visual_pass": false,
+  "whole_hand_contact_pass": false,
+  "motion_pass": false,
+  "production_activated": false,
+  "status": "ACTUAL534_CROP_FIX_OBSERVED_SPATIAL_DUST_AND_CHARACTER_QA_STILL_OPEN"
+}

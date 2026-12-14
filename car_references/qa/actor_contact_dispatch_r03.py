@@ -21,6 +21,7 @@ def run():
         "NATIVE_GROUNDED_VERTICAL_ART_PLANE": "grounded_actor_plane_r03",
         "NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE": "single_sole_actor_plane_r03",
         "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES": "kneeling_actor_plane_r03",
+        "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS": "seated_actor_plane_r03",
     }
     checked = []
     for kind, name in modules.items():

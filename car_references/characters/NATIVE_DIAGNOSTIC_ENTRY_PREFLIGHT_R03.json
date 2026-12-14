@@ -1,0 +1,19 @@
+{
+  "schema": "CAR_NATIVE_DIAGNOSTIC_ENTRY_PURE_PREFLIGHT_R03",
+  "builder_sha256": "57178d0bcd5a0fd8a71bcc5cf501b32085dbe148eecbef925a43501847940efe",
+  "public_production_signature_unchanged": true,
+  "separate_public_diagnostic_entry": "build_native_diagnostic(scene, frame, actor_id, spec, depth_m)",
+  "checks": [
+    "production_without_gate_rejected_before_Blender",
+    "diagnostic_uses_exact_source_spec_and_no_activation_id",
+    "regular_production_entry_forces_non_diagnostic_mode",
+    "mismatched_source_frame_rejected"
+  ],
+  "diagnostic_receipt_contains_environment_gate_id": false,
+  "diagnostic_root_and_curve_tags_authored": true,
+  "pose_diagnostic_only_required_in_scene_result_by_caller": true,
+  "actual_Blender_executed": false,
+  "native_support_or_hand_contact_pass": false,
+  "native_visual_pass": false,
+  "status": "PURE_GATE_AND_SOURCE_DISPATCH_CHECKS_PASS_NATIVE_PROOF_PENDING"
+}

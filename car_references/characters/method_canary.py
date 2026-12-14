@@ -18,7 +18,62 @@ from .native_candidate import (
 )
 from .contact_planes_r02 import bind_group_to_contact_plane
 
-ALLOWED_FRAMES = {116, 534, 622}
+ALLOWED_FRAMES = {116, 309, 534, 622}
+
+
+def _s16_method_spec(frame):
+    """Resolve the observed seated drawing without inventing hidden support."""
+    from .owner_pose_library_r03 import get_pose_spec
+    if frame != 309:
+        raise ValueError("S16 method evidence is restricted to its source anchor F309")
+    spec = get_pose_spec("V01_S16", frame)
+    if spec is None or spec.get("placement_evidence", {}).get("frame") != frame:
+        raise RuntimeError("S16 method proof requires this frame's observed placement")
+    if spec.get("contact_binding_status") != "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS":
+        raise RuntimeError("S16 method proof requires the explicit outline and panel bindings")
+    if len(spec.get("native_plane_contacts", [])) != 1:
+        raise RuntimeError("S16 method proof requires the one observed panel-palm contact")
+    return spec
+
+
+def _build_s16_method(scene, frame):
+    """Use the shared source library and actual pavement/door triangles."""
+    import bpy
+    from .production_r03 import _prepare_native_binding
+    from .library_native_r03 import build_native_diagnostic
+    from .seated_actor_plane_r03 import bind
+    spec = _s16_method_spec(frame)
+    binding = _prepare_native_binding(scene, spec)
+    drawing, receipt = build_native_diagnostic(scene, frame, "owner", spec,
+                                               binding["depth_m"])
+    contacts = [bind(scene, drawing, spec, binding)]
+    for plane in binding["planes"]:
+        group = drawing.groups[plane["group"]]
+        for obj in drawing.layers:
+            if (obj.parent == group and obj.get("shape_role") == "ink stroke"
+                    and "ground_art_original_bevel_depth" in obj):
+                obj.data.bevel_depth = float(obj["ground_art_original_bevel_depth"])
+        data = bind_group_to_contact_plane(drawing, plane["group"], plane["point"],
+                                          plane["normal"], plane["clearance_m"])
+        data.update({"native_surface_object": plane["mesh"].name,
+                     "native_surface_polygon": plane["polygon"],
+                     "surface_world_m": list(plane["point"]),
+                     "surface_normal_world": list(plane["normal"]),
+                     "clearance_target_m": plane["clearance_m"]})
+        contacts.append(data)
+    bpy.context.view_layer.update()
+    receipt["landmarks"] = export_landmarks(drawing, spec, spec["measured_placement"])
+    receipt["contact_bindings"] = contacts
+    receipt["source_pose_library"] = "owner_pose_library_r03.get_pose_spec"
+    receipt["seated_support_scope"] = {
+        "visible_cloth_outline_ground_candidate": True,
+        "observed_palm_on_original_door_candidate": True,
+        "pelvis_or_hidden_feet_recovered": False,
+        "whole_arm_or_hand_collision_pass": False,
+        "anatomy_palette_and_visual_contact_pass": False,
+        "native_motion_pass": False,
+    }
+    return drawing, receipt
 
 
 def _s24_method_spec(frame):
@@ -99,7 +154,7 @@ def apply_method_canary(scene, result, frame):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Method canaries execute in Blender on GitHub only")
     if int(frame) != frame or int(frame) not in ALLOWED_FRAMES:
-        raise ValueError("Method proof is restricted to source frames 116, 534 and 622")
+        raise ValueError("Method proof is restricted to source frames 116, 309, 534 and 622")
     frame = int(frame)
     if int(result.get("frame", frame)) != frame:
         raise ValueError("Actor and environment source frame disagree")
@@ -146,6 +201,10 @@ def apply_method_canary(scene, result, frame):
             "unresolved": "Whole wrist/sleeve reach, individual fingers, thumb wrap and temporal grip require native QA.",
         }
         receipt["landmarks"] = export_landmarks(drawing, pose, receipt["placement"])
+    elif frame == 309:
+        if result.get("shot_id") != "V01_S16":
+            raise ValueError("S16 source method proof requires the matching native shot")
+        drawing, receipt = _build_s16_method(scene, frame)
     else:
         spec = _s24_method_spec(frame)
         if result.get("shot_id", "V01_S24") != "V01_S24":

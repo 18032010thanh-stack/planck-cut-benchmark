@@ -1,0 +1,105 @@
+{
+  "schema": "AM_S16_TAIL_321_334_ACTUAL_SCOPED_REVIEW_V1",
+  "producer_commit": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+  "plan_id": "07aeeee10a4052b00ba90817c736172789ad02ef77f7033a98b5337e4184abe2",
+  "job_sources": [
+    {
+      "job_id": "v01-002-000321-000334",
+      "run_id": "49347843485",
+      "run_attempt": 1,
+      "receipt_sha256": "a4967fec500d342e3d8667200df347a56dcfbf0b6049bf50598a25f8a811ee71"
+    }
+  ],
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "scope_frames": [
+    321,
+    334
+  ],
+  "visible_environment_frames": [
+    321,
+    332
+  ],
+  "black_under_title_frames": [
+    333,
+    334
+  ],
+  "actual_frame_count": 14,
+  "source_fps": 24,
+  "primary_review_method": "Actual original/native comparison video via get_metadata and video_view at24fps, all14 timed samples inspected; no synthesized frames.",
+  "clip_outputs": [
+    {
+      "file": "AM_F0321_F0334_NATIVE_24FPS.mp4",
+      "sha256": "4218d2b5c4933c0a2e7b4c2cfe41c773c668441f7c4c58858bba0b07998573ac",
+      "bytes": 269187,
+      "frames": 14,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 0.5833333333333334
+    },
+    {
+      "file": "AM_F0321_F0334_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "da0c04e93c58ebb237e823dbed22dba7f8edf16d8ac54a317622edfe654e496b",
+      "bytes": 550796,
+      "frames": 14,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 0.5833333333333334
+    }
+  ],
+  "scoped_motion_pass": true,
+  "scoped_environment_tail_pass": true,
+  "whole_S16_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "actor_absence_excluded": true,
+  "audio_reviewed": false,
+  "findings": [
+    {
+      "frames": [
+        321,
+        324
+      ],
+      "status": "SCOPED_PASS_WITH_P2_RESIDUAL",
+      "finding": "Warm sunset and visible upper-right cloud branches continue coherently. No blank-cloud regression, explosive volume shape, car/camera discontinuity or palm jump observed. Source cloud branch placement, erosion and fine texture differ; native cloud mass is softer and more grouped."
+    },
+    {
+      "frames": [
+        325,
+        330
+      ],
+      "status": "SCOPED_PASS_WITH_P2_RESIDUAL",
+      "finding": "Sky progresses continuously from warm orange to violet with visible high wisps. Ground/car and palm silhouettes remain stable. Native horizon magenta/orange bands are stronger and more uniform, ground darker, rear paint/material and lamp/bumper shapes differ. No new motion P1 identified in this short tail."
+    },
+    {
+      "frames": [
+        331,
+        332
+      ],
+      "status": "SCOPED_PASS",
+      "finding": "Exposure dims into the cut without a volume pop or a return to bright clouds. Source and native both fade the scene while retaining the title."
+    },
+    {
+      "frames": [
+        333,
+        334
+      ],
+      "status": "SCOPED_PASS",
+      "finding": "Both exact source samples and native become black under the retained title. Native333/334 PNG hashes agree as expected for the held black dip."
+    }
+  ],
+  "P1_blockers_new_in_this_scope": [],
+  "P2_closed_for_this_bounded_tail": [
+    "Cloud branch placement/fine scale and late erosion differ, but the radiance/topology failure is absent.",
+    "Sunset horizon hue banding and rear-asset/ground response differ; no further shader fit is proposed from these tail frames."
+  ],
+  "remaining_requirements": [
+    "Receive/review293\u2013306 and307\u2013320 from same current commit.",
+    "Check both306/307 and320/321 joins in the assembled42-frame clip.",
+    "This14-frame tail cannot approve the whole42-frame coast, actors or final video."
+  ]
+}

@@ -54,6 +54,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NATIVE_GROUNDED_VERTICAL_ART_PLANE",
                          "NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE",
                          "NATIVE_KNEELING_GROUND_AND_TOOL_PLANES",
+                         "NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -144,6 +145,9 @@ def _prepare_native_binding(scene,spec):
         binding=prepare(scene,spec,placement)
     elif binding["kind"]=="NATIVE_KNEELING_GROUND_AND_TOOL_PLANES":
         from .kneeling_actor_plane_r03 import prepare
+        binding=prepare(scene,spec,placement)
+    elif binding["kind"]=="NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS":
+        from .seated_actor_plane_r03 import prepare
         binding=prepare(scene,spec,placement)
     elif spec.get("vertical_native_art_plane"):
         from .vertical_actor_plane_r03 import prepare
@@ -242,6 +246,9 @@ def build_actors(scene,result,frame):
             contacts.append(bind(scene,drawing,spec,binding))
         elif binding["kind"]=="NATIVE_KNEELING_GROUND_AND_TOOL_PLANES":
             from .kneeling_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
+        elif binding["kind"]=="NATIVE_SEATED_OUTLINE_AND_PANEL_CONTACTS":
+            from .seated_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind

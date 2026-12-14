@@ -1,0 +1,28 @@
+{
+  "schema": "AM_S23_OPENING_500_505_MOTION_REVIEW_R01",
+  "run_id": 49347843485,
+  "commit": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+  "frames_reviewed": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "frame_count": 6,
+  "fps": 24,
+  "actual_private_comparison_sha256": "84e16d0174346aaf62c13ff18e150c0db2588b32478216dd547c2d8e7ca0c137",
+  "review_method": "Root inspected every source/native frame returned by video tool, in temporal order.",
+  "status": "SCOPED_OPENING_CONTINUITY_PASS_WITH_RETAINED_APPEARANCE_LIMITATIONS",
+  "findings": [
+    "All six source/native frames were inspected at24fps900resolution. Car moves through the opening yaw continuously, without a detached wheel or a geometry pop; the two background vehicles also move consistently.",
+    "Smoke is born at the rear and remains behind the moving car; no isolated billboarding slab or hard smoke reset is visible in these six frames. It remains softer and differs in the number/placement of wisps from source.",
+    "The visible curb join no longer forms the earlier black coplanar band. Native curb width, original car body details and camera projection remain different from source.",
+    "No conclusion for506\u2013533or the505/506job join yet. Owner/buyer are absent; hand/sill, shoulder/window and seller stance remain pending."
+  ],
+  "actor_pass": false,
+  "whole_shot_pass": false,
+  "whole_video_pass": false,
+  "full_current_video_QA_rounds": 0
+}

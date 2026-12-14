@@ -1,0 +1,370 @@
+{
+  "schema": "V01_CURRENCY_LEFT_BRIGHT_R16_SOURCE_RIGID_COMPONENT_V1",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "selected_id": 13,
+  "incoming_name": "late_narrow_tail",
+  "configured_count": 38,
+  "active_absolute_frames": [
+    393,
+    400
+  ],
+  "long_arc_m": 0.155956,
+  "short_edge_m": 0.066294,
+  "aspect_ratio": 2.3524904214559386,
+  "profile": {
+    "paper_profile": "flat",
+    "curl": 0.0,
+    "curl_phase": 0.0,
+    "twist": 0.0
+  },
+  "keys": [
+    {
+      "frame": 393,
+      "u": 0.17979249734587172,
+      "v": 0.17000305085303213,
+      "width": 0.3337693788537958,
+      "rotation": [
+        -0.1659536821972557,
+        -0.3315254492894353,
+        0.827126638077445
+      ]
+    },
+    {
+      "frame": 395,
+      "u": 0.16102169914854664,
+      "v": 0.25373184239480806,
+      "width": 0.3639262100161245,
+      "rotation": [
+        -0.1455724449116994,
+        -0.5042087571664844,
+        0.76604394300513
+      ]
+    },
+    {
+      "frame": 396,
+      "u": 0.14064444582210328,
+      "v": 0.3605233701786116,
+      "width": 0.3754273752346905,
+      "rotation": [
+        -0.18549198769532604,
+        -0.49205723431770076,
+        0.7908440125107741
+      ]
+    },
+    {
+      "frame": 398,
+      "u": 0.11562128060704524,
+      "v": 0.4931394695531646,
+      "width": 0.3945805025305063,
+      "rotation": [
+        -0.2634700207740289,
+        -0.46522781565264903,
+        0.8382297487021081
+      ]
+    },
+    {
+      "frame": 399,
+      "u": 0.09203695157513153,
+      "v": 0.6560645268746006,
+      "width": 0.416235736510371,
+      "rotation": [
+        -0.30150579861506516,
+        -0.45061709224463353,
+        0.8607716505643974
+      ]
+    }
+  ],
+  "source_observations": [
+    {
+      "frame": 393,
+      "source_corners_canvas": [
+        [
+          123,
+          58
+        ],
+        [
+          176,
+          107
+        ],
+        [
+          73,
+          261
+        ]
+      ],
+      "source_corner_ids": [
+        "U1V1",
+        "U1V0",
+        "U0V0"
+      ],
+      "manual_uncertainty_px": [
+        3,
+        3,
+        4
+      ],
+      "method": "Three observed physical corners; finite P3P branch selected by visible left-edge holdout and stable normal sequence",
+      "projected_corners_canvas": [
+        [
+          123.00000000000001,
+          58.00000000000006
+        ],
+        [
+          176.00000000000006,
+          107.0000000000001
+        ],
+        [
+          73.0,
+          261.0
+        ],
+        [
+          26.429294206221677,
+          213.5276035591965
+        ]
+      ],
+      "visible_corner_rms_px": 1.154495294690031e-13,
+      "normal": [
+        -0.33890459771068726,
+        -0.12442829832799493,
+        0.9325563104851937
+      ],
+      "centre_depth_m": 0.5537857947768976,
+      "source_pixels_in_production": false
+    },
+    {
+      "frame": 395,
+      "source_corners_canvas": [
+        [
+          112,
+          129
+        ],
+        [
+          167,
+          192
+        ],
+        [
+          65,
+          344
+        ]
+      ],
+      "source_corner_ids": [
+        "U1V1",
+        "U1V0",
+        "U0V0"
+      ],
+      "manual_uncertainty_px": [
+        3,
+        3,
+        4
+      ],
+      "method": "Three observed physical corners; finite P3P branch selected by visible left-edge holdout and stable normal sequence",
+      "projected_corners_canvas": [
+        [
+          112.00000000000004,
+          128.99999999999997
+        ],
+        [
+          167.0,
+          192.0
+        ],
+        [
+          65.00000000000004,
+          344.00000000000006
+        ],
+        [
+          19.09962510959174,
+          287.3059955062423
+        ]
+      ],
+      "visible_corner_rms_px": 8.760159180054893e-14,
+      "normal": [
+        -0.4450463497916766,
+        -0.22685793025252105,
+        0.8662962691935406
+      ],
+      "centre_depth_m": 0.5078962043776709,
+      "source_pixels_in_production": false
+    },
+    {
+      "frame": 396,
+      "source_corners_canvas": [
+        [
+          101,
+          234
+        ],
+        [
+          156,
+          300
+        ]
+      ],
+      "source_corner_ids": [
+        "U1V1",
+        "U1V0"
+      ],
+      "manual_uncertainty_px": [
+        3,
+        3
+      ],
+      "method": "SLERP orientation between395/399; only translation registered to the two visible upper corners; lower corners unobserved",
+      "projected_corners_canvas": [
+        [
+          100.47829096260487,
+          234.44894522334442
+        ],
+        [
+          156.50951081371153,
+          299.56155168863944
+        ],
+        [
+          54.36364626542538,
+          444.3470337287184
+        ],
+        [
+          8.114409711659958,
+          385.29032133943485
+        ]
+      ],
+      "visible_corner_rms_px": 0.4810328274368172,
+      "normal": [
+        -0.45766200442909605,
+        -0.2004184247894946,
+        0.8662435827796016
+      ],
+      "centre_depth_m": 0.49233687507522317,
+      "source_pixels_in_production": false
+    },
+    {
+      "frame": 398,
+      "source_corners_canvas": [
+        [
+          86,
+          363
+        ],
+        [
+          144,
+          431
+        ]
+      ],
+      "source_corner_ids": [
+        "U1V1",
+        "U1V0"
+      ],
+      "manual_uncertainty_px": [
+        3,
+        3
+      ],
+      "method": "SLERP orientation between395/399; only translation registered to the two visible upper corners; lower corners unobserved",
+      "projected_corners_canvas": [
+        [
+          86.46032688220042,
+          362.61771483416953
+        ],
+        [
+          143.55577327097348,
+          431.368914555754
+        ],
+        [
+          41.05378090264516,
+          572.0206756796755
+        ],
+        [
+          -5.131939716145359,
+          508.43436873947076
+        ]
+      ],
+      "visible_corner_rms_px": 0.41577581781506506,
+      "normal": [
+        -0.48330004035618557,
+        -0.14785436421042428,
+        0.8628789938198985
+      ],
+      "centre_depth_m": 0.4684386064576276,
+      "source_pixels_in_production": false
+    },
+    {
+      "frame": 399,
+      "source_corners_canvas": [
+        [
+          74,
+          521
+        ],
+        [
+          133,
+          599
+        ],
+        [
+          28,
+          727
+        ]
+      ],
+      "source_corner_ids": [
+        "U1V1",
+        "U1V0",
+        "U0V0"
+      ],
+      "manual_uncertainty_px": [
+        3,
+        3,
+        4
+      ],
+      "method": "Three observed physical corners; finite P3P branch selected by visible left-edge holdout and stable normal sequence",
+      "projected_corners_canvas": [
+        [
+          73.99999999999999,
+          521.0
+        ],
+        [
+          132.99999999999997,
+          599.0
+        ],
+        [
+          27.99999999999998,
+          727.0
+        ],
+        [
+          -18.94765940835722,
+          655.2223280676429
+        ]
+      ],
+      "visible_corner_rms_px": 3.8263897345803626e-14,
+      "normal": [
+        -0.4962862723425275,
+        -0.12180392374869518,
+        0.8595718353016115
+      ],
+      "centre_depth_m": 0.4440674467078954,
+      "source_pixels_in_production": false
+    }
+  ],
+  "incoming_selected_pose_sha256": {
+    "393": "61bed6667a5bb36258ff2c16fde43cbbf276bdf3749919b15b17f4be0fb43530",
+    "394": "61bed6667a5bb36258ff2c16fde43cbbf276bdf3749919b15b17f4be0fb43530",
+    "395": "1b331ad211a4d5887eec2e75996febb59233ff635222ff1f94bce5673cd66742",
+    "396": "b6450faf036579d0a4af6a3cebdb195303c8de44a17c4a5bd73a7552c5873f87",
+    "397": "b6450faf036579d0a4af6a3cebdb195303c8de44a17c4a5bd73a7552c5873f87",
+    "398": "ce19d30f11e91e9e9413d2c6574f120a7f6259faadf1c8899338701ea081adcb",
+    "399": "c2defd684dc1cb1bbe42a3cf2456d90a4230116c9239001b361691217c4d454b",
+    "400": "7258dff2a1d82aa38dcf6bd09f808a9e16e42db8e5bb5a62141b0464b4dd4791"
+  },
+  "status": "CANDIDATE_PENDING_NATIVE_SOURCE_COMPARISON_NOT_WHOLE_LAYOUT_ACCEPTANCE",
+  "inference": [
+    "Existing implementation slot13 is reassigned in the late shot to a directly observed distinct bright tilted left note; original particle identity is not recovered.",
+    "Only393\u2013400 changes; inherited optical camera cut at393 is retained. No physical through-cut trajectory is claimed.",
+    "393/395/399 have three visible corners. The fourth corner is hidden or offscreen, except the observable left-edge holdout.",
+    "396/398 orientation interpolates the reliable395/399 branches; only upper corners are registered. Source drawings at394/397/400 use existing held exposure.",
+    "Other36 poses, including accepted3/4/11, remain exact. Legacy support32 receives only one constant ray similarity to resolve its detected late intersection with13; source layout and native shading remain unaccepted."
+  ],
+  "depth_order_support_id": 32,
+  "depth_order_similarity": 1.748064,
+  "depth_order_margin_m": 0.005,
+  "depth_order_formula": "ceil_1e-6(max_f,j((other_j_far_depth_f+0.005)/legacy32_near_depth_f)), all393..400 and every other projected-bounds-overlap note; place32 behind whole overlap stack",
+  "depth_order_scope": "Legacy32 already nonmetric; unchanged projection/normal/UV/cadence. Uniform native sheet scale and camera-relative translation multiplied by one constant. Source measured13 remains in front of unsupported32; native occlusion/shading pending.",
+  "incoming_support_pose_sha256": {
+    "393": "c2992955454880e21e409415faf8361437ee8d47972004312e100e90054f2ba9",
+    "394": "c2992955454880e21e409415faf8361437ee8d47972004312e100e90054f2ba9",
+    "395": "a48ec48031d69781c3acbedba700f19e19a00e89f67c87cbe961ead26a644536",
+    "396": "a809ff733e32d4bad4e54018291b1e751808ef0e4b3521df9009de7016f5c204",
+    "397": "a809ff733e32d4bad4e54018291b1e751808ef0e4b3521df9009de7016f5c204",
+    "398": "9c4475a640b31e1e25ce252ce02bd1aab225e7bf6e21a1800f5d493c784429e9",
+    "399": "90a34da192e17e443feea197fc9e9cf2603007caea6221517bd67213f1282718",
+    "400": "4d4b371bd3f5495d5f00d9b314c31b39f9eb8497bc01e19e66b5313158071e43"
+  }
+}

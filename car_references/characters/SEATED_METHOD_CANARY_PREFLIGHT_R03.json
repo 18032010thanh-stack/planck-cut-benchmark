@@ -1,0 +1,44 @@
+{
+  "schema": "CAR_V01_SEATED_METHOD_CANARY_PREFLIGHT_R03",
+  "frame": 309,
+  "shot_id": "V01_S16",
+  "entry": "build_native_diagnostic",
+  "production_environment_gate_supplied": false,
+  "explicit_diagnostic_only": true,
+  "source_frame_positive_pass": true,
+  "wrong_source_frame_negative_checks": [
+    308,
+    310,
+    534,
+    622
+  ],
+  "native_execution_performed": false,
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "motion_pass": false,
+  "full_current_video_QA_rounds": 0,
+  "source_support_scope": "Visible shirt outline to actual foreground pavement; rear panel palm to original door triangles. No pelvis, hidden foot or recovered skeleton claim.",
+  "request_allowlist_pending_runner_integration": false,
+  "files": [
+    {
+      "path": "car_references/characters/method_canary.py",
+      "sha256": "bc6a26c0f3192ff6d47e02d75ed7b2724f40446494e8b4ce3609e42d96193277"
+    },
+    {
+      "path": "car_references/characters/library_native_r03.py",
+      "sha256": "57178d0bcd5a0fd8a71bcc5cf501b32085dbe148eecbef925a43501847940efe"
+    },
+    {
+      "path": "car_references/characters/owner_seated_r03.py",
+      "sha256": "2c97371df6cb40de53871a205e7269daf6b03771efe295b103801514a85a6f2d"
+    },
+    {
+      "path": "car_references/characters/seated_actor_plane_r03.py",
+      "sha256": "bb31d387c0e75fbd06f4c357a92e290f910c827b4f1fff43546c2f0c786b93f9"
+    },
+    {
+      "path": "car_references/characters/production_r03.py",
+      "sha256": "58e789600b5aa9c505e455d92fd79047e89dc1b285ee0ff847551c39710cce4b"
+    }
+  ]
+}

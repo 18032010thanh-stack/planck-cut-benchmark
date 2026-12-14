@@ -33,6 +33,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
     if not 0 <= start <= end < 623:
         raise ValueError('Video1 clip must lie within absolute reference frames0..622')
     needed = set(range(start, end+1))
+    if needed.intersection(plan['request'].get('s07_uv_onset_diagnostic_frames', [])):
+        raise ValueError('R18 UV onset paired canaries cannot establish accepted production motion')
     if needed.intersection(plan['request'].get('character_method_diagnostic_frames', [])):
         raise ValueError('Character method research stills cannot establish production motion')
     if needed.intersection(plan['request'].get('s23_pose_diagnostic_frames', [])):

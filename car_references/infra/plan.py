@@ -64,13 +64,14 @@ def validate_request(request: dict) -> dict:
         if (not isinstance(method, list) or not method
                 or any(type(v) is not int for v in method)
                 or method != sorted(set(method))
-                or not set(method).issubset({116, 534, 622})
+                or not set(method).issubset({116, 309, 534, 622})
                 or not set(method).issubset(frames)
                 or request["stage"] != "env_canary"
                 or request.get("save_blend") is not True
                 or request.get("audit_mode") or request.get("native_shot_overrides")
-                or set(method).intersection(request.get("component_probe_frames", []))):
-            raise ValueError("Character method research requires saved F116/F534/F622 canaries; it is not production or accepted environment footage")
+                or set(method).intersection(request.get("component_probe_frames", []))
+                or set(method).intersection(request.get("s07_uv_onset_diagnostic_frames", []))):
+            raise ValueError("Character method research requires saved F116/F309/F534/F622 canaries; it is not production or accepted environment footage")
     if "s07_semantic_transition_frames" in request:
         semantic = request["s07_semantic_transition_frames"]
         if (not isinstance(semantic, list) or not semantic
@@ -80,6 +81,12 @@ def validate_request(request: dict) -> dict:
                 or not set(semantic).issubset(frames)
                 or request.get("audit_mode") or request.get("native_shot_overrides")):
             raise ValueError("Semantic S07/S08 edits require explicit same-frame transition pairs144..151 without shot override or audit substitution")
+    if "s07_uv_onset_diagnostic_frames" in request:
+        if __package__:
+            from .s07_uv_onset_diagnostic_r18 import validate_request as validate_uv_onset
+        else:
+            from s07_uv_onset_diagnostic_r18 import validate_request as validate_uv_onset
+        validate_uv_onset(request)
     if "component_probe_frames" in request:
         probes = request["component_probe_frames"]
         if (not isinstance(probes, list) or probes != sorted(set(probes))

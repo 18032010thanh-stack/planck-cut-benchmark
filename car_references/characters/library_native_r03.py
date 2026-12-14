@@ -1,10 +1,10 @@
 """Generic native vector actor builder for the gated V01 production stage.
 
-Unlike the two method proofs, this accepts explicit library pose specs,
-custom palettes, and hand-only drawings. It reuses art_v3.Drawing and the
-reviewed frustum/group/contact primitives. It never fills a missing view or
-state automatically. The production wrapper supplies environment gate and
-source-placement evidence before calling it.
+This accepts explicit library pose specs, custom palettes, and hand-only
+drawings. It reuses art_v3.Drawing and the reviewed frustum/group/contact
+primitives. It never fills a missing view or state automatically. The
+production entry requires its environment gate. The separate diagnostic
+entry has no gate ID and marks every output as method-only evidence.
 """
 from __future__ import annotations
 
@@ -68,16 +68,39 @@ def _material(role, colors, signature):
 
 def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
                       placement, activation_id):
-    """Build a fully specified production candidate; no diagnostic-only flag.
+    """Build a production candidate only with the supplied environment gate.
 
-    ``spec`` contains authored contours and semantic anchors. ``placement``
-    is an explicit measured similarity, even for the canonical frame. Scene
-    contact bindings are applied afterward by the production orchestrator.
-    This function does not certify the resulting image or movement.
+    Contact bindings are applied by the production orchestrator afterward.
+    This public entry never accepts or creates a diagnostic substitute gate.
     """
+    return _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
+                              placement, activation_id, diagnostic=False)
+
+
+def build_native_diagnostic(scene, frame, actor_id, spec, depth_m):
+    """Build one explicitly sourced method proof without production activation.
+
+    The caller must bind the native support/contact planes and set the scene
+    result's pose_diagnostic_only flag before packing. Every created object
+    already carries that flag, and the receipt contains no environment gate.
+    """
+    if not isinstance(spec,dict) or spec.get("placement_evidence",{}).get("frame")!=frame:
+        raise ValueError("A method proof requires this frame's source placement evidence")
+    if not spec.get("drawing_id") or not spec.get("source_sha256"):
+        raise ValueError("A method proof needs an explicit source drawing and reference hash")
+    return _build_native_pose(scene, frame, actor_id, spec["drawing_id"], spec, depth_m,
+                              spec["measured_placement"], None, diagnostic=True)
+
+
+def _build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
+                       placement, activation_id, *, diagnostic):
+    """Shared native construction; public entries keep their distinct gates."""
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Native actors are constructed only in GitHub Blender")
-    if not activation_id:
+    if diagnostic:
+        if activation_id is not None:
+            raise ValueError("A method proof must not receive a production gate ID")
+    elif not activation_id:
         raise ValueError("An environment quality gate ID is required")
     if int(frame) != frame or not spec["frames"][0] <= frame <= spec["frames"][1]:
         raise ValueError("Actor pose evaluated outside its source action")
@@ -127,13 +150,18 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
     drawing.root["actor_content_included"] = True
     drawing.root["actor_id"] = actor_id
     drawing.root["drawing_id"] = drawing_id
-    drawing.root["character_activation_gate_id"] = activation_id
+    if not diagnostic:
+        drawing.root["character_activation_gate_id"] = activation_id
+    else:
+        drawing.root["pose_diagnostic_only"] = True
+        drawing.root["diagnostic_kind"] = "SOURCE_METHOD_LIBRARY_CANARY"
     drawing.root["source_reference_frame"] = spec["reference_frame"]
     drawing.root["native_visual_pass"] = False
     drawing.root["native_motion_pass"] = False
-    drawing.root["probe_only"] = False
+    drawing.root["probe_only"] = bool(diagnostic)
     drawing.root["world_units_per_canvas_unit"] = uy
-    drawing.root["production_status"] = "ACTOR_PRODUCTION_CANDIDATE_PENDING_QA"
+    drawing.root["production_status"] = ("NATIVE_METHOD_DIAGNOSTIC_PENDING_QA" if diagnostic
+                                         else "ACTOR_PRODUCTION_CANDIDATE_PENDING_QA")
     flags = {"visible_transmission":True}
     flags.update(spec.get("native_visibility_flags",{}))
     for row in rows:
@@ -156,6 +184,9 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
             material_role = row["color"] if row["stroke"] else "ink" if ink else row["color"]
             obj.data.materials.append(_material(material_role,colors,color_receipt["signature"]))
             obj["actor_content_included"] = True
+            if diagnostic:
+                obj["pose_diagnostic_only"] = True
+                obj["native_candidate_only"] = True
             obj["actor_id"] = actor_id
             obj["drawing_id"] = drawing_id
             obj["character_part"] = row["group"]
@@ -173,7 +204,8 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         face.matrix_basis = Matrix.Identity(4)
     bpy.context.view_layer.update()
     receipt = {
-        "schema":"CAR_V01_NATIVE_ACTOR_LIBRARY_R03","frame":int(frame),
+        "schema":"CAR_V01_NATIVE_ACTOR_DIAGNOSTIC_R03" if diagnostic else "CAR_V01_NATIVE_ACTOR_LIBRARY_R03",
+        "frame":int(frame),
         "actor_id":actor_id,"drawing_id":drawing_id,"view":spec["view"],
         "expression":spec["expression"],"source_reference_frame":spec["reference_frame"],
         "source_video_sha256":spec.get("source_sha256","f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"),
@@ -185,12 +217,18 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         "native_dependencies":spec.get("native_dependencies",[]),
         "support_status":spec["support_status"],"gaze_status":spec["gaze_status"],
         "display_palette_calibration":color_receipt,
-        "environment_gate_id":activation_id,
         "actor_content_included":True,
         "native_parent_anchor":native_parent_name,
         "native_shutter_carrier_attachment":bool(native_parent_name),
         "exclude_from_phone_capture":bool(spec.get("exclude_from_phone_capture",False)),
         "native_visual_pass":False,"native_motion_pass":False,
-        "status":"ACTOR_PRODUCTION_CANDIDATE_PENDING_IMAGE_AND_MOTION_QA",
+        "status":("SOURCE_METHOD_DIAGNOSTIC_PENDING_NATIVE_QA" if diagnostic
+                  else "ACTOR_PRODUCTION_CANDIDATE_PENDING_IMAGE_AND_MOTION_QA"),
     }
+    if diagnostic:
+        receipt["pose_diagnostic_only"] = True
+        receipt["production_activation"] = False
+        receipt["source_placement_evidence"] = spec["placement_evidence"]
+    else:
+        receipt["environment_gate_id"] = activation_id
     return drawing,receipt

@@ -1,0 +1,241 @@
+{
+  "schema": "CAR_CHARACTER_AN_F622_ACTUAL_IMAGE_REVIEW_R03",
+  "source_frame": 622,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_evidence": {
+    "commit": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+    "run_id": 49351991262,
+    "job_id": 151875472193,
+    "frame_png_sha256": "3a6edf28c07f33a4a24b0b58f333b60a106a72242dc30f973be31aa2cc371abf",
+    "native_dimensions": [
+      720,
+      1280
+    ],
+    "pose_diagnostic_only": true,
+    "archive_and_runtime_binding_verified_by": "runner_control"
+  },
+  "actual_images_inspected": [
+    "full source/native same622frame",
+    "head/face",
+    "torso",
+    "cash grip",
+    "free hand",
+    "bottom crop"
+  ],
+  "findings": [
+    {
+      "priority": "RESOLVED_SCOPED_CROP",
+      "finding": "The previously observed horizontal trouser cutoff is absent at622 as well as534. Actual figures continue through the lower crop; hidden feet and world support are not accepted."
+    },
+    {
+      "priority": "OBSERVED_SOURCE_LAYOUT",
+      "finding": "Native front skull, heavy-lid eye centres and standing silhouette retain the source layout after the R17 shared depth compensation. No new broad skull/body proportion defect was observed."
+    },
+    {
+      "priority": "OBSERVED_PALETTE_IMPROVEMENT",
+      "finding": "Sampled hair, cheek and collar colours match source local RGB within2levels per channel. This is scoped to these sampled clear622regions, not a whole-frame appearance pass."
+    },
+    {
+      "priority": "P1_LOWER_EYE_CONTOUR",
+      "finding": "The right tired lower-eye crease renders nearly invisible. Source has a finite tapered black shape. The previous native path enclosed only5.84canvas square pixels because its cubic edges almost coincided."
+    },
+    {
+      "priority": "P1_FREE_HAND_SILHOUETTE",
+      "finding": "The native free hand exposes a stronger middle fork and a narrower outer hanging finger pair than the source. The source curled finger is partly hidden behind the broad foreground palm/fingers."
+    },
+    {
+      "priority": "DEFERRED_TORSO_GRADIENT",
+      "finding": "Source red darkens from upper to lower torso more strongly than the native display vignette. One flat palette correction cannot match both. Defer material gradient tuning until the separate534dust distribution is corrected."
+    }
+  ],
+  "source_crop_depth": {
+    "actor_depth_m": 3.164992632202442,
+    "stand_depth_m": 3.4663922786712646,
+    "depth_ratio_from_stand": 0.9130509122342164,
+    "crop_guard_y_canvas": 980.0,
+    "actual_ground_surface": "Sale sidewalk slab",
+    "actual_crop_guard_clearance_m": [
+      0.005263209342956543,
+      0.005263209342956543
+    ],
+    "support_or_hidden_feet_inferred_as_contacts": false
+  },
+  "cash_anchor_measurement": {
+    "projection_error_canvas": 0.003391686972607062,
+    "cash_behind_hand_camera_depth_m": 0.0015773773193359375,
+    "point_separation_world_m": 0.0016537490900180168,
+    "surface_triangle_verified": false,
+    "contact_pass": false,
+    "whole_hand_collision_pass": false
+  },
+  "appearance_samples": {
+    "hair_main": {
+      "canvas": [
+        285,
+        340
+      ],
+      "source_rgb8": [
+        56,
+        31,
+        24
+      ],
+      "native_rgb8": [
+        57,
+        31,
+        24
+      ]
+    },
+    "face_cheek": {
+      "canvas": [
+        300,
+        466
+      ],
+      "source_rgb8": [
+        217,
+        176,
+        158
+      ],
+      "native_rgb8": [
+        216,
+        175,
+        159
+      ]
+    },
+    "collar_right": {
+      "canvas": [
+        315,
+        515
+      ],
+      "source_rgb8": [
+        213,
+        51,
+        36
+      ],
+      "native_rgb8": [
+        213,
+        51,
+        37
+      ]
+    },
+    "right_shoulder": {
+      "canvas": [
+        360,
+        580
+      ],
+      "source_rgb8": [
+        204,
+        48,
+        35
+      ],
+      "native_rgb8": [
+        193,
+        45,
+        32
+      ]
+    },
+    "body_right_middle": {
+      "canvas": [
+        325,
+        665
+      ],
+      "source_rgb8": [
+        179,
+        42,
+        32
+      ],
+      "native_rgb8": [
+        193,
+        45,
+        32
+      ]
+    },
+    "body_centre": {
+      "canvas": [
+        280,
+        710
+      ],
+      "source_rgb8": [
+        161,
+        37,
+        27
+      ],
+      "native_rgb8": [
+        191,
+        43,
+        30
+      ]
+    },
+    "body_lower": {
+      "canvas": [
+        285,
+        790
+      ],
+      "source_rgb8": [
+        127,
+        28,
+        22
+      ],
+      "native_rgb8": [
+        172,
+        28,
+        12
+      ]
+    },
+    "left_body_shade": {
+      "canvas": [
+        220,
+        670
+      ],
+      "source_rgb8": [
+        166,
+        9,
+        2
+      ],
+      "native_rgb8": [
+        176,
+        10,
+        2
+      ]
+    },
+    "trousers_right": {
+      "canvas": [
+        330,
+        930
+      ],
+      "source_rgb8": [
+        36,
+        36,
+        36
+      ],
+      "native_rgb8": [
+        32,
+        32,
+        31
+      ]
+    },
+    "outer_right_sleeve_ink": {
+      "canvas": [
+        404.157,
+        680
+      ],
+      "source_rgb8": [
+        1,
+        0,
+        2
+      ],
+      "native_rgb8": [
+        8,
+        4,
+        2
+      ]
+    }
+  },
+  "appearance_sampling": "Median3x3 RGB on equally resized540x960 comparison images; local display measurements only.",
+  "post_review_patch": "S24_EYE_HAND_FIX_PREFLIGHT_R04.json records the bounded lower-eye/free-hand correction. That correction has not been rendered.",
+  "skull_body_palette_or_cash_transform_changed_during_review": false,
+  "environment_pass": false,
+  "character_visual_pass": false,
+  "whole_hand_contact_pass": false,
+  "native_motion_pass": false,
+  "status": "ACTUAL_CROP_FIX_AND_CLEAR_PALETTE_SCOPED_EVIDENCE_CONTOUR_AND_SPATIAL_DUST_QA_OPEN"
+}

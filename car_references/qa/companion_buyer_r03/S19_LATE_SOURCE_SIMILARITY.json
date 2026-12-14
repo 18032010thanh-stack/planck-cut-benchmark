@@ -1,0 +1,70 @@
+{
+  "schema": "VISUALLY_INSPECTED_SOURCE_SIMILARITY_REGISTRATION_R03",
+  "reference_frame": 421,
+  "source_frame_size": [
+    1080,
+    1920
+  ],
+  "canvas": [
+    540,
+    960
+  ],
+  "regions_source_pixels": [
+    [
+      250,
+      650,
+      450,
+      780
+    ],
+    [
+      150,
+      1240,
+      190,
+      1400
+    ]
+  ],
+  "method": "Signed luminance Sobel gradient cosine, dense adjacent-frame initialization outward from the canonical frame, bounded uniform similarity refinement; gradient vectors rotated into the canonical basis",
+  "limitation": "Numeric source registration only; inspect scores and source state. No native placement, anatomy, contact or motion-quality pass is implied.",
+  "frames": [
+    {
+      "frame": 421,
+      "placement": {
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          218,
+          548
+        ]
+      },
+      "gradient_cosine": 1.00000007,
+      "identity_gradient_cosine": 1.00000007
+    },
+    {
+      "frame": 422,
+      "placement": {
+        "scale": 1.0025449,
+        "rotation_degrees": 0.062115,
+        "translation_canvas": [
+          -0.36144,
+          0.12788
+        ],
+        "pivot_canvas": [
+          218,
+          548
+        ]
+      },
+      "gradient_cosine": 0.95693986,
+      "identity_gradient_cosine": 0.61437224
+    }
+  ],
+  "source_pixels_written": false,
+  "nonuniform_scaling": false,
+  "local_Blender_execution": false,
+  "native_visual_pass": false,
+  "full_video_qa_rounds": 0,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
+}

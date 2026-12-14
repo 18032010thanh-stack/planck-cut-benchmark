@@ -1,0 +1,108 @@
+{
+  "schema": "VISUALLY_INSPECTED_SOURCE_SIMILARITY_REGISTRATION_R03",
+  "reference_frame": 492,
+  "source_frame_size": [
+    1080,
+    1920
+  ],
+  "canvas": [
+    540,
+    960
+  ],
+  "regions_source_pixels": [
+    [
+      565,
+      660,
+      785,
+      770
+    ],
+    [
+      600,
+      1200,
+      690,
+      1265
+    ]
+  ],
+  "method": "Signed luminance Sobel gradient cosine; dense adjacent-frame initialization outward from the canonical frame; Gaussian sigma2 source-px coarse initialization then bounded uniform similarity refinement; gradient vectors rotated into the canonical basis",
+  "limitation": "Numeric source registration only; inspect scores and source state. No native placement, anatomy, contact or motion-quality pass is implied.",
+  "frames": [
+    {
+      "frame": 492,
+      "placement": {
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          305,
+          498
+        ]
+      },
+      "gradient_cosine": 0.99999999,
+      "coarse_gradient_cosine": 1.00000005,
+      "identity_gradient_cosine": 0.99999999
+    },
+    {
+      "frame": 493,
+      "placement": {
+        "scale": 1.0000244,
+        "rotation_degrees": -0.001269,
+        "translation_canvas": [
+          0.056208,
+          -0.01339
+        ],
+        "pivot_canvas": [
+          305,
+          498
+        ]
+      },
+      "gradient_cosine": 0.99437651,
+      "coarse_gradient_cosine": 0.99974683,
+      "identity_gradient_cosine": 0.99205411
+    },
+    {
+      "frame": 494,
+      "placement": {
+        "scale": 1.0005798,
+        "rotation_degrees": 0.08354,
+        "translation_canvas": [
+          0.349437,
+          0.083028
+        ],
+        "pivot_canvas": [
+          305,
+          498
+        ]
+      },
+      "gradient_cosine": 0.95535581,
+      "coarse_gradient_cosine": 0.99109485,
+      "identity_gradient_cosine": 0.75954224
+    },
+    {
+      "frame": 495,
+      "placement": {
+        "scale": 1.0010013,
+        "rotation_degrees": 0.526075,
+        "translation_canvas": [
+          -6.196567,
+          5.131315
+        ],
+        "pivot_canvas": [
+          305,
+          498
+        ]
+      },
+      "gradient_cosine": 0.89546255,
+      "coarse_gradient_cosine": 0.97474155,
+      "identity_gradient_cosine": -0.03613904
+    }
+  ],
+  "source_pixels_written": false,
+  "nonuniform_scaling": false,
+  "local_Blender_execution": false,
+  "native_visual_pass": false,
+  "full_video_qa_rounds": 0,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92"
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "S07_UV_ONSET_R18_PURE_PREFLIGHT",
+  "status": "PASS_PURE_GATES_NATIVE_IMAGES_PENDING",
+  "checks": [
+    "AP_full_planner_13_frames_5_jobs_37_assets_headroom",
+    "reject_ordinary_stage",
+    "reject_final_stage",
+    "reject_unsaved",
+    "reject_unsupported_frame",
+    "reject_bool_frame",
+    "reject_duplicate_frames",
+    "reject_unsorted_frames",
+    "reject_string_frame",
+    "reject_empty_frames",
+    "reject_nonlist_frames",
+    "reject_native_override",
+    "reject_audit_override",
+    "reject_actors",
+    "reject_old_operator_collision",
+    "reject_method_collision",
+    "reject_probe_collision",
+    "reject_other_diagnostic_collision",
+    "reject_missing_requested_frame",
+    "method_allowed_set_116_309_534_622_retains_research_stage",
+    "all623_ordinary_scene_routing_and_progress_identical_to_published_head",
+    "early_overrides_require_explicit_six_frame_diagnostic_flag",
+    "actual_driver_requires_explicit_diagnostic_recipe_and_flag",
+    "twelve_actual_frame_and_shot_snapshot_keys_unique",
+    "both_actual_assemblers_reject_diagnostic_plan",
+    "local_image_finishing_rejected_before_image_access",
+    "unchanged_R14_TPS_and_capture_source_pins",
+    "all8_actual_AL_native_projection_observations_pass_without_pixels",
+    "reject_jointly_missing_empty_or_boolean_producer_fields",
+    "reject_jointly_absent_or_malformed_native_state_hashes_in_pair_and_projection",
+    "actual_run_attempt_bound_to_GitHub_environment",
+    "reject_nonfinite_camera",
+    "reject_plane_residual",
+    "reject_changed_camera",
+    "reject_source_mask",
+    "reject_changed_native_state",
+    "continuous_261_time_61x61_UV_grid_finite_convex_monotone_exact_endpoints",
+    "all8_existing_TPS_integer_weights_unchanged"
+  ],
+  "check_count": 38,
+  "local_Blender_or_image_finishing": false,
+  "actual_geometry_receipts_used_without_opening_images": [
+    {
+      "frame": 144,
+      "max_error_px1080": 0.00211890842600033,
+      "condition": 3.329720619465861,
+      "observation_sha256": "0a0882f92f3e5765bf2c20ee1f416a4845d90f734ee763c9003b863617aeed4a"
+    },
+    {
+      "frame": 145,
+      "max_error_px1080": 0.002711669929531069,
+      "condition": 3.336658819898294,
+      "observation_sha256": "c61b7302179d4f98cc60f3f183dee5575cbcad080118498ab86cfdd44984d4b1"
+    },
+    {
+      "frame": 146,
+      "max_error_px1080": 0.0028393789131629554,
+      "condition": 3.3438950539856744,
+      "observation_sha256": "a3fdc86b291a134af6c6d427967158429fa2434d62f6eb7915d943bb71acfc9a"
+    },
+    {
+      "frame": 147,
+      "max_error_px1080": 0.00397918027926665,
+      "condition": 3.3514371431220464,
+      "observation_sha256": "3a6a02fbd7fdf3f5b62e30b99abc1430e552e8f84d63fdec92871d8732114827"
+    },
+    {
+      "frame": 148,
+      "max_error_px1080": 0.0036148577837243332,
+      "condition": 3.3592704885237286,
+      "observation_sha256": "16b8bbe25228ced2ff45c011eec09d5264d2c5a2283b3d01b765a0b9283271a1"
+    },
+    {
+      "frame": 149,
+      "max_error_px1080": 0.0020937529786840873,
+      "condition": 3.3674115111870475,
+      "observation_sha256": "3dfebde169222299fe052fc8b39524e0e4592d5751c2b625f968a24297b63b5c"
+    },
+    {
+      "frame": 150,
+      "max_error_px1080": 0.002510930375352328,
+      "condition": 3.375854429253748,
+      "observation_sha256": "ac912aec6ee953feec68bdec0f01556bc7706a6a33ec07a47c3c3165d38a6182"
+    },
+    {
+      "frame": 151,
+      "max_error_px1080": 0.0035524490946811484,
+      "condition": 3.3846120850882397,
+      "observation_sha256": "9024081da64f569a3e188022ae69089f365aef58ebe7dbf4127c7b1109b97680"
+    }
+  ],
+  "max_native_reprojection_error_px1080": 0.00397918027926665,
+  "UV_grid_minimum_temporal_delta": 0.0,
+  "AP_request_sha256": "510bdf7337ab4f5dd572c4a402414c353a6c5b0da08d4e30a84e1e3c0a463702",
+  "AP_frames": 13,
+  "AP_jobs": 5,
+  "source_sha256": {
+    "car_references/infra/s07_uv_onset_diagnostic_r18.py": "62b3d1e656fe8319a482c27804336ee6f9751a77355e519d5f581674a3bd2e37",
+    "car_references/infra/phone_road_uv_onset_r18.py": "b3d9a2cc18da685a54fb51b4497735f1c6a684331b65559366a6d5ceeb79edd3",
+    "car_references/infra/plan.py": "4376821f38c0e7612b9c3a14883c2760a3a1ff8c6132b63beb41f454f48d9ab9",
+    "car_references/infra/render_job.py": "2496998d54bf7e62fae835b96bab7f6ca63fc7346f93a7319c7f8d73c580e29b",
+    "car_references/video01/environment.py": "e3394276832f858df2e33288cd334a0e8e79f88172ef1af41d1da7b4bfcbc141",
+    "car_references/infra/assemble_motion.py": "d1e547380602d7eb89a7b680d94fff72173efcb15f7133877b2018fa9e4cdecd",
+    "car_references/infra/assemble_video.py": "f527d701a215954086305f01c5d81c0cd0c24ff49852efe4a7e2ad702c15a52d"
+  },
+  "visual_pass": false,
+  "motion_pass": false,
+  "ordinary_activation": false
+}

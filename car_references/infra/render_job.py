@@ -719,6 +719,13 @@ def build_native_scene(frame, shot_override=None):
     """Build at the absolute reference frame; a transition never freezes a pose."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     arguments = {} if shot_override is None else {'shot_override': shot_override}
+    if frame in request.get('s07_uv_onset_diagnostic_frames', []):
+        from car_references.infra.s07_uv_onset_diagnostic_r18 import validate_request as validate_uv_onset
+        validate_uv_onset(request)
+        if (config['builder_module'] != 'car_references.video01.environment'
+                or config.get('character_activation')):
+            raise RuntimeError('R18 UV onset requires the unchanged V01 environment builder without actors')
+        arguments['s07_uv_onset_diagnostic'] = True
     if frame in request.get('s23_pose_diagnostic_frames', []):
         if (request['stage'] != 'env_canary'
                 or config['builder_module'] != 'car_references.video01.environment'
@@ -778,6 +785,16 @@ def build_native_scene(frame, shot_override=None):
     return scene, result
 
 def crossfade_recipe(result, frame):
+    if frame in request.get('s07_uv_onset_diagnostic_frames', []):
+        from car_references.infra.s07_uv_onset_diagnostic_r18 import recipe as uv_onset_recipe
+        declared = uv_onset_recipe(frame)
+        if (result.get('transition_recipe') != declared
+                or result.get('pose_diagnostic_only') is not True
+                or not result.get('s07_uv_onset_diagnostic')):
+            raise RuntimeError('R18 UV onset diagnostic declaration differs from its explicit request')
+        return record_json(declared)
+    if result.get('s07_uv_onset_diagnostic'):
+        raise RuntimeError('R18 UV onset cannot leak into an ordinary frame')
     recipe = result.get('transition_recipe')
     if not recipe or recipe.get('type') != 'crossfade':
         return None
@@ -842,7 +859,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         verify_frame_actor_record(actor_receipt, config['character_activation'], frame)
         scene['quality_gate'] = 'ACTOR_RENDER_PENDING_ACTUAL_IMAGE_MOTION_AND_FULL_FILM_QA'
     if frame in request.get('character_method_diagnostic_frames', []):
-        if (request['stage'] != 'env_canary' or frame not in (116, 534, 622)
+        if (request['stage'] != 'env_canary' or frame not in (116, 309, 534, 622)
                 or transition or shot_override is not None
                 or config['builder_module'] != 'car_references.video01.environment'
                 or request.get('save_blend') is not True):
@@ -918,7 +935,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
     native_transition_semantics = None
-    if transition and transition.get('method') == 'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14':
+    if transition and transition.get('method') in (
+            'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14',
+            'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18'):
         from car_references.infra.phone_road_native_semantics_r14 import capture
         native_transition_semantics = capture(scene, metadata, frame)
     currency_record = None
@@ -968,6 +987,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         # Every calibrated/holdout frame requires its own actual reopen,
         # including a second ordinary S24 frame in the same chunk.
         snapshot_key += '__metric_camera_r17__f%06d' % frame
+    if frame in request.get('s07_uv_onset_diagnostic_frames', []):
+        snapshot_key += '__uv_onset_r18__f%06d' % frame
     if request['save_blend'] and snapshot_key not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
         # not certify full animation unless the builder itself has baked it.
@@ -1183,6 +1204,9 @@ def composite_crossfade(png, recipe, components, frame):
             raise RuntimeError('Crossfade components use different production quality')
         if sha(output / component['file']) != component['sha256']:
             raise RuntimeError('Native crossfade component changed before finishing')
+    if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18':
+        from car_references.infra.phone_road_uv_onset_r18 import finish
+        return finish(png, recipe, ordered, frame, output)
     if recipe.get('method') == 'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14':
         from car_references.infra.phone_road_semantic_transition_r14 import finish
         return finish(png, recipe, ordered, frame, output)

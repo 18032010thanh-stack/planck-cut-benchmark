@@ -133,6 +133,9 @@ def resolve_visible_roles(frame, shot_id=None):
         elif number==15:
             role["expression_state"]={"face":"weighted_happy_lids_grin","body":"airborne_folded_arms_and_legs"}
             role["source_state_precision"]="EVERY_FRAME_OBSERVED_AIRBORNE_HOLD_279290"
+        elif number==16:
+            role["expression_state"]={"face":"rear_head_not_visible","body":"seated_hold","hand":"open_palm_on_panel"}
+            role["source_state_precision"]="EVERY_FRAME_OBSERVED_REAR_SEATED_HOLD_293332_WITH_INDEPENDENT_HEAD_AND_PALM_CHECKS"
         elif number==21 and actor=="buyer":
             role["expression_state"] = {"mouth":"small_open" if frame<=459 else "wide_toothy" if frame<=464 else "closed_smile"}
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED"

@@ -1,0 +1,69 @@
+{
+  "request_id": "v01_currency_left_bright_r16_INACTIVE",
+  "stage": "env_canary",
+  "frame_count": 623,
+  "frames": [
+    392,
+    393,
+    397,
+    399,
+    400,
+    401
+  ],
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "threads": 4,
+  "max_parallel": 3,
+  "save_blend": true,
+  "chunk_size": 3,
+  "render_timeout_minutes": 35,
+  "asset_manifest": "car_references/assets/manifest.json",
+  "direct_runner_hosts": [
+    "ubuntu-24.04"
+  ],
+  "chunks": [
+    {
+      "frames": [
+        392
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240
+      ]
+    },
+    {
+      "frames": [
+        393,
+        397
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        399,
+        400,
+        401
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240,
+        240
+      ]
+    }
+  ],
+  "quality_scope": {
+    "purpose": "Late currency note13 source correspondence and32 depth order; source boundaries and failed397/399 actual positions",
+    "candidate_applied_in_code_after_R15": true,
+    "native_visual_pass": false,
+    "native_depth_order_pass": false,
+    "native_motion_pass": false,
+    "whole_currency_layout_pass": false,
+    "complete_current_video_QA_rounds": 0
+  }
+}

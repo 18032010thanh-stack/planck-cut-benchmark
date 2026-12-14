@@ -155,7 +155,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,162,209,273,285,358,368,374,500,502,622]
+AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,162,209,226,241,273,285,309,358,368,374,410,439,466,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -215,6 +215,21 @@ def get_pose_spec(shot_id,frame):
     elif shot_id in {"V01_S10","V01_S15"}:
         from .owner_heart_graduate_r03 import get_pose_spec as special_spec
         spec=special_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id in {"V01_S11","V01_S12"}:
+        from .owner_repair_r03 import get_pose_spec as repair_spec
+        spec=repair_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id=="V01_S16":
+        from .owner_seated_r03 import get_pose_spec as seated_spec
+        spec=seated_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id in {"V01_S19","V01_S20","V01_S21"}:
+        from .owner_sale_r03 import get_pose_spec as sale_spec
+        spec=sale_spec(shot_id,frame)
         if spec is None:
             return None
     elif shot_id in {"V01_S07","V01_S18"}:
