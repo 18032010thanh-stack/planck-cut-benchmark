@@ -1,0 +1,224 @@
+"""One editable, native scene with deterministic 454-position object/camera keys.
+
+Coordinates are metres. One owner (evaluate) controls camera, vehicle root and
+control transforms. No actor geometry is present in this environment master.
+"""
+import math
+from pathlib import Path
+import bpy
+from mathutils import Vector
+from uphill.native import setup_scene, camera, look_at, material, empty
+from uphill.city import build_city, road_z
+from uphill.cabin import build_cabin
+from uphill.vehicles import build_vehicles
+
+
+SHOTS=[
+    (1,26,'cabin_two_shot_moving'),(27,56,'gear_closeup'),
+    (57,65,'backseat_to_dashboard'),(66,72,'driver_front_stop'),
+    (73,83,'exterior_rear_right_high_advance'),(84,99,'exterior_left_side_slope_hold'),
+    (100,123,'passenger_tilted_close'),(124,143,'exterior_low_curb_front'),
+    (144,166,'driver_front_held'),(167,193,'driver_pov'),
+    (194,213,'front_three_quarter_queue'),(214,231,'pickup_window_high'),
+    (232,245,'queue_high_overhead'),(246,265,'magenta_coupe_anime_cabin'),
+    (266,287,'rear_queue_pickup_speaker_deck'),(288,319,'driver_front_close_radialblur'),
+    (320,335,'passenger_close_radialblur'),(336,360,'front_windshield_static'),
+    (361,370,'driver_low_angle'),(371,379,'wheel_footwell_and_gear'),
+    (380,393,'rear_quarter'),(394,397,'launch_impact'),
+    (398,418,'smoke_airborne_departure'),(419,454,'pickup_window_reaction')]
+
+
+def shot_for(frame):
+    for i,(a,b,name) in enumerate(SHOTS,1):
+        if a <= frame <= b:return i,a,b,name
+    raise ValueError(frame)
+
+
+def _smoke():
+    mat=bpy.data.materials.new('Launch.Soot volume');mat.use_nodes=True
+    nt=mat.node_tree;nt.nodes.clear()
+    out=nt.nodes.new('ShaderNodeOutputMaterial')
+    volume=nt.nodes.new('ShaderNodeVolumePrincipled')
+    volume.inputs['Color'].default_value=(.025,.024,.022,1)
+    volume.inputs['Anisotropy'].default_value=.12
+    tc=nt.nodes.new('ShaderNodeTexCoord')
+    noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=5.5
+    noise.inputs['Detail'].default_value=4.
+    nt.links.new(tc.outputs['Generated'],noise.inputs['Vector'])
+    ramp=nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position=.30;ramp.color_ramp.elements[0].color=(0,0,0,1)
+    ramp.color_ramp.elements[1].position=.65;ramp.color_ramp.elements[1].color=(2.5,2.5,2.5,1)
+    nt.links.new(noise.outputs['Fac'],ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'],volume.inputs['Density'])
+    nt.links.new(volume.outputs['Volume'],out.inputs['Volume'])
+    puffs=[]
+    for i in range(9):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1.)
+        o=bpy.context.object;o.name='Launch.Soot.%02d'%i
+        o.data.materials.append(mat);o.hide_render=True
+        puffs.append(o)
+    return puffs
+
+
+def build(asset_dir, samples=32):
+    s=setup_scene(samples)
+    city=build_city()
+    cars=build_vehicles(asset_dir)
+    cabin=build_cabin(cars['hero'])
+    cam=camera('Uphill.Camera',(0,-4,2),(0,0,.8),35)
+    cam.data.sensor_fit='HORIZONTAL'
+    ctx={'scene':s,'city':city,'cars':cars,'cabin':cabin,'camera':cam,'smoke':_smoke()}
+    s.frame_start=1;s.frame_end=454
+    s['reference_sha256']='83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8'
+    s['reference_frame_origin']='F0001=t0; t=(frame-1)/24'
+    s['actor_free']=True
+    return ctx
+
+
+def _set_car(root, y, x=-1.7, airborne=0., tilt=None):
+    root.location=(x,y,road_z(y)+airborne)
+    root.rotation_euler=(tilt if tilt is not None else (-math.atan(.16) if y>=-18 else 0.),0,0)
+
+
+def _camera_local(cam, parent, position, target, lens, roll=0.):
+    bpy.context.view_layer.update()
+    cam.location=parent.matrix_world@Vector(position)
+    target=parent.matrix_world@Vector(target)
+    cam.data.lens=lens
+    look_at(cam,target,roll)
+
+
+def _camera_world(cam, position, target, lens, roll=0.):
+    cam.location=position;cam.data.lens=lens
+    look_at(cam,target,roll)
+
+
+def _key_transform(o,frame):
+    o.keyframe_insert('location',frame=frame)
+    o.keyframe_insert('rotation_euler',frame=frame)
+
+
+def hero_y(frame):
+    if frame<=56:return 14.-.22*(frame-1)
+    if frame<=83:return 1.9*(1-(frame-56)/27.)**2
+    if frame<=390:return 0.
+    if frame<=397:return -.6*(frame-390)**2
+    return -29.4-(frame-397)*2.4
+
+
+def evaluate(ctx, frame, key=False):
+    s=ctx['scene'];cars=ctx['cars'];c=ctx['camera'];controls=ctx['cabin']
+    s.frame_set(frame)
+    shot,a,b,name=shot_for(frame)
+    u=(frame-a)/max(1,b-a)
+    y=hero_y(frame)
+    flight=0. if frame<397 else 6.+(frame-397)*.42
+    _set_car(cars['hero'],y,airborne=flight,tilt=math.radians(-10) if frame>=397 else None)
+    # There is no rollback invented during the source's held traffic beat.
+    _set_car(cars['pickup'],5.2)
+    _set_car(cars['skyline'],10.25)
+    for index,root in enumerate(cars['traffic']):
+        _set_car(root,15.3+5.05*index)
+    for wheel in cars.get('hero_wheels',[]):
+        base=list(wheel.get('base_rotation',[0.,0.,0.]))
+        base[0]+=(14.-y)/.32
+        wheel.rotation_euler=base
+    steering=controls['steering'];gear=controls['gear']
+    steering.rotation_euler.z=0.
+    gear.rotation_euler=(0.,0.,0.)
+    if 27<=frame<=56:
+        beat=[(27,-.12,-.05),(33,.20,.08),(41,-.16,.12),(49,.16,-.10),(56,-.12,0)]
+        for (fa,xa,ya),(fb,xb,yb) in zip(beat,beat[1:]):
+            if fa<=frame<=fb:
+                q=(frame-fa)/(fb-fa)
+                gear.rotation_euler=(xa+(xb-xa)*q,ya+(yb-ya)*q,0)
+                break
+    elif frame>=371:
+        gear.rotation_euler=(math.radians(-14),math.radians(-5),0)
+    for pedal_name,pedal in controls['pedals'].items():
+        pedal.rotation_euler.x=0.
+        if 57<=frame<=83 and pedal_name=='brake':pedal.rotation_euler.x=-.25
+        if 371<=frame<=397 and pedal_name=='accelerator':pedal.rotation_euler.x=-.32
+        if 371<=frame<=389 and pedal_name=='clutch':pedal.rotation_euler.x=-.25*(1-(frame-371)/18.)
+    c.data.dof.use_dof=False
+    if name=='cabin_two_shot_moving':
+        _camera_local(c,cars['hero'],(-.67,-.32,1.12),(.15,.11,.79),23)
+    elif name=='gear_closeup':
+        _camera_local(c,cars['hero'],(-.27,.43,.94),(0,-.13,.56),38,math.radians(-15))
+    elif name=='backseat_to_dashboard':
+        _camera_local(c,cars['hero'],(0,.91,1.10),(0,-.62,.91),23)
+    elif name in ['driver_front_stop','driver_front_held']:
+        _camera_local(c,cars['hero'],(.4,-.84,1.00),(.4,.31,.94),29)
+    elif name=='exterior_rear_right_high_advance':
+        _camera_world(c,(-3.9,5.3,3.2),(-1.55,-.5,.92),35)
+    elif name=='exterior_left_side_slope_hold':
+        _camera_world(c,(4.1,-.1,1.05),(-1.7,-.1,.75),40,math.radians(-6))
+    elif name=='passenger_tilted_close':
+        _camera_local(c,cars['hero'],(.03,-.39,1.13),(-.4,.37,.96),45,math.radians(-23))
+    elif name=='exterior_low_curb_front':
+        _camera_world(c,(-4.9,-4.7,road_z(-4.7)+.26),(-1.65,-.1,.72),29,math.radians(3))
+    elif name=='driver_pov':
+        _camera_local(c,cars['hero'],(.39,.21,1.12),(.35,-.72,.77),27)
+    elif name=='front_three_quarter_queue':
+        _camera_world(c,(.25,-5.7,2.27),(-1.35,1.9,.82),59)
+    elif name=='pickup_window_high':
+        _camera_local(c,cars['pickup'],(1.8,-.76,2.35),(.42,.10,.77),45,math.radians(-5))
+    elif name=='queue_high_overhead':
+        _camera_world(c,(6.1,-8.2,23.),(-1.5,29.,-2.0),39,math.radians(-13))
+    elif name=='magenta_coupe_anime_cabin':
+        _camera_local(c,cars['skyline'],(.65,-.44,1.05),(-.34,.21,.81),34)
+    elif name=='rear_queue_pickup_speaker_deck':
+        _camera_world(c,(.75,13.5,3.2),(-1.55,1.9,.45),32)
+    elif name=='driver_front_close_radialblur':
+        _camera_local(c,cars['hero'],(.4,-.65,1.09),(.4,.29,1.02),40)
+    elif name=='passenger_close_radialblur':
+        _camera_local(c,cars['hero'],(.03,-.35,1.10),(-.4,.34,.99),45,math.radians(-23))
+    elif name=='front_windshield_static':
+        _camera_world(c,(-1.7,-3.46,1.68),(-1.7,.08,.96),53)
+    elif name=='driver_low_angle':
+        _camera_local(c,cars['hero'],(-.18,-.22,.58),(.4,.25,1.03),31,math.radians(-5))
+    elif name=='wheel_footwell_and_gear':
+        _camera_local(c,cars['hero'],(-.25,.24,.89),(.24,-.48,.47),27,math.radians(-12))
+    elif name in ['rear_quarter','launch_impact','smoke_airborne_departure']:
+        shake=.012 if frame>=391 else 0
+        _camera_world(c,(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake),
+                      (-1.6,-4.0,.9),30,math.sin(frame*1.4)*shake)
+    elif name=='pickup_window_reaction':
+        _camera_local(c,cars['pickup'],(1.56,-.03,1.14),(.40,.22,1.03),43)
+    if name.endswith('radialblur'):
+        c.data.dof.use_dof=True
+        c.data.dof.focus_distance=.8
+        c.data.dof.aperture_fstop=2.2
+    for i,puff in enumerate(ctx['smoke']):
+        visible=394<=frame<=454
+        puff.hide_render=not visible
+        elapsed=max(0.,(frame-394)/24.)
+        puff.location=(-1.2+.22*math.sin(i*5),3.2+(i%3)*.32,.05+road_z(3.2)+i*.14+elapsed*.25)
+        r=.17+elapsed*.15+(i%3)*.07
+        puff.scale=(r*.8,r,r*1.15)
+        if key:
+            puff.keyframe_insert('hide_render',frame=frame)
+            puff.keyframe_insert('location',frame=frame)
+            puff.keyframe_insert('scale',frame=frame)
+    if key:
+        for obj in [cars['hero'],cars['pickup'],cars['skyline'],*cars['traffic'],*cars.get('hero_wheels',[]),steering,gear,*controls['pedals'].values(),c]:
+            _key_transform(obj,frame)
+        for prop in ['lens','dof.use_dof','dof.focus_distance','dof.aperture_fstop']:
+            c.data.keyframe_insert(prop,frame=frame)
+    bpy.context.view_layer.update()
+    s['active_shot']=name
+    return {'frame':frame,'shot':name,'shot_index':shot,'camera':list(c.location),
+            'camera_rotation':list(c.rotation_euler),'lens':c.data.lens,
+            'hero_location':list(cars['hero'].location),'hero_rotation':list(cars['hero'].rotation_euler),
+            'gear_rotation':list(gear.rotation_euler),'steering_rotation':list(steering.rotation_euler),
+            'grips':{name:list(obj.matrix_world.translation) for name,obj in
+                     [('gear',controls['gear_grip']),*controls['steering_grips'].items()]}}
+
+
+def bake_timeline(ctx):
+    for f in range(1,455):evaluate(ctx,f,key=True)
+    for action in bpy.data.actions:
+        for fc in action.fcurves:
+            for kp in fc.keyframe_points:kp.interpolation='LINEAR'
+    ctx['scene'].frame_set(1)
+    return ctx

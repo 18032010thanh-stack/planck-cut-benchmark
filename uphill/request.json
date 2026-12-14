@@ -1,0 +1,20 @@
+{
+  "schema": "uphill.environment.request/v1",
+  "id": "uphill-e01-six-view-native-canary",
+  "authorized": true,
+  "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
+  "stage": "canary",
+  "parallel": 6,
+  "samples": 32,
+  "retain_native": true,
+  "jobs": [
+    {"id": "opening-cabin", "frames": [1]},
+    {"id": "gear-closeup", "frames": [40]},
+    {"id": "rear-street", "frames": [80], "archive_scene": true},
+    {"id": "curb-camera", "frames": [129]},
+    {"id": "traffic-overhead", "frames": [240]},
+    {"id": "rear-queue", "frames": [280]}
+  ],
+  "review_gate": "Actual native images must be inspected against the reference before a 454-frame production batch.",
+  "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8"
+}

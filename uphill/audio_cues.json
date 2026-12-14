@@ -1,0 +1,27 @@
+{
+  "schema": "uphill.visible-subtitle-cues/v1",
+  "fps": 24,
+  "frame_count": 454,
+  "time_basis": "inclusive frames; start_seconds=(start_frame-1)/24; end_seconds_exclusive=end_frame/24",
+  "evidence": "Visible subtitle text inspected with video_view from the supplied original video. No audio was auditioned; these are not a verified speech transcript or sound-effect inventory.",
+  "source_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "title": {"lines": ["FIRST TIME DRIVING", "MANUAL UPHILL:"], "frames": [1, 454], "box_xyxy": [226, 243, 854, 412], "text_confidence": "high"},
+  "cues": [
+    {"id":"easy","start_frame":1,"end_frame":26,"text_confidence":"high","timing_confidence":"medium; observed at F1 and F25, shot-boundary end","lines":[{"language":"en","text":"This is so easy","center_y":1286}]},
+    {"id":"stop","start_frame":57,"end_frame":72,"text_confidence":"high","timing_confidence":"medium; observed F61 and F67, shot-boundary span","lines":[{"language":"en","text":"Stop!","center_y":1286}]},
+    {"id":"son","start_frame":100,"end_frame":111,"text_confidence":"high","timing_confidence":"high; F111 visible, F112 absent","lines":[{"language":"en","text":"Son...","center_y":1286}]},
+    {"id":"carefully","start_frame":115,"end_frame":138,"text_confidence":"high","timing_confidence":"high; F114 absent, F115 visible, F138 visible, F139 absent","lines":[{"language":"en","text":"listen carefully.","center_y":1286}]},
+    {"id":"one_way","start_frame":145,"end_frame":173,"text_confidence":"high","timing_confidence":"medium; F144 absent, F145 visible; end bounded F169-F175","lines":[{"language":"en","text":"There's only one way","center_y":1286}]},
+    {"id":"getting_out","start_frame":179,"end_frame":209,"text_confidence":"high","timing_confidence":"medium; starts between F175-F181; F205 visible, F211 absent","lines":[{"language":"en","text":"we're getting out of this.","center_y":1286}]},
+    {"id":"damn","start_frame":214,"end_frame":245,"text_confidence":"high","timing_confidence":"medium; observed F217-F241, shot-boundary span","lines":[{"language":"pt-BR","text":"Caralho, mano!","center_y":1225,"font_size":59},{"language":"en","text":"Damn, bro!","center_y":1310}]},
+    {"id":"doing","start_frame":249,"end_frame":265,"text_confidence":"high","timing_confidence":"high start; F248 absent/F249 visible; end bounded F265-F271","lines":[{"language":"ja","text":"何してるの?","center_y":1194,"font_size":62},{"language":"en","text":"What are you doing?","center_y":1286}]},
+    {"id":"listen","start_frame":318,"end_frame":335,"text_confidence":"high","timing_confidence":"high start; F317 absent/F318 visible; shot-boundary end","lines":[{"language":"en","text":"listen to me","center_y":1286}]},
+    {"id":"what_was_that","start_frame":429,"end_frame":454,"text_confidence":"high","timing_confidence":"medium; F425 absent/F431 visible; final hold","lines":[{"language":"pt-BR","text":"Que porra é essa, mano?","center_y":1259,"font_size":59},{"language":"en","text":"What the heck was that, bro?","center_y":1344}]}
+  ],
+  "picture_effects": [
+    {"frames":[394,394],"effect":"positive monochrome threshold","confidence":"high"},
+    {"frames":[395,396],"effect":"negative monochrome threshold","confidence":"high"},
+    {"frames":[397,397],"effect":"positive monochrome threshold","confidence":"high"}
+  ],
+  "effect_note": "Effects operate on native rendered picture only; yellow title is composited afterward. No sound effects inferred from imagery."
+}

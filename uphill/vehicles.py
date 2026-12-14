@@ -1,0 +1,390 @@
+"""Actor-free Uphill vehicles, in meters, forward -Y and driver's side +X.
+
+All returned vehicle roots start at identity. Scene owns placement, road pitch and
+motion. Hero wheel roots rotate about local X. Credits and pinned sources are in
+asset_manifest.json. This is an editable candidate, pending rendered comparison.
+"""
+import math
+from pathlib import Path
+import bpy
+import bmesh
+from mathutils import Matrix, Vector
+from uphill.native import cube, mesh, line, rod, text, material, empty, finish
+
+
+def _paint(name, color):
+    m = material(name, color, .29, .72)
+    p = m.node_tree.nodes.get('Principled BSDF')
+    p.inputs['Coat Weight'].default_value = .75
+    p.inputs['Coat Roughness'].default_value = .16
+    return m
+
+
+def _glass(name='Vehicle.Clear slightly green glass', darkness=.08):
+    m = material(name, (.12,.18,.16), .035)
+    if m.get('vehicle_glass'):
+        return m
+    m['vehicle_glass'] = True
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    p.inputs['Transmission Weight'].default_value = 1.
+    p.inputs['IOR'].default_value = 1.46
+    # Thin pane approximation: clear transmission plus restrained reflection.
+    transparent = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    mix.inputs[0].default_value = .72 - darkness
+    nt.links.new(p.outputs[0], mix.inputs[1])
+    nt.links.new(transparent.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes.get('Material Output').inputs['Surface'])
+    return m
+
+
+def _import_flat(path, root):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    added = set(bpy.data.objects) - before
+    meshes = [o for o in added if o.type == 'MESH']
+    for ob in meshes:
+        world = ob.matrix_world.copy()
+        ob.data.transform(world)
+        ob.parent = root
+        ob.matrix_parent_inverse = Matrix.Identity(4)
+        ob.matrix_basis = Matrix.Identity(4)
+    for ob in added:
+        if ob.type != 'MESH':
+            bpy.data.objects.remove(ob, do_unlink=True)
+    return meshes
+
+
+def _torus(name, center, major, minor, mat, parent, axis='X', major_segments=48):
+    bpy.ops.mesh.primitive_torus_add(major_segments=major_segments, minor_segments=10,
+                                   location=center, major_radius=major, minor_radius=minor)
+    o = finish(bpy.context.object, name, mat, parent)
+    if axis == 'X':
+        o.rotation_euler.y = math.pi/2
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def _wheel(name, x, y, parent, radius=.32, alloy=None):
+    root = empty(name, parent)
+    root.location = (x,y,radius)
+    rubber = material('Vehicle.Tire rubber', (.012,.014,.016), .78)
+    alloy = alloy or material('Vehicle.Satin alloy', (.34,.36,.39), .22, .85)
+    dark = material('Vehicle.Brake metal', (.055,.055,.06), .44, .66)
+    side = 1 if x > 0 else -1
+    _torus(name+'.Tire', (0,0,0), radius-.065, .065, rubber, root)
+    _torus(name+'.Sidewall', (side*.052,0,0), radius-.066, .035, rubber, root)
+    rod(name+'.Barrel', (-.07,0,0), (.07,0,0), radius*.69, dark, 48, root)
+    rod(name+'.Brake disc', (side*.075,0,0), (side*.081,0,0), radius*.55, dark, 48, root)
+    _torus(name+'.Rim lip', (side*.083,0,0), radius*.69, .014, alloy, root)
+    spoke_vertices=[]
+    spoke_faces=[]
+    for j in range(10):
+        a = j*math.tau/10
+        # Ten tapered alloy spokes, readable in the exterior inserts.
+        v = [(side*.090, r*math.cos(a+off), r*math.sin(a+off))
+             for r,off in [(.055,-.20),(.205,-.075),(.205,.075),(.055,.20)]]
+        start=len(spoke_vertices)
+        spoke_vertices.extend(v)
+        spoke_faces.append(tuple(start+k for k in range(4)))
+    mesh(name+'.Alloy spokes',spoke_vertices,spoke_faces,alloy,root)
+    rod(name+'.Hub', (side*.080,0,0), (side*.098,0,0), .052, alloy, 32, root)
+    for j in range(5):
+        a=j*math.tau/5
+        rod(name+'.Lug', (side*.098,.035*math.cos(a),.035*math.sin(a)),
+            (side*.103,.035*math.cos(a),.035*math.sin(a)), .006, dark, 8, root)
+    # One mesh for all shallow tread blocks avoids hundreds of tiny queue objects.
+    tread_vertices=[]
+    tread_faces=[]
+    for j in range(32):
+        a=j*math.tau/32
+        start=len(tread_vertices)
+        for x,tangent,radial in [(-.054,-.0095,-.0035),(.054,-.0095,-.0035),
+                                 (.054,.0095,-.0035),(-.054,.0095,-.0035),
+                                 (-.054,-.0095,.0035),(.054,-.0095,.0035),
+                                 (.054,.0095,.0035),(-.054,.0095,.0035)]:
+            r=radius-.0035+radial
+            tread_vertices.append((x,r*math.cos(a)-tangent*math.sin(a),r*math.sin(a)+tangent*math.cos(a)))
+        for f in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
+            tread_faces.append(tuple(start+k for k in f))
+    mesh(name+'.Tread',tread_vertices,tread_faces,rubber,root)
+    root['radius_m']=radius
+    root['spin_axis']='X'
+    return root
+
+
+def _arch(name, x, y, paint, parent, r=.365):
+    vertices=[]
+    n=18
+    sign=1 if x>0 else -1
+    for k in range(n+1):
+        a=math.pi*k/n
+        for rad,xx in [(r,x),(r+.055,x-sign*.035)]:
+            vertices.append((xx,y+rad*math.cos(a),.32+rad*math.sin(a)))
+    faces=[(2*k,2*k+1,2*k+3,2*k+2) for k in range(n)]
+    o=mesh(name,vertices,faces,paint,parent)
+    mod=o.modifiers.new('Flare thickness','SOLIDIFY');mod.thickness=.014
+    mod=o.modifiers.new('Flare edge','BEVEL');mod.width=.007;mod.segments=2
+
+
+def _plate(name, y, z, parent, rear=True, body='LUGAN 3D'):
+    black=material('Vehicle.Plate ink',(.012,.012,.012),.55)
+    pale=material('Vehicle.Plate enamel',(.67,.66,.59),.32)
+    cube(name+'.Frame',(0,y,z),(.48,.025,.135),black,.009,parent)
+    cube(name+'.Enamel',(0,y+(.015 if rear else -.015),z),(.455,.006,.111),pale,.004,parent)
+    text(name+'.Registration',body,(0,y+(.020 if rear else -.020),z),.065,black,
+         (math.pi/2,0,math.pi if rear else 0),parent=parent)
+
+
+def _hero(asset_dir):
+    root=empty('Mercedes190E.HERO')
+    root['candidate']='Wallon original 190 body, native visible refinements; pending visual acceptance'
+    root['forward']='-Y';root['driver_side']='+X'
+    root['source_asset']='wallon_190'
+    objects=_import_flat(asset_dir/'mercedes-benz-190.decoded.glb',root)
+    paint=_paint('Hero.Graphite metallic paint',(.028,.034,.039))
+    rubber=material('Vehicle.Exterior rubber',(.010,.012,.014),.58)
+    chrome=material('Vehicle.Chrome',(.49,.52,.55),.2,.9)
+    lamp=material('Vehicle.Headlamp reflector',(.55,.57,.51),.17,.68)
+    red=material('Vehicle.Tail lens',(.31,.008,.006),.2,.18)
+    amber=material('Vehicle.Amber lens',(.55,.13,.006),.23)
+    glass=_glass()
+    texture=next((im for im in bpy.data.images if im.size[0]>=512 and im.name.startswith('Image')),None)
+    pixels=list(texture.pixels) if texture else []
+    tw,th=texture.size if texture else (1,1)
+    for ob in objects:
+        if 'wheel' in ob.name.lower():
+            bpy.data.objects.remove(ob,do_unlink=True)
+            continue
+        # Existing original vertices are in world space after the glTF conversion.
+        for v in ob.data.vertices:
+            p=v.co.copy()
+            v.co=(p.x*(1.72/12.0324),(p.y+6.61655)*(4.45/28.9741),(p.z+2.8441)*(1.36/8.701))
+        ob.name='Hero.Source '+ob.name
+        ob.data.materials.clear()
+        for m in [paint,rubber,chrome,lamp,red,amber]:ob.data.materials.append(m)
+        uv=ob.data.uv_layers.active
+        discard=[]
+        for p in ob.data.polygons:
+            coords=[ob.data.vertices[i].co for i in p.vertices]
+            c=sum(coords,Vector())/len(coords)
+            # Remove the source cabin and source spoiler for editable replacements.
+            inside=all(abs(v.x)<.675 and -.94<v.y<1.31 and .20<v.z<1.25 for v in coords)
+            old_spoiler=all(v.y>1.95 and v.z>1.025 for v in coords)
+            if inside or old_spoiler:
+                discard.append(p.index);continue
+            rgb=(.3,.1,.1)
+            if uv and pixels:
+                u=sum(uv.data[i].uv.x for i in p.loop_indices)/len(p.loop_indices)
+                v=sum(uv.data[i].uv.y for i in p.loop_indices)/len(p.loop_indices)
+                ix=min(tw-1,max(0,int(u*tw)));iy=min(th-1,max(0,int(v*th)))
+                rgb=pixels[(iy*tw+ix)*4:(iy*tw+ix)*4+3]
+            r,g,b=rgb
+            p.material_index=0 if r>g*1.65 and r>b*1.05 else 1
+            if c.y<-1.91 and c.z>.50 and abs(c.x)>.35:p.material_index=3
+            if c.y>2.18 and .52<c.z<.79 and abs(c.x)>.35:p.material_index=4
+            if abs(c.x)>.77 and .48<c.z<.53:p.material_index=1
+        bm=bmesh.new();bm.from_mesh(ob.data);bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm,geom=[bm.faces[i] for i in discard],context='FACES')
+        bm.to_mesh(ob.data);bm.free();ob.data.update()
+        if not ob.data.polygons:
+            bpy.data.objects.remove(ob,do_unlink=True)
+    # Thin transparent panes fit the original frame. They leave the authored cabin visible.
+    panes={
+        'Windshield':[(-.645,-.775,.934),(.645,-.775,.934),(.505,-.194,1.322),(-.505,-.194,1.322)],
+        'Rear window':[(-.60,1.615,.955),(-.50,1.198,1.304),(.50,1.198,1.304),(.60,1.615,.955)]}
+    for side in [-1,1]:
+        panes['Front side '+str(side)]=[(side*.689,-.715,.886),(side*.515,-.165,1.296),
+                                        (side*.515,.275,1.296),(side*.69,.275,.886)]
+        panes['Rear side '+str(side)]=[(side*.69,.407,.903),(side*.52,.407,1.300),
+                                       (side*.535,1.123,1.300),(side*.69,1.275,.903)]
+    for name,pts in panes.items():
+        mesh('Hero.Glass '+name,pts,[(0,1,2,3)],glass,root)
+        line('Hero.Window seal '+name,pts,.008,rubber,root,True)
+    wheels=[_wheel('Hero.'+axle+side,x,y,root) for axle,y in [('Front',-1.35),('Rear',1.35)]
+            for side,x in [('Left',.745),('Right',-.745)]]
+    for x in [-.825,.825]:
+        for y in [-1.35,1.35]:_arch('Hero.Evolution flare',x,y,paint,root)
+        cube('Hero.Side skirt',(x,0,.23),(.055,1.90,.135),paint,.018,root)
+        line('Hero.Side molding',[(x*.953,-1.90,.49),(x*.953,2.17,.49)],.013,rubber,root)
+    # Period rectangular grille, lenses, bumper openings and lip.
+    cube('Hero.Grille surround',(0,-1.997,.666),(.71,.045,.285),chrome,.025,root)
+    cube('Hero.Grille black',(0,-2.027,.666),(.654,.018,.235),rubber,.012,root)
+    for z in [.585,.625,.665,.705,.745]:cube('Hero.Grille slat',(0,-2.041,z),(.645,.013,.008),chrome,.002,root)
+    for x in [-.21,0,.21]:cube('Hero.Grille upright',(x,-2.048,.666),(.008,.012,.229),chrome,.001,root)
+    for side in [-1,1]:
+        cube('Hero.Headlamp lens',(side*.545,-2.001,.645),(.343,.032,.187),lamp,.014,root)
+        for j in range(13):cube('Hero.Headlamp fluting',(side*.545-.146+j*.024,-2.021,.645),(.003,.004,.172),chrome,0,root)
+        cube('Hero.Front indicator',(side*.741,-1.972,.65),(.07,.038,.172),amber,.008,root)
+        cube('Hero.Fog lamp',(side*.58,-2.104,.332),(.20,.022,.087),lamp,.008,root)
+        cube('Hero.Lower air opening',(side*.26,-2.109,.32),(.29,.022,.08),rubber,.006,root)
+    cube('Hero.Front splitter',(0,-2.077,.178),(1.66,.19,.045),rubber,.016,root)
+    # Three-point hood ornament as actual small geometry.
+    badge_center=(0,-1.862,.969)
+    line('Hero.Hood badge ring',[(0+math.cos(i*math.tau/48)*.023,-1.862,.969+math.sin(i*math.tau/48)*.023) for i in range(48)],.0023,chrome,root,True)
+    for a in [math.pi/2,7*math.pi/6,11*math.pi/6]:
+        line('Hero.Hood badge spoke',[badge_center,(math.cos(a)*.022,-1.862,.969+math.sin(a)*.022)],.002,chrome,root)
+    rod('Hero.Badge stem',(0,-1.862,.925),(0,-1.862,.947),.004,chrome,10,root)
+    for side in [-1,1]:
+        cube('Hero.Rear lamp',(side*.515,2.281,.657),(.36,.027,.177),red,.012,root)
+        for z in [.596,.625,.654,.683,.712]:
+            cube('Hero.Rear lens rib',(side*.515,2.300,z),(.35,.008,.009),red,.002,root)
+        cube('Hero.Reverse strip',(side*.515,2.301,.673),(.28,.009,.023),lamp,.002,root)
+        for y in [-.32,.91]:cube('Hero.Door handle',(side*.78,y,.80),(.026,.16,.028),rubber,.008,root)
+        cube('Hero.Wing pedestal',(side*.57,2.093,1.096),(.065,.17,.31),paint,.015,root)
+    cube('Hero.Evolution rear wing',(0,2.13,1.273),(1.67,.30,.065),paint,.026,root)
+    for x in [-.85,.85]:cube('Hero.Wing end plate',(x,2.14,1.287),(.024,.32,.127),paint,.008,root)
+    _plate('Hero.Rear plate',2.316,.48,root,True)
+    _plate('Hero.Front plate',-2.128,.455,root,False)
+    for y in [-.71,-.62]:
+        line('Hero.Wiper',[(.13,y,.955),(.51,y+.18,1.065)],.005,rubber,root)
+    for x in [-.49,-.39]:rod('Hero.Exhaust',(x,2.20,.20),(x,2.38,.20),.034,chrome,24,root)
+    # Correct overall overhang length without changing the 2.70 m wheelbase.
+    # Imported body, editable trim and aero all obey the same modest deformation.
+    factor=(4.45-2.70)/(4.552-2.70)
+    def shorten_y(y):
+        return math.copysign(1.35+(abs(y)-1.35)*factor,y) if abs(y)>1.35 else y
+    for ob in root.children:
+        if ob.type=='MESH':
+            ob.data.transform(ob.matrix_basis)
+            ob.matrix_basis=Matrix.Identity(4)
+            for v in ob.data.vertices:v.co.y=shorten_y(v.co.y)
+        elif ob.type=='CURVE':
+            ob.data.transform(ob.matrix_basis)
+            ob.matrix_basis=Matrix.Identity(4)
+            for spline in ob.data.splines:
+                for p in spline.points:p.co.y=shorten_y(p.co.y)
+        elif ob.type=='FONT':
+            ob.location.y=shorten_y(ob.location.y)
+    return root,wheels
+
+
+def _pickup():
+    root=empty('Gray pickup.SPEAKER_BED')
+    root['source_asset']='native authored compact pickup'
+    paint=_paint('Pickup.Gray metallic',(.20,.22,.23))
+    rubber=material('Vehicle.Exterior rubber',(.010,.012,.014),.58)
+    alloy=material('Vehicle.Chrome',(.49,.52,.55),.2,.9)
+    glass=_glass('Pickup.Glass',.18)
+    # Shaped side sill and center section leave the four wheel openings clear.
+    cube('Pickup.Chassis',(0,0,.31),(1.45,4.30,.16),rubber,.045,root)
+    cube('Pickup.Doors',(0,-.34,.70),(1.62,1.35,.72),paint,.075,root)
+    cube('Pickup.Hood',(0,-1.49,.79),(1.64,1.08,.20),paint,.055,root)
+    cube('Pickup.Front nose',(0,-2.056,.61),(1.68,.14,.43),paint,.04,root)
+    # Cab frame uses trapezoid panels, with real window openings.
+    mesh('Pickup.Cab roof',[(-.67,-.98,1.51),(.67,-.98,1.51),(.69,.13,1.51),(-.69,.13,1.51),
+                            (-.70,-1.0,1.46),(.70,-1.0,1.46),(.72,.16,1.46),(-.72,.16,1.46)],
+         [(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],paint,root)
+    for side in [-1,1]:
+        for ytop,ybottom in [(-.98,-1.21),(.12,.20)]:
+            rod('Pickup.Cab pillar',(side*.78,ybottom,.88),(side*.67,ytop,1.49),.032,paint,12,root)
+        window=[(side*.78,-1.17,.94),(side*.67,-.955,1.45),(side*.68,.075,1.45),(side*.78,.14,.94)]
+        mesh('Pickup.Side glass',window,[(0,1,2,3)],glass,root)
+        line('Pickup.Window seal',window,.01,rubber,root,True)
+        cube('Pickup.Handle',(side*.822,-.04,.90),(.025,.17,.031),rubber,.008,root)
+        cube('Pickup.Mirror',(side*.91,-1.03,1.03),(.17,.18,.10),paint,.035,root)
+    mesh('Pickup.Windshield',[(-.75,-1.21,.96),(.75,-1.21,.96),(.65,-.98,1.46),(-.65,-.98,1.46)],[(0,1,2,3)],glass,root)
+    cube('Pickup.Rear cab wall',(0,.19,1.08),(1.52,.085,.42),paint,.025,root)
+    mesh('Pickup.Rear cab glass',[(-.59,.239,1.10),(.59,.239,1.10),(.59,.17,1.43),(-.59,.17,1.43)],[(0,1,2,3)],glass,root)
+    for x in [-.42,.42]:
+        cube('Pickup.Seat',(x,-.32,.62),(.46,.49,.14),rubber,.05,root)
+        cube('Pickup.Seatback',(x,-.01,.93),(.46,.14,.52),rubber,.06,root)
+    cube('Pickup.Dashboard',(0,-1.08,.96),(1.48,.22,.15),rubber,.03,root)
+    cube('Pickup.Bed floor',(0,1.25,.57),(1.55,1.91,.14),rubber,.015,root)
+    for x in [-.81,.81]:
+        cube('Pickup.Bed side',(x,1.22,.86),(.12,1.96,.47),paint,.045,root)
+        cube('Pickup.Bed rail',(x,1.22,1.104),(.14,1.96,.035),rubber,.015,root)
+    cube('Pickup.Tailgate',(0,2.18,.86),(1.58,.105,.47),paint,.04,root)
+    cube('Pickup.Tailgate handle',(0,2.24,1.0),(.22,.018,.04),rubber,.01,root)
+    speakerbox=material('Pickup.Speaker box carpet',(.025,.025,.027),.92)
+    cone=material('Pickup.Subwoofer graphite',(.036,.038,.041),.63,.1)
+    cube('Pickup.Quad sub enclosure',(0,1.25,.83),(1.37,1.67,.38),speakerbox,.025,root)
+    for x in [-.34,.34]:
+        for y in [.87,1.62]:
+            _torus('Pickup.Subwoofer surround',(x,y,1.035),.253,.028,rubber,root,axis='Z')
+            bpy.ops.mesh.primitive_cone_add(vertices=64,radius1=.235,radius2=.09,depth=.075,location=(x,y,1.015))
+            o=finish(bpy.context.object,'Pickup.Subwoofer cone',cone,root)
+            for p in o.data.polygons:p.use_smooth=True
+            _torus('Pickup.Subwoofer trim',(x,y,1.032),.285,.008,alloy,root,axis='Z')
+            rod('Pickup.Subwoofer center',(x,y,1.04),(x,y,1.061),.087,cone,48,root)
+    for y in [-1.36,1.39]:
+        for x in [-.76,.76]:
+            _wheel('Pickup.Wheel',x,y,root,.32,alloy)
+            _arch('Pickup.Fender lip',x*1.1,y,paint,root)
+    lamp=material('Vehicle.Headlamp reflector',(.55,.57,.51),.17,.68)
+    red=material('Vehicle.Tail lens',(.31,.008,.006),.2,.18)
+    cube('Pickup.Grille',(0,-2.14,.63),(.79,.025,.23),rubber,.01,root)
+    for z in [.55,.61,.67,.73]:cube('Pickup.Grille bar',(0,-2.16,z),(.78,.016,.012),alloy,.003,root)
+    for side in [-1,1]:
+        cube('Pickup.Headlamp',(side*.61,-2.14,.66),(.32,.03,.21),lamp,.012,root)
+        cube('Pickup.Taillamp',(side*.70,2.244,.85),(.15,.027,.32),red,.012,root)
+    for y in [-2.18,2.25]:cube('Pickup.Chrome bumper',(0,y,.39),(1.72,.13,.14),alloy,.035,root)
+    _plate('Pickup.Rear plate',2.322,.39,root,True,'UPH 240')
+    return root
+
+
+def _skyline(asset_dir):
+    root=empty('Pink Skyline.R34')
+    root['source_asset']='lexyc_r34'
+    objects=_import_flat(asset_dir/'nissan-skyline-r34.decoded.glb',root)
+    # Original front bumper/plate is -Y. World bounds recorded from verified GLB.
+    for ob in objects:
+        for v in ob.data.vertices:
+            p=v.co.copy()
+            v.co=((p.x-1.7709)*(1.80/1.3674),(p.y+.75115)*(4.60/3.3403),(p.z-.2656)*(1.36/.9732))
+        ob.name='Skyline.'+ob.name
+        for slot in ob.material_slots:
+            if slot.material and slot.material.name.startswith('Material.001'):
+                slot.material=_paint('Skyline.Sakura pink',(.64,.072,.22))
+            elif slot.material and slot.material.name.startswith('Material.006'):
+                slot.material=_glass('Skyline.Window glass',.20)
+        for p in ob.data.polygons:p.use_smooth=True
+    return root
+
+
+def _clone_vehicle(source, name, color):
+    root=empty(name)
+    root['source_asset']=source.get('source_asset','native')
+    paint=_paint(name+'.Paint',color)
+    remap={source:root}
+    pending=list(source.children_recursive)
+    while pending:
+        for ob in pending[:]:
+            if ob.parent not in remap:continue
+            clone=ob.copy()
+            bpy.context.scene.collection.objects.link(clone)
+            clone.name=name+'.'+ob.name
+            clone.parent=remap[ob.parent]
+            remap[ob]=clone
+            for slot in clone.material_slots:
+                if slot.material and ('paint' in slot.material.name.lower() or 'Sakura pink' in slot.material.name or 'Pickup.Gray metallic' in slot.material.name):
+                    slot.link='OBJECT';slot.material=paint
+            pending.remove(ob)
+    return root
+
+
+def build_vehicles(asset_dir):
+    """Build 20 vehicles: hero, speaker pickup, pink R34, 17 queue vehicles.
+
+    Assets must first be prepared with ``python -m uphill.prepare_assets``.
+    Roots and wheels use meter units. No actors, camera, light or road is created.
+    """
+    asset_dir=Path(asset_dir)
+    for name in ['mercedes-benz-190.decoded.glb','nissan-skyline-r34.decoded.glb']:
+        if not (asset_dir/name).is_file():
+            raise FileNotFoundError('Prepare pinned vehicle assets first: '+str(asset_dir/name))
+    hero,wheels=_hero(asset_dir)
+    pickup=_pickup()
+    skyline=_skyline(asset_dir)
+    colors=[(.26,.27,.28),(.39,.41,.38),(.045,.071,.11),(.26,.027,.022),(.055,.10,.075),
+            (.31,.28,.20),(.12,.13,.14),(.54,.54,.50),(.025,.026,.03)]
+    traffic=[]
+    for j in range(17):
+        source=[hero,skyline,hero,pickup][j%4]
+        o=_clone_vehicle(source,'Queue.%02d'%(j+4),colors[j%len(colors)])
+        # Small native silhouette variations among repeated queue models.
+        o.scale=(1.+((j%3)-1)*.035,1.+((j%4)-1)*.045,1.+((j%3)-1)*.055)
+        traffic.append(o)
+    return {'hero':hero,'hero_wheels':wheels,'pickup':pickup,'skyline':skyline,'traffic':traffic}
