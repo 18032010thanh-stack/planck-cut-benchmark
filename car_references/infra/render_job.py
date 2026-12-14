@@ -1660,7 +1660,17 @@ def main() -> None:
                         raise ValueError("Final title input is not the recorded native shot mixture")
                     recipe = transition["recipe"]
                     components = transition.get("components", [])
-                    if [value.get("shot") for value in components] != [recipe["from_shot"], recipe["to_shot"]]:
+                    if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18':
+                        from car_references.infra.s07_uv_onset_diagnostic_r18 import validate_completed_component_contract
+                        validate_completed_component_contract(transition,frame,request)
+                        if transition.get('method_module_sha256') != plan['source_hashes']['car_references/infra/phone_road_uv_onset_r18.py']:
+                            raise ValueError('UV finishing module differs from the immutable producer plan')
+                        if frame == 141:
+                            before_path=(output/transition['proof']['before_file']).resolve()
+                            if (not before_path.is_relative_to(output/'receipts'/'transition_comparisons')
+                                    or digest(before_path) != components[0]['sha256']):
+                                raise ValueError('F141 before/native exact PNG identity bytes differ')
+                    elif [value.get("shot") for value in components] != [recipe["from_shot"], recipe["to_shot"]]:
                         raise ValueError("Native crossfade requires its two ordered shot components")
                     component_summaries = []
                     for component in components:

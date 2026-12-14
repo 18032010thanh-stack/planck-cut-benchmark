@@ -327,6 +327,9 @@ def build_seller_cash(frame,shot=None,asset_directory=None):
     directory=Path(asset_directory) if asset_directory else ASSETS/'maps'/'currency'
     for filename,expected in CASH_LOCKS.items():_verify(directory/filename,expected)
     record=CASH_POSES[shot]
+    if shot == 19:
+        from .seller_cash_pose_r20 import pose_at
+        record=pose_at(frame)
     root=_empty('V01_S%02d_SELLER_CASH_ROOT'%shot,record['position'])
     root.rotation_mode='QUATERNION';root.rotation_quaternion=Matrix(record['rotation']).to_quaternion()
     root.scale=(CASH_UNIFORM_SCALE,)*3;root['object_id']='seller_cash_bundle'
@@ -379,5 +382,14 @@ def build_seller_cash(frame,shot=None,asset_directory=None):
                  'motion':'Held pose per observed shot; final grip and hand-driven movement deferred',
                  'uncertainties':['Source series/date unreadable','S20 lower note corners hidden by owner; pose depth inferred','S21 lower half hidden by hand','Thickness and uniform scene scale inferred'],
                  'status':'NOT_ASSET_READY_PENDING_GITHUB_PROP_AND_CHARACTER_OCCLUSION_QA'}
+    if shot == 19:
+        from .seller_cash_pose_r20 import probe_native
+        bpy.context.view_layer.update()
+        obverse=next(ob for ob in objects if ob.name=='V01 USD100 obverse')
+        diagnostics['s19_rigid_cash_r20']={
+            'calibration':{key:value for key,value in record.items() if key not in ('position','rotation')},
+            'native_probe':probe_native(bpy.context.scene,root,obverse,frame),
+        }
+        diagnostics['motion']='Rigid source-held world track under unchanged R13 camera; actual finger grip still pending'
     root['seller_cash_diagnostics_json']=json.dumps(diagnostics,sort_keys=True)
     return {'root':root,'objects':objects,'anchors':anchors,'diagnostics':diagnostics}

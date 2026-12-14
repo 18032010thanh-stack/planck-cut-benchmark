@@ -134,30 +134,41 @@ def _world_canvas(drawing, point, group="head", layer=0.0):
     obj = drawing.groups[group]
     if obj.get("canvas_bound_to_contact_plane"):
         from .contact_planes_r02 import point_on_bound_plane
-        return point_on_bound_plane(drawing, point, group, layer)
+        original=point_on_bound_plane(drawing,point,group,layer)
+        if obj.get("surface_conform_native_object"):
+            from .seated_panel_articulation_r04 import conformed_landmark
+            return conformed_landmark(drawing,group,original,layer)
+        if obj.get("rigid_source_art_transform"):
+            from mathutils import Matrix
+            values=list(obj["rigid_source_art_transform"])
+            matrix=Matrix([values[i:i+4] for i in range(0,16,4)])
+            return matrix@original
+        return original
     pivot = obj["drawing_pivot"]
     local = Vector(((point[0] - pivot[0]) * drawing.unit,
                     (pivot[1] - point[1]) * drawing.unit, layer * LAYER_DEPTH_M))
     return obj.matrix_world @ local
 
 
-def export_landmarks(drawing, pose, placement):
+def export_landmarks(drawing,pose,placement):
     from bpy_extras.object_utils import world_to_camera_view
-    output = {}
-    points = dict(pose["head_landmarks_canvas"])
-    points.update({"eye_" + k: v for k, v in pose["eye_centres_canvas"].items()})
-    groups = {name: "head" for name in points}
-    points.update(pose["contact_landmarks_canvas"])
-    groups.update(pose["contact_groups"])
-    for name, source_point in points.items():
-        canvas = _point(source_point, placement)
-        world = _world_canvas(drawing, canvas, groups[name], pose["contact_layers"].get(name, 0.0))
-        uv = world_to_camera_view(drawing.scene, drawing.scene.camera, world)
-        output[name] = {"canvas": canvas, "world_m": list(world),
-                        "image_uv_top_left": [uv.x, 1.0 - uv.y],
-                        "camera_depth_m": uv.z,
-                        "part_group": groups[name],
-                        "basis": "AUTHORED_ARTWORK_LANDMARK_NOT_METRIC_ANATOMY"}
+    output={};points=dict(pose["head_landmarks_canvas"])
+    points.update({"eye_"+key:value for key,value in pose["eye_centres_canvas"].items()})
+    groups={name:"head" for name in points}
+    points.update(pose["contact_landmarks_canvas"]);groups.update(pose["contact_groups"])
+    for name,source_point in points.items():
+        source_canvas=_point(source_point,placement)
+        world=_world_canvas(drawing,source_canvas,groups[name],pose["contact_layers"].get(name,0.))
+        uv=world_to_camera_view(drawing.scene,drawing.scene.camera,world)
+        group=drawing.groups[groups[name]]
+        adapted=bool(group.get("rigid_source_art_transform") or group.get("surface_conform_native_object"))
+        canvas=[float(uv.x*540.),float((1.-uv.y)*960.)] if adapted else source_canvas
+        output[name]={"canvas":canvas,"world_m":list(world),
+                      "image_uv_top_left":[uv.x,1.-uv.y],"camera_depth_m":uv.z,
+                      "part_group":groups[name],"basis":"AUTHORED_ARTWORK_LANDMARK_NOT_METRIC_ANATOMY"}
+        if adapted:
+            output[name].update(source_canvas=source_canvas,native_contact_adapted=True,
+                                source_deviation_canvas=math.dist(canvas,source_canvas))
     return output
 
 

@@ -84,3 +84,33 @@ def recipe(frame):
         'requires_final_composite':True, 'diagnostic_only':True,
         'ordinary_activation':False, 'reference_pixels_used':False,
     }
+
+
+def validate_completed_component_contract(transition, frame, request):
+    """Outer receipt check, including the exact-zero single-component holdout.
+
+    This does not relax source, PNG, native runtime or save/reopen checks in
+    the caller. It only declares the correct number of native components.
+    """
+    validate_request(request)
+    declared=recipe(frame)
+    if frame not in request[FLAG] or transition.get('recipe') != declared:
+        raise ValueError('Completed UV transition differs from the explicit saved diagnostic')
+    components=transition.get('components',[])
+    if [value.get('shot') for value in components] != declared['native_component_shots']:
+        raise ValueError('Completed UV transition has the wrong native component order/count')
+    if frame == 141:
+        proof=transition.get('proof') or {}
+        sha=components[0].get('sha256')
+        if (not isinstance(sha,str) or len(sha)!=64 or any(c not in '0123456789abcdef' for c in sha)
+                or proof.get('zero_alpha_exact') is not True
+                or proof.get('native_component_count') != 1
+                or proof.get('incoming_component_built') is not False
+                or proof.get('TPS_resampling_performed') is not False
+                or proof.get('before_title_applied') is not False
+                or proof.get('native_png_identity_sha256') != sha
+                or proof.get('before_png_sha256') != sha
+                or transition.get('mixed_png_sha256_before_title') != sha
+                or proof.get('before_file') != 'receipts/transition_comparisons/frame_000141_R14_BEFORE.png'):
+            raise ValueError('F141 singleton requires exact same native PNG identity and zero-alpha proof')
+    return declared['native_component_shots']

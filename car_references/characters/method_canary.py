@@ -48,7 +48,14 @@ def _build_s16_method(scene, frame):
     drawing, receipt = build_native_diagnostic(scene, frame, "owner", spec,
                                                binding["depth_m"])
     contacts = [bind(scene, drawing, spec, binding)]
+    handled_contacts=set()
+    if spec.get("articulated_panel_contact"):
+        from .seated_panel_articulation_r04 import adapt_panel_contact
+        adapted=adapt_panel_contact(scene,drawing,spec,binding)
+        contacts.append(adapted)
+        handled_contacts.update(adapted["handled_contact_groups"])
     for plane in binding["planes"]:
+        if plane["group"] in handled_contacts:continue
         group = drawing.groups[plane["group"]]
         for obj in drawing.layers:
             if (obj.parent == group and obj.get("shape_role") == "ink stroke"

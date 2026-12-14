@@ -1,0 +1,107 @@
+{
+  "schema": "CAR_V01_AR_S24_SIX_ACTUAL_SOURCE_NATIVE_REVIEW",
+  "run_id": 49364149997,
+  "producer_sha": "9b3fc07de1877bda55b02d0dd795260de6ddf40c",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "review_method": "Root directly inspected six real source/native comparison images at720x1280 each; source overhead crops572573 additionally inspected. All six native PNGs have receipt/digest verification.",
+  "frames": [
+    {
+      "frame": 534,
+      "png_sha256": "5e88408d57023b594802cd77e5efcb2ec788281abfc43872e08da9564d3677b5",
+      "render_seconds": 291.776,
+      "snapshot_key": "V01_S24__character_method__single_camera_r18__f000534",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": 0.4319066147859907,
+      "method_actor_present": true
+    },
+    {
+      "frame": 546,
+      "png_sha256": "090026bc5213810e54710f5807a804d275cf9d7421633e8a2e5db0ab697d27bf",
+      "render_seconds": 313.895,
+      "snapshot_key": "V01_S24__character_method__single_camera_r18__f000546",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": 0.4319066147859907,
+      "method_actor_present": true
+    },
+    {
+      "frame": 558,
+      "png_sha256": "2106d1163544ffdcecbfee21f4e9c8d598fa5b674963b99006d36faf184657b4",
+      "render_seconds": 191.699,
+      "snapshot_key": "V01_S24__character_method__single_camera_r18__f000558",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": 0.4319066147859907,
+      "method_actor_present": true
+    },
+    {
+      "frame": 571,
+      "png_sha256": "0cbc657239478b8b4bc4951a57abeadd587fdfffe1f51ff56704cc4d9982dca1",
+      "render_seconds": 129.526,
+      "snapshot_key": "V01_S24__single_camera_r18__f000571",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": null,
+      "method_actor_present": false
+    },
+    {
+      "frame": 573,
+      "png_sha256": "7c5722b0534b4b5d29d2e0206aead173fc4d6aaef0acacf278c4f0a8e3682cbf",
+      "render_seconds": 107.756,
+      "snapshot_key": "V01_S24__character_method__single_camera_r18__f000573",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": 0.4319066147859907,
+      "method_actor_present": true
+    },
+    {
+      "frame": 576,
+      "png_sha256": "954529cb5a3dd92ab67a4aa67dfd50bdd6b78db59392f0215130e0edd73fee9d",
+      "render_seconds": 108.307,
+      "snapshot_key": "V01_S24__character_method__single_camera_r18__f000576",
+      "actual_native_save_reopen_performed": true,
+      "refinements_witnesses_before_after_equal": true,
+      "palette_max_8bit_error": 0.4319066147859907,
+      "method_actor_present": true
+    }
+  ],
+  "scoped_improvements": [
+    "AR palette evaluates every target under the actual Blender view; both formerly failing saturated red roles now pass the unchanged0.75/255 channel guard. Hair and shirt no longer exhibit the prior numeric saturation failure.",
+    "Shared S24 actor maintains a coherent front silhouette, eye alignment, shoulder/elbow shapes and source cropping at534546558573576. This is still-image method evidence only.",
+    "The pre-impact foreground haze now has a localized low-left body at534 and broader coverage later, rather than an undifferentiated veil. Source morphology remains approximate.",
+    "One S24 camera/hardware basis and both new volume/debris helpers survive actual native save/reopen separately for all six frames.",
+    "The source573 plate backside is correctly blank with a blue country band; the missing-band issue is improved."
+  ],
+  "confirmed_P1": [
+    {
+      "id": "S24_EARLY_OVERHEAD_DOOR_PROJECTED_FACE",
+      "frames": [
+        571,
+        573
+      ],
+      "finding": "Native573 exposes a broad dark panel from the upper-left area toward the title. The source presents a much narrower diagonal visible face around the mirror/neck. Added haze does not correct this silhouette/plane mismatch.",
+      "next_action": "Keep mirror/neck identity and current camera; reassess rigid plane orientation and visible licensed door/trim representation. Do not activate rejected R16 bulk fold."
+    },
+    {
+      "id": "S24_LATE_PANEL_576_EXPOSURE",
+      "frames": [
+        576
+      ],
+      "finding": "The bright red fragment extends to image-left of the seller shoulder while the source corresponding area is substantially veiled. Actor occlusion alone does not hide the exposed extension.",
+      "next_action": "Check real fragment pose/extent and optical depth behind the seller; retain source uncertainty through the occluded573\u2013585 interval."
+    }
+  ],
+  "remaining_P2": [
+    "Pre-impact546/558 haze density/height and softness differ from source, including head versus chest attenuation.",
+    "Plate573/576 yaw/foreshortening and contrast remain approximate.",
+    "City assets, foliage, sidewalk, lamp and facade details remain different from source.",
+    "Outline weight remains more uniform than the advanced author-style target; anatomy/motion take priority."
+  ],
+  "scoped_palette_numeric_and_visible_artifact_pass": true,
+  "scoped_actor_foundation_still_pass": true,
+  "whole_hand_contact_pass": false,
+  "whole_environment_pass": false,
+  "native_continuous_motion_pass": false,
+  "complete_current_video_QA_rounds": 0
+}

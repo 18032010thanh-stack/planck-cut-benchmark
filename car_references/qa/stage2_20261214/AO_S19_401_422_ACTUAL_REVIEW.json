@@ -1,0 +1,167 @@
+{
+  "schema": "CAR_V01_AO_S19_401_422_ACTUAL_REVIEW",
+  "run_id": 49352353958,
+  "producer_sha": "a9b90a15cf688b508146c46af16275421991aca9",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "comparison_sha256": "76398a688d1a6aa22ce6774f19bb36a3c077de15bf35fd5475b2bd63069aa5cb",
+  "review": {
+    "actual_frames": [
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421,
+      422
+    ],
+    "method": "Every actual source/native frame at24fps and720shortside; all5pages consumed to next_cursor=null",
+    "actual_video_pointer": "sediment://file_000000006a14820bbe7c1c3a79db62a6",
+    "chunk_joins": [
+      [
+        407,
+        408
+      ],
+      [
+        412,
+        413
+      ],
+      [
+        417,
+        418
+      ]
+    ]
+  },
+  "observations": [
+    "Rigid cabin optical dolly remains continuous through all22frames, including every render-chunk join.",
+    "Gear knob descends gradually in the frame; there is no isolated whole-cabin jump, black flash or scene reset.",
+    "Cash stays a coherent physical bundle, but its placement is displaced from the actual source owner hand. The old world pose predates the validated R13 cabin camera.",
+    "Source buyer changes arm and face exposures; both buyer and seller are intentionally excluded from the environment-only evidence. Their motion, occlusion and grip are not accepted here."
+  ],
+  "confirmed_P1": [
+    {
+      "id": "S19_CASH_PRE_R13_CAMERA_POSITION",
+      "scope": [
+        393,
+        422
+      ],
+      "evidence": "Actual401\u2013422 reference/native comparison. Pure crosscheck reproduces the old bundle projection; source/native center error exceeds45canvas pixels at401410422. Existing source hand ray misses old bundle.",
+      "candidate": "seller_cash_pose_r20; unchanged current camera, note dimensions, uniform scale, UV and materials; proper rotation and world translation only",
+      "native_repair_status": "PENDING_GITHUB_CANARY_401_410_422"
+    }
+  ],
+  "remaining_P2": [
+    "Gear knob faceting/near-black response and missing shift markings",
+    "Overhead casing/lining and pillar detail/shape",
+    "Exterior facade/window detail"
+  ],
+  "scoped_cabin_camera_motion_pass": true,
+  "cash_placement_pass": false,
+  "actor_motion_or_contact_pass": false,
+  "whole_environment_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 401,
+      "native_sha256": "2455614b5d74fc413fadd8e3f132b2fd5f51c5ac117cdeaefd08600443a565c2"
+    },
+    {
+      "frame": 402,
+      "native_sha256": "686c4674539424fcaa93f912a13e5dbaae6f07e8bfaf967385fece67698a0e38"
+    },
+    {
+      "frame": 403,
+      "native_sha256": "b7c6b8a7b53cd50973941df1e2c38d76c0d26bf1b53263cd3ff000ecfba5ca19"
+    },
+    {
+      "frame": 404,
+      "native_sha256": "0cd29ade6fe2d8193df7f0bebf23b3014dc7a8d351c81cab9c56bd65429d3ffa"
+    },
+    {
+      "frame": 405,
+      "native_sha256": "ce1142cd5fa35bca95e227bdd4b6c96fb1200575566bcbc2c132ace3cba9955f"
+    },
+    {
+      "frame": 406,
+      "native_sha256": "e94c3b2091c329e54469b8316bca7737164add01a15f8fa63e5799d1065c03e4"
+    },
+    {
+      "frame": 407,
+      "native_sha256": "feaf0fbecc7053f4a75af3c74ddcd253d1ce4bcb0bd42de7f1240247f1248c70"
+    },
+    {
+      "frame": 408,
+      "native_sha256": "d3a19c3819d8f0b9d1303f02a7432106615e4d1d66881f4c9b0b088f0fbff5b6"
+    },
+    {
+      "frame": 409,
+      "native_sha256": "6bcdab24e51ff8016a7d45f38caa74b702f3e590734875f2718058d440b858cc"
+    },
+    {
+      "frame": 410,
+      "native_sha256": "5c3fa216dfb9206c3c77f5a8ee2a5250e8ff3214d752732c0c2e8a5ba5e1575a"
+    },
+    {
+      "frame": 411,
+      "native_sha256": "479676b79b306bcadebc11dc331193254b09858bb9945b75108ddf929f95c877"
+    },
+    {
+      "frame": 412,
+      "native_sha256": "5a8766ad47851f2934b44a1b1c816ced3bba8a5aa3f893d719b085dbba9c0824"
+    },
+    {
+      "frame": 413,
+      "native_sha256": "7d1cc964fe46b1aa7e1e2414e0558bf7069dd6433b390508e6ea87e5e61a9514"
+    },
+    {
+      "frame": 414,
+      "native_sha256": "2cd226c71bd9192f3472380c32926bb94e23488a3e580db33a14fd2c26b3986b"
+    },
+    {
+      "frame": 415,
+      "native_sha256": "ca8933b9ce858ab04fd7d3187947ff21520f2973c4f7519b8a3403265f3170eb"
+    },
+    {
+      "frame": 416,
+      "native_sha256": "6f3f2a0dac31df57f39bb319f38de154da416893a8f20a5de599bf04b1b76c71"
+    },
+    {
+      "frame": 417,
+      "native_sha256": "730d84f7696bea767f242fd49dffe48637122aed299170074a753b161674c4a8"
+    },
+    {
+      "frame": 418,
+      "native_sha256": "73591ee93bac2ececdbb1748cd9877483616fa860f828f4fa134467d35148b2a"
+    },
+    {
+      "frame": 419,
+      "native_sha256": "d4d267bca12b51caa219291ee4a99568ad18729b5917e77679707d5166deddb2"
+    },
+    {
+      "frame": 420,
+      "native_sha256": "1e57bbaef8ab398d19b834907ebcc0935dac56f2fa5a80042572f3b64ff4a1ae"
+    },
+    {
+      "frame": 421,
+      "native_sha256": "696e6bcecd2aa721e7a55116d770640c20a0714a8f6cbf2854ec29526300fc24"
+    },
+    {
+      "frame": 422,
+      "native_sha256": "2195f4a2a747ab4e860605e99981bcc812b1506fb5012ecb0f637585d10c4402"
+    }
+  ]
+}

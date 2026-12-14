@@ -1,0 +1,93 @@
+{
+  "schema": "CAR_S16_PANEL_ARTICULATION_PURE_PREFLIGHT_R04",
+  "pure_checks_passed": true,
+  "source_frame_scope": [
+    293,
+    332
+  ],
+  "source_frame_count": 40,
+  "first_native_canary_requested_frame": 309,
+  "source_shapes": 24,
+  "sampled_closed_fills": 16,
+  "sampled_self_crossings": 0,
+  "protected_prior_native_source_shapes": {
+    "S16 far bent leg occluded fragment": "11bbaa0dab6bc4f8252eaedb91bee8d9361f3f2a2fd2958b47dd08d93b705b74",
+    "S16 near bent upper leg": "f23b0f55f63dd8ce29b8bfab42da22d56aec5d7483360e318e52635dca81df0d",
+    "S16 near folded lower leg": "f654401dcafad23e9b3463866a24076ebfaea35a2294c89bae4dbdabc80f7a77",
+    "S16 seated lower body dark outline": "4433b26092793a6e22d432c39b0d94c21ac4b5cdd3f2b5964bc76846dc357d76",
+    "S16 source back cloth shadow plane": "67d8ca2a03e31462ed2a632f699b61d0fe0d79855dea44feedf19bf81fcd6a79",
+    "S16 collar upper cloth plane": "cffff542276a8cc87ed32510bce614e8e0e74f3d8456176bc11fec5b3ab4d6ad",
+    "S16 free arm inner fold": "5102b0f0d77bfb36a6b2bf6826ad8a032d976f2f780457ef2f01301454482a32",
+    "S16 short left lower sleeve edge": "c9bd9c2b2f514a72618336debb2e36764a2a16c2f92afd7079752bdb199c6646",
+    "S16 rear exposed neck strip": "902e8210de555ea056e8b36031286152919ac3757c03a4b76e614738fabaa129",
+    "S16 rear skull and angular crown": "1132053a9809a71ca5637602483a71d4ecbde1fb6665047716922bf26aabe412",
+    "S16 rear hair lower shade": "6439fc0aac53b49127c0bf7b4cfae3955fef8a84fa36f54feca04fd9e40c8cc5"
+  },
+  "source_palette_and_placement_unchanged": true,
+  "required_contact_samples": [
+    "wrist",
+    "thumb_pad",
+    "index_pad",
+    "middle_pad",
+    "ring_pad",
+    "little_pad",
+    "palm",
+    "palm_outer",
+    "cuff_near",
+    "cuff_far"
+  ],
+  "inverse_kinematics_identity_reachable_tangent_and_failure_checks": 8,
+  "pure_locked_geometry_two_link_solution": {
+    "reachable": true,
+    "shoulder": [
+      0.26980689467474533,
+      1.6062412741888568,
+      0.5623029948442221
+    ],
+    "elbow": [
+      0.11408859523125314,
+      1.5526952516633057,
+      0.47775963587761194
+    ],
+    "wrist": [
+      -0.023758218929944595,
+      1.4444517314189276,
+      0.6300612103187754
+    ],
+    "source_lengths_m": [
+      0.18510252525353896,
+      0.23219425795343035
+    ],
+    "actual_lengths_m": [
+      0.18510252525353896,
+      0.2321942579534303
+    ],
+    "maximum_length_error_m": 5.551115123125783e-17,
+    "target_shoulder_distance_m": 0.34197588780458377,
+    "elbow_displacement_m": 0.01956444044838729,
+    "stretch_applied": false,
+    "source_metric_anatomy_recovered": false
+  },
+  "recipe_basis_orthonormal_error": 3.3306690738754696e-16,
+  "recipe_basis_determinant": 0.9999999999999998,
+  "source_curve_local_conformance_max_m": 0.003712679526519751,
+  "source_curve_minimum_signed_clearance_m": 0.0007584225160991675,
+  "maximum_required_source_canvas_deviation": 17.813528986552186,
+  "geometry_evidence_scope": "305 pure source contour samples; actual native evaluated mesh/rays remain mandatory",
+  "native_actual_mesh_rays_or_clearance_executed": false,
+  "native_visual_pass": false,
+  "native_contact_pass": false,
+  "native_motion_pass": false,
+  "local_Blender_execution": false,
+  "S24_method_scope_unchanged": true,
+  "files": {
+    "two_link_ik_r04.py": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644",
+    "owner_seated_r03.py": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
+    "seated_panel_recipe_r04.py": "7bfe9ddd4e40c23eb4179ac98467585fb853711f5f1fa2a0141d600b81e56b37",
+    "S16_PANEL_RECIPE_EVIDENCE_R04.json": "926e189ecb47286134b95045c6791861b47258726fe78e683005f4de1ddf46ed",
+    "seated_panel_articulation_r04.py": "b9f3f1fcb1eedd571ecebf40d554cafc42adcb3476c34d469e90284a96184c0c",
+    "native_candidate.py": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401",
+    "production_r03.py": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03",
+    "method_canary.py": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547"
+  }
+}

@@ -253,7 +253,14 @@ def build_actors(scene,result,frame):
         elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
             from .vertical_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        handled_contacts=set()
+        if spec.get("articulated_panel_contact"):
+            from .seated_panel_articulation_r04 import adapt_panel_contact
+            adapted_contact=adapt_panel_contact(scene,drawing,spec,binding)
+            contacts.append(adapted_contact)
+            handled_contacts.update(adapted_contact["handled_contact_groups"])
         for plane in binding["planes"]:
+            if plane["group"] in handled_contacts:continue
             # Ground conversion already scaled ink from the original art
             # depth. Restore that baseline before the second projection so
             # a hand's bevel does not get scaled twice by two target depths.

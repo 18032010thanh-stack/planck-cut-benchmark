@@ -1,0 +1,141 @@
+{
+  "schema": "V01_S19_RIGID_HELD_CASH_SOURCE_FIT_R20",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_canvas": [
+    540,
+    960
+  ],
+  "calibration_frames": [
+    401,
+    410,
+    422
+  ],
+  "source_corners_canvas": {
+    "401": [
+      [
+        367.0,
+        376.5
+      ],
+      [
+        338.0,
+        379.5
+      ],
+      [
+        345.0,
+        446.5
+      ],
+      [
+        374.0,
+        444.0
+      ]
+    ],
+    "410": [
+      [
+        366.0,
+        374.5
+      ],
+      [
+        337.5,
+        378.0
+      ],
+      [
+        345.0,
+        446.0
+      ],
+      [
+        373.5,
+        443.5
+      ]
+    ],
+    "422": [
+      [
+        366.0,
+        372.0
+      ],
+      [
+        336.0,
+        375.5
+      ],
+      [
+        343.0,
+        444.5
+      ],
+      [
+        373.5,
+        443.0
+      ]
+    ]
+  },
+  "source_corner_order": "local-x-negative top, local-x-positive top, local-x-positive bottom, local-x-negative bottom",
+  "manual_corner_uncertainty_canvas": 1.5,
+  "proper_rotation": [
+    [
+      -0.358437735988448,
+      -0.933105728813813,
+      0.02891519106487818
+    ],
+    [
+      0.9329266885549538,
+      -0.3568902179866255,
+      0.04771966143370214
+    ],
+    [
+      -0.03420794061857374,
+      0.04408028085552204,
+      0.9984421593854771
+    ]
+  ],
+  "world_translation_keys": [
+    {
+      "frame": 401,
+      "position": [
+        2.0546987703110497,
+        0.08721195964399674,
+        1.2634649663001287
+      ],
+      "velocity_per_frame": [
+        -0.00019506071555124428,
+        0.0005180603379790719,
+        0.000159384256539226
+      ]
+    },
+    {
+      "frame": 410,
+      "position": [
+        2.0461425806972593,
+        0.09037536776051706,
+        1.2644535274105522
+      ],
+      "velocity_per_frame": [
+        -0.0013765601807421424,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "frame": 422,
+      "position": [
+        2.01357677133807,
+        0.08992926992608229,
+        1.2643843731626692
+      ],
+      "velocity_per_frame": [
+        -0.003721320139018266,
+        -0.00011152445860869442,
+        -1.7288561970751903e-05
+      ]
+    }
+  ],
+  "source_corner_max_residual_canvas": 0.8081489210666619,
+  "physical_note_dimensions_m": [
+    0.155956,
+    0.066294,
+    0.0062
+  ],
+  "unchanged_uniform_scale": 1.6,
+  "motion_model": "Constant proper rotation; PCHIP world translation through3 directly inspected poses;393\u2013400 follow first endpoint tangent under burst occlusion",
+  "old_p1": "AO401\u2013422 bundle pose predates validated R13 cabin camera and does not meet source hand rays",
+  "source_pixels_in_render_materials": false,
+  "native_visual_pass": false,
+  "complete_sequence_qa_pass": false
+}
