@@ -1,0 +1,140 @@
+{
+  "caution": "Feet are manual5px proxies, so short baseline pairs have broad uncertainty. Static tracker NCC is not subpixel truth; use explicit pixel bounds.",
+  "focal_assumption_mm": 47.12641693585229,
+  "ground_foot_pairs": [
+    {
+      "F515_F500_ratio": 1.0185889059494089,
+      "angles": [
+        0.13823826792563607,
+        0.1408079660867149
+      ],
+      "change_equivalent_px": 6.458702236708997,
+      "pair": [
+        "near",
+        "middle"
+      ]
+    },
+    {
+      "F515_F500_ratio": 1.0219872766545046,
+      "angles": [
+        0.2251329612520367,
+        0.23008302195513308
+      ],
+      "change_equivalent_px": 12.441526642767935,
+      "pair": [
+        "near",
+        "far"
+      ]
+    },
+    {
+      "F515_F500_ratio": 1.0274332010671479,
+      "angles": [
+        0.08689554557597413,
+        0.08927936854959935
+      ],
+      "change_equivalent_px": 5.991521885670675,
+      "pair": [
+        "middle",
+        "far"
+      ]
+    }
+  ],
+  "pure_rotation_constant_focal_prediction": "Every static inter-ray angle is invariant; a significant common increase indicates optical zoom, translation, or tracked-feature error, not pan/tilt alone.",
+  "shared_facade_evidence": {
+    "not_physical_world_approval": true,
+    "previous_depth_ratio": 0.4609977579780861,
+    "previous_independent_depths_m": [
+      165.41883365,
+      76.25771144
+    ],
+    "private_source_identity_board": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_F515_STATIC_IDENTITY.png",
+    "teal_points_share_one_visible_front_facade": true
+  },
+  "static_pairs": [
+    {
+      "F533_F500_ratio": 1.0112570807045613,
+      "angle_rad_F500_F515_F530_F533": [
+        0.1351966621768508,
+        0.13592199150966816,
+        0.13653197449260365,
+        0.13671858191396294
+      ],
+      "change_equivalent_pixels": 3.825206617282616,
+      "pair": [
+        "teal_front_lower_left",
+        "far_wall_cap_junction"
+      ]
+    },
+    {
+      "F533_F500_ratio": 1.0114894262676934,
+      "angle_rad_F500_F515_F530_F533": [
+        0.10271596963213753,
+        0.1032895033131959,
+        0.10379433948521252,
+        0.1038961171917406
+      ],
+      "change_equivalent_pixels": 2.966193383449775,
+      "pair": [
+        "teal_front_lower_left",
+        "far_window_vertical_corner"
+      ]
+    },
+    {
+      "F533_F500_ratio": 1.0610680647918747,
+      "angle_rad_F500_F515_F530_F533": [
+        0.03590099697517066,
+        0.03685659961871433,
+        0.03787246228854641,
+        0.03809340138454328
+      ],
+      "change_equivalent_pixels": 5.510408762031741,
+      "pair": [
+        "teal_front_lower_left",
+        "teal_window_corner"
+      ]
+    },
+    {
+      "F533_F500_ratio": 1.002118228583335,
+      "angle_rad_F500_F515_F530_F533": [
+        0.04237040440090422,
+        0.042419488132189646,
+        0.04247743409549005,
+        0.042460154602593676
+      ],
+      "change_equivalent_pixels": 0.22557895599435496,
+      "pair": [
+        "far_wall_cap_junction",
+        "far_window_vertical_corner"
+      ]
+    },
+    {
+      "F533_F500_ratio": 1.0229167146546652,
+      "angle_rad_F500_F515_F530_F533": [
+        0.16849813946480469,
+        0.17023299075426515,
+        0.1719290076980204,
+        0.1723595632467616
+      ],
+      "change_equivalent_pixels": 9.705336912774259,
+      "pair": [
+        "far_wall_cap_junction",
+        "teal_window_corner"
+      ]
+    },
+    {
+      "F533_F500_ratio": 1.0269308288290864,
+      "angle_rad_F500_F515_F530_F533": [
+        0.13288312316535855,
+        0.13448615504417538,
+        0.1360906055242761,
+        0.13646177580959923
+      ],
+      "change_equivalent_pixels": 8.994617417657409,
+      "pair": [
+        "far_window_vertical_corner",
+        "teal_window_corner"
+      ]
+    }
+  ],
+  "status": "DIRECT_RAY_INVARIANT_DIAGNOSIS_NO_OPTIMIZATION"
+}

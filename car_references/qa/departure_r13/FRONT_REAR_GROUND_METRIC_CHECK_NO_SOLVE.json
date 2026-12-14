@@ -1,0 +1,65 @@
+{
+  "schema": "R14_FRONT_REAR_GROUND_METRIC_DIAGNOSIS_NO_SOLVE",
+  "status": "READ_ONLY_NO_POSE_MODIFICATION_NO_OPTIMIZER",
+  "measurements": [
+    {
+      "frame": 512,
+      "camera_unchanged_from_single_solve": true,
+      "source_rear_center": [
+        699,
+        1185
+      ],
+      "rear_manual_bound_px": 8,
+      "source_front_contact_interval": [
+        845,
+        1180,
+        897,
+        1185
+      ],
+      "front_interval_status": "read-only manual broad tread region; not a measured axle centre",
+      "reference_expected_horizontal_cap_to_front_ground_baseline_m": 2.743106356169343,
+      "backprojected_central_baseline_m": 2.432589186780365,
+      "bounded_uniform_propagation_min_max_m": [
+        2.020647058788,
+        2.8408380641535813
+      ],
+      "bounded_uniform_quantiles_025_975_not_CI": [
+        2.1423145212592978,
+        2.71924968433018
+      ],
+      "central_baseline_inferred_body_yaw_rad": -0.8557021163378371,
+      "current_single_solve_yaw_rad": -0.5811067173820126,
+      "note": "No pose is changed or fitted. A central tread point is only inference. This checks metric compatibility under camera/ground assumptions."
+    },
+    {
+      "frame": 515,
+      "camera_unchanged_from_single_solve": true,
+      "source_rear_center": [
+        754,
+        1117
+      ],
+      "rear_manual_bound_px": 8,
+      "source_front_contact_interval": [
+        918,
+        1124,
+        969,
+        1135
+      ],
+      "front_interval_status": "read-only manual broad tread region; not a measured axle centre",
+      "reference_expected_horizontal_cap_to_front_ground_baseline_m": 2.743106356169343,
+      "backprojected_central_baseline_m": 2.399922085903793,
+      "bounded_uniform_propagation_min_max_m": [
+        1.6715516449825727,
+        3.143078882270341
+      ],
+      "bounded_uniform_quantiles_025_975_not_CI": [
+        1.9168123100564294,
+        2.9163603092362402
+      ],
+      "central_baseline_inferred_body_yaw_rad": -1.0529993346363509,
+      "current_single_solve_yaw_rad": -0.8064073909070185,
+      "note": "No pose is changed or fitted. A central tread point is only inference. This checks metric compatibility under camera/ground assumptions."
+    }
+  ],
+  "conclusion": "The broad visible front contact must remain an image-region constraint even when no unique contact centre is measured. The single solve excluded it and admitted visibly wrong body yaw. No evidence here authorizes stretching the wheelbase."
+}

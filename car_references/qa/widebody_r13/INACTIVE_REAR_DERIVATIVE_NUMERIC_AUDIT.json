@@ -1,0 +1,271 @@
+{
+  "schema": "V01_R13_INACTIVE_REAR_DERIVATIVE_PURE_AUDIT",
+  "status": "NUMERIC_GEOMETRY_AND_BINDING_PLAN_PASS_NATIVE_PENDING",
+  "module_sha256": "ea77f287171ad559a8a9a251196506182ec95f2390bc1dff8d21bd8fa6afef69",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_author": "M\u00e1rcio Meireles / MMC Works",
+  "license": "CC-BY-4.0",
+  "candidate_pivots_m": {
+    "front_left": [
+      0.7402719259262085,
+      -1.4547739028930664,
+      0.3208164572715759
+    ],
+    "front_right": [
+      -0.7258506417274475,
+      -1.4835588932037354,
+      0.3220483660697937
+    ],
+    "rear_left": [
+      0.8578740310668945,
+      1.2492440938949585,
+      0.32033199071884155
+    ],
+    "rear_right": [
+      -0.860881621837616,
+      1.249243974685669,
+      0.32033199071884155
+    ]
+  },
+  "candidate_cap_centres_m": {
+    "rear_left": [
+      0.9603740310668946,
+      1.2492440938949585,
+      0.32033199071884155
+    ],
+    "rear_right": [
+      -0.963381621837616,
+      1.249243974685669,
+      0.32033199071884155
+    ]
+  },
+  "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+  "source_GLTF_rear_hierarchy": [
+    {
+      "physical_side": "rear_left",
+      "native_steer_node": 42,
+      "native_steer_name": "rear-right-steer",
+      "spin_node": 41,
+      "caliper_node": 29,
+      "caliper_is_spin_sibling": true
+    },
+    {
+      "physical_side": "rear_right",
+      "native_steer_node": 44,
+      "native_steer_name": "rear-left-steer",
+      "spin_node": 43,
+      "caliper_node": 30,
+      "caliper_is_spin_sibling": true
+    }
+  ],
+  "rear_track_m": 1.7187556529045105,
+  "flare_parameters": {
+    "mount_radius_m": 0.47,
+    "opening_radius_m": 0.355,
+    "angular_range_deg": [
+      -15.0,
+      195.0
+    ],
+    "angular_samples": 45,
+    "radial_samples": 8,
+    "sheet_thickness_m": 0.0035,
+    "mount_outset_m": 0.0015,
+    "tire_outer_clearance_m": 0.012,
+    "bolt_head_radius_m": 0.0045,
+    "bolt_head_height_m": 0.0028,
+    "bolts_per_side": 11
+  },
+  "side_reports": [
+    {
+      "physical_side": "rear_left",
+      "mesh": {
+        "vertices": 720,
+        "faces": 718,
+        "edges": 1436,
+        "minimum_triangle_area_m2": 2.652009358304387e-05,
+        "oriented_volume_m3": 0.0010251029250870718,
+        "closed_manifold_oriented": true,
+        "Euler_characteristic": 2
+      },
+      "bolts": 11,
+      "bounds_m": [
+        [
+          0.7649095645341709,
+          0.7792773716966138,
+          0.1986870395206568
+        ],
+        [
+          0.9907543070316315,
+          1.719210816093303,
+          0.7903319907188415
+        ]
+      ],
+      "minimum_triangle_to_tire_cylinder_radial_clearance_m": 0.032580945069865475,
+      "maximum_exact_source_barycentric_error_m": 2.5438405243138006e-16,
+      "outer_sheet_source_plane_distance_range_m": [
+        0.0005729933359852006,
+        0.001476038865139066
+      ],
+      "inner_sheet_source_plane_distance_range_m": [
+        -0.0023935287655395166,
+        -0.0012075763760129347
+      ],
+      "mount_sheet_straddles_source_surface": true,
+      "damper_map": {
+        "source_vertex_count": 1186,
+        "side": 1,
+        "upper_mount_source_m": [
+          0.5741397440433502,
+          1.2472359538078308,
+          0.6957196295261383
+        ],
+        "lower_mount_source_m": [
+          0.5827991962432861,
+          1.2472360134124756,
+          0.3248807340860367
+        ],
+        "lower_mount_derivative_m": [
+          0.7027991962432861,
+          1.2472360134124756,
+          0.3248807340860367
+        ],
+        "linear_root_map": [
+          [
+            0.9525953209631705,
+            5.2188390213116364e-08,
+            -0.32469759788619174
+          ],
+          [
+            -4.8917539786163813e-08,
+            1.0000000000000002,
+            -1.1422725682914778e-09
+          ],
+          [
+            0.30434753013473237,
+            -1.1422725682914765e-09,
+            1.0071068135564434
+          ]
+        ],
+        "translation_root_map": [
+          0.2531153377068342,
+          2.8880204894221606e-08,
+          -0.1796823613216978
+        ],
+        "axial_length_ratio": 1.0581861502613419,
+        "rotation_deg": 17.796119775787588,
+        "upper_mount_preserved": true,
+        "front_dampers_changed": false
+      },
+      "damper_singular_values": [
+        1.0581861502613417,
+        1.0000000000000002,
+        0.9999999999999999
+      ]
+    },
+    {
+      "physical_side": "rear_right",
+      "mesh": {
+        "vertices": 720,
+        "faces": 718,
+        "edges": 1436,
+        "minimum_triangle_area_m2": 2.691549802262998e-05,
+        "oriented_volume_m3": 0.001040807755433119,
+        "closed_manifold_oriented": true,
+        "Euler_characteristic": 2
+      },
+      "bolts": 11,
+      "bounds_m": [
+        [
+          -0.9943684048652649,
+          0.7792772524873243,
+          0.1986870395206568
+        ],
+        [
+          -0.7650934970750416,
+          1.7192106968840135,
+          0.7903319907188415
+        ]
+      ],
+      "minimum_triangle_to_tire_cylinder_radial_clearance_m": 0.032548593223753586,
+      "maximum_exact_source_barycentric_error_m": 2.7194799110210365e-16,
+      "outer_sheet_source_plane_distance_range_m": [
+        0.0006706480973640202,
+        0.001492491799227803
+      ],
+      "inner_sheet_source_plane_distance_range_m": [
+        -0.0024206363041946602,
+        -0.0013558472659921793
+      ],
+      "mount_sheet_straddles_source_surface": true,
+      "damper_map": {
+        "source_vertex_count": 1186,
+        "side": -1,
+        "upper_mount_source_m": [
+          -0.5722890496253967,
+          1.2472359538078308,
+          0.6957196295261383
+        ],
+        "lower_mount_source_m": [
+          -0.5809485018253326,
+          1.2472360134124756,
+          0.3248807340860367
+        ],
+        "lower_mount_derivative_m": [
+          -0.7009485018253326,
+          1.2472360134124756,
+          0.3248807340860367
+        ],
+        "linear_root_map": [
+          [
+            0.9525953209631705,
+            -5.2188390213116364e-08,
+            0.32469759788619174
+          ],
+          [
+            4.8917539786163813e-08,
+            1.0000000000000002,
+            -1.1422725682914778e-09
+          ],
+          [
+            -0.30434753013473237,
+            -1.1422725682914765e-09,
+            1.0071068135564434
+          ]
+        ],
+        "translation_root_map": [
+          -0.2530276061319559,
+          2.8789673534035387e-08,
+          -0.17911910704655953
+        ],
+        "axial_length_ratio": 1.0581861502613419,
+        "rotation_deg": 17.796119775787588,
+        "upper_mount_preserved": true,
+        "front_dampers_changed": false
+      },
+      "damper_singular_values": [
+        1.0581861502613417,
+        1.0000000000000002,
+        0.9999999999999999
+      ]
+    }
+  ],
+  "independent_hub_velocity_correction_max_error_m_per_s": 7.771561172376096e-16,
+  "same_path_rear_rolling_correction_example_yaw_minus0p3_to1p7_m": {
+    "rear_left": -0.24,
+    "rear_right": 0.24
+  },
+  "native_blender_executed_locally": false,
+  "production_hook_installed": false,
+  "reference_pixels_read_by_audit": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "ordinary_road_suspension_kinematics_pass": false,
+  "limits": [
+    "Track +.12m/side is a conditional source-supported hypothesis, not an independently measured physical dimension.",
+    "Root/camera must be jointly recalibrated; standalone activation conflicts with the opposite-side F500 holdout.",
+    "Rear upper/lower damper mount centres are inferred from the licensed source component ends. Unobserved control-arm hardpoints are not reconstructed.",
+    "Surface mounting and clearance are proved against locked source triangles; native importer/guard/shading/save-reopen still require GitHub execution.",
+    "Front track, clean crosscut appearance and dirty/repair widebody applicability remain OPEN.",
+    "Old original-pivot wheel-motion guard is intentionally unchanged and incompatible; widened wheels require the joint pivot-aware rolling path."
+  ]
+}

@@ -1,0 +1,1514 @@
+{
+  "F500_tire_source_boundary_audit": {
+    "limits": [
+      "Only the six upper/left samples are evaluated by this rule. Bottom/contact samples (669,1840) and (692,1845) blend tire and ground shadow and need separate contour semantics.",
+      "The edge witnesses are a read-only measurement audit; no old dataset coordinate has been replaced and no optimizer has consumed these points."
+    ],
+    "method": "Source-only image edge corroboration after manual crop review; no model projection and no geometric optimizer. At each y1700..1834: average original luminance over y-1..y+1; among x580..660 with luminance(x-3)>90 and luminance(x+3)<75 choose strongest negative two-pixel luminance difference. Report point-to-polyline distance, not horizontal displacement.",
+    "points": [
+      {
+        "closest_visible_source_edge": [
+          595.0,
+          1720.0
+        ],
+        "normal_polyline_distance_px": 1.0,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          596,
+          1720
+        ],
+        "outside_old_bound": false,
+        "source_edge_at_same_row": [
+          595,
+          1720
+        ]
+      },
+      {
+        "closest_visible_source_edge": [
+          599.0,
+          1740.0
+        ],
+        "normal_polyline_distance_px": 3.0,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          602,
+          1740
+        ],
+        "outside_old_bound": false,
+        "source_edge_at_same_row": [
+          599,
+          1740
+        ]
+      },
+      {
+        "closest_visible_source_edge": [
+          604.0,
+          1761.0
+        ],
+        "normal_polyline_distance_px": 5.0990195135927845,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          609,
+          1760
+        ],
+        "outside_old_bound": false,
+        "source_edge_at_same_row": [
+          603,
+          1760
+        ]
+      },
+      {
+        "closest_visible_source_edge": [
+          610.0,
+          1781.0
+        ],
+        "normal_polyline_distance_px": 8.06225774829855,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          618,
+          1780
+        ],
+        "outside_old_bound": true,
+        "source_edge_at_same_row": [
+          609,
+          1780
+        ]
+      },
+      {
+        "closest_visible_source_edge": [
+          618.0,
+          1802.0
+        ],
+        "normal_polyline_distance_px": 10.198039027185569,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          628,
+          1800
+        ],
+        "outside_old_bound": true,
+        "source_edge_at_same_row": [
+          616,
+          1800
+        ]
+      },
+      {
+        "closest_visible_source_edge": [
+          631.0,
+          1827.0
+        ],
+        "normal_polyline_distance_px": 13.892443989449804,
+        "old_claimed_bound_px": 7,
+        "old_point": [
+          643,
+          1820
+        ],
+        "outside_old_bound": true,
+        "source_edge_at_same_row": [
+          626,
+          1820
+        ]
+      }
+    ],
+    "source_path": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F500.png",
+    "visible_boundary_polyline": [
+      [
+        592,
+        1700
+      ],
+      [
+        593,
+        1701
+      ],
+      [
+        593,
+        1702
+      ],
+      [
+        593,
+        1703
+      ],
+      [
+        593,
+        1704
+      ],
+      [
+        593,
+        1705
+      ],
+      [
+        593,
+        1706
+      ],
+      [
+        593,
+        1707
+      ],
+      [
+        593,
+        1708
+      ],
+      [
+        593,
+        1709
+      ],
+      [
+        594,
+        1710
+      ],
+      [
+        594,
+        1711
+      ],
+      [
+        594,
+        1712
+      ],
+      [
+        594,
+        1713
+      ],
+      [
+        594,
+        1714
+      ],
+      [
+        594,
+        1715
+      ],
+      [
+        595,
+        1716
+      ],
+      [
+        595,
+        1717
+      ],
+      [
+        595,
+        1718
+      ],
+      [
+        595,
+        1719
+      ],
+      [
+        595,
+        1720
+      ],
+      [
+        595,
+        1721
+      ],
+      [
+        596,
+        1722
+      ],
+      [
+        596,
+        1723
+      ],
+      [
+        596,
+        1724
+      ],
+      [
+        596,
+        1725
+      ],
+      [
+        596,
+        1726
+      ],
+      [
+        596,
+        1727
+      ],
+      [
+        596,
+        1728
+      ],
+      [
+        597,
+        1729
+      ],
+      [
+        597,
+        1730
+      ],
+      [
+        597,
+        1731
+      ],
+      [
+        597,
+        1732
+      ],
+      [
+        598,
+        1733
+      ],
+      [
+        598,
+        1734
+      ],
+      [
+        598,
+        1735
+      ],
+      [
+        598,
+        1736
+      ],
+      [
+        598,
+        1737
+      ],
+      [
+        598,
+        1738
+      ],
+      [
+        598,
+        1739
+      ],
+      [
+        599,
+        1740
+      ],
+      [
+        599,
+        1741
+      ],
+      [
+        599,
+        1742
+      ],
+      [
+        599,
+        1743
+      ],
+      [
+        600,
+        1744
+      ],
+      [
+        600,
+        1745
+      ],
+      [
+        600,
+        1746
+      ],
+      [
+        600,
+        1747
+      ],
+      [
+        601,
+        1748
+      ],
+      [
+        601,
+        1749
+      ],
+      [
+        601,
+        1750
+      ],
+      [
+        601,
+        1751
+      ],
+      [
+        601,
+        1752
+      ],
+      [
+        602,
+        1753
+      ],
+      [
+        602,
+        1754
+      ],
+      [
+        602,
+        1755
+      ],
+      [
+        602,
+        1756
+      ],
+      [
+        603,
+        1757
+      ],
+      [
+        603,
+        1758
+      ],
+      [
+        603,
+        1759
+      ],
+      [
+        603,
+        1760
+      ],
+      [
+        604,
+        1761
+      ],
+      [
+        604,
+        1762
+      ],
+      [
+        604,
+        1763
+      ],
+      [
+        604,
+        1764
+      ],
+      [
+        605,
+        1765
+      ],
+      [
+        605,
+        1766
+      ],
+      [
+        605,
+        1767
+      ],
+      [
+        605,
+        1768
+      ],
+      [
+        606,
+        1769
+      ],
+      [
+        606,
+        1770
+      ],
+      [
+        607,
+        1771
+      ],
+      [
+        607,
+        1772
+      ],
+      [
+        607,
+        1773
+      ],
+      [
+        607,
+        1774
+      ],
+      [
+        608,
+        1775
+      ],
+      [
+        608,
+        1776
+      ],
+      [
+        608,
+        1777
+      ],
+      [
+        609,
+        1778
+      ],
+      [
+        609,
+        1779
+      ],
+      [
+        609,
+        1780
+      ],
+      [
+        610,
+        1781
+      ],
+      [
+        610,
+        1782
+      ],
+      [
+        610,
+        1783
+      ],
+      [
+        610,
+        1784
+      ],
+      [
+        611,
+        1785
+      ],
+      [
+        611,
+        1786
+      ],
+      [
+        612,
+        1787
+      ],
+      [
+        612,
+        1788
+      ],
+      [
+        612,
+        1789
+      ],
+      [
+        612,
+        1790
+      ],
+      [
+        613,
+        1791
+      ],
+      [
+        613,
+        1792
+      ],
+      [
+        614,
+        1793
+      ],
+      [
+        614,
+        1794
+      ],
+      [
+        614,
+        1795
+      ],
+      [
+        614,
+        1796
+      ],
+      [
+        615,
+        1797
+      ],
+      [
+        616,
+        1798
+      ],
+      [
+        616,
+        1799
+      ],
+      [
+        616,
+        1800
+      ],
+      [
+        617,
+        1801
+      ],
+      [
+        618,
+        1802
+      ],
+      [
+        618,
+        1803
+      ],
+      [
+        618,
+        1804
+      ],
+      [
+        619,
+        1805
+      ],
+      [
+        619,
+        1806
+      ],
+      [
+        620,
+        1807
+      ],
+      [
+        620,
+        1808
+      ],
+      [
+        620,
+        1809
+      ],
+      [
+        621,
+        1810
+      ],
+      [
+        621,
+        1811
+      ],
+      [
+        622,
+        1812
+      ],
+      [
+        622,
+        1813
+      ],
+      [
+        623,
+        1814
+      ],
+      [
+        623,
+        1815
+      ],
+      [
+        623,
+        1816
+      ],
+      [
+        624,
+        1817
+      ],
+      [
+        625,
+        1818
+      ],
+      [
+        626,
+        1819
+      ],
+      [
+        626,
+        1820
+      ],
+      [
+        627,
+        1821
+      ],
+      [
+        628,
+        1822
+      ],
+      [
+        628,
+        1823
+      ],
+      [
+        629,
+        1824
+      ],
+      [
+        630,
+        1825
+      ],
+      [
+        630,
+        1826
+      ],
+      [
+        631,
+        1827
+      ],
+      [
+        631,
+        1828
+      ],
+      [
+        632,
+        1829
+      ],
+      [
+        632,
+        1830
+      ],
+      [
+        633,
+        1831
+      ],
+      [
+        634,
+        1832
+      ],
+      [
+        635,
+        1833
+      ],
+      [
+        636,
+        1834
+      ]
+    ]
+  },
+  "limits": [
+    "This audit does not approve any camera, asset derivative, world, physics or motion.",
+    "Native cap geometry and original GLB pivot mapping are verified; a cap-plane typo is not the root cause.",
+    "Corrected contour witnesses and inferred centres must live in a new versioned constraint set, not overwrite the old dataset.",
+    "Source and native quarter boards preserve image coordinates; current camera and pose differ, so they are qualitative shape evidence, not a metric width measurement."
+  ],
+  "method": {
+    "all_source_points_at_native1080x1920": true,
+    "independent_F508_F512_proof": "EGO_F508_F512_SOURCE_ONLY_AUDIT.json",
+    "independent_F508_F512_reviewer_model_blind": true,
+    "lead_reviewer_had_read_residuals": true,
+    "native_receipt_images_are720x1280": true,
+    "no_optimizer_executed_for_this_audit": true,
+    "old_source_data_coordinates_not_modified": true,
+    "source_crops_reviewed_before_native_projection_boards": true,
+    "uncertainties_are_manual_identification_bounds_not_CI": true
+  },
+  "native_cap_mapping": [
+    {
+      "cap_car_local_m": [
+        -0.843381621837616,
+        1.249243974685669,
+        0.32033199071884155
+      ],
+      "crop_ltrb": [
+        449,
+        809,
+        559,
+        959
+      ],
+      "display_scale": 4,
+      "frame": 508,
+      "native_image_dimensions": [
+        720,
+        1280
+      ],
+      "native_image_pixel": [
+        504.66708852162833,
+        884.2420830883818
+      ],
+      "native_per_wheel_pivot": [
+        -0.7408818006515503,
+        1.249244213104248,
+        0.32033199071884155
+      ],
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-010-000508-000511/frame_000508.png",
+      "native_png_sha256": "122777f0cd37e78a9b786882afe5e90fbb90e309f0bbe4ed3bd7df5dcaa8cb68",
+      "native_source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_CAP_IDENTITY_F508.png",
+      "receipt_file": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-receipts-49226258338-1-v01-010-000508-000511/frame_records.json",
+      "receipt_sha256": "e03c7ce39337ffdbd2d67acc839420af83d2f0ab9e1a28b871dbea095a767215",
+      "reference_equivalent_pixel": [
+        757.0006327824424,
+        1326.3631246325726
+      ]
+    },
+    {
+      "cap_car_local_m": [
+        -0.843381621837616,
+        1.249243974685669,
+        0.32033199071884155
+      ],
+      "crop_ltrb": [
+        401,
+        719,
+        511,
+        869
+      ],
+      "display_scale": 4,
+      "frame": 512,
+      "native_image_dimensions": [
+        720,
+        1280
+      ],
+      "native_image_pixel": [
+        456.04925061219,
+        794.016034402369
+      ],
+      "native_per_wheel_pivot": [
+        -0.7408816814422607,
+        1.2492436170578003,
+        0.32033199071884155
+      ],
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-011-000512-000515/frame_000512.png",
+      "native_png_sha256": "aef35e124fb0c5e8a2c81a277f96b6ebbc391dd77a8ca90e5bd6b89796d27f1e",
+      "native_source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_CAP_IDENTITY_F512.png",
+      "receipt_file": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-receipts-49226258338-1-v01-011-000512-000515/frame_records.json",
+      "receipt_sha256": "214dd21c7bb1d9af9436129fd026c6af04c51308294fb0b6caf0666e4b5b8f8a",
+      "reference_equivalent_pixel": [
+        684.073875918285,
+        1191.0240516035533
+      ]
+    },
+    {
+      "cap_car_local_m": [
+        -0.843381621837616,
+        1.249243974685669,
+        0.32033199071884155
+      ],
+      "crop_ltrb": [
+        462,
+        675,
+        572,
+        825
+      ],
+      "display_scale": 4,
+      "frame": 515,
+      "native_image_dimensions": [
+        720,
+        1280
+      ],
+      "native_image_pixel": [
+        517.7833506778145,
+        750.9061963927203
+      ],
+      "native_per_wheel_pivot": [
+        -0.7408818006515503,
+        1.2492443323135376,
+        0.32033199071884155
+      ],
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-011-000512-000515/frame_000515.png",
+      "native_png_sha256": "b15ec51dc478913f19578b3b19b752d5b748e47b8817f6e2e752deaf7a042d57",
+      "native_source_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_CAP_IDENTITY_F515.png",
+      "receipt_file": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-receipts-49226258338-1-v01-011-000512-000515/frame_records.json",
+      "receipt_sha256": "214dd21c7bb1d9af9436129fd026c6af04c51308294fb0b6caf0666e4b5b8f8a",
+      "reference_equivalent_pixel": [
+        776.6750260167217,
+        1126.3592945890805
+      ]
+    }
+  ],
+  "native_roof_winning_vertices_previous_solve": [
+    {
+      "frame": 500,
+      "native_roof_vertex_car_m": [
+        -0.20468629896640778,
+        -0.024419264867901802,
+        1.3484420776367188
+      ],
+      "projected_native_full_roof_min": [
+        930.5396319938153,
+        1110.0065583423552
+      ]
+    },
+    {
+      "frame": 508,
+      "native_roof_vertex_car_m": [
+        0.20468640327453613,
+        -0.024419264867901802,
+        1.3484420776367188
+      ],
+      "projected_native_full_roof_min": [
+        551.5787524288688,
+        1017.0671140098051
+      ]
+    },
+    {
+      "frame": 512,
+      "native_roof_vertex_car_m": [
+        0.2512633502483368,
+        0.15825432538986206,
+        1.3605860471725464
+      ],
+      "projected_native_full_roof_min": [
+        585.8773852524769,
+        973.3350945105778
+      ]
+    },
+    {
+      "frame": 515,
+      "native_roof_vertex_car_m": [
+        0.2512633502483368,
+        0.15825432538986206,
+        1.3605860471725464
+      ],
+      "projected_native_full_roof_min": [
+        696.0934488311887,
+        949.1476860306367
+      ]
+    },
+    {
+      "frame": 518,
+      "native_roof_vertex_car_m": [
+        0.050982508808374405,
+        0.15441322326660156,
+        1.3654065132141113
+      ],
+      "projected_native_full_roof_min": [
+        851.0142281721038,
+        935.9035138852986
+      ]
+    },
+    {
+      "frame": 522,
+      "native_roof_vertex_car_m": [
+        0.050982508808374405,
+        0.15441322326660156,
+        1.3654065132141113
+      ],
+      "projected_native_full_roof_min": [
+        887.4649047696169,
+        925.5806651531215
+      ]
+    }
+  ],
+  "native_window_mapping": [
+    {
+      "frame": 504,
+      "native_pixels": {
+        "window_bottom_minus": [
+          695.2485403396936,
+          852.0743193586823
+        ],
+        "window_bottom_plus": [
+          387.3769669415349,
+          855.1476898008799
+        ],
+        "window_top_minus": [
+          639.5663725890174,
+          764.2894747063418
+        ],
+        "window_top_plus": [
+          402.5497465238928,
+          766.055942276576
+        ]
+      },
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_WINDOW_IDENTITY_F504.png",
+      "source_equivalent_pixels": {
+        "window_bottom_minus": [
+          1042.8728105095404,
+          1278.1114790380234
+        ],
+        "window_bottom_plus": [
+          581.0654504123023,
+          1282.7215347013198
+        ],
+        "window_top_minus": [
+          959.3495588835261,
+          1146.4342120595127
+        ],
+        "window_top_plus": [
+          603.8246197858392,
+          1149.0839134148641
+        ]
+      },
+      "source_pin_car_xyz_m": {
+        "window_bottom_minus": [
+          -0.6078178882598877,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_bottom_plus": [
+          0.6078179478645325,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_top_minus": [
+          -0.5079009532928467,
+          1.0471646785736084,
+          1.2692756652832031
+        ],
+        "window_top_plus": [
+          0.5079011917114258,
+          1.0471646785736084,
+          1.2692756652832031
+        ]
+      }
+    },
+    {
+      "frame": 508,
+      "native_pixels": {
+        "window_bottom_minus": [
+          448.86171100561614,
+          768.6323355134598
+        ],
+        "window_bottom_plus": [
+          233.67098259532384,
+          758.9523847578992
+        ],
+        "window_top_minus": [
+          454.0951761818583,
+          707.2169331937163
+        ],
+        "window_top_plus": [
+          283.6394282482473,
+          701.3781797838012
+        ]
+      },
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_WINDOW_IDENTITY_F508.png",
+      "source_equivalent_pixels": {
+        "window_bottom_minus": [
+          673.2925665084242,
+          1152.9485032701896
+        ],
+        "window_bottom_plus": [
+          350.50647389298575,
+          1138.4285771368486
+        ],
+        "window_top_minus": [
+          681.1427642727874,
+          1060.8253997905745
+        ],
+        "window_top_plus": [
+          425.459142372371,
+          1052.067269675702
+        ]
+      },
+      "source_pin_car_xyz_m": {
+        "window_bottom_minus": [
+          -0.6078178882598877,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_bottom_plus": [
+          0.6078179478645325,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_top_minus": [
+          -0.5079009532928467,
+          1.0471646785736084,
+          1.2692756652832031
+        ],
+        "window_top_plus": [
+          0.5079011917114258,
+          1.0471646785736084,
+          1.2692756652832031
+        ]
+      }
+    },
+    {
+      "frame": 515,
+      "native_pixels": {
+        "window_bottom_minus": [
+          474.2937785177196,
+          676.0939956352813
+        ],
+        "window_bottom_plus": [
+          363.3533658142696,
+          668.7256940408066
+        ],
+        "window_top_minus": [
+          498.11720161408977,
+          642.7020315303781
+        ],
+        "window_top_plus": [
+          406.7813056717633,
+          637.9944627935034
+        ]
+      },
+      "private_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_WINDOW_IDENTITY_F515.png",
+      "source_equivalent_pixels": {
+        "window_bottom_minus": [
+          711.4406677765794,
+          1014.140993452922
+        ],
+        "window_bottom_plus": [
+          545.0300487214043,
+          1003.08854106121
+        ],
+        "window_top_minus": [
+          747.1758024211347,
+          964.0530472955672
+        ],
+        "window_top_plus": [
+          610.171958507645,
+          956.9916941902552
+        ]
+      },
+      "source_pin_car_xyz_m": {
+        "window_bottom_minus": [
+          -0.6078178882598877,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_bottom_plus": [
+          0.6078179478645325,
+          1.6151583194732666,
+          1.0113449096679688
+        ],
+        "window_top_minus": [
+          -0.5079009532928467,
+          1.0471646785736084,
+          1.2692756652832031
+        ],
+        "window_top_plus": [
+          0.5079011917114258,
+          1.0471646785736084,
+          1.2692756652832031
+        ]
+      }
+    }
+  ],
+  "old_data_sha256": {
+    "car_references/qa/V01_R12_S23_METRIC_SOURCE_SUPPLEMENT.json": "536b01507d7272873f74c5ebb101110954fa9f6dd0a678d950cb04a08934be6e",
+    "car_references/qa/V01_R12_S23_VERIFIED_LANDMARK_DATASET.json": "cfb4acacb89a890ff149e2c6c6e12c40577e260cc606fe2f6a66e324923b4ba0"
+  },
+  "original_solve_scalar_outliers_audited": [
+    {
+      "bound": 15.0,
+      "error": [
+        -21.986724403883272,
+        -10.99296934355175
+      ],
+      "frame": 504,
+      "kind": "ego",
+      "name": "window_top_plus",
+      "next_method_action": "Retain as a contour/region witness; explicitly account for corner correspondence ambiguity.",
+      "observed": [
+        538.0,
+        1156.0
+      ],
+      "predicted": [
+        516.0132755961167,
+        1145.0070306564483
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_ROUNDED_UPPER_TRIM_REGION",
+      "source_review": "The old point lies on the visible top trim transition, not on the actor. The source corner is strongly rounded; a unique correspondence to original GLB vertex647 is less secure than the observed contour. Do not move the source point to fit the model."
+    },
+    {
+      "bound": 12.0,
+      "error": [
+        37.16020858328909,
+        -0.10878298162197098
+      ],
+      "frame": 508,
+      "kind": "ego",
+      "name": "window_top_minus",
+      "next_method_action": "Retain visible trim information; avoid treating a rounded curve as a precisely homologous vertex.",
+      "observed": [
+        613.0,
+        1066.0
+      ],
+      "predicted": [
+        650.1602085832891,
+        1065.891217018378
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_ROUNDED_UPPER_TRIM_REGION",
+      "source_review": "The old point lies near the visible upper/right glass-to-trim transition, not a seat, mirror or actor. The native and source corner curves differ visibly. A possible corner-definition shift does not by itself explain the full37px X error."
+    },
+    {
+      "bound": 10.0,
+      "error": [
+        1.4801697407480674,
+        -17.202797801365705
+      ],
+      "frame": 508,
+      "kind": "ego",
+      "name": "window_bottom_plus",
+      "next_method_action": "Retain lower contour constraint with the original identification allowance.",
+      "observed": [
+        303.0,
+        1161.0
+      ],
+      "predicted": [
+        304.48016974074807,
+        1143.7972021986343
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_LOWER_TRIM_CONTOUR",
+      "source_review": "The lower-left trim junction is visible. Bright trim and the outer black-border edge are separated by a few pixels, within the old10px allowance; this is not an actor/smoke point. The17px vertical residual remains material."
+    },
+    {
+      "bound": 12.0,
+      "error": [
+        -43.79986195946003,
+        9.910877128084849
+      ],
+      "frame": 508,
+      "kind": "ego",
+      "name": "rear_right_cap",
+      "next_method_action": "Do not use a tight measured cap constraint. Preserve anisotropic inferred uncertainty and separate feature-class weight.",
+      "observed": [
+        770.0,
+        1332.0
+      ],
+      "predicted": [
+        726.20013804054,
+        1341.9108771280848
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "INFERRED_DARK_EDGE_ON_RIM_CENTRE",
+      "source_review": "Independent model-blind review places a proxy near(774,1320), X\u00b18/Y\u00b118. The old(770,1332) is on the correct rear wheel, but no secure cap centre is visible. The new predictionx726 still lies far left of the visible rim region."
+    },
+    {
+      "bound": 12.0,
+      "error": [
+        -9.234459491596226,
+        18.222587705487058
+      ],
+      "frame": 508,
+      "kind": "ego",
+      "name": "front_right_ground",
+      "next_method_action": "Exclude as a measured point. Retain qualitative contact/occlusion and visible tire region as QA evidence.",
+      "observed": [
+        850.0,
+        1273.0
+      ],
+      "predicted": [
+        840.7655405084038,
+        1291.222587705487
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "SMOKE_OCCLUDED_CONTACT_CENTRE",
+      "source_review": "Smoke obscures the tire/floor contact. The old point is a soft lower-tire witness, not an independently visible ground projection of the axle centre."
+    },
+    {
+      "bound": 9.0,
+      "error": [
+        15.95307177421381,
+        -0.23689011516160008
+      ],
+      "frame": 512,
+      "kind": "ego",
+      "name": "window_top_plus",
+      "next_method_action": "Retain upper contour/region information; do not invent a replacement point.",
+      "observed": [
+        447.0,
+        998.0
+      ],
+      "predicted": [
+        462.9530717742138,
+        997.7631098848384
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_ROUNDED_UPPER_TRIM_REGION",
+      "source_review": "The source outer roof/trim transition is visible, left of the actor head. The old point is not an actor or interior reflection. Source-to-native vertex identity is ambiguous along the rounded transition."
+    },
+    {
+      "bound": 10.0,
+      "error": [
+        -24.573404386520224,
+        9.1385593972459
+      ],
+      "frame": 512,
+      "kind": "ego",
+      "name": "rear_right_cap",
+      "next_method_action": "Retain moderate-precision rim-centre information; it does not support a3px cap-centre claim.",
+      "observed": [
+        700.0,
+        1191.0
+      ],
+      "predicted": [
+        675.4265956134798,
+        1200.138559397246
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "MODERATE_PRECISION_VISIBLE_RIM_CENTRE",
+      "source_review": "Independent source-only reading finds spoke/rim centre near(699,1185)\u00b18. The old(700,1191)\u00b110 remains consistent. No front/rear swap or tire-edge confusion is seen."
+    },
+    {
+      "bound": 12.0,
+      "error": [
+        -17.04954039762879,
+        8.874815160667822
+      ],
+      "frame": 512,
+      "kind": "ego",
+      "name": "front_right_ground",
+      "next_method_action": "Use contact interval semantics, not a tight X centre; preserve old dataset unchanged.",
+      "observed": [
+        879.0,
+        1184.0
+      ],
+      "predicted": [
+        861.9504596023712,
+        1192.8748151606678
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "VISIBLE_TREAD_CONTACT_INTERVAL",
+      "source_review": "A broad nearly horizontal tread contact is visible, approximatelyX845..897/Y1180..1185. The old(879,1184) lies in that interval but is not a uniquely measured axle-foot point."
+    },
+    {
+      "bound": 6.0,
+      "error": [
+        6.28324832763019,
+        2.8916626448835814
+      ],
+      "frame": 515,
+      "kind": "ego",
+      "name": "window_bottom_plus",
+      "next_method_action": "Retain.",
+      "observed": [
+        523.0,
+        1005.0
+      ],
+      "predicted": [
+        529.2832483276302,
+        1007.8916626448836
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_LOWER_TRIM_JUNCTION",
+      "source_review": "The old(523,1005) lies at the visible lower-left trim junction. Its X residual exceeds the6px allowance by only0.283px. There is no semantic reason to reject this observation."
+    },
+    {
+      "bound": 8.0,
+      "error": [
+        -11.931541870367028,
+        4.185062222621127
+      ],
+      "frame": 515,
+      "kind": "ego",
+      "name": "rear_right_cap",
+      "next_method_action": "Retain.",
+      "observed": [
+        754.0,
+        1117.0
+      ],
+      "predicted": [
+        742.068458129633,
+        1121.1850622226211
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "MODERATE_PRECISION_VISIBLE_RIM_CENTRE",
+      "source_review": "Spokes and the small central highlight support the old(754,1117)\u00b18. No actor, mirror or smoke edge is being substituted for the hub."
+    },
+    {
+      "bound": 8.0,
+      "error": [
+        9.948004388683785,
+        -6.315389080788464
+      ],
+      "frame": 518,
+      "kind": "ego",
+      "name": "window_top_minus",
+      "next_method_action": "Retain as contour/region evidence without a fabricated replacement coordinate.",
+      "observed": [
+        861.0,
+        959.0
+      ],
+      "predicted": [
+        870.9480043886838,
+        952.6846109192115
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": false,
+      "semantic_status": "VISIBLE_ROUNDED_UPPER_TRIM_REGION",
+      "source_review": "The old point lies at the upper/right inner trim transition. The actor is inside the window, not at this feature. A curved border does not identify one exact GLB vertex by itself."
+    },
+    {
+      "bound": 10.0,
+      "error": [
+        -11.564685857499171,
+        -3.348982317615082
+      ],
+      "frame": 518,
+      "kind": "ego",
+      "name": "rear_right_cap",
+      "next_method_action": "Exclude tight cap fitting; preserve the observed wheel region.",
+      "observed": [
+        911.0,
+        1077.0
+      ],
+      "predicted": [
+        899.4353141425008,
+        1073.651017682385
+      ],
+      "rescope_from_original_holdout_to_this_diagnostic_constraint": true,
+      "semantic_status": "INFERRED_DARK_RIM_CENTRE",
+      "source_review": "The projected rim is dark and blurred; its narrow centre is only inferred. The old point belongs to the correct rear wheel, but a precise cap centre is not visible."
+    },
+    {
+      "bound": 6,
+      "error": [
+        -9.99344165764478
+      ],
+      "frame": 500,
+      "kind": "ego",
+      "name": "roof_y",
+      "next_method_action": "Retain painted-roof envelope.",
+      "observed": [
+        1120
+      ],
+      "predicted": [
+        1110.0065583423552
+      ],
+      "semantic_status": "VISIBLE_PAINTED_ROOF_ENVELOPE",
+      "source_review": "The source painted roof envelope nearY1120 is visible away from the actor. The candidate native minimum projects atX930.54, also away from the actor; actor occlusion does not explain the10px discrepancy."
+    },
+    {
+      "bound": 6,
+      "error": [
+        9.067114009805096
+      ],
+      "frame": 508,
+      "kind": "ego",
+      "name": "roof_y",
+      "next_method_action": "Retain.",
+      "observed": [
+        1008
+      ],
+      "predicted": [
+        1017.0671140098051
+      ],
+      "semantic_status": "VISIBLE_PAINTED_ROOF_ENVELOPE",
+      "source_review": "Independent source review supportsY1008\u00b16 after excluding the actor head. Candidate native minimumX551.58 is in the unobscured central roof region."
+    },
+    {
+      "bound": 7,
+      "error": [
+        9.335094510577846
+      ],
+      "frame": 512,
+      "kind": "ego",
+      "name": "roof_y",
+      "next_method_action": "Retain.",
+      "observed": [
+        964
+      ],
+      "predicted": [
+        973.3350945105778
+      ],
+      "semantic_status": "VISIBLE_PAINTED_ROOF_ENVELOPE",
+      "source_review": "Independent source review supportsY964\u00b17 after excluding the actor head. Candidate native minimumX585.88 is in the unobscured central/right roof region."
+    }
+  ],
+  "quarter_multiview_evidence": [
+    {
+      "board": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_QUARTER_SOURCE_NATIVE_F500.png",
+      "board_native_display_scale": [
+        1.4987080103359174,
+        1.5
+      ],
+      "frame": 500,
+      "native_crop_box": [
+        333,
+        907,
+        720,
+        1267
+      ],
+      "native_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_QUARTER_FULLRES_F500.png",
+      "native_png": "/workspace/scratch/402d7626200e/evidence/noble_container_canary_49230601521/car-noble-canary-frames-49230601521-1/frame_000500.png",
+      "native_png_sha256": "0d205f74b7bbe9dcb8d42f687649688b3f8bd3b76b0aadd6b80053f3ee4ead3f",
+      "source_crop_box": [
+        500,
+        1360,
+        1080,
+        1900
+      ],
+      "source_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_QUARTER_FULLRES_F500.png",
+      "source_png": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F500.png",
+      "source_png_sha256": "142ceeff805674188e0b1ff3ab316ea0a0211b07f6318e624ebc31c693b5c062"
+    },
+    {
+      "board": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_QUARTER_SOURCE_NATIVE_F508.png",
+      "board_native_display_scale": [
+        1.4989293361884368,
+        1.4967105263157894
+      ],
+      "frame": 508,
+      "native_crop_box": [
+        173,
+        653,
+        640,
+        957
+      ],
+      "native_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_QUARTER_FULLRES_F508.png",
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-010-000508-000511/frame_000508.png",
+      "native_png_sha256": "122777f0cd37e78a9b786882afe5e90fbb90e309f0bbe4ed3bd7df5dcaa8cb68",
+      "source_crop_box": [
+        260,
+        980,
+        960,
+        1435
+      ],
+      "source_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_QUARTER_FULLRES_F508.png",
+      "source_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/private_reference/reference_000508.png",
+      "source_png_sha256": "23ac196bd95e78058d3aa23b2c2fbb86e59a44cdb0d7ad198e9a563a7e1dcef4"
+    },
+    {
+      "board": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_QUARTER_SOURCE_NATIVE_F512.png",
+      "board_native_display_scale": [
+        1.4987714987714988,
+        1.5
+      ],
+      "frame": 512,
+      "native_crop_box": [
+        260,
+        623,
+        667,
+        843
+      ],
+      "native_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_QUARTER_FULLRES_F512.png",
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-011-000512-000515/frame_000512.png",
+      "native_png_sha256": "aef35e124fb0c5e8a2c81a277f96b6ebbc391dd77a8ca90e5bd6b89796d27f1e",
+      "source_crop_box": [
+        390,
+        935,
+        1000,
+        1265
+      ],
+      "source_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_QUARTER_FULLRES_F512.png",
+      "source_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/private_reference/reference_000512.png",
+      "source_png_sha256": "e30a30b25eec17779d7a1ca09643e9b60c075939b5e372c45b0c975f8e5544d6"
+    },
+    {
+      "board": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_QUARTER_SOURCE_NATIVE_F515.png",
+      "board_native_display_scale": [
+        1.5012722646310432,
+        1.5053763440860215
+      ],
+      "frame": 515,
+      "native_crop_box": [
+        300,
+        607,
+        693,
+        793
+      ],
+      "native_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_NATIVE_QUARTER_FULLRES_F515.png",
+      "native_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/car-frames-49226258338-1-v01-011-000512-000515/frame_000515.png",
+      "native_png_sha256": "b15ec51dc478913f19578b3b19b752d5b748e47b8817f6e2e752deaf7a042d57",
+      "source_crop_box": [
+        450,
+        910,
+        1040,
+        1190
+      ],
+      "source_fullres_crop": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_QUARTER_FULLRES_F515.png",
+      "source_png": "/workspace/scratch/402d7626200e/departure_r13_work/joint_camera_review/PRIVATE_SOURCE_F515.png",
+      "source_png_sha256": "251ee83e501cdae1f28472a7ff3b1319f88519f28c0315619aaa4c5485f0cbee"
+    }
+  ],
+  "repo_head_at_audit": "0bc17d83a707c3105be55aa70a478dca16464376",
+  "runtime_source_sha256_at_audit": {
+    "city_facade_refinement.py": "115296fcf92b98aa62de4b3624a4379a0d4f4371a0bccde5b460d58746f602dc",
+    "departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+    "departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+    "departure_trajectory_r13.py": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+    "departure_wheel_motion_r13.py": "8d7d6a33de8edbe6d8c4a12129cd2d15808ea295708d73de0a254290cd9e32be",
+    "location_city.py": "f531cf3159ff6145285c83878008b2604436bc045cfb84962020cea8f5494592",
+    "vehicle.py": "2f016a3e2191d14ba3508e7933c0233835f12e4bba5e23070307fb31dec8b83e"
+  },
+  "schema": "R13_EGO_OUTLIER_SEMANTIC_AUDIT_01",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "status": "READ_ONLY_OLD_DATASETS_PRESERVED_NO_PRODUCTION_ACTIVATION",
+  "widebody_semantics": {
+    "decision": "A fixed, physically explicit derivative asset hypothesis is justified. Do not force every cap residual into camera. Do not independently warp widths per frame.",
+    "not_measured": [
+      "Exact author track width in metres.",
+      "Exact front track offset.",
+      "Complete bolt count, flare section and underside from every angle."
+    ],
+    "observed": [
+      "Bolted add-on rear overfender with a distinct shoulder and opening profile.",
+      "Large front arch extension.",
+      "Source rear tire/arch stance is wider than the smooth stock GLB quarter transition."
+    ],
+    "observed_in_frames": [
+      500,
+      508,
+      512,
+      515
+    ]
+  }
+}

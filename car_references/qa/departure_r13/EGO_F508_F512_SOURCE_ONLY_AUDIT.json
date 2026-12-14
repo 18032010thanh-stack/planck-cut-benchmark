@@ -1,0 +1,135 @@
+{
+  "schema": "EGO_F508_F512_SOURCE_ONLY_LANDMARK_IDENTITY_AUDIT",
+  "status": "READ_ONLY_NO_OPTIMIZER_NO_DATASET_EDIT",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_dimensions": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "method": {
+    "blind_to_predicted_model": true,
+    "predicted_native_geometry_or_residuals_opened": false,
+    "initial_candidate_pixel_annotations_were_known": true,
+    "method_description": "Read exact source frames at original resolution, then source-only crops and coordinate grids. No model image, residual table, projected-model landmark or optimizer was inspected. Report manual semantic identity and uncertainty; the F508 centre is explicitly inferred from a weak projected rim outline.",
+    "no_production_source_changed": true,
+    "no_old_dataset_changed": true
+  },
+  "frames": [
+    {
+      "frame_zero_based": 508,
+      "timestamp_seconds": 21.166666666666668,
+      "source_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/private_reference/reference_000508.png",
+      "source_png_sha256": "23ac196bd95e78058d3aa23b2c2fbb86e59a44cdb0d7ad198e9a563a7e1dcef4",
+      "provided_old_point": [
+        770,
+        1332
+      ],
+      "provided_old_point_semantic_status": "Inside the visible rear-wheel rim region, not body or smoke; not disproved as a cap estimate within the enlarged uncertainty.",
+      "observed_feature_class": "INFERRED_PROJECTED_RIM_CENTRE_NOT_DIRECTLY_VISIBLE_CAP",
+      "manual_centre_proxy_source_pixels": [
+        774,
+        1320
+      ],
+      "manual_uncertainty_axis_px": [
+        8,
+        18
+      ],
+      "uncertainty_is_manual_not_statistical_ci": true,
+      "use_as_tight_cap_constraint": false,
+      "occlusion_and_appearance": "Nearly edge-on, very dark narrow rim; no securely visible cap centre. Smoke mostly affects bottom/contact. Downgrade or exclude tight cap fitting.",
+      "crop": {
+        "path": "/workspace/scratch/402d7626200e/research/street_topology_private/PRIVATE_EGO_REAR_RIM_F508_CROP.png",
+        "sha256": "fa9d249c87e3419c4754272d70a7b91b9a82916db138e7f46c50ad8439bd0aa6",
+        "source_box_ltrb": [
+          680,
+          1200,
+          830,
+          1425
+        ],
+        "origin_xy": [
+          680,
+          1200
+        ],
+        "scale_xy": [
+          1,
+          1
+        ],
+        "grid_display_scale_xy": [
+          3,
+          3
+        ],
+        "grid_path": "/workspace/scratch/402d7626200e/research/street_topology_private/PRIVATE_EGO_REAR_RIM_F508_GRID.png"
+      },
+      "roof_envelope_review": {
+        "provided_y": 1008,
+        "provided_tolerance_px": 6,
+        "validity": "Plausible car roof envelope; exclude the actor head which protrudes above it. Roof surface is irregular/reflected; no tighter single-pixel height claim.",
+        "occlusion": "Actor head overlaps the left roof region. Central/right car roof envelope remains visible."
+      },
+      "rear_window_boundary_review": {
+        "status": "Outer roof/trim-to-glass quadrilateral remains generally visible. Use exterior rounded-corner boundary, not bright reflections or interior actor features.",
+        "occlusion": "Interior people/reflections contaminate the upper glass/roof vicinity. No clear complete occlusion of all four outer frame junctions; top corner selection has rounded-frame ambiguity, bottom boundary lies against trunk/trim.",
+        "new_corner_coordinates_measured": false
+      }
+    },
+    {
+      "frame_zero_based": 512,
+      "timestamp_seconds": 21.333333333333332,
+      "source_png": "/workspace/scratch/402d7626200e/evidence/r13f_motion/private_reference/reference_000512.png",
+      "source_png_sha256": "e30a30b25eec17779d7a1ca09643e9b60c075939b5e372c45b0c975f8e5544d6",
+      "provided_old_point": [
+        700,
+        1191
+      ],
+      "provided_old_point_semantic_status": "Inside the visible rear-wheel rim region, not body or smoke; not disproved as a cap estimate within the enlarged uncertainty.",
+      "observed_feature_class": "VISIBLE_RIM_SPOKES_CENTRE_CAP_DARK_NOT_HIGH_PRECISION",
+      "manual_centre_proxy_source_pixels": [
+        699,
+        1185
+      ],
+      "manual_uncertainty_axis_px": [
+        8,
+        8
+      ],
+      "uncertainty_is_manual_not_statistical_ci": true,
+      "use_as_tight_cap_constraint": false,
+      "occlusion_and_appearance": "Spokes visible enough for a moderate-uncertainty rim centre. Cap is dark; smoke mainly affects lower wheel/contact, not the hub.",
+      "crop": {
+        "path": "/workspace/scratch/402d7626200e/research/street_topology_private/PRIVATE_EGO_REAR_RIM_F512_CROP.png",
+        "sha256": "81a16264ad8516ee5f762d1ddf5ca24de17ef34a0409cbef7130693a168b72d9",
+        "source_box_ltrb": [
+          625,
+          1100,
+          770,
+          1275
+        ],
+        "origin_xy": [
+          625,
+          1100
+        ],
+        "scale_xy": [
+          1,
+          1
+        ],
+        "grid_display_scale_xy": [
+          3,
+          3
+        ],
+        "grid_path": "/workspace/scratch/402d7626200e/research/street_topology_private/PRIVATE_EGO_REAR_RIM_F512_GRID.png"
+      },
+      "roof_envelope_review": {
+        "provided_y": 964,
+        "provided_tolerance_px": 7,
+        "validity": "Plausible car roof envelope within stated tolerance; exclude actor head.",
+        "occlusion": "Actor head protrudes above the left part; central/right roof envelope remains visible."
+      },
+      "rear_window_boundary_review": {
+        "status": "Outer roof/trim-to-glass quadrilateral remains generally visible. Use exterior rounded-corner boundary, not bright reflections or interior actor features.",
+        "occlusion": "Interior people/reflections contaminate the upper glass/roof vicinity. No clear complete occlusion of all four outer frame junctions; top corner selection has rounded-frame ambiguity, bottom boundary lies against trunk/trim.",
+        "new_corner_coordinates_measured": false
+      }
+    }
+  ],
+  "decision": "Retain semantic identity of rear visible rim, downgrade F508 precision substantially. F512 supplied point remains consistent at about8px uncertainty. Do not adjust camera/trajectory to a claimed precise F508 hub."
+}

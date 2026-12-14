@@ -1,0 +1,71 @@
+{
+  "active_camera_trajectory_or_asset_hook_installed": false,
+  "file_count": 10,
+  "files": [
+    {
+      "bytes": 17224,
+      "path": "car_references/qa/departure_r13/diagnose_joint_camera_metric_r13.py",
+      "sha256": "36f26147b7b2c6e1b2f6a0d4330abb8bd1880607e69a76b6e6b02a4a4e7b7346"
+    },
+    {
+      "bytes": 35190,
+      "path": "car_references/qa/departure_r13/JOINT_CAMERA_METRIC_SINGLE_SOLVE.json",
+      "sha256": "663eb312bc484157407ca92470490bd5d3131d79a004f507f5ba34090bf71a14"
+    },
+    {
+      "bytes": 6255,
+      "path": "car_references/qa/departure_r13/EGO_F508_F512_SOURCE_ONLY_AUDIT.json",
+      "sha256": "be32e536c482847a309f3c4c4f689d527ff0ac9b18bc5d56ea3f00eb907fdc5e"
+    },
+    {
+      "bytes": 38638,
+      "path": "car_references/qa/departure_r13/EGO_OUTLIER_SEMANTIC_AUDIT.json",
+      "sha256": "f47df5b65436610f97588ff3d910f13f945b135c777d250cd254a10abda54ba4"
+    },
+    {
+      "bytes": 11546,
+      "path": "car_references/qa/departure_r13/WIDEBODY_FIXED_TRACK_PRE_SOLVE.json",
+      "sha256": "50d1ba552ebc7ec09eae4dbf4a638f756dc364ab1cbbfa39bc8f2bdd2c0c9a4b"
+    },
+    {
+      "bytes": 3866,
+      "path": "car_references/qa/departure_r13/CAMERA_STATIC_IDENTIFIABILITY_PRE_SOLVE.json",
+      "sha256": "bf9353f1fa06397eb4a01ee27998db4288512809d8e90e06f3e6d3bd5d4b0b3d"
+    },
+    {
+      "bytes": 16815,
+      "path": "car_references/qa/departure_r13/diagnose_widebody_camera_metric_r14.py",
+      "sha256": "a52b5d5f489ca236d608784f8795e54070a24b5b912a45edcbf234cabef6deb8"
+    },
+    {
+      "bytes": 43204,
+      "path": "car_references/qa/departure_r13/WIDEBODY_CAMERA_METRIC_SINGLE_SOLVE.json",
+      "sha256": "2882bb5f47978f1fed0ba142c9c1303ae1f2691cced35beb96620b99ec0b8229"
+    },
+    {
+      "bytes": 2484,
+      "path": "car_references/qa/departure_r13/FRONT_REAR_GROUND_METRIC_CHECK_NO_SOLVE.json",
+      "sha256": "6db49d728edabd4e11fa73a80dd26b79e1c2ce97cd98499d59b0aa65f4d12567"
+    },
+    {
+      "bytes": 8517,
+      "path": "car_references/qa/departure_r13/JOINT_CAMERA_WIDEBODY_AUDIT_HANDOFF.md",
+      "sha256": "9e9143df7c62d06756e17b32673ff8094056e9260b056d2814b1a13a406480ef"
+    }
+  ],
+  "motion_pass": false,
+  "native_whole_candidate_blocker": "F508/F512 front-wheel image region is missed by more than100px; the second fit must not be activated as a whole-car candidate.",
+  "next_step_scope": "Use derivative geometry native check independently; any future joint pose/camera fit must preserve visible front-contact regions and full body framing rather than only exact rear-window corner correspondences.",
+  "optimizer_calls": {
+    "first_camera_metric_diagnosis": 1,
+    "fixed_rear_width_joint_diagnosis": 1
+  },
+  "original_asset_preserved": true,
+  "original_measurement_datasets_preserved": true,
+  "pivots_owned_by_other_agent_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+  "private_reference_pixels_excluded": true,
+  "schema": "R14_JOINT_CAMERA_WIDEBODY_READONLY_FROZEN_FILES_01",
+  "shared_runtime_edits_by_this_task": false,
+  "status": "FROZEN_READ_ONLY_HANDOFF_NOT_RUNTIME_ACTIVATION",
+  "visual_pass": false
+}

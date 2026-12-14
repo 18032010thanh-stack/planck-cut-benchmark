@@ -1,0 +1,401 @@
+{
+  "camera_and_body_pose_dependency": "All values condition on the one previous joint solve, which used stock wheel tracks and imperfect source measurements. Camera/body pose/track covariance is not eliminated.",
+  "horizontal_algebra": "camera coordinates c + delta*d, k=(target_x-cx)/f; delta=(k*c_z-c_x)/(d_x-k*d_z). No optimization or image warp.",
+  "native_metric": {
+    "front_track_m": 1.466122567653656,
+    "rear_body_region_abs_x_max_m": 0.8887062072753906,
+    "rear_track_m": 1.4787556529045105,
+    "source_asset_geometry_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e"
+  },
+  "no_production_edits": true,
+  "opposite_side_F500_holdout": [
+    {
+      "additional_rear_track_per_side_m": 0,
+      "rows": [
+        {
+          "horizontal_residual_px": 12.593173134540734,
+          "native_projected_left_x": 607.5931731345407,
+          "source_left_edge_px": [
+            595,
+            1720
+          ]
+        },
+        {
+          "horizontal_residual_px": 10.946732430270117,
+          "native_projected_left_x": 609.9467324302701,
+          "source_left_edge_px": [
+            599,
+            1740
+          ]
+        },
+        {
+          "horizontal_residual_px": 10.254897391018744,
+          "native_projected_left_x": 613.2548973910187,
+          "source_left_edge_px": [
+            603,
+            1760
+          ]
+        },
+        {
+          "horizontal_residual_px": 7.8322489029126245,
+          "native_projected_left_x": 616.8322489029126,
+          "source_left_edge_px": [
+            609,
+            1780
+          ]
+        },
+        {
+          "horizontal_residual_px": 5.584932337790178,
+          "native_projected_left_x": 621.5849323377902,
+          "source_left_edge_px": [
+            616,
+            1800
+          ]
+        },
+        {
+          "horizontal_residual_px": 1.5394978431844493,
+          "native_projected_left_x": 627.5394978431844,
+          "source_left_edge_px": [
+            626,
+            1820
+          ]
+        }
+      ],
+      "same_camera_and_pose_held_fixed": true,
+      "source_footprint_frame": 500
+    },
+    {
+      "additional_rear_track_per_side_m": 0.09,
+      "rows": [
+        {
+          "horizontal_residual_px": -28.07758718412856,
+          "native_projected_left_x": 566.9224128158714,
+          "source_left_edge_px": [
+            595,
+            1720
+          ]
+        },
+        {
+          "horizontal_residual_px": -29.908571660399275,
+          "native_projected_left_x": 569.0914283396007,
+          "source_left_edge_px": [
+            599,
+            1740
+          ]
+        },
+        {
+          "horizontal_residual_px": -30.959910688683294,
+          "native_projected_left_x": 572.0400893113167,
+          "source_left_edge_px": [
+            603,
+            1760
+          ]
+        },
+        {
+          "horizontal_residual_px": -33.80075794804111,
+          "native_projected_left_x": 575.1992420519589,
+          "source_left_edge_px": [
+            609,
+            1780
+          ]
+        },
+        {
+          "horizontal_residual_px": -36.43060608484109,
+          "native_projected_left_x": 579.5693939151589,
+          "source_left_edge_px": [
+            616,
+            1800
+          ]
+        },
+        {
+          "horizontal_residual_px": -40.97323472590472,
+          "native_projected_left_x": 585.0267652740953,
+          "source_left_edge_px": [
+            626,
+            1820
+          ]
+        }
+      ],
+      "same_camera_and_pose_held_fixed": true,
+      "source_footprint_frame": 500
+    },
+    {
+      "additional_rear_track_per_side_m": 0.12,
+      "rows": [
+        {
+          "horizontal_residual_px": -41.672415806685194,
+          "native_projected_left_x": 553.3275841933148,
+          "source_left_edge_px": [
+            595,
+            1720
+          ]
+        },
+        {
+          "horizontal_residual_px": -43.56508688369911,
+          "native_projected_left_x": 555.4349131163009,
+          "source_left_edge_px": [
+            599,
+            1740
+          ]
+        },
+        {
+          "horizontal_residual_px": -44.74098356064951,
+          "native_projected_left_x": 558.2590164393505,
+          "source_left_edge_px": [
+            603,
+            1760
+          ]
+        },
+        {
+          "horizontal_residual_px": -47.72168930118562,
+          "native_projected_left_x": 561.2783106988144,
+          "source_left_edge_px": [
+            609,
+            1780
+          ]
+        },
+        {
+          "horizontal_residual_px": -50.460820018240724,
+          "native_projected_left_x": 565.5391799817593,
+          "source_left_edge_px": [
+            616,
+            1800
+          ]
+        },
+        {
+          "horizontal_residual_px": -55.17440190466334,
+          "native_projected_left_x": 570.8255980953367,
+          "source_left_edge_px": [
+            626,
+            1820
+          ]
+        }
+      ],
+      "same_camera_and_pose_held_fixed": true,
+      "source_footprint_frame": 500
+    },
+    {
+      "additional_rear_track_per_side_m": 0.15,
+      "rows": [
+        {
+          "horizontal_residual_px": -55.2862649847724,
+          "native_projected_left_x": 539.7137350152276,
+          "source_left_edge_px": [
+            595,
+            1720
+          ]
+        },
+        {
+          "horizontal_residual_px": -57.24070896839237,
+          "native_projected_left_x": 541.7592910316076,
+          "source_left_edge_px": [
+            599,
+            1740
+          ]
+        },
+        {
+          "horizontal_residual_px": -58.53883336742308,
+          "native_projected_left_x": 544.4611666325769,
+          "source_left_edge_px": [
+            603,
+            1760
+          ]
+        },
+        {
+          "horizontal_residual_px": -61.615479261612904,
+          "native_projected_left_x": 547.3845207383871,
+          "source_left_edge_px": [
+            609,
+            1780
+          ]
+        },
+        {
+          "horizontal_residual_px": -64.50099087405056,
+          "native_projected_left_x": 551.4990091259494,
+          "source_left_edge_px": [
+            616,
+            1800
+          ]
+        },
+        {
+          "horizontal_residual_px": -69.41202933123236,
+          "native_projected_left_x": 556.5879706687676,
+          "source_left_edge_px": [
+            626,
+            1820
+          ]
+        }
+      ],
+      "same_camera_and_pose_held_fixed": true,
+      "source_footprint_frame": 500
+    }
+  ],
+  "opposite_side_conclusion": "With old camera/body pose held fixed, +.12m shifts F500 left tire42..55px beyond the corrected source edge. The rear-track hypothesis must be calibrated jointly with true pose/camera; it is not a standalone valid edit.",
+  "primary_intersection_per_side_m": [
+    0.0857644261967943,
+    0.1516789124429316
+  ],
+  "rear_rows": [
+    {
+      "baseline_projected_cap_pixel": [
+        675.4265956134798,
+        1200.138559397246
+      ],
+      "cap_plane_0_002m_pixel_shift": [
+        0.3619705915081113,
+        0.029339666979694812
+      ],
+      "cap_plane_to_outer_lip_0_0295m_pixel_shift": [
+        5.344846904918313,
+        0.43322864322863097
+      ],
+      "conditional_additional_track_per_side_m_for_exact_horizontal_point": 0.12959675816972444,
+      "conditional_interval_from_x_bound_m": [
+        0.0857644261967943,
+        0.17327772958640422
+      ],
+      "frame": 512,
+      "manual_x_bound_px": 8,
+      "role": "independent source-only rim centre, moderate precision",
+      "source_pixel": [
+        699,
+        1185
+      ],
+      "with_fixed_plus_0_12m_error_px": [
+        -1.7539089506069558,
+        16.907147080260074
+      ],
+      "with_fixed_plus_0_12m_projected_pixel": [
+        697.246091049393,
+        1201.90714708026
+      ]
+    },
+    {
+      "baseline_projected_cap_pixel": [
+        742.068458129633,
+        1121.1850622226211
+      ],
+      "cap_plane_0_002m_pixel_shift": [
+        0.2613365696162191,
+        0.021528132073854067
+      ],
+      "cap_plane_to_outer_lip_0_0295m_pixel_shift": [
+        3.8586952324003505,
+        0.31786787711234865
+      ],
+      "conditional_additional_track_per_side_m_for_exact_horizontal_point": 0.09100679482560332,
+      "conditional_interval_from_x_bound_m": [
+        0.030056289832283183,
+        0.1516789124429316
+      ],
+      "frame": 515,
+      "manual_x_bound_px": 8,
+      "role": "existing centre visually retained",
+      "source_pixel": [
+        754,
+        1117
+      ],
+      "with_fixed_plus_0_12m_error_px": [
+        3.8183728453261665,
+        5.482493518396268
+      ],
+      "with_fixed_plus_0_12m_projected_pixel": [
+        757.8183728453262,
+        1122.4824935183963
+      ]
+    },
+    {
+      "baseline_projected_cap_pixel": [
+        726.20013804054,
+        1341.9108771280848
+      ],
+      "cap_plane_0_002m_pixel_shift": [
+        0.5524517460210063,
+        0.03600212952051152
+      ],
+      "cap_plane_to_outer_lip_0_0295m_pixel_shift": [
+        8.156364627677021,
+        0.5315332929185388
+      ],
+      "conditional_additional_track_per_side_m_for_exact_horizontal_point": 0.1720360072237666,
+      "conditional_interval_from_x_bound_m": [
+        0.14338502790462265,
+        0.20063039752961384
+      ],
+      "frame": 508,
+      "manual_x_bound_px": 8,
+      "role": "inferred dark rim proxy, not a fitting anchor",
+      "source_pixel": [
+        774,
+        1320
+      ],
+      "with_fixed_plus_0_12m_error_px": [
+        -14.517913818992383,
+        24.079792361450245
+      ],
+      "with_fixed_plus_0_12m_projected_pixel": [
+        759.4820861810076,
+        1344.0797923614502
+      ]
+    },
+    {
+      "baseline_projected_cap_pixel": [
+        899.4353141425008,
+        1073.651017682385
+      ],
+      "cap_plane_0_002m_pixel_shift": [
+        0.23491774158367207,
+        0.011709758736060394
+      ],
+      "cap_plane_to_outer_lip_0_0295m_pixel_shift": [
+        3.4674402430715645,
+        0.17283874944769195
+      ],
+      "conditional_additional_track_per_side_m_for_exact_horizontal_point": 0.09821853033645819,
+      "conditional_interval_from_x_bound_m": [
+        0.01331733813275996,
+        0.18275700786490906
+      ],
+      "frame": 518,
+      "manual_x_bound_px": 10,
+      "role": "inferred dark rim proxy, not a fitting anchor",
+      "source_pixel": [
+        911,
+        1077
+      ],
+      "with_fixed_plus_0_12m_error_px": [
+        2.5724275805375783,
+        -2.6443008130627277
+      ],
+      "with_fixed_plus_0_12m_projected_pixel": [
+        913.5724275805376,
+        1074.3556991869373
+      ]
+    }
+  ],
+  "rear_track_candidate": {
+    "fixed_delta_per_side_m": 0.12,
+    "front_range_role": "PHYSICAL_INFERENCE_ONLY_NOT_MEASURED_NOT_ACTIVATED",
+    "front_track_exploratory_range_per_side_m": [
+      0.06,
+      0.16
+    ],
+    "front_track_status": "UNCHANGED_FOR_THIS_SOLVE; front contact does not independently establish an offset",
+    "left_pivot_m": [
+      0.8578740310668945,
+      1.2492440938949585,
+      0.32033199071884155
+    ],
+    "measurement_status": "INFERRED_FIXED_HYPOTHESIS_AUTHORIZED_FOR_ONE_JOINT_SOLVE",
+    "resulting_track_m": 1.7187556529045105,
+    "right_pivot_m": [
+      -0.860881621837616,
+      1.249243974685669,
+      0.32033199071884155
+    ],
+    "rim_diameter_wheelbase_roof_windows_unchanged": true
+  },
+  "schema": "R13_READONLY_FIXED_WIDTH_CONDITIONAL_ESTIMATE_NO_OPTIMIZER",
+  "source_semantic_audit": "EGO_OUTLIER_SEMANTIC_AUDIT.json",
+  "status": "HYPOTHESIS_ONLY_NOT_MEASURED_WORLD_DIMENSION"
+}

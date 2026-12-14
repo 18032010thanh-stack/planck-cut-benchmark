@@ -1,0 +1,124 @@
+{
+  "status": "TECHNICAL_CLIP_PASS_NOT_MOTION_OR_VISUAL_ACCEPTANCE",
+  "git_sha": "a3659887810811dc433ad6544cf2b2666910b6ab",
+  "plan_id": "0bdb9d28165b82b9a265e52954a3688f80a68105be96b3eded712e5c11a4af30",
+  "request_id": "v01_r13f_joint_cameras_and_causal_departure_motion",
+  "absolute_reference_frames_inclusive": [
+    520,
+    527
+  ],
+  "reference_start_seconds": 21.666666666666668,
+  "fps": 24,
+  "audio": "INTENTIONALLY_SILENT_MOTION_QA",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "job_sources": [
+    {
+      "job_id": "v01-013-000520-000523",
+      "run_id": "49232113702",
+      "run_attempt": 2,
+      "receipt_sha256": "1614108417fadc018285e90d6ba6f7d0c7dce2fce99d31cac4ece6cc412fffa8"
+    },
+    {
+      "job_id": "v01-014-000524-000527",
+      "run_id": "49232113702",
+      "run_attempt": 2,
+      "receipt_sha256": "29320a979219a8a2d5f579aa40b74fcb1ee72fcb58ad56f304db81e01f4691da"
+    }
+  ],
+  "input_png_sha256": {
+    "520": "ace80a2951d10fd5086a14a64c0b07bcaac2af36fb61766083168e6280c69e84",
+    "521": "be17bfec850ab9e05934353255c44f2b01fb103d01c44962082e38e90454805e",
+    "522": "0c23144a2f17e59be1125c27da4450cdf72a6a9c002ef33d637340096fbf101d",
+    "523": "6fb7976d8bd64461aebf0b3f2db52b74c084a8970eef8389a4828074eba54029",
+    "524": "8eda50836bd98d4284e1dd9a0a2713528ec5ab9be0978f3a906d6fbbb9f992eb",
+    "525": "0baabb58a3089a5b6eab967b06cb7e3589c0d7b9dbcdab20eb7d4c0529f373fd",
+    "526": "872f2eb257133fc4e9fed010b812b03447d2a69c58c161db20672d3699d19a47",
+    "527": "be40d96d6e39d5506d84d23ff586f8008ae3ec9aa5ab7c6499d896678ce1e58f"
+  },
+  "outputs": [
+    {
+      "file": "F520_F527_REPLAY_NATIVE_24FPS.mp4",
+      "sha256": "592a8e1efc2a83f75b02a4224451acee1930a35f5375dc4b0c4d6e423f812d56",
+      "bytes": 248814,
+      "frames": 8,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 0.3333333333333333
+    },
+    {
+      "file": "F520_F527_REPLAY_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "ce9cf914778e39c78c009c9c714b90fa8a800ff419e6a9ce483ad2bfb7fda0a2",
+      "bytes": 546818,
+      "frames": 8,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 0.3333333333333333
+    }
+  ],
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "exact_source_replay_proof": {
+    "plans": {
+      "production_plan_fields_equal_except": [
+        "git_sha",
+        "plan_id"
+      ],
+      "identical_source_hash_count": 829,
+      "original_git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+      "replay_git_sha": "a3659887810811dc433ad6544cf2b2666910b6ab",
+      "original_plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+      "replay_plan_id": "0bdb9d28165b82b9a265e52954a3688f80a68105be96b3eded712e5c11a4af30"
+    },
+    "transports": [
+      {
+        "after_receipt_sha256": "c9d32bd09ec6cbd8a53ab55fb9d8fb3497e3dcc903e64a3204c58868f722f3fd",
+        "runtime_receipt_sha256": "c08f1bb077c48da3764948484e3efdad810b251f676b44e06bdb52c06da4d11a",
+        "blender_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+        "original_tree_manifest_sha256": "e462bc323458fb2ee45bbccf0f01200f32b88a437ac67a4ac4c35a017498f0f0",
+        "container_image": "ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+      },
+      {
+        "after_receipt_sha256": "4a68b585cf9722558588f8ea3f4a1793c72f391666352b2573df036ca7f2b40a",
+        "runtime_receipt_sha256": "962d60848d5c1659f5b4753dda301da42c63d4a13cc1061475fecdb700cd1036",
+        "blender_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+        "original_tree_manifest_sha256": "e462bc323458fb2ee45bbccf0f01200f32b88a437ac67a4ac4c35a017498f0f0",
+        "container_image": "ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+      }
+    ]
+  },
+  "review": {
+    "reviewed_all_decoded_frames": [
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527
+    ],
+    "viewed_at_source_fps": 24,
+    "exact_source_timestamp_range_s": [
+      21.666666666666668,
+      21.958333333333332
+    ],
+    "source_and_native_side_by_side": true,
+    "findings": [
+      "Ego leftward turning/progression lags the source late turn.",
+      "Original oncoming vehicle overlaps the ego in projection near526\u2013527 while the source has visibly different separation; image overlap alone does not establish a physical collision.",
+      "Retained straight road/curb and distant van/building arrangement differ from the source intersection.",
+      "The broad grey wake remains; smoke attribution must separate volume shading from underlying road context.",
+      "Reference bolted widebody and native narrow rear remain different; the new widebody helper is not in this F replay."
+    ],
+    "retained_direction": "Keep exact timing/receipts. Refit coherent world/camera/ego/traffic and compare actual continuous motion. Do not activate the rejected metric solve.",
+    "visual_pass": false,
+    "motion_pass": false,
+    "whole_video_qa_round_added": false
+  }
+}
