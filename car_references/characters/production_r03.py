@@ -52,6 +52,7 @@ def inspect_frame_coverage(frame,shot_id):
                          "NATIVE_RETAINED_CASH_ANCHOR_COMPARISON_REQUIRED",
                          "NO_VISIBLE_SURFACE_CONTACT",
                          "NATIVE_GROUNDED_VERTICAL_ART_PLANE",
+                         "NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE",
                          "EXPLICIT_NATIVE_PLANE_CONTACTS"}
             if binding not in supported:
                 issues.append("CONTACT_BINDING_MISSING_OR_UNRESOLVED")
@@ -96,6 +97,15 @@ def _surface_mesh(scene,descriptor):
             raise RuntimeError("Required native surface owner is missing: "+descriptor["owner_root"])
         matches = [obj for obj in owner.children_recursive if obj.type=="MESH"
                    and descriptor["source_part_contains"] in str(obj.get("sourcePart",""))]
+        counts=descriptor.get("topology_counts")
+        if counts is not None:
+            if (not isinstance(counts,(list,tuple)) or len(counts)!=3
+                    or any(isinstance(v,bool) or int(v)!=v or v<=0 for v in counts)):
+                raise ValueError("A native surface topology selector needs vertex, polygon and loop counts")
+            matches=[obj for obj in matches
+                     if (len(obj.data.vertices),len(obj.data.polygons),len(obj.data.loops))==tuple(counts)]
+            if descriptor.get("triangles_only",False):
+                matches=[obj for obj in matches if all(len(p.vertices)==3 for p in obj.data.polygons)]
     else:
         raise ValueError("Contact surface needs an exact mesh name or owned sourcePart selector")
     if len(matches)!=1 or matches[0] is None or matches[0].type!="MESH":
@@ -127,6 +137,12 @@ def _prepare_native_binding(scene,spec):
     placement = spec["measured_placement"]
     if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
         from .grounded_actor_plane_r03 import prepare
+        return prepare(scene,spec,placement)
+    if binding["kind"]=="NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE":
+        from .single_sole_actor_plane_r03 import prepare
+        return prepare(scene,spec,placement)
+    if spec.get("vertical_native_art_plane"):
+        from .vertical_actor_plane_r03 import prepare
         return prepare(scene,spec,placement)
     if spec.get("depth_policy")=="BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF":
         from ..video01.physical_phone import BODY_NAME
@@ -209,6 +225,12 @@ def build_actors(scene,result,frame):
         if binding["kind"]=="NATIVE_GROUNDED_VERTICAL_ART_PLANE":
             from .grounded_actor_plane_r03 import bind
             contacts.append(bind(scene,drawing,spec,binding))
+        elif binding["kind"]=="NATIVE_SINGLE_VISIBLE_SOLE_ART_PLANE":
+            from .single_sole_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
+        elif binding["kind"]=="NATIVE_AIRBORNE_VERTICAL_ART_PLANE":
+            from .vertical_actor_plane_r03 import bind
+            contacts.append(bind(scene,drawing,spec,binding))
         for plane in binding["planes"]:
             data = bind_group_to_contact_plane(drawing,plane["group"],plane["point"],
                                               plane["normal"],plane["clearance_m"])
@@ -229,6 +251,9 @@ def build_actors(scene,result,frame):
                 "cash_behind_hand_camera_depth_m":_depth(scene,point)-_depth(scene,hand),
                 "surface_triangle_verified":False,"contact_pass":False})
         receipt["contact_bindings"] = contacts
+        if spec.get("ground_source_evidence"):
+            receipt["ground_source_observations"] = spec["ground_source_evidence"]
+            receipt["visible_ground_contact_pass"] = False
         receipt["visible_part_scope"] = role["visible_part_scope"]
         receipt["placement_evidence"] = spec["placement_evidence"]
         receipt["native_visibility_quality_pass"] = False

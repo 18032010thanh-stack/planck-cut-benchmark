@@ -1,0 +1,94 @@
+{
+  "schema": "CAR_S08_AG181_NATIVE_PAINT_REVIEW",
+  "run_id": 49333627989,
+  "commit": "fba4ff7b453e4604f2c372abe46a6f7bafd4c513",
+  "plan_id": "150f56723dfad1c5853089a22bd318d20df7f1cd8fa0151e5a404905659af227",
+  "frame": 181,
+  "png_sha256": "7ae09f6d911353332f3cbb8d0998fad9fcf3eba4af63538c1712417ea8f06f4f",
+  "resolution": [
+    720,
+    1280
+  ],
+  "native_reopen_snapshot": {
+    "file": "VIDEO_01_ENV_V01_S08_F000181.blend",
+    "sha256": "eeb3b1d66baa82db076ef0b8b8757f581deed5d8355a52788d676348a52b8954",
+    "bytes": 31804280,
+    "state_sha256": "14c811eb771f4f0b215ead918b9f3f6d606cf17facbc87c8721d01a9f3d98e79"
+  },
+  "native_shader": {
+    "schema": "V01_S08_DIELECTRIC_BASE_CLEARCOAT_R15",
+    "frame": 181,
+    "parameters_before": {
+      "Metallic": 0.36,
+      "Roughness": 0.18,
+      "Specular IOR Level": 0.25,
+      "Coat Weight": 0.12,
+      "Coat Roughness": 0.12
+    },
+    "parameters_after": {
+      "Metallic": 0.0,
+      "Roughness": 0.22,
+      "Specular IOR Level": 0.5,
+      "Coat Weight": 0.65,
+      "Coat Roughness": 0.12
+    },
+    "applied": true,
+    "slots": [
+      {
+        "object": "Object_12",
+        "slot": 0,
+        "source": "V01_R13C_RED_PAINT_IOR025_0",
+        "replacement": "V01 S08 dielectric red with neutral clearcoat"
+      },
+      {
+        "object": "V01_R12_PAINTED_INTAKE_AND_TUNNEL",
+        "slot": 0,
+        "source": "V01_R13C_RED_PAINT_IOR025_0",
+        "replacement": "V01 S08 dielectric red with neutral clearcoat"
+      },
+      {
+        "object": "V01_R12_ATTACHED_LOWER_APRON",
+        "slot": 0,
+        "source": "V01_R13C_RED_PAINT_IOR025_0",
+        "replacement": "V01 S08 dielectric red with neutral clearcoat"
+      },
+      {
+        "object": "V01_R13_FRONT_LEFT_FLARE",
+        "slot": 0,
+        "source": "V01_R13C_RED_PAINT_IOR025_0",
+        "replacement": "V01 S08 dielectric red with neutral clearcoat"
+      },
+      {
+        "object": "V01_R13_FRONT_RIGHT_FLARE",
+        "slot": 0,
+        "source": "V01_R13C_RED_PAINT_IOR025_0",
+        "replacement": "V01 S08 dielectric red with neutral clearcoat"
+      }
+    ],
+    "new_materials": 1,
+    "source_material_graphs_preserved": true,
+    "base_pigment_ior_tint_normals_uv_unchanged": true,
+    "camera_world_lights_road_geometry_and_motion_unchanged": true,
+    "source_rig_or_paint_chemistry_recovered": false,
+    "module_sha256": "b075f59d1c3ca2a129d6574b0dbb9d41687cdc363d361629ee398b322bcce7ce",
+    "visual_pass": false,
+    "motion_pass": false
+  },
+  "review_method": "Actual source/AG ordinary native image at equal540x960, same zero-based181, no alignment or image alteration.",
+  "decision": "CLOSE_S08_FRONT_READABILITY_P1_ADMIT_CONTIGUOUS144187_NATIVE_REVIEW",
+  "findings": [
+    "Current actual front panels remain strongly red and readable; car silhouette is no longer lost to the dark bronze-metal base response.",
+    "Native execution confirms the S08 layer was applied to the inherited final clean-coat materials after those materials existed, including later intake and flare slots.",
+    "No obvious blown-out whole vehicle, missing material, black frame or geometry break is visible in this still."
+  ],
+  "residual_P2": [
+    "Warm gold reflection remains on the upper hood; source has a cooler, broader reflection there.",
+    "Source skyline/palms/cloud layout, roadside detail and lamp appearance differ.",
+    "Licensed body contours, road markings and exposure are not pixel-equivalent."
+  ],
+  "next": "Use all44frames144187, including the full144151dissolve, to inspect actual new-shader stability, lighting, camera/road motion and joins. No further isolated paint still is justified before that sequence.",
+  "whole_environment_pass": false,
+  "motion_pass": false,
+  "actor_pass": false,
+  "complete_video_qa_rounds": 0
+}

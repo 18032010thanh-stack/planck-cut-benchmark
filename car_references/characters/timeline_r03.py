@@ -88,10 +88,10 @@ def resolve_visible_roles(frame, shot_id=None):
         raise ValueError("Actor shot/frame mismatch: "+str(shot_id)+" F"+str(frame))
     shot = next(s for s in _sheet()["shots"] if s["shot_id"]==shot_id)
     number = int(shot_id.rsplit("S",1)[1])
-    if number==9 or (number==17 and frame<=357):
+    if number==9 or (number==10 and frame<=203) or (number==17 and frame<=357):
         return {"frame":frame,"shot_id":shot_id,"roles":[],
                 "intentional_actor_absence":True,
-                "absence_reason":"SOURCE_EMPTY_CAR_ESTABLISHING" if number==9 else "SOURCE_PHONE_HAND_OUTSIDE_FRAME",
+                "absence_reason":"SOURCE_EMPTY_CAR_ESTABLISHING" if number==9 else "SOURCE_OWNER_NOT_YET_IN_FRAME" if number==10 else "SOURCE_PHONE_HAND_OUTSIDE_FRAME",
                 "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
     layers = deepcopy(shot["layers"])
     if number==8:
@@ -120,6 +120,19 @@ def resolve_visible_roles(frame, shot_id=None):
             from .owner_pov_poses_r03 import thumb_state
             role["expression_state"]={"thumb":thumb_state(shot_id,frame)}
             role["source_state_precision"]="HAND_EVERY_FRAME_OBSERVED_NATIVE_PHONE_RELATIVE_PLACEMENT"
+        elif number==8:
+            role["expression_state"]={"face":"weighted_road_gaze_small_smile","hand":"rim_grip_hold"}
+            role["source_state_precision"]="SOURCE_HOLD_FAMILY_WITH_EARLY_PLACEMENT_INFERRED_UNDER_DISSOLVE"
+        elif number==10:
+            from .owner_heart_graduate_r03 import heart_mouth_state
+            role["expression_state"]={"eyes":"source_heart_symbols","mouth":heart_mouth_state(frame)}
+            role["source_state_precision"]="EVERY_FRAME_OBSERVED_ABSENT202203_HELD_POSE_WITH_MOUTH_REPLACEMENTS"
+        elif number==14 and actor=="owner":
+            role["expression_state"]={"eyes":"blink" if frame in (266,267) else "weighted_open","mouth":"grin"}
+            role["source_state_precision"]="FACE_EVERY_FRAME_OBSERVED_EXACT_BLINK266267"
+        elif number==15:
+            role["expression_state"]={"face":"weighted_happy_lids_grin","body":"airborne_folded_arms_and_legs"}
+            role["source_state_precision"]="EVERY_FRAME_OBSERVED_AIRBORNE_HOLD_279290"
         elif number==21 and actor=="buyer":
             role["expression_state"] = {"mouth":"small_open" if frame<=459 else "wide_toothy" if frame<=464 else "closed_smile"}
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED"

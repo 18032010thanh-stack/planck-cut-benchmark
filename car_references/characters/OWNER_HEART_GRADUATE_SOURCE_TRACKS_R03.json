@@ -1,0 +1,605 @@
+{
+  "schema": "CAR_OWNER_HEART_GRADUATE_SOURCE_TRACKS_R03",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "canvas": [
+    540,
+    960
+  ],
+  "method": "Per-frame uniform similarity on manually bounded source figure regions. Only grayscale numeric samples were used; source raster is not stored in production. Independent head registration is retained as disagreement evidence, not an anatomical pass.",
+  "source_frames_visually_inspected": {
+    "S10": [
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217
+    ],
+    "S15": [
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290
+    ]
+  },
+  "intentional_actor_absence": {
+    "S10": [
+      202,
+      203
+    ]
+  },
+  "held_out_incomplete_states": {
+    "S10": {
+      "frames": [
+        204,
+        205,
+        206
+      ],
+      "reason": "Head-only and whole-pose source fits disagree; separate early drawing/placement still required",
+      "numeric_candidates_not_active": [
+        {
+          "frame": 204,
+          "scale": 0.9982228560488795,
+          "rotation_degrees": -0.02472371552777077,
+          "translation_canvas": [
+            44.207113577164215,
+            -1.8277796032567317
+          ],
+          "pivot_canvas": [
+            400.0,
+            330.0
+          ],
+          "normalized_rms": 0.8851664009804662,
+          "source_points": 9478,
+          "nfev": 15,
+          "independent_head_registration_normalized_rms": 0.27273933187897453,
+          "max_body_head_fit_disagreement_canvas": 14.915957171685383,
+          "native_visual_pass": false
+        },
+        {
+          "frame": 205,
+          "scale": 1.0003164621280705,
+          "rotation_degrees": 2.5354988136445187e-05,
+          "translation_canvas": [
+            44.0060870821246,
+            -1.9960216937133153
+          ],
+          "pivot_canvas": [
+            400.0,
+            330.0
+          ],
+          "normalized_rms": 0.9024209604506706,
+          "source_points": 9478,
+          "nfev": 12,
+          "independent_head_registration_normalized_rms": 0.2684124975193195,
+          "max_body_head_fit_disagreement_canvas": 14.995119804783169,
+          "native_visual_pass": false
+        },
+        {
+          "frame": 206,
+          "scale": 0.9984697877029923,
+          "rotation_degrees": -0.027074726263365722,
+          "translation_canvas": [
+            43.70970780414611,
+            -1.3155010477132132
+          ],
+          "pivot_canvas": [
+            400.0,
+            330.0
+          ],
+          "normalized_rms": 0.8889188346999666,
+          "source_points": 9478,
+          "nfev": 15,
+          "independent_head_registration_normalized_rms": 0.27136442896072765,
+          "max_body_head_fit_disagreement_canvas": 14.834436312269293,
+          "native_visual_pass": false
+        }
+      ]
+    }
+  },
+  "expression_exposure": {
+    "S10": [
+      [
+        204,
+        206,
+        "toothy_grin"
+      ],
+      [
+        207,
+        208,
+        "open_grin"
+      ],
+      [
+        209,
+        210,
+        "small_open"
+      ],
+      [
+        211,
+        214,
+        "open_grin"
+      ],
+      [
+        215,
+        216,
+        "closed"
+      ],
+      [
+        217,
+        217,
+        "toothy_grin"
+      ]
+    ],
+    "S15": [
+      [
+        279,
+        290,
+        "weighted_happy_lids_grin_airborne_hold"
+      ]
+    ]
+  },
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "full_video_qa_rounds": 0,
+  "tracks": {
+    "S10": [
+      {
+        "frame": 207,
+        "scale": 0.9991386851563603,
+        "rotation_degrees": -0.07919752321815748,
+        "translation_canvas": [
+          1.5876635525643075,
+          -1.4576063696837824
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.13895924160935635,
+        "source_points": 9478,
+        "nfev": 16,
+        "independent_head_registration_normalized_rms": 0.14633675434584495,
+        "max_body_head_fit_disagreement_canvas": 0.26097200189844816,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 208,
+        "scale": 0.9995686447933484,
+        "rotation_degrees": -0.035891762381082694,
+        "translation_canvas": [
+          0.8241436523434785,
+          -0.7630724140688008
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.1391755317359973,
+        "source_points": 9478,
+        "nfev": 13,
+        "independent_head_registration_normalized_rms": 0.14774862997450453,
+        "max_body_head_fit_disagreement_canvas": 0.232922461235631,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 209,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 9478,
+        "nfev": 1,
+        "independent_head_registration_normalized_rms": 0.0,
+        "max_body_head_fit_disagreement_canvas": 0.0,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 210,
+        "scale": 1.0003940377554885,
+        "rotation_degrees": 0.048139751639624466,
+        "translation_canvas": [
+          -0.8868829433871714,
+          0.8157340712731956
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.08544338620234539,
+        "source_points": 9478,
+        "nfev": 11,
+        "independent_head_registration_normalized_rms": 0.0827353465490995,
+        "max_body_head_fit_disagreement_canvas": 0.4612146169472521,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 211,
+        "scale": 1.0010440884287186,
+        "rotation_degrees": 0.10969410910628952,
+        "translation_canvas": [
+          -1.812911559409198,
+          1.6867260962064872
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.1427861775797939,
+        "source_points": 9478,
+        "nfev": 15,
+        "independent_head_registration_normalized_rms": 0.14847660041648147,
+        "max_body_head_fit_disagreement_canvas": 0.09390565403543658,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 212,
+        "scale": 1.0017304286054227,
+        "rotation_degrees": 0.16659692959137803,
+        "translation_canvas": [
+          -2.7716021728249958,
+          2.6056139506163714
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.1494522732761297,
+        "source_points": 9478,
+        "nfev": 13,
+        "independent_head_registration_normalized_rms": 0.15090541900771662,
+        "max_body_head_fit_disagreement_canvas": 0.6263540436237298,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 213,
+        "scale": 1.0022735053667284,
+        "rotation_degrees": 0.22185045033557574,
+        "translation_canvas": [
+          -3.749147818001115,
+          3.5397738961135707
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.15399281970502185,
+        "source_points": 9478,
+        "nfev": 12,
+        "independent_head_registration_normalized_rms": 0.15629766323881375,
+        "max_body_head_fit_disagreement_canvas": 0.8131942084043948,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 214,
+        "scale": 1.0029384396549292,
+        "rotation_degrees": 0.272220034337,
+        "translation_canvas": [
+          -4.738058675838489,
+          4.458570444006942
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.15895570537588602,
+        "source_points": 9478,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.15562934183987237,
+        "max_body_head_fit_disagreement_canvas": 0.8729555527354016,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 215,
+        "scale": 1.0040759532399157,
+        "rotation_degrees": 0.28797742548371685,
+        "translation_canvas": [
+          -5.616899631472276,
+          5.376056211377634
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.19915677468126997,
+        "source_points": 9478,
+        "nfev": 15,
+        "independent_head_registration_normalized_rms": 0.11273268918580838,
+        "max_body_head_fit_disagreement_canvas": 0.548603330297352,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 216,
+        "scale": 1.0047337048743132,
+        "rotation_degrees": 0.34960947466437375,
+        "translation_canvas": [
+          -6.5721516478958035,
+          6.3074167041755045
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.1989700106876609,
+        "source_points": 9478,
+        "nfev": 19,
+        "independent_head_registration_normalized_rms": 0.11450277651713095,
+        "max_body_head_fit_disagreement_canvas": 0.8265037783354953,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 217,
+        "scale": 1.0056103118116684,
+        "rotation_degrees": 0.3925850517447303,
+        "translation_canvas": [
+          -7.50662944455301,
+          7.237675441450525
+        ],
+        "pivot_canvas": [
+          400.0,
+          330.0
+        ],
+        "normalized_rms": 0.20080383104267904,
+        "source_points": 9478,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.12482456685980692,
+        "max_body_head_fit_disagreement_canvas": 1.058586032780108,
+        "native_visual_pass": false
+      }
+    ],
+    "S15": [
+      {
+        "frame": 279,
+        "scale": 1.0080248353574641,
+        "rotation_degrees": 0.013515619441734945,
+        "translation_canvas": [
+          0.6160616573150547,
+          0.7194838337163783
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.45315354156621956,
+        "source_points": 13173,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.47380193595348025,
+        "max_body_head_fit_disagreement_canvas": 1.00835339022278,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 280,
+        "scale": 1.0071533472224026,
+        "rotation_degrees": 0.05612648806775013,
+        "translation_canvas": [
+          0.5381375387899201,
+          0.593937382365506
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.4266445015160182,
+        "source_points": 13173,
+        "nfev": 15,
+        "independent_head_registration_normalized_rms": 0.46153389567562947,
+        "max_body_head_fit_disagreement_canvas": 1.343849083540896,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 281,
+        "scale": 1.0055467582778292,
+        "rotation_degrees": 0.05201567083015778,
+        "translation_canvas": [
+          0.4823860691717912,
+          0.45624974666735996
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.38198550411434956,
+        "source_points": 13173,
+        "nfev": 12,
+        "independent_head_registration_normalized_rms": 0.42808306460904394,
+        "max_body_head_fit_disagreement_canvas": 0.7067542006252269,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 282,
+        "scale": 1.00419187327635,
+        "rotation_degrees": 0.03895413495081501,
+        "translation_canvas": [
+          0.3753640611111702,
+          0.34655626325551897
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.34298043677340095,
+        "source_points": 13173,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.39263354592305555,
+        "max_body_head_fit_disagreement_canvas": 0.5222221534763698,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 283,
+        "scale": 1.002902922501646,
+        "rotation_degrees": 0.033489989612936026,
+        "translation_canvas": [
+          0.2861560913106828,
+          0.2110023264538747
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.29418736352773683,
+        "source_points": 13173,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.3399700639816844,
+        "max_body_head_fit_disagreement_canvas": 0.5287109075940362,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 284,
+        "scale": 1.0012841688388208,
+        "rotation_degrees": 0.02156299987963954,
+        "translation_canvas": [
+          0.1416208162530895,
+          0.0759362053516828
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.214569111385254,
+        "source_points": 13173,
+        "nfev": 13,
+        "independent_head_registration_normalized_rms": 0.2605889585828926,
+        "max_body_head_fit_disagreement_canvas": 0.776029287812922,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 285,
+        "scale": 1.0,
+        "rotation_degrees": 0.0,
+        "translation_canvas": [
+          0.0,
+          0.0
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.0,
+        "source_points": 13173,
+        "nfev": 1,
+        "independent_head_registration_normalized_rms": 0.0,
+        "max_body_head_fit_disagreement_canvas": 0.0,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 286,
+        "scale": 0.9987681310140626,
+        "rotation_degrees": 0.001172060828313287,
+        "translation_canvas": [
+          -0.18245517297025862,
+          -0.08157084236331973
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.21041460841333798,
+        "source_points": 13173,
+        "nfev": 16,
+        "independent_head_registration_normalized_rms": 0.2590502900084742,
+        "max_body_head_fit_disagreement_canvas": 0.7501424956386609,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 287,
+        "scale": 0.997337681736122,
+        "rotation_degrees": -0.015984654647130486,
+        "translation_canvas": [
+          -0.3406752760432287,
+          -0.1902751629796285
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.2970007875937874,
+        "source_points": 13173,
+        "nfev": 37,
+        "independent_head_registration_normalized_rms": 0.3443327740827967,
+        "max_body_head_fit_disagreement_canvas": 0.7812875876100691,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 288,
+        "scale": 0.995687543215329,
+        "rotation_degrees": 0.005229373360443846,
+        "translation_canvas": [
+          -0.5082785551675472,
+          -0.30380457140547407
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.3500169979232637,
+        "source_points": 13173,
+        "nfev": 13,
+        "independent_head_registration_normalized_rms": 0.3711007514013905,
+        "max_body_head_fit_disagreement_canvas": 1.1665446625347111,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 289,
+        "scale": 0.9941578355459876,
+        "rotation_degrees": -0.01725791536410401,
+        "translation_canvas": [
+          -0.6307666499776896,
+          -0.4100334598350849
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.39941403033374606,
+        "source_points": 13173,
+        "nfev": 14,
+        "independent_head_registration_normalized_rms": 0.38746624399701035,
+        "max_body_head_fit_disagreement_canvas": 0.3856516571072445,
+        "native_visual_pass": false
+      },
+      {
+        "frame": 290,
+        "scale": 0.9921931212051219,
+        "rotation_degrees": -0.0254857163264869,
+        "translation_canvas": [
+          -0.6875567000480566,
+          -0.54311211774675
+        ],
+        "pivot_canvas": [
+          370.0,
+          530.0
+        ],
+        "normalized_rms": 0.44349003115385893,
+        "source_points": 13173,
+        "nfev": 19,
+        "independent_head_registration_normalized_rms": 0.40772299884915014,
+        "max_body_head_fit_disagreement_canvas": 0.5950546212953383,
+        "native_visual_pass": false
+      }
+    ]
+  }
+}

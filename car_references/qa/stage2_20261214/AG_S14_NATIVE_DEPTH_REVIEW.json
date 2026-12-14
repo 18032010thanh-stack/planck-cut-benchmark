@@ -1,0 +1,66 @@
+{
+  "schema": "V01_AG_S14_NATIVE_DEPTH_CANARY_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "run_id": "49333627989",
+  "commit_sha": "fba4ff7b453e4604f2c372abe46a6f7bafd4c513",
+  "frame": 270,
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_png_sha256": "6414540ea98dd654ce08a01f677b7156795179b58b6d4f820eb3c3ac4724bfb1",
+  "native_png_matches_frame_receipt": true,
+  "evidence": {
+    "actual_png": "/workspace/scratch/92a2104432fa/evidence/AG/mixed181270/car-frames-49333627989-1-v01-000-000181-000270/frame_000270.png",
+    "receipt_manifest": "/workspace/scratch/92a2104432fa/evidence/AG/mixed181270/VERIFIED_RECEIPTS.json",
+    "private_source_AB_AG_comparison": "/workspace/scratch/92a2104432fa/evidence/AG/AG_S14_F270_SOURCE_AB_AG_PRIVATE.jpg",
+    "source_frame": 270,
+    "source_timestamp_seconds": 11.25,
+    "comparison_method": "Direct visual inspection of the actual source, prior AB native still and returned AG native still at matched frame/aspect. No reconstructed image used.",
+    "original_source_pixels_in_repo": false
+  },
+  "scope": "S14 environment still only. Actors intentionally absent and excluded from this grade.",
+  "technical": {
+    "depth_helper_sha256": "c0d38ed3267d7bc3d376844e3284410780c1d226b9fad09d2f0727ad8def3c54",
+    "applied": true,
+    "linked_facade_instances": 2,
+    "new_linked_objects_and_controllers": 56,
+    "new_meshes_images_analytic_lights": 0,
+    "new_materials": 1,
+    "maximum_instance_matrix_error": 1.52587890625e-05,
+    "unchanged_limit": 0.0002,
+    "original_arches_car_camera_global_lights_unchanged": true,
+    "fixed_world_all_frames": true,
+    "native_frame_render_seconds": 39.254,
+    "native_frame_total_seconds": 55.973,
+    "snapshot_sha256": "933fb8f5e61682e71448cd6f9c93304e75c395fbb0b7ef716d2227d73dcdbb86"
+  },
+  "visual_findings": [
+    "Additional small facade/neon layers now read immediately behind the roof and between the existing left street and high-rise. Improvement is bounded, not a recovered dense city.",
+    "Lower high-rise glazing reads slightly brighter while existing bright window patches remain distinct.",
+    "No new exploded/sheared arch, perspective jump, car displacement or obvious unsupported geometry is visible in this still.",
+    "Car roof and title placement remain broadly consistent with the source composition; native/source asset and reflection differences remain visible."
+  ],
+  "priority_decision": {
+    "P1_before_continuous": [],
+    "P1_limit": "No new structural, registration, support or motion defect can be demonstrated from this returned still. Adjacent-frame motion remains untested.",
+    "P2_closed_for_this_gate": [
+      {
+        "issue": "Street facades and high-rise still have less density/stepped detail than the source.",
+        "rationale": "Night-neon street identity, source composition and coherent depth are readable. Further city reconstruction would expand scope without addressing a demonstrated structural failure."
+      },
+      {
+        "issue": "Palm distribution and fine sky cloud structure differ.",
+        "rationale": "Background silhouette variation is visible but does not break this shot's car/cabin geometry or source action."
+      },
+      {
+        "issue": "Existing hood reflections and lamp-ring/asset details differ.",
+        "rationale": "These predate the depth helper; no new reflection instability or geometry defect is shown in F270. Do not reopen asset/shader fitting under this depth gate."
+      }
+    ]
+  },
+  "decision": "SCOPED_ENVIRONMENT_STILL_PASS_WITH_DOCUMENTED_P2",
+  "ready_for_continuous_validation": true,
+  "native_still_scope_pass": true,
+  "native_motion_pass": false,
+  "full_environment_gate_pass": false,
+  "next_gate": "Inspect actual continuous S14 including F273/F276; parent independently gates S13/S15 before accepting 247--292. Cabin actors/contact/occlusion require their later native stage.",
+  "full_video_qa_rounds_completed": 0
+}

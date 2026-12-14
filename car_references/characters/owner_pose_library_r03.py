@@ -155,7 +155,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,358,368,374,500,502,622]
+AVAILABLE_CANONICAL_FRAMES = [6,66,73,102,116,136,162,209,273,285,358,368,374,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -182,6 +182,7 @@ def get_pose_spec(shot_id,frame):
         spec = s01_pose_spec(frame)
         spec["drawing_id"] = "owner_s01_driver_profile_"+"_".join(s01_expression_at(frame).values())
         spec["depth_anchor"] = "driver_seat"
+        spec["native_parent_anchor"] = "V01_E46_ROOT"
         spec["contact_binding_status"] = "EXPLICIT_NATIVE_PLANE_CONTACTS"
         spec["native_plane_contacts"] = [
             {"landmark":landmark,"group":group,"clearance_m":.0015,
@@ -206,6 +207,16 @@ def get_pose_spec(shot_id,frame):
         spec["expression"] = "worried_early_upper_lids" if frame<116 else "worried_late_upper_lids"
         spec["depth_policy"] = "BEHIND_REAL_PHONE_CASE_FOR_SOURCE_DOF"
         spec["contact_binding_status"] = "NATIVE_PHONE_PLANE_CANDIDATE_R02"
+    elif shot_id in {"V01_S08","V01_S14"}:
+        from .owner_cabin_r03 import get_pose_spec as cabin_spec
+        spec=cabin_spec(shot_id,frame)
+        if spec is None:
+            return None
+    elif shot_id in {"V01_S10","V01_S15"}:
+        from .owner_heart_graduate_r03 import get_pose_spec as special_spec
+        spec=special_spec(shot_id,frame)
+        if spec is None:
+            return None
     elif shot_id in {"V01_S07","V01_S18"}:
         from .owner_pov_poses_r03 import get_pose_spec as pov_spec
         spec=pov_spec(shot_id,frame)

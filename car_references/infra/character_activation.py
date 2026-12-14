@@ -120,7 +120,7 @@ def verify_frame_actor_record(record, activation, frame):
         raise ValueError('Actor presence flag differs from the actual built actor list')
     if not record.get('actors') and not record.get('intentional_actor_absence'):
         raise ValueError('An empty actor frame needs an observed absence declaration')
-    absent_frames = ({186,187,201,218,233,247,248,262,263,277,278,291,292,333,334}
+    absent_frames = ({186,187,201,202,203,218,233,247,248,262,263,277,278,291,292,333,334}
                      | set(range(188,201)) | set(range(335,358)))
     if record.get('intentional_actor_absence') and (frame not in absent_frames or not record.get('absence_reason')):
         raise ValueError('Actor absence is not in the observed source intervals')

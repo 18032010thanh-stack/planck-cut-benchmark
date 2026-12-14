@@ -113,6 +113,17 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
     drawing.unit = uy
     drawing.root.matrix_world = scene.camera.matrix_world @ Matrix.Translation(
         Vector(((xmin+xmax)/2,(ymin+ymax)/2,-depth_m)))
+    native_parent_name=spec.get("native_parent_anchor")
+    if native_parent_name:
+        parent=scene.objects.get(native_parent_name)
+        if parent is None:
+            raise RuntimeError("Authored actor requires its existing native carrier: "+native_parent_name)
+        # Keep the source-aligned centre-time projection. Native vehicle
+        # shutter keys then move the actor with the cabin, avoiding a static
+        # world card while the car and camera move during the exposure.
+        world=drawing.root.matrix_world.copy()
+        drawing.root.parent=parent
+        drawing.root.matrix_world=world
     drawing.root["actor_content_included"] = True
     drawing.root["actor_id"] = actor_id
     drawing.root["drawing_id"] = drawing_id
@@ -176,6 +187,8 @@ def build_native_pose(scene, frame, actor_id, drawing_id, spec, depth_m,
         "display_palette_calibration":color_receipt,
         "environment_gate_id":activation_id,
         "actor_content_included":True,
+        "native_parent_anchor":native_parent_name,
+        "native_shutter_carrier_attachment":bool(native_parent_name),
         "exclude_from_phone_capture":bool(spec.get("exclude_from_phone_capture",False)),
         "native_visual_pass":False,"native_motion_pass":False,
         "status":"ACTOR_PRODUCTION_CANDIDATE_PENDING_IMAGE_AND_MOTION_QA",

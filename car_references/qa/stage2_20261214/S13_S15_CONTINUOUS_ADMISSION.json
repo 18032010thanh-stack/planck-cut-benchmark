@@ -1,0 +1,34 @@
+{
+  "schema": "CAR_V01_ENVIRONMENT_CONTINUOUS_REVIEW_ADMISSION_V1",
+  "purpose": "Decide whether to use the prepared small contiguous S13/S15 scopes for current native verification, rather than adding more isolated still jobs.",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "evidence_actually_viewed": [
+    {
+      "frame": 258,
+      "run_id": 49232095757,
+      "commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "artifact_id": 16731929387,
+      "archive_sha256": "0253e692a31ddab7116e042588169fb066ad63bcb0d50683c50f3f06bbb671b1",
+      "png_sha256": "795ecdf5febdb9aa19136aab0a7e13e3f1dd192ef3e841172b08abc4b2311a38",
+      "classification": "EARLIER_NATIVE_BASELINE_NOT_CURRENT_COMMIT",
+      "findings": "Night bridge, vehicle, moon and burnout smoke are present with usable vehicle readability. Girder intersections, building masses, moon/cloud treatment, surface finish, vehicle proportions and smoke plume shape differ. No missing road/vehicle, obvious clipping failure or blown-out whole car is visible in this still. Smoke growth, camera continuity and wheel-road behavior still need the entire source-fps shot."
+    },
+    {
+      "frame": 290,
+      "run_id": 49222482007,
+      "commit": "f24bc76649843667c93203403d6eed8040614b2c",
+      "artifact_id": 16721278383,
+      "archive_sha256": "aa7d044c10dd57ca6e28b07e7421a0af7c5f0ee888a51a32aa75994b6307c391",
+      "png_sha256": "98a0b1463839c12efb8422e9e21f0d65594131441f923b38e95e301be87f3662",
+      "classification": "EARLIER_NATIVE_BASELINE_NOT_CURRENT_COMMIT",
+      "findings": "Car, building/palm layout, daylight and tilted composition retain the source scene roles. Source has warmer ground/light, different foliage/cloud detail, broader vehicle contours and different specular reflection. Native hood has a small bright reflection; it does not erase the overall silhouette in this view. Empty graduate position is expected at environment stage. The source figure is airborne; its actor depth and ground shadow require native actor checks and cannot be accepted from a stand guide."
+    }
+  ],
+  "download_checks": "Both ZIP bytes/digests/CRC and PNG hashes matched the recorded native evidence. No source image was published.",
+  "decision": "ADMIT_THE_PREPARED_SHORT_CONTIGUOUS_S13_AND_S15_SCOPES_FOR_CURRENT_ENVIRONMENT_VERIFICATION_AFTER_THE_SEPARATE_AG270_GATE",
+  "reason": "The earlier stills identify visual differences, but do not show a new structural blocker requiring another isolated still before these13-frame and12-frame shots. The planned native sequence supplies missing current-commit and motion evidence. This admission is not a quality pass or permission to skip repairs found in those sequences.",
+  "current_environment_pass": false,
+  "motion_pass": false,
+  "actor_contact_or_airborne_shadow_pass": false,
+  "complete_video_qa_rounds": 0
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "CAR_V01_SCOPED_NATIVE_SEQUENCE_REVIEW_V1",
+  "scope": {
+    "video": "V01",
+    "shot": "S03",
+    "frames": [
+      36,
+      69
+    ],
+    "frame_count": 34,
+    "fps": 24
+  },
+  "source": {
+    "git_sha": "29f6435a464c969b4042f7630fb6db7248093f17",
+    "plan_id": "b0e907c0664d374a85c5e43bd6c8cd3fd67d8b134d552e951f07831bfc866fb1",
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "job_sources": [
+      {
+        "job_id": "v01-002-000036-000052",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "c138d62dce48eac707ee8d1e2757a1c8fd62969cbb78cfd3f97a1ebcacdc4a11"
+      },
+      {
+        "job_id": "v01-003-000053-000069",
+        "run_id": "49329540064",
+        "run_attempt": 1,
+        "receipt_sha256": "4bbe563ad72b6fcea9a291106e1775a41f109d07726fd439db7481b9bbb319c1"
+      }
+    ],
+    "outputs": [
+      {
+        "file": "AF_F0036_F0069_NATIVE_24FPS.mp4",
+        "sha256": "ae1dcf2b72e443b752725bd539d23a24fb02397c94035caae1e8ad08c0bd2344",
+        "bytes": 724133,
+        "frames": 34,
+        "fps": 24,
+        "dimensions": [
+          720,
+          1280
+        ],
+        "duration_seconds": 1.4166666666666667
+      },
+      {
+        "file": "AF_F0036_F0069_NATIVE_24FPS_COMPARISON.mp4",
+        "sha256": "4d34acc6841459c227e747300a6733bf96ecb225b44ffa00e24306ea03adcb39",
+        "bytes": 1734242,
+        "frames": 34,
+        "fps": 24,
+        "dimensions": [
+          1440,
+          1280
+        ],
+        "duration_seconds": 1.4166666666666667
+      }
+    ]
+  },
+  "inspection": "All34source/native pairs inspected in original order across four full-frame chronological boards, with52duplicated in the second board group to check52/53chunk continuity. No time resampling or image alignment.",
+  "environment_camera_continuity": "SCOPED_PASS_WITH_P2: no cut, jump, reversed camera drift or obvious environment flicker in36-69;52/53join coherent.",
+  "vehicle_ground": "SCOPED_VISUAL_CANDIDATE: parked wheel/body remain coherent, no newly visible support break in this sequence. Not an actor-ground proof.",
+  "phone_entry": "Observed at63andlater with coherent progression to69; native prop will require actual matching hand contact.",
+  "residual_P2": [
+    "Ground colour/pattern/marking angle, trees/pole detail, licensed vehicle contour/optics and reflection differ from the source."
+  ],
+  "actors": "Intentionally absent; source facial cadence, step poses, feet and hand binding remain pending.",
+  "audio_reviewed": false,
+  "complete_environment_gate": false,
+  "actor_visual_pass": false,
+  "actor_motion_pass": false,
+  "whole_video_qa_rounds_completed": 0,
+  "status": "COMPLETE_S03_ENVIRONMENT_CONTINUITY_REVIEWED_ACTOR_AND_FINAL_QA_PENDING"
+}
