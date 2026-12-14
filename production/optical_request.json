@@ -1,6 +1,6 @@
 {
   "schema": "dream-house.optical-probe/v1",
-  "id": "dream-house-optical-impact-canary-03",
+  "id": "dream-house-optical-semantic-and-layers-canary-04",
   "authorized": true,
   "scope": "SCOPED_CANARY_NOT_FINAL",
   "project": "dream-house",
@@ -10,91 +10,287 @@
     1080,
     1920
   ],
-  "frame_count": 6,
+  "frame_count": 8,
   "sources": [
     {
-      "id": "s23_reach_v2",
-      "artifact_id": 16702676953,
-      "artifact_name": "native-master-49172218555-s23-reach-recovery-1",
-      "zip_sha256": "e4978d6ba5da8be7f2ff4a697a69ccf13df9fc1e597e53b5cca3b644e6e3b6a1",
-      "run_id": 49172218555,
+      "id": "legacy_native_16686872227",
+      "artifact_id": 16686872227,
+      "artifact_name": "native-07_148-154",
+      "run_id": 49139061968,
       "run_attempt": 1,
-      "source_commit": "1b34fcce6fdeb14ca82b291c2de59013affa1c30",
+      "source_commit": "abb73fcc9a1bf6c9558bfd9f8db3a877369159fe",
+      "zip_sha256": "608f39ae84c8a93327c889d78eaa4a74fed0db6a8e70662ccb9d54a2a1330bff",
+      "receipts": "07_148-154.json",
+      "receipt_format": "legacy-r5-row",
+      "legacy_kind": "nonactor"
+    },
+    {
+      "id": "legacy_native_16686880545",
+      "artifact_id": 16686880545,
+      "artifact_name": "native-07_141-141",
+      "run_id": 49138791500,
+      "run_attempt": 1,
+      "source_commit": "77d27269f1733efc09caf47877ee1da64b65a2f0",
+      "zip_sha256": "3d10809106dc4c5ba7f5918d1c765bf2c54cbc899c6436e27c34a9a4673d74d3",
+      "receipts": "07_141-141.json",
+      "receipt_format": "legacy-r5-row",
+      "legacy_kind": "nonactor"
+    },
+    {
+      "id": "native_16704739201",
+      "artifact_id": 16704739201,
+      "artifact_name": "native-master-49181739770-s04-clean-p3-1",
+      "zip_sha256": "daef42cd9bd37051298bd1a39bc5ad416489c0dc33d635b9a668536a4135b391",
+      "run_id": 49181739770,
+      "run_attempt": 1,
+      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json",
+      "state_track": {
+        "path": "metadata/background_state_track.json",
+        "sha256": "3172074b1e3cb23ec809162b1bfce8be668f5f382a1f71d9dfb498807dc509da"
+      }
+    },
+    {
+      "id": "native_16704814469",
+      "artifact_id": 16704814469,
+      "artifact_name": "native-master-49180798232-s23-matte-r6a-1",
+      "zip_sha256": "9ab9465e975eb52149d26334dec0f2b85c1ad281d3e69afb2915d1536ea9d5e8",
+      "run_id": 49180798232,
+      "run_attempt": 1,
+      "source_commit": "7240e1eb6f7dc6407cfd3add6044374dcce7e078",
       "receipt_format": "native-v1",
       "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16705032589",
+      "artifact_id": 16705032589,
+      "artifact_name": "native-master-49180798232-s23-native-r6a-1",
+      "zip_sha256": "647b9eae1ddc0691b07625d4e387a5c3ec2d5570dca8620986969d12fa7cb68e",
+      "run_id": 49180798232,
+      "run_attempt": 1,
+      "source_commit": "7240e1eb6f7dc6407cfd3add6044374dcce7e078",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16705247434",
+      "artifact_id": 16705247434,
+      "artifact_name": "native-master-49181739770-s08-foreground-p3-1",
+      "zip_sha256": "7fe9695bece4544d200924181b634532c76406ac39dfe655e55ab2feb11a0295",
+      "run_id": 49181739770,
+      "run_attempt": 1,
+      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16705551901",
+      "artifact_id": 16705551901,
+      "artifact_name": "native-master-49181739770-s04-foreground-p3-1",
+      "zip_sha256": "24900822bdd6a770c0936194aece9551fa19bda7b836249920942237727b39c8",
+      "run_id": 49181739770,
+      "run_attempt": 1,
+      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json"
+    },
+    {
+      "id": "native_16706100482",
+      "artifact_id": 16706100482,
+      "artifact_name": "native-master-49181739770-s08-clean-p3-1",
+      "zip_sha256": "b418cf305d25698b5fc0d216f57e1ce5bfc45bb49ad950940d82a70d26580a9b",
+      "run_id": 49181739770,
+      "run_attempt": 1,
+      "source_commit": "17b8897395e197a72b32578e621158d8a34343bc",
+      "receipt_format": "native-v1",
+      "receipts": "metadata/receipts.json",
+      "state_track": {
+        "path": "metadata/background_state_track.json",
+        "sha256": "f74e7597b772a1ccac5d1cccd4c22600403f4d193412e2db461f58ed5d74f9d4"
+      }
     }
   ],
   "frames": [
     {
-      "frame": 582,
-      "recipe": "integrated",
-      "native": {
-        "source": "s23_reach_v2",
-        "scene": "S23",
-        "frame": 582,
-        "pass": "integrated",
-        "png_sha256": "893124cb45d56ef94de646b221d9a1bbda389e899b413c2946bca39445088aa2",
-        "dependency_sha256": "7e3086cfbb7f8cde2223fe4d634765fc802d96a0a3508a10a7957c3a85269965"
+      "frame": 60,
+      "recipe": "layers",
+      "foreground": {
+        "source": "native_16705551901",
+        "scene": "S04",
+        "frame": 60,
+        "pass": "foreground",
+        "png_sha256": "e6feae9efe19abfb7d51ceb62de7e6a6ab339bf288d48e9f25822165295004b3",
+        "dependency_sha256": "0b5400bc533d525d4ab285dd5b15ed5010f45c4567d22536b2a450e1c501c33d"
+      },
+      "background": {
+        "source": "native_16704739201",
+        "scene": "S04",
+        "frame": 60,
+        "pass": "background",
+        "png_sha256": "b997e69df96dabf7b6ab2466cc2af3ca0416f2910565c3e19e419a9c18ad9e9b",
+        "dependency_sha256": "b6636344f60bcb36897b45d95337ab6d5f1df2ac2b71e896da74fd54d0a83a76"
       }
     },
     {
-      "frame": 588,
-      "recipe": "integrated",
-      "native": {
-        "source": "s23_reach_v2",
-        "scene": "S23",
-        "frame": 588,
+      "frame": 141,
+      "recipe": "dissolve",
+      "previous": {
+        "source": "legacy_native_16686880545",
+        "scene": "S07",
+        "frame": 141,
         "pass": "integrated",
-        "png_sha256": "57fe7d15a6531094d0edf74e2f883e61dc56067fe5b9f0eeeaf0f8d04d7ecc5c",
-        "dependency_sha256": "f11534f095b564ac4df18f6a28303d170b77a1bd2a90124dcb833766734a81ae"
+        "png_sha256": "fd5c633522a7184fd0c3ea9222999c30116d8c9c592ff75873082d7c7b9c229f"
+      },
+      "foreground": {
+        "source": "native_16705247434",
+        "scene": "S08",
+        "frame": 141,
+        "pass": "foreground",
+        "png_sha256": "128131d18a02905aa0a7ab9dc747595e89c3403db683e59670d18ed881add2a8",
+        "dependency_sha256": "c973c70ade0193553e539d76e28b195645219a5b040034417b5b18d997dd15d7"
+      },
+      "background": {
+        "source": "native_16706100482",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "background",
+        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
+        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
+      }
+    },
+    {
+      "frame": 151,
+      "recipe": "dissolve",
+      "previous": {
+        "source": "legacy_native_16686872227",
+        "scene": "S07",
+        "frame": 151,
+        "pass": "integrated",
+        "png_sha256": "f3a0c3118c8105b537da986809acd77f63a96b078339b3dfbfce8c62c6ccd4b6"
+      },
+      "foreground": {
+        "source": "native_16705247434",
+        "scene": "S08",
+        "frame": 151,
+        "pass": "foreground",
+        "png_sha256": "9c2ba70419b1722738096cf22bad0ff94a3823a05da30b12b9272805e5d303e4",
+        "dependency_sha256": "41e71f5f9be03bdfad639bf5c72e569b97c536c0fe15eb78d6f1a2fd473930e0"
+      },
+      "background": {
+        "source": "native_16706100482",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "background",
+        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
+        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
+      }
+    },
+    {
+      "frame": 161,
+      "recipe": "dissolve",
+      "previous": {
+        "source": "legacy_native_16686872227",
+        "scene": "S07",
+        "frame": 154,
+        "pass": "integrated",
+        "png_sha256": "9515abf17390996500759a733788d274c36eedfd27dbd0645b83abf4e13a0318"
+      },
+      "foreground": {
+        "source": "native_16705247434",
+        "scene": "S08",
+        "frame": 161,
+        "pass": "foreground",
+        "png_sha256": "334afa43bd551882a6033c3bc49c8f42942b502a83912f37a0a406e5b48525dd",
+        "dependency_sha256": "b418eab5a59b9d650f0e5cc543a4b6c5f2ea1871fce29a2ddf717363d64ca7f9"
+      },
+      "background": {
+        "source": "native_16706100482",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "background",
+        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
+        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
+      }
+    },
+    {
+      "frame": 175,
+      "recipe": "layers",
+      "foreground": {
+        "source": "native_16705247434",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "foreground",
+        "png_sha256": "c71573ee69a392fd536b8bd9e2d7282c7334ffa48c2f748802e0a1bc0e06f514",
+        "dependency_sha256": "ad0fb7f620fc56a35604f7172fcd96b04cf2f16be8158e6bbeb9f04916791553"
+      },
+      "background": {
+        "source": "native_16706100482",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "background",
+        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
+        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
+      }
+    },
+    {
+      "frame": 180,
+      "recipe": "layers",
+      "foreground": {
+        "source": "native_16705247434",
+        "scene": "S08",
+        "frame": 180,
+        "pass": "foreground",
+        "png_sha256": "45247d833b4356c2f6d75def7cbe7d86517229800250771fdacb3fbfb19298ac",
+        "dependency_sha256": "1dda28de302066938507227d5f15b53d959250017211b90a0f717ec8a2de7329"
+      },
+      "background": {
+        "source": "native_16706100482",
+        "scene": "S08",
+        "frame": 175,
+        "pass": "background",
+        "png_sha256": "bbc5113d8f6766132a64bc7ab3228101c91458e5a231f164a71ee059bc349882",
+        "dependency_sha256": "53f2c13609d35540f0630bd2606958fe5d322246409e03a32c1e396f264f7847"
       }
     },
     {
       "frame": 589,
       "recipe": "integrated",
       "native": {
-        "source": "s23_reach_v2",
+        "source": "native_16705032589",
         "scene": "S23",
         "frame": 589,
         "pass": "integrated",
-        "png_sha256": "07227a87253ef40de0a903af7b7da9f5e4851ff8ee3e662558277743782c8a9d",
-        "dependency_sha256": "c636da99eae909f583578bdcfc2421d7a770240f130d1704f9bf90b55282823d"
-      }
-    },
-    {
-      "frame": 590,
-      "recipe": "integrated",
-      "native": {
-        "source": "s23_reach_v2",
+        "png_sha256": "c15375fc8da3bb8be8e5d50743f8ce2b3c02b7e982d3e8b3f93cf2cb715cb594",
+        "dependency_sha256": "746f97132663665e26bdd42fb1c103551e6cf374c771be3561435c5dd1ce8282"
+      },
+      "matte": {
+        "source": "native_16704814469",
         "scene": "S23",
-        "frame": 590,
-        "pass": "integrated",
-        "png_sha256": "187fc67c9613b827af7e4ff8a3a58ee52544016fd526656a69c671f9829c785a",
-        "dependency_sha256": "f7d1a7c37c96a39d2dafbe82f08f949f0a8947980f67d0a18689f37e028c4dac"
+        "frame": 589,
+        "pass": "matte",
+        "png_sha256": "d62a40344dc620c9f09ccd6761c854026e9378879cbde90f68fcc571eaad6047",
+        "dependency_sha256": "a20ecbf0174db525d7d39d8391810437da3de8c5c991954b426d7e77db4ddcf8"
       }
     },
     {
       "frame": 596,
       "recipe": "integrated",
       "native": {
-        "source": "s23_reach_v2",
+        "source": "native_16705032589",
         "scene": "S23",
         "frame": 596,
         "pass": "integrated",
-        "png_sha256": "5f674da9d006246853e169e77baf3b9407b50a69dd2e9e0089d34618b0dedfa2",
-        "dependency_sha256": "fbaeef9b3dfc94d0b2d6231c0424c2597465f0d5b0b92bda460def2022efecac"
-      }
-    },
-    {
-      "frame": 599,
-      "recipe": "integrated",
-      "native": {
-        "source": "s23_reach_v2",
+        "png_sha256": "63d9e532b315cf364af676ae1050e5392213cc0a340568f474fdb3c5fd50f63e",
+        "dependency_sha256": "e26181d39defe59477ed332b32bf10236f70e1120fc3594d6d53b618deb0b842"
+      },
+      "matte": {
+        "source": "native_16704814469",
         "scene": "S23",
-        "frame": 599,
-        "pass": "integrated",
-        "png_sha256": "cecd26912fd4e499e0641078a6cca405ebacf068d2488d7be8b66090c7070b03",
-        "dependency_sha256": "0b7f29d42c74fda955714171868c85074aef4f1acbe41411dd7d271cf278d1c7"
+        "frame": 596,
+        "pass": "matte",
+        "png_sha256": "ed66006b894461d0d3068dbdd1b467d571ca0ce111a4275173b7a985dff77c87",
+        "dependency_sha256": "8e8bc3a4b45907e840f3f307ec8bf769177095c6d4d1d8196db9dd542ff9b471"
       }
     }
   ],
@@ -179,16 +375,16 @@
     ],
     [
       367,
-      376,
+      375,
       "BRO!"
     ],
     [
-      377,
-      390,
+      376,
+      384,
       "You said"
     ],
     [
-      391,
+      385,
       413,
       "you got a new house!"
     ],
@@ -251,63 +447,667 @@
             589,
             591
           ],
+          "burst": "gray",
+          "threshold_operation": "LESS_THAN",
           "scale": [
             1.0,
             1.0
           ],
-          "burst": "gray",
-          "threshold_operation": "LESS_THAN"
+          "polygons": [
+            [
+              [
+                -157,
+                -3
+              ],
+              [
+                -35.69749620626072,
+                -9.730815207576427
+              ],
+              [
+                -147,
+                -79
+              ],
+              [
+                -27.309182262196487,
+                -21.890832879772574
+              ],
+              [
+                -83,
+                -90
+              ],
+              [
+                -12.631036869231366,
+                -29.40164804238225
+              ],
+              [
+                -6,
+                -90
+              ],
+              [
+                7.613859156216677,
+                -32.10964261322903
+              ],
+              [
+                53,
+                -90
+              ],
+              [
+                26.893518433590373,
+                -26.846576434661756
+              ],
+              [
+                104,
+                -61
+              ],
+              [
+                39.05094583616295,
+                -15.460389041064559
+              ],
+              [
+                154,
+                -35
+              ],
+              [
+                34.957755757454834,
+                1.7191022081692608
+              ],
+              [
+                93,
+                31
+              ],
+              [
+                26.67090283751986,
+                17.68227762002323
+              ],
+              [
+                66,
+                75
+              ],
+              [
+                13.191104171086977,
+                28.05342707669655
+              ],
+              [
+                20,
+                126
+              ],
+              [
+                -2.053756382787185,
+                33.937915149875664
+              ],
+              [
+                -24,
+                84
+              ],
+              [
+                -17.628356399034715,
+                27.896972069896947
+              ],
+              [
+                -134,
+                118
+              ],
+              [
+                -36.53199301133162,
+                13.653332436442668
+              ]
+            ]
+          ],
+          "preserve_actor": true,
+          "preserve_regions": [
+            [
+              190,
+              429,
+              305,
+              495
+            ],
+            [
+              374,
+              483,
+              422,
+              540
+            ],
+            [
+              132,
+              637,
+              269,
+              696
+            ],
+            [
+              316,
+              679,
+              388,
+              725
+            ],
+            [
+              375,
+              660,
+              413,
+              704
+            ]
+          ]
         },
         {
           "frames": [
             592,
             593
           ],
-          "scale": [
-            4.15,
-            4.15
-          ],
           "burst": "black",
-          "threshold_operation": "GREATER_THAN"
+          "threshold_operation": "GREATER_THAN",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "polygons": [
+            [
+              [
+                -54,
+                -34
+              ],
+              [
+                -20,
+                -59
+              ],
+              [
+                1,
+                -32
+              ],
+              [
+                36,
+                -52
+              ],
+              [
+                26,
+                -12
+              ],
+              [
+                78,
+                -25
+              ],
+              [
+                39,
+                14
+              ],
+              [
+                70,
+                67
+              ],
+              [
+                66,
+                119
+              ],
+              [
+                22,
+                119
+              ],
+              [
+                3,
+                59
+              ],
+              [
+                -41,
+                41
+              ],
+              [
+                -65,
+                12
+              ]
+            ],
+            [
+              [
+                -316,
+                -5
+              ],
+              [
+                -36,
+                -14
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                -55,
+                21
+              ],
+              [
+                -316,
+                17
+              ]
+            ],
+            [
+              [
+                -356,
+                -153
+              ],
+              [
+                -35,
+                -25
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                -72,
+                -27
+              ]
+            ],
+            [
+              [
+                -36,
+                41
+              ],
+              [
+                7,
+                41
+              ],
+              [
+                -211,
+                231
+              ],
+              [
+                -234,
+                226
+              ]
+            ],
+            [
+              [
+                23,
+                86
+              ],
+              [
+                65,
+                86
+              ],
+              [
+                122,
+                526
+              ],
+              [
+                53,
+                519
+              ]
+            ]
+          ],
+          "preserve_actor": true,
+          "preserve_regions": [
+            [
+              192,
+              435,
+              312,
+              508
+            ],
+            [
+              364,
+              506,
+              399,
+              552
+            ],
+            [
+              172,
+              651,
+              268,
+              702
+            ],
+            [
+              302,
+              680,
+              391,
+              727
+            ]
+          ]
         },
         {
           "frames": [
             594,
             594
           ],
-          "scale": [
-            6.5,
-            7.2
-          ],
           "burst": "black",
-          "threshold_operation": "GREATER_THAN"
+          "threshold_operation": "GREATER_THAN",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "polygons": [
+            [
+              [
+                -79,
+                -74
+              ],
+              [
+                9,
+                -69
+              ],
+              [
+                92,
+                -46
+              ],
+              [
+                154,
+                1
+              ],
+              [
+                122,
+                66
+              ],
+              [
+                97,
+                156
+              ],
+              [
+                67,
+                116
+              ],
+              [
+                24,
+                136
+              ],
+              [
+                -41,
+                116
+              ],
+              [
+                -72,
+                76
+              ],
+              [
+                -126,
+                16
+              ],
+              [
+                -111,
+                -27
+              ]
+            ],
+            [
+              [
+                -376,
+                -20
+              ],
+              [
+                0,
+                -12
+              ],
+              [
+                0,
+                47
+              ],
+              [
+                -376,
+                38
+              ]
+            ],
+            [
+              [
+                -376,
+                -210
+              ],
+              [
+                0,
+                -32
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                -376,
+                -105
+              ]
+            ],
+            [
+              [
+                -34,
+                4
+              ],
+              [
+                24,
+                76
+              ],
+              [
+                -376,
+                476
+              ],
+              [
+                -376,
+                228
+              ]
+            ],
+            [
+              [
+                -41,
+                116
+              ],
+              [
+                67,
+                116
+              ],
+              [
+                132,
+                439
+              ],
+              [
+                -32,
+                521
+              ]
+            ],
+            [
+              [
+                23,
+                86
+              ],
+              [
+                65,
+                86
+              ],
+              [
+                122,
+                526
+              ],
+              [
+                53,
+                519
+              ]
+            ],
+            [
+              [
+                97,
+                156
+              ],
+              [
+                129,
+                92
+              ],
+              [
+                374,
+                396
+              ],
+              [
+                374,
+                550
+              ]
+            ]
+          ],
+          "preserve_actor": true,
+          "preserve_regions": [
+            [
+              270,
+              436,
+              307,
+              469
+            ],
+            [
+              364,
+              506,
+              399,
+              552
+            ],
+            [
+              172,
+              654,
+              244,
+              700
+            ],
+            [
+              362,
+              683,
+              391,
+              720
+            ]
+          ]
         },
         {
           "frames": [
             595,
             596
           ],
-          "scale": [
-            6.5,
-            7.2
-          ],
           "burst": "gray",
-          "threshold_operation": "LESS_THAN"
+          "threshold_operation": "LESS_THAN",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "polygons": [
+            [
+              [
+                -376,
+                -534
+              ],
+              [
+                364,
+                -534
+              ],
+              [
+                364,
+                228
+              ],
+              [
+                130,
+                120
+              ],
+              [
+                364,
+                440
+              ],
+              [
+                326,
+                766
+              ],
+              [
+                25,
+                162
+              ],
+              [
+                -88,
+                506
+              ],
+              [
+                -286,
+                490
+              ],
+              [
+                -72,
+                98
+              ],
+              [
+                -376,
+                227
+              ],
+              [
+                -376,
+                145
+              ],
+              [
+                -106,
+                43
+              ],
+              [
+                -376,
+                -64
+              ]
+            ]
+          ],
+          "preserve_actor": true,
+          "preserve_regions": [
+            [
+              253,
+              436,
+              307,
+              486
+            ],
+            [
+              234,
+              474,
+              249,
+              492
+            ],
+            [
+              364,
+              489,
+              415,
+              552
+            ],
+            [
+              309,
+              666,
+              367,
+              729
+            ]
+          ]
         },
         {
           "frames": [
             597,
             597
           ],
-          "scale": [
-            11.0,
-            12.0
-          ],
           "burst": "gray",
-          "threshold_operation": "LESS_THAN"
+          "threshold_operation": "LESS_THAN",
+          "scale": [
+            1.0,
+            1.0
+          ],
+          "polygons": [
+            [
+              [
+                -376,
+                -534
+              ],
+              [
+                364,
+                -534
+              ],
+              [
+                364,
+                664
+              ],
+              [
+                150,
+                369
+              ],
+              [
+                173,
+                666
+              ],
+              [
+                -316,
+                666
+              ],
+              [
+                -151,
+                208
+              ],
+              [
+                -376,
+                385
+              ]
+            ]
+          ],
+          "preserve_actor": false
         }
       ],
-      "evidence_status": "CANDIDATE_REQUIRES_VISUAL_QA"
+      "evidence_status": "CANDIDATE_REQUIRES_VISUAL_QA",
+      "semantic_matte": true
     },
     "s07_color_ramp": {
       "scene": "S07",
