@@ -1,0 +1,51 @@
+{
+  "schema": "V01_R12_CURRENCY_FX_FROZEN_FILES",
+  "revision": "R01",
+  "status": "FROZEN_NUMERIC_CANDIDATE_PENDING_GITHUB_NATIVE_API_COLOR_ALPHA_MOTION",
+  "files": [
+    {
+      "path": "video01/currency_optical_layer.py",
+      "sha256": "d0bbe731c5d9b27ffbdec551f34cb1e12de16abf41228972b8773ef1a8a5202f",
+      "bytes": 41175
+    },
+    {
+      "path": "qa/probes/audit_currency_optical_layer.py",
+      "sha256": "dcf91dc1532be3e0e61f8f3e510187185e2a4e0406348a800d364b4a144e0bf4",
+      "bytes": 9214
+    },
+    {
+      "path": "qa/V01_R12_CURRENCY_FX_SOURCE_INPUT.json",
+      "sha256": "8faa410c15da77a6bbe2e4c3835647ea424eed01421612f167022662b550fd2c",
+      "bytes": 16529
+    },
+    {
+      "path": "qa/V01_R12_CURRENCY_FX_NUMERIC_AUDIT.json",
+      "sha256": "396b18d9cbe0644e8a60b6768a6bebcd06de3561125eb16212f5a959dfecb4be",
+      "bytes": 458901
+    },
+    {
+      "path": "qa/V01_R12_CURRENCY_FX_INTEGRATION.md",
+      "sha256": "501ab54572c2936112c78d808b917346b3418bc054acc5b150e36fe9bff9964e",
+      "bytes": 14998
+    }
+  ],
+  "API": [
+    "make_currency_camera(frame, main_camera)",
+    "declare_currency_layer(frame, camera, note_objects)",
+    "render_currency_capture(scene, frame, output, *, plan_id, git_sha, shot, title_visible=True)",
+    "install_currency_composite(scene, frame, capture)"
+  ],
+  "main_capture_and_mask_source": "Same GitHub native Cycles FX render; EXR32premultipliedscene-linear RGBA +accurate16CryptomatteRAW8notes-only mask",
+  "source_optics": {
+    "383_392_lens_mm": 41,
+    "393_402_lens_mm": 24,
+    "401_402_clear_no_render": true
+  },
+  "source_core_currency_and_shared_infra_edited": false,
+  "numeric_probe_frames": 20,
+  "Blender_run_locally": false,
+  "native_API_verified_locally": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "independent_new_helper_code_review": "Not completed: available audit agent reassigned by root after architecture review; root integration/native review remains mandatory."
+}

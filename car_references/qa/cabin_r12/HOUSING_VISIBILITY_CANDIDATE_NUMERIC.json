@@ -1,0 +1,2387 @@
+{
+  "schema": "V01_R12_CABIN_HOUSING_VISIBILITY_PURE_AUDIT_01",
+  "processor_sha256": "d1d0d5c856b6e180d4135da9f45e51698c1779095f528d6236a1958d6117884e",
+  "candidate_module_sha256": "1914dadfb6d629fd34d633765314b4f94296a5499b88656d707f14d4409cb1db",
+  "evidence_locks_sha256": "19bea0ad1a9d3056858dde067141b330be45cda9ab3a34f2754748a3e77f3f2d",
+  "geometry_sha256": "d1d2491c22a2e8aeb728d37d4c19510453f1fb14c64f375217f457378f723bbe",
+  "source_geometry": {
+    "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "driver_window_removed_vertices": 29,
+    "roof_vertices": 145,
+    "roof_triangles": 176,
+    "trim_source_triangles": 150,
+    "original_header_excluded_because_native_hide_render_true": true
+  },
+  "baseline_dependencies": {
+    "car_references/video01/cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
+    "car_references/video01/cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8",
+    "car_references/video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1"
+  },
+  "closed_meshes": {
+    "HOUSING": {
+      "vertices": 1154,
+      "polygons": 1216,
+      "triangles": 2304,
+      "edge_incidence_counts": {
+        "2": 2368
+      },
+      "mismatched_directed_edges": 0,
+      "minimum_triangle_area_m2": 3.32167691362974e-08,
+      "signed_closed_volume_m3": 0.000535474302036751,
+      "bounds_car_m": [
+        [
+          0.02677311517866765,
+          -0.3329264713096237,
+          1.1990224171657515
+        ],
+        [
+          0.23774357342910318,
+          -0.1724756718913454,
+          1.269981519758733
+        ]
+      ]
+    },
+    "RIM": {
+      "vertices": 512,
+      "polygons": 512,
+      "triangles": 1024,
+      "edge_incidence_counts": {
+        "2": 1024
+      },
+      "mismatched_directed_edges": 0,
+      "minimum_triangle_area_m2": 1.1011343155778213e-06,
+      "signed_closed_volume_m3": 2.9405584503806842e-06,
+      "bounds_car_m": [
+        [
+          0.06793691728518052,
+          -0.2917778919079402,
+          1.203021574657003
+        ],
+        [
+          0.2248430925326796,
+          -0.1762945437230457,
+          1.2585133710055438
+        ]
+      ]
+    },
+    "SUPPORT": {
+      "vertices": 120,
+      "polygons": 110,
+      "triangles": 236,
+      "edge_incidence_counts": {
+        "2": 228
+      },
+      "mismatched_directed_edges": 0,
+      "minimum_triangle_area_m2": 5.425971146730092e-06,
+      "signed_closed_volume_m3": 4.6637202515508284e-05,
+      "bounds_car_m": [
+        [
+          0.05579755733414145,
+          -0.33639534527885556,
+          1.2092393338645382
+        ],
+        [
+          0.18882522608121827,
+          -0.24091989961910804,
+          1.276641826369314
+        ]
+      ]
+    }
+  },
+  "maximum_original_ellipsoid_normalized_radius": 1.0000000000000033,
+  "original_rear_seam_geometry_bit_identical": true,
+  "same_fixed_geometry_for_frames": [
+    [
+      393,
+      422
+    ],
+    [
+      456,
+      474
+    ]
+  ],
+  "off_scope_no_ops_checked_without_bpy": [
+    392,
+    423,
+    455,
+    475
+  ],
+  "actual_camera_cases": [
+    {
+      "frame": 410,
+      "checkpoint_camera": "G",
+      "native_existing_png_sha256": "b6e56115dd288c978a056cd5c8b8a3079948b6c3fc1bfab4cd5967741c254b10",
+      "native_existing_dimensions": [
+        720,
+        1280
+      ],
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.3060092,
+          0.0966087,
+          -0.9471141,
+          -0.48,
+          -0.9520286,
+          0.0310528,
+          -0.3044295,
+          -0.5,
+          0.0,
+          0.9948379,
+          0.1014767,
+          1.09,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 24.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "reported_pixel_space": [
+        1080,
+        1920
+      ],
+      "baseline_housing_bounds_px": [
+        [
+          196.68439283920168,
+          467.9309333501835
+        ],
+        [
+          643.66334339306,
+          607.079381922266
+        ]
+      ],
+      "candidate_housing_bounds_px": [
+        [
+          197.843268511632,
+          468.0872298280511
+        ],
+        [
+          643.8945476424842,
+          607.0801753325372
+        ]
+      ],
+      "maximum_housing_bounds_shift_px": 1.1588756724303266,
+      "recess_visibility": {
+        "tested_floor_centroids": 64,
+        "visible_floor_centroids": 64,
+        "role_counts": {
+          "RECESS_FLOOR": 64
+        },
+        "floor_center_pixel_native_1080": [
+          455.4937965215213,
+          484.0272516188023
+        ],
+        "witnesses": [
+          {
+            "floor_polygon": 1152,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.1311112094296,
+              483.91128115810403
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1153,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.9316011881948,
+              483.26929331626644
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1154,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.6888167330848,
+              482.6350269539434
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1155,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.4051109493216,
+              482.01452099485135
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1156,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.0832422308844,
+              481.41367321317983
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1157,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              458.72634664769083,
+              480.8381863667775
+            ],
+            "occluder_ahead_of_target_m": 4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1158,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              458.3379063048808,
+              480.29351644483853
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1159,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              457.9217140379994,
+              479.78482341092916
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1160,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              457.4818348556484,
+              479.3169247917587
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1161,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              457.0225645819269,
+              478.89425243287775
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1162,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              456.54838618399975,
+              478.5208127149531
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1163,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              456.0639242949528,
+              478.2001504987688
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1164,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              455.5738984584474,
+              477.9353170437778
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1165,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              455.0830756295761,
+              477.7288421236524
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1166,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              454.5962224659221,
+              477.58271054265794
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1167,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              454.1180579345223,
+              477.49834323809245
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1168,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              453.65320674479517,
+              477.4765831359039
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1169,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              453.206154095171,
+              477.51768590793984
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1170,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              452.78120219298137,
+              477.62131575922876
+            ],
+            "occluder_ahead_of_target_m": -1.4432899320127035e-15
+          },
+          {
+            "floor_polygon": 1171,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              452.38242897396117,
+              477.78654635120336
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1172,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              452.01364941040185,
+              478.01186694093605
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1173,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.6783797565048,
+              478.2951937864499
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1174,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.3798050366946,
+              478.6338868332507
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1175,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.1207500384697,
+              479.02477165709996
+            ],
+            "occluder_ahead_of_target_m": -9.992007221626409e-16
+          },
+          {
+            "floor_polygon": 1176,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.90365402660643,
+              479.4641665923461
+            ],
+            "occluder_ahead_of_target_m": -5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1177,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.730549350947,
+              479.9479149242552
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1178,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.6030440762874,
+              480.47142196794647
+            ],
+            "occluder_ahead_of_target_m": 3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1179,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.5223087206294,
+              481.02969679679
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1180,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.48906714778093,
+              481.6173983204022
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1181,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.50359162237334,
+              482.22888534821897
+            ],
+            "occluder_ahead_of_target_m": 3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1182,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.56570200013266,
+              482.8582702105817
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1183,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.6747689938856,
+              483.4994754471296
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1184,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              450.82972142637317,
+              484.146293013989
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1185,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.02905735450673,
+              484.79244540852665
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1186,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.2708589260911,
+              485.4316480651664
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1187,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.55281080906116,
+              486.0576723394895
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1188,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              451.87222201465727,
+              486.6644083719351
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1189,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              452.22605091932047,
+              487.2459271079177
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1190,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              452.6109332750488,
+              487.7965407488124
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1191,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              453.02321298405457,
+              488.3108609183488
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1192,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              453.45897540039823,
+              488.7838538514478
+            ],
+            "occluder_ahead_of_target_m": 3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1193,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              453.91408290839456,
+              489.2108919470215
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1194,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              454.3842125146639,
+              489.5878010720328
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1195,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              454.8648951774189,
+              489.9109030600028
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1196,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              455.3515565827495,
+              490.1770529120289
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1197,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              455.83955906324746,
+              490.3836702806009
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1198,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              456.3242443393354,
+              490.52876489453485
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1199,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              456.8009767483703,
+              490.6109556655127
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1200,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              457.26518661133616,
+              490.6294833012596
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1201,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              457.712413372226,
+              490.58421633571015
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1202,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              458.13834813167625,
+              490.47565057101787
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1203,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              458.5388751847939,
+              490.30490200845946
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1204,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              458.91011216422135,
+              490.07369342386534
+            ],
+            "occluder_ahead_of_target_m": -8.881784197001252e-16
+          },
+          {
+            "floor_polygon": 1205,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.2484483841619,
+              489.7843348169913
+            ],
+            "occluder_ahead_of_target_m": -5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1206,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.5505809801788,
+              489.43969803223814
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1207,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              459.813548443895,
+              489.0431859094426
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1208,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.03476116193673,
+              488.5986963774902
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1209,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.21202858515676,
+              488.1105819497008
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1210,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.3435826777391,
+              487.5836051180103
+            ],
+            "occluder_ahead_of_target_m": 2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1211,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.428097326385,
+              487.0228901727332
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1212,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.46470342738115,
+              486.4338719961722
+            ],
+            "occluder_ahead_of_target_m": -4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1213,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.45299941364874,
+              485.8222423916902
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1214,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.3930570343309,
+              485.1938945153848
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1215,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              460.2854222553272,
+              484.5548659757432
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          }
+        ]
+      },
+      "status": "OFFLINE_TRIANGLES_ONLY_NATIVE_BUILD_AND_APPEARANCE_PENDING"
+    },
+    {
+      "frame": 456,
+      "checkpoint_camera": "G",
+      "native_existing_png_sha256": "153a0afb2952ed6a5d60b19795367df9f5492f9d8ba34e66354e7b6e34fddb2e",
+      "native_existing_dimensions": [
+        720,
+        1280
+      ],
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.0,
+          -0.2490413,
+          -0.9684929,
+          -0.35,
+          -1.0,
+          -0.0,
+          0.0,
+          -0.2,
+          -0.0,
+          0.9684929,
+          -0.2490413,
+          0.85,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 28.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "reported_pixel_space": [
+        1080,
+        1920
+      ],
+      "baseline_housing_bounds_px": [
+        [
+          452.60878013535535,
+          78.23739239018391
+        ],
+        [
+          847.3265843524671,
+          443.2283326582176
+        ]
+      ],
+      "candidate_housing_bounds_px": [
+        [
+          452.2298370954942,
+          77.97086803774175
+        ],
+        [
+          847.0892198474455,
+          443.05087335139467
+        ]
+      ],
+      "maximum_housing_bounds_shift_px": 0.37894303986115574,
+      "recess_visibility": {
+        "tested_floor_centroids": 64,
+        "visible_floor_centroids": 37,
+        "role_counts": {
+          "RECESS_FLOOR": 37,
+          "FRONT_DOME": 27
+        },
+        "floor_center_pixel_native_1080": [
+          710.1166762776468,
+          217.10279392857797
+        ],
+        "witnesses": [
+          {
+            "floor_polygon": 1152,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.5923061186095,
+              220.33870662269442
+            ],
+            "occluder_ahead_of_target_m": 1.2212453270876722e-15
+          },
+          {
+            "floor_polygon": 1153,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.3019741850025,
+              219.628665550179
+            ],
+            "occluder_ahead_of_target_m": -1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1154,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.9798005758114,
+              218.89546684194625
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1155,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.6289346411268,
+              218.14603761143542
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1156,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.2528285228459,
+              217.3874310327585
+            ],
+            "occluder_ahead_of_target_m": -5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1157,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.8552010855991,
+              216.6267646097033
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1158,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.4399983861432,
+              215.87115874325093
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1159,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.0113512046064,
+              215.1276759262688
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1160,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              710.573530216739,
+              214.40326086248024
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1161,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              710.1308994301112,
+              213.70468178268993
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1162,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              709.6878685378432,
+              213.03847321538035
+            ],
+            "occluder_ahead_of_target_m": 4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1163,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              709.248844860228,
+              212.41088046169762
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1164,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              708.8181855471778,
+              211.82780602658056
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1165,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              708.4001507028331,
+              211.2947582677134
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1166,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.9988580684117,
+              210.81680254138848
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1167,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.6182398612343,
+              210.3985151475731
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1168,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.2620023180947,
+              210.0439404039223
+            ],
+            "occluder_ahead_of_target_m": -1.7763568394002505e-15
+          },
+          {
+            "floor_polygon": 1169,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.9335884311661,
+              209.75655120777958
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1170,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.6361442962909,
+              209.539213474059
+            ],
+            "occluder_ahead_of_target_m": 2.55351295663786e-15
+          },
+          {
+            "floor_polygon": 1171,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.3724894187105,
+              209.3941548625968
+            ],
+            "occluder_ahead_of_target_m": -2.1094237467877974e-15
+          },
+          {
+            "floor_polygon": 1172,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.1450912422154,
+              209.32293822841996
+            ],
+            "occluder_ahead_of_target_m": 4.551914400963142e-15
+          },
+          {
+            "floor_polygon": 1173,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.9560440865537,
+              209.3264402397873
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1174,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.8070525969704,
+              209.40483560925065
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1175,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.6994197311601,
+              209.55758737037695
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1176,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6340392348079,
+              209.78344360514825
+            ],
+            "occluder_ahead_of_target_m": 0.003771046278744805
+          },
+          {
+            "floor_polygon": 1177,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6113924891467,
+              210.08044098357777
+            ],
+            "occluder_ahead_of_target_m": 0.0037508266146898395
+          },
+          {
+            "floor_polygon": 1178,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6315495542417,
+              210.44591541681518
+            ],
+            "occluder_ahead_of_target_m": 0.0037317441303148513
+          },
+          {
+            "floor_polygon": 1179,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6941741813652,
+              210.87652004840027
+            ],
+            "occluder_ahead_of_target_m": 0.0037103392601172125
+          },
+          {
+            "floor_polygon": 1180,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.7985325278332,
+              211.368250716018
+            ],
+            "occluder_ahead_of_target_m": 0.003691739848970088
+          },
+          {
+            "floor_polygon": 1181,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.9435052786184,
+              211.91647890988384
+            ],
+            "occluder_ahead_of_target_m": 0.003671232316583728
+          },
+          {
+            "floor_polygon": 1182,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.1276028610985,
+              212.51599213594295
+            ],
+            "occluder_ahead_of_target_m": 0.0036544412232456525
+          },
+          {
+            "floor_polygon": 1183,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.3489834321745,
+              213.16104146543705
+            ],
+            "occluder_ahead_of_target_m": 0.0036355380380445057
+          },
+          {
+            "floor_polygon": 1184,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.6054733199869,
+              213.84539592058763
+            ],
+            "occluder_ahead_of_target_m": 0.003621562705241499
+          },
+          {
+            "floor_polygon": 1185,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.8945896144784,
+              214.56240321300106
+            ],
+            "occluder_ahead_of_target_m": 0.00360480994602963
+          },
+          {
+            "floor_polygon": 1186,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.2135646206598,
+              215.30505622112526
+            ],
+            "occluder_ahead_of_target_m": 0.0035942268908686348
+          },
+          {
+            "floor_polygon": 1187,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.5593719138442,
+              216.06606446987166
+            ],
+            "occluder_ahead_of_target_m": 0.00357994672593398
+          },
+          {
+            "floor_polygon": 1188,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.9287537654275,
+              216.83792976345444
+            ],
+            "occluder_ahead_of_target_m": 0.003572879533801143
+          },
+          {
+            "floor_polygon": 1189,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              708.3182497388603,
+              217.6130250253982
+            ],
+            "occluder_ahead_of_target_m": 0.0035611794567982358
+          },
+          {
+            "floor_polygon": 1190,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              708.7242262862233,
+              218.38367532087307
+            ],
+            "occluder_ahead_of_target_m": 0.003556518469745029
+          },
+          {
+            "floor_polygon": 1191,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              709.1429072042083,
+              219.14223997877423
+            ],
+            "occluder_ahead_of_target_m": 0.003548216841222085
+          },
+          {
+            "floor_polygon": 1192,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              709.5704048324889,
+              219.88119469627281
+            ],
+            "occluder_ahead_of_target_m": 0.0035460442104051637
+          },
+          {
+            "floor_polygon": 1193,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.0027518957877,
+              220.59321249814366
+            ],
+            "occluder_ahead_of_target_m": 0.0035405164974077197
+          },
+          {
+            "floor_polygon": 1194,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.435933902216,
+              221.27124243745027
+            ],
+            "occluder_ahead_of_target_m": 0.003541631541535528
+          },
+          {
+            "floor_polygon": 1195,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.8659220137552,
+              221.90858496255225
+            ],
+            "occluder_ahead_of_target_m": 0.0035376270297248213
+          },
+          {
+            "floor_polygon": 1196,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              711.2887062996929,
+              222.49896293675806
+            ],
+            "occluder_ahead_of_target_m": 0.003540490704617816
+          },
+          {
+            "floor_polygon": 1197,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              711.700329270482,
+              223.03658737917817
+            ],
+            "occluder_ahead_of_target_m": 0.0035395236617805637
+          },
+          {
+            "floor_polygon": 1198,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.096919568369,
+              223.51621709579615
+            ],
+            "occluder_ahead_of_target_m": 0.003544000370421019
+          },
+          {
+            "floor_polygon": 1199,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.4747256632205,
+              223.93321148539917
+            ],
+            "occluder_ahead_of_target_m": 0.0035496916053676664
+          },
+          {
+            "floor_polygon": 1200,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.8301493686392,
+              224.2835759321797
+            ],
+            "occluder_ahead_of_target_m": 0.003553179867810674
+          },
+          {
+            "floor_polygon": 1201,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              713.1597789564065,
+              224.56399933182342
+            ],
+            "occluder_ahead_of_target_m": 0.0035608438901155726
+          },
+          {
+            "floor_polygon": 1202,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              713.4604216084659,
+              224.77188343697628
+            ],
+            "occluder_ahead_of_target_m": 0.003569827975893225
+          },
+          {
+            "floor_polygon": 1203,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.7291349072386,
+              224.9053638472468
+            ],
+            "occluder_ahead_of_target_m": -2.886579864025407e-15
+          },
+          {
+            "floor_polygon": 1204,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.963257029181,
+              224.96332260489407
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1205,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.1604352753711,
+              224.9453924867155
+            ],
+            "occluder_ahead_of_target_m": 3.1086244689504383e-15
+          },
+          {
+            "floor_polygon": 1206,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.3186525485567,
+              224.85195320255048
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1207,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.436251370321,
+              224.68411981877227
+            ],
+            "occluder_ahead_of_target_m": -1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1208,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.511955026385,
+              224.44372381927496
+            ],
+            "occluder_ahead_of_target_m": 1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1209,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.5448854336519,
+              224.13328729536465
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-15
+          },
+          {
+            "floor_polygon": 1210,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.534577340222,
+              223.75599081880682
+            ],
+            "occluder_ahead_of_target_m": 2.3314683517128287e-15
+          },
+          {
+            "floor_polygon": 1211,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.4809884994822,
+              223.31563559875838
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1212,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.3845055013772,
+              222.8166005536748
+            ],
+            "occluder_ahead_of_target_m": 1.3322676295501878e-15
+          },
+          {
+            "floor_polygon": 1213,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.2459449974326,
+              222.26379494417972
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1214,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.0665501199785,
+              221.6626072135067
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1215,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.8479819688258,
+              221.0188506699575
+            ],
+            "occluder_ahead_of_target_m": -1.7763568394002505e-15
+          }
+        ]
+      },
+      "status": "OFFLINE_TRIANGLES_ONLY_NATIVE_BUILD_AND_APPEARANCE_PENDING"
+    },
+    {
+      "frame": 466,
+      "checkpoint_camera": "H",
+      "native_existing_png_sha256": "3791610c309b4193ca194a6be1e477317abc40e00393b63a19b2c7e243fc6ca2",
+      "native_existing_dimensions": [
+        540,
+        960
+      ],
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.0,
+          -0.2490413,
+          -0.9684929,
+          -0.35,
+          -1.0,
+          -0.0,
+          0.0,
+          -0.2,
+          -0.0,
+          0.9684929,
+          -0.2490413,
+          0.85,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 28.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "reported_pixel_space": [
+        1080,
+        1920
+      ],
+      "baseline_housing_bounds_px": [
+        [
+          452.60878013535535,
+          78.23739239018391
+        ],
+        [
+          847.3265843524671,
+          443.2283326582176
+        ]
+      ],
+      "candidate_housing_bounds_px": [
+        [
+          452.2298370954942,
+          77.97086803774175
+        ],
+        [
+          847.0892198474455,
+          443.05087335139467
+        ]
+      ],
+      "maximum_housing_bounds_shift_px": 0.37894303986115574,
+      "recess_visibility": {
+        "tested_floor_centroids": 64,
+        "visible_floor_centroids": 37,
+        "role_counts": {
+          "RECESS_FLOOR": 37,
+          "FRONT_DOME": 27
+        },
+        "floor_center_pixel_native_1080": [
+          710.1166762776468,
+          217.10279392857797
+        ],
+        "witnesses": [
+          {
+            "floor_polygon": 1152,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.5923061186095,
+              220.33870662269442
+            ],
+            "occluder_ahead_of_target_m": 1.2212453270876722e-15
+          },
+          {
+            "floor_polygon": 1153,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.3019741850025,
+              219.628665550179
+            ],
+            "occluder_ahead_of_target_m": -1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1154,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.9798005758114,
+              218.89546684194625
+            ],
+            "occluder_ahead_of_target_m": 1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1155,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.6289346411268,
+              218.14603761143542
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1156,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              712.2528285228459,
+              217.3874310327585
+            ],
+            "occluder_ahead_of_target_m": -5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1157,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.8552010855991,
+              216.6267646097033
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1158,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.4399983861432,
+              215.87115874325093
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1159,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              711.0113512046064,
+              215.1276759262688
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1160,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              710.573530216739,
+              214.40326086248024
+            ],
+            "occluder_ahead_of_target_m": 5.551115123125783e-16
+          },
+          {
+            "floor_polygon": 1161,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              710.1308994301112,
+              213.70468178268993
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-16
+          },
+          {
+            "floor_polygon": 1162,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              709.6878685378432,
+              213.03847321538035
+            ],
+            "occluder_ahead_of_target_m": 4.440892098500626e-16
+          },
+          {
+            "floor_polygon": 1163,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              709.248844860228,
+              212.41088046169762
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1164,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              708.8181855471778,
+              211.82780602658056
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1165,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              708.4001507028331,
+              211.2947582677134
+            ],
+            "occluder_ahead_of_target_m": -3.3306690738754696e-16
+          },
+          {
+            "floor_polygon": 1166,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.9988580684117,
+              210.81680254138848
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1167,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.6182398612343,
+              210.3985151475731
+            ],
+            "occluder_ahead_of_target_m": 0.0
+          },
+          {
+            "floor_polygon": 1168,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              707.2620023180947,
+              210.0439404039223
+            ],
+            "occluder_ahead_of_target_m": -1.7763568394002505e-15
+          },
+          {
+            "floor_polygon": 1169,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.9335884311661,
+              209.75655120777958
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1170,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.6361442962909,
+              209.539213474059
+            ],
+            "occluder_ahead_of_target_m": 2.55351295663786e-15
+          },
+          {
+            "floor_polygon": 1171,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.3724894187105,
+              209.3941548625968
+            ],
+            "occluder_ahead_of_target_m": -2.1094237467877974e-15
+          },
+          {
+            "floor_polygon": 1172,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              706.1450912422154,
+              209.32293822841996
+            ],
+            "occluder_ahead_of_target_m": 4.551914400963142e-15
+          },
+          {
+            "floor_polygon": 1173,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.9560440865537,
+              209.3264402397873
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1174,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.8070525969704,
+              209.40483560925065
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1175,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              705.6994197311601,
+              209.55758737037695
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1176,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6340392348079,
+              209.78344360514825
+            ],
+            "occluder_ahead_of_target_m": 0.003771046278744805
+          },
+          {
+            "floor_polygon": 1177,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6113924891467,
+              210.08044098357777
+            ],
+            "occluder_ahead_of_target_m": 0.0037508266146898395
+          },
+          {
+            "floor_polygon": 1178,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6315495542417,
+              210.44591541681518
+            ],
+            "occluder_ahead_of_target_m": 0.0037317441303148513
+          },
+          {
+            "floor_polygon": 1179,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.6941741813652,
+              210.87652004840027
+            ],
+            "occluder_ahead_of_target_m": 0.0037103392601172125
+          },
+          {
+            "floor_polygon": 1180,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.7985325278332,
+              211.368250716018
+            ],
+            "occluder_ahead_of_target_m": 0.003691739848970088
+          },
+          {
+            "floor_polygon": 1181,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              705.9435052786184,
+              211.91647890988384
+            ],
+            "occluder_ahead_of_target_m": 0.003671232316583728
+          },
+          {
+            "floor_polygon": 1182,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.1276028610985,
+              212.51599213594295
+            ],
+            "occluder_ahead_of_target_m": 0.0036544412232456525
+          },
+          {
+            "floor_polygon": 1183,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.3489834321745,
+              213.16104146543705
+            ],
+            "occluder_ahead_of_target_m": 0.0036355380380445057
+          },
+          {
+            "floor_polygon": 1184,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.6054733199869,
+              213.84539592058763
+            ],
+            "occluder_ahead_of_target_m": 0.003621562705241499
+          },
+          {
+            "floor_polygon": 1185,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              706.8945896144784,
+              214.56240321300106
+            ],
+            "occluder_ahead_of_target_m": 0.00360480994602963
+          },
+          {
+            "floor_polygon": 1186,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.2135646206598,
+              215.30505622112526
+            ],
+            "occluder_ahead_of_target_m": 0.0035942268908686348
+          },
+          {
+            "floor_polygon": 1187,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.5593719138442,
+              216.06606446987166
+            ],
+            "occluder_ahead_of_target_m": 0.00357994672593398
+          },
+          {
+            "floor_polygon": 1188,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              707.9287537654275,
+              216.83792976345444
+            ],
+            "occluder_ahead_of_target_m": 0.003572879533801143
+          },
+          {
+            "floor_polygon": 1189,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              708.3182497388603,
+              217.6130250253982
+            ],
+            "occluder_ahead_of_target_m": 0.0035611794567982358
+          },
+          {
+            "floor_polygon": 1190,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              708.7242262862233,
+              218.38367532087307
+            ],
+            "occluder_ahead_of_target_m": 0.003556518469745029
+          },
+          {
+            "floor_polygon": 1191,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              709.1429072042083,
+              219.14223997877423
+            ],
+            "occluder_ahead_of_target_m": 0.003548216841222085
+          },
+          {
+            "floor_polygon": 1192,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              709.5704048324889,
+              219.88119469627281
+            ],
+            "occluder_ahead_of_target_m": 0.0035460442104051637
+          },
+          {
+            "floor_polygon": 1193,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.0027518957877,
+              220.59321249814366
+            ],
+            "occluder_ahead_of_target_m": 0.0035405164974077197
+          },
+          {
+            "floor_polygon": 1194,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.435933902216,
+              221.27124243745027
+            ],
+            "occluder_ahead_of_target_m": 0.003541631541535528
+          },
+          {
+            "floor_polygon": 1195,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              710.8659220137552,
+              221.90858496255225
+            ],
+            "occluder_ahead_of_target_m": 0.0035376270297248213
+          },
+          {
+            "floor_polygon": 1196,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              711.2887062996929,
+              222.49896293675806
+            ],
+            "occluder_ahead_of_target_m": 0.003540490704617816
+          },
+          {
+            "floor_polygon": 1197,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              711.700329270482,
+              223.03658737917817
+            ],
+            "occluder_ahead_of_target_m": 0.0035395236617805637
+          },
+          {
+            "floor_polygon": 1198,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.096919568369,
+              223.51621709579615
+            ],
+            "occluder_ahead_of_target_m": 0.003544000370421019
+          },
+          {
+            "floor_polygon": 1199,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.4747256632205,
+              223.93321148539917
+            ],
+            "occluder_ahead_of_target_m": 0.0035496916053676664
+          },
+          {
+            "floor_polygon": 1200,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              712.8301493686392,
+              224.2835759321797
+            ],
+            "occluder_ahead_of_target_m": 0.003553179867810674
+          },
+          {
+            "floor_polygon": 1201,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              713.1597789564065,
+              224.56399933182342
+            ],
+            "occluder_ahead_of_target_m": 0.0035608438901155726
+          },
+          {
+            "floor_polygon": 1202,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "FRONT_DOME",
+            "target_pixel_native_1080": [
+              713.4604216084659,
+              224.77188343697628
+            ],
+            "occluder_ahead_of_target_m": 0.003569827975893225
+          },
+          {
+            "floor_polygon": 1203,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.7291349072386,
+              224.9053638472468
+            ],
+            "occluder_ahead_of_target_m": -2.886579864025407e-15
+          },
+          {
+            "floor_polygon": 1204,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.963257029181,
+              224.96332260489407
+            ],
+            "occluder_ahead_of_target_m": 7.771561172376096e-16
+          },
+          {
+            "floor_polygon": 1205,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.1604352753711,
+              224.9453924867155
+            ],
+            "occluder_ahead_of_target_m": 3.1086244689504383e-15
+          },
+          {
+            "floor_polygon": 1206,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.3186525485567,
+              224.85195320255048
+            ],
+            "occluder_ahead_of_target_m": 1.887379141862766e-15
+          },
+          {
+            "floor_polygon": 1207,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.436251370321,
+              224.68411981877227
+            ],
+            "occluder_ahead_of_target_m": -1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1208,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.511955026385,
+              224.44372381927496
+            ],
+            "occluder_ahead_of_target_m": 1.5543122344752192e-15
+          },
+          {
+            "floor_polygon": 1209,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.5448854336519,
+              224.13328729536465
+            ],
+            "occluder_ahead_of_target_m": -1.1102230246251565e-15
+          },
+          {
+            "floor_polygon": 1210,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.534577340222,
+              223.75599081880682
+            ],
+            "occluder_ahead_of_target_m": 2.3314683517128287e-15
+          },
+          {
+            "floor_polygon": 1211,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.4809884994822,
+              223.31563559875838
+            ],
+            "occluder_ahead_of_target_m": 6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1212,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.3845055013772,
+              222.8166005536748
+            ],
+            "occluder_ahead_of_target_m": 1.3322676295501878e-15
+          },
+          {
+            "floor_polygon": 1213,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.2459449974326,
+              222.26379494417972
+            ],
+            "occluder_ahead_of_target_m": -6.661338147750939e-16
+          },
+          {
+            "floor_polygon": 1214,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              714.0665501199785,
+              221.6626072135067
+            ],
+            "occluder_ahead_of_target_m": -2.220446049250313e-16
+          },
+          {
+            "floor_polygon": 1215,
+            "first_object": "V01_CABIN_HOUSING_R12_HOUSING",
+            "first_physical_role": "RECESS_FLOOR",
+            "target_pixel_native_1080": [
+              713.8479819688258,
+              221.0188506699575
+            ],
+            "occluder_ahead_of_target_m": -1.7763568394002505e-15
+          }
+        ]
+      },
+      "status": "OFFLINE_TRIANGLES_ONLY_NATIVE_BUILD_AND_APPEARANCE_PENDING"
+    }
+  ],
+  "support_native_pad_overlap_pure_witnesses": [
+    {
+      "end": "ROOF_PAD",
+      "shared_interior_point_car_m": [
+        0.06176774183436552,
+        -0.24981194332347548,
+        1.266668423021945
+      ],
+      "positive_and_negative_Z_exit_rays": [
+        {
+          "object": "SUPPORT",
+          "Z_sign": -1.0,
+          "exit_triangle": 7,
+          "distance_m": 0.00900426748165531,
+          "outward_normal_dot_ray": 0.9654680354968062
+        },
+        {
+          "object": "SUPPORT",
+          "Z_sign": 1.0,
+          "exit_triangle": 19,
+          "distance_m": 0.009004267481655523,
+          "outward_normal_dot_ray": 0.9654680354968062
+        },
+        {
+          "object": "PAD",
+          "Z_sign": -1.0,
+          "exit_triangle": 85,
+          "distance_m": 0.006271178494638318,
+          "outward_normal_dot_ray": 0.9998798832583977
+        },
+        {
+          "object": "PAD",
+          "Z_sign": 1.0,
+          "exit_triangle": 94,
+          "distance_m": 0.006093313068515649,
+          "outward_normal_dot_ray": 0.9998798633367815
+        }
+      ]
+    },
+    {
+      "end": "HOUSING",
+      "shared_interior_point_car_m": [
+        0.17961819822583938,
+        -0.28190900887080306,
+        1.2184581621289927
+      ],
+      "positive_and_negative_Z_exit_rays": [
+        {
+          "object": "SUPPORT",
+          "Z_sign": -1.0,
+          "exit_triangle": 228,
+          "distance_m": 0.00873053390247234,
+          "outward_normal_dot_ray": 0.2290810644963659
+        },
+        {
+          "object": "SUPPORT",
+          "Z_sign": 1.0,
+          "exit_triangle": 208,
+          "distance_m": 0.009245872259887378,
+          "outward_normal_dot_ray": 0.9402392973042764
+        },
+        {
+          "object": "HOUSING",
+          "Z_sign": -1.0,
+          "exit_triangle": 1512,
+          "distance_m": 0.007180392349280358,
+          "outward_normal_dot_ray": 0.9721287945407034
+        },
+        {
+          "object": "HOUSING",
+          "Z_sign": 1.0,
+          "exit_triangle": 1302,
+          "distance_m": 0.05127299501013873,
+          "outward_normal_dot_ray": 0.9995913981330394
+        }
+      ]
+    }
+  ],
+  "uncertain_feature_identity": {
+    "status": "UNCONFIRMED_HOMOLOGOUS_FEATURES_NOT_USED_AS_FIT_CONSTRAINTS",
+    "manual_source_dark_region_centres_px1080": {
+      "410": [
+        408.0,
+        443.0
+      ],
+      "456": [
+        743.0,
+        229.0
+      ]
+    },
+    "descriptive_read_uncertainty_px": 10.0,
+    "closest_two_ray_separation_m": 0.03957000816690456,
+    "closest_midpoint_car_m": [
+      0.10259340539693773,
+      -0.26238960326609273,
+      1.2574298487604898
+    ],
+    "midpoint_projections": {
+      "410": [
+        438.9435562519859,
+        474.61398245121825
+      ],
+      "456": [
+        712.5980219783434,
+        180.19594491959288
+      ]
+    },
+    "candidate_floor_center_residuals_px": {
+      "410": [
+        47.49379652152129,
+        41.027251618802325
+      ],
+      "456": [
+        -32.883323722353225,
+        -11.897206071422033
+      ]
+    },
+    "interpretation": "Feature identity and current camera calibration remain unresolved. Do not duplicate holes, change the camera, or claim correspondence from this pair."
+  },
+  "material_nodes_modified": false,
+  "protected_source_geometry_mutations": 0,
+  "camera_world_contact_changes": 0,
+  "local_Blender_execution": false,
+  "native_guard_execution": "PENDING_GITHUB",
+  "visual_pass": false,
+  "motion_pass": false
+}

@@ -1,0 +1,479 @@
+{
+  "schema": "V01_R12_DIAGNOSTIC_SUBRANGE_MOTION_QA_V1",
+  "reviewer": "audit_handoff",
+  "review_date_client": "2026-12-14",
+  "status": "NOT_ACCEPTED_FOR_ENVIRONMENT_LOCK",
+  "source_commit": "119f2ab7067bbd1b232f15dc3ce7e9b6e4f92082",
+  "plan_id": "fe6ebab296d14a9d4b6349530c8d67aa81c22b8d0b60a7d2ff7acf2de333986a",
+  "request_id": "v01_env_r12h_unit_rotation_recovery_f64_f79",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "comparison_layout": "LEFT=original reference resized to540x960; RIGHT=actual GitHub native540x960. No generated or reference-derived render output.",
+  "absolute_reference_frames_inclusive": [
+    64,
+    79
+  ],
+  "frame_count": 16,
+  "fps": 24,
+  "clip_start_reference_seconds": 2.6666666666666665,
+  "last_frame_reference_seconds": 3.2916666666666665,
+  "exclusive_reference_end_seconds": 3.3333333333333335,
+  "native_resolution": [
+    540,
+    960
+  ],
+  "comparison_resolution": [
+    1080,
+    960
+  ],
+  "final1080x1920_acceptance": false,
+  "assembly_json_path": "/workspace/scratch/59542b6d7087/evidence/r12h_recovery/preview/R12H_RECOVERY_F0064_F0079_NATIVE_24FPS.json",
+  "assembly_json_sha256": "a4db51fc2089509f8765fd6eed2e4d489c063c722e9b8149e3b40b689e140eff",
+  "outputs": [
+    {
+      "file": "R12H_RECOVERY_F0064_F0079_NATIVE_24FPS.mp4",
+      "sha256": "dce619c3a2f4c471b47942b0c8389f0ff0c9de60bbdb53db9687982b23f66cd3",
+      "bytes": 236440,
+      "frames": 16,
+      "fps": 24,
+      "dimensions": [
+        540,
+        960
+      ],
+      "duration_seconds": 0.6666666666666666,
+      "absolute_local_path": "/workspace/scratch/59542b6d7087/evidence/r12h_recovery/preview/R12H_RECOVERY_F0064_F0079_NATIVE_24FPS.mp4",
+      "sha256_independently_verified": true
+    },
+    {
+      "file": "R12H_RECOVERY_F0064_F0079_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "a36ba7d041d2b7ce9cfdcb08f53b3c0c98844d1921e4e52ae1e9a09037051c30",
+      "bytes": 555831,
+      "frames": 16,
+      "fps": 24,
+      "dimensions": [
+        1080,
+        960
+      ],
+      "duration_seconds": 0.6666666666666666,
+      "absolute_local_path": "/workspace/scratch/59542b6d7087/evidence/r12h_recovery/preview/R12H_RECOVERY_F0064_F0079_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256_independently_verified": true
+    }
+  ],
+  "provenance_verification": {
+    "assembly_json_sha256": "a4db51fc2089509f8765fd6eed2e4d489c063c722e9b8149e3b40b689e140eff",
+    "native_png_count_verified": 16,
+    "frame_ids": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "job_receipts": [
+      {
+        "job_id": "v01-000-000064-000071",
+        "job_receipt_sha256": "f89c782b7d8b671e3bf63f77fc2c314a6c1aa1f150b5a003318230d784c48db4",
+        "frame_records_sha256": "c039252baf411b236b9cef5a361cd2d8cb1b0010ff835dc593f93cd99be73eae"
+      },
+      {
+        "job_id": "v01-001-000072-000079",
+        "job_receipt_sha256": "f332ba81c74bf3657bee9310ecd10c2ca86725d141867f9d87c5a89e0ebadf02",
+        "frame_records_sha256": "5547231d355d645d0ab59d8ab232d9063270dc930d1cbe49a398f537289d1815"
+      }
+    ],
+    "source_commit": "119f2ab7067bbd1b232f15dc3ce7e9b6e4f92082",
+    "native_dimensions": [
+      540,
+      960
+    ],
+    "per_frame_receipt_and_assembly_hashes_match": true,
+    "per_frame_timestamp_matches_f_over_24": true
+  },
+  "per_native_png_sha256": {
+    "64": "79d3e6dafe0f5a199fa9b64910096bdf5f3566238449744be263becaa00129ae",
+    "65": "545435da27328accce262e7689493c85bbf230c2b0dfedd97fff27a9c86602a2",
+    "66": "ee8a1c4ef9817ea199aea19fb2394f01b40bdf1084a2dfee096371bcad88c15c",
+    "67": "cbaea7ae4951d181d5efd394a414391eacf120d56e951815809d611dee241c5c",
+    "68": "ac88cad894a8383664815aa996c9a2c7679d1f3339b5ffdda82e84073d2235d5",
+    "69": "e54373f7bea23061427558ad8ddfc9aaf1af9a1ebbfd3ae224bbafef607a4466",
+    "70": "f57155ed3b486c4a8fd8958e3b1877b668cc7975edbac25a771fefb05b1855d3",
+    "71": "a321688615f5483bd1097662b82848c96e0428d86133441eb210392a1c95042c",
+    "72": "2bac509a7ca20817708498b75fc93957a8ec892824b8d6285e9edc74d7d7320c",
+    "73": "134a3a1fc6c09de508fd98116967e98f3fbc0ac1f71e79c8c0e7a10f27b98beb",
+    "74": "86ed238208571ebe67d4cf45d21a1db4d1c741ccc063ee3c0230fd4b299465f7",
+    "75": "fe7830222740cf694f18306e2cf470842ff12d80f81dd9673a8786159eed70ef",
+    "76": "85fb79a74ecb1b733a4c0f8702f6807e7eea012bcd43d0e29ab38a8ee51d4ee8",
+    "77": "ec08fc748459f64948c72d53d1d88e481f78c8a108d8ee6f4d3bc1a50cd85c31",
+    "78": "dfda84c01c0394335eee4b27800a0592bb99761167e9e5df39cbd222820a841b",
+    "79": "5d19351fce0b9245fcb94e4d6f7371f31c37ec49919d86d498362081e96948e5"
+  },
+  "video_tool_source_ref": "sediment://file_00000000e6fc82069d6a92bc84498fad",
+  "video_tool_inspection": {
+    "clip": "recovery64",
+    "frame_ids_inspected": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "video_tool_pages": [
+      {
+        "page": 1,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.2.0"
+      },
+      {
+        "page": 2,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.4.0"
+      },
+      {
+        "page": 3,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.6.0"
+      },
+      {
+        "page": 4,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 3,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.9.0"
+      },
+      {
+        "page": 5,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.11.0"
+      },
+      {
+        "page": 6,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.13.0"
+      },
+      {
+        "page": 7,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 2,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": "d3d3c73e260755c7c320140f.15.0"
+      },
+      {
+        "page": 8,
+        "duration_seconds": 0.6666666666666666,
+        "video_duration_seconds": 0.6666666666666666,
+        "width": 1080,
+        "height": 960,
+        "source_fps": 24,
+        "has_audio": false,
+        "window_seconds": [
+          0,
+          0.6666666666666666
+        ],
+        "frame_count": 1,
+        "audio_status": "not_requested",
+        "timestamp_basis": "research_fps_grid",
+        "next_cursor": null
+      }
+    ],
+    "page_cursor_exhausted": true,
+    "output_transport_recovery": "None needed.",
+    "time_grid_seconds": [
+      0,
+      0.041666667,
+      0.083333333,
+      0.125,
+      0.166666667,
+      0.208333333,
+      0.25,
+      0.291666667,
+      0.333333333,
+      0.375,
+      0.416666667,
+      0.458333333,
+      0.5,
+      0.541666667,
+      0.583333333,
+      0.625
+    ]
+  },
+  "inspection_method": "All frames on the native24FPS research timestamp grid, in sequence, using VideoTool; every paginated image emitted and visually inspected. No retiming/interpolation. The clips are intentionally silent.",
+  "source_side": "reference",
+  "native_side": "render",
+  "technical_integrity_pass": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "whole_video_qa_round_increment": 0,
+  "actor_animation_qa": "NOT_PERFORMED_ENVIRONMENT_STAGE; absence is not scored as a rendering defect or a character/contact pass.",
+  "audio_qa": "NOT_PERFORMED; both comparison clips have no audio track.",
+  "production_edits": false,
+  "git_mutation": false,
+  "local_blender_used": false,
+  "scope": {
+    "S03": [
+      64,
+      69
+    ],
+    "S04": [
+      70,
+      79
+    ],
+    "limitation": "Only the last6frames ofS03 and first10ofS04. Do not infer remaining shot, audio, actor or whole-video acceptance."
+  },
+  "retained_timing": [
+    {
+      "frames": [
+        64,
+        69
+      ],
+      "observation": "Source and native both remain in the low front-quarter car view; no unplanned cut or object disappearance observed."
+    },
+    {
+      "frame": 67,
+      "observation": "The native handheld phone changes its upright/tilted pose on the same visible gesture beat as source; contact with a drawn hand remains untested."
+    },
+    {
+      "frame": 70,
+      "clip_seconds": 0.25,
+      "reference_seconds": 2.9166666666666665,
+      "observation": "Both sides cut to the side/front-wheel and roadside-sign view on exactly this frame."
+    },
+    {
+      "frames": [
+        70,
+        79
+      ],
+      "observation": "The car, signs and camera continue smoothly through the sampled drift without native-frame gaps or a one-frame pose reset; the phone remains visible across the cut and subsequent lower gesture."
+    }
+  ],
+  "findings": [
+    {
+      "id": "REC64-CAR-01",
+      "severity": "P1",
+      "frames": [
+        64,
+        69
+      ],
+      "category": "car_geometry_material_optics",
+      "observed": "Native front bumper/intake and lower splitter profile remain visibly different; strong pale reflections and small creases replace the reference red, flatter front surfaces. Headlamp enclosure reads dark/smoky rather than the source clearer reflector details.",
+      "evidence_frames": [
+        64,
+        67,
+        69
+      ],
+      "root_cause_status": "Observation certain; division of original model contour, remaining normals, paint BRDF and lighting requires the existing front/AOV investigation. Do not solve by camera/exposure compensation.",
+      "likely_code": [
+        "video01/vehicle.py",
+        "video01/clean_front_fascia.py",
+        "video01/body_normal_refinement.py"
+      ],
+      "newer_candidate_caveat": "Recovery receipts contain clean_front_fascia_refinement but not front_intake_geometry. The later native front construction guard is not visual evidence for these frames."
+    },
+    {
+      "id": "REC64-WHEEL-02",
+      "severity": "P1",
+      "frames": [
+        64,
+        79
+      ],
+      "category": "wheel_appearance",
+      "observed": "Native wheel/rim is very dark and its spoke/rim definition and brake/caliper visibility differ from the reference bronze/dark wheel with visible warm hardware. The mismatch persists across the F70 cut and is not a single-frame flash.",
+      "evidence_frames": [
+        64,
+        69,
+        70,
+        76,
+        79
+      ],
+      "root_cause_status": "Material/normal/model residual; no exposure adjustment proposed. Current caliper candidate needs its own actual rendered evidence.",
+      "likely_code": [
+        "video01/vehicle.py",
+        "video01/caliper_normal_refinement.py"
+      ],
+      "newer_candidate_caveat": "caliper_normal diagnostics are absent from the inspected recovery frame receipts; no claim that later caliper changes were rendered here."
+    },
+    {
+      "id": "REC64-CONTEXT-03",
+      "severity": "P1",
+      "frames": [
+        64,
+        79
+      ],
+      "category": "world_assets_materials",
+      "observed": "Native background trees have simplified chunky crown masses, pale trunks and sparse understorey compared with the layered source foliage/fences. At F70–79 the native hills, low white buildings and road verge read as broad simple surfaces and omit much of the source roadside density and warm shadow variation.",
+      "evidence_frames": [
+        64,
+        70,
+        79
+      ],
+      "root_cause_status": "World geometry/material density and lighting composition; broad placement is present but the scene is not visually locked.",
+      "likely_code": [
+        "video01/common.py:lookout",
+        "video01/location_lookout_context.py",
+        "video01/lookout_phone_bundle.py"
+      ]
+    },
+    {
+      "id": "REC64-SIGNS-04",
+      "severity": "P2",
+      "frames": [
+        70,
+        79
+      ],
+      "category": "sign_detail",
+      "observed": "PARK HERE, MILK, dairy and drinks signs are present in the correct general screen regions, but lettering weight, typography, sublines and panel proportions differ. Native dairy lettering is small/plain and the supporting roadside detail is sparse.",
+      "evidence_frames": [
+        70,
+        74,
+        79
+      ],
+      "root_cause_status": "Authored sign geometry/text/style rather than missing timing. Preserve world-space objects while refining actual detail.",
+      "likely_code": [
+        "video01/common.py:lookout",
+        "video01/common.py:lookout_signs"
+      ]
+    },
+    {
+      "id": "REC64-GROUND-05",
+      "severity": "P2",
+      "frames": [
+        64,
+        69
+      ],
+      "category": "ground_projection_material",
+      "observed": "The foreground parking stripe is brighter/yellower and has a shallower screen diagonal than the source warm ochre stripe; concrete pattern/shadow character also differs. The error remains across all six sampled frames.",
+      "evidence_frames": [
+        64,
+        69
+      ],
+      "root_cause_status": "Audit fixed-world line geometry and camera jointly before changing either; one-frame coordinates alone are insufficient.",
+      "likely_code": [
+        "video01/lookout_surface_details.py",
+        "video01/environment.py:S03_camera_motion_fit"
+      ]
+    },
+    {
+      "id": "REC64-PHONE-06",
+      "severity": "P2_PENDING_CONTACT_GATE",
+      "frames": [
+        64,
+        79
+      ],
+      "category": "prop_actor_dependency",
+      "observed": "The phone exists and follows the broad gesture beats; it appears unsupported because actors are intentionally absent. Its material brightness changes during the turn, but no native anatomy/contact judgement is possible yet.",
+      "evidence_frames": [
+        67,
+        70,
+        76,
+        79
+      ],
+      "root_cause_status": "Retain trajectory as a candidate only; validate fingertips, wrist orientation, owner stance and occlusion during character integration. Do not call the missing actor an environment failure."
+    }
+  ],
+  "motion_verdict": "Retained cut and gesture beats, but only a subrange was reviewed; no full-shot or whole-video motion pass. Visual environment lock is blocked by the stated car/world residuals.",
+  "checkpoint_limitations": [
+    "Root fetched recovery119f before final freeze. Read-only git diff confirms environment.py is unchanged fromH; physical_phone.py only normalizes interpolated quaternion and adds strict diagnostics, preserving pose keys/positions/angles/timing. The recovery is not a later front/caliper candidate.",
+    "The recovery receipts list the original clean front normal helper and do not establish later front-intake/caliper application.",
+    "Neither title/font nor absent spoken subtitles are accepted as final; audio/subtitle/character finishing is outside this environment-only motion review."
+  ]
+}

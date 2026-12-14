@@ -1,0 +1,185 @@
+{
+  "schema": "V01_CABIN_SOURCE456_466_STATIC_PATCH_DIAGNOSTIC",
+  "processor_sha256": "f4e8dab605403deddd02c317053628d8eff3770626f8eda05e7e39944fb87f40",
+  "source456_png_sha256": "317b3608636a00418e3a15ef387d6241cf12c13aab4d1a123e836396bdd700e8",
+  "source466_VideoTool_returned_png_sha256": "40de228c1778aca62cb977dd4231bf2dfb905d8f85348dd51dc2847a3cbcecf6",
+  "source_original_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "pixels_are_private_not_packaged": true,
+  "rows": [
+    {
+      "label": "housing_recess",
+      "reference_frame456_patch_xyxy": [
+        690,
+        175,
+        780,
+        270
+      ],
+      "source466_best_translation_px": [
+        -13,
+        11
+      ],
+      "normalized_correlation": 0.8127734909505634,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        -14,
+        11,
+        -13,
+        11
+      ],
+      "near_peak_candidate_translations": 2,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": false,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "housing_upper_shoulder",
+      "reference_frame456_patch_xyxy": [
+        510,
+        76,
+        690,
+        180
+      ],
+      "source466_best_translation_px": [
+        -3,
+        30
+      ],
+      "normalized_correlation": 0.9464959632451855,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        -3,
+        30,
+        -3,
+        30
+      ],
+      "near_peak_candidate_translations": 1,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": false,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "roof_left_material",
+      "reference_frame456_patch_xyxy": [
+        100,
+        390,
+        300,
+        570
+      ],
+      "source466_best_translation_px": [
+        6,
+        9
+      ],
+      "normalized_correlation": 0.9812140666309977,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        5,
+        6,
+        7,
+        11
+      ],
+      "near_peak_candidate_translations": 8,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": false,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "side_rail",
+      "reference_frame456_patch_xyxy": [
+        765,
+        725,
+        915,
+        815
+      ],
+      "source466_best_translation_px": [
+        -48,
+        -18
+      ],
+      "normalized_correlation": 0.9581381715618216,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        -60,
+        -24,
+        -29,
+        -8
+      ],
+      "near_peak_candidate_translations": 27,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": true,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "far_wall",
+      "reference_frame456_patch_xyxy": [
+        920,
+        420,
+        1050,
+        600
+      ],
+      "source466_best_translation_px": [
+        -1,
+        1
+      ],
+      "normalized_correlation": 0.9705408056445662,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "near_peak_candidate_translations": 2,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": false,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "door_top",
+      "reference_frame456_patch_xyxy": [
+        250,
+        1320,
+        490,
+        1390
+      ],
+      "source466_best_translation_px": [
+        16,
+        -7
+      ],
+      "normalized_correlation": 0.9629535943396412,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        2,
+        -8,
+        18,
+        -6
+      ],
+      "near_peak_candidate_translations": 37,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": true,
+      "not_a_camera_fit": true
+    },
+    {
+      "label": "upper_rim",
+      "reference_frame456_patch_xyxy": [
+        990,
+        960,
+        1070,
+        1100
+      ],
+      "source466_best_translation_px": [
+        -13,
+        0
+      ],
+      "normalized_correlation": 0.9863649305063131,
+      "search_radius_px": 60,
+      "near_peak_within_0_005_translation_bbox_xyxy": [
+        -15,
+        -2,
+        -12,
+        5
+      ],
+      "near_peak_candidate_translations": 6,
+      "aperture_or_texture_ambiguity_if_span_exceeds10px": false,
+      "not_a_camera_fit": true
+    }
+  ],
+  "limits": [
+    "Translation-only patch association, not complete optical flow or recovered camera.",
+    "Near-peak span is a descriptive score plateau, not a statistical confidence interval.",
+    "Patches selected away from title/actors where possible; edge clipping and texture changes limit confidence.",
+    "The slanted rail and rim have aperture ambiguity: their2D displacement is not a reliable independent camera pin.",
+    "Source camera motion, object motion and compositing are not separated by this two-frame test."
+  ]
+}

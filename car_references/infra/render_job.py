@@ -14,6 +14,7 @@ import shutil
 import signal
 import struct
 import subprocess
+import sys
 import threading
 import time
 import zlib
@@ -145,12 +146,14 @@ def png_info(path: Path) -> dict:
             "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def exr_info(path: Path) -> dict:
-    """Validate the actual single-part RGB float ZIP file and chunk bounds.
+def exr_info(path: Path, *, expected_channels=("R", "G", "B")) -> dict:
+    """Validate an explicitly declared RGB or RGBA float ZIP file and bounds.
 
     Blender separately decodes all auxiliary pixels before packing them.
     This dependency-free check binds that proof to the retained EXR bytes.
     """
+    if tuple(expected_channels) not in (("R", "G", "B"), ("R", "G", "B", "A")):
+        raise ValueError('Only explicit native RGB phone or RGBA FX channels are allowed')
     data = path.read_bytes()
     if len(data) < 9 or data[:4] != b"\x76\x2f\x31\x01":
         raise ValueError("Invalid OpenEXR magic")
@@ -201,10 +204,10 @@ def exr_info(path: Path) -> dict:
         pixel_type, linear, x_sampling, y_sampling = struct.unpack_from("<iB3xii", channel_data, offset)
         offset += 16
         if pixel_type != 2 or (x_sampling, y_sampling) != (1, 1):
-            raise ValueError("Phone capture requires full-resolution 32-bit FLOAT RGB channels")
+            raise ValueError("Native capture requires full-resolution 32-bit FLOAT channels")
         channels[name] = {"pixel_type": "FLOAT32", "p_linear": linear}
-    if offset != len(channel_data) or set(channels) != {"R", "G", "B"}:
-        raise ValueError("Phone capture must have exactly three RGB channels")
+    if offset != len(channel_data) or set(channels) != set(expected_channels):
+        raise ValueError("Native capture channels differ from the explicit source-pass contract")
     if attributes.get("compression") != ("compression", b"\x03"):
         raise ValueError("Phone capture must use lossless ZIP compression")
     blocks = (height + 15) // 16
@@ -246,6 +249,8 @@ sys.path.insert(0, str(root))
 module = importlib.import_module(config['builder_module'])
 money_occlusion = importlib.import_module('car_references.infra.money_occlusion')
 generated_image_resources = importlib.import_module('car_references.infra.generated_image_resources')
+currency_fx = importlib.import_module('car_references.video01.currency_optical_layer')
+currency_verification = importlib.import_module('car_references.infra.currency_optical_verification')
 request = config['request']
 output = Path(config['output'])
 os.environ['CAR_NATIVE_SCENE_DIR'] = str((output / 'scenes').resolve())
@@ -309,7 +314,10 @@ def state_signature(scene):
                              'shutter_frames': scene.render.motion_blur_shutter,
                              'position': scene.render.motion_blur_position},
              'object_index_layers': {layer.name: layer.use_pass_object_index for layer in scene.view_layers},
-             'title_mask_producer': scene.get('native_title_occlusion_producer')}
+             'title_mask_producer': scene.get('native_title_occlusion_producer'),
+             'currency_layer': scene.get(currency_fx.DECLARATION),
+             'currency_capture': scene.get(currency_fx.CAPTURE_PROPERTY),
+             'currency_composite': scene.get(currency_fx.COMPOSITE_PROPERTY)}
     return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 def check_resources(expected_native_images=()):
@@ -604,7 +612,12 @@ def finish_title_occlusion(proof, beauty_png):
         return proof
     path = output / proof['file']
     if not path.is_file() or not path.stat().st_size:
-        raise RuntimeError('Same-beauty object-index mask output is missing')
+        raise RuntimeError('Declared native Cryptomatte output is missing')
+    separate_fx = proof.get('provenance') == currency_fx.MASK_PROVENANCE
+    if separate_fx and (proof.get('producer') != currency_fx.producer_identity()
+            or proof.get('additional_scene_renders') != 1
+            or proof.get('mask_sha256_at_capture') != sha(path)):
+        raise RuntimeError('Separate FX title mask changed after native capture')
     image = bpy.data.images.load(str(path), check_existing=False)
     try:
         image.colorspace_settings.name = 'Non-Color'
@@ -636,7 +649,8 @@ def finish_title_occlusion(proof, beauty_png):
               'mask_min': minimum, 'mask_max': maximum,
               'nonzero_pixels': coverage, 'partial_coverage_pixels': partial,
               'title_bounds_nonzero_pixels': title_coverage,
-              'status': 'SAME_BEAUTY_NATIVE_MASK_EXPORTED_NOT_VISUAL_PASS'}
+              'status': ('SEPARATE_FX_NATIVE_MASK_BOUND_TO_MAIN_BEAUTY_NOT_VISUAL_PASS'
+                         if separate_fx else 'SAME_BEAUTY_NATIVE_MASK_EXPORTED_NOT_VISUAL_PASS')}
     print('CAR_REFERENCE_TITLE_MASK ' + json.dumps({'frame': proof['frame_zero_based'],
           'file': result['file'], 'sha256': result['sha256'], 'nonzero_pixels': coverage,
           'title_bounds_nonzero_pixels': title_coverage}), flush=True)
@@ -681,6 +695,13 @@ def build_native_scene(frame, shot_override=None):
     """Build at the absolute reference frame; a transition never freezes a pose."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     arguments = {} if shot_override is None else {'shot_override': shot_override}
+    if frame in request.get('s23_pose_diagnostic_frames', []):
+        if (request['stage'] != 'env_canary'
+                or config['builder_module'] != 'car_references.video01.environment'
+                or type(frame) is not int or frame not in (500,508,515,522,530)
+                or shot_override is not None):
+            raise RuntimeError('S23 diagnostic prebuild exclusion requires explicit supported V01 canaries')
+        arguments['s23_static_diagnostic'] = True
     result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
     if not isinstance(result, dict):
         raise TypeError('build_scene must return a dict with scene/shot metadata')
@@ -762,7 +783,24 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
     title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
-    occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
+    currency_record = None
+    if scene.get(currency_fx.DECLARATION):
+        if transition or shot_override is not None or not 383 <= frame <= 402:
+            raise RuntimeError('Independent currency is restricted to its declared standalone source frames')
+        capture = currency_fx.render_currency_capture(scene, frame, output,
+            plan_id=config['plan_id'], git_sha=config['git_sha'], shot=shot,
+            title_visible=title_record['visible'])
+        composite = currency_fx.install_currency_composite(scene, frame, capture)
+        currency_record = {'capture': capture, 'composite': composite}
+        currency_verification.validate_capture(currency_record, frame=frame, shot=shot,
+            plan_id=config['plan_id'], git_sha=config['git_sha'],
+            run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+            width=request['width'], height=request['height'], samples=request['samples'])
+        expected_native_images += tuple(capture.get('expected_native_generated_images', []))
+        occlusion_setup = capture.get('title_occlusion_setup')
+        metadata['currency_optical_layer'] = json.loads(scene[currency_fx.DECLARATION])
+    else:
+        occlusion_setup = prepare_title_occlusion(scene, frame, shot, title_record['visible'])
     if float(result.get('display_fade_factor', 1.)) < 1.:
         scene['native_snapshot_finishing'] = 'Native beauty still needs infra/display_fade.py with scene reference_display_fade_factor, then original independent title overlay'
     mall_appearance = metadata.get('mall_appearance_refinement') or {}
@@ -820,10 +858,17 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                    if volume_sidecars else 'PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF'),
                         'finishing': ('Native mall display appearance, declared display fade, then independent native title; each finishing stage has a SHA receipt'
                                       if mall_appearance.get('applied') else 'Same-frame native counterpart, declared RGB crossfade, then native title overlay once'
-                                      if transition else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
+                                      if transition else 'Packed linear currency FX, separate native note-only Cryptomatte and title alpha composition required'
+                                      if currency_record and currency_record['capture']['enabled'] else 'Native title overlay, same-beauty Cryptomatte coverage and FFmpeg alpha composition required'
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(shot)
+    if currency_record is not None:
+        currency_record['native_binding'] = currency_verification.verify_native_binding(scene, frame, currency_record)
+        # Every FX frame gets decoded-pixel and packed-byte proof, including
+        # frames that do not create a second scene snapshot for the same shot.
+        currency_record['native_image_resources'] = generated_image_resources.inspect_generated_image_resources(
+            tuple(currency_record['capture'].get('expected_native_generated_images', [])))
     png.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(png)
     paint_probe = None
@@ -862,6 +907,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
               'builder_metadata': metadata, 'scene_snapshot': blend_record,
               'auxiliary': auxiliary_record,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
+              'currency_fx': currency_record,
+              'currency_fx_render_seconds': currency_record['capture'].get('render_seconds', 0) if currency_record else 0,
+              'currency_fx_additional_scene_renders': currency_record['capture']['additional_scene_renders'] if currency_record else 0,
               'title_overlay': title_record,
               'title_occlusion': occlusion_record,
               'clean_paint_component_probe': paint_probe_record,
@@ -1005,6 +1053,9 @@ def verify_plan(plan: dict) -> None:
 def main() -> None:
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise SystemExit("Blender rendering is restricted to GitHub Actions; local syntax checks are permitted.")
+    sys.path.insert(0, str(ROOT))
+    from car_references.infra import currency_optical_verification as currency_verification
+    from car_references.video01 import currency_optical_layer as currency_fx
     parser = argparse.ArgumentParser()
     parser.add_argument("--job", required=True)
     parser.add_argument("--plan", type=Path, default=ROOT / "car_render_plan.json")
@@ -1118,6 +1169,26 @@ def main() -> None:
                 elif mall_finish and mall_finish.get('applied'):
                     raise ValueError('Mall appearance changed a frame outside its builder scope')
                 title = record.get("title_overlay")
+                currency_record = record.get('currency_fx')
+                currency_summary = None
+                declaration = (record.get('builder_metadata') or {}).get('currency_optical_layer')
+                if 383 <= frame <= 402:
+                    if (not currency_record or not declaration or declaration.get('schema') != currency_fx.SCHEMA
+                            or declaration.get('frame_zero_based') != frame
+                            or declaration.get('main_beauty_ready') is not True):
+                        raise ValueError('Declared currency frame lacks its completed native optical layer')
+                    currency_summary = currency_verification.verify_artifacts(currency_record, output,
+                        png_inspector=png_info, exr_inspector=exr_info, frame=frame, shot=record['shot'],
+                        plan_id=plan['plan_id'], git_sha=plan['git_sha'],
+                        run_id=os.environ['GITHUB_RUN_ID'], run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                        width=request['width'], height=request['height'], samples=request['samples'])
+                    capture = currency_record['capture']
+                    if (record.get('currency_fx_additional_scene_renders') != capture['additional_scene_renders']
+                            or record.get('currency_fx_render_seconds') != capture.get('render_seconds', 0)):
+                        raise ValueError('FX render count or timing was omitted or counted twice')
+                    receipt.setdefault('currency_fx_files', []).append({'frame_zero_based': frame, **currency_summary})
+                elif currency_record or declaration:
+                    raise ValueError('Independent currency layer leaked outside its source range')
                 if title and title.get("visible"):
                     title_path = (output / title["file"]).resolve()
                     if not title_path.is_relative_to(output):
@@ -1134,13 +1205,22 @@ def main() -> None:
                             "render_seconds": title["render_seconds"], "provenance": title["provenance"]})
                 occlusion = record.get("title_occlusion")
                 if occlusion and occlusion.get("enabled"):
+                    separate_fx = bool(currency_record and currency_record['capture']['enabled'])
                     if (occlusion.get("source_plan_id") != plan["plan_id"] or occlusion.get("source_commit") != plan["git_sha"] or
                             occlusion.get("run_id") != os.environ.get("GITHUB_RUN_ID") or
                             occlusion.get("run_attempt") != os.environ.get("GITHUB_RUN_ATTEMPT") or
                             occlusion.get("frame_zero_based") != frame or occlusion.get("samples") != request["samples"] or
-                            occlusion.get("object_index") != 1901 or occlusion.get("additional_scene_renders") != 0):
+                            occlusion.get("object_index") != 1901 or
+                            occlusion.get("additional_scene_renders") != (1 if separate_fx else 0)):
                         raise ValueError("Native title mask has inconsistent frame/source/pass quality")
-                    if (occlusion.get("mask_kind") != "CRYPTOMATTE_OBJECT_COVERAGE" or
+                    if separate_fx:
+                        captured_proof = currency_record['capture']['title_occlusion_setup']
+                        if (any(occlusion.get(key) != value for key, value in captured_proof.items() if key != 'status')
+                                or occlusion.get('provenance') != currency_fx.MASK_PROVENANCE
+                                or occlusion.get('sha256') != captured_proof['mask_sha256_at_capture']
+                                or occlusion.get('status') != 'SEPARATE_FX_NATIVE_MASK_BOUND_TO_MAIN_BEAUTY_NOT_VISUAL_PASS'):
+                            raise ValueError('Finished title mask is not the exact separately captured native FX coverage')
+                    elif (occlusion.get("mask_kind") != "CRYPTOMATTE_OBJECT_COVERAGE" or
                             occlusion.get("provenance") != "OWN_NATIVE_CRYPTOMATTE_OBJECT_COVERAGE_FROM_SAME_GITHUB_BEAUTY_RENDER" or
                             occlusion.get("producer", {}).get("module") != "car_references.infra.money_occlusion" or
                             occlusion.get("producer", {}).get("module_sha256") != digest(ROOT / "car_references/infra/money_occlusion.py") or
@@ -1157,7 +1237,7 @@ def main() -> None:
                     if (not title or not title.get("visible") or title.get("occlusion_mask") != occlusion or
                             title.get("alpha_rule") != "title_alpha * (1 - native_cryptomatte_object_coverage)" or
                             occlusion["native_beauty_sha256"] != title.get("raw_beauty_sha256")):
-                        raise ValueError("Finished title is not linked to its same-beauty native occlusion mask")
+                        raise ValueError("Finished title is not linked to its declared native occlusion mask and main beauty")
                     receipt.setdefault("title_occlusion_files", []).append({"frame_zero_based": frame,
                         "file": occlusion["file"], **mask_info, "object_index": occlusion["object_index"],
                         "object_count": len(occlusion["object_names"]), "native_beauty_sha256": occlusion["native_beauty_sha256"],
@@ -1253,6 +1333,9 @@ def main() -> None:
                                           "render_seconds": record["render_seconds"], "samples": record["samples"],
                                           "fps": record["fps"], "shot": record["shot"],
                                           "auxiliary_render_seconds": record.get("auxiliary_render_seconds", 0),
+                                          "currency_fx_render_seconds": record.get("currency_fx_render_seconds", 0),
+                                          "currency_fx_additional_scene_renders": record.get("currency_fx_additional_scene_renders", 0),
+                                          "currency_fx": currency_summary,
                                           "title_overlay_render_seconds": record.get("title_overlay_render_seconds", 0),
                                           "title_composite_seconds": record.get("title_composite_seconds", 0),
                                           "title_occlusion_mask_sha256": occlusion.get("sha256") if occlusion else None,

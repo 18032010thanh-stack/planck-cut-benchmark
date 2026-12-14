@@ -1,9 +1,11 @@
 """Explicit static S23 optics canaries. Never a production motion callback.
 
 The driver must require stage=env_canary and an explicit requested-frame list.
-Call after the ordinary scene build, BEFORE metadata/title/snapshot packing.
+Its diagnostic-only builder flag must exclude moving smoke/deposit history
+BEFORE construction. Apply this helper after that build, BEFORE metadata,
+title and snapshot packing. The ordinary production history guard stays active.
 Only the five published snapshots are supported. Their connecting PCHIP was
-rejected; S23 smoke/deposits are hidden and excluded from assessment. The
+rejected; S23 smoke/deposits are not built and are excluded from assessment. The
 unchanged world is intentionally visible so the camera hypothesis can be
 judged, while fixed-world context registration remains a separate proposal.
 """
@@ -17,8 +19,11 @@ from pathlib import Path
 
 from . import departure_metric_camera as optics
 
-VERSION='V01_R12_S23_STATIC_POSE_OPTICS_DIAGNOSTIC_01'
+VERSION='V01_R12_S23_STATIC_POSE_OPTICS_DIAGNOSTIC_02'
 ALLOWED_FRAMES=(500,508,515,522,530)
+PREBUILD_SCHEMA='V01_S23_STATIC_DIAGNOSTIC_PREBUILD_EXCLUSION_01'
+EXCLUDED_BUILDERS=('legacy_s23_puff_streams','refine_departure_smoke',
+                   'build_departure_tire_deposits')
 SOURCE_SHA256='8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 POSE_PATH=Path(__file__).resolve().parents[1]/'qa/V01_R12_S23_OPTICS_CANARY_POSES.json'
 
@@ -51,6 +56,19 @@ def _fx_objects(scene):
         (o.name.startswith('Deterministic rear tire smoke') and 'birth_phase' in o and 'age_phase' in o) or
         o.name.startswith('S23 R12 persistent rear deposit ') or
         o.name.startswith('Departure tire trace '))]
+
+
+def _validate_prebuild_contract(contract,frame):
+    """Pure validation; no bypass of the production road-contact guard."""
+    if (not isinstance(contract,dict) or
+        contract.get('schema')!=PREBUILD_SCHEMA or
+        contract.get('enabled') is not True or
+        type(contract.get('frame_zero_based')) is not int or
+        contract.get('frame_zero_based')!=frame or frame not in ALLOWED_FRAMES or
+        contract.get('excluded_builders')!=list(EXCLUDED_BUILDERS) or
+        contract.get('production_history_guard_unchanged') is not True or
+        contract.get('production_motion_callback_supplied') is not False):
+        raise RuntimeError('Static S23 optics requires explicit prebuild history exclusion')
 
 
 def _native_witness(scene,camera,vehicle,frame):
@@ -127,6 +145,10 @@ def apply_s23_pose_diagnostic(scene,result,frame):
         raise RuntimeError('S23 pose diagnostic already applied')
     if int(result.get('frame',-1))!=frame or int(scene.get('reference_frame',-1))!=frame:
         raise RuntimeError('Diagnostic frame identity differs from native scene')
+    prebuild=result.get('s23_static_diagnostic_build')
+    _validate_prebuild_contract(prebuild,frame)
+    if _fx_objects(scene):
+        raise RuntimeError('Static S23 prebuild exclusion left moving smoke or tire history in the scene')
     payload=json.loads(POSE_PATH.read_text());snapshot=next(r for r in payload['snapshots']if r['frame']==frame)
     roots=[o for o in scene.objects if o.get('asset_source_sha256')==SOURCE_SHA256 and o.get('shot_id')=='V01_S23']
     if len(roots)!=1:raise RuntimeError('Expected exactly one actual canonical E46 parent root')
@@ -218,6 +240,7 @@ def apply_s23_pose_diagnostic(scene,result,frame):
         'rejected_method':'Independent-pose PCHIP had178.4m/s2 acceleration; no new callback was integrated.'}
     witness=_native_witness(scene,camera,vehicle,frame)
     receipt={'schema':VERSION,'frame':frame,'pose_diagnostic_only':True,'motion_approved':False,
+        'prebuild_history_exclusion':deepcopy(prebuild),
         'camera_model':pose['diagnostics'],'snapshot':snapshot,
         'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'camera_module_sha256':hashlib.sha256(Path(optics.__file__).read_bytes()).hexdigest(),

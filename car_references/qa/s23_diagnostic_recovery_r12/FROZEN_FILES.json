@@ -1,0 +1,54 @@
+{
+  "schema": "V01_R12S_DIAGNOSTIC_BUILD_RECOVERY_FROZEN_01",
+  "status": "FROZEN_FOR_ROOT_INTEGRATION_NATIVE_CHECK_PENDING",
+  "replaces_only_helper_in_previous_frozen_optics_bundle": true,
+  "default_production_history_or_geometry_modified": false,
+  "recovery_frames": [
+    500,
+    508,
+    515,
+    522,
+    530
+  ],
+  "keep_verified_independent_frames": [
+    36,
+    135,
+    141,
+    390
+  ],
+  "files": [
+    {
+      "path": "car_references/video01/departure_pose_diagnostic.py",
+      "bytes": 17923,
+      "sha256": "bbb20d608cd2199f17d8610650be062d037aa5866632bdbcace38a87c6d7e0f1"
+    },
+    {
+      "path": "car_references/qa/s23_diagnostic_recovery_r12/ACTUAL_FAILURE_EVIDENCE_LOCKS.json",
+      "bytes": 10470,
+      "sha256": "579993d19789514365b56c16ea036c2b8e447ff8ae5e772110498ebc0d29e556"
+    },
+    {
+      "path": "car_references/qa/s23_diagnostic_recovery_r12/RECOVERY_OFFLINE_MEASUREMENTS.json",
+      "bytes": 21879,
+      "sha256": "3c139bbfc25b3f120cdedf79cb1a7b2abb99a731a63eb2571fc779d52b7f41d1"
+    },
+    {
+      "path": "car_references/qa/s23_diagnostic_recovery_r12/ROOT_CAUSE_AND_INTEGRATION.md",
+      "bytes": 11095,
+      "sha256": "e8cda180d21edd17e72dee3775653de258a160aef7165f8a61f06e3916906423"
+    },
+    {
+      "path": "car_references/qa/s23_diagnostic_recovery_r12/audit_recovery.py",
+      "bytes": 7383,
+      "sha256": "ef350dc7da015e172c06f508564728814c15714a37d9d042b609157cbdbf248c"
+    }
+  ],
+  "not_modified": [
+    "car_references/video01/environment.py",
+    "car_references/infra/render_job.py",
+    "car_references/video01/departure_contact_history.py",
+    "car_references/video01/departure_metric_camera.py",
+    "car_references/qa/V01_R12_S23_OPTICS_CANARY_POSES.json"
+  ],
+  "quality_pass": false
+}

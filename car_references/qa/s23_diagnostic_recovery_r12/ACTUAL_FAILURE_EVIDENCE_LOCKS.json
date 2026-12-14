@@ -1,0 +1,161 @@
+{
+  "schema": "V01_R12S_STATIC_DIAGNOSTIC_FAILURE_ACTUAL_LOCKS_01",
+  "source_commit": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+  "run_id": "49186658948",
+  "observed_failed_frames": [
+    508,
+    515,
+    530
+  ],
+  "successful_evidence_to_retain": [
+    {
+      "frame": 36,
+      "job_id": "v01-000-000036-000036",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "205a0be9faf9f4b876779b9d24a157c1615866685010972283a9dd0a057a330d",
+      "receipt_bytes": 2900,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-000-000036-000036/job_receipt.json",
+      "png_sha256": "f7fbcbf64a7d583c0623a7f9d70f4ffaef391cdffe18c38cf34890dd81336ce0",
+      "png_bytes": 1215250,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "technical_only_not_visual_pass": true
+    },
+    {
+      "frame": 135,
+      "job_id": "v01-003-000135-000135",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "a8347c83724188720ca1dddf4ea8907a0538f48168b8d0818cd70886f67b9800",
+      "receipt_bytes": 4221,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-003-000135-000135/job_receipt.json",
+      "png_sha256": "1eaf6078aab95aa91037ca6893eee8848d0159ef1173a575d6d25e16de9acb4c",
+      "png_bytes": 1190451,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "technical_only_not_visual_pass": true
+    },
+    {
+      "frame": 141,
+      "job_id": "v01-004-000141-000141",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "2ef3395ecb2dde6382f26ed1d291f0ea814a9faf9418a4b6a082691bbfa563ac",
+      "receipt_bytes": 4218,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-004-000141-000141/job_receipt.json",
+      "png_sha256": "befb155fb35f0be5b580736ce4ae8cc9fed20675d76c6972fd39b0f8e675cd28",
+      "png_bytes": 1192340,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "technical_only_not_visual_pass": true
+    },
+    {
+      "frame": 390,
+      "job_id": "v01-009-000390-000390",
+      "status": "TECHNICAL_PASS_VISUAL_AND_MOTION_NOT_REVIEWED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "e553b282e98dec17c3bdce6fd12cda4e2e403f7d4641ea233de5ed341639c3e9",
+      "receipt_bytes": 2324,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-009-000390-000390/job_receipt.json",
+      "png_sha256": "f74c68d3c23b8d995cd9dc706449b650e4ee3cffe40dc925a50fe9c16072e981",
+      "png_bytes": 1099536,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "technical_only_not_visual_pass": true
+    }
+  ],
+  "failed_jobs": [
+    {
+      "frame": 508,
+      "job_id": "v01-011-000508-000508",
+      "status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "167320615928d1a375cdf54850e11a62db901c9480fa0642c2b013d8a1f1e0ef",
+      "receipt_bytes": 1851,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-011-000508-000508/job_receipt.json",
+      "log_sha256": "fa92f6b73b0a96d8abb5457776e0657bec15fbfc142aa22a984674ce6cea7418",
+      "log_bytes": 8080,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 688, in <module>\n    scene, result = build_native_scene(frame)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 451, in build_native_scene\n    result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1057, in build_scene\n    deposits=build_departure_tire_deposits(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/departure_contact_history.py\", line 188, in build_departure_tire_deposits\n    raise RuntimeError('Historical tire contact does not meet native road polygon')\nRuntimeError: Historical tire contact does not meet native road polygon\n\nError: script failed, file: '/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py', exiting.",
+      "missing_frames": [
+        508
+      ],
+      "completed_frame_count": 0,
+      "error": "RuntimeError('Blender exited 1; inspect retained log tail')",
+      "blender_exit_code": 1
+    },
+    {
+      "frame": 515,
+      "job_id": "v01-012-000515-000515",
+      "status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "e8fc127a803d52827943fcde18be337ba146f6db87ea2dba80da5bc22d7be078",
+      "receipt_bytes": 1851,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-012-000515-000515/job_receipt.json",
+      "log_sha256": "bb8ac26a01ab499adf8223039e50ff6305b64013972bcbebe70e4f2601ced10f",
+      "log_bytes": 8080,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 688, in <module>\n    scene, result = build_native_scene(frame)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 451, in build_native_scene\n    result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1057, in build_scene\n    deposits=build_departure_tire_deposits(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/departure_contact_history.py\", line 188, in build_departure_tire_deposits\n    raise RuntimeError('Historical tire contact does not meet native road polygon')\nRuntimeError: Historical tire contact does not meet native road polygon\n\nError: script failed, file: '/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py', exiting.",
+      "missing_frames": [
+        515
+      ],
+      "completed_frame_count": 0,
+      "error": "RuntimeError('Blender exited 1; inspect retained log tail')",
+      "blender_exit_code": 1
+    },
+    {
+      "frame": 530,
+      "job_id": "v01-014-000530-000530",
+      "status": "FAILED_PARTIAL_OUTPUT_PRESERVED",
+      "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+      "run_id": "49186658948",
+      "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+      "receipt_sha256": "ccdf43047d58297249f7b1f7f989b1e295a7b068d2b457b7969f9bb9bed38b08",
+      "receipt_bytes": 1851,
+      "evidence_relative_receipt_path": "evidence/r12s/car-receipts-49186658948-1-v01-014-000530-000530/job_receipt.json",
+      "log_sha256": "a86fb0b7e36c2c220ca463b3432df1fd28363dc1f39642b4238f20991aa6d46b",
+      "log_bytes": 8080,
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 688, in <module>\n    scene, result = build_native_scene(frame)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 451, in build_native_scene\n    result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1057, in build_scene\n    deposits=build_departure_tire_deposits(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/departure_contact_history.py\", line 188, in build_departure_tire_deposits\n    raise RuntimeError('Historical tire contact does not meet native road polygon')\nRuntimeError: Historical tire contact does not meet native road polygon\n\nError: script failed, file: '/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py', exiting.",
+      "missing_frames": [
+        530
+      ],
+      "completed_frame_count": 0,
+      "error": "RuntimeError('Blender exited 1; inspect retained log tail')",
+      "blender_exit_code": 1
+    }
+  ],
+  "not_observed_in_this_lock": [
+    500,
+    522
+  ],
+  "planned_diagnostic_recovery_frames": [
+    500,
+    508,
+    515,
+    522,
+    530
+  ],
+  "preserved_contact_history_sha256": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "no_reference_pixels_included": true,
+  "note": "R12S actual logs fail before any diagnostic pose/camera mutation. This lock does not infer outputs for queued jobs."
+}

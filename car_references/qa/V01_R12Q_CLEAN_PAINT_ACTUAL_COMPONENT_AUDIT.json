@@ -1,0 +1,147 @@
+{
+  "schema": "V01_R12Q_CLEAN_PAINT_ACTUAL_COMPONENT_AUDIT_R01",
+  "source_sha": "6682b411b5e07eb15c18cf05691506623e4081b4",
+  "run_id": 49183610489,
+  "attempt": 1,
+  "status": "ACTUAL_COMPONENT_EVIDENCE_ANALYZED_NOT_VISUAL_PASS",
+  "scope_frames": [
+    181,
+    290
+  ],
+  "whole_video_QA_round_increment": 0,
+  "production_edits": false,
+  "extra_Blender_renders": 0,
+  "local_Blender_executed": false,
+  "full_resolution_final": false,
+  "frames": {
+    "181": {
+      "component_receipt_sha256": "2cfa91952cdeafd74749a94d60bb64e9a2dac7020f02d6ad1f534526ba8606a2",
+      "main_component_analysis_sha256": "c3e941a9d213595779211e86049dc2acbb62089a507e59f8d311b671aaed50eb",
+      "native_PNG_sha256": "ff894c4ae67f9499487685f9596c51cd9408e4649c234397ccf486acdd578a86",
+      "hood_core_pixels": 5339,
+      "broad_pale_pixels": 2200,
+      "broad_origin_fraction_Y": {
+        "world": 0.931999827770659,
+        "sun": 0.0679986747274162,
+        "other": 1.497501924626793e-06
+      },
+      "broad_BSDF_fraction_Y": {
+        "diffuse": 0.02144154570978946,
+        "glossy": 0.9785584542902105,
+        "transmission": 0.0,
+        "volume": 0.0,
+        "emission": 0.0,
+        "environment": 0.0
+      },
+      "broad_BSDF_direct_indirect_fraction_Y": {
+        "diffuse_direct": 0.021376548144040334,
+        "diffuse_indirect": 6.499756574912703e-05,
+        "glossy_direct": 0.9465046449104569,
+        "glossy_indirect": 0.032053809379753634,
+        "transmission_direct": 0.0,
+        "transmission_indirect": 0.0
+      },
+      "broad_glare_Y_delta_fraction": 0.2816820395754403,
+      "broad_pale_before_glare_pixels": 2129,
+      "broad_denoise_Y_delta_fraction": -0.06704029648974728,
+      "SUN_Nishita_angle_error_degrees": 8.18910913293408e-06,
+      "Nishita_solar_disc": false
+    },
+    "290": {
+      "component_receipt_sha256": "efa758a9e1b2966b4a966062e741b132ca177002e1d1da676c86ff0e3d316ccf",
+      "main_component_analysis_sha256": "5d49396b0f116c3121724c86f111ee3bb9b49be2b0d7af0a1675a6baea9e7799",
+      "native_PNG_sha256": "5fe7e30d0188f01d0aa70c264df7cca8f3f9f8b3ca3bc476c05be6f68dab4359",
+      "hood_core_pixels": 17310,
+      "broad_pale_pixels": 2110,
+      "broad_origin_fraction_Y": {
+        "world": 0.8727253411935085,
+        "sun": 0.1272632648650303,
+        "other": 1.1393941461188022e-05
+      },
+      "broad_BSDF_fraction_Y": {
+        "diffuse": 0.08350426564070282,
+        "glossy": 0.9164957343592971,
+        "transmission": 0.0,
+        "volume": 0.0,
+        "emission": 0.0,
+        "environment": 0.0
+      },
+      "broad_BSDF_direct_indirect_fraction_Y": {
+        "diffuse_direct": 0.08287763001312293,
+        "diffuse_indirect": 0.000626635627579892,
+        "glossy_direct": 0.8249010924462793,
+        "glossy_indirect": 0.09159464191301783,
+        "transmission_direct": 0.0,
+        "transmission_indirect": 0.0
+      },
+      "broad_glare_Y_delta_fraction": 0.2284814006882323,
+      "broad_pale_before_glare_pixels": 1956,
+      "broad_denoise_Y_delta_fraction": 0.0017619784785628566,
+      "SUN_Nishita_angle_error_degrees": 1.6599256849472397e-05,
+      "Nishita_solar_disc": false
+    }
+  },
+  "findings": [
+    {
+      "id": "WORLD_GLOSSY_BROAD_SHEEN",
+      "severity": "P1",
+      "evidence_status": "actual_native_pass_decomposition",
+      "conclusion": "Broad pale hood regions outside10degree SUN cone are dominantly WORLD origin and glossy BSDF, separate marginals. Exists before glare.",
+      "coat_specific_cause_resolved": false
+    },
+    {
+      "id": "GLARE_AMPLIFIES_EXISTING_SHEEN",
+      "severity": "P1",
+      "evidence_status": "actual_input_output_same_render",
+      "conclusion": "Glare intensifies local SUN glint and broad sheen; reducing glare alone does not remove most selected pale pixels."
+    },
+    {
+      "id": "SOURCE_GEOMETRY_CAMERA_RESIDUALS_SEPARATE",
+      "severity": "P1",
+      "evidence_status": "source VideoTool same-frame vs native image",
+      "conclusion": "Intake/bumper/splitter/proportions and reflection-object placement remain visibly different. AOV analysis does not certify geometry/camera or supply a justified warp."
+    },
+    {
+      "id": "SUN_NISHITA_PREVIOUS_MISMATCH_RESOLVED_IN_Q",
+      "severity": "informational",
+      "evidence_status": "actual scene graph and matrices",
+      "conclusion": "Both physical Nishita solar discs disabled, directions matched. Do not reopen already corrected direction bug as explanation for current broad sheen."
+    },
+    {
+      "id": "COAT_BASE_SEPARATION_UNAVAILABLE",
+      "severity": "remaining_uncertainty",
+      "evidence_status": "26pass schema and captured graph",
+      "conclusion": "Glossy pass combines base and coat. Current captures do not justify a numerical global coat/roughness/exposure change."
+    },
+    {
+      "id": "F181_MASK_MOTION_LIMIT",
+      "severity": "measurement_limit",
+      "evidence_status": "actual Position and central native triangles",
+      "conclusion": "F181 rejects18517 of23856 bounds candidates; accepted5339 pixels are a sparse subset, not area-complete hood coverage."
+    }
+  ],
+  "preserved": [
+    "frozen EXR decoder and component processor",
+    "paint and all materials",
+    "world lighting and visible sky",
+    "camera and exposure",
+    "geometry, source mesh and contacts",
+    "compositor and all production source files"
+  ],
+  "next_action": "Hold shader/lighting edits for root review; consider bounded scene-world reflection consistency investigation before global BRDF compensation.",
+  "no_reference_public_commit": true,
+  "private_exclusions": [
+    {
+      "file": "/workspace/scratch/59542b6d7087/evidence/r12q/paint_components_private/F000181_SOURCE_NATIVE_COMPONENTS.jpg",
+      "sha256": "6247069af8f3cc309e0dc732c83ce5c6a66627f4d706041b3756511c5aecc9ea",
+      "contains_reference_pixels": true,
+      "public_commit_allowed": false
+    },
+    {
+      "file": "/workspace/scratch/59542b6d7087/evidence/r12q/paint_components_private/F000290_SOURCE_NATIVE_COMPONENTS.jpg",
+      "sha256": "4cf344dddaff67bf59f6523d5b17c7d1c6fa48bf54dd78efbdce860780961d35",
+      "contains_reference_pixels": true,
+      "public_commit_allowed": false
+    }
+  ]
+}

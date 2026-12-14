@@ -1,0 +1,4825 @@
+{
+  "schema": "V01_R12_CABIN_READ_ONLY_RAY_CLASSIFICATION_01",
+  "status": "SOURCE_GEOMETRY_AND_ACTUAL_CAPTURE_RESEARCH_NO_CANDIDATE_EDIT",
+  "processor_sha256": "60b72bd9be29fec5836925df0b7e5bba7bc12561d9080d257116e628df13d739",
+  "records_sha256": "4f7335c69997f25f2792fd493e6270db79b6eb38493a14e484b8260366c5963e",
+  "locked_dependencies": {
+    "car_references/video01/cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
+    "car_references/video01/cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8",
+    "car_references/video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1"
+  },
+  "source_geometry": {
+    "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "driver_window_removed_vertices": 29,
+    "roof_vertices": 145,
+    "roof_triangles": 176,
+    "trim_source_triangles": 150,
+    "original_header_excluded_because_native_hide_render_true": true
+  },
+  "native_frame_dimensions": {
+    "410": [
+      720,
+      1280
+    ],
+    "456": [
+      720,
+      1280
+    ]
+  },
+  "reported_pixel_space": [
+    1080,
+    1920
+  ],
+  "rays": [
+    {
+      "frame": 410,
+      "role": "dark_upper_left",
+      "pixel_native_1080": [
+        100,
+        500
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.7849362799517614,
+        0.5756002334384179,
+        0.22925838628309544
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.9959114664127077,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 7,
+        "original_source_triangle_index": 4926,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.30172704160729436,
+          0.0732468725511517,
+          1.3183210556706086
+        ],
+        "geometric_normal": [
+          0.02695018305527988,
+          -0.10090855112004983,
+          0.994530618907301
+        ],
+        "absolute_incidence_cosine": 0.19107567565061317
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.9959114664127077,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 7,
+        "original_source_triangle_index": 4926,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.30172704160729436,
+          0.0732468725511517,
+          1.3183210556706086
+        ],
+        "geometric_normal": [
+          0.02695018305527988,
+          -0.10090855112004983,
+          0.994530618907301
+        ],
+        "absolute_incidence_cosine": 0.19107567565061317
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.9959114664127077,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 7,
+          "original_source_triangle_index": 4926,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.30172704160729436,
+            0.0732468725511517,
+            1.3183210556706086
+          ],
+          "geometric_normal": [
+            0.02695018305527988,
+            -0.10090855112004983,
+            0.994530618907301
+          ],
+          "absolute_incidence_cosine": 0.19107567565061317
+        },
+        {
+          "distance_m": 1.1312100275834631,
+          "object": "Object_12",
+          "triangle_index": 4940,
+          "original_source_triangle_index": 4940,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.4079277908954929,
+            0.15112475594492059,
+            1.3493393854710407
+          ],
+          "geometric_normal": [
+            0.06901953566214208,
+            -0.05470891401371032,
+            0.9961140689822741
+          ],
+          "absolute_incidence_cosine": 0.2510529778979499
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "dark_top_left",
+      "pixel_native_1080": [
+        150,
+        100
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.7393591594220791,
+        0.4951918024125972,
+        0.45621608060439944
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.4321088130030641,
+        "object": "Object_141",
+        "triangle_index": 657,
+        "original_source_triangle_index": 657,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          -0.16051639123918215,
+          -0.28602325805064477,
+          1.2871349890628774
+        ],
+        "geometric_normal": [
+          0.02022225003224597,
+          0.2928292150059559,
+          -0.9559508938447776
+        ],
+        "absolute_incidence_cosine": 0.276162037476807
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.4321088130030641,
+        "object": "Object_141",
+        "triangle_index": 657,
+        "original_source_triangle_index": 657,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          -0.16051639123918215,
+          -0.28602325805064477,
+          1.2871349890628774
+        ],
+        "geometric_normal": [
+          0.02022225003224597,
+          0.2928292150059559,
+          -0.9559508938447776
+        ],
+        "absolute_incidence_cosine": 0.276162037476807
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.4321088130030641,
+          "object": "Object_141",
+          "triangle_index": 657,
+          "original_source_triangle_index": 657,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            -0.16051639123918215,
+            -0.28602325805064477,
+            1.2871349890628774
+          ],
+          "geometric_normal": [
+            0.02022225003224597,
+            0.2928292150059559,
+            -0.9559508938447776
+          ],
+          "absolute_incidence_cosine": 0.276162037476807
+        },
+        {
+          "distance_m": 0.4343751234633559,
+          "object": "Object_141",
+          "triangle_index": 449,
+          "original_source_triangle_index": 449,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            -0.15884077384227135,
+            -0.28490099968898636,
+            1.2881689163385044
+          ],
+          "geometric_normal": [
+            -0.019274977212336165,
+            -0.2719113727633157,
+            0.9621292431973124
+          ],
+          "absolute_incidence_cosine": 0.2900394186416124
+        },
+        {
+          "distance_m": 0.44916177603541024,
+          "object": "Object_129",
+          "triangle_index": 139,
+          "original_source_triangle_index": 175,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.1479081268259309,
+            -0.2775787705501819,
+            1.294914825020186
+          ],
+          "geometric_normal": [
+            -0.03667092345204715,
+            -0.3696893578621601,
+            0.9284314848477715
+          ],
+          "absolute_incidence_cosine": 0.21338525053571747
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "rounded_housing",
+      "pixel_native_1080": [
+        430,
+        540
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9020382379583017,
+        0.3754249341401075,
+        0.21303318071835212
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6314778514181926,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1364,
+        "original_source_triangle_index": 1364,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.08961716840296075,
+          -0.26292746922038845,
+          1.2245257352408085
+        ],
+        "geometric_normal": [
+          -0.5982162163359128,
+          -0.7751174525588213,
+          -0.20329853233967957
+        ],
+        "absolute_incidence_cosine": 0.8739216532591672
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.6314778514181926,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1364,
+        "original_source_triangle_index": 1364,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.08961716840296075,
+          -0.26292746922038845,
+          1.2245257352408085
+        ],
+        "geometric_normal": [
+          -0.5982162163359128,
+          -0.7751174525588213,
+          -0.20329853233967957
+        ],
+        "absolute_incidence_cosine": 0.8739216532591672
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6314778514181926,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 1364,
+          "original_source_triangle_index": 1364,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.08961716840296075,
+            -0.26292746922038845,
+            1.2245257352408085
+          ],
+          "geometric_normal": [
+            -0.5982162163359128,
+            -0.7751174525588213,
+            -0.20329853233967957
+          ],
+          "absolute_incidence_cosine": 0.8739216532591672
+        },
+        {
+          "distance_m": 0.7125486627110573,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 838,
+          "original_source_triangle_index": 838,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.1627461401714264,
+            -0.23249146523007963,
+            1.2417965080339448
+          ],
+          "geometric_normal": [
+            0.5726119799463337,
+            0.7965339870420003,
+            0.19403383186680143
+          ],
+          "absolute_incidence_cosine": 0.8568922654197602
+        },
+        {
+          "distance_m": 0.9055793996247133,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 17,
+          "original_source_triangle_index": 4936,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.33686724596881323,
+            -0.1600229135372539,
+            1.2829184598950685
+          ],
+          "geometric_normal": [
+            0.06561197672102906,
+            -0.1749466342723009,
+            0.9823893035184946
+          ],
+          "absolute_incidence_cosine": 0.20278670125291767
+        },
+        {
+          "distance_m": 1.0464727134347938,
+          "object": "Object_12",
+          "triangle_index": 4946,
+          "original_source_triangle_index": 4946,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.4639584024981642,
+            -0.10712805047932294,
+            1.3129334106779789
+          ],
+          "geometric_normal": [
+            0.12627824635425658,
+            -0.1784368783480534,
+            0.9758145750823236
+          ],
+          "absolute_incidence_cosine": 0.2547990362529882
+        },
+        {
+          "distance_m": 6.2968505779270165,
+          "object": "Sale owner-side square pier/end",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.199999999999999,
+            1.8639947135083483,
+            2.431438107123986
+          ],
+          "edge_bevel_omitted_m": 0.012
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "source_visible_recess_region",
+      "pixel_native_1080": [
+        410,
+        440
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.8811450565404069,
+        0.38162607291265266,
+        0.2791861920075379
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6669441061498658,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 48,
+        "original_source_triangle_index": 4967,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.10767450212271457,
+          -0.24547673991778735,
+          1.2762015852778523
+        ],
+        "geometric_normal": [
+          0.028145002753786594,
+          -0.2686766779676745,
+          0.9628191426930833
+        ],
+        "absolute_incidence_cosine": 0.19107161458723834
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.6669441061498658,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 48,
+        "original_source_triangle_index": 4967,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.10767450212271457,
+          -0.24547673991778735,
+          1.2762015852778523
+        ],
+        "geometric_normal": [
+          0.028145002753786594,
+          -0.2686766779676745,
+          0.9628191426930833
+        ],
+        "absolute_incidence_cosine": 0.19107161458723834
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6669441061498658,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 48,
+          "original_source_triangle_index": 4967,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.10767450212271457,
+            -0.24547673991778735,
+            1.2762015852778523
+          ],
+          "geometric_normal": [
+            0.028145002753786594,
+            -0.2686766779676745,
+            0.9628191426930833
+          ],
+          "absolute_incidence_cosine": 0.19107161458723834
+        },
+        {
+          "distance_m": 0.8105907333511574,
+          "object": "Object_12",
+          "triangle_index": 4922,
+          "original_source_triangle_index": 4922,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.2342480175698355,
+            -0.19065744169181065,
+            1.3163057401209073
+          ],
+          "geometric_normal": [
+            0.03208227533061253,
+            -0.1842008053194842,
+            0.9823648970363631
+          ],
+          "absolute_incidence_cosine": 0.23223602311417393
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "upper_right_wall_a",
+      "pixel_native_1080": [
+        900,
+        150
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.8996566975273443,
+        0.046303435309074166,
+        0.43413571434837167
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.23995323378251085,
+        "object": "Object_129",
+        "triangle_index": 170,
+        "original_source_triangle_index": 206,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          -0.26412446613421947,
+          -0.4888893409623484,
+          1.1941722685583722
+        ],
+        "geometric_normal": [
+          -0.06347010650022454,
+          -0.42490679326386294,
+          0.9030092815796917
+        ],
+        "absolute_incidence_cosine": 0.3152526289018291
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.591403161114979,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          -0.19479539013328562,
+          3.951563519908767
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.23995323378251085,
+          "object": "Object_129",
+          "triangle_index": 170,
+          "original_source_triangle_index": 206,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.26412446613421947,
+            -0.4888893409623484,
+            1.1941722685583722
+          ],
+          "geometric_normal": [
+            -0.06347010650022454,
+            -0.42490679326386294,
+            0.9030092815796917
+          ],
+          "absolute_incidence_cosine": 0.3152526289018291
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.23995323378251085,
+          "object": "Object_129",
+          "triangle_index": 170,
+          "original_source_triangle_index": 206,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.26412446613421947,
+            -0.4888893409623484,
+            1.1941722685583722
+          ],
+          "geometric_normal": [
+            -0.06347010650022454,
+            -0.42490679326386294,
+            0.9030092815796917
+          ],
+          "absolute_incidence_cosine": 0.3152526289018291
+        },
+        {
+          "distance_m": 6.591403161114979,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            -0.19479539013328562,
+            3.951563519908767
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "upper_right_wall_b",
+      "pixel_native_1080": [
+        900,
+        500
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.971518334032789,
+        0.043514222083641446,
+        0.23293483877387203
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.519937617702053,
+        "object": "Object_129",
+        "triangle_index": 137,
+        "original_source_triangle_index": 173,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.02512892815087575,
+          -0.4773753190336734,
+          1.211111585151899
+        ],
+        "geometric_normal": [
+          0.015002631125712746,
+          -0.4237284661788281,
+          0.9056650087140627
+        ],
+        "absolute_incidence_cosine": 0.20709804940484225
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.103847752810253,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          -0.23439581331947884,
+          2.511798792201118
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.519937617702053,
+          "object": "Object_129",
+          "triangle_index": 137,
+          "original_source_triangle_index": 173,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.02512892815087575,
+            -0.4773753190336734,
+            1.211111585151899
+          ],
+          "geometric_normal": [
+            0.015002631125712746,
+            -0.4237284661788281,
+            0.9056650087140627
+          ],
+          "absolute_incidence_cosine": 0.20709804940484225
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.519937617702053,
+          "object": "Object_129",
+          "triangle_index": 137,
+          "original_source_triangle_index": 173,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.02512892815087575,
+            -0.4773753190336734,
+            1.211111585151899
+          ],
+          "geometric_normal": [
+            0.015002631125712746,
+            -0.4237284661788281,
+            0.9056650087140627
+          ],
+          "absolute_incidence_cosine": 0.20709804940484225
+        },
+        {
+          "distance_m": 6.103847752810253,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            -0.23439581331947884,
+            2.511798792201118
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "high_windshield",
+      "pixel_native_1080": [
+        800,
+        80
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.8742517919517279,
+        0.10760411280753693,
+        0.473397464268764
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.23184934677909166,
+        "object": "Object_129",
+        "triangle_index": 170,
+        "original_source_triangle_index": 206,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          -0.27730529311554153,
+          -0.47505205673482886,
+          1.1997568928575915
+        ],
+        "geometric_normal": [
+          -0.06347010650022454,
+          -0.42490679326386294,
+          0.9030092815796917
+        ],
+        "absolute_incidence_cosine": 0.32627173125274256
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.554175871013124,
+        "object": "Sale owner-side cream header",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.25,
+          0.20525627978493277,
+          4.192730237709131
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.23184934677909166,
+          "object": "Object_129",
+          "triangle_index": 170,
+          "original_source_triangle_index": 206,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.27730529311554153,
+            -0.47505205673482886,
+            1.1997568928575915
+          ],
+          "geometric_normal": [
+            -0.06347010650022454,
+            -0.42490679326386294,
+            0.9030092815796917
+          ],
+          "absolute_incidence_cosine": 0.32627173125274256
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.23184934677909166,
+          "object": "Object_129",
+          "triangle_index": 170,
+          "original_source_triangle_index": 206,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.27730529311554153,
+            -0.47505205673482886,
+            1.1997568928575915
+          ],
+          "geometric_normal": [
+            -0.06347010650022454,
+            -0.42490679326386294,
+            0.9030092815796917
+          ],
+          "absolute_incidence_cosine": 0.32627173125274256
+        },
+        {
+          "distance_m": 6.554175871013124,
+          "object": "Sale owner-side cream header",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.25,
+            0.20525627978493277,
+            4.192730237709131
+          ],
+          "edge_bevel_omitted_m": 0.0
+        },
+        {
+          "distance_m": 6.782942917121784,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            0.22987255482105606,
+            4.301027977245226
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "upper_sky_region",
+      "pixel_native_1080": [
+        400,
+        70
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.8020590045092117,
+        0.35175236268058996,
+        0.48267134639868026
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.3174095453531973,
+        "object": "Object_129",
+        "triangle_index": 172,
+        "original_source_triangle_index": 208,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          -0.22541881603229302,
+          -0.38835044248464096,
+          1.2432044926154209
+        ],
+        "geometric_normal": [
+          -0.030141037838644167,
+          -0.42591391566418507,
+          0.9042614966267285
+        ],
+        "absolute_incidence_cosine": 0.26246999713615266
+      },
+      "first_traced_opaque_hit": null,
+      "intervening_glass": [
+        {
+          "distance_m": 0.3174095453531973,
+          "object": "Object_129",
+          "triangle_index": 172,
+          "original_source_triangle_index": 208,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.22541881603229302,
+            -0.38835044248464096,
+            1.2432044926154209
+          ],
+          "geometric_normal": [
+            -0.030141037838644167,
+            -0.42591391566418507,
+            0.9042614966267285
+          ],
+          "absolute_incidence_cosine": 0.26246999713615266
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.3174095453531973,
+          "object": "Object_129",
+          "triangle_index": 172,
+          "original_source_triangle_index": 208,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            -0.22541881603229302,
+            -0.38835044248464096,
+            1.2432044926154209
+          ],
+          "geometric_normal": [
+            -0.030141037838644167,
+            -0.42591391566418507,
+            0.9042614966267285
+          ],
+          "absolute_incidence_cosine": 0.26246999713615266
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "diagonal_upper_rail",
+      "pixel_native_1080": [
+        820,
+        750
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9934343048729506,
+        0.09768192085459453,
+        0.059552701364037085
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.1031833084406697,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 159,
+        "original_source_triangle_index": 159,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6159401431681986,
+          -0.3922389353767888,
+          1.1556975461173578
+        ],
+        "geometric_normal": [
+          -0.7067045229956593,
+          0.17499398925466372,
+          -0.6855259447331052
+        ],
+        "absolute_incidence_cosine": 0.725795689408349
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.1031833084406697,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 159,
+        "original_source_triangle_index": 159,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6159401431681986,
+          -0.3922389353767888,
+          1.1556975461173578
+        ],
+        "geometric_normal": [
+          -0.7067045229956593,
+          0.17499398925466372,
+          -0.6855259447331052
+        ],
+        "absolute_incidence_cosine": 0.725795689408349
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.1031833084406697,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 159,
+          "original_source_triangle_index": 159,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6159401431681986,
+            -0.3922389353767888,
+            1.1556975461173578
+          ],
+          "geometric_normal": [
+            -0.7067045229956593,
+            0.17499398925466372,
+            -0.6855259447331052
+          ],
+          "absolute_incidence_cosine": 0.725795689408349
+        },
+        {
+          "distance_m": 1.108967126177134,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 9,
+          "original_source_triangle_index": 9,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6216859861207349,
+            -0.39167396095041807,
+            1.1560419880877615
+          ],
+          "geometric_normal": [
+            0.7067045229956593,
+            -0.17499398925466372,
+            0.6855259447331052
+          ],
+          "absolute_incidence_cosine": 0.725795689408349
+        },
+        {
+          "distance_m": 1.1205931212644034,
+          "object": "Object_12",
+          "triangle_index": 5503,
+          "original_source_triangle_index": 5503,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6332356484687125,
+            -0.3905383114184475,
+            1.1567343475012533
+          ],
+          "geometric_normal": [
+            0.7067045229956593,
+            -0.17499398925466372,
+            0.6855259447331052
+          ],
+          "absolute_incidence_cosine": 0.725795689408349
+        },
+        {
+          "distance_m": 5.969191894131723,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            0.08308213016846211,
+            1.4454815022558574
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "buyer_head_occluded_region",
+      "pixel_native_1080": [
+        450,
+        900
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9268229955823163,
+        0.37150051568006703,
+        -0.05464889485859612
+      ],
+      "first_geometry_hit": {
+        "distance_m": 6.128462529602317,
+        "object": "Sale owner-side square pier/end",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.199999999999999,
+          1.7767269900732292,
+          0.755086295574917
+        ],
+        "edge_bevel_omitted_m": 0.012
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.128462529602317,
+        "object": "Sale owner-side square pier/end",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.199999999999999,
+          1.7767269900732292,
+          0.755086295574917
+        ],
+        "edge_bevel_omitted_m": 0.012
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 6.128462529602317,
+          "object": "Sale owner-side square pier/end",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.199999999999999,
+            1.7767269900732292,
+            0.755086295574917
+          ],
+          "edge_bevel_omitted_m": 0.012
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "buyer_torso_occluded_region",
+      "pixel_native_1080": [
+        300,
+        1250
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.8325918962324285,
+        0.45656539669218255,
+        -0.31359013516276163
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.3454962769022565,
+        "object": "Object_200",
+        "triangle_index": 22,
+        "original_source_triangle_index": 22,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6402492965597224,
+          0.11430704141173342,
+          0.668065640665229
+        ],
+        "geometric_normal": [
+          -0.9791517547906907,
+          0.0046362047243063646,
+          0.20307719393389678
+        ],
+        "absolute_incidence_cosine": 0.8768000902655969
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.3454962769022565,
+        "object": "Object_200",
+        "triangle_index": 22,
+        "original_source_triangle_index": 22,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6402492965597224,
+          0.11430704141173342,
+          0.668065640665229
+        ],
+        "geometric_normal": [
+          -0.9791517547906907,
+          0.0046362047243063646,
+          0.20307719393389678
+        ],
+        "absolute_incidence_cosine": 0.8768000902655969
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.3454962769022565,
+          "object": "Object_200",
+          "triangle_index": 22,
+          "original_source_triangle_index": 22,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6402492965597224,
+            0.11430704141173342,
+            0.668065640665229
+          ],
+          "geometric_normal": [
+            -0.9791517547906907,
+            0.0046362047243063646,
+            0.20307719393389678
+          ],
+          "absolute_incidence_cosine": 0.8768000902655969
+        },
+        {
+          "distance_m": 1.614982681209472,
+          "object": "Object_12",
+          "triangle_index": 51,
+          "original_source_triangle_index": 51,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.8646214929307259,
+            0.23734520849740726,
+            0.5835573627140026
+          ],
+          "geometric_normal": [
+            0.9996260833406134,
+            0.0188816319586499,
+            0.019778207190830864
+          ],
+          "absolute_incidence_cosine": 0.834699025371104
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "narrow_gap_beside_buyer",
+      "pixel_native_1080": [
+        620,
+        900
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9678191690735205,
+        0.24563483935537792,
+        -0.05467706711865528
+      ],
+      "first_geometry_hit": {
+        "distance_m": 6.12717766861004,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          1.005048302330886,
+          0.7549838953654832
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.12717766861004,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          1.005048302330886,
+          0.7549838953654832
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 6.12717766861004,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            1.005048302330886,
+            0.7549838953654832
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "owner_head_occluded_region",
+      "pixel_native_1080": [
+        780,
+        500
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9630957369942686,
+        0.1270434435700672,
+        0.23729004367930362
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6104028154967903,
+        "object": "Object_129",
+        "triangle_index": 134,
+        "original_source_triangle_index": 170,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.10787634945425784,
+          -0.42245232435442337,
+          1.2348425107512033
+        ],
+        "geometric_normal": [
+          0.03180148659826226,
+          -0.42726700471313966,
+          0.9035660308652613
+        ],
+        "absolute_incidence_cosine": 0.1907536275013942
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.1572279600229285,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          0.2822354428872128,
+          2.5510488915772704
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.6104028154967903,
+          "object": "Object_129",
+          "triangle_index": 134,
+          "original_source_triangle_index": 170,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.10787634945425784,
+            -0.42245232435442337,
+            1.2348425107512033
+          ],
+          "geometric_normal": [
+            0.03180148659826226,
+            -0.42726700471313966,
+            0.9035660308652613
+          ],
+          "absolute_incidence_cosine": 0.1907536275013942
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6104028154967903,
+          "object": "Object_129",
+          "triangle_index": 134,
+          "original_source_triangle_index": 170,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.10787634945425784,
+            -0.42245232435442337,
+            1.2348425107512033
+          ],
+          "geometric_normal": [
+            0.03180148659826226,
+            -0.42726700471313966,
+            0.9035660308652613
+          ],
+          "absolute_incidence_cosine": 0.1907536275013942
+        },
+        {
+          "distance_m": 6.1572279600229285,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            0.2822354428872128,
+            2.5510488915772704
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "wheel_top_region",
+      "pixel_native_1080": [
+        880,
+        900
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9972850244235053,
+        0.05117364255728865,
+        -0.052951282968662416
+      ],
+      "first_geometry_hit": {
+        "distance_m": 5.946143634742655,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          -0.19571417104138222,
+          0.7751440658244309
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 5.946143634742655,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.449999999999999,
+          -0.19571417104138222,
+          0.7751440658244309
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 5.946143634742655,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            -0.19571417104138222,
+            0.7751440658244309
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "upper_door_edge_region",
+      "pixel_native_1080": [
+        700,
+        1030
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.9710849298835847,
+        0.18204112708738396,
+        -0.1544509210129499
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.229195940798859,
+        "object": "Object_200",
+        "triangle_index": 52,
+        "original_source_triangle_index": 52,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.7136536539838472,
+          -0.2762357855257384,
+          0.9001495548382368
+        ],
+        "geometric_normal": [
+          -0.8852244717531398,
+          -0.0017166285271804544,
+          0.465160926772525
+        ],
+        "absolute_incidence_cosine": 0.9317851746347632
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.229195940798859,
+        "object": "Object_200",
+        "triangle_index": 52,
+        "original_source_triangle_index": 52,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.7136536539838472,
+          -0.2762357855257384,
+          0.9001495548382368
+        ],
+        "geometric_normal": [
+          -0.8852244717531398,
+          -0.0017166285271804544,
+          0.465160926772525
+        ],
+        "absolute_incidence_cosine": 0.9317851746347632
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.229195940798859,
+          "object": "Object_200",
+          "triangle_index": 52,
+          "original_source_triangle_index": 52,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.7136536539838472,
+            -0.2762357855257384,
+            0.9001495548382368
+          ],
+          "geometric_normal": [
+            -0.8852244717531398,
+            -0.0017166285271804544,
+            0.465160926772525
+          ],
+          "absolute_incidence_cosine": 0.9317851746347632
+        },
+        {
+          "distance_m": 1.2997665065873192,
+          "object": "Object_12",
+          "triangle_index": 85,
+          "original_source_triangle_index": 85,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.7821836669143787,
+            -0.26338904019041276,
+            0.8892498659558042
+          ],
+          "geometric_normal": [
+            0.7342255524268039,
+            -0.026665819219661793,
+            0.6783817304798967
+          ],
+          "absolute_incidence_cosine": 0.6033644102406848
+        },
+        {
+          "distance_m": 6.106571956286973,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.449999999999999,
+            0.6116472415626917,
+            0.1468343371196258
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 410,
+      "role": "shift_knob_region",
+      "pixel_native_1080": [
+        520,
+        1845
+      ],
+      "camera_origin_m": [
+        -0.48,
+        -0.5,
+        1.09
+      ],
+      "ray_direction": [
+        0.7201037827178305,
+        0.24496056394392465,
+        -0.6491878497228255
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6354745907934762,
+        "object": "Object_192",
+        "triangle_index": 113,
+        "original_source_triangle_index": 113,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          -0.022392343348552335,
+          -0.3443337858671953,
+          0.6774576168492907
+        ],
+        "geometric_normal": [
+          -0.9793217483514304,
+          0.0,
+          0.20230895483368447
+        ],
+        "absolute_incidence_cosine": 0.8365498108538562
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.6354745907934762,
+        "object": "Object_192",
+        "triangle_index": 113,
+        "original_source_triangle_index": 113,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          -0.022392343348552335,
+          -0.3443337858671953,
+          0.6774576168492907
+        ],
+        "geometric_normal": [
+          -0.9793217483514304,
+          0.0,
+          0.20230895483368447
+        ],
+        "absolute_incidence_cosine": 0.8365498108538562
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6354745907934762,
+          "object": "Object_192",
+          "triangle_index": 113,
+          "original_source_triangle_index": 113,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            -0.022392343348552335,
+            -0.3443337858671953,
+            0.6774576168492907
+          ],
+          "geometric_normal": [
+            -0.9793217483514304,
+            0.0,
+            0.20230895483368447
+          ],
+          "absolute_incidence_cosine": 0.8365498108538562
+        },
+        {
+          "distance_m": 0.6844277247253922,
+          "object": "Object_192",
+          "triangle_index": 45,
+          "original_source_triangle_index": 45,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.012858993571712884,
+            -0.3323421985724107,
+            0.6456778370948368
+          ],
+          "geometric_normal": [
+            0.8636841556189622,
+            0.0,
+            -0.5040334109290378
+          ],
+          "absolute_incidence_cosine": 0.9491545937641533
+        },
+        {
+          "distance_m": 0.8443929094556429,
+          "object": "Object_10",
+          "triangle_index": 89,
+          "original_source_triangle_index": 89,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.128050528199123,
+            -0.2931570367094944,
+            0.5418303827892907
+          ],
+          "geometric_normal": [
+            -0.0012831085519828223,
+            0.121598053697577,
+            0.9925785948575584
+          ],
+          "absolute_incidence_cosine": 0.6155072071901603
+        },
+        {
+          "distance_m": 0.8446751160746604,
+          "object": "Object_10",
+          "triangle_index": 319,
+          "original_source_triangle_index": 319,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.12825374625298547,
+            -0.2930879072169512,
+            0.5416471776811133
+          ],
+          "geometric_normal": [
+            0.9161302623847994,
+            0.4008807083694083,
+            0.0
+          ],
+          "absolute_incidence_cosine": 0.7579088318019829
+        },
+        {
+          "distance_m": 0.8760912886496647,
+          "object": "Object_200",
+          "triangle_index": 977,
+          "original_source_triangle_index": 977,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.15087665096276226,
+            -0.2853921838660185,
+            0.521252180160625
+          ],
+          "geometric_normal": [
+            -0.49255800306761666,
+            -0.41820409002817777,
+            0.7632116041424851
+          ],
+          "absolute_incidence_cosine": 0.9526040911306579
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "lining_left_top",
+      "pixel_native_1080": [
+        200,
+        200
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.735201892343327,
+        0.1988594970562789,
+        0.6480224362823521
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.7111503457517384,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 3,
+        "original_source_triangle_index": 4922,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.17283907993728942,
+          -0.058580999912410475,
+          1.3108413796170786
+        ],
+        "geometric_normal": [
+          0.033417573819538464,
+          -0.18419274157180487,
+          0.9823218921067971
+        ],
+        "absolute_incidence_cosine": 0.6245068132957977
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.7111503457517384,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 3,
+        "original_source_triangle_index": 4922,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.17283907993728942,
+          -0.058580999912410475,
+          1.3108413796170786
+        ],
+        "geometric_normal": [
+          0.033417573819538464,
+          -0.18419274157180487,
+          0.9823218921067971
+        ],
+        "absolute_incidence_cosine": 0.6245068132957977
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.7111503457517384,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 3,
+          "original_source_triangle_index": 4922,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.17283907993728942,
+            -0.058580999912410475,
+            1.3108413796170786
+          ],
+          "geometric_normal": [
+            0.033417573819538464,
+            -0.18419274157180487,
+            0.9823218921067971
+          ],
+          "absolute_incidence_cosine": 0.6245068132957977
+        },
+        {
+          "distance_m": 0.7619348090054191,
+          "object": "Object_12",
+          "triangle_index": 4922,
+          "original_source_triangle_index": 4922,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.21017591342303554,
+            -0.04848202709151045,
+            1.3437508512200202
+          ],
+          "geometric_normal": [
+            0.03208227533061253,
+            -0.1842008053194842,
+            0.9823648970363631
+          ],
+          "absolute_incidence_cosine": 0.6235513639263178
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "lining_left_low",
+      "pixel_native_1080": [
+        200,
+        500
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.8327756223967524,
+        0.2126144519839141,
+        0.51115541428149
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.8888015180422822,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 23,
+        "original_source_triangle_index": 4942,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.39017223737483997,
+          -0.01102795231896922,
+          1.30431570816892
+        ],
+        "geometric_normal": [
+          0.07131923720913905,
+          -0.13675792667170136,
+          0.9880338232552386
+        ],
+        "absolute_incidence_cosine": 0.5353550487720983
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.8888015180422822,
+        "object": "V01_E46_DERIVED_ROOF_LINING",
+        "triangle_index": 23,
+        "original_source_triangle_index": 4942,
+        "domain": "source_derived_opaque_lining",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.39017223737483997,
+          -0.01102795231896922,
+          1.30431570816892
+        ],
+        "geometric_normal": [
+          0.07131923720913905,
+          -0.13675792667170136,
+          0.9880338232552386
+        ],
+        "absolute_incidence_cosine": 0.5353550487720983
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.8888015180422822,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 23,
+          "original_source_triangle_index": 4942,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.39017223737483997,
+            -0.01102795231896922,
+            1.30431570816892
+          ],
+          "geometric_normal": [
+            0.07131923720913905,
+            -0.13675792667170136,
+            0.9880338232552386
+          ],
+          "absolute_incidence_cosine": 0.5353550487720983
+        },
+        {
+          "distance_m": 0.947502682666604,
+          "object": "Object_12",
+          "triangle_index": 4949,
+          "original_source_triangle_index": 4949,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.43905713628027376,
+            0.0014527636284484557,
+            1.334321126291271
+          ],
+          "geometric_normal": [
+            0.1394226926618809,
+            -0.06272363536715947,
+            0.9882444324848172
+          ],
+          "absolute_incidence_cosine": 0.6079183605958542
+        },
+        {
+          "distance_m": 6.7245003928945914,
+          "object": "Sale owner-side cream header",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.25,
+            1.2297259659008986,
+            4.287264784166077
+          ],
+          "edge_bevel_omitted_m": 0.0
+        },
+        {
+          "distance_m": 6.964661121212256,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            1.2807876075402165,
+            4.410024240743438
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "housing_upper_face",
+      "pixel_native_1080": [
+        650,
+        210
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.752072756596645,
+        -0.06568311862482652,
+        0.6557989758400364
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.5531671245279672,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1549,
+        "original_source_triangle_index": 1549,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.0660219242023879,
+          -0.23633374185972467,
+          1.2127664337338189
+        ],
+        "geometric_normal": [
+          -0.5595825973806872,
+          -0.5926849647499545,
+          -0.5793028994127588
+        ],
+        "absolute_incidence_cosine": 0.7618236778448324
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.5531671245279672,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1549,
+        "original_source_triangle_index": 1549,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.0660219242023879,
+          -0.23633374185972467,
+          1.2127664337338189
+        ],
+        "geometric_normal": [
+          -0.5595825973806872,
+          -0.5926849647499545,
+          -0.5793028994127588
+        ],
+        "absolute_incidence_cosine": 0.7618236778448324
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.5531671245279672,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 1549,
+          "original_source_triangle_index": 1549,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.0660219242023879,
+            -0.23633374185972467,
+            1.2127664337338189
+          ],
+          "geometric_normal": [
+            -0.5595825973806872,
+            -0.5926849647499545,
+            -0.5793028994127588
+          ],
+          "absolute_incidence_cosine": 0.7618236778448324
+        },
+        {
+          "distance_m": 0.6303018949391694,
+          "object": "V01_CABIN_OBSERVED_NARROW_ROOF_EDGE_PAD",
+          "triangle_index": 89,
+          "original_source_triangle_index": 89,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.1240328836149901,
+            -0.24140019413474242,
+            1.2633513371711416
+          ],
+          "geometric_normal": [
+            -0.030219712640598688,
+            0.9503366127385638,
+            -0.30975327513444073
+          ],
+          "absolute_incidence_cosine": 0.2882843756534597
+        },
+        {
+          "distance_m": 0.633273934686749,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 22,
+          "original_source_triangle_index": 22,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.126268073740667,
+            -0.2415954069740404,
+            1.26530039779376
+          ],
+          "geometric_normal": [
+            -0.006022162417397037,
+            0.2149123500174884,
+            0.9766147732702894
+          ],
+          "absolute_incidence_cosine": 0.6218177504308418
+        },
+        {
+          "distance_m": 0.6397448022516198,
+          "object": "V01_CABIN_OBSERVED_NARROW_ROOF_EDGE_PAD",
+          "triangle_index": 93,
+          "original_source_triangle_index": 93,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.13113463694775124,
+            -0.24202043373590934,
+            1.2695439861155988
+          ],
+          "geometric_normal": [
+            -0.003198021367248753,
+            0.5884976412093483,
+            0.8084926090882759
+          ],
+          "absolute_incidence_cosine": 0.48914911989102433
+        },
+        {
+          "distance_m": 0.6497091473873987,
+          "object": "V01_E46_DERIVED_ROOF_LINING",
+          "triangle_index": 48,
+          "original_source_triangle_index": 4967,
+          "domain": "source_derived_opaque_lining",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.13862854946169684,
+            -0.24267492299948143,
+            1.2760785934505594
+          ],
+          "geometric_normal": [
+            0.028145002753786594,
+            -0.2686766779676745,
+            0.9628191426930833
+          ],
+          "absolute_incidence_cosine": 0.6702304196134414
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "housing_lower_face",
+      "pixel_native_1080": [
+        700,
+        400
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.8152914972490666,
+        -0.09981992869839433,
+        0.5703821143304046
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6246149198426553,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1888,
+        "original_source_triangle_index": 1888,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.15924323320262412,
+          -0.26234901676264716,
+          1.20626917862217
+        ],
+        "geometric_normal": [
+          0.26544493058926644,
+          0.08527614178044295,
+          -0.9603473165826524
+        ],
+        "absolute_incidence_cosine": 0.33986219641884413
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.6246149198426553,
+        "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+        "triangle_index": 1888,
+        "original_source_triangle_index": 1888,
+        "domain": "authored_overhead_candidate",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.15924323320262412,
+          -0.26234901676264716,
+          1.20626917862217
+        ],
+        "geometric_normal": [
+          0.26544493058926644,
+          0.08527614178044295,
+          -0.9603473165826524
+        ],
+        "absolute_incidence_cosine": 0.33986219641884413
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6246149198426553,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 1888,
+          "original_source_triangle_index": 1888,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.15924323320262412,
+            -0.26234901676264716,
+            1.20626917862217
+          ],
+          "geometric_normal": [
+            0.26544493058926644,
+            0.08527614178044295,
+            -0.9603473165826524
+          ],
+          "absolute_incidence_cosine": 0.33986219641884413
+        },
+        {
+          "distance_m": 0.6791488454027359,
+          "object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "triangle_index": 1119,
+          "original_source_triangle_index": 1119,
+          "domain": "authored_overhead_candidate",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.2037042790233714,
+            -0.2677925893236979,
+            1.2373743543858655
+          ],
+          "geometric_normal": [
+            0.7285525350686504,
+            0.6501536067310434,
+            -0.21566522969560722
+          ],
+          "absolute_incidence_cosine": 0.4060728107724935
+        },
+        {
+          "distance_m": 0.7613872061722491,
+          "object": "Object_141",
+          "triangle_index": 534,
+          "original_source_triangle_index": 534,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.2707525153064567,
+            -0.2760016166319836,
+            1.284281644480647
+          ],
+          "geometric_normal": [
+            -0.07171543008530276,
+            0.294121479735281,
+            -0.9530736866822044
+          ],
+          "absolute_incidence_cosine": 0.6314443500284186
+        },
+        {
+          "distance_m": 0.7625301826260802,
+          "object": "Object_141",
+          "triangle_index": 320,
+          "original_source_triangle_index": 320,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.27168437429082115,
+            -0.2761157084601089,
+            1.2849335778070132
+          ],
+          "geometric_normal": [
+            0.08492984764144416,
+            -0.28823324108361126,
+            0.9537864119990586
+          ],
+          "absolute_incidence_cosine": 0.6420367145138347
+        },
+        {
+          "distance_m": 0.7686268266938767,
+          "object": "Object_129",
+          "triangle_index": 106,
+          "original_source_triangle_index": 142,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.27665491636104955,
+            -0.27672427503625585,
+            1.288410994540723
+          ],
+          "geometric_normal": [
+            0.14161325422323445,
+            -0.1687163256272117,
+            0.9754386129814414
+          ],
+          "absolute_incidence_cosine": 0.6886700721322088
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "support_region",
+      "pixel_native_1080": [
+        850,
+        200
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.737666373596536,
+        -0.18192085310050096,
+        0.6501946819777302
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6586169730894408,
+        "object": "Object_129",
+        "triangle_index": 135,
+        "original_source_triangle_index": 171,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.1358395941280151,
+          -0.31981616161090076,
+          1.2782292533630242
+        ],
+        "geometric_normal": [
+          0.026199374401213685,
+          -0.36258399819204373,
+          0.9315827590912452
+        ],
+        "absolute_incidence_cosine": 0.690998143559997
+      },
+      "first_traced_opaque_hit": null,
+      "intervening_glass": [
+        {
+          "distance_m": 0.6586169730894408,
+          "object": "Object_129",
+          "triangle_index": 135,
+          "original_source_triangle_index": 171,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.1358395941280151,
+            -0.31981616161090076,
+            1.2782292533630242
+          ],
+          "geometric_normal": [
+            0.026199374401213685,
+            -0.36258399819204373,
+            0.9315827590912452
+          ],
+          "absolute_incidence_cosine": 0.690998143559997
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6586169730894408,
+          "object": "Object_129",
+          "triangle_index": 135,
+          "original_source_triangle_index": 171,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.1358395941280151,
+            -0.31981616161090076,
+            1.2782292533630242
+          ],
+          "geometric_normal": [
+            0.026199374401213685,
+            -0.36258399819204373,
+            0.9315827590912452
+          ],
+          "absolute_incidence_cosine": 0.690998143559997
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "windshield_high",
+      "pixel_native_1080": [
+        1000,
+        100
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.690796241228821,
+        -0.25790472427923844,
+        0.6754892347762342
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.614269828617122,
+        "object": "Object_129",
+        "triangle_index": 135,
+        "original_source_triangle_index": 171,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.07433528870897993,
+          -0.3584230907825539,
+          1.2649326564787082
+        ],
+        "geometric_normal": [
+          0.026199374401213685,
+          -0.36258399819204373,
+          0.9315827590912452
+        ],
+        "absolute_incidence_cosine": 0.7408846805099661
+      },
+      "first_traced_opaque_hit": null,
+      "intervening_glass": [
+        {
+          "distance_m": 0.614269828617122,
+          "object": "Object_129",
+          "triangle_index": 135,
+          "original_source_triangle_index": 171,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.07433528870897993,
+            -0.3584230907825539,
+            1.2649326564787082
+          ],
+          "geometric_normal": [
+            0.026199374401213685,
+            -0.36258399819204373,
+            0.9315827590912452
+          ],
+          "absolute_incidence_cosine": 0.7408846805099661
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.614269828617122,
+          "object": "Object_129",
+          "triangle_index": 135,
+          "original_source_triangle_index": 171,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.07433528870897993,
+            -0.3584230907825539,
+            1.2649326564787082
+          ],
+          "geometric_normal": [
+            0.026199374401213685,
+            -0.36258399819204373,
+            0.9315827590912452
+          ],
+          "absolute_incidence_cosine": 0.7408846805099661
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "windshield_header",
+      "pixel_native_1080": [
+        1000,
+        350
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.771640962065496,
+        -0.27423033429129334,
+        0.5739058715652952
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6899309302370242,
+        "object": "Object_129",
+        "triangle_index": 132,
+        "original_source_triangle_index": 168,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.18237896676684007,
+          -0.38919998963680213,
+          1.2459554118375342
+        ],
+        "geometric_normal": [
+          0.05743950035038085,
+          -0.3987761277819517,
+          0.9152476734254674
+        ],
+        "absolute_incidence_cosine": 0.6789451958553129
+      },
+      "first_traced_opaque_hit": null,
+      "intervening_glass": [
+        {
+          "distance_m": 0.6899309302370242,
+          "object": "Object_129",
+          "triangle_index": 132,
+          "original_source_triangle_index": 168,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.18237896676684007,
+            -0.38919998963680213,
+            1.2459554118375342
+          ],
+          "geometric_normal": [
+            0.05743950035038085,
+            -0.3987761277819517,
+            0.9152476734254674
+          ],
+          "absolute_incidence_cosine": 0.6789451958553129
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6899309302370242,
+          "object": "Object_129",
+          "triangle_index": 132,
+          "original_source_triangle_index": 168,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.18237896676684007,
+            -0.38919998963680213,
+            1.2459554118375342
+          ],
+          "geometric_normal": [
+            0.05743950035038085,
+            -0.3987761277819517,
+            0.9152476734254674
+          ],
+          "absolute_incidence_cosine": 0.6789451958553129
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "windshield_wall",
+      "pixel_native_1080": [
+        1000,
+        600
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.8460363755107535,
+        -0.2868706617671542,
+        0.44936363307448707
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.8055355159546896,
+        "object": "Object_129",
+        "triangle_index": 129,
+        "original_source_triangle_index": 165,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.3315123482634904,
+          -0.4310845065388678,
+          1.2119783660199308
+        ],
+        "geometric_normal": [
+          0.112681530260146,
+          -0.42228470444322014,
+          0.89943232159598
+        ],
+        "absolute_incidence_cosine": 0.6206459418030629
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.855497195966936,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.45,
+          -2.166641017349905,
+          3.930611126511661
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.8055355159546896,
+          "object": "Object_129",
+          "triangle_index": 129,
+          "original_source_triangle_index": 165,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.3315123482634904,
+            -0.4310845065388678,
+            1.2119783660199308
+          ],
+          "geometric_normal": [
+            0.112681530260146,
+            -0.42228470444322014,
+            0.89943232159598
+          ],
+          "absolute_incidence_cosine": 0.6206459418030629
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.8055355159546896,
+          "object": "Object_129",
+          "triangle_index": 129,
+          "original_source_triangle_index": 165,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.3315123482634904,
+            -0.4310845065388678,
+            1.2119783660199308
+          ],
+          "geometric_normal": [
+            0.112681530260146,
+            -0.42228470444322014,
+            0.89943232159598
+          ],
+          "absolute_incidence_cosine": 0.6206459418030629
+        },
+        {
+          "distance_m": 6.855497195966936,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -2.166641017349905,
+            3.930611126511661
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "windshield_near_rail",
+      "pixel_native_1080": [
+        1000,
+        750
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.8841573367102312,
+        -0.29176257264196104,
+        0.36488409823780366
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.9048962181667742,
+        "object": "Object_129",
+        "triangle_index": 131,
+        "original_source_triangle_index": 167,
+        "domain": "licensed_source_car",
+        "transparent_sheet": true,
+        "world_xyz_m": [
+          0.4500706302534955,
+          -0.4640148485863193,
+          1.1801822405645823
+        ],
+        "geometric_normal": [
+          0.13897700357120427,
+          -0.4316108025239758,
+          0.8912898000218442
+        ],
+        "absolute_incidence_cosine": 0.5740228904154638
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 6.559918420832897,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.45,
+          -2.1139386747835966,
+          3.243609917499169
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [
+        {
+          "distance_m": 0.9048962181667742,
+          "object": "Object_129",
+          "triangle_index": 131,
+          "original_source_triangle_index": 167,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.4500706302534955,
+            -0.4640148485863193,
+            1.1801822405645823
+          ],
+          "geometric_normal": [
+            0.13897700357120427,
+            -0.4316108025239758,
+            0.8912898000218442
+          ],
+          "absolute_incidence_cosine": 0.5740228904154638
+        }
+      ],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.9048962181667742,
+          "object": "Object_129",
+          "triangle_index": 131,
+          "original_source_triangle_index": 167,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.4500706302534955,
+            -0.4640148485863193,
+            1.1801822405645823
+          ],
+          "geometric_normal": [
+            0.13897700357120427,
+            -0.4316108025239758,
+            0.8912898000218442
+          ],
+          "absolute_incidence_cosine": 0.5740228904154638
+        },
+        {
+          "distance_m": 6.559918420832897,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -2.1139386747835966,
+            3.243609917499169
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "source_visor_lower_edge",
+      "pixel_native_1080": [
+        500,
+        650
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.8973484963316826,
+        0.02621756343652019,
+        0.44054320503069855
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.974705248212671,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 151,
+        "original_source_triangle_index": 151,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.5246502888502398,
+          -0.17444560332307515,
+          1.2793997740078527
+        ],
+        "geometric_normal": [
+          -0.4346763030915915,
+          0.20740468210259444,
+          -0.8763788047257581
+        ],
+        "absolute_incidence_cosine": 0.7707012090150565
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.974705248212671,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 151,
+        "original_source_triangle_index": 151,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.5246502888502398,
+          -0.17444560332307515,
+          1.2793997740078527
+        ],
+        "geometric_normal": [
+          -0.4346763030915915,
+          0.20740468210259444,
+          -0.8763788047257581
+        ],
+        "absolute_incidence_cosine": 0.7707012090150565
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.974705248212671,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 151,
+          "original_source_triangle_index": 151,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5246502888502398,
+            -0.17444560332307515,
+            1.2793997740078527
+          ],
+          "geometric_normal": [
+            -0.4346763030915915,
+            0.20740468210259444,
+            -0.8763788047257581
+          ],
+          "absolute_incidence_cosine": 0.7707012090150565
+        },
+        {
+          "distance_m": 0.9792354899989533,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 1,
+          "original_source_triangle_index": 1,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5287154945051791,
+            -0.17432683142166053,
+            1.2813955412439455
+          ],
+          "geometric_normal": [
+            0.4346763030915915,
+            -0.20740468210259444,
+            0.8763788047257581
+          ],
+          "absolute_incidence_cosine": 0.7707012090150565
+        },
+        {
+          "distance_m": 0.9871497381784292,
+          "object": "Object_12",
+          "triangle_index": 5409,
+          "original_source_triangle_index": 5409,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5358173332086276,
+            -0.17411933911796273,
+            1.2848821095023402
+          ],
+          "geometric_normal": [
+            0.4346763030915915,
+            -0.20740468210259444,
+            0.8763788047257581
+          ],
+          "absolute_incidence_cosine": 0.7707012090150565
+        },
+        {
+          "distance_m": 6.463486620538308,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -0.0305431295049374,
+            3.697445111484985
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "side_rail",
+      "pixel_native_1080": [
+        800,
+        800
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9227255463754623,
+        -0.17057912420703655,
+        0.345659266403875
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.9847229069430558,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 184,
+        "original_source_triangle_index": 184,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.5586289823374647,
+          -0.36797317105295363,
+          1.1903785976250278
+        ],
+        "geometric_normal": [
+          0.724070603787794,
+          0.5106838600460771,
+          -0.463598701269555
+        ],
+        "absolute_incidence_cosine": 0.42075925091455085
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.9847229069430558,
+        "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+        "triangle_index": 184,
+        "original_source_triangle_index": 184,
+        "domain": "source_derived_inner_rail_trim",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.5586289823374647,
+          -0.36797317105295363,
+          1.1903785976250278
+        ],
+        "geometric_normal": [
+          0.724070603787794,
+          0.5106838600460771,
+          -0.463598701269555
+        ],
+        "absolute_incidence_cosine": 0.42075925091455085
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.9847229069430558,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 184,
+          "original_source_triangle_index": 184,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5586289823374647,
+            -0.36797317105295363,
+            1.1903785976250278
+          ],
+          "geometric_normal": [
+            0.724070603787794,
+            0.5106838600460771,
+            -0.463598701269555
+          ],
+          "absolute_incidence_cosine": 0.42075925091455085
+        },
+        {
+          "distance_m": 0.9894027446610201,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 34,
+          "original_source_triangle_index": 34,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5629471881527218,
+            -0.368771453672315,
+            1.1919962268975086
+          ],
+          "geometric_normal": [
+            -0.724070603787794,
+            -0.5106838600460771,
+            0.463598701269555
+          ],
+          "absolute_incidence_cosine": 0.42075925091455085
+        },
+        {
+          "distance_m": 0.9956761872114405,
+          "object": "Object_141",
+          "triangle_index": 503,
+          "original_source_triangle_index": 503,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5687358538577135,
+            -0.3698415720083289,
+            1.1941647004473137
+          ],
+          "geometric_normal": [
+            -0.27202859747395747,
+            0.39514575807132113,
+            -0.8774168177295171
+          ],
+          "absolute_incidence_cosine": 0.6216986071266469
+        },
+        {
+          "distance_m": 0.9963127780027521,
+          "object": "Object_141",
+          "triangle_index": 288,
+          "original_source_triangle_index": 288,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5693232524434442,
+            -0.36995016110798906,
+            1.194384743953238
+          ],
+          "geometric_normal": [
+            0.2921568370829891,
+            -0.38995850693949474,
+            0.8732564030175695
+          ],
+          "absolute_incidence_cosine": 0.6379485253650904
+        },
+        {
+          "distance_m": 0.9974302266364874,
+          "object": "V01_E46_SOURCE_DERIVED_INNER_ROOF_RAILS",
+          "triangle_index": 189,
+          "original_source_triangle_index": 189,
+          "domain": "source_derived_inner_rail_trim",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.5703543508445541,
+            -0.370140774517278,
+            1.194771000428219
+          ],
+          "geometric_normal": [
+            -0.44404481485846753,
+            0.30019206011420685,
+            -0.8442209008557522
+          ],
+          "absolute_incidence_cosine": 0.7527507703862758
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "owner_occluded_region",
+      "pixel_native_1080": [
+        550,
+        1000
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9747921373524878,
+        -0.0066938774079076885,
+        0.2230145308293075
+      ],
+      "first_geometry_hit": {
+        "distance_m": 5.949986440958235,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.45,
+          -0.2398284798144874,
+          2.176933434571042
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 5.949986440958235,
+        "object": "Sale owner-side building shell",
+        "domain": "existing_world_architecture_box",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          5.45,
+          -0.2398284798144874,
+          2.176933434571042
+        ],
+        "edge_bevel_omitted_m": 0.0
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 5.949986440958235,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -0.2398284798144874,
+            2.176933434571042
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "native_upper_door_region",
+      "pixel_native_1080": [
+        300,
+        1260
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9864029254963237,
+        0.15564593133957835,
+        0.05275995289733945
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.0792059223609376,
+        "object": "Object_200",
+        "triangle_index": 20,
+        "original_source_triangle_index": 20,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.7145318790297873,
+          -0.03202598910694318,
+          0.9069388536302928
+        ],
+        "geometric_normal": [
+          -0.8347590518285719,
+          -0.00846768680342636,
+          0.5505502916813891
+        ],
+        "absolute_incidence_cosine": 0.7956797243503252
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.0792059223609376,
+        "object": "Object_200",
+        "triangle_index": 20,
+        "original_source_triangle_index": 20,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.7145318790297873,
+          -0.03202598910694318,
+          0.9069388536302928
+        ],
+        "geometric_normal": [
+          -0.8347590518285719,
+          -0.00846768680342636,
+          0.5505502916813891
+        ],
+        "absolute_incidence_cosine": 0.7956797243503252
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.0792059223609376,
+          "object": "Object_200",
+          "triangle_index": 20,
+          "original_source_triangle_index": 20,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.7145318790297873,
+            -0.03202598910694318,
+            0.9069388536302928
+          ],
+          "geometric_normal": [
+            -0.8347590518285719,
+            -0.00846768680342636,
+            0.5505502916813891
+          ],
+          "absolute_incidence_cosine": 0.7956797243503252
+        },
+        {
+          "distance_m": 1.1255934821516176,
+          "object": "Object_59",
+          "triangle_index": 1148,
+          "original_source_triangle_index": 1148,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.7602887037139495,
+            -0.02480595416075243,
+            0.9093862590998716
+          ],
+          "geometric_normal": [
+            -0.891887994224197,
+            0.020582076546294337,
+            -0.4517877642032609
+          ],
+          "absolute_incidence_cosine": 0.900393711403804
+        },
+        {
+          "distance_m": 1.1296457134882834,
+          "object": "Object_12",
+          "triangle_index": 121,
+          "original_source_triangle_index": 121,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.7642858365592246,
+            -0.024175240840353662,
+            0.9096000546343233
+          ],
+          "geometric_normal": [
+            0.43717620142744046,
+            -0.03161174934743649,
+            0.8988201523156168
+          ],
+          "absolute_incidence_cosine": 0.47373335277629375
+        },
+        {
+          "distance_m": 1.1301499804612671,
+          "object": "Object_59",
+          "triangle_index": 1063,
+          "original_source_triangle_index": 1063,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.764783246976607,
+            -0.024096753737699816,
+            0.9096266597360655
+          ],
+          "geometric_normal": [
+            0.9335817998927454,
+            -0.01613215877689499,
+            0.35800108430313315
+          ],
+          "absolute_incidence_cosine": 0.9372650340720095
+        },
+        {
+          "distance_m": 5.879950119857604,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            0.7151903126355021,
+            1.1602258913623926
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "source_upper_door_region",
+      "pixel_native_1080": [
+        300,
+        1320
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9879006524944172,
+        0.15436574819477114,
+        0.014950471075299343
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.054275903484203,
+        "object": "Object_200",
+        "triangle_index": 21,
+        "original_source_triangle_index": 21,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6915198529611853,
+          -0.03725591135494269,
+          0.8657619214004256
+        ],
+        "geometric_normal": [
+          -0.8858128012043172,
+          -0.015354999827888101,
+          0.46378864281356263
+        ],
+        "absolute_incidence_cosine": 0.8705314716451784
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.054275903484203,
+        "object": "Object_200",
+        "triangle_index": 21,
+        "original_source_triangle_index": 21,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6915198529611853,
+          -0.03725591135494269,
+          0.8657619214004256
+        ],
+        "geometric_normal": [
+          -0.8858128012043172,
+          -0.015354999827888101,
+          0.46378864281356263
+        ],
+        "absolute_incidence_cosine": 0.8705314716451784
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.054275903484203,
+          "object": "Object_200",
+          "triangle_index": 21,
+          "original_source_triangle_index": 21,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6915198529611853,
+            -0.03725591135494269,
+            0.8657619214004256
+          ],
+          "geometric_normal": [
+            -0.8858128012043172,
+            -0.015354999827888101,
+            0.46378864281356263
+          ],
+          "absolute_incidence_cosine": 0.8705314716451784
+        },
+        {
+          "distance_m": 1.1701104218295502,
+          "object": "Object_12",
+          "triangle_index": 82,
+          "original_source_triangle_index": 82,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.8059528492159304,
+            -0.019375029263782234,
+            0.867493702016469
+          ],
+          "geometric_normal": [
+            0.8063897727493077,
+            -0.021620344780484,
+            0.5909890820454239
+          ],
+          "absolute_incidence_cosine": 0.8021311071425353
+        },
+        {
+          "distance_m": 5.871035701166091,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            0.7062868186887166,
+            0.9377747494323334
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "upper_wheel_region",
+      "pixel_native_1080": [
+        1050,
+        900
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9063937436310467,
+        -0.3229566194275723,
+        0.27230388075532513
+      ],
+      "first_geometry_hit": {
+        "distance_m": 0.6724945211365732,
+        "object": "Object_186",
+        "triangle_index": 286,
+        "original_source_triangle_index": 286,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.25954482658434663,
+          -0.41718655712983177,
+          1.0331228678921829
+        ],
+        "geometric_normal": [
+          -0.05916815549151588,
+          0.8563091921801187,
+          0.5130630533994475
+        ],
+        "absolute_incidence_cosine": 0.19047130733809925
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 0.6724945211365732,
+        "object": "Object_186",
+        "triangle_index": 286,
+        "original_source_triangle_index": 286,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.25954482658434663,
+          -0.41718655712983177,
+          1.0331228678921829
+        ],
+        "geometric_normal": [
+          -0.05916815549151588,
+          0.8563091921801187,
+          0.5130630533994475
+        ],
+        "absolute_incidence_cosine": 0.19047130733809925
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 0.6724945211365732,
+          "object": "Object_186",
+          "triangle_index": 286,
+          "original_source_triangle_index": 286,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.25954482658434663,
+            -0.41718655712983177,
+            1.0331228678921829
+          ],
+          "geometric_normal": [
+            -0.05916815549151588,
+            0.8563091921801187,
+            0.5130630533994475
+          ],
+          "absolute_incidence_cosine": 0.19047130733809925
+        },
+        {
+          "distance_m": 0.7551846718740145,
+          "object": "Object_186",
+          "triangle_index": 58,
+          "original_source_triangle_index": 58,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.33449466187267163,
+            -0.4438918886719522,
+            1.055639716838231
+          ],
+          "geometric_normal": [
+            -0.0833653422494413,
+            -0.39866864662411766,
+            0.9132981604659718
+          ],
+          "absolute_incidence_cosine": 0.3018854871165197
+        },
+        {
+          "distance_m": 1.0107559557723482,
+          "object": "Object_129",
+          "triangle_index": 124,
+          "original_source_triangle_index": 160,
+          "domain": "licensed_source_car",
+          "transparent_sheet": true,
+          "world_xyz_m": [
+            0.5661428746498754,
+            -0.5264303265425223,
+            1.1252327692533681
+          ],
+          "geometric_normal": [
+            0.2949505985482426,
+            -0.4447518660558457,
+            0.8456949343917559
+          ],
+          "absolute_incidence_cosine": 0.6412629489198552
+        },
+        {
+          "distance_m": 6.398985033551739,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -2.2665945742035003,
+            2.5924684575313828
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "lower_wheel_region",
+      "pixel_native_1080": [
+        850,
+        1500
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.9770205159595192,
+        -0.19160112584000838,
+        -0.09338051173042469
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.0201613774194915,
+        "object": "Object_200",
+        "triangle_index": 86,
+        "original_source_triangle_index": 86,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6467185953283655,
+          -0.3954640684520683,
+          0.754736808528953
+        ],
+        "geometric_normal": [
+          -0.9269636067298286,
+          -0.01437297587568836,
+          0.37487583192692564
+        ],
+        "absolute_incidence_cosine": 0.9379146799841258
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.0201613774194915,
+        "object": "Object_200",
+        "triangle_index": 86,
+        "original_source_triangle_index": 86,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6467185953283655,
+          -0.3954640684520683,
+          0.754736808528953
+        ],
+        "geometric_normal": [
+          -0.9269636067298286,
+          -0.01437297587568836,
+          0.37487583192692564
+        ],
+        "absolute_incidence_cosine": 0.9379146799841258
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.0201613774194915,
+          "object": "Object_200",
+          "triangle_index": 86,
+          "original_source_triangle_index": 86,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6467185953283655,
+            -0.3954640684520683,
+            0.754736808528953
+          ],
+          "geometric_normal": [
+            -0.9269636067298286,
+            -0.01437297587568836,
+            0.37487583192692564
+          ],
+          "absolute_incidence_cosine": 0.9379146799841258
+        },
+        {
+          "distance_m": 1.2265394110116852,
+          "object": "Object_12",
+          "triangle_index": 147,
+          "original_source_triangle_index": 147,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.8483541681913215,
+            -0.4350063320369797,
+            0.7354651221421951
+          ],
+          "geometric_normal": [
+            0.9795146120893252,
+            -0.0054967408856670145,
+            0.20129806393290178
+          ],
+          "absolute_incidence_cosine": 0.9392617372151474
+        },
+        {
+          "distance_m": 5.9364157714783445,
+          "object": "Sale owner-side building shell",
+          "domain": "existing_world_architecture_box",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            5.45,
+            -1.3374239452696326,
+            0.29565445741478824
+          ],
+          "edge_bevel_omitted_m": 0.0
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    },
+    {
+      "frame": 456,
+      "role": "forearm_occluded_region",
+      "pixel_native_1080": [
+        700,
+        1780
+      ],
+      "camera_origin_m": [
+        -0.35,
+        -0.2,
+        0.85
+      ],
+      "ray_direction": [
+        0.964552312482049,
+        -0.09350420370984619,
+        -0.24677074456693507
+      ],
+      "first_geometry_hit": {
+        "distance_m": 1.0021178492740737,
+        "object": "Object_200",
+        "triangle_index": 65,
+        "original_source_triangle_index": 65,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6165950888968452,
+          -0.2937022315197959,
+          0.6027066321908212
+        ],
+        "geometric_normal": [
+          -0.9861344552896715,
+          0.014162114028095547,
+          -0.1653428880139634
+        ],
+        "absolute_incidence_cosine": 0.9117006988788705
+      },
+      "first_traced_opaque_hit": {
+        "distance_m": 1.0021178492740737,
+        "object": "Object_200",
+        "triangle_index": 65,
+        "original_source_triangle_index": 65,
+        "domain": "licensed_source_car",
+        "transparent_sheet": false,
+        "world_xyz_m": [
+          0.6165950888968452,
+          -0.2937022315197959,
+          0.6027066321908212
+        ],
+        "geometric_normal": [
+          -0.9861344552896715,
+          0.014162114028095547,
+          -0.1653428880139634
+        ],
+        "absolute_incidence_cosine": 0.9117006988788705
+      },
+      "intervening_glass": [],
+      "nearest_five_hits": [
+        {
+          "distance_m": 1.0021178492740737,
+          "object": "Object_200",
+          "triangle_index": 65,
+          "original_source_triangle_index": 65,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.6165950888968452,
+            -0.2937022315197959,
+            0.6027066321908212
+          ],
+          "geometric_normal": [
+            -0.9861344552896715,
+            0.014162114028095547,
+            -0.1653428880139634
+          ],
+          "absolute_incidence_cosine": 0.9117006988788705
+        },
+        {
+          "distance_m": 1.2566852045983925,
+          "object": "Object_12",
+          "triangle_index": 157,
+          "original_source_triangle_index": 157,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.8621386201573563,
+            -0.3175053493699178,
+            0.5398868563750034
+          ],
+          "geometric_normal": [
+            0.9999250809531226,
+            0.005988334388929714,
+            -0.010675782507036043
+          ],
+          "absolute_incidence_cosine": 0.9665545855016453
+        },
+        {
+          "distance_m": 1.2673136894073047,
+          "object": "Object_12",
+          "triangle_index": 6905,
+          "original_source_triangle_index": 6905,
+          "domain": "licensed_source_car",
+          "transparent_sheet": false,
+          "world_xyz_m": [
+            0.8723903497579729,
+            -0.3184991573786174,
+            0.53726405726509
+          ],
+          "geometric_normal": [
+            0.972911393959765,
+            0.003300553541988635,
+            -0.23115476601096377
+          ],
+          "absolute_incidence_cosine": 0.9951575529720009
+        }
+      ],
+      "untraced_world_limit": "Only the exact near-wall boxes are included outside the car. No hit does not prove empty world."
+    }
+  ],
+  "native_contact_projections": [
+    {
+      "frame": 410,
+      "contact_id": "driver_cushion",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 680,
+      "actual_native_position_car_local_m": [
+        0.3449988765052454,
+        0.07608648273643268,
+        0.4050001038883459
+      ],
+      "actual_native_normal_car_local": [
+        2.0375699640387523e-05,
+        0.07097554481061631,
+        0.9974780557103333
+      ],
+      "projected_pixel_native_1080": [
+        170.82186868447826,
+        1688.2355328578374
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "driver_back",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 553,
+      "actual_native_position_car_local_m": [
+        0.3448267637853146,
+        0.2833642614012292,
+        0.7487226334757222
+      ],
+      "actual_native_normal_car_local": [
+        0.048084211309693044,
+        -0.9337993006343883,
+        0.3545515121353341
+      ],
+      "projected_pixel_native_1080": [
+        -58.99233444717811,
+        1245.9160401379436
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "passenger_cushion",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 1596,
+      "actual_native_position_car_local_m": [
+        -0.34499930883301966,
+        0.0760865231480981,
+        0.40500077439734566
+      ],
+      "actual_native_normal_car_local": [
+        -1.253515629984184e-05,
+        0.07097567651833425,
+        0.9974780464680085
+      ],
+      "projected_pixel_native_1080": [
+        -1201.4835279046767,
+        3193.883855376704
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "passenger_back",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 1460,
+      "actual_native_position_car_local_m": [
+        -0.3448267650829203,
+        0.2833642673409631,
+        0.7487226304151693
+      ],
+      "actual_native_normal_car_local": [
+        -0.04808376346504839,
+        -0.9337992466131423,
+        0.35455171514994116
+      ],
+      "projected_pixel_native_1080": [
+        -1707.766867559004,
+        1924.0830333304054
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "steering_rim_positive_x",
+      "surface_object_id": "Object_186",
+      "evaluated_loop_triangle_index": 875,
+      "actual_native_position_car_local_m": [
+        0.5024659367057543,
+        -0.42039780566630924,
+        0.9572924552549662
+      ],
+      "actual_native_normal_car_local": [
+        0.05319068759948064,
+        -0.9250816033455976,
+        -0.3760249697882213
+      ],
+      "projected_pixel_native_1080": [
+        837.2719346949682,
+        1005.7896867729864
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "steering_rim_negative_x",
+      "surface_object_id": "Object_186",
+      "evaluated_loop_triangle_index": 26,
+      "actual_native_position_car_local_m": [
+        0.18819183379418422,
+        -0.4205782393169152,
+        0.9576583388358598
+      ],
+      "actual_native_normal_car_local": [
+        0.013147595693350004,
+        -0.9054426894485329,
+        -0.42426486638854727
+      ],
+      "projected_pixel_native_1080": [
+        786.0127493112063,
+        1083.4045381723342
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 410,
+      "contact_id": "driver_sill_forearm",
+      "surface_object_id": "Object_12",
+      "evaluated_loop_triangle_index": 156,
+      "actual_native_position_car_local_m": [
+        0.8253882446854678,
+        -0.09988879533566054,
+        0.8370121936962474
+      ],
+      "actual_native_normal_car_local": [
+        0.8390899453102088,
+        -0.020233576454126812,
+        0.5436162856861316
+      ],
+      "projected_pixel_native_1080": [
+        557.1521714210083,
+        1064.6560489774604
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "driver_cushion",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 680,
+      "actual_native_position_car_local_m": [
+        0.3449988765052454,
+        0.07608648273643268,
+        0.4050001038883459
+      ],
+      "actual_native_normal_car_local": [
+        2.0375699640387523e-05,
+        0.07097554481061631,
+        0.9974780557103333
+      ],
+      "projected_pixel_native_1080": [
+        -193.24771031679393,
+        2564.307319119326
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "driver_back",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 553,
+      "actual_native_position_car_local_m": [
+        0.3448267637853146,
+        0.2833642614012292,
+        0.7487226334757222
+      ],
+      "actual_native_normal_car_local": [
+        0.048084211309693044,
+        -0.9337993006343883,
+        0.3545515121353341
+      ],
+      "projected_pixel_native_1080": [
+        -574.4202383457209,
+        1585.0966562940532
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "passenger_cushion",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 1596,
+      "actual_native_position_car_local_m": [
+        -0.34499930883301966,
+        0.0760865231480981,
+        0.40500077439734566
+      ],
+      "actual_native_normal_car_local": [
+        -1.253515629984184e-05,
+        0.07097567651833425,
+        0.9974780464680085
+      ],
+      "projected_pixel_native_1080": [
+        4430.252939892555,
+        -5130.339171322484
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "passenger_back",
+      "surface_object_id": "Object_200",
+      "evaluated_loop_triangle_index": 1460,
+      "actual_native_position_car_local_m": [
+        -0.3448267650829203,
+        0.2833642673409631,
+        0.7487226304151693
+      ],
+      "actual_native_normal_car_local": [
+        -0.04808376346504839,
+        -0.9337992466131423,
+        0.35455171514994116
+      ],
+      "projected_pixel_native_1080": [
+        36252.63311980102,
+        -6382.153061619257
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "steering_rim_positive_x",
+      "surface_object_id": "Object_186",
+      "evaluated_loop_triangle_index": 875,
+      "actual_native_position_car_local_m": [
+        0.5024659367057543,
+        -0.42039780566630924,
+        0.9572924552549662
+      ],
+      "actual_native_normal_car_local": [
+        0.05319068759948064,
+        -0.9250816033455976,
+        -0.3760249697882213
+      ],
+      "projected_pixel_native_1080": [
+        926.1513389465994,
+        1149.9015248701228
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "steering_rim_negative_x",
+      "surface_object_id": "Object_186",
+      "evaluated_loop_triangle_index": 26,
+      "actual_native_position_car_local_m": [
+        0.18819183379418422,
+        -0.4205782393169152,
+        0.9576583388358598
+      ],
+      "actual_native_normal_car_local": [
+        0.013147595693350004,
+        -0.9054426894485329,
+        -0.42426486638854727
+      ],
+      "projected_pixel_native_1080": [
+        1141.0382915083428,
+        1041.106367400332
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    },
+    {
+      "frame": 456,
+      "contact_id": "driver_sill_forearm",
+      "surface_object_id": "Object_12",
+      "evaluated_loop_triangle_index": 156,
+      "actual_native_position_car_local_m": [
+        0.8253882446854678,
+        -0.09988879533566054,
+        0.8370121936962474
+      ],
+      "actual_native_normal_car_local": [
+        0.8390899453102088,
+        -0.020233576454126812,
+        0.5436162856861316
+      ],
+      "projected_pixel_native_1080": [
+        408.29647016824947,
+        1361.642670049352
+      ],
+      "status": "NATIVE_SURFACE_WITNESS_NOT_ANATOMY_OR_POSE_PASS"
+    }
+  ],
+  "recess_self_occlusion": [
+    {
+      "frame": 410,
+      "triangle_centroids_tested": 40,
+      "visible_recess_triangle_centroids": 40,
+      "witnesses": [
+        {
+          "recess_triangle": 0,
+          "target_pixel_native_1080": [
+            451.20147548295233,
+            469.8965526898613
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 0,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 1,
+          "target_pixel_native_1080": [
+            452.02225177610876,
+            470.30993554197437
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 1,
+          "occluder_ahead_of_target_m": -4.440892098500626e-16
+        },
+        {
+          "recess_triangle": 2,
+          "target_pixel_native_1080": [
+            452.94987627600665,
+            470.7473465782525
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 2,
+          "occluder_ahead_of_target_m": -6.661338147750939e-16
+        },
+        {
+          "recess_triangle": 3,
+          "target_pixel_native_1080": [
+            453.95979641868126,
+            471.1921186384505
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 3,
+          "occluder_ahead_of_target_m": 5.551115123125783e-16
+        },
+        {
+          "recess_triangle": 4,
+          "target_pixel_native_1080": [
+            455.0259806090335,
+            471.6259000390725
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 4,
+          "occluder_ahead_of_target_m": 8.881784197001252e-16
+        },
+        {
+          "recess_triangle": 5,
+          "target_pixel_native_1080": [
+            456.1219199888443,
+            472.02997913758026
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 5,
+          "occluder_ahead_of_target_m": 6.661338147750939e-16
+        },
+        {
+          "recess_triangle": 6,
+          "target_pixel_native_1080": [
+            457.2214443190437,
+            472.38658163217633
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 6,
+          "occluder_ahead_of_target_m": 0.0
+        },
+        {
+          "recess_triangle": 7,
+          "target_pixel_native_1080": [
+            458.29929434796026,
+            472.6800094759842
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 7,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 8,
+          "target_pixel_native_1080": [
+            459.3314525833311,
+            472.89754562826806
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 8,
+          "occluder_ahead_of_target_m": 4.440892098500626e-16
+        },
+        {
+          "recess_triangle": 9,
+          "target_pixel_native_1080": [
+            460.29528408867117,
+            473.03010137265665
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 9,
+          "occluder_ahead_of_target_m": 2.220446049250313e-16
+        },
+        {
+          "recess_triangle": 10,
+          "target_pixel_native_1080": [
+            461.1695709240385,
+            473.0726186585627
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 10,
+          "occluder_ahead_of_target_m": 6.661338147750939e-16
+        },
+        {
+          "recess_triangle": 11,
+          "target_pixel_native_1080": [
+            461.93453656262864,
+            473.0242538815134
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 11,
+          "occluder_ahead_of_target_m": -3.3306690738754696e-16
+        },
+        {
+          "recess_triangle": 12,
+          "target_pixel_native_1080": [
+            462.571951975777,
+            472.88836463600796
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 12,
+          "occluder_ahead_of_target_m": 4.440892098500626e-16
+        },
+        {
+          "recess_triangle": 13,
+          "target_pixel_native_1080": [
+            463.0653956996246,
+            472.672305236616
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 13,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 14,
+          "target_pixel_native_1080": [
+            463.4007079842816,
+            472.38702038648034
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 14,
+          "occluder_ahead_of_target_m": -1.9984014443252818e-15
+        },
+        {
+          "recess_triangle": 15,
+          "target_pixel_native_1080": [
+            463.566635852708,
+            472.0464193083972
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 15,
+          "occluder_ahead_of_target_m": 2.220446049250313e-16
+        },
+        {
+          "recess_triangle": 16,
+          "target_pixel_native_1080": [
+            463.5556151996049,
+            471.66652263670386
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 16,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 17,
+          "target_pixel_native_1080": [
+            463.3645856083047,
+            471.26440427101113
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 17,
+          "occluder_ahead_of_target_m": -2.220446049250313e-16
+        },
+        {
+          "recess_triangle": 18,
+          "target_pixel_native_1080": [
+            462.9956956288239,
+            470.8569958723947
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 18,
+          "occluder_ahead_of_target_m": 3.3306690738754696e-16
+        },
+        {
+          "recess_triangle": 19,
+          "target_pixel_native_1080": [
+            462.4567451631822,
+            470.4598703672067
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 19,
+          "occluder_ahead_of_target_m": -2.220446049250313e-16
+        },
+        {
+          "recess_triangle": 20,
+          "target_pixel_native_1080": [
+            461.76123789407,
+            470.08615491891794
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 20,
+          "occluder_ahead_of_target_m": 6.661338147750939e-16
+        },
+        {
+          "recess_triangle": 21,
+          "target_pixel_native_1080": [
+            460.9279803644105,
+            469.745726637376
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 21,
+          "occluder_ahead_of_target_m": 7.771561172376096e-16
+        },
+        {
+          "recess_triangle": 22,
+          "target_pixel_native_1080": [
+            459.98025127484624,
+            469.44480834830335
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 22,
+          "occluder_ahead_of_target_m": -2.220446049250313e-16
+        },
+        {
+          "recess_triangle": 23,
+          "target_pixel_native_1080": [
+            458.9446498728337,
+            469.18601395727023
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 23,
+          "occluder_ahead_of_target_m": 1.4432899320127035e-15
+        },
+        {
+          "recess_triangle": 24,
+          "target_pixel_native_1080": [
+            457.84978984139565,
+            468.968812893971
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 24,
+          "occluder_ahead_of_target_m": 5.551115123125783e-16
+        },
+        {
+          "recess_triangle": 25,
+          "target_pixel_native_1080": [
+            456.72501870966113,
+            468.79031463343904
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 25,
+          "occluder_ahead_of_target_m": 8.881784197001252e-16
+        },
+        {
+          "recess_triangle": 26,
+          "target_pixel_native_1080": [
+            455.59931254205554,
+            468.64623496999064
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 26,
+          "occluder_ahead_of_target_m": 3.3306690738754696e-16
+        },
+        {
+          "recess_triangle": 27,
+          "target_pixel_native_1080": [
+            454.50043582766193,
+            468.53190047393497
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 27,
+          "occluder_ahead_of_target_m": -4.440892098500626e-16
+        },
+        {
+          "recess_triangle": 28,
+          "target_pixel_native_1080": [
+            453.4543876997963,
+            468.44316902264234
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 28,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-15
+        },
+        {
+          "recess_triangle": 29,
+          "target_pixel_native_1080": [
+            452.48509604231396,
+            468.3771785916371
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 29,
+          "occluder_ahead_of_target_m": -1.3322676295501878e-15
+        },
+        {
+          "recess_triangle": 30,
+          "target_pixel_native_1080": [
+            451.61428130629855,
+            468.332870231533
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 30,
+          "occluder_ahead_of_target_m": 2.3314683517128287e-15
+        },
+        {
+          "recess_triangle": 31,
+          "target_pixel_native_1080": [
+            450.8613947152682,
+            468.31125621286355
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 31,
+          "occluder_ahead_of_target_m": -8.881784197001252e-16
+        },
+        {
+          "recess_triangle": 32,
+          "target_pixel_native_1080": [
+            450.24353863535435,
+            468.31541923304275
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 32,
+          "occluder_ahead_of_target_m": 1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 33,
+          "target_pixel_native_1080": [
+            449.7752961228857,
+            468.3502373791317
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 33,
+          "occluder_ahead_of_target_m": 2.886579864025407e-15
+        },
+        {
+          "recess_triangle": 34,
+          "target_pixel_native_1080": [
+            449.4684281779433,
+            468.4218392619862
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 34,
+          "occluder_ahead_of_target_m": 2.220446049250313e-15
+        },
+        {
+          "recess_triangle": 35,
+          "target_pixel_native_1080": [
+            449.3314375110103,
+            468.53681146293195
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 35,
+          "occluder_ahead_of_target_m": 2.1094237467877974e-15
+        },
+        {
+          "recess_triangle": 36,
+          "target_pixel_native_1080": [
+            449.36904213459997,
+            468.7012102005265
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 36,
+          "occluder_ahead_of_target_m": -1.5543122344752192e-15
+        },
+        {
+          "recess_triangle": 37,
+          "target_pixel_native_1080": [
+            449.58164365473027,
+            468.91946910402055
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 37,
+          "occluder_ahead_of_target_m": 9.992007221626409e-16
+        },
+        {
+          "recess_triangle": 38,
+          "target_pixel_native_1080": [
+            449.9649036224446,
+            469.19333596568805
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 38,
+          "occluder_ahead_of_target_m": -1.1102230246251565e-16
+        },
+        {
+          "recess_triangle": 39,
+          "target_pixel_native_1080": [
+            450.5095457842078,
+            469.52099812038534
+          ],
+          "first_object": "V01_CABIN_OBSERVED_DARK_RECESS",
+          "first_triangle": 39,
+          "occluder_ahead_of_target_m": 3.3306690738754696e-16
+        }
+      ],
+      "status": "GEOMETRIC_SELF_OCCLUSION_PROOF_NOT_NEW_RENDER"
+    },
+    {
+      "frame": 456,
+      "triangle_centroids_tested": 40,
+      "visible_recess_triangle_centroids": 0,
+      "witnesses": [
+        {
+          "recess_triangle": 0,
+          "target_pixel_native_1080": [
+            711.0289307706418,
+            194.57655470364386
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.04287302882491073
+        },
+        {
+          "recess_triangle": 1,
+          "target_pixel_native_1080": [
+            712.5333941201973,
+            194.76166679043786
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.04152533904778499
+        },
+        {
+          "recess_triangle": 2,
+          "target_pixel_native_1080": [
+            714.0731357412036,
+            195.09431753583237
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1172,
+          "occluder_ahead_of_target_m": 0.04024188780448035
+        },
+        {
+          "recess_triangle": 3,
+          "target_pixel_native_1080": [
+            715.609131351325,
+            195.55828760999987
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.038913795356850134
+        },
+        {
+          "recess_triangle": 4,
+          "target_pixel_native_1080": [
+            717.1043835971427,
+            196.13139862858168
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03761983860769069
+        },
+        {
+          "recess_triangle": 5,
+          "target_pixel_native_1080": [
+            718.5249156996083,
+            196.78747286278144
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03654019568865374
+        },
+        {
+          "recess_triangle": 6,
+          "target_pixel_native_1080": [
+            719.8403081730744,
+            197.49843528924225
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.035690039056079925
+        },
+        {
+          "recess_triangle": 7,
+          "target_pixel_native_1080": [
+            721.0238191199812,
+            198.2362898552002
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03507865444250169
+        },
+        {
+          "recess_triangle": 8,
+          "target_pixel_native_1080": [
+            722.0522003936594,
+            198.97477948287406
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03471080655265546
+        },
+        {
+          "recess_triangle": 9,
+          "target_pixel_native_1080": [
+            722.9053605446437,
+            199.69063178464228
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03458801326635641
+        },
+        {
+          "recess_triangle": 10,
+          "target_pixel_native_1080": [
+            723.5660316320829,
+            200.36437227552926
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.034709511089693335
+        },
+        {
+          "recess_triangle": 11,
+          "target_pixel_native_1080": [
+            724.0195779647383,
+            200.98073925163078
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.035072768448925484
+        },
+        {
+          "recess_triangle": 12,
+          "target_pixel_native_1080": [
+            724.254048737984,
+            201.52875771025106
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03567348091247713
+        },
+        {
+          "recess_triangle": 13,
+          "target_pixel_native_1080": [
+            724.2605288675682,
+            202.00153106204516
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03650505819122907
+        },
+        {
+          "recess_triangle": 14,
+          "target_pixel_native_1080": [
+            724.0337858414994,
+            202.39580031276137
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.037557687372359094
+        },
+        {
+          "recess_triangle": 15,
+          "target_pixel_native_1080": [
+            723.5731475428763,
+            202.71131210789542
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1076,
+          "occluder_ahead_of_target_m": 0.03881713066885506
+        },
+        {
+          "recess_triangle": 16,
+          "target_pixel_native_1080": [
+            722.8834823223874,
+            202.95003764412445
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1173,
+          "occluder_ahead_of_target_m": 0.04005756236321334
+        },
+        {
+          "recess_triangle": 17,
+          "target_pixel_native_1080": [
+            721.9760993588213,
+            203.11529688500048
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1173,
+          "occluder_ahead_of_target_m": 0.04139886879747545
+        },
+        {
+          "recess_triangle": 18,
+          "target_pixel_native_1080": [
+            720.8693607882597,
+            203.21086344390926
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1172,
+          "occluder_ahead_of_target_m": 0.04283987915854548
+        },
+        {
+          "recess_triangle": 19,
+          "target_pixel_native_1080": [
+            719.5888133830193,
+            203.24014589890328
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1172,
+          "occluder_ahead_of_target_m": 0.04434575189735479
+        },
+        {
+          "recess_triangle": 20,
+          "target_pixel_native_1080": [
+            718.1667143215275,
+            203.20554948205722
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1172,
+          "occluder_ahead_of_target_m": 0.04587746957397232
+        },
+        {
+          "recess_triangle": 21,
+          "target_pixel_native_1080": [
+            716.640934021095,
+            203.10810878608743
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1172,
+          "occluder_ahead_of_target_m": 0.04739337980459568
+        },
+        {
+          "recess_triangle": 22,
+          "target_pixel_native_1080": [
+            715.0533424308985,
+            202.94744570517128
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.04882029484074524
+        },
+        {
+          "recess_triangle": 23,
+          "target_pixel_native_1080": [
+            713.4478871018935,
+            202.72205531125064
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1170,
+          "occluder_ahead_of_target_m": 0.050051718469536044
+        },
+        {
+          "recess_triangle": 24,
+          "target_pixel_native_1080": [
+            711.8686203478667,
+            202.42987055976675
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.0510647032818875
+        },
+        {
+          "recess_triangle": 25,
+          "target_pixel_native_1080": [
+            710.3579162604849,
+            202.06901943904631
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05187864955015575
+        },
+        {
+          "recess_triangle": 26,
+          "target_pixel_native_1080": [
+            708.9550469078574,
+            201.63867356257458
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05252771516818855
+        },
+        {
+          "recess_triangle": 27,
+          "target_pixel_native_1080": [
+            707.6951879397817,
+            201.13989384311708
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05299612050777569
+        },
+        {
+          "recess_triangle": 28,
+          "target_pixel_native_1080": [
+            706.6088278064524,
+            200.57639788281267
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05327295896818274
+        },
+        {
+          "recess_triangle": 29,
+          "target_pixel_native_1080": [
+            705.7214847372047,
+            199.95519370794182
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05335206874434917
+        },
+        {
+          "recess_triangle": 30,
+          "target_pixel_native_1080": [
+            705.0536015945943,
+            199.28703661828092
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05323186851943995
+        },
+        {
+          "recess_triangle": 31,
+          "target_pixel_native_1080": [
+            704.6204896683842,
+            198.5866667504796
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05291523913509688
+        },
+        {
+          "recess_triangle": 32,
+          "target_pixel_native_1080": [
+            704.4322211354554,
+            197.8727769915845
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05240949060245914
+        },
+        {
+          "recess_triangle": 33,
+          "target_pixel_native_1080": [
+            704.4934172675501,
+            197.1676516637225
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05172640555977426
+        },
+        {
+          "recess_triangle": 34,
+          "target_pixel_native_1080": [
+            704.8029367928266,
+            196.49641666824164
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1267,
+          "occluder_ahead_of_target_m": 0.05088230404365468
+        },
+        {
+          "recess_triangle": 35,
+          "target_pixel_native_1080": [
+            705.3535272863679,
+            195.88586275122327
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1170,
+          "occluder_ahead_of_target_m": 0.049761181760086814
+        },
+        {
+          "recess_triangle": 36,
+          "target_pixel_native_1080": [
+            706.1315517449657,
+            195.3628530132579
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1170,
+          "occluder_ahead_of_target_m": 0.04849393152444914
+        },
+        {
+          "recess_triangle": 37,
+          "target_pixel_native_1080": [
+            707.1169302991985,
+            194.9524031254599
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.047132685189966494
+        },
+        {
+          "recess_triangle": 38,
+          "target_pixel_native_1080": [
+            708.2834312736011,
+            194.67561469606096
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.045715555843153455
+        },
+        {
+          "recess_triangle": 39,
+          "target_pixel_native_1080": [
+            709.5993998192408,
+            194.5477227196916
+          ],
+          "first_object": "V01_CABIN_OBSERVED_ROUNDED_HOUSING",
+          "first_triangle": 1171,
+          "occluder_ahead_of_target_m": 0.04428240084591906
+        }
+      ],
+      "status": "GEOMETRIC_SELF_OCCLUSION_PROOF_NOT_NEW_RENDER"
+    }
+  ],
+  "S21_high_wall_region_not_observed_by_S19": [
+    {
+      "S21_pixel_native_1080": [
+        1000,
+        100
+      ],
+      "point_on_existing_facade_plane_X5_45_m": [
+        5.45,
+        -2.3653959757492293,
+        6.521480717284916
+      ],
+      "same_point_projected_S19_native_1080": [
+        1561.9154459495917,
+        -724.454985433594
+      ],
+      "outside_S19_frame": true,
+      "existing_wall_top_z_m": 4.616,
+      "new_world_geometry_proposed_or_created": false
+    },
+    {
+      "S21_pixel_native_1080": [
+        1000,
+        350
+      ],
+      "point_on_existing_facade_plane_X5_45_m": [
+        5.45,
+        -2.261238344102446,
+        5.163734260774222
+      ],
+      "same_point_projected_S19_native_1080": [
+        1497.6043008793915,
+        -293.6910894808518
+      ],
+      "outside_S19_frame": true,
+      "existing_wall_top_z_m": 4.616,
+      "new_world_geometry_proposed_or_created": false
+    },
+    {
+      "S21_pixel_native_1080": [
+        1000,
+        600
+      ],
+      "point_on_existing_facade_plane_X5_45_m": [
+        5.45,
+        -2.166641017349905,
+        3.930611126511661
+      ],
+      "same_point_projected_S19_native_1080": [
+        1443.114625891888,
+        71.2874015908576
+      ],
+      "outside_S19_frame": true,
+      "existing_wall_top_z_m": 4.616,
+      "new_world_geometry_proposed_or_created": false
+    },
+    {
+      "S21_pixel_native_1080": [
+        900,
+        150
+      ],
+      "point_on_existing_facade_plane_X5_45_m": [
+        5.45,
+        -1.8777023300285371,
+        6.239063805655886
+      ],
+      "same_point_projected_S19_native_1080": [
+        1396.0545444315276,
+        -587.8391946987113
+      ],
+      "outside_S19_frame": true,
+      "existing_wall_top_z_m": 4.616,
+      "new_world_geometry_proposed_or_created": false
+    },
+    {
+      "S21_pixel_native_1080": [
+        800,
+        150
+      ],
+      "point_on_existing_facade_plane_X5_45_m": [
+        5.45,
+        -1.4116739050206104,
+        6.239063805655885
+      ],
+      "same_point_projected_S19_native_1080": [
+        1252.9267626754995,
+        -546.0911169686792
+      ],
+      "outside_S19_frame": true,
+      "existing_wall_top_z_m": 4.616,
+      "new_world_geometry_proposed_or_created": false
+    }
+  ],
+  "scope_limits": [
+    "No native Cycles ray/object pass is claimed; these are source-geometry first-hit calculations.",
+    "The first transmitted opaque hit does not remove genuine Fresnel reflection on an intervening windshield.",
+    "Only unchanged cabin portions of the source mesh are used as witnesses; headlamp/body-front adaptations are not reconstructed.",
+    "World tests include exact locked near-wall boxes only; square-pier12mm bevel is omitted.",
+    "No pixel fitting, camera optimization, scene build or render is performed."
+  ],
+  "camera_or_metric_components_changed": false,
+  "local_Blender_executed": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

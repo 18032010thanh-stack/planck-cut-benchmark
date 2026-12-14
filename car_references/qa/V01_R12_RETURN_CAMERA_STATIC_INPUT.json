@@ -1,0 +1,3832 @@
+{
+  "schema": "V01_R12_PHOTO_RETURN_STATIC_LANDMARK_INPUT",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_width": 1080,
+  "source_height": 1920,
+  "source_fps": 24,
+  "zero_based_frames": true,
+  "reference_pixels_included": false,
+  "raw_measurements_sha256": "90f6a1691b615527708347ae28a9ba8166aa3cdbbb83f11adfa7c5c7008dcfe5",
+  "method": {
+    "tracking": "Full-resolution source luminance scale-grid normalized cross correlation, subpixel parabolic centre interpolation",
+    "NCC_acceptance": 0.9,
+    "scale_grid_step": 0.004,
+    "scale_initializer": "1-.0078*(frame-343), used to bound a \u00b1.10 scale search and \u00b135px translation search only",
+    "fitted_measurements": "Matched template centres only; rounded template-size scale is not used in camera fit",
+    "exclusions": [
+      "Title overlap >5 percent",
+      "Feature crossing image boundary",
+      "Car/architecture covered by phone from358",
+      "NCC below0.90 or scale-search boundary",
+      "Source opaque white from388",
+      "later_cloud_core duplicates later_cloud support and is excluded"
+    ],
+    "training_features": [
+      "early_palm_trunk",
+      "city_roof_right",
+      "car_left_lamps",
+      "later_cloud",
+      "later_road_left"
+    ],
+    "additional_heldout_frames": [
+      335,
+      355,
+      376
+    ],
+    "uncertainty": "Centre interpolation has subpixel repeatability, but template resizing, animation and compression add systematic errors; holdout residual, not an unsupported subpixel ground truth claim, is reported."
+  },
+  "rows": [
+    {
+      "feature": "early_cloud_ribbon",
+      "kind": "far_sky",
+      "anchor": 343,
+      "anchor_rect": [
+        770,
+        199,
+        851,
+        249
+      ],
+      "anchor_center": [
+        810.5,
+        224.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        816.8138602531084,
+        207.2053093355396
+      ],
+      "ncc": 0.9854632732137785,
+      "scale": 1.0074,
+      "search_rect": [
+        735,
+        143,
+        898,
+        271
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 340,
+      "matched_center": [
+        1049.0417927942462,
+        90.81086914158706
+      ],
+      "ncc": 0.9498538614810903,
+      "scale": 1.0114,
+      "search_rect": [
+        982,
+        18,
+        1080,
+        163
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 350,
+      "matched_center": [
+        1010.547335862005,
+        156.49961149692334
+      ],
+      "ncc": 0.9130038166100803,
+      "scale": 0.9334000000000001,
+      "search_rect": [
+        946,
+        87,
+        1075,
+        227
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 354,
+      "matched_center": [
+        995.0918490286969,
+        182.8712962415937
+      ],
+      "ncc": 0.9351049361533871,
+      "scale": 0.9022000000000001,
+      "search_rect": [
+        931,
+        115,
+        1058,
+        252
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 355,
+      "matched_center": [
+        991.1976843079766,
+        189.409540990819
+      ],
+      "ncc": 0.9364678881718544,
+      "scale": 0.9024000000000001,
+      "search_rect": [
+        927,
+        121,
+        1054,
+        259
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 357,
+      "matched_center": [
+        983.5327073774408,
+        202.71445279598152
+      ],
+      "ncc": 0.9579625143887082,
+      "scale": 0.8868000000000001,
+      "search_rect": [
+        920,
+        135,
+        1046,
+        271
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 360,
+      "matched_center": [
+        971.9654458522658,
+        222.43401910272775
+      ],
+      "ncc": 0.9590285327775119,
+      "scale": 0.8714000000000001,
+      "search_rect": [
+        909,
+        156,
+        1034,
+        290
+      ],
+      "initial_scale_prediction_only": 0.8674,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_crown",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1010,
+        78,
+        1065,
+        143
+      ],
+      "anchor_center": [
+        1037.5,
+        110.5
+      ],
+      "frame": 365,
+      "matched_center": [
+        952.6324458732752,
+        255.43655633229298
+      ],
+      "ncc": 0.9138573574046067,
+      "scale": 0.8124000000000001,
+      "search_rect": [
+        891,
+        190,
+        1013,
+        322
+      ],
+      "initial_scale_prediction_only": 0.8284,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        1053.6857233309802,
+        406.462355383045
+      ],
+      "ncc": 0.9674428550523665,
+      "scale": 1.0114,
+      "search_rect": [
+        990,
+        335,
+        1080,
+        478
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 350,
+      "matched_center": [
+        1014.905465540846,
+        448.434810291364
+      ],
+      "ncc": 0.9745517791681056,
+      "scale": 0.9534000000000001,
+      "search_rect": [
+        953,
+        379,
+        1076,
+        518
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 354,
+      "matched_center": [
+        999.1496812048872,
+        465.25537459680925
+      ],
+      "ncc": 0.9593072294118733,
+      "scale": 0.9142000000000001,
+      "search_rect": [
+        938,
+        397,
+        1060,
+        534
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 355,
+      "matched_center": [
+        994.9770749579687,
+        469.6210340615904
+      ],
+      "ncc": 0.9476461896508869,
+      "scale": 0.8864000000000001,
+      "search_rect": [
+        934,
+        402,
+        1056,
+        538
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        987.4790182115879,
+        477.88161847136564
+      ],
+      "ncc": 0.9671516530446783,
+      "scale": 0.8988000000000002,
+      "search_rect": [
+        927,
+        411,
+        1048,
+        546
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 360,
+      "matched_center": [
+        975.6317657077429,
+        490.6180247161429
+      ],
+      "ncc": 0.960334055255933,
+      "scale": 0.8554,
+      "search_rect": [
+        915,
+        424,
+        1035,
+        558
+      ],
+      "initial_scale_prediction_only": 0.8674,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 365,
+      "matched_center": [
+        956.2652766308397,
+        511.5898724779887
+      ],
+      "ncc": 0.9496504917313648,
+      "scale": 0.8324000000000001,
+      "search_rect": [
+        897,
+        446,
+        1015,
+        577
+      ],
+      "initial_scale_prediction_only": 0.8284,
+      "split": "training"
+    },
+    {
+      "feature": "early_palm_trunk",
+      "kind": "palm",
+      "anchor": 343,
+      "anchor_rect": [
+        1017,
+        387,
+        1067,
+        451
+      ],
+      "anchor_center": [
+        1042.0,
+        419.0
+      ],
+      "frame": 370,
+      "matched_center": [
+        936.5424180061699,
+        532.6495096484173
+      ],
+      "ncc": 0.9488395639434573,
+      "scale": 0.7894000000000001,
+      "search_rect": [
+        878,
+        469,
+        994,
+        597
+      ],
+      "initial_scale_prediction_only": 0.7894,
+      "split": "training"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 335,
+      "matched_center": [
+        754.1980834233168,
+        518.4335254537896
+      ],
+      "ncc": 0.9583706208930456,
+      "scale": 1.0544000000000002,
+      "search_rect": [
+        678,
+        459,
+        830,
+        578
+      ],
+      "initial_scale_prediction_only": 1.0624,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 340,
+      "matched_center": [
+        746.2256067402114,
+        534.7478359329263
+      ],
+      "ncc": 0.987218440291352,
+      "scale": 1.0234,
+      "search_rect": [
+        672,
+        476,
+        821,
+        594
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "training"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 350,
+      "matched_center": [
+        730.5197824077139,
+        567.068754272172
+      ],
+      "ncc": 0.9932462198606898,
+      "scale": 0.9374000000000001,
+      "search_rect": [
+        659,
+        510,
+        802,
+        624
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "training"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 354,
+      "matched_center": [
+        724.0391388966314,
+        580.2819383388179
+      ],
+      "ncc": 0.9878259035201822,
+      "scale": 0.8942000000000001,
+      "search_rect": [
+        653,
+        524,
+        795,
+        637
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "training"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 355,
+      "matched_center": [
+        722.5453533668006,
+        583.563326056004
+      ],
+      "ncc": 0.9911596647407263,
+      "scale": 0.9064000000000001,
+      "search_rect": [
+        652,
+        527,
+        793,
+        640
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_right",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        707,
+        524,
+        776,
+        565
+      ],
+      "anchor_center": [
+        741.5,
+        544.5
+      ],
+      "frame": 357,
+      "matched_center": [
+        719.4082907591433,
+        589.9398193477216
+      ],
+      "ncc": 0.994213628290148,
+      "scale": 0.8788000000000001,
+      "search_rect": [
+        649,
+        534,
+        790,
+        646
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "training"
+    },
+    {
+      "feature": "city_roof_left",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        511,
+        521,
+        554,
+        561
+      ],
+      "anchor_center": [
+        532.5,
+        541.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        532.252279883887,
+        531.2020854255385
+      ],
+      "ncc": 0.9898102312619224,
+      "scale": 1.0154,
+      "search_rect": [
+        472,
+        473,
+        592,
+        589
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_left",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        511,
+        521,
+        554,
+        561
+      ],
+      "anchor_center": [
+        532.5,
+        541.0
+      ],
+      "frame": 350,
+      "matched_center": [
+        532.9320621397329,
+        563.9077167142266
+      ],
+      "ncc": 0.9926371851725034,
+      "scale": 0.9414000000000001,
+      "search_rect": [
+        475,
+        507,
+        591,
+        620
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_left",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        511,
+        521,
+        554,
+        561
+      ],
+      "anchor_center": [
+        532.5,
+        541.0
+      ],
+      "frame": 354,
+      "matched_center": [
+        533.1920691103793,
+        577.3307093824907
+      ],
+      "ncc": 0.9909445783389423,
+      "scale": 0.9222000000000001,
+      "search_rect": [
+        476,
+        521,
+        591,
+        633
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_left",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        511,
+        521,
+        554,
+        561
+      ],
+      "anchor_center": [
+        532.5,
+        541.0
+      ],
+      "frame": 355,
+      "matched_center": [
+        533.2670273400166,
+        580.4758307119934
+      ],
+      "ncc": 0.9917557109093982,
+      "scale": 0.9144000000000001,
+      "search_rect": [
+        476,
+        524,
+        591,
+        636
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "city_roof_left",
+      "kind": "far_architecture",
+      "anchor": 343,
+      "anchor_rect": [
+        511,
+        521,
+        554,
+        561
+      ],
+      "anchor_center": [
+        532.5,
+        541.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        533.3335522800267,
+        587.1322726411555
+      ],
+      "ncc": 0.9909041699182007,
+      "scale": 0.8988000000000002,
+      "search_rect": [
+        476,
+        531,
+        590,
+        642
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_left_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        231,
+        918,
+        289,
+        964
+      ],
+      "anchor_center": [
+        260.0,
+        941.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        253.82603777051347,
+        940.6144548206468
+      ],
+      "ncc": 0.9683677045209239,
+      "scale": 1.0274,
+      "search_rect": [
+        185,
+        879,
+        322,
+        1002
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "training"
+    },
+    {
+      "feature": "car_left_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        231,
+        918,
+        289,
+        964
+      ],
+      "anchor_center": [
+        260.0,
+        941.0
+      ],
+      "frame": 350,
+      "matched_center": [
+        274.58099997643143,
+        941.960933507935
+      ],
+      "ncc": 0.9713671195944936,
+      "scale": 0.9494000000000001,
+      "search_rect": [
+        209,
+        882,
+        341,
+        1002
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "training"
+    },
+    {
+      "feature": "car_left_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        231,
+        918,
+        289,
+        964
+      ],
+      "anchor_center": [
+        260.0,
+        941.0
+      ],
+      "frame": 354,
+      "matched_center": [
+        282.9749727620799,
+        942.5145572528429
+      ],
+      "ncc": 0.9644729736556341,
+      "scale": 0.8902000000000001,
+      "search_rect": [
+        219,
+        884,
+        349,
+        1002
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "training"
+    },
+    {
+      "feature": "car_left_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        231,
+        918,
+        289,
+        964
+      ],
+      "anchor_center": [
+        260.0,
+        941.0
+      ],
+      "frame": 355,
+      "matched_center": [
+        285.0518337579459,
+        942.6514687276087
+      ],
+      "ncc": 0.962888807340277,
+      "scale": 0.8904000000000001,
+      "search_rect": [
+        221,
+        884,
+        351,
+        1002
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_left_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        231,
+        918,
+        289,
+        964
+      ],
+      "anchor_center": [
+        260.0,
+        941.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        289.25636537913465,
+        942.8810654420596
+      ],
+      "ncc": 0.946395662291166,
+      "scale": 0.9028000000000002,
+      "search_rect": [
+        226,
+        885,
+        355,
+        1002
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "training"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 335,
+      "matched_center": [
+        563.8962710074643,
+        951.5935688005978
+      ],
+      "ncc": 0.9109260800810453,
+      "scale": 1.0544000000000002,
+      "search_rect": [
+        479,
+        882,
+        649,
+        1021
+      ],
+      "initial_scale_prediction_only": 1.0624,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        562.9499553704486,
+        951.9126863685655
+      ],
+      "ncc": 0.971371507572717,
+      "scale": 1.0074,
+      "search_rect": [
+        479,
+        883,
+        647,
+        1020
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 350,
+      "matched_center": [
+        561.3784113362784,
+        952.398904917464
+      ],
+      "ncc": 0.9810597173398097,
+      "scale": 0.9494000000000001,
+      "search_rect": [
+        481,
+        886,
+        642,
+        1019
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 354,
+      "matched_center": [
+        560.6002044872248,
+        952.6616977247718
+      ],
+      "ncc": 0.969950769307119,
+      "scale": 0.9062000000000001,
+      "search_rect": [
+        482,
+        887,
+        640,
+        1018
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 355,
+      "matched_center": [
+        560.4982131885355,
+        952.6698471058112
+      ],
+      "ncc": 0.9790964855060755,
+      "scale": 0.9064000000000001,
+      "search_rect": [
+        482,
+        888,
+        639,
+        1018
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_lamps",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        520,
+        923,
+        605,
+        981
+      ],
+      "anchor_center": [
+        562.5,
+        952.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        560.1429652271919,
+        952.8822049368656
+      ],
+      "ncc": 0.9771937286922094,
+      "scale": 0.8908000000000001,
+      "search_rect": [
+        482,
+        888,
+        638,
+        1017
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 335,
+      "matched_center": [
+        569.8107753992144,
+        1053.063768231281
+      ],
+      "ncc": 0.9834921007848659,
+      "scale": 1.0304000000000002,
+      "search_rect": [
+        504,
+        988,
+        636,
+        1119
+      ],
+      "initial_scale_prediction_only": 1.0624,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 340,
+      "matched_center": [
+        568.5799478656176,
+        1049.8780503364856
+      ],
+      "ncc": 0.9924850860903333,
+      "scale": 1.0314,
+      "search_rect": [
+        504,
+        985,
+        634,
+        1115
+      ],
+      "initial_scale_prediction_only": 1.0234,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 350,
+      "matched_center": [
+        566.6017391645973,
+        1043.5130914748074
+      ],
+      "ncc": 0.9964939083968964,
+      "scale": 0.9334000000000001,
+      "search_rect": [
+        504,
+        980,
+        629,
+        1106
+      ],
+      "initial_scale_prediction_only": 0.9454,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 354,
+      "matched_center": [
+        565.7587488550264,
+        1040.8653640868902
+      ],
+      "ncc": 0.9966914420871751,
+      "scale": 0.9142000000000001,
+      "search_rect": [
+        503,
+        978,
+        628,
+        1103
+      ],
+      "initial_scale_prediction_only": 0.9142,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 355,
+      "matched_center": [
+        565.5385790862722,
+        1040.2426163665593
+      ],
+      "ncc": 0.993658952554449,
+      "scale": 0.8944000000000001,
+      "search_rect": [
+        503,
+        978,
+        627,
+        1102
+      ],
+      "initial_scale_prediction_only": 0.9064,
+      "split": "heldout"
+    },
+    {
+      "feature": "car_right_fog",
+      "kind": "car",
+      "anchor": 343,
+      "anchor_rect": [
+        542,
+        1022,
+        594,
+        1074
+      ],
+      "anchor_center": [
+        568.0,
+        1048.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        565.1828873571376,
+        1039.0549714289477
+      ],
+      "ncc": 0.9948330533477698,
+      "scale": 0.8788000000000001,
+      "search_rect": [
+        503,
+        977,
+        626,
+        1100
+      ],
+      "initial_scale_prediction_only": 0.8908,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_cloud",
+      "kind": "far_sky",
+      "anchor": 360,
+      "anchor_rect": [
+        402,
+        12,
+        477,
+        91
+      ],
+      "anchor_center": [
+        439.5,
+        51.5
+      ],
+      "frame": 365,
+      "matched_center": [
+        443.7471146199768,
+        92.5857069620971
+      ],
+      "ncc": 0.9973463162224926,
+      "scale": 0.9710380447313813,
+      "search_rect": [
+        369,
+        15,
+        519,
+        170
+      ],
+      "initial_scale_prediction_only": 0.9550380447313812,
+      "split": "training"
+    },
+    {
+      "feature": "later_cloud",
+      "kind": "far_sky",
+      "anchor": 360,
+      "anchor_rect": [
+        402,
+        12,
+        477,
+        91
+      ],
+      "anchor_center": [
+        439.5,
+        51.5
+      ],
+      "frame": 370,
+      "matched_center": [
+        448.2328798485242,
+        133.6617496268592
+      ],
+      "ncc": 0.9965985028487411,
+      "scale": 0.9180760894627624,
+      "search_rect": [
+        375,
+        57,
+        522,
+        209
+      ],
+      "initial_scale_prediction_only": 0.9100760894627623,
+      "split": "training"
+    },
+    {
+      "feature": "later_cloud",
+      "kind": "far_sky",
+      "anchor": 360,
+      "anchor_rect": [
+        402,
+        12,
+        477,
+        91
+      ],
+      "anchor_center": [
+        439.5,
+        51.5
+      ],
+      "frame": 376,
+      "matched_center": [
+        453.92156981102806,
+        182.85435214887923
+      ],
+      "ncc": 0.9967890319351181,
+      "scale": 0.8561217431404199,
+      "search_rect": [
+        382,
+        109,
+        526,
+        256
+      ],
+      "initial_scale_prediction_only": 0.8561217431404198,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_cloud",
+      "kind": "far_sky",
+      "anchor": 360,
+      "anchor_rect": [
+        402,
+        12,
+        477,
+        91
+      ],
+      "anchor_center": [
+        439.5,
+        51.5
+      ],
+      "frame": 382,
+      "matched_center": [
+        459.4125431088454,
+        232.31560461152873
+      ],
+      "ncc": 0.9958674659480121,
+      "scale": 0.8181673968180772,
+      "search_rect": [
+        390,
+        160,
+        529,
+        303
+      ],
+      "initial_scale_prediction_only": 0.802167396818077,
+      "split": "training"
+    },
+    {
+      "feature": "later_cloud",
+      "kind": "far_sky",
+      "anchor": 360,
+      "anchor_rect": [
+        402,
+        12,
+        477,
+        91
+      ],
+      "anchor_center": [
+        439.5,
+        51.5
+      ],
+      "frame": 383,
+      "matched_center": [
+        460.0364475145885,
+        240.34227587553679
+      ],
+      "ncc": 0.9943340685230839,
+      "scale": 0.7971750057643533,
+      "search_rect": [
+        391,
+        168,
+        530,
+        311
+      ],
+      "initial_scale_prediction_only": 0.7931750057643532,
+      "split": "training"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 343,
+      "matched_center": [
+        1034.6307210302764,
+        51.95871327502057
+      ],
+      "ncc": 0.9278818565834366,
+      "scale": 1.1648706479133042,
+      "search_rect": [
+        967,
+        0,
+        1080,
+        128
+      ],
+      "initial_scale_prediction_only": 1.1528706479133042,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 350,
+      "matched_center": [
+        1007.9035573585455,
+        101.0550262937462
+      ],
+      "ncc": 0.9240601599347567,
+      "scale": 1.1019239105372378,
+      "search_rect": [
+        942,
+        26,
+        1074,
+        175
+      ],
+      "initial_scale_prediction_only": 1.0899239105372378,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 354,
+      "matched_center": [
+        992.5448650924926,
+        129.22243378130383
+      ],
+      "ncc": 0.9476149586485363,
+      "scale": 1.0419543463223429,
+      "search_rect": [
+        927,
+        56,
+        1058,
+        202
+      ],
+      "initial_scale_prediction_only": 1.0539543463223426,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 355,
+      "matched_center": [
+        988.6178597893161,
+        136.3439698839842
+      ],
+      "ncc": 0.9490633921735571,
+      "scale": 1.0329619552686191,
+      "search_rect": [
+        924,
+        63,
+        1054,
+        209
+      ],
+      "initial_scale_prediction_only": 1.044961955268619,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 357,
+      "matched_center": [
+        981.0299658614869,
+        150.3820796541004
+      ],
+      "ncc": 0.9757461042152716,
+      "scale": 1.0269771731611717,
+      "search_rect": [
+        917,
+        78,
+        1046,
+        223
+      ],
+      "initial_scale_prediction_only": 1.0269771731611714,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 365,
+      "matched_center": [
+        950.37955528909,
+        206.67878154600191
+      ],
+      "ncc": 0.9510281519318615,
+      "scale": 0.9630380447313813,
+      "search_rect": [
+        888,
+        137,
+        1013,
+        277
+      ],
+      "initial_scale_prediction_only": 0.9550380447313812,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_high",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        944,
+        139,
+        995,
+        204
+      ],
+      "anchor_center": [
+        969.5,
+        171.5
+      ],
+      "frame": 370,
+      "matched_center": [
+        931.0180754798948,
+        242.04820574630094
+      ],
+      "ncc": 0.9444700808644865,
+      "scale": 0.8940760894627624,
+      "search_rect": [
+        869,
+        174,
+        992,
+        311
+      ],
+      "initial_scale_prediction_only": 0.9100760894627623,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1000,
+        70,
+        1065,
+        132
+      ],
+      "anchor_center": [
+        1032.5,
+        101.0
+      ],
+      "frame": 357,
+      "matched_center": [
+        1045.7278722825877,
+        77.98631284502282
+      ],
+      "ncc": 0.9576723400525178,
+      "scale": 1.0269771731611717,
+      "search_rect": [
+        973,
+        7,
+        1080,
+        149
+      ],
+      "initial_scale_prediction_only": 1.0269771731611714,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1000,
+        70,
+        1065,
+        132
+      ],
+      "anchor_center": [
+        1032.5,
+        101.0
+      ],
+      "frame": 365,
+      "matched_center": [
+        1010.4396245577834,
+        139.49819649673285
+      ],
+      "ncc": 0.917679839977155,
+      "scale": 0.9470380447313813,
+      "search_rect": [
+        940,
+        71,
+        1080,
+        208
+      ],
+      "initial_scale_prediction_only": 0.9550380447313812,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1000,
+        70,
+        1065,
+        132
+      ],
+      "anchor_center": [
+        1032.5,
+        101.0
+      ],
+      "frame": 370,
+      "matched_center": [
+        988.3989554169574,
+        177.88765663362253
+      ],
+      "ncc": 0.9591713175586101,
+      "scale": 0.9020760894627624,
+      "search_rect": [
+        920,
+        111,
+        1057,
+        245
+      ],
+      "initial_scale_prediction_only": 0.9100760894627623,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1000,
+        70,
+        1065,
+        132
+      ],
+      "anchor_center": [
+        1032.5,
+        101.0
+      ],
+      "frame": 376,
+      "matched_center": [
+        962.0412424105467,
+        224.08687452477741
+      ],
+      "ncc": 0.9479754071709645,
+      "scale": 0.8641217431404199,
+      "search_rect": [
+        895,
+        159,
+        1029,
+        290
+      ],
+      "initial_scale_prediction_only": 0.8561217431404198,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 365,
+      "matched_center": [
+        1037.8458121335611,
+        67.37656107197233
+      ],
+      "ncc": 0.942982879883726,
+      "scale": 0.9470380447313813,
+      "search_rect": [
+        984,
+        7,
+        1080,
+        128
+      ],
+      "initial_scale_prediction_only": 0.9550380447313812,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 370,
+      "matched_center": [
+        1014.4580212760077,
+        108.90261848290466
+      ],
+      "ncc": 0.9404172951494013,
+      "scale": 0.8980760894627624,
+      "search_rect": [
+        961,
+        50,
+        1067,
+        169
+      ],
+      "initial_scale_prediction_only": 0.9100760894627623,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 376,
+      "matched_center": [
+        986.3961403536329,
+        159.29194456351587
+      ],
+      "ncc": 0.9211122040666352,
+      "scale": 0.8441217431404199,
+      "search_rect": [
+        934,
+        102,
+        1038,
+        218
+      ],
+      "initial_scale_prediction_only": 0.8561217431404198,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 382,
+      "matched_center": [
+        958.3305372206486,
+        209.57788071370922
+      ],
+      "ncc": 0.9167441724592509,
+      "scale": 0.7821673968180771,
+      "search_rect": [
+        907,
+        153,
+        1009,
+        267
+      ],
+      "initial_scale_prediction_only": 0.802167396818077,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 383,
+      "matched_center": [
+        953.5743225603521,
+        218.13065904727247
+      ],
+      "ncc": 0.9112240149885534,
+      "scale": 0.8011750057643533,
+      "search_rect": [
+        902,
+        162,
+        1004,
+        276
+      ],
+      "initial_scale_prediction_only": 0.7931750057643532,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 384,
+      "matched_center": [
+        948.9146099032332,
+        226.23002859652883
+      ],
+      "ncc": 0.9082161708846654,
+      "scale": 0.7561826147106296,
+      "search_rect": [
+        898,
+        171,
+        999,
+        284
+      ],
+      "initial_scale_prediction_only": 0.7841826147106296,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 385,
+      "matched_center": [
+        948.9731075978801,
+        226.39297946609898
+      ],
+      "ncc": 0.9124617334820107,
+      "scale": 0.7791902236569058,
+      "search_rect": [
+        893,
+        179,
+        994,
+        292
+      ],
+      "initial_scale_prediction_only": 0.7751902236569057,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_palm_top_right",
+      "kind": "palm",
+      "anchor": 360,
+      "anchor_rect": [
+        1044,
+        2,
+        1078,
+        49
+      ],
+      "anchor_center": [
+        1061.0,
+        25.5
+      ],
+      "frame": 386,
+      "matched_center": [
+        948.9731075934563,
+        226.392979434551
+      ],
+      "ncc": 0.912461700421609,
+      "scale": 0.7781978326031822,
+      "search_rect": [
+        889,
+        188,
+        990,
+        300
+      ],
+      "initial_scale_prediction_only": 0.7661978326031821,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 355,
+      "matched_center": [
+        55.304730890369186,
+        1077.876610207707
+      ],
+      "ncc": 0.9982883195225335,
+      "scale": 1.0689619552686191,
+      "search_rect": [
+        0,
+        999,
+        148,
+        1159
+      ],
+      "initial_scale_prediction_only": 1.044961955268619,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 357,
+      "matched_center": [
+        63.20040065375791,
+        1076.461533815964
+      ],
+      "ncc": 0.9983377089249438,
+      "scale": 1.0469771731611717,
+      "search_rect": [
+        0,
+        997,
+        156,
+        1156
+      ],
+      "initial_scale_prediction_only": 1.0269771731611714,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 365,
+      "matched_center": [
+        96.99014500526175,
+        1068.6999175602912
+      ],
+      "ncc": 0.9979319491217583,
+      "scale": 0.9430380447313813,
+      "search_rect": [
+        8,
+        992,
+        186,
+        1145
+      ],
+      "initial_scale_prediction_only": 0.9550380447313812,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 370,
+      "matched_center": [
+        118.37642300956,
+        1064.339203878359
+      ],
+      "ncc": 0.997915181020103,
+      "scale": 0.9060760894627624,
+      "search_rect": [
+        31,
+        989,
+        204,
+        1138
+      ],
+      "initial_scale_prediction_only": 0.9100760894627623,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 376,
+      "matched_center": [
+        143.30859161878925,
+        1057.9935871001815
+      ],
+      "ncc": 0.9977025751530416,
+      "scale": 0.8561217431404199,
+      "search_rect": [
+        59,
+        984,
+        227,
+        1130
+      ],
+      "initial_scale_prediction_only": 0.8561217431404198,
+      "split": "heldout"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 382,
+      "matched_center": [
+        168.52868565009953,
+        1052.0349281476006
+      ],
+      "ncc": 0.9976832365285868,
+      "scale": 0.8061673968180771,
+      "search_rect": [
+        87,
+        980,
+        249,
+        1122
+      ],
+      "initial_scale_prediction_only": 0.802167396818077,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 383,
+      "matched_center": [
+        172.3592063184434,
+        1050.8587539159776
+      ],
+      "ncc": 0.9976184106918013,
+      "scale": 0.7891750057643533,
+      "search_rect": [
+        91,
+        980,
+        253,
+        1120
+      ],
+      "initial_scale_prediction_only": 0.7931750057643532,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 384,
+      "matched_center": [
+        176.10919876384526,
+        1049.9909214622307
+      ],
+      "ncc": 0.9969917695372938,
+      "scale": 0.7881826147106297,
+      "search_rect": [
+        96,
+        979,
+        256,
+        1119
+      ],
+      "initial_scale_prediction_only": 0.7841826147106296,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 385,
+      "matched_center": [
+        176.1069551942056,
+        1049.9871436294343
+      ],
+      "ncc": 0.9969990111256893,
+      "scale": 0.7871902236569058,
+      "search_rect": [
+        101,
+        978,
+        260,
+        1118
+      ],
+      "initial_scale_prediction_only": 0.7751902236569057,
+      "split": "training"
+    },
+    {
+      "feature": "later_road_left",
+      "kind": "ground",
+      "anchor": 360,
+      "anchor_rect": [
+        26,
+        1035,
+        126,
+        1112
+      ],
+      "anchor_center": [
+        76.0,
+        1073.5
+      ],
+      "frame": 386,
+      "matched_center": [
+        176.22777377711523,
+        1050.011320285569
+      ],
+      "ncc": 0.9970240998446417,
+      "scale": 0.7861978326031822,
+      "search_rect": [
+        105,
+        978,
+        264,
+        1116
+      ],
+      "initial_scale_prediction_only": 0.7661978326031821,
+      "split": "training"
+    }
+  ],
+  "rejections": [
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 335,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.8532358995852564
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 350,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 354,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 355,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 357,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 360,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 365,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 370,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 376,
+      "reason": "scale_search_boundary",
+      "ncc": 0.6545096338691164
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 382,
+      "reason": "scale_search_boundary",
+      "ncc": 0.7372118969126472
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 383,
+      "reason": "scale_search_boundary",
+      "ncc": 0.589285731841068
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 384,
+      "reason": "scale_search_boundary",
+      "ncc": 0.5478491528002639
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 385,
+      "reason": "scale_search_boundary",
+      "ncc": 0.5381581461686483
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 386,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.3629635190532105
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 387,
+      "reason": "scale_search_boundary",
+      "ncc": 0.331316195862651
+    },
+    {
+      "feature": "early_cloud_ribbon",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 370,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 376,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 382,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 383,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 384,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 385,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 386,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.23829239079890532
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 387,
+      "reason": "scale_search_boundary",
+      "ncc": 0.2560750254542843
+    },
+    {
+      "feature": "early_palm_crown",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 376,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.2954342074710521
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 382,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.32315087831341494
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 383,
+      "reason": "scale_search_boundary",
+      "ncc": 0.3219733828906167
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 384,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.28852183941400594
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 385,
+      "reason": "scale_search_boundary",
+      "ncc": 0.2885219352874038
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 386,
+      "reason": "scale_search_boundary",
+      "ncc": 0.3094445751343693
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 387,
+      "reason": "scale_search_boundary",
+      "ncc": 0.32584871648050934
+    },
+    {
+      "feature": "early_palm_trunk",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 360,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 365,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 370,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 376,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 382,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 383,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 384,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 385,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 386,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 387,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_right",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 335,
+      "reason": "scale_search_boundary",
+      "ncc": 5653.375783291312
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 360,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 365,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 370,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 376,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 382,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 383,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 384,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 385,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 386,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 387,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "city_roof_left",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 335,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.8946726322794474
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 360,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 365,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 370,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 376,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 382,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 383,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 384,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 385,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 386,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 387,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_left_lamps",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 360,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 365,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 370,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 376,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 382,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 383,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 384,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 385,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 386,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 387,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_lamps",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 360,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 365,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 370,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 376,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 382,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 383,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 384,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 385,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 386,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 387,
+      "reason": "foreground_phone_covers_world_landmark",
+      "ncc": null
+    },
+    {
+      "feature": "car_right_fog",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 343,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 350,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 354,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 355,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 357,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 384,
+      "reason": "scale_search_boundary",
+      "ncc": 0.5317408427797147
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 385,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 386,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 387,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 343,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 350,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 354,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 355,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 384,
+      "reason": "scale_search_boundary",
+      "ncc": 0.6610182598991253
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 385,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.6573155986823703
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 386,
+      "reason": "scale_search_boundary",
+      "ncc": 0.5083763548978718
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 387,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_cloud_core",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 376,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 382,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 383,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 384,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 385,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 386,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 387,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_high",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 343,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 350,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 354,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 355,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 382,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 383,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 384,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 385,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 386,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 387,
+      "reason": "persistent_title_occlusion",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_crown_right",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 343,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 350,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 354,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 355,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 357,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 387,
+      "reason": "low_NCC_or_occlusion",
+      "ncc": 0.4317073744047932
+    },
+    {
+      "feature": "later_palm_top_right",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 335,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 340,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 343,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 350,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 354,
+      "reason": "predicted_source_frame_edge_clips_feature",
+      "ncc": null
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 387,
+      "reason": "scale_search_boundary",
+      "ncc": 0.9929810902905643
+    },
+    {
+      "feature": "later_road_left",
+      "frame": 392,
+      "reason": "opaque_white_transition_no_background_evidence",
+      "ncc": null
+    }
+  ],
+  "free_principal_comparator": {
+    "slope": -0.007791164462672819,
+    "principal": [
+      540.6444709244425,
+      963.4070627492448
+    ],
+    "free_hold_all_rows": {
+      "parameters": [
+        -0.007764385504340954,
+        540.3190736585948,
+        962.109235310739,
+        384.00940213374975
+      ],
+      "RMS_all": 0.3762756705273653
+    }
+  },
+  "hold_evidence": {
+    "last_zoom_frame": 384,
+    "observed_hold_through": 386,
+    "independent_features": [
+      "later_palm_top_right",
+      "later_road_left"
+    ],
+    "387": "notes and partial white obscure reliable tracks",
+    "388_392": "opaque white blocks background; holding384 pose is bounded continuity inference"
+  },
+  "actual_H": {
+    "commit": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+    "camera_lens_mm": 41.0,
+    "camera_dolly_until": 357,
+    "then_world_camera_hold": true,
+    "geometry_static_intent": true,
+    "source_motion_not_reproduced": true,
+    "receipt_samples": [
+      {
+        "frame": 343,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9383049,
+            -0.0365683,
+            0.3438701,
+            3.0196216,
+            0.3458031,
+            0.0933639,
+            -0.9336506,
+            -8.7960777,
+            0.002037,
+            0.9949602,
+            0.1002493,
+            1.3498045,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "27f900942a14b4a5d8f64772d859a349ecf3228511f8ef48197282a9b3c7c7d6",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-021-000336-000351",
+        "receipt_json_sha256": "fc2f5a0109712d5603bc8812c71b01804b1097823ca587884a90836e23bba7eb"
+      },
+      {
+        "frame": 354,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9392931,
+            -0.0321122,
+            0.3416099,
+            3.2363489,
+            0.3430996,
+            0.0781879,
+            -0.9360391,
+            -9.4499607,
+            0.0033485,
+            0.9964213,
+            0.084459,
+            1.2888578,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "68676175847b13f88449be3a6aa2b3c661688d6bc95f020c05f92abc303af2c8",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-022-000352-000367",
+        "receipt_json_sha256": "17066639dd736893aeb5a1071f99f9acedeae92844ba183b4d8a03578f1532d5"
+      },
+      {
+        "frame": 355,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9393831,
+            -0.0317112,
+            0.3413996,
+            3.2560513,
+            0.3428516,
+            0.0768065,
+            -0.9362444,
+            -9.5094051,
+            0.0034677,
+            0.9965416,
+            0.0830229,
+            1.2833172,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "2e7d749d4525e87db1e8ebf95118bd3458f894f35e48f9f5acf0ed399b0b7354",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-022-000352-000367",
+        "receipt_json_sha256": "17066639dd736893aeb5a1071f99f9acedeae92844ba183b4d8a03578f1532d5"
+      },
+      {
+        "frame": 357,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "0a532ea2ed7fa8922f55963eff55f5429384bd17f35e0b76f582a416e7f19888",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-022-000352-000367",
+        "receipt_json_sha256": "17066639dd736893aeb5a1071f99f9acedeae92844ba183b4d8a03578f1532d5"
+      },
+      {
+        "frame": 360,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "0449e41239a625a7ebabdc5b173e0b8db10e144f23439a0cceb4ea9cd11b93d1",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-022-000352-000367",
+        "receipt_json_sha256": "17066639dd736893aeb5a1071f99f9acedeae92844ba183b4d8a03578f1532d5"
+      },
+      {
+        "frame": 370,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "3ef6e7d1db3c9c7d0474fff648f6e2005ff5eac5ac121383700e2dde82932581",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-023-000368-000383",
+        "receipt_json_sha256": "4d296524542d1048755b964ca3ace814182709e9280f0653a0a5083557a81dc1"
+      },
+      {
+        "frame": 382,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "d09706dfb38a9cff34d8d4932a5c3c3d52241fcc54720adde2200aaffbf4d75d",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-023-000368-000383",
+        "receipt_json_sha256": "4d296524542d1048755b964ca3ace814182709e9280f0653a0a5083557a81dc1"
+      },
+      {
+        "frame": 386,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "40423d82eb756f8e8c07b217d825dd18a084cc3e74a468ea38a5f7c8ffdde484",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-024-000384-000399",
+        "receipt_json_sha256": "5ff97fe72e5485f31ec6574b016e1a802275c53f91066d42b0b9707cb7f1ccaf"
+      },
+      {
+        "frame": 387,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "36426a2d0bd9182acdf01b19ce14d4f101eec7443549cef5690c12418d3020e5",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-024-000384-000399",
+        "receipt_json_sha256": "5ff97fe72e5485f31ec6574b016e1a802275c53f91066d42b0b9707cb7f1ccaf"
+      },
+      {
+        "frame": 392,
+        "camera": {
+          "name": "Reference camera",
+          "matrix_world": [
+            0.9395635,
+            -0.0309113,
+            0.3409766,
+            3.2954562,
+            0.3423548,
+            0.0740415,
+            -0.9366488,
+            -9.628293,
+            0.0037067,
+            0.996776,
+            0.0801493,
+            1.272236,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 41.0,
+          "type": "PERSP",
+          "shift_x": 0.0,
+          "shift_y": 0.0,
+          "ortho_scale": 6.0,
+          "clip_start": 0.025,
+          "clip_end": 2500.0
+        },
+        "width": 540,
+        "height": 960,
+        "fps": 24.0,
+        "samples": 24,
+        "engine": "CYCLES",
+        "source": {
+          "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+          "git_sha": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49174104829",
+          "run_attempt": "1",
+          "shot_override": null
+        },
+        "PNG_sha256": "67dbc4d5cef6192ee9c0c9f1513a760f987acfbfaa670eb5a8c39000804a2a18",
+        "receipt_file": "frame_records.json",
+        "receipt_archive_folder": "car-receipts-49174104829-1-v01-024-000384-000399",
+        "receipt_json_sha256": "5ff97fe72e5485f31ec6574b016e1a802275c53f91066d42b0b9707cb7f1ccaf"
+      }
+    ]
+  },
+  "preserve": {
+    "native_anchor_frame": 343,
+    "native_lens_mm": 41.0,
+    "principal": [
+      540.0,
+      960.0
+    ],
+    "retained_listing_camera_lens_mm": 61.5
+  },
+  "fit_data_is_coordinate_evidence_not_render_texture": true
+}

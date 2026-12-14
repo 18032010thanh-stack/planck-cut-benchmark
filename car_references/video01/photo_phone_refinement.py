@@ -429,7 +429,7 @@ def _apply_phone_white_mix(phone, opacity):
     return changed
 
 
-def build_photo_phone(frame, camera):
+def build_photo_phone(frame, camera, *, optical_retarget=False):
     """Replace the S17/S18 old `_phone` call. Returns None when not visible.
 
     Parent integration must consume these actual phone_hold/phone_shutter
@@ -447,12 +447,20 @@ def build_photo_phone(frame, camera):
     if camera != bpy.context.scene.camera:
         raise RuntimeError('Photo phone requires the active main camera')
     bpy.context.view_layer.update()
-    origin, right, up, forward = basis(frame)
+    if optical_retarget:
+        from .photo_return_camera_motion import camera_basis, camera_pose, retarget_phone_pose
+        state = retarget_phone_pose(frame, state)
+        optical_basis = camera_basis(frame)
+        origin, right, up, forward = (optical_basis[key] for key in ('origin', 'right', 'up', 'forward'))
+        expected_lens = camera_pose(frame)['lens']
+    else:
+        origin, right, up, forward = basis(frame)
+        expected_lens = LENS_MM
     expected = ((right[0], up[0], -forward[0], origin[0]),
                 (right[1], up[1], -forward[1], origin[1]),
                 (right[2], up[2], -forward[2], origin[2]), (0., 0., 0., 1.))
     if (max(abs(camera.matrix_world[r][c]-expected[r][c]) for r in range(4) for c in range(4)) > 5e-6
-            or abs(camera.data.lens-LENS_MM) > 1e-5 or camera.data.sensor_fit != 'VERTICAL'
+            or abs(camera.data.lens-expected_lens) > 1e-5 or camera.data.sensor_fit != 'VERTICAL'
             or abs(camera.data.sensor_height-36.) > 1e-6
             or abs(camera.data.shift_x)+abs(camera.data.shift_y) > 1e-7):
         raise RuntimeError('Photo phone fit requires its matching frozen main camera')
@@ -481,6 +489,19 @@ def build_photo_phone(frame, camera):
         'anatomical_grip_contact_pass': False, 'native_frame_quality_pass': False,
         'required_canaries': [354, 356, 358, 360, 383, 387, 390],
         'status': STATUS, 'quality_pass': False}
+    if optical_retarget:
+        diagnostic = phone['diagnostics']['S17_S18_rigid_photo_phone']
+        inherited_keys = ('phone_F356_contour_component_RMS_px1080',
+                          'phone_F356_UI_component_RMS_px1080',
+                          'phone_F358_contour_component_RMS_px1080')
+        diagnostic['inherited_fit_before_optical_retarget'] = {
+            key: diagnostic.pop(key) for key in inherited_keys}
+        diagnostic['optical_retarget'] = state['optical_retarget']
+        diagnostic['native_main_camera_contract'] = {
+            'lens_mm': float(camera.data.lens), 'basis': 'fixed_F343_world_optical_zoom',
+            'max_abs_matrix_component_error': max(abs(camera.matrix_world[r][c]-expected[r][c])
+                                            for r in range(4) for c in range(4)),
+            'physical_phone_built_before_native_contact_readback': True}
     if not phone['diagnostics']['S17_S18_rigid_photo_phone']['main_camera_world_matrix_unchanged']:
         raise RuntimeError('Photo phone construction moved the main camera')
     _store(phone)

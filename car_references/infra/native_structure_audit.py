@@ -43,8 +43,14 @@ def main():
     scoped_s07_audit = request.get('request_id') == 'v01_r12s_native_rigid_s07_contacts'
     scoped_t_recovery = request.get('request_id') == 'v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic'
     scoped_t_audit = scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
+    scoped_u_audit = request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_t_audit:
+    if scoped_u_audit:
+        if (recovery or request.get('component_probe_frames') or request.get('native_shot_overrides')
+                or request.get('s23_pose_diagnostic_frames')):
+            raise RuntimeError('U construction is restricted to its new return-camera, currency and cabin scopes')
+        expected_frames = [343,356,382,383,387,390,392,393,394,400,401,402,410,456,466]
+    elif scoped_t_audit:
         if request.get('component_probe_frames') or request.get('native_shot_overrides') != {'147': 7}:
             raise RuntimeError('T construction audit requires only its explicit sky/dirty and outgoing S07 scopes')
         if scoped_t_recovery:
@@ -140,6 +146,58 @@ def main():
                 raise RuntimeError('Native construction frame mismatch')
             if receipt.get('characters_included') or scene.get('characters_included'):
                 raise RuntimeError('Construction audit must preserve environment-only phase')
+            if scoped_u_audit:
+                from car_references.video01 import currency_optical_layer as fx
+                if 343 <= frame <= 392:
+                    from car_references.video01.photo_return_camera_motion import camera_pose
+                    optical = receipt.get('photo_return_optical_camera') or {}
+                    if (optical.get('pose') != camera_pose(frame)
+                            or abs(scene.camera.data.lens-camera_pose(frame)['lens']) > 1e-5):
+                        raise RuntimeError('U return optical camera did not build its exact same-frame lens/pose')
+                    if 354 <= frame <= 387:
+                        phone = receipt.get('handheld_phone', {}).get('S17_S18_rigid_photo_phone', {})
+                        if (not phone.get('optical_retarget') or not phone.get('native_main_camera_contract')
+                                or set(phone.get('native_contacts', {})) != {'phone_hold','phone_shutter'}):
+                            raise RuntimeError('U rigid return phone has no actual retarget/contact proof')
+                    elif receipt.get('handheld_phone') or scene.get('auxiliary_camera'):
+                        raise RuntimeError('U return phone survived outside its visible source interval')
+                if 383 <= frame <= 402:
+                    declaration = receipt.get('currency_optical_layer') or {}
+                    if (declaration.get('schema') != fx.SCHEMA
+                            or declaration.get('frame_zero_based') != frame
+                            or declaration.get('producer') != fx.producer_identity()
+                            or declaration != json.loads(scene.get(fx.DECLARATION, '{}'))
+                            or declaration.get('source_geometry_UV_material_graphs_unchanged') is not True
+                            or declaration.get('shared_phone_depth_check_replaced_by_separate_optical_layer') is not True
+                            or declaration.get('source_optics') != fx.source_optics(frame)
+                            or scene.camera.name == declaration.get('FX_camera_name')
+                            or receipt.get('photo_phone_currency_layering')
+                            or scene.get(fx.CAPTURE_PROPERTY) or scene.get(fx.COMPOSITE_PROPERTY)):
+                        raise RuntimeError('U currency construction lost independent native optics or performed a capture')
+                    if frame <= 400:
+                        if (declaration.get('enabled') is not True
+                                or declaration.get('main_beauty_ready') is not False
+                                or declaration.get('requires_native_FX_capture') is not True
+                                or not declaration.get('native_note_records')):
+                            raise RuntimeError('U active currency requires an unrendered native FX capture')
+                        if set(declaration['notes']) != set(json.loads(scene.get('title_occluder_objects','[]'))):
+                            raise RuntimeError('U title occluders do not identify exactly the native note meshes')
+                    elif (declaration.get('enabled') or declaration.get('notes') or declaration.get('SOLD')
+                            or declaration.get('main_beauty_ready') is not True
+                            or scene.get('title_occluder_objects')):
+                        raise RuntimeError('U currency/occluder state persisted into the clear tail')
+                elif any(scene.get(k) for k in (fx.DECLARATION, fx.CAPTURE_PROPERTY, fx.COMPOSITE_PROPERTY)):
+                    raise RuntimeError('U currency frame-owned state leaked into an unrelated scene')
+                if frame in (393,394,400,401,402,410,456,466):
+                    housing = receipt.get('cabin_housing_visibility') or {}
+                    if (not housing.get('applied')
+                            or housing.get('protected_geometry_sha256_before') != housing.get('protected_geometry_sha256_after')
+                            or not housing.get('original_geometry_topology_UV_material_slots_unchanged')
+                            or not housing.get('camera_lights_world_lining_trim_seat_wheel_contacts_unchanged')
+                            or not housing.get('existing_materials_reused_without_node_edits')
+                            or not housing.get('native_recess_visibility')
+                            or not housing.get('native_support_attachments')):
+                        raise RuntimeError('U fixed cabin housing native visibility/attachment guards did not execute')
             if scoped_s07_audit or (scoped_t_audit and frame in (137, 147)):
                 phone = receipt.get('handheld_phone', {}).get('S07_rigid_listing_phone', {})
                 contacts = phone.get('native_surface_contacts', {})
@@ -255,7 +313,7 @@ def main():
                 registry = receipt['interaction_registry']
                 if registry['missing_required_anchor_ids'] or registry['occlusion']['missing_required_surface_groups']:
                     raise RuntimeError('Rigid phone registry has missing active bindings')
-            if frame in (383, 387) and not receipt.get('photo_phone_currency_layering', {}).get('applied'):
+            if not scoped_u_audit and frame in (383, 387) and not receipt.get('photo_phone_currency_layering', {}).get('applied'):
                 raise RuntimeError('Actual paper/phone depth compatibility guard did not execute')
             if frame == 390 and (receipt.get('handheld_phone') or scene.get('auxiliary_camera')):
                 raise RuntimeError('Physical photo phone must be absent after387')

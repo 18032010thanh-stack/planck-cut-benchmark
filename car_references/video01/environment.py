@@ -82,6 +82,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'bridge_lighting_refinement_json',
     'bridge_smoke_refinement_json',
     'cabin_inner_trim_refinement_json',
+    'cabin_housing_visibility_refinement_json',
     'cabin_overhead_diagnostics_json',
     'campus_appearance_diagnostics_json',
     'campus_diagnostics_json',
@@ -98,6 +99,9 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_geometry_status',
     'city_sale_sidewalk_top_z',
     'coastal_atmosphere_diagnostics_json',
+    'currency_optical_layer_json',
+    'currency_optical_capture_json',
+    'currency_optical_composite_json',
     'day_light_refinement_json',
     'environment_status',
     'garage_emitter_contribution_json',
@@ -544,7 +548,8 @@ def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
         extras[name]=_interaction(name,local,shot_id,start,end,vehicle['root'])
 
 
-def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
+def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
+                s23_static_diagnostic=False):
     frame=int(frame)
     if not 0 <= frame < FRAME_COUNT:
         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
@@ -557,6 +562,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     else:
         row=_shot(frame)
     shot,start,end,environment,state=row
+    if type(s23_static_diagnostic) is not bool:
+        raise ValueError('s23_static_diagnostic must be boolean')
+    if s23_static_diagnostic and (shot != 23 or shot_override is not None
+            or frame not in (500,508,515,522,530)):
+        raise ValueError('Static S23 builder mode is limited to explicit optics canaries')
     shot_id=f'V01_S{shot:02d}'
     raw_progress=(frame-start)/max(1,end-start)
     # Alternate transition components continue their native motion at the
@@ -581,6 +591,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
              'characters_included':False,'frame_independent':True,
              'pending_quality_items':['camera_and_asset_reference_comparison',
                                       'interaction_contact_qa','complete_environment_motion_qa']}
+    if s23_static_diagnostic:
+        receipt['s23_static_diagnostic_build']={
+            'schema':'V01_S23_STATIC_DIAGNOSTIC_PREBUILD_EXCLUSION_01',
+            'enabled':True,'frame_zero_based':frame,
+            'excluded_builders':['legacy_s23_puff_streams','refine_departure_smoke',
+                                 'build_departure_tire_deposits'],
+            'production_history_guard_unchanged':True,
+            'production_motion_callback_supplied':False,
+        }
     if shot_override is not None:
         receipt['transition_component']={
             'shot_override':shot_override,'absolute_reference_frame':frame,
@@ -810,8 +829,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         position,yaw,travel=_departure_pose(u)
         spin=travel/.3208;steer=_departure_steering(u,yaw)
         camera_location,target=_departure_camera(u);lens=32
-        smoke.append((_departure_rear_emitter(u),u,.72*6.,_departure_rear_emitter))
-        smoke.append(((.5,-1.2,.07),u,.30*4.*(1-.40*u)))
+        if not s23_static_diagnostic:
+            smoke.append((_departure_rear_emitter(u),u,.72*6.,_departure_rear_emitter))
+            smoke.append(((.5,-1.2,.07),u,.30*4.*(1-.40*u)))
         receipt['departure_motion_fit']={
             'reference_frames':[key[0] for key in DEPARTURE_POSE_KEYS],
             'observed_heading':'right-facing F515; rear-on F522; left-facing F526-F533',
@@ -993,6 +1013,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['cabin_overhead']=build_cabin_overhead(frame,vehicle)
         from .cabin_inner_trim_refinement import refine_cabin_inner_trim
         receipt['cabin_inner_trim']=refine_cabin_inner_trim(frame,vehicle)
+        from .cabin_housing_visibility_refinement import refine_cabin_housing_visibility
+        receipt['cabin_housing_visibility']=refine_cabin_housing_visibility(frame,vehicle)
         scene['interior_camera_requires_pillar_and_roof_occlusion_qa']=True
     for emission in smoke:
         origin,age,strength=emission[:3]
@@ -1050,19 +1072,21 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
                 tire_emitters_at_phase=_bridge_rear_tire_emitters,
                 front_emitter_at_phase=front_tire_emitter)
     if shot==23:
-        from .departure_smoke_vdb import refine_departure_smoke
         from .approach_yaris_refinement import refine_approaching_car
         from .city_facade_refinement import refine_city_facade
-        receipt['departure_smoke_refinement']=refine_departure_smoke(
-            cam,frame,_departure_pose,
-            legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
+        if not s23_static_diagnostic:
+            from .departure_smoke_vdb import refine_departure_smoke
+            receipt['departure_smoke_refinement']=refine_departure_smoke(
+                cam,frame,_departure_pose,
+                legacy_diagnostics=receipt.get('departure_smoke_native_streams'))
         receipt['approaching_compact_car']=refine_approaching_car(cam,frame)
         receipt['city_facade_refinement']=refine_city_facade(cam,frame)
-        from .departure_contact_history import build_departure_tire_deposits
-        deposits=build_departure_tire_deposits(
-            frame,vehicle,
-            lambda absolute_frame:_departure_pose((absolute_frame-500)/33.))
-        receipt['departure_contact_history']=deposits['diagnostics']
+        if not s23_static_diagnostic:
+            from .departure_contact_history import build_departure_tire_deposits
+            deposits=build_departure_tire_deposits(
+                frame,vehicle,
+                lambda absolute_frame:_departure_pose((absolute_frame-500)/33.))
+            receipt['departure_contact_history']=deposits['diagnostics']
     if shot==24:
         debris=build_crash_debris(frame,origin=tuple(location_data.get('crash_origin',(2.1,3.2,.14))))
         receipt['crash_debris']=debris['diagnostics']
@@ -1164,8 +1188,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['handheld_phone']=phone_info['diagnostics']
         receipt['pending_quality_items'].append('rigid_listing_phone_ui_capture_native_contacts_and_continuous_transition_qa')
     elif shot in (17,18):
+        from .photo_return_camera_motion import apply_camera_motion
         from .photo_phone_refinement import build_photo_phone
-        phone_info=build_photo_phone(frame,cam)
+        receipt['photo_return_optical_camera']=apply_camera_motion(cam,frame)
+        roll=receipt['photo_return_optical_camera']['pose']['roll']
+        phone_info=build_photo_phone(frame,cam,optical_retarget=True)
         receipt['photo_phone_state']=json.loads(scene['photo_phone_refinement_json'])
         if phone_info:
             extras.update(phone_info['anchors'])
@@ -1180,10 +1207,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         receipt['lookout_camera_sky']=refine_lookout_camera_sky(frame,shot,cam,common.ASSETS)
 
     if 383 <= frame <=402:
-        bills=_money_burst(cam,frame)
-        if shot in (17,18):
-            from .photo_phone_transition_layers import preserve_photo_currency_layering
-            receipt['photo_phone_currency_layering']=preserve_photo_currency_layering(frame,cam)
+        from .currency_optical_layer import make_currency_camera, declare_currency_layer
+        fx_camera=make_currency_camera(frame,cam)
+        bills=_money_burst(fx_camera,frame)
+        receipt['currency_optical_layer']=declare_currency_layer(frame,fx_camera,bills)
         if scene.get('money_motion_diagnostics_json'):
             receipt['money_motion']=json.loads(scene['money_motion_diagnostics_json'])
         receipt['pending_quality_items'].append('licensed_banknote_burst_reference_motion_qa')

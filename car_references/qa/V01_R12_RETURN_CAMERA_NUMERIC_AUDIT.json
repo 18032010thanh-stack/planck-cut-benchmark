@@ -1,0 +1,5332 @@
+{
+  "schema": "V01_R12_RETURN_CAMERA_AND_RIGID_PHONE_NUMERIC_AUDIT",
+  "status": "PURE_NUMERIC_CANDIDATE_NOT_NATIVE_IMAGE_OR_MOTION_PASS",
+  "module_sha256": "fedcd9f56a7146f5f6cf0f989541a6bd4f6f0497f107bc97d38e28fbec827ccf",
+  "probe_sha256": "1dfdae3df7bd5689df2367c68a718fe2e58816a40ad03901170c04415975f1ee",
+  "input_sha256": "71ccee5f42a6d39f066bbea3a22309b48425dec4fd523a1996c40d927be48cab",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "coordinate_fit": {
+    "model": "s=1+k*(min(frame,384)-343); fixed principal(540,960)",
+    "slope": -0.007804427576967844,
+    "training_count": 27,
+    "heldout_count": 51,
+    "fixed_principal": {
+      "training": {
+        "component_RMS_px1080": 0.5058155125843287,
+        "max_point_distance_px1080": 1.3511236044074302
+      },
+      "heldout": {
+        "component_RMS_px1080": 0.42976029241800295,
+        "max_point_distance_px1080": 1.217837815727106
+      },
+      "all": {
+        "component_RMS_px1080": 0.4575200898029191,
+        "max_point_distance_px1080": 1.3511236044074302
+      }
+    },
+    "free_principal_rejected": {
+      "principal": [
+        540.6444709244425,
+        963.4070627492448
+      ],
+      "slope": -0.007791164462672819,
+      "stats": {
+        "training": {
+          "component_RMS_px1080": 0.42496887155801344,
+          "max_point_distance_px1080": 1.4675870162019062
+        },
+        "heldout": {
+          "component_RMS_px1080": 0.4765248188945398,
+          "max_point_distance_px1080": 1.4240347807181197
+        }
+      }
+    },
+    "selection": "Fixed principal has lower heldout error and fewer free parameters; no shift added.",
+    "uncertainty": "Centre interpolation has subpixel repeatability, but template resizing, animation and compression add systematic errors; holdout residual, not an unsupported subpixel ground truth claim, is reported."
+  },
+  "F343_anchor_python_fields_exact": true,
+  "static_world_pose": true,
+  "camera_rows": [
+    {
+      "frame": 335,
+      "lens_mm": 43.55985224828224,
+      "scale_from_F343": 1.0624354206898108,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 3,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.19463855440708858,
+        "max_point_distance_px1080": 0.43507351585640236
+      }
+    },
+    {
+      "frame": 336,
+      "lens_mm": 43.23987071724696,
+      "scale_from_F343": 1.0546309931035844,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 337,
+      "lens_mm": 42.919889186211684,
+      "scale_from_F343": 1.046826565517358,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 338,
+      "lens_mm": 42.5999076551764,
+      "scale_from_F343": 1.0390221379311317,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 339,
+      "lens_mm": 42.27992612414112,
+      "scale_from_F343": 1.0312177103449054,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 340,
+      "lens_mm": 41.95994459310584,
+      "scale_from_F343": 1.023413282758679,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 8,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.17222350066867834,
+        "max_point_distance_px1080": 0.43791680526744453
+      }
+    },
+    {
+      "frame": 341,
+      "lens_mm": 41.639963062070564,
+      "scale_from_F343": 1.0156088551724527,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 342,
+      "lens_mm": 41.31998153103528,
+      "scale_from_F343": 1.0078044275862263,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 343,
+      "lens_mm": 41.0,
+      "scale_from_F343": 1.0,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 1,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 0.0,
+      "source_residual": {
+        "component_RMS_px1080": 0.8611413778860497,
+        "max_point_distance_px1080": 1.217837815727106
+      }
+    },
+    {
+      "frame": 344,
+      "lens_mm": 40.68001846896472,
+      "scale_from_F343": 0.9921955724137737,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 345,
+      "lens_mm": 40.360036937929436,
+      "scale_from_F343": 0.9843911448275473,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 346,
+      "lens_mm": 40.04005540689416,
+      "scale_from_F343": 0.976586717241321,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 347,
+      "lens_mm": 39.72007387585888,
+      "scale_from_F343": 0.9687822896550946,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 348,
+      "lens_mm": 39.4000923448236,
+      "scale_from_F343": 0.9609778620688683,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 349,
+      "lens_mm": 39.080110813788316,
+      "scale_from_F343": 0.9531734344826419,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 350,
+      "lens_mm": 38.76012928275304,
+      "scale_from_F343": 0.9453690068964156,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 8,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.2881240687598722,
+        "max_point_distance_px1080": 0.7198143056981212
+      }
+    },
+    {
+      "frame": 351,
+      "lens_mm": 38.44014775171776,
+      "scale_from_F343": 0.9375645793101892,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 352,
+      "lens_mm": 38.12016622068248,
+      "scale_from_F343": 0.9297601517239629,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 353,
+      "lens_mm": 37.800184689647196,
+      "scale_from_F343": 0.9219557241377365,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 354,
+      "lens_mm": 37.480203158611914,
+      "scale_from_F343": 0.9141512965515102,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 8,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.36419997218846417,
+        "max_point_distance_px1080": 1.0690384807060898
+      }
+    },
+    {
+      "frame": 355,
+      "lens_mm": 37.16022162757664,
+      "scale_from_F343": 0.9063468689652838,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 9,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.4063191239166205,
+        "max_point_distance_px1080": 1.1780111685610393
+      }
+    },
+    {
+      "frame": 356,
+      "lens_mm": 36.84024009654136,
+      "scale_from_F343": 0.8985424413790575,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 357,
+      "lens_mm": 36.520258565506076,
+      "scale_from_F343": 0.8907380137928311,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 10,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.40649497034223636,
+        "max_point_distance_px1080": 1.3511236044074302
+      }
+    },
+    {
+      "frame": 358,
+      "lens_mm": 36.200277034470794,
+      "scale_from_F343": 0.8829335862066048,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 359,
+      "lens_mm": 35.88029550343552,
+      "scale_from_F343": 0.8751291586203784,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 360,
+      "lens_mm": 35.56031397240024,
+      "scale_from_F343": 0.8673247310341521,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 2,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.47465358418497505,
+        "max_point_distance_px1080": 0.9059255540374491
+      }
+    },
+    {
+      "frame": 361,
+      "lens_mm": 35.240332441364956,
+      "scale_from_F343": 0.8595203034479257,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 362,
+      "lens_mm": 34.920350910329674,
+      "scale_from_F343": 0.8517158758616994,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 363,
+      "lens_mm": 34.60036937929439,
+      "scale_from_F343": 0.843911448275473,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 364,
+      "lens_mm": 34.28038784825912,
+      "scale_from_F343": 0.8361070206892467,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 365,
+      "lens_mm": 33.960406317223836,
+      "scale_from_F343": 0.8283025931030203,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 7,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.3730550909028805,
+        "max_point_distance_px1080": 1.073181653101976
+      }
+    },
+    {
+      "frame": 366,
+      "lens_mm": 33.640424786188554,
+      "scale_from_F343": 0.820498165516794,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 367,
+      "lens_mm": 33.32044325515327,
+      "scale_from_F343": 0.8126937379305677,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 368,
+      "lens_mm": 33.00046172411799,
+      "scale_from_F343": 0.8048893103443413,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 369,
+      "lens_mm": 32.680480193082715,
+      "scale_from_F343": 0.797084882758115,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 370,
+      "lens_mm": 32.36049866204743,
+      "scale_from_F343": 0.7892804551718886,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 6,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.4982528780282961,
+        "max_point_distance_px1080": 1.223571125326762
+      }
+    },
+    {
+      "frame": 371,
+      "lens_mm": 32.04051713101215,
+      "scale_from_F343": 0.7814760275856623,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 372,
+      "lens_mm": 31.720535599976873,
+      "scale_from_F343": 0.7736715999994359,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 373,
+      "lens_mm": 31.40055406894159,
+      "scale_from_F343": 0.7658671724132096,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 374,
+      "lens_mm": 31.080572537906313,
+      "scale_from_F343": 0.7580627448269832,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 375,
+      "lens_mm": 30.76059100687103,
+      "scale_from_F343": 0.7502583172407569,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 376,
+      "lens_mm": 30.44060947583575,
+      "scale_from_F343": 0.7424538896545305,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 4,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.5627158389488854,
+        "max_point_distance_px1080": 0.9755693901032455
+      }
+    },
+    {
+      "frame": 377,
+      "lens_mm": 30.12062794480047,
+      "scale_from_F343": 0.7346494620683042,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.7053025658242404e-13
+    },
+    {
+      "frame": 378,
+      "lens_mm": 29.80064641376519,
+      "scale_from_F343": 0.7268450344820778,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 379,
+      "lens_mm": 29.48066488272991,
+      "scale_from_F343": 0.7190406068958515,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 380,
+      "lens_mm": 29.16068335169463,
+      "scale_from_F343": 0.7112361793096251,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 1.1368683772161603e-13
+    },
+    {
+      "frame": 381,
+      "lens_mm": 28.84070182065935,
+      "scale_from_F343": 0.7034317517233988,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 382,
+      "lens_mm": 28.52072028962407,
+      "scale_from_F343": 0.6956273241371724,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 3,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.7593099801122197,
+        "max_point_distance_px1080": 1.209097325023672
+      }
+    },
+    {
+      "frame": 383,
+      "lens_mm": 28.20073875858879,
+      "scale_from_F343": 0.6878228965509461,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 3,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.6228881578756158,
+        "max_point_distance_px1080": 0.9105058592719256
+      }
+    },
+    {
+      "frame": 384,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 2,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.7699436903353333,
+        "max_point_distance_px1080": 1.1651847149433658
+      }
+    },
+    {
+      "frame": 385,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 2,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.7230574348764259,
+        "max_point_distance_px1080": 1.0415251667115366
+      }
+    },
+    {
+      "frame": 386,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 2,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13,
+      "source_residual": {
+        "component_RMS_px1080": 0.7299082237744976,
+        "max_point_distance_px1080": 1.0415251925186082
+      }
+    },
+    {
+      "frame": 387,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 388,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 389,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 390,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 391,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    },
+    {
+      "frame": 392,
+      "lens_mm": 27.88075722755351,
+      "scale_from_F343": 0.6800184689647197,
+      "location_world_m": [
+        3.0196215881744797,
+        -8.796077703631536,
+        1.3498045417487359
+      ],
+      "target_world_m": [
+        0.2686608297816391,
+        -1.3268729184718868,
+        0.547810287947067
+      ],
+      "roll_radians": 0.00204720982869594,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "source_valid_track_count": 0,
+      "uniform_projection_depth_range_m": [
+        0.3,
+        625.0
+      ],
+      "max_common_scale_projection_error_px1080": 2.2737367544323206e-13
+    }
+  ],
+  "rejected_out_of_scope_frames": [
+    "334",
+    "393",
+    "True",
+    "nan",
+    "inf"
+  ],
+  "no_boundary_reset_F386_387_392": true,
+  "phone_pose_rows": [
+    {
+      "frame": 354,
+      "visible_in_beauty": false,
+      "source_pose_frame": 354,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.8553610107497827,
+        -8.355083804624526,
+        0.8643558695980478
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9476197653991676,
+          -0.2629323441574833,
+          -0.18133770325191018
+        ],
+        [
+          0.31937521621028825,
+          0.7871893394748458,
+          0.5275721894563697
+        ],
+        [
+          0.004031314358697576,
+          -0.557852602586926,
+          0.8299302514618533
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.4645162132455298,
+        0.5692094223957258
+      ],
+      "case_ground_clearance_m": 0.7788674594686384,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 37.480203158611914,
+        "relative_scale": 0.9141512965515102,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 12,
+        "landmark_component_RMS_px1080": 2.1441061577101865,
+        "landmark_max_px1080": 4.710973820103828,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 10.47558200462115,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 0
+    },
+    {
+      "frame": 355,
+      "visible_in_beauty": false,
+      "source_pose_frame": 354,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.8568102024406796,
+        -8.359031223525369,
+        0.8645893552546973
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9473016728329653,
+          -0.2660093157582783,
+          -0.1784897324152793
+        ],
+        [
+          0.320328107731994,
+          0.7919382777988748,
+          0.5198304219202569
+        ],
+        [
+          0.0030731164483936177,
+          -0.5496115065087019,
+          0.8354147160952635
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.461191762603201,
+        0.5641194182803012
+      ],
+      "case_ground_clearance_m": 0.7786280582066638,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0,
+      "rotation_orthogonality_max_error": 2.220446049250313e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 37.16022162757664,
+        "relative_scale": 0.9063468689652838,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 13,
+        "landmark_component_RMS_px1080": 2.28443190058961,
+        "landmark_max_px1080": 5.164271367140816,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 11.442734799083453,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 0
+    },
+    {
+      "frame": 356,
+      "visible_in_beauty": true,
+      "source_pose_frame": 356,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.857601715964344,
+        -8.361748606796233,
+        1.0384299049342043
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9504670030689447,
+          -0.20726859367168313,
+          -0.23162945873636573
+        ],
+        [
+          0.3101170997979572,
+          0.6826406801813365,
+          0.6616865467685328
+        ],
+        [
+          0.02097285126164131,
+          -0.7007434850492188,
+          0.7131049766135648
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.4248808870639667,
+        0.5599393556318846
+      ],
+      "case_ground_clearance_m": 0.9632925391823448,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000002,
+      "rotation_orthogonality_max_error": 4.440892098500626e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 36.84024009654136,
+        "relative_scale": 0.8985424413790575,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 32,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 8,
+        "landmark_component_RMS_px1080": 0.6302418756813057,
+        "landmark_max_px1080": 2.875531605340488,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 38.33124484823459,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 7,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5028112428000789,
+        "max_point_distance_px1080": 1.0564904744887729
+      },
+      "source_contour_candidate": {
+        "component_RMS_px1080": 4.663382070191369,
+        "max_point_distance_px1080": 11.203126692449096
+      },
+      "source_contour_inherited": {
+        "component_RMS_px1080": 5.087372443024918,
+        "max_point_distance_px1080": 13.600852009924207
+      },
+      "projected_case_hull1080": [
+        [
+          309.1367501769751,
+          2448.55434190382
+        ],
+        [
+          309.22685233750127,
+          2436.162462912627
+        ],
+        [
+          346.2925968871724,
+          1878.850468806974
+        ],
+        [
+          358.6241774093478,
+          1701.6551642987379
+        ],
+        [
+          358.7125245008161,
+          1700.5579561500745
+        ],
+        [
+          362.8347183056836,
+          1660.9778689340228
+        ],
+        [
+          363.9948231320381,
+          1653.050319279861
+        ],
+        [
+          366.35982379393494,
+          1645.3948397309996
+        ],
+        [
+          369.85218575432407,
+          1638.1349946875066
+        ],
+        [
+          374.38182205831083,
+          1631.484686692166
+        ],
+        [
+          379.80649320034235,
+          1625.5662383784802
+        ],
+        [
+          386.06211188927716,
+          1620.5122745697647
+        ],
+        [
+          392.97002538751485,
+          1616.4433003373533
+        ],
+        [
+          400.32658225239334,
+          1613.4855370770538
+        ],
+        [
+          407.9913531777453,
+          1611.6714485056782
+        ],
+        [
+          415.75475077167084,
+          1611.0406391778442
+        ],
+        [
+          655.291648640864,
+          1610.557717031376
+        ],
+        [
+          663.1185149109755,
+          1611.1602535825584
+        ],
+        [
+          670.8115120218822,
+          1612.9533620897303
+        ],
+        [
+          678.1595557389019,
+          1615.8990907862997
+        ],
+        [
+          685.0333402157236,
+          1619.9661778471411
+        ],
+        [
+          691.217121286998,
+          1625.0290375712889
+        ],
+        [
+          696.5324352691966,
+          1630.9672917997582
+        ],
+        [
+          700.9254949772072,
+          1637.6475611621172
+        ],
+        [
+          704.2547771814036,
+          1644.9467329881886
+        ],
+        [
+          706.4218197222182,
+          1652.648979475533
+        ],
+        [
+          707.3636360261986,
+          1660.6290683165273
+        ],
+        [
+          714.5198450683079,
+          1779.964104664545
+        ],
+        [
+          714.5760545733104,
+          1781.0118551988223
+        ],
+        [
+          714.6276138387917,
+          1782.1770618211292
+        ],
+        [
+          717.6635521962353,
+          1856.2300537422825
+        ],
+        [
+          717.7118878647234,
+          1857.503660074345
+        ],
+        [
+          738.8490800220881,
+          2442.4421853015483
+        ],
+        [
+          738.5733905648316,
+          2454.9386631487637
+        ],
+        [
+          736.7162883586916,
+          2467.141765326858
+        ],
+        [
+          733.3153685366301,
+          2478.758275913957
+        ],
+        [
+          728.4546072650033,
+          2489.4992837572036
+        ],
+        [
+          722.2878030889863,
+          2499.1376456199378
+        ],
+        [
+          714.8621365330621,
+          2507.369411358783
+        ],
+        [
+          706.3972807326437,
+          2513.9657817069383
+        ],
+        [
+          697.1733764829183,
+          2518.77314369172
+        ],
+        [
+          696.3479582427015,
+          2519.0706843970183
+        ],
+        [
+          686.6898690877388,
+          2521.891596997716
+        ],
+        [
+          676.7499542899427,
+          2522.72384230026
+        ],
+        [
+          371.5743894345784,
+          2517.767224578718
+        ],
+        [
+          367.5417764884754,
+          2517.4509720332558
+        ],
+        [
+          357.61757966658786,
+          2516.2887110902393
+        ],
+        [
+          348.03530421639266,
+          2513.1324065862477
+        ],
+        [
+          339.08129844056185,
+          2508.0677760278036
+        ],
+        [
+          330.9431837176779,
+          2501.2565037609174
+        ],
+        [
+          323.8746746735628,
+          2492.8604805427235
+        ],
+        [
+          318.08334310838495,
+          2483.113594320912
+        ],
+        [
+          313.61547205914223,
+          2472.318186345628
+        ],
+        [
+          310.6141304344469,
+          2460.70283288234
+        ]
+      ],
+      "source_F356_UI_residual": {
+        "component_RMS_px1080": 4.540680012600649,
+        "max_point_distance_px1080": 8.843061543337017
+      }
+    },
+    {
+      "frame": 357,
+      "visible_in_beauty": true,
+      "source_pose_frame": 356,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.85934261855239,
+        -8.36646654841211,
+        1.039260496780491
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9502408318676363,
+          -0.20632624273343128,
+          -0.23339203716281373
+        ],
+        [
+          0.3108262649932948,
+          0.6778152328944219,
+          0.6662983888968959
+        ],
+        [
+          0.020721834904781047,
+          -0.7056883105279456,
+          0.7082193261570835
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.41930444692541935,
+        0.5553410847166687
+      ],
+      "case_ground_clearance_m": 0.9645934002090499,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 36.520258565506076,
+        "relative_scale": 0.8907380137928311,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 32,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 10,
+        "landmark_component_RMS_px1080": 0.6862351467402028,
+        "landmark_max_px1080": 3.1303777268797695,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 41.926116160206405,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 7,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5477985955281226,
+        "max_point_distance_px1080": 1.1461716454569217
+      }
+    },
+    {
+      "frame": 358,
+      "visible_in_beauty": true,
+      "source_pose_frame": 358,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.922522434379127,
+        -8.522206035325256,
+        1.2979049837945336
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9362270362636346,
+          -0.3491446017877669,
+          -0.03971125295773547
+        ],
+        [
+          0.35137696626871756,
+          0.9313466863346381,
+          0.0955383558016491
+        ],
+        [
+          0.003628242660558791,
+          -0.10339921129269729,
+          0.99463331884632
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2885482414935834,
+        0.3033182026878904
+      ],
+      "case_ground_clearance_m": 1.1978947059093135,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.000000000000001,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 36.200277034470794,
+        "relative_scale": 0.8829335862066048,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.1283522568082501,
+        "landmark_max_px1080": 0.7491459864550122,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 3.0422040480389763,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.13166764397781536,
+        "max_point_distance_px1080": 0.2881104154441767
+      },
+      "source_contour_candidate": {
+        "component_RMS_px1080": 1.2944497616606607,
+        "max_point_distance_px1080": 3.830690399449719
+      },
+      "source_contour_inherited": {
+        "component_RMS_px1080": 1.262528388739847,
+        "max_point_distance_px1080": 3.8190060509012747
+      },
+      "projected_case_hull1080": [
+        [
+          337.9890845379166,
+          445.1089240971887
+        ],
+        [
+          785.5119582094527,
+          444.8209642070426
+        ],
+        [
+          800.0048191912706,
+          445.9675460644819
+        ],
+        [
+          814.1892596063767,
+          449.36033005257315
+        ],
+        [
+          827.6620972308359,
+          454.9188151401717
+        ],
+        [
+          840.142596750118,
+          462.5454577346799
+        ],
+        [
+          851.2633344797092,
+          472.0141615249315
+        ],
+        [
+          860.7014208144916,
+          483.08346875999086
+        ],
+        [
+          868.3477186250466,
+          495.4707362065442
+        ],
+        [
+          873.9578467347048,
+          508.9318707056899
+        ],
+        [
+          877.4125133246453,
+          523.0857320560017
+        ],
+        [
+          878.5863742213003,
+          537.6662928238509
+        ],
+        [
+          880.9154770833302,
+          748.0323676424656
+        ],
+        [
+          881.2513020683281,
+          869.9766007032297
+        ],
+        [
+          881.7322936025872,
+          1681.1913942895167
+        ],
+        [
+          880.636658490839,
+          1695.8330095327892
+        ],
+        [
+          877.267729605321,
+          1709.9975404553165
+        ],
+        [
+          877.2532977296615,
+          1710.0475648092295
+        ],
+        [
+          871.7061417962987,
+          1723.603505611906
+        ],
+        [
+          864.1122953946397,
+          1736.0810172922393
+        ],
+        [
+          854.7151500173572,
+          1747.2334443902605
+        ],
+        [
+          843.6225375456779,
+          1756.800304257875
+        ],
+        [
+          831.1567546804024,
+          1764.5371133325712
+        ],
+        [
+          817.6848349731379,
+          1770.1782673101475
+        ],
+        [
+          803.4879181324602,
+          1773.6604172452721
+        ],
+        [
+          788.9699104791686,
+          1774.9004442667529
+        ],
+        [
+          340.4803310763723,
+          1776.9697888570222
+        ],
+        [
+          325.91402262107374,
+          1775.8622853272961
+        ],
+        [
+          311.66007761078333,
+          1772.506147229652
+        ],
+        [
+          298.12421439802847,
+          1766.9803591195932
+        ],
+        [
+          285.5804894814487,
+          1759.3453899456338
+        ],
+        [
+          274.40748905665924,
+          1749.8635891186673
+        ],
+        [
+          264.9303014992198,
+          1738.7768302229251
+        ],
+        [
+          257.25312846060456,
+          1726.3451950972012
+        ],
+        [
+          251.62186706947745,
+          1712.8138542985603
+        ],
+        [
+          248.1650048540244,
+          1698.6027266592673
+        ],
+        [
+          246.99959650934204,
+          1683.943271261566
+        ],
+        [
+          243.3115843477774,
+          909.4566414631217
+        ],
+        [
+          242.7974780418703,
+          609.6707161111576
+        ],
+        [
+          242.8178889969937,
+          607.6888025415553
+        ],
+        [
+          245.03043641724634,
+          538.2497148494701
+        ],
+        [
+          246.1433588337989,
+          523.6395622857267
+        ],
+        [
+          249.54464309240154,
+          509.453290779289
+        ],
+        [
+          255.1180307721702,
+          495.95816075696547
+        ],
+        [
+          262.7364485796121,
+          483.53663266189267
+        ],
+        [
+          272.1552071195602,
+          472.43388277206316
+        ],
+        [
+          283.27121951226354,
+          462.9333060241156
+        ],
+        [
+          295.7609796013088,
+          455.2771471321863
+        ],
+        [
+          309.2477297153206,
+          449.692106925441
+        ],
+        [
+          323.4585193393194,
+          446.27582560141707
+        ]
+      ]
+    },
+    {
+      "frame": 359,
+      "visible_in_beauty": true,
+      "source_pose_frame": 358,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9234046176003257,
+        -8.524600678527698,
+        1.298162498745739
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9362442761033714,
+          -0.34909944900868173,
+          -0.03970176526943692
+        ],
+        [
+          0.3513309752391051,
+          0.931366635792878,
+          0.0955130125658094
+        ],
+        [
+          0.00363335949415067,
+          -0.10337197121895372,
+          0.9946361315903897
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.285988053370632,
+        0.30074897894073865
+      ],
+      "case_ground_clearance_m": 1.1981518792030672,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 35.88029550343552,
+        "relative_scale": 0.8751291586203784,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.13812722660357743,
+        "landmark_max_px1080": 0.8060837894560033,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 3.272900543327726,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.14169235165731986,
+        "max_point_distance_px1080": 0.31003044678256947
+      }
+    },
+    {
+      "frame": 360,
+      "visible_in_beauty": true,
+      "source_pose_frame": 360,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9266409380702143,
+        -8.53133877912992,
+        1.307758595654995
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9309800919211937,
+          -0.3649658735006193,
+          -0.00871662929899882
+        ],
+        [
+          0.36506311680695896,
+          0.9305511740840402,
+          0.028344896507193008
+        ],
+        [
+          -0.0022336502847936407,
+          -0.029570654215706604,
+          0.9995601968944448
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.27041976196137857,
+        0.2962944174478842
+      ],
+      "case_ground_clearance_m": 1.2076058859645542,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.000000000000001,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 35.56031397240024,
+        "relative_scale": 0.8673247310341521,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.2621735292497678,
+        "landmark_max_px1080": 1.2348164474428882,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 4.1255606379737335,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.21423518306248562,
+        "max_point_distance_px1080": 0.5541721045380794
+      },
+      "source_contour_candidate": {
+        "component_RMS_px1080": 1.9816179639078662,
+        "max_point_distance_px1080": 7.3239488527849375
+      },
+      "source_contour_inherited": {
+        "component_RMS_px1080": 1.9430502064095636,
+        "max_point_distance_px1080": 6.909356253474239
+      },
+      "projected_case_hull1080": [
+        [
+          250.03415514057878,
+          1639.1175248122213
+        ],
+        [
+          248.78598690547608,
+          1624.8760456695893
+        ],
+        [
+          240.39570783533378,
+          847.834938324931
+        ],
+        [
+          238.0432574297613,
+          534.3486607237141
+        ],
+        [
+          238.05048607530733,
+          532.2450511098341
+        ],
+        [
+          240.15267064959312,
+          459.1591055461157
+        ],
+        [
+          241.23256181896488,
+          443.6012707132667
+        ],
+        [
+          244.7198250545677,
+          428.4961606314787
+        ],
+        [
+          250.50035108930825,
+          414.1392063051288
+        ],
+        [
+          258.442178197067,
+          400.9328578085061
+        ],
+        [
+          268.29047301915216,
+          389.14121613580426
+        ],
+        [
+          279.94019385117736,
+          379.0764301415894
+        ],
+        [
+          293.05072796440345,
+          370.99880057754456
+        ],
+        [
+          307.2205828363414,
+          365.1427384057072
+        ],
+        [
+          322.1625234064727,
+          361.6208349254089
+        ],
+        [
+          337.44734038482466,
+          360.51661499360455
+        ],
+        [
+          806.3985343744732,
+          364.6343808395326
+        ],
+        [
+          821.502861423561,
+          365.9986323182135
+        ],
+        [
+          836.2414930343836,
+          369.75947470836684
+        ],
+        [
+          850.1919991638265,
+          375.82426869956237
+        ],
+        [
+          863.0547803982979,
+          384.0742862766441
+        ],
+        [
+          874.4563551999213,
+          394.26883861462636
+        ],
+        [
+          884.065486633586,
+          406.1433242796991
+        ],
+        [
+          891.7714979185973,
+          419.3863484511854
+        ],
+        [
+          897.327683896041,
+          433.73264250238094
+        ],
+        [
+          897.3438842397015,
+          433.8012203319695
+        ],
+        [
+          900.6279319447113,
+          448.78243435091053
+        ],
+        [
+          901.5450655454986,
+          464.24269648572687
+        ],
+        [
+          899.1691220060211,
+          684.472466885972
+        ],
+        [
+          897.0314867636511,
+          810.7736536416683
+        ],
+        [
+          882.013959201749,
+          1621.6220139657378
+        ],
+        [
+          880.6483511661856,
+          1635.7780673844975
+        ],
+        [
+          877.0394889101314,
+          1649.460468057121
+        ],
+        [
+          877.022190208954,
+          1649.5039547549904
+        ],
+        [
+          871.2718960604632,
+          1662.592807260471
+        ],
+        [
+          863.517327812594,
+          1674.6282275950248
+        ],
+        [
+          854.0051646807357,
+          1685.3758115197113
+        ],
+        [
+          842.8151332466163,
+          1694.6308714084212
+        ],
+        [
+          830.1045811398703,
+          1702.248996043645
+        ],
+        [
+          817.0479808209652,
+          1707.5049897583017
+        ],
+        [
+          803.3750048368702,
+          1710.8038363467142
+        ],
+        [
+          802.8272945564162,
+          1710.8718543271307
+        ],
+        [
+          788.4325164691379,
+          1712.0922492269347
+        ],
+        [
+          342.62178527906684,
+          1714.827215722125
+        ],
+        [
+          328.08489838951846,
+          1713.7783617282623
+        ],
+        [
+          313.84961547349315,
+          1710.5639545810463
+        ],
+        [
+          300.3179336608411,
+          1705.2571708055414
+        ],
+        [
+          287.8119303521168,
+          1697.9304368187559
+        ],
+        [
+          287.75827569998603,
+          1697.8979281502752
+        ],
+        [
+          276.55183163341536,
+          1688.7500761366973
+        ],
+        [
+          267.02472436399637,
+          1678.0430973662005
+        ],
+        [
+          259.2817387713039,
+          1666.0151022688917
+        ],
+        [
+          253.5725434671183,
+          1652.9001467767416
+        ]
+      ]
+    },
+    {
+      "frame": 361,
+      "visible_in_beauty": true,
+      "source_pose_frame": 360,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9275027093458545,
+        -8.533675788786088,
+        1.3080061298445347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9310469395230963,
+          -0.3647901019354023,
+          -0.008931849452101882
+        ],
+        [
+          0.36489257991817203,
+          0.9306004785904134,
+          0.028916333930055736
+        ],
+        [
+          -0.002236409027119603,
+          -0.0301816297978244,
+          0.9995419289341549
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2679833417946439,
+        0.2937247224458587
+      ],
+      "case_ground_clearance_m": 1.207852644082698,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 35.240332441364956,
+        "relative_scale": 0.8595203034479257,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.2786107956433925,
+        "landmark_max_px1080": 1.314676309755145,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 4.399662024937871,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.2280939312058223,
+        "max_point_distance_px1080": 0.5892190454914187
+      }
+    },
+    {
+      "frame": 362,
+      "visible_in_beauty": true,
+      "source_pose_frame": 362,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9289229689202045,
+        -8.537527491692002,
+        1.3086058772492433
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.931528265283992,
+          -0.3635307876727836,
+          -0.010022843458935055
+        ],
+        [
+          0.36366161210958176,
+          0.9309808335639557,
+          0.032014362627155755
+        ],
+        [
+          -0.00230713130461166,
+          -0.03346720709244541,
+          0.9994371531990268
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2642098381504583,
+        0.28920942281772677
+      ],
+      "case_ground_clearance_m": 1.2084469901308843,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000004,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 34.920350910329674,
+        "relative_scale": 0.8517158758616994,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.28943882070808036,
+        "landmark_max_px1080": 1.3926746950344684,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 4.6970534429327255,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.24019871508500665,
+        "max_point_distance_px1080": 0.6145129743568692
+      }
+    },
+    {
+      "frame": 363,
+      "visible_in_beauty": true,
+      "source_pose_frame": 362,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9297799189432863,
+        -8.53985158517324,
+        1.3088522779178677
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9315915146335687,
+          -0.36336287250544447,
+          -0.010230970009024652
+        ],
+        [
+          0.3634995456951608,
+          0.9310249225216704,
+          0.03256798923682417
+        ],
+        [
+          -0.00230871006084509,
+          -0.034059015372004106,
+          0.9994171568117814
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2617850668738334,
+        0.2866557373718269
+      ],
+      "case_ground_clearance_m": 1.208692906044306,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000004,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 34.60036937929439,
+        "relative_scale": 0.843911448275473,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 6,
+        "landmark_component_RMS_px1080": 0.3059436702790215,
+        "landmark_max_px1080": 1.4780742340977835,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 4.980741785064897,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.2543616447486415,
+        "max_point_distance_px1080": 0.6497866205098171
+      }
+    },
+    {
+      "frame": 364,
+      "visible_in_beauty": true,
+      "source_pose_frame": 364,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.931185187982041,
+        -8.543663056165656,
+        1.3094482293102632
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9320597576889035,
+          -0.362128630045377,
+          -0.01128996892651335
+        ],
+        [
+          0.3622967727501548,
+          0.9313824802734094,
+          0.035605110512048614
+        ],
+        [
+          -0.002378350631356651,
+          -0.037276409982871954,
+          0.9993021628651986
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.25804701485983084,
+        0.282191171412434
+      ],
+      "case_ground_clearance_m": 1.2092847944280585,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 34.28038784825912,
+        "relative_scale": 0.8361070206892467,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.3169688750813032,
+        "landmark_max_px1080": 1.578960613315587,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 5.291445579621288,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.2670316847350814,
+        "max_point_distance_px1080": 0.6749248413988715
+      }
+    },
+    {
+      "frame": 365,
+      "visible_in_beauty": true,
+      "source_pose_frame": 364,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9320372848584046,
+        -8.545974144293812,
+        1.3096934767147006
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9321193421143796,
+          -0.3619689129086651,
+          -0.011490785176653272
+        ],
+        [
+          0.3621434425177491,
+          0.9314214989694578,
+          0.036140258699716085
+        ],
+        [
+          -0.002378885800199742,
+          -0.03784834666412796,
+          0.9992806630557516
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2556339059862618,
+        0.2796536743150668
+      ],
+      "case_ground_clearance_m": 1.2095298241936707,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 33.960406317223836,
+        "relative_scale": 0.8283025931030203,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.33362590433761236,
+        "landmark_max_px1080": 1.667974402841061,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 5.585387887801007,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.28156030033849666,
+        "max_point_distance_px1080": 0.7105342366905991
+      }
+    },
+    {
+      "frame": 366,
+      "visible_in_beauty": true,
+      "source_pose_frame": 366,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9334274759170973,
+        -8.54974513288023,
+        1.3102855705943148
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9325744905109435,
+          -0.3607604945256423,
+          -0.012517397407946579
+        ],
+        [
+          0.3609692881324514,
+          0.9317570420564669,
+          0.0391150559674326
+        ],
+        [
+          -0.0024479937511355525,
+          -0.040996099421752974,
+          0.9991563076710255
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.25193140207379505,
+        0.27524028553900126
+      ],
+      "case_ground_clearance_m": 1.2101190952413117,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.000000000000001,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 33.640424786188554,
+        "relative_scale": 0.820498165516794,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 6,
+        "landmark_component_RMS_px1080": 0.34506864552578487,
+        "landmark_max_px1080": 1.7736779402787677,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 5.91050482958431,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.2949224564554182,
+        "max_point_distance_px1080": 0.7357724510094844
+      }
+    },
+    {
+      "frame": 367,
+      "visible_in_beauty": true,
+      "source_pose_frame": 366,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.934274688746593,
+        -8.552043128886606,
+        1.3105296459031017
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9326303629541812,
+          -0.36060926746565136,
+          -0.012710716495888251
+        ],
+        [
+          0.36082490939752776,
+          0.9317911556348933,
+          0.03963113723900321
+        ],
+        [
+          -0.0024476221559364014,
+          -0.04154754503550508,
+          0.9991335299384687
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.24952997669693203,
+        0.2727191426501753
+      ],
+      "case_ground_clearance_m": 1.2103631954156235,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 33.32044325515327,
+        "relative_scale": 0.8126937379305677,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.3619643144175056,
+        "landmark_max_px1080": 1.8664899554292589,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 6.215429412905345,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.3098790289238399,
+        "max_point_distance_px1080": 0.77183314895209
+      }
+    },
+    {
+      "frame": 368,
+      "visible_in_beauty": true,
+      "source_pose_frame": 368,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9356497184126336,
+        -8.555773395230604,
+        1.3111178245630222
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9330724524936462,
+          -0.3594272965472766,
+          -0.01370463039300084
+        ],
+        [
+          0.3596796691598336,
+          0.9321055084678626,
+          0.042542410332991755
+        ],
+        [
+          -0.0025167420537599724,
+          -0.044624428070107997,
+          0.9990006638780834
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.24586313338431376,
+        0.2683573351510555
+      ],
+      "case_ground_clearance_m": 1.2109496930521244,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 33.00046172411799,
+        "relative_scale": 0.8048893103443413,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.3740377853157028,
+        "landmark_max_px1080": 1.9772105311080583,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 6.556161162021032,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.3240557645159626,
+        "max_point_distance_px1080": 0.7974366031575719
+      }
+    },
+    {
+      "frame": 369,
+      "visible_in_beauty": true,
+      "source_pose_frame": 368,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9364920175029394,
+        -8.558058215420028,
+        1.3113607099966544
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.933124582730458,
+          -0.3592848074535069,
+          -0.01389029291287751
+        ],
+        [
+          0.35954441292005723,
+          0.9321348976195779,
+          0.043038910043249154
+        ],
+        [
+          -0.0025155997456465227,
+          -0.04515484218592876,
+          0.9989768325567338
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2434734186907325,
+        0.26585269946992546
+      ],
+      "case_ground_clearance_m": 1.2111928210613803,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 32.680480193082715,
+        "relative_scale": 0.797084882758115,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.3912599148158738,
+        "landmark_max_px1080": 2.0740283996323683,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 6.872862426437063,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.33950374041633097,
+        "max_point_distance_px1080": 0.8340708735014732
+      }
+    },
+    {
+      "frame": 370,
+      "visible_in_beauty": true,
+      "source_pose_frame": 370,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9378518069014237,
+        -8.561747531926176,
+        1.3119449198020605
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9335536883289304,
+          -0.358129796048162,
+          -0.014851268967771237
+        ],
+        [
+          0.35842827370923874,
+          0.9324289136752202,
+          0.04588565732627803
+        ],
+        [
+          -0.0025852685094783544,
+          -0.048159839336854054,
+          0.9988362960274236
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.23984236021241298,
+        0.26154283884444285
+      ],
+      "case_ground_clearance_m": 1.211776393727142,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 32.36049866204743,
+        "relative_scale": 0.7892804551718886,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.40416759419037657,
+        "landmark_max_px1080": 2.190003653480424,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 7.230517721569952,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.3546141390552356,
+        "max_point_distance_px1080": 0.8603142599060106
+      }
+    },
+    {
+      "frame": 371,
+      "visible_in_beauty": true,
+      "source_pose_frame": 370,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9386891639430184,
+        -8.564019096224067,
+        1.3121865987407604
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9336020602841909,
+          -0.35799625412802266,
+          -0.01502914047505672
+        ],
+        [
+          0.35830227268836207,
+          0.9324537706435568,
+          0.04636212893049898
+        ],
+        [
+          -0.0025834897850207064,
+          -0.04866875427744057,
+          0.9988116328605776
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2374643880691635,
+        0.2590548507571416
+      ],
+      "case_ground_clearance_m": 1.2120185081766122,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 32.04051713101215,
+        "relative_scale": 0.7814760275856623,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.4218050340569438,
+        "landmark_max_px1080": 2.291060685251017,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 7.559861604384093,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.37061862424863046,
+        "max_point_distance_px1080": 0.8976514461312078
+      }
+    },
+    {
+      "frame": 372,
+      "visible_in_beauty": true,
+      "source_pose_frame": 372,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9400336391292257,
+        -8.567667248778985,
+        1.3127667903159046
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9340182879624849,
+          -0.35686861979114726,
+          -0.015957003477814733
+        ],
+        [
+          0.3572153311272395,
+          0.9327283209963364,
+          0.04914352876028215
+        ],
+        [
+          -0.002654234218353582,
+          -0.05160104087823995,
+          0.9986642516987365
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.23386924644081689,
+        0.25479726543150805
+      ],
+      "case_ground_clearance_m": 1.2125990095620598,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 31.720535599976873,
+        "relative_scale": 0.7736715999994359,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.4357389620161784,
+        "landmark_max_px1080": 2.4125686857595925,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 7.935863377640391,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.3867796109695765,
+        "max_point_distance_px1080": 0.9248191241956188
+      }
+    },
+    {
+      "frame": 373,
+      "visible_in_beauty": true,
+      "source_pose_frame": 372,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.940866027332675,
+        -8.569925481165095,
+        1.3130072473802787
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.934062897216559,
+          -0.3567442008190013,
+          -0.016126971985485534
+        ],
+        [
+          0.3570986855201227,
+          0.9327488459825987,
+          0.049599587880664306
+        ],
+        [
+          -0.0026519508307840897,
+          -0.052088055253997345,
+          0.9986389746333
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2315030520957671,
+        0.25232605308914513
+      ],
+      "case_ground_clearance_m": 1.2128400704903555,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 31.40055406894159,
+        "relative_scale": 0.7658671724132096,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.45388146538593255,
+        "landmark_max_px1080": 2.5181261229544254,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 8.278793514618517,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.4034079230067383,
+        "max_point_distance_px1080": 0.9629961532883415
+      }
+    },
+    {
+      "frame": 374,
+      "visible_in_beauty": true,
+      "source_pose_frame": 374,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9421951195791847,
+        -8.57353227005837,
+        1.3135833757169069
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9344663768469631,
+          -0.35564428234070555,
+          -0.017021603357917782
+        ],
+        [
+          0.3560409650724629,
+          0.9330048092340759,
+          0.05231498003779906
+        ],
+        [
+          -0.002724285737399184,
+          -0.054946977937376976,
+          0.9984855571728471
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.2279439635486508,
+        0.24812103594236823
+      ],
+      "case_ground_clearance_m": 1.2134173601039764,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 31.080572537906313,
+        "relative_scale": 0.7580627448269832,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.469021471850319,
+        "landmark_max_px1080": 2.6454883229894124,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 8.674687066638935,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.42073564866386165,
+        "max_point_distance_px1080": 0.9913826843348321
+      }
+    },
+    {
+      "frame": 375,
+      "visible_in_beauty": true,
+      "source_pose_frame": 374,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.943022513777182,
+        -8.575777098895006,
+        1.3138225968262875
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9345072283898413,
+          -0.35552913350693516,
+          -0.01718357689612532
+        ],
+        [
+          0.3559337478204993,
+          0.9330212072428562,
+          0.052750298554009166
+        ],
+        [
+          -0.002721626276765735,
+          -0.05541175022404336,
+          0.9984598793579632
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.22558958446375327,
+        0.24566671573188528
+      ],
+      "case_ground_clearance_m": 1.2136573291887822,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 30.76059100687103,
+        "relative_scale": 0.7502583172407569,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.48775979987187545,
+        "landmark_max_px1080": 2.7558378719129095,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 9.032231796067304,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.4380579354353691,
+        "max_point_distance_px1080": 1.0305447324927501
+      }
+    },
+    {
+      "frame": 376,
+      "visible_in_beauty": true,
+      "source_pose_frame": 376,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.944336159766526,
+        -8.579342339451735,
+        1.3143946213229127
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9348981072254686,
+          -0.3544572053525287,
+          -0.018044907312357725
+        ],
+        [
+          0.35490521437898714,
+          0.9332594608229119,
+          0.05539916597868602
+        ],
+        [
+          -0.00279605308273555,
+          -0.058196807113484426,
+          0.9983012139274171
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.22206655733763275,
+        0.24151452593901024
+      ],
+      "case_ground_clearance_m": 1.2142312727744669,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 30.44060947583575,
+        "relative_scale": 0.7424538896545305,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.504273728535156,
+        "landmark_max_px1080": 2.88942243126424,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 9.449694169832068,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.4566692903002951,
+        "max_point_distance_px1080": 1.0604557290637056
+      }
+    },
+    {
+      "frame": 377,
+      "visible_in_beauty": true,
+      "source_pose_frame": 376,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.945158536485585,
+        -8.581573697718722,
+        1.3146325937314962
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9349352133980531,
+          -0.35435144984404665,
+          -0.018198811547999315
+        ],
+        [
+          0.3548074761095784,
+          0.933271938876037,
+          0.055813466146752
+        ],
+        [
+          -0.0027931425112822706,
+          -0.05863904927593809,
+          0.9982753429064178
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.21972403803102458,
+        0.2390772030387041
+      ],
+      "case_ground_clearance_m": 1.2144701134913236,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 30.12062794480047,
+        "relative_scale": 0.7346494620683042,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.5236999938457895,
+        "landmark_max_px1080": 3.0048891092696866,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 9.822974495781938,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.4747592147312107,
+        "max_point_distance_px1080": 1.1007570628221346
+      }
+    },
+    {
+      "frame": 378,
+      "visible_in_beauty": true,
+      "source_pose_frame": 378,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9464566784183006,
+        -8.58509722067412,
+        1.3152004781773068
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9353136504320916,
+          -0.35330773507694885,
+          -0.019026813979019293
+        ],
+        [
+          0.35380805186436837,
+          0.9334933516960999,
+          0.05839541741542871
+        ],
+        [
+          -0.0028701483125451767,
+          -0.06134987101843288,
+          0.998112195885155
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.21623666383821105,
+        0.2349787365865635
+      ],
+      "case_ground_clearance_m": 1.215040583316636,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000004,
+      "rotation_orthogonality_max_error": 4.440892098500626e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 29.80064641376519,
+        "relative_scale": 0.7268450344820778,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.5417448834090477,
+        "landmark_max_px1080": 3.1451146866676005,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 10.263825212572396,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.4947734471537679,
+        "max_point_distance_px1080": 1.132510345947073
+      }
+    },
+    {
+      "frame": 379,
+      "visible_in_beauty": true,
+      "source_pose_frame": 378,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.94727401592157,
+        -8.58731504611763,
+        1.3154371904965947
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.935347029160867,
+          -0.35321147607755377,
+          -0.019172589993433898
+        ],
+        [
+          0.35371982519196826,
+          0.9335021164927858,
+          0.05878846629784797
+        ],
+        [
+          -0.0028671076198794557,
+          -0.061769342481570545,
+          0.9980863329508581
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.21390604668802427,
+        0.23255849309786833
+      ],
+      "case_ground_clearance_m": 1.215278261062232,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 29.48066488272991,
+        "relative_scale": 0.7190406068958515,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.5619531284550011,
+        "landmark_max_px1080": 3.2660600791273597,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 10.654063862362278,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5137089422988333,
+        "max_point_distance_px1080": 1.1741153355907676
+      }
+    },
+    {
+      "frame": 380,
+      "visible_in_beauty": true,
+      "source_pose_frame": 380,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9485566015524274,
+        -8.590796697780346,
+        1.316000902985441
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9357131904867174,
+          -0.35219615721797587,
+          -0.01996727297502327
+        ],
+        [
+          0.3527494002411464,
+          0.9337075431079308,
+          0.061303218291239886
+        ],
+        [
+          -0.002947164515195051,
+          -0.06440567354079046,
+          0.9979194473689139
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.21045515749644647,
+        0.22851339226396808
+      ],
+      "case_ground_clearance_m": 1.215845136071728,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 29.16068335169463,
+        "relative_scale": 0.7112361793096251,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.5816772464507115,
+        "landmark_max_px1080": 3.4134002146969675,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 11.120277052784854,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5352493582983584,
+        "max_point_distance_px1080": 1.2080423999143601
+      }
+    },
+    {
+      "frame": 381,
+      "visible_in_beauty": true,
+      "source_pose_frame": 380,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.949368879859014,
+        -8.593000932989646,
+        1.3162363451905141
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9357428637250634,
+          -0.3521094815292133,
+          -0.020104875151221717
+        ],
+        [
+          0.35267070363314684,
+          0.9337127990357954,
+          0.061674822380301926
+        ],
+        [
+          -0.0029441104800219586,
+          -0.06480217537991628,
+          0.9978937870733101
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.20813648079244684,
+        0.2261103158608153
+      ],
+      "case_ground_clearance_m": 1.2160816182510925,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 28.84070182065935,
+        "relative_scale": 0.7034317517233988,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.6027642434258741,
+        "landmark_max_px1080": 3.540226185338852,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 11.528808783556732,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5551134584052831,
+        "max_point_distance_px1080": 1.2511267326708073
+      }
+    },
+    {
+      "frame": 382,
+      "visible_in_beauty": true,
+      "source_pose_frame": 382,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9506358624623226,
+        -8.596440575136656,
+        1.3167958581507166
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.936096917402488,
+          -0.3511227131153591,
+          -0.02086627815566133
+        ],
+        [
+          0.35172914921876086,
+          0.9339030733979797,
+          0.06412218873100338
+        ],
+        [
+          -0.0030276755781757504,
+          -0.0673638614712456,
+          0.9977238813160065
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.20472220194604282,
+        0.2221186103035757
+      ],
+      "case_ground_clearance_m": 1.2166447842770414,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000007,
+      "rotation_orthogonality_max_error": 6.661338147750939e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 28.52072028962407,
+        "relative_scale": 0.6956273241371724,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 6,
+        "landmark_component_RMS_px1080": 0.6243098247613982,
+        "landmark_max_px1080": 3.695214149664219,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 12.022527969341837,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5783092605613144,
+        "max_point_distance_px1080": 1.2875745573701358
+      },
+      "source_contour_candidate": {
+        "component_RMS_px1080": 1.1360040154293636,
+        "max_point_distance_px1080": 4.893250855210772
+      },
+      "source_contour_inherited": {
+        "component_RMS_px1080": 0.94919172472853,
+        "max_point_distance_px1080": 3.80665199752181
+      },
+      "projected_case_hull1080": [
+        [
+          924.8460470122042,
+          416.2696173121466
+        ],
+        [
+          922.383880232849,
+          651.7482373156046
+        ],
+        [
+          920.6584885484544,
+          786.1401085840897
+        ],
+        [
+          908.8753402979033,
+          1661.4048101406665
+        ],
+        [
+          907.4558060893714,
+          1676.8806085961098
+        ],
+        [
+          903.6025120353193,
+          1691.8278627303912
+        ],
+        [
+          897.4057332486296,
+          1706.1623128558954
+        ],
+        [
+          889.048805836344,
+          1719.2850814133294
+        ],
+        [
+          888.0678881350918,
+          1720.8227437784617
+        ],
+        [
+          878.0411273280869,
+          1732.1821755878614
+        ],
+        [
+          866.2884471232151,
+          1741.8999210862542
+        ],
+        [
+          853.1610425160092,
+          1749.8062627329148
+        ],
+        [
+          839.0123419533816,
+          1755.473046259748
+        ],
+        [
+          824.1892192291298,
+          1758.9879304860485
+        ],
+        [
+          808.9537491315712,
+          1760.1796824695568
+        ],
+        [
+          325.26972526236807,
+          1759.7787402216816
+        ],
+        [
+          310.0668587939456,
+          1758.5589851907357
+        ],
+        [
+          295.12319367123337,
+          1755.0106778913264
+        ],
+        [
+          280.9643136319621,
+          1749.305282781098
+        ],
+        [
+          267.8525292735896,
+          1741.3547540138638
+        ],
+        [
+          256.1393997262569,
+          1731.5885432268326
+        ],
+        [
+          255.0698121007468,
+          1730.3814405082903
+        ],
+        [
+          246.17720340060208,
+          1720.1773558729617
+        ],
+        [
+          244.86825072155165,
+          1718.632953195845
+        ],
+        [
+          236.60253690331587,
+          1705.4545033707639
+        ],
+        [
+          230.52173063039004,
+          1691.0636793379508
+        ],
+        [
+          226.80460819297633,
+          1676.062259408821
+        ],
+        [
+          225.54157236331747,
+          1660.535875954949
+        ],
+        [
+          222.10603469724214,
+          824.6000911482184
+        ],
+        [
+          221.3568984147281,
+          493.0796587979406
+        ],
+        [
+          221.38784141675404,
+          490.88661893990104
+        ],
+        [
+          222.76159333879713,
+          411.46195070587146
+        ],
+        [
+          223.98826245852229,
+          395.0683730482783
+        ],
+        [
+          227.74410657018882,
+          379.22842516042147
+        ],
+        [
+          227.76180478028147,
+          379.16863090685285
+        ],
+        [
+          233.94122112995882,
+          364.0343730388088
+        ],
+        [
+          242.401889701728,
+          350.1259046918208
+        ],
+        [
+          252.87269778778074,
+          337.7202862018047
+        ],
+        [
+          265.23029922677296,
+          327.1177901191111
+        ],
+        [
+          279.11506572118645,
+          318.59065849280523
+        ],
+        [
+          294.1184950239957,
+          312.42571591538456
+        ],
+        [
+          309.92290194410936,
+          308.7002231914503
+        ],
+        [
+          326.0768770449732,
+          307.50238759528247
+        ],
+        [
+          823.1909475911084,
+          311.13886341720956
+        ],
+        [
+          839.2520789446615,
+          312.5692471484374
+        ],
+        [
+          854.9389844389727,
+          316.51529974741743
+        ],
+        [
+          869.8039118156192,
+          322.88149737471474
+        ],
+        [
+          883.5176013518667,
+          331.5852885813638
+        ],
+        [
+          895.692619737256,
+          342.3343615667595
+        ],
+        [
+          905.97537763737,
+          354.851971060907
+        ],
+        [
+          914.2376366568358,
+          368.8371177138712
+        ],
+        [
+          920.2138115207867,
+          384.01027187099896
+        ],
+        [
+          920.2356993781763,
+          384.07015767561813
+        ],
+        [
+          923.8004696310289,
+          399.9117216524131
+        ]
+      ]
+    },
+    {
+      "frame": 383,
+      "visible_in_beauty": true,
+      "source_pose_frame": 382,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.951443063345744,
+        -8.598631167553442,
+        1.3170300215868656
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9361229097483357,
+          -0.3510456944453878,
+          -0.0209956723080063
+        ],
+        [
+          0.3516599904871094,
+          0.9339050208210208,
+          0.0644721891662987
+        ],
+        [
+          -0.0030247206343377428,
+          -0.06773723124430461,
+          0.9976986110887597
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.202415502798447,
+        0.21973277626196458
+      ],
+      "case_ground_clearance_m": 1.216880040374066,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000004,
+      "rotation_orthogonality_max_error": 2.220446049250313e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 28.20073875858879,
+        "relative_scale": 0.6878228965509461,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6463760793450385,
+        "landmark_max_px1080": 3.8283670840993445,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 12.45081136020514,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.5991910226177241,
+        "max_point_distance_px1080": 1.3323266643984504
+      }
+    },
+    {
+      "frame": 384,
+      "visible_in_beauty": true,
+      "source_pose_frame": 384,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.95269440164811,
+        -8.602028677362965,
+        1.3175853113915397
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9364650247095477,
+          -0.35008760547591566,
+          -0.021723857573788613
+        ],
+        [
+          0.35074716176700016,
+          0.9340809552010053,
+          0.06685205788284922
+        ],
+        [
+          -0.0031122352321689153,
+          -0.07022419542378339,
+          0.9975263787835101
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1990379516051294,
+        0.2157946111230928
+      ],
+      "case_ground_clearance_m": 1.2174393898840008,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.6698826044310239,
+        "landmark_max_px1080": 3.9916020295709926,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 12.974363868480507,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6241790914573818,
+        "max_point_distance_px1080": 1.3716597772762436
+      }
+    },
+    {
+      "frame": 385,
+      "visible_in_beauty": true,
+      "source_pose_frame": 384,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.95269440164811,
+        -8.602028677362965,
+        1.3175853113915397
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9364650247095477,
+          -0.35008760547591566,
+          -0.021723857573788613
+        ],
+        [
+          0.35074716176700016,
+          0.9340809552010053,
+          0.06685205788284922
+        ],
+        [
+          -0.0031122352321689153,
+          -0.07022419542378339,
+          0.9975263787835101
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1990379516051294,
+        0.2157946111230928
+      ],
+      "case_ground_clearance_m": 1.2174393898840008,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000009,
+      "rotation_orthogonality_max_error": 1.1102230246251565e-15,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 4,
+        "landmark_component_RMS_px1080": 0.6698826044310239,
+        "landmark_max_px1080": 3.9916020295709926,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 12.974363868480507,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6241790914573818,
+        "max_point_distance_px1080": 1.3716597772762436
+      }
+    },
+    {
+      "frame": 386,
+      "visible_in_beauty": true,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 387,
+      "visible_in_beauty": true,
+      "source_pose_frame": 386,
+      "white_mix": 0.6,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 388,
+      "visible_in_beauty": false,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 389,
+      "visible_in_beauty": false,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 390,
+      "visible_in_beauty": false,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 391,
+      "visible_in_beauty": false,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    },
+    {
+      "frame": 392,
+      "visible_in_beauty": false,
+      "source_pose_frame": 386,
+      "white_mix": 0.0,
+      "root_position_world_m": [
+        2.9531382154267916,
+        -8.603234634333706,
+        1.317906152141347
+      ],
+      "root_rotation_world_matrix": [
+        [
+          0.9367802580691155,
+          -0.3492059780396365,
+          -0.02231441223387528
+        ],
+        [
+          0.34990351282876403,
+          0.9342499774394646,
+          0.06888041350377842
+        ],
+        [
+          -0.0032062130392886226,
+          -0.07233370276531899,
+          0.9973753333836795
+        ]
+      ],
+      "nearest_farthest_case_depth_m": [
+        0.1979677593127582,
+        0.2142436929340734
+      ],
+      "case_ground_clearance_m": 1.2177635046735784,
+      "physical_case_height_m": 0.20000000794728595,
+      "physical_case_width_m": 0.09678640479812352,
+      "rotation_determinant": 1.0000000000000013,
+      "rotation_orthogonality_max_error": 8.881784197001252e-16,
+      "fit": {
+        "schema": "V01_R12_PHOTO_RETURN_FIXED_WORLD_OPTICAL_ZOOM",
+        "lens_mm": 27.88075722755351,
+        "relative_scale": 0.6800184689647197,
+        "native_geometry_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+        "reference_point_count": 61,
+        "visible_fit_point_count": 61,
+        "solver": "NumPy rigid6DOF reprojection with finite differences and bounded line search",
+        "iterations": 5,
+        "landmark_component_RMS_px1080": 0.6714846016844999,
+        "landmark_max_px1080": 4.018436750808421,
+        "case_and_UI_geometry_unchanged": true,
+        "metric_changed": false,
+        "retained_listing_camera_unchanged": true,
+        "parented_to_camera": false,
+        "native_contact_readback_required": true,
+        "status": "CANDIDATE_REQUIRES_NATIVE_ZOOM_PHONE_GRAPHIC_LAYER_CANARIES",
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "all_body_vertex_projection_max_delta_px1080": 13.063462682426728,
+      "all_vertex_delta_limit": "Includes unseen rear/thickness and offscreen points; not a silhouette or visible-image error.",
+      "UI_visible_points_count": 14,
+      "UI_projection_preservation": {
+        "component_RMS_px1080": 0.6281942447158199,
+        "max_point_distance_px1080": 1.366431888589718
+      }
+    }
+  ],
+  "native_phone": {
+    "decoded_sha256": "54a0c37ebd4d6a80d125425afdaa3baf26a4d0c7d8843507ca6b1e241a67f8fe",
+    "body_vertices": 17268,
+    "body_triangles": 24168,
+    "body_landmarks": 47,
+    "UI_landmarks": 14,
+    "body_landmark_nearest_native_vertex_max_m": 0.0,
+    "whole_metric_m": 0.2,
+    "rigid_only_no_UI_or_case_deformation": true
+  },
+  "native_contact_triangle_bindings": {
+    "phone_hold": {
+      "point_physical_local_m": [
+        0.04766075814253311,
+        0.0006666666666666666,
+        -0.029333333333333333
+      ],
+      "triangle": 2560,
+      "barycentric": [
+        0.691337868991243,
+        0.0977987373825957,
+        0.21086339362616124
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "ray_distance_m": 0.08567257519080022,
+      "local_tangent": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_readback_required": true,
+      "anatomical_actor_contact_pass": false,
+      "pose_samples": {
+        "356": {
+          "world_m": [
+            2.909557978980557,
+            -8.365922568958656,
+            1.018044578621714
+          ],
+          "pixel1080": [
+            726.2061475501348,
+            2148.321150683529
+          ],
+          "camera_depth_m": 0.4727208805185701,
+          "world_normal": [
+            0.9504670030689447,
+            0.3101170997979572,
+            0.02097285126164131
+          ],
+          "world_tangent": [
+            -0.23162945873636573,
+            0.6616865467685328,
+            0.7131049766135648
+          ]
+        },
+        "358": {
+          "world_m": [
+            2.9680758250732238,
+            -8.507640703365025,
+            1.2688330650967736
+          ],
+          "pixel1080": [
+            875.0040944402419,
+            1298.517084385554
+          ],
+          "camera_depth_m": 0.2951417566446741,
+          "world_normal": [
+            0.9362270362636346,
+            0.35137696626871756,
+            0.003628242660558791
+          ],
+          "world_tangent": [
+            -0.03971125295773547,
+            0.0955383558016491,
+            0.99463331884632
+          ]
+        },
+        "360": {
+          "world_m": [
+            2.9710245322772204,
+            -8.51415067706118,
+            1.2783119919772823
+          ],
+          "pixel1080": [
+            881.8337022035179,
+            1244.273687549817
+          ],
+          "camera_depth_m": 0.28709948797228185,
+          "world_normal": [
+            0.9309800919211937,
+            0.36506311680695896,
+            -0.0022336502847936407
+          ],
+          "world_tangent": [
+            -0.00871662929899882,
+            0.028344896507193008,
+            0.9995601968944448
+          ]
+        },
+        "370": {
+          "world_m": [
+            2.9825425674796278,
+            -8.545388928667261,
+            1.2824903993685344
+          ],
+          "pixel1080": [
+            892.3226583512514,
+            1247.3400934121414
+          ],
+          "camera_depth_m": 0.25355428547858133,
+          "world_normal": [
+            0.9335536883289304,
+            0.35842827370923874,
+            -0.0025852685094783544
+          ],
+          "world_tangent": [
+            -0.014851268967771237,
+            0.04588565732627803,
+            0.9988362960274236
+          ]
+        },
+        "382": {
+          "world_m": [
+            2.9956289469244357,
+            -8.580935212711239,
+            1.287340080411001
+          ],
+          "pixel1080": [
+            905.5313987890763,
+            1250.8707546509488
+          ],
+          "camera_depth_m": 0.2153802845377242,
+          "world_normal": [
+            0.936096917402488,
+            0.35172914921876086,
+            -0.0030276755781757504
+          ],
+          "world_tangent": [
+            -0.02086627815566133,
+            0.06412218873100338,
+            0.9977238813160065
+          ]
+        },
+        "386": {
+          "world_m": [
+            2.9982076248461573,
+            -8.587955626446703,
+            1.28844877601603
+          ],
+          "pixel1080": [
+            910.2730551540392,
+            1252.1489336890286
+          ],
+          "camera_depth_m": 0.20782779489492803,
+          "world_normal": [
+            0.9367802580691155,
+            0.34990351282876403,
+            -0.0032062130392886226
+          ],
+          "world_tangent": [
+            -0.02231441223387528,
+            0.06888041350377842,
+            0.9973753333836795
+          ]
+        },
+        "387": {
+          "world_m": [
+            2.9982076248461573,
+            -8.587955626446703,
+            1.28844877601603
+          ],
+          "pixel1080": [
+            910.2730551540392,
+            1252.1489336890286
+          ],
+          "camera_depth_m": 0.20782779489492803,
+          "world_normal": [
+            0.9367802580691155,
+            0.34990351282876403,
+            -0.0032062130392886226
+          ],
+          "world_tangent": [
+            -0.02231441223387528,
+            0.06888041350377842,
+            0.9973753333836795
+          ]
+        }
+      }
+    },
+    "phone_shutter": {
+      "point_physical_local_m": [
+        0.0011591185628742515,
+        -0.005133333305517823,
+        -0.05839524517087668
+      ],
+      "triangle": 46,
+      "barycentric": [
+        0.30616477633180095,
+        0.1940317691563809,
+        0.4998034545118182
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ],
+      "ray_distance_m": 0.1282000000278155,
+      "local_tangent": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "native_readback_required": true,
+      "anatomical_actor_contact_pass": false,
+      "pose_samples": {
+        "356": {
+          "world_m": [
+            2.873293457717791,
+            -8.403532714573288,
+            1.0004094248839244
+          ],
+          "pixel1080": [
+            530.1341019358779,
+            2289.0264492043516
+          ],
+          "camera_depth_m": 0.45184434142894825,
+          "world_normal": [
+            0.20726859367168313,
+            -0.6826406801813365,
+            0.7007434850492188
+          ],
+          "world_tangent": [
+            0.9504670030689447,
+            0.3101170997979572,
+            0.02097285126164131
+          ]
+        },
+        "358": {
+          "world_m": [
+            2.9277188564812335,
+            -8.532158646435292,
+            1.2403581154638914
+          ],
+          "pixel1080": [
+            572.1239950592353,
+            1500.4467195902089
+          ],
+          "camera_depth_m": 0.28898271229522576,
+          "world_normal": [
+            0.3491446017877669,
+            -0.9313466863346381,
+            0.10339921129269729
+          ],
+          "world_tangent": [
+            0.9362270362636346,
+            0.35137696626871756,
+            0.003628242660558791
+          ]
+        },
+        "360": {
+          "world_m": [
+            2.9301025555552234,
+            -8.537347664209904,
+            1.2495382398529375
+          ],
+          "pixel1080": [
+            575.3876255213584,
+            1445.7685397776197
+          ],
+          "camera_depth_m": 0.28239799904347945,
+          "world_normal": [
+            0.3649658735006193,
+            -0.9305511740840402,
+            0.029570654215706604
+          ],
+          "world_tangent": [
+            0.9309800919211937,
+            0.36506311680695896,
+            -0.0022336502847936407
+          ]
+        },
+        "370": {
+          "world_m": [
+            2.9416395494132295,
+            -8.568798043667652,
+            1.2538618532845056
+          ],
+          "pixel1080": [
+            576.2877022192753,
+            1455.5389374289243
+          ],
+          "camera_depth_m": 0.24863366713824545,
+          "world_normal": [
+            0.358129796048162,
+            -0.9324289136752202,
+            0.048159839336854054
+          ],
+          "world_tangent": [
+            0.9335536883289304,
+            0.35842827370923874,
+            -0.0025852685094783544
+          ]
+        },
+        "382": {
+          "world_m": [
+            2.9547418311221954,
+            -8.604571346033332,
+            1.2588758192071434
+          ],
+          "pixel1080": [
+            577.3447728338298,
+            1468.0688171996314
+          ],
+          "camera_depth_m": 0.21022577265122228,
+          "world_normal": [
+            0.3511227131153591,
+            -0.9339030733979797,
+            0.0673638614712456
+          ],
+          "world_tangent": [
+            0.936096917402488,
+            0.35172914921876086,
+            -0.0030276755781757504
+          ]
+        },
+        "386": {
+          "world_m": [
+            2.9573197010640517,
+            -8.611647159835664,
+            1.2600317716454885
+          ],
+          "pixel1080": [
+            577.6894347927374,
+            1472.4188390886188
+          ],
+          "camera_depth_m": 0.20261709907937359,
+          "world_normal": [
+            0.3492059780396365,
+            -0.9342499774394646,
+            0.07233370276531899
+          ],
+          "world_tangent": [
+            0.9367802580691155,
+            0.34990351282876403,
+            -0.0032062130392886226
+          ]
+        },
+        "387": {
+          "world_m": [
+            2.9573197010640517,
+            -8.611647159835664,
+            1.2600317716454885
+          ],
+          "pixel1080": [
+            577.6894347927374,
+            1472.4188390886188
+          ],
+          "camera_depth_m": 0.20261709907937359,
+          "world_normal": [
+            0.3492059780396365,
+            -0.9342499774394646,
+            0.07233370276531899
+          ],
+          "world_tangent": [
+            0.9367802580691155,
+            0.34990351282876403,
+            -0.0032062130392886226
+          ]
+        }
+      }
+    }
+  },
+  "retained_listing_camera": {
+    "location": [
+      3.295456221921979,
+      -9.62829269801039,
+      1.2722360189195971
+    ],
+    "target": [
+      0.5676434595989366,
+      -2.1351019225888894,
+      0.6310421817333166
+    ],
+    "lens_mm": 61.5,
+    "roll": 0.00371854278300621,
+    "sensor_height_mm": 36.0,
+    "sensor_fit": "VERTICAL",
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "role": "Retained listing photograph from this fixed world vantage; not live handheld optics"
+  },
+  "retained_listing_camera_independent": true,
+  "protected_source_sha256": {
+    "video01/photo_return_refinement.py": "faac963c0edc2fa2c248c87408eed96ad2ec7ba772e5f4bcbd0f378b5ad3a0ee",
+    "video01/photo_phone_refinement.py": "6dfa9507336a662800aa85e5981b05f57f9e36c25ad851aaf4d5f2be102e7103",
+    "video01/physical_phone.py": "f688deaefe71fcc2bc16bbbe114f492a0826a94b9bb93cd97734c638ce87f20d",
+    "video01/listing_phone_motion_refinement.py": "ff8626c99bdc38b8ad05e8133cfb00a5e200b972fc2b5c1db6ea0a94dc606a95",
+    "video01/lookout_sky_refinement.py": "827e284f77980ef44b93dad5dc4ad4bf91d68ceb0156ae3807acac0dc0a73fd0",
+    "video01/currency_motion.py": "fc679164207a8031d7cd041ec6738c32e7af07f352bdb8cf23941b0c0b30417d",
+    "video01/currency_studio.py": "76f5f8a70a6b88cadeb6c578d4c1f05b17866b0b768c1103265cabd2f8328dd1",
+    "video01/photo_phone_transition_layers.py": "7a95db8f8e523284ac4c787160d0faa9291a6734e6e324144bd661ff9d423dc3"
+  },
+  "required_coupling": "Existing currency and SOLD must retain old optics in a separate native scene-linear FX layer; main lens must not be reused.",
+  "canaries": [
+    343,
+    354,
+    356,
+    358,
+    360,
+    370,
+    382,
+    386,
+    387,
+    392
+  ],
+  "continuous_motion_gate": [
+    335,
+    392
+  ],
+  "native_frame_anchor_verification_required": true,
+  "limitations": [
+    "No Blender import, render, scene node evaluation or native contact proof was performed locally.",
+    "Source cannot identify optical versus editorial zoom. A real focal change reconstructs the measured common scale.",
+    "Hold384..386 has source support; opaque/obscured387..392 continuation is an inference.",
+    "Phone is a rigid physical retarget of inherited reviewed projections, not a new anatomical actor fit.",
+    "F356 retains source silhouette/UI uncertainty and requires native entry review.",
+    "Per-vertex perspective differences at back/thickness surfaces must not be advertised as exact pixel preservation.",
+    "All UI and native contact anchors must be built under the retargeted root before receipt capture.",
+    "A separate FX helper will preserve old camera optics and Cryptomatte note coverage before display transformation."
+  ],
+  "Blender_called_locally": false,
+  "render_performed_locally": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "actor_contact_pass": false
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "V01_R12Q_COASTAL_ACTUAL_REVIEW_FROZEN_FILES_01",
+  "scope": "New QA files only; no production patch",
+  "files": [
+    {
+      "path": "car_references/qa/coastal_actual_r12/audit_q_coastal_actual.py",
+      "bytes": 16476,
+      "sha256": "2d71a0a3d02fae99bf424cd8ea476fda816737b69ae346551e70e794e807f8f5"
+    },
+    {
+      "path": "car_references/qa/coastal_actual_r12/ACTUAL_Q_AUDIT.json",
+      "bytes": 264811,
+      "sha256": "df28a05222df850106e0d0f572d09abffdf4dfdc5d18b18e55344088388906cc"
+    },
+    {
+      "path": "car_references/qa/coastal_actual_r12/ACTUAL_Q_SOLAR_PROFILE.png",
+      "bytes": 139503,
+      "sha256": "d91b2c9c0bd4e0520bf679c447bf8a7b88170a435d904e381167e41791e3bb56"
+    },
+    {
+      "path": "car_references/qa/coastal_actual_r12/ACTUAL_Q_REVIEW_AND_METHOD.md",
+      "bytes": 21873,
+      "sha256": "659f154ee8d7c041f73d7f246c49b4cc24c6025accc45aed86fa58e851deda48"
+    }
+  ],
+  "production_files_read_only_sha256": {
+    "video01/coastal_atmosphere.py": "fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb",
+    "video01/layered_cloud_refinement.py": "e5af9f0f0216fff8c33c13ceda07bd0814d5d3faf8afa7ab0b0813b0a6711fa3",
+    "video01/coastal_palette.py": "99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298",
+    "video01/beach_camera_refinement.py": "ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117",
+    "video01/photo_return_camera_motion.py": "fedcd9f56a7146f5f6cf0f989541a6bd4f6f0497f107bc97d38e28fbec827ccf",
+    "video01/currency_optical_layer.py": "d0bbe731c5d9b27ffbdec551f34cb1e12de16abf41228972b8773ef1a8a5202f"
+  },
+  "native_canaries_recommended": [
+    300,
+    309,
+    316,
+    329
+  ],
+  "actual_Q_frames_reviewed": [
+    300,
+    309,
+    329
+  ],
+  "source_holdout_reviewed": 316,
+  "visual_pass": false,
+  "motion_pass": false,
+  "new_production_helper_written": false,
+  "reason": "Actual evidence establishes missing RGB/circumsolar degrees of freedom and repeated morphology. The new shader/clear-baseline/radiance-bound interface requires an explicit scoped integration; no unsupported constants are frozen."
+}

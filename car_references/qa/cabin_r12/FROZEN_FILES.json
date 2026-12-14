@@ -1,0 +1,98 @@
+{
+  "schema": "V01_R12_CABIN_HOUSING_VISIBILITY_FROZEN_FILES_01",
+  "date_client_timezone": "2026-12-14 Asia/Bangkok",
+  "status": "FROZEN_FOR_NATIVE_VISIBILITY_CANARY_NOT_VISUAL_PASS",
+  "files": [
+    {
+      "path": "car_references/video01/cabin_housing_visibility_refinement.py",
+      "sha256": "1914dadfb6d629fd34d633765314b4f94296a5499b88656d707f14d4409cb1db",
+      "bytes": 21075
+    },
+    {
+      "path": "car_references/qa/cabin_r12/ACTUAL_EVIDENCE_LOCKS.json",
+      "sha256": "19bea0ad1a9d3056858dde067141b330be45cda9ab3a34f2754748a3e77f3f2d",
+      "bytes": 19256
+    },
+    {
+      "path": "car_references/qa/cabin_r12/CABIN_SURFACE_RAY_AUDIT.json",
+      "sha256": "5b9abc6ad8f4c7f75aff9504add18539576ec719c30f3119157260faf1624c88",
+      "bytes": 146623
+    },
+    {
+      "path": "car_references/qa/cabin_r12/H404_463_MICROMOTION_ADDENDUM.json",
+      "sha256": "ef86245f9a98544b1e41aef0710a82cdb29d40a69886325b769d16a86f951879",
+      "bytes": 6137
+    },
+    {
+      "path": "car_references/qa/cabin_r12/H404_463_MICROMOTION_ADDENDUM.md",
+      "sha256": "59973a6738be89e64ed5ae6559de5b773c968c34f911544bb1d79d8ffdeb4948",
+      "bytes": 3685
+    },
+    {
+      "path": "car_references/qa/cabin_r12/HOUSING_VISIBILITY_CANDIDATE_NUMERIC.json",
+      "sha256": "ef3fb533e7a6ffcf56bd877fbc85a8e00cd33d2bd406f8886d8b8d8a5f5b3505",
+      "bytes": 80554
+    },
+    {
+      "path": "car_references/qa/cabin_r12/ROOT_CAUSE_AND_VISIBILITY_CANDIDATE.md",
+      "sha256": "b877f259295c60dbc60015071df4b0be287790f0c4d255d8f9f0d77c4691a62e",
+      "bytes": 12136
+    },
+    {
+      "path": "car_references/qa/cabin_r12/SOURCE456_466_PATCH_DIAGNOSTIC.json",
+      "sha256": "fef18ab8e9578cb530b10b267df6c54b366b37c1758abeecf31d096ce6644e01",
+      "bytes": 4947
+    },
+    {
+      "path": "car_references/qa/cabin_r12/audit_cabin_rays.py",
+      "sha256": "60b72bd9be29fec5836925df0b7e5bba7bc12561d9080d257116e628df13d739",
+      "bytes": 14498
+    },
+    {
+      "path": "car_references/qa/cabin_r12/audit_housing_visibility_candidate.py",
+      "sha256": "d1d0d5c856b6e180d4135da9f45e51698c1779095f528d6236a1958d6117884e",
+      "bytes": 12179
+    },
+    {
+      "path": "car_references/qa/cabin_r12/measure_source_patch_motion.py",
+      "sha256": "f4e8dab605403deddd02c317053628d8eff3770626f8eda05e7e39944fb87f40",
+      "bytes": 4093
+    }
+  ],
+  "already_tracked_dependency_hashes": {
+    "car_references/qa/fit_v01_s24_debris_numeric.py": "e7daa4667905bf52d6ab6867350622be465f31047f2a1feff1e560f4d7929095",
+    "car_references/video01/cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
+    "car_references/video01/cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8",
+    "car_references/video01/location_city.py": "9c91d86d9d7724f19fb56ecd60c36971c9ec97e0aaf595ba314c18378019d9c1",
+    "car_references/video01/body_normal_refinement.py": "6e6e95fdbcd3918687e26f7a8ab777914f17fd695d5e68720c112817fd67c620",
+    "car_references/video01/vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591"
+  },
+  "required_external_assets": [
+    {
+      "path": "car_references/assets/road-bmw-m3-e46.glb",
+      "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+      "source": "existing locked asset manifest; retain CC-BY-4.0 attribution"
+    }
+  ],
+  "private_reference_pixels_included": false,
+  "original_H404_463_reports_kept_unchanged": {
+    "car_references/qa/V01_R12H_F0404_F0463_MOTION_QA.md": "c9884cf6f001e2dcaf4aa71722a3aac7fff1333f2b3201f0c2cee52e86bd4d86",
+    "car_references/qa/V01_R12H_F0404_F0463_MOTION_QA.json": "896010f077d168fd86f05e9320d97be69d6b14f74b1b94e1e64e649a765d4ad0"
+  },
+  "native_API": "refine_cabin_housing_visibility(frame, vehicle)",
+  "native_hook_order": "After existing cabin_overhead and cabin_inner_trim, before metadata/title",
+  "scene_diagnostic_key": "cabin_housing_visibility_refinement_json",
+  "canary_frames": [
+    410,
+    456
+  ],
+  "temporal_holdout_frames": [
+    466
+  ],
+  "native_guard_status": "PENDING_GITHUB_ONLY",
+  "visual_pass": false,
+  "motion_pass": false,
+  "reproduction_command": "python -m car_references.qa.cabin_r12.audit_housing_visibility_candidate",
+  "production_edits_to_existing_files": 0,
+  "commit_or_dispatch_performed": false
+}

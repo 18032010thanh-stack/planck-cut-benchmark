@@ -1,21 +1,24 @@
 {
-  "request_id": "v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic",
+  "request_id": "v01_r12u_native_return_camera_currency_and_cabin",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
   "frames": [
-    0,
-    32,
-    52,
-    82,
-    114,
-    137,
-    147,
-    195,
-    242,
     343,
+    356,
+    382,
+    383,
     387,
-    392
+    390,
+    392,
+    393,
+    394,
+    400,
+    401,
+    402,
+    410,
+    456,
+    466
   ],
   "frame_count": 623,
   "width": 720,
@@ -23,22 +26,20 @@
   "samples": 32,
   "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 6,
+  "chunk_size": 5,
   "save_blend": false,
   "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        0,
-        32,
-        52,
-        82,
-        114,
-        137
+        343,
+        356,
+        382,
+        383,
+        387
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        60,
         60,
         60,
         60,
@@ -48,16 +49,31 @@
     },
     {
       "frames": [
-        147,
-        195,
-        242,
-        343,
-        387,
-        392
+        390,
+        392,
+        393,
+        394,
+        400
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
         60,
+        60,
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "frames": [
+        401,
+        402,
+        410,
+        456,
+        466
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
         60,
         60,
         60,
@@ -66,25 +82,5 @@
       ]
     }
   ],
-  "asset_manifest": "car_references/assets/manifest.json",
-  "native_shot_overrides": {
-    "147": 7
-  },
-  "recovery_of": {
-    "run_id": 49190226146,
-    "git_sha": "6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356",
-    "retained_verified_frames": [
-      233
-    ]
-  },
-  "dirty_normal_diagnostic_frames": [
-    195
-  ],
-  "deferred_identical_dirty_scopes": [
-    210,
-    226
-  ],
-  "new_bare_metal_scope": [
-    242
-  ]
+  "asset_manifest": "car_references/assets/manifest.json"
 }

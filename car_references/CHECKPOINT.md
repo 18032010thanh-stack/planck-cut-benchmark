@@ -1,6 +1,20 @@
-# CAR REFERENCES — R12T1 scoped recovery checkpoint
+# CAR REFERENCES — R12U integrated native candidate checkpoint
 
-Updated 14 December 2026, 08:30 Asia/Bangkok. **Construction recovery and actual partial evidence; no visual pass or final.** Earlier specifications and checkpoints remain in Git history, including T `6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356`.
+Updated 14 December 2026, Asia/Bangkok. **Integrated candidate and actual partial evidence; no visual pass or final.** Earlier specifications and checkpoints remain in Git history, including T `6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356` and T1 `2083f2e887ac00355a13bfebb597da5dbfb1fdb6`.
+
+## Current U scope
+
+U integrates the fixed-world return-camera zoom, the same rigid 20 cm phone retargeted before native contact readback, and an independent native currency/SOLD optical layer. Its notes retain the earlier 41 mm return optics and 24 mm cabin optics. A separate linear RGBA capture plus note-only Cryptomatte is inserted before the existing fade/glare and one display transform. The driver verifies capture source, camera, resources, actual packed float32 pixels, live compositor links and truthful additional-render counts. Ordinary same-beauty masks retain their original separate verification branch. Native FX rendering, edge quality and save/reopen are still untested.
+
+The fixed cabin housing candidate is also integrated after the proven overhead/trim helpers. It opens a real recessed surface and connects the existing support; original E46 geometry, contacts, camera and materials are protected. Its position/silhouette relative to source remains open.
+
+U construction-only request: **343, 356, 382, 383, 387, 390, 392, 393, 394, 400, 401, 402, 410, 456, 466**. It performs no FX/beauty render. FX beauty must wait for actual construction results, then a small capture/compositor canary before scaling.
+
+An independent beauty request renders verified T1 sky scopes **0, 32, 52, 137** and recovers five static S23 optics samples **500, 508, 515, 522, 530**. Failed S508/515/530 stopped before their diagnostic pose hook: legacy rear-left contact history crosses the unchanged road boundary by up to 0.132588 m. The diagnostic builder now explicitly excludes old moving smoke/deposit history before construction, while production defaults and their strict road guard remain unchanged. This is a static optical test, not a production motion repair. Motion/final assemblers continue rejecting it.
+
+T1 native run **49191807288** completed on immutable T1: 11 construction passes at 0, 32, 52, 82, 114, 137, 147, 242, 343, 387, 392. Dirty F195 failed at max normal-vector error 0.010129064186: six corners of source vertex 11642, no sharp-edge changes; unselected maximum 0.000479437104. Fan/basis analysis is pending. Native sky and actual bare-metal 242 evidence are preserved under qa/native_r12t1. No tolerance is relaxed.
+
+Actual Q AOV analysis is now complete and frozen. The pale hood region is predominantly glossy environment reflection before glare; correct SUN alignment is retained. Do not repeat the earlier duplicate/misaligned-sun hypothesis or guess a coat reduction. The public allowlist under `qa/clean_paint_r12/actual_q` contains native/AOV evidence only. Reference-bearing boards stay private. Follow-up scopes are clean reflection environment, coastal sky structure and coherent front-fascia geometry; none is integrated in U.
 
 ## Binding stage and output
 
@@ -16,7 +30,7 @@ T1 build-only frames: **0,32,52,82,114,137,147,195,242,343,387,392**. F147 expli
 
 ## Actual evidence snapshot
 
-- H main run49174104829/source32db8c57e7504fdb5ba210d3fb77ad794262f3d9: 528 frames in the last strict technical audit; another16 at528–543 downloaded and individually verified. Missing64–79,544–559,576–622. Update the curated audit before claiming544 technical passes.
+- H main run 49174104829 / source 32db8c57e7504fdb5ba210d3fb77ad794262f3d9: 607 frames now strictly verified; only 64–79 are absent from that source. The separately verified 16-frame recovery completes historical diagnostic coverage to 623. Do not relabel the two sources as one immutable render.
 - H64–79 recovery run49182728123/source119f2ab7067bbd1b232f15dc3ce7e9b6e4f92082:16/16 verified, required unit-quaternion repair only in the visual path. Keep source/plan separate. Later K/Q caliper changes are absent.
 - H partial motion reviews cover0–511 and512–543/560–575. Gaps, defects and changed source prevent a whole-video QA round. Launch timing, cabin and debris/flash remain open.
 - S07 construction run49186659065:125/129/135/141/147 passed native contact/resource guards. This alone is not beauty or anatomy acceptance.

@@ -1,0 +1,126 @@
+{
+  "schema": "V01_R12Q_ACTUAL_PAINT_PUBLIC_FREEZE_R01",
+  "status": "FROZEN_EVIDENCE_NO_VISUAL_PASS",
+  "root_must_use_exact_allowlist": true,
+  "payload_count": 11,
+  "files": [
+    {
+      "path": "car_references/qa/V01_R12Q_CLEAN_PAINT_ACTUAL_COMPONENT_AUDIT.md",
+      "sha256": "5ef1431b68d4d6662410d2da2d31f238e0f0349cddd0a02c361f9af145c0cb48",
+      "bytes": 14795,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/V01_R12Q_CLEAN_PAINT_ACTUAL_COMPONENT_AUDIT.json",
+      "sha256": "cd8d511f73d8751c6137eccea6aaa295f553aef6d97e5d451fc7d8bf50d7ddaa",
+      "bytes": 6207,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/analyze_q_spatial_evidence.py",
+      "sha256": "e6b90cfdfe64c21306e8828608de32557708f15e09175421a10f592095ebe64b",
+      "bytes": 18624,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000181_COMPONENT_ANALYSIS.json",
+      "sha256": "c3e941a9d213595779211e86049dc2acbb62089a507e59f8d311b671aaed50eb",
+      "bytes": 136364,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000290_COMPONENT_ANALYSIS.json",
+      "sha256": "5d49396b0f116c3121724c86f111ee3bb9b49be2b0d7af0a1675a6baea9e7799",
+      "bytes": 146756,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/SPATIAL_COMPONENT_ANALYSIS.json",
+      "sha256": "cd641d8ef2ea36f87495895c78bb8d526edbe88c6626d8513f81d0d3578c700f",
+      "bytes": 249661,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/PHYSICAL_SKY_GRAPH_FACTS.json",
+      "sha256": "854360eb49cc04ab0af9a7e4a4a2099eabbd524d0eb46bb37e18ff62f5e17d25",
+      "bytes": 1726,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000181_NATIVE_COMPONENTS.jpg",
+      "sha256": "322b566e4d0ad43a552b3c98ded129ebd39ddf795935f6c82da885b8e9a9fce8",
+      "bytes": 391122,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000290_NATIVE_COMPONENTS.jpg",
+      "sha256": "6b863c5c600a9570706a065171d1e63970818703cf3d8982ac2550667f51babf",
+      "bytes": 411774,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000181_SPATIAL_MASK.jpg",
+      "sha256": "e14226a8aa536de92cc44f8b323863c819dfe54a84a26e4992a0f4270f677319",
+      "bytes": 216867,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    },
+    {
+      "path": "car_references/qa/clean_paint_r12/actual_q/F000290_SPATIAL_MASK.jpg",
+      "sha256": "9bc7a003c660e901540d99b542611cff397c90aa6075a0af6de9abfe5c9bea67",
+      "bytes": 180480,
+      "contains_reference_pixels": false,
+      "contains_reference_audio": false,
+      "production_source": false
+    }
+  ],
+  "private_reference_exclusions": [
+    {
+      "file": "/workspace/scratch/59542b6d7087/evidence/r12q/paint_components_private/F000181_SOURCE_NATIVE_COMPONENTS.jpg",
+      "sha256": "6247069af8f3cc309e0dc732c83ce5c6a66627f4d706041b3756511c5aecc9ea",
+      "contains_reference_pixels": true,
+      "public_commit_allowed": false
+    },
+    {
+      "file": "/workspace/scratch/59542b6d7087/evidence/r12q/paint_components_private/F000290_SOURCE_NATIVE_COMPONENTS.jpg",
+      "sha256": "4cf344dddaff67bf59f6523d5b17c7d1c6fa48bf54dd78efbdce860780961d35",
+      "contains_reference_pixels": true,
+      "public_commit_allowed": false
+    }
+  ],
+  "no_reference_public_commit": true,
+  "do_not_include": [
+    "evidence/r12q/paint_components_private/**",
+    "handoff/05_PRIVATE_INPUT/**",
+    "**/*SOURCE_NATIVE_COMPONENTS.jpg",
+    "reference source videos, audio, extracted reference frames or crops"
+  ],
+  "validation": [
+    "26 EXR+4sidecar hashes perframe verified by frozen processor",
+    "52retainedfloatcache hashes reverified",
+    "no Blender local and zero extra render calls",
+    "supplement AST parse",
+    "frozen decoder SHA unchanged",
+    "public boards constructed anew from native,AOV,mask only",
+    "source-bearing comparisons outside production tree"
+  ]
+}
