@@ -1,0 +1,33 @@
+name: Car hosted runner availability diagnostic
+
+on:
+  push:
+    branches: [car-references-v1v2-20261213]
+    paths: [car_references/infra/probe_runner.py]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  availability:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Record assigned runner without rendering or installing packages
+        run: python3 car_references/infra/probe_runner.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: car-runner-availability-${{ matrix.os }}-${{ github.run_id }}
+          path: runner-availability.json
+          if-no-files-found: error
+          retention-days: 30
