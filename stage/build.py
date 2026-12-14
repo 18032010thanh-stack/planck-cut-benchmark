@@ -119,6 +119,9 @@ def stage(sc,k,start,end,skip=()):
                      hidden_motion='UNSPECIFIED_NO_ANATOMY_OR_CONTACT_APPROVAL'))
    continue
   if fr<200:first(fr)
+  elif shot==12:
+   from work_views import act
+   act(fr,notes)
   elif fr<=366:
    from warehouse import work
    work(fr,notes)

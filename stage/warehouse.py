@@ -191,8 +191,8 @@ def sweep_grasp_joints(p):
 
 def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard',arm_order='standard'):
  # S12 opt-in A+B native drawing. The path vocabulary and fixed joint solver
- # match world_pose. Each structural part has its own joint-derived surface;
- # the hand's 30mm contact relief cannot pull shirt or trouser paint in front
+ # match world_pose. Head, torso and legs share one body-joint surface;
+ # each arm stays independent, so its30mm relief cannot pull body paint in front
  # of a real handle. No tool overlay, image, or bone scaling is used.
  ax=X if look!='side' else (Y*.94+X*.34).normalized()
  d=direction;shadow=True;P=m.screen
@@ -242,7 +242,7 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
   taper(x,y,s*(ra+5),s*(rb+5),ink.K)
   taper(x,y,s*ra,s*rb,c)
  def drawleg(i):
-  use_surface([H[i],K1[i],ankles[i],feet[i]])
+  use_surface([hip,chest,facecenter,*K1,*feet])
   color='767577' if not i else '676668'
   bar(H[i],K1[i],47,39,color)
   bar(K1[i],ankles[i],38,32,color)
@@ -300,7 +300,7 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
  p('M-85 -20 Q-112 -78 -44 -91 L68 -70 79 -31 Q13 35 -39 31Z',L,6)
  if look=='back':p('M-75 -26 Q4 16 69 -34 Q44 37 0 58 Q-62 28 -75 -26Z',R,5)
  pop();pop()
- use_surface([chest,facecenter])
+ use_surface([hip,chest,facecenter,*K1,*feet])
  up=V(neck_axis).normalized() if neck_axis is not None else Z
  bar(chest+up*.061,facecenter-up*.068,31,38,SK if look!='back' else R)
  push(*P(facecenter),bend,d*s,s)
@@ -309,8 +309,8 @@ def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,l
  pop()
  if arm_order=='standard':drawarm(0)
  cel.done()
- notes[-1]['native_contact_surface']={'profile':'sweep.independent_structural_parts.v01',
-  'torso_controls':'pelvis chest head knees soles',
+ notes[-1]['native_contact_surface']={'profile':'sweep.common_body_independent_arms.v03',
+  'body_controls':'head torso legs share pelvis chest head knees soles surface; native paint order retained',
   'hand_controls':'own shoulder elbow wrist palm plus original contact relief',
   'no_source_pixels':True,'native_2d_paths':True}
 

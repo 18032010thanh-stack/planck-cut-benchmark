@@ -1,0 +1,627 @@
+{
+  "status": "GEOMETRY_AND_NATIVE_VECTOR_PASS_ACTUAL_NATIVE_REQUIRED",
+  "exact_native_scope": [
+    266,
+    267,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289
+  ],
+  "body_source": {
+    "status": "FROZEN_CANDIDATE_GEOMETRY_PASS_NATIVE_VISUAL_PENDING",
+    "source_sha256": "3af97ca7263240441ee803d3cce8bcc76ceeabea7d62fd947681e00b50a9f4ee",
+    "immutable_snapshot": "/workspace/scratch/68bf490aa6ef/analysis_visual/s12_sweep_contact/warehouse.common_body_frozen.py",
+    "prior_R6S_sha256": "151551b1ce5b2c886d5753ee761e7d9141d840efc14e5d6c350598f3281c9e41",
+    "delta_vs_R6S_functions": [
+      "sweep_grasp_pose"
+    ],
+    "affected_frames": [
+      266,
+      267,
+      281,
+      282,
+      283
+    ],
+    "all_S12_frames_checked": [
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335
+    ],
+    "geometry_errors": [],
+    "body_surface": "head + neck + torso + both legs share inverse-depth surface from hip/chest/facecenter/knees/feet; excludes contact-relief zones",
+    "arms_surface": "independent own shoulder/elbow/wrist/palm surface; existing 30mm palm relief retained",
+    "no_local_render": true,
+    "proofs": {
+      "SCOPE_AND_GEOMETRY_PREFLIGHT.json": "fbb1130fa979469c35c5f0947019801ece07a208f3342706e1ab23ff142a1782",
+      "NATIVE_COMMON_HEAD_BODY_FINAL.json": "e672c839bb590b5ae4f59b292828b8f04962e0b9ce260dce54e78eba054c5c7f"
+    },
+    "representative_rays": [
+      {
+        "frame": 266,
+        "shaft_visibility_runs": [
+          {
+            "u": 0.0,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.17,
+            "visible": "actor:drawarm0"
+          },
+          {
+            "u": 0.22,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.42,
+            "visible": "actor:drawarm1"
+          },
+          {
+            "u": 0.44,
+            "visible": "shaft"
+          }
+        ],
+        "body_rays": [
+          {
+            "pixel": [
+              355,
+              493
+            ],
+            "visible_actor_part": {
+              "part": "head",
+              "color": "e8b1a2",
+              "bounds": [
+                333.1328125,
+                466.1445312500001,
+                375.609375,
+                509.5273437500001
+              ],
+              "path_wkb_sha256": "94a1f58b989c4406ff51759f0ef12767a68dba87d0bafdcc76e6fa5f13c98797"
+            }
+          },
+          {
+            "pixel": [
+              350,
+              496
+            ],
+            "visible_actor_part": {
+              "part": "head",
+              "color": "d9998b",
+              "bounds": [
+                333.93359375000006,
+                468.3828125000001,
+                358.97265625,
+                508.4296875000001
+              ],
+              "path_wkb_sha256": "c7c560b2fcd614c4ee0a9c32027425225d9f610eb2ab95f37edd68b143faf0ef"
+            }
+          },
+          {
+            "pixel": [
+              360,
+              495
+            ],
+            "visible_actor_part": {
+              "part": "head",
+              "color": "e8b1a2",
+              "bounds": [
+                333.1328125,
+                466.1445312500001,
+                375.609375,
+                509.5273437500001
+              ],
+              "path_wkb_sha256": "94a1f58b989c4406ff51759f0ef12767a68dba87d0bafdcc76e6fa5f13c98797"
+            }
+          },
+          {
+            "pixel": [
+              390,
+              646
+            ],
+            "visible_actor_part": null
+          }
+        ],
+        "preserved_body_anchors": {
+          "head": true,
+          "hip": true,
+          "chest": true,
+          "feet": true,
+          "neck_axis": true,
+          "head_tilt": true,
+          "drawing_view": true
+        },
+        "vector_paths_equal_to_pregrasp": {
+          "drawarm0": true,
+          "drawarm1": true,
+          "drawleg0": true,
+          "drawleg1": true,
+          "head": true,
+          "torso_or_neck": true
+        }
+      },
+      {
+        "frame": 281,
+        "shaft_visibility_runs": [
+          {
+            "u": 0.0,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.16,
+            "visible": "actor:drawarm0"
+          },
+          {
+            "u": 0.2,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.36,
+            "visible": "actor:drawarm1"
+          },
+          {
+            "u": 0.46,
+            "visible": "shaft"
+          }
+        ],
+        "body_rays": [
+          {
+            "pixel": [
+              475,
+              558
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          },
+          {
+            "pixel": [
+              479,
+              560
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          },
+          {
+            "pixel": [
+              483,
+              564
+            ],
+            "visible_actor_part": {
+              "part": "drawarm1",
+              "color": "060206",
+              "bounds": [
+                479.6171875,
+                536.19140625,
+                504.61718749999994,
+                582.3671875000001
+              ],
+              "path_wkb_sha256": "2debacf6b803c637ec9e2a24a165306607fad5575e327d3904f702138a7ba174"
+            }
+          },
+          {
+            "pixel": [
+              487,
+              569
+            ],
+            "visible_actor_part": {
+              "part": "drawarm1",
+              "color": "060206",
+              "bounds": [
+                482.7755681775442,
+                567.7291954935934,
+                492.25227444966816,
+                582.017843216554
+              ],
+              "path_wkb_sha256": "d5016358e1ae3562232fc37114c834ea5af5aee1d266b448cc773c20ee3ffd0f"
+            }
+          },
+          {
+            "pixel": [
+              480,
+              570
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          }
+        ],
+        "preserved_body_anchors": {
+          "head": true,
+          "hip": true,
+          "chest": true,
+          "feet": true,
+          "neck_axis": true,
+          "head_tilt": true,
+          "drawing_view": true
+        },
+        "vector_paths_equal_to_pregrasp": {
+          "drawarm0": false,
+          "drawarm1": false,
+          "drawleg0": true,
+          "drawleg1": true,
+          "head": true,
+          "torso_or_neck": true
+        }
+      },
+      {
+        "frame": 283,
+        "shaft_visibility_runs": [
+          {
+            "u": 0.0,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.16,
+            "visible": "actor:drawarm0"
+          },
+          {
+            "u": 0.2,
+            "visible": "shaft"
+          },
+          {
+            "u": 0.36,
+            "visible": "actor:drawarm1"
+          },
+          {
+            "u": 0.46,
+            "visible": "shaft"
+          }
+        ],
+        "body_rays": [
+          {
+            "pixel": [
+              475,
+              558
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          },
+          {
+            "pixel": [
+              479,
+              560
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          },
+          {
+            "pixel": [
+              483,
+              564
+            ],
+            "visible_actor_part": {
+              "part": "drawarm1",
+              "color": "060206",
+              "bounds": [
+                479.6171875,
+                536.19140625,
+                504.61718749999994,
+                582.3671875000001
+              ],
+              "path_wkb_sha256": "2debacf6b803c637ec9e2a24a165306607fad5575e327d3904f702138a7ba174"
+            }
+          },
+          {
+            "pixel": [
+              487,
+              569
+            ],
+            "visible_actor_part": {
+              "part": "drawarm1",
+              "color": "060206",
+              "bounds": [
+                482.7755681775442,
+                567.7291954935934,
+                492.25227444966816,
+                582.017843216554
+              ],
+              "path_wkb_sha256": "d5016358e1ae3562232fc37114c834ea5af5aee1d266b448cc773c20ee3ffd0f"
+            }
+          },
+          {
+            "pixel": [
+              480,
+              570
+            ],
+            "visible_actor_part": {
+              "part": "torso_or_neck",
+              "color": "bb0804",
+              "bounds": [
+                445.59375,
+                501.12499999999994,
+                494.9960937499999,
+                577.9375
+              ],
+              "path_wkb_sha256": "a783b67c5c195da6f4df04aee4b8b47418999888872af235fca04b805ebbb381"
+            }
+          }
+        ],
+        "preserved_body_anchors": {
+          "head": true,
+          "hip": true,
+          "chest": true,
+          "feet": true,
+          "neck_axis": true,
+          "head_tilt": true,
+          "drawing_view": true
+        },
+        "vector_paths_equal_to_pregrasp": {
+          "drawarm0": false,
+          "drawarm1": false,
+          "drawleg0": true,
+          "drawleg1": true,
+          "head": true,
+          "torso_or_neck": true
+        }
+      }
+    ],
+    "limits": [
+      "Actual R6S native is blocked by collar over face and trousers over hoodie despite improved grasp. New GitHub native required.",
+      "No visual pass or 90 percent similarity claim from geometric proof.",
+      "Environment occlusion not bypassed; any remaining external fragment must be assessed from new native."
+    ]
+  },
+  "early_views": {
+    "version": "S12_WORK_VIEWS05_EARLY_INTERIM",
+    "native_visual_status": "PENDING",
+    "new_source": {
+      "stage/work_views.py": "1e110eeb744716caa0f09357f0efcaf0e50e987cd8cdf324e36bddd0cc79b2e9"
+    },
+    "dependency_sha256": {
+      "stage/work_views.py": "1e110eeb744716caa0f09357f0efcaf0e50e987cd8cdf324e36bddd0cc79b2e9",
+      "stage/warehouse.py": "3af97ca7263240441ee803d3cce8bcc76ceeabea7d62fd947681e00b50a9f4ee",
+      "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+      "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "motion_master/action_templates.py": "32f760e2667ee243f39530db85dca10c5fc22376f02f9c796df4a6d3755ccfb9"
+    },
+    "scheduled_early_frames": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289
+    ],
+    "whole_wrapper_candidate_frames": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      298,
+      299,
+      303,
+      304,
+      305,
+      310,
+      311,
+      312,
+      313,
+      314,
+      320,
+      321
+    ],
+    "scope": "Snapshot prior to four moved-wheel contact bindings; early284289 cannot change in later live edits",
+    "geometry": {
+      "count": 73,
+      "errors": 0,
+      "outside18_exact": 55,
+      "max_limb_error_m": 7.727732278528521e-07
+    },
+    "native_vector": {
+      "frames": 18,
+      "holds": 8,
+      "head_hem_triangle_probes": 647,
+      "body_self_occlusions": 0
+    },
+    "no_local_render": true,
+    "release_status": "CANDIDATE_ONLY",
+    "limits": [
+      "Physical flywheel294323 state and296/308contact rebind pending; do not render late poses from this interim source.",
+      "312314 oldwheel occludes finite head56.25percent; explicit known environment failure, not a body pass.",
+      "Actual GitHub pixels required for view likeness and continuity."
+    ]
+  },
+  "source_failure": {
+    "run": 49202672844,
+    "root_evidence_sha256": "39eee1802ab4ff689321abc41c2191564e813b7b16c6ace223378b4b4ff4ee70"
+  },
+  "dispatch": [
+    {
+      "scene": "S12",
+      "frames": [
+        263,
+        335
+      ],
+      "owner": "work_views",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S13",
+      "frames": [
+        336,
+        366
+      ],
+      "owner": "warehouse",
+      "hidden_frames": [
+        339,
+        340
+      ],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S14",
+      "frames": [
+        367,
+        413
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S15",
+      "frames": [
+        414,
+        432
+      ],
+      "owner": "s15_views",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S16",
+      "frames": [
+        433,
+        445
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S17",
+      "frames": [
+        446,
+        475
+      ],
+      "owner": "shutter",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S19",
+      "frames": [
+        506,
+        531
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    }
+  ],
+  "environment": "No environment helper changes in this commit. Wheel294323 and its physical contact correction remain separate, unrendered here.",
+  "export_actor_library": false,
+  "final_release": "OPEN"
+}
