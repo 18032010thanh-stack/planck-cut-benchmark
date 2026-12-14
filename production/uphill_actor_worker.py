@@ -209,7 +209,21 @@ def render_native_fx(scene, objects, frame, output):
               scene.cycles.samples)
     names={o.name for o in objects}
     file=output/f'FX_F{frame:04d}.png'
+    # Blender re-evaluates keyed visibility when it begins rendering. The
+    # actual M01 FX image contained the frozen animated smoke despite the
+    # temporary hide_render flags. Mute only those visibility channels for
+    # this isolated pass and restore their exact state before the main pass.
+    visibility_curves=[];seen_curves=set()
     try:
+        for o in scene.objects:
+            animation=o.animation_data
+            if animation is None:continue
+            curves=list(animation.drivers)
+            if animation.action:curves.extend(animation.action.fcurves)
+            for curve in curves:
+                if curve.data_path!='hide_render' or curve.as_pointer() in seen_curves:continue
+                seen_curves.add(curve.as_pointer())
+                visibility_curves.append((curve,curve.mute));curve.mute=True
         for o in scene.objects:o.hide_render=o.name not in names
         for o in objects:
             for i,source in enumerate(o.data.materials):
@@ -229,6 +243,7 @@ def render_native_fx(scene, objects, frame, output):
         scene.cycles.samples=8;scene.render.filepath=str(file)
         bpy.ops.render.render(write_still=True)
     finally:
+        for curve,muted in visibility_curves:curve.mute=muted
         for name,hidden in visibility.items():scene.objects[name].hide_render=hidden
         (scene.render.filepath,scene.render.film_transparent,
          scene.render.image_settings.color_mode,scene.render.image_settings.file_format,
@@ -240,6 +255,7 @@ def render_native_fx(scene, objects, frame, output):
     receipt.write_text(json.dumps(dict(schema='uphill.native-impact-fx/v1',frame=frame,
         png_sha256=sha(file),source_commit=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],
         run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],native_objects=sorted(names),
+        isolated_visibility_channels=len(visibility_curves),
         source_pixels_used=False,renderer='Blender Cycles native path meshes',
         polarity='Authored post-threshold polarity; do not invert this layer'),indent=2)+'\n')
     return dict(path=str(file),sha256=sha(file),receipt_path=str(receipt),receipt_sha256=sha(receipt))

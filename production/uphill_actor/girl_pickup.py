@@ -13,7 +13,7 @@ pipeline-audit/uphill-actor-bindings/WHEEL_RIM_SURFACE_PROJECTION.json.
 No reference pictures, new art, idle/blink/mouth generators or interpolation.
 """
 
-STATUS = 'UNEXECUTED_SCRATCH_DRAFT_NOT_ADOPTED'
+STATUS = 'M01_IMAGE_BOUND_DEPTH_REPAIR_CANDIDATE'
 
 
 def _point_record(point):
@@ -108,7 +108,10 @@ def author_girl(ctx, frame, m, ink, H):
     # One uniform head/body scale across all holds; preserve the authored shape.
     head_scale = 472.0
     origin = _head_origin(box, head_scale, (.02, -.6125))
-    head = H.source_placement('skyline', base, origin, head_scale)
+    # M01 actual214/246/252/435 review: clear the frozen header/headrest.
+    # Finite camera-facing drawing supports, not physical head-depth claims.
+    head = H.source_placement('skyline', base, origin, head_scale, depth=.30)
+    torso = H.source_placement('skyline', base, origin, head_scale, depth=.52)
     back = H.anchor('skyline', 'driver.back')
 
     # True frozen rim surface points, relative to Skyline.Steering.control.
@@ -128,8 +131,9 @@ def author_girl(ctx, frame, m, ink, H):
     # their current projection in F246 and apply the owner/camera change twice.
     far_hand = H.source_placement('skyline', frame, far_wrist_xy, hand_scale,
                                   depth=far['depth']-.002)
-    near_depth = near['depth']-.002 if hand_key in ('wrap','return_260') else (
-        near['depth']+head['depth'])/2
+    # The observed free fingers cross the native rim's front/side silhouette;
+    # the actual two wraps retain their measured frozen surface depths.
+    near_depth = near['depth']-.002 if hand_key in ('wrap','return_260') else .375
     near_base = frame if hand_key == 'wrap' else base
     near_hand = H.source_placement('skyline', near_base, wrist_xy, hand_scale,
                                    depth=near_depth)
@@ -137,11 +141,13 @@ def author_girl(ctx, frame, m, ink, H):
                          owner_local=near_hand['owner_local'], depth=near_hand['depth'])
 
     _cel(H, objects, 'Girl.U14.head', head,
-         lambda k: girl.girl_head_u14(k, head_key), marks=(back['world'],))
-    _cel(H, objects, 'Girl.U14.blouse', head,
+         lambda k: girl.girl_head_u14(k, head_key))
+    _cel(H, objects, 'Girl.U14.blouse', torso,
          lambda k: girl.girl_body_layer(k, body, 'torso', assembly_api=assembly,
                                        neck=(0,0), scale=1., roll=0.))
-    arm_depth = (head['depth']+near_hand['depth'])/2
+    # F252 elbow support was .943m behind the .651m cushion. This finite
+    # support reveals the complete source bend and closes it into the wrist.
+    arm_depth = .50
     arm_ports = _arm(H, objects, 'Girl.U14.near_arm', 'skyline', base,
                      origin, arm_depth, head_scale,
                      (shoulder, elbow, wrist_xy), (42,34,18), 440,
@@ -158,8 +164,10 @@ def author_girl(ctx, frame, m, ink, H):
         'exposure': [start,end], 'body': body, 'head': head_key, 'near_hand': hand_key,
         'object_names': [o.name for o in objects],
         'placements': {'head': _placement_record(head),
+                       'torso': _placement_record(torso),
                        'far_wrist': _placement_record(far_hand),
                        'near_wrist': _placement_record(near_hand)},
+        'back_anchor_evidence_only': _point_record(back),
         'near_arm_ports': arm_ports,
         'contacts': {
             'far': {'steering_control_local': far_local, **_point_record(far)},
@@ -171,13 +179,14 @@ def author_girl(ctx, frame, m, ink, H):
             'Fixed uniform head registration uses authored silhouette center; hidden neck is not measured.',
             'B/C/D wrist origins and B/C/D/E shoulder ports are local drawing registration inferences.',
             'Surface contours are arm construction guides, not measured skeletal joint centers.',
-            'Per-Cel depths and radii are provisional; no world-space reach or opaque-occlusion PASS.',
+            'M01 image-bound supports: head .30m, torso .52m, near arm .50m; ray evidence preserves frozen occluders.',
+            'Free near fingers use .375m front/side support; no new wheel-contact assertion or world-space reach PASS.',
             'F uses the same actual rim grasp as A; 10-13px endpoint differences are within source tolerance.',
         ],
         'unresolved': ['C/D support closures must be checked against actual wheel/caption occlusion',
                        'No far elbow/hidden lower-body completion',
                        'Head silhouette aspect differs slightly from source; no anisotropic warp'],
-        'visual_status': 'NOT_RENDERED',
+        'visual_status': 'REPAIR_NOT_YET_RENDERED',
     }
 
 
@@ -231,8 +240,16 @@ def author_pickup(ctx, frame, m, ink, H):
         else:
             state, interval, base = 'detached_held', [434,454], 434
             box, shoulder, elbow, wrist = (386,621,885,1178), (740,1320), (837,1568), (559,1476)
-    origin = _head_origin(box, scale, (.0575, -.50))
-    head = H.source_placement('pickup', base, origin, scale)
+    # Register the existing view about the source-visible neck; one finite
+    # cap/head roll per shot, with unchanged face paths and exposure timing.
+    origin = ((598,968) if endpoint else (590,956)) if not burnt else (
+        (545,1177) if state == 'low_worn' else (550,1185) if state in ('temple_worn','lowered_pinch') else (550,1181))
+    head_roll = .35 if burnt else .27
+    head_depth = .52 if burnt else 2.05
+    head = H.source_placement('pickup', base, origin, scale,
+                              depth=head_depth, roll=head_roll)
+    torso = H.source_placement('pickup', base, origin, scale,
+                               depth=.42 if burnt else 2.05)
     back = H.anchor('pickup', 'driver.back')
     sill = H.anchor('pickup', 'driver_window.sill')
     head_owned = state not in ('lowered_pinch', 'detached_held')
@@ -244,7 +261,8 @@ def author_pickup(ctx, frame, m, ink, H):
     hand_roll = -.15 if state == 'low_worn' else 0.
     hand = H.source_placement('pickup', base, wrist, hand_scale,
                               depth=hand_depth, roll=hand_roll)
-    worn = H.source_placement('pickup', base, origin, scale, depth=head['depth'])
+    worn = H.source_placement('pickup', base, origin, scale,
+                              depth=head['depth'], roll=head_roll)
     prop = None
     if state == 'lowered_pinch':
         # Neck-origin worn-view prop moved down-left once. The transfer is an
@@ -262,15 +280,19 @@ def author_pickup(ctx, frame, m, ink, H):
         if head_owned:
             art.pickup_glasses(k, soot=burnt, view='worn')
     _cel(H, objects, 'Pickup.head_with_worn_prop' if head_owned else 'Pickup.uncovered_head',
-         head, head_draw, marks=(back['world'],), soot=soot)
-    _cel(H, objects, 'Pickup.jersey', head,
+         head, head_draw, soot=soot)
+    _cel(H, objects, 'Pickup.jersey', torso,
          lambda k: art.pickup_outfit(k, part='torso', soot=burnt), soot=soot)
-    arm_depth = (head['depth']+hand_depth)/2
+    # Keep the raised/held arm outside the actual sill, continuous with its
+    # hand. M01 averaging with the head put the F435 elbow behind the door.
+    arm_depth = hand_depth+.004
+    current_wrist = dict(pixel=hand['origin'], world=hand['world'],
+                         owner_local=hand['owner_local'], depth=hand['depth'])
     arm_ports = _arm(H, objects, 'Pickup.outer_arm', 'pickup', base, origin,
                      arm_depth, scale, (shoulder,elbow,wrist),
                      (25,22,17) if not burnt else (62,49,34),
                      250. if not burnt else 560., 'pickup', art, limbs, assembly,
-                     ink, soot=soot)
+                     ink, soot=soot, current_wrist=current_wrist)
 
     def draw_hand_cel():
         if prop is not None:
@@ -292,8 +314,10 @@ def author_pickup(ctx, frame, m, ink, H):
         'actor': 'pickup_driver', 'frame': frame, 'active': True,
         'shot': 'U24' if burnt else 'U12', 'state': state, 'proposed_exposure': interval,
         'object_names': [o.name for o in objects], 'soot': burnt,
-        'placements': {'head': _placement_record(head), 'wrist': _placement_record(hand),
+        'placements': {'head': _placement_record(head), 'torso': _placement_record(torso),
+                       'wrist': _placement_record(hand),
                        'glasses': _placement_record(prop if prop is not None else worn)},
+        'back_anchor_evidence_only': _point_record(back),
         'outer_arm_ports': arm_ports, 'sill': _point_record(sill),
         'glasses': {'native_cel_owner': 'head' if head_owned else 'outer_hand',
                     'drawing_count': 1, 'fully_detached': state == 'detached_held',
@@ -305,11 +329,13 @@ def author_pickup(ctx, frame, m, ink, H):
             '431 reuses the near-face pinch silhouette;432-433 lowering and434 detachment are observed.',
             'Reply head reused from432 when eyes emerge; no newly measured mouth exposure is claimed.',
             'Held434 pose extends through454; endpoint differences are within manual placement tolerance.',
-            'Uniform head origin, upper-arm centers, per-Cel depth and held-prop origin are registrations.',
+            'Source-visible neck origins and finite .27/.35rad head rolls retain existing identity paths.',
+            'M01 image-bound supports: U12 head/torso2.05m; U24 head.52m/torso.42m; outside arm handdepth+.004m.',
+            'Upper-arm centers, finite Cel depths and held-prop origin remain view registrations, not hidden anatomy.',
             'Clean free hand uses existing oblique cup/palm views with pickup palette, without new art.',
         ],
         'unresolved': ['Actual sill/arm, pillar/torso and caption/hand occlusion need native canaries',
                        'Hand/prop exact pinch is caption-hidden; no invented contact point',
                        'Inner arm and lower body omitted because source does not establish visible anatomy'],
-        'visual_status': 'NOT_RENDERED',
+        'visual_status': 'REPAIR_NOT_YET_RENDERED',
     }

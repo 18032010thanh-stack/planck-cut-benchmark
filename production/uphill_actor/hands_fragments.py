@@ -31,8 +31,9 @@ U02 = (
 )
 TRAIL_FRAMES = frozenset((31,33,37,39,41,43,50,52))
 TRAIL_ALPHA = .25                 # Explicit inference, not measured opacity.
-U02_BASE = 51                     # One registration, not continuous knob lock.
-U02_SOURCE_GEAR = (670.,1090.)     # Root's approximate visible F51 knob guide.
+U02_BASE = 43                     # Visible F43 source knob; one early registration.
+U02_SOURCE_GEAR = (620.,910.)      # Manual source guide, about+/-30px.
+U02_FRONT_CLEARANCE = .055        # Actual F51 knob/marking ray evidence; metres.
 CURL_APERTURE = (-.77,.0025)
 CUFF_EDGES = {
     'open_27': ((-.19,.115),(.19,-.115)),
@@ -108,29 +109,40 @@ def _trail_materials(obj, frame):
 
 
 def _u02_place(H, exposure, represented_frame, *, trail=False):
-    gear = _anchor_at(H,U02_BASE,'gear.grip')
-    dx,dy = (gear['native_pixel'][i]-U02_SOURCE_GEAR[i] for i in (0,1))
+    # Keep the free early gestures near the visible source F43 knob instead
+    # of borrowing F51's substantially lower source-camera knob guide. Late
+    # low fan and release use their own finite observed registration; none
+    # follows the lever continuously. No exposure/timing/drawing is changed.
+    if exposure[0]>=54:
+        base,source_gear = 56,(440.,850.)
+    elif exposure[0]>=50:
+        base,source_gear = 51,(670.,1090.)
+    else:
+        base,source_gear = U02_BASE,U02_SOURCE_GEAR
+    gear = _anchor_at(H,base,'gear.grip')
+    dx,dy = (gear['native_pixel'][i]-source_gear[i] for i in (0,1))
     scale,roll = exposure[6:8]
     origin = (exposure[5][0]+dx,exposure[5][1]+dy)
     # F51's actual aperture registration is retained by the F52 prior-position
     # trail at the PREVIOUS base pose, never re-gripped to the F52 moving lever.
-    if represented_frame==51:
+    if exposure[4]=='curl_51':
         gap = _turn(CURL_APERTURE,roll)
         origin = tuple(gear['native_pixel'][i]-scale*gap[i] for i in (0,1))
-    p = H.source_placement('hero',U02_BASE,origin,scale,
-                           depth=gear['camera_depth_m']-.018,roll=roll)
+    p = H.source_placement('hero',base,origin,scale,
+                           depth=gear['camera_depth_m']-U02_FRONT_CLEARANCE,roll=roll)
     if H.frame==51 and not trail:
         anchor = H.anchor('hero','gear.grip')
         gap = _turn(CURL_APERTURE,p['roll'])
         p['origin'] = [anchor['pixel'][i]-p['scale']*gap[i] for i in (0,1)]
-        p['depth'] = anchor['depth']-.018
+        p['depth'] = anchor['depth']-U02_FRONT_CLEARANCE
     p['registration_shift_1080'] = [dx,dy]
+    p['registration_source_gear_1080'] = list(source_gear)
     p['observed_source_frame'] = exposure[2]
     p['manual_source_origin'] = list(exposure[5])
     return p
 
 
-def _u02_draw(H, exposure, p):
+def _u02_draw(H, exposure, p, *, trail=False):
     from production.uphill_actor.driver_passenger import _palette
     art = H.load(exposure[3])
     limbs = H.load('native_limb_parts.py')
@@ -140,11 +152,15 @@ def _u02_draw(H, exposure, p):
     normal = (delta[1]/length,-delta[0]/length)
     if normal[0]<0:
         normal = (-normal[0],-normal[1])
-    exit_point = (normal[0]*3.5,normal[1]*3.5)
+    # The actual F43 canary exposed a full extra sleeve across the title.
+    # Retain the prior hand and only its local cuff ghost, not an inferred
+    # full-length previous arm. Main opaque sleeves still close off-crop.
+    extent = .45 if trail else 3.5
+    exit_point = (normal[0]*extent,normal[1]*extent)
     def draw(ink):
         # Only the visible cuff-to-right-crop sleeve, not an inferred elbow.
         limbs.forearm(ink,exit_point,(0,0),skin='d10000',outline='080505',
-                       radii=(length*.72,length*.50),edge=.032)
+                       radii=(length*(.53 if trail else .72),length*.50),edge=.032)
         with _palette(ink,'driver'):
             getattr(art,exposure[4])(ink)
     H.attach(draw,p)
@@ -157,10 +173,11 @@ def _u02(H):
         prior = U02[index-1]
         p_old = _u02_place(H,prior,prior[1],trail=True)
         obj = H.cel('U02.PriorExposure',p_old['depth']+.006,
-                    lambda:_u02_draw(H,prior,p_old))
+                    lambda:_u02_draw(H,prior,p_old,trail=True))
         _trail_materials(obj,H.frame)
         H.note(scope='U02 finite prior-position trail',frame=H.frame,
                prior_exposure=list(prior[:2]),alpha_inferred=TRAIL_ALPHA,
+               sleeve_extent_normalized=.45,
                placement=p_old,continuous_motion=False)
     p = _u02_place(H,exposure,H.frame)
     obj = H.cel('U02.'+exposure[4],p['depth'],lambda:_u02_draw(H,exposure,p))
@@ -168,7 +185,7 @@ def _u02(H):
     H.note(scope='U02 exact finite exposure',range=list(exposure[:2]),placement=p,
            contact='APERTURE_GRIP_CANDIDATE' if H.frame==51 else 'FREE_GESTURE_NO_CONTROL_LOCK',
            source_guide_uncertainty_px=35,
-           depth='Inferred18mm in front of F51 knob plane; no certified wrap',
+           depth='55mm before the registered grip anchor; F51 rays clear knob markings, no certified wrap',
            family_foreshortening_approximation=exposure[0] in (37,39,52),
            omitted='Ambiguous F45 trail; slight54-to55 settle not independently fitted')
 
@@ -281,11 +298,23 @@ def _u20(H):
         p = H.source_placement('hero',base,art.SOURCE_PORTS_1080[key][layer],400,
                                depth=depths[layer])
         placements[layer] = p
+        marks = []
+        if layer in ('near_trouser','far_trouser'):
+            # M01 proved a constant foot-depth plane went behind the seat.
+            # This finite inverse-depth support keeps the upper cloth behind
+            # the real rim, but its lower visible continuation before the
+            # cushion. Screen contours and all shoe/hand planes are unchanged.
+            for x in (-256.,1340.):
+                for y in (800.,2100.):
+                    z = 1/(1/1.02+(y-950.)/1000.*(1/.42-1/1.02))
+                    if layer=='far_trouser':
+                        z += .025
+                    marks.append(H.source_point('hero',base,(x,y),z))
         H.cel('U20.'+layer,p['depth'],
-              lambda layer=layer,p=p:H.attach(lambda k:art.draw_layer(k,key,layer),p))
+              lambda layer=layer,p=p:H.attach(lambda k:art.draw_layer(k,key,layer),p),marks)
     H.note(scope='U20 seven source-visible fragments only',key=key,placements=placements,
            visible_ports=art.ports(key),contacts='No pedal identity/press or knob grasp inferred',
-           depth='Control depths provide candidate layer planes only; actual holdouts remain required',
+           depth='Two trouser supports vary inverse-depth1.02m@y950 to0.42m@y1950, far cloth+25mm; other layers retain control-derived planes',
            hidden_parts='No hip/knee/hidden ankle, complete far shoe, head or shoulder')
 
 

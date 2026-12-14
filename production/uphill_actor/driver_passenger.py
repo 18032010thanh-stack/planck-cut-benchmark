@@ -34,9 +34,20 @@ def _local(p,xy):
     return (c*x+s*y,-s*x+c*y)
 
 
-def _place(H,base,origin,scale,role='driver',roll=0.,offset=.065):
-    depth=H.timeline['frames'][base-1]['anchors']['hero.'+role+'.back']['camera_depth_m']-offset
+def _place(H,base,origin,scale,role='driver',roll=0.,offset=.065,support_depth=None):
+    depth=(float(support_depth) if support_depth is not None else
+           H.timeline['frames'][base-1]['anchors']['hero.'+role+'.back']['camera_depth_m']-offset)
     return H.source_placement('hero',base,origin,scale,depth=depth,roll=roll)
+
+
+def _pixel_layer(H,name,base,depth,draw):
+    """Finite visible garment contour in full source-view coordinates.
+
+    The explicit support depth resolves an observed native occluder. It is
+    not an anatomical joint or a change to the frozen cabin geometry.
+    """
+    p=H.source_placement('hero',base,(0,0),1,depth=depth)
+    return H.cel(name,p['depth'],lambda:H.attach(draw,p))
 
 
 def _point(H,base,pixel,depth):
@@ -80,11 +91,14 @@ def _head_body(H,p,state,view='front',name='Driver'):
 
 
 def opening(H):
-    p=_place(H,1,(535,975),245)
+    # Actual M01 hair was behind the roof/visor and the foreground mirror.
+    # A finite 2D support in front of those measured surfaces preserves the
+    # observed complete head silhouette without moving the frozen camera.
+    p=_place(H,1,(535,975),245,support_depth=.34)
     _head_body(H,p,'smile_001','threequarter','Driver.Opening')
-    depth0=H.timeline['frames'][0]['anchors']['hero.driver.back']['camera_depth_m']-.065
+    depth0=.34
     shoulder=_point(H,1,(445,1030),depth0)
-    elbow=_point(H,1,(505,1215),depth0-.12)
+    elbow=_point(H,1,(505,1215),.43)
     knob=H.anchor('hero','gear.grip')
     # The source sleeve cuff is registered beside the actual native knob.
     # This is a finite authored overlap candidate, not a certified finger wrap.
@@ -96,22 +110,37 @@ def opening(H):
     wrist2=H.project(H.m.cast((rim['pixel'][0]-38)/2,(rim['pixel'][1]+5)/2,
                             rim['depth']-.008),contact_candidate='actual frozen rim')
     shoulder2=_point(H,1,(620,975),depth0)
-    elbow2=_point(H,1,(730,1060),(depth0+rim['depth'])/2)
+    elbow2=_point(H,1,(730,985),(depth0+rim['depth'])/2)
     _long_arm(H,'Driver.WheelSleeve',p,shoulder2,elbow2,wrist2)
     _normal_hand(H,'Driver.WheelHand',wrist2,p,'driver','grip',math.pi/2,.85)
     passenger=H.load('passenger-profile-001/uphill_passenger_profile_001_candidate.py')
     pas=H.load('uphill_passenger_candidate.py')
-    pp=_place(H,1,(94,1152),400,'passenger',offset=.08)
+    pp=_place(H,1,(94,1152),400,'passenger',support_depth=.255)
     def draw_pass(k):
         passenger.passenger_profile_001(k)
         pas.passenger_outfit(k,part='torso')
     H.cel('Passenger.Opening',pp['depth'],lambda:H.attach(draw_pass,pp),[pp['world']])
-    sd=H.timeline['frames'][0]['anchors']['hero.passenger.back']['camera_depth_m']-.08
+    sd=.245
     a=_point(H,1,(270,1195),sd)
-    e=_point(H,1,(390,1385),max(.12,sd-.06))
-    w=_point(H,1,(470,1410),max(.12,sd-.12))
+    e=_point(H,1,(390,1385),.235)
+    w=_point(H,1,(470,1410),.22)
     _bare_arm(H,'Passenger.RestingArm',pp,a,e,w)
-    _normal_hand(H,'Passenger.RestingHand',w,pp,'passenger','flat',math.pi/2,.85)
+    _normal_hand(H,'Passenger.RestingHand',w,pp,'passenger','flat',math.pi/2,.55)
+    _pixel_layer(H,'Passenger.OpeningSleeve',1,.23,lambda k:k.p(
+        'M176 1144 Q230 1112 285 1178 L332 1260 Q284 1310 238 1284 L180 1234Z',
+        '294b1e',9,'0d0908'))
+    def driver_lap(k):
+        k.p('M578 1215 Q674 1175 797 1164 Q838 1160 877 1190 '
+            'L1095 1430 1135 1595 1025 1630 824 1370 Q748 1300 639 1320Z',
+            '616063',12,'080505')
+        k.p('M641 1290 Q746 1250 818 1280 L1057 1540',None,8,'080505')
+    _pixel_layer(H,'Driver.OpeningVisibleLap',1,.79,driver_lap)
+    def passenger_lap(k):
+        k.p('M300 1548 Q476 1505 654 1544 Q825 1586 1110 1775 '
+            'L1140 2010 238 2010Z','616063',14,'080505')
+        k.p('M343 1580 Q490 1548 640 1586 L1040 1824 1100 1940 '
+            'Q774 1740 467 1650Z','777579')
+    _pixel_layer(H,'Passenger.OpeningVisibleLap',1,.25,passenger_lap)
     H.note(scope='U01 finite seated view',driver=p,passenger=pp,
            contacts=[rim,knob],hidden_joint_policy='Visible sleeve elbow guides only; hidden wheel elbow depth is an implementation inference',
            motion='Held drawings; actual frozen camera and vehicle motion applied once')
@@ -119,14 +148,23 @@ def opening(H):
 
 def rear_heads(H):
     art=H.load('uphill-rear-u03/uphill_rear_u03_candidate.py')
-    pd=_place(H,57,(52,1122),400,'driver',offset=.04)
-    pp=_place(H,57,(950,1038),400,'passenger',offset=.04)
+    pd=_place(H,57,(52,1122),400,'driver',support_depth=.27)
+    pp=_place(H,57,(950,1038),400,'passenger',support_depth=.24)
     def driver(k):
         art.driver_rear_head_u03(k);art.driver_rear_hood_u03(k)
     def passenger(k):
         art.passenger_rear_head_u03(k);art.passenger_rear_polo_u03(k)
     H.cel('Driver.U03Rear',pd['depth'],lambda:H.attach(driver,pd),[pd['world']])
     H.cel('Passenger.U03Rear',pp['depth'],lambda:H.attach(passenger,pp),[pp['world']])
+    _pixel_layer(H,'Passenger.U03VisibleShoulder',57,.255,lambda k:k.p(
+        'M1040 1020 Q940 1060 845 1240 L790 1370 875 1430 '
+        '985 1190 1090 1080Z','294b1e',9,'0d0908'))
+    def driver_lap(k):
+        k.p('M165 1280 Q236 1238 300 1265 L368 1342 426 1465 '
+            'L404 1550 240 1500 140 1380Z','616063',12,'080505')
+        k.p('M333 1270 Q361 1252 391 1280 L468 1385 463 1475 '
+            'L429 1460 375 1378Z','777579',9,'080505')
+    _pixel_layer(H,'Driver.U03VisibleLap',57,.66,driver_lap)
     if H.frame>=61:
         # Only the visible forward sleeve support at the observed skin/cloth
         # edge. Its far closure remains behind the native seat; no hidden
@@ -144,9 +182,10 @@ def rear_heads(H):
 
 
 def driver_front(H,base,state,neck,scale):
-    p=_place(H,base,neck,scale)
+    support=.46 if base==288 else .55
+    p=_place(H,base,neck,scale,support_depth=support)
     _head_body(H,p,state,'front','Driver.'+state)
-    sd=H.timeline['frames'][base-1]['anchors']['hero.driver.back']['camera_depth_m']-.065
+    sd=support
     if base==288:
         # Only cropped sleeve bands are visible in this close-up. No hand or
         # hidden elbow cycle is introduced to imitate the optical blur.
@@ -156,13 +195,22 @@ def driver_front(H,base,state,neck,scale):
             w=_point(H,base,(neck[0]+side*.85*scale,2050),sd-.03)
             _long_arm(H,'Driver.CloseSleeve.'+str(side),p,a,e,w)
     else:
-        rim=H.rim('hero',(-.185897,-.071329,.014427))
+        # F66/F144 are the opposite camera view from the opening. The old
+        # opening rim sample projects off the left edge here. Use the actual
+        # nearest leather surface to the observed right-hand guide instead.
+        rim=H.rim('hero',(.046510458,-.174889445,-.012020826))
         wrist=H.project(H.m.cast((rim['pixel'][0]-28)/2,(rim['pixel'][1]+28)/2,
                                 rim['depth']+.004),contact_candidate='rim far-side patch')
         shoulder=_point(H,base,(705,1145),sd)
         elbow=_point(H,base,(790,1460),(sd+rim['depth'])/2)
         _long_arm(H,'Driver.FrontSleeve',p,shoulder,elbow,wrist)
         _normal_hand(H,'Driver.FrontWheelHand',wrist,p,'driver','grip',.7,.85)
+        # The other red sleeve is visibly cropped at the left/bottom edge in
+        # both frontal source views. Add that finite cloth continuation only.
+        a=_point(H,base,(neck[0]-.46*scale,neck[1]+.16*scale),sd-.01)
+        e=_point(H,base,(210,1410),.38)
+        w=_point(H,base,(-90,1760),.20)
+        _long_arm(H,'Driver.FrontCroppedSleeve',p,a,e,w)
     H.note(scope='Observed driver face/body view',base_frame=base,placement=p,
            body_depth='Seat/back anchored view registration; hidden support is inferred',
            optical_motion='Frame finishing owns blur; no extra body shaking')
@@ -171,13 +219,13 @@ def driver_front(H,base,state,neck,scale):
 def passenger_close(H,base,state,neck,scale,roll):
     art=H.load('uphill_passenger_candidate.py')
     limbs=H.load('native_limb_parts.py')
-    p=_place(H,base,neck,scale,'passenger',roll,offset=.08)
+    p=_place(H,base,neck,scale,'passenger',roll,support_depth=.55)
     def draw(k):
         art.passenger_head(k,state)
         art.passenger_outfit(k,part='torso')
         # Source close-up contains cropped bare forearm ends, no visible hand.
         for side in (-1,1):
-            limbs.forearm(k,(side*.42,.32),(side*.53,1.9),
+            limbs.forearm(k,(side*.42,.32),(side*.53,2.8),
                           skin='c78f82',outline='0d0908',radii=(.115,.095))
             k.push(side*.42,.16,-.10*side,1)
             art.passenger_outfit(k,part='sleeve');k.pop()
@@ -198,13 +246,13 @@ def effort(H):
         key='359';p=_place(H,359,(500,1068),256,offset=.10)
         head=lambda k:driver.driver_head(k,'effort_closed_360')
     elif f<=362:
-        key='361';p=_place(H,361,(480,1145),420,offset=.055)
+        key='361';p=_place(H,361,(480,1145),420,support_depth=.39)
         head=heads.driver_low_clench_361
     elif f<=368:
-        key='363';p=_place(H,363,(480,1125),430,offset=.055)
+        key='363';p=_place(H,363,(480,1125),430,support_depth=.39)
         head=lambda k:driver.driver_head(k,'effort_open_370')
     else:
-        key='369';p=_place(H,369,(480,1090),445,offset=.055)
+        key='369';p=_place(H,369,(480,1090),445,support_depth=.39)
         head=lambda k:driver.driver_head(k,'effort_open_370')
     for layer in body.LAYERS[key]:
         if layer=='collar':
@@ -247,6 +295,15 @@ def author_seated(H):
     elif 66<=f<=72:driver_front(H,66,'uneasy_066',(540,1130),370)
     elif 100<=f<=123:passenger_close(H,100,'stern_100',(415,1120),470,.32)
     elif 144<=f<=166:driver_front(H,144,'worried_144',(540,1125),355)
+    elif 167<=f<=193:
+        def lap(k):
+            k.p('M470 1670 Q522 1560 653 1520 Q704 1505 755 1565 '
+                'L836 1728 800 1980 384 1990Z','616063',14,'080505')
+            k.p('M903 1550 Q975 1560 1100 1700 L1130 1990 820 1980 '
+                'Q818 1760 903 1550Z','616063',14,'080505')
+        _pixel_layer(H,'Driver.U10VisibleLap',167,.49,lap)
+        H.note(scope='U10 visible gray lap omitted in M01',
+               support_depth=.49,hidden_parts='No feet, hips or pedal contact inferred')
     elif 288<=f<=319:driver_front(H,288,'xeyes_288',(540,1248),560)
     elif 320<=f<=335:passenger_close(H,320,'listen_320',(510,1135),550,.39)
     elif 336<=f<=370:return effort(H)

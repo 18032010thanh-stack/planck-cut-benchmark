@@ -2,7 +2,7 @@
   "schema": "uphill.native-actor-worker/v1",
   "status": "READY",
   "authorized": true,
-  "id": "uphill-m01b-native-actor-canaries",
+  "id": "uphill-m02-visible-depth-repair-canaries",
   "actor_free": false,
   "frame_count": 454,
   "fps": 24,
@@ -114,12 +114,12 @@
     "production/uphill_actor/NOTO_CJK_LICENSE.txt": "857e610f9889cb61659b4c3f951453bc1dc308b19306e4d2f8dcc8247f2a0b34",
     "production/uphill_actor/author.py": "2bd135e2aafb6685af46b7e09040b2718a139d831cacc6da58159b51c6f0ab29",
     "production/uphill_actor/author_support.py": "19f01127c9a542d7c9d0753377f30f997139608712bf5878ddf36877fe15b48d",
-    "production/uphill_actor/driver_passenger.py": "196a053c63c1b799e34f1e680699c6ceb3617037a4ce5b2039ca97d24040e418",
-    "production/uphill_actor/exterior_occupants.py": "84f7aa76be5862ddb253c3924fdc76d98770f69951fa17b1cee381f25be474e2",
-    "production/uphill_actor/girl_pickup.py": "53c02d4d2725668741bd2df255c72573ebcd82ffbfdbcaad7e64e082b3b61eac",
-    "production/uphill_actor/hands_fragments.py": "b4704cc7a876f95f69288343252d513e828bb1059ffab8c832187dd961342836",
+    "production/uphill_actor/driver_passenger.py": "b05de8f102eb308f3f2fe3d7cbeb8deb356cd6b0443e561831e5b228e2d1aa54",
+    "production/uphill_actor/exterior_occupants.py": "8ec1806235230245a76c6e68d6b4c36545be9410565c59894ffa02fb3df37593",
+    "production/uphill_actor/girl_pickup.py": "d77e66c219c703cac52b5688ee37578b365b69b69b4e2c442e840e6b7f7edd5a",
+    "production/uphill_actor/hands_fragments.py": "89e83b1145f7c7a6cad0d3784b3a9a5e19b45b60f7c2118ba3aa55ffd4b46f63",
     "production/uphill_actor_requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
-    "production/uphill_actor_worker.py": "7963812b2056c42a884c0320d1794c2d05dbb9803f3d8484436a0775b81b1aea",
+    "production/uphill_actor_worker.py": "dc61cb8096ddf428b1ed4caa6add0e2066a9e2d0f1863412fc56201e056005d1",
     "uphill/__init__.py": "37eb3a68ae18aef0c136d582ca18789f45a5e9138143a947fa628fd81845baf2",
     "uphill/assemble_run.py": "17b475527d86df21d60a78b792efba9509d94811625398c2ffb4e7d084d0a61e",
     "uphill/audio.py": "ccb457b9b5d903571ed6c0eef47a9b1467311e5fb8c571e87e7f5f5eb0e062df",
@@ -139,15 +139,16 @@
   },
   "jobs": [
     {
-      "id": "m01-core",
+      "id": "m02-core",
       "frames": [
         1,
         63,
+        66,
         100
       ]
     },
     {
-      "id": "m01-hands",
+      "id": "m02-hands",
       "frames": [
         43,
         51,
@@ -156,7 +157,16 @@
       ]
     },
     {
-      "id": "m01-girl",
+      "id": "m02-close",
+      "frames": [
+        144,
+        288,
+        320,
+        361
+      ]
+    },
+    {
+      "id": "m02-girl",
       "frames": [
         214,
         246,
@@ -164,21 +174,14 @@
       ]
     },
     {
-      "id": "m01-windshield",
-      "frames": [
-        336,
-        361
-      ]
-    },
-    {
-      "id": "m01-queue",
+      "id": "m02-queue",
       "frames": [
         194,
         435
       ]
     },
     {
-      "id": "m01-impact",
+      "id": "m02-impact",
       "frames": [
         396
       ]
@@ -271,9 +274,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "43": {
       "mode": "rgba_holdout",
@@ -361,9 +362,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "51": {
       "mode": "rgba_holdout",
@@ -451,9 +450,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "63": {
       "mode": "rgba_holdout",
@@ -541,9 +538,95 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
+    },
+    "66": {
+      "mode": "rgba_holdout",
+      "actors_expected": true,
+      "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
+      "exclude_glass": [
+        "Hero.Glass Front side -1",
+        "Hero.Glass Front side 1",
+        "Hero.Glass Rear side -1",
+        "Hero.Glass Rear side 1",
+        "Hero.Glass Rear window",
+        "Hero.Glass Windshield",
+        "Pickup.Rear cab glass",
+        "Pickup.Side glass",
+        "Pickup.Windshield",
+        "Queue.04.Hero.Glass Front side -1",
+        "Queue.04.Hero.Glass Front side 1",
+        "Queue.04.Hero.Glass Rear side -1",
+        "Queue.04.Hero.Glass Rear side 1",
+        "Queue.04.Hero.Glass Rear window",
+        "Queue.04.Hero.Glass Windshield",
+        "Queue.05.Skyline.Object_6",
+        "Queue.06.Hero.Glass Front side -1",
+        "Queue.06.Hero.Glass Front side 1",
+        "Queue.06.Hero.Glass Rear side -1",
+        "Queue.06.Hero.Glass Rear side 1",
+        "Queue.06.Hero.Glass Rear window",
+        "Queue.06.Hero.Glass Windshield",
+        "Queue.07.Pickup.Rear cab glass",
+        "Queue.07.Pickup.Side glass",
+        "Queue.07.Pickup.Windshield",
+        "Queue.08.Hero.Glass Front side -1",
+        "Queue.08.Hero.Glass Front side 1",
+        "Queue.08.Hero.Glass Rear side -1",
+        "Queue.08.Hero.Glass Rear side 1",
+        "Queue.08.Hero.Glass Rear window",
+        "Queue.08.Hero.Glass Windshield",
+        "Queue.09.Skyline.Object_6",
+        "Queue.10.Hero.Glass Front side -1",
+        "Queue.10.Hero.Glass Front side 1",
+        "Queue.10.Hero.Glass Rear side -1",
+        "Queue.10.Hero.Glass Rear side 1",
+        "Queue.10.Hero.Glass Rear window",
+        "Queue.10.Hero.Glass Windshield",
+        "Queue.11.Pickup.Rear cab glass",
+        "Queue.11.Pickup.Side glass",
+        "Queue.11.Pickup.Windshield",
+        "Queue.12.Hero.Glass Front side -1",
+        "Queue.12.Hero.Glass Front side 1",
+        "Queue.12.Hero.Glass Rear side -1",
+        "Queue.12.Hero.Glass Rear side 1",
+        "Queue.12.Hero.Glass Rear window",
+        "Queue.12.Hero.Glass Windshield",
+        "Queue.13.Skyline.Object_6",
+        "Queue.14.Hero.Glass Front side -1",
+        "Queue.14.Hero.Glass Front side 1",
+        "Queue.14.Hero.Glass Rear side -1",
+        "Queue.14.Hero.Glass Rear side 1",
+        "Queue.14.Hero.Glass Rear window",
+        "Queue.14.Hero.Glass Windshield",
+        "Queue.15.Pickup.Rear cab glass",
+        "Queue.15.Pickup.Side glass",
+        "Queue.15.Pickup.Windshield",
+        "Queue.16.Hero.Glass Front side -1",
+        "Queue.16.Hero.Glass Front side 1",
+        "Queue.16.Hero.Glass Rear side -1",
+        "Queue.16.Hero.Glass Rear side 1",
+        "Queue.16.Hero.Glass Rear window",
+        "Queue.16.Hero.Glass Windshield",
+        "Queue.17.Skyline.Object_6",
+        "Queue.18.Hero.Glass Front side -1",
+        "Queue.18.Hero.Glass Front side 1",
+        "Queue.18.Hero.Glass Rear side -1",
+        "Queue.18.Hero.Glass Rear side 1",
+        "Queue.18.Hero.Glass Rear window",
+        "Queue.18.Hero.Glass Windshield",
+        "Queue.19.Pickup.Rear cab glass",
+        "Queue.19.Pickup.Side glass",
+        "Queue.19.Pickup.Windshield",
+        "Queue.20.Hero.Glass Front side -1",
+        "Queue.20.Hero.Glass Front side 1",
+        "Queue.20.Hero.Glass Rear side -1",
+        "Queue.20.Hero.Glass Rear side 1",
+        "Queue.20.Hero.Glass Rear window",
+        "Queue.20.Hero.Glass Windshield",
+        "Skyline.Object_6"
+      ],
+      "exclude_volume": []
     },
     "100": {
       "mode": "rgba_holdout",
@@ -631,9 +714,95 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
+    },
+    "144": {
+      "mode": "rgba_holdout",
+      "actors_expected": true,
+      "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
+      "exclude_glass": [
+        "Hero.Glass Front side -1",
+        "Hero.Glass Front side 1",
+        "Hero.Glass Rear side -1",
+        "Hero.Glass Rear side 1",
+        "Hero.Glass Rear window",
+        "Hero.Glass Windshield",
+        "Pickup.Rear cab glass",
+        "Pickup.Side glass",
+        "Pickup.Windshield",
+        "Queue.04.Hero.Glass Front side -1",
+        "Queue.04.Hero.Glass Front side 1",
+        "Queue.04.Hero.Glass Rear side -1",
+        "Queue.04.Hero.Glass Rear side 1",
+        "Queue.04.Hero.Glass Rear window",
+        "Queue.04.Hero.Glass Windshield",
+        "Queue.05.Skyline.Object_6",
+        "Queue.06.Hero.Glass Front side -1",
+        "Queue.06.Hero.Glass Front side 1",
+        "Queue.06.Hero.Glass Rear side -1",
+        "Queue.06.Hero.Glass Rear side 1",
+        "Queue.06.Hero.Glass Rear window",
+        "Queue.06.Hero.Glass Windshield",
+        "Queue.07.Pickup.Rear cab glass",
+        "Queue.07.Pickup.Side glass",
+        "Queue.07.Pickup.Windshield",
+        "Queue.08.Hero.Glass Front side -1",
+        "Queue.08.Hero.Glass Front side 1",
+        "Queue.08.Hero.Glass Rear side -1",
+        "Queue.08.Hero.Glass Rear side 1",
+        "Queue.08.Hero.Glass Rear window",
+        "Queue.08.Hero.Glass Windshield",
+        "Queue.09.Skyline.Object_6",
+        "Queue.10.Hero.Glass Front side -1",
+        "Queue.10.Hero.Glass Front side 1",
+        "Queue.10.Hero.Glass Rear side -1",
+        "Queue.10.Hero.Glass Rear side 1",
+        "Queue.10.Hero.Glass Rear window",
+        "Queue.10.Hero.Glass Windshield",
+        "Queue.11.Pickup.Rear cab glass",
+        "Queue.11.Pickup.Side glass",
+        "Queue.11.Pickup.Windshield",
+        "Queue.12.Hero.Glass Front side -1",
+        "Queue.12.Hero.Glass Front side 1",
+        "Queue.12.Hero.Glass Rear side -1",
+        "Queue.12.Hero.Glass Rear side 1",
+        "Queue.12.Hero.Glass Rear window",
+        "Queue.12.Hero.Glass Windshield",
+        "Queue.13.Skyline.Object_6",
+        "Queue.14.Hero.Glass Front side -1",
+        "Queue.14.Hero.Glass Front side 1",
+        "Queue.14.Hero.Glass Rear side -1",
+        "Queue.14.Hero.Glass Rear side 1",
+        "Queue.14.Hero.Glass Rear window",
+        "Queue.14.Hero.Glass Windshield",
+        "Queue.15.Pickup.Rear cab glass",
+        "Queue.15.Pickup.Side glass",
+        "Queue.15.Pickup.Windshield",
+        "Queue.16.Hero.Glass Front side -1",
+        "Queue.16.Hero.Glass Front side 1",
+        "Queue.16.Hero.Glass Rear side -1",
+        "Queue.16.Hero.Glass Rear side 1",
+        "Queue.16.Hero.Glass Rear window",
+        "Queue.16.Hero.Glass Windshield",
+        "Queue.17.Skyline.Object_6",
+        "Queue.18.Hero.Glass Front side -1",
+        "Queue.18.Hero.Glass Front side 1",
+        "Queue.18.Hero.Glass Rear side -1",
+        "Queue.18.Hero.Glass Rear side 1",
+        "Queue.18.Hero.Glass Rear window",
+        "Queue.18.Hero.Glass Windshield",
+        "Queue.19.Pickup.Rear cab glass",
+        "Queue.19.Pickup.Side glass",
+        "Queue.19.Pickup.Windshield",
+        "Queue.20.Hero.Glass Front side -1",
+        "Queue.20.Hero.Glass Front side 1",
+        "Queue.20.Hero.Glass Rear side -1",
+        "Queue.20.Hero.Glass Rear side 1",
+        "Queue.20.Hero.Glass Rear window",
+        "Queue.20.Hero.Glass Windshield",
+        "Skyline.Object_6"
+      ],
+      "exclude_volume": []
     },
     "167": {
       "mode": "rgba_holdout",
@@ -721,18 +890,14 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "194": {
       "mode": "integrated_agx",
       "actors_expected": true,
       "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
       "exclude_glass": [],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Closed glazing or launch smoke retained in integrated native render"
+      "exclude_volume": []
     },
     "214": {
       "mode": "rgba_holdout",
@@ -820,9 +985,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "246": {
       "mode": "rgba_holdout",
@@ -910,9 +1073,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "252": {
       "mode": "rgba_holdout",
@@ -1000,18 +1161,183 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
-    "336": {
-      "mode": "integrated_agx",
+    "288": {
+      "mode": "rgba_holdout",
       "actors_expected": true,
       "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
-      "exclude_glass": [],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Closed glazing or launch smoke retained in integrated native render"
+      "exclude_glass": [
+        "Hero.Glass Front side -1",
+        "Hero.Glass Front side 1",
+        "Hero.Glass Rear side -1",
+        "Hero.Glass Rear side 1",
+        "Hero.Glass Rear window",
+        "Hero.Glass Windshield",
+        "Pickup.Rear cab glass",
+        "Pickup.Side glass",
+        "Pickup.Windshield",
+        "Queue.04.Hero.Glass Front side -1",
+        "Queue.04.Hero.Glass Front side 1",
+        "Queue.04.Hero.Glass Rear side -1",
+        "Queue.04.Hero.Glass Rear side 1",
+        "Queue.04.Hero.Glass Rear window",
+        "Queue.04.Hero.Glass Windshield",
+        "Queue.05.Skyline.Object_6",
+        "Queue.06.Hero.Glass Front side -1",
+        "Queue.06.Hero.Glass Front side 1",
+        "Queue.06.Hero.Glass Rear side -1",
+        "Queue.06.Hero.Glass Rear side 1",
+        "Queue.06.Hero.Glass Rear window",
+        "Queue.06.Hero.Glass Windshield",
+        "Queue.07.Pickup.Rear cab glass",
+        "Queue.07.Pickup.Side glass",
+        "Queue.07.Pickup.Windshield",
+        "Queue.08.Hero.Glass Front side -1",
+        "Queue.08.Hero.Glass Front side 1",
+        "Queue.08.Hero.Glass Rear side -1",
+        "Queue.08.Hero.Glass Rear side 1",
+        "Queue.08.Hero.Glass Rear window",
+        "Queue.08.Hero.Glass Windshield",
+        "Queue.09.Skyline.Object_6",
+        "Queue.10.Hero.Glass Front side -1",
+        "Queue.10.Hero.Glass Front side 1",
+        "Queue.10.Hero.Glass Rear side -1",
+        "Queue.10.Hero.Glass Rear side 1",
+        "Queue.10.Hero.Glass Rear window",
+        "Queue.10.Hero.Glass Windshield",
+        "Queue.11.Pickup.Rear cab glass",
+        "Queue.11.Pickup.Side glass",
+        "Queue.11.Pickup.Windshield",
+        "Queue.12.Hero.Glass Front side -1",
+        "Queue.12.Hero.Glass Front side 1",
+        "Queue.12.Hero.Glass Rear side -1",
+        "Queue.12.Hero.Glass Rear side 1",
+        "Queue.12.Hero.Glass Rear window",
+        "Queue.12.Hero.Glass Windshield",
+        "Queue.13.Skyline.Object_6",
+        "Queue.14.Hero.Glass Front side -1",
+        "Queue.14.Hero.Glass Front side 1",
+        "Queue.14.Hero.Glass Rear side -1",
+        "Queue.14.Hero.Glass Rear side 1",
+        "Queue.14.Hero.Glass Rear window",
+        "Queue.14.Hero.Glass Windshield",
+        "Queue.15.Pickup.Rear cab glass",
+        "Queue.15.Pickup.Side glass",
+        "Queue.15.Pickup.Windshield",
+        "Queue.16.Hero.Glass Front side -1",
+        "Queue.16.Hero.Glass Front side 1",
+        "Queue.16.Hero.Glass Rear side -1",
+        "Queue.16.Hero.Glass Rear side 1",
+        "Queue.16.Hero.Glass Rear window",
+        "Queue.16.Hero.Glass Windshield",
+        "Queue.17.Skyline.Object_6",
+        "Queue.18.Hero.Glass Front side -1",
+        "Queue.18.Hero.Glass Front side 1",
+        "Queue.18.Hero.Glass Rear side -1",
+        "Queue.18.Hero.Glass Rear side 1",
+        "Queue.18.Hero.Glass Rear window",
+        "Queue.18.Hero.Glass Windshield",
+        "Queue.19.Pickup.Rear cab glass",
+        "Queue.19.Pickup.Side glass",
+        "Queue.19.Pickup.Windshield",
+        "Queue.20.Hero.Glass Front side -1",
+        "Queue.20.Hero.Glass Front side 1",
+        "Queue.20.Hero.Glass Rear side -1",
+        "Queue.20.Hero.Glass Rear side 1",
+        "Queue.20.Hero.Glass Rear window",
+        "Queue.20.Hero.Glass Windshield",
+        "Skyline.Object_6"
+      ],
+      "exclude_volume": []
+    },
+    "320": {
+      "mode": "rgba_holdout",
+      "actors_expected": true,
+      "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
+      "exclude_glass": [
+        "Hero.Glass Front side -1",
+        "Hero.Glass Front side 1",
+        "Hero.Glass Rear side -1",
+        "Hero.Glass Rear side 1",
+        "Hero.Glass Rear window",
+        "Hero.Glass Windshield",
+        "Pickup.Rear cab glass",
+        "Pickup.Side glass",
+        "Pickup.Windshield",
+        "Queue.04.Hero.Glass Front side -1",
+        "Queue.04.Hero.Glass Front side 1",
+        "Queue.04.Hero.Glass Rear side -1",
+        "Queue.04.Hero.Glass Rear side 1",
+        "Queue.04.Hero.Glass Rear window",
+        "Queue.04.Hero.Glass Windshield",
+        "Queue.05.Skyline.Object_6",
+        "Queue.06.Hero.Glass Front side -1",
+        "Queue.06.Hero.Glass Front side 1",
+        "Queue.06.Hero.Glass Rear side -1",
+        "Queue.06.Hero.Glass Rear side 1",
+        "Queue.06.Hero.Glass Rear window",
+        "Queue.06.Hero.Glass Windshield",
+        "Queue.07.Pickup.Rear cab glass",
+        "Queue.07.Pickup.Side glass",
+        "Queue.07.Pickup.Windshield",
+        "Queue.08.Hero.Glass Front side -1",
+        "Queue.08.Hero.Glass Front side 1",
+        "Queue.08.Hero.Glass Rear side -1",
+        "Queue.08.Hero.Glass Rear side 1",
+        "Queue.08.Hero.Glass Rear window",
+        "Queue.08.Hero.Glass Windshield",
+        "Queue.09.Skyline.Object_6",
+        "Queue.10.Hero.Glass Front side -1",
+        "Queue.10.Hero.Glass Front side 1",
+        "Queue.10.Hero.Glass Rear side -1",
+        "Queue.10.Hero.Glass Rear side 1",
+        "Queue.10.Hero.Glass Rear window",
+        "Queue.10.Hero.Glass Windshield",
+        "Queue.11.Pickup.Rear cab glass",
+        "Queue.11.Pickup.Side glass",
+        "Queue.11.Pickup.Windshield",
+        "Queue.12.Hero.Glass Front side -1",
+        "Queue.12.Hero.Glass Front side 1",
+        "Queue.12.Hero.Glass Rear side -1",
+        "Queue.12.Hero.Glass Rear side 1",
+        "Queue.12.Hero.Glass Rear window",
+        "Queue.12.Hero.Glass Windshield",
+        "Queue.13.Skyline.Object_6",
+        "Queue.14.Hero.Glass Front side -1",
+        "Queue.14.Hero.Glass Front side 1",
+        "Queue.14.Hero.Glass Rear side -1",
+        "Queue.14.Hero.Glass Rear side 1",
+        "Queue.14.Hero.Glass Rear window",
+        "Queue.14.Hero.Glass Windshield",
+        "Queue.15.Pickup.Rear cab glass",
+        "Queue.15.Pickup.Side glass",
+        "Queue.15.Pickup.Windshield",
+        "Queue.16.Hero.Glass Front side -1",
+        "Queue.16.Hero.Glass Front side 1",
+        "Queue.16.Hero.Glass Rear side -1",
+        "Queue.16.Hero.Glass Rear side 1",
+        "Queue.16.Hero.Glass Rear window",
+        "Queue.16.Hero.Glass Windshield",
+        "Queue.17.Skyline.Object_6",
+        "Queue.18.Hero.Glass Front side -1",
+        "Queue.18.Hero.Glass Front side 1",
+        "Queue.18.Hero.Glass Rear side -1",
+        "Queue.18.Hero.Glass Rear side 1",
+        "Queue.18.Hero.Glass Rear window",
+        "Queue.18.Hero.Glass Windshield",
+        "Queue.19.Pickup.Rear cab glass",
+        "Queue.19.Pickup.Side glass",
+        "Queue.19.Pickup.Windshield",
+        "Queue.20.Hero.Glass Front side -1",
+        "Queue.20.Hero.Glass Front side 1",
+        "Queue.20.Hero.Glass Rear side -1",
+        "Queue.20.Hero.Glass Rear side 1",
+        "Queue.20.Hero.Glass Rear window",
+        "Queue.20.Hero.Glass Windshield",
+        "Skyline.Object_6"
+      ],
+      "exclude_volume": []
     },
     "361": {
       "mode": "rgba_holdout",
@@ -1099,9 +1425,7 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "371": {
       "mode": "rgba_holdout",
@@ -1189,27 +1513,21 @@
         "Queue.20.Hero.Glass Windshield",
         "Skyline.Object_6"
       ],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Interior/open-window candidate with actual opaque geometry holdouts; canary owns clearance judgment"
+      "exclude_volume": []
     },
     "396": {
       "mode": "integrated_agx",
       "actors_expected": true,
       "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
       "exclude_glass": [],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Closed glazing or launch smoke retained in integrated native render"
+      "exclude_volume": []
     },
     "435": {
       "mode": "integrated_agx",
       "actors_expected": true,
       "optical_basis": "production/uphill_actor/FROZEN_OPTICAL_INVENTORY.json",
       "exclude_glass": [],
-      "exclude_volume": [],
-      "visual_status": "CANARY_NOT_YET_RENDERED_OR_APPROVED",
-      "reason": "Closed glazing or launch smoke retained in integrated native render"
+      "exclude_volume": []
     }
   },
   "cjk_font": {
@@ -1219,13 +1537,20 @@
     "rights": "SIL Open Font License1.1; actual Ubuntu fonts-noto-cjk copyright/read and exact download SHA matched",
     "license_file": "production/uphill_actor/NOTO_CJK_LICENSE.txt"
   },
-  "production_scope": "Actual scoped contact, view and optics canaries only; new Uphill identities not approved by the Dream Master alone",
+  "production_scope": "Actual finite repairs from M01 image review; four same-risk frontal/close views included before complete454frame production",
   "reference_pixels_used": false,
   "qa_rule": "One actual whole-film review after production; initial native risk canaries and finite concrete repairs",
   "recovery_basis": {
-    "prior_run": 49356048580,
-    "prior_source": "46e88591ccd915c371f23c3efcb5c1374ce0b3d9",
-    "observed_failure": "Frozen meshink -> figure -> edit import requires imageio_ffmpeg. No actor function or render reached.",
-    "change": "Pin imageio-ffmpeg0.6.0 import dependency; no native source, camera, drawing or encoding behavior change"
+    "prior_run": 49356392529,
+    "prior_source": "9985d44a1d2297fb00b1c57deab8a41110f88b86",
+    "observed_failures": [
+      "Native roof/headrest/cushion slicing of seated characters",
+      "Source-visible cropped gray laps omitted",
+      "U02 knob markings through opaque finger and oversized trail sleeve",
+      "U11 occupant registration outside intended windshield silhouette",
+      "Animated smoke leaked into isolated native impact FX pass"
+    ],
+    "repair": "Change only new2D support/visible garment registrations and FX isolation; retain actual frozen geometry/camera, both Masters and source exposure timing",
+    "root_review_sha256": "8b925e17ac0de4e2d4d51bca654839231bbc415ab8be72fa6e8f58bd32e7df1e"
   }
 }

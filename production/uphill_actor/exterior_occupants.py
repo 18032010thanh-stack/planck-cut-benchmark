@@ -14,7 +14,7 @@ Do not substitute the cropped U03 rear drawings: their open crop seams would
 be exposed here. New paths are tiny faceless backs and one observed F194 mouth.
 """
 
-STATUS = 'UNEXECUTED_SCRATCH_DRAFT_NOT_ADOPTED'
+STATUS = 'M01_U11_IMAGE_BOUND_REGISTRATION_REPAIR'
 
 
 def _placement(H, vehicle, local, metres_per_unit):
@@ -212,10 +212,18 @@ def author_exteriors(H):
     def add(who, view, draw, *, flip_to_forward=False, clothing=True):
         vehicle, role, offset, size = profiles[who]
         local, seat = _neck(H, vehicle, role, offset)
+        # Actual M01 F194: shift the two visible heads inside their frozen
+        # windshields. Deltas are the F194 camera-plane -30px/-65px moves
+        # unprojected once into each real vehicle; the owner carries motion.
+        u11_delta = {'driver': (-.10466046694,-.02175712613,-.00348125367),
+                     'pickup': (-.39902412913,-.08295085158,-.01327210020)}
+        delta = u11_delta.get(who, (0.,0.,0.)) if shot == 'U11' else (0.,0.,0.)
+        local = tuple(local[i]+delta[i] for i in range(3))
         p, neck, up = _placement(H, vehicle, local, size)
         record = dict(actor=who, vehicle=vehicle, view=view, neck_owner_local=list(local),
                       seat_offset_metres=list(offset), metres_per_normalized_unit=size,
-                      source_hold_inference=[first,last], seat=seat['anchor'])
+                      source_hold_inference=[first,last], seat=seat['anchor'],
+                      m01_u11_owner_local_delta=list(delta))
         if p is None:
             records.append(dict(record, authored=False, reason='Behind/at evaluated camera plane'))
             return
@@ -230,9 +238,11 @@ def author_exteriors(H):
                     _chest(k, who)
             finally:
                 k.pop()
+        # U11 finite support must not be pulled back to the old seat by the
+        # native Cel's inverse-Z mark fit. The seat remains evidence only.
+        marks = (neck['world'],) if shot == 'U11' else (seat['world'],neck['world'],up['world'])
         obj = H.cel('Exterior.'+who+'.'+view, p['depth'],
-                    lambda: H.attach(draw_at_origin,p),
-                    marks=(seat['world'],neck['world'],up['world']))
+                    lambda: H.attach(draw_at_origin,p), marks=marks)
         records.append(dict(record, authored=True, object_name=obj.name,
                             neck_world=list(neck['world']), origin_px1080=list(p['origin']),
                             scale_px_per_unit=p['scale'], roll=p['roll'], depth_m=p['depth'],
