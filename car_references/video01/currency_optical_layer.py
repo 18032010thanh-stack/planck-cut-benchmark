@@ -18,7 +18,7 @@ import struct
 import sys
 import time
 
-SCHEMA = 'V01_R12_NATIVE_CURRENCY_OPTICAL_LAYER_R01'
+SCHEMA = 'V01_R12_NATIVE_CURRENCY_OPTICAL_LAYER_R02_NATIVE_GATE'
 STATUS = 'CANDIDATE_REQUIRES_NATIVE_LAYER_COLOR_EDGE_AND_MOTION_QA'
 FRAME_RANGE = (383, 402)
 ACTIVE_RANGE = (383, 400)
@@ -87,6 +87,10 @@ def source_optics(frame):
     else:
         result = {'location':CABIN_LOCATION,'target':CABIN_TARGET,'lens':24.,'roll':0.,'shift_y':0.,
                   'source':'Inherited S19 cabin camera; environment.py shot19 values locked in numeric QA'}
+    # Receipts cross an actual JSON scene-property boundary.  The old camera
+    # helpers return tuples; canonicalize the public contract before storing it.
+    result['location'] = list(result['location'])
+    result['target'] = list(result['target'])
     result.update({'frame_zero_based':frame,'sensor_fit':'VERTICAL','sensor_height':36.,'shift_x':0.,
                    'clip_start':.025,'clip_end':2500.,'DOF_enabled':False,
                    'active_FX':frame <=400,'status':STATUS})
@@ -183,6 +187,34 @@ def _pixel(point, lens):
     return (540.+q*point[0]/depth,960.-q*point[1]/depth)
 
 
+def native_gate_contract(gate, lens, width, height):
+    """Check native float32 view-frame output against the independent optics.
+
+    Blender 4.3.2 BKE_camera_view_frame_ex stores facx/facy/depth in float.
+    currency_motion then divides the returned float32 components in Python.
+    Rebuilding vertices with an ideal double-precision gate changes their
+    float32 bytes.  Validate that measured gate, then use it unchanged while
+    retaining the exact mesh-byte and face guards below.  Four binary32 ULPs
+    cover the short rounded product/quotient chain; this is not a mesh tolerance.
+    """
+    if (len(gate) != 4 or not all(math.isfinite(v) for v in gate)
+            or not math.isfinite(lens) or lens <= 0 or width*16 != height*9):
+        raise RuntimeError('Currency requires a finite native 9:16 perspective gate')
+    hy = 18./lens; hx = hy*width/height
+    ideal = [-hx,hx,-hy,hy]
+    bounds = [4.*math.ldexp(1., math.frexp(abs(v))[1]-24) for v in ideal]
+    errors = [abs(a-b) for a,b in zip(gate,ideal)]
+    if any(error > bound for error,bound in zip(errors,bounds)):
+        raise RuntimeError('Native currency gate differs from independent inherited optics: '+
+                           json.dumps({'native':list(gate),'ideal':ideal,'errors':errors,'bounds':bounds}))
+    return {'native_gate':list(gate),'analytic_gate':ideal,
+            'absolute_errors':errors,'analytic_error_limits_4_binary32_ULP':bounds,
+            'basis':'Unchanged currency_motion._camera_gate using Camera.view_frame(scene)',
+            'independent_check':'PERSP VERTICAL 36mm sensor, verified source lens, square pixels and 9:16',
+            'blender_primary_source':'https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/camera.cc',
+            'exact_source_mesh_hash_guard_retained':True}
+
+
 def declare_currency_layer(frame, camera, note_objects):
     """Validate source meshes and retain the existing F383--387 depth similarity.
 
@@ -198,8 +230,10 @@ def declare_currency_layer(frame, camera, note_objects):
     bpy.context.view_layer.update(); camera_record = _verify_camera(camera,frame)
     if scene.camera == camera:
         raise RuntimeError('Independent FX camera must not replace the active main camera')
-    hy = 18./camera.data.lens; hx = hy*scene.render.resolution_x/scene.render.resolution_y
-    gate = (-hx,hx,-hy,hy); expected = {}
+    gate = motion._camera_gate(camera)
+    gate_record = native_gate_contract(gate, camera.data.lens,
+                                      scene.render.resolution_x, scene.render.resolution_y)
+    expected = {}
     for pose in motion.evaluate_money_tracks(frame):
         vertices,faces,uv,location,bounds,depth = motion.project_paper(pose,gate)
         if bounds[2]<0 or bounds[0]>1 or bounds[3]<0 or bounds[1]>1: continue
@@ -222,12 +256,22 @@ def declare_currency_layer(frame, camera, note_objects):
         before = _mesh_payload(ob)
         expected_positions = array('f',[float(v) for p in vertices for v in p])
         if sys.byteorder != 'little': expected_positions.byteswap()
-        if (before['positions_f32le_sha256'] != hashlib.sha256(expected_positions.tobytes()).hexdigest()
-                or before['face_indices_sha256'] != _hash(faces)
-                or max(abs(a-b) for a,b in zip(ob.location,location))>1e-7
-                or max(abs(a-b) for a,b in zip(ob.rotation_euler,pose['rotation']))>2e-6
-                or max(abs(v-1.) for v in ob.scale)>1e-7):
-            raise RuntimeError('FX native source geometry or pose changed before optical separation')
+        expected_position_hash = hashlib.sha256(expected_positions.tobytes()).hexdigest()
+        source_check = {'note_id':int(ob['note_id']),
+            'actual_position_sha256':before['positions_f32le_sha256'],
+            'expected_position_sha256':expected_position_hash,
+            'actual_faces_sha256':before['face_indices_sha256'],
+            'expected_faces_sha256':_hash(faces),
+            'location_max_error':max(abs(a-b) for a,b in zip(ob.location,location)),
+            'rotation_max_error':max(abs(a-b) for a,b in zip(ob.rotation_euler,pose['rotation'])),
+            'scale_max_error':max(abs(v-1.) for v in ob.scale)}
+        if (source_check['actual_position_sha256'] != source_check['expected_position_sha256']
+                or source_check['actual_faces_sha256'] != source_check['expected_faces_sha256']
+                or source_check['location_max_error']>1e-7
+                or source_check['rotation_max_error']>2e-6
+                or source_check['scale_max_error']>1e-7):
+            raise RuntimeError('FX native source geometry or pose changed before optical separation: '+
+                               json.dumps(source_check,sort_keys=True))
         # Compare actual loop UVs to the unchanged per-vertex source UV array.
         layer = ob.data.uv_layers.get('Verified physical paper UV')
         if layer is None or any(max(abs(layer.data[li].uv[k]-uv[ob.data.loops[li].vertex_index][k]) for k in (0,1))>1e-7
@@ -247,7 +291,8 @@ def declare_currency_layer(frame, camera, note_objects):
                 or _mesh_payload(ob)!=before):
             raise RuntimeError('Inherited optical-centre similarity changed projection, mesh, UV or clipping')
         reports.append({'object':ob.name,'note_id':int(ob['note_id']),'factor':factor,
-            'source_mesh':before,'depth_range_m':[min(depth),max(depth)],
+            'source_mesh':before,'source_geometry_checks':source_check,
+            'depth_range_m':[min(depth),max(depth)],
             'projected_vertex_similarity_max_px1080':pixel_error,
             'incoming_ray_similarity_max_error':ray_error,
             'matrix_basis_after':_flat(ob.matrix_basis)})
@@ -271,6 +316,7 @@ def declare_currency_layer(frame, camera, note_objects):
         'enabled':bool(objects or sold),'requires_native_FX_capture':bool(objects or sold),
         'main_beauty_ready':not bool(objects or sold),'source_optics':source_optics(frame),
         'FX_camera':camera_record,'FX_camera_name':camera.name,
+        'native_gate_contract':gate_record,
         'notes':[ob.name for ob in objects],'SOLD':sold_record,'native_note_records':reports,
         'retained_old_depth_similarity':factor,'shared_phone_depth_check_replaced_by_separate_optical_layer':True,
         'source_geometry_UV_material_graphs_unchanged':True,

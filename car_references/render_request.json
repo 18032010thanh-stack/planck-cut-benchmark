@@ -1,16 +1,16 @@
 {
-  "request_id": "v01_r12u_verified_lookout_sky_and_s23_static_recovery",
+  "request_id": "v01_r12w_verified_dirty_return_and_cabin_canaries",
   "stage": "env_canary",
   "frames": [
-    0,
-    32,
-    52,
-    137,
-    500,
-    508,
-    515,
-    522,
-    530
+    195,
+    210,
+    226,
+    343,
+    356,
+    382,
+    410,
+    456,
+    466
   ],
   "frame_count": 623,
   "width": 720,
@@ -24,7 +24,7 @@
   "chunks": [
     {
       "frames": [
-        0
+        195
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -33,7 +33,7 @@
     },
     {
       "frames": [
-        32
+        210
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -42,7 +42,7 @@
     },
     {
       "frames": [
-        52
+        226
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -51,7 +51,16 @@
     },
     {
       "frames": [
-        137
+        343
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    },
+    {
+      "frames": [
+        356
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -60,7 +69,7 @@
     },
     {
       "frames": [
-        500
+        382
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -69,7 +78,7 @@
     },
     {
       "frames": [
-        508
+        410
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -78,7 +87,7 @@
     },
     {
       "frames": [
-        515
+        456
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -87,16 +96,7 @@
     },
     {
       "frames": [
-        522
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        550
-      ]
-    },
-    {
-      "frames": [
-        530
+        466
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -105,43 +105,28 @@
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
-  "s23_pose_diagnostic_frames": [
-    500,
-    508,
-    515,
-    522,
-    530
-  ],
-  "recovery_of": {
-    "run_id": 49186658948,
-    "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
-    "observed_failed_frames": [
-      508,
-      515,
-      530
-    ],
-    "preserved_successful_frames_at_review": [
-      36,
-      135,
-      141,
-      390
-    ],
-    "consistent_new_diagnostic_contract_frames": [
-      500,
-      508,
-      515,
-      522,
-      530
-    ]
-  },
   "native_construction_gate": {
-    "run_id": 49191807288,
-    "git_sha": "2083f2e887ac00355a13bfebb597da5dbfb1fdb6",
-    "verified_sky_frames": [
-      0,
-      32,
-      52,
-      137
-    ]
+    "dirty": {
+      "run_id": 49194462374,
+      "git_sha": "064b400bfd6acd8dbd4e21e1794c3c0df54df8a5",
+      "verified_frame": 195,
+      "actual_save_reopen": true,
+      "shared_source_other_views": [
+        210,
+        226
+      ]
+    },
+    "return_and_cabin": {
+      "run_id": 49193019438,
+      "git_sha": "d72aa1185fa60848e5827e0f866268893887559b",
+      "verified_frames": [
+        343,
+        356,
+        382,
+        410,
+        456,
+        466
+      ]
+    }
   }
 }

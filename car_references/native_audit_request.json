@@ -1,10 +1,18 @@
 {
-  "request_id": "v01_r12v_native_dirty_fan_entry_and_actual_reopen",
+  "request_id": "v01_r12w_native_currency_gate_and_json_recovery",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
   "frames": [
-    195
+    383,
+    387,
+    390,
+    392,
+    393,
+    394,
+    400,
+    401,
+    402
   ],
   "frame_count": 623,
   "width": 720,
@@ -13,30 +21,103 @@
   "max_parallel": 1,
   "threads": 4,
   "chunk_size": 1,
-  "save_blend": true,
+  "save_blend": false,
   "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        195
+        383
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        300
+        120
+      ]
+    },
+    {
+      "frames": [
+        387
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        390
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        392
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        393
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        394
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        400
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        401
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
+      ]
+    },
+    {
+      "frames": [
+        402
+      ],
+      "timeout_minutes": 20,
+      "frame_reservation_seconds": [
+        120
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "recovery_of": {
-    "run_id": 49191807288,
-    "git_sha": "2083f2e887ac00355a13bfebb597da5dbfb1fdb6",
-    "reason": "Actual T1 six-corner beta-zero encoding dead band at source vertex11642",
-    "deferred_identical_dirty_scopes": [
-      210,
-      226
-    ]
-  },
-  "dirty_normal_diagnostic_frames": [
-    195
-  ]
+    "run_id": 49193019438,
+    "git_sha": "d72aa1185fa60848e5827e0f866268893887559b",
+    "retained_verified_frames": [
+      343,
+      356,
+      382,
+      410,
+      456,
+      466
+    ],
+    "reason": "Canonical JSON optics and native float32 view-frame gate for exact unchanged mesh verification"
+  }
 }

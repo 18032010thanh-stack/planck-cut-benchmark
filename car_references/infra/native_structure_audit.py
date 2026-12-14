@@ -44,9 +44,31 @@ def main():
     scoped_t_recovery = request.get('request_id') == 'v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic'
     scoped_v_normal = request.get('request_id') == 'v01_r12v_native_dirty_fan_entry_and_actual_reopen'
     scoped_t_audit = scoped_v_normal or scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
-    scoped_u_audit = request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
+    scoped_w_fx_recovery = request.get('request_id') == 'v01_r12w_native_currency_gate_and_json_recovery'
+    scoped_u_audit = scoped_w_fx_recovery or request.get('request_id') == 'v01_r12u_native_return_camera_currency_and_cabin'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_v_normal:
+    if scoped_w_fx_recovery:
+        if (request.get('component_probe_frames') or request.get('native_shot_overrides')
+                or request.get('s23_pose_diagnostic_frames') or not recovery
+                or recovery.get('run_id') != 49193019438
+                or recovery.get('git_sha') != 'd72aa1185fa60848e5827e0f866268893887559b'
+                or recovery.get('retained_verified_frames') != [343,356,382,410,456,466]):
+            raise RuntimeError('W currency recovery must retain all six independent U successes')
+        import gzip
+        retained_hashes = {
+            343:'a7880c166a21e2698ec20e432a02d7c3e31a516f1eaa7646139a667bd9c195d0',
+            356:'bdbc77e4f45c023b70e38e2e7ca74ca6b8321116a5a9a0aed1dc57e914e3916d',
+            382:'4819de289c7ed946f9545a70be091d6010ac533b6455d41bbe13890f759a28d3',
+            410:'68df0f273fae01894885de369ccfe42e6d979be71eaaf3ca1ebd4d25658f1f12',
+            456:'2a520f8eda46e3f1136b45db29bbace55db815d5bbc871a435d9d1080701c35f',
+            466:'5db9c28b3f28e3dd86d62d4a273b416a69420a67fefe2a3ab22b32d0222f2d20',
+        }
+        for retained_frame, digest in retained_hashes.items():
+            retained = root/f'car_references/qa/native_r12u/car_native_audit/receipts/native_F{retained_frame:06d}.json.gz'
+            if hashlib.sha256(gzip.decompress(retained.read_bytes())).hexdigest() != digest:
+                raise RuntimeError('Retained U native receipt changed')
+        expected_frames = [383,387,390,392,393,394,400,401,402]
+    elif scoped_v_normal:
         if (request.get('component_probe_frames') or request.get('native_shot_overrides')
                 or request.get('s23_pose_diagnostic_frames') or not request.get('save_blend')
                 or request.get('dirty_normal_diagnostic_frames') != [195]
@@ -184,6 +206,13 @@ def main():
                             or receipt.get('photo_phone_currency_layering')
                             or scene.get(fx.CAPTURE_PROPERTY) or scene.get(fx.COMPOSITE_PROPERTY)):
                         raise RuntimeError('U currency construction lost independent native optics or performed a capture')
+                    if scoped_w_fx_recovery:
+                        gate = declaration.get('native_gate_contract') or {}
+                        if (not gate.get('exact_source_mesh_hash_guard_retained')
+                                or len(gate.get('native_gate', [])) != 4
+                                or any(a>b for a,b in zip(gate.get('absolute_errors', []),
+                                       gate.get('analytic_error_limits_4_binary32_ULP', [])))):
+                            raise RuntimeError('W currency native gate proof is absent or exceeded its optical roundoff bound')
                     if frame <= 400:
                         if (declaration.get('enabled') is not True
                                 or declaration.get('main_beauty_ready') is not False

@@ -770,6 +770,10 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         from car_references.video01.departure_pose_diagnostic import apply_s23_pose_diagnostic
         apply_s23_pose_diagnostic(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
+    dirty_winding_before = None
+    if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
+        from car_references.infra.dirty_winding_persistence import verify_scene as verify_dirty_winding
+        dirty_winding_before = verify_dirty_winding(scene, required=True)
     expected_native_images = (('Yaris licensed atlas DRL region R02',)
         if metadata.get('approaching_compact_car', {}).get('schema') == 'V01_APPROACH_YARIS_MATERIAL_R02'
         else ())
@@ -849,6 +853,15 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
+        if dirty_winding_before is not None:
+            dirty_winding_after = verify_dirty_winding(scene, required=True)
+            if dirty_winding_before != dirty_winding_after:
+                raise RuntimeError('Dirty source mesh/corner-normal fingerprint changed after actual save/reopen')
+            metadata['dirty_winding_persistence'] = {
+                'actual_native_save_reopen_performed': True,
+                'before': dirty_winding_before, 'after': dirty_winding_after,
+                'visual_pass': False,
+            }
         blend_record = {'file': target.name, 'sha256': blend_sha, 'bytes': target.stat().st_size,
                         'state_sha256': before, 'resources_before_save': packed_before,
                         'resources_after_reopen': packed_after,
@@ -863,6 +876,15 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
                                       if occlusion_setup and occlusion_setup['enabled'] else 'Native display RGB fade when declared, then native title overlay and FFmpeg RGB composition required'
                                       if title_record['visible'] else 'No title overlay declared')}
         saved_keys.add(shot)
+    if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
+        dirty_winding_after = verify_dirty_winding(scene, required=True)
+        if dirty_winding_before != dirty_winding_after:
+            raise RuntimeError('Dirty source mesh/corner-normal fingerprint changed before native beauty')
+        metadata['dirty_winding_persistence'] = {
+            'actual_native_save_reopen_performed': False,
+            'before': dirty_winding_before, 'after': dirty_winding_after,
+            'visual_pass': False,
+        }
     if currency_record is not None:
         currency_record['native_binding'] = currency_verification.verify_native_binding(scene, frame, currency_record)
         # Every FX frame gets decoded-pixel and packed-byte proof, including
