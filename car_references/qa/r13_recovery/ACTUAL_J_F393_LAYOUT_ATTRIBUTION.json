@@ -1,0 +1,764 @@
+{
+  "schema": "V01_ACTUAL_J_F393_NATIVE_LAYOUT_CAUSE_R01",
+  "run_id": 49232568446,
+  "source_sha": "8a4525e4763db861b9c345f9777b1dfe5676beaa",
+  "frame": 393,
+  "source_timestamp_seconds": 16.375,
+  "reference_png_sha256": "b3cc422ec2ddb85772b62ad29ceaf521d41ba6042a7e64e3962942f040ab2298",
+  "actual_note_mask_sha256": "2e17308334b61b64ef7ce82accadbd39b350b74fdec27ab833b57aa8bb92cef5",
+  "actual_display_FX_sha256": "d8cfed067acaaca9a146e0ee016976009c292844ec5a4801ba8984187ce64cb2",
+  "source_module_sha256": {
+    "car_references/video01/currency_motion.py": "33fa289c8ff60751d59a920808c37e0c1b56f59494a077f2c59c53908dc86e40",
+    "car_references/video01/currency_semantic_tracks_r13.py": "933a666d0ebe14b2d1363dcdaf9668b906883d6222eeacbe4c29df262de4d52a",
+    "car_references/video01/currency_hero_wave.py": "327fc80ecf1cb5f3678462eb2d59d91b9dc8c5fb9e8e181b76dde300569c9cf5",
+    "car_references/infra/currency_display_wipe.py": "f01b23014ea99a51345ebaec75803e6512115753303fc6545cf17cd46f708c2a"
+  },
+  "configured_notes": 38,
+  "actual_native_notes": 30,
+  "all30_native_source_mesh_hashes_revalidated": true,
+  "offline_exact_float_replay": {
+    "native_python": "3.11",
+    "host_python": "3.12",
+    "host_builtin_sum_mesh_hash_matches": 28,
+    "sequential_sum_mesh_hash_matches": 30,
+    "host_builtin_mismatch_ids": [
+      9,
+      10
+    ],
+    "production_source_changed": false,
+    "method": "Read-only process replays native sequential floating addition for unit-paper mean; all actual native hashes remain exact"
+  },
+  "native_projected_bounds_recomputed_max_agreement_tolerance_uv": 5.1e-06,
+  "actual_paper_opacity": 1.0,
+  "absolute_white_alpha": 0.6602170248140942,
+  "culled_by_authored_projection": [
+    {
+      "id": 2,
+      "name": "upper_middle_wave",
+      "center_uv": [
+        0.6802331559614073,
+        1.85
+      ],
+      "projected_bounds_uv": [
+        0.22362933589480888,
+        1.4382855340295473,
+        1.0962346209952425,
+        2.81341912133672
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 11,
+      "name": "bottom_left_edge",
+      "center_uv": [
+        0.1,
+        1.17
+      ],
+      "projected_bounds_uv": [
+        -0.3609108109351358,
+        1.1028543761118845,
+        0.47390055894009875,
+        1.2548747400278961
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 16,
+      "name": "support_02_upper_middle_wave",
+      "center_uv": [
+        0.65,
+        1.85
+      ],
+      "projected_bounds_uv": [
+        0.3311548610615064,
+        1.393218042385051,
+        1.3153935212219963,
+        3.423382291416871
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 19,
+      "name": "support_05_right_edge_back",
+      "center_uv": [
+        1.1033320169651235,
+        0.5954928382730094
+      ],
+      "projected_bounds_uv": [
+        1.049001341868367,
+        0.5029906007895273,
+        1.2101838236043285,
+        0.6957627808685641
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 20,
+      "name": "support_06_lower_left_white_curl",
+      "center_uv": [
+        0.16825580005376609,
+        1.15422107222375
+      ],
+      "projected_bounds_uv": [
+        -0.03237436916933634,
+        1.139146347216694,
+        0.3448429366442642,
+        1.199131192613597
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 23,
+      "name": "support_09_lower_center_diagonal",
+      "center_uv": [
+        0.5549799179492532,
+        1.0723660898505305
+      ],
+      "projected_bounds_uv": [
+        0.44182236060714836,
+        1.0078676900316352,
+        0.6648645058050122,
+        1.175882175883834
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 25,
+      "name": "support_11_bottom_left_edge",
+      "center_uv": [
+        0.1518886401839943,
+        1.1662588092542912
+      ],
+      "projected_bounds_uv": [
+        0.06464236465904967,
+        1.0501621941635282,
+        0.27323774855848776,
+        1.3135949014592285
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    },
+    {
+      "id": 33,
+      "name": "support_19_lower_left_white_curl",
+      "center_uv": [
+        -0.024977187239884055,
+        1.1476640431072027
+      ],
+      "projected_bounds_uv": [
+        -0.12632967482082044,
+        1.0731589292538417,
+        0.09277041429804359,
+        1.2335080011798316
+      ],
+      "reason": "Authored full native paper outside camera gate"
+    }
+  ],
+  "native_visible_bounds": [
+    {
+      "bounds_uv": [
+        0.61071,
+        -0.18361,
+        1.33617,
+        0.36403
+      ],
+      "center_uv": [
+        0.96,
+        0.1
+      ],
+      "id": 0,
+      "nearest_camera_distance_m": 0.279306,
+      "nominal_width_uv": 0.86,
+      "object": "Money burst bill 00 upper_reverse",
+      "paper_profile": "flat",
+      "parent_track": "upper_reverse"
+    },
+    {
+      "bounds_uv": [
+        0.53475,
+        0.33183,
+        1.05536,
+        0.64847
+      ],
+      "center_uv": [
+        0.79667,
+        0.46
+      ],
+      "id": 1,
+      "nearest_camera_distance_m": 0.218585,
+      "nominal_width_uv": 0.71,
+      "object": "Money burst bill 01 upper_right_curl",
+      "paper_profile": "end_fold",
+      "parent_track": "upper_right_curl"
+    },
+    {
+      "bounds_uv": [
+        0.51335,
+        0.13441,
+        0.57058,
+        0.31853
+      ],
+      "center_uv": [
+        0.54,
+        0.23
+      ],
+      "id": 3,
+      "nearest_camera_distance_m": 0.30712,
+      "nominal_width_uv": 0.28,
+      "object": "Money burst bill 03 upright_fold",
+      "paper_profile": "flat",
+      "parent_track": "upright_fold"
+    },
+    {
+      "bounds_uv": [
+        -0.28371,
+        0.04994,
+        0.44052,
+        0.22055
+      ],
+      "center_uv": [
+        0.11333,
+        0.13833
+      ],
+      "id": 4,
+      "nearest_camera_distance_m": 0.260181,
+      "nominal_width_uv": 0.65333,
+      "object": "Money burst bill 04 left_diagonal_tail",
+      "paper_profile": "flat",
+      "parent_track": "left_diagonal_tail"
+    },
+    {
+      "bounds_uv": [
+        0.99044,
+        0.48165,
+        1.2731,
+        0.79784
+      ],
+      "center_uv": [
+        1.135,
+        0.645
+      ],
+      "id": 5,
+      "nearest_camera_distance_m": 0.299418,
+      "nominal_width_uv": 0.605,
+      "object": "Money burst bill 05 right_edge_back",
+      "paper_profile": "end_fold",
+      "parent_track": "right_edge_back"
+    },
+    {
+      "bounds_uv": [
+        -0.24734,
+        0.94233,
+        0.3625,
+        1.42107
+      ],
+      "center_uv": [
+        0.09333,
+        1.145
+      ],
+      "id": 6,
+      "nearest_camera_distance_m": 0.281876,
+      "nominal_width_uv": 0.57833,
+      "object": "Money burst bill 06 lower_left_white_curl",
+      "paper_profile": "soft_curve",
+      "parent_track": "lower_left_white_curl"
+    },
+    {
+      "bounds_uv": [
+        0.68798,
+        0.71655,
+        1.27905,
+        0.99813
+      ],
+      "center_uv": [
+        0.98,
+        0.84
+      ],
+      "id": 7,
+      "nearest_camera_distance_m": 0.317367,
+      "nominal_width_uv": 0.65,
+      "object": "Money burst bill 07 lower_right_upright",
+      "paper_profile": "crease",
+      "parent_track": "lower_right_upright"
+    },
+    {
+      "bounds_uv": [
+        0.71912,
+        0.84391,
+        1.2165,
+        1.325
+      ],
+      "center_uv": [
+        0.90333,
+        1.04333
+      ],
+      "id": 8,
+      "nearest_camera_distance_m": 0.289125,
+      "nominal_width_uv": 0.60167,
+      "object": "Money burst bill 08 lower_right_horizontal",
+      "paper_profile": "flat",
+      "parent_track": "lower_right_horizontal"
+    },
+    {
+      "bounds_uv": [
+        0.50149,
+        0.59759,
+        0.83317,
+        0.71626
+      ],
+      "center_uv": [
+        0.65796,
+        0.66053
+      ],
+      "id": 9,
+      "nearest_camera_distance_m": 0.138482,
+      "nominal_width_uv": 0.31671,
+      "object": "Money burst bill 09 lower_center_diagonal",
+      "paper_profile": "flat",
+      "parent_track": "lower_center_diagonal"
+    },
+    {
+      "bounds_uv": [
+        0.35562,
+        0.31689,
+        0.60747,
+        0.5139
+      ],
+      "center_uv": [
+        0.49738,
+        0.42651
+      ],
+      "id": 10,
+      "nearest_camera_distance_m": 0.120361,
+      "nominal_width_uv": 0.39291,
+      "object": "Money burst bill 10 middle_downward",
+      "paper_profile": "flat",
+      "parent_track": "middle_downward"
+    },
+    {
+      "bounds_uv": [
+        0.02158,
+        0.19752,
+        0.65397,
+        0.47702
+      ],
+      "center_uv": [
+        0.35,
+        0.34
+      ],
+      "id": 12,
+      "nearest_camera_distance_m": 0.248561,
+      "nominal_width_uv": 0.69,
+      "object": "Money burst bill 12 upper_left_dark",
+      "paper_profile": "crease",
+      "parent_track": "upper_left_dark"
+    },
+    {
+      "bounds_uv": [
+        0.5554,
+        -0.15685,
+        0.74197,
+        0.2739
+      ],
+      "center_uv": [
+        0.61667,
+        0.11167
+      ],
+      "id": 13,
+      "nearest_camera_distance_m": 0.22262,
+      "nominal_width_uv": 0.655,
+      "object": "Money burst bill 13 late_narrow_tail",
+      "paper_profile": "flat",
+      "parent_track": "late_narrow_tail"
+    },
+    {
+      "bounds_uv": [
+        0.69612,
+        -0.01636,
+        1.24738,
+        0.08267
+      ],
+      "center_uv": [
+        0.95448,
+        0.03073
+      ],
+      "id": 14,
+      "nearest_camera_distance_m": 0.262065,
+      "nominal_width_uv": 0.52978,
+      "object": "Money burst bill 14 support_00_upper_reverse",
+      "paper_profile": "end_fold",
+      "parent_track": "upper_reverse"
+    },
+    {
+      "bounds_uv": [
+        0.76738,
+        0.45338,
+        0.92686,
+        0.55631
+      ],
+      "center_uv": [
+        0.82884,
+        0.50772
+      ],
+      "id": 15,
+      "nearest_camera_distance_m": 0.285034,
+      "nominal_width_uv": 0.3701,
+      "object": "Money burst bill 15 support_01_upper_right_curl",
+      "paper_profile": "flat",
+      "parent_track": "upper_right_curl"
+    },
+    {
+      "bounds_uv": [
+        0.51236,
+        0.259,
+        0.69788,
+        0.30426
+      ],
+      "center_uv": [
+        0.59823,
+        0.28818
+      ],
+      "id": 17,
+      "nearest_camera_distance_m": 0.346778,
+      "nominal_width_uv": 0.19514,
+      "object": "Money burst bill 17 support_03_upright_fold",
+      "paper_profile": "end_fold",
+      "parent_track": "upright_fold"
+    },
+    {
+      "bounds_uv": [
+        0.0455,
+        0.10331,
+        0.32373,
+        0.2742
+      ],
+      "center_uv": [
+        0.16975,
+        0.19327
+      ],
+      "id": 18,
+      "nearest_camera_distance_m": 0.310963,
+      "nominal_width_uv": 0.40282,
+      "object": "Money burst bill 18 support_04_left_diagonal_tail",
+      "paper_profile": "flat",
+      "parent_track": "left_diagonal_tail"
+    },
+    {
+      "bounds_uv": [
+        0.71244,
+        0.79511,
+        1.14865,
+        0.92754
+      ],
+      "center_uv": [
+        0.93308,
+        0.87095
+      ],
+      "id": 21,
+      "nearest_camera_distance_m": 0.377487,
+      "nominal_width_uv": 0.4245,
+      "object": "Money burst bill 21 support_07_lower_right_upright",
+      "paper_profile": "flat",
+      "parent_track": "lower_right_upright"
+    },
+    {
+      "bounds_uv": [
+        0.74574,
+        0.97984,
+        1.10702,
+        1.14291
+      ],
+      "center_uv": [
+        0.9166,
+        1.04331
+      ],
+      "id": 22,
+      "nearest_camera_distance_m": 0.264255,
+      "nominal_width_uv": 0.32888,
+      "object": "Money burst bill 22 support_08_lower_right_horizontal",
+      "paper_profile": "crease",
+      "parent_track": "lower_right_horizontal"
+    },
+    {
+      "bounds_uv": [
+        0.56947,
+        0.25468,
+        0.78366,
+        0.41861
+      ],
+      "center_uv": [
+        0.68412,
+        0.3315
+      ],
+      "id": 24,
+      "nearest_camera_distance_m": 0.261376,
+      "nominal_width_uv": 0.39977,
+      "object": "Money burst bill 24 support_10_middle_downward",
+      "paper_profile": "flat",
+      "parent_track": "middle_downward"
+    },
+    {
+      "bounds_uv": [
+        0.13426,
+        0.324,
+        0.41218,
+        0.46804
+      ],
+      "center_uv": [
+        0.27441,
+        0.37586
+      ],
+      "id": 26,
+      "nearest_camera_distance_m": 0.308798,
+      "nominal_width_uv": 0.37135,
+      "object": "Money burst bill 26 support_12_upper_left_dark",
+      "paper_profile": "end_fold",
+      "parent_track": "upper_left_dark"
+    },
+    {
+      "bounds_uv": [
+        0.39592,
+        0.04398,
+        0.61928,
+        0.14189
+      ],
+      "center_uv": [
+        0.51798,
+        0.09803
+      ],
+      "id": 27,
+      "nearest_camera_distance_m": 0.31487,
+      "nominal_width_uv": 0.29851,
+      "object": "Money burst bill 27 support_13_late_narrow_tail",
+      "paper_profile": "flat",
+      "parent_track": "late_narrow_tail"
+    },
+    {
+      "bounds_uv": [
+        0.7635,
+        0.07058,
+        1.1662,
+        0.17141
+      ],
+      "center_uv": [
+        0.95056,
+        0.12863
+      ],
+      "id": 28,
+      "nearest_camera_distance_m": 0.316548,
+      "nominal_width_uv": 0.41551,
+      "object": "Money burst bill 28 support_14_upper_reverse",
+      "paper_profile": "crease",
+      "parent_track": "upper_reverse"
+    },
+    {
+      "bounds_uv": [
+        0.77864,
+        0.34669,
+        0.99351,
+        0.4952
+      ],
+      "center_uv": [
+        0.87394,
+        0.41295
+      ],
+      "id": 29,
+      "nearest_camera_distance_m": 0.322763,
+      "nominal_width_uv": 0.3947,
+      "object": "Money burst bill 29 support_15_upper_right_curl",
+      "paper_profile": "end_fold",
+      "parent_track": "upper_right_curl"
+    },
+    {
+      "bounds_uv": [
+        0.77848,
+        0.35274,
+        1.16092,
+        0.58615
+      ],
+      "center_uv": [
+        0.96406,
+        0.46402
+      ],
+      "id": 30,
+      "nearest_camera_distance_m": 0.345448,
+      "nominal_width_uv": 0.46697,
+      "object": "Money burst bill 30 support_16_upper_middle_wave",
+      "paper_profile": "flat",
+      "parent_track": "upper_middle_wave"
+    },
+    {
+      "bounds_uv": [
+        0.58108,
+        0.17824,
+        0.74545,
+        0.22087
+      ],
+      "center_uv": [
+        0.66426,
+        0.1929
+      ],
+      "id": 31,
+      "nearest_camera_distance_m": 0.38737,
+      "nominal_width_uv": 0.15915,
+      "object": "Money burst bill 31 support_17_upright_fold",
+      "paper_profile": "crease",
+      "parent_track": "upright_fold"
+    },
+    {
+      "bounds_uv": [
+        -0.07528,
+        0.08529,
+        0.28818,
+        0.25865
+      ],
+      "center_uv": [
+        0.13838,
+        0.17461
+      ],
+      "id": 32,
+      "nearest_camera_distance_m": 0.337141,
+      "nominal_width_uv": 0.39831,
+      "object": "Money burst bill 32 support_18_left_diagonal_tail",
+      "paper_profile": "end_fold",
+      "parent_track": "left_diagonal_tail"
+    },
+    {
+      "bounds_uv": [
+        0.7111,
+        0.89087,
+        1.09207,
+        1.12022
+      ],
+      "center_uv": [
+        0.89477,
+        0.99605
+      ],
+      "id": 34,
+      "nearest_camera_distance_m": 0.278319,
+      "nominal_width_uv": 0.36779,
+      "object": "Money burst bill 34 support_20_lower_right_horizontal",
+      "paper_profile": "crease",
+      "parent_track": "lower_right_horizontal"
+    },
+    {
+      "bounds_uv": [
+        0.63862,
+        0.33963,
+        0.77677,
+        0.43483
+      ],
+      "center_uv": [
+        0.70714,
+        0.38449
+      ],
+      "id": 35,
+      "nearest_camera_distance_m": 0.282897,
+      "nominal_width_uv": 0.25823,
+      "object": "Money burst bill 35 support_21_middle_downward",
+      "paper_profile": "end_fold",
+      "parent_track": "middle_downward"
+    },
+    {
+      "bounds_uv": [
+        0.2628,
+        0.24997,
+        0.46365,
+        0.47389
+      ],
+      "center_uv": [
+        0.35842,
+        0.36082
+      ],
+      "id": 36,
+      "nearest_camera_distance_m": 0.309457,
+      "nominal_width_uv": 0.38761,
+      "object": "Money burst bill 36 support_22_upper_left_dark",
+      "paper_profile": "flat",
+      "parent_track": "upper_left_dark"
+    },
+    {
+      "bounds_uv": [
+        0.61887,
+        -0.00689,
+        0.79927,
+        0.10814
+      ],
+      "center_uv": [
+        0.72518,
+        0.05154
+      ],
+      "id": 37,
+      "nearest_camera_distance_m": 0.309986,
+      "nominal_width_uv": 0.28964,
+      "object": "Money burst bill 37 support_23_late_narrow_tail",
+      "paper_profile": "crease",
+      "parent_track": "late_narrow_tail"
+    }
+  ],
+  "empty_source_visible_paper_region": {
+    "source1080_roi_xyxy": [
+      30,
+      1140,
+      490,
+      1360
+    ],
+    "native720_roi_xyxy": [
+      20,
+      760,
+      327,
+      907
+    ],
+    "source_visible_paper_observed_privately": true,
+    "native_projected_note_bounds_intersecting": [],
+    "native_note_mask_nonzero_pixels": 0,
+    "native_display_FX_alpha_max_UINT8": 0,
+    "linear_alpha_quantization_limit_from_actual_conversion": 0.0019608916020861233,
+    "white_equation_cannot_delete_native_opaque_paper": true,
+    "cause": "No authored native paper projects into this region; gap precedes finishing"
+  },
+  "native_lower_half_note_coverage_mean": 0.21546038432734205,
+  "native_lower_half_nonzero_mask_fraction": 0.22052734375,
+  "private_evidence_board": "evidence/r13j/PRIVATE_F393_LOWER_SOURCE_NATIVE_MASK.jpg",
+  "C_to_J_selected_notes": {
+    "id9": {
+      "C_bounds_uv": [
+        0.48835,
+        0.92133,
+        0.84976,
+        1.38429
+      ],
+      "J_bounds_uv": [
+        0.50149,
+        0.59759,
+        0.83317,
+        0.71626
+      ],
+      "effect": "Existing sheet moved from bottom edge to lower central region; preserve as a scoped hypothesis pending precise corner/angle review"
+    },
+    "id10": {
+      "C_bounds_uv": [
+        0.36307,
+        0.30515,
+        0.93498,
+        0.46278
+      ],
+      "J_bounds_uv": [
+        0.35562,
+        0.31689,
+        0.60747,
+        0.5139
+      ]
+    }
+  },
+  "limitations": [
+    "Source count cannot be inferred from30native/38configured; source occlusion/offscreen identities remain unknown",
+    "Semantic track names are not proof of source identity",
+    "Source main actors are absent by current environment stage",
+    "No assertion that all8 currently culled native sheets should return to frame"
+  ],
+  "next_method": "Track independently visible source paper borders and engraving orientation across held393/394 and neighboring390/392/395; refit selected existing trajectories before any population-count change",
+  "source_code_changed": false,
+  "random_new_notes_added": false,
+  "native_motion_pass": false,
+  "visual_pass": false
+}

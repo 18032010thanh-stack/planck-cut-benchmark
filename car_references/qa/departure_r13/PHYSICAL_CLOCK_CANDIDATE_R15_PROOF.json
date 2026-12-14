@@ -1,0 +1,347 @@
+{
+  "schema": "R15_SHARED_PHYSICAL_CLOCK_IMPLEMENTED_CANDIDATE_PROOF_01",
+  "status": "PURE_CANDIDATE_PASS_NATIVE_AND_VISUAL_PENDING",
+  "clock_contract": {
+    "schema": "V01_R15_COMMON_PHYSICAL_CLOCK_CANDIDATE_01",
+    "physical_seconds_per_output_second": 2.5,
+    "ratio": [
+      5,
+      2
+    ],
+    "output_fps": 24.0,
+    "output_origin_frame": 500.0,
+    "physical_origin_seconds": 0.0,
+    "output_scope_frames": [
+      500.0,
+      533.0
+    ],
+    "physical_scope_seconds": [
+      -0.55,
+      3.4375
+    ],
+    "physical_map": "tau=2.5*(output_frame-500)/24",
+    "negative_tau_scope": "Inferred latent S23 world history, not observed S22 chronology",
+    "source_editor_clock_recovered": false,
+    "S22_physical_continuity_proven": false,
+    "source_output_video_or_audio_retimed": false
+  },
+  "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+  "contact_contract_sha256": "572729f6e5f8cf76948ba7d5f70ccf49605128fa2cac3b902bdb44af1be6eddd",
+  "smoke_recipe_contract_sha256": "008e9c75f642071637ca4825d70148b53aa39518d5459687ca51b303fa8f865a",
+  "candidate_files": {
+    "departure_physical_clock_r15.py": "7f813dd4b62f9dd963dbf025236917c989f543ebb8c4cd39d760a834f7af2ad4",
+    "departure_physical_smoke_r15.py": "c205fe1dfdb3376682e56ec7a190cbbdc3caaa029fee07e48a9f720480c85adf"
+  },
+  "audit_script_sha256": "dc7768d3dcb5f00c1582a2799fcafc105f14c0299e43c86e42dd4ba87bd0c635",
+  "frozen_R15_result_sha256": "695d1e2e7068a60fb037303280b67650587a7e47baca8420915adfa9f1b0f910",
+  "old_ordinary_modules_sha256": {
+    "departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+    "departure_smoke_vdb.py": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+    "departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+    "departure_trajectory_r13.py": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf"
+  },
+  "checks": {
+    "unchanged_spatial_and_wheel_samples": true,
+    "physical_differential_checks": true,
+    "latent_launch_from_rest_without_reverse": true,
+    "latent_launch_peak_acceleration_below7_m_s2": true,
+    "conditional_footprints_separated": true,
+    "unchanged_scalar_eddy_recipe": true,
+    "immutable_births_across_frames": true,
+    "physical_deposit_ages": true,
+    "analytic_and_baked_fields_match": true,
+    "negative_contract_checks": true,
+    "frozen_R15_files_preserved": true
+  },
+  "output_spatial_invariance_max_errors": {
+    "ego_position_m": 0.0,
+    "ego_yaw_rad": 0.0,
+    "camera_location_m": 0.0,
+    "camera_target_m": 0.0,
+    "traffic_position_m": 7.160723346098895e-15,
+    "wheel_distance_m": 1.4210854715202004e-14
+  },
+  "physical_derivative_max_errors": {
+    "hero_velocity_m_s": 5.9798472828427105e-09,
+    "hero_acceleration_m_s2": 2.5633422304038608e-09,
+    "camera_velocity_m_s": 1.3868760449652767e-10,
+    "camera_target_velocity_m_s": 1.676244831502917e-10,
+    "traffic_velocity_m_s": 2.581749374405924e-10,
+    "wheel_tangent_velocity_m_s": 6.598691662529355e-10
+  },
+  "visible_physical_metrics": {
+    "screen_elapsed500_533_s": 1.375,
+    "physical_elapsed500_533_s": 3.4375,
+    "hero_speed_range_m_s": [
+      2.63574349662159,
+      13.63000407762899
+    ],
+    "exact_cubic_peak_acceleration_m_s2": 9.956045340356194,
+    "exact_cubic_peak_abs_yaw_acceleration_rad_s2": 5.540644994329681,
+    "van_speed_m_s": 6.535252698214572,
+    "yaris_speed_m_s": 9.044855670543972,
+    "camera_speed_m_s": 0.3214635729648236,
+    "ordinary_road_physics_pass": false
+  },
+  "inferred_latent_preroll": {
+    "duration_physical_s": 0.55,
+    "sampler_start_coordinate_not_source_S22_frame": 494.72,
+    "method": "Cubic physical velocity Hermite with v/a zero at rest and frozen R15 v/a at500; analytic quartic position; same construction for yaw rate",
+    "start_location_m": [
+      -0.5991892440081773,
+      -0.09790285034681123,
+      0.0
+    ],
+    "start_yaw_rad": -0.022801971178832155,
+    "start_speed_m_s": 0.0,
+    "start_acceleration_m_s2": 0.0,
+    "end_state": {
+      "schema": "V01_R15_COMMON_PHYSICAL_CLOCK_CANDIDATE_01",
+      "physical_time_seconds": 0.0,
+      "output_frame_zero_based": 500.0,
+      "history_sampler_coordinate": 500.0,
+      "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+      "source_pose_sha256": "f35ce07f42472812fbb5bb3c5521b76f0a13871b14094727daebe355dfdfca57",
+      "location": [
+        -0.3391181894328405,
+        -0.72,
+        0.0
+      ],
+      "yaw": -0.030475164310763598,
+      "velocity_world_m_per_s": [
+        0.8443939044283839,
+        -2.496826528645351,
+        0.0
+      ],
+      "acceleration_world_m_per_s2": [
+        -1.1052984141830557,
+        -2.5598735493930365,
+        0.0
+      ],
+      "speed_m_per_s": 2.63574349662159,
+      "acceleration_m_per_s2": 2.78830363720985,
+      "yaw_rate_rad_per_s": -0.18071057130875773,
+      "yaw_acceleration_rad_per_s2": -1.666996918134622,
+      "inferred_latent_S23_history": false,
+      "S22_physical_continuity_proven": false,
+      "ordinary_road_physics_pass": false,
+      "wheel_no_slip_pass": false,
+      "motion_pass": false,
+      "visual_pass": false
+    },
+    "peak_sampled_acceleration_m_s2": 6.728566933795198,
+    "peak_sampled_speed_m_s": 2.63574349662159,
+    "minimum_body_forward_velocity_m_s": 0.0,
+    "yaw_rate_range_rad_s": [
+      -0.18071057130875773,
+      0.02526680951743475
+    ],
+    "peak_abs_yaw_acceleration_rad_s2": 1.666996918134622,
+    "front_steer_max_abs_rad": 0.5883387126732201,
+    "front_steer_max_sampled_rate_rad_s": 1.4169170826802653,
+    "C2_match_at500_algebraic": true,
+    "same_world_clock_for_all_four_actors": true,
+    "S22_physical_continuity_claimed": false,
+    "seed_emission_is_authored_not_a_calibrated_slip_power_or_thermal_model": true
+  },
+  "conditional_footprints": {
+    "source": "Frozen R15 full-height licensed-asset convex hulls; same metric scale",
+    "minimum": {
+      "physical_time_s": 2.6041666666666665,
+      "sampler_coordinate": 525.0,
+      "gaps_m": {
+        "ego_van": 21.669507165498125,
+        "ego_yaris": 3.084964028776535,
+        "van_yaris": 20.268298855309585
+      }
+    },
+    "sample_count": 233,
+    "minimum_latent_gap_m": 13.050922279071791,
+    "world_road_support_or_source_registration_proven": false
+  },
+  "scalar_recipe_parity_max_error": 0.0,
+  "actual_numeric_field_bakes": [
+    {
+      "schema": "V01_R15_PHYSICAL_CLOCK_FINITE_EDDIES_CANDIDATE_01",
+      "frame_zero_based": 500.0,
+      "physical_time_seconds": 0.0,
+      "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+      "history_sha256": "30e0e79dedf611f15835fe1c021ea59ac5046476276eb93b7a97bde7bbf978af",
+      "eddy_sha256": "0f0a2f385aeb5ceea285657ad8be6a2857908dad374283ce42db5ace05919093",
+      "field_xyz_sha256": "79508eee48b13c960d16cd2c9d0e054ed09a1551ad6229f1643fb54d7e1d39cc",
+      "shape_xyz": [
+        103,
+        47,
+        21
+      ],
+      "grid_origin_world_m": [
+        -2.6,
+        0.0,
+        0.0
+      ],
+      "voxel_size_m": 0.04,
+      "axis_order": "array[i,j,k] maps to VDB(i,j,k) and world XYZ",
+      "density_gain": 3.2,
+      "clear_below_per_m": 0.0001,
+      "active_voxels": 19861,
+      "dense_voxels": 101661,
+      "peak_density_per_m": 2.0510506629943848,
+      "density_volume_integral_m2": 0.7831693883486145,
+      "retained_eddy_count": 3,
+      "bake_seconds": 0.02342212199800997,
+      "physical_history_was_computed": true,
+      "source_pixels_or_camera_mask_used": false,
+      "no_native_VDB_or_render_executed": true,
+      "native_pass": false,
+      "visual_pass": false,
+      "analytic_vs_baked_sample_max_error": 7.997249951152696e-08,
+      "selected_ages_s": {
+        "tire_0_release_00": 0.55,
+        "tire_0_release_01": 0.0,
+        "tire_1_release_00": 0.55
+      }
+    },
+    {
+      "schema": "V01_R15_PHYSICAL_CLOCK_FINITE_EDDIES_CANDIDATE_01",
+      "frame_zero_based": 515.0,
+      "physical_time_seconds": 1.5625,
+      "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+      "history_sha256": "8523f80f88cdd31b35342bf36c130f89877e271e03dac381c661746dcc9b83db",
+      "eddy_sha256": "e9991d1824741c653a26a68745728de25f327b0e2a517958bc851c08837320bb",
+      "field_xyz_sha256": "fbd1c4ec1465b366814a07843e60d70ca1664a0a9b59bb07410aed1afc5de3c9",
+      "shape_xyz": [
+        165,
+        343,
+        28
+      ],
+      "grid_origin_world_m": [
+        -3.52,
+        -11.52,
+        0.0
+      ],
+      "voxel_size_m": 0.04,
+      "axis_order": "array[i,j,k] maps to VDB(i,j,k) and world XYZ",
+      "density_gain": 3.2,
+      "clear_below_per_m": 0.0001,
+      "active_voxels": 247965,
+      "dense_voxels": 1584660,
+      "peak_density_per_m": 2.8987302780151367,
+      "density_volume_integral_m2": 5.037505703428137,
+      "retained_eddy_count": 21,
+      "bake_seconds": 0.5382328980012971,
+      "physical_history_was_computed": true,
+      "source_pixels_or_camera_mask_used": false,
+      "no_native_VDB_or_render_executed": true,
+      "native_pass": false,
+      "visual_pass": false,
+      "analytic_vs_baked_sample_max_error": 8.527638573063712e-08,
+      "selected_ages_s": {
+        "tire_0_release_00": 2.1125,
+        "tire_0_release_01": 1.5625,
+        "tire_0_release_02": 1.390625,
+        "tire_0_release_03": 1.21875
+      }
+    },
+    {
+      "schema": "V01_R15_PHYSICAL_CLOCK_FINITE_EDDIES_CANDIDATE_01",
+      "frame_zero_based": 530.0,
+      "physical_time_seconds": 3.125,
+      "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+      "history_sha256": "9a4ba33fcdfaf0d6cb1c1e23672a3bf1fe20f9ea5275ed30c542b60568247fd5",
+      "eddy_sha256": "bec5ae9b01d4b28b9a169665d1bcffa947ccf541532f4e8d01906c907481a435",
+      "field_xyz_sha256": "4d669a0aff67668a7e8bf46cb6840190062e4da4c89a0ffb716900110cbc811f",
+      "shape_xyz": [
+        318,
+        600,
+        29
+      ],
+      "grid_origin_world_m": [
+        -9.88,
+        -27.400000000000002,
+        0.0
+      ],
+      "voxel_size_m": 0.04,
+      "axis_order": "array[i,j,k] maps to VDB(i,j,k) and world XYZ",
+      "density_gain": 3.2,
+      "clear_below_per_m": 0.0001,
+      "active_voxels": 507535,
+      "dense_voxels": 5533200,
+      "peak_density_per_m": 2.953298568725586,
+      "density_volume_integral_m2": 6.484618967035892,
+      "retained_eddy_count": 25,
+      "bake_seconds": 0.5432003659989277,
+      "physical_history_was_computed": true,
+      "source_pixels_or_camera_mask_used": false,
+      "no_native_VDB_or_render_executed": true,
+      "native_pass": false,
+      "visual_pass": false,
+      "analytic_vs_baked_sample_max_error": 4.698199340680276e-08,
+      "selected_ages_s": {
+        "tire_0_release_07": 2.09375,
+        "tire_0_release_08": 1.9218750000000002,
+        "tire_0_release_09": 1.75,
+        "tire_0_release_10": 1.578125
+      }
+    }
+  ],
+  "QA_post500_only_frame515_bake": {
+    "schema": "V01_R15_PHYSICAL_CLOCK_FINITE_EDDIES_CANDIDATE_01",
+    "frame_zero_based": 515.0,
+    "physical_time_seconds": 1.5625,
+    "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+    "history_sha256": "46a0aeb9d49e91625122a4608c95ad38d4fa43f2f17c68ad774e11d21b49ab4b",
+    "eddy_sha256": "4a2b80da07f2efa3fbbbae29118fcf69e735dbd0193b9da3cde3bb72ca65f402",
+    "field_xyz_sha256": "c81d564796cff90cca1f8d1f44bf2ece7f71e46c2e853a1335becd2eaca64339",
+    "shape_xyz": [
+      158,
+      332,
+      26
+    ],
+    "grid_origin_world_m": [
+      -3.24,
+      -11.52,
+      0.0
+    ],
+    "voxel_size_m": 0.04,
+    "axis_order": "array[i,j,k] maps to VDB(i,j,k) and world XYZ",
+    "density_gain": 3.2,
+    "clear_below_per_m": 0.0001,
+    "active_voxels": 205173,
+    "dense_voxels": 1363856,
+    "peak_density_per_m": 2.8987302780151367,
+    "density_volume_integral_m2": 4.976420258717361,
+    "retained_eddy_count": 19,
+    "bake_seconds": 0.16848635399946943,
+    "physical_history_was_computed": true,
+    "source_pixels_or_camera_mask_used": false,
+    "no_native_VDB_or_render_executed": true,
+    "native_pass": false,
+    "visual_pass": false
+  },
+  "negative_contract_checks": {
+    "actual_output_frame499_not_mislabelled_as_S23": true,
+    "latent_before_declared_rest_scope": true,
+    "screen_age_disguised_as_physical_time": true,
+    "one_old_clock_birth_age": true,
+    "eddy_geometry_detached_from_clock_bound_history": true,
+    "grid_domain_mutation": true,
+    "post500_only_F500_empty_control_keeps_guard": true
+  },
+  "deposit_age_max_error_s": 0.0,
+  "existing_S22_van_conflict_is_not_resolved": {
+    "conditional_position_disagreement_m": 18.028284839287853,
+    "same_constant_path_cross_track_component_m": 4.29054066633096,
+    "basis": "Old camera-dependent S22 van pose versus R15 extrapolation; neither is independent measured world truth",
+    "timegap_or_identity_switch_installed": false
+  },
+  "source_editor_clock_recovered": false,
+  "source_output_fps_changed": false,
+  "source_audio_changed": false,
+  "ordinary_path_hooks_added": false,
+  "native_VDB_conversion_or_Blender_run": false,
+  "optimizer_calls": 0,
+  "motion_pass": false,
+  "ordinary_road_physics_pass": false,
+  "visual_pass": false,
+  "required_next_evidence": "R15 replacement static shape review first; then a separately gated native clock/contact/VDB/reopen diagnostic and contiguous exact24fps comparison"
+}

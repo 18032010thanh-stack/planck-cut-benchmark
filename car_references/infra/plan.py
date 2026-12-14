@@ -81,8 +81,8 @@ def validate_request(request: dict) -> dict:
                 or request.get("s23_pose_diagnostic_frames")
                 or request.get("audit_mode")
                 or request.get("native_shot_overrides")
-                or request.get("component_probe_frames")):
-            raise ValueError("R15 joint diagnostics require their four explicit static canaries without legacy pose, motion, audit or component-probe substitution")
+                or set(joint).intersection(request.get("component_probe_frames", []))):
+            raise ValueError("R15 joint diagnostics require their explicit static canaries without legacy pose, motion, audit or same-frame component-probe substitution")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

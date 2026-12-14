@@ -1,0 +1,1299 @@
+{
+  "schema": "V01_R13_FRONT_WIDEBODY_READONLY_EXACT_SOURCE_PROJECTION",
+  "status": "DIAGNOSTIC_ONLY_NO_CANDIDATE_OR_ACCEPTANCE",
+  "locked_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "author": "Marcio Meireles / MMC Works",
+  "license": "CC-BY-4.0",
+  "front_fender_width_m": 1.7502724528312683,
+  "outer_halo_centre_car_x_span_m": 1.1746052009999999,
+  "parallel_headon_width_ratio": 1.490094247276595,
+  "parallel_ratio_limit": "Diagnostic under a head-on, zero-roll parallel projection; not a universal perspective-camera bound.",
+  "front_track_offset_inferred_m": null,
+  "camera_fitted": false,
+  "source_geometry_changed": false,
+  "local_Blender_executed": false,
+  "native_quality_pass": false,
+  "motion_pass": false,
+  "rows": [
+    {
+      "frame_zero_based": 141,
+      "timestamp_seconds": 5.875,
+      "source": {
+        "plan_id": "230f09c9171e3cc8e7fc10b93d4db8566c75be86fa52c1d2023fb4961c50c9d5",
+        "git_sha": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49186658948",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_sha256": "5d2ed828999f67b3048662777931608d5b0a9e33c6f8e41ce25ded4d26c34c35",
+      "png_sha256": "2d8bff6b2067985ddd219a8c06e00d163caedac51dca3367ad9a646d17caa037",
+      "is_phone_auxiliary_capture": true,
+      "camera": {
+        "name": "V01 S07 SAME FRAME LISTING CAMERA",
+        "matrix_world": [
+          0.9178373,
+          0.0054081,
+          0.3969198,
+          3.2339303,
+          0.396938,
+          -0.0027894,
+          -0.9178411,
+          -8.75,
+          -0.0038566,
+          0.9999814,
+          -0.0047069,
+          0.7251303,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 52.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "parts": {
+        "front_fender_positive_x": {
+          "source_body_component_id": 9,
+          "source_vertex_count": 285,
+          "source_face_count": 402,
+          "car_bounds_m": [
+            0.6695480942726135,
+            -1.9470851421356201,
+            0.28262555599212646,
+            0.8749131560325623,
+            -0.7618260383605957,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            672.4227514090816,
+            918.5096623653191,
+            866.3290771947187,
+            1125.3076093238153
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "front_fender_negative_x": {
+          "source_body_component_id": 10,
+          "source_vertex_count": 307,
+          "source_face_count": 428,
+          "car_bounds_m": [
+            -0.875359296798706,
+            -1.9470851421356201,
+            0.2829499840736389,
+            -0.6695479154586792,
+            -0.7611867189407349,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            198.2692442837104,
+            923.8849304028986,
+            385.7387856500002,
+            1115.7419957012578
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "hood": {
+          "source_body_component_id": 7,
+          "source_vertex_count": 531,
+          "source_face_count": 693,
+          "car_bounds_m": [
+            -0.742325484752655,
+            -2.1670169830322266,
+            0.5229085087776184,
+            0.742274284362793,
+            -0.865185558795929,
+            0.9465367794036865
+          ],
+          "projected_vertex_bounds_pixels": [
+            226.0548518904855,
+            898.9803133017139,
+            823.2970341556402,
+            1050.319069666966
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "roof": {
+          "source_body_component_id": 14,
+          "source_vertex_count": 145,
+          "source_face_count": 176,
+          "car_bounds_m": [
+            -0.5082231163978577,
+            -0.2604838013648987,
+            1.2787634134292603,
+            0.5081537961959839,
+            1.1004277467727661,
+            1.3661346435546875
+          ],
+          "projected_vertex_bounds_pixels": [
+            524.0930556428115,
+            783.9231259042745,
+            921.3336726298592,
+            826.1178680697142
+          ],
+          "bounds_are_not_visibility_masks": true
+        }
+      },
+      "main_phone_framing_camera_not_used_for_projection": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9178374,
+          0.0054081,
+          0.3969198,
+          3.2339303,
+          0.3969379,
+          -0.0027894,
+          -0.9178412,
+          -8.75,
+          -0.0038566,
+          0.9999815,
+          -0.0047069,
+          0.7251303,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 52.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "main_vs_capture_matrix_max_absolute_difference": 1.0000000005838672e-07,
+      "front_tires": {
+        "front_left": {
+          "source_vertices": 1371,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.7402719259262085
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              -1.4547739028930664
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.3208164572715759
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            675.7225194394423,
+            1002.4855853713785,
+            834.1860365311686,
+            1235.6046957039423
+          ],
+          "cap_centre_pixels": [
+            794.9494453247044,
+            1118.7814771106791
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.31103505625646205,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        },
+        "front_right": {
+          "source_vertices": 1431,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.7258506417274475
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              -1.4835588932037354
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.3220483660697937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            199.55146301744276,
+            1001.8547419902449,
+            375.0948503340742,
+            1219.245750562472
+          ],
+          "cap_centre_pixels": [
+            257.7638041601977,
+            1109.1557129217151
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.48739888910820284,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        }
+      },
+      "actual_source_optic_centres_pixels": [
+        [
+          648.5727777115296,
+          1007.8209944009791
+        ],
+        [
+          258.6657864532207,
+          1007.1823168748716
+        ],
+        [
+          644.461195507422,
+          1120.7984667419933
+        ],
+        [
+          218.67354540994313,
+          1113.3706945420288
+        ]
+      ],
+      "outer_halo_centre_horizontal_span_pixels": 389.90699125830895,
+      "front_fender_union_vertex_bounds": [
+        198.2692442837104,
+        918.5096623653191,
+        866.3290771947187,
+        1125.3076093238153
+      ],
+      "front_fender_width_over_outer_halo_horizontal_span": 1.7133825447834203
+    },
+    {
+      "frame_zero_based": 156,
+      "timestamp_seconds": 6.5,
+      "source": {
+        "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+        "git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49226258338",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_sha256": "a5f7f323daec68ae21d92134c9888dd2c8d192f90597904e71beb5f4277a81a4",
+      "png_sha256": "395e5423cc3682d1cced949890ac6d1034c729e23bc98dafefc109d20bd65328",
+      "is_phone_auxiliary_capture": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.8918415,
+          0.0462609,
+          0.4499764,
+          1.740796,
+          0.4450123,
+          0.0886952,
+          -0.8911214,
+          -2.6229582,
+          -0.0811349,
+          0.9949841,
+          0.0585154,
+          1.0915817,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 21.5009098,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          -0.41190219104193826,
+          2.3960735335299557,
+          0.0
+        ],
+        "yaw_radians": 0.06776185669154614,
+        "wheel_spin_radians": 17.33471200048659,
+        "steer_radians": 0.04197434167370638,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "parts": {
+        "front_fender_positive_x": {
+          "source_body_component_id": 9,
+          "source_vertex_count": 285,
+          "source_face_count": 402,
+          "car_bounds_m": [
+            0.6695480942726135,
+            -1.9470851421356201,
+            0.28262555599212646,
+            0.8749131560325623,
+            -0.7618260383605957,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            611.9851392724757,
+            930.4541897677088,
+            758.2316006108972,
+            1099.779124344521
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "front_fender_negative_x": {
+          "source_body_component_id": 10,
+          "source_vertex_count": 307,
+          "source_face_count": 428,
+          "car_bounds_m": [
+            -0.875359296798706,
+            -1.9470851421356201,
+            0.2829499840736389,
+            -0.6695479154586792,
+            -0.7611867189407349,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            231.46776949779883,
+            951.9692819318822,
+            389.7989281314357,
+            1101.6432389563806
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "hood": {
+          "source_body_component_id": 7,
+          "source_vertex_count": 531,
+          "source_face_count": 693,
+          "car_bounds_m": [
+            -0.742325484752655,
+            -2.1670169830322266,
+            0.5229085087776184,
+            0.742274284362793,
+            -0.865185558795929,
+            0.9465367794036865
+          ],
+          "projected_vertex_bounds_pixels": [
+            243.33492389248096,
+            927.9782024861254,
+            718.4757876050378,
+            1092.7773789392452
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "roof": {
+          "source_body_component_id": 14,
+          "source_vertex_count": 145,
+          "source_face_count": 176,
+          "car_bounds_m": [
+            -0.5082231163978577,
+            -0.2604838013648987,
+            1.2787634134292603,
+            0.5081537961959839,
+            1.1004277467727661,
+            1.3661346435546875
+          ],
+          "projected_vertex_bounds_pixels": [
+            485.8602302382349,
+            824.8581762040524,
+            756.1592536455966,
+            857.0182556673174
+          ],
+          "bounds_are_not_visibility_masks": true
+        }
+      },
+      "front_tires": {
+        "front_left": {
+          "source_vertices": 1371,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9991192817687988,
+              -0.002346612513065338,
+              -0.041896358132362366,
+              0.7402719259262085
+            ],
+            [
+              0.041962020099163055,
+              0.05587304010987282,
+              0.9975557327270508,
+              -1.4547739028930664
+            ],
+            [
+              0.0,
+              -0.9984351396560669,
+              0.05592229217290878,
+              0.3208164572715759
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            624.3431288202555,
+            1014.1056277798414,
+            741.1359339629039,
+            1208.4341154916012
+          ],
+          "cap_centre_pixels": [
+            718.3734825102356,
+            1110.2470897396659
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.20725818219596218,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        },
+        "front_right": {
+          "source_vertices": 1431,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9991192817687988,
+              -0.002346612513065338,
+              -0.041896358132362366,
+              -0.7258505821228027
+            ],
+            [
+              0.041962020099163055,
+              0.05587304010987282,
+              0.9975557327270508,
+              -1.4835588932037354
+            ],
+            [
+              0.0,
+              -0.9984351396560669,
+              0.05592229217290878,
+              0.3220483660697937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            241.03084458928384,
+            1027.5882144188536,
+            385.4153639511753,
+            1197.8650261340795
+          ],
+          "cap_centre_pixels": [
+            292.94155730766727,
+            1112.4572649996023
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.5414894502279659,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        }
+      },
+      "actual_source_optic_centres_pixels": [
+        [
+          592.3843591087063,
+          1040.203745614812
+        ],
+        [
+          272.0797970035176,
+          1048.6867529670417
+        ],
+        [
+          597.1947104562615,
+          1145.9449648115717
+        ],
+        [
+          242.7719352568251,
+          1142.3701718592288
+        ]
+      ],
+      "outer_halo_centre_horizontal_span_pixels": 320.3045621051887,
+      "front_fender_union_vertex_bounds": [
+        231.46776949779883,
+        930.4541897677088,
+        758.2316006108972,
+        1101.6432389563806
+      ],
+      "front_fender_width_over_outer_halo_horizontal_span": 1.6445717402554758
+    },
+    {
+      "frame_zero_based": 166,
+      "timestamp_seconds": 6.916666666666667,
+      "source": {
+        "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+        "git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49226258338",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_sha256": "520d77caab028924e061afb1ab6807a7d356dcb99670397a6e278678cac00c6f",
+      "png_sha256": "563165cb716fd3386ec76cf801024ee679d915d2991923e1602f7f107ea17bc3",
+      "is_phone_auxiliary_capture": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.8880664,
+          0.0525775,
+          0.4566988,
+          2.2663724,
+          0.4523346,
+          0.0773628,
+          -0.8884865,
+          -6.9660802,
+          -0.0820459,
+          0.9956157,
+          0.0449207,
+          1.0625793,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 21.5009098,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          0.12968857647664195,
+          -2.206243105669734,
+          0.0
+        ],
+        "yaw_radians": 0.1299911920473795,
+        "wheel_spin_radians": 31.780305334225414,
+        "steer_radians": 0.031504374279273516,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "parts": {
+        "front_fender_positive_x": {
+          "source_body_component_id": 9,
+          "source_vertex_count": 285,
+          "source_face_count": 402,
+          "car_bounds_m": [
+            0.6695480942726135,
+            -1.9470851421356201,
+            0.28262555599212646,
+            0.8749131560325623,
+            -0.7618260383605957,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            635.9474823990687,
+            940.173665734101,
+            769.4294436170823,
+            1118.465733058558
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "front_fender_negative_x": {
+          "source_body_component_id": 10,
+          "source_vertex_count": 307,
+          "source_face_count": 428,
+          "car_bounds_m": [
+            -0.875359296798706,
+            -1.9470851421356201,
+            0.2829499840736389,
+            -0.6695479154586792,
+            -0.7611867189407349,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            210.25530742141098,
+            965.1659111200693,
+            371.6064288858462,
+            1124.954972387122
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "hood": {
+          "source_body_component_id": 7,
+          "source_vertex_count": 531,
+          "source_face_count": 693,
+          "car_bounds_m": [
+            -0.742325484752655,
+            -2.1670169830322266,
+            0.5229085087776184,
+            0.742274284362793,
+            -0.865185558795929,
+            0.9465367794036865
+          ],
+          "projected_vertex_bounds_pixels": [
+            225.16459706921796,
+            937.3805746014043,
+            727.2549691211426,
+            1114.7800389345002
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "roof": {
+          "source_body_component_id": 14,
+          "source_vertex_count": 145,
+          "source_face_count": 176,
+          "car_bounds_m": [
+            -0.5082231163978577,
+            -0.2604838013648987,
+            1.2787634134292603,
+            0.5081537961959839,
+            1.1004277467727661,
+            1.3661346435546875
+          ],
+          "projected_vertex_bounds_pixels": [
+            469.9123346922614,
+            832.4123708284186,
+            743.1389680790808,
+            867.356339230383
+          ],
+          "bounds_are_not_visibility_masks": true
+        }
+      },
+      "front_tires": {
+        "front_left": {
+          "source_vertices": 1371,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9995037913322449,
+              -0.02943108230829239,
+              0.01122533529996872,
+              0.7402719855308533
+            ],
+            [
+              0.03149914741516113,
+              0.9338815212249756,
+              -0.35619261860847473,
+              -1.4547739028930664
+            ],
+            [
+              0.0,
+              0.3563694357872009,
+              0.9343451261520386,
+              0.3208164572715759
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            643.4736461418564,
+            1027.358709811932,
+            758.8153637722028,
+            1235.106369866371
+          ],
+          "cap_centre_pixels": [
+            739.3540058209041,
+            1129.8835263212973
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.14857285183603725,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        },
+        "front_right": {
+          "source_vertices": 1431,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9995037913322449,
+              -0.02943108230829239,
+              0.01122533529996872,
+              -0.7258507013320923
+            ],
+            [
+              0.03149914741516113,
+              0.9338815212249756,
+              -0.35619261860847473,
+              -1.4835586547851562
+            ],
+            [
+              0.0,
+              0.3563694357872009,
+              0.9343451261520386,
+              0.3220483660697937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            219.28683843216095,
+            1045.3182719374313,
+            371.8421356953911,
+            1229.2635115017645
+          ],
+          "cap_centre_pixels": [
+            273.5358339693945,
+            1137.2407943846497
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.5185960830032857,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        }
+      },
+      "actual_source_optic_centres_pixels": [
+        [
+          613.1635297707438,
+          1055.6176059409881
+        ],
+        [
+          256.6431723746619,
+          1068.1823135389418
+        ],
+        [
+          622.6037065401898,
+          1170.0700974444073
+        ],
+        [
+          225.70944741571236,
+          1170.7651106698463
+        ]
+      ],
+      "outer_halo_centre_horizontal_span_pixels": 356.5203573960819,
+      "front_fender_union_vertex_bounds": [
+        210.25530742141098,
+        940.173665734101,
+        769.4294436170823,
+        1124.954972387122
+      ],
+      "front_fender_width_over_outer_halo_horizontal_span": 1.5684213386290533
+    },
+    {
+      "frame_zero_based": 181,
+      "timestamp_seconds": 7.541666666666667,
+      "source": {
+        "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+        "git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49226258338",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_sha256": "db7f4e77f777c389895d00cef92551c6a0f100c2767cb3cb9aeec0f53ee265f2",
+      "png_sha256": "c16aae795ea08d74abfd48eb12d83914dae735b0d878fa002b149a4118706e29",
+      "is_phone_auxiliary_capture": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.8842795,
+          0.0557574,
+          0.4636171,
+          3.4632969,
+          0.4611862,
+          0.0513375,
+          -0.8858171,
+          -13.4779463,
+          -0.0731918,
+          0.9971237,
+          0.0196822,
+          1.0650463,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 21.5009098,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          1.3543632680724005,
+          -9.048029773296102,
+          0.0
+        ],
+        "yaw_radians": 0.1961446384116048,
+        "wheel_spin_radians": 53.44869533483366,
+        "steer_radians": 0.02133853560079986,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "parts": {
+        "front_fender_positive_x": {
+          "source_body_component_id": 9,
+          "source_vertex_count": 285,
+          "source_face_count": 402,
+          "car_bounds_m": [
+            0.6695480942726135,
+            -1.9470851421356201,
+            0.28262555599212646,
+            0.8749131560325623,
+            -0.7618260383605957,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            660.7540466057425,
+            974.5939905063008,
+            779.9355309414323,
+            1167.473227130693
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "front_fender_negative_x": {
+          "source_body_component_id": 10,
+          "source_vertex_count": 307,
+          "source_face_count": 428,
+          "car_bounds_m": [
+            -0.875359296798706,
+            -1.9470851421356201,
+            0.2829499840736389,
+            -0.6695479154586792,
+            -0.7611867189407349,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            172.2844342609227,
+            998.9154615997365,
+            344.09078555876687,
+            1173.7197912053448
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "hood": {
+          "source_body_component_id": 7,
+          "source_vertex_count": 531,
+          "source_face_count": 693,
+          "car_bounds_m": [
+            -0.742325484752655,
+            -2.1670169830322266,
+            0.5229085087776184,
+            0.742274284362793,
+            -0.865185558795929,
+            0.9465367794036865
+          ],
+          "projected_vertex_bounds_pixels": [
+            191.62484106054097,
+            970.9185659158152,
+            735.2342373702504,
+            1168.003928146424
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "roof": {
+          "source_body_component_id": 14,
+          "source_vertex_count": 145,
+          "source_face_count": 176,
+          "car_bounds_m": [
+            -0.5082231163978577,
+            -0.2604838013648987,
+            1.2787634134292603,
+            0.5081537961959839,
+            1.1004277467727661,
+            1.3661346435546875
+          ],
+          "projected_vertex_bounds_pixels": [
+            447.91645767140614,
+            860.7890669972383,
+            727.6111640612501,
+            897.0781295810991
+          ],
+          "bounds_are_not_visibility_masks": true
+        }
+      },
+      "front_tires": {
+        "front_left": {
+          "source_vertices": 1371,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9997723698616028,
+              0.021318435668945312,
+              -0.0008878083899617195,
+              0.7402719259262085
+            ],
+            [
+              0.021336913108825684,
+              -0.9989064931869507,
+              0.041599541902542114,
+              -1.454773187637329
+            ],
+            [
+              0.0,
+              -0.041609011590480804,
+              -0.9991339445114136,
+              0.3208164572715759
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            660.8967416377978,
+            1069.3774930640986,
+            776.885561153832,
+            1298.1763171768014
+          ],
+          "cap_centre_pixels": [
+            760.777882337796,
+            1181.665979815015
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.08569482297596594,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        },
+        "front_right": {
+          "source_vertices": 1431,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              0.9997723698616028,
+              0.021318435668945312,
+              -0.0008878083899617195,
+              -0.7258505821228027
+            ],
+            [
+              0.021336913108825684,
+              -0.9989064931869507,
+              0.041599541902542114,
+              -1.4835588932037354
+            ],
+            [
+              0.0,
+              -0.041609011590480804,
+              -0.9991339445114136,
+              0.3220483660697937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            180.174450791776,
+            1087.1318670761534,
+            346.68585713704726,
+            1292.0959259619324
+          ],
+          "cap_centre_pixels": [
+            239.42772824081828,
+            1188.8135765395184
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.5005799773307058,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        }
+      },
+      "actual_source_optic_centres_pixels": [
+        [
+          633.4909222009766,
+          1101.3093340177163
+        ],
+        [
+          226.85894808805955,
+          1113.6632906254063
+        ],
+        [
+          647.9100454816795,
+          1230.2155261111134
+        ],
+        [
+          191.36088434288678,
+          1230.0395413236872
+        ]
+      ],
+      "outer_halo_centre_horizontal_span_pixels": 406.631974112917,
+      "front_fender_union_vertex_bounds": [
+        172.2844342609227,
+        974.5939905063008,
+        779.9355309414323,
+        1173.7197912053448
+      ],
+      "front_fender_width_over_outer_halo_horizontal_span": 1.494351490696528
+    },
+    {
+      "frame_zero_based": 273,
+      "timestamp_seconds": 11.375,
+      "source": {
+        "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+        "git_sha": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49232095757",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "receipt_sha256": "5a4f15354881ce135e9aac72b61261f3aaa3d13122355e60892358eec7dbe2fd",
+      "png_sha256": "7bea02ca18d5e020026a2cb487c005a3f3706481b90062eb1ac2adcf091d9867",
+      "is_phone_auxiliary_capture": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.9999194,
+          -0.0005034,
+          0.0126874,
+          0.0,
+          0.0126974,
+          0.0396449,
+          -0.9991332,
+          -6.4349999,
+          -0.0,
+          0.9992137,
+          0.0396481,
+          1.3,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 43.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "vehicle_transform": {
+        "location": [
+          0,
+          -0.135,
+          0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.4208229426433916,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "parts": {
+        "front_fender_positive_x": {
+          "source_body_component_id": 9,
+          "source_vertex_count": 285,
+          "source_face_count": 402,
+          "car_bounds_m": [
+            0.6695480942726135,
+            -1.9470851421356201,
+            0.28262555599212646,
+            0.8749131560325623,
+            -0.7618260383605957,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            882.7562073407845,
+            1040.8890862669296,
+            997.9412043148614,
+            1314.3297352534034
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "front_fender_negative_x": {
+          "source_body_component_id": 10,
+          "source_vertex_count": 307,
+          "source_face_count": 428,
+          "car_bounds_m": [
+            -0.875359296798706,
+            -1.9470851421356201,
+            0.2829499840736389,
+            -0.6695479154586792,
+            -0.7611867189407349,
+            0.8851515054702759
+          ],
+          "projected_vertex_bounds_pixels": [
+            142.618409686547,
+            1040.291446458598,
+            256.48778220814484,
+            1312.5341951099915
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "hood": {
+          "source_body_component_id": 7,
+          "source_vertex_count": 531,
+          "source_face_count": 693,
+          "car_bounds_m": [
+            -0.742325484752655,
+            -2.1670169830322266,
+            0.5229085087776184,
+            0.742274284362793,
+            -0.865185558795929,
+            0.9465367794036865
+          ],
+          "projected_vertex_bounds_pixels": [
+            216.5831187144475,
+            1024.7852791206633,
+            922.8415192257676,
+            1296.5886624082577
+          ],
+          "bounds_are_not_visibility_masks": true
+        },
+        "roof": {
+          "source_body_component_id": 14,
+          "source_vertex_count": 145,
+          "source_face_count": 176,
+          "car_bounds_m": [
+            -0.5082231163978577,
+            -0.2604838013648987,
+            1.2787634134292603,
+            0.5081537961959839,
+            1.1004277467727661,
+            1.3661346435546875
+          ],
+          "projected_vertex_bounds_pixels": [
+            377.2943179785375,
+            845.7122368564824,
+            759.8589774986634,
+            876.7509630091351
+          ],
+          "bounds_are_not_visibility_masks": true
+        }
+      },
+      "front_tires": {
+        "front_left": {
+          "source_vertices": 1371,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.7402719259262085
+            ],
+            [
+              0.0,
+              0.9127530455589294,
+              -0.4085117280483246,
+              -1.4547739028930664
+            ],
+            [
+              0.0,
+              0.4085117280483246,
+              0.9127530455589294,
+              0.3208164572715759
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            837.6617267775209,
+            1178.9583842655752,
+            1000.6921878937299,
+            1485.344847055336
+          ],
+          "cap_centre_pixels": [
+            965.883039661639,
+            1330.5525991843697
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.1680667581717558,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        },
+        "front_right": {
+          "source_vertices": 1431,
+          "wheel_local_matrix_from_actual_receipt": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.7258506417274475
+            ],
+            [
+              0.0,
+              0.9127530455589294,
+              -0.4085117280483246,
+              -1.4835588932037354
+            ],
+            [
+              0.0,
+              0.4085117280483246,
+              0.9127530455589294,
+              0.3220483660697937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "projected_vertex_bounds_pixels": [
+            143.5186094152494,
+            1178.9750509535506,
+            305.7943486833372,
+            1486.0904008968064
+          ],
+          "cap_centre_pixels": [
+            178.12376353382848,
+            1330.6932067179396
+          ],
+          "cap_offset_m": 0.1025,
+          "cap_offset_is_derived_rim_contract": true,
+          "absolute_cap_plane_normal_dot_view": 0.16620062930199112,
+          "dot_view_is_not_measured_source_ellipse_ratio": true
+        }
+      },
+      "actual_source_optic_centres_pixels": [
+        [
+          874.5143681697577,
+          1216.7922388042011
+        ],
+        [
+          264.3380462096259,
+          1215.5280902527304
+        ],
+        [
+          908.4189731717005,
+          1384.033519357945
+        ],
+        [
+          231.1480528295018,
+          1383.0431666530749
+        ]
+      ],
+      "outer_halo_centre_horizontal_span_pixels": 610.1763219601319,
+      "front_fender_union_vertex_bounds": [
+        142.618409686547,
+        1040.291446458598,
+        997.9412043148614,
+        1314.3297352534034
+      ],
+      "front_fender_width_over_outer_halo_horizontal_span": 1.401763332737451
+    }
+  ]
+}

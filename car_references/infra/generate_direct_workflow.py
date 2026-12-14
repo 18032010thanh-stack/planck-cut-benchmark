@@ -36,6 +36,11 @@ def build_workflow(template, request_bytes):
     prefix += "\n  CAR_DIRECT_REQUEST_SHA256: '" + digest + "'\n  CAR_DIRECT_MATRIX_JSON: '" + matrix + "'\n"
     render = '  render:\n' + jobs.split('\n  render:\n', 1)[1]
     render = replace_once(render, '    needs: [plan]\n', '')
+    if request.get('direct_runner_hosts'):
+        render = replace_once(render, '    runs-on: ubuntu-22.04',
+                              '    runs-on: ${{ matrix.runner_host }}')
+        render = replace_once(render, "'requested_host_label': 'ubuntu-22.04'",
+                              "'requested_host_label': '${{ matrix.runner_host }}'")
     render = replace_once(render, '      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}',
                           '      max-parallel: ' + str(request['max_parallel']))
     render = replace_once(render, '      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}',
@@ -59,6 +64,10 @@ def build_workflow(template, request_bytes):
           retention-days: 90
 '''
     render = replace_once(render, old, new)
+    if request.get('direct_runner_hosts'):
+        render = replace_once(render, '          CAR_MATRIX_TIMEOUT: ${{ matrix.timeout_minutes }}\n',
+            '          CAR_MATRIX_TIMEOUT: ${{ matrix.timeout_minutes }}\n'
+            '          CAR_MATRIX_RUNNER_HOST: ${{ matrix.runner_host }}\n')
     render = render.replace('needs.plan.outputs.has_assets', 'steps.plan.outputs.has_assets')
     render = render.replace('needs.plan.outputs.asset_cache_key', 'steps.plan.outputs.asset_cache_key')
     render = replace_once(render, "workflow = Path('.github/workflows/car-references.yml')",

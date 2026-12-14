@@ -1,0 +1,305 @@
+{
+  "schema": "V01_R13_S08_OUTWARD_APRON_FIXED_PROFILE_R01",
+  "base_observed_module_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+  "base_observed_data_sha256": "7317dd83dc0e110c197a217dcada803821fa408c06cacea309422eab7e944f2f",
+  "camera_helper_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+  "camera_sampler_function_sha256": "b12c229e26ca1231bba96fb79634b4315b1b2f63e3e4f31654f69cccb20ba883",
+  "support_key_frames": [
+    144,
+    156,
+    166,
+    181,
+    185
+  ],
+  "plateau_padding_degrees": 1.2,
+  "outward_apron_degrees": 3.0,
+  "far_prior_signed_margin_degrees": -4.2,
+  "camera_frame_range_with_native_shutter": [
+    143.825,
+    185.175
+  ],
+  "angular_bound_rad": 0.02078859665496946,
+  "analytic_and_float32_allowance_rad": 4e-06,
+  "continuous_camera_cover_proof": {
+    "method": "Each orientation channel is monotone on each key interval. Rotation path length is bounded by sum of absolute Euler changes. At every time the distance to one endpoint is at most half that interval total; this bounds every frustum direction independently of pixel coordinates. Camera orientation is clamped outside144..185, so the centered shutter range is also covered.",
+    "interval_bounds": [
+      {
+        "frames": [
+          144,
+          156
+        ],
+        "absolute_Euler_changes_rad": [
+          0.008634855333323976,
+          0.016335773203579353,
+          0.0010290730726608133
+        ],
+        "maximum_rotation_to_one_endpoint_bound_rad": 0.012999850804782071
+      },
+      {
+        "frames": [
+          156,
+          166
+        ],
+        "absolute_Euler_changes_rad": [
+          0.00719571277776998,
+          0.013613144336316121,
+          0.0008575608938840157
+        ],
+        "maximum_rotation_to_one_endpoint_bound_rad": 0.010833209003985059
+      },
+      {
+        "frames": [
+          166,
+          181
+        ],
+        "absolute_Euler_changes_rad": [
+          0.007375020519647002,
+          0.02525226811574101,
+          0.00894990467455091
+        ],
+        "maximum_rotation_to_one_endpoint_bound_rad": 0.02078859665496946
+      },
+      {
+        "frames": [
+          181,
+          185
+        ],
+        "absolute_Euler_changes_rad": [
+          0.0019666721385727115,
+          0.006733938164197602,
+          0.002386641246546903
+        ],
+        "maximum_rotation_to_one_endpoint_bound_rad": 0.005543625774658608
+      }
+    ],
+    "exact_Hermite_derivative_extrema": [
+      {
+        "channel": "heading",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0007195712777769977,
+        "quadratic_coefficients": [
+          0.0,
+          -2.8912057932946783e-19,
+          0.000719571277776998
+        ],
+        "critical_t": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0005915997646762112,
+        "quadratic_coefficients": [
+          -0.000383914539302449,
+          0.000255943026201662,
+          0.0007195712777769981
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.3333333333333715
+        ]
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0004583574579654145,
+        "quadratic_coefficients": [
+          0.0002997951900994315,
+          -0.00039972692013248284,
+          0.0005915997646762113
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.6666666666665124
+        ]
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.00049166803464316,
+        "quadratic_coefficients": [
+          -4.974319567363494e-16,
+          5.156465532341059e-16,
+          0.00049166803464316
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.518308631211857
+        ]
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0013613144336316121,
+        "quadratic_coefficients": [
+          -2.3129646346357427e-18,
+          1.734723475976807e-18,
+          0.0013613144336316128
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.375
+        ]
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": 0.001316815681716035,
+        "quadratic_coefficients": [
+          0.00040048876724019244,
+          -0.0002669925114934631,
+          0.0013613144336316124
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.3333333333333352
+        ]
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.001494810689378342,
+        "quadratic_coefficients": [
+          -0.0005660215550131779,
+          0.000754695406684236,
+          0.001494810689378342
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.6666666666666656
+        ]
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0016834845410493998,
+        "quadratic_coefficients": [
+          0.0,
+          -8.673617379884035e-19,
+          0.0016834845410494007
+        ],
+        "critical_t": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 8.575608938840111e-05,
+        "quadratic_coefficients": [
+          -7.228014483236697e-19,
+          5.059610138265688e-19,
+          -8.575608938840111e-05
+        ],
+        "critical_t": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": -1.3552527156068805e-20,
+        "quadratic_coefficients": [
+          0.00025726826816520814,
+          -0.00017151217877680677,
+          -8.575608938840135e-05
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.3333333333333359
+        ]
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0,
+        "quadratic_coefficients": [
+          -0.0017899809349101832,
+          0.0023866412465469093,
+          0.0
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.6666666666666662
+        ]
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0005966603116367255,
+        "quadratic_coefficients": [
+          -5.204170427930421e-18,
+          4.336808689942018e-18,
+          0.0005966603116367263
+        ],
+        "critical_t": [
+          0.0,
+          1.0,
+          0.4166666666666667
+        ]
+      }
+    ],
+    "all_channel_intervals_monotone": true
+  },
+  "inference": "The1.20deg plateau padding conservatively covers the observed continuous camera union; extra plateau directions and the following3deg transition are inferred. Physical prior is exact only outside this4.20deg plane-margin apron, not immediately outside the observed union.",
+  "unchanged": [
+    "10 scene-linear RGB observations",
+    "F166 world-Z reanchoring",
+    "licensed cloud coverage/detail",
+    "camera",
+    "actual SUN",
+    "paint",
+    "road material",
+    "exposure",
+    "one identical field for all rays"
+  ],
+  "native_quality_pass": false
+}

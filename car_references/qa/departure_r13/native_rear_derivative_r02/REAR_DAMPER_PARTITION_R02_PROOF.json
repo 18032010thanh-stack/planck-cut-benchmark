@@ -1,0 +1,88 @@
+{
+  "schema": "R13_REAR_DAMPER_R02_PURE_CANDIDATE_PROOF_01",
+  "status": "PURE_PROOF_PASS_NATIVE_PENDING",
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "failed_Q_revision": "6cba64626b5c70ddf5d436c60f854aea0b23bf20",
+  "failed_Q_run": 49252512247,
+  "failed_Q_job": 151525868911,
+  "failed_Q_frame": 515,
+  "failed_Q_log_sha256": "3c6f3724a1fe3c6e78a04fc57f6393f4f687422e5afb25318939271dede64512",
+  "failure_message": "Rear derivative changed front damper normals beyond native encoding tolerance",
+  "actual_R01_max_error_available": false,
+  "old_helper_sha256": "ea77f287171ad559a8a9a251196506182ec95f2390bc1dff8d21bd8fa6afef69",
+  "new_helper_sha256": "20bac1984e2f403c3d0389680e52007a6bcc1ca15ff31e82a8722f9fbc639182",
+  "new_partition_module_sha256": "5d1f88ad7cc8c60fd037f9985ed75c0dadf8a24ef1d99c5e0d2b1a31e43f489f",
+  "audit_script_sha256": "e4c0f452fc5059f5cb331cc88d77ffbaeb565a91c43aa4de5943f3026a9ecf90",
+  "Blender_source_evidence": [
+    {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/mesh_normals.cc",
+      "git_blob_sha": "46d461c30e6bc4d69a8b517a13becf90474b6b89",
+      "finding": "mesh_set_custom_normals clears CD_CUSTOMLOOPNORMAL across all corners, then encodes smooth-fan normals as short2; it is not a subset write."
+    },
+    {
+      "url": "https://github.com/blender/blender/blob/v4.3.2/source/blender/modifiers/intern/MOD_mask.cc",
+      "git_blob_sha": "5fcfbc2ad7e825c88daa5a21fbc83b5eb1a1537b",
+      "finding": "With smooth interpolation disabled, source vertex/edge/face/corner CustomData is copied to complete selected faces. R02 checks actual evaluated data instead of assuming parity."
+    }
+  ],
+  "source_partition": {
+    "vertices": {
+      "front_pair": 2372,
+      "rear_left": 1186,
+      "rear_right": 1186
+    },
+    "faces": {
+      "front_pair": 3392,
+      "rear_left": 1696,
+      "rear_right": 1696
+    },
+    "total_source_vertices": 4744,
+    "total_source_faces": 6784,
+    "all_faces_have_exactly_one_complete_owner": true
+  },
+  "same_rear_mount_maps": true,
+  "same_flare_geometry": true,
+  "same_all_wheel_pivots": true,
+  "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+  "affine_geometry_checks": {
+    "rear_left": {
+      "vertex_count": 1186,
+      "position_equivalence_max_m": 0.0,
+      "upper_mount_error_m": 0.0,
+      "lower_mount_error_m": 1.1102230246251565e-16,
+      "linear_determinant": 1.0581861502613419,
+      "normal_equivalence": "(A M)^(-T) = A^(-T) M^(-T); original local normals with exact object affine map equal the intended old inverse-transpose normal map"
+    },
+    "rear_right": {
+      "vertex_count": 1186,
+      "position_equivalence_max_m": 0.0,
+      "upper_mount_error_m": 0.0,
+      "lower_mount_error_m": 1.1102230246251565e-16,
+      "linear_determinant": 1.0581861502613419,
+      "normal_equivalence": "(A M)^(-T) = A^(-T) M^(-T); original local normals with exact object affine map equal the intended old inverse-transpose normal map"
+    }
+  },
+  "normal_vector_tolerance": 0.0001,
+  "normal_tolerance_increased": false,
+  "source_normal_setter_calls_in_R02": 0,
+  "R15_frozen_manifest_files_checked": 18,
+  "R15_frozen_file_mismatches": [],
+  "negative_pure_checks": {
+    "cross_partition_face_rejected": true,
+    "partition_membership_change_rejected": true
+  },
+  "native_guards": [
+    "Original mesh positions/topology/normals/UVs/material/sharp/smooth hashes unchanged",
+    "Exactly three Mask owners; every source face/corner is evaluated once",
+    "Original corner/vertex integer IDs survive actual evaluated Mesh",
+    "Each source face winding, material index and smooth flag retained; evaluated UVs equal their source corner exactly",
+    "All evaluated local vertices <=1e-5m and corner normals <=1e-4 from their same source IDs",
+    "Front actual object transform unchanged; rear actual affine matrix and parent verified",
+    "Worst normal-loop IDs, before/after vectors and maximum error printed before failure",
+    "Same read-only evaluated verifier must run again after saved-scene reopen"
+  ],
+  "native_Blender_run_locally": false,
+  "native_candidate_pass": false,
+  "visual_pass": false,
+  "no_solver_or_trajectory_changed": true
+}

@@ -917,6 +917,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['gear_material_r13']=refine_gear_knob_material(vehicle)
             from .rear_lamp_surface_r13 import refine_rear_lamp_surfaces
             receipt['rear_lamp_surface_r13']=refine_rear_lamp_surfaces(vehicle)
+            from .rear_lamp_diffusers_r13 import build_rear_chamber_diffusers
+            receipt['rear_chamber_diffusers_r13']=build_rear_chamber_diffusers(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
@@ -997,8 +999,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         from .clean_reflection_environment_refinement import refine_clean_reflection_environment
         receipt['clean_reflection_environment']=refine_clean_reflection_environment(frame)
     if shot==8:
-        from .sunset_observed_field_r13 import refine_sunset_observed_field
-        receipt['sunset_observed_field_r13']=refine_sunset_observed_field(frame)
+        from .sunset_outward_field_r13 import refine_sunset_outward_field
+        receipt['sunset_outward_field_r13']=refine_sunset_outward_field(frame)
     if shot==15:
         from .campus_observed_field_r13 import refine_campus_observed_field
         receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
@@ -1326,6 +1328,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if vehicle and state=='clean':
         from .front_intake_geometry import refine_front_intake_geometry
         receipt['front_intake_geometry']=refine_front_intake_geometry(vehicle)
+        from .front_widebody_r13 import apply_front_widebody_candidate
+        receipt['front_widebody_r13']=apply_front_widebody_candidate(vehicle)
         # Apply after the physical intake derivative has inherited the source
         # paint, so every effective body/intake slot gets the same candidate.
         from .clean_coat_refinement import refine_clean_coat

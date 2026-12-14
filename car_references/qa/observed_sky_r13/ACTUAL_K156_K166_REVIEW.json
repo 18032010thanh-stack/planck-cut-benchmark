@@ -1,0 +1,445 @@
+{
+  "schema": "V01_R13K_ACTUAL_F156_F166_VERIFIED_REVIEW",
+  "status": "TECHNICAL_PASS_SKY_BORDER_VISUAL_REJECTED_MOTION_OPEN",
+  "artifact_ids_and_verified_zip_SHA256": {
+    "16736956051": "fb868a7d83a68bed1c3afecce334c05e36286377bee20dac0a199918aaf6945e",
+    "16736815825": "b3cfb2f307c299bc10b93c43cfec26fbb68bc0b0aa724bd7df65d8d6ee4e1ded",
+    "16736366350": "c42f623efdf3c721ccf4056bb17eddba1fdfe8463bdfbdb222aa676214cb7671",
+    "16735163082": "967db5c983d5a22861422ad7fc3950a5c2c3da1afc6ac3c4007f78e09fbba1b9"
+  },
+  "all_zip_CRC_verified": true,
+  "rows": [
+    {
+      "frame": 156,
+      "timestamp_seconds": 6.5,
+      "source": {
+        "plan_id": "441a4a86914da6eca5c88f282bfeeabfc2c3a7380cc1c26d4fa782530f938f15",
+        "git_sha": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49236129621",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "PNG_sha256": "5b8f52d27b7a73fb5a9821fba0531579bcc9c17a3c51f1ed14d8a9c7c7a25aed",
+      "receipt_sha256": "d3bfedbe7145289285626b83c2de49afdeff0e10386099f207363fe0519df06d",
+      "camera_exact_F": true,
+      "car_exact_F": true,
+      "native_packed_reopen": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+      "road_patch_xyxy_native720": [
+        200,
+        1000,
+        420,
+        1180
+      ],
+      "road": {
+        "SOURCE": {
+          "mean_display_RGB": [
+            129.0503787878788,
+            80.80780303030303,
+            53.60310606060606
+          ],
+          "mean_display_Y": 89.09999551515152
+        },
+        "F": {
+          "mean_display_RGB": [
+            56.591565656565656,
+            44.17063131313132,
+            32.19111111111111
+          ],
+          "mean_display_Y": 45.946400595959595
+        },
+        "K": {
+          "mean_display_RGB": [
+            54.277979797979796,
+            41.97098484848485,
+            29.998636363636365
+          ],
+          "mean_display_Y": 43.72304841414141
+        }
+      },
+      "upper_edge_patch_xyxy_native720": [
+        330,
+        5,
+        390,
+        25
+      ],
+      "upper_edge": {
+        "SOURCE": {
+          "mean_display_RGB": [
+            61.204166666666666,
+            79.90333333333334,
+            85.485
+          ],
+          "mean_display_Y": 76.33088683333332
+        },
+        "F": {
+          "mean_display_RGB": [
+            59.37416666666667,
+            77.4375,
+            80.35083333333333
+          ],
+          "mean_display_Y": 73.80757800000002
+        },
+        "K": {
+          "mean_display_RGB": [
+            59.84,
+            77.8125,
+            80.75583333333333
+          ],
+          "mean_display_Y": 74.20405516666666
+        }
+      },
+      "native_sky": {
+        "schema": "V01_R13_S08_BOUNDED_OBSERVED_SHARED_FIELD_R01",
+        "applied": true,
+        "frame": 156,
+        "shot": 8,
+        "module_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+        "data_sha256": "7317dd83dc0e110c197a217dcada803821fa408c06cacea309422eab7e944f2f",
+        "camera_helper_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+        "profile": {
+          "shot": 8,
+          "frame": 156,
+          "frames": [
+            144,
+            185
+          ],
+          "calibration_frame": 166,
+          "support_frames": [
+            144,
+            156,
+            166,
+            181,
+            185
+          ],
+          "support_is_world_fixed": true,
+          "inward_feather_degrees": 3.0,
+          "numerical_inset_dot": 2e-06,
+          "horizon_z": [
+            0.0,
+            0.1
+          ],
+          "radiance_gain": 1.0,
+          "normalization": "None"
+        },
+        "source_colour_observations_sha256": "a0bcdb6750a6d0e022ebbeebc71f167b32b02a8c02c3004f8ddfc145a5294a01",
+        "ten_observed_RGB_values_unchanged": true,
+        "all_ten_measured_directions_on_unit_support_plateau": true,
+        "palette_reanchored_world_Z_once_at_F166": true,
+        "same_world_function_for_camera_diffuse_glossy_transmission_indirect": true,
+        "physical_prior_exact_outside_five_frusta": true,
+        "five_frusta_are_inscribed_subset_of_full_shot_view_union": true,
+        "previous_lower_hemisphere_preserved": true,
+        "camera_baseline_branch_sha256_before": "bf85fee8529ab1ebbc4db050ccb3fde2cd6114e7170845162ae32099f811adae",
+        "camera_baseline_branch_sha256_after": "bf85fee8529ab1ebbc4db050ccb3fde2cd6114e7170845162ae32099f811adae",
+        "camera_baseline_retained_but_not_routed_to_active_output": true,
+        "existing_world_nodes_unchanged": 39,
+        "new_world_nodes": [
+          "R13 observed field unit world direction",
+          "R13 observed field F144 plane0",
+          "R13 observed field F144 plane1",
+          "R13 observed field F144 plane2",
+          "R13 observed field F144 plane3",
+          "R13 observed field F144 inside1",
+          "R13 observed field F144 inside2",
+          "R13 observed field F144 inside3",
+          "R13 observed field F156 plane0",
+          "R13 observed field F156 plane1",
+          "R13 observed field F156 plane2",
+          "R13 observed field F156 plane3",
+          "R13 observed field F156 inside1",
+          "R13 observed field F156 inside2",
+          "R13 observed field F156 inside3",
+          "R13 observed field F166 plane0",
+          "R13 observed field F166 plane1",
+          "R13 observed field F166 plane2",
+          "R13 observed field F166 plane3",
+          "R13 observed field F166 inside1",
+          "R13 observed field F166 inside2",
+          "R13 observed field F166 inside3",
+          "R13 observed field F181 plane0",
+          "R13 observed field F181 plane1",
+          "R13 observed field F181 plane2",
+          "R13 observed field F181 plane3",
+          "R13 observed field F181 inside1",
+          "R13 observed field F181 inside2",
+          "R13 observed field F181 inside3",
+          "R13 observed field F185 plane0",
+          "R13 observed field F185 plane1",
+          "R13 observed field F185 plane2",
+          "R13 observed field F185 plane3",
+          "R13 observed field F185 inside1",
+          "R13 observed field F185 inside2",
+          "R13 observed field F185 inside3",
+          "R13 observed field fixed union1",
+          "R13 observed field fixed union2",
+          "R13 observed field fixed union3",
+          "R13 observed field fixed union4",
+          "R13 observed field conservative floating point inset",
+          "R13 observed field asin lower domain",
+          "R13 observed field asin upper domain",
+          "R13 observed field signed angular margin",
+          "R13 observed field inward angular feather",
+          "R13 observed field bounded support times horizon",
+          "R13 observed field clear F166 reanchored palette",
+          "R13 observed field cloud F166 reanchored palette",
+          "R13 observed field unchanged licensed cloud detail",
+          "R13 observed field reanchored clear and cloud field",
+          "R13 observed field prior physical radiance units",
+          "R13 observed field one field inside and outside support",
+          "R13 observed field one world for every ray family"
+        ],
+        "active_light_path_nodes": 0,
+        "new_light_path_nodes": 0,
+        "replaced_existing_links": [
+          [
+            "Mix Shader",
+            "Shader",
+            "World Output",
+            "Surface"
+          ]
+        ],
+        "SUN_paint_geometry_camera_compositor_exposure_preserved": true,
+        "new_images_objects_materials_lights": 0,
+        "cloud_source_image": "cloud_layers_2k.hdr",
+        "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+        "cloud_source_license": "CC0-1.0",
+        "cloud_source_author": "Greg Zaal",
+        "cloud_source_page": "https://polyhaven.com/a/cloud_layers",
+        "reference_raster_pixels_or_AI_used": false,
+        "status": "CANDIDATE_PENDING_NATIVE_PNG_AOV_PACK_REOPEN_AND_MOTION",
+        "visual_pass": false,
+        "motion_pass": false,
+        "limits": [
+          "The ten numeric palette samples are an inverse-display hypothesis, not measured physical HDR.",
+          "Frustum support is an upper bound on observed sky; scene objects occlude some directions.",
+          "Five-frustum inner approximation omits tiny corners of the dense quarter-frame view union.",
+          "Three-degree inward feather is constrained by measured-anchor directions, not rendered colour.",
+          "The field is continuous; piecewise-linear palettes and min/max support have gradient seams.",
+          "An inferred transition to the untouched prior may remain visible near top/side image boundaries.",
+          "No brightness compensation; road, front, side panels and cabin require native holdouts.",
+          "Other shot worlds are unchanged."
+        ]
+      },
+      "road_K_vs_F_percent": -4.8390127474179145
+    },
+    {
+      "frame": 166,
+      "timestamp_seconds": 6.916666666666667,
+      "source": {
+        "plan_id": "441a4a86914da6eca5c88f282bfeeabfc2c3a7380cc1c26d4fa782530f938f15",
+        "git_sha": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+        "builder_module": "car_references.video01.environment",
+        "run_id": "49236129621",
+        "run_attempt": "1",
+        "shot_override": null
+      },
+      "PNG_sha256": "f5e09a6b15f24daa814941361f36f76e722fe4ee3449c3d82fa9ecfbb0f503ea",
+      "receipt_sha256": "e9a976e07377b70ba35ded306f3959bcbad08ad3aa4cc737ca0ab2e19fa0200e",
+      "camera_exact_F": true,
+      "car_exact_F": true,
+      "native_packed_reopen": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+      "road_patch_xyxy_native720": [
+        200,
+        1000,
+        420,
+        1180
+      ],
+      "road": {
+        "SOURCE": {
+          "mean_display_RGB": [
+            125.00588383838384,
+            77.75866161616162,
+            49.681666666666665
+          ],
+          "mean_display_Y": 85.7762620252525
+        },
+        "F": {
+          "mean_display_RGB": [
+            59.17454545454545,
+            45.77426767676768,
+            32.89164141414141
+          ],
+          "mean_display_Y": 47.693041116161616
+        },
+        "K": {
+          "mean_display_RGB": [
+            57.45669191919192,
+            44.17348484848485,
+            31.326338383838383
+          ],
+          "mean_display_Y": 46.06993069696969
+        }
+      },
+      "upper_edge_patch_xyxy_native720": [
+        330,
+        5,
+        390,
+        25
+      ],
+      "upper_edge": {
+        "SOURCE": {
+          "mean_display_RGB": [
+            62.17333333333333,
+            79.39083333333333,
+            85.58
+          ],
+          "mean_display_Y": 76.17725066666667
+        },
+        "F": {
+          "mean_display_RGB": [
+            59.33416666666667,
+            77.42416666666666,
+            80.35666666666667
+          ],
+          "mean_display_Y": 73.78995916666666
+        },
+        "K": {
+          "mean_display_RGB": [
+            79.04083333333334,
+            95.55833333333334,
+            98.75416666666666
+          ],
+          "mean_display_Y": 92.277452
+        }
+      },
+      "native_sky": {
+        "schema": "V01_R13_S08_BOUNDED_OBSERVED_SHARED_FIELD_R01",
+        "applied": true,
+        "frame": 166,
+        "shot": 8,
+        "module_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+        "data_sha256": "7317dd83dc0e110c197a217dcada803821fa408c06cacea309422eab7e944f2f",
+        "camera_helper_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+        "profile": {
+          "shot": 8,
+          "frame": 166,
+          "frames": [
+            144,
+            185
+          ],
+          "calibration_frame": 166,
+          "support_frames": [
+            144,
+            156,
+            166,
+            181,
+            185
+          ],
+          "support_is_world_fixed": true,
+          "inward_feather_degrees": 3.0,
+          "numerical_inset_dot": 2e-06,
+          "horizon_z": [
+            0.0,
+            0.1
+          ],
+          "radiance_gain": 1.0,
+          "normalization": "None"
+        },
+        "source_colour_observations_sha256": "a0bcdb6750a6d0e022ebbeebc71f167b32b02a8c02c3004f8ddfc145a5294a01",
+        "ten_observed_RGB_values_unchanged": true,
+        "all_ten_measured_directions_on_unit_support_plateau": true,
+        "palette_reanchored_world_Z_once_at_F166": true,
+        "same_world_function_for_camera_diffuse_glossy_transmission_indirect": true,
+        "physical_prior_exact_outside_five_frusta": true,
+        "five_frusta_are_inscribed_subset_of_full_shot_view_union": true,
+        "previous_lower_hemisphere_preserved": true,
+        "camera_baseline_branch_sha256_before": "0d8ea27970fc61902c39b05a83106db9fdfd50a75287452557dfcaf6e2d88efe",
+        "camera_baseline_branch_sha256_after": "0d8ea27970fc61902c39b05a83106db9fdfd50a75287452557dfcaf6e2d88efe",
+        "camera_baseline_retained_but_not_routed_to_active_output": true,
+        "existing_world_nodes_unchanged": 39,
+        "new_world_nodes": [
+          "R13 observed field unit world direction",
+          "R13 observed field F144 plane0",
+          "R13 observed field F144 plane1",
+          "R13 observed field F144 plane2",
+          "R13 observed field F144 plane3",
+          "R13 observed field F144 inside1",
+          "R13 observed field F144 inside2",
+          "R13 observed field F144 inside3",
+          "R13 observed field F156 plane0",
+          "R13 observed field F156 plane1",
+          "R13 observed field F156 plane2",
+          "R13 observed field F156 plane3",
+          "R13 observed field F156 inside1",
+          "R13 observed field F156 inside2",
+          "R13 observed field F156 inside3",
+          "R13 observed field F166 plane0",
+          "R13 observed field F166 plane1",
+          "R13 observed field F166 plane2",
+          "R13 observed field F166 plane3",
+          "R13 observed field F166 inside1",
+          "R13 observed field F166 inside2",
+          "R13 observed field F166 inside3",
+          "R13 observed field F181 plane0",
+          "R13 observed field F181 plane1",
+          "R13 observed field F181 plane2",
+          "R13 observed field F181 plane3",
+          "R13 observed field F181 inside1",
+          "R13 observed field F181 inside2",
+          "R13 observed field F181 inside3",
+          "R13 observed field F185 plane0",
+          "R13 observed field F185 plane1",
+          "R13 observed field F185 plane2",
+          "R13 observed field F185 plane3",
+          "R13 observed field F185 inside1",
+          "R13 observed field F185 inside2",
+          "R13 observed field F185 inside3",
+          "R13 observed field fixed union1",
+          "R13 observed field fixed union2",
+          "R13 observed field fixed union3",
+          "R13 observed field fixed union4",
+          "R13 observed field conservative floating point inset",
+          "R13 observed field asin lower domain",
+          "R13 observed field asin upper domain",
+          "R13 observed field signed angular margin",
+          "R13 observed field inward angular feather",
+          "R13 observed field bounded support times horizon",
+          "R13 observed field clear F166 reanchored palette",
+          "R13 observed field cloud F166 reanchored palette",
+          "R13 observed field unchanged licensed cloud detail",
+          "R13 observed field reanchored clear and cloud field",
+          "R13 observed field prior physical radiance units",
+          "R13 observed field one field inside and outside support",
+          "R13 observed field one world for every ray family"
+        ],
+        "active_light_path_nodes": 0,
+        "new_light_path_nodes": 0,
+        "replaced_existing_links": [
+          [
+            "Mix Shader",
+            "Shader",
+            "World Output",
+            "Surface"
+          ]
+        ],
+        "SUN_paint_geometry_camera_compositor_exposure_preserved": true,
+        "new_images_objects_materials_lights": 0,
+        "cloud_source_image": "cloud_layers_2k.hdr",
+        "cloud_source_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+        "cloud_source_license": "CC0-1.0",
+        "cloud_source_author": "Greg Zaal",
+        "cloud_source_page": "https://polyhaven.com/a/cloud_layers",
+        "reference_raster_pixels_or_AI_used": false,
+        "status": "CANDIDATE_PENDING_NATIVE_PNG_AOV_PACK_REOPEN_AND_MOTION",
+        "visual_pass": false,
+        "motion_pass": false,
+        "limits": [
+          "The ten numeric palette samples are an inverse-display hypothesis, not measured physical HDR.",
+          "Frustum support is an upper bound on observed sky; scene objects occlude some directions.",
+          "Five-frustum inner approximation omits tiny corners of the dense quarter-frame view union.",
+          "Three-degree inward feather is constrained by measured-anchor directions, not rendered colour.",
+          "The field is continuous; piecewise-linear palettes and min/max support have gradient seams.",
+          "An inferred transition to the untouched prior may remain visible near top/side image boundaries.",
+          "No brightness compensation; road, front, side panels and cabin require native holdouts.",
+          "Other shot worlds are unchanged."
+        ]
+      },
+      "road_K_vs_F_percent": -3.4032437043355235
+    }
+  ],
+  "display_metrics_are_not_radiance_or_quality_scores": true,
+  "quality_pass": false,
+  "motion_pass": false,
+  "native_render_local": false
+}

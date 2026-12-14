@@ -1,0 +1,477 @@
+{
+  "schema": "R15_COMMON_EDITORIAL_CLOCK_CONTRACT_AUDIT_01",
+  "status": "READONLY_NUMERIC_CONTRACT; NOT_APPLIED; Q_SHAPE_REVIEW_REQUIRED",
+  "clock_contract": {
+    "schema": "R15_COMMON_EDITORIAL_CLOCK_READONLY_CONTRACT_01",
+    "physical_seconds_per_output_second": 2.5,
+    "ratio_numerator": 5,
+    "ratio_denominator": 2,
+    "output_fps": 24.0,
+    "origin_frame": 500.0,
+    "origin_physical_seconds": 0.0,
+    "scope_frames": [
+      500.0,
+      533.0
+    ],
+    "map": "tau = 2.5 * (frame - 500) / 24",
+    "inverse": "frame = 500 + 24 * tau / 2.5",
+    "origin": "Explicit authored physical inference; source editor clock not recovered",
+    "runtime_applied": false,
+    "pre500_clock_or_path_supplied": false,
+    "hidden_time_gap_seconds": 0.0
+  },
+  "clock_contract_sha256": "34e9429c7bf88acc9ddba0741286249f7256eae1883947e288336f67efe784f2",
+  "frozen_R15_manifest_sha256": "b9a0f8daba4e62bab8c3dfd49f5fcb8f028ea985918585da3da5d9a867a7f899",
+  "frozen_R15_files_verified": 18,
+  "input_sha256": {
+    "car_references/video01/departure_contour_candidate_r15.py": "2d02ed7d42268cdb074ee8bd1d70935246c23823e6585ac2fda66d70c5325470",
+    "car_references/video01/departure_trajectory_r13.py": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+    "car_references/video01/departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+    "car_references/video01/departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+    "car_references/video01/departure_smoke_vdb.py": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+    "car_references/video01/departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f"
+  },
+  "prior_clock_report_sha256": "513c3ffa62c22d2c306f891b257980a2bf3cfa2fce81f85a40cec846a9103bf3",
+  "independent_S22_witness_sha256": "f0a1e0b2708cd55ede63360f01f0898fb180a79778c955b918705c204eebdf83",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "audit_script_sha256": "7c088dd7d42c8f7568cd6adafad5de14c7bf3fb7d69abf5927e0941d1d62ba2b",
+  "physical_metrics_conditional_on_frozen_metric_geometry": {
+    "elapsed500_533_s": 3.4375,
+    "distance500_533_m": 33.65717969392326,
+    "hero_speed_range_m_s": [
+      2.6357434966215902,
+      13.63000407762899
+    ],
+    "hero_speed_range_km_h": [
+      9.488676587837725,
+      49.06801467946437
+    ],
+    "exact_peak_acceleration_m_s2": 9.956045340356194,
+    "exact_peak_acceleration_frame": 526.4,
+    "endpoint_only_acceleration_lower_bound_m_s2": 9.19505598554418,
+    "sampled_peak_body_longitudinal_acceleration_m_s2": 9.591983271697508,
+    "sampled_peak_body_lateral_acceleration_m_s2": 9.312823024080638,
+    "exact_peak_yaw_acceleration_rad_s2": 5.540644994329681,
+    "sampled_peak_yaw_rate_rad_s": 1.6236238862937724,
+    "traffic_speed_m_s": {
+      "van": 6.535252698214572,
+      "yaris": 9.044855670543972
+    },
+    "camera_velocity_m_s": [
+      -0.00933520750649968,
+      -0.3213279985375085,
+      0.0
+    ],
+    "camera_speed_m_s": 0.3214635729648236,
+    "camera_yaw_rate_rad_s": 0.014858876322198405,
+    "camera_pitch_rate_rad_s": 0.009721897490458592,
+    "camera_lens_mm_constant": 43.796280081818416,
+    "ordinary_road_physics_pass": false
+  },
+  "spatial_invariants_from_existing_frozen_report": {
+    "maximum_absolute_curvature_per_m": 0.28592731795121656,
+    "minimum_local_curve_radius_m": 3.497392299432595,
+    "body_slip_angle_range_degrees": [
+      -15.931892985491826,
+      20.43095918145094
+    ],
+    "global_constant_clock_scaling_changes_these": false,
+    "per_output_frame_positions_camera_projections_and_wheel_path_distance_change": false
+  },
+  "wheel_integral_checks": [
+    {
+      "frame": 500,
+      "wheel": "front_left",
+      "physical_integral_distance_m": 0.0,
+      "frozen_distance_m": 0.0,
+      "error_m": 0.0
+    },
+    {
+      "frame": 500,
+      "wheel": "front_right",
+      "physical_integral_distance_m": 0.0,
+      "frozen_distance_m": 0.0,
+      "error_m": 0.0
+    },
+    {
+      "frame": 500,
+      "wheel": "rear_left",
+      "physical_integral_distance_m": 0.0,
+      "frozen_distance_m": 0.0,
+      "error_m": 0.0
+    },
+    {
+      "frame": 500,
+      "wheel": "rear_right",
+      "physical_integral_distance_m": 0.0,
+      "frozen_distance_m": 0.0,
+      "error_m": 0.0
+    },
+    {
+      "frame": 512,
+      "wheel": "front_left",
+      "physical_integral_distance_m": 7.951866011885844,
+      "frozen_distance_m": 7.951866011885844,
+      "error_m": 0.0
+    },
+    {
+      "frame": 512,
+      "wheel": "front_right",
+      "physical_integral_distance_m": 6.88637271800993,
+      "frozen_distance_m": 6.88637271800993,
+      "error_m": 0.0
+    },
+    {
+      "frame": 512,
+      "wheel": "rear_left",
+      "physical_integral_distance_m": 7.9187636236256616,
+      "frozen_distance_m": 7.9187636236256616,
+      "error_m": 0.0
+    },
+    {
+      "frame": 512,
+      "wheel": "rear_right",
+      "physical_integral_distance_m": 6.658221684223269,
+      "frozen_distance_m": 6.658221684223268,
+      "error_m": 8.881784197001252e-16
+    },
+    {
+      "frame": 515,
+      "wheel": "front_left",
+      "physical_integral_distance_m": 11.37671186442391,
+      "frozen_distance_m": 11.376711864423914,
+      "error_m": 3.552713678800501e-15
+    },
+    {
+      "frame": 515,
+      "wheel": "front_right",
+      "physical_integral_distance_m": 10.237789058319564,
+      "frozen_distance_m": 10.237789058319564,
+      "error_m": 0.0
+    },
+    {
+      "frame": 515,
+      "wheel": "rear_left",
+      "physical_integral_distance_m": 11.220346678031941,
+      "frozen_distance_m": 11.220346678031941,
+      "error_m": 0.0
+    },
+    {
+      "frame": 515,
+      "wheel": "rear_right",
+      "physical_integral_distance_m": 9.870614513685577,
+      "frozen_distance_m": 9.87061451368558,
+      "error_m": 1.7763568394002505e-15
+    },
+    {
+      "frame": 525,
+      "wheel": "front_left",
+      "physical_integral_distance_m": 22.5622236702593,
+      "frozen_distance_m": 22.5622236702593,
+      "error_m": 0.0
+    },
+    {
+      "frame": 525,
+      "wheel": "front_right",
+      "physical_integral_distance_m": 23.036881015489378,
+      "frozen_distance_m": 23.036881015489378,
+      "error_m": 0.0
+    },
+    {
+      "frame": 525,
+      "wheel": "rear_left",
+      "physical_integral_distance_m": 22.00560543311156,
+      "frozen_distance_m": 22.005605433111555,
+      "error_m": 3.552713678800501e-15
+    },
+    {
+      "frame": 525,
+      "wheel": "rear_right",
+      "physical_integral_distance_m": 22.57400305161658,
+      "frozen_distance_m": 22.57400305161658,
+      "error_m": 0.0
+    },
+    {
+      "frame": 533,
+      "wheel": "front_left",
+      "physical_integral_distance_m": 33.31211300153334,
+      "frozen_distance_m": 33.31211300153334,
+      "error_m": 0.0
+    },
+    {
+      "frame": 533,
+      "wheel": "front_right",
+      "physical_integral_distance_m": 33.64302476224596,
+      "frozen_distance_m": 33.64302476224596,
+      "error_m": 0.0
+    },
+    {
+      "frame": 533,
+      "wheel": "rear_left",
+      "physical_integral_distance_m": 32.62945447104962,
+      "frozen_distance_m": 32.62945447104962,
+      "error_m": 0.0
+    },
+    {
+      "frame": 533,
+      "wheel": "rear_right",
+      "physical_integral_distance_m": 33.031025560843986,
+      "frozen_distance_m": 33.031025560843986,
+      "error_m": 0.0
+    }
+  ],
+  "maximum_wheel_integral_error_m": 3.552713678800501e-15,
+  "wheel_phase_before500_supplied": false,
+  "wheel_no_slip_pass": false,
+  "physical_history_effects": {
+    "proposed_initial_schedule_policy": "Retain authored release frames and stable IDs; map each birth through the common clock. This is an explicit event schedule inference, not recovered source events.",
+    "old_interval_output_frames": 1.65,
+    "new_same_schedule_physical_interval_s": 0.171875,
+    "old_interval_as_physical_seconds_would_be": 0.06874999999999999,
+    "same_physical_cadence_alternative_output_frames": 0.6599999999999999,
+    "alternative_is_not_selected": true,
+    "birth500_expiry_frame_with_existing_2p2_s_lifetime": 521.12,
+    "age_examples": [
+      {
+        "current_frame": 515,
+        "birth_frame": 500,
+        "old_screen_age_s": 0.625,
+        "physical_age_s": 1.5625,
+        "expired_with_unchanged_2p2_physical_second_lifetime": false
+      },
+      {
+        "current_frame": 522,
+        "birth_frame": 500,
+        "old_screen_age_s": 0.9166666666666666,
+        "physical_age_s": 2.2916666666666665,
+        "expired_with_unchanged_2p2_physical_second_lifetime": true
+      },
+      {
+        "current_frame": 533,
+        "birth_frame": 500,
+        "old_screen_age_s": 1.375,
+        "physical_age_s": 3.4375,
+        "expired_with_unchanged_2p2_physical_second_lifetime": true
+      },
+      {
+        "current_frame": 515,
+        "birth_frame": 503.3,
+        "old_screen_age_s": 0.48749999999999954,
+        "physical_age_s": 1.218749999999999,
+        "expired_with_unchanged_2p2_physical_second_lifetime": false
+      },
+      {
+        "current_frame": 533,
+        "birth_frame": 525,
+        "old_screen_age_s": 0.3333333333333333,
+        "physical_age_s": 0.8333333333333335,
+        "expired_with_unchanged_2p2_physical_second_lifetime": false
+      }
+    ],
+    "release_count_effect": [
+      {
+        "frame": 500,
+        "counts_include_zero_age_events_not_opacity_test": [
+          {
+            "lane": 0,
+            "released_post500": 1,
+            "retained_old_age": 1,
+            "retained_physical_age": 1
+          },
+          {
+            "lane": 1,
+            "released_post500": 0,
+            "retained_old_age": 0,
+            "retained_physical_age": 0
+          }
+        ]
+      },
+      {
+        "frame": 515,
+        "counts_include_zero_age_events_not_opacity_test": [
+          {
+            "lane": 0,
+            "released_post500": 10,
+            "retained_old_age": 10,
+            "retained_physical_age": 10
+          },
+          {
+            "lane": 1,
+            "released_post500": 9,
+            "retained_old_age": 9,
+            "retained_physical_age": 9
+          }
+        ]
+      },
+      {
+        "frame": 522,
+        "counts_include_zero_age_events_not_opacity_test": [
+          {
+            "lane": 0,
+            "released_post500": 14,
+            "retained_old_age": 14,
+            "retained_physical_age": 13
+          },
+          {
+            "lane": 1,
+            "released_post500": 14,
+            "retained_old_age": 14,
+            "retained_physical_age": 13
+          }
+        ]
+      },
+      {
+        "frame": 533,
+        "counts_include_zero_age_events_not_opacity_test": [
+          {
+            "lane": 0,
+            "released_post500": 21,
+            "retained_old_age": 21,
+            "retained_physical_age": 13
+          },
+          {
+            "lane": 1,
+            "released_post500": 20,
+            "retained_old_age": 20,
+            "retained_physical_age": 13
+          }
+        ]
+      }
+    ],
+    "emitter_example": {
+      "wheel": "rear_left",
+      "birth_frame": 503.3,
+      "previous_frame": 502.55,
+      "birth_world_m": [
+        0.9152235947070682,
+        -0.7070500826723927,
+        0.0
+      ],
+      "screen_dt_s": 0.03125,
+      "physical_dt_s": 0.078125,
+      "screen_contact_speed_m_s": 10.93930200084153,
+      "physical_contact_speed_m_s": 4.3757208003366115,
+      "current_frame": 515,
+      "physical_age_s": 1.218749999999999,
+      "wind_displacement_xy_m_at_existing_physical_wind": [
+        0.15843749999999987,
+        -0.042656249999999965
+      ],
+      "uses_R15_widened_hub_ground_projection_not_old_R13_contact": true,
+      "actual_native_tread_patch_and_road_contact_verified": false,
+      "no_density_or_VDB_baked": true
+    },
+    "pre500_seed_extension_illustration_only": {
+      "birth_frame": 494.72,
+      "age_at500_if_same_factor_were_valid_s": 0.5499999999999972,
+      "history_not_available_in_R15": true
+    },
+    "existing_production_VDB_reuse_allowed": false,
+    "density_gain_lifetime_or_cadence_compensation_applied": false,
+    "deposit_geometry_is_spatial_but_current_stock_pivot_guard_not_compatible_with_widened_R15": true,
+    "current_deposit_material_has_no_age_fade_model": true
+  },
+  "required_new_history_identity_fields": [
+    "clock_contract_sha256",
+    "current_physical_seconds",
+    "birth_physical_seconds",
+    "birth_frames",
+    "tire_tracks_world_m",
+    "actual_contact_pivot_contract_sha256",
+    "source_candidate_sha256",
+    "emitter_schedule_recipe_sha256"
+  ],
+  "illustrative_history_binding": {
+    "payload": {
+      "clock_contract_sha256": "34e9429c7bf88acc9ddba0741286249f7256eae1883947e288336f67efe784f2",
+      "current_frame": 515,
+      "current_physical_seconds": 1.5625,
+      "birth_frame": 503.3,
+      "birth_physical_seconds": 0.34375000000000117,
+      "birth_world_m": [
+        0.9152235947070682,
+        -0.7070500826723927,
+        0.0
+      ],
+      "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e",
+      "candidate_sha256": "f35ce07f42472812fbb5bb3c5521b76f0a13871b14094727daebe355dfdfca57"
+    },
+    "sha256": "ece6de00eacccfbfb832aa219036fd4f4e66a194925ea59654c7ea4dfd0db258",
+    "clock_change_changes_identity": true,
+    "not_a_native_history_receipt": true
+  },
+  "negative_scope_checks": {
+    "pre500_missing_history": true,
+    "future_birth": true,
+    "out_of_scope_current": true
+  },
+  "S22_boundary_conditional_comparison": {
+    "old_R13_and_R15_root_position500_error_m": 0.0,
+    "yaw_jump_radians": 0.043232394717238345,
+    "yaw_jump_degrees": 2.4770337555414335,
+    "old_physical_velocity_if_same_factor_m_s": [
+      -1.2026507295068158,
+      -2.73784638603187,
+      0.0
+    ],
+    "R15_physical_velocity_m_s": [
+      0.8443939044283839,
+      -2.496826528645351,
+      0.0
+    ],
+    "velocity_jump_norm_m_s": 2.0611846848299438,
+    "acceleration_jump_norm_m_s2": 9.352099040648849,
+    "yaw_rate_jump_rad_s": 0.25124789048722007,
+    "position_match_does_not_prove_registered_city_world": true,
+    "S22_bridge_pass": false
+  },
+  "van_S22_counterexample_not_measured_world_truth": {
+    "old_camera_dependent_van475_m": [
+      -8.3,
+      3.791302,
+      0.0
+    ],
+    "R15_van500_m": [
+      -7.1086339586452985,
+      -30.983021621492302,
+      0.0
+    ],
+    "same_factor_constant_path_extrapolated475_m": [
+      -9.784280738991331,
+      -14.1757780336158,
+      0.0
+    ],
+    "same_factor_position_disagreement_m": 18.028284839287853,
+    "piecewise_k1_before500_and_k2p5_after500_constant_physical_velocity_extrapolated475_m": [
+      -8.178892670783712,
+      -24.2601241863417,
+      0.0
+    ],
+    "piecewise_position_disagreement_m": 28.051687615417485,
+    "old_pose_offset_along_R15_direction_m": -17.510291689091204,
+    "old_pose_offset_across_R15_direction_m": 4.29054066633096,
+    "hypothetical_added_elapsed_aligning_only_along_component_s": 2.679359543950765,
+    "timegap_alone_cannot_remove_across_component": true,
+    "no_timegap_or_van_identity_change_applied_or_observed": true
+  },
+  "observed_cut_evidence": {
+    "hard_camera_cut_frames": [
+      499,
+      500
+    ],
+    "view_before": "Close side cabin / driver / same red modified coupe",
+    "view_after": "Wide rear departure / same apparent coupe and driver; white van visible",
+    "van_visible_at499": false,
+    "elapsed_physical_time_or_vehicle_identity_switch_measured": false,
+    "independent475_479_contacts": "Occluded; window-corner image displacement is not metric velocity",
+    "cut_board_private_only": "research/SOURCE_CUT_499_500.jpg",
+    "playback24fps_proves_editorial_physical_factor": false,
+    "audio_retimed": false
+  },
+  "runtime_changes": [],
+  "optimizer_calls": 0,
+  "native_render_calls": 0,
+  "motion_pass": false,
+  "visual_pass": false,
+  "ready_for_production_activation": false
+}

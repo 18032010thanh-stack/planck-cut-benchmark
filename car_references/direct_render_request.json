@@ -1,19 +1,21 @@
 {
-  "request_id": "v01_r13r_fixed_capture_fog_connected_clouds_and_smoke_probe",
+  "request_id": "v01_r13s_front_rear_outward_sky_and_damper_static_recovery",
   "stage": "env_canary",
   "frames": [
-    125,
+    32,
     141,
+    156,
+    166,
+    181,
     273,
-    300,
-    316,
+    329,
     515
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 6,
+  "max_parallel": 8,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -21,7 +23,7 @@
   "chunks": [
     {
       "frames": [
-        125
+        32
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -39,6 +41,33 @@
     },
     {
       "frames": [
+        156
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        166
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        181
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
         273
       ],
       "timeout_minutes": 35,
@@ -48,16 +77,7 @@
     },
     {
       "frames": [
-        300
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        316
+        329
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -75,33 +95,48 @@
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
-  "component_probe_frames": [
+  "direct_runner_hosts": [
+    "ubuntu-22.04",
+    "ubuntu-24.04"
+  ],
+  "s23_joint_diagnostic_frames": [
     515
   ],
   "quality_scope": {
-    "capture": [
-      125,
-      141
-    ],
-    "capture_method": "One fixed independent listing-camera optical crop, calibrated on 125 and held out at 141. Phone and main camera unchanged.",
-    "fog": [
-      125,
+    "front_body": [
       141,
+      156,
+      166,
+      181,
       273
     ],
-    "fog_method": "A licensed-cover-derived inner luminous diffuser behind the original clear cover; tiny bulb emission replaced, not doubled.",
-    "clouds": [
-      300,
-      316
-    ],
-    "cloud_method": "Connected finite density with coupled sunlight and view-ray attenuation. Retained palette, advection, camera and high cirrus.",
-    "smoke": [
+    "front_method": "Fixed track, original hubs and source panels; mounted closed overfenders and lateral splitter wings. Camera and lamp positions retained.",
+    "rear_chambers": [
+      32,
+      329,
       515
     ],
-    "smoke_method": "Ordinary production pose and smoke history with explicit component probes; this is not a Q static joint recovery.",
-    "static_joint_mode": false,
+    "rear_method": "Source-derived passive inner diffusers and larger neutral upper trunk chambers. No emission or world/camera gain.",
+    "joint_static_recovery": [
+      515
+    ],
+    "joint_method": "Retained R15 contour pose with exact shared source dampers, native Mask partitions and rear affine transforms; read-only evaluated verification after actual save/reopen.",
+    "ordinary_or_motion_acceptance_from_static": false,
+    "runner_pool_scope": "Distribute meaningful canaries over Ubuntu22 and Ubuntu24 x64 hosted labels, retaining one digest-pinned Noble container and runtime receipt. No pixel-identity or queue-speed guarantee.",
     "visual_pass": false,
     "motion_pass": false,
-    "complete_current_video_QA_rounds": 0
-  }
+    "complete_current_video_QA_rounds": 0,
+    "components": {
+      "181": "Ordinary S08 beauty components for actual outward-sky/road review; separate from static515"
+    },
+    "outward_sky": [
+      156,
+      166,
+      181
+    ],
+    "outward_sky_method": "Preserve the ten source-derived RGB anchors and common world field. Cover the complete visible/shutter frusta with a 1.20 degree plateau and a 3 degree inferred outward apron; no ray-family selector or gain compensation."
+  },
+  "component_probe_frames": [
+    181
+  ]
 }

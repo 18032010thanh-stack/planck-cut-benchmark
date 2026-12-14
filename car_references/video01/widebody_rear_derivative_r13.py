@@ -19,7 +19,7 @@ import json
 import math
 import struct
 
-VERSION = 'V01_R13_INACTIVE_REAR_TRACK_DERIVATIVE_01'
+VERSION = 'V01_R13_INACTIVE_REAR_TRACK_DERIVATIVE_02'
 SOURCE_SHA256 = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 AUTHOR = 'Márcio Meireles / MMC Works'
 LICENSE = 'CC-BY-4.0'
@@ -285,6 +285,7 @@ def apply_joint_candidate(vehicle, joint_contract):
     import numpy as np
     from mathutils import Matrix, Vector
     from .vehicle import refresh_vehicle_diagnostics
+    from .rear_damper_partition_r02 import apply_native_damper_partition
     expected = {'schema': 'V01_R13_REAR_TRACK_JOINT_CANDIDATE',
                 'pivot_contract_sha256': pivot_contract_sha256(),
                 'rear_delta_per_side_m': REAR_DELTA_M,
@@ -362,38 +363,19 @@ def apply_joint_candidate(vehicle, joint_contract):
     if paint is None or silver is None:
         raise RuntimeError('Derivative requires existing source paint and bolt-metal materials')
     before = {ob.name: _mesh_hashes(ob) for ob in objects}
-    shock.data.update(); old_normals = [Vector(n.vector) for n in shock.data.corner_normals]
-    incoming_normals = [v.copy() for v in old_normals]
-    matrix = inverse@shock.matrix_world; back = matrix.inverted(); ids_by_side = {}
-    positions_before = [v.co.copy() for v in shock.data.vertices]
-    for name, binding in REAR_BINDINGS.items():
-        ids = [v.index for v in shock.data.vertices if (p := matrix@v.co).y > .8 and binding['side']*p.x > .4]
-        if len(ids) != 1186:
-            raise RuntimeError('Actual native rear damper partition changed')
-        ids_by_side[name] = set(ids)
-    # All guards above precede the first mutation.
+    # R01 rewrote custom normals for this shared front/rear mesh. Blender's
+    # setter re-encodes every loop even when the front input is unchanged.
+    # R02 preserves the complete source datablock and partitions render
+    # ownership; only the two rear object matrices receive the same map.
+    damper_partition, damper_objects = apply_native_damper_partition(shock, root, dampers)
     for name, binding in REAR_BINDINGS.items():
         carrier = vehicle['wheels'][name]['steer']; world = carrier.matrix_world.copy()
         world.translation += root.matrix_world.to_3x3()@Vector((binding['side']*REAR_DELTA_M, 0., 0.))
         carrier.matrix_world = world
         anchor = vehicle['anchors'][name.replace('rear_', 'rear_wheel_')]
         anchor.location.x += binding['side']*REAR_DELTA_M
-        record = dampers[name]; linear = Matrix(record['linear_root_map']); shift = Vector(record['translation_root_map'])
-        normal_matrix = (back.to_3x3()@linear@matrix.to_3x3()).inverted().transposed()
-        for i in ids_by_side[name]:
-            shock.data.vertices[i].co = back@(linear@(matrix@positions_before[i])+shift)
-        for loop in shock.data.loops:
-            if loop.vertex_index in ids_by_side[name]:
-                old_normals[loop.index] = (normal_matrix@old_normals[loop.index]).normalized()
-    shock.data.update(); shock.data.normals_split_custom_set(old_normals); shock.data.update()
-    changed_ids = set.union(*ids_by_side.values())
-    if any(tuple(shock.data.vertices[i].co) != tuple(v) for i, v in enumerate(positions_before) if i not in changed_ids):
-        raise RuntimeError('Rear derivative changed a front damper vertex')
-    front_normal_error = max(((Vector(shock.data.corner_normals[l.index].vector)-incoming_normals[l.index]).length
-                              for l in shock.data.loops if l.vertex_index not in changed_ids), default=0.)
-    if front_normal_error > 1e-4:
-        raise RuntimeError('Rear derivative changed front damper normals beyond native encoding tolerance')
-    additions = []
+    front_normal_error = damper_partition['build_evaluated_proof']['front_normal_max_vector_error']
+    additions = list(damper_objects)
 
     def add(name, positions, polygons, material, smooth_count=0):
         mesh = bpy.data.meshes.new(name+' mesh'); mesh.from_pydata(positions, [], polygons); mesh.materials.append(material); mesh.update()
@@ -411,7 +393,7 @@ def apply_joint_candidate(vehicle, joint_contract):
             add('V01 R13 '+name+f' overfender bolt{i:02d}', bolt['vertices'], bolt['faces'], silver)
     for ob in objects:
         after = _mesh_hashes(ob)
-        keys = set(before[ob.name]) - ({'positions', 'corner_normals'} if ob == shock else set())
+        keys = set(before[ob.name])
         if any(before[ob.name][k] != after[k] for k in keys):
             raise RuntimeError('Rear derivative changed unrelated source geometry/UV/material/topology: '+ob.name)
     bpy.context.view_layer.update()
@@ -426,6 +408,7 @@ def apply_joint_candidate(vehicle, joint_contract):
         'candidate_pivots_m': candidate_pivots(), 'pivot_contract_sha256': pivot_contract_sha256(),
         'native_source_mount_max_error_m': max_error, 'added_mesh_objects': len(additions),
         'front_damper_normal_max_vector_error': front_normal_error,
+        'native_damper_partition': damper_partition,
         'flare_recipe': FLARE, 'rear_damper_maps': dampers,
         'source_body_wheels_UVs_materials_preserved': True,
         'front_track_radius_wheelbase_preserved': True,
@@ -437,3 +420,9 @@ def apply_joint_candidate(vehicle, joint_contract):
     root['rear_track_derivative_r13'] = json.dumps(report, sort_keys=True)
     refresh_vehicle_diagnostics(vehicle)
     return report
+
+
+def verify_native_damper_partition(root):
+    """Read-only partition/resource witness, including actual saved-scene reopen."""
+    from .rear_damper_partition_r02 import verify_native_damper_partition as verify
+    return verify(root)

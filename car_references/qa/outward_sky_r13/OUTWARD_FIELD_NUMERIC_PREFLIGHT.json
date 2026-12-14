@@ -1,0 +1,992 @@
+{
+  "schema": "V01_R13_S08_OUTWARD_APRON_NUMERIC_PREFLIGHT_R01",
+  "status": "PURE_CONTRACT_PASS_NATIVE_EDGE_HOOD_ROAD_AND_MOTION_REVIEW_PENDING",
+  "helper_sha256": "b173acdeb68301f6bd2321bd5a0d2f3157eb0eaa0cafef3f897150bda189f561",
+  "profile_sha256": "0d4b295e8539261c1d6f5e2072ef52607b1fa3c8cca9739dacdb9859b4f73f57",
+  "audit_sha256": "69d8cdff9f5c7f4795088edfbe365ba44495b60768df5235cca25b69abe97149",
+  "base_K_helper_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+  "camera_helper_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+  "source_colour_observations_sha256": "a0bcdb6750a6d0e022ebbeebc71f167b32b02a8c02c3004f8ddfc145a5294a01",
+  "original_D_physics_sha256": "2699c93e4ff54d89f054ad825ea469532dfde24fb05a864e40308e0cb39be79d",
+  "licensed_cloud_HDR_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+  "primary_Nishita_sha256": "a9e87e9bd7e3d7b57e10875e2cac76ba394b47b3666f7e2211bfbf129efc1510",
+  "angular_evaluator_sha256": "0d7abfd18fa677ed747e5d5af9db18a6036c9139ac54391c40bc8fad3a49bcba",
+  "continuous_cover": {
+    "profile": {
+      "schema": "V01_R13_S08_OUTWARD_APRON_FIXED_PROFILE_R01",
+      "base_observed_module_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+      "base_observed_data_sha256": "7317dd83dc0e110c197a217dcada803821fa408c06cacea309422eab7e944f2f",
+      "camera_helper_sha256": "0b66c274c994399929928361dc6ffbcdb4b31d03b32cf093720025bcbba91af4",
+      "camera_sampler_function_sha256": "b12c229e26ca1231bba96fb79634b4315b1b2f63e3e4f31654f69cccb20ba883",
+      "support_key_frames": [
+        144,
+        156,
+        166,
+        181,
+        185
+      ],
+      "plateau_padding_degrees": 1.2,
+      "outward_apron_degrees": 3.0,
+      "far_prior_signed_margin_degrees": -4.2,
+      "camera_frame_range_with_native_shutter": [
+        143.825,
+        185.175
+      ],
+      "angular_bound_rad": 0.02078859665496946,
+      "analytic_and_float32_allowance_rad": 4e-06,
+      "continuous_camera_cover_proof": {
+        "method": "Each orientation channel is monotone on each key interval. Rotation path length is bounded by sum of absolute Euler changes. At every time the distance to one endpoint is at most half that interval total; this bounds every frustum direction independently of pixel coordinates. Camera orientation is clamped outside144..185, so the centered shutter range is also covered.",
+        "interval_bounds": [
+          {
+            "frames": [
+              144,
+              156
+            ],
+            "absolute_Euler_changes_rad": [
+              0.008634855333323976,
+              0.016335773203579353,
+              0.0010290730726608133
+            ],
+            "maximum_rotation_to_one_endpoint_bound_rad": 0.012999850804782071
+          },
+          {
+            "frames": [
+              156,
+              166
+            ],
+            "absolute_Euler_changes_rad": [
+              0.00719571277776998,
+              0.013613144336316121,
+              0.0008575608938840157
+            ],
+            "maximum_rotation_to_one_endpoint_bound_rad": 0.010833209003985059
+          },
+          {
+            "frames": [
+              166,
+              181
+            ],
+            "absolute_Euler_changes_rad": [
+              0.007375020519647002,
+              0.02525226811574101,
+              0.00894990467455091
+            ],
+            "maximum_rotation_to_one_endpoint_bound_rad": 0.02078859665496946
+          },
+          {
+            "frames": [
+              181,
+              185
+            ],
+            "absolute_Euler_changes_rad": [
+              0.0019666721385727115,
+              0.006733938164197602,
+              0.002386641246546903
+            ],
+            "maximum_rotation_to_one_endpoint_bound_rad": 0.005543625774658608
+          }
+        ],
+        "exact_Hermite_derivative_extrema": [
+          {
+            "channel": "heading",
+            "frames": [
+              144,
+              156
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0007195712777769977,
+            "quadratic_coefficients": [
+              0.0,
+              -2.8912057932946783e-19,
+              0.000719571277776998
+            ],
+            "critical_t": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "channel": "heading",
+            "frames": [
+              156,
+              166
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0005915997646762112,
+            "quadratic_coefficients": [
+              -0.000383914539302449,
+              0.000255943026201662,
+              0.0007195712777769981
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.3333333333333715
+            ]
+          },
+          {
+            "channel": "heading",
+            "frames": [
+              166,
+              181
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0004583574579654145,
+            "quadratic_coefficients": [
+              0.0002997951900994315,
+              -0.00039972692013248284,
+              0.0005915997646762113
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.6666666666665124
+            ]
+          },
+          {
+            "channel": "heading",
+            "frames": [
+              181,
+              185
+            ],
+            "signed_derivative_min_rad_per_frame": 0.00049166803464316,
+            "quadratic_coefficients": [
+              -4.974319567363494e-16,
+              5.156465532341059e-16,
+              0.00049166803464316
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.518308631211857
+            ]
+          },
+          {
+            "channel": "pitch",
+            "frames": [
+              144,
+              156
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0013613144336316121,
+            "quadratic_coefficients": [
+              -2.3129646346357427e-18,
+              1.734723475976807e-18,
+              0.0013613144336316128
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.375
+            ]
+          },
+          {
+            "channel": "pitch",
+            "frames": [
+              156,
+              166
+            ],
+            "signed_derivative_min_rad_per_frame": 0.001316815681716035,
+            "quadratic_coefficients": [
+              0.00040048876724019244,
+              -0.0002669925114934631,
+              0.0013613144336316124
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.3333333333333352
+            ]
+          },
+          {
+            "channel": "pitch",
+            "frames": [
+              166,
+              181
+            ],
+            "signed_derivative_min_rad_per_frame": 0.001494810689378342,
+            "quadratic_coefficients": [
+              -0.0005660215550131779,
+              0.000754695406684236,
+              0.001494810689378342
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.6666666666666656
+            ]
+          },
+          {
+            "channel": "pitch",
+            "frames": [
+              181,
+              185
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0016834845410493998,
+            "quadratic_coefficients": [
+              0.0,
+              -8.673617379884035e-19,
+              0.0016834845410494007
+            ],
+            "critical_t": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "channel": "roll",
+            "frames": [
+              144,
+              156
+            ],
+            "signed_derivative_min_rad_per_frame": 8.575608938840111e-05,
+            "quadratic_coefficients": [
+              -7.228014483236697e-19,
+              5.059610138265688e-19,
+              -8.575608938840111e-05
+            ],
+            "critical_t": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "channel": "roll",
+            "frames": [
+              156,
+              166
+            ],
+            "signed_derivative_min_rad_per_frame": -1.3552527156068805e-20,
+            "quadratic_coefficients": [
+              0.00025726826816520814,
+              -0.00017151217877680677,
+              -8.575608938840135e-05
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.3333333333333359
+            ]
+          },
+          {
+            "channel": "roll",
+            "frames": [
+              166,
+              181
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0,
+            "quadratic_coefficients": [
+              -0.0017899809349101832,
+              0.0023866412465469093,
+              0.0
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.6666666666666662
+            ]
+          },
+          {
+            "channel": "roll",
+            "frames": [
+              181,
+              185
+            ],
+            "signed_derivative_min_rad_per_frame": 0.0005966603116367255,
+            "quadratic_coefficients": [
+              -5.204170427930421e-18,
+              4.336808689942018e-18,
+              0.0005966603116367263
+            ],
+            "critical_t": [
+              0.0,
+              1.0,
+              0.4166666666666667
+            ]
+          }
+        ],
+        "all_channel_intervals_monotone": true
+      },
+      "inference": "The1.20deg plateau padding conservatively covers the observed continuous camera union; extra plateau directions and the following3deg transition are inferred. Physical prior is exact only outside this4.20deg plane-margin apron, not immediately outside the observed union.",
+      "unchanged": [
+        "10 scene-linear RGB observations",
+        "F166 world-Z reanchoring",
+        "licensed cloud coverage/detail",
+        "camera",
+        "actual SUN",
+        "paint",
+        "road material",
+        "exposure",
+        "one identical field for all rays"
+      ],
+      "native_quality_pass": false
+    },
+    "monotone_derivative_identity": [
+      {
+        "channel": "heading",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 0.000719571277776998,
+        "signed_derivative_max_rad_per_frame": 0.000719571277776998,
+        "polynomial_sampler_error_max": 4.440892098500626e-16
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0005915997646762999,
+        "signed_derivative_max_rad_per_frame": 0.0007622284488106232,
+        "polynomial_sampler_error_max": 4.440892098500626e-16
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.00045835745796536225,
+        "signed_derivative_max_rad_per_frame": 0.0005915997646762113,
+        "polynomial_sampler_error_max": 8.881784197001252e-16
+      },
+      {
+        "channel": "heading",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.00049166803464316,
+        "signed_derivative_max_rad_per_frame": 0.0004916680346436223,
+        "polynomial_sampler_error_max": 4.440892098500626e-16
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0013613144336316128,
+        "signed_derivative_max_rad_per_frame": 0.0013613144336316139,
+        "polynomial_sampler_error_max": 1.3877787807814457e-17
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0013168156817160346,
+        "signed_derivative_max_rad_per_frame": 0.0014948106893783388,
+        "polynomial_sampler_error_max": 1.3877787807814457e-17
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.001494810689378342,
+        "signed_derivative_max_rad_per_frame": 0.0017463758249397546,
+        "polynomial_sampler_error_max": 6.938893903907228e-18
+      },
+      {
+        "channel": "pitch",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0016834845410494007,
+        "signed_derivative_max_rad_per_frame": 0.0016834845410494007,
+        "polynomial_sampler_error_max": 3.469446951953614e-18
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          144,
+          156
+        ],
+        "signed_derivative_min_rad_per_frame": 8.575608938840111e-05,
+        "signed_derivative_max_rad_per_frame": 8.575608938840129e-05,
+        "polynomial_sampler_error_max": 0.0
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          156,
+          166
+        ],
+        "signed_derivative_min_rad_per_frame": 2.7755575615628915e-18,
+        "signed_derivative_max_rad_per_frame": 0.00011434145251786969,
+        "polynomial_sampler_error_max": 1.3877787807814457e-17
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          166,
+          181
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0,
+        "signed_derivative_max_rad_per_frame": 0.0007955470821823018,
+        "polynomial_sampler_error_max": 1.3877787807814457e-17
+      },
+      {
+        "channel": "roll",
+        "frames": [
+          181,
+          185
+        ],
+        "signed_derivative_min_rad_per_frame": 0.0005966603116367263,
+        "signed_derivative_max_rad_per_frame": 0.0005966603116367326,
+        "polynomial_sampler_error_max": 0.0
+      }
+    ]
+  },
+  "full_image_border": {
+    "native_gate": [
+      720,
+      1280
+    ],
+    "border_directions_per_frame": 4008,
+    "frames_checked": 337,
+    "continuous_range_including_shutter": [
+      143.825,
+      185.175
+    ],
+    "sampling_step_frames": 0.125,
+    "direction_checks": 1350696,
+    "float64_float32_nonplateau_border_counts": [
+      0,
+      0
+    ],
+    "float64_float32_min_angular_weight": [
+      1.0,
+      1.0
+    ],
+    "minimum_signed_margin_degrees": -0.28899967996207954,
+    "total_weight_float64_float32_max_difference": 2.1293183694037765e-07,
+    "unchanged_lower_world_horizon_partial_count": 756761,
+    "key_frame_rows": [
+      {
+        "frame": 144.0,
+        "angular_plateau_all_borders": true,
+        "minimum_margin_degrees": -0.00011459155902942158,
+        "unchanged_lower_world_horizon_partial_count": 2291
+      },
+      {
+        "frame": 156.0,
+        "angular_plateau_all_borders": true,
+        "minimum_margin_degrees": -0.00011459155903578269,
+        "unchanged_lower_world_horizon_partial_count": 2266
+      },
+      {
+        "frame": 166.0,
+        "angular_plateau_all_borders": true,
+        "minimum_margin_degrees": -0.00011459155903220458,
+        "unchanged_lower_world_horizon_partial_count": 2244
+      },
+      {
+        "frame": 181.0,
+        "angular_plateau_all_borders": true,
+        "minimum_margin_degrees": -0.00011459155903578269,
+        "unchanged_lower_world_horizon_partial_count": 2205
+      },
+      {
+        "frame": 185.0,
+        "angular_plateau_all_borders": true,
+        "minimum_margin_degrees": -0.00011459155903896325,
+        "unchanged_lower_world_horizon_partial_count": 2194
+      }
+    ],
+    "continuous_proof": "Pinned monotone Hermite Euler channels bound rotation to one frozen endpoint by half the L1 orientation change. Every image ray is thereby inside the1.20degree padded plateau for continuous time, not just sampled borders.",
+    "angular_plateau_is_distinct_from_retained_lower_world_horizon": true
+  },
+  "ten_RGB_observations_unchanged": true,
+  "anchor_float64_float32_full_weights": [
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "support_upper_hemisphere": {
+    "grid": [
+      192,
+      768
+    ],
+    "original_five_frusta_solid_angle_sr": 0.5557697615664561,
+    "padded_angular_plateau_solid_angle_sr": 0.5975281274588985,
+    "nonzero_apron_and_plateau_solid_angle_sr": 0.7081025759189885,
+    "far_prior_solid_angle_sr": 5.575082731260598,
+    "extra_plateau_and_apron_are_inferred": true,
+    "far_prior_signed_margin_degrees": -4.2,
+    "prior_exact_immediately_outside_observed_union": false
+  },
+  "parity_and_continuity": {
+    "scalar_vectorized_max_error": 1.5265566588595902e-15,
+    "float64_float32_upper_grid_max_error": 2.20811939394272e-06,
+    "smoothstep_endpoint_limits": [
+      {
+        "angle_offset_rad": 0.001,
+        "lower_boundary_inside_weight": 0.0010803361204621055,
+        "upper_boundary_inside_one_minus_weight": 0.0010803361204620998
+      },
+      {
+        "angle_offset_rad": 0.0001,
+        "lower_boundary_inside_weight": 1.0928755170497339e-05,
+        "upper_boundary_inside_one_minus_weight": 1.0928755170391824e-05
+      },
+      {
+        "angle_offset_rad": 1e-05,
+        "lower_boundary_inside_weight": 1.0941294567084966e-07,
+        "upper_boundary_inside_one_minus_weight": 1.0941294570354643e-07
+      },
+      {
+        "angle_offset_rad": 1e-06,
+        "lower_boundary_inside_weight": 1.0942548506743728e-09,
+        "upper_boundary_inside_one_minus_weight": 1.0942549089065778e-09
+      }
+    ],
+    "lower_hemisphere_weight_exact_zero": true,
+    "fixed_field_no_time_or_ray_family_selector": true,
+    "native_shader_execution": false
+  },
+  "actual_K181_ideal_hood_reflection_witnesses": {
+    "count": 5436,
+    "K_full_weight_one": 3393,
+    "candidate_angular_plateau_count": 3991,
+    "candidate_full_weight_one": 3953,
+    "candidate_far_prior_count": 1187,
+    "candidate_weight": {
+      "count": 5436,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.7577954442111378,
+      "p05_p50_p95": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "K_weight": {
+      "count": 5436,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.6699580511330187,
+      "p05_p50_p95": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ideal_reflection_elevation_degrees": {
+      "count": 5436,
+      "min": -53.9827796801241,
+      "max": 89.89241272862643,
+      "mean": 28.42004665978118,
+      "p05_p50_p95": [
+        8.32259243254384,
+        26.443064084690736,
+        61.184068051305154
+      ]
+    }
+  },
+  "native_K181_provenance": {
+    "run_id": 49236129621,
+    "frame": 181,
+    "source_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+    "native_producer_sha256": "3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9",
+    "analysis_sha256": "0d9a2436394c5270c02c421a612c5884460b0ead65241775ff175169813046bd",
+    "physics_sha256": "35bd0ebd1d636cbf73e2af6749eef200f4ea20e3841f19ba7101023e8f078613",
+    "hood_geometry_sha256": "9d9bc594857323b98674be7e88f7fcc007fc1d6fd7ebe65509eedcef385b302f",
+    "decoded_hashes_verified": {
+      "position_xyz": "e1250fa09fb997637159c25996cc0ca08956e2911c0dce47be63cc1b76da550d",
+      "normal_xyz": "b24bf1a7b7f416909a2cb12cc550fcb0b63a4eacd6d6cc4a845a18a9937b61fe",
+      "paint_coverage": "f95db31359ffcf2598e52370d45805ecad52c4213c8bcec0b797412e468fa984",
+      "combined_pre_compositor": "44555150c6d1b570eb9f1dc7acde4f7e8dc0a9c93eb4afdbd053b0a322ceef23"
+    },
+    "membership": {
+      "method": "finite actual Position pass in original native hood triangle interiors",
+      "central_native_triangle_count": 693,
+      "surface_distance_tolerance_m": 0.005,
+      "barycentric_edge_tolerance": 1e-05,
+      "car_bounds_m": [
+        [
+          -0.742325484752655,
+          -2.1670167446136475,
+          0.5229085087776184
+        ],
+        [
+          0.742274284362793,
+          -0.8651852607727051,
+          0.9465367794036865
+        ]
+      ],
+      "native_bounds_candidates": 25458,
+      "hood_core_pixels": 5436,
+      "position_candidates_rejected_as_off_surface_or_outside_triangles": 20022,
+      "matched_plane_distance_m": {
+        "count": 5436,
+        "finite": 5436,
+        "nan": 0,
+        "positive_inf": 0,
+        "negative_inf": 0,
+        "min": 1.0716953210671495e-06,
+        "max": 0.0049983471736561045,
+        "mean": 0.002518911223582417,
+        "sum": 13.692801411394019,
+        "negative_count": 0,
+        "above_one_count": 0,
+        "quantiles_p01_p05_p50_p95_p99": [
+          7.082272193587563e-05,
+          0.00028914715159211377,
+          0.002506043567903883,
+          0.004754546332171774,
+          0.004943511769341477
+        ]
+      },
+      "position_mask_is_central_time_and_can_reject_motion_blurred_pixels": true
+    },
+    "limits": "Actual native first-sample Position and sample-averaged Normal. Ideal reflected directions are diagnostic; they do not predict rough BRDF transport or final beauty."
+  },
+  "upper_unoccluded_irradiance": [
+    {
+      "grid": [
+        48,
+        192
+      ],
+      "irradiance": {
+        "prior_D": {
+          "up": {
+            "RGB": [
+              1.4766828750803633,
+              1.7746997943399359,
+              1.8442285210123386
+            ],
+            "Y": 1.7163613713710981
+          },
+          "front": {
+            "RGB": [
+              0.8915003032209238,
+              1.0725599803165617,
+              0.9624779826335231
+            ],
+            "Y": 1.0261187727333136
+          },
+          "rear": {
+            "RGB": [
+              2.6031409077223766,
+              1.9796014481446482,
+              1.2365612163180664
+            ],
+            "Y": 2.058518432512994
+          },
+          "driver_side": {
+            "RGB": [
+              0.8668092617078482,
+              1.0217330611085267,
+              0.9096370170142402
+            ],
+            "Y": 0.980702926972335
+          },
+          "passenger_side": {
+            "RGB": [
+              1.5995355551242962,
+              1.466926473818374,
+              1.1343804996322497
+            ],
+            "Y": 1.4711093451677748
+          }
+        },
+        "K_inward": {
+          "up": {
+            "RGB": [
+              1.3202835035893439,
+              1.6365598735167277,
+              1.7126704017268952
+            ],
+            "Y": 1.57481469740694
+          },
+          "front": {
+            "RGB": [
+              0.8915003032209238,
+              1.0725599803165617,
+              0.9624779826335231
+            ],
+            "Y": 1.0261187727333136
+          },
+          "rear": {
+            "RGB": [
+              1.9233284101844923,
+              1.5013264304042393,
+              0.8116020502956441
+            ],
+            "Y": 1.5412459510616805
+          },
+          "driver_side": {
+            "RGB": [
+              0.8675794142238897,
+              1.0200708990180618,
+              0.9040375006617669
+            ],
+            "Y": 0.9792735979894963
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3495713594937244,
+              1.301731135349987,
+              1.0057778318131005
+            ],
+            "Y": 1.2905341384875824
+          }
+        },
+        "outward_candidate": {
+          "up": {
+            "RGB": [
+              1.300552563472192,
+              1.6051221236219466,
+              1.6709874182716338
+            ],
+            "Y": 1.5451261094078161
+          },
+          "front": {
+            "RGB": [
+              0.8915003032209238,
+              1.0725599803165617,
+              0.9624779826335231
+            ],
+            "Y": 1.0261187727333136
+          },
+          "rear": {
+            "RGB": [
+              1.910992327023183,
+              1.4633194030976333,
+              0.7344584690333639
+            ],
+            "Y": 1.5058709072847647
+          },
+          "driver_side": {
+            "RGB": [
+              0.8701193890720593,
+              1.0203519975227364,
+              0.8997103044199262
+            ],
+            "Y": 0.9797022147240995
+          },
+          "passenger_side": {
+            "RGB": [
+              1.334196001447158,
+              1.2750257640815865,
+              0.9653638816535776
+            ],
+            "Y": 1.2652477686342047
+          }
+        }
+      },
+      "candidate_Y_fraction_change_vs_prior": {
+        "up": -0.0997664389443188,
+        "front": 0.0,
+        "rear": -0.2684685823063384,
+        "driver_side": -0.0010204030402203301,
+        "passenger_side": -0.13993628496058008
+      },
+      "candidate_Y_fraction_change_vs_K": {
+        "up": -0.018852115139646908,
+        "front": 0.0,
+        "rear": -0.022952237929674935,
+        "driver_side": 0.0004376884411905202,
+        "passenger_side": -0.019593724101720777
+      },
+      "outside_apron_max_RGB_delta": 0.0
+    },
+    {
+      "grid": [
+        96,
+        384
+      ],
+      "irradiance": {
+        "prior_D": {
+          "up": {
+            "RGB": [
+              1.4706142486733416,
+              1.7683104379614443,
+              1.8378273829158973
+            ],
+            "Y": 1.7100393515445051
+          },
+          "front": {
+            "RGB": [
+              0.8910073581310735,
+              1.0721394714796846,
+              0.9623317329781779
+            ],
+            "Y": 1.025702665461961
+          },
+          "rear": {
+            "RGB": [
+              2.5874150552820625,
+              1.968514702078254,
+              1.2302505468060654
+            ],
+            "Y": 2.0467902451587316
+          },
+          "driver_side": {
+            "RGB": [
+              0.8675916498625306,
+              1.0227251758041078,
+              0.9100863254704492
+            ],
+            "Y": 0.9816112631948383
+          },
+          "passenger_side": {
+            "RGB": [
+              1.5912917425605053,
+              1.460760598358672,
+              1.1308344042280998
+            ],
+            "Y": 1.4646908483997543
+          }
+        },
+        "K_inward": {
+          "up": {
+            "RGB": [
+              1.3161410343795021,
+              1.6324755086846319,
+              1.7082192416485331
+            ],
+            "Y": 1.5706914969673549
+          },
+          "front": {
+            "RGB": [
+              0.8910073581310735,
+              1.0721394714796846,
+              0.9623317329781779
+            ],
+            "Y": 1.025702665461961
+          },
+          "rear": {
+            "RGB": [
+              1.9149578131569072,
+              1.4982105682803912,
+              0.8115358494437868
+            ],
+            "Y": 1.5372331178411356
+          },
+          "driver_side": {
+            "RGB": [
+              0.8683800669665607,
+              1.0211349485690782,
+              0.9045601415085307
+            ],
+            "Y": 0.9802425596706114
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3452229689716193,
+              1.2987914214246037,
+              1.0042068224029042
+            ],
+            "Y": 1.2873937603837324
+          }
+        },
+        "outward_candidate": {
+          "up": {
+            "RGB": [
+              1.296402321645787,
+              1.6007851509674416,
+              1.6662282913806925
+            ],
+            "Y": 1.5407983561914944
+          },
+          "front": {
+            "RGB": [
+              0.8910073581310735,
+              1.0721394714796846,
+              0.9623317329781779
+            ],
+            "Y": 1.025702665461961
+          },
+          "rear": {
+            "RGB": [
+              1.9022503592833855,
+              1.4594970917033592,
+              0.7338156809573197
+            ],
+            "Y": 1.5012322385350085
+          },
+          "driver_side": {
+            "RGB": [
+              0.8708277393843222,
+              1.0213237140351912,
+              0.9001934637789613
+            ],
+            "Y": 0.9805826657559167
+          },
+          "passenger_side": {
+            "RGB": [
+              1.3298890301480601,
+              1.2719088398609473,
+              0.9635711269718567
+            ],
+            "Y": 1.2619734454453952
+          }
+        }
+      },
+      "candidate_Y_fraction_change_vs_prior": {
+        "up": -0.09896906477628864,
+        "front": 0.0,
+        "rear": -0.2665431926471852,
+        "driver_side": -0.001047866377952733,
+        "passenger_side": -0.13840286035502825
+      },
+      "candidate_Y_fraction_change_vs_K": {
+        "up": -0.01903183459869573,
+        "front": 0.0,
+        "rear": -0.023419271214170867,
+        "driver_side": 0.00034696114951349166,
+        "passenger_side": -0.019745563261670762
+      },
+      "outside_apron_max_RGB_delta": 0.0
+    }
+  ],
+  "coarse_fine_candidate_Y_relative": {
+    "up": 0.0028087732563648604,
+    "front": 0.000405680208664716,
+    "rear": 0.003089907497778599,
+    "driver_side": -0.0008978855761625493,
+    "passenger_side": 0.002594605457529209
+  },
+  "RGB_gain_SUN_paint_road_camera_exposure_changed": false,
+  "production_hook_changed": false,
+  "source_raster_loaded": false,
+  "Blender_executed": false,
+  "render_calls": 0,
+  "visual_pass": false,
+  "motion_pass": false,
+  "limits": [
+    "Ten colours are sparse observations, not a reconstructed source HDR.",
+    "Padded plateau and outward apron include inferred unobserved directions; outside4.2degree signed plane-margin support the prior is exact.",
+    "The continuous geometric cover is conservative; image borders are additionally sampled across shutter time in float64/float32.",
+    "The retained worldZ0..0.1 horizon blend is independent of the angular plateau. Sky/ground horizon inspection remains required.",
+    "Analytic upper irradiance omits lower hemisphere, occlusion and interreflection; it is not predicted road/hood pixel brightness.",
+    "New common angular radiance changes physical illumination; no energy normalization or exposure compensation is applied.",
+    "Native graph construction, borders, source colour, road darkness and motion remain unaccepted until actual GitHub canaries."
+  ]
+}

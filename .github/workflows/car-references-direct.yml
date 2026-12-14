@@ -19,12 +19,12 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: 'f1c5d2cc10d8eb247615a5609764c3d86ed19864c8e994f7ba6517705d74118c'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000125-000125","timeout_minutes":35},{"id":"v01-001-000141-000141","timeout_minutes":35},{"id":"v01-002-000273-000273","timeout_minutes":35},{"id":"v01-003-000300-000300","timeout_minutes":35},{"id":"v01-004-000316-000316","timeout_minutes":35},{"id":"v01-005-000515-000515","timeout_minutes":35}]}'
+  CAR_DIRECT_REQUEST_SHA256: 'c2d50dd8a5f4c6aea0146804ba33bfa7ab4795fd5e6ac30b606b2d9c724c65a8'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000032-000032","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000141-000141","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000156-000156","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-003-000166-000166","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000181-000181","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-005-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000329-000329","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-007-000515-000515","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.runner_host }}
     container:
       image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
     defaults:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 6
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000125-000125","timeout_minutes":35},{"id":"v01-001-000141-000141","timeout_minutes":35},{"id":"v01-002-000273-000273","timeout_minutes":35},{"id":"v01-003-000300-000300","timeout_minutes":35},{"id":"v01-004-000316-000316","timeout_minutes":35},{"id":"v01-005-000515-000515","timeout_minutes":35}]}') }}
+      max-parallel: 8
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000032-000032","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000141-000141","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000156-000156","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-003-000166-000166","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000181-000181","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-005-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000329-000329","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-007-000515-000515","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
@@ -96,6 +96,7 @@ jobs:
         env:
           CAR_JOB_ID: ${{ matrix.id }}
           CAR_MATRIX_TIMEOUT: ${{ matrix.timeout_minutes }}
+          CAR_MATRIX_RUNNER_HOST: ${{ matrix.runner_host }}
         run: python car_references/infra/direct_plan.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -207,7 +208,7 @@ jobs:
               'job_id': job_id, 'plan_id': plan['plan_id'], 'plan_file_sha256': sha('car_render_plan.json'),
               'request_sha256': plan['request_sha256'], 'expected_frames': jobs[0]['frames'],
               'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              'requested_host_label': 'ubuntu-22.04', 'container_image': os.environ['CAR_CONTAINER_IMAGE'],
+              'requested_host_label': '${{ matrix.runner_host }}', 'container_image': os.environ['CAR_CONTAINER_IMAGE'],
               'job_container_id': os.environ.get('CAR_JOB_CONTAINER_ID'),
               'userspace': release, 'kernel': platform.release(), 'architecture': platform.machine(),
               'python': sys.version, 'python_soabi': sysconfig.get_config_var('SOABI'),

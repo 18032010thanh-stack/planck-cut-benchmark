@@ -1,0 +1,130 @@
+{
+  "schema": "V01_R13_FRONT_WIDEBODY_BOUNDED_SOURCE_OBSERVATIONS",
+  "status": "READONLY_DIAGNOSTIC_OPEN",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "coordinate_gate": [
+    1080,
+    1920
+  ],
+  "source_frame_provenance": {
+    "141": {
+      "zero_based_frame": 141,
+      "timestamp_seconds": 5.875,
+      "source_png_sha256": "63af2a8385e673b9ca0e3251e076490700703c0881d78804a5b64a497c3eed1b"
+    },
+    "156": {
+      "zero_based_frame": 156,
+      "timestamp_seconds": 6.5,
+      "source_png_sha256": "624663b28345bdc460e097d631d36da0d92e48393036b6d9c002e8397afa4285"
+    },
+    "166": {
+      "zero_based_frame": 166,
+      "timestamp_seconds": 6.916666666666667,
+      "source_png_sha256": "e4f1f163b33e7f3deba8635761ef2e2da6c8fe912568939f2352d43a18efbc8e"
+    },
+    "181": {
+      "zero_based_frame": 181,
+      "timestamp_seconds": 7.541666666666667,
+      "source_png_sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22"
+    },
+    "273": {
+      "zero_based_frame": 273,
+      "timestamp_seconds": 11.375,
+      "source_png_sha256": "7217c4d1df9f1985c1d6a76b27eecd658efdd64d565104aa21f5274d39f24f29"
+    }
+  },
+  "F273_manual_points": {
+    "outer_halo_centres": {
+      "xy": [
+        [
+          297,
+          1196
+        ],
+        [
+          859,
+          1194
+        ]
+      ],
+      "uncertainty_per_coordinate_pixels": 3
+    },
+    "fog_aperture_centres": {
+      "xy": [
+        [
+          270,
+          1346
+        ],
+        [
+          888,
+          1345
+        ]
+      ],
+      "uncertainty_per_coordinate_pixels": 4
+    },
+    "front_fender_lateral_silhouette": {
+      "xy": [
+        [
+          122,
+          1190
+        ],
+        [
+          1025,
+          1190
+        ]
+      ],
+      "uncertainty_x_pixels": 8,
+      "uncertainty_y_pixels": 20,
+      "selection": "Near widest red arch/fender band, before tire and splitter; exact curve y is not a semantic vertex."
+    },
+    "roof_top_centre": {
+      "xy": [
+        577,
+        869
+      ],
+      "uncertainty_pixels": 7
+    },
+    "splitter_low_centre": {
+      "xy": [
+        577,
+        1454
+      ],
+      "uncertainty_pixels": 7
+    }
+  },
+  "F273_ratios": {
+    "source_front_fender_width_pixels": 903,
+    "source_outer_halo_span_pixels": 562,
+    "source_fog_span_pixels": 618,
+    "source_fender_over_halo_span": 1.606761565836299,
+    "source_fender_over_halo_conservative_interval": [
+      1.5616197183098592,
+      1.6528776978417266
+    ],
+    "native_exact_fender_over_halo_span": 1.401763332737451,
+    "relative_source_native_ratio_excess_percent": 14.624311273609546,
+    "source_fog_over_halo_span": 1.099644128113879,
+    "native_exact_fog_over_halo_span": 1.1099593608721687,
+    "optical_internal_spacing_relative_difference_percent": -0.9293342731200971,
+    "ratio_is_not_recovered_metric_track_or_camera": true
+  },
+  "source_visibility_notes": {
+    "141": "Static phone image gives a local front-arch/shoulder outline. Several bright dots could be fasteners or reflections; do not recover bolt count/spacing from this crop alone. Its display coordinates require the phone-panel transform before comparison with auxiliary capture coordinates.",
+    "156_166_181": "Near front tire shows broader tread and a narrower/darker apparent rim face than actual F. Source blur, dark rim and nearby red panel prevent a reliable rim ellipse or camber measurement. Native exact wheel matrices and cap normal/view dot are available in the separate projection audit.",
+    "273": "Near head-on front shows broad arch shoulders and exposed tire sides; source and native optical centre spacing can be compared without phone-panel mapping. Source fog apertures are diffuse yellow; the active native clear cover/reflector exposes bright facets."
+  },
+  "conclusions": {
+    "front_flared_body_requirement_supported": true,
+    "source_bolt_count_recovered": false,
+    "front_track_offset_m": null,
+    "front_camber_recovered": false,
+    "camera_fitted": false,
+    "production_mesh_modified": false,
+    "source_pixels_used_as_production_asset": false,
+    "quality_pass": false,
+    "motion_pass": false
+  },
+  "required_separation": [
+    "Camera/perspective must be judged against glass/roof plus optical centre spacing, not absorbed into a fender offset.",
+    "Front shell width/topology is distinct from wheel track, camber, steering, radius and wheelbase.",
+    "Outer-halo apparent size and fog emission are separate optical details. Root owns the new diffuse aperture canary."
+  ]
+}

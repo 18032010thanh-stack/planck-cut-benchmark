@@ -21,8 +21,16 @@ WORKFLOW = Path('.github/workflows/car-references-direct.yml')
 
 
 def matrix_for(request):
-    return {'include': [{'id': job['id'], 'timeout_minutes': job['timeout_minutes']}
-                        for job in make_jobs(request)]}
+    entries = [{'id': job['id'], 'timeout_minutes': job['timeout_minutes']}
+               for job in make_jobs(request)]
+    hosts = request.get('direct_runner_hosts')
+    if hosts is not None:
+        if (not isinstance(hosts, list) or not hosts or len(hosts) != len(set(hosts))
+                or any(host not in ('ubuntu-22.04', 'ubuntu-24.04') for host in hosts)):
+            raise ValueError('Direct runner hosts must be distinct supported Ubuntu x64 labels')
+        for index, entry in enumerate(entries):
+            entry['runner_host'] = hosts[index % len(hosts)]
+    return {'include': entries}
 
 
 def main():
@@ -43,6 +51,8 @@ def main():
         raise RuntimeError('Actual workflow strategy differs from the declared matrix')
     actual = {'id': os.environ['CAR_JOB_ID'],
               'timeout_minutes': int(os.environ['CAR_MATRIX_TIMEOUT'])}
+    if request.get('direct_runner_hosts'):
+        actual['runner_host'] = os.environ['CAR_MATRIX_RUNNER_HOST']
     if expected.count('"id":"' + actual['id'] + '"') != 1 or actual not in matrix_for(request)['include']:
         raise RuntimeError('Current matrix job is not in the explicit request')
     # This is the same planner as the normal two-job workflow. Every matrix

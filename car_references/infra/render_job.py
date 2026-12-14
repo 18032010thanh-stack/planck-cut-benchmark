@@ -892,6 +892,11 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if frame in request.get('s23_joint_diagnostic_frames', []):
             from car_references.video01.departure_joint_native_r15 import verify_s23_joint_candidate
             metadata['s23_joint_native_persistence'] = verify_s23_joint_candidate(scene, frame)
+            from car_references.video01.widebody_rear_derivative_r13 import verify_native_damper_partition
+            damper_roots = [ob for ob in scene.objects if ob.get('rear_damper_partition_r02_json')]
+            if len(damper_roots) != 1:
+                raise RuntimeError('The widened joint scene requires one saved native damper partition owner')
+            metadata['rear_damper_partition_persistence'] = verify_native_damper_partition(damper_roots[0])
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:

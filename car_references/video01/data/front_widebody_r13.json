@@ -1,0 +1,67 @@
+{
+  "schema": "V01_R13_FRONT_FLARE_FIXED_TRACK_GEOMETRY_PROFILE_01",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "shared_rear_utility_function_sha256": {
+    "_source": "c6185311a10a96a375a9f5503cd2af80c20d0afa89a78a8b43fde6ead519c9a6",
+    "_mount_intersection": "e87e8fa096446facd1a416d9a873b10a5bd5a2d7c5c9bb427ffcc175bec5a81f",
+    "_vertex_normals": "95d51c5ec549adf36887101cd58ca1e432933bcd7cefe678301494a4d3f5a6ef",
+    "_mesh_hashes": "810ddfa7eb021cf76ea82cf8b5a22ef10b6e217beda6e8697314d25be44ddb35"
+  },
+  "intake_module_sha256": "a4032c846c3c2bfc6f2a210fddc6a272b1fee97507c3f43165251bfd6acc23fc",
+  "intake_design_sha256": "da2a15efa1464aff5272d111d6689801de231b3245ecaf42ae831014c85bcb68",
+  "front_pivots_car_m": {
+    "front_left": [
+      0.7402719259262085,
+      -1.4547739028930664,
+      0.3208164572715759
+    ],
+    "front_right": [
+      -0.7258506417274475,
+      -1.4835588932037354,
+      0.3220483660697937
+    ]
+  },
+  "flare": {
+    "mount_radius_m": 0.45,
+    "opening_radius_m": 0.36,
+    "lip_absolute_x_m": 0.95,
+    "angular_range_degrees": [
+      -15,
+      195
+    ],
+    "angular_samples": 57,
+    "radial_samples": 10,
+    "end_taper_degrees": 15.0,
+    "sheet_thickness_m": 0.0035,
+    "mount_outset_m": 0.0015,
+    "bolts_per_side": 9,
+    "bolt_angle_range_degrees": [
+      10,
+      170
+    ],
+    "bolt_head_radius_m": 0.0035,
+    "bolt_head_height_m": 0.0025
+  },
+  "splitter": {
+    "outer_lateral_extension_m": 0.125,
+    "unchanged_core_source_absolute_x_m": 0.5,
+    "keep_current_height_thickness_inner_rings_and_stays": true
+  },
+  "inference_provenance": {
+    "front_lip_absolute_x_m": "One symmetric0.95m front-shell envelope is a conservative compromise inside source273 normalized arch/optics-width uncertainty. A preliminary0.98m envelope overshot the lower-confidence lateS08 red outline by24px and was rejected before native use;0.95m retains about16px lateS08 residual. This is not a recovered front-track measurement or the rear hub delta.",
+    "splitter_extension_m": "One0.125m lateral wing extension to approach source splitter/optics width while preserving the entire central deck and stay contacts.",
+    "mount_radius_m": "A0.45m source-triangle mounting arc clears the actual front-lamp cutouts on both sides. The rear0.47m arc misses the negative-X front paint at145deg and is not reused.",
+    "opening_radius_m": "0.36m gives a finite arch opening beyond the unchanged0.32033m tire radial envelope, including steering/spin bounds.",
+    "fasteners": "Nine7mm hex heads per side are explicit attachment/scale inference; source141 bright spots do not prove bolt count or spacing."
+  },
+  "prohibited_changes": [
+    "front_hub_or_track",
+    "front_steer_or_camber",
+    "wheelbase_or_tire_radius",
+    "source_mesh_vertices_UV_materials",
+    "frame_or_camera_dependent_shape",
+    "reference_pixel_texture",
+    "new_light_or_exposure"
+  ],
+  "status": "ONE_GEOMETRY_CANDIDATE_PENDING_PREFLIGHT_NATIVE_MULTIVIEW_AND_MOTION"
+}
