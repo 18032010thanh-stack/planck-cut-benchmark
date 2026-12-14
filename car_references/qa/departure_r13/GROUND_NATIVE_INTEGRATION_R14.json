@@ -1,0 +1,36 @@
+{
+  "schema": "GROUND_NATIVE_INTEGRATION_R14",
+  "ground_manifest_sha256": "0afe164c0424a000d9394dd816ea3328ed2cb6a2b0d933606d21d775cccf3a5c",
+  "actual_prior_S515_report_sha256": "ee25a70eed33a3719fd47558ce20d947bef43cff92c6f379523cc40812ff81af",
+  "order": [
+    "ordinary joint-diagnostic prebuild excludes smoke/deposits",
+    "fixed ground candidate applies before frozen joint adapter",
+    "joint adapter installs same frozen cars/camera and captures changed fixed world",
+    "highest-surface verifier runs before snapshot",
+    "actual saved scene reopens",
+    "existing joint and R02 damper guards plus ground highest-surface verifier run again",
+    "native beauty renders"
+  ],
+  "scope": [
+    515
+  ],
+  "planner_opt_in": "s23_ground_diagnostic_frames",
+  "requires_existing_joint_opt_in": true,
+  "saved_scene_required": true,
+  "scene_reset_key": "city_ground_registration_r15_json",
+  "ground_files_frozen_hash_verified": true,
+  "valid_request_and_five_invalid_scope_checks": true,
+  "invalid_scopes": [
+    "missing joint opt-in",
+    "other frame512",
+    "no saved scene",
+    "physical-clock mixing",
+    "motion stage"
+  ],
+  "AST_and_embedded_driver_compile": true,
+  "native_ground_build_reopen_pass": false,
+  "early503_508_tire_curb_conflict_resolved": false,
+  "ordinary_assembly_eligible": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

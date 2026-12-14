@@ -98,6 +98,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_geometry_status',
     'city_sale_sidewalk_top_z',
     'city_surface_r13_json',
+    'city_ground_registration_r15_json',
     's23_joint_native_candidate_json',
     's23_physical_clock_native_json',
     'pose_diagnostic_only',

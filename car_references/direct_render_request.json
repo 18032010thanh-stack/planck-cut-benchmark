@@ -1,23 +1,20 @@
 {
-  "request_id": "v01_r14y_native_semantic_transition_and_rear_source_red",
+  "request_id": "v01_r14z_fixed_ground_static_joint_515",
   "stage": "env_canary",
   "frames": [
-    32,
-    145,
-    147,
-    149,
-    329
+    515
   ],
-  "s07_semantic_transition_frames": [
-    145,
-    147,
-    149
+  "s23_joint_diagnostic_frames": [
+    515
+  ],
+  "s23_ground_diagnostic_frames": [
+    515
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 5,
+  "max_parallel": 1,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -25,43 +22,7 @@
   "chunks": [
     {
       "frames": [
-        32
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        145
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        147
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        149
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        329
+        515
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -75,10 +36,11 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "semantic_transition": "Two same-frame native images aligned by eight actual mesh correspondences and an inferred analytic spatial dissolve; no source pixels.",
-    "rear_chamber": "Reuse original passive rough red source material on the existing lower backing only.",
-    "S23_physical_clock_requested": false,
-    "S24_pose_diagnostic_requested": false,
+    "fixed_ground": "One closed world road/curb/walk recipe, observed palm roots and supported mast; exact R15 static camera/traffic/hero retained.",
+    "native_scope": "Static515 only with actual highest-surface tire checks before save and after reopen; both assemblers reject pose diagnostics.",
+    "other_change_since_S515": "Y passive lower-red chamber material remains active. Do not attribute lamp differences to ground.",
+    "physical_history_enabled": false,
+    "early503_508_curb_conflict_open": true,
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0

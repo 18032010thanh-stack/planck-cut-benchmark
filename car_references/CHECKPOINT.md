@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14Y current production checkpoint
+# CAR REFERENCES — R14Z current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -8,7 +8,19 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
 
-## Y current native request
+## Z current native request
+
+Parent Y is `6193b254535c23c7bdafb1f11f0ac7158de9d159`, tree `1a425e971a8cc0d76b0919e516e4384874926241`, run `49274000400`. Y five canaries remain pending. Z requests **one saved static joint515** to inspect a fixed ground/curb/walk/palm/mast correction,720×1280/32samples. It remains `pose_diagnostic_only`, rejected by both production assemblers; no physical history or ordinary motion is activated. Other existing batches continue independently.
+
+The ground helper applies before the frozen R15 pose adapter records its world witness. Existing twelve-wheel/R02 damper checks remain. An additional verifier checks actual ground persistence and each low wheel vertex against the **highest** structural surface, before save and after actual reopen. The old road-box hit alone cannot establish clearance above a curb. The current515 pose has pure road clearance; the earlier503.25–508.25 expected tire/curb intrusion remains unresolved and is deliberately outside this static acceptance scope.
+
+The native S515 predecessor has now been viewed and verified: real damper Mask partitions preserve original evaluated positions/normals/UVs exactly, all12 current tires have0.0000134–0.0045668m road-box gaps, and the saved joint witness reopens exactly. Rear hub projection remains31px right of the observed source cue; material/body/world differences remain. See `qa/departure_r13/S515_R15_ACTUAL_NATIVE_REVIEW.json`, `CITY_GROUND_R15_HANDOFF.md` and `GROUND_NATIVE_INTEGRATION_R14.json`. The frozen ground handoff's inactive label predates this explicit root integration.
+
+Actual L571/L576 show better plate rotation/framing but persistent wrong broad door and insufficient upper haze. Source570–584 was inspected with the video tool. A bounded reassessment of a fast-tumble rigid-door branch now precedes any new fit; no identity certainty, additional object or hidden contact is assumed. See `spec/S24_METHOD_REASSESSMENT_R14.md`.
+
+An S14 relative camera diagnosis finds a large optical improvement without changing the vehicle mesh. Its effect on skyline projection requires coupled reuse/registration of existing world objects before any native request. The camera-only diagnostic is not active in Z.
+
+## Y preceding native request
 
 Parent X is `3442050970f00b8c1f525ef87d8d36fbcc593f5a`, run `49272453841`, tree `958c39ab0b98a5caad64047b111a906e167307fa`. Y requests **32, 145, 147, 149, 329**, five independent GitHub jobs at 720×1280 / 32 samples. No S23/S24 diagnostic is requested. X camera and sky changes remain active.
 

@@ -810,8 +810,16 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     if frame in request.get('s23_joint_diagnostic_frames', []):
         if request['stage'] != 'env_canary' or transition or shot_override is not None:
             raise RuntimeError('R15 joint snapshots cannot replace production or transition motion')
+        if frame in request.get('s23_ground_diagnostic_frames', []):
+            if frame != 515 or request.get('save_blend') is not True:
+                raise RuntimeError('Fixed ground requires its saved static F515 scope')
+            from car_references.video01.city_ground_registration_r15 import apply_city_ground_candidate
+            apply_city_ground_candidate(scene, result, diagnostic_only=True)
         from car_references.video01.departure_joint_native_r15 import apply_s23_joint_candidate
         apply_s23_joint_candidate(scene, result, frame)
+        if frame in request.get('s23_ground_diagnostic_frames', []):
+            from car_references.video01.city_ground_registration_r15 import verify_city_ground_candidate
+            result['city_ground_native_before_save'] = verify_city_ground_candidate(scene)
     if frame in request.get('s23_physical_clock_diagnostic_frames', []):
         if request['stage'] != 'env_canary' or transition or shot_override is not None:
             raise RuntimeError('Physical-clock diagnostic cannot replace production or transition frames')
@@ -928,6 +936,9 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             if len(damper_roots) != 1:
                 raise RuntimeError('The widened joint scene requires one saved native damper partition owner')
             metadata['rear_damper_partition_persistence'] = verify_native_damper_partition(damper_roots[0])
+            if frame in request.get('s23_ground_diagnostic_frames', []):
+                from car_references.video01.city_ground_registration_r15 import verify_city_ground_candidate
+                metadata['city_ground_native_after_reopen'] = verify_city_ground_candidate(scene)
         if frame in request.get('s23_physical_clock_diagnostic_frames', []):
             from car_references.video01.departure_physical_native_r15 import verify_s23_physical_clock_candidate
             metadata['s23_physical_clock_native_persistence'] = verify_s23_physical_clock_candidate(scene, frame)

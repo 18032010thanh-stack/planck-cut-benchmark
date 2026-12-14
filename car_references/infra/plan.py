@@ -92,6 +92,17 @@ def validate_request(request: dict) -> dict:
                 or request.get("native_shot_overrides")
                 or set(joint).intersection(request.get("component_probe_frames", []))):
             raise ValueError("R15 joint diagnostics require their explicit static canaries without legacy pose, motion, audit or same-frame component-probe substitution")
+    if "s23_ground_diagnostic_frames" in request:
+        ground = request["s23_ground_diagnostic_frames"]
+        if (not isinstance(ground, list) or ground != [515]
+                or any(type(v) is not int for v in ground)
+                or not set(ground).issubset(frames)
+                or not set(ground).issubset(request.get("s23_joint_diagnostic_frames", []))
+                or request["stage"] != "env_canary" or request.get("save_blend") is not True
+                or request.get("s23_physical_clock_diagnostic_frames")
+                or request.get("audit_mode") or request.get("native_shot_overrides")
+                or set(ground).intersection(request.get("component_probe_frames", []))):
+            raise ValueError("Fixed-ground diagnostics require saved static joint F515 only; physical history and production remain excluded")
     if "s23_physical_clock_diagnostic_frames" in request:
         physical = request["s23_physical_clock_diagnostic_frames"]
         if (not isinstance(physical, list) or physical != [515]
