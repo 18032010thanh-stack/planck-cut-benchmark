@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13S native candidate verification
+# CAR REFERENCES — R13T environment and currency verification
 
 ## Authorization and current gate
 
@@ -6,7 +6,19 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 **V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90% similarity or complete visual/motion acceptance.** V01 has 623 frames; V02 has 1086; both are 24 fps with final target 1080×1920. Original video/audio and comparisons containing source frames remain private. Preserve original audio packets/tails. Do not claim audio listening when it has not occurred.
 
-## S candidate and actual scope
+## T candidate and exact native scope
+
+The new eight-job request renders **166, 181, 343, 356, 387, 393, 395 and 398**, at 720×1280, 32 samples and four threads, alternating the two hosted Ubuntu labels. F181 includes ordinary component passes. No S23 static diagnostic is in this batch.
+
+- **Road material, S08:** actual K181 has 39,600/39,600 road-plane hits in the selected patch, normal tilt median 0.140 degrees and roughness 0.82–0.94. Its authored dark-orange colour ramp is a supported cause of the low diffuse albedo. The candidate bypasses that one link to reuse the original locked licensed diffuse map. It does not change sky, SUN, normal, roughness, texture mapping or exposure. F166/F181 appearance remains unaccepted.
+- **Fixed return context, S17/S18:** reuse the ten existing low-city shells under the retained hero towers. Roof-centre/width observations guide fixed world placement; depths/foundations are declared inference. Repeat existing window cells at a 3.5 m floor pitch rather than stretching storeys. Keep both plant locations/X/Y scale and reshape only their vertical extent. Camera optical zoom, lights, main towers, phone, car and palm stay unchanged. F343 and F356 plus subsequent motion are required. See `qa/photo_return_context_r13/`.
+- **Two rigid note paths:** actual J393 identifies a native geometry gap below SOLD. Existing IDs 4/11 now preserve fixed metric intrinsic shapes while distance and rigid pose produce the observed projection. The 36 other paths and existing camera/white/scan/studio pipeline are exact in the pure integration audit. The inherited 41-to-24 mm optical cut is declared; a continuous world trajectory through it is not claimed. Canaries 387/393/395/398 precede full 383–402 motion. Frozen handoff: `qa/currency_rigid_left_r14/FROZEN_FILES.json`.
+
+The historical R12 lifecycle audit has a fixed 92-key/source-AST contract and is not a current revision gate. A scoped check of the actual current reset verifies that the new context property is cleared while unrelated caller metadata survives. No historical success record was overwritten or relabelled as current. Native frame construction/reopen remains required.
+
+**R ordinary 515** now has verified native/runtime/26-component evidence and has been visually reviewed. The broad smooth gray trail still differs from the source separated wisps, and pose/context remain wrong. Its radiance decompositions do not recover transmittance or constitute a similarity score. See `qa/r13_recovery/ACTUAL_R515_ORDINARY_COMPONENT_REVIEW.json`. R141 and R300 have also returned; their actual appearance review is in progress.
+
+## Retained S candidate and actual scope
 
 The direct matrix contains eight independent native canaries: **32, 141, 156, 166, 181, 273, 329 and 515**, at 720×1280, 32 samples, four threads. Ubuntu 22 and Ubuntu 24 host labels alternate, with the same digest-pinned Noble container and explicit host/runtime receipts. There is no guarantee of faster queues or pixel identity between hosts.
 

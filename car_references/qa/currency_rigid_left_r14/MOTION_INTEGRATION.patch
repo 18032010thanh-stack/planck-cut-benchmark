@@ -1,0 +1,39 @@
+--- a/car_references/video01/currency_motion.py
++++ b/car_references/video01/currency_motion.py
+@@ -253,7 +253,9 @@
+     from .currency_hero_wave import override_tracks
+     result=override_tracks(result)
+     from .currency_semantic_tracks_r13 import override_tracks as override_semantic_tracks
+-    return override_semantic_tracks(result)
++    result=override_semantic_tracks(result)
++    from .currency_rigid_left_r14 import override_tracks as override_rigid_left_tracks
++    return override_rigid_left_tracks(result,frame)
+ 
+ 
+ def _unit_paper(curl, phase, twist, profile='soft_curve'):
+@@ -314,10 +316,13 @@
+     """Geometry/projection data, usable for bounds checks without Blender."""
+     left,right,bottom,top=gate;distance=pose['distance']
+     scale=(right-left)*distance*pose['width']
++    location=((left+pose['u']*(right-left))*distance,
++              (top-pose['v']*(top-bottom))*distance,-distance)
++    if 'rigid_native_long_arc_m' in pose:
++        from .currency_rigid_left_r14 import native_metric_placement
++        scale,location=native_metric_placement(pose,gate)
+     unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'],pose['paper_profile'])
+     vertices=[tuple(v*scale for v in p) for p in unit]
+-    location=((left+pose['u']*(right-left))*distance,
+-              (top-pose['v']*(top-bottom))*distance,-distance)
+     points=[];depths=[]
+     for vertex in vertices:
+         p=tuple(a+b for a,b in zip(_rotate(vertex,pose['rotation']),location))
+@@ -506,7 +511,8 @@
+                  'configured_track_count':len(_track_rows()),'visible_note_objects':len(objects),
+                  'selected_corrected_tracks':list(TRACK_POSE_CORRECTIONS),
+                  'hero2_refinement':next((p.get('hero2_refinement') for p in poses if p['id']==2),None),
+-                 'paper_form_basis':'Two complete A/B isometric paper sheets on IDs2/16; other36 exact; source particle identity/UV unresolved.',
++                 'rigid_left_r14':next((p.get('rigid_left_r14') for p in poses if p['id']==4),None),
++                 'paper_form_basis':'Native full sheets; pair2/16, semantic9/10, rigid-left4/11 have separate scoped producer receipts; source particle identity/UV unresolved.',
+                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
+                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,
+                  'projection_basis':'AUTHORED_SCREEN_WIDTH_AND_PATH_DEPTH_FOR_OCCLUSION',

@@ -1,0 +1,1109 @@
+{
+  "schema": "V01_R13_S08_NATIVE_ROAD_MATERIAL_CAUSE_R01",
+  "status": "ACTUAL_NATIVE_CAUSE_REVIEW_SUPPORTS_ONE_FACTOR_ALBEDO_CANARY",
+  "native_run_id": 49236129621,
+  "native_source_commit": "947b0721642c9a1c419a65a53c230f2a27ae153a",
+  "native_frame": 181,
+  "native_producer_sha256": "3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9",
+  "analysis_sha256": "0d9a2436394c5270c02c421a612c5884460b0ead65241775ff175169813046bd",
+  "physics_sha256": "35bd0ebd1d636cbf73e2af6749eef200f4ea20e3841f19ba7101023e8f078613",
+  "decoded_pass_hashes_verified": {
+    "position_xyz": "e1250fa09fb997637159c25996cc0ca08956e2911c0dce47be63cc1b76da550d",
+    "normal_xyz": "b24bf1a7b7f416909a2cb12cc550fcb0b63a4eacd6d6cc4a845a18a9937b61fe",
+    "combined_pre_compositor": "44555150c6d1b570eb9f1dc7acde4f7e8dc0a9c93eb4afdbd053b0a322ceef23",
+    "environment_camera_background": "bef720f688028b6ccd22e7bf9b96fc76100f9d25158dc025d0256cf9eefbd94e",
+    "diffuse_color": "ef704a2696820676fb4aecd0c39fc8e07a503fad9a6a3495db41bb8682d71cd4",
+    "diffuse_direct": "7981e760ae61b5e9871a18c60b72c1bff4b605bb0e4b07b9613e557859b982db",
+    "diffuse_indirect": "383f6166655f1f4d6340a6c6d59e37b7b13e8c6662b4a7713c5e942e58465274",
+    "glossy_color": "451a250fbd71a5184a525e0d1b5ef8409a943acbc6a04347a27019a8a4d561d3",
+    "glossy_direct": "d8d5b2ebb645dc5ffd7f10e04b7a515c641d3045017625948094b9c3e21c704b",
+    "glossy_indirect": "cfa4fc6cfab17e1c5d9292403f8b513865a68788bf69253a2a11fff660cd2228",
+    "lightgroup_world": "bb301d2870f928dbcd8ccfdf5217d0e75deb6a1bda6f85b696a11b033000d733",
+    "lightgroup_sun": "6eddb18ba891b8827f87cf950b883bcfad955040061b5ae52e40a3d0f61a690c",
+    "lightgroup_other": "6ffd34ad612e34381a8aa17617df0065ff22b693e670ed21631b3881c1f6615c"
+  },
+  "script_sha256": "2d9c2c897f4e1e235b661ab416c3b9901441ac9e00cb6de9eed6de19fd5daa32",
+  "candidate_helper_sha256": "4b4b1a4e3878ece8a81204e91396ebf31bb64e2b9a37743a3e207c2214f02f62",
+  "native_patch": {
+    "native_patch_xyxy": [
+      200,
+      1000,
+      420,
+      1180
+    ],
+    "native_dimensions": [
+      720,
+      1280
+    ],
+    "verified_deck_top_hits": 39600,
+    "deck_dimensions_m": [
+      8.0,
+      510.0,
+      0.2
+    ],
+    "normal_tilt_from_vertical_degrees": {
+      "count": 39600,
+      "mean": 0.15490493986724302,
+      "p05_p50_p95": [
+        0.036868048719113956,
+        0.13991905520376874,
+        0.32423422107989686
+      ],
+      "min": 0.0006796960580375136,
+      "max": 0.7152396627202657
+    },
+    "NdotV": {
+      "count": 39600,
+      "mean": 0.5148094294327518,
+      "p05_p50_p95": [
+        0.44291154511738484,
+        0.5160948469838296,
+        0.5831788808790627
+      ],
+      "min": 0.4121552394111026,
+      "max": 0.612981981935355
+    },
+    "ideal_reflection_azimuth_degrees": {
+      "count": 39600,
+      "mean": 123.852946242163,
+      "p05_p50_p95": [
+        116.3906170221908,
+        123.87526997298599,
+        131.18638447268282
+      ],
+      "min": 114.59434724387599,
+      "max": 133.89325389651555
+    },
+    "ideal_reflection_elevation_degrees": {
+      "count": 39600,
+      "mean": 31.039479645395957,
+      "p05_p50_p95": [
+        26.276413093614817,
+        31.08481416832664,
+        35.70083842417375
+      ],
+      "min": 24.200988282625083,
+      "max": 37.872709301362704
+    },
+    "native_diffuse_color_RGB_mean": [
+      0.09584365767718415,
+      0.04291004888793322,
+      0.017321631590520605
+    ],
+    "native_diffuse_color_Y": {
+      "count": 39600,
+      "mean": 0.05231625038765478,
+      "p05_p50_p95": [
+        0.04226175337686203,
+        0.05041059730444103,
+        0.06975752941511569
+      ],
+      "min": 0.034155884182080626,
+      "max": 0.09234799377247692
+    },
+    "native_diffuse_direct_color_excluded_Y": {
+      "count": 39600,
+      "mean": 0.4548111076327454,
+      "p05_p50_p95": [
+        0.3883776788112521,
+        0.4549193068593741,
+        0.5207578991395234
+      ],
+      "min": 0.29105155479013917,
+      "max": 0.6261361381232738
+    },
+    "native_diffuse_indirect_color_excluded_Y": {
+      "count": 39600,
+      "mean": 0.0019505607892291042,
+      "p05_p50_p95": [
+        0.0,
+        0.0007198647349636303,
+        0.006780644630799646
+      ],
+      "min": 0.0,
+      "max": 0.4037812144219875
+    },
+    "native_combined_Y": {
+      "count": 39600,
+      "mean": 0.03705055929743545,
+      "p05_p50_p95": [
+        0.03204478777240962,
+        0.03631732853427529,
+        0.04538183347791432
+      ],
+      "min": 0.02916506985798478,
+      "max": 0.05310805271491408
+    },
+    "BSDF_marginals": {
+      "diffuse": 0.6158549111458496,
+      "glossy": 0.38414508885415055
+    },
+    "lightgroup_marginals": {
+      "WORLD": 0.9983572564743819,
+      "SUN": 5.388372419824747e-05,
+      "other": 0.0015888598014198508
+    },
+    "ideal_reflection_K_plateau_count": 38750,
+    "ideal_reflection_outward_plateau_count": 39600,
+    "ideal_rays_are_not_rough_BRDF_transport": true
+  },
+  "actual_material_graph": {
+    "nodes": [
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "properties": {
+          "name": "Bump",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeBump",
+          "bl_label": "Bump",
+          "bl_description": "Generate a perturbed normal from a height texture for bump mapping. Typically used for faking highly detailed surfaces",
+          "bl_icon": "NONE",
+          "bl_static_type": "BUMP",
+          "bl_width_default": 140.0,
+          "bl_width_min": 100.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "invert": false
+        },
+        "inputs": [
+          [
+            "Strength",
+            "Strength",
+            0.3499999940395355
+          ],
+          [
+            "Distance",
+            "Distance",
+            0.00800000037997961
+          ],
+          [
+            "Height",
+            "Height",
+            1.0
+          ],
+          [
+            "Normal",
+            "Normal",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "properties": {
+          "name": "Color Ramp",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeValToRGB",
+          "bl_label": "Color Ramp",
+          "bl_description": "Map values to colors with the use of a gradient",
+          "bl_icon": "NONE",
+          "bl_static_type": "VALTORGB",
+          "bl_width_default": 240.0,
+          "bl_width_min": 140.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0
+        },
+        "inputs": [
+          [
+            "Fac",
+            "Fac",
+            0.5
+          ]
+        ],
+        "color_ramp": {
+          "settings": {
+            "interpolation": "LINEAR",
+            "hue_interpolation": "NEAR",
+            "color_mode": "RGB"
+          },
+          "elements": [
+            [
+              0.019999999552965164,
+              [
+                0.03999999910593033,
+                0.017999999225139618,
+                0.007000000216066837,
+                1.0
+              ]
+            ],
+            [
+              0.4000000059604645,
+              [
+                0.23499999940395355,
+                0.10499999672174454,
+                0.0430000014603138,
+                1.0
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "properties": {
+          "name": "Image Texture",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeTexImage",
+          "bl_label": "Image Texture",
+          "bl_description": "Sample an image file as a texture",
+          "bl_icon": "NONE",
+          "bl_static_type": "TEX_IMAGE",
+          "bl_width_default": 240.0,
+          "bl_width_min": 140.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "projection": "BOX",
+          "interpolation": "Linear",
+          "projection_blend": 0.11999999731779099,
+          "extension": "REPEAT"
+        },
+        "inputs": [
+          [
+            "Vector",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "image": [
+          "concrete_floor_02_diff_2k.jpg",
+          "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/assets/maps/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+          "sRGB",
+          "STRAIGHT"
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "properties": {
+          "name": "Image Texture.001",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeTexImage",
+          "bl_label": "Image Texture",
+          "bl_description": "Sample an image file as a texture",
+          "bl_icon": "NONE",
+          "bl_static_type": "TEX_IMAGE",
+          "bl_width_default": 240.0,
+          "bl_width_min": 140.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "projection": "BOX",
+          "interpolation": "Linear",
+          "projection_blend": 0.11999999731779099,
+          "extension": "REPEAT"
+        },
+        "inputs": [
+          [
+            "Vector",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "image": [
+          "concrete_floor_02_rough_2k.jpg",
+          "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/assets/maps/concrete_floor_02/concrete_floor_02_rough_2k.jpg",
+          "Non-Color",
+          "STRAIGHT"
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "properties": {
+          "name": "Image Texture.002",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeTexImage",
+          "bl_label": "Image Texture",
+          "bl_description": "Sample an image file as a texture",
+          "bl_icon": "NONE",
+          "bl_static_type": "TEX_IMAGE",
+          "bl_width_default": 240.0,
+          "bl_width_min": 140.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "projection": "BOX",
+          "interpolation": "Linear",
+          "projection_blend": 0.11999999731779099,
+          "extension": "REPEAT"
+        },
+        "inputs": [
+          [
+            "Vector",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "image": [
+          "concrete_floor_02_disp_2k.jpg",
+          "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/assets/maps/concrete_floor_02/concrete_floor_02_disp_2k.jpg",
+          "Non-Color",
+          "STRAIGHT"
+        ]
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "properties": {
+          "name": "Map Range",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeMapRange",
+          "bl_label": "Map Range",
+          "bl_description": "Remap a value from a range to a target range",
+          "bl_icon": "NONE",
+          "bl_static_type": "MAP_RANGE",
+          "bl_width_default": 140.0,
+          "bl_width_min": 100.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "clamp": true,
+          "interpolation_type": "LINEAR",
+          "data_type": "FLOAT"
+        },
+        "inputs": [
+          [
+            "Value",
+            "Value",
+            1.0
+          ],
+          [
+            "From Min",
+            "From Min",
+            0.0
+          ],
+          [
+            "From Max",
+            "From Max",
+            1.0
+          ],
+          [
+            "To Min",
+            "To Min",
+            0.8199999928474426
+          ],
+          [
+            "To Max",
+            "To Max",
+            0.9399999976158142
+          ],
+          [
+            "Steps",
+            "Steps",
+            4.0
+          ],
+          [
+            "Vector",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "From_Min_FLOAT3",
+            "From Min",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "From_Max_FLOAT3",
+            "From Max",
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "To_Min_FLOAT3",
+            "To Min",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "To_Max_FLOAT3",
+            "To Max",
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "Steps_FLOAT3",
+            "Steps",
+            [
+              4.0,
+              4.0,
+              4.0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "properties": {
+          "name": "Material Output",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeOutputMaterial",
+          "bl_label": "Material Output",
+          "bl_description": "Output surface material information for use in rendering",
+          "bl_icon": "NONE",
+          "bl_static_type": "OUTPUT_MATERIAL",
+          "bl_width_default": 140.0,
+          "bl_width_min": 100.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "is_active_output": true,
+          "target": "ALL"
+        },
+        "inputs": [
+          [
+            "Displacement",
+            "Displacement",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Thickness",
+            "Thickness",
+            0.0
+          ]
+        ]
+      },
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "properties": {
+          "name": "Principled BSDF",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeBsdfPrincipled",
+          "bl_label": "Principled BSDF",
+          "bl_description": "Physically-based, easy-to-use shader for rendering surface materials, based on the OpenPBR model",
+          "bl_icon": "NONE",
+          "bl_static_type": "BSDF_PRINCIPLED",
+          "bl_width_default": 240.0,
+          "bl_width_min": 140.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "distribution": "MULTI_GGX",
+          "subsurface_method": "RANDOM_WALK"
+        },
+        "inputs": [
+          [
+            "Base Color",
+            "Base Color",
+            [
+              0.2199999988079071,
+              0.2199999988079071,
+              0.20999999344348907,
+              1.0
+            ]
+          ],
+          [
+            "Metallic",
+            "Metallic",
+            0.0
+          ],
+          [
+            "Roughness",
+            "Roughness",
+            0.8500000238418579
+          ],
+          [
+            "IOR",
+            "IOR",
+            1.5
+          ],
+          [
+            "Alpha",
+            "Alpha",
+            1.0
+          ],
+          [
+            "Normal",
+            "Normal",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Weight",
+            "Weight",
+            0.0
+          ],
+          [
+            "Diffuse Roughness",
+            "Diffuse Roughness",
+            0.0
+          ],
+          [
+            "Subsurface Weight",
+            "Subsurface Weight",
+            0.0
+          ],
+          [
+            "Subsurface Radius",
+            "Subsurface Radius",
+            [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ]
+          ],
+          [
+            "Subsurface Scale",
+            "Subsurface Scale",
+            0.05000000074505806
+          ],
+          [
+            "Subsurface IOR",
+            "Subsurface IOR",
+            1.399999976158142
+          ],
+          [
+            "Subsurface Anisotropy",
+            "Subsurface Anisotropy",
+            0.0
+          ],
+          [
+            "Specular IOR Level",
+            "Specular IOR Level",
+            0.5
+          ],
+          [
+            "Specular Tint",
+            "Specular Tint",
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "Anisotropic",
+            "Anisotropic",
+            0.0
+          ],
+          [
+            "Anisotropic Rotation",
+            "Anisotropic Rotation",
+            0.0
+          ],
+          [
+            "Tangent",
+            "Tangent",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Transmission Weight",
+            "Transmission Weight",
+            0.0
+          ],
+          [
+            "Coat Weight",
+            "Coat Weight",
+            0.0
+          ],
+          [
+            "Coat Roughness",
+            "Coat Roughness",
+            0.029999999329447746
+          ],
+          [
+            "Coat IOR",
+            "Coat IOR",
+            1.5
+          ],
+          [
+            "Coat Tint",
+            "Coat Tint",
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "Coat Normal",
+            "Coat Normal",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Sheen Weight",
+            "Sheen Weight",
+            0.0
+          ],
+          [
+            "Sheen Roughness",
+            "Sheen Roughness",
+            0.5
+          ],
+          [
+            "Sheen Tint",
+            "Sheen Tint",
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "Emission Color",
+            "Emission Color",
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          ],
+          [
+            "Emission Strength",
+            "Emission Strength",
+            0.0
+          ],
+          [
+            "Thin Film Thickness",
+            "Thin Film Thickness",
+            0.0
+          ],
+          [
+            "Thin Film IOR",
+            "Thin Film IOR",
+            1.3300000429153442
+          ]
+        ]
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "properties": {
+          "name": "Texture Coordinate",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeTexCoord",
+          "bl_label": "Texture Coordinate",
+          "bl_description": "Retrieve multiple types of texture coordinates.\nTypically used as inputs for texture nodes",
+          "bl_icon": "NONE",
+          "bl_static_type": "TEX_COORD",
+          "bl_width_default": 140.0,
+          "bl_width_min": 100.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "from_instancer": false
+        },
+        "inputs": []
+      },
+      {
+        "name": "Vector Math",
+        "type": "ShaderNodeVectorMath",
+        "properties": {
+          "name": "Vector Math",
+          "label": "",
+          "warning_propagation": "ALL",
+          "use_custom_color": false,
+          "color": [
+            0.6079999804496765,
+            0.6079999804496765,
+            0.6079999804496765
+          ],
+          "show_options": true,
+          "show_preview": false,
+          "hide": false,
+          "mute": false,
+          "show_texture": false,
+          "bl_idname": "ShaderNodeVectorMath",
+          "bl_label": "Vector Math",
+          "bl_description": "Perform vector math operation",
+          "bl_icon": "NONE",
+          "bl_static_type": "VECT_MATH",
+          "bl_width_default": 140.0,
+          "bl_width_min": 100.0,
+          "bl_width_max": 700.0,
+          "bl_height_default": 100.0,
+          "bl_height_min": 30.0,
+          "bl_height_max": 30.0,
+          "operation": "SCALE"
+        },
+        "inputs": [
+          [
+            "Vector",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Vector_001",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Vector_002",
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Scale",
+            "Scale",
+            0.2631579041481018
+          ]
+        ]
+      }
+    ],
+    "links": [
+      [
+        "Bump",
+        "Normal",
+        "Principled BSDF",
+        "Normal"
+      ],
+      [
+        "Color Ramp",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "Color Ramp",
+        "Fac"
+      ],
+      [
+        "Image Texture.001",
+        "Color",
+        "Map Range",
+        "Value"
+      ],
+      [
+        "Image Texture.002",
+        "Color",
+        "Bump",
+        "Height"
+      ],
+      [
+        "Map Range",
+        "Result",
+        "Principled BSDF",
+        "Roughness"
+      ],
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Texture Coordinate",
+        "Object",
+        "Vector Math",
+        "Vector"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Image Texture",
+        "Vector"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Image Texture.001",
+        "Vector"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Image Texture.002",
+        "Vector"
+      ]
+    ]
+  },
+  "exclusive_native_material_owner": [
+    "S08 static asphalt bridge deck"
+  ],
+  "original_licensed_maps": [
+    {
+      "filename": "concrete_floor_02_diff_2k.jpg",
+      "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+      "interpretation": "sRGB",
+      "RGB_mean": [
+        0.20548983945413807,
+        0.17422838551186132,
+        0.11857542841878925
+      ],
+      "Y": {
+        "count": 4194304,
+        "mean": 0.1768564271188008,
+        "p05_p50_p95": [
+          0.06025271372915241,
+          0.14042549740587226,
+          0.42381768376131107
+        ],
+        "min": 0.004296405040943564,
+        "max": 0.986663165009864
+      },
+      "scope": "Whole licensed texture, not identical filtered native road texels"
+    },
+    {
+      "filename": "concrete_floor_02_rough_2k.jpg",
+      "sha256": "cb539b0f8fdc8c63241683e01c923eb040fa701ec4c60cff27b674294746ae67",
+      "interpretation": "Non-Color",
+      "RGB_mean": [
+        0.5171358379864543,
+        0.5171358379864543,
+        0.5171358379864543
+      ],
+      "Y": {
+        "count": 4194304,
+        "mean": 0.5171358379663205,
+        "p05_p50_p95": [
+          0.4666666666666667,
+          0.5176470588235293,
+          0.5764705882352941
+        ],
+        "min": 0.37647058823529406,
+        "max": 0.76078431372549
+      },
+      "scope": "Whole licensed texture, not identical filtered native road texels"
+    },
+    {
+      "filename": "concrete_floor_02_disp_2k.jpg",
+      "sha256": "42d7bc227614d6a12a7d0d4f009bd17db478965957b9b23b87daceaa10eb1d08",
+      "interpretation": "Non-Color",
+      "RGB_mean": [
+        0.5824106721600414,
+        0.5824106721600414,
+        0.5824106721600414
+      ],
+      "Y": {
+        "count": 4194304,
+        "mean": 0.5824106721317066,
+        "p05_p50_p95": [
+          0.5058823529411764,
+          0.584313725490196,
+          0.6509803921568627
+        ],
+        "min": 0.19215686274509805,
+        "max": 1.0
+      },
+      "scope": "Whole licensed texture, not identical filtered native road texels"
+    }
+  ],
+  "decision": "Bypass only authored dark ramp; preserve original diffuse texture bytes and all roughness/bump/mapping/scene state.",
+  "source_patch_display_values_from_verified_K_review": {
+    "xyxy_native720": [
+      200,
+      1000,
+      420,
+      1180
+    ],
+    "mean_display_Y_0_255": {
+      "source": 93.51667755555555,
+      "F": 39.17594846969696,
+      "G": 15.8063,
+      "K": 38.60241711616161
+    },
+    "K_vs_F_percent": -1.463988431521912,
+    "display_values_are_not_linear_radiance_or_albedo": true
+  },
+  "verified_K_review_sha256": "31a08452165560ec5e2024bd12d9223b6cdc907784dfd546ed7b3378b3686bd6",
+  "physical_interpretation": [
+    "The actual fixed patch has normal tilt below0.72degrees; this does not support a gross normal/geometry correction.",
+    "Existing roughness is0.82..0.94. The glossy share does not imply a low-roughness texture bug.",
+    "The patch has61.59percent diffuse energy and38.41percent glossy energy; broader ground masks must not be substituted.",
+    "Nearly all patch lighting is WORLD. Independent light-group and BSDF fractions must not be multiplied.",
+    "Almost all ideal reflections already sample the calibrated field. The outward correction is a sky-border repair, not a road-light compensation.",
+    "The dark orange ramp and low diffuse colour are direct, mutable material evidence. The original texture is a bounded existing prior, not measured source albedo."
+  ],
+  "limits": [
+    "Normal and Position are sample-averaged/first-hit diagnostics under native motion blur; the precise rough-BSDF incident distribution is not recoverable from these passes.",
+    "Diffuse Color is a native BSDF-weighted component; it must not be called an absolute measured Base Color or radiometric source albedo.",
+    "Whole-image texture statistics are not the same filtered texels as the native patch; their ratio is not a guaranteed brightness multiplier.",
+    "No source-video pixels or native AOVs enter the production material.",
+    "F166/F181 canaries and source-aligned motion must assess texture, warmth, brightness and illumination changes."
+  ],
+  "production_hook_changed": false,
+  "Blender_executed": false,
+  "render_calls": 0,
+  "visual_pass": false,
+  "motion_pass": false
+}

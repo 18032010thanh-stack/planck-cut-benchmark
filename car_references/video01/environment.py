@@ -143,6 +143,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'photo_phone_native_capture_required',
     'photo_phone_refinement_json',
     'photo_return_refinement_manifest',
+    'photo_return_context_r13_json',
     'physical_phone_capture_frame_zero_based',
     'physical_phone_capture_required',
     'physical_phone_contact_diagnostics_json',
@@ -1001,6 +1002,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot==8:
         from .sunset_outward_field_r13 import refine_sunset_outward_field
         receipt['sunset_outward_field_r13']=refine_sunset_outward_field(frame)
+        from .sunset_road_albedo_r13 import refine_sunset_road_albedo
+        receipt['sunset_road_albedo_r13']=refine_sunset_road_albedo(frame)
     if shot==15:
         from .campus_observed_field_r13 import refine_campus_observed_field
         receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
@@ -1048,6 +1051,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot in {17,18}:
         from .photo_return_refinement import build_photo_return_context
         receipt['photo_return_refinement']=build_photo_return_context(frame,cam)
+        from .photo_return_context_r13 import refine_photo_return_context
+        receipt['photo_return_context_r13']=refine_photo_return_context(frame,receipt['photo_return_refinement'])
     if shot==9:
         from .mall_open_lot_refinement import refine_mall_open_lot
         receipt['mall_open_lot_refinement']=refine_mall_open_lot(cam,frame,shot=9)

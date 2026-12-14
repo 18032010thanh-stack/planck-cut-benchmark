@@ -1,15 +1,15 @@
 {
-  "request_id": "v01_r13s_front_rear_outward_sky_and_damper_static_recovery",
+  "request_id": "v01_r13t_road_material_fixed_return_context_two_rigid_notes",
   "stage": "env_canary",
   "frames": [
-    32,
-    141,
-    156,
     166,
     181,
-    273,
-    329,
-    515
+    343,
+    356,
+    387,
+    393,
+    395,
+    398
   ],
   "frame_count": 623,
   "width": 720,
@@ -21,33 +21,6 @@
   "save_blend": true,
   "render_timeout_minutes": 35,
   "chunks": [
-    {
-      "frames": [
-        32
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        141
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        156
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
     {
       "frames": [
         166
@@ -68,7 +41,7 @@
     },
     {
       "frames": [
-        273
+        343
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -77,7 +50,7 @@
     },
     {
       "frames": [
-        329
+        356
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -86,7 +59,34 @@
     },
     {
       "frames": [
-        515
+        387
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        393
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        395
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        398
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -99,42 +99,29 @@
     "ubuntu-22.04",
     "ubuntu-24.04"
   ],
-  "s23_joint_diagnostic_frames": [
-    515
-  ],
   "quality_scope": {
-    "front_body": [
-      141,
-      156,
-      166,
-      181,
-      273
-    ],
-    "front_method": "Fixed track, original hubs and source panels; mounted closed overfenders and lateral splitter wings. Camera and lamp positions retained.",
-    "rear_chambers": [
-      32,
-      329,
-      515
-    ],
-    "rear_method": "Source-derived passive inner diffusers and larger neutral upper trunk chambers. No emission or world/camera gain.",
-    "joint_static_recovery": [
-      515
-    ],
-    "joint_method": "Retained R15 contour pose with exact shared source dampers, native Mask partitions and rear affine transforms; read-only evaluated verification after actual save/reopen.",
-    "ordinary_or_motion_acceptance_from_static": false,
-    "runner_pool_scope": "Distribute meaningful canaries over Ubuntu22 and Ubuntu24 x64 hosted labels, retaining one digest-pinned Noble container and runtime receipt. No pixel-identity or queue-speed guarantee.",
-    "visual_pass": false,
-    "motion_pass": false,
-    "complete_current_video_QA_rounds": 0,
-    "components": {
-      "181": "Ordinary S08 beauty components for actual outward-sky/road review; separate from static515"
-    },
-    "outward_sky": [
-      156,
+    "S08_road": [
       166,
       181
     ],
-    "outward_sky_method": "Preserve the ten source-derived RGB anchors and common world field. Cover the complete visible/shutter frusta with a 1.20 degree plateau and a 3 degree inferred outward apron; no ray-family selector or gain compensation."
+    "road_method": "Reconnect original licensed diffuse texture; all roughness/bump/mapping/camera/lighting unchanged. Outward sky retained from S.",
+    "S17_context": [
+      343,
+      356
+    ],
+    "context_method": "Reuse ten low-city shells, repeat existing windows at fixed 3.5 m storey pitch, ground foundations on existing slope, reshape two retained plant roots in Z only. Camera/hero towers/vehicle/light preserved.",
+    "currency": [
+      387,
+      393,
+      395,
+      398
+    ],
+    "currency_method": "Two existing IDs 4 and 11 use fixed intrinsic mesh dimensions and source-led rigid paths. Other 36 tracks, SOLD, white finishing, camera and lighting preserved.",
+    "ordinary_components_181": true,
+    "mixed_host_labels": "Alternating Ubuntu22/24 hosts; common digest-pinned Noble runtime, actual host receipt retained. No pixel-identity or queue-speed claim.",
+    "visual_pass": false,
+    "motion_pass": false,
+    "complete_current_video_QA_rounds": 0
   },
   "component_probe_frames": [
     181

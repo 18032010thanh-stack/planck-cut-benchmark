@@ -1,0 +1,370 @@
+{
+  "schema": "V01_R14_TWO_RIGID_LEFT_CURRENCY_TRAJECTORIES_01",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "configured_count": 38,
+  "selected_ids": [
+    4,
+    11
+  ],
+  "nominal_evaluated_long_arc_m": 0.15595599999999998,
+  "aspect_ratio": 2.3524904214559386,
+  "status": "CANDIDATE_PENDING_NATIVE_387_393_395_398_AND_SOURCE_FPS_383_402",
+  "constant_size_space": "After inherited native optical-centre similarity; before camera matrix/basis",
+  "optical_camera_unchanged": true,
+  "geometry_phase_anchor_frame": 393,
+  "notes_on_inference": [
+    "Existing slot IDs4/11 are assigned to source B/G semantics; source particle IDs/count are unknown.",
+    "Complete current source-native flat units at393 are frozen; no arbitrary per-vertex or UV edit. Twist/curl/aspect stay the same.",
+    "The pre-similarity size/depth compensate inherited factor0.5 through387,1 from388, preserving evaluated rigid size through the held pose.",
+    "The inherited FX camera changes41mm/basis to24mm/basis at393; projected continuity is reviewed, one continuous world path across that cut is not claimed.",
+    "Manual borders and source-to-source graphic correspondences inform poses; no reference raster is packaged or used by the renderer.",
+    "Early burst and late B exit remain inferred. No source visible-count target is imposed.",
+    "Apparently mirrored source engraving remains unresolved; readable original scans/face assignment are preserved."
+  ],
+  "notes": {
+    "4": {
+      "name": "left_diagonal_tail",
+      "parent_track": "left_diagonal_tail",
+      "input_distance": 0.33799999999999997,
+      "semantic": "B_left_horizontal_ONE",
+      "intrinsic_profile": {
+        "paper_profile": "flat",
+        "curl": 0.1,
+        "curl_phase": 3.8375,
+        "twist": 0.018
+      },
+      "source_unit_anchor_frame": 393,
+      "source_unit_shape_json_sha256": "44de6c55a00c1dcd2f4c057b5b30ebd62b34753e48556fb5aa87300c911bac62",
+      "topology_vertices": 75,
+      "topology_quads": 48,
+      "keys": [
+        {
+          "frame": 383,
+          "u": 0.418,
+          "v": 0.381,
+          "width": 0.13019999999999998,
+          "rotation": [
+            -0.8175,
+            0.012500000000000011,
+            -1.21
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 384,
+          "u": 0.24,
+          "v": 0.2312,
+          "width": 0.3596,
+          "rotation": [
+            -0.505,
+            0.07500000000000001,
+            -1.0899999999999999
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 386,
+          "u": 0.15,
+          "v": -0.065,
+          "width": 0.46,
+          "rotation": [
+            1.0,
+            -0.31,
+            0.02
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 387,
+          "u": 0.125,
+          "v": -0.01,
+          "width": 0.485,
+          "rotation": [
+            1.05,
+            -0.31,
+            0.0
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 389,
+          "u": 0.11591157070446152,
+          "v": 0.02744627879779394,
+          "width": 0.4911424704203406,
+          "rotation": [
+            1.0794965278695499,
+            -0.30204041288912115,
+            -0.021971701327321822
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 390,
+          "u": 0.11136735605669228,
+          "v": 0.04616941819669091,
+          "width": 0.4942137056305109,
+          "rotation": [
+            1.0942447918043248,
+            -0.2980606193336817,
+            -0.032957551990982735
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 392,
+          "u": 0.0888142213422771,
+          "v": 0.10647027573844134,
+          "width": 0.5103554321814044,
+          "rotation": [
+            1.137737093688476,
+            -0.2866391249683553,
+            -0.07220904593705216
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 393,
+          "u": 0.054707480233598,
+          "v": 0.19096958538644968,
+          "width": 0.5382583373295804,
+          "rotation": [
+            1.3940909206696948,
+            -0.15611866299821334,
+            -0.11224235096519505
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 395,
+          "u": -0.02672312792221558,
+          "v": 0.30284037685327786,
+          "width": 0.6499999999999999,
+          "rotation": [
+            1.3972941509046206,
+            -0.08579616345307245,
+            -0.12016347480281643
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 396,
+          "u": -0.07351723953243515,
+          "v": 0.40940442501088126,
+          "width": 0.65,
+          "rotation": [
+            1.234457656520963,
+            0.2571833812858395,
+            -0.00972088060024163
+          ],
+          "evidence": "Source-only visible short right edge + top border; width.65 is bounded prior, lower long edge not fitted"
+        },
+        {
+          "frame": 398,
+          "u": -0.09386473842620364,
+          "v": 0.5595953177287836,
+          "width": 0.65,
+          "rotation": [
+            1.086335868236835,
+            0.3445684856798775,
+            0.021182428580644452
+          ],
+          "evidence": "Source-only visible short right edge + top border; width.65 is bounded prior, lower long edge not fitted"
+        },
+        {
+          "frame": 399,
+          "u": -0.10403848787308789,
+          "v": 0.6346907640877347,
+          "width": 0.65,
+          "rotation": [
+            1.0122749740947707,
+            0.38826103787689653,
+            0.03663408317108749
+          ],
+          "evidence": "Bounded continuous exit extrapolation of396\u2192398; identity at399 remains unproved"
+        }
+      ]
+    },
+    "11": {
+      "name": "bottom_left_edge",
+      "parent_track": "bottom_left_edge",
+      "input_distance": 0.29,
+      "semantic": "G_lower_left_reverse",
+      "intrinsic_profile": {
+        "paper_profile": "flat",
+        "curl": 0.1,
+        "curl_phase": 8.8075,
+        "twist": -0.0252
+      },
+      "source_unit_anchor_frame": 393,
+      "source_unit_shape_json_sha256": "4298b92a686ca911a99faac6cb6f9f4c251365b7e4510321b9e13c85acd87c82",
+      "topology_vertices": 75,
+      "topology_quads": 48,
+      "keys": [
+        {
+          "frame": 383,
+          "u": 0.46,
+          "v": 0.45,
+          "width": 0.1,
+          "rotation": [
+            0.35,
+            -1.0,
+            0.1
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 384,
+          "u": 0.32,
+          "v": 0.29,
+          "width": 0.24,
+          "rotation": [
+            0.4,
+            -1.1,
+            0.05
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 386,
+          "u": 0.245,
+          "v": 0.185,
+          "width": 0.36,
+          "rotation": [
+            0.46,
+            -1.24,
+            0.02
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 387,
+          "u": 0.24,
+          "v": 0.22,
+          "width": 0.37,
+          "rotation": [
+            0.45,
+            -1.25,
+            0.02
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 389,
+          "u": 0.22994159784161064,
+          "v": 0.2935602613452518,
+          "width": 0.37987346208446815,
+          "rotation": [
+            0.4408270838473459,
+            -1.2632281868843267,
+            0.01609333816281646
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 390,
+          "u": 0.19006988602051214,
+          "v": 0.39421682069487674,
+          "width": 0.35089828297916514,
+          "rotation": [
+            0.1551556070430782,
+            -1.0388754775134772,
+            0.2060408184726747
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 392,
+          "u": 0.16469681333569444,
+          "v": 0.5039100582152838,
+          "width": 0.37163376047386026,
+          "rotation": [
+            -0.0026536144010089794,
+            -0.956055447656069,
+            0.316327923169314
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 393,
+          "u": 0.09288657727730565,
+          "v": 0.6349327344171631,
+          "width": 0.3814476620979973,
+          "rotation": [
+            -0.078906451124289,
+            -0.45530811054070136,
+            0.29509636707854237
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 395,
+          "u": -0.006815072341044244,
+          "v": 0.7782462839588126,
+          "width": 0.4605633415855144,
+          "rotation": [
+            0.20480503444531328,
+            -0.0028939721731637866,
+            0.09942841344622569
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 396,
+          "u": -0.2251168412723994,
+          "v": 0.9310940716119829,
+          "width": 0.8609215807550646,
+          "rotation": [
+            0.5501608933343412,
+            0.04395887203514029,
+            -0.05421927149835529
+          ],
+          "evidence": "Sparse source-border fit with declared partial occlusion"
+        },
+        {
+          "frame": 398,
+          "u": -0.2251168412723994,
+          "v": 1.25,
+          "width": 0.8609215807550646,
+          "rotation": [
+            0.5501608933343412,
+            0.04395887203514029,
+            -0.05421927149835529
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        },
+        {
+          "frame": 399,
+          "u": -0.2251168412723994,
+          "v": 1.43,
+          "width": 0.8609215807550646,
+          "rotation": [
+            0.6301608933343411,
+            0.0639588720351403,
+            -0.03421927149835528
+          ],
+          "evidence": "Authored continuity; source identity/pose not numerically fitted"
+        }
+      ]
+    }
+  },
+  "incoming_pose_contract_sha256": {
+    "383": "20ba760607042ddc729f2d8e2d1e4ea1222e0dde2975e23c5ff33242f1c619bd",
+    "384": "e789a71271722a6b79421649dc8c1d8f37c376d9f51f6753cacd0c1c2957b4ec",
+    "385": "e789a71271722a6b79421649dc8c1d8f37c376d9f51f6753cacd0c1c2957b4ec",
+    "386": "7ace57b5507d5f5059315d80b2c4fc1dc45409446a7bc679e7de0f4b0910dd33",
+    "387": "9c984dc24f21e20c2547a0c5552633f4f5d181bbfa3fb1232b2eeb102987a3e7",
+    "388": "9c984dc24f21e20c2547a0c5552633f4f5d181bbfa3fb1232b2eeb102987a3e7",
+    "389": "e186953f3b671bf03cbd9264deca6178ddc4943cff8c12692d583f8f3bae113a",
+    "390": "5090da0d154d1952709bbb64b4f5f51d50e7d8405ee66f8bcacef8b288d78c09",
+    "391": "5090da0d154d1952709bbb64b4f5f51d50e7d8405ee66f8bcacef8b288d78c09",
+    "392": "6cd869e3bf55a2e9d55ae7711c28d83892ce5fa2b126b3d389d065c4d5e815e2",
+    "393": "7592bb688fb7af2ae3ff00c226c1244e676624886749401f7caba9c33113cfc1",
+    "394": "7592bb688fb7af2ae3ff00c226c1244e676624886749401f7caba9c33113cfc1",
+    "395": "20cc7e4a2b27014d50a7420c094a1f92dff42bce791260912be4f7b6f035b589",
+    "396": "ed725af704a99b64ebd2e7fc9388c6b3ea4c5b50d838ebbffcb5db833e88ad42",
+    "397": "ed725af704a99b64ebd2e7fc9388c6b3ea4c5b50d838ebbffcb5db833e88ad42",
+    "398": "11d38b7899f12a46f131a6c66588da676a09b3d034e6f2b70e6ba211c9ea2ad8",
+    "399": "1264068290e1cf0b6a225cfded255190adea026f7c6c9094ad977dcfc478feaf",
+    "400": "1264068290e1cf0b6a225cfded255190adea026f7c6c9094ad977dcfc478feaf"
+  }
+}

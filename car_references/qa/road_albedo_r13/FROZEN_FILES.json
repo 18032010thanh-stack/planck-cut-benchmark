@@ -1,0 +1,33 @@
+{
+  "schema": "V01_R13_S08_ROAD_ALBEDO_FROZEN_HANDOFF_R01",
+  "files": [
+    {
+      "path": "car_references/video01/sunset_road_albedo_r13.py",
+      "sha256": "4b4b1a4e3878ece8a81204e91396ebf31bb64e2b9a37743a3e207c2214f02f62",
+      "bytes": 10211
+    },
+    {
+      "path": "car_references/qa/road_albedo_r13/audit_native_road.py",
+      "sha256": "2d9c2c897f4e1e235b661ab416c3b9901441ac9e00cb6de9eed6de19fd5daa32",
+      "bytes": 9623
+    },
+    {
+      "path": "car_references/qa/road_albedo_r13/NATIVE_ROAD_CAUSE_AND_CANDIDATE.json",
+      "sha256": "892eda6ddf44715abc0114ceb74653cece8d9dd425135f99384cbdd0c802a64f",
+      "bytes": 30079
+    },
+    {
+      "path": "car_references/qa/road_albedo_r13/ROAD_ALBEDO_HANDOFF.md",
+      "sha256": "f65299472e13e5734f83b52e96f45dc1007d654b5c5de5156e1c698e37701810",
+      "bytes": 4802
+    }
+  ],
+  "only_production_change": "One exact exclusive S08 deck Base Color link bypasses authored ramp to existing licensed diffuse image.",
+  "production_hook_changed": false,
+  "required_native_frames": [
+    166,
+    181
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}
