@@ -5,10 +5,18 @@ on:
     paths: [production/uphill_cancel_superseded.json]
 permissions:
   contents: read
+# Match only the superseded production source, so cancellation does not wait
+# for one of its workers to release a runner. No other branch/run is affected.
+concurrency:
+  group: uphill-production-refs/heads/pip-uphill-environment-20261214-737e1aab3d330730a2f4befe2941b16c7b578d56
+  cancel-in-progress: true
 jobs:
   cancel-superseded:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    concurrency:
+      group: uphill-camera-repair-refs/heads/pip-uphill-environment-20261214-ec36c0c8cd488d005c3b8355eceb5ebdd98eeb96
+      cancel-in-progress: true
     permissions:
       contents: read
       actions: write

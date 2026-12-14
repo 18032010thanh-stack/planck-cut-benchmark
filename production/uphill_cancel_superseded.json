@@ -2,6 +2,7 @@
   "schema": "uphill.cancel-superseded/v1",
   "reason": "Actual F0060 and F0167 show opaque mirror-like windshields. Ray and Cycles source diagnosis confirms constant-IOR Fresnel total internal reflection on backfaces of zero-thickness glass. A coherent material-corrected render must replace these sources.",
   "branch": "pip-uphill-environment-20261214",
+  "cancellation_strategy": "Exact source-specific concurrency keys release superseded queued/running work before the API confirmation job receives a runner.",
   "runs": [
     {"id": 49259545758, "head_sha": "737e1aab3d330730a2f4befe2941b16c7b578d56"},
     {"id": 49269992389, "head_sha": "ec36c0c8cd488d005c3b8355eceb5ebdd98eeb96"}
