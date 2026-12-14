@@ -34,6 +34,11 @@ def main():
         frames = job['frames']
         assert isinstance(frames, list) and frames and all(type(f) is int for f in frames)
         assert frames == sorted(set(frames))
+        runner = job.get('runner', 'ubuntu-22.04')
+        assert runner in ('ubuntu-22.04', 'ubuntu-slim'), 'Only standard free public runners are allowed'
+        if runner == 'ubuntu-slim':
+            assert mode == 'foreground' and len(frames) <= 20 and not job.get('save_scene', False), \
+                'Single-CPU pilot is limited to a bounded native actor-only pass'
         lo, hi = manifest[job['scene']]['frames']
         if job['scene'] == 'S08':
             lo = 141  # Required overlapping actor layer for the editorial dissolve.

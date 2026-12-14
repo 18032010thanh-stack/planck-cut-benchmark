@@ -86,12 +86,39 @@ def backdrop(f):
 def blink(f,*values):return max([0]+[sat(1-abs(f-v)*.69) for v in values])
 def say(f):
     return min(.98,.87*phon.get(str(f),0)+.09*phon.get(str(f-1),0))
-def rear(f):
-    """Measured back view through the fast house transition at frames 39–42.
+def _folded_rear_actor(*args,far_view='compact',**kwargs):
+    """Draw the hidden far forearm inside the native back-view torso.
 
-    Frames 36–38 hold, frame 40 still shows the small house, frame 41 shows the
-    incoming house, and 42 reaches the wider composition. Head squash follows
-    this perspective change without changing the character identity.
+    The visible elbow is round and continuous with the sleeve. Its cuff/wrist
+    lies across the front of the torso, so the normal torso draw order hides
+    it. The compact projected82/159-unit segments and the lower79/125-unit
+    view fit the existing181/171-unit arm through a positive elbow-depth
+    view; depth is anatomical inference. Source S05 starts with the lower
+    fold on69 and changes to the compact view on70.
+    No matte, crop, alpha erase or shared ink default is changed.
+    """
+    original=ink_state.arm
+    def folded(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
+        if side<0:
+            a=(-72,160)
+            if far_view=='lower':e=(-94,236);b=(28,210)
+            elif far_view=='compact':e=(-70,242);b=(60,150)
+            else:raise ValueError('Unknown folded rear arm view')
+            upper=hypot(e[0]-a[0],e[1]-a[1]);lower=hypot(b[0]-e[0],b[1]-e[1])
+            if upper>=181 or lower>=171:raise ValueError('Unreachable folded rear arm view')
+        return original(a,e,b,side,g,kind,rot,front,hand_scale)
+    ink_state.arm=folded
+    try:return actor(*args,**kwargs)
+    finally:ink_state.arm=original
+
+def rear(f):
+    """Source exposure families through the house transition and folded hold.
+
+    The reviewed36–41 branch is unchanged. Full source42–53 shows paired
+    holds42–43/44–45/46–47, then a hold48–52 and a new outward elbow at53.
+    Shoulder fingers disappear at46. The final elbow is not interpolated
+    across the preceding hold. Source-head measurements set one coherent
+    body/head profile per exposure; the scene clock is never remapped.
     """
     if f<42:
         x=key(f,(36,38),(38,38),(39,42),(40,57),(41,73))
@@ -99,18 +126,132 @@ def rear(f):
         s=key(f,(36,.85),(39,.85),(40,.74),(41,.64))
         hs=(key(f,(36,1),(39,1),(40,1.05),(41,1.10)),key(f,(36,1),(39,1),(40,.92),(41,.94)))
         ho=(0,key(f,(36,0),(39,0),(40,-8),(41,-15)));elbow=151
+        actor(x,y,s,f,'back','back',tilt=-.065,
+              arms=[((-118,236),(-117,275),None,0),((elbow,181),(93,141),None,0)],head_scale=hs,head_offset=ho)
     else:
-        x=key(f,(42,83),(45,87),(49,98),(53,102))
-        y=key(f,(42,599),(45,599),(49,590),(53,589))
-        s=.600;hs=(key(f,(42,1.10),(45,1.10),(53,1.03)),key(f,(42,.94),(45,.94),(53,.88)))
-        ho=(0,0);elbow=key(f,(42,137),(45,137),(49,153),(53,180))
-    actor(x,y,s,f,'back','back',tilt=-.065,
-          arms=[((-118,236),(-117,275),None,0),((elbow,181),(93,141),None,0)],head_scale=hs,head_offset=ho)
+        # One discrete authored pose per observed exposure family, not a
+        # continuous elbow/head drift through held source drawings.
+        if f<=43:x,y,hs,hy,elbow=86.,601.,(1.16,1.03),12.5,(145.,190.)
+        elif f<=45:x,y,hs,hy,elbow=86.9,599.,(1.15,1.02),12.2,(145.,191.)
+        elif f<=47:x,y,hs,hy,elbow=89.8,593.,(1.10,.96),11.2,(145.7,192.)
+        elif f<=52:x,y,hs,hy,elbow=91.2,590.,(1.09,.95),13.2,(145.,194.5)
+        else:x,y,hs,hy,elbow=99.,590.,(1.03,.85),-.6,(182.,184.)
+        s=.600;ho=(0,hy)
+        _folded_rear_actor(x,y,s,f,'back','back',tilt=-.065,
+              arms=[((-70,242),(60,150),None,0),(elbow,(93,141),None,0)],
+              head_scale=hs,head_offset=ho,breath_scale=0)
     # The far fingers rest on the opposite shoulder, following the sleeve.
-    if f<49:
+    if f<=45:
         push(x,y,0,s)
         p('M76 127 Q87 118 100 123 L118 137 125 153 117 152 108 139 117 153 108 150 98 139 105 150 97 145 86 140 77 141Z',SK,3.2)
         pop()
+def _s05_rear_pose(f):
+    """Measured rear-portrait views; native art units, not a generic stand.
+
+    The hip/hem and both legs are outside the source crop. Their lengths and
+    attachments remain coherent, but this adapter makes no floor claim.
+    The waist stays nearly stationary while the neck and head turn above it.
+    69 is a head-touch view,70–78 a turn/settle,79–85 a recoil/settle.
+    The blurred79 observation has lower confidence; no invented breathing.
+    """
+    if not 69<=f<=85:raise ValueError('S05 rear portrait outside its source domain')
+    # f, neckX/Y, waistX, headX/Y, hair viewX/Y/roll, visible elbowX/Y,
+    # wristX/Y, chin. Source keys describe exposure families, not joint warps.
+    keys=[
+      (69,121,691,115.5,113.6660,618.8890,.87739,.70713,-.015,222.95,750.49,179,681,678),
+      (70,113,715,122.5,94.5728,640.4556,1.04686,.88075,-.005,208.95,767.11,166,713,698),
+      (72,131,722,123,129.6252,647.7818,.98817,.93751,.025,215.95,777.73,183,722,703),
+      (74,140,723,128,141.6826,653.3368,1.01210,.97107,.065,221.95,784.23,190,726,706),
+      (78,139,726,126.5,139.1644,655.9633,1.02759,.98585,.075,221.95,788.30,189,729,709),
+      (79,108,721,119,85.3002,652.2050,1.03981,.94743,-.025,208.95,780.89,159,722,707),
+      (80,96,718,113.5,81.5313,650.1512,1.02485,.94389,-.015,200.95,773.10,147,718,705),
+      (81,107,719,115,94.0783,648.6462,1.03959,.93119,.015,204.95,776.88,159,720,706),
+      (85,105,721,112.5,91.4488,651.2687,1.06170,.94811,.015,204.95,780.42,159,722,708)]
+    # The source settles steadily in the last two families; use their actual
+    # linear drift instead of adding a periodic or automatic ease/breath.
+    def sample(i):
+        for a,b in zip(keys,keys[1:]):
+            if a[0]<=f<=b[0]:
+                u=(f-a[0])/(b[0]-a[0]);u=u if a[0] in (74,81) else ease(u)
+                return mix(a[i],b[i],u)
+        return keys[-1][i]
+    nx,ny,waist=[sample(i) for i in (1,2,3)];s=.85
+    collar=key(f,(69,6),(70,7),(72,-5),(74,-6),(78,-6),(79,0),(80,16),(81,14),(85,14))
+    hx=(waist-nx)/s
+    # The observed hand point is its upper skin edge, not the anatomical
+    # wrist. Later folded views show the far hand wrapping the near shoulder;
+    # the other forearm ends behind the torso. Hidden laterality is inference.
+    hand=((sample(11)-nx)/s,(sample(12)+(0 if f==69 else 6)-ny)/s)
+    near=((52,35),((sample(9)-nx)/s,(sample(10)-ny)/s),(hand if f==69 else (-20,113)))
+    far=((-72,44),((-95,156) if f==69 else (-44,116)),((16,111) if f==69 else hand))
+    depth=[]
+    for a,e,w in (far,near):
+        upper=hypot(e[0]-a[0],e[1]-a[1]);lower=hypot(w[0]-e[0],w[1]-e[1])
+        if upper>=181 or lower>=171:raise ValueError('Unreachable S05 folded arm view')
+        ez=sqrt(181**2-upper**2);wz=ez-sqrt(171**2-lower**2)
+        depth.append(dict(shoulder=(*a,0),elbow=(*e,ez),wrist=(*w,wz),lengths=(181,171)))
+    return dict(profile='rear.folded_lean.v01-candidate',frame=f,neck=(nx,ny),waist=(waist,ny+340*s),scale=s,
+                hip_local=(hx,340),head=(sample(4),sample(5)),hair_view=(sample(6),sample(7),sample(8)),chin=sample(13),
+                far=far,near=near,hand=hand,hidden_wrist_side=-1 if f==69 else 1,arm_depth=depth,far_width=86 if f==69 else 111,collar_pitch=collar,
+                hand_view='head_touch' if f==69 else 'shoulder_narrow' if f<=78 else 'shoulder_wide',
+                support_status='CROPPED_UNOBSERVED_NO_FLOOR_ASSERTION')
+def _s05_sleeve(a,e,w,side):
+    """Source rear sleeve view: full elbow, narrow projected cuff."""
+    original=ink_state.taper
+    def viewed(pa,pb,ra,rb,c,rounded=True):
+        if pa==e and pb==w:rb=12+(rb-29)
+        return original(pa,pb,ra,rb,c,rounded)
+    ink_state.taper=viewed
+    try:ink_state.arm(a,e,w,side,False,None,0)
+    finally:ink_state.taper=original
+def _s05_rear_draw(v):
+    """One articulated rear clothing/head view, painted as native 2D paths."""
+    nx,ny=v['neck'];s=v['scale'];hx,hy=v['hip_local'];fw=v['far_width'];cp=v['collar_pitch']
+    push(nx,ny,0,s)
+    # Latent legs keep the original native segment lengths below the crop.
+    for side in (-1,1):
+        leg((hx+side*43,hy-9),(hx+side*64,hy+186),(hx+side*86,hy+370),side,True)
+    p(f'M{hx-89} {hy-20} L{hx-85} {hy+51} {hx-4} {hy+33} {hx+76} {hy+46} {hx+89} {hy-23}Z','6b696a')
+    for side,joints in [(-1,v['far']),(1,v['near'])]:
+        a,e,w=joints;_s05_sleeve(a,e,w,side)
+    # Separate shoulder/waist offsets describe a bent cloth silhouette. The
+    # hem width is a profile dimension; no limb is stretched with the torso.
+    p(f'M-49 {-9+cp} Q-82 {-16+cp} {-fw} 33 Q{-fw-12} 59 {-fw+10} 99 C-84 138 {hx-74} 175 {hx-73} 224 L{hx-72} 340 Q{hx} 367 {hx+72} 340 L{hx+73} 174 Q82 137 89 104 L78 40 Q67 {-13+cp} 50 {-9+cp}Z',R,5.8)
+    p(f'M{-fw+5} 41 Q{-fw-6} 65 {-fw+15} 104 C-78 147 {hx-64} 184 {hx-64} 236 L{hx-62} 339 {hx-72} 340 {hx-73} 224 C{hx-74} 175 -84 138 {-fw+10} 99 Q{-fw-12} 59 {-fw} 33Z',L)
+    p(f'M{hx+66} 175 Q{hx+57} 223 {hx+65} 248 L{hx+66} 340 {hx+72} 340 {hx+73} 174Z',B)
+    nb=max(0,cp+1)
+    p(f'M-30 -25 L-30 {nb} Q0 {nb+4} 33 {nb} L33 -25Z',SK,4.8)
+    # The source rear hood has a broad off-center fold, not the symmetric
+    # generic hoodie.69 is a narrower three-quarter opening view.
+    hl=-84 if v['frame']==69 else -110
+    p(f'M{hl+15} {-7+cp} Q-63 {-25+cp} -14 {-16+cp} L46 {-7+cp} 42 28 C29 78 -7 101 -32 98 C-69 97 {hl-9} 68 {hl} 34 Q{hl-8} 12 {hl+15} {-7+cp}Z',L,6)
+    p(f'M{hl+4} 41 Q-50 65 31 36 C17 79 -12 96 -32 92 Q-66 90 {hl+4} 41Z',R)
+    p('M-48 -4 Q-11 9 42 -7',None,6)
+    # Every visible hand starts at its actual sleeve wrist. The other cuff is
+    # naturally behind the painted torso; no opacity mask is used.
+    push(*v['hand'])
+    if v['frame']!=69:push(0,-6/s)
+    if v['hand_view']=='head_touch':
+        p('M-4 1 L-4 -15 Q-12 -24 -8 -28 L-2 -30 5 -13 3 -38 Q4 -43 8 -41 Q24 -23 18 -8 L15 3Z',SK,3.2)
+        p('M6 -31 Q14 -15 12 -2',None,1.7)
+    elif v['hand_view']=='shoulder_narrow':
+        p('M0 0 Q10 -4 19 1 C28 5 32 15 34 27 L29 25 24 14 28 26 23 24 18 14 22 24 17 21 10 12 0 13Z',SK,3.1)
+    else:
+        p('M0 0 Q14 -3 25 2 C35 5 42 13 46 25 L39 24 32 14 36 25 31 23 23 13 29 24 23 21 13 12 0 13Z',SK,3.1)
+    if v['frame']!=69:pop()
+    pop();pop()
+    # Rear head view: the exposed skin band and ear remain distinct from the
+    # independently foreshortened hair crown. This is a drawn angle profile.
+    xx,yy=v['head'];sx,sy,roll=v['hair_view'];jaw=(v['chin']-yy)/s-8
+    push(xx,yy,0,s)
+    push(0,0,roll,1 if v['frame']==69 else sx,1)
+    p('M70 13 Q86 11 79 35 Q77 48 67 51 L66 43Z',SK,3.5)
+    p(f'M-73 -35 L-68 30 Q-65 {jaw-3} -43 {jaw+1} Q0 {jaw+16} 63 {jaw-9} L74 -35Z',SK,5.5)
+    p('M71 30 Q76 33 69 42',None,1.8);pop()
+    push(0,0,roll,sx,sy)
+    p('M-81 -77 L-46 -115 51 -115 86 -77 74 -5 Q17 48 -68 22Z','2b1711',7)
+    p('M-76 -76 L-43 -109 23 -110 -6 -73 -13 25 -66 18Z','351d17')
+    pop();pop()
 def opening(f):
     if f<=11:
         # The source holds a hanging rear arm on1–9, then folds it behind
@@ -129,15 +270,7 @@ def opening(f):
         t=f-54
         actor(287,438+4*sin(t*.51),1.147,f,'offer','squint' if t<9 else 'doubt',say(f) if t<10 else 0,turn=-.33,tilt=.084+.05*sin(t*.48),arms=[((-171,219+9*cos(t*.51)),(-165,96+30*cos(t*.53)),'palm',-.33-.4*sin(t*.43)),((123,265),(154,405),'hang',-.1)])
     elif f<=85:
-        # Measured rear portrait in the second house swap. The source holds a
-        # large foreground actor, then changes composition at79–80.
-        x=key(f,(69,120),(70,109),(72,142),(74,154),(78,153),(79,95),(80,83),(82,93),(85,92))
-        y=key(f,(69,621),(70,625),(72,630),(74,635),(78,638),(80,634),(85,637))
-        s=.85
-        actor(x,y,s,f,'back','back',tilt=-.099,arms=[((-118,230),(-118,273),None,0),((145,161),(92,117),None,0)],head_scale=(1,.87),breath_scale=0)
-        push(x,y,0,s)
-        p('M77 101 Q90 95 105 103 L120 117 123 130 115 128 106 114 116 129 107 127 97 114 106 127 96 122 86 117 77 117Z',SK,3.1)
-        pop()
+        _s05_rear_draw(_s05_rear_pose(f))
     elif f<=117:
         t=f-86;u=ease((t-19)/12)
         actor(284,453+4*sin(.21*t),.951-.07*ease(t/32),f,'cross' if t<4 else 'shrug','shut' if t<6 else 'doubt' if t>23 else 'squint',say(f),turn=-.59+.17*cos(t*.21),tilt=.048*sin(.215*t),blink=blink(t,17),gesture=key(t,(0,-.22),(7,.65),(18,.26),(24,.68),(30,.33)),nod=-u*5)
@@ -152,7 +285,7 @@ def opening(f):
             s=1.;x=267;y=key(f,(185,450),(188,458),(191,473));head_y=439;hs=(.94,.90)
             wrists=[(key(f,(185,112),(188,118),(191,132)),key(f,(185,769),(188,753),(191,737))),
                     (key(f,(185,433),(188,425),(191,413)),key(f,(185,767),(188,754),(191,735)))]
-            elbows=[(-130,230),(130,230)];kind='hang'
+            elbows=[(-130,230),(130,230)];kind=None
         elif f<=193:
             s=1.15;x=270;y=418;head_y=424;hs=(.92,.956)
             wrists=[(110,831),(414,853)];elbows=[(-126,256),(126,267)];kind='soft_down'
@@ -166,6 +299,14 @@ def opening(f):
             s=1.10;x=265;y=441;head_y=424;hs=(.99,1.02)
             wrists=[(134,902),(392,911)];elbows=[(-122,294),(119,302)];kind='hang'
         arms=[(elbows[j],((w[0]-x)/s,(w[1]-y)/s),kind,0) for j,w in enumerate(wrists)]
+        if f<=191:
+            # Source185–191 holds compact curled fists; fingers open at192.
+            # Reuse the grip view before the existing sleeves so each cuff
+            # occludes the proximal hand. Wrist/elbow/body transforms stay fixed.
+            fist_scale=key(f,(185,.80),(188,.74),(191,.60))
+            for j,w in enumerate(wrists):
+                side=1-2*j
+                hand(*w,side*(pi-.35),'grip',side,False,s*fist_scale)
         before=ink_state.viseme;ink_state.viseme='frown' if f>=196 else ''
         actor(x,y,s,f,'idle','grit' if f<196 else 'smug',0,arms=arms,head_scale=hs,head_offset=(0,(head_y-y)/s),breath_scale=0,hood_profile='open_fold')
         ink_state.viseme=before

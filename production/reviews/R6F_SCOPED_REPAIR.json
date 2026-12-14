@@ -1,0 +1,635 @@
+{
+  "schema": "dream-house.scoped-repair-evidence/v1",
+  "source_action_sha256": "9216de3335b17528c52179be196275ebbe23696d006b051e33deb4a276ae4206",
+  "status": "ANALYTICAL_SCOPE_PASS_NATIVE_REVIEW_PENDING",
+  "combined_action": {
+    "status": "INTEGRATED_FROZEN_CANDIDATE_NATIVE_PENDING",
+    "source_file": "action.py",
+    "sha256": "9216de3335b17528c52179be196275ebbe23696d006b051e33deb4a276ae4206",
+    "integrated_private_candidate_exact": true,
+    "baseline_s05_sha256": "7f82c9888d4dfc9969d1ceccf253903ff4377e9661413aca5b2aeedc42a9df20",
+    "other_function_AST_exact": {
+      "caption": true,
+      "plate": true,
+      "fade": true,
+      "glow": true,
+      "radial": true,
+      "advance": true,
+      "shutter": true,
+      "backdrop": true,
+      "blink": true,
+      "say": true,
+      "_folded_rear_actor": true,
+      "rear": true,
+      "_s05_rear_pose": true,
+      "_s05_sleeve": true,
+      "_s05_rear_draw": true,
+      "wide": true,
+      "remote": true,
+      "cast": true,
+      "compose": true
+    },
+    "other_opening_branch_AST_exact": [
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=11)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=35)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=53)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=68)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=85)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Name(id='f', ctx=Load()), ops=[LtE()], comparators=[Constant(value=117)])",
+        "exact": true
+      },
+      {
+        "test": "Compare(left=Constant(value=141), ops=[LtE(), LtE()], comparators=[Name(id='f', ctx=Load()), Constant(value=184)])",
+        "exact": true
+      }
+    ],
+    "S09_path_proof": {
+      "path": "analysis_visual/s09_actual/S09_FIST_SCOPE_PREFLIGHT.json",
+      "sha256": "50dd379ea47c00949fe5ebc206740ba20d3a98692068c71da3590c5504d5cf82",
+      "all15_nonhand_paths_exact": true,
+      "all192_199_paths_exact": true
+    },
+    "source_scopes": {
+      "S03": [
+        42,
+        53
+      ],
+      "S05": [
+        69,
+        85
+      ],
+      "S09": [
+        185,
+        191
+      ]
+    },
+    "render_scope": {
+      "S03_canary": [
+        42,
+        46,
+        52,
+        53
+      ],
+      "S05_foreground": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "S09_foreground": [
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ]
+    },
+    "release_set": [],
+    "visual_status": "No integrated current-candidate native frames reviewed",
+    "dependencies": {
+      "action.py": "9216de3335b17528c52179be196275ebbe23696d006b051e33deb4a276ae4206",
+      "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6"
+    }
+  },
+  "S05": {
+    "status": "FROZEN_CANDIDATE_FOR_NATIVE_QA",
+    "source_file": "action.py",
+    "sha256": "7f82c9888d4dfc9969d1ceccf253903ff4377e9661413aca5b2aeedc42a9df20",
+    "baseline_sha256": "ae7522da3e8fd22833b97e0e44a248985a098a80084e652185bf4bc8f73da420",
+    "scope": "S05 opening branch69\u201385 and three new scoped rear-view helpers only; earlier S03 correction retained exactly",
+    "source_video_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "profile": "rear.folded_lean.v01-candidate",
+    "gate": "CANDIDATE",
+    "release_set": [],
+    "checks": {
+      "unaffected_native_path_frames_exact": 182,
+      "unrelated_function_AST_exact": true,
+      "frame_count": 17,
+      "fixed_arm_lengths_art_units": [
+        181,
+        171
+      ],
+      "fixed_bone_max_error": 2.842170943040401e-14,
+      "unintended_hidden_cuff_visible_area_max_px2": 0.0,
+      "head_neck_body_connected_all": true,
+      "hair_centroid_max_error_px": 2.6192384507179565,
+      "hair_bounds_max_error_px": 3.2678977558216786,
+      "lower_torso_row_edge_max_error_px": 5.281782768498054,
+      "right_elbow_outer_x_max_error_px": 1.4921874999999432,
+      "right_elbow_tip_y_max_error_px": 1.10251566085185,
+      "upper_garment_red_top_max_error_px": 2.4338563678717264
+    },
+    "proof": "analysis_motion/a2_s03/S05_REAR_PROFILE_PREFLIGHT.json",
+    "source_measurements": "analysis_motion/a2_s03/S05_ALL_SOURCE_LANDMARKS.json",
+    "source_uncertainty_px": "2\u20134 for visible contours;71/79 blurred poses lower confidence",
+    "intentional_actor_smear_source_frames": [
+      71,
+      79
+    ],
+    "native_required": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "limitations": [
+      "Source feet/hem and floor contacts are outside the crop; no world support or sole-drift pass is asserted.",
+      "Source79 has intentional actor motion blur; geometry describes a lower-confidence pose, not an approved blur effect.",
+      "The arm depths are feasible anatomical inference, not unique source reconstruction.",
+      "Hair/skin/hand/hood contours require the actual GitHub native17-frame review."
+    ],
+    "dependencies": {
+      "action.py": "7f82c9888d4dfc9969d1ceccf253903ff4377e9661413aca5b2aeedc42a9df20",
+      "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6"
+    }
+  },
+  "S09": {
+    "status": "PRIVATE_CANDIDATE_FROZEN_PENDING_SINGLE_WRITER_INTEGRATION_AND_GITHUB_NATIVE",
+    "baseline_action_sha256": "7f82c9888d4dfc9969d1ceccf253903ff4377e9661413aca5b2aeedc42a9df20",
+    "candidate_action_sha256": "9216de3335b17528c52179be196275ebbe23696d006b051e33deb4a276ae4206",
+    "changed_frames": [
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "all15_non_hand_paths_exact": true,
+    "all15_wrist_elbow_body_head_transforms_exact": true,
+    "outside_opening_AST_exact": true,
+    "all_before185_opening_AST_exact": true,
+    "all192_199_native_paths_exact": true,
+    "existing_grip_ink_definition_unchanged": true,
+    "no_live_source_edits": true,
+    "proof_method": "Cairo RecordingSurface path inspection and scalar geometric point containment only; no local raster or Blender render.",
+    "occlusion": [
+      {
+        "frame": 185,
+        "hand": "left",
+        "visible_skin_bbox_halfHD": [
+          98.0,
+          772.5,
+          139.5,
+          808.5
+        ],
+        "sampled_hand_fill_area_px2": 1526.25,
+        "cuff_occluded_area_px2": 334.25,
+        "visible_skin_area_px2": 1192.0,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      },
+      {
+        "frame": 185,
+        "hand": "right",
+        "visible_skin_bbox_halfHD": [
+          405.5,
+          770.0,
+          447.0,
+          806.5
+        ],
+        "sampled_hand_fill_area_px2": 1526.25,
+        "cuff_occluded_area_px2": 378.0,
+        "visible_skin_area_px2": 1148.25,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      },
+      {
+        "frame": 188,
+        "hand": "left",
+        "visible_skin_bbox_halfHD": [
+          105.0,
+          756.5,
+          143.5,
+          789.5
+        ],
+        "sampled_hand_fill_area_px2": 1305.75,
+        "cuff_occluded_area_px2": 307.25,
+        "visible_skin_area_px2": 998.5,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      },
+      {
+        "frame": 188,
+        "hand": "right",
+        "visible_skin_bbox_halfHD": [
+          399.5,
+          757.0,
+          438.0,
+          790.5
+        ],
+        "sampled_hand_fill_area_px2": 1305.75,
+        "cuff_occluded_area_px2": 346.25,
+        "visible_skin_area_px2": 959.5,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      },
+      {
+        "frame": 191,
+        "hand": "left",
+        "visible_skin_bbox_halfHD": [
+          121.5,
+          742.0,
+          152.5,
+          766.5
+        ],
+        "sampled_hand_fill_area_px2": 857.5,
+        "cuff_occluded_area_px2": 213.0,
+        "visible_skin_area_px2": 644.5,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      },
+      {
+        "frame": 191,
+        "hand": "right",
+        "visible_skin_bbox_halfHD": [
+          392.5,
+          738.0,
+          423.5,
+          764.5
+        ],
+        "sampled_hand_fill_area_px2": 857.5,
+        "cuff_occluded_area_px2": 284.0,
+        "visible_skin_area_px2": 573.5,
+        "method": "point-in-native-path at0.5pixel intervals; no raster/artifact generation"
+      }
+    ],
+    "records": [
+      {
+        "frame": 185,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              112,
+              769,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.8
+            ],
+            {}
+          ],
+          [
+            [
+              433,
+              767,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.8
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 186,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              113.55555555555556,
+              764.8518518518518,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.7844444444444445
+            ],
+            {}
+          ],
+          [
+            [
+              430.9259259259259,
+              763.6296296296297,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.7844444444444445
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 187,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              116.44444444444444,
+              757.1481481481482,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.7555555555555555
+            ],
+            {}
+          ],
+          [
+            [
+              427.0740740740741,
+              757.3703703703703,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.7555555555555555
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 188,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              118,
+              753,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.74
+            ],
+            {}
+          ],
+          [
+            [
+              425,
+              754,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.74
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 189,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              121.62962962962963,
+              748.8518518518518,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.7037037037037037
+            ],
+            {}
+          ],
+          [
+            [
+              421.8888888888889,
+              749.074074074074,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.7037037037037037
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 190,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              128.37037037037038,
+              741.1481481481482,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.6362962962962962
+            ],
+            {}
+          ],
+          [
+            [
+              416.1111111111111,
+              739.925925925926,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.6362962962962962
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 191,
+        "changed": true,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 47,
+        "hand_calls": [
+          [
+            [
+              132,
+              737,
+              2.791592653589793,
+              "grip",
+              1,
+              false,
+              0.6
+            ],
+            {}
+          ],
+          [
+            [
+              413,
+              735,
+              -2.791592653589793,
+              "grip",
+              -1,
+              false,
+              0.6
+            ],
+            {}
+          ]
+        ]
+      },
+      {
+        "frame": 192,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 49,
+        "hand_calls": []
+      },
+      {
+        "frame": 193,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 49,
+        "hand_calls": []
+      },
+      {
+        "frame": 194,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 49,
+        "hand_calls": []
+      },
+      {
+        "frame": 195,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 49,
+        "native_draw_paths_after": 49,
+        "hand_calls": []
+      },
+      {
+        "frame": 196,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 51,
+        "native_draw_paths_after": 51,
+        "hand_calls": []
+      },
+      {
+        "frame": 197,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 51,
+        "native_draw_paths_after": 51,
+        "hand_calls": []
+      },
+      {
+        "frame": 198,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 51,
+        "native_draw_paths_after": 51,
+        "hand_calls": []
+      },
+      {
+        "frame": 199,
+        "changed": false,
+        "body_head_sleeve_paths_exact": true,
+        "wrist_elbow_actor_args_exact": true,
+        "native_draw_paths_before": 51,
+        "native_draw_paths_after": 51,
+        "hand_calls": []
+      }
+    ]
+  },
+  "runner_pilot": {
+    "scope": "Only newS09sevenframe nativeforeground job",
+    "runner": "ubuntu-slim",
+    "limits": "Standardfreepublic1CPU5GB15min; sharedaccountconcurrency unchanged. Otherjobs useoriginal22.04.",
+    "why": "Actualforegroundpass short; measure allocation/runtime inthisone necessaryjob. No claimofqueueimprovementandno migrationofexistingqueuedjobs.",
+    "recovery": "If runtimeunsupported orfails, recoverthisjob only onstandard22.04, preservingvalidactualframes."
+  },
+  "publisher_metadata_exception": {
+    "paths": [
+      "audio/jaw.json",
+      "stage/mix5/jaw5.json"
+    ],
+    "kind": "character_master",
+    "role": "metadata",
+    "validation": "BoundedJSON positiveframekeys to numericopenness in[0,1]; noaudio file extensionorbinarypayload permitted."
+  },
+  "source_smears_open": [
+    71,
+    79
+  ],
+  "release_status": "CANDIDATE_NO_FINAL_OR_SIMILARITY_CLAIM"
+}

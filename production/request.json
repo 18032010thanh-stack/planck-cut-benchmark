@@ -1,97 +1,62 @@
 {
-  "id": "dream-house-production06r-s10-camera-native",
+  "id": "dream-house-r6-rear-body-and-fist-sequence-06f",
   "project": "dream-house",
-  "stage": "production",
+  "stage": "canary",
   "authorized": true,
   "parallel": 20,
   "jobs": [
     {
-      "id": "s10-native-p6r-1",
-      "scene": "S10",
+      "id": "s03-folded-holds-r6f",
+      "scene": "S03",
       "frames": [
-        200,
-        205,
-        210,
-        215,
-        220,
-        226,
-        231,
-        237,
-        242,
-        247
+        42,
+        46,
+        52,
+        53
       ],
-      "mode": "integrated"
+      "mode": "integrated",
+      "export_actor_library": true
     },
     {
-      "id": "s10-native-p6r-2",
-      "scene": "S10",
+      "id": "s05-rear-profile-r6f",
+      "scene": "S05",
       "frames": [
-        201,
-        206,
-        211,
-        216,
-        221,
-        227,
-        232,
-        238,
-        243
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
       ],
-      "mode": "integrated"
+      "mode": "foreground",
+      "export_actor_library": true
     },
     {
-      "id": "s10-native-p6r-3",
-      "scene": "S10",
+      "id": "s09-fists-r6f",
+      "scene": "S09",
       "frames": [
-        202,
-        207,
-        212,
-        217,
-        222,
-        228,
-        233,
-        239,
-        244
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
       ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s10-native-p6r-4",
-      "scene": "S10",
-      "frames": [
-        203,
-        208,
-        213,
-        218,
-        223,
-        229,
-        234,
-        240,
-        245
-      ],
-      "mode": "integrated"
-    },
-    {
-      "id": "s10-native-p6r-5",
-      "scene": "S10",
-      "frames": [
-        204,
-        209,
-        214,
-        219,
-        225,
-        230,
-        235,
-        241,
-        246
-      ],
-      "mode": "integrated"
+      "mode": "foreground",
+      "export_actor_library": true,
+      "runner": "ubuntu-slim"
     }
-  ],
-  "canary_evidence": {
-    "reviewed": true,
-    "run_id": 49183110712,
-    "source_commit": "b2307acca52bcca708b04a734fb29ce925f613f0",
-    "review_file": "production/reviews/S10_NATIVE_SCOPED_QA.json",
-    "scope": "Camera/car/contact native canaries224/236/248 reviewed; tone andfinalfilm QA remainopen"
-  }
+  ]
 }

@@ -169,7 +169,11 @@ def selected_file(entry, artifacts):
 def inventory_entry(entry, product):
     path = safe_member(entry['path'])
     parts = PurePosixPath(path).parts
-    require(not any(part.casefold() in FORBIDDEN_PARTS or part.startswith('.') for part in parts),
+    phoneme_metadata = (product['kind'] == 'character_master' and path == 'audio/jaw.json'
+                        and entry['role'] == 'metadata')
+    require(not any((part.casefold() in FORBIDDEN_PARTS
+                     and not (phoneme_metadata and part == 'audio'))
+                    or part.startswith('.') for part in parts),
             'Forbidden intermediate/reference directory in a public master: ' + path)
     full_hash(entry['sha256'], 'Master member hash')
     require(type(entry['bytes']) is int and 0 <= entry['bytes'] <= MAX_MASTER_EXPANDED_BYTES,
@@ -398,6 +402,16 @@ def verify_master(path, product):
             with bundle.open(actual[name]) as stream:
                 require(hashlib.file_digest(stream, 'sha256').hexdigest() == entry['sha256'],
                         'Master member bytes changed: ' + name)
+            if product['kind'] == 'character_master' and name in ('audio/jaw.json', 'stage/mix5/jaw5.json'):
+                require(entry['role'] == 'metadata' and entry['bytes'] <= 1024 * 1024,
+                        'Jaw metadata must be a bounded JSON frame-to-openness map')
+                with bundle.open(actual[name]) as stream:
+                    values = json.load(stream)
+                require(isinstance(values, dict) and 0 < len(values) <= 100000,
+                        'Jaw metadata must contain frame keys, not embedded media')
+                require(all(isinstance(k, str) and re.fullmatch(r'[1-9][0-9]*', k)
+                            and type(v) in (int, float) and 0 <= v <= 1
+                            for k, v in values.items()), 'Jaw metadata has non-numeric/media content')
             # Native SVG assets must not silently carry embedded/linked raster images.
             if PurePosixPath(name).suffix.lower() == '.svg':
                 with bundle.open(actual[name]) as stream:
