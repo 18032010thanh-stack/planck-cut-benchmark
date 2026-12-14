@@ -109,3 +109,86 @@ def pair(k,fr,f):
  elif k=='S16':remote(fr,f,row)
  elif k=='S23':clasp(fr,f)
  else:reveal(k,fr)
+def reveal(k,fr):
+ # Compact long shot. The thumb stays over the fob during the rising-door shot.
+ rec=next(r for r in json.load(open('stage/data/S17.json')) if r['frame']==fr)
+ foot=V(rec['contact'][0]);foot.x-=.068
+ x,y=m.screen(foot);z=m.depth(foot)
+ c=m.Cel(fr,'Remote • hold',z);c.mark(foot)
+ push(x,y,0,1.70/(z*m.unit*995))
+ p('M-98 -470 L90 -465 103 -46 15 -38 0 -291 -23 -48 -111 -52Z',P,11)
+ p('M-108 -64 L-25 -60 5 -21 Q8 -5 -9 -3 L-110 -4Z M11 -61 L99 -65 151 -25 Q159 -1 121 -3 L14 -6Z','deddd7',8)
+ p('M-113 -420 L-115 -617 Q-157 -578 -211 -620 L-222 -704 -173 -699 -108 -729 -45 -780 61 -758 133 -708 Q171 -556 154 -412 L115 -406 97 -558 95 -426 Q-3 -394 -113 -420Z',R,10)
+ p('M-105 -709 L-67 -743 7 -675 -21 -415 -104 -424Z M123 -634 L148 -437 128 -422Z',L)
+ p('M-72 -760 L-35 -785 86 -754 0 -677Z',L,6)
+ p('M-184 -635 L-239 -641 -257 -688 -240 -720 -221 -699 -201 -705Z M117 -417 L122 -359 143 -370 154 -404Z',SK,7)
+ p('M-255 -721 L-211 -723 -204 -670 -247 -664Z',H,7);el(-230,-706,12,12,L)
+ push(2,-833,0,1.03);three('calm','smirk');pop()
+ pop();c.done()
+def clasp(fr,f):
+ row=next(r for r in json.load(open('stage/data/S23.json')) if r['frame']==fr)
+ J={n:V(v) for n,v in row['joints'].items()}
+ for name,d in [('Guest',-1),('Host',1)]:
+  g=d<0
+  def point(part):return m.screen(J[name+part])
+  x,y=point('Shoulder');x+=d*11
+  z=m.depth(J[name+'Sole0']);c=m.Cel(fr,name+' • greet',z)
+  for lab in ['Sole0','Sole1','Knee0','Knee1','Wrist','Shoulder']:c.mark(J[name+lab])
+  if f>=590:c.mark(J[name+'Palm'])
+  push(x,y,0,d,1)
+  def at(part):
+   a,b=point(part);return ((a-x)*d,b-y)
+  # Trouser silhouette follows the planted toe while the hips pass over the leading shoe.
+  for i in ['1','0']:
+   u,v=at('Sole'+i);a,b=at('Knee'+i)
+   w=18 if g else 16;off=-10 if i=='0' else 11
+   p(f'M{u-w} {v-21} L{u+14} {v-21} Q{u+43} {v-13} {u+34} {v-1} Q{u+12} {v+3} {u-w} {v-2}Z','dfded7',2.7)
+   p(f'M{off-w} 76 L{off+w} 80 Q{a+w} {b-7} {a+w} {b} L{u+14} {v-17} Q{u} {v-12} {u-w} {v-21} L{a-w} {b}Z',P if i=='0' else Q,3)
+  if not g:
+   p('M19 2 Q40 9 52 32 L79 70 63 81 Q30 54 15 33Z',R,3)
+   p('M63 80 L77 72 91 85 Q96 94 90 94 L83 91 82 99 Q75 105 63 80Z',SK,1.7)
+   stroke('M72 85 L79 95 M77 84 L84 94',1)
+  u,v=at('Wrist')
+  def arm():
+   if f<589 and not g:
+    p('M4 -4 L-20 -8 -30 -44 -55 -39 -51 14 Q-46 33 -20 28 L6 21Z',R,3.5)
+    p('M-52 -40 L-48 -60 -39 -66 -35 -72 -28 -67 -20 -68 -13 -60 -19 -50 -31 -43Z',SK,2)
+    stroke('M-43 -56 L-33 -67 M-35 -54 L-26 -65 M-29 -53 L-21 -62',1.4)
+   elif f<589:
+    p('M17 10 L33 -28 72 -45 83 -47 80 -42 88 -41 78 -35 83 -32 70 -31 48 -16 36 24Z',BR,2.5)
+    p('M-9 -7 L23 -16 41 8 29 31 -1 22Z',G,3)
+   else:
+    if g:
+     p(f'M11 1 L44 11 {u-5} {v-9} {u+5} {v+8} 53 34 Q31 39 7 24Z',BR,2.3)
+     p('M-4 -12 L39 2 33 34 -11 24Z',G,3)
+    else:
+     p(f'M-14 -9 Q4 -18 16 3 L34 17 {u-9} {v-11} {u+10} {v+6} 43 45 Q30 52 13 38 L-18 13',R,3.2)
+     p(f'M-10 -8 L11 4 33 22 {u-10} {v-6} 36 32 15 25Z',L)
+    if f==589:
+     push(u,v)
+     p('M-9 4 L-21 -17 -17 -20 -10 -14 -12 -32 -8 -33 -4 -19 -2 -34 2 -34 4 -19 7 -30 11 -28 10 -14 17 -19 18 -14 9 5Z',BR if g else SK,1.6)
+     pop()
+  if g:arm()
+  p('M-31 87 Q-34 31 -35 -1 L-13 -22 18 -16 Q36 -7 31 30 L26 92Z',G if g else R,3.5)
+  p('M-28 9 L-20 12 -22 82 -31 84Z',GS if g else L)
+  p('M-21 -34 L-17 -17 6 -8 22 -19 21 -43Z',BR if g else SK,2)
+  p('M-32 1 L-37 -17 -24 -29 10 -10 -11 2 -16 -10Z' if g else 'M-32 0 L-56 -25 -28 -31 11 -18 22 -9 10 6 -22 -10Z',G if g else L,2.9)
+  push(8 if f<590 else 13,-51 if not g else -55,0,.306 if not g else .32)
+  profile(g,'smile' if f<590 else 'set');pop()
+  if not g:arm()
+  elif f<589:
+   p('M-26 -10 Q-53 8 -47 43 L-15 52 1 19Z',G,3)
+   p('M-44 45 L-20 36 17 42 25 71 19 72 14 55 2 52 -37 61Z',BR,2.4)
+  else:
+   p('M-12 -12 Q-42 -10 -58 22 L-33 37 -7 10',G,3)
+   p('M-56 20 L-28 57 -24 75 -15 85 -16 70 -6 80 -8 62 -18 48 -39 21Z',BR,2.2)
+   stroke('M-21 64 L-19 73 M-15 63 L-12 72',1)
+  pop();c.done()
+ if f>=590:
+  loc=J['HostPalm']
+  c=m.Cel(fr,'Clasp • alternating fingers',m.depth(loc)-.055)
+  push(*m.screen(loc))
+  p('M-11 10 L-11 -3 -5 -9 3 -10 11 -5 16 5 10 12 4 8 -1 14Z',SK,2)
+  p('M-14 3 L-14 -2 -11 -4 -10 -8 -7 -9 -5 -13 4 -10 9 -6 5 -4 3 0 0 3 -3 5 -8 6Z',BR,1.3)
+  stroke('M-8 -9 L5 -4 M-11 -5 L3 0 M-13 -2 L-2 4',1)
+  pop();c.done()
