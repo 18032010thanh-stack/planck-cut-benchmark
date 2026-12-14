@@ -1,0 +1,60 @@
+name: Astra Drawn
+on:
+  push:
+    branches: [astra-drawn-20261214]
+    paths: [drawing.queue]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      blocks: ${{ steps.keys.outputs.blocks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: stage
+          persist-credentials: false
+      - id: keys
+        run: echo "blocks=$(head -1 drawing.queue)" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        packet: ${{ fromJSON(needs.plan.outputs.blocks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            stage
+            plates
+            fonts
+      - uses: actions/checkout@v4
+        with:
+          ref: 414f632d32ace6fc013da247b9eb3c4e3bfbb318
+          path: packed
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - env:
+          PACKET: ${{ matrix.packet }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$PACKET" =~ ^[0-9]{2}_[0-9]+-[0-9]+$ ]]
+          cat packed/MASTER-* | zstd -dc --long=30 | tar -xf - "native5/S${PACKET:0:2}.blend"
+          pip install -q bpy==4.3.0 numpy==1.26.4 pillow==11.1.0 cairocffi shapely==2.1.2 mapbox-earcut==1.0.3 imageio-ffmpeg
+          python -u stage/dailies.py "$PACKET" > job.log 2>&1 || { tail -40 job.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ matrix.packet }}
+          path: conform/
+          compression-level: 0
+          retention-days: 14
