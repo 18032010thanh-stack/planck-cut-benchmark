@@ -1,0 +1,80 @@
+{
+  "schema": "V01_S24_FRONT_CONTACT_R04_PURE_INTEGRATION_PROOF",
+  "checks": {
+    "runtime_matches_immutable_pose_within_1e_11": true,
+    "all_scope_negative_checks_reject": true,
+    "changed_payload_bytes_rejected": true,
+    "all_exact_metric_vertices_above_slab": true,
+    "actual_source_contact_corner_on_slab_after599": true,
+    "contact_path_inside_existing_slab_XY_bounds": true,
+    "no_support_force_before_explicit_contact_mode": true,
+    "stable_rest_support_weights_positive": true,
+    "exact_licensed_geometry_counts": true
+  },
+  "maximum_COM_runtime_difference_m": 2.6645352591003757e-15,
+  "maximum_rotation_matrix_runtime_difference": 1.2490009027033011e-15,
+  "sample_count": 1521,
+  "minimum_mesh_world_z_m": 0.13999999999999907,
+  "contact_path_bounds_world_m": [
+    4.572335193478059,
+    3.3553183557257804,
+    0.13999999999999999,
+    4.713519464192246,
+    4.122290374145216,
+    0.14000000000000004
+  ],
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "runtime_source_sha256": "568bd1acbb8d32e53d813130811a61cb03d93a2e88ff4a718963dabafc65ed82",
+  "candidate_payload_sha256": "3d3b6c86f40fa4f55b284d516f7d890a452eb029cfc5b44cc7514eb9320a4dfe",
+  "raw_solve_source_hash_preserved": true,
+  "negative_cases": [
+    {
+      "frame": "573",
+      "diagnostic_only": true,
+      "rejected": true
+    },
+    {
+      "frame": "623",
+      "diagnostic_only": true,
+      "rejected": true
+    },
+    {
+      "frame": "587",
+      "diagnostic_only": false,
+      "rejected": true
+    },
+    {
+      "frame": "nan",
+      "diagnostic_only": true,
+      "rejected": true
+    }
+  ],
+  "post_contact_residual_wrenches": [
+    {
+      "mass_kg": 8.0,
+      "maximum_residual_aero_force_N_after_contact": 348.07705616982037,
+      "maximum_residual_aero_torque_Nm_after_contact": 210.24341997953104,
+      "maximum_positive_aero_power_W_after_contact": 7.473828069969624e-17,
+      "air_phase_ground_force_allocations": 0
+    },
+    {
+      "mass_kg": 12.0,
+      "maximum_residual_aero_force_N_after_contact": 522.1155842547305,
+      "maximum_residual_aero_torque_Nm_after_contact": 315.3651299692966,
+      "maximum_positive_aero_power_W_after_contact": 1.4394908370840965e-16,
+      "air_phase_ground_force_allocations": 0
+    },
+    {
+      "mass_kg": 16.0,
+      "maximum_residual_aero_force_N_after_contact": 696.1541123396407,
+      "maximum_residual_aero_torque_Nm_after_contact": 420.4868399590621,
+      "maximum_positive_aero_power_W_after_contact": 1.4947656139939247e-16,
+      "air_phase_ground_force_allocations": 0
+    }
+  ],
+  "native_Blender_executed": false,
+  "native_existing_slab_BVH_pending": true,
+  "physical_motion_pass": false,
+  "overall_visual_pass": false,
+  "scope": "Proof of exact evaluator, rigid geometry and narrow diagnostic guards; not a force/motion acceptance."
+}

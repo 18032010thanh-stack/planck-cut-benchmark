@@ -1,0 +1,59 @@
+{
+  "schema": "CAR_R13_ACTUAL_R141_CAPTURE_REVIEW",
+  "commit": "faa227be15c5a3efb03de865e215bbbcaea76546",
+  "run_id": "49257306004",
+  "plan_id": "ae1e3abfb975206d2c13a09cc443054f4fe302fc44d247ff017203aa88d11c56",
+  "frame": 141,
+  "timestamp_seconds": 5.875,
+  "native_png_sha256": "bc6487ddfb255d55c7733396d0507e16e4efcb733520d71d4962a1a7f3d19fd4",
+  "reference_png_sha256": "63af2a8385e673b9ca0e3251e076490700703c0881d78804a5b64a497c3eed1b",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "artifacts": [
+    16737044878,
+    16738561776
+  ],
+  "size_sha256_crc_runtime_binding_checked": true,
+  "actual_auxiliary_exr_hash_verified": true,
+  "auxiliary_camera": {
+    "name": "V01 S07 SAME FRAME LISTING CAMERA",
+    "matrix_world": [
+      0.9178373,
+      0.0054081,
+      0.3969198,
+      3.2339303,
+      0.396938,
+      -0.0027894,
+      -0.9178411,
+      -8.75,
+      -0.0038566,
+      0.9999814,
+      -0.0047069,
+      0.7251303,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "lens": 55.7360115,
+    "type": "PERSP",
+    "shift_x": 0.0379173,
+    "shift_y": -0.0579188,
+    "ortho_scale": 6.0,
+    "clip_start": 0.025,
+    "clip_end": 2500.0
+  },
+  "snapshot_status": "PACKED_REOPENED_FRAME_SCENE_NOT_FULL_ANIMATION_PROOF",
+  "generated_reopen": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+  "visual_findings": [
+    "The fixed capture crop moves/enlarges the photographed car toward the observed source placement; the old overly low/right listing composition clearly improves at independent F141.",
+    "The lens/crop improvement is retained as a candidate; main phone shape/UI and world camera remain unchanged.",
+    "The inner fog-lamp aperture now reads as a filled warm disc at this scale, closer to the source than the old exposed tiny bright source. Other night/frontal native views remain required.",
+    "Front flare/body silhouette, grille/intake, paint reflections, sparse lower skyline, surface texture and cloud detail remain visibly different.",
+    "UI glyphs including R in SellRaze appear broken; root cause requires checking the actual font/tessellation/layer depth before changing the font or layout.",
+    "Hands/actor remain deferred; their source occlusion is not assessed as an environment failure."
+  ],
+  "not_changed": "No transition operation was corrected in R. Full outgoing141\u2013151 and source24fps motion still required.",
+  "visual_pass": false,
+  "motion_pass": false,
+  "native_success_is_not_acceptance": true
+}

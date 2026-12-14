@@ -1004,6 +1004,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_outward_field_r13']=refine_sunset_outward_field(frame)
         from .sunset_road_albedo_r13 import refine_sunset_road_albedo
         receipt['sunset_road_albedo_r13']=refine_sunset_road_albedo(frame)
+        from .sunset_left_bank_r13 import refine_sunset_left_bank
+        receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
     if shot==15:
         from .campus_observed_field_r13 import refine_campus_observed_field
         receipt['campus_observed_field_r13']=refine_campus_observed_field(frame)
@@ -1267,6 +1269,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['handheld_phone']=phone_info['diagnostics']
             receipt['pending_quality_items'].append('rigid_photo_phone_entry_ui_retained_capture_and_anatomical_grip_qa')
     if phone_info:
+        from .phone_ui_outline_font_r13 import apply_phone_ui_outline_font
+        receipt['phone_ui_outline_font_r13']=apply_phone_ui_outline_font(phone_info,frame)
         extras['phone_camera']=phone_info['camera']
         receipt['phone_screen_render']='REQUIRES_SAME_FRAME_BLENDER_AUXILIARY_PASS'
 

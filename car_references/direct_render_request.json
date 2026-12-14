@@ -1,26 +1,51 @@
 {
-  "request_id": "v01_r13t_road_material_fixed_return_context_two_rigid_notes",
+  "request_id": "v01_r13u_native_ui_outlines_fixed_left_bank",
   "stage": "env_canary",
   "frames": [
+    125,
+    141,
+    156,
     166,
     181,
-    343,
-    356,
-    387,
-    393,
-    395,
-    398
+    360
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 8,
+  "max_parallel": 6,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
   "render_timeout_minutes": 35,
   "chunks": [
+    {
+      "frames": [
+        125
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        141
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        156
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
     {
       "frames": [
         166
@@ -41,52 +66,7 @@
     },
     {
       "frames": [
-        343
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        356
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        387
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        393
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        395
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        398
+        360
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -100,30 +80,21 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "S08_road": [
+    "phone_native_outline_repair": [
+      125,
+      141,
+      360
+    ],
+    "phone_method": "Same glyph design/metrics/layout; licensed OFL derivative unions overlapping native outlines. Blender remains 4.3.2.",
+    "fixed_left_bank": [
+      156,
       166,
       181
     ],
-    "road_method": "Reconnect original licensed diffuse texture; all roughness/bump/mapping/camera/lighting unchanged. Outward sky retained from S.",
-    "S17_context": [
-      343,
-      356
-    ],
-    "context_method": "Reuse ten low-city shells, repeat existing windows at fixed 3.5 m storey pitch, ground foundations on existing slope, reshape two retained plant roots in Z only. Camera/hero towers/vehicle/light preserved.",
-    "currency": [
-      387,
-      393,
-      395,
-      398
-    ],
-    "currency_method": "Two existing IDs 4 and 11 use fixed intrinsic mesh dimensions and source-led rigid paths. Other 36 tracks, SOLD, white finishing, camera and lighting preserved.",
-    "ordinary_components_181": true,
-    "mixed_host_labels": "Alternating Ubuntu22/24 hosts; common digest-pinned Noble runtime, actual host receipt retained. No pixel-identity or queue-speed claim.",
+    "bank_method": "Translate exactly eight retained palm roots in XY; one closed land extension reuses original bank material. Camera/mesh/yaw/scale/material/light unchanged. Late F181 world parallax remains open.",
+    "R04_front_shell": "Preserved inactive diagnostic source only; no U frame uses it. Physics and held-out silhouettes remain unresolved.",
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0
-  },
-  "component_probe_frames": [
-    181
-  ]
+  }
 }

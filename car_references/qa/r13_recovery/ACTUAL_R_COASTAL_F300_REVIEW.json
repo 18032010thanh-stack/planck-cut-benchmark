@@ -1,0 +1,281 @@
+{
+  "schema": "ACTUAL_R_COASTAL_F300_REVIEW_R01",
+  "run_id": 49257306004,
+  "job_id": 151542147530,
+  "source_commit": "faa227be15c5a3efb03de865e215bbbcaea76546",
+  "frame_zero_based": 300,
+  "timestamp_seconds": 12.5,
+  "actual_native_received": true,
+  "artifact_validation": [
+    {
+      "id": 16737304833,
+      "name": "car-frames-49257306004-1-v01-003-000300-000300",
+      "directory": "/workspace/scratch/402d7626200e/evidence/r13r",
+      "size": 1117642,
+      "sha": "4b8c124ca064d2bbbec5b4df9db368cca3101ce2214a33504a83e45193d55b86",
+      "source_sha": "faa227be15c5a3efb03de865e215bbbcaea76546",
+      "run_id": 49257306004,
+      "size_sha256_crc_verified": true,
+      "extracted_directory": "/workspace/scratch/402d7626200e/evidence/r13r/car-frames-49257306004-1-v01-003-000300-000300"
+    },
+    {
+      "id": 16738966598,
+      "name": "car-receipts-49257306004-1-v01-003-000300-000300",
+      "directory": "/workspace/scratch/402d7626200e/evidence/r13r",
+      "size": 1582021,
+      "sha": "d1cca84e44d9ce84d80db06d11470e8b19f60da81bc81cd9c20542d87752ea13",
+      "source_sha": "faa227be15c5a3efb03de865e215bbbcaea76546",
+      "run_id": 49257306004,
+      "size_sha256_crc_verified": true,
+      "extracted_directory": "/workspace/scratch/402d7626200e/evidence/r13r/car-receipts-49257306004-1-v01-003-000300-000300"
+    }
+  ],
+  "PNG": {
+    "sha256": "15eae2d582de9bddcbe855e31f326e7718dac2cc8b4f3583b12cdab2ee6589de",
+    "bytes": 1117496,
+    "size": [
+      720,
+      1280
+    ]
+  },
+  "reference_frame": {
+    "full1080x1920_sha256": "ae0c3a5574e037673b5cd43c1928599a8d9de9a6e545e4e0eb5ba6ded0e3a7ea",
+    "video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "exact_n_over_24": true
+  },
+  "technical_checks": {
+    "status": "PASS",
+    "scene_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "all11_generated_or_pathless_images_exact": true,
+    "no_local_Blender_run_or_independent_local_reopen": true,
+    "native_same_density_binding": {
+      "connected_density_module_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+      "finite_bank_and_opacity_ceiling_bound": 0.9,
+      "mass_module_sha256": "9d61f04bb9e71ba54729b80894f1fda8556dc7bbbb9e177b34ba498d52e5140b",
+      "mass_recipe_sha256": "3df766efb8bb0f5b02c2128539d5c0765e247d3178eb1def74c03594af89a5be",
+      "motion_pass": false,
+      "native_camera_solar_advection_weather_binding_verified": true,
+      "native_image_source_and_channel_bindings_checked": true,
+      "native_transmission_exp_minus_tau": true,
+      "native_weather_remaining_depth": 1.0,
+      "rational_R8_decode_exactly_bound": true,
+      "reference_pixels": false,
+      "same_density_camera_and_solar_moments_verified": true,
+      "schema": "V01_S16_R13_CONNECTED_CLOUD_DENSITY_R02",
+      "status": "PASSED_IN_THIS_NATIVE_BUILD",
+      "visual_pass": false
+    },
+    "radiance_bound": {
+      "schema": "S16_RGB_HALO_INTERVAL_BOUND_R01",
+      "camera_value_upper": 9.785089917607213,
+      "legacy_scalar_branch_upper": 9.777113640000001,
+      "threshold_preserved": 10.0,
+      "minimum_headroom": 0.21491008239278742,
+      "worst_candidate_interval": {
+        "time_interval": [
+          309.0,
+          309.25
+        ],
+        "world_z_interval": [
+          0.05768711921325181,
+          0.06
+        ],
+        "component_bounds": [
+          9.785089917607213,
+          4.860848864306884,
+          0.7278201934589712
+        ],
+        "low_alpha_upper": 1.6243662490608737e-35,
+        "clear_upper": [
+          7.2423064,
+          3.5919542,
+          0.5350634514212829
+        ],
+        "halo_upper": [
+          0.009338081101125016,
+          0.013710081139765422,
+          0.006420917900767989
+        ]
+      },
+      "time_intervals": 156,
+      "altitude_intervals": 211,
+      "high_transmission_at_multiplier_upper": 0.8541666666666666,
+      "covers_all_optical_channels_and_convex_interpolants": true,
+      "bound_uses_same_optical_channel_ranges_and_bank": true,
+      "lower_hemisphere_bound": "No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward",
+      "not_a_sampled_render_maximum": true
+    },
+    "native_volume_proof": {
+      "bounds_RFZ_over_height": [
+        [
+          -0.5248597871996988,
+          0.5801284870135576
+        ],
+        [
+          1.2776124142292526,
+          2.3934907450661598
+        ],
+        [
+          0.9559073210245346,
+          1.0440926789754654
+        ]
+      ],
+      "density_build_seconds": 10.93651859100001,
+      "density_grid_cache_reused": false,
+      "density_grid_float32_sha256": "303ca735ecfedeed0b05db46e1a27c23417565c3b9e89fe49569a5e9ccf52086",
+      "density_grid_shape_RFZ": [
+        320,
+        320,
+        48
+      ],
+      "density_min_max": [
+        0.0,
+        49.324310302734375
+      ],
+      "density_nonzero_cells": 666286,
+      "frame_contract": {
+        "camera_intrinsic_RFZ": [
+          0.4390647191308552,
+          -0.16350299804963173,
+          0.0004436061298884425
+        ],
+        "camera_world_origin": [
+          -0.3014019032739761,
+          4.143309463722048,
+          0.887212259776885
+        ],
+        "frame_zero_based": 300.0,
+        "retained_world_advection_XY_over_H": [
+          0.4544316513781916,
+          -0.1113564851054573
+        ],
+        "solar_RFZ_direction": [
+          -0.03789147698820522,
+          0.9713891393159126,
+          0.23445122305234997
+        ],
+        "solar_source": "Unchanged coastal_radiance_refinement.radiance_state(frame).solar_direction",
+        "solar_world_direction": [
+          0.1461756916390129,
+          -0.961075070524209,
+          0.23445122305234997
+        ],
+        "weather_remaining_depth": 1.0
+      },
+      "independent_shadow_colour_mask": false,
+      "licensed_asset_sha256": "1c2433a73ea245e376f0f57471938c3f2a713c3a6101ef962fa6022389ee7e6f",
+      "licensed_coverage_float_sha256": "ce0061cc33884a1163962a172fb9dfed12e3e1b0f00f87daecdf0a1958b2d959",
+      "motion_pass": false,
+      "native_field_seconds": 12.267164750000006,
+      "persistent_array_bytes": 39321600,
+      "producer": {
+        "camera_quadrature_steps": 40,
+        "coherent_3D_octave_weights": [
+          0.5,
+          0.28,
+          0.15,
+          0.07
+        ],
+        "density_dtype": "float32",
+        "edge_rise": 0.12,
+        "erosion_range": [
+          0.02,
+          0.26
+        ],
+        "extinction_per_prior_strength": 8.0,
+        "grid_shape_RFZ": [
+          320,
+          320,
+          48
+        ],
+        "height_to_minor_radius": 0.3,
+        "independent_shaded_density_or_colour_ellipse": false,
+        "licensed_density_gain": [
+          0.65,
+          1.35
+        ],
+        "maximum_persistent_density_plus_light_bytes": 50331648,
+        "module_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+        "native_field_total_budget_seconds": 240.0,
+        "parent_swept_lobes": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "physical_scale_and_density_are_inferred": true,
+        "schema": "V01_S16_CONNECTED_DENSITY_TWO_MOMENTS_R13_R02",
+        "smooth_union_radius": 0.14,
+        "solar_solver": "DOMINANT_F_CHARACTERISTIC_BEER_LAMBERT",
+        "source_image_pixels_or_AI": false
+      },
+      "rational_R8_global_upper_bound": 0.9872743354040423,
+      "raw_material_depth_global_upper_bound": 77.5813575754344,
+      "source_images_or_AI": false,
+      "source_moment_from_same_density_only": true,
+      "sunlight_grid_float32_sha256": "ab61a273920eac56fc4584472aa056ae2d2c262085fcd82c53052ea98a614770",
+      "sunlight_solve_seconds": 0.37609560699999633,
+      "visual_pass": false
+    },
+    "retained_I_values_exact": {
+      "camera": true,
+      "coastal_finishing": true,
+      "palm_geometry": true,
+      "vehicle_transform": true,
+      "car_state": true,
+      "coastal_atmosphere.palette_keys": true,
+      "coastal_atmosphere.sun_strength": true,
+      "coastal_atmosphere.world_solar_position": true,
+      "coastal_atmosphere.source_direction": true,
+      "coastal_atmosphere.camera_basis": true,
+      "coastal_atmosphere.measured_centres_native_px": true,
+      "radiance_state": true,
+      "layer_state": true,
+      "radiance_bound": true
+    },
+    "high_cirrus_decoded_pixels_identical_to_I": true,
+    "high_cirrus_decoded_SHA256": "f42e42cb2969a7857cb2bf885e4741f67088b273bfb6d3cf9572638fc8ee4228"
+  },
+  "baseline": {
+    "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+    "run_id": 49232095757,
+    "frame": 300,
+    "PNG_sha256": "f67daffd49bb245fe7a611b5d18a2a727fcf759dd15ca9d701766bfc3fa87d37"
+  },
+  "actual_visual_review": {
+    "status": "REJECT",
+    "viewed_full_same_frame_side_by_side": true,
+    "viewed_sky_crop_same_scale": true,
+    "findings": [
+      "Brown shade and pale lit body now share a mass more convincingly than separate I ellipses. This is a limited conceptual improvement, not acceptance.",
+      "The actual macro silhouettes remain smooth round lobes with broad pale rims. The reference has concave boundaries, long branches, holes and overlapping irregular structure.",
+      "The R field is sparse through much of the middle sky. Source cloud structure continues around the title and below it; native support does not reproduce that topology.",
+      "High cirrus remains long parallel fine stripes rather than the broader source cloud bands. Exact preservation of I is not a quality pass.",
+      "Source palms remain warmer and road/source ambience mismatches remain open. Camera, solar, palm geometry, transport, palette and finishing metadata are exact I values.",
+      "Rear lamp/glass and other separately changed vehicle refinements in this R source must not be attributed to the low-cloud change."
+    ],
+    "root_cause_scope": "Same-density transport reached the native image correctly; three-lobe parent footprints still constrain the low-cloud silhouette to rounded forms. Source support representation needs sparse nonconvex geometry rather than more opacity or noise on ellipses.",
+    "visual_pass": false,
+    "motion_pass": false,
+    "similarity90percent_claimed": false
+  },
+  "next": {
+    "R316_status": "QUEUED_AT_REVIEW",
+    "R316_job_id": 151542146865,
+    "changed_method_authorized": "Sparse semantic nonconvex contours and large voids mapped once to fixed world coordinates, finite inferred thickness, same extinction for light and view; no source pixels as texture or per-pixel geometry.",
+    "candidate_requires_native_evidence": true
+  },
+  "private_boards": [
+    "/workspace/scratch/402d7626200e/evidence/r13r/PRIVATE_SOURCE_I_R_TRIPLE_F000300.jpg",
+    "/workspace/scratch/402d7626200e/evidence/r13r/PRIVATE_SKY_SOURCE_I_R_TRIPLE_F000300.jpg"
+  ],
+  "cost": {
+    "wall_seconds": 118.241,
+    "peak_child_rss_kib": 1685080
+  },
+  "native_render_seconds": 53.329,
+  "scene_receipt_only": {
+    "sha256": "518f194ac303ca73e0f819900dc061ac688127a62f43335ae9bbf223fde2bf37",
+    "state_sha256": "dffd44f31f3df378fcc56f18331a5cb9013266185ac184d2cfdc50377fa70734",
+    "scene_ZIP_not_downloaded": true
+  }
+}

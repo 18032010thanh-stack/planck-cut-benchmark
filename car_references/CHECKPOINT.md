@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13T environment and currency verification
+# CAR REFERENCES — R13U native UI and fixed bank verification
 
 ## Authorization and current gate
 
@@ -6,7 +6,17 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 **V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90% similarity or complete visual/motion acceptance.** V01 has 623 frames; V02 has 1086; both are 24 fps with final target 1080×1920. Original video/audio and comparisons containing source frames remain private. Preserve original audio packets/tails. Do not claim audio listening when it has not occurred.
 
-## T candidate and exact native scope
+## U candidate and exact native scope
+
+Parent T is `8f62ecd9f85041c6dc41251f02ee048214a050f5`. U renders only **125, 141, 156, 166, 181 and 360**, at 720×1280, 32 samples and four threads, alternating Ubuntu22/24 hosts under the same pinned Noble container. These are ordinary environment canaries; U requests no component decomposition or S23/S24 pose-only diagnostic.
+
+- **Native phone font:** actual R125/R141 show broken glyph fills. The licensed Montserrat derivative merges overlapping vector contours, consistently removes hints and changes family naming under OFL1.1. Exact advances, side bearings, cmap and kerning tables are retained. The original font is intact. Only the nine existing UI font data pointers change; text/layout/layer depth/material/camera stay fixed. Check large UI125/141 and the visible return phone360. No local Blender was run and no raster text is used. Frozen scope: `qa/ui_font_r13/FROZEN_FILES.json`.
+- **S08 fixed bank:** move exactly eight retained left-bank palm roots in XY; preserve their original meshes, materials, yaw and scale, and all six right-bank palms. One closed land extension reuses the existing bank material and supports the current facade/tree bases. Hide the superseded thin bank rectangle. The world remains static throughout the shot. The late F181 camera/world parallax mismatch is explicitly unresolved; no camera-following plant correction is introduced. Frozen scope: `qa/s08_bank_r13/FROZEN_FILES.json`.
+- **S24 R04 preservation only:** the native diagnostic adapter, solver record, exact rigid geometry and support audit are preserved but inactive. It corrects semantic orientation at593/598, while held-out contours592/596 still regress against historical keys. Its pre-contact force history fails. No U frame uses this candidate, and there is no ordinary/final activation. See `qa/debris_r13/FRONT_CONTACT_R04_FROZEN_FILES.json`.
+
+Actual **R125 and R141** both show improved photographed-car placement using the fixed capture optics and filled fog apertures. Their frame/runtime/auxiliary/reopen evidence has been checked. Body, reflections, context, ground and UI remain open. Actual **R300** still has rounded soft cloud lobes and incorrect empty spaces; its connected-ellipse method failed visually. A separate sparse nonconvex world-density representation is being prepared, with no source raster in production. Actual **I576** still has an overly broad bright atmospheric region and incorrect plate orientation; the queued L plate candidate has not yet been reviewed. All source/native comparisons are private. Numeric reports are in `qa/r13_recovery/ACTUAL_R125_CAPTURE_AND_FOG_REVIEW.json`, `ACTUAL_R141_CAPTURE_AND_FOG_REVIEW.json`, `ACTUAL_R_COASTAL_F300_REVIEW.json` and `ACTUAL_I576_IMPACT_AND_FRAGMENTS_REVIEW.json`.
+
+## Retained T candidate and exact native scope
 
 The new eight-job request renders **166, 181, 343, 356, 387, 393, 395 and 398**, at 720×1280, 32 samples and four threads, alternating the two hosted Ubuntu labels. F181 includes ordinary component passes. No S23 static diagnostic is in this batch.
 
@@ -16,7 +26,7 @@ The new eight-job request renders **166, 181, 343, 356, 387, 393, 395 and 398**,
 
 The historical R12 lifecycle audit has a fixed 92-key/source-AST contract and is not a current revision gate. A scoped check of the actual current reset verifies that the new context property is cleared while unrelated caller metadata survives. No historical success record was overwritten or relabelled as current. Native frame construction/reopen remains required.
 
-**R ordinary 515** now has verified native/runtime/26-component evidence and has been visually reviewed. The broad smooth gray trail still differs from the source separated wisps, and pose/context remain wrong. Its radiance decompositions do not recover transmittance or constitute a similarity score. See `qa/r13_recovery/ACTUAL_R515_ORDINARY_COMPONENT_REVIEW.json`. R141 and R300 have also returned; their actual appearance review is in progress.
+**R ordinary 515** now has verified native/runtime/26-component evidence and has been visually reviewed. The broad smooth gray trail still differs from the source separated wisps, and pose/context remain wrong. Its radiance decompositions do not recover transmittance or constitute a similarity score. See `qa/r13_recovery/ACTUAL_R515_ORDINARY_COMPONENT_REVIEW.json`. R125/R141 and R300 actual appearance reviews are complete as summarized above.
 
 ## Retained S candidate and actual scope
 
@@ -37,15 +47,15 @@ The R15 shared physical-clock candidate is preserved but **inactive**. It uses o
 
 **K156, K166 and K181:** technical success, visual failure. The old inward support introduces bright borders inside the view. K181 road patch luminance is 38.60 versus source 93.52; the gold hood also remains wrong. The outward candidate addresses support boundaries only. Road material/normal and incident-light diagnosis is continuing from native component passes; no arbitrary global gain is authorized by this diagnosis.
 
-**J eight sparse frames:** technical/native FX and the white-display equation pass. The gray veil improves. F393 source paper occupies a lower-SOLD region where native note geometry and alpha are absent; wipe opacity is not the cause. Two existing note trajectories are being refit with fixed physical dimensions and independent correspondence checks. The source note count is unknown. Full 383–402 motion is still required; no J scene acceptance.
+**J eight sparse frames:** technical/native FX and the white-display equation pass. The gray veil improves. F393 source paper occupies a lower-SOLD region where native note geometry and alpha are absent; wipe opacity is not the cause. The T candidate now contains two existing note trajectories with fixed physical dimensions and independent correspondence checks. The source note count is unknown. Full 383–402 motion is still required; no J scene acceptance.
 
 **F492–536:** complete native/source motion was reviewed at 24 fps, including both cuts. Progression, context/traffic registration and smoke fail. Preserve the verified exact-source replay; do not download or render duplicate original chunks. R15 contour research has selected point improvements but remains unconverged, with open whole-body holdouts. Its former screen-time acceleration is not physically acceptable without an actual shared editorial-clock implementation.
 
-**S24:** late front-shell semantic initialization improves the starting pose, but the changed torque-free rigid trial still fails multiple source observations. A further changed method uses explicit bounded aerodynamic force/torque inference while retaining rigid licensed geometry. No unexplained collision, rectangle-as-vertex observation or proven hood identity is claimed.
+**S24:** the R04 contact-mode candidate is preserved inactive as described above. Native/source motion and actual contact still require review. No unexplained collision, rectangle-as-vertex observation or proven hood identity is claimed.
 
 ## Other active work and next gate
 
-R is the immutable prior candidate: fixed listing capture optics, source-derived luminous fog diffusers, connected low clouds, and ordinary 515 components. R515 succeeded technically at 17:05 Bangkok; its component evidence still needs review. R125/141/273/300/316 had not returned at that checkpoint. R is not the S static repair. M retains all 59 dirty/repair frames 188–246 and has entered its render matrix. L and N plans also succeeded. Some jobs wait in the host queue while others complete; no global outage is established. N515 has a known old whitelist mismatch and is superseded by R ordinary 515; N cabin frames remain useful.
+R is the immutable prior candidate: fixed listing capture optics, source-derived luminous fog diffusers, connected low clouds, and ordinary 515 components. R515 succeeded technically at 17:05 Bangkok; its components and actual image were reviewed and remain rejected. R125/141/300 returned and have been reviewed; 273/316 were still queued at the latest inspection. R is not the S static repair. M retains all 59 dirty/repair frames 188–246 and has entered its render matrix. L and N plans also succeeded. Some jobs wait in the host queue while others complete; no global outage is established. N515 has a known old whitelist mismatch and is superseded by R ordinary 515; N cabin frames remain useful.
 
 The P147 optical-flow transition remains rejected/inactive after actual review. Do not relax its confidence guards. S07 capture alignment must be reviewed before a native structured spatial fade/deformation replaces the current transition. Clean-only widebody helpers must not modify dirty/repair states.
 
