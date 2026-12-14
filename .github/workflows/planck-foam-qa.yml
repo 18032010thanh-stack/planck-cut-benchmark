@@ -1,0 +1,43 @@
+name: Planck held-card native foam proof
+on:
+  push:
+    branches: [planck-foam-qa-20261214]
+    paths:
+      - qa/foam_motion/**
+      - .github/workflows/planck-foam-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: planck-foam-qa-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [advect, evolve4d]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -m py_compile qa/foam_motion/proof.py
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/planck-blender
+          key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
+      - run: bash production/pipeline_tools/setup_blender.sh
+      - name: Render only three adjacent native comparison frames
+        run: |
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python qa/foam_motion/proof.py -- --variant ${{ matrix.variant }} --output foam-proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: foam-strawberry-${{ matrix.variant }}-${{ github.run_id }}
+          path: foam-proof/
+          if-no-files-found: warn
+          retention-days: 7
