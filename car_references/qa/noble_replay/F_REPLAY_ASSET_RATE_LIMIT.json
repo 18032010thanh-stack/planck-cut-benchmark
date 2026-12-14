@@ -1,0 +1,23 @@
+{
+  "status": "ASSET_DOWNLOAD_RATE_LIMIT_NOT_BLENDER_FAILURE",
+  "run_id": 49232113702,
+  "attempt_failed": 1,
+  "plan_job_id": 151458221038,
+  "source_commit": "a3659887810811dc433ad6544cf2b2666910b6ab",
+  "artifact_id": 16726401048,
+  "artifact_bytes": 23873,
+  "artifact_sha256": "8502b4e9485c7bb8300b10460d9945e9ffc8bafd92660a16747c3b848366ad12",
+  "zip_crc_and_sha_verified": true,
+  "assets_downloaded_and_hash_verified": 35,
+  "failures": [
+    {"id": "currency_usd100_obverse_1990", "phase": "download", "http_status": 429},
+    {"id": "currency_usd100_reverse_1990", "phase": "download", "http_status": 429}
+  ],
+  "native_render_executed_in_failed_attempt": false,
+  "action": "Re-run only failed jobs through GitHub connector after the temporary rate-limit failure",
+  "retry_request_accepted": true,
+  "retry_success_not_yet_observed": true,
+  "original_native_source_or_asset_guards_changed": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

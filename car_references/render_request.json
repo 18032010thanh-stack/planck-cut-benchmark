@@ -1,95 +1,72 @@
 {
-  "request_id": "v01_r13j_white_path_recovery_and_two_semantic_notes",
+  "request_id": "v01_r13k_sunset_bounded_observed_shared_field",
   "stage": "env_canary",
   "frames": [
-    386,
-    387,
-    388,
-    390,
-    393,
-    394,
-    395,
-    398
+    156,
+    166,
+    181
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 4,
+  "max_parallel": 3,
   "threads": 4,
-  "chunk_size": 2,
+  "chunk_size": 1,
   "save_blend": true,
   "render_timeout_minutes": 30,
   "chunks": [
     {
       "frames": [
-        386,
-        387
+        156
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 25,
       "frame_reservation_seconds": [
-        350,
-        500
+        650
       ]
     },
     {
       "frames": [
-        388,
-        390
+        166
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 25,
       "frame_reservation_seconds": [
-        350,
-        400
+        650
       ]
     },
     {
       "frames": [
-        393,
-        394
+        181
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        500,
-        500
-      ]
-    },
-    {
-      "frames": [
-        395,
-        398
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        400,
-        400
+        1000
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "measured_display_white": [
-      387,
-      393,
-      394
+    "replaces_rejected_G_all_upper_hemisphere_method": true,
+    "fixed_world_support_frames": [
+      144,
+      156,
+      166,
+      181,
+      185
     ],
-    "measured_clear": [
-      395
-    ],
-    "boundary_holdouts": [
-      386,
-      388
-    ],
-    "semantic_currency_holdouts": [
-      390,
-      398
-    ],
-    "two_note_candidate_requires_fresh_F386": true,
-    "original_native_FX_and_AlphaOver_proof_preserved": true,
-    "OCIO_config_sha256": "6a072a5e34fb520a35ee858b3b46271504ddd325fc112d2a78a8be75ea333f56",
-    "additional_scene_renders_from_white_method": 0,
+    "same_world_field_for_all_ray_families": true,
+    "measured_RGB_values_preserved": 10,
+    "inward_feather_degrees": 3,
+    "outside_support_physical_prior_exact": true,
+    "new_world_nodes": 53,
+    "paint_SUN_road_camera_exposure_unchanged": true,
+    "rear_glass_candidate_active": false,
+    "city_junction_candidate_active": false,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  }
+  },
+  "component_probe_frames": [
+    181
+  ]
 }

@@ -1,0 +1,185 @@
+{
+  "schema": "S15_D290_READONLY_CAUSE_AUDIT_v1",
+  "production_files_changed": false,
+  "Blender_executed_locally": false,
+  "additional_workflow_dispatched": false,
+  "new_artifact_downloads": false,
+  "D_actual": {
+    "source_sha": "5868b5f35edd556f4e98f82bd76e2453ed03632f",
+    "run_id": 49224353182,
+    "frame_zero_based": 290,
+    "timestamp_seconds": 12.083333333333334,
+    "native_png_sha256": "2dc818810942fad5c023d2efcc48ee13a759591365afb4a791d1b68d24e3a5d8",
+    "frame_receipt_sha256": "fbb11a201bbdb15b2eaf3a92bf7f5ba8879b047a53f52c6ffc8f6739f681bc0c",
+    "component_probe": null,
+    "note": "D has no new component AOVs. Historical Q fractions below are not D fractions."
+  },
+  "historical_Q": {
+    "source_sha": "6682b411b5e07eb15c18cf05691506623e4081b4",
+    "run_id": 49183610489,
+    "native_png_sha256": "5fe7e30d0188f01d0aa70c264df7cca8f3f9f8b3ca3bc476c05be6f68dab4359",
+    "broad_display_pale_selection": "actual encoded-sRGB Y >= .65; minRGB/maxRGB >= .65; native hood mask; reflected-ray angle from SUN > 10 degrees",
+    "regions": {
+      "hood_core": {
+        "pixels": 17310,
+        "BSDF_Y_fractions": {
+          "diffuse": 0.051627855885738316,
+          "glossy": 0.9483721441142616,
+          "transmission": 0.0,
+          "volume": 0.0,
+          "emission": 0.0,
+          "environment": 0.0
+        },
+        "light_origin_Y_fractions": {
+          "world": 0.2843326228249196,
+          "sun": 0.7156653920507762,
+          "other": 1.98512430421466e-06
+        }
+      },
+      "hood_SUN_cone_2deg": {
+        "pixels": 90,
+        "BSDF_Y_fractions": {
+          "diffuse": 0.0007026405126400009,
+          "glossy": 0.99929735948736,
+          "transmission": 0.0,
+          "volume": 0.0,
+          "emission": 0.0,
+          "environment": 0.0
+        },
+        "light_origin_Y_fractions": {
+          "world": 0.01175837807171792,
+          "sun": 0.9882416211167959,
+          "other": 8.114860537075701e-10
+        }
+      },
+      "native_display_pale_outside_10deg": {
+        "pixels": 2110,
+        "BSDF_Y_fractions": {
+          "diffuse": 0.08350426564070282,
+          "glossy": 0.9164957343592971,
+          "transmission": 0.0,
+          "volume": 0.0,
+          "emission": 0.0,
+          "environment": 0.0
+        },
+        "light_origin_Y_fractions": {
+          "world": 0.8727253411935085,
+          "sun": 0.1272632648650303,
+          "other": 1.1393941461188022e-05
+        }
+      }
+    },
+    "broad_ideal_reflected_rays": {
+      "reflected_ray_centroid": [
+        -0.243293177096214,
+        0.8525381473008694,
+        0.4625874375458452
+      ],
+      "reflected_azimuth_degrees": {
+        "count": 2110,
+        "min": 59.84692578636017,
+        "max": 117.56394846613307,
+        "mean": 105.89865695902742,
+        "p05_p50_p95": [
+          98.68942494426423,
+          106.07874244098753,
+          114.19671477131038
+        ]
+      },
+      "reflected_elevation_degrees": {
+        "count": 2110,
+        "min": 5.8240180925433975,
+        "max": 43.94996209720212,
+        "mean": 27.46072455038889,
+        "p05_p50_p95": [
+          14.63058428751584,
+          27.459356211763122,
+          41.342016640741896
+        ]
+      },
+      "broad_reflected_ray_visible_cloud_coverage": {
+        "count": 2110,
+        "min": 0.0,
+        "max": 0.76,
+        "mean": 0.10923335092476102,
+        "p05_p50_p95": [
+          0.0,
+          0.0,
+          0.6570702697038651
+        ]
+      }
+    },
+    "whole_visible_field_substitution_REJECT_as_unbounded": {
+      "previous_numeric_hemisphere_vertical_Y_change": {
+        "east": 0.021951507520824087,
+        "west": 0.006868207585361441,
+        "north": -0.4748111547773657,
+        "south": 0.08251777483773082
+      },
+      "previous_broad_radiance_ratio": {
+        "count": 2110,
+        "min": 0.09500123358042409,
+        "max": 0.9352255811057268,
+        "mean": 0.20716666072813114,
+        "p05_p50_p95": [
+          0.1094203770955753,
+          0.14828520837793668,
+          0.474325878478237
+        ]
+      },
+      "note": "This old numerical candidate was not a native result and is not proposed for deployment. Upward irradiance normalization alone conceals a 47.48 percent north-facing irradiance loss."
+    },
+    "implemented_coherent_scalar_prior": {
+      "runtime_gain": 1.296915172681241,
+      "fixed_world_holdout_cone": {
+        "center": [
+          -0.243293177096214,
+          0.8525381473008694,
+          0.4625874375458452
+        ],
+        "radius_degrees": 20,
+        "direction_samples": 2224,
+        "cloud_coverage": {
+          "count": 2224,
+          "min": 0.0,
+          "max": 0.76,
+          "mean": 0.14059148311531236,
+          "p05_p50_p95": [
+            0.0,
+            0.0,
+            0.6991239638328551
+          ]
+        },
+        "radiance_Y_ratio": {
+          "count": 2224,
+          "min": 0.5298322966791452,
+          "max": 1.5423905725205114,
+          "mean": 0.7271968170015587,
+          "p05_p50_p95": [
+            0.5334416355822059,
+            0.5850753638419808,
+            1.3775463049908718
+          ]
+        }
+      },
+      "Y_change": {
+        "up": 1.5543122344752192e-15,
+        "east": -0.025077732945844367,
+        "west": -0.009405399787789648,
+        "north": -0.13785968620945488,
+        "south": 0.0538278133234531
+      }
+    },
+    "limits": [
+      "Q predates current D BRDF and coherent physical environment. Its source-bound AOV and directions identify mechanisms, not current D component percentages.",
+      "Ideal reflected rays do not cover the full finite-roughness transport lobe.",
+      "Current D source confirms angular RGB fields differ; exact current D radiance/color ratio is not measured here."
+    ]
+  },
+  "evidence_files": {
+    "car_references/qa/clean_paint_r12/actual_q/SPATIAL_COMPONENT_ANALYSIS.json": "cd641d8ef2ea36f87495895c78bb8d526edbe88c6626d8513f81d0d3578c700f",
+    "car_references/qa/clean_reflection_r12/ANGULAR_ENVIRONMENT_NUMERIC.json": "3fabfbc560617f42dc3562d842af6b1ee477aed94e041d09373fe8c924a931ce",
+    "car_references/qa/clean_reflection_r12/CANDIDATE_ENERGY_AUDIT.json": "fbd11bbfd7c8236c433465d24ff77b086c5197250d2ff0457103c79b0502d460"
+  },
+  "conclusion": "Same camera/physical angular RGB split exists as S08; S15 additionally has a separate compact SUN glint. Broad historical pale hood is world-dominant. Preserve current key, BRDF and geometry; any future physical field must be bounded by source-supported directional structure plus road/facade irradiance holdouts, not whole-upper-hemisphere dimming."
+}

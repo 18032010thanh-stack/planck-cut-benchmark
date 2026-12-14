@@ -1,0 +1,96 @@
+{
+  "schema": "V01_R13F_ACTUAL_CABIN_F401_STATIC_REVIEW_R01",
+  "status": "ACTUAL_STATIC_EVIDENCE_CAMERA_GAIN_ENV_OPEN_HOLDOUTS_PENDING",
+  "run_id": 49226258338,
+  "source_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "frame_zero_based": 401,
+  "timestamp_seconds": 16.708333333333332,
+  "PNG_sha256": "325da5a632b5d65f3bdd1401c517ceaf3b8a9635d990ba4dbfee8eed27eedabe",
+  "source_reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "artifact_ids": [
+    16725729333,
+    16725669463
+  ],
+  "artifact_ZIP_SHA_CRC_verified": true,
+  "job_receipt_sha256": "db069eeccfb8547ff78790544395cc61223214dc011551a62c2b1050db34f56f",
+  "frame_receipt_sha256": "121b6c8edc3556cfe1da5caf5de550844ad4b8fde89d9c1aaf5347d38b678811",
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24,
+    "camera_lens_mm": 27.4996738,
+    "camera_matrix_max_abs_error_vs_frozen_candidate": 2.9699901432644893e-07,
+    "helper_sha256": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+    "native_candidate_receipt": {
+      "location": [
+        -0.5748722314357014,
+        -0.567404589558148,
+        1.0049882380246062
+      ],
+      "target": [
+        0.3587671019833356,
+        -0.2093452925591337,
+        1.0155302931101997
+      ],
+      "lens": 27.49967343693762,
+      "roll": -0.06345269921990994,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "focus": null,
+      "sensor_fit": "VERTICAL",
+      "sensor_height": 36.0,
+      "frame_zero_based": 401.0,
+      "shot_id": 19,
+      "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+      "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+      "dolly_distance_from_F401_m": 0.0,
+      "constant_optical_axis_speed_m_s": 0.07876552747816591,
+      "source_calibration_frames": [
+        401,
+        410
+      ],
+      "source_projection_check_frames": [
+        418,
+        422
+      ],
+      "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+      "geometry_lights_world_contacts_unchanged": true,
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    "packed_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "packed_images_exact": 31,
+    "unpacked_external_resources": []
+  },
+  "comparison": {
+    "source_PNG_sha256": "2966856f505c4412f8bf3fc2883e2cc2b681a76d71257055ae5c67297e8a911e",
+    "old_R13_PNG_sha256": "c0ab66d291bfdaaad23f6edb6990b54ac003843c1389a53afa1fb16bedaa0180",
+    "private_board": "evidence/r13f/PRIVATE_CABIN_SOURCE_OLD_F_TRIPLE_F000401.jpg",
+    "source_frame_match": "Exact zero-based401,24fps; the private source raster is not published."
+  },
+  "static_findings": [
+    "Wheel/rim view is broader than the previous almost edge-on baseline; no wheel or column deformation was introduced by the camera candidate.",
+    "Gear knob moves upward toward the reference composition; source/target are qualitatively closer in the private exact-frame board.",
+    "Mirror and pillar remain in their intended general regions, but mirror casing silhouette/material and pillar contour still differ.",
+    "Cabin, steering housing and gear knob remain too dark to establish source detail parity.",
+    "Exterior facade/door/window texture, material and object density remain visibly simplified relative to the source.",
+    "Missing 2D actor and its occlusion are not counted as an ENV defect; exposed background regions hidden by the source actor cannot be independently scored."
+  ],
+  "holdouts": [
+    410,
+    422
+  ],
+  "connected_motion_frames": [
+    393,
+    422
+  ],
+  "not_established": [
+    "No native F410/F422 image was available in this review.",
+    "No contiguous optical-dolly or interaction-contact acceptance.",
+    "This static comparison does not establish a similarity percentage or ENV completion."
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

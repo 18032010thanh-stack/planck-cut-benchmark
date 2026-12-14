@@ -1,0 +1,70 @@
+{
+  "status": "TECHNICAL_CLIP_PASS_NOT_MOTION_OR_VISUAL_ACCEPTANCE",
+  "git_sha": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "request_id": "v01_r13f_joint_cameras_and_causal_departure_motion",
+  "absolute_reference_frames_inclusive": [
+    508,
+    511
+  ],
+  "reference_start_seconds": 21.166666666666668,
+  "fps": 24,
+  "audio": "INTENTIONALLY_SILENT_MOTION_QA",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "job_sources": [
+    {
+      "job_id": "v01-010-000508-000511",
+      "run_id": "49226258338",
+      "run_attempt": 1,
+      "receipt_sha256": "529584676144268784e5df250dbb2f8a4122714376773eef553388b4eadbe7ee"
+    }
+  ],
+  "input_png_sha256": {
+    "508": "122777f0cd37e78a9b786882afe5e90fbb90e309f0bbe4ed3bd7df5dcaa8cb68",
+    "509": "a8b55e59ced9a3ba6b2ed1044d9d51bcf98c29aff7813ba6f930bdf20f5b3c89",
+    "510": "115263599d3c58c469403efd47ea3a14e4aadb69b29cad11dee297d716f9214b",
+    "511": "07df37f2132093c5925bbf3572ba89e8e6fe8e86786eff354a53d89bb3a18ee3"
+  },
+  "outputs": [
+    {
+      "file": "F508_F511_NATIVE_24FPS.mp4",
+      "sha256": "fb1b8d8f54f3127ec6970a0104dba611af863198d31d600e453f4c4b747dad82",
+      "bytes": 170339,
+      "frames": 4,
+      "fps": 24,
+      "dimensions": [
+        720,
+        1280
+      ],
+      "duration_seconds": 0.16666666666666666
+    },
+    {
+      "file": "F508_F511_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "af5f75cc7070098852583b6fadfc486ca55b41725ca875e95e14148d537e695e",
+      "bytes": 362630,
+      "frames": 4,
+      "fps": 24,
+      "dimensions": [
+        1440,
+        1280
+      ],
+      "duration_seconds": 0.16666666666666666
+    }
+  ],
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "review_status": "FOUR_CONTIGUOUS_FRAMES_INSPECTED_NOT_FULL_SHOT_MOTION_ACCEPTANCE",
+  "actual_native_frame_files_and_receipts_verified": true,
+  "artifact_ids": [
+    16726750337,
+    16725039511,
+    16724398610
+  ],
+  "visual_findings": [
+    "Adjacent poses change continuously across these four sampled native frames.",
+    "The old street width, curb slab and palm/traffic placement differ substantially from the reference.",
+    "The source has a visible front/right trail and structured white plumes; the native rear trail remains broad and soft.",
+    "The native rear glazing is much lighter than the source.",
+    "Four frames are only0.166667 seconds; launch, total acceleration, plume history and later release remain unaccepted."
+  ]
+}

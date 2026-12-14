@@ -1,6 +1,5 @@
 {
-  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13H_01",
-  "as_of_source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+  "schema": "CAR_V01_CURRENT_SHOT_STATUS_R13K_01",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
   "frame_index": "zero_based",
   "fps": 24,
@@ -190,8 +189,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "144–185; 156–181; F149/166/179/185"
       },
-      "current_revision_evidence": "R13D F181 actual; F camera156/166/181 and G shared sky181 pending",
-      "current_open_scope": "Same-render component analysis identifies grazing WORLD glossy contribution. Whole-frame sky-energy consequences and early-camera holdouts remain open.",
+      "current_revision_evidence": "Actual F156/F166 verified. G181 replay verified and rejected for dark road/facades. K bounded world candidate156/166/181 pending.",
+      "current_open_scope": "F181 same-camera baseline and K native needed. Existing F road too dark; no road material change or full motion acceptance. Scope144–185 remains open.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -407,8 +406,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "393–422; F393/400/410/422; board 02"
       },
-      "current_revision_evidence": "R13C actual F393; E2 white393–395 and F camera401/410/422 pending",
-      "current_open_scope": "Cabin camera candidate preserves real wheel geometry. Housing/pillar residuals, white edit and actual transition motion are unresolved.",
+      "current_revision_evidence": "Actual F401 camera27.4996738mm and31 packed images verified; rim/gear layout improves. F410/422 and current J white/currency still pending.",
+      "current_open_scope": "Cabin brightness, housing/pillar residuals, background and continuous393–422 motion remain open.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -487,8 +486,8 @@
         "last_verified_commit": "33c333e0321d4af6748cdf200135451bd624a9bc",
         "required_review": "500–533; 509–533; F500/512/515/522/530/533; boards 04/07/12"
       },
-      "current_revision_evidence": "R13C actual500/515/522/530; F every500–533 pending; H500 container canary dispatched",
-      "current_open_scope": "Native wheel/contact/VDB history is verified in C stills, not no-slip or realistic acceleration. New static context/surface candidate pending. Far street, ground palms and traffic require one coherent world model.",
+      "current_revision_evidence": "Actual H2 F500 and original F508–511 verified. Four-frame24fps clip assembled with exact frame/plan hashes; duration0.166667s is not whole-shot motion QA.",
+      "current_open_scope": "Current road/junction/traffic, front/right smoke and rear glazing differ. Full492–536 sequence still incomplete; frozen ego remains unchanged during street reconstruction.",
       "visual_pass": false,
       "motion_pass": false,
       "environment_pass": false
@@ -515,7 +514,7 @@
   ],
   "native_runtime_job_status": "ACTUAL_NATIVE_COMPATIBILITY_PASS_PNG_AND_RECEIPTS_VERIFIED_NOT_VISUAL_PASS",
   "native_runtime_original_failure_run": 49229662421,
-  "candidate_after_H2": "R13I source with semantic2-note integration, no active FX frames dispatched yet",
+  "candidate_after_H2": "K replaces failed all-upper sky with bounded fixed angular support; I and J remain immutable active requests",
   "next_native_frames": [
     258,
     273,
@@ -534,7 +533,7 @@
     594,
     622
   ],
-  "candidate_render_request_id": "v01_r13j_white_path_recovery_and_two_semantic_notes",
+  "candidate_render_request_id": "v01_r13k_sunset_bounded_observed_shared_field",
   "active_world_holdout_run": 49232095757,
   "active_original_replay_runs": {
     "F": 49232113702,
@@ -549,5 +548,13 @@
     394,
     395,
     398
+  ],
+  "current_candidate_revision": "R13K",
+  "production_parent_commit": "8a4525e4763db861b9c345f9777b1dfe5676beaa",
+  "active_FX_holdout_run": 49232568446,
+  "next_sunset_canary_frames": [
+    156,
+    166,
+    181
   ]
 }

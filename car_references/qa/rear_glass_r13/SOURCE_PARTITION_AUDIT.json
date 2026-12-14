@@ -1,0 +1,99 @@
+{
+  "status": "SOURCE_PARTITION_PASS_NATIVE_OPTICAL_EFFECT_UNMEASURED",
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "helper_sha256": "bc1e489a0274a4aceaddce58a2a0eafd4408fad84f9c3cbd760ee42030b4f3d3",
+  "source_glass_vertices_faces": [
+    421,
+    605
+  ],
+  "rear_selected_vertices_faces": [
+    107,
+    132
+  ],
+  "components": [
+    {
+      "role": "rear_windscreen",
+      "vertices": 53,
+      "faces": 68,
+      "bounds_car_local": [
+        [
+          -0.6276940703392029,
+          1.0474646091461182,
+          1.0147404670715332
+        ],
+        [
+          0.6276941895484924,
+          1.7639844417572021,
+          1.3037385940551758
+        ]
+      ],
+      "F500_unweighted_triangle_fresnel_p05_p50_p95": [
+        0.05226977335838909,
+        0.07490028408851424,
+        0.14934472836997778
+      ]
+    },
+    {
+      "role": "driver_quarter",
+      "vertices": 26,
+      "faces": 32,
+      "bounds_car_local": [
+        [
+          0.542756199836731,
+          0.46151289343833923,
+          0.9255362749099731
+        ],
+        [
+          0.7606250047683716,
+          1.2894302606582642,
+          1.3084471225738525
+        ]
+      ],
+      "F500_unweighted_triangle_fresnel_p05_p50_p95": [
+        0.1199147317552809,
+        0.1621962143866958,
+        0.1912730141938969
+      ]
+    },
+    {
+      "role": "passenger_quarter",
+      "vertices": 28,
+      "faces": 32,
+      "bounds_car_local": [
+        [
+          -0.760624885559082,
+          0.46151289343833923,
+          0.9255362153053284
+        ],
+        [
+          -0.5431250333786011,
+          1.2894302606582642,
+          1.3078596591949463
+        ]
+      ],
+      "F500_unweighted_triangle_fresnel_p05_p50_p95": [
+        0.22111835564146476,
+        0.24665180347115573,
+        0.31694215390960634
+      ]
+    }
+  ],
+  "transmission_before": [
+    0.88,
+    0.92,
+    0.95,
+    1.0
+  ],
+  "transmission_candidate": [
+    0.25,
+    0.3,
+    0.34,
+    1.0
+  ],
+  "fresnel_note": "Geometry diagnostic, not pixel visibility or separation of actual reflected and transmitted energy. Native root floor correction is omitted, so these values are approximate.",
+  "candidate_numeric_coefficients_inferred_not_measured": true,
+  "front_glass_headlamp_and_removed_driver_window_excluded": true,
+  "production_hook_changed": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

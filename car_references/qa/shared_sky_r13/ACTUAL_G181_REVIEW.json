@@ -1,0 +1,169 @@
+{
+  "schema": "V01_R13G_ACTUAL_F181_REPLAY_REVIEW_R01",
+  "status": "REJECTED_FULL_UPPER_SKY_FIELD_VISIBLE_GROUND_FACADE_REGRESSION",
+  "frame_zero_based": 181,
+  "timestamp_seconds": 7.541666666666667,
+  "native_run_id": 49232110720,
+  "original_run_id": 49227830604,
+  "original_source_sha": "5328090b3fd387ef1c63c1fd4a5d680e661d8d30",
+  "replay_commit": "c76329792c97a6b1aa525db95a4d6fbc67b95656",
+  "plan_id": "7aedb75190f31e4c0cd4f8ed6466f78e93ba7e696535c3d001d051d6a4b2715e",
+  "source_reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "PNG_sha256": "494470aad1d2cb0a2cdbd1c0b3fde962416b67967edfca7905ac90596ebdc208",
+  "receipts": {
+    "job_sha256": "ae106acf6eac7970e83e7ae420ce1531f720fcca0409791c91c049628eab0fc5",
+    "frame_sha256": "628be660cecd8a3b03e09381aac5b0ac3b07c576c604619cdc57396d23447e72",
+    "lineage_sha256": "4c8e5e337e052d08b50b856508ab26a61824bb4b3f24918956acbae771ded2d4",
+    "component_receipt_sha256": "5a8238118a92993b278e2dcc08e3ac5094a9cefdfbe866d11c2e06743eab4e19",
+    "component_analysis_sha256": "3a8a15178cc71e735112719011110ae1f55f51d6359e41a5f61b47fb68b79c3e",
+    "production_physics_sha256": "d0fc9c446e12cb968d336517d6d95828ac7c60c90ee088f521ac302d40e7176e"
+  },
+  "artifact_integrity": [
+    {
+      "artifact_id": 16724979891,
+      "zip_sha256": "b533b0f62e7bd9f84037b8e3bcf03eafeaf38efb3d33e8c26f1857685939d256",
+      "CRC_pass": true
+    },
+    {
+      "artifact_id": 16726565563,
+      "zip_sha256": "b6d2fd27f2cf1efa798508b037af690a6a565e80a302280c92ac1f48b6e8f356",
+      "CRC_pass": true
+    }
+  ],
+  "source_binding": {
+    "all_original_tracked_paths_modes_and_blobs_identical": true,
+    "event_sha": "c76329792c97a6b1aa525db95a4d6fbc67b95656",
+    "job_id": "v01-000-000181-000181",
+    "motion_pass": false,
+    "only_added_path": ".github/workflows/car-noble-replay.yml",
+    "original_request_sha256": "852d39860fb8ef98f32dc85851335211af22fb185e35f254a9f48d462aec69c2",
+    "original_run_attempt": "1",
+    "original_run_id": "49227830604",
+    "original_source_sha": "5328090b3fd387ef1c63c1fd4a5d680e661d8d30",
+    "original_tracked_tree_manifest_sha256": "cfefa92f96106b73d026de6a26863dec302f41829258bc8bbf96cd47ff85e8a0",
+    "phase": "lineage",
+    "replay_source_sha": "c76329792c97a6b1aa525db95a4d6fbc67b95656",
+    "run_attempt": "1",
+    "run_id": "49232110720",
+    "schema": "CAR_NOBLE_REPLAY_TRANSPORT_V1",
+    "status": "ORIGINAL_TRACKED_TREE_EXACT_ONLY_WORKFLOW_ADDED",
+    "visual_pass": false,
+    "workflow_file_sha256": "200860dbcd4d04752c929bf8f89e2c8ff73960464cf8ac41a32db10682985bcb",
+    "workflow_sha": "c76329792c97a6b1aa525db95a4d6fbc67b95656"
+  },
+  "native_profile": {
+    "dimensions": [
+      720,
+      1280
+    ],
+    "samples": 32,
+    "fps": 24,
+    "engine": "CYCLES",
+    "G_helper_sha256": "67e06fd9a7ad278e4a730c4f9211cf4db71f97f4444fe71fd3d61798b2ab90a7",
+    "camera_lens_mm": 21.5009098,
+    "F_camera_matrix_max_abs_error": 4.765946144402733e-07,
+    "same_camera_F181_PNG_available": false,
+    "paint_helper_sha256": "dc859bd950926d1cdc67ea0dead40972295c838fb2bd00bd73fcd55d0ae77471",
+    "generated_reopen_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+    "generated_reopen_images": 15,
+    "unpacked_external_resources": []
+  },
+  "screen_road_patch": {
+    "rectangle_720_xyxy": [
+      200,
+      1000,
+      420,
+      1180
+    ],
+    "values": {
+      "source": {
+        "RGB_median": [
+          139.0,
+          84.0,
+          53.0
+        ],
+        "encoded_Y_median": 93.7448,
+        "PNG_sha256": "3c04592ba1ffc2d153fff842613a5148049a51c0b7e6b2d6335558de9ef1bd22"
+      },
+      "D_old_camera": {
+        "RGB_median": [
+          69.0,
+          54.0,
+          41.0
+        ],
+        "encoded_Y_median": 56.2504,
+        "PNG_sha256": "a546fed177c8457e391d20decf88014719db8c6575de00a2a2ae69fab79a09be"
+      },
+      "G_F_camera": {
+        "RGB_median": [
+          30.0,
+          13.0,
+          1.0
+        ],
+        "encoded_Y_median": 15.7478,
+        "PNG_sha256": "494470aad1d2cb0a2cdbd1c0b3fde962416b67967edfca7905ac90596ebdc208"
+      }
+    },
+    "limits": "Fixed display rectangle, different projected world points between D and G. D-to-G also changes camera/context. This is a visible reference mismatch, not an isolated radiometric reduction."
+  },
+  "native_G_road_AOV": {
+    "pixels": 326046,
+    "diffuse_color_RGB_median": [
+      0.10680858790874481,
+      0.04780574142932892,
+      0.019280020147562027
+    ],
+    "diffuse_color_Y_median": 0.05829448361005634,
+    "combined_linear_Y_median": 0.016684121081465855,
+    "combined_linear_Y_mean": 0.021801705141415495,
+    "lightgroup_energy_fraction": {
+      "world": 0.8208130767969732,
+      "sun": 0.1773765632295983,
+      "other": 0.001810359973428524
+    },
+    "region": "|Position.worldZ|<.001, Normal.Z>.95, mean paintcoverage<.001; zero-height deck proxy, not object ID",
+    "D_to_G_material_equivalence": "All material graph settings identical after replacing only three absolute resource-root prefixes; same locked concrete_floor_02 resources"
+  },
+  "native_G_hood_AOV": {
+    "native_triangle_core_pixels": 5436,
+    "pre_glare_linear_Y": {
+      "count": 5436,
+      "finite": 5436,
+      "nan": 0,
+      "positive_inf": 0,
+      "negative_inf": 0,
+      "min": 0.014167667821981013,
+      "max": 0.8027360283046961,
+      "mean": 0.07183907237782813,
+      "sum": 390.51719744587376,
+      "negative_count": 0,
+      "above_one_count": 0,
+      "quantiles_p01_p05_p50_p95_p99": [
+        0.01894674251058139,
+        0.03250643437276886,
+        0.04368033499484882,
+        0.2296980214687064,
+        0.3986347720214722
+      ]
+    },
+    "glossy_fraction": 0.7330943174297438,
+    "world_fraction": 0.9957934510117205,
+    "linear_bright_low_chroma_threshold_pixels": 0,
+    "threshold_is_not_perceptual_similarity": true
+  },
+  "visual_findings": [
+    "Broad pale hood is suppressed, but the resulting hood is too dark and lacks the source gray reflection placement.",
+    "Road is markedly darker and more yellow/brown than the source; facades, guard rail and front body are over-warm.",
+    "New camera brings some body/road framing closer, while skyline silhouette, density, source fog-lamp glow and cloud morphology remain wrong.",
+    "Missing 2D actor is excluded from this ENV judgement."
+  ],
+  "causal_limits": [
+    "F181 same-camera prior-world baseline still unavailable at review time. D181 old-camera comparison cannot isolate all image differences to G.",
+    "G native profile, data and source are technically bound, and observed source-ground mismatch alone rejects this lighting candidate.",
+    "Component render success and zero pale-threshold pixels do not establish visual quality.",
+    "Only a static frame was reviewed; no current contiguous S08 motion pass."
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "next_candidate": "Separate bounded common field, exact ten RGB retained, palette world-Z reanchored to F166, frozen five-frustum support, untouched physical prior outside support, same field all ray families. No road, material, SUN or exposure edit."
+}
