@@ -33,11 +33,21 @@ def _glass(name='Vehicle.Clear slightly green glass', darkness=.08):
     p.inputs['Metallic'].default_value = 1.
     p.inputs['Base Color'].default_value = (.70,.76,.73,1.)
     p.inputs['IOR'].default_value = 1.46
-    # Thin pane: straight transparent transmission plus Fresnel reflection.
+    # Thin pane: both adjacent media are air. Cycles inverts Fresnel IOR on
+    # backfaces as if leaving a solid volume; compensate that inversion here.
+    # Otherwise interior rays above 43.23 degrees become fully reflective.
     transparent = nt.nodes.new('ShaderNodeBsdfTransparent')
     transparent.inputs['Color'].default_value = (1-darkness*.55,1-darkness*.25,1-darkness*.40,1.)
     fresnel = nt.nodes.new('ShaderNodeFresnel')
     fresnel.inputs['IOR'].default_value = 1.46
+    geometry = nt.nodes.new('ShaderNodeNewGeometry')
+    interface_ior = nt.nodes.new('ShaderNodeMath')
+    interface_ior.operation = 'MULTIPLY_ADD'
+    interface_ior.label = 'Air interface on either side of thin glass'
+    interface_ior.inputs[1].default_value = 1.0/1.46-1.46
+    interface_ior.inputs[2].default_value = 1.46
+    nt.links.new(geometry.outputs['Backfacing'], interface_ior.inputs[0])
+    nt.links.new(interface_ior.outputs[0], fresnel.inputs['IOR'])
     mix = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(fresnel.outputs[0],mix.inputs[0])
     nt.links.new(transparent.outputs[0], mix.inputs[1])
