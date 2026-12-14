@@ -1,0 +1,116 @@
+{
+  "schema": "uphill.girl-u14.visible-placement-guides/v1",
+  "status": "APPROXIMATE_SOURCE_GUIDES_NOT_INTEGRATED",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "source_size": [1080, 1920],
+  "fps": 24,
+  "coordinates": "Top-left origin; x right, y down; all values are approximate 1080x1920 source pixels. Bboxes are [xmin,ymin,xmax,ymax].",
+  "method": "Manual visible-landmark estimates from the already inspected native 24fps twenty-frame pass. Cached 720px views of representatives 246/248/260/262 were inspected again and coordinates converted by 1.5; only changed middle representatives 250/252 were additionally viewed at 1080px. No pixel extraction, tracing, hidden-joint solving or audio review.",
+  "endpoint_basis": "../pickup-girl-placement/PICKUP_GIRL_LANDMARKS.json: F246 and F265. F262 uses the F265 endpoint guides because the same source drawing is held across 262-265.",
+  "confidence": {
+    "H": "Distinct visible extreme; practical manual tolerance about 15px.",
+    "M": "Approximate visible center/contour; practical manual tolerance about 25-30px.",
+    "P": "Partially occluded fragment or indistinct contour; allow about 35px and do not treat as an anatomical/contact point.",
+    "null": "Not visibly resolved; no hidden placement supplied."
+  },
+  "limits": [
+    "Crown means the top visible hair-spike tip, not an anatomical skull point. Head bboxes enclose visible hair/face extremes; the mirror hides a small upper/back portion.",
+    "Elbow bend and sleeve/shoulder points are visible surface contours, not measured bone joints. Unknown joints remain null.",
+    "Visible-fragment bboxes can contain caption/vehicle gaps and do not define a filled hand silhouette.",
+    "The held far-hand wrap is observed throughout. Small endpoint coordinate differences lie within manual tolerance and are not extra animation keys.",
+    "No continuous interpolation is licensed by these guides. Use the existing six body holds and nine explicit head/hand exposures.",
+    "These screen guides do not replace native fixed-anatomy, seat/control or occlusion binding after the Master gate."
+  ],
+  "far_hand_held_guide": {
+    "frames": [246, 265],
+    "wrist_xy": [165, 993], "confidence": "M",
+    "visible_fragment_bbox": [45, 875, 180, 1005],
+    "rim_grasp_region_bbox": [85, 910, 140, 970],
+    "elbow_xy": null,
+    "note": "Same far upper-rim wrap. Wrist is partly overlapped by fingers/rim; no far elbow is visible. Use one native contact, not the manual pixel variation as motion."
+  },
+  "guides": [
+    {
+      "body_key": "A", "representative_frame": 246, "hold_frames": [246, 247],
+      "head_bbox": {"xyxy": [425, 556, 1034, 1177], "confidence": "H"},
+      "visible_crown_tip": {"xy": [595, 560], "confidence": "M"},
+      "neck_collar_join": {"xy": [639, 1128], "confidence": "M"},
+      "near_wrist": {"xy": [294, 977], "confidence": "M"},
+      "near_visible_hand_fragment": {"bbox": [125, 885, 330, 1035], "fingertips_xy": [[135, 950], [180, 990], [220, 1025]], "confidence": "M"},
+      "near_visible_elbow_bend": {"xy": [532, 1495], "confidence": "M", "note": "Existing visible bend guide, not a skeletal center."},
+      "near_shoulder_contour": {"xy": [811, 1234], "confidence": "M"},
+      "far_wrist": {"xy": [171, 993], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": [232, 978], "confidence": "H", "description": "Visible upper-rim wrap."},
+      "occlusion": "Far elbow and lower body hidden; crown partly behind mirror."
+    },
+    {
+      "body_key": "B", "representative_frame": 248, "hold_frames": [248, 249],
+      "head_bbox": {"xyxy": [420, 570, 1040, 1190], "confidence": "M"},
+      "visible_crown_tip": {"xy": [595, 570], "confidence": "M"},
+      "neck_collar_join": {"xy": [620, 1150], "confidence": "M", "note": "Visible at representative F248. F249 caption covers the central join; see override."},
+      "near_wrist": {"xy": null, "note": "Extended narrow hand merges with forearm alongside rim; no sufficiently distinct wrist join is resolved."},
+      "near_visible_hand_fragment": {"bbox": [260, 910, 425, 1150], "fingertips_xy": [[265, 915]], "edge_segment_xy": [[265, 915], [290, 960], [335, 1010], [380, 1080]], "confidence": "P", "note": "Visible hand-to-forearm strip, not a complete isolated hand bbox."},
+      "near_visible_elbow_bend": {"xy": [620, 1580], "confidence": "P", "visible_region_bbox": [585, 1515, 690, 1620], "outer_tip_xy": [630, 1615], "note": "Outer bend reaches the foreground door crop."},
+      "far_wrist": {"xy": [165, 993], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": null, "description": "Fingers extended beside upper rim; exact support unresolved."},
+      "visibility_overrides": [{"frame": 249, "neck_collar_join_xy": null, "reason": "Japanese caption begins; do not treat the hidden join as a newly measured point."}],
+      "occlusion": "Wheel covers part of hand/forearm; door crop reaches outer elbow. No far elbow guide."
+    },
+    {
+      "body_key": "C", "representative_frame": 250, "hold_frames": [250, 251],
+      "head_bbox": {"xyxy": [410, 575, 1040, 1205], "confidence": "M"},
+      "visible_crown_tip": {"xy": [575, 580], "confidence": "M"},
+      "neck_collar_join": {"xy": null, "note": "Japanese caption hides the central neck/collar join."},
+      "visible_neck_side_edge": {"xy": [710, 1140], "confidence": "P", "note": "Side skin edge only; not a neck-center substitute."},
+      "near_wrist": {"xy": null, "note": "Caption and rim overlap the hand-to-forearm transition."},
+      "near_visible_hand_fragment": {"bbox": [385, 1110, 565, 1280], "fingertips_xy": [[390, 1115]], "edge_segments_xy": [[[390, 1115], [425, 1150], [470, 1180]], [[440, 1230], [475, 1255]]], "confidence": "P", "note": "Chest-side fragment appears through gaps around caption letters; do not fill the entire bbox."},
+      "near_visible_elbow_bend": {"xy": [885, 1735], "confidence": "M", "visible_region_bbox": [820, 1645, 940, 1765], "outer_tip_xy": [885, 1760]},
+      "near_sleeve_hem_segment": {"xy": [[790, 1500], [925, 1515]], "confidence": "M"},
+      "far_wrist": {"xy": [165, 993], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": null, "description": "Withdrawn from upper-rim grasp toward chest; exact lower support hidden."},
+      "occlusion": "Caption masks neck and near wrist; wheel masks part of near hand. Visible elbow projects well below the A/B/E/F bend."
+    },
+    {
+      "body_key": "D", "representative_frame": 252, "hold_frames": [252, 259],
+      "head_bbox": {"xyxy": [400, 585, 1020, 1205], "confidence": "M"},
+      "visible_crown_tip": {"xy": [510, 590], "confidence": "M"},
+      "neck_collar_join": {"xy": null, "note": "Japanese caption hides the central neck/collar join."},
+      "visible_neck_side_edge": {"xy": [700, 1145], "confidence": "P", "note": "Side edge only, not the hidden neck center."},
+      "near_wrist": {"xy": null, "note": "Wheel and caption separate the visible fingers from the visible forearm; exact join cannot be read."},
+      "near_visible_hand_fragment": {"bbox": [195, 1040, 355, 1205], "fingertips_xy": [[210, 1045], [205, 1085]], "edge_segments_xy": [[[210, 1045], [235, 1085], [285, 1125]], [[205, 1085], [245, 1130], [300, 1175]]], "confidence": "P", "note": "Two elongated visible finger edges beside rim; lower palm/wrist hidden."},
+      "near_visible_elbow_bend": {"xy": [790, 1695], "confidence": "M", "visible_region_bbox": [730, 1605, 840, 1725], "outer_tip_xy": [790, 1720]},
+      "near_sleeve_hem_segment": {"xy": [[715, 1460], [865, 1505]], "confidence": "M"},
+      "far_wrist": {"xy": [165, 993], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": null, "description": "Lower side-hand gesture; no exact palm-to-rim support measured."},
+      "occlusion": "Same body placement through 259 while mouth states change. Caption hides neck/wrist; door edge meets the lowest bend."
+    },
+    {
+      "body_key": "E", "representative_frame": 260, "hold_frames": [260, 261],
+      "head_bbox": {"xyxy": [405, 580, 1040, 1205], "confidence": "M"},
+      "visible_crown_tip": {"xy": [520, 580], "confidence": "M"},
+      "neck_collar_join": {"xy": null, "note": "Central join covered by Japanese caption."},
+      "visible_neck_side_edge": {"xy": [710, 1150], "confidence": "P"},
+      "near_wrist": {"xy": [285, 1000], "confidence": "M", "visible_region_bbox": [250, 965, 320, 1035], "note": "Approximate visible skin bridge beneath returned fingers, not an exact contact."},
+      "near_visible_hand_fragment": {"bbox": [140, 890, 330, 1020], "fingertips_xy": [[140, 910], [145, 950], [165, 985], [205, 1005]], "confidence": "M"},
+      "near_visible_elbow_bend": {"xy": [625, 1540], "confidence": "M", "visible_region_bbox": [555, 1460, 680, 1575], "outer_tip_xy": [615, 1570]},
+      "far_wrist": {"xy": [165, 993], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": null, "description": "Fingers visibly return to upper-rim region; contact spans a region, not one resolved point.", "visible_region_bbox": [140, 910, 245, 1010]},
+      "occlusion": "Caption crosses middle forearm/chest but the upper wrist fragment and lower elbow contour remain visible."
+    },
+    {
+      "body_key": "F", "representative_frame": 262, "hold_frames": [262, 265], "endpoint_measurement_frame": 265,
+      "head_bbox": {"xyxy": [404, 576, 1043, 1204], "confidence": "H"},
+      "visible_crown_tip": {"xy": [525, 580], "confidence": "M"},
+      "neck_collar_join": {"xy": null, "note": "Japanese caption covers central junction."},
+      "visible_neck_side_edge": {"xy": [710, 1149], "confidence": "P", "note": "Endpoint side edge only, not a neck-center substitute."},
+      "near_wrist": {"xy": [282, 979], "confidence": "M"},
+      "near_visible_hand_fragment": {"bbox": [120, 885, 325, 1035], "fingertips_xy": [[125, 950], [170, 990], [205, 1025]], "confidence": "M"},
+      "near_visible_elbow_bend": {"xy": [612, 1512], "confidence": "M", "outer_tip_xy": [605, 1545]},
+      "near_shoulder_contour": {"xy": [852, 1274], "confidence": "P"},
+      "far_wrist": {"xy": [158, 992], "confidence": "M", "held_guide": "far_hand_held_guide"},
+      "near_contact": {"xy": [221, 979], "confidence": "H", "description": "Settled upper-rim grasp, from existing endpoint guide."},
+      "occlusion": "Caption hides neck and middle forearm. Far elbow and lower body remain hidden."
+    }
+  ]
+}

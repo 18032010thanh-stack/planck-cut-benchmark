@@ -1,0 +1,1214 @@
+{
+  "schema": "uphill.readonly-optical-findings/v1",
+  "status": "MEASURED_GEOMETRY_ONLY_NO_OPTICAL_PASS",
+  "scene_sha256": "483ba6bb60ebdbd0cedd70cd6acb8b43db636df2faca803a3596030d8b4e59c9",
+  "timeline_sha256": "4354121c1211db8d55ba1a56277b97f28e0262c324165987ce64789e57c2427f",
+  "scene_producer_source_commit": "d1cad7106243ae25606a1ffa852cb0f2e9599568",
+  "frames": [
+    214,
+    246,
+    336,
+    361,
+    419
+  ],
+  "material_assignment_facts": {
+    "glass_objects": 10,
+    "all_inspected_slots_homogeneous_glass": true,
+    "glass_assigned_faces": 323,
+    "non_glass_faces_in_tagged_objects": 0,
+    "skyline_object_6": {
+      "faces": 259,
+      "material_slots": 1,
+      "glass_slots": 1,
+      "opaque_slots": 0,
+      "opaque_faces": 0,
+      "connected_components": 12,
+      "modifiers": []
+    },
+    "pickup_glass_faces": 58,
+    "hero_glass_faces": 6,
+    "classification_basis": "Actual assigned material index/vehicle_glass tag and node types; no historical stock-material labels inferred."
+  },
+  "f246_nearest_windshield_plane": {
+    "closest_surface_camera_depth_m": -0.0111084525431,
+    "camera_signed_distance_to_nearest_triangle_plane_m": -0.03135135894602367,
+    "anchor_signed_distances_m": {
+      "skyline.steering.left": -0.17083813303116827,
+      "skyline.steering.right": -0.16581213326596428,
+      "skyline.driver.back": -0.749137765703592,
+      "skyline.driver_window.top": -0.18257054217137964
+    },
+    "interpretation": "Camera and sampled cabin anchors lie on the same interior side of the nearest windshield triangle plane. The closest surface point is behind the camera axial plane. This is not a closed-volume containment or whole-actor clearance test."
+  },
+  "recommendation": "Classify actual material-assigned faces first. These ten objects are homogeneous glass, so object-level selection is equivalent to material-face selection for them. Do not mark them opaque holdout. Retain opaque meshes. Exclude glass only when the actual scoped actor geometry satisfies the decided optical method; mixed-material objects elsewhere would require per-material handling in a disposable pass.",
+  "views": [
+    {
+      "frame": 214,
+      "shot": "pickup_window_high",
+      "owner": "Gray pickup.SPEAKER_BED",
+      "camera_owner_local": [
+        1.6188581,
+        -1.90159953,
+        1.60264802
+      ],
+      "lens_mm": 41.1641845703125,
+      "camera_nearest_glass": {
+        "distance_m": 1.2809412479400635,
+        "point_world": [
+          -0.95525926,
+          4.20755529,
+          0.36014396
+        ],
+        "point_owner_local": [
+          0.7447409,
+          -1.16832757,
+          1.02037466
+        ],
+        "normal_world": [
+          0.01726567,
+          -0.7219429,
+          0.69173717
+        ],
+        "object": "Pickup.Windshield",
+        "slot": 0,
+        "material": "Pickup.Glass",
+        "component": 0,
+        "polygon": 7
+      },
+      "scope_recommendation": "CONDITIONAL_INTEGRATED_FOR_WINDSHIELD_CONTACT_REGION",
+      "reason": "Open driver-window back anchor is clear, but windshield lies before both steering grip anchors. An actor overlapping those glazing-covered regions needs integrated fallback under the current no-overlap compositor rule.",
+      "anchor_evidence": [
+        {
+          "anchor": "pickup.steering.left",
+          "object": "Pickup.Steering.left.GripAnchor",
+          "owner_local": [
+            0.29413509,
+            -0.83304882,
+            1.19827449
+          ],
+          "world": [
+            -1.40586507,
+            4.56673002,
+            0.4828386
+          ],
+          "pixel": [
+            257.8376519680023,
+            854.4512557983398
+          ],
+          "depth_m": 1.6995068788528442,
+          "distance_from_camera_m": 1.7493455548685743,
+          "first_glass_along_ray": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 30,
+            "distance_from_camera_m": 1.4886289834976196,
+            "signed_distance_before_anchor_m": 0.2607165713709547,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -1.20843279,
+              4.41899824,
+              0.5675087
+            ]
+          },
+          "nearest_glass_distance_m": 0.15889427065849304,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 29,
+            "point_world": [
+              -1.40474534,
+              4.47036982,
+              0.60917485
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Windshield",
+            "distance_m": 1.4886292128404417,
+            "polygon": 30,
+            "material": "Pickup.Glass",
+            "tagged_glass": true
+          }
+        },
+        {
+          "anchor": "pickup.steering.right",
+          "object": "Pickup.Steering.right.GripAnchor",
+          "owner_local": [
+            0.54586506,
+            -0.83304882,
+            1.19827449
+          ],
+          "world": [
+            -1.15413511,
+            4.56673002,
+            0.4828386
+          ],
+          "pixel": [
+            386.9776475429535,
+            892.1548461914062
+          ],
+          "depth_m": 1.5531620979309082,
+          "distance_from_camera_m": 1.567364939174767,
+          "first_glass_along_ray": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 31,
+            "distance_from_camera_m": 1.3385509252548218,
+            "signed_distance_before_anchor_m": 0.22881401391994527,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -0.99749273,
+              4.42202187,
+              0.56577581
+            ]
+          },
+          "nearest_glass_distance_m": 0.15610049664974213,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 31,
+            "point_world": [
+              -1.15157247,
+              4.47226143,
+              0.60708225
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Cab pillar.002",
+            "distance_m": 1.3176700796321879,
+            "polygon": 207,
+            "material": "Pickup.Gray metallic",
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "pickup.driver.back",
+          "object": "Pickup.driver.BackAnchor",
+          "owner_local": [
+            0.42000008,
+            -0.08000004,
+            0.99000001
+          ],
+          "world": [
+            -1.28000009,
+            5.27741528,
+            0.15820546
+          ],
+          "pixel": [
+            631.4262914657593,
+            922.6437377929688
+          ],
+          "depth_m": 2.257922649383545,
+          "distance_from_camera_m": 2.265131784883106,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.3374326527118683,
+          "nearest_glass": {
+            "object": "Pickup.Rear cab glass",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.28000009,
+              5.60978746,
+              0.216425
+            ]
+          },
+          "first_scene_hit_before_anchor": null
+        },
+        {
+          "anchor": "pickup.driver_window.top",
+          "object": "Pickup.DriverWindow.top.Anchor",
+          "owner_local": [
+            0.68000019,
+            -0.34000009,
+            1.49000001
+          ],
+          "world": [
+            -1.01999998,
+            5.09967613,
+            0.6930033
+          ],
+          "pixel": [
+            707.5000691413879,
+            658.3623504638672
+          ],
+          "depth_m": 1.7582452297210693,
+          "distance_from_camera_m": 1.82557843199526,
+          "first_glass_along_ray": {
+            "object": "Pickup.Rear cab glass",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 2.4255011081695557,
+            "signed_distance_before_anchor_m": -0.5999226761742957,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -1.32852817,
+              5.60055637,
+              0.57537317
+            ]
+          },
+          "nearest_glass_distance_m": 0.3114885091781616,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 55,
+            "point_world": [
+              -1.05000007,
+              4.79277945,
+              0.73704314
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Cab roof",
+            "distance_m": 1.7880223740551522,
+            "polygon": 304,
+            "material": null,
+            "tagged_glass": false
+          }
+        }
+      ]
+    },
+    {
+      "frame": 246,
+      "shot": "magenta_coupe_anime_cabin",
+      "owner": "Pink Skyline.R34",
+      "camera_owner_local": [
+        0.18000019,
+        -0.59999967,
+        1.10000014
+      ],
+      "lens_mm": 28.235492706298828,
+      "camera_nearest_glass": {
+        "distance_m": 0.03135135769844055,
+        "point_world": [
+          -1.51938772,
+          9.82153988,
+          -0.42924219
+        ],
+        "point_owner_local": [
+          0.18061244,
+          -0.61436707,
+          1.12785888
+        ],
+        "normal_world": [
+          0.01952703,
+          -0.31211942,
+          0.94984215
+        ],
+        "object": "Skyline.Object_6",
+        "slot": 0,
+        "material": "Skyline.Window glass",
+        "component": 1,
+        "polygon": 101
+      },
+      "scope_recommendation": "SCOPED_GLASS_EXCLUSION_CANDIDATE_ONLY",
+      "reason": "No glass lies between camera and sampled frozen anchors. Whole Object_6 is homogeneous glass, so it may be excluded as one object only after actual actor bounds/optical canary establish the scoped condition. Retain opaque car meshes.",
+      "anchor_evidence": [
+        {
+          "anchor": "skyline.steering.left",
+          "object": "Skyline.Steering.left.GripAnchor",
+          "owner_local": [
+            -0.46869314,
+            -0.39901537,
+            1.0609324
+          ],
+          "world": [
+            -2.1686933,
+            10.02361298,
+            -0.52935165
+          ],
+          "pixel": [
+            51.48213475942612,
+            1011.1771774291992
+          ],
+          "depth_m": 0.5884591937065125,
+          "distance_from_camera_m": 0.6802381266482481,
+          "first_glass_along_ray": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 4,
+            "polygon": 190,
+            "distance_from_camera_m": 0.8700931668281555,
+            "signed_distance_before_anchor_m": -0.1898550401799074,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -2.34974432,
+              10.077281,
+              -0.54898101
+            ]
+          },
+          "nearest_glass_distance_m": 0.11133772134780884,
+          "nearest_glass": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 1,
+            "polygon": 84,
+            "point_world": [
+              -2.20494533,
+              9.9946022,
+              -0.42815751
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Skyline.Steering rim",
+            "distance_m": 0.6455121195298869,
+            "polygon": 375,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "skyline.steering.right",
+          "object": "Skyline.Steering.right.GripAnchor",
+          "owner_local": [
+            -0.21130633,
+            -0.39901537,
+            1.0609324
+          ],
+          "world": [
+            -1.9113065,
+            10.02361298,
+            -0.52935165
+          ],
+          "pixel": [
+            231.6523826122284,
+            1035.1294326782227
+          ],
+          "depth_m": 0.41356080770492554,
+          "distance_from_camera_m": 0.4416352053805216,
+          "first_glass_along_ray": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 4,
+            "polygon": 194,
+            "distance_from_camera_m": 0.9534659385681152,
+            "signed_distance_before_anchor_m": -0.5118307331875936,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -2.36480904,
+              10.24646378,
+              -0.61086106
+            ]
+          },
+          "nearest_glass_distance_m": 0.1535612791776657,
+          "nearest_glass": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 1,
+            "polygon": 77,
+            "point_world": [
+              -1.92574573,
+              9.98217678,
+              -0.38219318
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Skyline.Steering rim",
+            "distance_m": 0.420205848064762,
+            "polygon": 508,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "skyline.driver.back",
+          "object": "Skyline.driver.BackAnchor",
+          "owner_local": [
+            -0.33999979,
+            0.44000065,
+            0.84000003
+          ],
+          "world": [
+            -2.03999996,
+            10.81718636,
+            -0.88006568
+          ],
+          "pixel": [
+            786.2721061706543,
+            1152.6688957214355
+          ],
+          "depth_m": 1.1177468299865723,
+          "distance_from_camera_m": 1.191469772396459,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.3712654411792755,
+          "nearest_glass": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 11,
+            "polygon": 258,
+            "point_world": [
+              -2.36401105,
+              10.8357687,
+              -0.69976163
+            ]
+          },
+          "first_scene_hit_before_anchor": null
+        },
+        {
+          "anchor": "skyline.driver_window.top",
+          "object": "Skyline.DriverWindow.top.Anchor",
+          "owner_local": [
+            -0.50800002,
+            0.03999949,
+            1.27499998
+          ],
+          "world": [
+            -2.20800018,
+            10.49093533,
+            -0.38733277
+          ],
+          "pixel": [
+            476.93922758102417,
+            796.9792556762695
+          ],
+          "depth_m": 0.9360854625701904,
+          "distance_from_camera_m": 0.9558077991197633,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.0064961970783770084,
+          "nearest_glass": {
+            "object": "Skyline.Object_6",
+            "slot": 0,
+            "material": "Skyline.Window glass",
+            "component": 2,
+            "polygon": 251,
+            "point_world": [
+              -2.21046734,
+              10.49063301,
+              -0.39333463
+            ]
+          },
+          "first_scene_hit_before_anchor": null
+        }
+      ]
+    },
+    {
+      "frame": 336,
+      "shot": "front_windshield_static",
+      "owner": "Mercedes190E.HERO",
+      "camera_owner_local": [
+        -0.47236574,
+        -1.80427825,
+        1.17975831
+      ],
+      "lens_mm": 60.03009033203125,
+      "camera_nearest_glass": {
+        "distance_m": 1.058211088180542,
+        "point_world": [
+          -2.1723659,
+          -0.61770332,
+          1.04471219
+        ],
+        "point_owner_local": [
+          -0.47236574,
+          -0.77499998,
+          0.93400002
+        ],
+        "normal_world": [
+          0.0,
+          -0.41699934,
+          0.90890688
+        ],
+        "object": "Hero.Glass Windshield",
+        "slot": 0,
+        "material": "Vehicle.Clear slightly green glass",
+        "component": 0,
+        "polygon": 0
+      },
+      "scope_recommendation": "INTEGRATED_FALLBACK_FOR_THROUGH_WINDSHIELD_ACTORS",
+      "reason": "Foreground windshield crosses both grip rays and the driver-back ray; exclusion/opaque holdout cannot reproduce this through-glass actor view.",
+      "anchor_evidence": [
+        {
+          "anchor": "hero.steering.left",
+          "object": "Steering.left.GripAnchor",
+          "owner_local": [
+            0.22803581,
+            -0.24936166,
+            0.82995498
+          ],
+          "world": [
+            -1.47196436,
+            -0.11510484,
+            0.85892808
+          ],
+          "pixel": [
+            621.7147850990295,
+            1156.713924407959
+          ],
+          "depth_m": 1.728835940361023,
+          "distance_from_camera_m": 1.7408877600742299,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 1.170196771621704,
+            "signed_distance_before_anchor_m": 0.5706909884525257,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -1.70156717,
+              -0.60031253,
+              1.05269098
+            ]
+          },
+          "nearest_glass_distance_m": 0.3784435987472534,
+          "nearest_glass": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.47196448,
+              -0.2729156,
+              1.20289803
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Hero.Glass Windshield",
+            "distance_m": 1.1701967874830872,
+            "polygon": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "tagged_glass": true
+          }
+        },
+        {
+          "anchor": "hero.steering.right",
+          "object": "Steering.right.GripAnchor",
+          "owner_local": [
+            0.57196438,
+            -0.24936166,
+            0.82995498
+          ],
+          "world": [
+            -1.12803578,
+            -0.11510484,
+            0.85892808
+          ],
+          "pixel": [
+            923.3785843849182,
+            1109.2650604248047
+          ],
+          "depth_m": 1.8575972318649292,
+          "distance_from_camera_m": 1.9054535624707047,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 1.2808152437210083,
+            "signed_distance_before_anchor_m": 0.6246383187496964,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -1.47038388,
+              -0.60031253,
+              1.05269098
+            ]
+          },
+          "nearest_glass_distance_m": 0.1301872581243515,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.01052976,
+              -0.10636747,
+              0.91428792
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Hero.Glass Windshield",
+            "distance_m": 1.2808154811475412,
+            "polygon": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "tagged_glass": true
+          }
+        },
+        {
+          "anchor": "hero.driver.back",
+          "object": "Driver.BackAnchor",
+          "owner_local": [
+            0.4000001,
+            0.29999998,
+            0.82999998
+          ],
+          "world": [
+            -1.30000007,
+            0.42736429,
+            0.77217859
+          ],
+          "pixel": [
+            561.6205143928528,
+            1069.9390983581543
+          ],
+          "depth_m": 2.3001863956451416,
+          "distance_from_camera_m": 2.3046343975091754,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 1.225345253944397,
+            "signed_distance_before_anchor_m": 1.0792891435647785,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -1.70853996,
+              -0.51984048,
+              1.08961082
+            ]
+          },
+          "nearest_glass_distance_m": 0.28978419303894043,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.03447223,
+              0.42058417,
+              0.88804001
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Hero.Glass Windshield",
+            "distance_m": 1.225345080292037,
+            "polygon": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "tagged_glass": true
+          }
+        },
+        {
+          "anchor": "hero.driver_window.top",
+          "object": "Hero.Glass Front side 1",
+          "owner_local": [
+            0.5150001,
+            0.05499999,
+            1.296
+          ],
+          "world": [
+            -1.18500006,
+            0.25906491,
+            1.27103353
+          ],
+          "pixel": [
+            707.6669239997864,
+            682.0035552978516
+          ],
+          "depth_m": 2.0749473571777344,
+          "distance_from_camera_m": 2.108392497235862,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 1.7481558322906494,
+            "signed_distance_before_anchor_m": 0.36023666494521267,
+            "between_camera_and_anchor": true,
+            "point_world": [
+              -1.35369992,
+              -0.05775654,
+              1.30161142
+            ]
+          },
+          "nearest_glass_distance_m": 1.1920928955078125e-07,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.18499994,
+              0.25906491,
+              1.27103353
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Hero.Glass Windshield",
+            "distance_m": 1.7481562404411968,
+            "polygon": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "tagged_glass": true
+          }
+        }
+      ]
+    },
+    {
+      "frame": 361,
+      "shot": "driver_low_angle",
+      "owner": "Mercedes190E.HERO",
+      "camera_owner_local": [
+        -0.05410182,
+        -0.41233504,
+        0.77497208
+      ],
+      "lens_mm": 27.194780349731445,
+      "camera_nearest_glass": {
+        "distance_m": 0.3336590528488159,
+        "point_world": [
+          -1.75410211,
+          -0.42385375,
+          1.13364887
+        ],
+        "point_owner_local": [
+          -0.05410194,
+          -0.59763622,
+          1.05244613
+        ],
+        "normal_world": [
+          0.0,
+          -0.41699934,
+          0.90890688
+        ],
+        "object": "Hero.Glass Windshield",
+        "slot": 0,
+        "material": "Vehicle.Clear slightly green glass",
+        "component": 0,
+        "polygon": 0
+      },
+      "scope_recommendation": "SCOPED_CANDIDATE_NO_FOREGROUND_GLASS_AT_SAMPLED_CONTROLS",
+      "reason": "No foreground glass on the sampled control/back rays. The driver-window top is itself a glass-surface target. Whole drawing extent and reflections remain untested.",
+      "anchor_evidence": [
+        {
+          "anchor": "hero.steering.left",
+          "object": "Steering.left.GripAnchor",
+          "owner_local": [
+            0.22803581,
+            -0.24936166,
+            0.82995498
+          ],
+          "world": [
+            -1.47196436,
+            -0.11510484,
+            0.85892808
+          ],
+          "pixel": [
+            912.910373210907,
+            1158.7369537353516
+          ],
+          "depth_m": 0.29341092705726624,
+          "distance_from_camera_m": 0.33043166322297285,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 0.8554983139038086,
+            "signed_distance_before_anchor_m": -0.5250666506808357,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -1.02363849,
+              0.15441623,
+              0.90428573
+            ]
+          },
+          "nearest_glass_distance_m": 0.3784435987472534,
+          "nearest_glass": {
+            "object": "Hero.Glass Windshield",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.47196448,
+              -0.2729156,
+              1.20289803
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Steering leather rim",
+            "distance_m": 0.3128535366356267,
+            "polygon": 332,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "hero.steering.right",
+          "object": "Steering.right.GripAnchor",
+          "owner_local": [
+            0.57196438,
+            -0.24936166,
+            0.82995498
+          ],
+          "world": [
+            -1.12803578,
+            -0.11510484,
+            0.85892808
+          ],
+          "pixel": [
+            1248.4305810928345,
+            1210.2300453186035
+          ],
+          "depth_m": 0.4775942265987396,
+          "distance_from_camera_m": 0.6492629135689664,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.1301872581243515,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.01052976,
+              -0.10636747,
+              0.91428792
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Steering leather rim",
+            "distance_m": 0.6317010880066876,
+            "polygon": 63,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "hero.driver.back",
+          "object": "Driver.BackAnchor",
+          "owner_local": [
+            0.4000001,
+            0.29999998,
+            0.82999998
+          ],
+          "world": [
+            -1.30000007,
+            0.42736429,
+            0.77217859
+          ],
+          "pixel": [
+            495.81294536590576,
+            1281.6534233093262
+          ],
+          "depth_m": 0.7865595817565918,
+          "distance_from_camera_m": 0.8465563875174307,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.28978419303894043,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.03447223,
+              0.42058417,
+              0.88804001
+            ]
+          },
+          "first_scene_hit_before_anchor": null
+        },
+        {
+          "anchor": "hero.driver_window.top",
+          "object": "Hero.Glass Front side 1",
+          "owner_local": [
+            0.5150001,
+            0.05499999,
+            1.296
+          ],
+          "world": [
+            -1.18500006,
+            0.25906491,
+            1.27103353
+          ],
+          "pixel": [
+            705.0311064720154,
+            794.3410491943359
+          ],
+          "depth_m": 0.8671651482582092,
+          "distance_from_camera_m": 0.9020804396723148,
+          "first_glass_along_ray": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "distance_from_camera_m": 0.9020803570747375,
+            "signed_distance_before_anchor_m": 8.259757722228755e-08,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -1.18500006,
+              0.25906488,
+              1.27103353
+            ]
+          },
+          "nearest_glass_distance_m": 1.1920928955078125e-07,
+          "nearest_glass": {
+            "object": "Hero.Glass Front side 1",
+            "slot": 0,
+            "material": "Vehicle.Clear slightly green glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.18499994,
+              0.25906491,
+              1.27103353
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Hero.Source front right door_car_0",
+            "distance_m": 0.8902083560075555,
+            "polygon": 110,
+            "material": "Hero.Graphite metallic paint",
+            "tagged_glass": false
+          }
+        }
+      ]
+    },
+    {
+      "frame": 419,
+      "shot": "pickup_window_reaction",
+      "owner": "Gray pickup.SPEAKER_BED",
+      "camera_owner_local": [
+        1.0946821,
+        -0.4215064,
+        1.22976601
+      ],
+      "lens_mm": 17.450376510620117,
+      "camera_nearest_glass": {
+        "distance_m": 0.5613340139389038,
+        "point_world": [
+          -1.05000007,
+          4.79277945,
+          0.73704314
+        ],
+        "point_owner_local": [
+          0.6500001,
+          -0.64999992,
+          1.48500013
+        ],
+        "normal_world": [
+          0.00516806,
+          -0.05938339,
+          0.99822193
+        ],
+        "object": "Pickup.Windshield",
+        "slot": 0,
+        "material": "Pickup.Glass",
+        "component": 0,
+        "polygon": 55
+      },
+      "scope_recommendation": "SCOPED_OPEN_WINDOW_CANDIDATE_ONLY",
+      "reason": "No foreground glass on sampled anchors through the open positive-X driver window. Opposite side/rear panes remain background; no whole-actor or glasses-hand visibility is inferred.",
+      "anchor_evidence": [
+        {
+          "anchor": "pickup.steering.left",
+          "object": "Pickup.Steering.left.GripAnchor",
+          "owner_local": [
+            0.29413509,
+            -0.83304882,
+            1.19827449
+          ],
+          "world": [
+            -1.40586507,
+            4.56673002,
+            0.4828386
+          ],
+          "pixel": [
+            -155.5484300851822,
+            1055.833854675293
+          ],
+          "depth_m": 0.5383831858634949,
+          "distance_from_camera_m": 0.900685403945702,
+          "first_glass_along_ray": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 19,
+            "distance_from_camera_m": 1.4020788669586182,
+            "signed_distance_before_anchor_m": -0.5013934630129162,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -1.8515135,
+              4.33774042,
+              0.50172329
+            ]
+          },
+          "nearest_glass_distance_m": 0.15889427065849304,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 29,
+            "point_world": [
+              -1.40474534,
+              4.47036982,
+              0.60917485
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Steering rim",
+            "distance_m": 0.876683642457464,
+            "polygon": 360,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "pickup.steering.right",
+          "object": "Pickup.Steering.right.GripAnchor",
+          "owner_local": [
+            0.54586506,
+            -0.83304882,
+            1.19827449
+          ],
+          "world": [
+            -1.15413511,
+            4.56673002,
+            0.4828386
+          ],
+          "pixel": [
+            -476.9969701766968,
+            1086.5463638305664
+          ],
+          "depth_m": 0.31238558888435364,
+          "distance_from_camera_m": 0.6867014125530272,
+          "first_glass_along_ray": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 21,
+            "distance_from_camera_m": 1.0677858591079712,
+            "signed_distance_before_anchor_m": -0.381084446554944,
+            "between_camera_and_anchor": false,
+            "point_world": [
+              -1.45870078,
+              4.33845234,
+              0.50166458
+            ]
+          },
+          "nearest_glass_distance_m": 0.15610049664974213,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 31,
+            "point_world": [
+              -1.15157247,
+              4.47226143,
+              0.60708225
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Steering rim",
+            "distance_m": 0.6597793951419915,
+            "polygon": 514,
+            "material": null,
+            "tagged_glass": false
+          }
+        },
+        {
+          "anchor": "pickup.driver.back",
+          "object": "Pickup.driver.BackAnchor",
+          "owner_local": [
+            0.42000008,
+            -0.08000004,
+            0.99000001
+          ],
+          "world": [
+            -1.28000009,
+            5.27741528,
+            0.15820546
+          ],
+          "pixel": [
+            556.9331932067871,
+            1178.6086463928223
+          ],
+          "depth_m": 0.7317042946815491,
+          "distance_from_camera_m": 0.7932906695338818,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.3374326527118683,
+          "nearest_glass": {
+            "object": "Pickup.Rear cab glass",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 0,
+            "point_world": [
+              -1.28000009,
+              5.60978746,
+              0.216425
+            ]
+          },
+          "first_scene_hit_before_anchor": null
+        },
+        {
+          "anchor": "pickup.driver_window.top",
+          "object": "Pickup.DriverWindow.top.Anchor",
+          "owner_local": [
+            0.68000019,
+            -0.34000009,
+            1.49000001
+          ],
+          "world": [
+            -1.01999998,
+            5.09967613,
+            0.6930033
+          ],
+          "pixel": [
+            403.88554215431213,
+            692.5959777832031
+          ],
+          "depth_m": 0.43059924244880676,
+          "distance_from_camera_m": 0.4963125699963993,
+          "first_glass_along_ray": null,
+          "nearest_glass_distance_m": 0.3114885091781616,
+          "nearest_glass": {
+            "object": "Pickup.Windshield",
+            "slot": 0,
+            "material": "Pickup.Glass",
+            "component": 0,
+            "polygon": 55,
+            "point_world": [
+              -1.05000007,
+              4.79277945,
+              0.73704314
+            ]
+          },
+          "first_scene_hit_before_anchor": {
+            "object": "Pickup.Window seal.001",
+            "distance_m": 0.49254812263429015,
+            "polygon": 128,
+            "material": null,
+            "tagged_glass": false
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Only F214/F246/F336/F361/F419 were evaluated; no extension to F73/F84/F124 or other shots.",
+    "There is no frozen head anchor or actual actor silhouette. Window top is an aperture proxy, back is a backrest target, and steering labels are potential grip targets; no actor contacts or hidden joints are inferred.",
+    "Near-plane-clipped material-face bounds are geometric, not a rendered visibility/reflection/transmission result.",
+    "Original .blend and timeline hashes were verified unchanged after inspection. No renderer, binder, actor integration, object/material writes or scene save."
+  ]
+}

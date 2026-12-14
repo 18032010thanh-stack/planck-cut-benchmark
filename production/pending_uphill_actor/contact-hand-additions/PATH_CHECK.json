@@ -1,0 +1,81 @@
+{
+  "schema": "uphill.hand-path-check/v1",
+  "status": "COMMAND_STRUCTURE_ONLY_NOT_VISUAL_APPROVAL",
+  "candidate_sha256": "5e0ef2af6d6bb5b119853f51acf7d5446f48b95f12a9cba30b175ac3af213c11",
+  "checks": [
+    "Python syntax",
+    "Four pure recorder invocations",
+    "Supported absolute M/L/Q/Z commands and arities",
+    "Balanced push/pop",
+    "Existing opaque six-digit palette values",
+    "Conservative control-point/stroke bounds"
+  ],
+  "image_or_scene_created": false,
+  "render_performed": false,
+  "calls": [
+    {
+      "function": "passenger_stop_60",
+      "kwargs": {},
+      "recorded_paths": 2,
+      "normalized_conservative_control_hull_plus_stroke_bounds": [
+        -0.17225000000000001,
+        -0.31725000000000003,
+        0.08725,
+        0.01725
+      ],
+      "colors": [
+        "080505",
+        "d69e90"
+      ]
+    },
+    {
+      "function": "passenger_stop_63",
+      "kwargs": {},
+      "recorded_paths": 2,
+      "normalized_conservative_control_hull_plus_stroke_bounds": [
+        -0.29300000000000004,
+        -0.443,
+        0.10300000000000001,
+        0.023
+      ],
+      "colors": [
+        "080505",
+        "d69e90"
+      ]
+    },
+    {
+      "function": "driver_wheel_167",
+      "kwargs": {
+        "part": "far"
+      },
+      "recorded_paths": 2,
+      "normalized_conservative_control_hull_plus_stroke_bounds": [
+        -0.20825,
+        -0.20825,
+        0.07825,
+        -0.01675
+      ],
+      "colors": [
+        "080505",
+        "dca286"
+      ]
+    },
+    {
+      "function": "driver_wheel_167",
+      "kwargs": {
+        "part": "near"
+      },
+      "recorded_paths": 2,
+      "normalized_conservative_control_hull_plus_stroke_bounds": [
+        0.09675,
+        -0.08825,
+        0.24825,
+        0.07825
+      ],
+      "colors": [
+        "080505",
+        "dca286"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "uphill.contact-hand-source-binding/v1",
+  "status": "CANDIDATE_UNRENDERED_NOT_INTEGRATED",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_reference_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "source_fps": 24,
+  "source_resolution": [
+    1080,
+    1920
+  ],
+  "directly_viewed_frames": [
+    60,
+    63,
+    167
+  ],
+  "video_view_windows_seconds": [
+    [
+      2.4583333333333335,
+      2.4783333333333335
+    ],
+    [
+      2.5833333333333335,
+      2.6033333333333335
+    ],
+    [
+      6.916666666666667,
+      6.9366666666666665
+    ]
+  ],
+  "source_audio_inspected": false,
+  "unit_contract": "1 normalized unit = 200 drawing units; +X screen right,+Y screen down; wrist origin is a drawing join, not a measured hidden anatomical joint",
+  "palette_sources": {
+    "driver": "production/pending_uphill_actor/uphill-driver-identity/uphill_driver_candidate.py",
+    "passenger": "production/pending_uphill_actor/uphill-rear-u03/uphill_rear_u03_candidate.py"
+  },
+  "palettes": {
+    "driver_skin": "dca286",
+    "passenger_u03_light": "d69e90",
+    "outline": "080505"
+  },
+  "views": [
+    {
+      "function": "passenger_stop_60",
+      "direct_source_frame": 60,
+      "exposure_from_prior_exact_review": [
+        59,
+        60
+      ],
+      "wrist_origin_guide_1080": [
+        700,
+        1390
+      ],
+      "origin_confidence": "approximate visible join, body-adjacent; \u00b112px",
+      "drawing_scale_guide": "about2 source pixels per drawing unit; placement remains external",
+      "visible_landmarks_local": {
+        "wrist": [
+          0,
+          0
+        ],
+        "palm_center": [
+          -0.025,
+          -0.145
+        ],
+        "highest_visible_tip": [
+          0.03,
+          -0.31
+        ],
+        "leftmost_visible_tip": [
+          -0.155,
+          -0.145
+        ]
+      },
+      "visibility": "Four distinct visible digit projections; thumb-side continuation hidden by passenger torso/arm. No hidden thumb drawn.",
+      "contact": "Open raised gesture; no established touch on driver, lever or dashboard.",
+      "ordering": "Above dashboard/background; right/lower support edge under passenger/body/forearm overlap."
+    },
+    {
+      "function": "passenger_stop_63",
+      "direct_source_frame": 63,
+      "exposure_from_prior_exact_review": [
+        61,
+        65
+      ],
+      "wrist_origin_guide_1080": [
+        520,
+        1262
+      ],
+      "origin_confidence": "approximate join from lateral contour; exact wrist partly covered by Stop caption, \u00b115\u201320px",
+      "drawing_scale_guide": "about2 source pixels per drawing unit; placement remains external",
+      "visible_landmarks_local": {
+        "wrist": [
+          0,
+          0
+        ],
+        "palm_center": [
+          -0.085,
+          -0.135
+        ],
+        "highest_tip": [
+          -0.065,
+          -0.435
+        ],
+        "thumb_tip": [
+          0.075,
+          -0.28
+        ],
+        "low_left_tip": [
+          -0.275,
+          -0.21
+        ]
+      },
+      "visibility": "Four long separated projections and opposed thumb; no invented palm creases.",
+      "contact": "Open stop gesture, not a grasp.",
+      "ordering": "Passenger forearm crosses in front of the driver console-side hand/sleeve in F61\u201365. Caption is later finishing and covers part of wrist/forearm."
+    },
+    {
+      "function": "driver_wheel_167",
+      "required_argument": "part=far or part=near",
+      "direct_source_frame": 167,
+      "exposure_from_prior_exact_review": null,
+      "wrist_origin_guide_1080": [
+        510,
+        1140
+      ],
+      "origin_confidence": "common cuff/hand drawing join, \u00b110\u201315px; exact hidden joints unresolved",
+      "drawing_scale_guide": "about2 source pixels per drawing unit; do not infer world-space attachment from this guide",
+      "visible_landmarks_local": {
+        "wrist": [
+          0,
+          0
+        ],
+        "far_visible_patch_center": [
+          -0.075,
+          -0.115
+        ],
+        "near_inner_patch_center": [
+          0.17,
+          -0.005
+        ]
+      },
+      "visibility": "Broad far patch and small inner-side skin patch only. Native rim and cuff occlude their continuation; no complete fist, nails or hidden finger wrap.",
+      "contact": "Source supports rim contact, but exact hidden grasp anatomy/pressure remains unresolved. No automatic lever/wheel-follow behavior.",
+      "ordering": "Far patch behind native wheel; near fragment preserves the visible inner-side overlap and cuff covering its base. Do not flatten both fragments into a drawn wheel or a fully exposed hand."
+    }
+  ],
+  "reuse_decision": "Existing ink.hand spread/gesture/grip and U02/girl hands have different contour/view/identity domains. Reuse only existing ink.p/push/pop construction and explicit Uphill palette; leave all existing functions unchanged.",
+  "timing_authority": "production/pending_uphill_actor/u02-u03-source-timing/timing.json",
+  "limits": [
+    "Only F60/F63/F167 newly viewed; no extrapolated F167\u2013193 hand exposure or new behavior.",
+    "All source guides and contours are manual approximations, not pixel tracing or scene calibration.",
+    "No scene, Cel, binding, workflow, render or approval."
+  ]
+}

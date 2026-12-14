@@ -1,0 +1,180 @@
+{
+  "schema": "uphill.body-cels.preparation/v1",
+  "status": "INACTIVE_UNRENDERED_NO_APPROVAL",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "source_pins": {
+    "native_limb_parts.py": "acf116179e8018ca114d74e2dfa512e9b6daf50a47cbc2e52709358f45ca27c3",
+    "uphill_identity_drawings_candidate.py": "c7ef5d75ae6e4395f3b50ae241bf90ba6a7db47307f138b27895d4642126a5bd",
+    "uphill_passenger_candidate.py": "f7cb7ec8ebe142b3a13b60063dad4f35dadbb175fe06cf8ebb5cc1ed1111360d",
+    "uphill-driver-identity/uphill_driver_candidate.py": "598cb7b22393bc64d4c9079d750f954fc445a7d77deaa592a7ed5c1603110850",
+    "driver-effort-exposures/BODY_EXPOSURES.json": "20bdbb902720a8cae731c2c97d87ea286e2c76eb5c5e902916f784d50540eb6d",
+    "late-driver-landmarks/late_driver_landmarks.json": "b3ce1a38fee1b3627c38e847b805113815663efcfb187a8153b6e64da73129bf",
+    "seated-source-placement/placements.json": "ed83b0b13a8404eee4e9fea590fa39f4e78fcba9398a21961950669fc12ea962",
+    "pickup-girl-placement/PICKUP_GIRL_LANDMARKS.json": "ca97ed4336b647c4b0a1cdbbcc59c33a2a7532aeb6478ce8afd6f08dc4ca79cc",
+    "girl-wheel-hands/candidate.py": "11169c7e53fda2233465f449e9e08061c168684cb7466b04aea0f7e21b60810e",
+    "pickup-glasses-hands/candidate.py": "851d7d2629deecd5d4494fbf336f2fc699ed2aacbd535471b15d3e7f24c50f86",
+    "pickup-glasses-hands/TRANSFER_TIMING_F431_F435.json": "ce88d44044e4843a991310f55f572b68ea5f23ed8282e5fd52305d3f65adef1c"
+  },
+  "project_rights_sha256": "619cde9eea1260b48446422ec3ef03ec419ba764a66c78be9708cd15fb300b00",
+  "exact_body_exposures": [
+    {
+      "shot": "U18",
+      "frames": [
+        336,
+        358
+      ],
+      "length_frames": 23,
+      "time_seconds_half_open": [
+        13.958333333,
+        14.916666667
+      ],
+      "body_state": "Held small three-quarter head and visible red shoulder/chest patch; X eyes.",
+      "head_visible_bbox_px": [
+        378,
+        748,
+        639,
+        1059
+      ],
+      "visible_crown_top_y_px": 748,
+      "visible_neck_center_px": [
+        533,
+        1052
+      ],
+      "occlusion": "Mirror hides part of crown; wheel/dashboard hide most body and both hands."
+    },
+    {
+      "shot": "U18",
+      "frames": [
+        359,
+        360
+      ],
+      "length_frames": 2,
+      "time_seconds_half_open": [
+        14.916666667,
+        15.0
+      ],
+      "body_state": "Stepped replacement: head faces more frontally, visible upper hair rises and shifts left, left shoulder/chest contour also changes; closed effort eyes and teeth.",
+      "head_visible_bbox_px": [
+        363,
+        717,
+        623,
+        1058
+      ],
+      "visible_crown_top_y_px": 717,
+      "visible_neck_center_px": [
+        500,
+        1043
+      ],
+      "occlusion": "Same mirror and dashboard limits. Chin height stays approximately fixed; this is not a rigid whole-body translation."
+    },
+    {
+      "shot": "U19",
+      "frames": [
+        361,
+        362
+      ],
+      "length_frames": 2,
+      "time_seconds_half_open": [
+        15.0,
+        15.083333333
+      ],
+      "body_state": "Held low-angle clenched pose. Near sleeve reaches bottom; large gray foreground leg occupies lower-right.",
+      "head_visible_bbox_px": [
+        273,
+        550,
+        695,
+        1122
+      ],
+      "visible_crown_top_y_px": 550,
+      "visible_neck_center_px": [
+        467,
+        1105
+      ]
+    },
+    {
+      "shot": "U19",
+      "frames": [
+        363,
+        368
+      ],
+      "length_frames": 6,
+      "time_seconds_half_open": [
+        15.083333333,
+        15.333333333
+      ],
+      "body_state": "Stepped open-mouth pose. Head top rises about40px and shifts slightly left. Foreground leg silhouette jumps upward and left, hiding more chest. Near bottom cuff/hand remains approximately in place.",
+      "head_visible_bbox_px": [
+        248,
+        512,
+        696,
+        1130
+      ],
+      "visible_crown_top_y_px": 512,
+      "visible_neck_center_px": [
+        465,
+        1100
+      ],
+      "landmark_note": "Manual540px inspection; middle pose had no prior endpoint table. Approximate coordinates only."
+    },
+    {
+      "shot": "U19",
+      "frames": [
+        369,
+        370
+      ],
+      "length_frames": 2,
+      "time_seconds_half_open": [
+        15.333333333,
+        15.416666667
+      ],
+      "body_state": "Second stepped open-mouth pose, with same face-state family. Head/neck and shoulders rise; foreground leg shifts right/down and exposes more torso. Near sleeve bends differently; bottom hand stays near the same cropped region.",
+      "head_visible_bbox_px": [
+        274,
+        454,
+        723,
+        1086
+      ],
+      "visible_crown_top_y_px": 454,
+      "visible_neck_center_px": [
+        476,
+        1055
+      ]
+    }
+  ],
+  "body_keys": [
+    "336",
+    "359",
+    "361",
+    "363",
+    "369"
+  ],
+  "anatomy_owner": "Future fixed-anatomy native solve/evaluation, never source pixel guides",
+  "coordinate_contract": "1unit=200 illustration units;+X right,+Y down;no metre conversion inferred",
+  "head_reuse_limits": {
+    "336": "Separate driver_head_views.driver_quarter_x_336 candidate prepared; native canary pending",
+    "359": "effort_closed_360 observed family; approved callback still required",
+    "361": "Separate driver_head_views.driver_low_clench_361 candidate prepared; native canary pending",
+    "363": "effort_open_370 reuse candidate; no new face/interpolation",
+    "369": "effort_open_370 reuse candidate; body pose distinct from363"
+  },
+  "other_identity_policy": "Existing outfits/sleeves reused; endpoint samples do not establish new holds or motion curves",
+  "unknowns_preserved": [
+    "Girl far elbow",
+    "Girl F265 neck center",
+    "Pickup hidden inner arm",
+    "Pickup exact sill support patch",
+    "U19 hidden wheel hand and hip/knee/ankle",
+    "U20 pedal identity"
+  ],
+  "drawn_support_edges": "Polygon closures under recorded occluders/frame crop, not exposed anatomy",
+  "scene_integration": false,
+  "render_performed": false,
+  "new_head_or_hand_art": true,
+  "new_art_scope": [
+    "Two separately authorized driver head views336/361",
+    "Only observed U14 head and near-hand held exposures"
+  ],
+  "girl_timing": "GIRL_U14_EXPOSURES.json supersedes endpoint-only two-continuous-grip inference",
+  "girl_timing_sha256": "c779ab2614f1b005aab75bcc0b431405e27bd565d840f39c339983f55fb0e265"
+}

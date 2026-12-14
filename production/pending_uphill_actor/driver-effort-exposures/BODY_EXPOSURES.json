@@ -1,0 +1,73 @@
+{
+  "schema": "uphill.observed-body-exposures/v1",
+  "status": "SOURCE_OBSERVATIONS_ONLY_NOT_INTEGRATED",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "fps": 24,
+  "frame_origin": "F1=t0; exposure ranges inclusive",
+  "method": "Video Tool frames only: first every4 frames, then all35 native24fps frames F336-F370 at540x960, including pagination. No audio inspection, frame extraction, render, scene or timeline edit.",
+  "observed_frames_inclusive": [336, 370],
+  "coordinates": "Approximate pixels in1080x1920; origin top-left; +X right,+Y down. Visible crown top is a contour extent, not an inferred hidden anatomical crown. Neck point is center of visible skin patch, not a rig joint.",
+  "landmark_uncertainty_px": 20,
+  "exposures": [
+    {
+      "shot": "U18", "frames": [336, 358], "length_frames": 23,
+      "time_seconds_half_open": [13.958333333, 14.916666667],
+      "body_state": "Held small three-quarter head and visible red shoulder/chest patch; X eyes.",
+      "head_visible_bbox_px": [378, 748, 639, 1059],
+      "visible_crown_top_y_px": 748,
+      "visible_neck_center_px": [533, 1052],
+      "occlusion": "Mirror hides part of crown; wheel/dashboard hide most body and both hands."
+    },
+    {
+      "shot": "U18", "frames": [359, 360], "length_frames": 2,
+      "time_seconds_half_open": [14.916666667, 15.0],
+      "body_state": "Stepped replacement: head faces more frontally, visible upper hair rises and shifts left, left shoulder/chest contour also changes; closed effort eyes and teeth.",
+      "head_visible_bbox_px": [363, 717, 623, 1058],
+      "visible_crown_top_y_px": 717,
+      "visible_neck_center_px": [500, 1043],
+      "occlusion": "Same mirror and dashboard limits. Chin height stays approximately fixed; this is not a rigid whole-body translation."
+    },
+    {
+      "shot": "U19", "frames": [361, 362], "length_frames": 2,
+      "time_seconds_half_open": [15.0, 15.083333333],
+      "body_state": "Held low-angle clenched pose. Near sleeve reaches bottom; large gray foreground leg occupies lower-right.",
+      "head_visible_bbox_px": [273, 550, 695, 1122],
+      "visible_crown_top_y_px": 550,
+      "visible_neck_center_px": [467, 1105]
+    },
+    {
+      "shot": "U19", "frames": [363, 368], "length_frames": 6,
+      "time_seconds_half_open": [15.083333333, 15.333333333],
+      "body_state": "Stepped open-mouth pose. Head top rises about40px and shifts slightly left. Foreground leg silhouette jumps upward and left, hiding more chest. Near bottom cuff/hand remains approximately in place.",
+      "head_visible_bbox_px": [248, 512, 696, 1130],
+      "visible_crown_top_y_px": 512,
+      "visible_neck_center_px": [465, 1100],
+      "landmark_note": "Manual540px inspection; middle pose had no prior endpoint table. Approximate coordinates only."
+    },
+    {
+      "shot": "U19", "frames": [369, 370], "length_frames": 2,
+      "time_seconds_half_open": [15.333333333, 15.416666667],
+      "body_state": "Second stepped open-mouth pose, with same face-state family. Head/neck and shoulders rise; foreground leg shifts right/down and exposes more torso. Near sleeve bends differently; bottom hand stays near the same cropped region.",
+      "head_visible_bbox_px": [274, 454, 723, 1086],
+      "visible_crown_top_y_px": 454,
+      "visible_neck_center_px": [476, 1055]
+    }
+  ],
+  "observed_change_boundaries": [
+    {"last_old_frame":358,"first_new_frame":359,"adjacent_frames_observed":true,"ambiguous":false},
+    {"last_old_frame":362,"first_new_frame":363,"adjacent_frames_observed":true,"ambiguous":false},
+    {"last_old_frame":368,"first_new_frame":369,"adjacent_frames_observed":true,"ambiguous":false}
+  ],
+  "interpretation": {
+    "continuous_visible_body_motion": false,
+    "body_and_head_exposure_groups": {"U18":2,"U19":3,"total":5},
+    "suggested_representatives": [336,359,361,363,369],
+    "recommendation": "Use held visible poses at these boundaries. Preserve F369 as a separate body pose even though it shares the F363 open-mouth drawing state. Do not interpolate a whole-body transform from crown displacement; contours and limb occlusion change independently.",
+    "limits": "Visual identity of held poses is a manual source observation, not pixel equality. Compression/glass changes below roughly10-20px may be unresolved. No hidden joints, grip motion, depth, physical release or contact trajectory inferred. These are five visible actor states, not a guarantee of five total render states after future contact/occlusion authoring."
+  },
+  "existing_head_functions_changed": false,
+  "production_integration": false,
+  "render_performed": false,
+  "gate": "Reference preparation only. Existing Environment/Dream/Character Master gates remain in force."
+}

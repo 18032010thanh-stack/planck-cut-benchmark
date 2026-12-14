@@ -1,0 +1,122 @@
+{
+  "status": "INACTIVE_UNRENDERED",
+  "coordinate_contract": "neck/wrist origin;+X right,+Y down;200 drawing units=1;uniform placement outside function",
+  "driver_views": {
+    "driver_quarter_x_336": {
+      "exposure": [
+        336,
+        358
+      ],
+      "bounds": [
+        -0.475,
+        -1.35,
+        0.44,
+        0.105
+      ]
+    },
+    "driver_low_clench_361": {
+      "exposure": [
+        361,
+        362
+      ],
+      "bounds": [
+        -0.475,
+        -1.37,
+        0.48,
+        0.105
+      ]
+    }
+  },
+  "girl_api": [
+    "girl_head_u14(ink,key)",
+    "near_hand_u14(ink,key,existing_wrap=callback)",
+    "girl_body_layer(ink,body_key,layer,assembly_api=...,neck=...,scale=...,roll=...,near_arm=...,far_arm=...)"
+  ],
+  "girl_art_bounds": {
+    "girl_head_initial_open": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_closed_248": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_wide_250": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_closed_blush_252": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_open_blush_254": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_wide_blush_258": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_closed_blush_260": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_head_open_blush_262": [
+      -0.56825,
+      -1.33175,
+      0.60825,
+      0.10625
+    ],
+    "girl_hand_wrap": [
+      -0.4045,
+      -0.2345,
+      0.0645,
+      0.1445
+    ],
+    "girl_hand_extended_248": [
+      -0.3395,
+      -0.6245,
+      0.0645,
+      0.0395
+    ],
+    "girl_hand_chest_fragment_250": [
+      -0.57425,
+      -0.51925,
+      0.04925,
+      0.05425
+    ],
+    "girl_hand_edge_fragment_252": [
+      -0.5245,
+      -0.5145,
+      0.0545,
+      0.0595
+    ],
+    "girl_hand_return_260": [
+      -0.4245,
+      -0.2345,
+      0.0645,
+      0.0945
+    ]
+  },
+  "held_source_data": "GIRL_U14_EXPOSURES.json",
+  "limits": [
+    "No actor integration or approval",
+    "Girl limb radii/joints must come from her own fixed native anatomy, not a scaled male solve",
+    "Far elbow and caption-obscured wrist joins unresolved",
+    "Head and body source holds use discrete keys, no generated interpolation"
+  ]
+}
