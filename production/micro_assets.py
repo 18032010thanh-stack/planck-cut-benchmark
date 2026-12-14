@@ -168,7 +168,26 @@ def _nucleon_material(name, warm=True):
     shade=_math(ns,ls,'ADD',shade,.82)
     shaded=_node(ns,'ShaderNodeMixRGB','PASTEL_CONTACT_COLOR');shaded.blend_type='MULTIPLY';shaded.inputs[0].default_value=1.0
     ls.new(color.outputs[0],shaded.inputs[1]);ls.new(shade,shaded.inputs[2])
-    ls.new(shaded.outputs[0],p.inputs['Emission Color'])
+    # R26 object-local optical controls: white/alpha1 reproduce the
+    # previous surface. The selected lower and discarded remnant meshes
+    # get their own measured tint and radial falloff without modifying the
+    # shared nucleus material or R20 interior volume.
+    info=_node(ns,'ShaderNodeObjectInfo','R26_NATIVE_OBJECT_TINT')
+    tint=_node(ns,'ShaderNodeMixRGB','R26_NUCLEON_TINT')
+    tint.blend_type='MULTIPLY';tint.inputs[0].default_value=1.
+    ls.new(shaded.outputs[0],tint.inputs[1]);ls.new(info.outputs['Color'],tint.inputs[2])
+    geom=_node(ns,'ShaderNodeNewGeometry','R26_NUCLEON_NORMAL')
+    facing=_node(ns,'ShaderNodeVectorMath','R26_NUCLEON_FACING')
+    facing.operation='DOT_PRODUCT'
+    ls.new(geom.outputs['Normal'],facing.inputs[0]);ls.new(geom.outputs['Incoming'],facing.inputs[1])
+    cosine=_math(ns,ls,'ABSOLUTE',facing.outputs['Value'])
+    rim=_math(ns,ls,'SUBTRACT',1.,cosine)
+    contrast=_math(ns,ls,'SUBTRACT',1.,info.outputs['Alpha'])
+    falloff=_math(ns,ls,'SUBTRACT',1.,_math(ns,ls,'MULTIPLY',rim,contrast))
+    final=_node(ns,'ShaderNodeMixRGB','R26_NUCLEON_ROUND_SHADING')
+    final.blend_type='MULTIPLY';final.inputs[0].default_value=1.
+    ls.new(tint.outputs[0],final.inputs[1]);ls.new(falloff,final.inputs[2])
+    ls.new(final.outputs[0],p.inputs['Emission Color'])
     out=_node(ns,'ShaderNodeOutputMaterial');ls.new(p.outputs[0],out.inputs['Surface'])
     mat.diffuse_color=target+(1,)
     mat['R04_source_pixel_target']='warm246,212,192' if warm else 'cool208,216,232'

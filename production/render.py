@@ -541,6 +541,8 @@ class Film:
      else:lo[axis]=cut
     lo=(lo-center)*scale;hi=(hi-center)*scale
     self.slices.append(self.make_cage(lo,hi,cage_material,parent))
+  from nucleon_remnant import append_remnants as append_r26_remnants
+  append_r26_remnants(self,stage,count,iswhole)
   self.iswhole=iswhole
   retained_low=low.copy();retained_high=high.copy()
   if not iswhole:
@@ -676,6 +678,8 @@ class Film:
  def update(self,frame):
   from nucleon_pose_calibration import restore as restore_r25_nucleon_pose
   restore_r25_nucleon_pose(self)
+  from nucleon_remnant import restore_colors as restore_r26_colors
+  restore_r26_colors(self)
   output_frame=frame
   # The supplied teaser repeats the later native scene at source frame1520.
   # Evaluate its geometry, cutter, camera and old fragments at that time too.
@@ -906,6 +910,8 @@ class Film:
     ob.location=delta/self.retain.scale.x
   from nucleon_pose_calibration import apply as apply_r25_nucleon_pose
   apply_r25_nucleon_pose(self,stage,count,frame)
+  from nucleon_remnant import apply as apply_r26_nucleon_remnants
+  apply_r26_nucleon_remnants(self,stage,frame)
   # Position the whole cut system above the tabletop without contact float.
   if macro:
    # The upper retained slice starts at the existing whole-object height,
