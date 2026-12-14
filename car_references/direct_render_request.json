@@ -1,23 +1,18 @@
 {
-  "request_id": "v01_r14ac_env_repairs_character_method",
+  "request_id": "v01_r14ad_maintenance_surface_readability",
   "stage": "env_canary",
   "frames": [
-    116,
-    166,
-    181,
-    300,
-    309,
-    316,
-    576,
-    592,
-    606,
-    622
+    195,
+    210,
+    225,
+    235,
+    241
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 5,
+  "max_parallel": 2,
   "threads": 4,
   "chunk_size": 3,
   "save_blend": true,
@@ -25,76 +20,41 @@
   "chunks": [
     {
       "frames": [
-        116
+        195,
+        210
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        900
+        450,
+        450
       ]
     },
     {
       "frames": [
-        166,
-        181
+        225,
+        235,
+        241
       ],
-      "timeout_minutes": 25,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        300,
-        300
-      ]
-    },
-    {
-      "frames": [
-        300,
-        309,
-        316
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        600,
-        600,
-        600
-      ]
-    },
-    {
-      "frames": [
-        576,
-        592,
-        606
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        622
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
+        500,
+        500,
+        500
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
-    "ubuntu-22.04",
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "character_method": "Canonical authored F116 phone and F622 front deadpan native-vector method proofs. Diagnostic only, saved and reopened; never final footage or actor acceptance. Environment transforms remain unchanged. S24 cash remains an explicit unresolved dependency.",
-    "S08": "Fixed broad reflected-daylight native area-light candidate, same world location at166/181; no exposure, camera or material change.",
-    "S16": "Porous native 3D cloudlet candidate with bounded same-density two-stream diffuse-sky approximation, retaining world contours and time evolution.",
-    "S24": "Slower C1 world-dust tail from572 plus object-space directional tire bump. Original geometry, wheel support, pose and temporal paths preserved. Door/front-shell mismatch remains open.",
+    "S09_S10_S11": "Reduce mineral and primer chroma at unchanged linear luminance; masks, red substrate, geometry, BRDF and prior accepted motion unchanged.",
+    "S11_S12": "Redistribute existing90W floor-return proxy as72W down/18W up; world-fixed, no camera/exposure change. Native arch readability remains unverified.",
+    "previous_run": 49319319133,
+    "previous_run_policy": "AC continues independently; no cancellation or replacement.",
+    "cash_candidate": "Restored S24 prop helper and shared actor placement are present in source but not exercised in this maintenance-only request.",
     "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
     "motion_pass": false
-  },
-  "character_method_diagnostic_frames": [
-    116,
-    622
-  ]
+  }
 }

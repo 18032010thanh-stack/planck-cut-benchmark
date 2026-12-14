@@ -1,0 +1,20 @@
+diff --git a/car_references/video01/environment.py b/car_references/video01/environment.py
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -114,3 +114,4 @@
+     'environment_status',
+     'garage_emitter_contribution_json',
++    'r15_garage_floor_return_json',
+     'golden_camera_sky_diagnostics_json',
+@@ -953,3 +954,5 @@
+             from .dirty_kidney_winding_refinement import refine_dirty_kidney_winding
+             receipt['dirty_kidney_winding_refinement']=refine_dirty_kidney_winding(vehicle)
++            from .maintenance_surface_readability_r15 import refine_dirty_mineral_pigments
++            receipt['dirty_mineral_pigments_r15']=refine_dirty_mineral_pigments(vehicle)
+     if shot==1 and vehicle:
+@@ -1010,3 +1013,5 @@
+         from .garage_emitter_reconciliation import reconcile_garage_emitters
+         receipt['garage_emitter_contribution']=reconcile_garage_emitters(frame,shot)
++        from .maintenance_surface_readability_r15 import redistribute_garage_floor_return
++        receipt['garage_floor_return_r15']=redistribute_garage_floor_return(frame,shot)
+     if shot==13:

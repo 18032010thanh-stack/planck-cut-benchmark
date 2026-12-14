@@ -114,6 +114,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'day_light_refinement_json',
     'environment_status',
     'garage_emitter_contribution_json',
+    'r15_garage_floor_return_json',
     'golden_camera_sky_diagnostics_json',
     'interaction_manifest',
     'interaction_registry_manifest',
@@ -952,6 +953,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['dirty_state_material_refinement']=refine_dirty_state_materials(vehicle)
             from .dirty_kidney_winding_refinement import refine_dirty_kidney_winding
             receipt['dirty_kidney_winding_refinement']=refine_dirty_kidney_winding(vehicle)
+            from .maintenance_surface_readability_r15 import refine_dirty_mineral_pigments
+            receipt['dirty_mineral_pigments_r15']=refine_dirty_mineral_pigments(vehicle)
     if shot==1 and vehicle:
         from .opening_tracking_motion import apply_opening_wheel_motion
         receipt['opening_tracking_motion']=apply_opening_wheel_motion(vehicle,frame)
@@ -1009,6 +1012,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot in {11,12}:
         from .garage_emitter_reconciliation import reconcile_garage_emitters
         receipt['garage_emitter_contribution']=reconcile_garage_emitters(frame,shot)
+        from .maintenance_surface_readability_r15 import redistribute_garage_floor_return
+        receipt['garage_floor_return_r15']=redistribute_garage_floor_return(frame,shot)
     if shot==13:
         from .bridge_lighting_refinement import refine_bridge_lighting
         receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
@@ -1273,6 +1278,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         extras['seller_cash']=held_cash['anchors']['seller_cash_grip_left']
         receipt['seller_cash_bundle']=held_cash['diagnostics']
         receipt['pending_quality_items'].append('seller_cash_bundle_pose_and_future_grip_qa')
+    elif shot==24:
+        from .reaction_cash_r15 import build_reaction_cash
+        held_cash=build_reaction_cash(frame,scene)
+        extras.update(held_cash['anchors'])
+        extras['seller_cash']=held_cash['anchors']['seller_cash_grip_left']
+        receipt['seller_cash_bundle']=held_cash['diagnostics']
+        receipt['pending_quality_items'].append('s24_retained_cash_shared_actor_scale_and_finger_contact_qa')
 
     phone_info=None
     if shot==7:

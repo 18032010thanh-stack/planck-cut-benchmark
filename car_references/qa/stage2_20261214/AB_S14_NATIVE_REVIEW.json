@@ -1,0 +1,52 @@
+{
+  "schema": "V01_AB_S14_NATIVE_CANARY_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "run_id": "49315857121",
+  "frames": [
+    270,
+    273
+  ],
+  "scope": "Two returned native stills compared directly with original source video at 11.25 s and 11.375 s. Actors intentionally excluded from the environment grade.",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "native_png_sha256": {
+    "270": "0dcd8ee14935938c5e3b5a025a5952a437c44d7dccef75602ec094e4423eb050",
+    "273": "1cc1a8b3c84807e386b9f86d38d2ec3506bb736d4e7d2a80eb9298525895f822"
+  },
+  "primary_visual_evidence": {
+    "source": "Video Understanding get_metadata then video_view of original VIDEO_01_REFERENCE.mp4",
+    "source_timestamps_seconds": [
+      11.25,
+      11.375
+    ],
+    "source_fps": 24,
+    "native": "Actual downloaded native PNG pair AB_270_273_NATIVE.jpg",
+    "media_error": false,
+    "audio_requested": false,
+    "original_pixels_in_repo": false
+  },
+  "transform_repair": {
+    "grade": "PASS_NATIVE_SCOPE",
+    "revision": "V01_R14_S14_METRIC_CAMERA_STATIC_CONTEXT_R02",
+    "helper_sha256": "afe5d1f603814bf7c1eaa6278555f70a2f2ec23989ac26e7aa6e6b0237d3f18f",
+    "maximum_native_matrix_error": 0.0000152587890625,
+    "unchanged_limit": 0.0002,
+    "new_empty_parents": 28,
+    "new_meshes_materials_images_lights": 0,
+    "source_mesh_uv_material_slots_and_lamp_power_preserved": true,
+    "visible_result": "No exploded or sheared context is apparent. The registration can now produce actual frames."
+  },
+  "visual_grade": "FAIL",
+  "motion_grade": "NOT_ESTABLISHED_BY_TWO_STILLS",
+  "observations": [
+    "Main roof, title, headlamp band and high-rise top have broadly similar frame placement.",
+    "The native high-rise reads as a flat box with scattered lit windows; the source has stepped volumes, depth and brighter lower facade structure.",
+    "The native neon street has sparse separated blocks and an empty gap behind the car; source architecture, signs and palms form a denser receding street.",
+    "Foreground palm coverage and skyline silhouettes differ; native sky lacks the source's finer cloud structure.",
+    "Hood reflections, central badge and front lamp-ring appearance remain simplified. Reflection/context quality is not certified by transform parity.",
+    "Actor absence is intentional and is not a visual defect in this grade."
+  ],
+  "next_gate": "Retain the transform repair. Fix selected environment/optical differences separately, then inspect F276 and a continuous S14 clip. No motion or final acceptance follows from these two canaries.",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "full_video_qa_rounds_completed": 0
+}

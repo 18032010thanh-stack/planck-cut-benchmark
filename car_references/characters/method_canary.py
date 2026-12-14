@@ -16,6 +16,7 @@ from .native_candidate import (
     LAYER_DEPTH_M, _world_canvas, build_candidate, export_landmarks,
     move_group_to_camera_depth,
 )
+from .s24_editorial_placement_r01 import placement_at, receipt_at
 
 ALLOWED_FRAMES = {116, 622}
 
@@ -124,7 +125,36 @@ def apply_method_canary(scene, result, frame):
         pose_id = "owner_s24_front_deadpan"
         stand = _anchor(scene, "seller_reaction_stand")
         drawing, receipt = build_candidate(scene, frame, pose_id,
-                                           _depth(scene, stand.matrix_world.translation), diagnostic=True)
+                                           _depth(scene, stand.matrix_world.translation), diagnostic=True,
+                                           placement=placement_at(frame))
+        cash_grips = [obj for obj in scene.objects
+                      if obj.get("interaction_id") == "seller_cash_grip_left"
+                      or obj.get("object_id") == "seller_cash_grip_left"]
+        cash_contact = {"status": "NATIVE_CASH_ANCHOR_MISSING", "contact_pass": False}
+        if len(cash_grips) == 1:
+            from bpy_extras.object_utils import world_to_camera_view
+            cash_point = cash_grips[0].matrix_world.translation
+            hand_point = Vector(receipt["landmarks"]["cash_pinch"]["world_m"])
+            cash_uv = world_to_camera_view(scene, scene.camera, cash_point)
+            hand_uv = receipt["landmarks"]["cash_pinch"]["image_uv_top_left"]
+            cash_image_uv = [cash_uv.x, 1.0 - cash_uv.y]
+            projection_delta = [(cash_image_uv[0] - hand_uv[0]) * 540.0,
+                                (cash_image_uv[1] - hand_uv[1]) * 960.0]
+            cash_contact = {
+                "status": "MEASURED_NATIVE_PROP_ANCHOR_TO_AUTHORED_HAND",
+                "cash_anchor": cash_grips[0].name,
+                "cash_anchor_world_m": list(cash_point),
+                "authored_hand_world_m": list(hand_point),
+                "cash_image_uv_top_left": cash_image_uv,
+                "hand_image_uv_top_left": hand_uv,
+                "projection_delta_canvas": projection_delta,
+                "projection_error_canvas": math.hypot(*projection_delta),
+                "cash_behind_hand_camera_depth_m": _depth(scene, cash_point) - _depth(scene, hand_point),
+                "point_separation_world_m": (cash_point - hand_point).length,
+                "surface_triangle_verified": False,
+                "contact_pass": False,
+                "whole_hand_collision_pass": False,
+            }
         receipt["editorial_staging"] = {
             "source_frame": 622, "whole_pose_placement": "CANONICAL_SOURCE_ARTWORK_NO_INVENTED_RECOIL",
             "actor_depth_anchor": stand.name, "feet_visible": False,
@@ -132,7 +162,9 @@ def apply_method_canary(scene, result, frame):
             "cash_grip_canvas_540x960": [145, 814],
             "cash_grip_uv_top_left": [145 / 540.0, 814 / 960.0],
             "cash_persistence_required": True,
-            "cash_native_present": any(obj.get("object_id") == "seller_cash_grip_left" for obj in scene.objects),
+            "shared_source_track": receipt_at(frame),
+            "cash_native_present": len(cash_grips) == 1,
+            "cash_contact_candidate": cash_contact,
         }
     bpy.context.view_layer.update()
     camera_after = {"matrix": _matrix(scene.camera), "lens": scene.camera.data.lens,

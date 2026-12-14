@@ -1,0 +1,323 @@
+{
+  "schema": "CAR_V01_FACE_EXPOSURE_SUPPLEMENT_R01",
+  "status": "SOURCE_RESEARCH_NOT_NATIVE_ANIMATION_ACCEPTANCE",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frame_basis": "ZERO_BASED_INCLUSIVE",
+  "fps": 24,
+  "source_resolution": [
+    1080,
+    1920
+  ],
+  "scope": "Facial exposure states only; full body, motion continuity, phonemes and audio are not validated by these crops.",
+  "method": "Manual visual reading of every source frame in specified crops; no generated image, automatic contour extraction or image texture is used for production.",
+  "shots": [
+    {
+      "shot": "V01_S01",
+      "actor": "owner",
+      "frames_inspected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "crop_box_source_pixels": [
+        580,
+        760,
+        880,
+        1020
+      ],
+      "view": "left_profile",
+      "events": [
+        {
+          "frame_start": 0,
+          "frame_end_inclusive": 0,
+          "part": "mouth",
+          "state_family": "small open mouth with visible small light interior",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 1,
+          "frame_end_inclusive": 9,
+          "part": "mouth",
+          "state_family": "open speech mouth with upper tooth band",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false,
+          "limit": "The opening varies; this is one semantic family, not proof that all9 frames use the exact same contour."
+        },
+        {
+          "frame_start": 10,
+          "frame_end_inclusive": 13,
+          "part": "mouth",
+          "state_family": "narrower toothy grin",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 14,
+          "frame_end_inclusive": 14,
+          "part": "mouth",
+          "state_family": "closed line smile",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 0,
+          "frame_end_inclusive": 0,
+          "part": "eyes",
+          "state_family": "weighted open lid",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 1,
+          "frame_end_inclusive": 2,
+          "part": "eyes",
+          "state_family": "closed blink arc",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 3,
+          "frame_end_inclusive": 14,
+          "part": "eyes",
+          "state_family": "weighted open lid",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        }
+      ],
+      "production_implication": "Mouth and blink exposures are independent. Preserve profile head/ear/hair coherence while cabin camera/vehicle move."
+    },
+    {
+      "shot": "V01_S04",
+      "actor": "owner",
+      "frames_inspected": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "crop_box_source_pixels": [
+        330,
+        430,
+        720,
+        1040
+      ],
+      "view": "front_mild_threequarter_with_head_tilt",
+      "events": [
+        {
+          "frame_start": 70,
+          "frame_end_inclusive": 80,
+          "part": "eyes",
+          "state_family": "weighted open lids",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 81,
+          "frame_end_inclusive": 88,
+          "part": "eyes",
+          "state_family": "lowered closed or narrow arcs during head-down pose",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 89,
+          "frame_end_inclusive": 94,
+          "part": "eyes",
+          "state_family": "weighted open lids",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 70,
+          "frame_end_inclusive": 84,
+          "part": "mouth",
+          "state_family": "toothy grin family",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false,
+          "limit": "Subtle contour changes are not yet separately classified; do not freeze a single grin solely from this family label."
+        },
+        {
+          "frame_start": 85,
+          "frame_end_inclusive": 86,
+          "part": "mouth",
+          "state_family": "narrow open speech mouth with dark lower interior",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 87,
+          "frame_end_inclusive": 90,
+          "part": "mouth",
+          "state_family": "toothy grin",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 91,
+          "frame_end_inclusive": 92,
+          "part": "mouth",
+          "state_family": "closed short line smile",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 93,
+          "frame_end_inclusive": 94,
+          "part": "mouth",
+          "state_family": "toothy grin",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        }
+      ],
+      "correction_to_sampled_exposure": "All-frame crop shows the closed/narrow eye family begins atF81, earlier than the approximateF82 sampled event in the original R01 sheet.",
+      "production_implication": "Head orientation changes with brows, eyes and mouth together. Do not use a generic blink timer or morph pupils separately."
+    },
+    {
+      "shot": "V01_S06",
+      "actor": "owner",
+      "frames_inspected": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "crop_box_source_pixels": [
+        345,
+        540,
+        880,
+        1225
+      ],
+      "view": "mild_threequarter_down",
+      "events": [
+        {
+          "frame_start": 108,
+          "frame_end_inclusive": 124,
+          "part": "whole face",
+          "state_family": "held worried brow, weighted dark eyes and closed downturned mouth",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        }
+      ],
+      "production_implication": "No observed blink, mouth opening or emotional state change across these17 source frames. Reuse the reviewed face geometry under measured placement; native canaryF116 alone does not establish the entire shot."
+    },
+    {
+      "shot": "V01_S21",
+      "actor": "buyer",
+      "frames_inspected": [
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474
+      ],
+      "crop_box_source_pixels": [
+        0,
+        610,
+        450,
+        1350
+      ],
+      "view": "right_profile_threequarter_close_head_tilt",
+      "events": [
+        {
+          "frame_start": 456,
+          "frame_end_inclusive": 459,
+          "part": "mouth",
+          "state_family": "small open wedge with white tooth accent",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 460,
+          "frame_end_inclusive": 464,
+          "part": "mouth",
+          "state_family": "wide open toothy mouth",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 465,
+          "frame_end_inclusive": 474,
+          "part": "mouth",
+          "state_family": "closed upturned smile",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false
+        },
+        {
+          "frame_start": 456,
+          "frame_end_inclusive": 474,
+          "part": "eyes/brows/glasses",
+          "state_family": "stable heavy dark eye region and glasses with head tilt",
+          "observation": "EVERY_LISTED_FRAME_VISUALLY_INSPECTED_IN_SOURCE_FACE_CROP",
+          "native_pass": false,
+          "limit": "No pupil-based gaze change or blink is established from the source crop; eyewear partially overlaps the eye region."
+        }
+      ],
+      "production_implication": "Only mouth needs these expression changes; keep distinct buyer skull, glasses, goatee, cap and coherent head tilt. No lip-sync claim without audio/phoneme review."
+    }
+  ],
+  "native_review_rounds_complete": 0,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "audio_phoneme_pass": false
+}

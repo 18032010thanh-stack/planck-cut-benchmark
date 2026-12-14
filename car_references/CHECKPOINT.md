@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AC current production checkpoint
+# CAR REFERENCES — R14AD current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -15,6 +15,10 @@ AB run49315857121, commit a3f644309692ffa7869035b282eb9610b741844b, completed bo
 M188–246 is fully recovered:59 native frames and17 receipts were hash/CRC checked and assembled at24fps with exact source timing. All59 frames were visually inspected. Motion continuity and the three intended black dips pass within this scope; all four pictured shots still fail visual matching, especially dirty orange paint, arch detail and lighting. See `qa/stage2_20261214/M_MOTION_REVIEW.json`.
 
 AC requests ten native canaries in five bounded jobs: method-only116/622, reflected daylight166/181, porous clouds300/309/316, and dust/tire576/592/606. Method frames are excluded from production assemblers. The two actor drawings are manually authored vector artwork, with native geometry/contact witnesses; no source raster is embedded. The exposure sheet covers all623 frames, including15 deliberate black frames. Accepted actor frames remain0. The S24 cash grip and overall debris path remain unresolved. See `characters/README.md` and `qa/stage2_20261214/R14AC_SCOPE.json`.
+
+AD requests195/210/225/235/241 in two Ubuntu24.04 jobs to check six neutral mineral pigments and a fixed redistribution of the existing90W garage return. It preserves M's verified timing. AC run49319319133 continues independently: at the last successful read166/181 and576/592/606 were rendering; the two character jobs and cloud job were queued. AD never cancels AC.
+
+The S24 cash helper now reuses the existing verified USD100 bundle and follows the measured actor placement, including independent source holdouts540/580/606. It is not exercised by AD; native paper/hand/contact acceptance remains open. Source flash560 prevents direct measurement there, so its actor scale is explicitly interpolated. See `characters/S24_EDITORIAL_SOURCE_VALIDATION_R01.json` and `qa/stage2_20261214/S24_CASH_CANDIDATE.json`.
 
 Complete current-video QA rounds remain0. V02 production has not started. The numbered revision sections below are historical records; their old pending states do not override this current section.
 
