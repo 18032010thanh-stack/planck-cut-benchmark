@@ -1,0 +1,662 @@
+{
+  "schema": "AO_ORDINARY_147_NATIVE_CONTINUOUS_BUDGET_AND_GATES_R01",
+  "status": "FROZEN_INACTIVE_READY_FOR_ROOT_PUBLISH_AFTER_AN_NOT_DISPATCHED",
+  "request_file": "car_references/qa/continuous_scopes_20261214/V01_CONTINUOUS_335_382_401_499_INACTIVE_REQUEST.json",
+  "request_sha256": "09e4435cb759adacb629230684a4cab9bf912e184289ac7ce0713c9cc7d6a670",
+  "workflow_file": "car_references/qa/continuous_scopes_20261214/AO_DIRECT_WORKFLOW_INACTIVE.yml",
+  "workflow_sha256": "5dffabee9856f175ef9f4fb88272f9fd3b7573bd1e80360f331229171c606794",
+  "patch_file": "car_references/qa/continuous_scopes_20261214/AO_DIRECT_PUBLISH_FROM_PREPARATION_BASE.patch",
+  "patch_sha256": "c7e07912e63d544759f6a7acece65ef40899038dc90c6cacdd87941c04cf3113",
+  "publish": {
+    "target_request": "car_references/direct_render_request.json",
+    "target_workflow": ".github/workflows/car-references-direct.yml",
+    "preparation_base_sha256": {
+      "car_references/direct_render_request.json": "63385d69995dcd80bf89f3726c63b77dd8069cd267c84e181e923037e9682096",
+      ".github/workflows/car-references-direct.yml": "c608c0ac6e5d9e36a9c3b6837355dd4a1fd7de5ed3831153125626b3e6e41b01"
+    },
+    "instructions": "After AN publish, replace both target files with exact inactive request/workflow bytes or regenerate the workflow from that request with generate_direct_workflow.py. Review patch is against recorded preparation base; never blindly apply across AN. If normal template changes regenerate and recheck request digest and both matrix copies.",
+    "normal_template_sha256": "b3ac2525c9dd6b9bb1249ce848f8313fce535380b8265d01c5e14b03f8132bfe",
+    "live_files_modified": false,
+    "dispatch_performed": false,
+    "review_patch_context": "Zero-context diff against recorded AN bytes, reverse-apply checked against AO working files. Exact candidate copy/regeneration remains preferred; manual patch use requires --unidiff-zero."
+  },
+  "coverage": {
+    "ranges_inclusive": [
+      [
+        335,
+        382
+      ],
+      [
+        401,
+        499
+      ]
+    ],
+    "frames": 147,
+    "jobs": 21,
+    "unique_complete_coverage": true,
+    "excluded_currency_range_inclusive": [
+      383,
+      400
+    ],
+    "excluded_currency_frames": 18,
+    "AK_partial_does_not_accept_full_currency": true,
+    "AF_AL_AM_covered_scopes_not_repeated": true
+  },
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "threads": 4,
+    "fps": 24,
+    "stage": "env_motion",
+    "save_blend": true,
+    "actors": false,
+    "diagnostics": false,
+    "runner_host": "ubuntu-24.04",
+    "max_parallel_choice": 6,
+    "account_quota_claimed": false
+  },
+  "budget": {
+    "target_work_minutes": [
+      10,
+      15
+    ],
+    "nominal_work_is_model_not_ETA": true,
+    "minimum_non_frame_timeout_headroom_seconds": 600,
+    "total_frame_reservations_seconds": 35240,
+    "total_job_timeouts_minutes": 825,
+    "startup_capture_snapshot_reopen_finishing_upload_and_logs_preserved": true,
+    "pins_runtime_proofs_asset_cache_and_soft_deadline_unchanged": true,
+    "current_no_FX_S18_and_clear_S19_totals_unmeasured": true,
+    "no_local_Blender_no_timing_only_job": true
+  },
+  "chunk_models": [
+    {
+      "range_inclusive": [
+        335,
+        346
+      ],
+      "frames": 12,
+      "phase": "lookout_return",
+      "timeout_minutes": 50,
+      "frame_reservation_sum_seconds": 2160,
+      "non_frame_timeout_headroom_seconds": 840,
+      "nominal_work_minutes_model_not_ETA": 12.2894,
+      "timing_class": "HISTORICAL_SAME_PROFILE"
+    },
+    {
+      "range_inclusive": [
+        347,
+        357
+      ],
+      "frames": 11,
+      "phase": "lookout_return",
+      "timeout_minutes": 45,
+      "frame_reservation_sum_seconds": 2100,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 11.265283,
+      "timing_class": "HISTORICAL_SAME_PROFILE"
+    },
+    {
+      "range_inclusive": [
+        358,
+        370
+      ],
+      "frames": 13,
+      "phase": "capture_before_currency",
+      "timeout_minutes": 50,
+      "frame_reservation_sum_seconds": 2340,
+      "non_frame_timeout_headroom_seconds": 660,
+      "nominal_work_minutes_model_not_ETA": 13.0,
+      "timing_class": "HISTORICAL_BASELINE_CURRENT_RECIPE_UNMEASURED"
+    },
+    {
+      "range_inclusive": [
+        371,
+        382
+      ],
+      "frames": 12,
+      "phase": "capture_before_currency",
+      "timeout_minutes": 50,
+      "frame_reservation_sum_seconds": 2160,
+      "non_frame_timeout_headroom_seconds": 840,
+      "nominal_work_minutes_model_not_ETA": 12.0,
+      "timing_class": "HISTORICAL_BASELINE_CURRENT_RECIPE_UNMEASURED"
+    },
+    {
+      "range_inclusive": [
+        401,
+        407
+      ],
+      "frames": 7,
+      "phase": "city_clear",
+      "timeout_minutes": 40,
+      "frame_reservation_sum_seconds": 1680,
+      "non_frame_timeout_headroom_seconds": 720,
+      "nominal_work_minutes_model_not_ETA": 14.831183,
+      "timing_class": "CURRENT_NEARBY_SAME_WORLD_FX_INCLUSIVE_PROXY_NOT_MEASURED_CLEAR_FRAME"
+    },
+    {
+      "range_inclusive": [
+        408,
+        412
+      ],
+      "frames": 5,
+      "phase": "city_clear",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1200,
+      "non_frame_timeout_headroom_seconds": 900,
+      "nominal_work_minutes_model_not_ETA": 10.745372,
+      "timing_class": "CURRENT_NEARBY_SAME_WORLD_FX_INCLUSIVE_PROXY_NOT_MEASURED_CLEAR_FRAME"
+    },
+    {
+      "range_inclusive": [
+        413,
+        417
+      ],
+      "frames": 5,
+      "phase": "city_clear",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1200,
+      "non_frame_timeout_headroom_seconds": 900,
+      "nominal_work_minutes_model_not_ETA": 10.745372,
+      "timing_class": "CURRENT_NEARBY_SAME_WORLD_FX_INCLUSIVE_PROXY_NOT_MEASURED_CLEAR_FRAME"
+    },
+    {
+      "range_inclusive": [
+        418,
+        422
+      ],
+      "frames": 5,
+      "phase": "city_clear",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1200,
+      "non_frame_timeout_headroom_seconds": 900,
+      "nominal_work_minutes_model_not_ETA": 10.745372,
+      "timing_class": "CURRENT_NEARBY_SAME_WORLD_FX_INCLUSIVE_PROXY_NOT_MEASURED_CLEAR_FRAME"
+    },
+    {
+      "range_inclusive": [
+        423,
+        428
+      ],
+      "frames": 6,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 40,
+      "frame_reservation_sum_seconds": 1800,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 14.5762,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        429,
+        434
+      ],
+      "frames": 6,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 40,
+      "frame_reservation_sum_seconds": 1800,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 14.5762,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        435,
+        440
+      ],
+      "frames": 6,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 40,
+      "frame_reservation_sum_seconds": 1800,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 14.5762,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        441,
+        445
+      ],
+      "frames": 5,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.146833,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        446,
+        450
+      ],
+      "frames": 5,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.146833,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        451,
+        455
+      ],
+      "frames": 5,
+      "phase": "exterior_dialogue",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.146833,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        456,
+        465
+      ],
+      "frames": 10,
+      "phase": "interior_boast",
+      "timeout_minutes": 45,
+      "frame_reservation_sum_seconds": 2000,
+      "non_frame_timeout_headroom_seconds": 700,
+      "nominal_work_minutes_model_not_ETA": 14.910167,
+      "timing_class": "HISTORICAL_SAME_PROFILE"
+    },
+    {
+      "range_inclusive": [
+        466,
+        474
+      ],
+      "frames": 9,
+      "phase": "interior_boast",
+      "timeout_minutes": 40,
+      "frame_reservation_sum_seconds": 1800,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 13.41915,
+      "timing_class": "HISTORICAL_SAME_PROFILE"
+    },
+    {
+      "range_inclusive": [
+        475,
+        479
+      ],
+      "frames": 5,
+      "phase": "window_exit",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.30975,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        480,
+        484
+      ],
+      "frames": 5,
+      "phase": "window_exit",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.30975,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        485,
+        489
+      ],
+      "frames": 5,
+      "phase": "window_exit",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.30975,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        490,
+        494
+      ],
+      "frames": 5,
+      "phase": "window_exit",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.30975,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    },
+    {
+      "range_inclusive": [
+        495,
+        499
+      ],
+      "frames": 5,
+      "phase": "window_exit",
+      "timeout_minutes": 35,
+      "frame_reservation_sum_seconds": 1500,
+      "non_frame_timeout_headroom_seconds": 600,
+      "nominal_work_minutes_model_not_ETA": 12.30975,
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL"
+    }
+  ],
+  "phase_models": {
+    "lookout_return": {
+      "timing_class": "HISTORICAL_SAME_PROFILE",
+      "observed_total_seconds": [
+        61.447
+      ],
+      "basis": "Native347 retained total; later356/357 phone-entry auxiliary cost has not been timed at current recipe",
+      "nominal_s_per_real_frame": 61.447,
+      "uncertainty": "Current timing must be read from the first real contiguous chunk, not inferred from lower-resolution clips."
+    },
+    "capture_before_currency": {
+      "timing_class": "HISTORICAL_BASELINE_CURRENT_RECIPE_UNMEASURED",
+      "observed_total_seconds": [
+        35.936
+      ],
+      "basis": "Legacy382 physical-phone total. Current T387 adds currency/white capture and cannot be used as a no-FX measurement.",
+      "nominal_s_per_real_frame": 60.0,
+      "uncertainty": "60s is an explicit planning assumption, not an observation; current no-currency phone capture total remains missing.180s/frame reservation protects the first continuous chunk."
+    },
+    "city_clear": {
+      "timing_class": "CURRENT_NEARBY_SAME_WORLD_FX_INCLUSIVE_PROXY_NOT_MEASURED_CLEAR_FRAME",
+      "observed_total_seconds": [
+        154.425,
+        124.857,
+        120.973,
+        121.893
+      ],
+      "basis": "Verified AK397\u2013400 complete native totals, including FX. Nearby same-world conservative proxy; no FX-only subtraction used to invent clear401 timing.",
+      "nominal_s_per_real_frame": 122.57433333333333,
+      "uncertainty": "Actual current401\u2013422 remains unmeasured. First continuous chunks supply complete build/capture/save/reopen/beauty/finishing timing. Inherited240-second reservations retained.",
+      "first_frame_extra_seconds": 31.850666666666683,
+      "current_native_provenance": {
+        "run_id": 49342818174,
+        "commit": "8b03bfea49f28573def9f9c2fa3b1eecf6f00aa7",
+        "archives": [
+          {
+            "id": 16786254327,
+            "name": "car-frames-49342818174-1-v01-001-000397-000400",
+            "digest": "sha256:3e4aa1f525bd9cf7c7cf253ef6529f863b0cb46d84e5247205acd21d7a26ce99",
+            "size_in_bytes": 4050280
+          },
+          {
+            "id": 16786114676,
+            "name": "car-receipts-49342818174-1-v01-001-000397-000400",
+            "digest": "sha256:fef62b226904342fb435368167506ad90e613d3868c0136abdb1f80faefc6ad5",
+            "size_in_bytes": 14256240
+          }
+        ],
+        "verified_receipts_sha256": "a66fe26a663af084fdcea4d9008252cdba50d18183396e7e28b67c26e90f7e2b",
+        "profile": [
+          720,
+          1280,
+          32,
+          4
+        ],
+        "fx_included": true
+      }
+    },
+    "exterior_dialogue": {
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL",
+      "observed_total_seconds": [
+        195.736
+      ],
+      "basis": "Native438 render100.762s+oldbuild94.974s; shared direct-city construction later measured33.143s at402,45s allowance retained",
+      "nominal_s_per_real_frame": 145.762,
+      "uncertainty": "Replacement of legacy build overhead by45s is an explicit cross-shot model, not measured current438."
+    },
+    "interior_boast": {
+      "timing_class": "HISTORICAL_SAME_PROFILE",
+      "observed_total_seconds": [
+        89.461
+      ],
+      "basis": "Native466 total already includes32.444s fixed overhead",
+      "nominal_s_per_real_frame": 89.461
+    },
+    "window_exit": {
+      "timing_class": "HISTORICAL_TOTAL_WITH_DECLARED_FIXED_BUILD_MODEL",
+      "observed_total_seconds": [
+        199.56
+      ],
+      "basis": "Native483 render102.717s+oldbuild96.843s; use45s common direct-city construction allowance",
+      "nominal_s_per_real_frame": 147.717,
+      "uncertainty": "147.717s is a planning model, not measured current483."
+    }
+  },
+  "recent_different_shot_analogues": [
+    {
+      "chunk": "F095_F107",
+      "run_id": 49329540064,
+      "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+      "receipt_sha256": "214405e1e6cdc16203b377d3fe2aed558d489e8a8bd097c01d9af163a34a7f23",
+      "first_frame_total_seconds": 106.122,
+      "later_mean_total_seconds": 56.76833333333333,
+      "use_limit": "Different shot/camera: architecture analogue only; not measured AO or visual acceptance."
+    },
+    {
+      "chunk": "F125_F133",
+      "run_id": 49329540064,
+      "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+      "receipt_sha256": "0f7a8c47916e661a63d823ebad31c7c3b72ee39355f08b863b58688ef193d097",
+      "first_frame_total_seconds": 97.905,
+      "later_mean_total_seconds": 49.4285,
+      "use_limit": "Different shot/camera: architecture analogue only; not measured AO or visual acceptance."
+    },
+    {
+      "chunk": "F134_F143",
+      "run_id": 49329540064,
+      "commit": "29f6435a464c969b4042f7630fb6db7248093f17",
+      "receipt_sha256": "8485799bcf552e3c208d6f485356ab9c141be6a094556d3b8958b93d073d4926",
+      "first_frame_total_seconds": 97.044,
+      "later_mean_total_seconds": 48.57533333333333,
+      "use_limit": "Different shot/camera: architecture analogue only; not measured AO or visual acceptance."
+    }
+  ],
+  "historical_provenance": {
+    "request_file": "car_references/qa/continuous_scopes_20261214/V01_CONTINUOUS_335_499_INACTIVE_REQUEST.json",
+    "request_sha256": "bdf972180f03a0bcfb9cb1c902bc0bb10f43371439a276d66a0f209e797a6dba",
+    "original165frame25job_file_preserved": true,
+    "original_budget_sha256": "2fbb968e291399523f22ae8a529a4b768f40f56485cb0b47ee064caf9d7ae695",
+    "native_timing_file": "car_references/qa/V01_FULL_ENV_MOTION_EXECUTION_BUDGET.json",
+    "native_timing_file_sha256": "6742b803c1f2c2571b9c058de3ccd6daafd3224e2f4deb41b89e70548bd6ad47",
+    "timings": [
+      {
+        "frame": 347,
+        "shot": "V01_S17",
+        "group": "v01_r04",
+        "run": 49133805885,
+        "attempt": 1,
+        "total": 61.447,
+        "render": 52.194,
+        "overhead": 9.253,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r04/receipts_9/frame_records.json",
+        "source": {
+          "plan_id": "2121962709e89b3f1a086637ecd8ebb4324d92f95ac91c54f704de4e76be865f",
+          "git_sha": "c5622a0fa78ade473f697b9baf5f7dd24d5ff054",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49133805885",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 382,
+        "shot": "V01_S18",
+        "group": "v01_r06_money_motion",
+        "run": 49140844298,
+        "attempt": 1,
+        "total": 35.936,
+        "render": 17.521,
+        "overhead": 18.415,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06_money_motion/receipts_0/frame_records.json",
+        "source": {
+          "plan_id": "39b272f1ba71afe94d2301f75494ec83005d1f7aa9b3a25c0dc87d7d19cba031",
+          "git_sha": "5acc037468141c48304367ee7d4a50d50cfe545a",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49140844298",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 402,
+        "shot": "V01_S19",
+        "group": "v01_r06d_recovery",
+        "run": 49151403564,
+        "attempt": 1,
+        "total": 90.05,
+        "render": 56.907,
+        "overhead": 33.143,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06d_recovery/receipts_16692077572/frame_records.json",
+        "source": {
+          "plan_id": "b8372b3931b0d41ebde31f0338b1f8d2a28eca4400a0404848dacff9a92540f0",
+          "git_sha": "7757f38eba92b1a630347ac69d67d968d616c9f5",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49151403564",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 410,
+        "shot": "V01_S19",
+        "group": "v01_r06b",
+        "run": 49143039566,
+        "attempt": 1,
+        "total": 86.957,
+        "render": 56.416,
+        "overhead": 30.541,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06b/receipts_16688859908/frame_records.json",
+        "source": {
+          "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+          "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49143039566",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 438,
+        "shot": "V01_S20",
+        "group": "v01_r06c_recovery",
+        "run": 49148254448,
+        "attempt": 1,
+        "total": 195.736,
+        "render": 100.762,
+        "overhead": 94.974,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+        "source": {
+          "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+          "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49148254448",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 466,
+        "shot": "V01_S21",
+        "group": "v01_r06b",
+        "run": 49143039566,
+        "attempt": 1,
+        "total": 89.461,
+        "render": 57.017,
+        "overhead": 32.444,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06b/receipts_16689830632/frame_records.json",
+        "source": {
+          "plan_id": "4fac67edd68a31e8f3ac99c25cc903f27cede73069f312e4c2bc79f6c6af87f4",
+          "git_sha": "ea5cc7c1586baa4715459dcd297b5446faf51124",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49143039566",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      },
+      {
+        "frame": 483,
+        "shot": "V01_S22",
+        "group": "v01_r06c_recovery",
+        "run": 49148254448,
+        "attempt": 1,
+        "total": 199.56,
+        "render": 102.717,
+        "overhead": 96.843,
+        "width": 720,
+        "height": 1280,
+        "samples": 32,
+        "receipt": "renders/v01_r06c_recovery/receipts_16691146778/frame_records.json",
+        "source": {
+          "plan_id": "b65c28779e0d6939408aabf8d150f930121536bbebafc38277b997dcdf334649",
+          "git_sha": "56e7c9543baf963e7cc35ccf628ad23ab07add82",
+          "builder_module": "car_references.video01.environment",
+          "run_id": "49148254448",
+          "run_attempt": "1",
+          "shot_override": null
+        }
+      }
+    ],
+    "limit": "Historical entries retain receipt provenance; archives not freshly reverified. Global older low-resolution proposal is not applied to these individual720x1280/32 measurements."
+  },
+  "admission": {
+    "audit_file": "car_references/qa/stage2_20261214/AO_S19_S22_BOUNDED_READONLY_AUDIT.json",
+    "audit_sha256": "42430ef1729b64c947656c57c0a0f493d89682861bf833a249c04f2eb508a748",
+    "decision": "NO_NEW_CONFIRMED_ENVIRONMENT_P1_BEFORE_COLLECTING_CONTINUOUS_EVIDENCE",
+    "currentness_limits": [
+      "No local native PNG401,420,466,475,499 located in this bounded audit.",
+      "Historical producer commits differ from current tree.",
+      "Native AK397\u2013400 cabin context only supports adjacent-shot sanity, not401\u2013499 projection equality."
+    ],
+    "new_environment_P1_confirmed_in_401_499": false,
+    "currency_P1_remains_open": true,
+    "current_motion_pass": false,
+    "complete_video_QA_rounds": 0,
+    "purpose": "Collect continuous native evidence; historical stills do not accept current sequence."
+  },
+  "mandatory_native_review": [
+    "335\u2013357 lookout stability and356/357 phone entrance;357\u2192358 cut; complete current phone capture timing.",
+    "358\u2013382 phone capture and camera continuity; this subset cannot prove382\u2192383 or400\u2192401 while currency is held.",
+    "Keep401/402 existing empty-FX and white-clear receipts; currency and SOLD absent from401. Do not remove native boundary capture guards.",
+    "401\u2013422 rigid cabin camera and gear/casing;422\u2192423,455\u2192456,474\u2192475 cuts.",
+    "423\u2013455 exterior,456\u2013474 cabin,475\u2013499 window/door/departure support and motion.",
+    "Review499\u2192500 against immutable AM evidence with both producer identities; mixed-plan clip is not one immutable render.",
+    "Actor anatomy/contact, final1080 and three complete-video QA rounds remain later gates."
+  ],
+  "pure_preflight": {
+    "full_planner_pass": true,
+    "assets": 37,
+    "matrix_jobs": 21,
+    "both_matrix_copies_equal": true,
+    "request_digest_bound": true,
+    "all_jobs_ordinary": true,
+    "pins_preserved_by_unchanged_template": true,
+    "dry_plan_id_not_for_publication": "ebaf66bef304f8557438a8967e9dc8912923db2c06ca9bbd0d4e011869f4a8c5",
+    "actual_plan_built_at_published_commit": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "AO_S19_S22_EXISTING_EVIDENCE_BOUNDARY_V1",
+  "scope": [
+    401,
+    499
+  ],
+  "native_images_available_current": [
+    "AK397",
+    "AK398",
+    "AK399",
+    "AK400"
+  ],
+  "no_new_download_or_render": true,
+  "actors_excluded_from_environment_score": true,
+  "decision": "NO_NEW_CONFIRMED_ENVIRONMENT_P1_BEFORE_COLLECTING_CONTINUOUS_EVIDENCE",
+  "full_video_QA_rounds": 0,
+  "not_acceptance": true,
+  "evidence": [
+    {
+      "file": "car_references/qa/cabin_r13/ACTUAL_F410_THREE_CANARY_FINDINGS.md",
+      "producer_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+      "frames": [
+        401,
+        410,
+        422
+      ],
+      "finding": "Rigid-camera gain and observed gear-top motion supported by actual stills. Exposed gear faceting/markings, overhead casing/pillar details and exterior wall detail remain P2 candidates. Actor-hidden wheel and seat not independently constrained. No global fill inference."
+    },
+    {
+      "file": "car_references/qa/r13_recovery/ACTUAL_I_SIX_HOLDOUT_REVIEW.json",
+      "producer_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "frames": [
+        466,
+        475
+      ],
+      "finding": "Historical open trim/facade/paint/detail differences. No evidenced major intersection or broken contact in those reports. Not a fresh visual review."
+    },
+    {
+      "file": "car_references/qa/departure_r13/ACTUAL_F492_F536_COMPLETE_S23_MOTION_REVIEW.json",
+      "producer_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+      "frames": [
+        492,
+        499
+      ],
+      "finding": "Old actual tail locally stable; rear-width/paint/background residual. Current launch, rolling/contact and cross-cut continuity unproven."
+    }
+  ],
+  "remaining_gate": "Actual source-fps401\u2013499 continuous review, especially all shot boundaries and S22 departure; inspect live currentness before accepting. Currency383\u2013400 remains separate P1. No final or actor gate cleared.",
+  "currentness_limits": [
+    "No local native PNG401,420,466,475,499 located in this bounded audit.",
+    "Historical producer commits differ from current tree.",
+    "Native AK397\u2013400 cabin context only supports adjacent-shot sanity, not401\u2013499 projection equality."
+  ]
+}

@@ -50,3 +50,32 @@ The native P1 review must close each admission gate before that request is
 dispatched. Motion and complete-video QA remain open after technical
 success. Final1080/actor chunk sizes need actual native timings from that
 profile; this report does not apply an unverified pixel-count multiplier.
+
+## AO ordinary subset after AN
+
+The original five requests above are historical planning records. AL
+dispatched144–187 and247–292; AM dispatched293–334 and500–533. Do not
+dispatch those scopes again from this folder.
+
+`V01_CONTINUOUS_335_382_401_499_INACTIVE_REQUEST.json` replaces the
+original165-frame request for the next ordinary batch:147 frames,21 jobs.
+All18 currency frames383–400 remain held while their separate P1 is open.
+The original25-job file remains intact. Allocation is23 lookout frames in
+12+11,25 phone frames in13+12,22 clear cabin frames in7+5+5+5,33 dialogue
+frames in6+6+6+5+5+5,19 interior frames in10+9,25 departure frames in5×5.
+
+`AO_ORDINARY_SUBSET_BUDGET_AND_GATES.json` binds request, workflow,
+historical timing provenance, current AK nearby timing and the bounded
+401–499 audit. AK397–400 complete totals include FX: a conservative same
+world proxy, not measured clear401. Seven frames model14.83 minutes and
+five10.75 minutes. Startup, capture, snapshot/reopen, receipts and logs
+remain reserved. No local Blender or timing-only job was used.
+
+`AO_DIRECT_WORKFLOW_INACTIVE.yml` has validated request digest and both
+matrix copies. The accompanying patch is against the recorded preparation
+base; after AN, use the exact target file contents or regenerate from the
+request. Never blindly apply a stale patch across AN. Live files were not
+modified during preparation. Admission permits collecting native continuous
+evidence, not visual/motion acceptance. Keep401/402 empty-FX/white-clear
+guards and review all shot boundaries including499→500 against AM. Held
+currency boundaries, actors, final1080 and complete-video QA remain open.

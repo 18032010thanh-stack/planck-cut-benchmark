@@ -1,0 +1,196 @@
+{
+  "schema": "AM_NATIVE_DEPENDENCY_TRANSPORT_TIMING_ACTUAL_V1",
+  "status": "OBSERVED_IMPROVEMENT_ON_REQUIRED_NATIVE_JOB_NOT_UNIVERSAL_SPEED_GUARANTEE",
+  "run_id": 49347843485,
+  "job_id": 151860541008,
+  "commit": "e9db4ef3ed724ab878b8779a93d599dc332d328d",
+  "public_job_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49347843485/job/151860541008",
+  "frames": [
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334
+  ],
+  "decoded_job_log_sha256": "9feda76067d62ebafb451e90adf1fa470278f8e7dd8821d6112d2bdde9047c17",
+  "verified_artifacts": [
+    {
+      "id": 16790822088,
+      "name": "car-frames-49347843485-1-v01-002-000321-000334",
+      "digest": "sha256:ae23753138a455038c6776be141b8212a91621c1da87c326a1305b7b16b68362",
+      "size_in_bytes": 10104359
+    },
+    {
+      "id": 16790127465,
+      "name": "car-receipts-49347843485-1-v01-002-000321-000334",
+      "digest": "sha256:8185b56e8bfeb6245a7a221053d2855cdb94b91d42b13110b7a1618095e5f745",
+      "size_in_bytes": 13923764
+    }
+  ],
+  "runtime_sha256": "d03e1b55a727050d81bb59b6c8aa978051111f4447cd04acdc912a8849025ef0",
+  "runtime_binding_sha256": "d9bc64baee7165efe731361ef5eac7e43e620b0d2f75f6cd3143387cba3a7cb5",
+  "plan_id": "07aeeee10a4052b00ba90817c736172789ad02ef77f7033a98b5337e4184abe2",
+  "setup_dependencies_source_sha256": "1d33558abd4cb2d504b41c35c3a6e68ce73b690ac6b315361977270791823c08",
+  "dependency_proof": {
+    "status": "UBUNTU_RENDER_DEPENDENCIES_VERIFIED",
+    "before": {
+      "ffmpeg": false,
+      "libEGL.so.1": false,
+      "libOpenGL.so.0": false,
+      "system_python3_pillow_webp": false
+    },
+    "after": {
+      "ffmpeg": true,
+      "libEGL.so.1": true,
+      "libOpenGL.so.0": true,
+      "system_python3_pillow_webp": true
+    },
+    "openvdb_required_for_selected_frames": false,
+    "asset_codecs_required": true,
+    "phase_seconds": {
+      "initial_probe": 0.008552,
+      "apt_update": 0.981635,
+      "apt_install": 12.893484,
+      "final_probe": 0.035653
+    },
+    "total_seconds": 13.92003
+  },
+  "apt_download": {
+    "bytes_MB_reported": 73.1,
+    "new_packages": 139,
+    "first_download_line": "2026-12-14T17:35:03.2578842Z Get:1 http://security.ubuntu.com/ubuntu noble-security/main amd64 libpango-1.0-0 amd64 1.52.1+ds-1ubuntu0.24.04.1 [232 kB]",
+    "download_summary_line": "2026-12-14T17:35:10.1265998Z Fetched 73.1 MB in 7s (10.4 MB/s)",
+    "timestamp_window_seconds": 6.868715,
+    "apt_reported_seconds": 7,
+    "apt_reported_MB_per_second": 10.4,
+    "warnings_errors_retries": []
+  },
+  "api_install_step_seconds": 14.0,
+  "comparison_with_AG309": {
+    "prior_report": "car_references/qa/stage2_20261214/AG309_APT_DOWNLOAD_AUDIT.json",
+    "prior_report_sha256": "579a26214691e6c4efc2f74a8b8d968314ffdad8546dcdbe9460b85d72110701",
+    "prior_step_seconds": 409,
+    "current_step_seconds": 14.0,
+    "observed_step_reduction_seconds": 395.0,
+    "observed_step_reduction_fraction": 0.9657701711491442,
+    "prior_download_window_seconds": 401.821245,
+    "current_download_window_seconds": 6.868715,
+    "same_actual_runtime_fields": {
+      "container_image": true,
+      "blender_archive_sha256": true,
+      "blender_binary_sha256": true,
+      "blender_version": true,
+      "dependencies": true,
+      "openvdb_required": true,
+      "package_versions": true
+    },
+    "same_dependency_selection": true,
+    "same_fetched73_1MB_and139packages": true,
+    "causal_limit": "Separate hosted jobs, not controlled same-runner experiment. Supports keeping bounded HTTP change; does not prove universal HTTPS cause or guaranteed future speed."
+  },
+  "preserved_checks": {
+    "official_archive_hosts": true,
+    "signed_by_and_apt_signature_hash_checks": true,
+    "base_image_and_Blender_version_binary_archive_pins_match_AG": true,
+    "all_dependency_probes_pass": true,
+    "runtime_bound_to_native_receipts": true,
+    "native_saved_scene_verification_preserved": true,
+    "no_timing_only_job": true,
+    "no_frozen_AL_workflow_change": true
+  },
+  "native_work": {
+    "wrapper_seconds": 549.903,
+    "visible_frames321_332": 12,
+    "black_dips333_334_excluded_from_cloud_steady": true,
+    "first_visible_total_seconds": 67.882,
+    "later_visible_total_mean_seconds": 42.30881818181818,
+    "later_visible_total_range_seconds": [
+      40.309,
+      45.732
+    ],
+    "frame_total_timings": [
+      {
+        "frame": 321,
+        "total": 67.882,
+        "render": 30.805
+      },
+      {
+        "frame": 322,
+        "total": 45.732,
+        "render": 33.041
+      },
+      {
+        "frame": 323,
+        "total": 43.237,
+        "render": 31.297
+      },
+      {
+        "frame": 324,
+        "total": 42.033,
+        "render": 30.28
+      },
+      {
+        "frame": 325,
+        "total": 42.577,
+        "render": 30.785
+      },
+      {
+        "frame": 326,
+        "total": 42.767,
+        "render": 31.003
+      },
+      {
+        "frame": 327,
+        "total": 42.085,
+        "render": 30.313
+      },
+      {
+        "frame": 328,
+        "total": 42.097,
+        "render": 30.402
+      },
+      {
+        "frame": 329,
+        "total": 40.309,
+        "render": 28.882
+      },
+      {
+        "frame": 330,
+        "total": 40.667,
+        "render": 29.241
+      },
+      {
+        "frame": 331,
+        "total": 41.403,
+        "render": 29.639
+      },
+      {
+        "frame": 332,
+        "total": 42.49,
+        "render": 29.215
+      },
+      {
+        "frame": 333,
+        "total": 6.712,
+        "render": 6.478
+      },
+      {
+        "frame": 334,
+        "total": 6.64,
+        "render": 6.416
+      }
+    ]
+  },
+  "next_action": "Keep existing pins and phase logs. No additional timing-only dispatch, no lowering native quality or reservations. Continue source/native motion review independently.",
+  "visual_pass": false,
+  "motion_pass": false
+}

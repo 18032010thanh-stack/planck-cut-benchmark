@@ -1,0 +1,687 @@
+diff --git a/.github/workflows/car-references-direct.yml b/.github/workflows/car-references-direct.yml
+index 2908d53..b38a49c 100644
+--- a/.github/workflows/car-references-direct.yml
++++ b/.github/workflows/car-references-direct.yml
+@@ -22,2 +22,2 @@ env:
+-  CAR_DIRECT_REQUEST_SHA256: '63385d69995dcd80bf89f3726c63b77dd8069cd267c84e181e923037e9682096'
+-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000534-000534","timeout_minutes":25,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000571-000576","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000587-000592","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000593-000598","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000606-000622","timeout_minutes":45,"runner_host":"ubuntu-24.04"}]}'
++  CAR_DIRECT_REQUEST_SHA256: '09e4435cb759adacb629230684a4cab9bf912e184289ac7ce0713c9cc7d6a670'
++  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000335-000346","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000347-000357","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000358-000370","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000371-000382","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000401-000407","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000408-000412","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000413-000417","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-007-000418-000422","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-008-000423-000428","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-009-000429-000434","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-010-000435-000440","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-011-000441-000445","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-012-000446-000450","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-013-000451-000455","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-014-000456-000465","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-015-000466-000474","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-016-000475-000479","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-017-000480-000484","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-018-000485-000489","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-019-000490-000494","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-020-000495-000499","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}'
+@@ -36,2 +36,2 @@ jobs:
+-      max-parallel: 5
+-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000534-000534","timeout_minutes":25,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000571-000576","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000587-000592","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000593-000598","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000606-000622","timeout_minutes":45,"runner_host":"ubuntu-24.04"}]}') }}
++      max-parallel: 6
++      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000335-000346","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-001-000347-000357","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000358-000370","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-003-000371-000382","timeout_minutes":50,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000401-000407","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-005-000408-000412","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-006-000413-000417","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-007-000418-000422","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-008-000423-000428","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-009-000429-000434","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-010-000435-000440","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-011-000441-000445","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-012-000446-000450","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-013-000451-000455","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-014-000456-000465","timeout_minutes":45,"runner_host":"ubuntu-24.04"},{"id":"v01-015-000466-000474","timeout_minutes":40,"runner_host":"ubuntu-24.04"},{"id":"v01-016-000475-000479","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-017-000480-000484","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-018-000485-000489","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-019-000490-000494","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-020-000495-000499","timeout_minutes":35,"runner_host":"ubuntu-24.04"}]}') }}
+diff --git a/car_references/direct_render_request.json b/car_references/direct_render_request.json
+index 80d6e3e..3481c9c 100644
+--- a/car_references/direct_render_request.json
++++ b/car_references/direct_render_request.json
+@@ -2 +2,151 @@
+-  "stage": "env_canary",
++  "request_id": "v01_ao_continuous_335_382_401_499_720p32_r01",
++  "stage": "env_motion",
++  "frames": [
++    335,
++    336,
++    337,
++    338,
++    339,
++    340,
++    341,
++    342,
++    343,
++    344,
++    345,
++    346,
++    347,
++    348,
++    349,
++    350,
++    351,
++    352,
++    353,
++    354,
++    355,
++    356,
++    357,
++    358,
++    359,
++    360,
++    361,
++    362,
++    363,
++    364,
++    365,
++    366,
++    367,
++    368,
++    369,
++    370,
++    371,
++    372,
++    373,
++    374,
++    375,
++    376,
++    377,
++    378,
++    379,
++    380,
++    381,
++    382,
++    401,
++    402,
++    403,
++    404,
++    405,
++    406,
++    407,
++    408,
++    409,
++    410,
++    411,
++    412,
++    413,
++    414,
++    415,
++    416,
++    417,
++    418,
++    419,
++    420,
++    421,
++    422,
++    423,
++    424,
++    425,
++    426,
++    427,
++    428,
++    429,
++    430,
++    431,
++    432,
++    433,
++    434,
++    435,
++    436,
++    437,
++    438,
++    439,
++    440,
++    441,
++    442,
++    443,
++    444,
++    445,
++    446,
++    447,
++    448,
++    449,
++    450,
++    451,
++    452,
++    453,
++    454,
++    455,
++    456,
++    457,
++    458,
++    459,
++    460,
++    461,
++    462,
++    463,
++    464,
++    465,
++    466,
++    467,
++    468,
++    469,
++    470,
++    471,
++    472,
++    473,
++    474,
++    475,
++    476,
++    477,
++    478,
++    479,
++    480,
++    481,
++    482,
++    483,
++    484,
++    485,
++    486,
++    487,
++    488,
++    489,
++    490,
++    491,
++    492,
++    493,
++    494,
++    495,
++    496,
++    497,
++    498,
++    499
++  ],
+@@ -8 +158 @@
+-  "max_parallel": 5,
++  "max_parallel": 6,
+@@ -10,28 +160,2 @@
+-  "chunk_size": 6,
+-  "render_timeout_minutes": 45,
+-  "asset_manifest": "car_references/assets/manifest.json",
+-  "direct_runner_hosts": [
+-    "ubuntu-24.04"
+-  ],
+-  "request_id": "v01_r18an_s24_fragments_metric_actor_crop",
+-  "frames": [
+-    534,
+-    571,
+-    573,
+-    576,
+-    587,
+-    588,
+-    589,
+-    590,
+-    591,
+-    592,
+-    593,
+-    594,
+-    595,
+-    596,
+-    597,
+-    598,
+-    606,
+-    614,
+-    622
+-  ],
++  "chunk_size": 13,
++  "render_timeout_minutes": 50,
+@@ -41 +165,73 @@
+-        534
++        335,
++        336,
++        337,
++        338,
++        339,
++        340,
++        341,
++        342,
++        343,
++        344,
++        345,
++        346
++      ],
++      "timeout_minutes": 50,
++      "frame_reservation_seconds": [
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180
++      ]
++    },
++    {
++      "frames": [
++        347,
++        348,
++        349,
++        350,
++        351,
++        352,
++        353,
++        354,
++        355,
++        356,
++        357
++      ],
++      "timeout_minutes": 45,
++      "frame_reservation_seconds": [
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        240,
++        240
++      ]
++    },
++    {
++      "frames": [
++        358,
++        359,
++        360,
++        361,
++        362,
++        363,
++        364,
++        365,
++        366,
++        367,
++        368,
++        369,
++        370
+@@ -43 +239 @@
+-      "timeout_minutes": 25,
++      "timeout_minutes": 50,
+@@ -45 +241,13 @@
+-        400
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180
+@@ -50,3 +258,74 @@
+-        571,
+-        573,
+-        576
++        371,
++        372,
++        373,
++        374,
++        375,
++        376,
++        377,
++        378,
++        379,
++        380,
++        381,
++        382
++      ],
++      "timeout_minutes": 50,
++      "frame_reservation_seconds": [
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180,
++        180
++      ]
++    },
++    {
++      "frames": [
++        401,
++        402,
++        403,
++        404,
++        405,
++        406,
++        407
++      ],
++      "timeout_minutes": 40,
++      "frame_reservation_seconds": [
++        240,
++        240,
++        240,
++        240,
++        240,
++        240,
++        240
++      ]
++    },
++    {
++      "frames": [
++        408,
++        409,
++        410,
++        411,
++        412
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        240,
++        240,
++        240,
++        240,
++        240
++      ]
++    },
++    {
++      "frames": [
++        413,
++        414,
++        415,
++        416,
++        417
+@@ -54,0 +334,35 @@
++      "frame_reservation_seconds": [
++        240,
++        240,
++        240,
++        240,
++        240
++      ]
++    },
++    {
++      "frames": [
++        418,
++        419,
++        420,
++        421,
++        422
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        240,
++        240,
++        240,
++        240,
++        240
++      ]
++    },
++    {
++      "frames": [
++        423,
++        424,
++        425,
++        426,
++        427,
++        428
++      ],
++      "timeout_minutes": 40,
+@@ -55,0 +370,3 @@
++        300,
++        300,
++        300,
+@@ -63,6 +380,6 @@
+-        587,
+-        588,
+-        589,
+-        590,
+-        591,
+-        592
++        429,
++        430,
++        431,
++        432,
++        433,
++        434
+@@ -70 +387 @@
+-      "timeout_minutes": 45,
++      "timeout_minutes": 40,
+@@ -82,6 +399,6 @@
+-        593,
+-        594,
+-        595,
+-        596,
+-        597,
+-        598
++        435,
++        436,
++        437,
++        438,
++        439,
++        440
+@@ -89 +406,36 @@
+-      "timeout_minutes": 45,
++      "timeout_minutes": 40,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        441,
++        442,
++        443,
++        444,
++        445
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        446,
++        447,
++        448,
++        449,
++        450
++      ],
++      "timeout_minutes": 35,
+@@ -91,0 +444,16 @@
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        451,
++        452,
++        453,
++        454,
++        455
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
+@@ -101,3 +469,10 @@
+-        606,
+-        614,
+-        622
++        456,
++        457,
++        458,
++        459,
++        460,
++        461,
++        462,
++        463,
++        464,
++        465
+@@ -107,3 +482,120 @@
+-        400,
+-        400,
+-        500
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200
++      ]
++    },
++    {
++      "frames": [
++        466,
++        467,
++        468,
++        469,
++        470,
++        471,
++        472,
++        473,
++        474
++      ],
++      "timeout_minutes": 40,
++      "frame_reservation_seconds": [
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200,
++        200
++      ]
++    },
++    {
++      "frames": [
++        475,
++        476,
++        477,
++        478,
++        479
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        480,
++        481,
++        482,
++        483,
++        484
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        485,
++        486,
++        487,
++        488,
++        489
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        490,
++        491,
++        492,
++        493,
++        494
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
++      ]
++    },
++    {
++      "frames": [
++        495,
++        496,
++        497,
++        498,
++        499
++      ],
++      "timeout_minutes": 35,
++      "frame_reservation_seconds": [
++        300,
++        300,
++        300,
++        300,
++        300
+@@ -112,0 +605,4 @@
++  "asset_manifest": "car_references/assets/manifest.json",
++  "direct_runner_hosts": [
++    "ubuntu-24.04"
++  ],
+@@ -114,11 +610,3 @@
+-    "purpose": "Native bounded diagnosis of simultaneous door fragments, existing corrected front-flight sequence, repaired R17 mesh preservation guard and S24 actor floor/crop interaction.",
+-    "door": [
+-      571,
+-      573,
+-      576
+-    ],
+-    "door_limits": "F573 partial lower-red contour residual and574 haze identity remain open; hidden actor occlusion must be reviewed. No metric mesh deformation.",
+-    "front_flight": "587--598 exact twelve-frame diagnostic; reuse W orientation, no new source geometry or pose fit; excludes failed599+ contact bridge.",
+-    "metric_camera": "606614622 diagnostic only. Original mesh/UV/material/authored transform exact guard retained; only derived matrix_local rounding allowed under independently checked world equations. Shared world context gate is still FAIL.",
+-    "method_actor": "534 opening crop and622 late crop; anatomy/eye/hand/pants and actual cash depth registration review. No whole-film actor activation.",
+-    "full_current_video_QA_rounds": 0,
++    "purpose": "Inactive AO ordinary environment continuity335–382 and401–499 after AN. Currency383–400 stays excluded while its separate P1 is open.",
++    "profile_status": "Native720x1280/32/4 CPU environment review; final1080 and actors remain separate.",
++    "complete_current_video_QA_rounds": 0,
+@@ -126,26 +614,2 @@
+-    "motion_pass": false,
+-    "production_accepted": false
+-  },
+-  "character_method_diagnostic_frames": [
+-    534,
+-    622
+-  ],
+-  "s24_front_flight_diagnostic_frames": [
+-    587,
+-    588,
+-    589,
+-    590,
+-    591,
+-    592,
+-    593,
+-    594,
+-    595,
+-    596,
+-    597,
+-    598
+-  ],
+-  "s24_metric_camera_diagnostic_frames": [
+-    606,
+-    614,
+-    622
+-  ]
++    "motion_pass": false
++  }
