@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import struct
 
@@ -33,6 +34,7 @@ SOURCE_POSITION_LIMIT_M = 1e-6
 # H36 native wheel receipts measured a maximum .007571627 vector error.
 NORMAL_VECTOR_LIMIT = .008
 OPPOSED_DOT_LIMIT = -.25
+INSTRUMENTATION_REVISION = 'V01_R12_DIRTY_KIDNEY_NORMAL_FAILURE_DIAGNOSTIC_R01'
 
 
 def _sha_points(points):
@@ -154,7 +156,182 @@ def _native_state(obj):
         'object_material_slots':tuple((slot.link,slot.material) for slot in obj.material_slots),
         'smooth':tuple(p.use_smooth for p in mesh.polygons),'has_custom_normals':bool(mesh.has_custom_normals),
         'transform':tuple(float(v) for row in obj.matrix_world for v in row),
-        'hide_flags':(obj.hide_render,obj.hide_viewport)}
+        'hide_flags':(obj.hide_render,obj.hide_viewport),
+        # Read-only failure evidence. None of these fields changes the repair
+        # algorithm or its original protected-attribute/normal thresholds.
+        'loop_indices_by_corner':{(p.index,mesh.loops[li].vertex_index):int(li)
+                                  for p in mesh.polygons for li in p.loop_indices},
+        'geometric_normals':tuple(tuple(p.normal) for p in mesh.polygons),
+        'polygon_areas':tuple(float(p.area) for p in mesh.polygons),
+        'edge_sharp_by_vertices':{tuple(sorted(e.vertices)):bool(e.use_edge_sharp)
+                                  for e in mesh.edges},
+        'normal_attributes':tuple((a.name,a.domain,a.data_type) for a in mesh.attributes
+                                  if 'normal' in a.name.lower() or 'sharp' in a.name.lower())}
+
+
+def _diagnostic_error_stats(values):
+    """Pure numeric summary; nonfinite values are counted, never zero-filled."""
+    rows=sorted(v for v in values if math.isfinite(v))
+    probabilities=(0.,.50,.90,.95,.99,.999,1.)
+    def quantile(p):
+        if not rows:return None
+        rank=p*(len(rows)-1);lo=int(math.floor(rank));hi=int(math.ceil(rank))
+        return rows[lo]+(rows[hi]-rows[lo])*(rank-lo)
+    return {'count':len(values),'finite_count':len(rows),
+            'nonfinite_count':len(values)-len(rows),
+            'above_unchanged_limit_count':sum(v>NORMAL_VECTOR_LIMIT for v in rows),
+            'quantile_probabilities':probabilities,
+            'quantiles':tuple(quantile(p) for p in probabilities),
+            'max':rows[-1] if rows else None}
+
+
+def _normal_inspection_snapshot(mesh):
+    """Read a stage that the caller has already updated; no RNA mutation."""
+    return {'normals':{(p.index,mesh.loops[li].vertex_index):tuple(mesh.corner_normals[li].vector)
+                       for p in mesh.polygons for li in p.loop_indices},
+        'loop_indices_by_corner':{(p.index,mesh.loops[li].vertex_index):int(li)
+                                  for p in mesh.polygons for li in p.loop_indices},
+        'geometric_normals':tuple(tuple(p.normal) for p in mesh.polygons),
+        'polygon_areas':tuple(float(p.area) for p in mesh.polygons),
+        'smooth':tuple(p.use_smooth for p in mesh.polygons),
+        'material_indices':tuple(p.material_index for p in mesh.polygons),
+        'edge_sharp_by_vertices':{tuple(sorted(e.vertices)):bool(e.use_edge_sharp) for e in mesh.edges},
+        'normal_attributes':tuple((a.name,a.domain,a.data_type) for a in mesh.attributes
+                                  if 'normal' in a.name.lower() or 'sharp' in a.name.lower())}
+
+
+def _normal_failure_payload(before,after,selected,raw_to_native,source,normal_error,material_names,after_bmesh):
+    """Pure correspondence evidence for a failed existing guard, not a repair."""
+    errors={key:math.dist(value,after['normals'][key]) for key,value in before['normals'].items()}
+    ordered=sorted(errors,key=lambda key:(not math.isfinite(errors[key]),
+                   errors[key] if math.isfinite(errors[key]) else 0.),reverse=True)
+    raw_by_native={}
+    for raw,native in enumerate(raw_to_native):raw_by_native.setdefault(native,[]).append(raw)
+    groups={name:[] for name in ('all','selected','unselected','smooth','flat',
+                                  'selected_smooth','selected_flat','unselected_smooth','unselected_flat')}
+    positive={raw_to_native[f] for bar in source['bars'] if bar['side']=='plus_x' for f in bar['faces']}
+    groups.update({name:[] for name in ('negative_kidney','positive_kidney','other_grille')})
+    exceeded=[];nonfinite=[]
+    for key,error in errors.items():
+        face,vertex=key;part='selected' if face in selected else 'unselected'
+        shading='smooth' if before['smooth'][face] else 'flat'
+        for name in ('all',part,shading,part+'_'+shading):groups[name].append(error)
+        role='negative_kidney' if face in selected else 'positive_kidney' if face in positive else 'other_grille'
+        groups[role].append(error)
+        if not math.isfinite(error):nonfinite.append([face,vertex])
+        elif error>NORMAL_VECTOR_LIMIT:exceeded.append([face,vertex,error])
+    top=[]
+    for face,vertex in ordered[:20]:
+        key=(face,vertex);old=before['normals'][key];new=after['normals'][key]
+        edges=[]
+        for a,b in zip(before['faces'][face],before['faces'][face][1:]+before['faces'][face][:1]):
+            edge=tuple(sorted((a,b)))
+            edges.append({'vertices':edge,'sharp_before':before['edge_sharp_by_vertices'].get(edge),
+                          'sharp_after_bmesh_before_setter':after_bmesh['edge_sharp_by_vertices'].get(edge),
+                          'sharp_after':after['edge_sharp_by_vertices'].get(edge)})
+        old_material=before['material_indices'][face];new_material=after['material_indices'][face]
+        middle=after_bmesh['normals'][key]
+        incident=sorted(k for k in before['normals'] if k[1]==vertex)
+        top.append({'native_polygon':face,'source_vertex':vertex,
+            'source_raw_face_ids':raw_by_native.get(face,[]),'selected_for_reverse':face in selected,
+            'component_role':'negative_kidney' if face in selected else 'positive_kidney' if face in positive else 'other_grille',
+            'vector_error':errors[key],'before_normal':old,'after_normal':new,
+            'after_bmesh_before_setter_normal':middle,
+            'before_to_bmesh_vector_error':math.dist(old,middle),
+            'bmesh_to_setter_vector_error':math.dist(middle,new),
+            'normal_dot_before_after':sum(a*b for a,b in zip(old,new)),
+            'length_before':math.sqrt(sum(v*v for v in old)),
+            'length_after':math.sqrt(sum(v*v for v in new)),
+            'original_source_authored_normal_local':source['normals'][vertex],
+            'position_before':before['positions'][vertex],'position_after':after['positions'][vertex],
+            'loop_index_before':before['loop_indices_by_corner'][key],
+            'loop_index_after_bmesh_before_setter':after_bmesh['loop_indices_by_corner'][key],
+            'loop_index_after':after['loop_indices_by_corner'][key],
+            'face_vertices_before':before['faces'][face],'face_vertices_after':after['faces'][face],
+            'geometric_normal_before':before['geometric_normals'][face],
+            'geometric_normal_after_bmesh_before_setter':after_bmesh['geometric_normals'][face],
+            'geometric_normal_after':after['geometric_normals'][face],
+            'face_area_before_m2':before['polygon_areas'][face],
+            'face_area_after_bmesh_before_setter_m2':after_bmesh['polygon_areas'][face],
+            'face_area_after_m2':after['polygon_areas'][face],
+            'smooth_before':before['smooth'][face],'smooth_after':after['smooth'][face],
+            'smooth_after_bmesh_before_setter':after_bmesh['smooth'][face],
+            'material_index_before':old_material,'material_index_after':new_material,
+            'material_index_after_bmesh_before_setter':after_bmesh['material_indices'][face],
+            'material_name_before':material_names[old_material],
+            'material_name_after':material_names[new_material],'face_edges':edges,
+            'incident_vertex_corners_not_assumed_single_smooth_fan':[
+                {'native_polygon':k[0],'selected':k[0] in selected,
+                 'smooth':before['smooth'][k[0]],'before_normal':before['normals'][k],
+                 'after_bmesh_before_setter_normal':after_bmesh['normals'][k],
+                 'after_normal':after['normals'][k]} for k in incident]})
+    before_edges=before['edge_sharp_by_vertices'];after_edges=after['edge_sharp_by_vertices']
+    shared_edges=before_edges.keys() & after_edges.keys()
+    changed_edges=[edge for edge in sorted(shared_edges) if before_edges[edge]!=after_edges[edge]]
+    middle_edges=after_bmesh['edge_sharp_by_vertices']
+    def stage_delta(a,b):
+        shared=a.keys() & b.keys()
+        return {'same_keys':a.keys()==b.keys(),'changed_keys':[key for key in sorted(shared) if a[key]!=b[key]]}
+    return {'schema':INSTRUMENTATION_REVISION,'repair_revision':REVISION,
+        'status':'EXISTING_NORMAL_GUARD_FAILED_DIAGNOSTIC_ONLY',
+        'source_asset_sha256':ASSET_SHA256,'source_part':SOURCE_PART,
+        'normal_vector_limit_unchanged':NORMAL_VECTOR_LIMIT,'max_vector_error':normal_error,
+        'corner_key_definition':'native polygon index and original source vertex index; raw source face IDs mapped explicitly',
+        'group_statistics':{name:_diagnostic_error_stats(values) for name,values in groups.items()},
+        'stage_corner_identity_keys_unchanged':before['normals'].keys()==after_bmesh['normals'].keys()==after['normals'].keys(),
+        'before_to_after_bmesh_error_statistics':_diagnostic_error_stats([
+            math.dist(n,after_bmesh['normals'][key]) for key,n in before['normals'].items()]),
+        'after_bmesh_to_after_setter_error_statistics':_diagnostic_error_stats([
+            math.dist(n,after['normals'][key]) for key,n in after_bmesh['normals'].items()]),
+        'above_limit_corner_keys_and_errors':exceeded,'above_limit_corner_count':len(exceeded),
+        'nonfinite_corner_keys':nonfinite,'top20_largest_corner_errors':top,
+        'selected_polygon_count':len(selected),'native_polygon_count':len(before['faces']),
+        'corner_count_before':len(before['normals']),'corner_count_after':len(after['normals']),
+        'sharp_edge_count_before':sum(before_edges.values()),'sharp_edge_count_after':sum(after_edges.values()),
+        'edge_keys_unchanged':before_edges.keys()==after_edges.keys(),
+        'changed_sharp_edge_count':len(changed_edges),'changed_sharp_edge_keys':changed_edges,
+        'sharp_edges_before_to_after_bmesh':stage_delta(before_edges,middle_edges),
+        'sharp_edges_after_bmesh_to_after_setter':stage_delta(middle_edges,after_edges),
+        'normal_attributes_before':before['normal_attributes'],'normal_attributes_after':after['normal_attributes'],
+        'normal_attributes_after_bmesh_before_setter':after_bmesh['normal_attributes'],
+        'position_sha256_before':before['position_sha256'],'position_sha256_after':after['position_sha256'],
+        'has_custom_normals_before':before['has_custom_normals'],'has_custom_normals_after':after['has_custom_normals'],
+        'limits':['Original source authored normals are local source data, not an inferred post-damage shading target.',
+                  'No geometry, normals, sharp flags, material, threshold or repair algorithm is modified by this instrumentation.',
+                  'The existing RuntimeError must still terminate the failed construction; no visual pass.']}
+
+
+def _save_normal_failure(vehicle,obj,before,after,selected,raw_to_native,source,normal_error,after_bmesh):
+    import bpy
+    names=[m.name if m is not None else None for m in before['materials']]
+    record=_normal_failure_payload(before,after,selected,raw_to_native,source,normal_error,names,after_bmesh)
+    frame=int(bpy.context.scene.frame_current)
+    record.update(frame=frame,blender_version=list(bpy.app.version),native_object=obj.name,
+                  native_mesh=obj.data.name,module_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  run_id=os.environ.get('GITHUB_RUN_ID'),run_attempt=os.environ.get('GITHUB_RUN_ATTEMPT'),
+                  source_commit=os.environ.get('GITHUB_SHA'))
+    if os.environ.get('GITHUB_ACTIONS')!='true':
+        raise RuntimeError('Dirty kidney native diagnostic export is GitHub Actions only')
+    scene_dir=os.environ.get('CAR_NATIVE_SCENE_DIR')
+    output=(Path(scene_dir).resolve().parent/'receipts' if scene_dir else
+            Path(__file__).resolve().parents[2]/'car_native_audit/receipts')
+    path=output/'dirty_kidney_diagnostics'/('F%06d_normal_failure.json'%frame)
+    # Preserve nonfinite diagnostics explicitly if any were encountered.
+    def json_safe(value):
+        if isinstance(value,float) and not math.isfinite(value):return repr(value)
+        if isinstance(value,dict):return {k:json_safe(v) for k,v in value.items()}
+        if isinstance(value,(tuple,list)):return [json_safe(v) for v in value]
+        return value
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_suffix('.json.tmp')
+    temporary.write_text(json.dumps(json_safe(record),indent=2,sort_keys=True,allow_nan=False)+'\n')
+    temporary.replace(path)
+    vehicle.setdefault('diagnostics',{})['dirty_kidney_normal_guard_failure']=record
+    print('DIRTY_KIDNEY_NORMAL_GUARD_DIAGNOSTIC '+json.dumps({
+        'frame':frame,'max_vector_error':normal_error,'limit':NORMAL_VECTOR_LIMIT,
+        'above_limit_corners':record['above_limit_corner_count'],'file':str(path),
+        'sha256':hashlib.sha256(path.read_bytes()).hexdigest()},allow_nan=False),flush=True)
+    return str(path)
 
 
 def _face_normal_metrics(mesh,ids):
@@ -193,6 +370,7 @@ def _reverse_subset(obj,selected,before):
     mesh.update()
     if len(mesh.polygons)!=len(before['faces']):
         raise RuntimeError('Dirty kidney reversal changed polygon count')
+    after_bmesh_diagnostic=_normal_inspection_snapshot(mesh)
     restored=[None]*len(mesh.loops)
     for poly in mesh.polygons:
         if set(poly.vertices)!=set(before['faces'][poly.index]):
@@ -204,6 +382,7 @@ def _reverse_subset(obj,selected,before):
                 layer.data[li].uv=before['uv'][layer.name][key]
     mesh.normals_split_custom_set(restored)
     mesh.update()
+    return after_bmesh_diagnostic
 
 
 def refine_dirty_kidney_winding(vehicle):
@@ -295,10 +474,11 @@ def refine_dirty_kidney_winding(vehicle):
     if len(selected) not in (0,SELECTED_FACE_COUNT):
         raise RuntimeError('Dirty kidney importer mixed corrected and uncorrected negative shells')
     baseline_metrics={row['face']:row for row in _face_normal_metrics(mesh,all_bar_faces)}
+    after_bmesh_diagnostic=before
     if selected:
         if tuple(sorted(selected))!=expected_native_selected:
             raise RuntimeError('Dirty kidney selected triangles differ from the exact proven2418')
-        _reverse_subset(obj,selected,before)
+        after_bmesh_diagnostic=_reverse_subset(obj,selected,before)
     after=_native_state(obj)
     protected=('position_sha256','materials','material_indices','object_material_slots','smooth','uv','has_custom_normals','transform','hide_flags')
     if any(before[k]!=after[k] for k in protected):
@@ -312,7 +492,14 @@ def refine_dirty_kidney_winding(vehicle):
         raise RuntimeError('Dirty kidney normal corner identities changed')
     normal_error=max(math.dist(n,after['normals'][key]) for key,n in before['normals'].items())
     if normal_error>NORMAL_VECTOR_LIMIT:
-        raise RuntimeError('Dirty kidney supplied corner-normal correspondence exceeded native re-encoding budget')
+        try:
+            diagnostic_path=_save_normal_failure(vehicle,obj,before,after,selected,raw_to_native,source,normal_error,after_bmesh_diagnostic)
+        except Exception as diagnostic_error:
+            raise RuntimeError('Dirty kidney supplied corner-normal correspondence exceeded native re-encoding budget; '
+                               f'max={normal_error:.9g}, limit={NORMAL_VECTOR_LIMIT}; '
+                               f'diagnostic export failed: {diagnostic_error}') from diagnostic_error
+        raise RuntimeError('Dirty kidney supplied corner-normal correspondence exceeded native re-encoding budget; '
+                           f'max={normal_error:.9g}, limit={NORMAL_VECTOR_LIMIT}; diagnostic={diagnostic_path}')
     for shell in shells:
         ids=shell.pop('face_ids');faces=tuple(after['faces'][i] for i in ids)
         edge_after=_edge_winding(faces);volume_after=_signed_volume(after['positions'],faces)

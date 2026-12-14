@@ -41,13 +41,28 @@ def main():
     expected_frames = [52, 226, 300, 356, 383, 387, 390]
     scoped_q_recovery = request.get('request_id') == 'v01_r12q_native_api_corner_basis_recovery'
     scoped_s07_audit = request.get('request_id') == 'v01_r12s_native_rigid_s07_contacts'
-    scoped_t_audit = request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
+    scoped_t_recovery = request.get('request_id') == 'v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic'
+    scoped_t_audit = scoped_t_recovery or request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
     if scoped_t_audit:
-        if (recovery or request.get('component_probe_frames') or
-                request.get('native_shot_overrides') != {'147': 7}):
+        if request.get('component_probe_frames') or request.get('native_shot_overrides') != {'147': 7}:
             raise RuntimeError('T construction audit requires only its explicit sky/dirty and outgoing S07 scopes')
-        expected_frames = [0, 32, 52, 82, 114, 137, 147, 195, 210, 226, 233, 343, 387, 392]
+        if scoped_t_recovery:
+            if (not recovery or recovery.get('run_id') != 49190226146 or
+                    recovery.get('git_sha') != '6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356' or
+                    recovery.get('retained_verified_frames') != [233] or
+                    request.get('dirty_normal_diagnostic_frames') != [195] or
+                    request.get('deferred_identical_dirty_scopes') != [210, 226]):
+                raise RuntimeError('T1 must retain T233 and diagnose one unchanged dirty mesh before repeating other views')
+            import gzip
+            retained = root/'car_references/qa/native_r12t/car_native_audit/receipts/native_F000233.json.gz'
+            if hashlib.sha256(gzip.decompress(retained.read_bytes())).hexdigest() != '570e7040ee67977b24dc387ad1291c9fa9da950276ce5fade57d934d5173dcfc':
+                raise RuntimeError('Retained T233 actual receipt changed')
+            expected_frames = [0, 32, 52, 82, 114, 137, 147, 195, 242, 343, 387, 392]
+        else:
+            if recovery:
+                raise RuntimeError('Original T request must not claim recovery')
+            expected_frames = [0, 32, 52, 82, 114, 137, 147, 195, 210, 226, 233, 343, 387, 392]
     elif scoped_s07_audit:
         if (recovery or request.get('component_probe_frames') or
                 request.get('native_shot_overrides') != {'147': 7}):
@@ -150,7 +165,7 @@ def main():
                             sky.get('added_nodes') != 0 or sky.get('generated_images') or
                             scene.get('lookout_sky_refinement_json')):
                         raise RuntimeError('Protected S04/S06 sky changed or retained a stale scene property')
-                elif frame in (195, 210, 226, 233):
+                elif frame in (195, 210, 226, 233, 242):
                     if sky or scene.get('lookout_sky_refinement_json'):
                         raise RuntimeError('Lookout sky leaked into an unrelated dirty/garage scene')
                 else:

@@ -1,5 +1,5 @@
 {
-  "request_id": "v01_r12t_native_dirty_material_winding_and_lookout_sky",
+  "request_id": "v01_r12t1_native_sky_recovery_and_dirty_normal_diagnostic",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
@@ -12,9 +12,7 @@
     137,
     147,
     195,
-    210,
-    226,
-    233,
+    242,
     343,
     387,
     392
@@ -25,7 +23,7 @@
   "samples": 32,
   "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 7,
+  "chunk_size": 6,
   "save_blend": false,
   "render_timeout_minutes": 30,
   "chunks": [
@@ -36,12 +34,10 @@
         52,
         82,
         114,
-        137,
-        147
+        137
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        60,
         60,
         60,
         60,
@@ -52,17 +48,15 @@
     },
     {
       "frames": [
+        147,
         195,
-        210,
-        226,
-        233,
+        242,
         343,
         387,
         392
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        60,
         60,
         60,
         60,
@@ -75,5 +69,22 @@
   "asset_manifest": "car_references/assets/manifest.json",
   "native_shot_overrides": {
     "147": 7
-  }
+  },
+  "recovery_of": {
+    "run_id": 49190226146,
+    "git_sha": "6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356",
+    "retained_verified_frames": [
+      233
+    ]
+  },
+  "dirty_normal_diagnostic_frames": [
+    195
+  ],
+  "deferred_identical_dirty_scopes": [
+    210,
+    226
+  ],
+  "new_bare_metal_scope": [
+    242
+  ]
 }

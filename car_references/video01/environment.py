@@ -1177,7 +1177,7 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
 
     if shot in {1,2,3,4,5,6,7,17,18}:
         from .lookout_sky_refinement import refine_lookout_camera_sky
-        receipt['lookout_camera_sky']=refine_lookout_camera_sky(frame,shot,cam,C.ASSETS)
+        receipt['lookout_camera_sky']=refine_lookout_camera_sky(frame,shot,cam,common.ASSETS)
 
     if 383 <= frame <=402:
         bills=_money_burst(cam,frame)

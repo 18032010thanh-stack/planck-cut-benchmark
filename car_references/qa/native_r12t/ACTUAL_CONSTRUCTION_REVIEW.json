@@ -1,0 +1,61 @@
+{
+  "schema": "R12T_ACTUAL_CONSTRUCTION_FAILURE_REVIEW_01",
+  "git_sha": "6d8041965f586ec9c5ceda1cf4f99d1b8d0a5356",
+  "run_id": 49190226146,
+  "plan_id": "3cee42533550336f256bb2be157cd171236188a2b1b07d08c49ca771cd82b564",
+  "passed_frames": [
+    233
+  ],
+  "failed_frames": [
+    0,
+    32,
+    52,
+    82,
+    114,
+    137,
+    147,
+    195,
+    210,
+    226,
+    343,
+    387,
+    392
+  ],
+  "root_integration_failure": "C.ASSETS unresolved global in environment.build_scene; common.ASSETS is the actual existing asset root",
+  "dirty_native_guard_failure": "Corner-normal max difference exceeds .008, numeric values not recorded in R01; instrumentation required before any threshold or algorithm decision",
+  "material_internal_guards_reached_before_winding_failure": true,
+  "material_complete_builder_receipt_available": false,
+  "native_sky_helper_executed": false,
+  "native_233_receipt_sha256": "570e7040ee67977b24dc387ad1291c9fa9da950276ce5fade57d934d5173dcfc",
+  "native_233_scope": "Black transition; not bare-metal vehicle proof",
+  "beauty_render_count": 0,
+  "auxiliary_render_count": 0,
+  "visual_pass": false,
+  "evidence": [
+    {
+      "file": "car_references/qa/native_r12t/car_native_audit/receipts/native_audit_summary.json.gz",
+      "source_sha256": "f95a1d62fc7c7e8cd9f9813415cd709d2047e21b5879317b2dba93f1078b9239",
+      "compressed_sha256": "2a455bac19d37f0de1f328fe41526d43c96e8c19362ac9b28a06d312ec7a154e"
+    },
+    {
+      "file": "car_references/qa/native_r12t/car_native_audit/receipts/native_F000233.json.gz",
+      "source_sha256": "570e7040ee67977b24dc387ad1291c9fa9da950276ce5fade57d934d5173dcfc",
+      "compressed_sha256": "f4a3668a371ebdf54d60a36c57b16d0fa359f4dfe955e0adb7ab2101e9574d77"
+    },
+    {
+      "file": "car_references/qa/native_r12t/car_native_audit/assets/retained_asset_evidence.json.gz",
+      "source_sha256": "a5c1d8cb78ec4b0c93a5977999c7723203b5038830275d4f7aac5d0d97f22e70",
+      "compressed_sha256": "5d59ffc8c64a529a59975f557b06ba1c8e24c6246ed01280cd34bbab54c681b7"
+    },
+    {
+      "file": "car_references/qa/native_r12t/car_render_plan.json.gz",
+      "source_sha256": "04d6fe6c7444e5c4daf7c5ed708d3a039394f64391a76533e21d06b3c210d7e9",
+      "compressed_sha256": "e0644bdfe03155cde44d0810d1d470e7865e7e4b1f9bbad646b90d5c7d075d2b"
+    },
+    {
+      "file": "car_references/qa/native_r12t/car_output/receipts/asset_preparation.json.gz",
+      "source_sha256": "719cfac4868c39f55482625d21bc424c6fe082181513ac8ed86462a3b049114b",
+      "compressed_sha256": "68194a95c49c1d01d14f855dade30250733666ec15312e21eca7f27540d4291d"
+    }
+  ]
+}
