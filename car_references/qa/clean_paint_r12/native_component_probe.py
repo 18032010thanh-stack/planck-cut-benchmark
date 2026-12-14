@@ -85,6 +85,7 @@ PRIMARY_SOURCES = (
     'https://github.com/blender/blender/blob/v4.3.2/intern/cycles/blender/addon/properties.py',
     'https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/composite/nodes/node_composite_image.cc',
     'https://github.com/blender/blender/blob/v4.3.2/source/blender/nodes/composite/nodes/node_composite_file_output.cc',
+    'https://github.com/blender/blender/blob/v4.3.2/source/blender/makesrna/intern/rna_nodetree.cc',
     'https://docs.blender.org/api/4.3/bpy.types.Lightgroups.html',
     'https://docs.blender.org/api/4.3/bpy.types.Object.html',
     'https://docs.blender.org/api/4.3/bpy.types.World.html',
@@ -358,6 +359,30 @@ def cancel_clean_paint_component_probe(probe, reason='BUILD_ONLY_API_VALIDATION_
             'render_capture_completed':False,'temporary_diagnostics_restored':True}
 
 
+def _output_file_slot(sink, index, stem):
+    """Return slot RNA, not file_slots.new's NodeSocket return value.
+
+    Blender 4.3.2 iterates file_slots over input sockets but exposes each
+    socket's storage as NodeOutputFileSlotFile.  new() returns the socket
+    itself.  Parallel collection indexing is the native ownership mapping.
+    """
+    if len(sink.file_slots) != max(1,index) or len(sink.inputs) != max(1,index):
+        raise RuntimeError('Diagnostic output slot/socket collections are not in the expected order')
+    if index:
+        created_socket = sink.file_slots.new(stem)
+        if created_socket != sink.inputs[index]:
+            raise RuntimeError('New diagnostic output socket was not appended at its expected index')
+    if len(sink.file_slots) != index+1 or len(sink.inputs) != index+1:
+        raise RuntimeError('Diagnostic output file slot/socket counts differ')
+    slot = sink.file_slots[index]
+    if slot.bl_rna.identifier != 'NodeOutputFileSlotFile' or sink.inputs[index].type != 'RGBA':
+        raise RuntimeError('Unexpected Blender 4.3.2 File Output slot/socket RNA')
+    slot.path=stem+'_';slot.use_node_format=True;slot.save_as_render=False
+    if slot.path != stem+'_' or not slot.use_node_format or slot.save_as_render:
+        raise RuntimeError('Diagnostic output slot path/format did not round-trip')
+    return slot
+
+
 def prepare_clean_paint_component_probe(frame, output_dir):
     """Return transient runtime state; only finish()/cancel() is JSON-safe.
 
@@ -442,11 +467,11 @@ def prepare_clean_paint_component_probe(frame, output_dir):
         if sink.format.linear_colorspace_settings.name!='Linear Rec.709':raise RuntimeError('Diagnostic EXR color space changed')
         capture=[]
         for i,(stem,socket) in enumerate(outputs.items()):
-            slot=sink.file_slots[0] if i==0 else sink.file_slots.new(stem)
-            slot.path=stem+'_';slot.use_node_format=True;slot.save_as_render=False
+            slot=_output_file_slot(sink,i,stem)
             rgba=_pack_rgba(nodes,links,socket,stem);links.new(rgba,sink.inputs[i])
             capture.append({'stem':stem,'file':str(expected[stem].relative_to(Path(output_dir).resolve())),
                 'source_node':socket.node.name,'source_socket':socket.name,'source_type':socket.type,
+                'file_slot_rna':slot.bl_rna.identifier,'input_socket_index':i,'file_slot_path':slot.path,
                 'vector_or_value_packed_to_RGBA':socket.type!='RGBA'})
         layer.update()
         if _digest(_scene_physics(scene,body))!=physics_hash:

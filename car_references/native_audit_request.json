@@ -1,41 +1,36 @@
 {
-  "request_id": "v01_r12p_scoped_native_recovery_and_component_api",
   "stage": "env_canary",
   "audit_mode": "BUILD_NATIVE_GEOMETRY_ONLY_NO_RENDER",
   "asset_probe": "retain_verified_R12N_cloud_layers_4k",
-  "frames": [
-    181,
-    290,
-    300,
-    356,
-    383,
-    387,
-    390
-  ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
   "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 7,
   "save_blend": false,
   "render_timeout_minutes": 20,
+  "asset_manifest": "car_references/assets/manifest.json",
+  "request_id": "v01_r12q_native_api_corner_basis_recovery",
+  "frames": [
+    36,
+    181,
+    290,
+    383,
+    387
+  ],
+  "chunk_size": 5,
   "chunks": [
     {
       "frames": [
+        36,
         181,
         290,
-        300,
-        356,
         383,
-        387,
-        390
+        387
       ],
       "timeout_minutes": 20,
       "frame_reservation_seconds": [
-        60,
-        60,
         60,
         60,
         60,
@@ -44,32 +39,24 @@
       ]
     }
   ],
-  "asset_manifest": "car_references/assets/manifest.json",
-  "recovery_of": {
-    "run_id": 49180468859,
-    "git_sha": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
-    "retained_verified_frames": [
-      52
-    ],
-    "retained_receipt_sha256": "134c48699322746ee6af58300a06814b1e744df35b0e599ae887fbcb717e6320",
-    "failed_frames": [
-      383,
-      387,
-      390
-    ],
-    "cause": "Stale auxiliary scene state between sequential builds; retain verified front. Rebuild356 immediately before383/387/390 to exercise lifecycle, plus independent new S08/AOV and S16 cloud guards."
-  },
   "component_probe_frames": [
     181,
     290
   ],
-  "cloud_layer_probe_frames": [
-    300
-  ],
-  "scene_state_recovery_sequence": [
-    356,
-    383,
-    387,
-    390
-  ]
+  "recovery_of": {
+    "run_id": 49181784361,
+    "git_sha": "0f3496150b9dc6b2373583ce7a4549d316720b63",
+    "retained_verified_frames": [
+      300,
+      356,
+      390
+    ],
+    "failed_frames": [
+      181,
+      290,
+      383,
+      387
+    ],
+    "cause": "Exact source corner normal identity instead of rounded transformed coordinates; correct RNA file slot API; optical matrix_basis invariance instead of world-coordinate cancellation. New independent caliper winding probe36."
+  }
 }

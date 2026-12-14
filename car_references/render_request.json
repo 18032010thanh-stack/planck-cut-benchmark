@@ -1,14 +1,22 @@
 {
-  "request_id": "v01_env_r12p_corrected_front_native_canary",
+  "request_id": "v01_env_r12q_ui_mall_cloud_and_paint_component_canaries",
   "stage": "env_canary",
   "frames": [
-    52
+    125,
+    129,
+    181,
+    188,
+    200,
+    290,
+    300,
+    309,
+    329
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 1,
+  "max_parallel": 9,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -16,7 +24,79 @@
   "chunks": [
     {
       "frames": [
-        52
+        125
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        129
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        181
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        188
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    },
+    {
+      "frames": [
+        200
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    },
+    {
+      "frames": [
+        290
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        900
+      ]
+    },
+    {
+      "frames": [
+        300
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    },
+    {
+      "frames": [
+        309
+      ],
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        550
+      ]
+    },
+    {
+      "frames": [
+        329
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
@@ -24,5 +104,9 @@
       ]
     }
   ],
-  "asset_manifest": "car_references/assets/manifest.json"
+  "asset_manifest": "car_references/assets/manifest.json",
+  "component_probe_frames": [
+    181,
+    290
+  ]
 }

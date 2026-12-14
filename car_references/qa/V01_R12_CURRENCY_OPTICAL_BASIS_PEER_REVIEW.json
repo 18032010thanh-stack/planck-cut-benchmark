@@ -1,0 +1,28 @@
+{
+  "schema": "V01_CURRENCY_OPTICAL_BASIS_PEER_REVIEW_01",
+  "reviewer": "independent audit_handoff agent",
+  "read_only": true,
+  "reviewed_module_sha256": "7a95db8f8e523284ac4c787160d0faa9291a6734e6e324144bd661ff9d423dc3",
+  "baseline_commit": "0f3496150b9dc6b2373583ce7a4549d316720b63",
+  "no_P0_P1_found_in_current_builder_scope": true,
+  "verified": [
+    "Two original production mutation statements unchanged: location*=factor, scale*=factor",
+    "similarity_factor, _pixel and _unit AST unchanged",
+    "Factor and all4numeric thresholds plusclip/phone clearance unchanged",
+    "Fresh notes directly parent camera with identityparentinverse; no source constraints/modifiers/delta-location",
+    "Pinned Blender source independently verifies matrix_local world reconstruction and matrix_basis native transforms",
+    "Pure189note-state report reproduced: reconstructed pixel error .009111402468874985, basis0",
+    "No hidden geometry/UV/material/camera/timing edits"
+  ],
+  "limits": [
+    "Pure script covers pixel/similarity; native ray/normal still must execute",
+    "Authored optical invariance is not a claim of actual raster equality",
+    "P original individual numeric guard errors were not recorded"
+  ],
+  "native_required": [
+    383,
+    387
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

@@ -105,6 +105,15 @@ def build_phone(cam,source_camera=None,progress=0,sold=False):
         if limit and ob.dimensions.x>limit*common._view_dimensions(cam,depth)[0]/1080*growth:
             factor=limit*common._view_dimensions(cam,depth)[0]/1080*growth/ob.dimensions.x
             ob.scale*=factor
+        if label=='Photo' and scene.get('shot_id')=='V01_S07' and 125<=frame<=151:
+            # H125/H129 show intermittent missing glyphs: this text and the
+            # blue selected button both occupied camera-local z=-.544m.
+            # Move only the completed flat text face .1mm toward the viewer.
+            # Its curve, scale, XY placement, font and all other UI stay intact.
+            # Include the same-frame outgoing S07 component at144..151.
+            ob.location.z += .0001
+            ob['s07_photo_label_depth_clearance_m']=.0001
+            ob['s07_photo_label_depth_basis']='H125/H129 actual coplanar glyph loss; native recheck pending'
         return ob
 
     body=rounded('body',232,378,668,1346,100,black,distance)

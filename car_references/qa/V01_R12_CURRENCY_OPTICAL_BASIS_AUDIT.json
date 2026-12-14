@@ -1,0 +1,1734 @@
+{
+  "schema": "V01_CURRENCY_OPTICAL_BASIS_R12_01",
+  "actual_failed_source": "0f3496150b9dc6b2373583ce7a4549d316720b63",
+  "actual_failed_run": 49181784361,
+  "actual_failed_frames": [
+    383,
+    387
+  ],
+  "native_numeric_error_not_recorded_by_old_guard": true,
+  "primary_source_urls": [
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/makesrna/intern/rna_object.cc",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenkernel/intern/object.cc"
+  ],
+  "mechanism": "matrix_local reads inverse(parent world) @ object world; matrix_basis reads native authored transforms. Identity parent inverse and ordinary unconstrained object parenting establish the optical frame directly.",
+  "method_limit": "NumPy float32 matrices with SciPy Euler conversion approximate the arithmetic; this is not native Mathutils execution and not a measurement of P numeric guard values.",
+  "native_camera_provenance": "P native_F000390 builder_metadata camera; F383\u2013390 camera holds the same pose.",
+  "scope": "Change verification coordinates only; original factor=.5 location/scale mutation, camera, paper mesh/UV/shader/IDs/visibility and all four tolerances preserved.",
+  "thresholds": {
+    "pixel": 0.005,
+    "ray": 1e-06,
+    "normal": 2e-06,
+    "similarity_m": 1e-06
+  },
+  "record_count": 189,
+  "max_direct_basis_pixel_error": 0.0,
+  "max_reconstructed_parent_world_pixel_error": 0.009111402468874985,
+  "records": [
+    {
+      "frame": 383,
+      "note_id": 0,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004892884146102006,
+      "reconstructed_translation_error_m": 4.0978193283081055e-08
+    },
+    {
+      "frame": 383,
+      "note_id": 1,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0019767290377785685,
+      "reconstructed_translation_error_m": 3.511086106300354e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 2,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0006092120880794027,
+      "reconstructed_translation_error_m": 2.9243528842926025e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 3,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0011379327571603426,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 4,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012166097528734099,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 5,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003860024762275316,
+      "reconstructed_translation_error_m": 5.662441253662109e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 6,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002399583776991676,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 7,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0018509743171080117,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 8,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037491318507818505,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 9,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005147579002425573,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 10,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0002516509099450559,
+      "reconstructed_translation_error_m": 8.046627044677734e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 11,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002661516919715723,
+      "reconstructed_translation_error_m": 3.241002559661865e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 12,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0013137412327068887,
+      "reconstructed_translation_error_m": 1.5506520867347717e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 13,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004743009955518573,
+      "reconstructed_translation_error_m": 1.1920928955078125e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 14,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0021429002755439797,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 15,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0013343730540782417,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 16,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003246535179187049,
+      "reconstructed_translation_error_m": 1.9941944628953934e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 17,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0003664246644348168,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 18,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00035128377351156814,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 19,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0004291497127724142,
+      "reconstructed_translation_error_m": 6.258487701416016e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 20,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0025675168307088825,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 21,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0028709863632911947,
+      "reconstructed_translation_error_m": 1.564621925354004e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 22,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004549584992901146,
+      "reconstructed_translation_error_m": 2.9802322387695312e-08
+    },
+    {
+      "frame": 383,
+      "note_id": 23,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0008719038648905553,
+      "reconstructed_translation_error_m": 1.601874828338623e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 24,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002612338844073747,
+      "reconstructed_translation_error_m": 1.2945383787155151e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 25,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0026265081941119206,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 26,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00163834255238271,
+      "reconstructed_translation_error_m": 4.0605664253234863e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 27,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005605243809100102,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 28,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0018396962407223327,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 29,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0007054313563230608,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 30,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0003417295930034925,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 31,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0014064426818549691,
+      "reconstructed_translation_error_m": 2.8032809495925903e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 32,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001780362318186235,
+      "reconstructed_translation_error_m": 3.939494490623474e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 33,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012813016497830176,
+      "reconstructed_translation_error_m": 4.675239324569702e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 34,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0021913621631028946,
+      "reconstructed_translation_error_m": 1.0132789611816406e-06
+    },
+    {
+      "frame": 383,
+      "note_id": 35,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0024703065106450595,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 36,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0014116612255179461,
+      "reconstructed_translation_error_m": 2.3748725652694702e-07
+    },
+    {
+      "frame": 383,
+      "note_id": 37,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004027511047638654,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 0,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0030727220112112263,
+      "reconstructed_translation_error_m": 3.0873343348503113e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 1,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0006763324471421583,
+      "reconstructed_translation_error_m": 3.0174851417541504e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 2,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0028397297348874417,
+      "reconstructed_translation_error_m": 3.1385570764541626e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 3,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023818475270900308,
+      "reconstructed_translation_error_m": 1.1622905731201172e-06
+    },
+    {
+      "frame": 384,
+      "note_id": 4,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003414666820503953,
+      "reconstructed_translation_error_m": 6.556510925292969e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 5,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0005977309731406422,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 6,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004903045210937762,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 7,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0015077843154358561,
+      "reconstructed_translation_error_m": 4.172325134277344e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 8,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0026339421349348413,
+      "reconstructed_translation_error_m": 6.258487701416016e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 9,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003151535961535501,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 10,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004799762452421419,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 11,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005761973683092947,
+      "reconstructed_translation_error_m": 9.313225746154785e-08
+    },
+    {
+      "frame": 384,
+      "note_id": 12,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002786356271940349,
+      "reconstructed_translation_error_m": 1.0132789611816406e-06
+    },
+    {
+      "frame": 384,
+      "note_id": 13,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0051472565834274064,
+      "reconstructed_translation_error_m": 1.6391277313232422e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 14,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004899608087384877,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 15,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0016177665272607555,
+      "reconstructed_translation_error_m": 4.675239324569702e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 16,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002083954939848809,
+      "reconstructed_translation_error_m": 2.3166649043560028e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 17,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012034851175712902,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 18,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037403810627552048,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 19,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023071733301094355,
+      "reconstructed_translation_error_m": 1.2814998626708984e-06
+    },
+    {
+      "frame": 384,
+      "note_id": 20,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001277461925155876,
+      "reconstructed_translation_error_m": 2.384185791015625e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 21,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001677515231790494,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 22,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0036262451909578886,
+      "reconstructed_translation_error_m": 1.3224780559539795e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 23,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00565410089160423,
+      "reconstructed_translation_error_m": 2.3655593395233154e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 24,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00042281958542389475,
+      "reconstructed_translation_error_m": 3.1013041734695435e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 25,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004725635833210617,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 26,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003209712730551928,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 27,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00039057725234670215,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 28,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003274843048643561,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 29,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037830721198588435,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 30,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0005265935777174491,
+      "reconstructed_translation_error_m": 4.00003045797348e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 31,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0030411914548267305,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 32,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0016740474038670072,
+      "reconstructed_translation_error_m": 3.91155481338501e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 33,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0013078613515062898,
+      "reconstructed_translation_error_m": 9.834766387939453e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 34,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023468489413289717,
+      "reconstructed_translation_error_m": 5.960464477539063e-08
+    },
+    {
+      "frame": 384,
+      "note_id": 35,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0008047867046343526,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 36,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0022626775414664735,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 384,
+      "note_id": 37,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0038335016273549627,
+      "reconstructed_translation_error_m": 6.556510925292969e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 0,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0030727220112112263,
+      "reconstructed_translation_error_m": 3.0873343348503113e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 1,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0006763324471421583,
+      "reconstructed_translation_error_m": 3.0174851417541504e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 2,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0028397297348874417,
+      "reconstructed_translation_error_m": 3.1385570764541626e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 3,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023818475270900308,
+      "reconstructed_translation_error_m": 1.1622905731201172e-06
+    },
+    {
+      "frame": 385,
+      "note_id": 4,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003414666820503953,
+      "reconstructed_translation_error_m": 6.556510925292969e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 5,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0005977309731406422,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 6,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004903045210937762,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 7,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0015077843154358561,
+      "reconstructed_translation_error_m": 4.172325134277344e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 8,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0026339421349348413,
+      "reconstructed_translation_error_m": 6.258487701416016e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 9,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003151535961535501,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 10,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004799762452421419,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 11,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005761973683092947,
+      "reconstructed_translation_error_m": 9.313225746154785e-08
+    },
+    {
+      "frame": 385,
+      "note_id": 12,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002786356271940349,
+      "reconstructed_translation_error_m": 1.0132789611816406e-06
+    },
+    {
+      "frame": 385,
+      "note_id": 13,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0051472565834274064,
+      "reconstructed_translation_error_m": 1.6391277313232422e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 14,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004899608087384877,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 15,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0016177665272607555,
+      "reconstructed_translation_error_m": 4.675239324569702e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 16,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002083954939848809,
+      "reconstructed_translation_error_m": 2.3166649043560028e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 17,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012034851175712902,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 18,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037403810627552048,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 19,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023071733301094355,
+      "reconstructed_translation_error_m": 1.2814998626708984e-06
+    },
+    {
+      "frame": 385,
+      "note_id": 20,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001277461925155876,
+      "reconstructed_translation_error_m": 2.384185791015625e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 21,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001677515231790494,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 22,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0036262451909578886,
+      "reconstructed_translation_error_m": 1.3224780559539795e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 23,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00565410089160423,
+      "reconstructed_translation_error_m": 2.3655593395233154e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 24,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00042281958542389475,
+      "reconstructed_translation_error_m": 3.1013041734695435e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 25,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004725635833210617,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 26,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003209712730551928,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 27,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00039057725234670215,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 28,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003274843048643561,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 29,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037830721198588435,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 30,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0005265935777174491,
+      "reconstructed_translation_error_m": 4.00003045797348e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 31,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0030411914548267305,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 32,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0016740474038670072,
+      "reconstructed_translation_error_m": 3.91155481338501e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 33,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0013078613515062898,
+      "reconstructed_translation_error_m": 9.834766387939453e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 34,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0023468489413289717,
+      "reconstructed_translation_error_m": 5.960464477539063e-08
+    },
+    {
+      "frame": 385,
+      "note_id": 35,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0008047867046343526,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 36,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0022626775414664735,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 385,
+      "note_id": 37,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0038335016273549627,
+      "reconstructed_translation_error_m": 6.556510925292969e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 0,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004116680002653084,
+      "reconstructed_translation_error_m": 2.2863969206809998e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 1,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.006122836324948366,
+      "reconstructed_translation_error_m": 1.6391277313232422e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 2,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037519813909625555,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 3,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004056095026783169,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 4,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004918193050912123,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 5,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001793790330793854,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 6,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005842371101948629,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 7,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0019638208771084464,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 8,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.006626353062756607,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 9,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002606558752631827,
+      "reconstructed_translation_error_m": 2.384185791015625e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 10,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0016355887353256549,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 11,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0047287633382211425,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 12,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0031783424814193495,
+      "reconstructed_translation_error_m": 6.705522537231445e-08
+    },
+    {
+      "frame": 386,
+      "note_id": 13,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004919864928979223,
+      "reconstructed_translation_error_m": 1.1920928955078125e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 14,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004475153994462744,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 15,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004139432203601245,
+      "reconstructed_translation_error_m": 3.5390257835388184e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 16,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0006768778750938509,
+      "reconstructed_translation_error_m": 3.427267074584961e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 17,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001847405765829535,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 18,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0026872222496763243,
+      "reconstructed_translation_error_m": 4.172325134277344e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 19,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0018168789733863377,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 20,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005868269408324522,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 21,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0015574506870734695,
+      "reconstructed_translation_error_m": 4.731118679046631e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 22,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004815137768218847,
+      "reconstructed_translation_error_m": 9.834766387939453e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 23,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.008572058402307903,
+      "reconstructed_translation_error_m": 9.685754776000977e-08
+    },
+    {
+      "frame": 386,
+      "note_id": 24,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0011813532928499626,
+      "reconstructed_translation_error_m": 1.1920928955078125e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 25,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012426600653725473,
+      "reconstructed_translation_error_m": 2.3469328880310059e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 26,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00736361207458458,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 27,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005766509478689841,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 28,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0034779708516907704,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 29,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004163615790844233,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 30,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0014713365115994748,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 31,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0002595628327526356,
+      "reconstructed_translation_error_m": 7.152557373046875e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 32,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0007725886792968595,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 33,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005598859730753247,
+      "reconstructed_translation_error_m": 6.705522537231445e-08
+    },
+    {
+      "frame": 386,
+      "note_id": 34,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004545520372403189,
+      "reconstructed_translation_error_m": 5.960464477539063e-08
+    },
+    {
+      "frame": 386,
+      "note_id": 35,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0039452220255498105,
+      "reconstructed_translation_error_m": 1.1920928955078125e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 36,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0011542616649080628,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 386,
+      "note_id": 37,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0074102971589127264,
+      "reconstructed_translation_error_m": 6.556510925292969e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 0,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003776553910597613,
+      "reconstructed_translation_error_m": 2.468004822731018e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 1,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0006947509868950874,
+      "reconstructed_translation_error_m": 4.023313522338867e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 2,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0040936700473821475,
+      "reconstructed_translation_error_m": 1.1920928955078125e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 3,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012300974777872398,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 4,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.00426471247135396,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 5,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0033992910371125618,
+      "reconstructed_translation_error_m": 3.8743019104003906e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 6,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0025444772819582795,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 7,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004842498381322002,
+      "reconstructed_translation_error_m": 5.364418029785156e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 8,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001993199882463159,
+      "reconstructed_translation_error_m": 6.258487701416016e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 9,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004270575544069288,
+      "reconstructed_translation_error_m": 4.377216100692749e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 10,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001472495754569536,
+      "reconstructed_translation_error_m": 2.6263296604156494e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 11,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.006954201077860489,
+      "reconstructed_translation_error_m": 2.4586915969848633e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 12,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002358369147486883,
+      "reconstructed_translation_error_m": 3.6694109439849854e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 13,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.006414165317664811,
+      "reconstructed_translation_error_m": 4.209578037261963e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 14,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0026393557315032012,
+      "reconstructed_translation_error_m": 7.450580596923828e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 15,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0029600777021414615,
+      "reconstructed_translation_error_m": 1.2516975402832031e-06
+    },
+    {
+      "frame": 387,
+      "note_id": 16,
+      "vertex_count": 637,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.009111402468874985,
+      "reconstructed_translation_error_m": 3.501772880554199e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 17,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002400489242177173,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 18,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002125856052657582,
+      "reconstructed_translation_error_m": 4.172325134277344e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 19,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0037083409245042276,
+      "reconstructed_translation_error_m": 3.2782554626464844e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 20,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002500006317404768,
+      "reconstructed_translation_error_m": 4.0978193283081055e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 21,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0036235404591025144,
+      "reconstructed_translation_error_m": 1.4901161193847656e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 22,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.003910662212092575,
+      "reconstructed_translation_error_m": 9.238719940185547e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 23,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0031349998423593206,
+      "reconstructed_translation_error_m": 1.0132789611816406e-06
+    },
+    {
+      "frame": 387,
+      "note_id": 24,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0017525502162243356,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 25,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002481617212481524,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 26,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.001417190654251499,
+      "reconstructed_translation_error_m": 2.980232238769531e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 27,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.004630847020507645,
+      "reconstructed_translation_error_m": 5.662441253662109e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 28,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005269429562986261,
+      "reconstructed_translation_error_m": 4.76837158203125e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 29,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0030629593984485837,
+      "reconstructed_translation_error_m": 4.172325134277344e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 30,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002487730927555276,
+      "reconstructed_translation_error_m": 6.258487701416016e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 31,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0012593141940442365,
+      "reconstructed_translation_error_m": 3.6135315895080566e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 32,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0031948144621765096,
+      "reconstructed_translation_error_m": 8.046627044677734e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 33,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.005679775568864898,
+      "reconstructed_translation_error_m": 4.470348358154297e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 34,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.006683838384105911,
+      "reconstructed_translation_error_m": 1.0058283805847168e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 35,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.002315794484957223,
+      "reconstructed_translation_error_m": 8.344650268554688e-07
+    },
+    {
+      "frame": 387,
+      "note_id": 36,
+      "vertex_count": 75,
+      "direct_basis_pixel_error": 0.0,
+      "direct_basis_similarity_error_m": 0.0,
+      "reconstructed_parent_world_pixel_error": 0.0066885711906934375,
+      "reconstructed_translation_error_m": 2.086162567138672e-07
+    }
+  ],
+  "local_Blender_executed": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "status": "PURE_MECHANISM_PROOF_NATIVE_RETRY_383_387_REQUIRED"
+}

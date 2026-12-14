@@ -1,0 +1,81 @@
+{
+  "schema": "V01_NATIVE_CONSTRUCTION_AUDIT_03",
+  "git_sha": "0f3496150b9dc6b2373583ce7a4549d316720b63",
+  "run_id": "49181784361",
+  "run_attempt": "1",
+  "plan_id": "e2264dcefc5e6eca2219c17bbf19470483915386197b9238d8dfe2f94b8dd4aa",
+  "blender_version": "4.3.2",
+  "request_id": "v01_r12p_scoped_native_recovery_and_component_api",
+  "recovery_of": {
+    "run_id": 49180468859,
+    "git_sha": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
+    "retained_verified_frames": [
+      52
+    ],
+    "retained_receipt_sha256": "134c48699322746ee6af58300a06814b1e744df35b0e599ae887fbcb717e6320",
+    "failed_frames": [
+      383,
+      387,
+      390
+    ],
+    "cause": "Stale auxiliary scene state between sequential builds; retain verified front. Rebuild356 immediately before383/387/390 to exercise lifecycle, plus independent new S08/AOV and S16 cloud guards."
+  },
+  "frames": [
+    {
+      "frame": 181,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Retopology seam has no exact native source-normal correspondence",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 92, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1233, in build_scene\n    receipt['front_intake_geometry']=refine_front_intake_geometry(vehicle)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/front_intake_geometry.py\", line 694, in refine_front_intake_geometry\n    obj, normal_proof = _new_part(name, vertices, faces, materials[material_name],\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/front_intake_geometry.py\", line 618, in _new_part\n    raise RuntimeError('Retopology seam has no exact native source-normal correspondence')\nRuntimeError: Retopology seam has no exact native source-normal correspondence\n",
+      "wall_seconds": 3.555
+    },
+    {
+      "frame": 290,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "'NodeSocketColor' object has no attribute 'path'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 112, in main\n    probe = prepare_clean_paint_component_probe(frame, root/'car_native_audit/component_api')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/qa/clean_paint_r12/native_component_probe.py\", line 446, in prepare_clean_paint_component_probe\n    slot.path=stem+'_';slot.use_node_format=True;slot.save_as_render=False\n    ^^^^^^^^^\nAttributeError: 'NodeSocketColor' object has no attribute 'path'\n",
+      "wall_seconds": 6.706
+    },
+    {
+      "frame": 300,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000300.json",
+      "receipt_sha256": "2ad58e983d9d04e5e01fac5d9d5d46d13cb07dcc15a17c39564cf83e26ffd9f5",
+      "wall_seconds": 20.008
+    },
+    {
+      "frame": 356,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000356.json",
+      "receipt_sha256": "6c4a68a59d5fe7d0611ce66938253699516467b0cd8b0ed3286030c456c145c1",
+      "wall_seconds": 10.481
+    },
+    {
+      "frame": 383,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Graphic similarity violated native pixel/ray/normal invariance",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 92, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1171, in build_scene\n    receipt['photo_phone_currency_layering']=preserve_photo_currency_layering(frame,cam)\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_transition_layers.py\", line 91, in preserve_photo_currency_layering\n    raise RuntimeError('Graphic similarity violated native pixel/ray/normal invariance')\nRuntimeError: Graphic similarity violated native pixel/ray/normal invariance\n",
+      "wall_seconds": 7.546
+    },
+    {
+      "frame": 387,
+      "status": "NATIVE_CONSTRUCTION_FAILED",
+      "error": "Graphic similarity violated native pixel/ray/normal invariance",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/native_structure_audit.py\", line 92, in main\n    receipt = build_scene(frame, request['width'], request['height'], request['samples'])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/environment.py\", line 1171, in build_scene\n    receipt['photo_phone_currency_layering']=preserve_photo_currency_layering(frame,cam)\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/planck-cut-benchmark/planck-cut-benchmark/car_references/video01/photo_phone_transition_layers.py\", line 91, in preserve_photo_currency_layering\n    raise RuntimeError('Graphic similarity violated native pixel/ray/normal invariance')\nRuntimeError: Graphic similarity violated native pixel/ray/normal invariance\n",
+      "wall_seconds": 7.352
+    },
+    {
+      "frame": 390,
+      "status": "CONSTRUCTION_GUARDS_EXECUTED_NOT_VISUAL_OR_MOTION_PASS",
+      "receipt": "native_F000390.json",
+      "receipt_sha256": "873cb43e7a2d53faf73d0374949a32898860650faf71bb619b804cb158aaefc2",
+      "wall_seconds": 7.815
+    }
+  ],
+  "beauty_render_count": 0,
+  "auxiliary_render_count": 0,
+  "saved_scene_reopen_checked": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "status": "FAILED_OR_BLOCKED"
+}

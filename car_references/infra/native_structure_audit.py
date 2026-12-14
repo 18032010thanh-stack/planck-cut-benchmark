@@ -39,8 +39,25 @@ def main():
     frames = request['frames']
     recovery = request.get('recovery_of')
     expected_frames = [52, 226, 300, 356, 383, 387, 390]
-    diagnostic_extension = request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if diagnostic_extension:
+    scoped_q_recovery = request.get('request_id') == 'v01_r12q_native_api_corner_basis_recovery'
+    diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
+    if scoped_q_recovery:
+        if (not recovery or recovery.get('run_id') != 49181784361 or
+                recovery.get('git_sha') != '0f3496150b9dc6b2373583ce7a4549d316720b63' or
+                request.get('component_probe_frames') != [181, 290] or
+                recovery.get('retained_verified_frames') != [300, 356, 390]):
+            raise RuntimeError('Q audit must preserve exact P successes and declare failed API/corner/basis scopes')
+        retained_hashes = {
+            300: '2ad58e983d9d04e5e01fac5d9d5d46d13cb07dcc15a17c39564cf83e26ffd9f5',
+            356: '6c4a68a59d5fe7d0611ce66938253699516467b0cd8b0ed3286030c456c145c1',
+            390: '873cb43e7a2d53faf73d0374949a32898860650faf71bb619b804cb158aaefc2',
+        }
+        for retained_frame, digest in retained_hashes.items():
+            retained = root/f'car_references/qa/native_r12p/native_F{retained_frame:06d}.json'
+            if hashlib.sha256(retained.read_bytes()).hexdigest() != digest:
+                raise RuntimeError('Previously verified P native receipt differs')
+        expected_frames = [36, 181, 290, 383, 387]
+    elif diagnostic_extension:
         if (not recovery or recovery.get('run_id') != 49180468859 or
                 recovery.get('git_sha') != '2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f' or
                 recovery.get('retained_verified_frames') != [52] or
@@ -95,13 +112,20 @@ def main():
                 raise RuntimeError('Native construction frame mismatch')
             if receipt.get('characters_included') or scene.get('characters_included'):
                 raise RuntimeError('Construction audit must preserve environment-only phase')
-            if frame == 52:
+            if frame == 52 or (scoped_q_recovery and frame in (181, 290)):
                 front = receipt.get('front_intake_geometry', {})
                 if (not front.get('all_original_source_mesh_data_preserved') or
                         not front.get('body_evaluated_preservation') or
                         not front.get('grille_evaluated_preservation') or
                         not front.get('component_normal_records')):
                     raise RuntimeError('Actual clean-front evaluated-mesh and normal guards did not execute')
+            if scoped_q_recovery and frame == 36:
+                calipers = receipt.get('clean_caliper_winding', {})
+                if (not calipers.get('all_four_native_calipers_checked') or
+                        len(calipers.get('calipers', [])) != 4 or
+                        calipers.get('material_or_light_values_changed') or
+                        not calipers.get('positions_and_projection_unchanged')):
+                    raise RuntimeError('Actual original clean-caliper winding guards did not execute')
             if frame == 226 and not receipt.get('garage_support_guides', {}).get('applied'):
                 raise RuntimeError('Actual garage support native guard did not execute')
             if diagnostic_extension and frame in (181, 290):

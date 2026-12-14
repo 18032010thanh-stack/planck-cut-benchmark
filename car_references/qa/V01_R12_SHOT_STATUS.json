@@ -1,7 +1,7 @@
 {
   "schema": "r12_v01_live_shot_gate",
   "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
-  "checkpoint": "2bdba962b6d4a4cebf8ea3bae96b6f06f2c6823f",
+  "checkpoint": "0f3496150b9dc6b2373583ce7a4549d316720b63",
   "fps": 24,
   "frame_index": "zero_based",
   "scope": "Live unresolved defects; no current shot certified from static canaries",
@@ -164,18 +164,18 @@
       "frame_end_inclusive": 143,
       "name": "Màn hình chụp",
       "priority": "P1",
-      "known_evidence": "Chưa độc lập nghiệm thu toàn cảnh.",
+      "known_evidence": "H dense80–159 review found Photo glyph flicker (coplanar foreground text/button) and static native phone versus source growth/downward motion. Q depth fix first, rigid phone trajectory remains open; native125/129 pending.",
       "proposed_fix": "Native phone screen cùng time; UI hợp pháp, shutter anchor; crossfade outgoing qua 151.",
       "required_review": "125–143 và 143–152; F125/137/143",
       "acceptance": "Phone/ảnh chụp và transition đúng, không dùng reference làm texture.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
       "tech_pass": null,
-      "visual_pass": null,
-      "motion_pass": null,
-      "environment_pass": null,
+      "visual_pass": false,
+      "motion_pass": false,
+      "environment_pass": false,
       "evidence_receipts": [],
       "unresolved_defects": [
-        "Phone/capture/UI and same-absolute-frame outgoing144–151 crossfade need continuous review."
+        "H dense80–159 review found Photo glyph flicker (coplanar foreground text/button) and static native phone versus source growth/downward motion. Q depth fix first, rigid phone trajectory remains open; native125/129 pending."
       ],
       "last_verified_commit": null
     },
@@ -210,11 +210,11 @@
       "frame_end_inclusive": 200,
       "name": "Mua xe cũ",
       "priority": "P0",
-      "known_evidence": "H188–200 actual inspected; paint wear and grading remain open. H193–200 PNGs identical. Independent source tracking now identifies coherent zoom; candidate pending. L display/lighting native stills remain queued.",
+      "known_evidence": "H193–200 byte-identical despite measurable source zoom. Q physical lens/shift-only candidate188–200 preserves F195 exactly; L195 retained pending, Q188/200 native pending.",
       "proposed_fix": "Giữ stock E46; asset lớp xa, mặt đường/đỗ xe, dirty material có vùng.",
       "required_review": "188–200; F192/195/198; board 03",
       "acceptance": "Đúng hình xe cũ, lot có chiều sâu, ánh sáng nhất quán.",
-      "status": "CANDIDATE_NATIVE_REVIEW_PENDING",
+      "status": "ACTUAL_NATIVE_DEFECTS_OPEN",
       "tech_pass": null,
       "visual_pass": false,
       "motion_pass": false,
@@ -223,7 +223,7 @@
         "car_references/qa/V01_R12H_PARTIAL_NATIVE_MOTION_REVIEW.json"
       ],
       "unresolved_defects": [
-        "H188–200 actual inspected; paint wear and grading remain open. H193–200 PNGs identical. Independent source tracking now identifies coherent zoom; candidate pending. L display/lighting native stills remain queued."
+        "H193–200 byte-identical despite measurable source zoom. Q physical lens/shift-only candidate188–200 preserves F195 exactly; L195 retained pending, Q188/200 native pending."
       ],
       "last_verified_commit": null
     },
@@ -370,7 +370,7 @@
       "frame_end_inclusive": 332,
       "name": "Ngồi bên xe tại biển",
       "priority": "P1",
-      "known_evidence": "O300 native glare isolation executed. P replaces old rotating/crossfading masks with two persistent advected cloud layers and actual hash-verified CC0 4K lower source. Native layer construction/save-reopen/300309329 appearance and full40frame motion remain open; scalar spectral residual remains.",
+      "known_evidence": "P300 actual native4K layered cloud construction/resources/glare guards pass. Q300/309/329 beauty canaries pending; cloud appearance, motion and lower-layer spectral residual remain open.",
       "proposed_fix": "Giữ world/xe/seat anchor; match time-lapse sky/light F299/311/323/329; rear panel contact.",
       "required_review": "293–332; F299/311/323/329",
       "acceptance": "Đổi sáng liên tục hợp source, không xê dịch xe/điểm ngồi, horizon đúng.",
@@ -383,7 +383,7 @@
         "car_references/qa/V01_R12F_NATIVE_STILL_REVIEW.json"
       ],
       "unresolved_defects": [
-        "O300 native glare isolation executed. P replaces old rotating/crossfading masks with two persistent advected cloud layers and actual hash-verified CC0 4K lower source. Native layer construction/save-reopen/300309329 appearance and full40frame motion remain open; scalar spectral residual remains."
+        "P300 actual native4K layered cloud construction/resources/glare guards pass. Q300/309/329 beauty canaries pending; cloud appearance, motion and lower-layer spectral residual remain open."
       ],
       "last_verified_commit": "eacd003392f800e54ec8855c2fa7242089518d54",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -394,7 +394,7 @@
       "frame_end_inclusive": 357,
       "name": "Trở lại bãi chụp xe",
       "priority": "P1",
-      "known_evidence": "O356 native rigid phone and contacts executed. O383/387 failed due retained Scene ID properties in direct sequential builder, while production wrapper already factory-resets each frame. Scoped builder lifecycle correction and actual retry pendingP; visual/continuous motion remains open.",
+      "known_evidence": "P356/390 construction and Scene-lifetime correction verified. P383/387 exposed a separate verification-coordinate cancellation; Q optical-basis guard retains factor/thresholds. Transition motion/retained photograph still requires actual render.",
       "proposed_fix": "Reuse lookout đã đạt; camera nhẹ, phone rise, fade đúng timing.",
       "required_review": "335–357; F342/350/357; 354–359",
       "acceptance": "Continuity với S05/S07, phone rise/fade đúng.",
@@ -408,7 +408,7 @@
         "car_references/qa/V01_R12M_SOURCE_CHECKPOINT.json"
       ],
       "unresolved_defects": [
-        "O356 native rigid phone and contacts executed. O383/387 failed due retained Scene ID properties in direct sequential builder, while production wrapper already factory-resets each frame. Scoped builder lifecycle correction and actual retry pendingP; visual/continuous motion remains open."
+        "P356/390 construction and Scene-lifetime correction verified. P383/387 exposed a separate verification-coordinate cancellation; Q optical-basis guard retains factor/thresholds. Transition motion/retained photograph still requires actual render."
       ],
       "last_verified_commit": "748de6502c99b92815a83b824f599c10f28b01de",
       "tech_pass_scope": "Verified received native stills only; later candidate code not accepted from numeric checks"
@@ -588,5 +588,8 @@
   },
   "active_candidate": "R12P corrected front beauty52; scoped native lifecycle recovery, same-render component API181/290, and persistent4K cloud build300; no environment acceptance",
   "whole_current_motion_run": 49174104829,
-  "native_structure_run": 49180468859
+  "native_structure_run": 49180468859,
+  "candidate_source": "R12Q_PENDING_PUBLISH",
+  "H_native_frames_received": 288,
+  "full_current_QA_rounds": 0
 }

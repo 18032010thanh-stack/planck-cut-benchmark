@@ -850,6 +850,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
             receipt['clean_door_normal_refinement']=refine_clean_door_normals(vehicle)
             from .clean_front_fascia import refine_clean_front_fascia
             receipt['clean_front_fascia_refinement']=refine_clean_front_fascia(vehicle)
+            from .caliper_normal_refinement import refine_clean_caliper_normals
+            receipt['clean_caliper_winding']=refine_clean_caliper_normals(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
@@ -961,6 +963,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if shot==9:
         from .mall_open_lot_refinement import refine_mall_open_lot
         receipt['mall_open_lot_refinement']=refine_mall_open_lot(cam,frame,shot=9)
+        from .mall_camera_motion_refinement import apply_camera_motion
+        receipt['mall_camera_motion']=apply_camera_motion(cam,frame)
     if shot==10:
         from .location_mall_context import build_mall_context
         mall_context=build_mall_context(shot,cam,frame)

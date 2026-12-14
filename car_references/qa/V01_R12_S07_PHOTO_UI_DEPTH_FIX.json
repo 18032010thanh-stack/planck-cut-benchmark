@@ -1,0 +1,108 @@
+{
+  "schema": "V01_R12_S07_PHOTO_UI_DEPTH_CANDIDATE_01",
+  "status": "FROZEN_BOUNDED_CANDIDATE_NATIVE_UNVERIFIED",
+  "module": "car_references/video01/phone.py",
+  "module_sha256": "2c1511bd84666daad1aee92fec22b07b904e0e80b9278486371e76b5f9157227",
+  "baseline_H_and_P_sha256": "98e022a7880a07222f6a1da3429a4ce48a737181f7cef5c90a17f61c6c5f5504",
+  "observed_bad_frames": [
+    125,
+    129,
+    133,
+    135,
+    136,
+    138,
+    139,
+    143
+  ],
+  "cause": "Photo flat text and selected-blue plane have identical camera-local depth.544m",
+  "scope": {
+    "shot_id": "V01_S07",
+    "absolute_frames_inclusive": [
+      125,
+      151
+    ],
+    "includes_outgoing_transition": [
+      144,
+      151
+    ],
+    "label_exact": "Photo",
+    "other_shots_or_labels_unchanged": true
+  },
+  "change": {
+    "old_camera_local_z_m": -0.544,
+    "new_camera_local_z_m": -0.5439,
+    "positive_separation_toward_camera_m": 0.0001,
+    "mesh_curve_font_material_scale_XY_unchanged": true,
+    "whole_phone_camera_distance_unchanged": true,
+    "native_new_images_available": false
+  },
+  "pure_checks": {
+    "ast_syntax_ok": true,
+    "AST_identical_to_H_after_removing_exact_scoped_block": true,
+    "scope_combinations_tested": 50463,
+    "scope_active_count": 27,
+    "scope_inactive_count": 50436,
+    "active_frames": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151
+    ],
+    "float32_depth_ulp_m": 5.960464477539063e-08,
+    "clearance_in_float32_depth_ulps": 1677.7216,
+    "projected_scale_factor_of_translated_label_only": 1.0001838573267146,
+    "projected_center_displacement_ref1080_px": [
+      -0.009009009009013136,
+      0.12391983820560926
+    ],
+    "projected_glyph_height_change_ref1080_px": 0.0038610038610056296,
+    "projection_note": "Depth-only displacement, not pixel compensation: center shift about.124px at1080; font mesh/scale keptexact. Native halfresolution displacement halfthat.",
+    "sample_or_pose_mutation_elsewhere": false
+  },
+  "canary_frames_primary": [
+    125,
+    129
+  ],
+  "canary_neighbors_if_needed": [
+    126,
+    130
+  ],
+  "transition_recheck_if_needed": [
+    144,
+    148
+  ],
+  "native_acceptance": [
+    "Photo remains fully readable in bothactual125/129 and temporal neighbor",
+    "No camera, otherUI or capture changes",
+    "Verify outgoingS07 component also has positive plane clearance if rendered"
+  ],
+  "limits": [
+    "No localBlender run/render",
+    "No claim of native pass",
+    "This doesnot fix rigidphone motion, typography, world appearance or crossfade"
+  ],
+  "QA_review": "car_references/qa/V01_R12H_F0080_F0159_MOTION_REVIEW.json"
+}

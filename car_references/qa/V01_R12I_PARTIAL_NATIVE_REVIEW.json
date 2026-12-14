@@ -1,0 +1,73 @@
+{
+  "schema": "V01_R12I_PARTIAL_NATIVE_STILL_REVIEW_01",
+  "source_commit": "8015cc3e0c2141d348df9223d094dfea46a68fbb",
+  "run_id": 49175241161,
+  "plan_id": "bd0459df2818dde936cbe53d652210bb91cc1365a20755d54abf80c7449896be",
+  "frames_reviewed": [
+    253,
+    258,
+    609
+  ],
+  "review_method": "Root visually inspected same-frame original and downloaded native PNG pairs at540x960 in comparison board; technical source/plan/PNG hashes verified separately.",
+  "findings": {
+    "S13": [
+      {
+        "scope": [
+          253,
+          258
+        ],
+        "observation": "Night bridge scene and ground contact remain recognizable. Under-deck/facade depth is plausible and the revised fill reveals the foreground road. Native foreground is still too brown/dark relative to the cooler brighter source, car paint remains brighter saturated red, moon/cloud structure is too uniform and simple.",
+        "causes_and_limits": "P/new intake is not in this immutable I render. Do not attribute old fascia to the latest geometry. Paint requires component evidence; sky morphology and pavement response remain independent open scopes."
+      }
+    ],
+    "S24": [
+      {
+        "scope": [
+          609
+        ],
+        "observation": "Revised street context gives a plausible sidewalk and lights/palms but native distant buildings, paving and general illumination remain lighter/cleaner than the warm dusty source. Door/wheel silhouettes and settling/contact require full motion review; reference actor intentionally absent.",
+        "causes_and_limits": "Environment-only staging; no actor-quality penalty. Do not accept scene from this single still. I534/558 remains pending at this review."
+      }
+    ]
+  },
+  "visual_pass": false,
+  "motion_pass": false,
+  "environment_pass": false,
+  "native_files": [
+    {
+      "frame_zero_based": 253,
+      "file": "frame_000253.png",
+      "sha256": "d787b96951aace284e586963f7aae93f3665f44a5f58da878a6624178cf7fd73",
+      "bytes": 670570,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 34.825
+    },
+    {
+      "frame_zero_based": 258,
+      "file": "frame_000258.png",
+      "sha256": "e78c4544d29afce0882ee1edbcd176529268bb3506e7b1d63a76628f4c7b4e3a",
+      "bytes": 726020,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 84.011
+    },
+    {
+      "frame_zero_based": 609,
+      "file": "frame_000609.png",
+      "sha256": "9b6e4b8512c40beb850cf0d5ed09501e615550d9793bba6caf648a0fd883e8e7",
+      "bytes": 1406067,
+      "width": 720,
+      "height": 1280,
+      "samples": 32,
+      "fps": 24.0,
+      "render_seconds": 127.33
+    }
+  ],
+  "comparison_file_private": "evidence/r12i/preview/R12I_SCOPED_NATIVE_COMPARE.jpg",
+  "public_source_pixels_included": false
+}

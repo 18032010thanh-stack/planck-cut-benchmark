@@ -1,0 +1,514 @@
+{
+  "schema": "V01_R12_PHONE_UNIT_ROTATION_ROOT_CAUSE_01",
+  "actual_failure": {
+    "source_commit": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+    "run_id": 49174104829,
+    "job_id": 151276307884,
+    "frame": 64,
+    "error": "Physical-phone rotation contains scale, shear or reflection",
+    "native_actual_matrix_error_not_recorded_by_old_guard": true
+  },
+  "primary_sources": [
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/blenlib/intern/math_rotation.c",
+    "https://github.com/blender/blender/blob/v4.3.2/source/blender/python/mathutils/mathutils_Quaternion.cc"
+  ],
+  "upstream_mechanism": "Quaternion.slerp calls interp_qt_qtqt; interp_dot_slerp falls back to linear weights when |dot|>=1-1e-4. No normalization follows. Quaternion.to_matrix passes the raw quaternion to quat_to_mat3.",
+  "scope": "Normalize only the S03/S05 phone wrapper output before its strict proper-rotation matrix validation; no shared prop interpolator or pose keys changed.",
+  "matrix_tolerance_preserved": 1e-06,
+  "raw_quaternion_sanity_bound": 0.0001,
+  "local_Blender_executed": false,
+  "local_render_performed": false,
+  "numeric_method_limit": "SciPy key conversion plus float32 reconstruction of pinned C interpolation is not native Mathutils execution. Exact Blender recovery is still required.",
+  "pose_keys_sha256": "b6e127926f4815f9a8c2f15744e13292c94095c63c2fed09ba8c15c09bff130d",
+  "main_fixed_module_sha256": "964be8f1ae87ba44cb512f264014a93e5a5d4fafeab6730f3c915e7d3363db2b",
+  "records": [
+    {
+      "shot": 3,
+      "frame": 63,
+      "key_interval": [
+        63,
+        66
+      ],
+      "endpoint_quaternion_dot": 0.9999979734420776,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.000000238418579,
+      "before_matrix_errors": {
+        "orthogonality": 1.1920928955078125e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "after_matrix_errors": {
+        "orthogonality": 3.5762786865234375e-07,
+        "determinant_error": 4.76837158203125e-07
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 2.5331974029541016e-07,
+      "angular_difference_from_ideal_slerp_degrees": 5.599491968813159e-06
+    },
+    {
+      "shot": 3,
+      "frame": 64,
+      "key_interval": [
+        63,
+        66
+      ],
+      "endpoint_quaternion_dot": 0.9999979734420776,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999990463256836,
+      "normalized_norm_squared": 0.9999999403953552,
+      "before_matrix_errors": {
+        "orthogonality": 2.3245811462402344e-06,
+        "determinant_error": 2.384185791015625e-06
+      },
+      "after_matrix_errors": {
+        "orthogonality": 1.1920928955078125e-07,
+        "determinant_error": 1.7881393432617188e-07
+      },
+      "before_exceeds_unchanged_native_guard": true,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 1.0281801223754883e-06,
+      "angular_difference_from_ideal_slerp_degrees": 6.143931487289805e-06
+    },
+    {
+      "shot": 3,
+      "frame": 65,
+      "key_interval": [
+        63,
+        66
+      ],
+      "endpoint_quaternion_dot": 0.9999979734420776,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999990463256836,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 2.1457672119140625e-06,
+        "determinant_error": 2.205371856689453e-06
+      },
+      "after_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "before_exceeds_unchanged_native_guard": true,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 1.0281801223754883e-06,
+      "angular_difference_from_ideal_slerp_degrees": 4.547874010406123e-06
+    },
+    {
+      "shot": 3,
+      "frame": 66,
+      "key_interval": [
+        63,
+        66
+      ],
+      "endpoint_quaternion_dot": 0.9999979734420776,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 1.0,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 1.1920928955078125e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "after_matrix_errors": {
+        "orthogonality": 1.1920928955078125e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 1.3677137542272883e-06
+    },
+    {
+      "shot": 3,
+      "frame": 67,
+      "key_interval": [
+        66,
+        67
+      ],
+      "endpoint_quaternion_dot": 0.8210647702217102,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.7881393432617188e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "after_matrix_errors": {
+        "orthogonality": 2.384185791015625e-07,
+        "determinant_error": 2.384185791015625e-07
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 2.384185791015625e-07,
+      "angular_difference_from_ideal_slerp_degrees": 2.5699969371633636e-06
+    },
+    {
+      "shot": 3,
+      "frame": 68,
+      "key_interval": [
+        67,
+        68
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.7881393432617188e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "after_matrix_errors": {
+        "orthogonality": 2.384185791015625e-07,
+        "determinant_error": 2.384185791015625e-07
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 2.384185791015625e-07,
+      "angular_difference_from_ideal_slerp_degrees": 2.5699969349188775e-06
+    },
+    {
+      "shot": 3,
+      "frame": 69,
+      "key_interval": [
+        68,
+        69
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.7881393432617188e-07,
+        "determinant_error": 1.1920928955078125e-07
+      },
+      "after_matrix_errors": {
+        "orthogonality": 2.384185791015625e-07,
+        "determinant_error": 2.384185791015625e-07
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 2.384185791015625e-07,
+      "angular_difference_from_ideal_slerp_degrees": 2.5699969349188775e-06
+    },
+    {
+      "shot": 5,
+      "frame": 95,
+      "key_interval": [
+        95,
+        96
+      ],
+      "endpoint_quaternion_dot": 0.9998925924301147,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.791836901077204e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 1.6509194011860018e-08,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 2.9802322387695312e-08,
+      "angular_difference_from_ideal_slerp_degrees": 6.659928834415157e-07
+    },
+    {
+      "shot": 5,
+      "frame": 96,
+      "key_interval": [
+        95,
+        96
+      ],
+      "endpoint_quaternion_dot": 0.9998925924301147,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.8501559395645018e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.098495290515984e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 5.960464477539063e-08,
+      "angular_difference_from_ideal_slerp_degrees": 6.91754113144145e-07
+    },
+    {
+      "shot": 5,
+      "frame": 97,
+      "key_interval": [
+        96,
+        101
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 1.0000001192092896,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 9.963438962756754e-09,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.963438962756754e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 1.000101365274562e-06
+    },
+    {
+      "shot": 5,
+      "frame": 98,
+      "key_interval": [
+        96,
+        101
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 1.0000001192092896,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 9.973644132799109e-09,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.973644132799109e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 9.999133455625076e-07
+    },
+    {
+      "shot": 5,
+      "frame": 99,
+      "key_interval": [
+        96,
+        101
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.8501559395645018e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.098495290515984e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 5.960464477539063e-08,
+      "angular_difference_from_ideal_slerp_degrees": 6.917541163311574e-07
+    },
+    {
+      "shot": 5,
+      "frame": 100,
+      "key_interval": [
+        96,
+        101
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 1.0000001192092896,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 9.963438962756754e-09,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.963438962756754e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 1.000101365274562e-06
+    },
+    {
+      "shot": 5,
+      "frame": 101,
+      "key_interval": [
+        96,
+        101
+      ],
+      "endpoint_quaternion_dot": 0.9999999403953552,
+      "small_angle_lerp_fallback": true,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.8501559395645018e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 9.098495290515984e-09,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 5.960464477539063e-08,
+      "angular_difference_from_ideal_slerp_degrees": 6.917541163311574e-07
+    },
+    {
+      "shot": 5,
+      "frame": 102,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 0.9999999403953552,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "after_matrix_errors": {
+        "orthogonality": 1.1920928955078125e-07,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 5.960464477539063e-08,
+      "angular_difference_from_ideal_slerp_degrees": 1.6989052282275629e-06
+    },
+    {
+      "shot": 5,
+      "frame": 103,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 1.0,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "after_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 9.22959631826827e-07
+    },
+    {
+      "shot": 5,
+      "frame": 104,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 1.0,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 8.567811091981856e-08
+    },
+    {
+      "shot": 5,
+      "frame": 105,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 1.0,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "after_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 5.960464477539063e-08
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 6.078285499376241e-07
+    },
+    {
+      "shot": 5,
+      "frame": 106,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 1.0000001192092896,
+      "normalized_norm_squared": 1.0000001192092896,
+      "before_matrix_errors": {
+        "orthogonality": 1.3142703814139622e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 1.3142703814139622e-08,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 5.38841574678795e-07
+    },
+    {
+      "shot": 5,
+      "frame": 107,
+      "key_interval": [
+        101,
+        107
+      ],
+      "endpoint_quaternion_dot": 0.9997355341911316,
+      "small_angle_lerp_fallback": false,
+      "raw_norm_squared": 1.0,
+      "normalized_norm_squared": 1.0,
+      "before_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 0.0
+      },
+      "after_matrix_errors": {
+        "orthogonality": 5.960464477539063e-08,
+        "determinant_error": 0.0
+      },
+      "before_exceeds_unchanged_native_guard": false,
+      "after_satisfies_unchanged_native_guard": true,
+      "max_matrix_component_change": 0.0,
+      "angular_difference_from_ideal_slerp_degrees": 4.0069136134600267e-07
+    }
+  ],
+  "numeric_failure_frames": [
+    64,
+    65
+  ],
+  "all_normalized_samples_satisfy_original_guard": true,
+  "visual_pass": false,
+  "motion_pass": false,
+  "native_recovery_pending": true
+}

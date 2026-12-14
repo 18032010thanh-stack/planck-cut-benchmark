@@ -582,6 +582,39 @@ def grille_import_topology_contract():
     return points,faces,proof
 
 
+def source_seam_corner_bindings(data):
+    """Bind patch vertices to immutable source face/vertex/corner identities.
+
+    Exact serialized design positions establish this correspondence once.
+    Native world-to-car float arithmetic must never be used as a rounded
+    lookup key: its residual depends on the car's rigid placement even when
+    all original source vertices and normals remain unchanged.
+    """
+    rows = data['removed_source_faces']
+    if [row['face'] for row in rows] != data['removed_source_face_ids']:
+        raise RuntimeError('Front seam source-face identity/order changed')
+    by_position = {}
+    for row in rows:
+        if len(row['vertices']) != 3 or len(row['positions_car_m']) != 3:
+            raise RuntimeError('Front seam requires the original source triangles')
+        for corner, (vertex, position) in enumerate(zip(row['vertices'], row['positions_car_m'])):
+            key = tuple(position)
+            by_position.setdefault(key, []).append((row['face'], vertex, corner))
+    boundary = data['front_outer_indices']
+    if len(set(boundary)) != 27 or len(data['source_boundary_positions']) != 27:
+        raise RuntimeError('Front seam boundary identity set changed')
+    result = {}
+    for index, expected in zip(boundary, data['source_boundary_positions']):
+        position = tuple(data['front_vertices'][index])
+        if position != tuple(expected):
+            raise RuntimeError('Front seam vertex moved away from its exact source design boundary')
+        matches = by_position.get(position)
+        if not matches:
+            raise RuntimeError('Front seam has no exact serialized source-corner identity')
+        result[index] = tuple(matches)
+    return result
+
+
 def _new_part(name, vertices, faces, material, root, body, body_snapshot, to_car, data):
     import bpy
     from .vehicle import AUTHOR, SOURCE_URL, _connected_crease_corner_normals
@@ -595,31 +628,43 @@ def _new_part(name, vertices, faces, material, root, body, body_snapshot, to_car
         vertices.tolist(), faces.tolist(), crease_degrees=crease)
     normals = np.asarray(normals)
     seam_loops = 0
+    seam_binding_proof = None
     if name == 'painted_intake_and_tunnel':
         normal_matrix = to_car.to_3x3().inverted().transposed()
         from mathutils import Vector
-        boundary = set(data['front_outer_indices'])
+        bindings = source_seam_corner_bindings(data)
+        boundary = set(bindings)
         candidates = {}
-        for fi in data['removed_source_face_ids']:
-            poly = body.data.polygons[fi]
-            face_normal = _unit(normal_matrix @ poly.normal)
-            for vi, li in zip(poly.vertices, poly.loop_indices):
-                point = tuple(round(float(v), 6) for v in to_car @ body.data.vertices[vi].co)
+        for patch_vertex, source_corners in bindings.items():
+            options = []
+            for source_face, source_vertex, source_corner in source_corners:
+                poly = body.data.polygons[source_face]
+                if poly.vertices[source_corner] != source_vertex:
+                    raise RuntimeError('Front seam native source face/corner identity changed')
+                li = poly.loop_indices[source_corner]
+                face_normal = _unit(normal_matrix @ poly.normal)
                 direction = _unit(normal_matrix @ Vector(body_snapshot['normals'][li]))
-                candidates.setdefault(point, []).append((face_normal, direction))
+                options.append((face_normal, direction))
+            candidates[patch_vertex] = options
         for fi, face in enumerate(faces):
             geom = _unit(np.cross(vertices[face[1]]-vertices[face[0]], vertices[face[2]]-vertices[face[0]]))
             for corner, vi in enumerate(face):
                 if vi not in boundary:
                     continue
-                key = tuple(round(float(v), 6) for v in vertices[vi])
-                options = candidates.get(key)
+                options = candidates.get(vi)
                 if not options:
                     raise RuntimeError('Retopology seam has no exact native source-normal correspondence')
                 normal = max(options, key=lambda row: float(row[0] @ geom))[1]
                 if normal @ geom < 0:
                     raise RuntimeError('Source tangent collar normal opposes a replacement seam face')
                 normals[fi, corner] = normal; seam_loops += 1
+        seam_binding_proof = {
+            'basis':'EXACT_SERIALIZED_SOURCE_FACE_VERTEX_CORNER_IDENTITIES',
+            'boundary_vertices':len(bindings),
+            'source_corner_candidates':sum(len(rows) for rows in bindings.values()),
+            'bindings_sha256':hashlib.sha256(json.dumps(bindings,sort_keys=True).encode()).hexdigest(),
+            'runtime_rounded_coordinate_lookup':False,
+        }
     mesh.normals_split_custom_set(normals.reshape((-1, 3)).tolist()); mesh.update()
     actual = np.array([n.vector[:] for n in mesh.corner_normals])
     error = float(np.max(np.linalg.norm(actual-normals.reshape((-1, 3)), axis=1)))
@@ -633,6 +678,7 @@ def _new_part(name, vertices, faces, material, root, body, body_snapshot, to_car
     obj['derivation'] = 'Static source-bound native intake, apron or splitter derivative; original source data preserved'
     obj['front_intake_candidate'] = SCHEMA
     normal_proof.update({'source_seam_custom_normal_corners': seam_loops,
+                         'source_seam_identity_binding': seam_binding_proof,
                          'native_encoding_max_vector_error': error})
     return obj, normal_proof
 

@@ -41,7 +41,6 @@ def preserve_photo_currency_layering(frame, camera):
         return {'schema': SCHEMA, 'applied': False, 'frame_zero_based': int(frame),
                 'source_notes_and_frames388_400_unchanged': True}
     import bpy
-    from mathutils import Matrix
     scene = bpy.context.scene
     active = json.loads(scene.get('photo_phone_refinement_json', '{}'))
     if active.get('schema') != 'V01_R12_S17_S18_RIGID_PHONE_RETAINED_PHOTO_R01' or 'state' not in active:
@@ -53,6 +52,7 @@ def preserve_photo_currency_layering(frame, camera):
     if camera.data.sensor_fit != 'VERTICAL' or abs(camera.data.sensor_height-36.) > 1e-6:
         raise RuntimeError('Unexpected main-camera sensor for graphic layer validation')
     bpy.context.view_layer.update()
+    camera_world_before = tuple(value for row in camera.matrix_world for value in row)
     inverse = camera.matrix_world.inverted()
     note_objects = [ob for ob in scene.objects if ob.name.startswith('Money burst bill ') and ob.type == 'MESH']
     if not note_objects: raise RuntimeError('Run compatibility after the existing native money builder')
@@ -68,27 +68,42 @@ def preserve_photo_currency_layering(frame, camera):
             raise RuntimeError('Graphic similarity cannot silently change physical paper lighting/reflections')
         if not all(slot.material and slot.material.node_tree.nodes.get('Currency studio native matte emission') for slot in ob.material_slots):
             raise RuntimeError('Graphic similarity requires the reviewed position-independent studio shader')
-        old_matrix = ob.matrix_world.copy(); old_local = ob.matrix_local.copy()
+        if ob.parent_type != 'OBJECT' or ob.constraints or ob.modifiers:
+            raise RuntimeError('Graphic similarity requires unconstrained original note parenting')
+        # matrix_local is reconstructed as inverse(parent_world) @ world in
+        # Blender 4.3.2. With this distant camera, that needlessly subtracts
+        # metre-scale translations to recover centimetre-scale paper depth.
+        # Identity parent inverse and ordinary object parenting make the
+        # native matrix_basis the exact authored optical coordinate system.
+        old_local = ob.matrix_basis.copy()
+        legacy_local_before = ob.matrix_local.copy()
         source_data = ob.data.as_pointer(); source_materials = [slot.material.as_pointer() for slot in ob.material_slots]
         before = [old_local@v.co for v in ob.data.vertices]
-        before_normals = [_unit(old_matrix.inverted().transposed().to_3x3()@p.normal) for p in ob.data.polygons]
+        before_normals = [_unit(old_local.inverted().transposed().to_3x3()@p.normal) for p in ob.data.polygons]
         before_id = ob.get('note_id'); before_index = ob.pass_index; before_hide = ob.hide_render
         # Since parent is the unit camera with identity parent inverse, these
         # two changes multiply every camera-space point by the same factor.
         ob.location *= factor; ob.scale *= factor
         bpy.context.view_layer.update()
-        # Identity parent inverse makes matrix_local the exact optical frame;
-        # avoid needless cancellation of large world translations in this
-        # invariance check. Depth clearance below still uses the real world case.
-        after = [ob.matrix_local@v.co for v in ob.data.vertices]
-        after_normals = [_unit(ob.matrix_world.inverted().transposed().to_3x3()@p.normal) for p in ob.data.polygons]
+        new_local = ob.matrix_basis.copy()
+        after = [new_local@v.co for v in ob.data.vertices]
+        after_normals = [_unit(new_local.inverted().transposed().to_3x3()@p.normal) for p in ob.data.polygons]
         pixel_error = max(abs(a-b) for p, q in zip(before, after) for a, b in zip(_pixel(p, camera), _pixel(q, camera)))
         ray_error = max(abs(a-b) for p, q in zip(before, after) for a, b in zip(_unit(p), _unit(q)))
         normal_error = max(abs(a-b) for p, q in zip(before_normals, after_normals) for a, b in zip(p, q))
         matrix_error = max(abs(after[k][j]-before[k][j]*factor) for k in range(len(after)) for j in range(3))
+        legacy_before = [legacy_local_before@v.co for v in ob.data.vertices]
+        legacy_after = [ob.matrix_local@v.co for v in ob.data.vertices]
+        legacy_pixel_error = max(abs(a-b) for p, q in zip(legacy_before, legacy_after)
+                                 for a, b in zip(_pixel(p, camera), _pixel(q, camera)))
         depths = [-p.z for p in after]
         if pixel_error > .005 or ray_error > 1e-6 or normal_error > 2e-6 or matrix_error > 1e-6:
-            raise RuntimeError('Graphic similarity violated native pixel/ray/normal invariance')
+            raise RuntimeError('Graphic similarity violated native pixel/ray/normal invariance: '
+                               f'pixel={pixel_error:.9g}, ray={ray_error:.9g}, '
+                               f'normal={normal_error:.9g}, matrix={matrix_error:.9g}, '
+                               f'object={ob.name}')
+        if tuple(value for row in camera.matrix_world for value in row) != camera_world_before:
+            raise RuntimeError('Graphic similarity changed its optical reference frame')
         if min(depths) <= camera.data.clip_start*2. or max(depths) >= nearest_phone-.01:
             raise RuntimeError('Graphic notes failed near-clip or front-of-phone clearance')
         if (source_data != ob.data.as_pointer() or source_materials != [slot.material.as_pointer() for slot in ob.material_slots]
@@ -98,6 +113,9 @@ def preserve_photo_currency_layering(frame, camera):
                        'all_projected_vertices_max_error_px1080': pixel_error,
                        'incoming_direction_max_error': ray_error, 'normal_direction_max_error': normal_error,
                        'camera_ray_similarity_max_error_m': matrix_error,
+                       'validation_space': 'native_matrix_basis_identity_parent_inverse',
+                       'legacy_world_reconstructed_pixel_error_px1080': legacy_pixel_error,
+                       'normal_validation_in_unchanged_camera_basis': True,
                        'depth_range_before_m': [min(-p.z for p in before), max(-p.z for p in before)],
                        'depth_range_after_m': [min(depths), max(depths)],
                        'phone_depth_clearance_m': nearest_phone-max(depths),
