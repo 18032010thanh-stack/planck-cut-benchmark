@@ -1,19 +1,20 @@
 {
-  "request_id": "v01_bd_rigid_registration567_and_wrist_provenance309",
-  "stage": "env_canary",
+  "request_id": "v01_be_missing_deadline_frames543_552_553",
+  "stage": "env_motion",
   "frame_count": 623,
   "frames": [
-    309,
-    567
+    543,
+    552,
+    553
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 3,
   "save_blend": true,
   "chunk_size": 1,
-  "render_timeout_minutes": 35,
+  "render_timeout_minutes": 30,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -21,43 +22,44 @@
   "chunks": [
     {
       "frames": [
-        309
+        543
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
         650
       ]
     },
     {
       "frames": [
-        567
+        552
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        553
+      ],
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
         650
       ]
     }
   ],
   "quality_scope": {
-    "purpose": "Verify actual309 scene reopen after enabling evaluation of render-hidden provenance; verify actual567 complete geometry registration without ill-conditioned offscreen pivot rejection. Geometry, source poses, camera and strict contact limits retained.",
+    "purpose": "Render only three absent native frames after BA wrapper deadlines. Original17 completed frame records remain preserved with failed job status, pending independent recovery provenance verification. No visual/contact/motion acceptance implied.",
     "production_actors": false,
-    "diagnostic_only_frames": [
-      309
+    "ordinary_frames": [
+      543,
+      552,
+      553
     ],
-    "ordinary_registration_only_frames": [
-      567
-    ],
-    "known_visual_P1_retained": [
-      "S24 visible debris onset missing564\u2013566;567 image for root-cause review, not visual acceptance"
-    ],
-    "hand_freeze_sha256": "c33267b9079ed85efd042b1ac1c32e8d68ada29e91e6187a74949f5939d7645e",
-    "registration_freeze_sha256": "3d6b8bd34d4102df3cef5a6bd561c16c9b6d35dbc6659abae5d5098eaf177da6",
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_environment_pass": false,
-    "whole_video_QA_rounds": 0
-  },
-  "character_method_diagnostic_frames": [
-    309
-  ]
+    "whole_video_QA_rounds": 0,
+    "concrete_timing_basis": "BA first two jobs preserved9/8frames in2358.398/2351.366 seconds; allocate650sec per frame with30minute job and retained cleanup/upload margin."
+  }
 }

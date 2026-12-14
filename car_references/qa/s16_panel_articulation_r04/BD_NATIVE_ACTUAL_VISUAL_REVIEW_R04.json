@@ -1,0 +1,95 @@
+{
+  "schema": "CAR_BD309_ACTUAL_ANATOMY_CONTACT_REVIEW_R04",
+  "producer_git_sha": "ca6c264dac2ad4f7382d529b49b3cec3908c8308",
+  "run_id": "49387271108",
+  "native_job_id": 152001607859,
+  "frame": 309,
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_png_sha256": "7b86abe9c091221e42b937fc237950d120b0fd811593884f72ca7690235525c6",
+  "verified_receipts_sha256": "88569689fc33171dae96802845d729d90083903d314dc0034825d762cbcc4e1d",
+  "private_comparison_boards": {
+    "SOURCE_AP_BD_FULL_PRIVATE.jpg": "f2f8faff31027bed682a097a87f298d01316888a2e3176da53d8f1dfb58be0dd",
+    "HAND_AND_ARM_PRIVATE.png": "88dae2d6b123cad3ea0d193fb6eef398331a8bf1a66a2bc3eb2398e1b02a415b",
+    "HEAD_PRIVATE.png": "be423664b92fdb87e1409c56de7b13bc2fa5d7a5f06b2ba0d2e2e830c90ed90e",
+    "SEATED_BASE_PRIVATE.png": "e9921d858da74e721ee23eb28ebcfe4251fcc381e2493b2a7eee6278f6ac8e8b"
+  },
+  "image_review_order": [
+    "anatomy_and_silhouette",
+    "gaze_visibility",
+    "actual_contact_readability",
+    "palette_and_source_style"
+  ],
+  "scoped_findings": {
+    "head_and_body": "Rear head direction, skull/body/base proportions are consistent within visible source scope. Hidden face/eyes/feet receive no acceptance claims.",
+    "palette": "Old AP olive hair failure is corrected to ochre/brown under AgX; native remains somewhat warmer/browner than the source and is lower priority than pose P1. No palette change proposed.",
+    "persistence": "All six retained editable native curves are render-hidden, viewport-evaluated wire; exact strict scene state survives save/reopen and matches BC pre-save authored pose. No duplicate hand visible in beauty.",
+    "seated_support": "Visible lower cloth silhouette is retained; native finite ground witness exists, but no hidden foot/pelvis or complete shadow acceptance is inferred.",
+    "inner_elbow": "P1: two rigid sleeve pieces separate at their inner outlines, creating a bright triangular V notch. Shared bone endpoint gap zero does not establish continuous cloth silhouette.",
+    "hand": "P1: actual surface-conformed hand collapses into a narrow edge-on strip on licensed side panel. The source visibly has a broad open hand over the sloping rear corner. All required contact rays alone do not establish acceptable pose or readable fingers."
+  },
+  "observed_projected_index_middle_spacing_canvas": {
+    "source": 10.04987562112089,
+    "native": 1.7749352748766303
+  },
+  "actual_native_witnesses": {
+    "required_hand_body_rays": 7,
+    "all_required_hit": true,
+    "actual_rigid_arm_joint_witness": {
+      "source_segment_lengths_m": [
+        0.18509630848099154,
+        0.23218631327410533
+      ],
+      "actual_segment_lengths_m": [
+        0.18509630407837935,
+        0.2321862962269287
+      ],
+      "maximum_length_error_m": 1.704717661477062e-08,
+      "shoulder_world_m": [
+        0.2697879374027252,
+        1.606325626373291,
+        0.5623140335083008
+      ],
+      "elbow_upper_world_m": [
+        0.11318889260292053,
+        1.5520503520965576,
+        0.4799030125141144
+      ],
+      "elbow_forearm_world_m": [
+        0.11318889260292053,
+        1.5520503520965576,
+        0.4799030125141144
+      ],
+      "wrist_world_m": [
+        -0.025193732231855392,
+        1.4460647106170654,
+        0.6332906484603882
+      ],
+      "fixed_shoulder_displacement_m": 0.0,
+      "elbow_seam_endpoint_gap_m": 0.0,
+      "wrist_to_surface_hand_endpoint_gap_m": 5.587935447692871e-09,
+      "source_joint_layers": {
+        "shoulder": 8.4,
+        "elbow": 8.4,
+        "forearm_elbow": 8.6,
+        "wrist": 8.6
+      },
+      "stretch_applied": false,
+      "source_metric_anatomy_recovered": false,
+      "visual_sleeve_seam_or_anatomy_acceptance": false
+    },
+    "source_deviation_canvas": {
+      "wrist": 9.29584116907532,
+      "elbow": 6.283878635779823,
+      "maximum_required_hand_point": 18.131817928944937
+    }
+  },
+  "next_method_constraint": "Choose a bounded source-readable rigid hand orientation and actual rear-corner patch before considering depth-only camera-ray mapping. Retain exact arm lengths and head/torso/source contours, make continuous elbow cloth, separate real pressure contacts from visible noncontact skin, check all geometry for penetration and no-fold. No source palette/camera/vehicle changes.",
+  "blocking_P1": [
+    "inner_elbow_cloth_notch",
+    "open_hand_silhouette_collapse"
+  ],
+  "native_visual_pass": false,
+  "contact_visual_pass": false,
+  "native_motion_pass": false,
+  "local_Blender_execution": false
+}
