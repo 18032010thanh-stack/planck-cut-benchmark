@@ -150,10 +150,11 @@ def crumb_hierarchy(m,kind,coord,extent,p):
         p.inputs['Roughness'].default_value=.64
     else:
         freqs=(7500.,56000.,420000.,3200000.,24000000.)
-        stops=[(.05,(.76,.67,.44)),(.22,(.73,.64,.42)),(.32,(.66,.57,.35)),(.38,(.46,.38,.22)),(.43,(.27,.22,.125)),(.52,(.35,.29,.17)),(.90,(.36,.30,.17))]
+        stops=[(.05,(.52,.43,.25)),(.22,(.49,.40,.23)),(.32,(.43,.34,.19)),(.38,(.30,.23,.12)),(.43,(.16,.12,.065)),(.52,(.23,.17,.09)),(.90,(.26,.20,.105))]
         grain=(.78,.79,.72)
         p.inputs['Roughness'].default_value=.53
-    p.inputs['Specular IOR Level'].default_value=.24
+    p.inputs['Specular IOR Level'].default_value=.16 if kind=='starch' else .24
+    if kind=='starch':p.inputs['Roughness'].default_value=.65
     # Warped anisotropic domains break the regular concentric round dots.
     # All frequencies sample one inherited rest-space point, never a
     # stretched Generated bbox of the currently retained half.
@@ -418,6 +419,13 @@ class BurgerFilm(base.Film):
         self.steel_knife_controller=BurgerSteelController('watermelon',self.cut_frames)
         self.late_beam_controller=base.LateBeamController('watermelon',self.cut_frames)
         self.hud.__class__=BurgerHUD
+        # EP03 optical guard: preserve the inherited camera, diffuse key and
+        # geometry. Only reduce hard specular/ambient blade highlights.
+        steel=self.knife.data.materials[0].node_tree.nodes
+        p=steel.get('Principled BSDF')
+        p.inputs['Base Color'].default_value=(.43,.45,.47,1)
+        p.inputs['Roughness'].default_value=.46
+        self.front.data.size=1.25
         self.opening_config['fruit_cut_plane_overrides']={}
         # Keep the measured series camera/framing. Adjust lenses BEFORE
         # cutter, bokeh, table optics, and native typography are evaluated.
@@ -451,6 +459,20 @@ class BurgerFilm(base.Film):
                'stage':stage,'film':'watermelon','native_procedural':True}
         else:
             h=super().source(stage)
+            if stage=='quark_zoom':
+                # F2422: avoid the uniformly pale volume while preserving
+                # the localized colored proton field and the terminal foam.
+                vm=h.get('volume_material')
+                if vm and not vm.get('ep03_local_glare_guard'):
+                    ns=vm.node_tree.nodes
+                    ns['QUARK_ZOOM_COLOR_PROGRESS'].inputs[1].default_value=(.74,.55,.39,1)
+                    volume=ns['VARIANT_VOLUME']
+                    target=volume.inputs['Emission Strength']
+                    old=target.links[0].from_socket
+                    noise=ns['VARIANT_CLOUD_STRUCTURE'].outputs['Fac']
+                    weight=nmath(vm,'ADD',.65,nmath(vm,'MULTIPLY',noise,.35))
+                    connect(vm,nmath(vm,'MULTIPLY',old,weight),target)
+                    vm['ep03_local_glare_guard']=True
             if stage in ('cellulose','chains_transition'):
                 for o in h['objects']:
                     if o.type=='MESH':
@@ -564,6 +586,17 @@ class BurgerFilm(base.Film):
         bm.to_mesh(m);bm.free();m.update()
     def update(self,frame):
         state=super().update(frame)
+        # F800 bright neutral region was 13.373% of the fixed central ROI.
+        # Apply a smooth cut-count envelope, not a global exposure reduction.
+        clock=state['count']+state['phase']
+        starch=ease((clock-32.)/4.)*(1.-ease((clock-60.)/3.))
+        self.front.data.energy*=.45*(1.-.65*starch)
+        self.rim.data.energy*=1.-.48*starch
+        steel=self.knife.data.materials[0].node_tree.nodes
+        ambient=steel['BRUSHED_AMBIENT_STRENGTH'].outputs[0]
+        # Controller normally sets ambient from blade orientation each frame.
+        # Clamp rather than multiply to keep repeated arbitrary seeks stable.
+        ambient.default_value=min(ambient.default_value,.58)
         # Do not modify camera AFTER blade projection or HUD placement.
         # The shared controller has already evaluated the final camera.
         if state['count']==END:self.late_beam.hide_render=True
