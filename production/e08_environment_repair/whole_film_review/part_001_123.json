@@ -1,0 +1,120 @@
+{
+  "schema": "uphill.actual-film-review-part/v1",
+  "status": "NO_NEW_BLOCKER_IN_ASSIGNED_PART",
+  "reviewer": "Pip /root",
+  "reviewed_at_utc": "2026-12-14T13:48:32.008091+00:00",
+  "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181",
+  "source_ref": "sediment://file_000000008d088211874636af081199e1",
+  "assigned_range": [
+    1,
+    123
+  ],
+  "method": {
+    "tool": "Video Tool",
+    "window_seconds": [
+      0,
+      5.125
+    ],
+    "fps": 6,
+    "resolution_short_side": 540,
+    "sampled_frames": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      53,
+      57,
+      61,
+      65,
+      69,
+      73,
+      77,
+      81,
+      85,
+      89,
+      93,
+      97,
+      101,
+      105,
+      109,
+      113,
+      117,
+      121
+    ],
+    "every_frame_inspected": false,
+    "audio_auditioned": false
+  },
+  "shots": [
+    {
+      "frames": [
+        1,
+        26
+      ],
+      "observation": "Cabin/exterior parallax progresses, title/subtitle remain legible, no sampled missing texture or unintended actor."
+    },
+    {
+      "frames": [
+        27,
+        56
+      ],
+      "observation": "Gear lever changes direction and stays joined to its boot; native console and lettering remain stable."
+    },
+    {
+      "frames": [
+        57,
+        65
+      ],
+      "observation": "Backseat dashboard/wheel and road ahead remain visible through the corrected glass."
+    },
+    {
+      "frames": [
+        66,
+        72
+      ],
+      "observation": "Driver seat/front-wheel crop is present; no sampled mirror-opacity recurrence."
+    },
+    {
+      "frames": [
+        73,
+        83
+      ],
+      "observation": "Hero car advances on the street with stable wheel/body silhouette."
+    },
+    {
+      "frames": [
+        84,
+        99
+      ],
+      "observation": "Side slope shot holds; car contact appears continuous. Previously recorded opposite-building/sky-strip mismatch remains."
+    },
+    {
+      "frames": [
+        100,
+        123
+      ],
+      "observation": "Tilted passenger seat shot holds with clean caption changes; absent actor is intentional."
+    }
+  ],
+  "blocking_defects": [],
+  "limits": [
+    "Sampled full interval, not all123frames.",
+    "Existing U06 facade-height/sky-strip difference is retained, not a new render failure.",
+    "No audio audition."
+  ],
+  "outside_part_crosscheck": {
+    "actual_and_reference_frames": [
+      336,
+      361
+    ],
+    "finding": "Confirmed the other reviewer's U18 too-wide frontal composition and U19 central gear obstruction/missing right wheel. These block environment freeze until fixed."
+  }
+}

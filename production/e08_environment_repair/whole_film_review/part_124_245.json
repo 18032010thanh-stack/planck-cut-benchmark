@@ -1,0 +1,332 @@
+{
+  "schema": "uphill.actual-whole-film-part-review/v1",
+  "reviewer": "pipeline_reuse",
+  "status": "COMPLETE_FOR_ASSIGNED_SAMPLED_INTERVAL",
+  "source_ref": "sediment://file_000000008d088211874636af081199e1",
+  "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181",
+  "binding_from": "results/production_e08/WHOLE_FILM_REVIEW.PENDING.json",
+  "source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "run_id": 49277233998,
+  "run_attempt": 1,
+  "native_metadata": {
+    "frames": 454,
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  "assigned_inclusive_frame_range": [
+    124,
+    245
+  ],
+  "review_window_seconds": {
+    "start_inclusive": 5.125,
+    "end_exclusive": 10.208333333333334
+  },
+  "method": {
+    "tool": "video_view",
+    "sample_fps": 6,
+    "short_side_pixels": 540,
+    "pagination_complete": true,
+    "modalities": [
+      "frames"
+    ],
+    "sample_count": 31,
+    "exact_endpoint_count": 9,
+    "unique_frames_reviewed": 40,
+    "time_rule": "(frame - 1) / 24"
+  },
+  "sampled_frames": [
+    124,
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184,
+    188,
+    192,
+    196,
+    200,
+    204,
+    208,
+    212,
+    216,
+    220,
+    224,
+    228,
+    232,
+    236,
+    240,
+    244
+  ],
+  "sampled_timestamps_seconds": [
+    5.125,
+    5.291666666666667,
+    5.458333333333333,
+    5.625,
+    5.791666666666667,
+    5.958333333333333,
+    6.125,
+    6.291666666666667,
+    6.458333333333333,
+    6.625,
+    6.791666666666667,
+    6.958333333333333,
+    7.125,
+    7.291666666666667,
+    7.458333333333333,
+    7.625,
+    7.791666666666667,
+    7.958333333333333,
+    8.125,
+    8.291666666666666,
+    8.458333333333334,
+    8.625,
+    8.791666666666666,
+    8.958333333333334,
+    9.125,
+    9.291666666666666,
+    9.458333333333334,
+    9.625,
+    9.791666666666666,
+    9.958333333333334,
+    10.125
+  ],
+  "additional_exact_frames": [
+    143,
+    166,
+    167,
+    193,
+    194,
+    213,
+    214,
+    231,
+    245
+  ],
+  "additional_exact_timestamps_seconds": [
+    5.916666666666667,
+    6.875,
+    6.916666666666667,
+    8,
+    8.041666666666666,
+    8.833333333333334,
+    8.875,
+    9.583333333333334,
+    10.166666666666666
+  ],
+  "reviewed_shots": [
+    {
+      "name": "low_garage",
+      "range": [
+        124,
+        143
+      ],
+      "notes": "Stable low street view; hero, garage/apartment, lamp and following queue remain present. Side-on perspective and exposed long queue are retained source-composition limitations.",
+      "severity": "MODERATE_RETAINED_LIMITATION",
+      "blocker": false,
+      "source_time_range_seconds": [
+        5.125,
+        5.958333333333333
+      ],
+      "reviewed_frames": [
+        124,
+        128,
+        132,
+        136,
+        140,
+        143
+      ]
+    },
+    {
+      "name": "driver_front",
+      "range": [
+        144,
+        166
+      ],
+      "notes": "Stable empty driver seat/headrest and large steering foreground. Broad dark roof band and chunky rim remain visually prominent, but the cabin aperture and outside street stay visible; no sampled pane reflection recurrence or near-plane pop.",
+      "severity": "LOW_COMPOSITION_LIMITATION",
+      "blocker": false,
+      "source_time_range_seconds": [
+        5.958333333333333,
+        6.916666666666667
+      ],
+      "reviewed_frames": [
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        166
+      ]
+    },
+    {
+      "name": "driver_pov",
+      "range": [
+        167,
+        193
+      ],
+      "notes": "Clear forward windshield aperture, gauges, wheel, hood and street. Slight visible control-angle variation does not show an abrupt discontinuity at the inspected samples. No recurrence of the earlier mirror-like glass.",
+      "severity": "NONE_OBSERVED",
+      "blocker": false,
+      "source_time_range_seconds": [
+        6.916666666666667,
+        8.041666666666666
+      ],
+      "reviewed_frames": [
+        167,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192,
+        193
+      ]
+    },
+    {
+      "name": "front_queue",
+      "range": [
+        194,
+        213
+      ],
+      "notes": "Hero, pickup, pink R34 and trailing queue remain coherent. Hero front-left edge is consistently cropped by the frame; no sudden crop change or missing vehicle appears in the reviewed samples.",
+      "severity": "INFO_STABLE_CROP",
+      "blocker": false,
+      "source_time_range_seconds": [
+        8.041666666666666,
+        8.875
+      ],
+      "reviewed_frames": [
+        194,
+        196,
+        200,
+        204,
+        208,
+        212,
+        213
+      ]
+    },
+    {
+      "name": "pickup_window",
+      "range": [
+        214,
+        231
+      ],
+      "notes": "Open side aperture, seat, steering wheel, mirror, body and speaker bed are present. Rounded pillar/cab still have simplified proportions compared with the retained source target; no new missing geometry, reflection wall or actor contamination observed.",
+      "severity": "MODERATE_RETAINED_LIMITATION",
+      "blocker": false,
+      "source_time_range_seconds": [
+        8.875,
+        9.625
+      ],
+      "reviewed_frames": [
+        214,
+        216,
+        220,
+        224,
+        228,
+        231
+      ]
+    },
+    {
+      "name": "overhead_queue",
+      "range": [
+        232,
+        245
+      ],
+      "notes": "Hero, pickup speaker bed, correctly facing pink R34 and long queue remain present and stable. No sampled body/wheel disappearance, texture flash or obvious interpenetration; last assigned frame is intact.",
+      "severity": "NONE_OBSERVED",
+      "blocker": false,
+      "source_time_range_seconds": [
+        9.625,
+        10.208333333333334
+      ],
+      "reviewed_frames": [
+        232,
+        236,
+        240,
+        244,
+        245
+      ]
+    }
+  ],
+  "cut_pairs_checked": [
+    [
+      143,
+      144
+    ],
+    [
+      166,
+      167
+    ],
+    [
+      193,
+      194
+    ],
+    [
+      213,
+      214
+    ],
+    [
+      231,
+      232
+    ]
+  ],
+  "cut_observation": "Each checked pair contains the expected adjacent shot; no intervening black/failed endpoint frame or same-shot contamination was observed.",
+  "observed_blocking_defects": [],
+  "retained_limitations": [
+    {
+      "frames": [
+        124,
+        143
+      ],
+      "severity": "MODERATE_NONBLOCKING_RETAINED",
+      "issue": "U08 hero remains more side-on and more following queue remains exposed than the source target.",
+      "new_blocker": false
+    },
+    {
+      "frames": [
+        214,
+        231
+      ],
+      "severity": "MODERATE_NONBLOCKING_RETAINED",
+      "issue": "Pickup body/cab/pillar proportions remain simplified compared with the rounded source vehicle.",
+      "new_blocker": false
+    }
+  ],
+  "sampled_checks": {
+    "black_or_failed_frames": "NONE_OBSERVED",
+    "conspicuous_flicker": "NONE_BETWEEN_REVIEWED_SAMPLES",
+    "missing_texture_colors_or_geometry_pop": "NONE_OBSERVED",
+    "unintended_actor_drawing_or_reference_image": "NONE_OBSERVED",
+    "title_and_visible_subtitles": "LEGIBLE_AND_STABLE_AT_REVIEWED_SAMPLES",
+    "actor_absence": "INTENTIONAL_ENVIRONMENT_PHASE"
+  },
+  "source_comparison": {
+    "original_source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+    "new_original_frames_viewed_in_this_part": [],
+    "basis": "Known U08/pickup source limitations retained from prior bounded comparison; this pass reviews the actual assembled E08 interval."
+  },
+  "audio_auditioned": false,
+  "every_frame_inspected": false,
+  "whole_film_viewed_by_this_reviewer": false,
+  "limits": [
+    "Only F124-245 assigned; F123 and F246 are outside this review.",
+    "6-fps samples and selected exact endpoints cannot exclude all single-frame artifacts.",
+    "No new source-wide audit, render, correction, freeze or final approval."
+  ],
+  "freeze_or_review_status_modified": false
+}

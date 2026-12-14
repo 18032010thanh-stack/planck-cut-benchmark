@@ -1,0 +1,96 @@
+{
+  "schema": "uphill.environment-whole-film-review/v1",
+  "status": "CHANGES_REQUIRED",
+  "source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "run_id": 49277233998,
+  "run_attempt": 1,
+  "request_id": "uphill-e08-environment-production-454",
+  "candidate_sha256": "d23ed686b48a72968d105ba6ef0a2a1ae069a45794c6f2910abe1592ded6e742",
+  "source_zip_sha256": "af42c303a5d72548ed12647523550c2a49c07454b6973e57dcab8c9a5fb6ba2f",
+  "source_files_sha256": "03f79ba257c5d72797ab8ee4d0dd0932dbd3b85b88e108b9ef94d8900cafaa2e",
+  "assembled_sha256": "df1bd64ae549cceaaccd1cb814e8c1c6956cc1dfe11a5b2f45058f6aab42afe3",
+  "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181",
+  "scene_sha256": "0c1dcde934eafc8bb6dc99c43d58ec919cd512d68013c353f9fed02ec89a6c6a",
+  "interaction_timeline_sha256": "e8287d0e40934dcbfe965c96d168d257e1de7d10faaee27322dc7ec13e2426e1",
+  "review_type": "ACTUAL_WHOLE_FILM",
+  "whole_film_viewed": true,
+  "reviewed_frame_range": [
+    1,
+    454
+  ],
+  "actor_free_confirmed": true,
+  "reviewer": "Pip /root with coordinated segment reviewers",
+  "reviewed_at_utc": "2026-12-14T13:51:09.264814+00:00",
+  "notes": "One coordinated actual whole-duration visual pass of all24shots at6fps/540px, supplemented by exact cuts/endpoints and denseF390\u2013400:144unique native-frame samples. Not an every-frame inspection; audio not auditioned. Two camera/composition defects require repair before environment freeze. The missing short2D impact graphic is a required later final-compositing fix, separate from the native environment geometry.",
+  "blocking_defects": [
+    {
+      "id": "U18_CAMERA_TOO_WIDE",
+      "frames": [
+        336,
+        360
+      ],
+      "observed": "Full front grille/plate/bumper is shown; source is a close windshield/hood crop.",
+      "required_fix": "Fit camera to source windshield and hood landmarks, excluding grille/plate."
+    },
+    {
+      "id": "U19_GEAR_OBSTRUCTION",
+      "frames": [
+        361,
+        370
+      ],
+      "observed": "Large central gear boot/knob occupies the actor space while the source has a prominent right-edge wheel.",
+      "required_fix": "Move low camera forward of the wheel, frame right-edge wheel and keep gear assembly out of the central head/torso area."
+    }
+  ],
+  "audio_auditioned": false,
+  "review_parts": [
+    {
+      "file": "part_001_123.json",
+      "sha256": "1b16cb04b6c87e30b3c6a108731a618b3d3bcbac88c43ed5380617af893ef604",
+      "reviewer": "Pip /root"
+    },
+    {
+      "file": "part_124_245.json",
+      "sha256": "4274008175dbf4649e377ca9ecd5a1e277de6a4a47b05c4710bae3e62985bd9a",
+      "reviewer": "pipeline_reuse"
+    },
+    {
+      "file": "part_246_379.json",
+      "sha256": "cee537609f0ae7e27974dd39dbcb612918b9c605626d7270b10e47368a47fce8",
+      "reviewer": "/root/uphill_reference"
+    },
+    {
+      "file": "part_380_454.json",
+      "sha256": "bc06e736913cf56a8d5d74bb148a51d984cafde75ff155c64d32dbc05b128e0d",
+      "reviewer": "/root/dream_completion"
+    }
+  ],
+  "review_method": {
+    "coordinated_passes": 1,
+    "all24shots_covered": true,
+    "sample_fps": 6,
+    "short_side_pixels": 540,
+    "unique_native_frames_inspected": 144,
+    "all_native_frames_inspected": false,
+    "dense_impact_range": [
+      390,
+      400
+    ]
+  },
+  "required_final_compositing_fixes": [
+    {
+      "id": "IMPACT_NATIVE2D_GRAPHICS",
+      "frames": [
+        394,
+        397
+      ],
+      "status": "OPEN",
+      "detail": "Add authored native2D spiky exhaust/impact burst394\u2013396 and angular speed wedges397 in the final actor/graphics pass. No reference pixels; preserve background timing."
+    }
+  ],
+  "retained_limits": [
+    "U06 opposite facade height/sky strip differs.",
+    "U08 low-curb perspective and queue exposure differ.",
+    "Pickup fallback body/roof/pillar proportions differ."
+  ]
+}

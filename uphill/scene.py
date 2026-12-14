@@ -192,9 +192,11 @@ def evaluate(ctx, frame, key=False):
     elif name=='passenger_close_radialblur':
         _camera_local(c,cars['hero'],(.03,-.35,1.10),(-.4,.34,.99),45,math.radians(-23))
     elif name=='front_windshield_static':
-        _camera_world(c,(-1.7,-3.46,1.68),(-1.7,.08,.96),53)
+        # E09 source F336: close offset windshield, hood below the crop.
+        _camera_world(c,(-2.172366,-1.595227,1.450000),(-1.506520,0.,1.031668),60.030090,math.radians(-.671412))
     elif name=='driver_low_angle':
-        _camera_local(c,cars['hero'],(-.18,-.22,.58),(.4,.25,1.03),31,math.radians(-5))
+        # E09 source F361: eye ahead of wheel; right rim and clear head space.
+        _camera_local(c,cars['hero'],(-.054102,-.412335,.774972),(.4,.206676,1.135027),27.194780,math.radians(3.294130))
     elif name=='wheel_footwell_and_gear':
         _camera_local(c,cars['hero'],(.030000,.157160,1.161500),(.390527,-.517787,.517708),45.0,math.radians(-3.605185))
     elif name in ['rear_quarter','launch_impact','smoke_airborne_departure']:

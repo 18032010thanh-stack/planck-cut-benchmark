@@ -1,6 +1,6 @@
 {
   "schema": "uphill.active-render/v1",
-  "status": "FULL454_DISPATCHED_RENDER_AND_WHOLE_FILM_REVIEW_PENDING",
+  "status": "E08_FULL_FILM_REVIEWED_TWO_CAMERA_REPAIRS_REQUIRED",
   "authorized": true,
   "branch": "pip-uphill-environment-20261214",
   "audited_source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
@@ -43,7 +43,7 @@
     49259545758,
     49269992389
   ],
-  "next": "Obtain actual full dispatch/run IDs; same-run assembly; actual full-duration film review and concrete repairs; freeze independent environment; then Dream completion and bounded Master, then Uphill actors.",
+  "next": "Measure and render only two corrected camera states; validate repaired shots, assemble with419unchangedE08frames, freeze environment; then Dream completion/Master and Uphill actor/final graphics.",
   "environment_frozen": false,
   "dream_completed": false,
   "uphill_actors_integrated": false,
@@ -52,5 +52,29 @@
   "run_id": 49277233998,
   "run_url": "https://github.com/18032010thanh-stack/planck-cut-benchmark/actions/runs/49277233998",
   "source_contract_path": "production/e08_environment_repair/source_binding/render_source_contract.json",
-  "source_contract_sha256": "a82701a8b2f9236a152c992b605e96df141a77861c0c14a8dd393ffcb2369d9f"
+  "source_contract_sha256": "a82701a8b2f9236a152c992b605e96df141a77861c0c14a8dd393ffcb2369d9f",
+  "whole_film_review": {
+    "path": "production/e08_environment_repair/whole_film_review/WHOLE_FILM_REVIEW.json",
+    "sha256": "96c3196cd9d9b7d7209eab17a03af0998e5243079263ed203196e5c26bd150a2",
+    "status": "CHANGES_REQUIRED",
+    "film_artifact_id": 16759605775,
+    "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181"
+  },
+  "pending_camera_repair": {
+    "frames": [
+      336,
+      370
+    ],
+    "native_representatives": [
+      336,
+      361
+    ],
+    "native_states": 2,
+    "outputs": 35,
+    "unchanged_outputs": 419,
+    "status": "CAMERA_FIT_PREPARED_MEASUREMENT_PENDING"
+  },
+  "required_final_compositing_fixes": [
+    "Native2D impact burst394\u2013396 and angular wedges397"
+  ]
 }

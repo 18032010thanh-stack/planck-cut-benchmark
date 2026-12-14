@@ -1,0 +1,239 @@
+{
+  "schema": "uphill.environment-film-review-part/v1",
+  "status": "ASSIGNED_SAMPLED_SEGMENT_REVIEW_COMPLETED",
+  "reviewer": "/root/dream_completion",
+  "reviewed_at_utc": "2026-12-14T13:48:39Z",
+  "source_ref": "sediment://file_000000008d088211874636af081199e1",
+  "reference_source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181",
+  "video_sha256_binding_source": "/workspace/scratch/96cf9fbbbff1/results/production_e08/WHOLE_FILM_REVIEW.PENDING.json",
+  "source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "run_id": 49277233998,
+  "run_attempt": 1,
+  "request_id": "uphill-e08-environment-production-454",
+  "assigned_frame_range": [
+    380,
+    454
+  ],
+  "assigned_time_window_seconds": [
+    15.791666666666666,
+    18.916666666666668
+  ],
+  "source_video_dimensions": [
+    1080,
+    1920
+  ],
+  "source_fps": 24,
+  "method": {
+    "tool": "Video Tool video_view; frames only",
+    "resolution_short_side": 540,
+    "returned_frame_dimensions": [
+      540,
+      960
+    ],
+    "overview_fps": 6,
+    "overview_frames": [
+      380,
+      384,
+      388,
+      392,
+      396,
+      400,
+      404,
+      408,
+      412,
+      416,
+      420,
+      424,
+      428,
+      432,
+      436,
+      440,
+      444,
+      448,
+      452
+    ],
+    "overview_timestamps_seconds": [
+      15.791666666666666,
+      15.958333333333334,
+      16.125,
+      16.291666666666668,
+      16.458333333333332,
+      16.625,
+      16.791666666666668,
+      16.958333333333332,
+      17.125,
+      17.291666666666668,
+      17.458333333333332,
+      17.625,
+      17.791666666666668,
+      17.958333333333332,
+      18.125,
+      18.291666666666668,
+      18.458333333333332,
+      18.625,
+      18.791666666666668
+    ],
+    "overview_pages": 4,
+    "overview_page_counts": [
+      6,
+      5,
+      5,
+      3
+    ],
+    "dense_fps": 24,
+    "dense_frame_range": [
+      390,
+      400
+    ],
+    "dense_window_seconds": [
+      16.208333333333332,
+      16.666666666666668
+    ],
+    "dense_frames": [
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400
+    ],
+    "dense_pages": 2,
+    "dense_page_counts": [
+      7,
+      4
+    ],
+    "exact_final_frame": 454,
+    "exact_final_timestamp_seconds": 18.875,
+    "all_pagination_exhausted": true,
+    "displayed_native_frame_samples_including_overlap": 31,
+    "unique_native_frames_observed": [
+      380,
+      384,
+      388,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      404,
+      408,
+      412,
+      416,
+      420,
+      424,
+      428,
+      432,
+      436,
+      440,
+      444,
+      448,
+      452,
+      454
+    ],
+    "unique_native_frame_count": 28,
+    "reference_window_seconds": [
+      16.375,
+      16.666666666666668
+    ],
+    "reference_fps": 24,
+    "reference_frames": [
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400
+    ],
+    "reference_pages": 1
+  },
+  "observations": [
+    {
+      "frame_range": [
+        380,
+        393
+      ],
+      "topic": "rear-quarter hold",
+      "finding": "Close hero rear quarter, taillight, pickup foreground, road axis and marquee remain present. Minor camera/body shake is visible, without detached parts, clipping or a resource failure in sampled views."
+    },
+    {
+      "frame_range": [
+        394,
+        397
+      ],
+      "topic": "impact and departure timing",
+      "finding": "Native F394 is a black/white impact treatment; F395-396 invert the polarity, and F397 returns to the first polarity with the hero already distant. The source F394-397 confirms those treatment boundaries and the abrupt comic departure; this is intentional impact timing, not unexplained missing geometry."
+    },
+    {
+      "frame_range": [
+        398,
+        418
+      ],
+      "topic": "smoke and camera continuation",
+      "finding": "Color returns at F398. The small airborne hero recedes in the distance; the reference confirms an airborne distant car. Low dark smoke remains beside the pickup foreground while the view progressively widens/up-tilts. In sampled F398-400/404/408/412/416 there is no obvious smoke-object pop, surface hole or missing resource."
+    },
+    {
+      "frame_range": [
+        419,
+        454
+      ],
+      "topic": "pickup reaction environment",
+      "finding": "The sampled reaction shot from F420 onward and exact F454 keeps the door/window frame, roof, seats and upper marquee stable. Empty actor space is intentional. No obvious unexpected object pop, window clipping, texture failure or final-frame corruption was observed. The reaction subtitle appears in later sampled frames and remains legible."
+    }
+  ],
+  "blocking_environment_defects": [],
+  "observed_issues": [
+    {
+      "id": "E08_380_454_FX_01",
+      "category": "source_finishing_fx_difference",
+      "frame_range": [
+        394,
+        397
+      ],
+      "time_start_seconds": 16.375,
+      "time_end_exclusive_seconds": 16.541666666666668,
+      "observation": "The source shows a pronounced spiky exhaust/impact burst at F394-396 and long angular speed wedges at F397. Those authored graphic shapes are not discernible in the reviewed E08 frames; E08 preserves the posterized scene and launch timing.",
+      "blocking_environment_geometry_camera_resource": false,
+      "requires_coordinator_disposition": false,
+      "recommendation": "Required: add the observed native2D burst F394-396 and angular speed wedges F397 during final compositing. This is not a native environment geometry failure and does not replace the U18/U19 camera repairs blocking environment freeze.",
+      "reference_frames_observed": [
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400
+      ],
+      "disposition": "REQUIRED_FINAL_COMPOSITING_FIX",
+      "coordinator_disposition_source": "/root explicit instruction: required final compositing fix, separate from U18/U19 camera blockers"
+    }
+  ],
+  "actor_absence_intentional": true,
+  "actor_free_observed_in_reviewed_samples": true,
+  "audio_auditioned": false,
+  "audio_tool_status": "not_requested",
+  "whole_454_film_viewed_by_this_reviewer": false,
+  "every_frame_reviewed": false,
+  "review_scope_limit": "One assigned part of the coordinated sampled full-duration pass. 28 unique native frames observed over F380-454, including all 11 consecutive F390-400 exposures and exact F454. No claim about unsampled transients, audio, completed actors, whole-film approval or freeze.",
+  "actions": {
+    "rendered": false,
+    "source_or_camera_fixed": false,
+    "production_modified": false,
+    "dream_checkout_modified": false,
+    "freeze_performed": false
+  },
+  "coordinator_scope_note": "Missing impact FX is a required final-compositing repair. U18/U19 camera blockers are outside this assigned segment. This report does not approve the full film or authorize freeze."
+}

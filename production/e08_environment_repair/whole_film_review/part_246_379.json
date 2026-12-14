@@ -1,0 +1,387 @@
+{
+  "schema": "uphill.environment-segment-review/v1",
+  "status": "BLOCKERS_FOUND",
+  "reviewer": "/root/uphill_reference",
+  "reviewed_at_utc": "2026-12-14T13:48:21Z",
+  "review_type": "ASSIGNED_SEGMENT_OF_ONE_COORDINATED_WHOLE_FILM_REVIEW",
+  "actual_source_ref": "sediment://file_000000008d088211874636af081199e1",
+  "reference_source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "video_sha256": "8bf385fd755ecb6cafc5f38296dde28e688e97e885a64ca37b6c423390290181",
+  "source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "run_id": 49277233998,
+  "run_attempt": 1,
+  "request_id": "uphill-e08-environment-production-454",
+  "identity_record": "results/production_e08/WHOLE_FILM_REVIEW.PENDING.json",
+  "assigned_frame_range": [
+    246,
+    379
+  ],
+  "assigned_time_window_seconds": [
+    10.208333333333334,
+    15.791666666666666
+  ],
+  "method": {
+    "tool": "video_view",
+    "main_sampling_fps": 6,
+    "review_resolution": [
+      540,
+      960
+    ],
+    "main_sample_frames": [
+      246,
+      250,
+      254,
+      258,
+      262,
+      266,
+      270,
+      274,
+      278,
+      282,
+      286,
+      290,
+      294,
+      298,
+      302,
+      306,
+      310,
+      314,
+      318,
+      322,
+      326,
+      330,
+      334,
+      338,
+      342,
+      346,
+      350,
+      354,
+      358,
+      362,
+      366,
+      370,
+      374,
+      378
+    ],
+    "native_fps_boundary_pairs": [
+      [
+        265,
+        266
+      ],
+      [
+        287,
+        288
+      ],
+      [
+        319,
+        320
+      ],
+      [
+        335,
+        336
+      ],
+      [
+        360,
+        361
+      ],
+      [
+        370,
+        371
+      ]
+    ],
+    "endpoint_frame": 379,
+    "unique_actual_frames_seen": 45,
+    "reviewed_timestamps_seconds": [
+      10.208333333,
+      10.375,
+      10.541666667,
+      10.708333333,
+      10.875,
+      11.0,
+      11.041666667,
+      11.208333333,
+      11.375,
+      11.541666667,
+      11.708333333,
+      11.875,
+      11.916666667,
+      11.958333333,
+      12.041666667,
+      12.208333333,
+      12.375,
+      12.541666667,
+      12.708333333,
+      12.875,
+      13.041666667,
+      13.208333333,
+      13.25,
+      13.291666667,
+      13.375,
+      13.541666667,
+      13.708333333,
+      13.875,
+      13.916666667,
+      13.958333333,
+      14.041666667,
+      14.208333333,
+      14.375,
+      14.541666667,
+      14.708333333,
+      14.875,
+      14.958333333,
+      15.0,
+      15.041666667,
+      15.208333333,
+      15.375,
+      15.416666667,
+      15.541666667,
+      15.708333333,
+      15.75
+    ],
+    "reviewed_frames": [
+      246,
+      250,
+      254,
+      258,
+      262,
+      265,
+      266,
+      270,
+      274,
+      278,
+      282,
+      286,
+      287,
+      288,
+      290,
+      294,
+      298,
+      302,
+      306,
+      310,
+      314,
+      318,
+      319,
+      320,
+      322,
+      326,
+      330,
+      334,
+      335,
+      336,
+      338,
+      342,
+      346,
+      350,
+      354,
+      358,
+      360,
+      361,
+      362,
+      366,
+      370,
+      371,
+      374,
+      378,
+      379
+    ],
+    "reference_comparison_frames": [
+      336,
+      361,
+      371
+    ],
+    "all_native_frames_inspected": false,
+    "audio_auditioned": false
+  },
+  "cut_observation": "All six internal exact adjacent-frame cut pairs are in the intended shot order. Blur begins at288 and ends at336; title remains sharp. F246 entry and F379 endpoint viewed. No claim about audio synchronization or unsampled inter-frame flicker.",
+  "observations": [
+    {
+      "id": "U14",
+      "frames": [
+        246,
+        265
+      ],
+      "severity": "NONE_OBSERVED",
+      "finding": "Skyline wheel, seat, window opening and surrounding building remain readable. No sampled inverted/doubled cabin image, resource failure or geometric clipping. Empty seat is intentional."
+    },
+    {
+      "id": "U15",
+      "frames": [
+        266,
+        287
+      ],
+      "severity": "NONE_OBSERVED",
+      "finding": "Three-car order, four bed speakers, street/crest and foreground pink car remain stable. No sampled flicker or missing material; no additional major issue identified."
+    },
+    {
+      "id": "U16",
+      "frames": [
+        288,
+        319
+      ],
+      "severity": "NONE_OBSERVED",
+      "finding": "Driver seat and cabin remain visible beneath stable radial blur. Title stays sharp; listen-to-me subtitle enters near the end. Missing face/body is intentional."
+    },
+    {
+      "id": "U17",
+      "frames": [
+        320,
+        335
+      ],
+      "severity": "NONE_OBSERVED",
+      "finding": "Tilted passenger seat/window view is coherent; radial blur continues and text remains sharp. No additional major crop/glass failure identified in the sampled actor-free view."
+    },
+    {
+      "id": "U18",
+      "frames": [
+        336,
+        360
+      ],
+      "severity": "BLOCKER",
+      "finding": "Camera shows the whole car front, including grille, plate and bumper, with a small windshield. Original is a close, offset windshield view with a broad hood continuing beyond the bottom edge and no visible grille/plate. This is independent of absent actors.",
+      "comparison": {
+        "actual_frame": 336,
+        "reference_frame": 336,
+        "time_seconds": 13.958333333,
+        "actual_confirmations": [
+          338,
+          342,
+          346,
+          350,
+          354,
+          358,
+          360
+        ]
+      },
+      "manual_landmarks": {
+        "coordinates": "540x960, top-left; visual estimates approximately +/-10px, not a fitted calibration",
+        "source": {
+          "roof_top_center_y": 290,
+          "windshield_base_center_y": 590,
+          "windshield_visible_width": "extends across crop",
+          "mirror_bbox": [
+            98,
+            360,
+            255,
+            404
+          ],
+          "hood_front_or_grille_edge": "below bottom crop"
+        },
+        "actual": {
+          "roof_top_center_y": 395,
+          "windshield_base_center_y": 499,
+          "windshield_opening_bbox": [
+            90,
+            404,
+            450,
+            499
+          ],
+          "mirror_bbox": [
+            242,
+            416,
+            307,
+            441
+          ],
+          "hood_front_or_grille_top_y": 589,
+          "plate_bbox": [
+            153,
+            742,
+            385,
+            802
+          ]
+        }
+      }
+    },
+    {
+      "id": "U19",
+      "frames": [
+        361,
+        370
+      ],
+      "severity": "BLOCKER",
+      "finding": "The low-angle view contains a very large central gear boot/lever and no visible steering wheel. Original has a prominent wheel cropped on the right, roof/visor above, and no central native gear obstruction of this size. Main failure is camera/control composition, not the intentionally absent driver.",
+      "comparison": {
+        "actual_frame": 361,
+        "reference_frame": 361,
+        "time_seconds": 15.0,
+        "actual_confirmations": [
+          362,
+          366,
+          370
+        ]
+      },
+      "manual_landmarks": {
+        "coordinates": "540x960, top-left; visual estimates approximately +/-10px, not a fitted calibration",
+        "source": {
+          "visible_wheel_bbox": [
+            441,
+            287,
+            540,
+            692
+          ],
+          "wheel_crop": "right edge",
+          "gear_knob_in_central_view": false,
+          "roof_visor_lower_diagonal_approx": [
+            [
+              22,
+              93
+            ],
+            [
+              436,
+              359
+            ]
+          ]
+        },
+        "actual": {
+          "visible_wheel_bbox": null,
+          "gear_knob_bbox": [
+            175,
+            417,
+            289,
+            519
+          ],
+          "gear_boot_apex": [
+            239,
+            582
+          ],
+          "gear_boot_extent": "spreads across most of lower image to bottom edge",
+          "roof_window_diagonal_approx": [
+            [
+              272,
+              420
+            ],
+            [
+              446,
+              282
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "U20",
+      "frames": [
+        371,
+        379
+      ],
+      "severity": "NONE_OBSERVED",
+      "finding": "Wheel upper-left, center stack right, console/gear crop lower-right and central footwell are available for later actor staging. Compared F371 to original F371: no additional major crop or opaque-glass failure. Dark footwell and empty seat are not treated as missing actors/resources; exact pedal contact is not reviewed.",
+      "comparison": {
+        "actual_frame": 371,
+        "reference_frame": 371,
+        "time_seconds": 15.416666667,
+        "actual_confirmations": [
+          374,
+          378,
+          379
+        ]
+      }
+    }
+  ],
+  "blocking_defects": [
+    "U18",
+    "U19"
+  ],
+  "other_visible_conditions": "No additional missing resource, opaque/inverted glass image or flicker observed in the sampled portion. Actors are intentionally absent.",
+  "action": "Reported both blockers immediately. No code changes, render, binder use, freeze or gate approval performed."
+}
