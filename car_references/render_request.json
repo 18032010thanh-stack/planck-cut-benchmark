@@ -1,23 +1,16 @@
 {
-  "request_id": "v01_r13c_coastal_energy_recovery_and_continuous_departure_canaries",
+  "request_id": "v01_r13d_clean_paint_base_dielectric_single_factor",
   "stage": "env_canary",
   "frames": [
-    300,
-    316,
-    329,
-    387,
-    393,
-    499,
-    500,
-    515,
-    522,
-    530
+    52,
+    181,
+    290
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 10,
+  "max_parallel": 3,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -25,129 +18,47 @@
   "chunks": [
     {
       "frames": [
-        300
+        52
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        650
+        900
       ]
     },
     {
       "frames": [
-        316
+        181
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        650
+        900
       ]
     },
     {
       "frames": [
-        329
+        290
       ],
       "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        387
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        393
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1200
-      ]
-    },
-    {
-      "frames": [
-        499
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1050
-      ]
-    },
-    {
-      "frames": [
-        500
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1050
-      ]
-    },
-    {
-      "frames": [
-        515
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1050
-      ]
-    },
-    {
-      "frames": [
-        522
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1050
-      ]
-    },
-    {
-      "frames": [
-        530
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        1050
+        900
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "coastal_recovery": [
-      300,
-      316,
-      329
+    "single_new_shader_factor_since_R13B": "Specular IOR Level .5 to .25",
+    "retained_coat_weight": 0.12,
+    "camera_world_geometry_unchanged": true,
+    "risk_holdouts": [
+      52,
+      181,
+      290
     ],
-    "departure_native_grounded_history": [
-      500,
-      515,
-      522,
-      530
-    ],
-    "static_diagnostic_override": false,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
-    "motion_pass": false,
-    "currency_ambient_only": [
-      387,
-      393
-    ],
-    "departure_launch_boundary": [
-      499,
-      500
-    ]
+    "motion_pass": false
   },
-  "recovery_of": {
-    "run_id": 49222482007,
-    "git_sha": "f24bc76649843667c93203403d6eed8040614b2c",
-    "failed_frames": [
-      300,
-      316,
-      329
-    ],
-    "reason": "Wider finite bank exposed a low-cloud bright radiance upper10.5305; uniform RGB source gain .75 restores conservative all-domain upper9.78509 at unchanged glare threshold10."
-  }
+  "component_probe_frames": [
+    181
+  ]
 }

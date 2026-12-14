@@ -1,0 +1,76 @@
+{
+  "schema": "R13C_CLEAN_PAINT_SINGLE_FACTOR_CANDIDATE_PROOF_01",
+  "profile": "V01_R13C_CLEAN_PAINT_BASE_IOR_LEVEL_025",
+  "changed_since_R13B": [
+    "Specular IOR Level"
+  ],
+  "previous_candidate": {
+    "Base Color": [
+      0.62,
+      0.006,
+      0.008,
+      1.0
+    ],
+    "Metallic": 0.36,
+    "Roughness": 0.18,
+    "IOR": 1.5,
+    "Specular IOR Level": 0.5,
+    "Specular Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Coat Weight": 0.12,
+    "Coat Roughness": 0.12,
+    "Coat IOR": 1.5,
+    "Coat Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "candidate": {
+    "Base Color": [
+      0.62,
+      0.006,
+      0.008,
+      1.0
+    ],
+    "Metallic": 0.36,
+    "Roughness": 0.18,
+    "IOR": 1.5,
+    "Specular IOR Level": 0.25,
+    "Specular Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Coat Weight": 0.12,
+    "Coat Roughness": 0.12,
+    "Coat IOR": 1.5,
+    "Coat Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "source_files": {
+    "car_references/video01/clean_coat_refinement.py": "dc859bd950926d1cdc67ea0dead40972295c838fb2bd00bd73fcd55d0ae77471",
+    "car_references/qa/clean_paint_r12/native_component_probe.py": "3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9",
+    "car_references/qa/clean_paint_r12/analyze_native_components.py": "54e3455d7bc4854eec4de9874a3c49b0aa21fd5a5fdc96e7a8faec7ffed1a838"
+  },
+  "single_factor_constant_check_passed": true,
+  "exact_probe_pin_import_passed": true,
+  "Blender_imported": false,
+  "Blender_executed": false,
+  "native_build_pass": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "evidence": "R13B actual F181 26EXR and fixed Y pale ROI; see Y_VS_R13B_FIXED_PIXEL_HOOD_COMPONENTS.json",
+  "primary_source": "https://github.com/blender/blender/blob/v4.3.2/intern/cycles/kernel/svm/closure.h",
+  "physical_interpretation": "Dielectric normal-incidence F0 .04 -> .02; effective base IOR approximately 1.3294. Nonzero Fresnel and separate metallic/coat lobes retained. This parameter is a diagnostic prior, not recovered original paint chemistry."
+}

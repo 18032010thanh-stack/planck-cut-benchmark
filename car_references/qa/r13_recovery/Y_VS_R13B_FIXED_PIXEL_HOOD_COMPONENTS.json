@@ -1,0 +1,1233 @@
+{
+  "schema": "R13B_VS_Y_SAME_PIXEL_HOOD_COMPONENT_COMPARISON_R01",
+  "frame": 181,
+  "reference_pixels_used": false,
+  "mask": "Same native hood 5 mm triangle membership, paint/alpha>=.99; outside both SUN10deg; pale uses Y native encoded .65Y and .65minmax fixed once",
+  "same_pixel_outside10_count": 4711,
+  "fixed_Y_pale_pixel_count": 1423,
+  "interpretation": "Glossy combines base and coat. Reducing coat is a controlled candidate change, not a coat-only AOV. Separate dielectric/metallic/base/coat energy fractions are not measured.",
+  "no_Blender": true,
+  "no_render": true,
+  "comparisons": {
+    "Y": {
+      "material_inputs": {
+        "Car_Paint_-_All_Colors": {
+          "Base Color": [
+            0.6200000047683716,
+            0.006000000052154064,
+            0.00800000037997961,
+            1.0
+          ],
+          "Metallic": 0.36000001430511475,
+          "Roughness": 0.18000000715255737,
+          "IOR": 1.5,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Weight": 0.47999998927116394,
+          "Coat Roughness": 0.11999999731779099,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "regions": {
+        "common_outside10": {
+          "pixels": 4711,
+          "pre_glare_linear_Y": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.03150550232185051,
+            "max": 2.9406438293933865,
+            "mean": 0.35037357767355,
+            "sum": 1650.609924420094,
+            "negative_count": 0,
+            "above_one_count": 275,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.03910915141644422,
+              0.06385434851944446,
+              0.23673206877708436,
+              1.0796882335484028,
+              1.4073172968232617
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.07086666666666666,
+            "max": 0.9693780392156862,
+            "mean": 0.5296114505475296,
+            "sum": 2494.9995435294118,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.08812988235294118,
+              0.19318745098039214,
+              0.5388964705882352,
+              0.844366274509804,
+              0.9068937254901952
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.0,
+            "max": 0.9254901960784314,
+            "mean": 0.6710831426168576,
+            "sum": 3161.4726848680166,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.008628185907046476,
+              0.23265838011226944,
+              0.718918918918919,
+              0.8640776699029126,
+              0.8851986777305537
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  498.8739736914851,
+                  6.210627882639053,
+                  8.791561704688135
+                ],
+                "sum_linear_Y": 111.13719862355154,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  2365.315517789079,
+                  1535.7437118415721,
+                  1154.8009879867889
+                ],
+                "sum_linear_Y": 1684.606613123696,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1795.7438117472475,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.0618892282387518,
+              "glossy": 0.9381107717612482,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  2661.3946600295603,
+                  1404.4165884663817,
+                  1098.8641540245153
+                ],
+                "sum_linear_Y": 1649.5892407140104,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  202.77563335086552,
+                  137.52830565494924,
+                  64.71917220274761
+                ],
+                "sum_linear_Y": 146.14306808785207,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.019179173918034195,
+                  0.009468869490022236,
+                  0.009226756320386963
+                ],
+                "sum_linear_Y": 0.011515799640569912,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1795.743824601503,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.9186105602117685,
+              "sun": 0.0813830269583597,
+              "other": 6.412829871836204e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.13739090740920043
+        },
+        "fixed_Y_pale": {
+          "pixels": 1423,
+          "pre_glare_linear_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.25080932620167734,
+            "max": 2.9406438293933865,
+            "mean": 0.7270906929247368,
+            "sum": 1034.6500560319005,
+            "negative_count": 0,
+            "above_one_count": 275,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.3265229771205187,
+              0.4127903680974245,
+              0.608885031735897,
+              1.3504134110510346,
+              1.5427874706003664
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.6501819607843137,
+            "max": 0.9693780392156862,
+            "mean": 0.754340617033883,
+            "sum": 1073.4266980392156,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.6525273568627449,
+              0.662281568627451,
+              0.736198431372549,
+              0.8928171764705881,
+              0.9442994980392156
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.7142857142857143,
+            "max": 0.9254901960784314,
+            "mean": 0.8354056328164792,
+            "sum": 1188.7822154978498,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.75,
+              0.7707729644460624,
+              0.841409691629956,
+              0.8768472906403941,
+              0.9046784291405805
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  131.3189211668393,
+                  1.6330517437899934,
+                  2.3325357437905367
+                ],
+                "sum_linear_Y": 29.25477032793029,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1622.3550942285603,
+                  1055.810102575521,
+                  694.6692072311182
+                ],
+                "sum_linear_Y": 1150.1831951570912,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1179.4379654850216,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.02480399239641215,
+              "glossy": 0.9751960076035878,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1551.2429252266884,
+                  919.9487197250128,
+                  632.2972585260868
+                ],
+                "sum_linear_Y": 1033.3934323161066,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  202.42620460506282,
+                  137.49274297632536,
+                  64.70282855963015
+                ],
+                "sum_linear_Y": 146.04216509770959,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.004871966464121633,
+                  0.0017144546700215472,
+                  0.0016597693862000383
+                ],
+                "sum_linear_Y": 0.0023817933999553125,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1179.4379792072161,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.8761744581183688,
+              "sun": 0.12382352245081583,
+              "other": 2.019430815307715e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.205290842245722
+        },
+        "own_pale": {
+          "pixels": 1423,
+          "pre_glare_linear_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.25080932620167734,
+            "max": 2.9406438293933865,
+            "mean": 0.7270906929247368,
+            "sum": 1034.6500560319005,
+            "negative_count": 0,
+            "above_one_count": 275,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.3265229771205187,
+              0.4127903680974245,
+              0.608885031735897,
+              1.3504134110510346,
+              1.5427874706003664
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.6501819607843137,
+            "max": 0.9693780392156862,
+            "mean": 0.754340617033883,
+            "sum": 1073.4266980392156,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.6525273568627449,
+              0.662281568627451,
+              0.736198431372549,
+              0.8928171764705881,
+              0.9442994980392156
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.7142857142857143,
+            "max": 0.9254901960784314,
+            "mean": 0.8354056328164792,
+            "sum": 1188.7822154978498,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.75,
+              0.7707729644460624,
+              0.841409691629956,
+              0.8768472906403941,
+              0.9046784291405805
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  131.3189211668393,
+                  1.6330517437899934,
+                  2.3325357437905367
+                ],
+                "sum_linear_Y": 29.25477032793029,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1622.3550942285603,
+                  1055.810102575521,
+                  694.6692072311182
+                ],
+                "sum_linear_Y": 1150.1831951570912,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1179.4379654850216,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.02480399239641215,
+              "glossy": 0.9751960076035878,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1551.2429252266884,
+                  919.9487197250128,
+                  632.2972585260868
+                ],
+                "sum_linear_Y": 1033.3934323161066,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  202.42620460506282,
+                  137.49274297632536,
+                  64.70282855963015
+                ],
+                "sum_linear_Y": 146.04216509770959,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.004871966464121633,
+                  0.0017144546700215472,
+                  0.0016597693862000383
+                ],
+                "sum_linear_Y": 0.0023817933999553125,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1179.4379792072161,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.8761744581183688,
+              "sun": 0.12382352245081583,
+              "other": 2.019430815307715e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.205290842245722
+        }
+      }
+    },
+    "B": {
+      "material_inputs": {
+        "V01_R13_RED_COAT_0": {
+          "Base Color": [
+            0.6200000047683716,
+            0.006000000052154064,
+            0.00800000037997961,
+            1.0
+          ],
+          "Metallic": 0.36000001430511475,
+          "Roughness": 0.18000000715255737,
+          "IOR": 1.5,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Weight": 0.11999999731779099,
+          "Coat Roughness": 0.11999999731779099,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "regions": {
+        "common_outside10": {
+          "pixels": 4711,
+          "pre_glare_linear_Y": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.03133399016465992,
+            "max": 2.626769257450104,
+            "mean": 0.2978442668824574,
+            "sum": 1403.1443412832568,
+            "negative_count": 0,
+            "above_one_count": 182,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.03890345727816224,
+              0.06018498761598021,
+              0.20546867677867414,
+              0.8979177986562252,
+              1.2347906698369966
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.07086666666666666,
+            "max": 0.9598313725490196,
+            "mean": 0.4924271393193235,
+            "sum": 2319.824253333333,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.08509866666666667,
+              0.15856745098039216,
+              0.4937521568627451,
+              0.8098619607843136,
+              0.8869105098039214
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 4711,
+            "finite": 4711,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.0,
+            "max": 0.9098039215686274,
+            "mean": 0.6034925873559411,
+            "sum": 2843.0535790338386,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.0,
+              0.1373415856174477,
+              0.6419753086419754,
+              0.8200877192982456,
+              0.8613445378151261
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  547.0541216156456,
+                  6.81207558627405,
+                  9.650992004065463
+                ],
+                "sum_linear_Y": 121.87250433748329,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  2108.478360010751,
+                  1247.6156234992368,
+                  928.9321592423111
+                ],
+                "sum_linear_Y": 1407.6260951622362,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1529.4985994997196,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.07968134418517696,
+              "glossy": 0.920318655814823,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  2476.861645489931,
+                  1133.3214923168998,
+                  881.5877518202178
+                ],
+                "sum_linear_Y": 1400.782952817626,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  178.6534564293969,
+                  121.09826911633074,
+                  56.98765212217827
+                ],
+                "sum_linear_Y": 128.70571539211082,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 4711,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.01735371612355422,
+                  0.007946037460317855,
+                  0.007743125782239938
+                ],
+                "sum_linear_Y": 0.00993145972096468,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 1529.4985996694577,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.9158445474355787,
+              "sun": 0.08414895928634757,
+              "other": 6.493278073684398e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.12154884404026337
+        },
+        "fixed_Y_pale": {
+          "pixels": 1423,
+          "pre_glare_linear_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.21175949035584926,
+            "max": 2.626769257450104,
+            "mean": 0.6078343482972803,
+            "sum": 864.9482776270299,
+            "negative_count": 0,
+            "above_one_count": 182,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.2812306198585033,
+              0.3428167366835475,
+              0.5019800288140774,
+              1.1791792894768713,
+              1.3526154607801435
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.5955427450980392,
+            "max": 0.9598313725490196,
+            "mean": 0.7192389792347015,
+            "sum": 1023.4770674509803,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.6100470901960784,
+              0.618526431372549,
+              0.6971890196078431,
+              0.872918431372549,
+              0.9299975372549018
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 1423,
+            "finite": 1423,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.6683937823834197,
+            "max": 0.9098039215686274,
+            "mean": 0.7920565521711643,
+            "sum": 1127.0964737395668,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.7009600416503969,
+              0.7253987605404858,
+              0.7947368421052632,
+              0.8523206751054851,
+              0.8908798540776652
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  150.3152303810974,
+                  1.8692004942515492,
+                  2.6699429833585633
+                ],
+                "sum_linear_Y": 33.48664005590848,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1424.6148080310386,
+                  858.7684782291552,
+                  560.3052678774316
+                ],
+                "sum_linear_Y": 957.5183641576409,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 991.0050042135495,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.03379058623672956,
+              "glossy": 0.9662094137632704,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1396.6071704924107,
+                  739.5658205747604,
+                  505.99882708489895
+                ],
+                "sum_linear_Y": 862.3892746372849,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  178.31840398688348,
+                  121.07017336927407,
+                  56.97474133377244
+                ],
+                "sum_linear_Y": 128.6134570056146,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 1423,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0044395816121855025,
+                  0.0016940122488686973,
+                  0.0016376354352763169
+                ],
+                "sum_linear_Y": 0.0022736498895684805,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 991.0050052927891,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.8702168707841136,
+              "sun": 0.12978083492889744,
+              "other": 2.2942869888903723e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.18391417552634282
+        },
+        "own_pale": {
+          "pixels": 1139,
+          "pre_glare_linear_Y": {
+            "count": 1139,
+            "finite": 1139,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.2548023192048073,
+            "max": 2.626769257450104,
+            "mean": 0.6687119735371319,
+            "sum": 761.6629378587932,
+            "negative_count": 0,
+            "above_one_count": 182,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.3121072718279958,
+              0.40547924880921843,
+              0.5569738029956818,
+              1.2197021712517737,
+              1.3716506850800507
+            ]
+          },
+          "native_encoded_Y": {
+            "count": 1139,
+            "finite": 1139,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.6500941176470588,
+            "max": 0.9598313725490196,
+            "mean": 0.7415567580781215,
+            "sum": 844.6331474509803,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.6511038274509804,
+              0.6543956078431372,
+              0.7219074509803921,
+              0.8809319215686272,
+              0.9335326431372546
+            ]
+          },
+          "native_encoded_minmax": {
+            "count": 1139,
+            "finite": 1139,
+            "nan": 0,
+            "positive_inf": 0,
+            "negative_inf": 0,
+            "min": 0.7031963470319634,
+            "max": 0.9098039215686274,
+            "mean": 0.7993741976417137,
+            "sum": 910.4872111139119,
+            "negative_count": 0,
+            "above_one_count": 0,
+            "quantiles_p01_p05_p50_p95_p99": [
+              0.7185929648241206,
+              0.7388110383088623,
+              0.8009049773755655,
+              0.8571428571428571,
+              0.8924302788844621
+            ]
+          },
+          "BSDF_marginal": {
+            "components": {
+              "diffuse": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  119.62751486161801,
+                  1.4848103338363767,
+                  2.1205268321684634
+                ],
+                "sum_linear_Y": 26.647848047622304,
+                "negative_RGB_values": 0
+              },
+              "glossy": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1288.9199847725813,
+                  771.4193836648504,
+                  486.96672003811403
+                ],
+                "sum_linear_Y": 860.9025291465033,
+                "negative_RGB_values": 0
+              },
+              "transmission": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "volume": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "emission": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              },
+              "environment": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "sum_linear_Y": 0.0,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 887.5503771941256,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "diffuse": 0.030024040023357308,
+              "glossy": 0.9699759599766427,
+              "transmission": 0.0,
+              "volume": 0.0,
+              "emission": 0.0,
+              "environment": 0.0
+            },
+            "dominant_component_by_linear_Y": "glossy"
+          },
+          "light_origin_marginal": {
+            "components": {
+              "world": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  1230.2325213849545,
+                  651.8337291777134,
+                  432.1116853505373
+                ],
+                "sum_linear_Y": 758.9373808366506,
+                "negative_RGB_values": 0
+              },
+              "sun": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  178.31109582015472,
+                  121.06913732354002,
+                  56.974262967363245
+                ],
+                "sum_linear_Y": 128.61112777140434,
+                "negative_RGB_values": 0
+              },
+              "other": {
+                "valid_pixels": 1139,
+                "nonfinite_pixels": 0,
+                "sum_linear_RGB": [
+                  0.0038577572898378454,
+                  0.001336312900826835,
+                  0.001293700800758111
+                ],
+                "sum_linear_Y": 0.0018692953843056138,
+                "negative_RGB_values": 0
+              }
+            },
+            "summed_linear_Y": 887.5503779034393,
+            "fraction_domain_valid": true,
+            "linear_Y_fraction": {
+              "world": 0.8550921724909895,
+              "sun": 0.14490572138024208,
+              "other": 2.1061287683987478e-06
+            },
+            "dominant_component_by_linear_Y": "world"
+          },
+          "glare_Y_sum_delta_fraction_of_input": 0.2063968433912705
+        }
+      }
+    }
+  },
+  "position_xyz_exact_full_frame_equal": false,
+  "normal_xyz_exact_full_frame_equal": false,
+  "hood_native_position_and_normal_comparison": {
+    "position_xyz": {
+      "hood_bit_exact": false,
+      "max_absolute_difference": 2.09808349609375e-05,
+      "pixels_with_any_difference": 2873
+    },
+    "normal_xyz": {
+      "hood_bit_exact": false,
+      "max_absolute_difference": 0.011634418740868568,
+      "pixels_with_any_difference": 5339
+    }
+  }
+}

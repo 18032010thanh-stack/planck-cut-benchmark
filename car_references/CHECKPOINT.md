@@ -77,3 +77,10 @@ Request300/316/329 and500/515/522/530 at720×1280/32samples. Final V01 environme
 Two additional R13C native canaries387/393 isolate currency diffuse fill .018→.065 with key1.8/geometry/UV/motion/exposure/compositor retained. Actual opaque EXR alpha1 already contains crushed shadows; border-based numeric prior predicts about46.5RGB8 against source46.7. Need actual native comparison; no lighting pass yet. Phone white-wipe color-space defect is diagnosed separately and intentionally not mixed into this factor test. Total9 one-frame jobs.
 
 Before dispatch, reviewed launch bridge and per-wheel implementation are now integrated: source is stationary through494, starts moving495 and hard-cuts camera500. C2 position/yaw plus derivatives connect at500; each wheel integrates its hub velocity along the rolling axis, retaining lateral drift and no-slip=false. Native499 added to inspect the cut precursor; total10 one-frame jobs. Launch acceleration53m/s² remains an explicit physical limitation, not acceptance.
+
+
+## R13D — single base-dielectric canary after measured R13B output
+
+All seven R13B noncoastal PNGs and native receipts are retrieved and hash-verified. F181's fixed same-pixel pale selection gives median pre-glare Y .608885→.501980 (-17.56%) but encoded PNG median only .736198→.697189 (-5.30%). Remaining measured glossy contribution96.62% and WORLD87.02% do not distinguish base/metal/coat energy. R13D retains coat .12 and changes only Specular IOR Level .5→.25 against R13B. Metal .36, pigment, roughness, geometry, normals, current camera and world remain fixed. Dielectric F0 .04→.02 stays nonzero; this is a material hypothesis, not recovered original chemistry. Native52/181/290, with same-render181 component outputs, must decide. Separate camera candidates are excluded from this causal test.
+
+R13C coast300/316/329 succeeded construction and beauty; actual imagery review is in progress. Continuous departure and currency-fill canaries remain on immutable commit40329f3. No current scene/environment/motion acceptance or full-video QA is claimed. V01_ENV_OPEN; V02 and final actors remain deferred.

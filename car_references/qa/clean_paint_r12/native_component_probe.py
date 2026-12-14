@@ -213,13 +213,14 @@ def _paint_materials(scene):
             shaders=[n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED']
             if len(shaders)!=1:raise RuntimeError('Ambiguous clean-paint Principled graph')
             p=shaders[0]
-            expected={'Base Color':(.62,.006,.008,1.),'Metallic':.36,'Roughness':.18,
-                      'Coat Weight':.48,'Coat Roughness':.12}
-            profile = m.get('clean_coat_profile')
+            from car_references.video01.clean_coat_refinement import BASELINE, PROFILE, CANDIDATE
+            expected = BASELINE
+            if m.get('clean_coat_profile') is not None:
+                raise RuntimeError('Legacy coat-only diagnostic material remains; rebuild the current paint profile')
+            profile = m.get('clean_paint_profile')
             if profile is not None:
-                from car_references.video01.clean_coat_refinement import PROFILE, CANDIDATE
-                if profile != PROFILE or m.get('clean_coat_helper_sha256') != _sha(ROOT/'car_references/video01/clean_coat_refinement.py'):
-                    raise RuntimeError('Unknown or changed clean-coat diagnostic profile')
+                if profile != PROFILE or m.get('clean_paint_helper_sha256') != _sha(ROOT/'car_references/video01/clean_coat_refinement.py'):
+                    raise RuntimeError('Unknown or changed clean-paint diagnostic profile')
                 expected = CANDIDATE
             for key,value in expected.items():
                 socket=p.inputs.get(key)
@@ -516,8 +517,8 @@ def prepare_clean_paint_component_probe(frame, output_dir):
             'view_layer':layer.name,'production_scene_fingerprint_sha256':physics_hash,
             'render_layer_socket_inventory':[(s.name,s.type,s.enabled) for s in source.outputs],
             'paint_material_names':sorted(paint),
-            'paint_profiles':{name:{'profile':m.get('clean_coat_profile','R12_BASELINE_COAT_048'),
-                'helper_sha256':m.get('clean_coat_helper_sha256')} for name,m in paint.items()},
+            'paint_profiles':{name:{'profile':m.get('clean_paint_profile','R12_BASELINE_COAT_048'),
+                'helper_sha256':m.get('clean_paint_helper_sha256')} for name,m in paint.items()},
             'paint_cryptomatte_hash_bits':{e.name:struct.pack('>f',e.encoded_hash).hex() for e in mask.entries},
             'cryptomatte_depth':layer.pass_cryptomatte_depth,'cryptomatte_accurate':layer.use_pass_cryptomatte_accurate,
             'lightgroup_assignment':{'world':scene.world.name,'SUN':suns[0].name,
