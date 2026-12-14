@@ -1,0 +1,35 @@
+--- a/uphill/scene.py
++++ b/uphill/scene.py
+@@ -42,12 +42,12 @@
+     volume.inputs['Color'].default_value=(.025,.024,.022,1)
+     volume.inputs['Anisotropy'].default_value=.12
+     tc=nt.nodes.new('ShaderNodeTexCoord')
+-    noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=5.5
++    noise=nt.nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=12.
+     noise.inputs['Detail'].default_value=4.
+     nt.links.new(tc.outputs['Generated'],noise.inputs['Vector'])
+     ramp=nt.nodes.new('ShaderNodeValToRGB')
+     ramp.color_ramp.elements[0].position=.30;ramp.color_ramp.elements[0].color=(0,0,0,1)
+-    ramp.color_ramp.elements[1].position=.65;ramp.color_ramp.elements[1].color=(2.5,2.5,2.5,1)
++    ramp.color_ramp.elements[1].position=.65;ramp.color_ramp.elements[1].color=(6.,6.,6.,1)
+     nt.links.new(noise.outputs['Fac'],ramp.inputs['Fac'])
+     nt.links.new(ramp.outputs['Color'],volume.inputs['Density'])
+     nt.links.new(volume.outputs['Volume'],out.inputs['Volume'])
+@@ -227,9 +227,14 @@
+         visible=394<=frame<=454
+         puff.hide_render=not visible
+         elapsed=max(0.,(frame-394)/24.)
+-        puff.location=(-1.2+.22*math.sin(i*5),3.2+(i%3)*.32,.05+road_z(3.2)+i*.14+elapsed*.25)
+-        r=.17+elapsed*.15+(i%3)*.07
+-        puff.scale=(r*.8,r,r*1.15)
++        # Source U23: low soot beside the pickup, not inside its hood/cab.
++        growth=min(elapsed,.8)
++        row,col=divmod(i,3)
++        sy=2.65+.43*row+.12*(col-1)
++        puff.location=(-.79+.075*(col-1)+.02*math.sin(i*5),sy,
++                       road_z(sy)+.16+.025*row+growth*.018)
++        r=.16+.10*growth+.018*col
++        puff.scale=(r*.65,r*1.05,r*.82)
+         if key:
+             puff.keyframe_insert('hide_render',frame=frame)
+             puff.keyframe_insert('location',frame=frame)

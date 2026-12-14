@@ -1,6 +1,6 @@
 {
   "schema": "uphill.active-render/v1",
-  "status": "CORRECTED_GLASS_CANARY_REQUEST_PREPARED",
+  "status": "GLASS_CANARIES_RENDERING_AND_SMOKE_CANARY_PREPARED",
   "authorized": true,
   "branch": "pip-uphill-environment-20261214",
   "shader_source_commit": "7420fbae2d0694bbd25fe384694b56e1364cdb51",
@@ -20,8 +20,21 @@
   ],
   "cancellation_run": 49273448140,
   "reason": "Confirmed shared zero-thickness windshield backface total-reflection defect. Old two-source camera proof remains historical and is not valid for the new global material correction.",
-  "next": "Inspect these actualcanaries, generate fresh nativeequivalence, render454coherently fromcorrectedsource, actualwholefilmreview/fix, then freezeindependentenvironment.",
+  "next": "Review6glass/cabinimages and1smokeimage, measure exactfinalnative equivalence, dispatchone-source454film, actualwholefilmreview/fix, thenfreeze.",
   "environment_frozen": false,
   "dream_completed": false,
-  "uphill_actors_integrated": false
+  "uphill_actors_integrated": false,
+  "glass_canary_run": 49274066351,
+  "glass_canary_source_commit": "890322d0e31d3038d3433b0e8b0b3c31ca959ddb",
+  "glass_canary_frames": [
+    1,
+    60,
+    66,
+    167,
+    246,
+    375
+  ],
+  "smoke_canary_request_sha256": "e0e32eaf97cc1ffd1f88a232a3042c1d1465a291d025b8a8894a5cd72c1d94dc",
+  "smoke_canary_frame": 402,
+  "cancellation_status": "Both superseded full/camera runs observed cancelled"
 }

@@ -1,63 +1,23 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e08-two-sided-glass-cabin-canaries",
+  "id": "uphill-e08-visible-launch-soot-canary",
   "authorized": true,
   "authorization_basis": "User authorized Stage2 end-to-end continuation with dot on2026-12-14. Free standard public GitHub Linux runners only.",
   "stage": "canary",
-  "parallel": 6,
+  "parallel": 1,
   "samples": 32,
   "retain_native": true,
   "jobs": [
     {
-      "id": "glass-001",
+      "id": "smoke-402",
       "frames": [
-        1
-      ],
-      "runner": "ubuntu-24.04",
-      "archive_scene": false
-    },
-    {
-      "id": "glass-060",
-      "frames": [
-        60
-      ],
-      "runner": "ubuntu-24.04",
-      "archive_scene": false
-    },
-    {
-      "id": "glass-066",
-      "frames": [
-        66
-      ],
-      "runner": "ubuntu-24.04",
-      "archive_scene": false
-    },
-    {
-      "id": "glass-167",
-      "frames": [
-        167
-      ],
-      "runner": "ubuntu-24.04",
-      "archive_scene": false
-    },
-    {
-      "id": "glass-246",
-      "frames": [
-        246
-      ],
-      "runner": "ubuntu-24.04",
-      "archive_scene": false
-    },
-    {
-      "id": "glass-375",
-      "frames": [
-        375
+        402
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
     }
   ],
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "purpose": "Verify the corrected two-sided thin-glass material and three observed cabin composition repairs before a coherent full-source environment render. Actor-free.",
-  "review_gate": "Actual canary inspection, followed by whole-film review before environment freeze. No automatic visual approval."
+  "purpose": "Verify the observed missing foreground launch soot after moving existing volumes out from behind the pickup. Glass and all camera/vehicle motion changes retained from source890322. Actor-free.",
+  "review_gate": "Inspect actualF402 soot density/softness and complete the six glass/cabin canaries, then coherent full454render and wholefilmreview beforefreeze."
 }
