@@ -1,0 +1,41 @@
+{
+  "status": "READY_FOR_SOURCE_COMMIT_NOT_DISPATCHED",
+  "visual_status": "PENDING_ACTUAL_FILM_REVIEW",
+  "request_id": "uphill-e09-u18-u19-camera-repair",
+  "audited_source_commit": "ac146f8ba9b7b0fa3591817a9be1681fe75e2ce9",
+  "dispatch_source_commit": null,
+  "measurement_sha256": "d65089b29fb7a5278e7f873f11557890f572312792e76c44b0c6154e5ef6ee53",
+  "request_sha256": "318aa27156c8eb1ed6a3091348881faee8d35b8095b414f053a0737a4a05522e",
+  "manifest_sha256": "e3231274131a387aa057f06a8d9486748845604b6400a0147ceb93570298a128",
+  "workflow_sha256": "5f855dc6d8b72f55df49282592bad3633d4880fe570d50b8f27ebb894a56c603",
+  "parent_request_sha256": "06e653d558863c5e7f7128e8962a9e503af329031fbd76bfad72f94d97ebfc92",
+  "output_frames": 35,
+  "native_renders": 2,
+  "aliased_outputs": 33,
+  "workers": 2,
+  "runner": "ubuntu-24.04",
+  "retain_native": true,
+  "archive_worker": "camera-repair-02",
+  "archive_timeline_frames": 454,
+  "checks": [
+    "Exact measured camera-change scope",
+    "All measured source/font bytes unchanged",
+    "Whole native groups; representative before aliases; complete unique partition",
+    "Current load_equivalence guard passed in isolated source copy",
+    "git apply --check passed"
+  ],
+  "jobs": [
+    {
+      "id": "camera-repair-01",
+      "outputs": 25,
+      "native_renders": 1,
+      "archive_scene": false
+    },
+    {
+      "id": "camera-repair-02",
+      "outputs": 10,
+      "native_renders": 1,
+      "archive_scene": true
+    }
+  ]
+}
