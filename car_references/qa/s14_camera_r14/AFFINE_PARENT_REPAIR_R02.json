@@ -1,0 +1,44 @@
+{
+  "schema": "V01_R14_S14_AFFINE_PARENT_REPAIR_R02",
+  "status": "PURE_REPRESENTATION_PROOF_PASS_NATIVE_PENDING",
+  "failed_source_commit": "9b180e0eb43f6a19fad0b95e2003c001e3f1fbcd",
+  "reviewed_failure_run_id": 49279564901,
+  "reviewed_failure_job_id": 151618538839,
+  "failure_message": "RuntimeError: S14 group transform parity failed",
+  "helper_sha256": "afe5d1f603814bf7c1eaa6278555f70a2f2ec23989ac26e7aa6e6b0237d3f18f",
+  "data_sha256": "341cb49f5aefe8c0a959cfb361e46885d369b65182bc5d00d572466e7970d383",
+  "baseline_builder_sha256": "f4cd9ab00639843755fcd485fd692b9d2f41024d909c3989705f88f774c2f067",
+  "fixture": "shop_1 / S14 street return arch segment 1",
+  "baseline_endpoints_m": [
+    [
+      -6.41,
+      50.22,
+      5.643
+    ],
+    [
+      -6.41,
+      54.0,
+      8.1
+    ]
+  ],
+  "original_rotation_orthogonality_error": 8.631769880084422e-18,
+  "collapsed_product_normalized_column_dot_max": 0.29229539455235704,
+  "collapsed_product_is_representable_by_one_TRS_object": false,
+  "all_28_controller_TRS_orthogonality_max": 1.1102230246251565e-16,
+  "parent_composition_world_point_max_error_m": 1.4210854715202004e-14,
+  "parent_composition_endpoint_max_error_m": 1.4210854715202004e-14,
+  "nested_child_world_point_max_error_m": 5.684341886080802e-14,
+  "native_matrix_error_limit_unchanged": 0.0002,
+  "expected_new_objects": {
+    "data_free_group_parents": 28,
+    "meshes": 0,
+    "materials": 0,
+    "images": 0,
+    "lights": 0
+  },
+  "native_execution": "NOT_EXECUTED_LOCAL_BLENDER_FORBIDDEN",
+  "native_gate": "270/273/276 actual matrix, mesh, UV, lamp and contact guards; packed save/reopen; same-frame image review",
+  "camera_fit_repeated": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

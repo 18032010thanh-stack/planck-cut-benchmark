@@ -2,13 +2,17 @@
 
 ## Authorization, order and acceptance
 
-The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomously through both final videos, in this order: **V01 environment → V02 environment → V01 structured 2D A/A+B actors → V02 actors → at least three complete QA rounds and both finals**. Every Blender execution and render occurs on GitHub. No AI imagery, 3D/NPR actors, or source-video pixels as production assets.
+The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded the old order: **character method research → V01 environment → V01 characters → V01 final → V02 environment → V02 characters → V02 final**. Continue autonomously with at least three QA rounds and no further approval pause. The current character quality priorities are authoritative in `spec/STAGE2_CHARACTER_PRIORITY_20261214.md`. Every Blender execution and render occurs on GitHub. No AI imagery, 3D/NPR actors, or source-video pixels as production assets.
 
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
 
-## AA current native request
+## Stage 2 resumed — actual state
+
+At handover, all seven checked runs AA/Z/Y/X/W/V/M have completed. AA has two successful frames (166,181) and three deterministic S14 transform failures (270,273,276); Z/Y/X/W/V succeeded technically, and M has all 59 requested frames188–246. This is not visual acceptance. Seven returned source/native stills have now been inspected; see `qa/stage2_20261214/ACTUAL_RETURNED_ENVIRONMENT_REVIEW.json`. No complete QA round has been claimed. S14 shear-preserving registration repair, character-method research and evidence/cost review are parallel scoped tasks.
+
+## AA preceding native request
 
 Parent Z is `0105e3ddc60e683c487682e48a83181527732261`, tree `65a4ef2b0ec4c225bdfaab10ea970ff901d71626`, run `49275508851`. AA requests **166,181,270,273,276**, five independent GitHub jobs at720×1280/32samples with saved scenes.
 
@@ -137,4 +141,4 @@ Job/step APIs and artifact existence are authoritative; a queued run object does
 
 ## Next actions
 
-Consume returned native frames first, preserve explicit numeric and visual evidence, integrate only frozen bounded improvements, then render affected continuous ranges for motion/cut checks. Complete V01 environment before V02 environment or actors. Finalize both videos only after three complete current-video image/motion/audio-continuity QA rounds; render success alone is never completion. Continue without another user-approval pause.
+Consume returned native frames first, preserve explicit numeric and visual evidence, integrate only frozen bounded improvements, then render affected continuous ranges for motion/cut checks. Complete V01 environment, then V01 actors and V01 final before opening V02 environment. Finalize each video only after three complete current-video image/motion/audio-continuity QA rounds; render success alone is never completion. Continue without another user-approval pause.

@@ -19,8 +19,8 @@ env:
   CAR_OPENVDB_PYTHON: /usr/bin/python3
   CAR_CONTAINER_IMAGE: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 
-  CAR_DIRECT_REQUEST_SHA256: '383fe0fb0f04c7bebaa8bdf9cd88d8c5e02ea90d50f15f185c7e3fafc537fca9'
-  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000166-000166","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000181-000181","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000270-000270","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-003-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000276-000276","timeout_minutes":35,"runner_host":"ubuntu-22.04"}]}'
+  CAR_DIRECT_REQUEST_SHA256: 'c80749c9916e12bdd0160785b9c5a278851f419bcba3b44ca5f7950b3461fac4'
+  CAR_DIRECT_MATRIX_JSON: '{"include":[{"id":"v01-000-000270-000273","timeout_minutes":45,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000276-000276","timeout_minutes":30,"runner_host":"ubuntu-24.04"}]}'
 
 jobs:
   render:
@@ -33,8 +33,8 @@ jobs:
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
       fail-fast: false
-      max-parallel: 5
-      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000166-000166","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000181-000181","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-002-000270-000270","timeout_minutes":35,"runner_host":"ubuntu-22.04"},{"id":"v01-003-000273-000273","timeout_minutes":35,"runner_host":"ubuntu-24.04"},{"id":"v01-004-000276-000276","timeout_minutes":35,"runner_host":"ubuntu-22.04"}]}') }}
+      max-parallel: 2
+      matrix: ${{ fromJSON('{"include":[{"id":"v01-000-000270-000273","timeout_minutes":45,"runner_host":"ubuntu-22.04"},{"id":"v01-001-000276-000276","timeout_minutes":30,"runner_host":"ubuntu-24.04"}]}') }}
     steps:
       - name: Start the render job deadline clock
         run: echo "CAR_JOB_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
@@ -106,8 +106,8 @@ jobs:
           retention-days: 90
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: ~/.cache/dreamhouse/blender-4.3.2-linux-x64
-          key: dreamhouse-blender-4.3.2-4da1c956-linux-x64
+          path: /github/home/.cache/dreamhouse/blender-4.3.2-linux-x64
+          key: car-refs-blender-4.3.2-4da1c956-noble-github-home-v2
       - name: Install CPU rendering libraries
         env:
           CAR_JOB_ID: ${{ matrix.id }}

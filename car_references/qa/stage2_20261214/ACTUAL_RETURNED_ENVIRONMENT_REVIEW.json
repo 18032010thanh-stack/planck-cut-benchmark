@@ -1,0 +1,19 @@
+{
+  "schema": "CAR_STAGE2_ACTUAL_IMAGE_REVIEW_V1",
+  "source_head": "9b180e0eb43f6a19fad0b95e2003c001e3f1fbcd",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "comparison": "Actual source and GitHub PNG, equal 540x960 display scale, same zero-based frame, no alignment/crop adjustment",
+  "inspected": [
+    {"frame":166,"revision":"AA","artifact_id":16752759409,"finding":"Authored title and warm road are usable candidates. Car front remains too dark and hood too bronze; source towers and vegetation are denser and lit warmer. Do not infer actor readiness from an empty cabin."},
+    {"frame":181,"revision":"AA","artifact_id":16752793092,"finding":"Camera progression remains coherent in these two stills; front lighting, hood reflection and distant-world density differ visibly. Motion not established by these stills."},
+    {"frame":32,"revision":"Y","artifact_id":16752085465,"finding":"Native rear lamp bands exist, but source rear lamps are darker and more integrated. Native body has strong plastic-looking highlights and different rear fender proportions. Parking world and outline remain recognizable, not full-shot accepted."},
+    {"frame":147,"revision":"Y","artifact_id":16752652408,"finding":"Native transition retains a visible doubled car and phone-edge region. Source also has an editorial overlap, but native outgoing ground remains gray and its morphology differs. Continuous 143..152 playback is required before assessing the transition."},
+    {"frame":329,"revision":"Y","artifact_id":16752820570,"finding":"Sunset timing/palette is recognizable; native ground is darker and rear body/lamps differ. Character space is empty as expected for environment stage. Full timelapse motion still needs review."},
+    {"frame":316,"revision":"V","artifact_id":16746439799,"finding":"Large smooth brown cloud lobes still fail source small branching white-cloud structure. Rear body/ground are more contrasty and source sun has stronger wrap/flare. Candidate cloud representation is not visually accepted."},
+    {"frame":515,"revision":"Z","artifact_id":16753108052,"finding":"Saved static diagnostic has correct explicit restricted scope; no smoke/history is included, so cannot stand in for the ordinary departure. Car and native city remain visibly different in scale/detail/lighting. No motion acceptance."}
+  ],
+  "complete_current_video_qa_rounds": 0,
+  "environment_pass": false,
+  "character_pass": false,
+  "next": "Repair deterministic S14 transform issue; inspect returned continuous M sequence and final-effect evidence; make bounded visual corrections before native motion and actor integration."
+}

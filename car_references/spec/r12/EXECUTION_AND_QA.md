@@ -1,5 +1,7 @@
 # KẾ HOẠCH TRIỂN KHAI, CHỐNG LÃNG PHÍ VÀ QA
 
+> CURRENT ORDER UPDATE (2026-12-14): The user superseded the V02-before-actors order below. Follow `../STAGE2_CHARACTER_PRIORITY_20261214.md`: research → V01 environment → V01 actors → V01 final → V02 environment → V02 actors → V02 final. Historical R12 tables below remain evidence of the original plan, not the current dependency order.
+
 ## 1. R12: một đợt xử lý tích hợp, khóa theo cảnh
 
 Không coi R12 là lời yêu cầu render lại tất cả ngay. Kiểm tra GitHub head, artifact/job hiện tại; nếu head đã tiến xa hơn, xác minh và tiếp quản đúng tiến độ. Đọc các tài liệu trong handoff và source map. Cập nhật checkpoint R11 đã completed (không còn frozen for dispatch). Không làm lại kiểm toán từ đầu khi bằng chứng đã đủ, không tải hàng trăm artifact không dùng đến. Khi thiếu proof đúng cảnh/commit, khôi phục đúng frame/clip từ run gốc. Nếu có thay đổi cục bộ chưa lưu ở chat cũ thì không giả định đã tồn tại trên GitHub.

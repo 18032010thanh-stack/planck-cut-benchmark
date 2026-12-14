@@ -1,5 +1,14 @@
 # S14 coupled camera and static world candidate
 
+## R02 native transform repair
+
+AA's F270/F273/F276 candidate failed its native transform guard before image
+rendering. `AFFINE_PARENT_REPAIR_R02.md` and its JSON supersede only the R01
+transform representation: retain all frozen camera/world parameters, but use
+one data-free native parent per registered group to preserve nonuniform scale
+followed by existing child rotation. The original 0.0002 matrix limit, source
+data and palm support guards remain. Native image/motion acceptance is pending.
+
 ## Frozen scope
 
 The one camera solve is retained exactly. No second car or camera fit was performed. Camera parameters relative to the unchanged car are X −0.2330986584 m, Y −9.7222904603 m, Z 1.2508004812 m, heading 0.0197117440 rad, pitch −0.0162383852 rad, roll −0.0002333384 rad and lens 70.4156783728 mm with a 36 mm vertical gate. The existing car/camera −0.18 m shot translation, wheel spin, contact, vehicle geometry and materials remain unchanged.

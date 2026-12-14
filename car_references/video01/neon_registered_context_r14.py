@@ -13,7 +13,7 @@ from pathlib import Path
 DATA_PATH = Path(__file__).with_name('data') / 'neon_registered_context_r14.json'
 DATA_SHA256 = '341cb49f5aefe8c0a959cfb361e46885d369b65182bc5d00d572466e7970d383'
 BASE_SHA256 = 'f4cd9ab00639843755fcd485fd692b9d2f41024d909c3989705f88f774c2f067'
-REVISION = 'V01_R14_S14_METRIC_CAMERA_STATIC_CONTEXT_R01'
+REVISION = 'V01_R14_S14_METRIC_CAMERA_STATIC_CONTEXT_R02'
 
 
 def profile():
@@ -166,7 +166,7 @@ def build_registered_context(common):
     matrices = {obj:obj.matrix_world.copy()for obj in created}
     signatures = {obj:_geometry_signature(obj)for obj in created}
     old_counts = (len(bpy.data.objects),len(bpy.data.meshes),len(bpy.data.materials),len(bpy.data.images),len(bpy.data.lights))
-    receipt_groups=[]
+    receipt_groups=[]; controllers={}
     for label, group in groups.items():
         if label not in data['groups']:continue
         matrix = Matrix(data['groups'][label]['matrix_world_delta'])
@@ -174,22 +174,52 @@ def build_registered_context(common):
         if not roots:raise RuntimeError('S14 group has no transform root: '+label)
         for obj in roots:
             if obj.parent is not None:raise RuntimeError('Unexpected external parent of S14 group')
-            obj.matrix_world = matrix@matrices[obj]
+        # Keep the two factors separate. A nonuniform world scale applied to
+        # a tilted rod/light produces shear in matrix @ original_world. Blender
+        # decomposes an unparented object's assigned world matrix into TRS,
+        # which cannot represent that product (shop_1's arch exposed this).
+        # A native group parent preserves the original local transforms and
+        # lets Blender evaluate the exact ordered product without changing any
+        # mesh, UV, shader, modifier or emitter data.
+        controller = bpy.data.objects.new('S14 registered group '+label, None)
+        scene.collection.objects.link(controller)
+        controller.empty_display_type = 'PLAIN_AXES'
+        controller.empty_display_size = .1
+        controller['s14_registered_group'] = label
+        controller['role'] = 'static_world_affine_group'
+        controller.matrix_world = matrix
+        controllers[label] = controller
+        for obj in roots:
+            obj.parent = controller
+            obj.matrix_parent_inverse.identity()
         receipt_groups.append({'id':label,'root_objects':[o.name for o in sorted(roots,key=lambda x:x.name)],
-            'object_count':len(group),'matrix_world_delta':data['groups'][label]['matrix_world_delta']})
+            'object_count':len(group),'transform_parent':controller.name,
+            'matrix_world_delta':data['groups'][label]['matrix_world_delta']})
     bpy.context.view_layer.update()
-    if old_counts != (len(bpy.data.objects),len(bpy.data.meshes),len(bpy.data.materials),len(bpy.data.images),len(bpy.data.lights)):
+    expected_counts = (old_counts[0]+len(controllers),*old_counts[1:])
+    if expected_counts != (len(bpy.data.objects),len(bpy.data.meshes),len(bpy.data.materials),len(bpy.data.images),len(bpy.data.lights)):
         raise RuntimeError('Static S14 registration unexpectedly created data')
-    maximum_matrix_error=0.
+    if set(scene.objects)-existing-created != set(controllers.values()):
+        raise RuntimeError('Static S14 registration added undeclared scene objects')
+    if len(controllers) != len(data['groups']) or any(
+            obj.type != 'EMPTY' or obj.data is not None or obj.parent is not None
+            for obj in controllers.values()):
+        raise RuntimeError('Static S14 registration requires one data-free parent per group')
+    maximum_matrix_error=0.;worst_matrix_object=None
+    for label,obj in controllers.items():
+        expected=Matrix(data['groups'][label]['matrix_world_delta'])
+        error=max(abs(a-b)for ra,rb in zip(expected,obj.matrix_world)for a,b in zip(ra,rb))
+        if error>maximum_matrix_error:maximum_matrix_error=error;worst_matrix_object=obj.name
     for label,group in groups.items():
         matrix=Matrix(data['groups'][label]['matrix_world_delta']) if label in data['groups'] else Matrix.Identity(4)
         for obj in group:
             if _geometry_signature(obj) != signatures[obj]:raise RuntimeError('S14 registration changed source data: '+obj.name)
             expected=matrix@matrices[obj]
             error=max(abs(a-b)for ra,rb in zip(expected,obj.matrix_world)for a,b in zip(ra,rb))
-            maximum_matrix_error=max(maximum_matrix_error,error)
+            if error>maximum_matrix_error:maximum_matrix_error=error;worst_matrix_object=obj.name
     if maximum_matrix_error>2.e-4:
-        raise RuntimeError('S14 group transform parity failed')
+        raise RuntimeError('S14 group transform parity failed: '+str(worst_matrix_object)+
+                           ' maximum error='+format(maximum_matrix_error,'.9g'))
     # Exact trunk contacts with the widened physical slab, including its XY
     # footprint. This does not certify foliage silhouettes or unseen topology.
     contacts=[]
@@ -209,7 +239,10 @@ def build_registered_context(common):
     proof={'schema':REVISION,'module_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'data_sha256':DATA_SHA256,'baseline_builder_sha256':BASE_SHA256,'fixed_world_all_frames':True,
         'registered_groups':receipt_groups,'maximum_native_matrix_error':maximum_matrix_error,
-        'new_objects_meshes_materials_images_lights_after_baseline_build':0,
+        'worst_native_matrix_object':worst_matrix_object,'native_matrix_error_limit':2.e-4,
+        'native_transform_representation':'GROUP_PARENT_TIMES_UNCHANGED_ORIGINAL_LOCAL_TRANSFORMS',
+        'new_data_free_transform_parents':len(controllers),
+        'new_meshes_materials_images_lights_after_baseline_build':0,
         'source_mesh_UV_material_slots_lamp_powers_unchanged':True,
         'global_car_lights_world_texture_anchor_unchanged':True,'palm_contacts':contacts,
         'curb':data['curb'],'camera_diagnostic_sha256':data['diagnostic_sha256'],

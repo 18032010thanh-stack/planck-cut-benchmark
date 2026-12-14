@@ -1,9 +1,7 @@
 {
-  "request_id": "v01_r14aa_neon_registration_warm_road_authored_title",
+  "request_id": "v01_r14ab_s14_affine_parent_native",
   "stage": "env_canary",
   "frames": [
-    166,
-    181,
     270,
     273,
     276
@@ -12,45 +10,20 @@
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 5,
+  "max_parallel": 2,
   "threads": 4,
-  "chunk_size": 1,
+  "chunk_size": 2,
   "save_blend": true,
   "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        166
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        181
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        270
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
+        270,
         273
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 45,
       "frame_reservation_seconds": [
+        900,
         900
       ]
     },
@@ -58,7 +31,7 @@
       "frames": [
         276
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
         900
       ]
@@ -70,11 +43,9 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "S14": "One coupled metric camera and fixed-world registration, exact licensed car retained, physical DOF updated.",
-    "S08": "One inferred bounded warm road reflectance; X camera/field and U bank retained.",
-    "title": "Structured native authored glyphs, no source raster/font binary.",
+    "S14": "Preserve ordered group transform with native Empty parents; unchanged camera, meshes, UVs, materials and matrix threshold. Verify actual render and saved-scene reopen after deterministic R14AA failure.",
+    "complete_current_video_QA_rounds": 0,
     "visual_pass": false,
-    "motion_pass": false,
-    "complete_current_video_QA_rounds": 0
+    "motion_pass": false
   }
 }
