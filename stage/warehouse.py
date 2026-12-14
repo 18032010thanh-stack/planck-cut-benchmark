@@ -97,7 +97,8 @@ def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contrac
   notes[-1]['physical_support_probes']=probes
  return notes[-1]
 def jackpot(f,notes):
- q=0 if f<=250 else ease((f-249)/3)
+ q=0 if f<=250 else 1
+ art=kneel(f,describe=True)
  # The camera is already authored by build.stage and remains fixed here.
  # These are observed action exposures, not a universal planted-knee landmark:
  # the early clasp loads a folded rear knee; the later gesture loads the near knee.
@@ -114,12 +115,17 @@ def jackpot(f,notes):
           y0+dy+(local[0]*sin(t)+local[1]*cos(t))*.714)
  rest=m.cast(x,y,z-.06)
  shoe_xy=None;sole=None;sole_support=None;sole_normal=None
- if f<=254:
+ if f<=250:
   # This is the actual ink.leg sole landmark after the shared drawing transform.
   # An unrelated nearest board cannot stand in for this rendered contact.
   local=(91,630) if f<=250 else (158-22*q+15,601-105*q-max(0,f-251)*25+41)
   shoe_xy=drawn_xy(local)
   sole,sole_support,sole_normal=projected_debris_support(*shoe_xy)
+ elif art:
+  # A folded white shoe is visible below the far knee, but the source does not
+  # establish a load-bearing sole contact. Keep its observed drawing position
+  # and do not mark an unrelated floor point as a second physical support.
+  shoe_xy=drawn_xy(art['free_sole'])
  # One rigid placement of the authored 2D pose. Both visible supports bind the
  # same drawing pixels to actual upward surfaces; no unrelated nearest-point memo.
  cel=m.Cel(f,'Kneel',m.depth(rest))
@@ -127,20 +133,25 @@ def jackpot(f,notes):
  if sole is not None:cel.mark(sole,45)
  figure.shadow=lambda *a:None
  push(dx,dy);kneel(f);pop();cel.done()
- a=m.cast(*drawn_xy((6,0)),m.depth(rest));h=m.cast(*drawn_xy((0,336)),m.depth(rest))
+ a=m.cast(*drawn_xy(art['head'] if art else (6,0)),m.depth(rest));h=m.cast(*drawn_xy(art['hips'] if art else (0,336)),m.depth(rest))
  J={'head':a,'hips':h,'weight_knee':knee}
  if shoe_xy is not None:J['free_shoe_landmark']=sole if sole is not None else m.cast(*shoe_xy,m.depth(rest))
  for i in (-1,1):
-  u=11 if f<=252 else 0
-  w=(i*(94+u),8-u) if f>=251 else ((5,154) if i==-1 else (22,119))
-  e=(156*i,169) if f>=251 else ((-112,238) if i==-1 else (167,162))
-  shoulder=(i*84,150) if f>=251 else ((-82,147) if i==-1 else (84,154))
+  if art:shoulder,e,w=art['arms'][0 if i==-1 else 1]
+  else:
+   u=11 if f<=252 else 0
+   w=(i*(94+u),8-u) if f>=251 else ((5,154) if i==-1 else (22,119))
+   e=(156*i,169) if f>=251 else ((-112,238) if i==-1 else (167,162))
+   shoulder=(i*84,150) if f>=251 else ((-82,147) if i==-1 else (84,154))
   for name,xy in [('shoulder',shoulder),('elbow',e),('wrist',w)]:
    J[name+str(i)]=m.cast(*drawn_xy(xy),m.depth(rest))
  memo(notes,f,'kneel + clasp' if f<=250 else 'kneel + opening hands' if f<=252 else 'kneel + temples',knee_support,[knee]+([sole] if sole is not None else []),-Z,knee_support,J)
  notes[-1]['drawing_contact_bindings']={'weight_knee':{'phase':phase,'authored_local_contact':list(knee_local),'reference_pixel':list(target_xy),'measurement_uncertainty_px':5,'target':knee_support,'point':v(knee),'normal':v(knee_normal),'projected_pixel':list(m.screen(knee)),'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING'},
-  'free_sole':{'projected_pixel':list(shoe_xy) if shoe_xy else None,'target':sole_support,'point':v(sole) if sole is not None else None,'normal':v(sole_normal) if sole_normal is not None else None,'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING' if sole is not None else 'NOT_VISIBLE' if shoe_xy is None else 'CONTACT_UNVERIFIED'}}
- notes[-1]['local_art_landmarks_540x960']={'head_anchor':list(drawn_xy((6,0))),'pelvis_anchor':list(drawn_xy((0,336))),'loaded_knee':list(drawn_xy(knee_local)),'free_sole':list(shoe_xy) if shoe_xy else None}
+  'free_sole':{'projected_pixel':list(shoe_xy) if shoe_xy else None,'target':sole_support,'point':v(sole) if sole is not None else None,'normal':v(sole_normal) if sole_normal is not None else None,'status':'DRAWING_POINT_TIED_TO_UPWARD_PHYSICAL_SURFACE_NATIVE_QA_PENDING' if sole is not None else 'NOT_VISIBLE' if shoe_xy is None else 'VISIBLE_FOLDED_FOOT_CONTACT_UNCONFIRMED' if art else 'CONTACT_UNVERIFIED'}}
+ notes[-1]['local_art_landmarks_540x960']={'head_anchor':list(drawn_xy(art['head'] if art else (6,0))),'pelvis_anchor':list(drawn_xy(art['hips'] if art else (0,336))),'loaded_knee':list(drawn_xy(knee_local)),'free_sole':list(shoe_xy) if shoe_xy else None}
+ if art:
+  notes[-1]['source_view_profile']={'id':art['id'],'local_fixed_length_chains':art['chains'],'inference':art['inference'],
+   'foot_evidence':art['foot_evidence'],'scope':'251–252 only; projected fixed181/171 arms and194/192 legs, native2D drawing; geometry proof is not final visual QA'}
  notes[-1]['support_retarget_scope']='measured 2D exposure placement with real support; camera unchanged; world head/hip/joint reconstructions are diagnostic, not fixed-limb art certification'
 def shaft_grip(top,socket,xy):
  """One measured hand center selects a point on the same physical shaft.

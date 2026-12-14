@@ -192,6 +192,12 @@ def render_job():
     if scene_id == 'S08':
         first = 141
     mode = job.get('mode', 'integrated')
+    if mode == 'foreground' and scene_id == 'S05':
+        # The source keeps the drawn actor readable during the house pan.
+        # This camera-plane cel must not inherit the environment camera's
+        # 0.45-frame shutter, which smeared the actual P4 F070..078 actor.
+        # Background jobs retain their original physical motion blur.
+        scene.render.use_motion_blur = False
     if mode != 'background' and scene_id not in ('S07', 'S10', 'S18', 'S20', 'S21', 'S22'):
         from build import stage
         stage(scene, scene_id, first, last, ())
@@ -257,6 +263,9 @@ def render_job():
                            use_adaptive_sampling=scene.cycles.use_adaptive_sampling, seed=0, resolution=[1080, 1920], fps=24,
                            view=scene.view_settings.view_transform, look=scene.view_settings.look,
                            exposure=scene.view_settings.exposure, gamma=scene.view_settings.gamma,
+                           motion_blur=scene.render.use_motion_blur,
+                           motion_blur_shutter=scene.render.motion_blur_shutter,
+                           motion_blur_position=scene.render.motion_blur_position,
                            transparent=scene.render.film_transparent, pass_name=pass_name)
     receipts = []
     expected = []

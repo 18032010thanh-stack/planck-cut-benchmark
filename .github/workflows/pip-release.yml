@@ -1,0 +1,74 @@
+name: Dream House | Reviewed release
+on:
+  push:
+    branches: [pip-dream-house-master-20261214]
+    paths: [production/release_request.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pip-reviewed-release-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/pip-dream-house-master-20261214'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    outputs:
+      mode: ${{ steps.prepare.outputs.mode }}
+      artifact_id: ${{ steps.bundle.outputs.artifact-id }}
+      artifact_digest: ${{ steps.bundle.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            .github/workflows
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - id: prepare
+        name: Verify selected artifacts and exact review bindings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python production/package_release.py prepare --request production/release_request.json --output release-prepared
+      - id: bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pip-public-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-prepared
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'publish' && needs.prepare.result == 'success'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            production
+            .github/workflows
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Publish the exact reviewed prepared artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIP_PUBLISH_AUTHORIZED: 'true'
+          PREPARED_ARTIFACT_ID: ${{ needs.prepare.outputs.artifact_id }}
+          PREPARED_ARTIFACT_SHA256: ${{ needs.prepare.outputs.artifact_digest }}
+        run: >-
+          python production/package_release.py publish
+          --request production/release_request.json
+          --prepared-artifact-id "$PREPARED_ARTIFACT_ID"
+          --prepared-artifact-sha256 "$PREPARED_ARTIFACT_SHA256"

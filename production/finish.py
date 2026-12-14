@@ -183,6 +183,99 @@ def s07_grade_for_row(row, config):
                 interpolation=grade['interpolation'], method='s07-native-masked-rgb-curves-v1')
 
 
+def validate_s08_color_ramp(config):
+    """The incoming park sky keeps the measured violet-to-blue transition."""
+    grade = config.get('s08_color_ramp')
+    if grade is None:
+        return
+    require(isinstance(grade, dict) and set(grade) == {
+        'scene', 'output_frames', 'measured_frames', 'color_space', 'interpolation',
+        'mask', 'strength', 'curves', 'measurement_sha256', 'evidence_status'},
+        'S08 sky ramp requires an explicit finite measurement contract')
+    require(grade['scene'] == 'S08' and grade['output_frames'] == [141, 184]
+            and grade['measured_frames'] == [150, 184], 'Invalid S08 sky grade extent')
+    require(grade['color_space'] == 'SCENE_LINEAR_FROM_SRGB'
+            and grade['interpolation'] == 'PIECEWISE_LINEAR', 'Unsupported S08 color model')
+    full_hash(grade['measurement_sha256'], 'S08 sky measurement hash')
+    require(isinstance(grade['evidence_status'], str) and grade['evidence_status'],
+            'Declare S08 sky evidence status')
+    finite(grade['strength'], 'S08 sky grade strength', 0, 1)
+    mask = grade['mask']
+    require(isinstance(mask, dict) and set(mask) == {'type', 'blue_excess', 'value'}
+            and mask['type'] == 'BLUE_SKY_VALUE', 'S08 grade needs the native sky color mask')
+    for name in ('blue_excess', 'value'):
+        pair = mask[name]
+        require(isinstance(pair, list) and len(pair) == 2, 'Invalid S08 sky mask range')
+        for value in pair:
+            finite(value, 'S08 mask threshold', 0, 1)
+        require(pair[0] < pair[1], 'S08 mask thresholds must increase')
+    require(isinstance(grade['curves'], list)
+            and [r.get('frame') for r in grade['curves']] == list(range(150, 185)),
+            'S08 needs every measured F0150-F0184 sky curve')
+    for row in grade['curves']:
+        require(set(row) == {'frame', 'RGB'} and type(row['frame']) is int
+                and set(row['RGB']) == {'R', 'G', 'B'}, 'Invalid S08 curve row')
+        for points in row['RGB'].values():
+            require(isinstance(points, list) and len(points) == 3
+                    and points[0] == [0, 0] and points[-1] == [1, 1],
+                    'S08 sky curves pin zero, measured median and white')
+            for point in points:
+                require(isinstance(point, list) and len(point) == 2, 'Invalid S08 curve point')
+                for value in point:
+                    finite(value, 'S08 curve anchor', 0, 1)
+            require(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(points, points[1:])),
+                    'S08 sky curve must be monotone')
+
+
+def s08_grade_for_row(row, config):
+    grade = config.get('s08_color_ramp')
+    frame = row['frame']
+    if (grade is None or not 141 <= frame <= 184 or grade['strength'] == 0
+            or row.get('recipe') not in ('layers', 'dissolve')
+            or row['background']['scene'] != 'S08'):
+        return None
+    key = max(150, frame)
+    measured = grade['curves'][key - 150]
+    require(measured['frame'] == key, 'Missing measured S08 sky curve')
+    return dict(role='background', curve_frame=key, RGB=measured['RGB'], mask=grade['mask'],
+                strength=grade['strength'], color_space=grade['color_space'],
+                interpolation=grade['interpolation'], method='s08-native-sky-transition-v1')
+
+
+def validate_s10_tone_curve(config):
+    grade = config.get('s10_tone_curve')
+    if grade is None:
+        return
+    require(isinstance(grade, dict) and set(grade) == {
+        'scene', 'frames', 'color_space', 'curve', 'measurement_sha256', 'evidence_status'},
+        'S10 tone requires its finite measured contract')
+    require(grade['scene'] == 'S10' and grade['frames'] == [200, 248]
+            and grade['color_space'] == 'SCENE_LINEAR_LUMINANCE', 'Invalid S10 tone scope')
+    full_hash(grade['measurement_sha256'], 'S10 tone measurement hash')
+    require(isinstance(grade['evidence_status'], str) and grade['evidence_status'],
+            'Declare S10 tone evidence status')
+    points = grade['curve']
+    require(isinstance(points, list) and len(points) == 5
+            and points[0] == [0, 0] and points[-1] == [1, 1],
+            'S10 curve needs black, three measured quantiles and white')
+    for point in points:
+        require(isinstance(point, list) and len(point) == 2, 'Invalid S10 tone point')
+        for value in point:
+            finite(value, 'S10 tone anchor', 0, 1)
+    require(all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(points, points[1:])),
+            'S10 tone anchors must be monotone')
+
+
+def s10_tone_for_row(row, config):
+    grade = config.get('s10_tone_curve')
+    if (grade is None or not 200 <= row['frame'] <= 248
+            or row.get('recipe', 'integrated') != 'integrated'
+            or row['native']['scene'] != 'S10'):
+        return None
+    return dict(curve=grade['curve'], color_space=grade['color_space'],
+                method='s10-measured-global-luminance-v1')
+
+
 def title_scale(settings):
     scale = settings.get('scale', [1., 1.])
     require(isinstance(scale, list) and len(scale) == 2, 'Title scale requires x/y values')
@@ -240,6 +333,8 @@ def validate_request(request):
                 require(source.get('unchanged_state_evidence'), 'Legacy background reuse requires explicit unchanged-state evidence')
     config = effects(request)
     validate_s07_color_ramp(config)
+    validate_s08_color_ramp(config)
+    validate_s10_tone_curve(config)
     dissolve = config['dissolve']
     require([dissolve['start'], dissolve['end']] == [141, 161], 'S07/S08 transition must explicitly cover F0141-F0161')
     for name in ('actor_fade', 'background_fade'):
@@ -538,6 +633,12 @@ def frame_finish_specification(row, request):
     s07_grade = s07_grade_for_row(row, config)
     if s07_grade is not None:
         active['s07_color_ramp'] = s07_grade
+    s08_grade = s08_grade_for_row(row, config)
+    if s08_grade is not None:
+        active['s08_color_ramp'] = s08_grade
+    s10_tone = s10_tone_for_row(row, config)
+    if s10_tone is not None:
+        active['s10_tone_curve'] = s10_tone
     if row.get('recipe') == 'dissolve':
         active['dissolve'] = config['dissolve']
     flash = config['fall_flash']
@@ -706,7 +807,10 @@ def compose_frame(scene, row, images, config, burst, destination):
     fall = config['fall_flash']
     impact = highfive_profile(config['highfive'], frame)
     s07_grade = s07_grade_for_row(row, config)
-    optical = fall['start'] <= frame <= fall['end'] or impact is not None or s07_grade is not None
+    s08_grade = s08_grade_for_row(row, config)
+    s10_tone = s10_tone_for_row(row, config)
+    optical = (fall['start'] <= frame <= fall['end'] or impact is not None
+               or s07_grade is not None or s10_tone is not None)
     if kind == 'integrated' and not optical:
         shutil.copyfile(images['native'], destination)
         return
@@ -774,7 +878,9 @@ def compose_frame(scene, row, images, config, burst, destination):
         if s07_grade is not None:
             film = measured_grade(film, s07_grade)
     else:
-        background = read_image(images['background'])
+        background = read_image(images['background'], 'sRGB' if s08_grade else None)
+        if s08_grade is not None:
+            background = measured_grade(background, s08_grade)
         if kind == 'dissolve':
             a, b = config['dissolve']['background_fade']
             amount = row.get('background_mix', smooth((frame - a) / (b - a)))
@@ -801,6 +907,23 @@ def compose_frame(scene, row, images, config, burst, destination):
             a, b = config['dissolve']['actor_fade']
             alpha = smooth((frame - a) / (b - a))
         film = mix(background, read_image(images['foreground']), alpha, over=True)
+    if s10_tone is not None:
+        luminance = node('RGBToBW')
+        connect(luminance, 0, film)
+        value = luminance.outputs[0]
+        points = s10_tone['curve']
+        slopes = [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(points, points[1:])]
+        mapped = math_value('MULTIPLY', value, slopes[0])
+        for index in range(1, len(slopes)):
+            hinge = math_value('MAXIMUM', math_value('SUBTRACT', value, points[index][0]), 0.)
+            mapped = math_value('ADD', mapped, math_value('MULTIPLY', hinge, slopes[index] - slopes[index - 1]))
+        ratio = math_value('DIVIDE', clipped(mapped), math_value('MAXIMUM', value, 1e-6))
+        multiplier = node('MixRGB')
+        multiplier.blend_type = 'MULTIPLY'
+        connect(multiplier, 0, 1.)
+        connect(multiplier, 1, film)
+        connect(multiplier, 2, ratio)
+        film = multiplier.outputs[0]
     if fall['start'] <= frame <= fall['end']:
         film = mix(film, tuple(fall['color_linear']), fall['strengths'][frame - fall['start']])
     if impact:

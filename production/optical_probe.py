@@ -49,6 +49,8 @@ def vector(values, count, label, low=None, high=None):
 def validate_effects(request):
     config = finish.effects(request)
     finish.validate_s07_color_ramp(config)
+    finish.validate_s08_color_ramp(config)
+    finish.validate_s10_tone_curve(config)
     dissolve = config['dissolve']
     finish.require([dissolve['start'], dissolve['end']] == [141, 161], 'Wrong S07/S08 transition interval')
     for name in ('actor_fade', 'background_fade'):

@@ -129,11 +129,79 @@ def sidebody(x,y,s,flip,g,tilt,op,near,far,legs,slant=0,mood='smile',torso=0,hea
     push(4+head_shift[0],2+head_shift[1],tilt);prof(g,op,mood,head_profile,view);pop()
     sleeve(near_shoulder,*near[:2],-1,g,*near[2:])
     pop();pop();pop()
-def kneel(f):
-    q=0 if f<=250 else ease((f-249)/3)
+def kneel(f,describe=False):
+    # 251–252 use one measured open-temple view, not a morph from the clasp.
+    # Contact-normalized art coordinates let the physical knee adapter place
+    # this same drawing on either measured exposure without moving its limbs.
+    q=0 if f<=250 else 1
     x=169+64*q;y=354+69*q;s=.714
+    view=None
+    if 251<=f<=252:
+        origin=(239+31*s,787-548*s)
+        def art(point):return ((point[0]-origin[0])/s,(point[1]-origin[1])/s)
+        def fixed_chain(a,e,b,upper,lower):
+            ax,ay=a;ex,ey=e;bx,by=b
+            u2=(ex-ax)**2+(ey-ay)**2;v2=(bx-ex)**2+(by-ey)**2
+            if u2>=upper**2 or v2>=lower**2:
+                raise ValueError(('kneel projected limb is unreachable',f,a,e,b,upper,lower))
+            ez=sqrt(upper**2-u2);bz=ez-sqrt(lower**2-v2)
+            return [(*a,0),(*e,ez),(*b,bz)]
+        arms=[tuple(map(art,points)) for points in [
+            ((191,527),(132,576),(165,501)),
+            ((289,522),(351,509),(335,461))]]
+        loaded=((-31,505));nearhip=art((227,668));nearheel=art((181,681))
+        far=tuple(map(art,((277,668),(345,702),(348,734))))
+        view=dict(id='kneel.open_temple.foreshortened.v01',head=art((224.218023,441.662194)),
+                  head_scale=(1.15757488,1.08296683),head_tilt=-.0775617794,
+                  hips=art((242,665)),arms=arms,near_leg=(nearhip,loaded,nearheel),far_leg=far,
+                  free_sole=art((350,761)),foot_evidence='visible folded shoe; load/contact not established',
+                  chains={'near_arm':fixed_chain(*arms[0],181,171),'far_arm':fixed_chain(*arms[1],181,171),
+                          'loaded_leg':fixed_chain(nearhip,loaded,nearheel,194,192),
+                          'far_leg':fixed_chain(*far,194,192)},
+                  inference='One positive elbow/knee-depth branch; hidden segment depth is anatomical inference, not a measured source coordinate.')
+    if describe:return view
     shadow(238,805,131,-.08)
     push(x,y,-.27*(1-q),s)
+    if view:
+        # Native reusable view drawing. The source supplies joint/contour
+        # landmarks; these are analytic paths, never image samples or overlays.
+        def path_ref(path,c=None,w=0,k=K):
+            commands=[]
+            for command,values in parse(path):
+                points=[art(values[i:i+2]) for i in range(0,len(values),2)]
+                commands.append(command+' '.join(f'{u:.6f} {v:.6f}' for u,v in points))
+            p(' '.join(commands),c,w,k)
+        # Folded near shin and visible heel sit behind the loaded thigh.
+        path_ref('M231 772 Q167 749 163 701 Q159 672 183 660 L209 658 237 692Z','5d5e61',6)
+        path_ref('M166 704 Q160 677 180 663 Q188 658 204 661 L203 675 Q183 674 176 693 L172 712Z','e1dedb',4)
+        hip,knee,ankle=view['far_leg']
+        taper(knee,ankle,35,27,K);taper(knee,ankle,29,21,'646263')
+        push(*ankle)
+        p('M-32 -5 Q0 5 28 -9 L25 21 Q19 39 3 39 Q-19 36 -31 19Z','e1dedb',4)
+        pop()
+        taper(hip,knee,54,43,K);taper(hip,knee,48,37,'646263')
+        a,e,_=view['near_leg']
+        taper(a,e,54,43,K);taper(a,e,48,37,'787677')
+        path_ref('M207 729 Q225 718 251 730',None,2.4,'59585a')
+        path_ref('M199 650 L205 697 247 684 291 678 288 640Z','6f6c6d',4)
+        # Draw sleeves behind the torso so shoulder caps join the hoodie.
+        for side,(a,e,b) in zip((-1,1),view['arms']):sleeve(a,e,b,side,False,None)
+        path_ref('M185 523 Q233 495 291 514 L305 548 288 655 Q270 681 239 682 Q215 686 202 665 L187 565Z',L,8)
+        path_ref('M239 534 L297 526 285 654 Q270 677 237 680 L234 580Z',R)
+        path_ref('M207 500 L212 521 243 540 272 518 272 499Z',SK,5)
+        path_ref('M207 508 Q186 504 185 521 L201 541 Q224 551 244 556 L235 533 Q215 526 207 508Z',L,4)
+        path_ref('M271 506 Q284 500 294 513 L291 536 Q269 552 244 556 L251 533Z',R,4)
+        path_ref('M228 525 L244 537 257 523 244 546Z',B)
+        previous_viseme=ink_state.viseme;ink_state.viseme='ee'
+        push(*view['head'],view['head_tilt'],*view['head_scale'])
+        face('shut',.10,.25,0,0,3)
+        pop();ink_state.viseme=previous_viseme
+        # A: narrow flat hand beside the near temple; A+B: oblique edge palm.
+        # The long visible near fingers are a side view, not a camera-facing fan.
+        near=view['arms'][0][2];far=view['arms'][1][2]
+        push(*near,-.10,.90,1.49);hand(0,0,0,'flat',1,False);pop()
+        hand(*far,.15,'edge',1,False)
+        pop();return view
     # Bent legs. Rear shoe tucks behind the left knee, right ankle cuts back.
     # Draw the knee closest to the camera last. The shins recede out of sight.
     # Foreshortened shin, tucked heel and fabric folds behind the loaded knee.
@@ -148,7 +216,7 @@ def kneel(f):
     else:
         p('M-70 493 Q-124 444 -108 374 L-79 341 -18 358 -14 485Z','5d5e61',6)
         p('M-109 399 Q-127 358 -98 335 L-72 340 -73 382Z','e1dedb',4)
-        if f<=254:
+        if f<=252:
             leg((22,332),(144,389),(158-22*q,601-105*q-max(0,f-251)*25),1)
         else:
             taper((22,332),(144,386),54,43,K)
@@ -164,7 +232,7 @@ def kneel(f):
     # Source exposures: clasp249–250, open hands251–252, temples253–262.
     # The pose holds after254; no free-running sinusoid may move the head.
     head_tilt=key(f,(249,.065),(250,.065),(251,-.015),(252,-.04),(253,-.025),(254,0))
-    expression='smug' if f<=250 else 'shut' if f<=254 else 'wow'
+    expression='smug' if f<=250 or 253<=f<=254 else 'shut' if f<=252 else 'wow'
     mouth_shape='ee' if f<=254 or f>=261 else 'closed' if f<=257 else 'ah'
     previous_viseme=ink_state.viseme
     ink_state.viseme=mouth_shape

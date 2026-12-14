@@ -377,6 +377,45 @@
               "default": false
             }
           }
+        },
+        "s08_color_ramp": {
+          "$ref": "#/$defs/s08ColorRamp"
+        },
+        "s10_tone_curve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scene",
+            "frames",
+            "color_space",
+            "curve",
+            "measurement_sha256",
+            "evidence_status"
+          ],
+          "properties": {
+            "scene": {
+              "const": "S10"
+            },
+            "frames": {
+              "const": [
+                200,
+                248
+              ]
+            },
+            "color_space": {
+              "const": "SCENE_LINEAR_LUMINANCE"
+            },
+            "curve": {
+              "$ref": "#/$defs/toneCurve"
+            },
+            "measurement_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "evidence_status": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     },
@@ -980,6 +1019,134 @@
           }
         }
       ]
+    },
+    "s08ColorRamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene",
+        "output_frames",
+        "measured_frames",
+        "color_space",
+        "interpolation",
+        "mask",
+        "strength",
+        "curves",
+        "measurement_sha256",
+        "evidence_status"
+      ],
+      "description": "Finite S08 background-only native sky curves for the measured violet-to-blue transition. Actors and lettering are composed after grading. Earlier141..149 curves hold150 while the incoming background is invisible.",
+      "properties": {
+        "scene": {
+          "const": "S08"
+        },
+        "output_frames": {
+          "const": [
+            141,
+            184
+          ]
+        },
+        "measured_frames": {
+          "const": [
+            150,
+            184
+          ]
+        },
+        "color_space": {
+          "const": "SCENE_LINEAR_FROM_SRGB"
+        },
+        "interpolation": {
+          "const": "PIECEWISE_LINEAR"
+        },
+        "measurement_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evidence_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strength": {
+          "$ref": "#/$defs/opacity"
+        },
+        "mask": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "blue_excess",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "BLUE_SKY_VALUE"
+            },
+            "blue_excess": {
+              "$ref": "#/$defs/normalizedPair"
+            },
+            "value": {
+              "$ref": "#/$defs/normalizedPair"
+            }
+          }
+        },
+        "curves": {
+          "type": "array",
+          "minItems": 35,
+          "maxItems": 35,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "frame",
+              "RGB"
+            ],
+            "properties": {
+              "frame": {
+                "type": "integer",
+                "minimum": 150,
+                "maximum": 184
+              },
+              "RGB": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "R",
+                  "G",
+                  "B"
+                ],
+                "properties": {
+                  "R": {
+                    "$ref": "#/$defs/skyMedianCurve"
+                  },
+                  "G": {
+                    "$ref": "#/$defs/skyMedianCurve"
+                  },
+                  "B": {
+                    "$ref": "#/$defs/skyMedianCurve"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skyMedianCurve": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/normalizedPair"
+      },
+      "description": "Monotonic scene-linear RGB anchors: black, measured native-to-reference sky median, white. Source-derived numbers only."
+    },
+    "toneCurve": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/normalizedPair"
+      },
+      "description": "Monotonic scene-linear luminance anchors: black, measured10th/50th/90thpercentiles, white; applied uniformly toS10nativeRGB by luminance ratio."
     }
   }
 }

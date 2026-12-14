@@ -14,22 +14,64 @@ PNG endpoints are exact RGB 0/1; decode its sRGB transfer function normally
 when using anti-aliased edge coverage in the Blender compositor.
 """
 
+import hashlib
 import json
 
 import bpy
 
-VERSION = 's23-native-semantic-matte-01-candidate'
+VERSION = 's23-native-semantic-matte-02-candidate'
 SCENES = ('S23',)
 MARKER = 'master_semantic_matte_revision'
 EVIDENCE = 'master_semantic_matte_evidence'
 DISABLED_COLLECTION = 'MASTER_SEMANTIC_DISABLED_LIGHTS_VOLUMES'
-FLOORS = ('V2 foundation floor',)
+# This is the finite inspected S23 layout, not a substring classifier. The
+# foreground extensions are actual12mm walkable rubber tiles above the slab;
+# leaving them black hid most of the near-floor semantic coverage. Dumbbells,
+# car parts and the weight bench retain their independent black occlusion.
+RUBBER_FLOORS = tuple(f'V3 rubber tile {x}-{y}' for x in range(8) for y in range(6))
+RUBBER_FLOORS += tuple(f'V3 rubber tile {x}-0 foreground extension {extension}'
+                       for x in range(8) for extension in range(1, 6))
+RUBBER_MATERIAL = 'V3 dense black rubber floor mat'
+RUBBER_GEOMETRY_SHA256 = '1a2702a72414e321a4a8c4a70e7ecbfea35fbaaaa50e115ef4537fb121cca49d'
+FLOORS = ('V2 foundation floor',) + RUBBER_FLOORS
 DRAWINGS = ('Host slap', 'Guest slap', 'Handshake')
 GREEN_CLOTH = frozenset(('Astra.Carbon.5c892d', 'Astra.Carbon.719d3e',
                          'Astra.Carbon.39571e'))
 COLORS = {'black': (0., 0., 0., 1.), 'floor': (1., 0., 0., 1.),
           'actor': (0., 0., 1., 1.), 'guest_cloth': (0., 1., 1., 1.)}
 MATERIAL_PREFIX = 'Master.SemanticS23.'
+
+
+def _verified_rubber_geometry(scene, source_materials=False):
+    """Validate the observed slab layout without modifying any object."""
+    rows = []
+    for name in sorted(RUBBER_FLOORS):
+        obj = scene.objects.get(name)
+        if (obj is None or obj.type != 'MESH'
+                or len(obj.data.vertices) != 8 or len(obj.data.polygons) != 6):
+            raise ValueError('S23 inspected rubber tile identity changed: ' + name)
+        if source_materials and [s.material.name if s.material else None
+                                 for s in obj.material_slots] != [RUBBER_MATERIAL]:
+            raise ValueError('S23 inspected rubber tile material changed: ' + name)
+        vertices = [obj.matrix_world @ v.co for v in obj.data.vertices]
+        if abs(min(v.z for v in vertices)) > 1e-6 or abs(max(v.z for v in vertices) - .012) > 1e-6:
+            raise ValueError('S23 inspected rubber tile height changed: ' + name)
+        rows.append(dict(object=name,
+                         vertices=[[round(float(x), 6) for x in v.co]
+                                   for v in obj.data.vertices],
+                         polygons=[list(p.vertices) for p in obj.data.polygons],
+                         matrix_world=[[round(float(x), 6) for x in row]
+                                       for row in obj.matrix_world]))
+    digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if digest != RUBBER_GEOMETRY_SHA256:
+        raise ValueError('S23 inspected rubber floor geometry/layout changed')
+    if source_materials:
+        discovered = {o.name for o in scene.objects if o.type == 'MESH'
+                      and [s.material.name if s.material else None for s in o.material_slots]
+                      == [RUBBER_MATERIAL]}
+        if discovered != set(RUBBER_FLOORS):
+            raise ValueError('Additional or missing S23 rubber floor requires inspection')
+    return digest
 
 
 def _volume_only(obj):
@@ -82,6 +124,7 @@ def prepare_semantic_matte(scene, scene_id):
         if scene[MARKER] != VERSION:
             raise ValueError('An incompatible semantic matte is already prepared')
         result = json.loads(scene[EVIDENCE])
+        _verified_rubber_geometry(scene)
         for row in result['actor_assignments']:
             obj = scene.objects.get(row['object'])
             if obj is None or [s.material.name for s in obj.material_slots] != row['semantic_materials']:
@@ -97,9 +140,9 @@ def prepare_semantic_matte(scene, scene_id):
             or [s.material.name if s.material else None for s in floor.material_slots]
             != ['V2 restored concrete slab']):
         raise ValueError('S23 inspected foundation floor identity changed')
-    # The verified S23 environment has no additional finish slab.  Explicitly
-    # reject a new counterpart until it has been inspected; a substring such
-    # as "floor" would incorrectly label the native floor dumbbells red.
+    rubber_geometry = _verified_rubber_geometry(scene, source_materials=True)
+    # Any additional finish slab remains outside the inspected concrete/tile
+    # layout. A word such as "floor" would also match loose gym props.
     if scene.objects.get('RESTORED V2 foundation floor'):
         raise ValueError('Additional S23 finish floor requires explicit verification')
 
@@ -216,6 +259,11 @@ def prepare_semantic_matte(scene, scene_id):
                                    'G': 'Guest slap exact green clothing polygon palette',
                                    'B': 'all native 2D actor polygons'},
                   colors={k: list(v) for k, v in COLORS.items()}, floor_objects=list(FLOORS),
+                  floor_geometry_evidence=dict(rubber_tile_count=len(RUBBER_FLOORS),
+                                               rubber_source_material=RUBBER_MATERIAL,
+                                               rubber_geometry_sha256=rubber_geometry,
+                                               rubber_world_z_bounds=[0., .012],
+                                               basis='Exact named, material- and geometry-verified floor layout; visible ray audit excludes props'),
                   green_materials=sorted(GREEN_CLOTH),
                   actor_assignments=actor_assignments,
                   actor_count=len(actors), green_clothing_polygon_count=green_polygons,
