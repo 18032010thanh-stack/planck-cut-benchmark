@@ -51,6 +51,7 @@ def validate_effects(request):
     finish.validate_s07_color_ramp(config)
     finish.validate_s08_color_ramp(config)
     finish.validate_s10_tone_curve(config)
+    finish.validate_s23_restoration(config)
     dissolve = config['dissolve']
     finish.require([dissolve['start'], dissolve['end']] == [141, 161], 'Wrong S07/S08 transition interval')
     for name in ('actor_fade', 'background_fade'):
@@ -147,13 +148,14 @@ def validate_request(request):
             relative_path(source['state_track']['path'], 'Background state-track path')
             finish.full_hash(source['state_track']['sha256'], 'Background state-track digest')
         sources[name] = source
-    validate_effects(request)
+    config = validate_effects(request)
     used = set()
     for row in rows:
+        finish.validate_actor_restore_row(row, config)
         kind = row.get('recipe', 'integrated')
         roles = finish.frame_bindings(row)
         finish.require(set(row) <= {'frame', 'recipe', 'native', 'background', 'foreground', 'previous', 'matte',
-                                    'blur', 'foreground_alpha', 'background_mix'}, 'Unknown frame recipe property')
+                                    'actor_restore', 'blur', 'foreground_alpha', 'background_mix'}, 'Unknown frame recipe property')
         if 141 <= row['frame'] <= 161:
             finish.require(kind == 'dissolve', 'S07/S08 canaries require the real dissolve bindings')
         else:
@@ -175,9 +177,11 @@ def validate_request(request):
             if role == 'native':
                 finish.require(frame == row['frame'] and pass_name == 'integrated',
                                'An integrated canary must use its own actual output-frame image')
-            elif role == 'foreground':
+            elif role in ('foreground', 'actor_restore'):
                 finish.require(frame == row['frame'] and pass_name in ('foreground', 'character'),
                                'An actor layer must use its own actual output-frame exposure')
+                if role == 'actor_restore':
+                    finish.require(source['receipt_format'] == 'native-v1', 'Actor restoration forbids legacy actors')
             elif role == 'matte':
                 finish.require(kind == 'integrated' and (scene, frame, pass_name) == ('S23', row['frame'], 'matte')
                                and 589 <= frame <= 597, 'Matte must match its native high-five exposure')
@@ -265,7 +269,7 @@ def resolve_rows(request, sources, prepared):
             if role == 'background':
                 finish.validate_background_hold(binding, source, folder, index, row['frame'])
             ledger.append(dict(role=role, **evidence))
-        finish.validate_semantic_matte(row, prepared)
+        finish.validate_semantic_matte(row, prepared, finish.effects(request))
         resolved[row['frame']] = images, ledger
     return resolved
 

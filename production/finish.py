@@ -292,7 +292,49 @@ def frame_bindings(row):
     roles = list(names[kind])
     if 'matte' in row:
         roles.append('matte')
+    if 'actor_restore' in row:
+        roles.append('actor_restore')
     return [(name, row[name]) for name in roles]
+
+
+S23_PARTS_CONTRACT = 's23-impact-parts-v3'
+S23_PARTS_VERSION = 's23-native-semantic-matte-03-candidate'
+
+
+def validate_s23_restoration(config):
+    """Optional flash-only contract; old optical profiles retain their behavior."""
+    impact = config['highfive']
+    contract = impact.get('semantic_contract')
+    if contract is not None:
+        require(contract == S23_PARTS_CONTRACT and impact.get('semantic_matte') is True,
+                'Unknown or unpaired S23 semantic parts contract')
+    for profile in impact['profiles']:
+        if 'actor_restore_regions' not in profile:
+            continue
+        require(contract == S23_PARTS_CONTRACT and profile.get('preserve_actor') is True
+                and profile['frames'][1] <= 596,
+                'Actor restoration is limited to the inspected F0589-F0596 flash profiles')
+        regions = profile['actor_restore_regions']
+        require(isinstance(regions, list) and regions, 'Explicit native actor restoration regions required')
+        for region in regions:
+            require(isinstance(region, list) and len(region) == 4, 'Actor restoration needs x0/y0/x1/y1')
+            for value in region:
+                finite(value, 'Actor restoration region')
+            require(0 <= region[0] < region[2] <= 540 and 0 <= region[1] < region[3] <= 960,
+                    'Actor restoration region lies outside the native image')
+
+
+def validate_actor_restore_row(row, config):
+    profile = highfive_profile(config['highfive'], row['frame'])
+    needed = bool(profile and profile.get('actor_restore_regions'))
+    require(('actor_restore' in row) == needed, 'Actor restoration binding and active profile disagree')
+    if not needed:
+        return
+    require(row.get('recipe') == 'integrated' and 589 <= row['frame'] <= 596
+            and 'matte' in row and row['native']['scene'] == 'S23',
+            'Actor restoration requires its integrated S23 picture and semantic matte')
+    require(frame_key(row['actor_restore']) == ('S23', row['frame'], 'foreground'),
+            'Actor restoration must be the exact own-frame native foreground pass')
 
 
 def validate_request(request):
@@ -335,6 +377,7 @@ def validate_request(request):
     validate_s07_color_ramp(config)
     validate_s08_color_ramp(config)
     validate_s10_tone_curve(config)
+    validate_s23_restoration(config)
     dissolve = config['dissolve']
     require([dissolve['start'], dissolve['end']] == [141, 161], 'S07/S08 transition must explicitly cover F0141-F0161')
     for name in ('actor_fade', 'background_fade'):
@@ -402,6 +445,7 @@ def validate_request(request):
             for value in point:
                 finite(value, 'Impact polygon coordinate')
     for row in rows:
+        validate_actor_restore_row(row, config)
         if 141 <= row['frame'] <= 161:
             require(row.get('recipe') == 'dissolve', 'Missing explicit S07/S08 dissolve layers')
         elif row.get('recipe') == 'dissolve':
@@ -413,9 +457,11 @@ def validate_request(request):
             source = sources[binding['source']]
             if source['receipt_format'] == 'native-v1':
                 full_hash(binding['dependency_sha256'], 'bound native dependency hash')
-            if name == 'foreground':
+            if name in ('foreground', 'actor_restore'):
                 require(key[2] in ('foreground', 'character'), 'Foreground binding is not an actor pass')
                 require(key[1] == row['frame'], 'Foreground exposure belongs to a different output frame')
+                if name == 'actor_restore':
+                    require(source['receipt_format'] == 'native-v1', 'Actor restoration forbids legacy actor inputs')
             if name == 'native':
                 require(key[1] == row['frame'] and key[2] == 'integrated', 'Integrated exposure must match the output frame')
             if name == 'matte':
@@ -613,7 +659,7 @@ def validate_background_hold(binding, source, folder, index, output_frame):
                 f'Held background {name} changes at output F{output_frame:04d}')
 
 
-def validate_semantic_matte(row, prepared):
+def validate_semantic_matte(row, prepared, config=None):
     if 'matte' not in row:
         return
     def record(binding):
@@ -623,6 +669,18 @@ def validate_semantic_matte(row, prepared):
     basis = matte.get('semantic_matte_basis', {})
     for field in ('camera_sha256', 'pose_sha256', 'state_sha256'):
         require(basis.get(field) == picture[field], 'Matte differs from picture geometry/state: ' + field)
+    contract = (config or {}).get('highfive', {}).get('semantic_contract')
+    if contract == S23_PARTS_CONTRACT or matte.get('semantic_matte_version') == S23_PARTS_VERSION:
+        require(contract == S23_PARTS_CONTRACT
+                and matte.get('semantic_matte_version') == S23_PARTS_VERSION
+                and matte.get('semantic_channel_contract') == S23_PARTS_CONTRACT,
+                'S23 R&B sleeve overlap requires its executed versioned semantic contract')
+    if 'actor_restore' in row:
+        foreground = record(row['actor_restore'])
+        for field in ('scene_sha256', 'camera_sha256', 'pose_sha256'):
+            require(foreground[field] == picture[field], 'Restoration FG differs from integrated actor basis: ' + field)
+        # The actor-only renderer deliberately removes environment objects.
+        # Its state hash must not be presented as an integrated-state match.
 
 
 def frame_finish_specification(row, request):
@@ -652,6 +710,8 @@ def frame_finish_specification(row, request):
             profile={key: value for key, value in impact.items() if key != 'frames'})
         if highfive.get('semantic_matte', False):
             active['highfive']['semantic_matte'] = True
+        if highfive.get('semantic_contract'):
+            active['highfive']['semantic_contract'] = highfive['semantic_contract']
     settings = request.get('title', {})
     title, caption, fonts = None, None, {}
     text = settings.get('text', "GUY'S DREAM HOUSE:")
@@ -949,7 +1009,36 @@ def compose_frame(scene, row, images, config, burst, destination):
             film = mix(film, (cloth_value, cloth_value, cloth_value, 1.), channels.outputs[1])
         before_burst = film
         film = mix(film, read_image(burst), float(impact.get('burst_alpha', 1.)), over=True)
-        if config['highfive'].get('semantic_matte', False) and impact.get('preserve_actor', False):
+        if 'actor_restore' in images:
+            require(config['highfive'].get('semantic_contract') == S23_PARTS_CONTRACT
+                    and impact.get('actor_restore_regions'), 'Unscoped actor-only flash restoration')
+            foreground = read_image(images['actor_restore'], 'sRGB')
+            alpha = foreground.node.outputs['Alpha']
+            straight = node('PremulKey')
+            straight.mapping = 'PREMUL_TO_STRAIGHT'
+            connect(straight, 0, foreground)
+            fg_luminance = node('RGBToBW')
+            connect(fg_luminance, 0, straight.outputs[0])
+            fg_threshold = node('Math')
+            fg_threshold.operation = impact['threshold_operation']
+            connect(fg_threshold, 0, fg_luminance.outputs[0])
+            fg_threshold.inputs[1].default_value = config['highfive']['threshold']
+            fg_shade = math_value('MULTIPLY', fg_threshold.outputs[0], pale)
+            restored = mix(straight.outputs[0], fg_shade, float(impact.get('posterize_strength', 1.)))
+            # R&B labels only the existing Host sleeve fills in contract v3.
+            # Do not apply the prop/floor R mask to a shoe recovered behind a
+            # bench: its alpha comes from the actual actor-only native pass.
+            sleeve = math_value('MINIMUM', channels.outputs[0], channels.outputs[2])
+            restored = mix(restored, (floor_value, floor_value, floor_value, 1.), sleeve)
+            restored = mix(restored, (cloth_value, cloth_value, cloth_value, 1.), channels.outputs[1])
+            union = None
+            for x0, y0, x1, y1 in impact['actor_restore_regions']:
+                box = node('BoxMask')
+                box.x, box.y = (x0 + x1) / 1080., 1. - (y0 + y1) / 1920.
+                box.width, box.height = (x1 - x0) / 540., (y1 - y0) / 960.
+                union = box.outputs[0] if union is None else math_value('MAXIMUM', union, box.outputs[0])
+            film = mix(film, restored, math_value('MULTIPLY', alpha, union))
+        elif config['highfive'].get('semantic_matte', False) and impact.get('preserve_actor', False):
             coverage = channels.outputs[2]
             if impact.get('preserve_regions'):
                 union = None
@@ -1076,7 +1165,7 @@ def render(request_path, start, end, output):
                     folder, index = prepared[binding['source']]
                     validate_background_hold(binding, sources[binding['source']], folder, index, row['frame'])
                 ledger.append(dict(role=name, **evidence))
-            validate_semantic_matte(row, prepared)
+            validate_semantic_matte(row, prepared, config)
             bindings_by_frame[row['frame']] = ledger
             compose_frame(scene, row, images, config, burst_paths.get(row['frame']), clean / f'F{row["frame"]:04d}.png')
         title_and_captions(request, start, end, clean, graded)

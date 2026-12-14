@@ -1,0 +1,188 @@
+{
+  "status": "SOURCE_GEOMETRY_PASS_NATIVE_CANARY_PENDING",
+  "S15": {
+    "status": "SOURCE_FROZEN_CANDIDATE_NATIVE_REQUIRED",
+    "owned_file": "/workspace/scratch/68bf490aa6ef/repo/production/environment_s15_context.py",
+    "helper_sha256": "e13de1021a5ebb4d667eff09e2be88613c326c48de9e168ea35707661ac35e1f",
+    "version": "s15-linked-street-context-01-candidate",
+    "api": "prepare_s15_context(scene, scene_id)",
+    "order": [
+      "prepare_s15_camera(scene, scene_id)",
+      "prepare_s15_visibility(scene, scene_id)",
+      "prepare_s15_context(scene, scene_id)",
+      "stage actor construction"
+    ],
+    "dependencies": {
+      "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0",
+      "production/environment_s15_visibility.py": "e11e5187a887272d35ec27630a14a5d10641f5f8fbde4161d827af41decf3029"
+    },
+    "affected_scene": "S15",
+    "affected_frames": [
+      414,
+      432
+    ],
+    "frame_count": 19,
+    "native_canaries": [
+      414,
+      432
+    ],
+    "additive_counts": {
+      "version": "s15-linked-street-context-01-candidate",
+      "frames": [
+        414,
+        432
+      ],
+      "held": true,
+      "added_objects": 144,
+      "added_mesh_objects": 127,
+      "added_unique_mesh_data": 0,
+      "added_unique_material_data": 0,
+      "linked_instance_vertices": 576012,
+      "linked_instance_polygons": 464450,
+      "linked_instance_triangles": 464636,
+      "tree_groups": 8,
+      "house_groups": 9,
+      "additive_tile_objects": 31,
+      "original_objects_camera_actors_soles_meshes_materials_lights_actions": "UNCHANGED",
+      "inference": "existing-asset planting/building layout; source canopy/street coverage measured",
+      "source_corner_residual": "upper-left concrete beam/facade fragment and utility wires differ",
+      "required_native_canaries": [
+        414,
+        432
+      ],
+      "remaining_risk": "native canopy density, repeated-house appearance, soft shadows and tiled seams",
+      "visual_gate": "CANDIDATE_REQUIRES_NATIVE_QA"
+    },
+    "invariance_proof": "/workspace/scratch/68bf490aa6ef/analysis_visual/s15_context/CONTEXT_CANDIDATE_INVARIANCE.json",
+    "basis_environment_sha256": "63e1996bfe4fab8cab28bfdb1e8a3bdbe0a868995866afb04dde290c81a36b0e",
+    "actual_baseline": {
+      "run_id": 49195993719,
+      "artifact_id": 16710651071,
+      "editable_library_sha256": "e2e1783297bf334600096c71b35ae47c5fe8f43eb41b5eba83026f2ad8ec5de3"
+    },
+    "source_known": "held street and canopy context across19frames; physical road-end and missing-opposite-context problem verified on actual native",
+    "inference": "positive-X extension; linked existing planted tree/house layout and uniform mature-tree sizes; not exact source asset identity",
+    "limits": [
+      "Source upper-left concrete structure and utility wires remain different.",
+      "Existing assets reused exactly; no new download, mesh/image generation or source-pixel output.",
+      "Canopy density/texture, shadow strength, repeated-house appearance and tile seams require actual GitHub414/432.",
+      "Natural sky through/above foliage is not a missing floor/road. Proof coverage targets the physical road domain and12 known blank-context pixels, not every pixel."
+    ],
+    "render_performed": false,
+    "blend_saved": false,
+    "visual_gate": "NOT_YET_REVIEWED"
+  },
+  "S23": {
+    "status": "FROZEN_SOURCE_CANDIDATE_NATIVE_QA_PENDING",
+    "files": {
+      "production/semantic_matte.py": {
+        "sha256": "9a7ca023e589c8bd72131519e20f4fc3059ee115a0712fad8fbea24833c641b2",
+        "before_sha256": "3307f6fa169cbe4569662366a480dce8936489f8f35b67dfa748ec6ec7947dd9"
+      },
+      "production/finish.py": {
+        "sha256": "e02f08061a16fa53c6ae19a1945993cc9bf9e3b3d782c728111abb21df26a9c9",
+        "before_sha256": "807bfb3f5e1f2c4b72437eeaa8d141115f832cf15e1424db3f00045b40529f9b"
+      },
+      "production/finish_request_schema.json": {
+        "sha256": "df652db5fde64d9ab2996d6bbd7159de47e69b5066c66876a46f6617e684b171",
+        "before_sha256": "c0b5a8810353414bcb58955d856692a182a5f3161ae8fb750337fbd3a4e660b0"
+      },
+      "production/optical_probe.py": {
+        "sha256": "469a7079e0253669a307eff0836eeaebe3e4a01e9e353beb23a84c0c0230dbdb",
+        "before_sha256": "48563b8cd483da52771c00dd78bc78540df2505533b4391f5592759f3ef60a3c"
+      },
+      "production/assemble_finish.py": {
+        "sha256": "f98ca6a3da6253ae3d049e54bb37b4f41f590cd197694fcb84dd676e6cf3c873",
+        "before_sha256": "437cf0db3fcb06c3289628781bb967a7997404507712e5ba68f2b721d4b9d23e"
+      }
+    },
+    "function_scope": {
+      "production/semantic_matte.py": {
+        "changed_existing_functions": [
+          "prepare_semantic_matte"
+        ],
+        "new_functions": [
+          "_active_sleeve_indices",
+          "_index_sha",
+          "_verified_foreground_props"
+        ]
+      },
+      "production/finish.py": {
+        "changed_existing_functions": [
+          "compose_frame",
+          "frame_bindings",
+          "frame_finish_specification",
+          "render",
+          "validate_request",
+          "validate_semantic_matte"
+        ],
+        "new_functions": [
+          "validate_actor_restore_row",
+          "validate_s23_restoration"
+        ]
+      },
+      "production/optical_probe.py": {
+        "changed_existing_functions": [
+          "resolve_rows",
+          "validate_effects",
+          "validate_request"
+        ],
+        "new_functions": []
+      },
+      "production/assemble_finish.py": {
+        "changed_existing_functions": [
+          "build"
+        ],
+        "new_functions": []
+      }
+    },
+    "semantic_version": "s23-native-semantic-matte-03-candidate",
+    "semantic_channel_contract": "s23-impact-parts-v3",
+    "actual_legacy_optical6_basis_accepted": [
+      589,
+      596
+    ],
+    "new_inputs_not_yet_available": {
+      "matte": [
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597
+      ],
+      "foreground": [
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596
+      ]
+    },
+    "native_canaries_required": [
+      589,
+      596
+    ],
+    "evidence": {
+      "HIGHFIVE_PARTS_V3_CANDIDATE.json": "252af22eb66c23e85e6904070e7c097f485e8563b5bcec1d6e55d186572f4083",
+      "RESTORATION_REGION_BASIS.json": "0044535df7807b75a70930d034c08d5407252cedc92637d7aa947c91aa72ea85",
+      "SEMANTIC_V3_API_PREFLIGHT.json": "6960bb274f6a24129651ed297e52d1c2abdcaadddddd1221b622c8210663e4c4",
+      "CONTRACT_CHECKS.json": "609ba316b19ae8fbc298595d620bfd0d26a5e86bbde54ecbef069cde66cf28b2",
+      "NATIVE_PART_PROJECTION.json": "cdfd197a62e6ce1257cc6b043035becd39d63cc3b6eb637767011bfd12d6ab3c"
+    },
+    "no_local_render": true,
+    "no_request_push_dispatch_or_quality_promotion": true,
+    "limitations": [
+      "Native foot placement/timing residual of approximately 20-53px remains.",
+      "Restoration is explicit flash-only graphic layering, not a physical-depth correction.",
+      "No native pixel proof yet for revised semantic channels or restoration."
+    ]
+  },
+  "scope": "Two S15 environment probes; nine exact semantic mattes; eight matching native foreground passes. Retain all S23 beauty. No final or similarity claim."
+}

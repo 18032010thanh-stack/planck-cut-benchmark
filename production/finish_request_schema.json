@@ -368,6 +368,19 @@
                         "type": "number"
                       }
                     }
+                  },
+                  "actor_restore_regions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "description": "Explicit measured native part bounds. Alpha must come from a pose/camera-matched own-frame S23 foreground pass. No normal-frame restoration."
                   }
                 }
               }
@@ -375,6 +388,9 @@
             "semantic_matte": {
               "type": "boolean",
               "default": false
+            },
+            "semantic_contract": {
+              "const": "s23-impact-parts-v3"
             }
           }
         },
@@ -970,6 +986,9 @@
         },
         "matte": {
           "$ref": "#/$defs/binding"
+        },
+        "actor_restore": {
+          "$ref": "#/$defs/binding"
         }
       },
       "allOf": [
@@ -1016,6 +1035,49 @@
               "background",
               "foreground"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "actor_restore"
+            ]
+          },
+          "then": {
+            "required": [
+              "native",
+              "matte"
+            ],
+            "properties": {
+              "frame": {
+                "type": "integer",
+                "minimum": 589,
+                "maximum": 596
+              },
+              "recipe": {
+                "const": "integrated"
+              },
+              "native": {
+                "properties": {
+                  "scene": {
+                    "const": "S23"
+                  },
+                  "pass": {
+                    "const": "integrated"
+                  }
+                }
+              },
+              "actor_restore": {
+                "properties": {
+                  "scene": {
+                    "const": "S23"
+                  },
+                  "pass": {
+                    "const": "foreground"
+                  }
+                }
+              }
+            }
           }
         }
       ]

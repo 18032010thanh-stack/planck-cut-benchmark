@@ -200,6 +200,8 @@ def render_job():
         prepare_s15_camera(scene, scene_id)
         from production.environment_s15_visibility import prepare_s15_visibility
         prepare_s15_visibility(scene, scene_id)
+        from production.environment_s15_context import prepare_s15_context
+        prepare_s15_context(scene, scene_id)
     if scene_id == 'S17':
         from production.environment_s17_camera import prepare_s17_camera
         prepare_s17_camera(scene, scene_id)
@@ -234,7 +236,8 @@ def render_job():
                                       pose_sha256=canonical_sha256(object_snapshot(scene, True)),
                                       state_sha256=canonical_sha256(object_snapshot(scene, False)))
         from production.semantic_matte import prepare_semantic_matte
-        prepare_semantic_matte(scene, scene_id)
+        semantic_evidence = prepare_semantic_matte(scene, scene_id)
+        write_json(out / 'metadata/semantic_matte_evidence.json', semantic_evidence)
     pass_name = 'background' if mode == 'background' else 'integrated'
     if mode == 'matte':
         pass_name = 'matte'
@@ -281,6 +284,7 @@ def render_job():
     if scene_id == 'S15':
         deps['production/environment_s15_camera.py'] = file_hash(ROOT / 'production/environment_s15_camera.py')
         deps['production/environment_s15_visibility.py'] = file_hash(ROOT / 'production/environment_s15_visibility.py')
+        deps['production/environment_s15_context.py'] = file_hash(ROOT / 'production/environment_s15_context.py')
     if scene_id == 'S17':
         deps['production/environment_s17_camera.py'] = file_hash(ROOT / 'production/environment_s17_camera.py')
         deps['production/environment_s17_surface.py'] = file_hash(ROOT / 'production/environment_s17_surface.py')
@@ -349,6 +353,8 @@ def render_job():
                       path=relative, visual_gate='NOT_REVIEWED')
         if mode == 'matte':
             record['semantic_matte_basis'] = matte_basis[frame]
+            record['semantic_matte_version'] = semantic_evidence['version']
+            record['semantic_channel_contract'] = semantic_evidence['channel_contract']
         record['dependency_sha256'] = dependency_sha256(record)
         identity = {k: record[k] for k in ('scene', 'frame', 'pass', 'dependency_sha256')}
         identity['source_allowlist'] = [record['source_commit']]

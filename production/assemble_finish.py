@@ -88,6 +88,8 @@ def build(selection_path):
                      'dissolve': ('previous', 'background', 'foreground')}[plan['recipe']])
         if 'matte' in plan:
             roles.append('matte')
+        if 'actor_restore' in plan:
+            roles.append('actor_restore')
         for name in roles:
             key = tuple(plan[name])
             require(key in bindings, 'Unbound finishing input: ' + str(key))
@@ -109,7 +111,7 @@ def build(selection_path):
             result[name] = optical[name]
     if 'captions' in config:
         result['captions'] = config['captions']
-    used = {row[name]['source'] for row in rows for name in ('native', 'background', 'foreground', 'previous', 'matte') if name in row}
+    used = {row[name]['source'] for row in rows for name in ('native', 'background', 'foreground', 'previous', 'matte', 'actor_restore') if name in row}
     result['sources'] = [s for s in result['sources'] if s['id'] in used]
     return result
 
