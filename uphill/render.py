@@ -18,7 +18,10 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def main():
     if os.environ.get('GITHUB_ACTIONS')!='true':
         raise RuntimeError('Production rendering is authorized on GitHub Actions only')
-    request=json.loads((ROOT/'uphill/request.json').read_text())
+    request_path=(ROOT/os.environ.get('UPHILL_REQUEST_PATH','uphill/request.json')).resolve()
+    if not request_path.is_relative_to(ROOT/'uphill') or request_path.suffix!='.json' or not request_path.is_file():
+        raise ValueError('Request must be an existing JSON file inside this checkout/uphill')
+    request=json.loads(request_path.read_text())
     assert request['authorized'] is True and request['schema']=='uphill.environment.request/v1'
     job=next(j for j in request['jobs'] if j['id']==os.environ['RENDER_JOB_ID'])
     output=ROOT/'uphill-output';output.mkdir(exist_ok=True)
@@ -26,6 +29,7 @@ def main():
     report={'schema':'uphill.native-render/v1','project':'driving-manual-uphill',
             'source_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
             'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'request_id':request['id'],
+            'request_path':request_path.relative_to(ROOT).as_posix(),
             'job':job,'source_hashes':src,'actor_free':True,'visual_status':'NOT_REVIEWED','frames':[]}
     try:
         from uphill.prepare_assets import prepare
@@ -49,6 +53,10 @@ def main():
             scene_path=output/'UPHILL_ENVIRONMENT_CANDIDATE.blend'
             bpy.ops.wm.save_as_mainfile(filepath=str(scene_path),compress=True)
             report['scene']={'file':scene_path.name,'sha256':sha(scene_path)}
+            from uphill.interaction_timeline import export_interaction_timeline
+            report['interaction_timeline']=export_interaction_timeline(
+                ctx,output/'INTERACTION_TIMELINE.json',scene_receipt=report['scene'],
+                source_commit=report['source_commit'],source_hashes=src)
         for f in job['frames']:
             start=time.monotonic()
             state=evaluate(ctx,f)

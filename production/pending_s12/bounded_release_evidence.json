@@ -1,0 +1,433 @@
+{
+  "purpose": "Scratch release planning evidence index, not a master selection/request/review and not an approval.",
+  "audited_dream_baseline": "e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3",
+  "future_release_source_commit": null,
+  "approved_template_ids": [],
+  "coverage_binding_file": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/coverage_bindings.json",
+  "profile_alias_correspondence": {
+    "dream_house.red_hoodie.hero": "dream_house.host",
+    "dream_house.green_guest": "dream_house.guest"
+  },
+  "reuse_shortlist": [
+    {
+      "id": "dream_house.host",
+      "catalog_path": "character_master/catalog.json",
+      "json_pointer": "/profiles/0",
+      "context_frames": [
+        1,
+        367
+      ],
+      "sequence_ranges": [
+        [
+          1,
+          11
+        ],
+        [
+          367,
+          413
+        ]
+      ],
+      "gate": "Candidate; actual native sequence and archived-to-final source review required."
+    },
+    {
+      "id": "dream_house.guest",
+      "catalog_path": "character_master/catalog.json",
+      "json_pointer": "/profiles/1",
+      "context_frames": [
+        367,
+        582
+      ],
+      "sequence_ranges": [
+        [
+          367,
+          413
+        ],
+        [
+          582,
+          599
+        ]
+      ],
+      "gate": "Candidate; review identity across both cameras; separate S23 arms remain restricted."
+    },
+    {
+      "id": "hand.tucked_rear",
+      "catalog_path": "character_master/catalog.json",
+      "json_pointer": "/hands/22",
+      "context_frames": [
+        1,
+        367
+      ],
+      "sequence_ranges": [
+        [
+          1,
+          11
+        ],
+        [
+          367,
+          413
+        ]
+      ],
+      "gate": "Candidate; cuff/torso occlusion must pass in both contexts."
+    },
+    {
+      "id": "standing.handwork.v02",
+      "catalog_path": "motion_master/library_v02.json",
+      "json_pointer": "/actions/11",
+      "context_frames": [
+        300,
+        308
+      ],
+      "sequence_ranges": [
+        [
+          300,
+          302
+        ],
+        [
+          308,
+          309
+        ]
+      ],
+      "gate": "Candidate; two object situations present, but these proof artifacts have no actor-library blend; initially restricted."
+    }
+  ],
+  "representative_existing_outputs": {
+    "1": {
+      "binding": {
+        "output_frame": 1,
+        "recipe": "integrated",
+        "role": "native",
+        "status": "METADATA_BOUND_NOT_VISUAL_APPROVAL",
+        "source": "native_16710020462",
+        "scene": "S01",
+        "frame": 1,
+        "pass": "integrated",
+        "png_sha256": "e0ed05848590c24d800bee6547b0636e086b001ed62dc61b99a12f3c683067dd",
+        "dependency_sha256": "741a1e0c876da96ae94a19a8b4c0c16b4c4c5c341846f4926795c5fb4bfda370",
+        "artifact_id": 16710020462,
+        "artifact_name": "native-master-49191761461-s01-folded-close-r6g-1",
+        "run_id": 49191761461,
+        "run_attempt": 1,
+        "source_commit": "3907e3b47b7307d39e2c30d5d4d90ca83d0d0d2c",
+        "request_id": "dream-house-r6-folded-opening-and-car-view-06g",
+        "request_sha256": "d977c6106199adb6927d23963d402e499d9a92030618e36fb9d71a32fa097a4a",
+        "request_path": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/3907e3b47b7307d39e2c30d5d4d90ca83d0d0d2c/production/request.json",
+        "request_job_id": "s01-folded-close-r6g",
+        "github_job_id": 151331134623,
+        "zip_sha256": "315fdd02b3119c5623a6703f488e1ab7fce8673b77ea746d2676c635942785b8",
+        "receipts": "metadata/receipts.json",
+        "png_path": "frames/S01_F0001_integrated.png",
+        "metadata_origin": "EXACT_ARTIFACT_RANGE_READ"
+      },
+      "receipt_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16710020462/metadata/receipts.json",
+        "sha256": "0b99f869260b45af0eec8335748902cd94142c6ae1ea6448ec883ba6941a7b51",
+        "bytes": 22851
+      },
+      "job_metadata_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16710020462/metadata/job.json",
+        "sha256": "21df80f122d932d9b707215baf53c184752b3455c4f8c7f1aef329af041831d9",
+        "bytes": 2177
+      },
+      "camera_sha256": "7b6e56c9b1a9051d8a0d4902b46d7b5ed12d3aea37518e456e362d699c3e0dc0",
+      "pose_sha256": "68a7ef4b1621b288abda37da5412f6ac19cf7a088c86d462acbef663fb73d397",
+      "png_bytes": 2428515,
+      "source_dependencies": {
+        "action.py": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+        "production/render.py": "b9145227f2bdae512b63f1c1e0bd5aaa302fdb46eb8d057faca4e3a0adbb9a4b",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2"
+      },
+      "actor_library_member": "S01_EDITABLE_CHARACTER_CANDIDATE.blend",
+      "whole_archive_hash_verified_locally": false,
+      "actor_library_hash_and_resource_review": "NOT_YET_BOUND",
+      "visual_status": "NOT_APPROVED_BY_THIS_PREPARATION"
+    },
+    "300": {
+      "binding": {
+        "output_frame": 300,
+        "recipe": "integrated",
+        "role": "native",
+        "status": "METADATA_BOUND_NOT_VISUAL_APPROVAL",
+        "source": "native_16716868374",
+        "scene": "S12",
+        "frame": 300,
+        "pass": "integrated",
+        "png_sha256": "180f00c0cbab399d40dc3083bab1bfa27c0557b0e075706c2847ec65111c6836",
+        "dependency_sha256": "7700c6e5392fa2d2cf55a610b5f69a769325be7ca1e0f1ab146883fb77900540",
+        "artifact_id": 16716868374,
+        "artifact_name": "native-master-49211199868-s12-scoped-p17-07-1",
+        "run_id": 49211199868,
+        "run_attempt": 1,
+        "source_commit": "e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3",
+        "request_id": "dream-house-p17-s12-approved-scope-remainder",
+        "request_sha256": "1bebce9cc09168628b808abe69fd96c2c53e4420b1ea2c57f3f5a775a1569336",
+        "request_path": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3/production/request.json",
+        "request_job_id": "s12-scoped-p17-07",
+        "github_job_id": 151391191979,
+        "zip_sha256": "bdf4c18e2d4ffd17acfcb1b9eca3f301dd5ffbb1787315d1e56f134cb63a9c06",
+        "receipts": "metadata/receipts.json",
+        "png_path": "frames/S12_F0300_integrated.png",
+        "metadata_origin": "EXACT_ARTIFACT_RANGE_READ"
+      },
+      "receipt_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16716868374/metadata/receipts.json",
+        "sha256": "00bcda875171d41da2a88d28c32718f130df49889b62f44b2374b579120d8ee3",
+        "bytes": 8746
+      },
+      "job_metadata_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16716868374/metadata/job.json",
+        "sha256": "1d7aac32dd0c9b191805bbd8200797919467f327b832a7c9595b9936f79c7452",
+        "bytes": 2075
+      },
+      "camera_sha256": "a24bab6734c842b4b7992b657605a93fe4b1c22182d91f65aa406ba982443dbc",
+      "pose_sha256": "63d921f77dc42ad4766e48a93a20e32e08208a79f07d9af1f8228bd4bbf0e98f",
+      "png_bytes": 2826487,
+      "source_dependencies": {
+        "action.py": "7e034dba4b84c4ae5b37a9478804dcafc794fcbfda7e36106f1eff8252339f1e",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+        "motion_master/action_templates.py": "f2e3a041b6a4fbe218ecdbdce338dc48dcacfec651615a6d8baaacd48f794606",
+        "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+        "motion_master/library.json": "6a16d41b35513e47054c1ce23220ff093a97deff0fa3474fa7e4e937671167ce",
+        "motion_master/reference_contracts.json": "2fde948ef3cf6aad233bb17d2c7ab80e114340d8175127a51a8356d7445ae01e",
+        "motion_master/solve.py": "e4ad3f8f53de951e8a1ba40f53a1898cd91b1fefda4ae182b54c217b900468c2",
+        "production/environment_s12_debris_contact.py": "3a7987731a9b1877eed9a142d6427aefe1f651e27854706d54370ed79c6265bb",
+        "production/render.py": "918de7d843921e6c8ed2972bae61995827f30dfb6430c1c5c41e06ed91e68238",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "92b9127f51300181b7bb069c00440a3289c3f569b1736bda3d6e90ccf26fc4e1",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/prop_work_views.py": "345dfc99aff1c96a88f121ec8a859087266092c706fdbe13b1beb2c728fe6c80",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "stage/warehouse.py": "0f877493a4afb77c82031b331a4b8f027472a535a66e5fef11963680d99480ce",
+        "stage/work_contact_views.py": "7ba4e3ecfb11924801ef6a0eddcf1c079c87e25367c6507dd430c2668f1f5788",
+        "stage/work_views.py": "ae6a3492685ef0c00c0f5d4f213d8948cf17d96222ccde6a7e6d8d5685cdcc17",
+        "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+        "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+        "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+        "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+        "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+        "production/environment_s12_flywheel.py": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+        "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0",
+        "production/environment_s12_cleanup_drum.py": "ee6bfc21e86cd44555059de8a7b167e51276d78de810cb4e14c17e619a2a3100",
+        "production/environment_s12_machine_contacts.py": "2fede27e893ef6afc8a00205387188201c08f45f7544ea5190b5fc86ebe93ff4"
+      },
+      "actor_library_member": null,
+      "whole_archive_hash_verified_locally": false,
+      "actor_library_hash_and_resource_review": "NOT_YET_BOUND",
+      "visual_status": "NOT_APPROVED_BY_THIS_PREPARATION"
+    },
+    "308": {
+      "binding": {
+        "output_frame": 308,
+        "recipe": "integrated",
+        "role": "native",
+        "status": "METADATA_BOUND_NOT_VISUAL_APPROVAL",
+        "source": "native_16717425113",
+        "scene": "S12",
+        "frame": 308,
+        "pass": "integrated",
+        "png_sha256": "59659b9aee383a333ffea8eb3868cc62eb23ca3df751086237d1da15b6eeeb58",
+        "dependency_sha256": "238ca4939284edb791d34d7f35757030e6341c4a36e6040992c33c5a5a1212df",
+        "artifact_id": 16717425113,
+        "artifact_name": "native-master-49211199868-s12-scoped-p17-10-1",
+        "run_id": 49211199868,
+        "run_attempt": 1,
+        "source_commit": "e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3",
+        "request_id": "dream-house-p17-s12-approved-scope-remainder",
+        "request_sha256": "1bebce9cc09168628b808abe69fd96c2c53e4420b1ea2c57f3f5a775a1569336",
+        "request_path": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/e8e6ad4ee1dec33a6530d3c460f6ba31d61839c3/production/request.json",
+        "request_job_id": "s12-scoped-p17-10",
+        "github_job_id": 151391192038,
+        "zip_sha256": "fd246018b9d0045942f93182f7a015078139d2ebc1ff696ee180221a6ade8fc3",
+        "receipts": "metadata/receipts.json",
+        "png_path": "frames/S12_F0308_integrated.png",
+        "metadata_origin": "EXACT_ARTIFACT_RANGE_READ"
+      },
+      "receipt_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16717425113/metadata/receipts.json",
+        "sha256": "b2fd27e10bf0a3bc9ffe260c5b1e69def3d92f893579dc56c3b4209cd34def8e",
+        "bytes": 8758
+      },
+      "job_metadata_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16717425113/metadata/job.json",
+        "sha256": "1ddfb034bb5841f3e8bbaf5c4428d91fd7c9672c8de2a2f2eba1c56a52ab2b20",
+        "bytes": 2075
+      },
+      "camera_sha256": "a24bab6734c842b4b7992b657605a93fe4b1c22182d91f65aa406ba982443dbc",
+      "pose_sha256": "5e8f33081b0e94efe5be021a3aefa97c7cb652842119192c08569f98ea1aaf7c",
+      "png_bytes": 2819431,
+      "source_dependencies": {
+        "action.py": "7e034dba4b84c4ae5b37a9478804dcafc794fcbfda7e36106f1eff8252339f1e",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+        "motion_master/action_templates.py": "f2e3a041b6a4fbe218ecdbdce338dc48dcacfec651615a6d8baaacd48f794606",
+        "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+        "motion_master/library.json": "6a16d41b35513e47054c1ce23220ff093a97deff0fa3474fa7e4e937671167ce",
+        "motion_master/reference_contracts.json": "2fde948ef3cf6aad233bb17d2c7ab80e114340d8175127a51a8356d7445ae01e",
+        "motion_master/solve.py": "e4ad3f8f53de951e8a1ba40f53a1898cd91b1fefda4ae182b54c217b900468c2",
+        "production/environment_s12_debris_contact.py": "3a7987731a9b1877eed9a142d6427aefe1f651e27854706d54370ed79c6265bb",
+        "production/render.py": "918de7d843921e6c8ed2972bae61995827f30dfb6430c1c5c41e06ed91e68238",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "92b9127f51300181b7bb069c00440a3289c3f569b1736bda3d6e90ccf26fc4e1",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/prop_work_views.py": "345dfc99aff1c96a88f121ec8a859087266092c706fdbe13b1beb2c728fe6c80",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "stage/warehouse.py": "0f877493a4afb77c82031b331a4b8f027472a535a66e5fef11963680d99480ce",
+        "stage/work_contact_views.py": "7ba4e3ecfb11924801ef6a0eddcf1c079c87e25367c6507dd430c2668f1f5788",
+        "stage/work_views.py": "ae6a3492685ef0c00c0f5d4f213d8948cf17d96222ccde6a7e6d8d5685cdcc17",
+        "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+        "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+        "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+        "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+        "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+        "production/environment_s12_flywheel.py": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+        "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0",
+        "production/environment_s12_cleanup_drum.py": "ee6bfc21e86cd44555059de8a7b167e51276d78de810cb4e14c17e619a2a3100",
+        "production/environment_s12_machine_contacts.py": "2fede27e893ef6afc8a00205387188201c08f45f7544ea5190b5fc86ebe93ff4"
+      },
+      "actor_library_member": null,
+      "whole_archive_hash_verified_locally": false,
+      "actor_library_hash_and_resource_review": "NOT_YET_BOUND",
+      "visual_status": "NOT_APPROVED_BY_THIS_PREPARATION"
+    },
+    "367": {
+      "binding": {
+        "output_frame": 367,
+        "recipe": "integrated",
+        "role": "native",
+        "status": "METADATA_BOUND_NOT_VISUAL_APPROVAL",
+        "source": "native_16709593062",
+        "scene": "S14",
+        "frame": 367,
+        "pass": "integrated",
+        "png_sha256": "0261f414010d355133c91124e722edb513849e2284770fb2fcb6bed5208b20e9",
+        "dependency_sha256": "dcaab342d1ab99e84b902f4db05760d25e775e736b8ee1f310ac293684f36d60",
+        "artifact_id": 16709593062,
+        "artifact_name": "native-master-49193473055-s14-stance-camera-r6i-1",
+        "run_id": 49193473055,
+        "run_attempt": 1,
+        "source_commit": "4806888db73fc885435983ccbe1e8062420488df",
+        "request_id": "dream-house-r6-dialogue-stance-shared-camera-06i",
+        "request_sha256": "686ffb4af27c12ee86619ba89aad197fea47db82e7a3bdec5588d0e946a69244",
+        "request_path": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/4806888db73fc885435983ccbe1e8062420488df/production/request.json",
+        "request_job_id": "s14-stance-camera-r6i",
+        "github_job_id": 151335126373,
+        "zip_sha256": "8170794922558689cd5debedd55ce467f5ef9528ce8d7fd5f9835e12537e70cb",
+        "receipts": "metadata/receipts.json",
+        "png_path": "frames/S14_F0367_integrated.png",
+        "metadata_origin": "EXACT_ARTIFACT_RANGE_READ"
+      },
+      "receipt_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16709593062/metadata/receipts.json",
+        "sha256": "c2c9c0eea9c07708477301b5dca7585aceaf1ba2fab2111817e4da4523696691",
+        "bytes": 7478
+      },
+      "job_metadata_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16709593062/metadata/job.json",
+        "sha256": "086a296e5e563d3bbbd1e9745c9b8fe0ef7ce35ebb079ccdedabcb4eb43f40c1",
+        "bytes": 2129
+      },
+      "camera_sha256": "d40ff7f0fc7f32e2295b2284a6b1cd57939bee868bf02a6297b4790e3ea58ba5",
+      "pose_sha256": "7a41e8deb36e5723d956560a983b681b9b8be521ce08613d3b0777eaa1de842d",
+      "png_bytes": 2475682,
+      "source_dependencies": {
+        "action.py": "0f8d86ae17c9bd731225af634a7429ee8ef75e092310eae3b52b80c5dc6843e6",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+        "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+        "production/render.py": "dffbd13eba9190c8ff4a8fcbd4305fa01a685d1d849ebbc8a8c1cfe11df76b4e",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "5ac71059a8f22e0674d8441fb3a386be4fc65ab4d7c0e8eaad68c01be8c36968",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/pair.py": "ba24f21886589f08721926bad6f1be0d439d8130d258760408b2fdac6d6c50ac",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+        "production/environment_s14_camera.py": "c744f8cfb9261cde5cc107b9eaf7d8c7e009ee74c6499aff7b3971403d8ee55f"
+      },
+      "actor_library_member": "S14_EDITABLE_CHARACTER_CANDIDATE.blend",
+      "whole_archive_hash_verified_locally": false,
+      "actor_library_hash_and_resource_review": "NOT_YET_BOUND",
+      "visual_status": "NOT_APPROVED_BY_THIS_PREPARATION"
+    },
+    "582": {
+      "binding": {
+        "output_frame": 582,
+        "recipe": "integrated",
+        "role": "native",
+        "status": "METADATA_BOUND_NOT_VISUAL_APPROVAL",
+        "source": "native_16708791806",
+        "scene": "S23",
+        "frame": 582,
+        "pass": "integrated",
+        "png_sha256": "3001e95b8e255e51720c73ef631ec526c03bb10cf663dcd2aab572b94ba4d518",
+        "dependency_sha256": "ccad10bcb9640e90f27f6cc5fb83a0046e61e04c7cb414ce4c5ac026f6c6245d",
+        "artifact_id": 16708791806,
+        "artifact_name": "native-master-49186620729-s23-active-arm-r6d-1",
+        "run_id": 49186620729,
+        "run_attempt": 1,
+        "source_commit": "730ad0e7375f233f5cb7bbff4524a9239a399354",
+        "request_id": "dream-house-r6-fixed-support-view-calibration-06d",
+        "request_sha256": "44189165a58013783a6e9d6302492ce1d531822fdcd00bc075f682db256bcdec",
+        "request_path": "https://github.com/18032010thanh-stack/planck-cut-benchmark/blob/730ad0e7375f233f5cb7bbff4524a9239a399354/production/request.json",
+        "request_job_id": "s23-active-arm-r6d",
+        "github_job_id": 151313516999,
+        "zip_sha256": "70e2bd02565e9c67617575cdbd7f2901ed9e0f225e9bf3e4fbf9972d51c8d749",
+        "receipts": "metadata/receipts.json",
+        "png_path": "frames/S23_F0582_integrated.png",
+        "metadata_origin": "EXACT_ARTIFACT_RANGE_READ"
+      },
+      "receipt_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16708791806/metadata/receipts.json",
+        "sha256": "75d9d73b825e1e4ab3f810ef533535e8bd65be576c563a48830cda6046043757",
+        "bytes": 11892
+      },
+      "job_metadata_pin": {
+        "path": "/workspace/scratch/96cf9fbbbff1/dream-audit/finish-draft/metadata/16708791806/metadata/job.json",
+        "sha256": "4ce6128fece146441f6d3db43d505727ac5f02f9273a27d3775f2b05daf56654",
+        "bytes": 2047
+      },
+      "camera_sha256": "bbc2638249fe718855ecd147724204c27a3701324afa5c70a7c93f3df6775928",
+      "pose_sha256": "8c76f7f47978e326e052f2530184520a308253a2cbbe1784404959d9200f5492",
+      "png_bytes": 2357205,
+      "source_dependencies": {
+        "action.py": "6fa6599bf9d3637dd899ec21ded14593bb333dd4273c17a890ed5c95ed39c185",
+        "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+        "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+        "figure.py": "101d1be1f21d06642884cbebd0be3793418e3e80e885b224eb7ec04c096a9e15",
+        "ink.py": "4e4d9e2cf79198def5a57bf232ee4885e9fb680aa48cb64e5e2f084cf30995ca",
+        "production/render.py": "b144b9994b262210d6a6015c18d4ab4b233fae3ad736001b7dee44e9d4a05339",
+        "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+        "stage/build.py": "008f7de7ab162fad520595abc1c029b41e4fd0e3dd80fcc334296918da1322ab",
+        "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+        "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+        "stage/pair.py": "eae8803b5a965e0dcbeff07597be35c8092fce4425a1ab97b268f7f568886122",
+        "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2"
+      },
+      "actor_library_member": "S23_EDITABLE_CHARACTER_CANDIDATE.blend",
+      "whole_archive_hash_verified_locally": false,
+      "actor_library_hash_and_resource_review": "NOT_YET_BOUND",
+      "visual_status": "NOT_APPROVED_BY_THIS_PREPARATION"
+    }
+  },
+  "pending_s12_canaries": [
+    281,
+    303,
+    312,
+    320
+  ],
+  "note": "Different observed uses identify useful review scope. They do not establish native visual approval or held-out validation. Actual review records must bind the final source closure and exact product bytes."
+}

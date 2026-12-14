@@ -17,7 +17,8 @@ import bpy
 def digest_sources(repo):
     names = ['scene.py','native.py','city.py','cabin.py','vehicles.py',
              'asset_manifest.json','requirements.txt','prepare_assets.py','decode_meshopt.mjs',
-             'render.py','finish.py','plan.py','audit_equivalence.py']
+             'render.py','finish.py','plan.py','audit_equivalence.py',
+             'interaction_timeline.py','REFERENCE_CONTRACT.json']
     if (repo/'uphill/native_equivalence.py').is_file():
         names.append('native_equivalence.py')
     return {'uphill/'+name:hashlib.sha256((repo/'uphill'/name).read_bytes()).hexdigest() for name in names}

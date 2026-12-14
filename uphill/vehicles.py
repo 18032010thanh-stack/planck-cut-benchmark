@@ -9,7 +9,7 @@ from pathlib import Path
 import bpy
 import bmesh
 from mathutils import Matrix, Vector
-from uphill.native import cube, mesh, line, rod, text, material, empty, finish
+from uphill.native import cube, mesh, line, rod, text, material, noisy_material, empty, finish
 
 
 def _paint(name, color):
@@ -134,6 +134,9 @@ def _plate(name, y, z, parent, rear=True, body='LUGAN 3D'):
     pale=material('Vehicle.Plate enamel',(.67,.66,.59),.32)
     cube(name+'.Frame',(0,y,z),(.48,.025,.135),black,.009,parent)
     cube(name+'.Enamel',(0,y+(.015 if rear else -.015),z),(.455,.006,.111),pale,.004,parent)
+    if name.startswith('Hero.'):
+        blue=material('Hero.Plate blue header',(.025,.105,.35),.44)
+        cube(name+'.Blue header',(0,y+(.020 if rear else -.020),z+.043),(.448,.005,.019),blue,.001,parent)
     text(name+'.Registration',body,(0,y+(.020 if rear else -.020),z),.065,black,
          (math.pi/2,0,math.pi if rear else 0),parent=parent)
 
@@ -147,7 +150,8 @@ def _hero(asset_dir):
     paint=_paint('Hero.Graphite metallic paint',(.028,.034,.039))
     rubber=material('Vehicle.Exterior rubber',(.010,.012,.014),.58)
     chrome=material('Vehicle.Chrome',(.49,.52,.55),.2,.9)
-    lamp=material('Vehicle.Headlamp reflector',(.55,.57,.51),.17,.68)
+    lamp=noisy_material('Vehicle.Headlamp reflector',[(.43,.48,.49),(.65,.69,.68)],72.,.24,.0007)
+    flute=material('Vehicle.Headlamp shallow glass ribs',(.46,.51,.52),.28,.04)
     red=material('Vehicle.Tail lens',(.31,.008,.006),.2,.18)
     amber=material('Vehicle.Amber lens',(.55,.13,.006),.23)
     glass=_glass()
@@ -218,9 +222,10 @@ def _hero(asset_dir):
     for x in [-.21,0,.21]:cube('Hero.Grille upright',(x,-2.048,.666),(.008,.012,.229),chrome,.001,root)
     for side in [-1,1]:
         cube('Hero.Headlamp lens',(side*.545,-2.001,.645),(.343,.032,.187),lamp,.014,root)
-        for j in range(13):cube('Hero.Headlamp fluting',(side*.545-.146+j*.024,-2.021,.645),(.003,.004,.172),chrome,0,root)
+        for j in range(13):cube('Hero.Headlamp fluting',(side*.545-.146+j*.024,-2.021,.645),(.0016,.002,.172),flute,0,root)
         cube('Hero.Front indicator',(side*.741,-1.972,.65),(.07,.038,.172),amber,.008,root)
-        cube('Hero.Fog lamp',(side*.58,-2.104,.332),(.20,.022,.087),lamp,.008,root)
+        rod('Hero.Fog lamp rim',(side*.58,-2.100,.332),(side*.58,-2.121,.332),.066,rubber,40,root)
+        rod('Hero.Round fog lens',(side*.58,-2.122,.332),(side*.58,-2.126,.332),.053,lamp,40,root)
         cube('Hero.Lower air opening',(side*.26,-2.109,.32),(.29,.022,.08),rubber,.006,root)
     cube('Hero.Front splitter',(0,-2.077,.178),(1.66,.19,.045),rubber,.016,root)
     # Three-point hood ornament as actual small geometry.

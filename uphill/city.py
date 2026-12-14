@@ -319,8 +319,9 @@ def _junction_frontages(batch,mats):
 
 def _garage_block(batch,mats,rng):
     """F129: low repair frontage, then a warmer brick apartment set behind it."""
-    x0,x1,y0,y1=FACADE_X,11.8,-4.,22.
-    low,top=road_z(y1)-.35,4.70
+    # F129 projection: garage cornice ends at x606/y632, clear of the apartment.
+    x0,x1,y0,y1=FACADE_X,11.8,-4.,8.3
+    low,top=road_z(y1)-.35,6.35
     garage=_masonry('Garage aged warm gray masonry',(.28,.275,.23),(.43,.415,.35),False)
     batch.add(((x0+x1)*.5,(y0+y1)*.5,(low+top)*.5),
               (x1-x0,y1-y0,top-low),garage)
@@ -335,15 +336,26 @@ def _garage_block(batch,mats,rng):
     for y in (by-2.56,by+2.56):
         batch.add((x0-.09,y,bz),(.13,.14,2.88),mats['stone_trim'])
     batch.add((x0-.09,by,bz+1.42),(.13,5.26,.15),mats['stone_trim'])
-    # Reuse the existing building/window construction with a bounded +X setback.
-    class Setback:
+    # Fit to the fixed F129 camera: brown facade roof corner and level window row.
+    # Its front runs from (14.223,18.835) to (5.4,34.972), entirely on the +X side.
+    # Rotating the local mass removes the previous steep street-parallel facade.
+    angle=math.radians(28.669318)
+    ca,sa=math.cos(angle),math.sin(angle)
+    class ApartmentPlacement:
         def add(self,loc,dims,mat):
-            batch.add((loc[0]+6.8,loc[1],loc[2]),dims,mat)
+            batch.add(loc,dims,mat)
+            vertices=batch.items[mat][0]
+            for i in range(len(vertices)-8,len(vertices)):
+                x,y,z=vertices[i]
+                x-=FACADE_X
+                vertices[i]=(14.223212+ca*x-sa*y,18.835496+sa*x+ca*y,
+                             z+road_z(18.835496))
     rear_mats=dict(mats)
     rear_mats['walls']=[_masonry('Garage rear apartment warm brown brick',
                               (.235,.18,.14),(.37,.285,.22),True)]+mats['walls'][1:]
-    apartment=_building(Setback(),1,8.,24.,21.2,0,rear_mats,rng)
-    apartment['setback_x']=6.8
+    apartment=_building(ApartmentPlacement(),1,0.,18.391127,30.481011,0,rear_mats,rng)
+    apartment.update(range=[18.835496,34.971929],top=27.467332,
+                     role='angled rear apartment',rotation_degrees=28.669318)
     return [{'side':1,'range':[y0,y1],'top':top,'role':'low repair frontage'},apartment]
 
 
@@ -358,7 +370,7 @@ def build_city():
     batch=_Boxes()
     mats={
         'asphalt':noisy_material('Street asphalt worn gray',[(.182,.185,.182),(.260,.257,.244)],38.,.97,.009),
-        'concrete':noisy_material('Sidewalk old concrete',[(.38,.38,.35),(.58,.565,.52)],8.,.94,.012),
+        'concrete':noisy_material('Sidewalk old concrete',[(.48,.48,.46),(.82,.80,.75)],8.,.94,.012),
         'seam':material('Sidewalk joints',(.19,.19,.175),.95),
         'yellow':noisy_material('Faded double yellow paint',[(.52,.45,.17),(.68,.60,.29)],40.,.92,.002),
         'frame':material('Window painted gray frame',(.32,.33,.31),.82),
@@ -425,7 +437,8 @@ def build_city():
     for side in (-1,1):
         for i,(a,b) in enumerate(spans):
             height=15.+(i%4)*2.5+(1.0 if side>0 else 0.)
-            if side==1 and i in (4,5):
+            if side==1 and i in (4,5,6):
+                # The angled apartment replaces the old +X y22..40 block as well.
                 # Preserve the random stream for all untouched blocks and trees.
                 class OmittedBlock:
                     def add(self,*args):
@@ -448,7 +461,7 @@ def build_city():
     _stop_sign(-3.87,-17.0,mats,root)
     _stop_sign(3.87,-30.4,mats,root)
     _fire_escape(batch,1,-39.,mats,root)
-    _fire_escape(batch,1,30.,mats,root)
+    # The removed +X y22..40 block no longer carries its old fire escape.
     _fire_escape(batch,-1,49.,mats,root)
 
     # Observed sign reconstructed from plain geometry and editable text.
@@ -473,12 +486,15 @@ def build_city():
     # Keep the whole foot on the sidewalk rather than across the driving lane.
     lx,ly=-3.86,-4.05
     lz=road_z(ly)+.17
-    batch.add((lx,ly,lz+.016),(.150,.150,.032),mats['stone_trim'])
-    batch.add((lx,ly,lz+.108),(.125,.125,.152),mats['concrete'])
-    batch.add((lx,ly,lz+.196),(.140,.140,.024),mats['stone_trim'])
+    granite=noisy_material('Lamp foot speckled granite',[(.09,.10,.105),(.60,.61,.61)],210.,.91,.0009)
+    grain=granite.node_tree.nodes.get('Color Ramp').color_ramp
+    grain.elements[0].position=.30;grain.elements[1].position=.70
+    batch.add((lx,ly,lz+.016),(.150,.150,.032),granite)
+    batch.add((lx,ly,lz+.108),(.125,.125,.152),granite)
+    batch.add((lx,ly,lz+.196),(.140,.140,.024),granite)
     for side in (-1,1):
-        batch.add((lx+side*.063,ly,lz+.108),(.003,.080,.096),mats['stone_trim'])
-        batch.add((lx,ly+side*.063,lz+.108),(.080,.003,.096),mats['stone_trim'])
+        batch.add((lx+side*.063,ly,lz+.108),(.003,.080,.096),granite)
+        batch.add((lx,ly+side*.063,lz+.108),(.080,.003,.096),granite)
     rod('Curb foreground lamp post',(lx,ly,lz+.208),(lx,ly,lz+5.3),.012,mats['pole'],parent=root)
     line('Curb foreground lamp arm',[(lx,ly,lz+5.3),(lx+.28,ly,lz+5.58),(lx+1.25,ly,lz+5.63)],.012,mats['pole'],root)
     objs=batch.flush(root)

@@ -49,6 +49,28 @@ def centered(draw, body, y, kind, size, color, stroke=0, max_width=980):
               stroke_width=stroke, stroke_fill='black')
 
 
+def radial_blur(im, frame):
+    """Conservative full-picture zoom blur; source F288/303/319/320/335.
+
+    The source keeps its optical center relatively clear, not an actor mask.
+    Fixed extent avoids inventing a pulse/ramp from five sampled frames.
+    Native geometry is unchanged; all typography is composited afterward.
+    """
+    import numpy as np
+    cx, cy = ((.50, .48) if frame < 320 else (.54, .47))
+    cx, cy = cx * im.width, cy * im.height
+    samples, extent = 17, .065
+    total = np.asarray(im, dtype=np.float32).copy()
+    for sample in range(1, samples):
+        inverse = 1.0 / (1.0 + extent * sample / (samples - 1))
+        layer = im.transform(im.size, Image.Transform.AFFINE,
+                             (inverse, 0, cx * (1 - inverse),
+                              0, inverse, cy * (1 - inverse)),
+                             resample=Image.Resampling.BILINEAR)
+        total += np.asarray(layer, dtype=np.float32)
+    return Image.fromarray(np.rint(total / samples).astype(np.uint8))
+
+
 def process_frame(input_png, out_png, frame):
     """Process one native GHA render once. Called directly by uphill.render."""
     if type(frame) is not int or not 1 <= frame <= COUNT:
@@ -62,6 +84,8 @@ def process_frame(input_png, out_png, frame):
         if opened.info.get('uphill_finish_schema'):
             raise ValueError('This PNG is already finished; do not apply overlays twice')
         im = opened.convert('RGB')
+    if 288 <= frame <= 335:
+        im = radial_blur(im, frame)
     if frame in (394, 395, 396, 397):
         im = ImageOps.grayscale(im).point(lambda p: 255 if p >= 128 else 0)
         if frame in (395, 396):

@@ -12,7 +12,7 @@ an editable detailed cabin, procedural street materials, physical camera moves,
 vehicle/controls animation, and a frame-exact finishing script. It has no actor
 drawings, actor shadows, actor reflections, or reference-video image planes.
 
-The seven-view E02 request is a visual canary, **not an approved master**. No visual
+The E03 ten-view request and separate E04 gear/garage correction are visual candidates, **not an approved master**. No visual
 similarity percentage is assigned from code, geometry, hashes or job success.
 Only free GitHub-hosted runners are authorized. `render.py` refuses production
 rendering outside GitHub Actions.
@@ -49,7 +49,7 @@ library as final from a successful render run. Retain the last reviewed version
 when making a scoped repair.
 
 The worker matrix is written directly in the workflow to avoid a separate
-runner allocation before the six canary workers can start. Update that matrix and
+runner allocation before the canary workers can start. Update that matrix and
 its `EXPECTED_REQUEST_SHA256` together with each new request. Each worker still
 validates the complete bounded request before installing render dependencies.
 
@@ -72,3 +72,18 @@ environment film. It compares every actual alias state at runtime and finishes
 every output frame separately. A source-bound 454-frame equivalence manifest
 must be regenerated after these repairs before reuse is enabled. Motion blur
 and animated sample seeds invalidate point-frame reuse and are rejected.
+
+## Current bounded correction
+
+E03 run `49245510951` continues on its original source. Its actual F129
+exposed the incorrect apartment placement after the low garage was introduced.
+The separate correction workflow uses only standard free Ubuntu 26.04 workers
+for F40 and F129, without canceling E03. It also verifies the packed scene and
+exports all 454 baked camera/control positions to `INTERACTION_TIMELINE.json`.
+This contract includes actual object-local and world contact targets; it does
+not claim actor contact or visual approval.
+
+The full film preparation uses 20 workers and source-bound native-state reuse.
+`assemble_run.py` verifies one complete production run, its adapted audio and
+packed scene/interaction hashes, then produces the review MP4 and a separate
+source bundle. Neither job success nor assembly promotes an environment master.
