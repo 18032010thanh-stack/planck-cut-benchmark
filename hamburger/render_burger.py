@@ -140,7 +140,7 @@ def crumb_hierarchy(m,kind,coord,extent,p):
     """
     if kind=='bread':
         freqs=(19.,145.,1100.,8200.)
-        stops=[(.10,(.060,.023,.009)),(.24,(.145,.071,.028)),(.37,(.38,.225,.106)),(.60,(.64,.43,.235)),(.88,(.71,.50,.29))]
+        stops=[(.07,(.075,.040,.019)),(.15,(.095,.052,.025)),(.205,(.20,.113,.050)),(.255,(.51,.32,.155)),(.32,(.76,.53,.29)),(.47,(.64,.43,.23)),(.90,(.72,.51,.29))]
         grain=(.72,.67,.59)
         p.inputs['Roughness'].default_value=.78
     elif kind=='matrix':
@@ -150,7 +150,7 @@ def crumb_hierarchy(m,kind,coord,extent,p):
         p.inputs['Roughness'].default_value=.64
     else:
         freqs=(7500.,56000.,420000.,3200000.,24000000.)
-        stops=[(.07,(.72,.65,.45)),(.21,(.57,.50,.32)),(.34,(.72,.63,.42)),(.48,(.37,.32,.205)),(.66,(.24,.22,.14)),(.9,(.31,.28,.175))]
+        stops=[(.05,(.76,.67,.44)),(.22,(.73,.64,.42)),(.32,(.66,.57,.35)),(.38,(.46,.38,.22)),(.43,(.27,.22,.125)),(.52,(.35,.29,.17)),(.90,(.36,.30,.17))]
         grain=(.78,.79,.72)
         p.inputs['Roughness'].default_value=.53
     p.inputs['Specular IOR Level'].default_value=.24
@@ -174,12 +174,24 @@ def crumb_hierarchy(m,kind,coord,extent,p):
         grain_noise.inputs['Detail'].default_value=3.2
         grain_noise.inputs['Roughness'].default_value=.7
         bias=nmath(m,'SUBTRACT',grain_noise.outputs['Fac'],.5)
-        q=nmath(m,'ADD',vor.outputs['Distance'],nmath(m,'MULTIPLY',bias,.20 if kind=='bread' else .12))
+        q=nmath(m,'ADD',vor.outputs['Distance'],nmath(m,'MULTIPLY',bias,.09 if kind=='bread' else .075))
         col=ramp(m,q,stops,'SECTION_COLOR_%d'%i)
         fine=ramp(m,grain_noise.outputs['Fac'],[(.12,grain),(.85,(1.,1.,1.))],'SECTION_WALL_GRAIN_%d'%i)
         blend=node(m,'ShaderNodeMixRGB','NATIVE_WALL_GRAIN_%d'%i);blend.blend_type='MULTIPLY';blend.inputs[0].default_value=.45
         connect(m,col,blend.inputs[1]);connect(m,fine,blend.inputs[2]);col=blend.outputs[0]
-        height=nmath(m,'ADD',q,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.19))
+        # Dark pore interiors need a distinct recessed surface and crisp walls.
+        # Use a bounded cavity shoulder instead of a broad distance ramp;
+        # grain is weighted to the bread walls, not painted into the void.
+        # This changes native shading only, not the licensed macro mesh.
+        if kind=='bread':
+            shoulder=nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',q,.14),.18)))
+            relief_grain=nmath(m,'MULTIPLY',shoulder,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.11))
+            height=nmath(m,'ADD',shoulder,relief_grain)
+        elif kind=='starch':
+            shoulder=nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',.45,q),.16)))
+            height=nmath(m,'ADD',shoulder,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.07))
+        else:
+            height=nmath(m,'ADD',q,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.12))
         if i==0:pigment=col;relief=height
         else:
             # Fade in smaller-scale structure when the preceding pore field
@@ -192,8 +204,8 @@ def crumb_hierarchy(m,kind,coord,extent,p):
             relief=nmath(m,'ADD',nmath(m,'MULTIPLY',relief,nmath(m,'SUBTRACT',1.,weight)),nmath(m,'MULTIPLY',height,weight))
     connect(m,pigment,p.inputs['Base Color'])
     bump=node(m,'ShaderNodeBump','NESTED_NATIVE_CUT_RELIEF')
-    bump.inputs['Strength'].default_value=.50 if kind=='bread' else .35
-    bump.inputs['Distance'].default_value=.017 if kind=='bread' else .009
+    bump.inputs['Strength'].default_value=.60 if kind=='bread' else .40
+    bump.inputs['Distance'].default_value=.020 if kind=='bread' else .010
     connect(m,relief,bump.inputs['Height']);connect(m,bump.outputs['Normal'],p.inputs['Normal'])
     m['burger_section_material']=kind;m['hierarchical_rest_domain']=True
     return m
@@ -508,8 +520,11 @@ class BurgerFilm(base.Film):
             a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
             a.data.foreach_set('vector',[x for v in m.vertices for x in v.co])
             a=m.attributes.get('burger_domain_extent') or m.attributes.new('burger_domain_extent','FLOAT','POINT')
-            prior=max(0,getattr(self,'_burger_owner',0)-1)
-            span=2./2**(prior//3)
+            owner=max(0,getattr(self,'_burger_owner',0))
+            # Continuous nominal detail scale; avoid a sudden 2x octave
+            # switch when the imported bun hands off to the micro domain.
+            # Physical position remains the actual baked rest coordinates.
+            span=2.*2.**(-owner/3.)
             a.data.foreach_set('value',[span]*len(m.vertices))
         elif ob.get('burger_micro') and m.attributes.get('source_generated'):
             lo,hi=(p.copy() for p in self.burger_bun_domain)
@@ -522,7 +537,9 @@ class BurgerFilm(base.Film):
             a=m.attributes.get('burger_domain_position') or m.attributes.new('burger_domain_position','FLOAT_VECTOR','POINT')
             a.data.foreach_set('vector',[x for p in m.attributes['source_generated'].data for x in (lo+Vector(tuple(extent[i]*p.vector[i] for i in range(3))))])
             a=m.attributes.get('burger_domain_extent') or m.attributes.new('burger_domain_extent','FLOAT','POINT')
-            a.data.foreach_set('value',[max(extent)]*len(m.vertices))
+            owner=max(0,getattr(self,'_burger_owner',0))
+            span=2.*2.**(-owner/3.)
+            a.data.foreach_set('value',[span]*len(m.vertices))
         return m
     def clip(self,m,axis,pos,keep_negative=True):
         if 'burger_cap_indices' not in m:return super().clip(m,axis,pos,keep_negative)
