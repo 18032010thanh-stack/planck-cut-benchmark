@@ -1,0 +1,1383 @@
+{
+  "schema": "V01_R12H_F0404_F0463_MOTION_QA_01",
+  "status": "COMPLETE_60_FRAME_PARTIAL_ENVIRONMENT_REVIEW_WITH_OPEN_VISUAL_RISKS",
+  "source_commit": "32db8c57e7504fdb5ba210d3fb77ad794262f3d9",
+  "run_id": 49174104829,
+  "plan_id": "bb9e12eb267b15307c9cb43c04bb0f61f25f29bd92f965989e8f5183097ce245",
+  "request_id": "v01_env_r12h_full_motion_diagnostic_first623",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "reference_video_bytes_verified": true,
+  "clip_receipt_path": "evidence/r12h/preview/R12H_F0320_F0463_NATIVE_24FPS.json",
+  "clip_receipt_sha256": "69ea6ea8e8bc44b4bd8ea50d20eadbc35a0bca03a26772da0797aa5703377a7d",
+  "clips": [
+    {
+      "file": "R12H_F0320_F0463_NATIVE_24FPS.mp4",
+      "sha256": "59be8b26c0d22a424cf66bb58f4e99ee055f4bb96d01a7efc80a1943f1607bcd",
+      "bytes": 1398790,
+      "frames": 144,
+      "fps": 24,
+      "dimensions": [
+        540,
+        960
+      ],
+      "duration_seconds": 6.0,
+      "path": "evidence/r12h/preview/R12H_F0320_F0463_NATIVE_24FPS.mp4",
+      "actual_hash_verified": true
+    },
+    {
+      "file": "R12H_F0320_F0463_NATIVE_24FPS_COMPARISON.mp4",
+      "sha256": "a809b2e31582d772809793c74f70d0dc56247a013db03c5a6a4635c0d184df63",
+      "bytes": 3583825,
+      "frames": 144,
+      "fps": 24,
+      "dimensions": [
+        1080,
+        960
+      ],
+      "duration_seconds": 6.0,
+      "path": "evidence/r12h/preview/R12H_F0320_F0463_NATIVE_24FPS_COMPARISON.mp4",
+      "actual_hash_verified": true
+    }
+  ],
+  "frame_range_inclusive": [
+    404,
+    463
+  ],
+  "frame_count": 60,
+  "fps": 24,
+  "comparison_local_zero_global_frame": 320,
+  "source_time_window_start_inclusive_end_exclusive": [
+    16.833333333333332,
+    19.333333333333332
+  ],
+  "review_coverage": {
+    "source_ref": "sediment://file_00000000cb588206bae27aa88f1a863a",
+    "settings": {
+      "start": 3.5,
+      "end": 6,
+      "fps": 24,
+      "resolution": {
+        "width": 540,
+        "height": 480
+      },
+      "modalities": [
+        "frames"
+      ]
+    },
+    "pages": [
+      {
+        "page": 1,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 9,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.9.0"
+        },
+        "returned_timestamps": [
+          3.5,
+          3.541666667,
+          3.583333333,
+          3.625,
+          3.666666667,
+          3.708333333,
+          3.75,
+          3.791666667,
+          3.833333333
+        ],
+        "global_frames": [
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412
+        ]
+      },
+      {
+        "page": 2,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 9,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.18.0"
+        },
+        "returned_timestamps": [
+          3.875,
+          3.916666667,
+          3.958333333,
+          4,
+          4.041666667,
+          4.083333333,
+          4.125,
+          4.166666667,
+          4.208333333
+        ],
+        "global_frames": [
+          413,
+          414,
+          415,
+          416,
+          417,
+          418,
+          419,
+          420,
+          421
+        ]
+      },
+      {
+        "page": 3,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 8,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.26.0"
+        },
+        "returned_timestamps": [
+          4.25,
+          4.291666667,
+          4.333333333,
+          4.375,
+          4.416666667,
+          4.458333333,
+          4.5,
+          4.541666667
+        ],
+        "global_frames": [
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429
+        ]
+      },
+      {
+        "page": 4,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 7,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.33.0"
+        },
+        "returned_timestamps": [
+          4.583333333,
+          4.625,
+          4.666666667,
+          4.708333333,
+          4.75,
+          4.791666667,
+          4.833333333
+        ],
+        "global_frames": [
+          430,
+          431,
+          432,
+          433,
+          434,
+          435,
+          436
+        ]
+      },
+      {
+        "page": 5,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 7,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.40.0"
+        },
+        "returned_timestamps": [
+          4.875,
+          4.916666667,
+          4.958333333,
+          5,
+          5.041666667,
+          5.083333333,
+          5.125
+        ],
+        "global_frames": [
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443
+        ]
+      },
+      {
+        "page": 6,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 7,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.47.0"
+        },
+        "returned_timestamps": [
+          5.166666667,
+          5.208333333,
+          5.25,
+          5.291666667,
+          5.333333333,
+          5.375,
+          5.416666667
+        ],
+        "global_frames": [
+          444,
+          445,
+          446,
+          447,
+          448,
+          449,
+          450
+        ]
+      },
+      {
+        "page": 7,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 9,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": "9e6267c306e8519b5d2dca01.56.0"
+        },
+        "returned_timestamps": [
+          5.458333333,
+          5.5,
+          5.541666667,
+          5.583333333,
+          5.625,
+          5.666666667,
+          5.708333333,
+          5.75,
+          5.791666667
+        ],
+        "global_frames": [
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459
+        ]
+      },
+      {
+        "page": 8,
+        "header": {
+          "duration_seconds": 6,
+          "video_duration_seconds": 6,
+          "width": 1080,
+          "height": 960,
+          "source_fps": 24,
+          "has_audio": false,
+          "window_seconds": [
+            3.5,
+            6
+          ],
+          "frame_count": 4,
+          "audio_status": "not_requested",
+          "timestamp_basis": "research_fps_grid",
+          "next_cursor": null
+        },
+        "returned_timestamps": [
+          5.833333333,
+          5.875,
+          5.916666667,
+          5.958333333
+        ],
+        "global_frames": [
+          460,
+          461,
+          462,
+          463
+        ]
+      }
+    ],
+    "high_resolution_followups": [
+      {
+        "global_frame": 410,
+        "text": [
+          "{\"duration_seconds\":6.0,\"video_duration_seconds\":6.0,\"width\":1080,\"height\":960,\"source_fps\":24.0,\"has_audio\":false,\"window_seconds\":[3.75,3.7916666666666665],\"frame_count\":1,\"audio_status\":\"not_requested\",\"timestamp_basis\":\"research_fps_grid\",\"next_cursor\":null}",
+          "Frame at 3.750000000 seconds."
+        ]
+      },
+      {
+        "global_frame": 423,
+        "text": [
+          "{\"duration_seconds\":6.0,\"video_duration_seconds\":6.0,\"width\":1080,\"height\":960,\"source_fps\":24.0,\"has_audio\":false,\"window_seconds\":[4.291666666666667,4.333333333333333],\"frame_count\":1,\"audio_status\":\"not_requested\",\"timestamp_basis\":\"research_fps_grid\",\"next_cursor\":null}",
+          "Frame at 4.291666667 seconds."
+        ]
+      },
+      {
+        "global_frame": 456,
+        "text": [
+          "{\"duration_seconds\":6.0,\"video_duration_seconds\":6.0,\"width\":1080,\"height\":960,\"source_fps\":24.0,\"has_audio\":false,\"window_seconds\":[5.666666666666667,5.708333333333333],\"frame_count\":1,\"audio_status\":\"not_requested\",\"timestamp_basis\":\"research_fps_grid\",\"next_cursor\":null}",
+          "Frame at 5.666666667 seconds."
+        ]
+      }
+    ]
+  },
+  "audio": "Comparison is intentionally silent and has_audio=false; no soundtrack judgment made.",
+  "native_resolution": [
+    540,
+    960
+  ],
+  "native_samples": 24,
+  "inspection_resolution_full_sweep": [
+    540,
+    480
+  ],
+  "inspection_resolution_targeted": [
+    1080,
+    960
+  ],
+  "targeted_frames": [
+    410,
+    423,
+    456
+  ],
+  "job_evidence": [
+    {
+      "job_id": "v01-025-000400-000415",
+      "run_id": "49174104829",
+      "run_attempt": 1,
+      "receipt_sha256": "465f68340ccf033db19bbcdf9ee15c5e5a411b4d025f46d12f522f01aabc2296",
+      "job_receipt_path": "evidence/r12h/car-receipts-49174104829-1-v01-025-000400-000415/job_receipt.json",
+      "actual_receipt_hash_verified": true,
+      "frame_records_sha256": "82551b6a036c12597a2ec3e3b7c9bc71294540b0b54e1602bb81ac8d9571705e"
+    },
+    {
+      "job_id": "v01-026-000416-000431",
+      "run_id": "49174104829",
+      "run_attempt": 1,
+      "receipt_sha256": "ae0afd260df9ad26cca2759f12884d32f4eb7dc323703de3b482331e660cab46",
+      "job_receipt_path": "evidence/r12h/car-receipts-49174104829-1-v01-026-000416-000431/job_receipt.json",
+      "actual_receipt_hash_verified": true,
+      "frame_records_sha256": "2f1609acfb3caf32d9ddb2e838b9339d0bc0eef01060fb54814f2c2468f2b7be"
+    },
+    {
+      "job_id": "v01-027-000432-000447",
+      "run_id": "49174104829",
+      "run_attempt": 1,
+      "receipt_sha256": "919b54dcca2f1c9e8bc6db99e2002587bcaa307337b4fea030de367f3fb1082d",
+      "job_receipt_path": "evidence/r12h/car-receipts-49174104829-1-v01-027-000432-000447/job_receipt.json",
+      "actual_receipt_hash_verified": true,
+      "frame_records_sha256": "26afd05eddc69f29359335d63eb2e6bc68d0b2233ae8b6b55be31e1098a61a23"
+    },
+    {
+      "job_id": "v01-028-000448-000463",
+      "run_id": "49174104829",
+      "run_attempt": 1,
+      "receipt_sha256": "f56314042c8d50d5a419be04b0685ca9859a9b289880c67f75d273120ce9232f",
+      "job_receipt_path": "evidence/r12h/car-receipts-49174104829-1-v01-028-000448-000463/job_receipt.json",
+      "actual_receipt_hash_verified": true,
+      "frame_records_sha256": "9b6b7d509bb8735644398528f304cc1dd28b49a4e2cc205490e13165e3aaeedc"
+    }
+  ],
+  "frames": [
+    {
+      "frame_zero_based": 404,
+      "reference_timestamp_seconds": 16.833333333333332,
+      "comparison_timestamp_seconds": 3.5,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000404.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 405,
+      "reference_timestamp_seconds": 16.875,
+      "comparison_timestamp_seconds": 3.5416666666666665,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000405.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 406,
+      "reference_timestamp_seconds": 16.916666666666668,
+      "comparison_timestamp_seconds": 3.5833333333333335,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000406.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 407,
+      "reference_timestamp_seconds": 16.958333333333332,
+      "comparison_timestamp_seconds": 3.625,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000407.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 408,
+      "reference_timestamp_seconds": 17.0,
+      "comparison_timestamp_seconds": 3.6666666666666665,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000408.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 409,
+      "reference_timestamp_seconds": 17.041666666666668,
+      "comparison_timestamp_seconds": 3.7083333333333335,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000409.png",
+      "native_png_sha256": "ce995a91081bb48a765198a50f50ebe9d98329ba05625365bbd15d2533aaa98a",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 410,
+      "reference_timestamp_seconds": 17.083333333333332,
+      "comparison_timestamp_seconds": 3.75,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000410.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 411,
+      "reference_timestamp_seconds": 17.125,
+      "comparison_timestamp_seconds": 3.7916666666666665,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000411.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 412,
+      "reference_timestamp_seconds": 17.166666666666668,
+      "comparison_timestamp_seconds": 3.8333333333333335,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000412.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 413,
+      "reference_timestamp_seconds": 17.208333333333332,
+      "comparison_timestamp_seconds": 3.875,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000413.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 414,
+      "reference_timestamp_seconds": 17.25,
+      "comparison_timestamp_seconds": 3.9166666666666665,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000414.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 415,
+      "reference_timestamp_seconds": 17.291666666666668,
+      "comparison_timestamp_seconds": 3.9583333333333335,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-025-000400-000415/frame_000415.png",
+      "native_png_sha256": "e5ee6475aeb0df47344368c59e5b1825831cd16f8f6eed1bf0c9831d7e788630",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 416,
+      "reference_timestamp_seconds": 17.333333333333332,
+      "comparison_timestamp_seconds": 4.0,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000416.png",
+      "native_png_sha256": "053255f15f115e94ee1a1f04027ed971aa3bfb00ebaa417fde67772895b3d3d0",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 417,
+      "reference_timestamp_seconds": 17.375,
+      "comparison_timestamp_seconds": 4.041666666666667,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000417.png",
+      "native_png_sha256": "4805c8b01df67df1b5f5455bb6376bd45ead4897c26d7f79586b456edb530b52",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 418,
+      "reference_timestamp_seconds": 17.416666666666668,
+      "comparison_timestamp_seconds": 4.083333333333333,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000418.png",
+      "native_png_sha256": "4805c8b01df67df1b5f5455bb6376bd45ead4897c26d7f79586b456edb530b52",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 419,
+      "reference_timestamp_seconds": 17.458333333333332,
+      "comparison_timestamp_seconds": 4.125,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000419.png",
+      "native_png_sha256": "4805c8b01df67df1b5f5455bb6376bd45ead4897c26d7f79586b456edb530b52",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 420,
+      "reference_timestamp_seconds": 17.5,
+      "comparison_timestamp_seconds": 4.166666666666667,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000420.png",
+      "native_png_sha256": "4805c8b01df67df1b5f5455bb6376bd45ead4897c26d7f79586b456edb530b52",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 421,
+      "reference_timestamp_seconds": 17.541666666666668,
+      "comparison_timestamp_seconds": 4.208333333333333,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000421.png",
+      "native_png_sha256": "4805c8b01df67df1b5f5455bb6376bd45ead4897c26d7f79586b456edb530b52",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 422,
+      "reference_timestamp_seconds": 17.583333333333332,
+      "comparison_timestamp_seconds": 4.25,
+      "shot": "V01_S19",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000422.png",
+      "native_png_sha256": "74e31e79d9036d46970fefd05fb73b0c4a58a3fafa049d9d5278ef7f3b21e2d3",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 423,
+      "reference_timestamp_seconds": 17.625,
+      "comparison_timestamp_seconds": 4.291666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000423.png",
+      "native_png_sha256": "8977fe20d8c01c2b0c998eb5c4e0cf32f307763a84390ab83f0748149d5d3713",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 424,
+      "reference_timestamp_seconds": 17.666666666666668,
+      "comparison_timestamp_seconds": 4.333333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000424.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 425,
+      "reference_timestamp_seconds": 17.708333333333332,
+      "comparison_timestamp_seconds": 4.375,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000425.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 426,
+      "reference_timestamp_seconds": 17.75,
+      "comparison_timestamp_seconds": 4.416666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000426.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 427,
+      "reference_timestamp_seconds": 17.791666666666668,
+      "comparison_timestamp_seconds": 4.458333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000427.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 428,
+      "reference_timestamp_seconds": 17.833333333333332,
+      "comparison_timestamp_seconds": 4.5,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000428.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 429,
+      "reference_timestamp_seconds": 17.875,
+      "comparison_timestamp_seconds": 4.541666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000429.png",
+      "native_png_sha256": "53e145770fdda12c9475e692cbbcf437e26aa4dbec3e43a8108fc40a569560fa",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 430,
+      "reference_timestamp_seconds": 17.916666666666668,
+      "comparison_timestamp_seconds": 4.583333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000430.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 431,
+      "reference_timestamp_seconds": 17.958333333333332,
+      "comparison_timestamp_seconds": 4.625,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-026-000416-000431/frame_000431.png",
+      "native_png_sha256": "5d2694ede3faf6814826f5ab3a918885235d7715cc40e250edda9dda9108aa54",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 432,
+      "reference_timestamp_seconds": 18.0,
+      "comparison_timestamp_seconds": 4.666666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000432.png",
+      "native_png_sha256": "78e566123a1d7fda95a6512450cadff3d41985d38acb473476933b8f471a379e",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 433,
+      "reference_timestamp_seconds": 18.041666666666668,
+      "comparison_timestamp_seconds": 4.708333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000433.png",
+      "native_png_sha256": "67530c099dd7b7beefe27c2c8c589d2db5f0c50da61d6cc15f54162de2c7ee17",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 434,
+      "reference_timestamp_seconds": 18.083333333333332,
+      "comparison_timestamp_seconds": 4.75,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000434.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 435,
+      "reference_timestamp_seconds": 18.125,
+      "comparison_timestamp_seconds": 4.791666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000435.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 436,
+      "reference_timestamp_seconds": 18.166666666666668,
+      "comparison_timestamp_seconds": 4.833333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000436.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 437,
+      "reference_timestamp_seconds": 18.208333333333332,
+      "comparison_timestamp_seconds": 4.875,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000437.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 438,
+      "reference_timestamp_seconds": 18.25,
+      "comparison_timestamp_seconds": 4.916666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000438.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 439,
+      "reference_timestamp_seconds": 18.291666666666668,
+      "comparison_timestamp_seconds": 4.958333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000439.png",
+      "native_png_sha256": "a08e8b8225a83f63779f69fddabf071fb0aceb5d09835b5dc270c83b3b609af9",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 440,
+      "reference_timestamp_seconds": 18.333333333333332,
+      "comparison_timestamp_seconds": 5.0,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000440.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 441,
+      "reference_timestamp_seconds": 18.375,
+      "comparison_timestamp_seconds": 5.041666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000441.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 442,
+      "reference_timestamp_seconds": 18.416666666666668,
+      "comparison_timestamp_seconds": 5.083333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000442.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 443,
+      "reference_timestamp_seconds": 18.458333333333332,
+      "comparison_timestamp_seconds": 5.125,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000443.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 444,
+      "reference_timestamp_seconds": 18.5,
+      "comparison_timestamp_seconds": 5.166666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000444.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 445,
+      "reference_timestamp_seconds": 18.541666666666668,
+      "comparison_timestamp_seconds": 5.208333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000445.png",
+      "native_png_sha256": "d4b3e484fbdda8970ebba790c33beaaa67ed12e861d2e75b1e6b4ae3d69cb330",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 446,
+      "reference_timestamp_seconds": 18.583333333333332,
+      "comparison_timestamp_seconds": 5.25,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000446.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 447,
+      "reference_timestamp_seconds": 18.625,
+      "comparison_timestamp_seconds": 5.291666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-027-000432-000447/frame_000447.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 448,
+      "reference_timestamp_seconds": 18.666666666666668,
+      "comparison_timestamp_seconds": 5.333333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000448.png",
+      "native_png_sha256": "62a7b2f2514ff4084b5bc5b657961caa21c0bfeac56bcde5cf3881485cfb6cb2",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 449,
+      "reference_timestamp_seconds": 18.708333333333332,
+      "comparison_timestamp_seconds": 5.375,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000449.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 450,
+      "reference_timestamp_seconds": 18.75,
+      "comparison_timestamp_seconds": 5.416666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000450.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 451,
+      "reference_timestamp_seconds": 18.791666666666668,
+      "comparison_timestamp_seconds": 5.458333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000451.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 452,
+      "reference_timestamp_seconds": 18.833333333333332,
+      "comparison_timestamp_seconds": 5.5,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000452.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 453,
+      "reference_timestamp_seconds": 18.875,
+      "comparison_timestamp_seconds": 5.541666666666667,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000453.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 454,
+      "reference_timestamp_seconds": 18.916666666666668,
+      "comparison_timestamp_seconds": 5.583333333333333,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000454.png",
+      "native_png_sha256": "784d75e1d5bcacdf2ed20edc9cd7432ecd3448877a152cb579873974e6b466a5",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 455,
+      "reference_timestamp_seconds": 18.958333333333332,
+      "comparison_timestamp_seconds": 5.625,
+      "shot": "V01_S20",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000455.png",
+      "native_png_sha256": "b759c409eb672da55aabb8bf141b07ed2ebc1bd130f24f37e9544a9b54f247bd",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 456,
+      "reference_timestamp_seconds": 19.0,
+      "comparison_timestamp_seconds": 5.666666666666667,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000456.png",
+      "native_png_sha256": "e5f675b42522dc72594f4e7b3a7c36c10f9b612f0354a75d43e91b7f61af8bba",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 457,
+      "reference_timestamp_seconds": 19.041666666666668,
+      "comparison_timestamp_seconds": 5.708333333333333,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000457.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 458,
+      "reference_timestamp_seconds": 19.083333333333332,
+      "comparison_timestamp_seconds": 5.75,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000458.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 459,
+      "reference_timestamp_seconds": 19.125,
+      "comparison_timestamp_seconds": 5.791666666666667,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000459.png",
+      "native_png_sha256": "491adea0d52ee01b108d7da0af58035091cef7e011becada1fb46aa463514e23",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 460,
+      "reference_timestamp_seconds": 19.166666666666668,
+      "comparison_timestamp_seconds": 5.833333333333333,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000460.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 461,
+      "reference_timestamp_seconds": 19.208333333333332,
+      "comparison_timestamp_seconds": 5.875,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000461.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 462,
+      "reference_timestamp_seconds": 19.25,
+      "comparison_timestamp_seconds": 5.916666666666667,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000462.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    },
+    {
+      "frame_zero_based": 463,
+      "reference_timestamp_seconds": 19.291666666666668,
+      "comparison_timestamp_seconds": 5.958333333333333,
+      "shot": "V01_S21",
+      "native_png_path": "evidence/r12h/car-frames-49174104829-1-v01-028-000448-000463/frame_000463.png",
+      "native_png_sha256": "d426cebe63f7cbd6dec240e2106c192cc785e2100a014459a7401c317312157f",
+      "actual_hash_verified": true,
+      "visually_inspected_at_source_frame_grid": true
+    }
+  ],
+  "shot_evidence": [
+    {
+      "shot": "V01_S19",
+      "reviewed_range": [
+        404,
+        422
+      ],
+      "authored_shot_range": [
+        393,
+        422
+      ],
+      "complete_shot_reviewed": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.3060092,
+          0.0966087,
+          -0.9471141,
+          -0.48,
+          -0.9520286,
+          0.0310528,
+          -0.3044295,
+          -0.5,
+          0.0,
+          0.9948379,
+          0.1014767,
+          1.09,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 24.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "unique_exported_camera_states": 1,
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "unique_exported_vehicle_states": 1,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel",
+        "driver_window",
+        "buyer_elbow_sill",
+        "seller_stand",
+        "seller_cash"
+      ],
+      "missing_required_anchor_ids": [],
+      "registry_status": "STRUCTURAL_METADATA_ONLY_NOT_CHARACTER_CONTACT_OR_VISUAL_PASS",
+      "native_surface_contact_proved_by_this_review": false,
+      "environment_stability_observation": "No visible tracking, body drift, door animation, or temporal geometry pop within reviewed segment at inspection resolution; static source context is compatible with held environment."
+    },
+    {
+      "shot": "V01_S20",
+      "reviewed_range": [
+        423,
+        455
+      ],
+      "authored_shot_range": [
+        423,
+        455
+      ],
+      "complete_shot_reviewed": true,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          0.6721474,
+          -0.262689,
+          0.6922516,
+          3.2004299,
+          0.7404174,
+          0.2384679,
+          -0.6284228,
+          -2.0299301,
+          -0.0,
+          0.9349478,
+          0.3547851,
+          2.27669,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 49.3356018,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.025,
+        "clip_end": 2500.0
+      },
+      "unique_exported_camera_states": 1,
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "unique_exported_vehicle_states": 1,
+      "required_interactions": [
+        "driver_seat",
+        "buyer_elbow_sill",
+        "seller_stand",
+        "seller_head_top",
+        "seller_cash"
+      ],
+      "missing_required_anchor_ids": [],
+      "registry_status": "STRUCTURAL_METADATA_ONLY_NOT_CHARACTER_CONTACT_OR_VISUAL_PASS",
+      "native_surface_contact_proved_by_this_review": false,
+      "environment_stability_observation": "No visible tracking, body drift, door animation, or temporal geometry pop within reviewed segment at inspection resolution; static source context is compatible with held environment."
+    },
+    {
+      "shot": "V01_S21",
+      "reviewed_range": [
+        456,
+        463
+      ],
+      "authored_shot_range": [
+        456,
+        474
+      ],
+      "complete_shot_reviewed": false,
+      "camera": {
+        "name": "Reference camera",
+        "matrix_world": [
+          -0.0,
+          -0.2490413,
+          -0.9684929,
+          -0.35,
+          -1.0,
+          -0.0,
+          0.0,
+          -0.2,
+          -0.0,
+          0.9684929,
+          -0.2490413,
+          0.85,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lens": 28.0,
+        "type": "PERSP",
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "ortho_scale": 6.0,
+        "clip_start": 0.006,
+        "clip_end": 2500.0
+      },
+      "unique_exported_camera_states": 1,
+      "vehicle_transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "yaw_radians": 0.0,
+        "wheel_spin_radians": 0.0,
+        "steer_radians": 0.0,
+        "axes": "front=-Y,left=+X,up=+Z"
+      },
+      "unique_exported_vehicle_states": 1,
+      "required_interactions": [
+        "driver_seat",
+        "steering_wheel",
+        "driver_window",
+        "seller_stand",
+        "seller_cash"
+      ],
+      "missing_required_anchor_ids": [],
+      "registry_status": "STRUCTURAL_METADATA_ONLY_NOT_CHARACTER_CONTACT_OR_VISUAL_PASS",
+      "native_surface_contact_proved_by_this_review": false,
+      "environment_stability_observation": "No visible tracking, body drift, door animation, or temporal geometry pop within reviewed segment at inspection resolution; static source context is compatible with held environment."
+    }
+  ],
+  "cut_events": [
+    {
+      "new_shot_frame": 423,
+      "comparison_seconds": 4.291666666666667,
+      "reference_seconds": 17.625,
+      "source_and_native_cut_match_observed": true
+    },
+    {
+      "new_shot_frame": 456,
+      "comparison_seconds": 5.666666666666667,
+      "reference_seconds": 19.0,
+      "source_and_native_cut_match_observed": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "H404_CUTS",
+      "category": "observed_temporal",
+      "priority": "preserve",
+      "frames": [
+        422,
+        423,
+        455,
+        456
+      ],
+      "status": "TIMING_MATCH_OBSERVED_ONLY",
+      "confidence": "high",
+      "observation": "Both source/native cuts occur at423 from interior to exterior and456 from exterior to tighter interior. No extra cut, missing display frame, or transition smear observed.",
+      "next_action": "Preserve these cut boundaries; do not infer full visual acceptance."
+    },
+    {
+      "id": "H404_OVERHEAD",
+      "category": "visible_environment",
+      "priority": "P1",
+      "frames": [
+        404,
+        410,
+        422,
+        456,
+        463
+      ],
+      "status": "OPEN_H_NATIVE_APPEARANCE_AND_GEOMETRY",
+      "confidence": "high for visible mismatch; component identity remains inferred",
+      "observation": "The H overhead rounded housing is a smooth flattened oval with a thin exposed support; the source has a bulkier irregular housing/recess and more layered roof structure. Large roof fields also differ in texture/reflection. These remain visible above the actors and cannot be dismissed as missing-character pixels.",
+      "next_action": "Jointly inspect observed housing silhouette, roof-lining underside and attachment to the same native roof in S19/S21. Read H captured candidate revisions before comparing later commits; do not assume this H lacked R12G trim."
+    },
+    {
+      "id": "H404_CABIN_PROJECTION",
+      "category": "visible_environment_and_future_contact",
+      "priority": "P1",
+      "frames": [
+        410,
+        456,
+        463
+      ],
+      "status": "OPEN_METRIC_IDENTITY_AUDIT_REQUIRED",
+      "confidence": "medium-high visible difference; no solved camera correction",
+      "observation": "S21 visible upper door/window sill sits higher in H, and its relation to the wheel rim/column differs; S19 wheel lower arc/hub reads more edge-on than source. Source actors obscure much of the seat and lower cabin, so empty-seat extent is not valid evidence for resizing.",
+      "next_action": "Use named native rim/column, sill, pillar and roof witnesses jointly across410/456, preserving seat/wheel/door metric geometry. Separate camera projection from component shape; validate real contact faces and normals before actor poses. No camera or mesh candidate generated."
+    },
+    {
+      "id": "H404_WINDOW_CONTEXT",
+      "category": "visible_environment",
+      "priority": "P1",
+      "frames": [
+        404,
+        410,
+        422,
+        456,
+        463
+      ],
+      "status": "OPEN_WORLD_REGISTRATION_AND_SURFACE_DETAIL",
+      "confidence": "high for missing context; medium for hidden regions",
+      "observation": "Through the unoccluded S19 aperture the source has a recessed street/architecture/tree context while H exposes broad flat grey/green fields next to a smooth beige wall. Wall texture/detail and top framing remain simplified in S21. Seller will cover part, not all, of this region.",
+      "next_action": "Audit the actual visible rays and existing city_distance_refinement/native facade geometry with actor masks as visibility limits only. Preserve grounded props and metric supports; no screen-space backdrop warp."
+    },
+    {
+      "id": "H404_S20_SURFACES",
+      "category": "visible_environment",
+      "priority": "P1_appearance_P2_registration",
+      "frames": [
+        423,
+        432,
+        445,
+        455
+      ],
+      "status": "OPEN_STATIC_DIFFERENCE_NOT_TEMPORAL_DEFECT",
+      "confidence": "high for appearance; medium for exact body landmark registration",
+      "observation": "H paint/roof show much brighter orange-red specular patches; source is darker red with different local reflections. H pavement/road are smoother and more uniformly grey/beige. Background facade/palm base differs. B-pillar/window split and door-handle placement merit a multi-landmark check, but the seller hides rear-body evidence in source.",
+      "next_action": "Reuse the existing paint/lighting investigation. Check visible window/mirror/handle witnesses without using actor-covered rear contours to force a camera/car fit."
+    },
+    {
+      "id": "H404_SHIFTER",
+      "category": "visible_environment_detail",
+      "priority": "P2",
+      "frames": [
+        410,
+        422
+      ],
+      "status": "OPEN_DETAIL_AT_FINAL_RESOLUTION",
+      "confidence": "medium-high",
+      "observation": "Source shifter knob retains visible markings/highlight near the bottom of S19; H reads as an unmarked dark rounded form. The knob is not fully actor-occluded.",
+      "next_action": "Inspect native material/normal and existing knob geometry at final resolution before adding detail. No local render."
+    },
+    {
+      "id": "H404_ACTOR_EXCLUSIONS",
+      "category": "stage_expected",
+      "priority": "deferred_actor_stage",
+      "frames": [
+        404,
+        463
+      ],
+      "status": "NOT_AN_ENVIRONMENT_REGRESSION",
+      "confidence": "high",
+      "observation": "Missing buyer/owner, exposed seat volume, absent hand/arm motion, absent character subtitles and cash without a visible holding hand are expected in the environment pass. Cash pose and source prop appearance remain candidate; a locator is not a proven grip.",
+      "next_action": "Later bind seated pelvis/thighs, hands to the actual rim, elbow to native sill, seller feet to sidewalk and cash grip to real bundle surfaces. Respect near/far pillar/roof/wheel occlusion. Do not deform seat/steering geometry to fill actor-covered image areas."
+    }
+  ],
+  "limitations": [
+    "The full sweep used every frame on the24FPS grid through VideoTool; no claim of listening or independent wall-clock real-time player timing.",
+    "This is an H checkpoint review, not verification of current later production edits.",
+    "Low-resolution540x960/Cycles24 diagnostic cannot close1080x1920 final material/edge/noise quality.",
+    "S19 preceding393–403 and S21 remaining464–474 are outside this assigned review; no repeat inspection or complete-shot claim.",
+    "The exported camera/vehicle values being constant proves only recorded transform stability, not source camera recovery or visual similarity.",
+    "Actual anatomy, body weight, seated support, hand contacts and character occlusion cannot pass while actors are absent."
+  ],
+  "production_changed": false,
+  "new_motion_candidate_created": false,
+  "local_blender_used": false,
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "whole_video_qa_rounds_added": 0
+}

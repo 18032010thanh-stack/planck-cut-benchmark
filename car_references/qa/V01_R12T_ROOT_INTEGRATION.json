@@ -1,0 +1,95 @@
+{
+  "schema": "R12T_ROOT_STATIC_INTEGRATION_01",
+  "parent_commit": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+  "environment_AST_after_removing_only_three_reviewed_additions_matches_parent": true,
+  "frozen_manifests": [
+    {
+      "path": "car_references/qa/dirty_state_r12/DIRTY_MATERIAL_FROZEN_FILES.json",
+      "sha256": "b21f988d02f11cda073ea05851eda86262c9749bd42fd9d02baa3b65f58fde68",
+      "files": 13
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/KIDNEY_AUDIT_FROZEN_FILES.json",
+      "sha256": "8b895aed089224117abfa0d9ab2d937c67bbb234276d184bb6aa3954ad9f1bfd",
+      "files": 3
+    },
+    {
+      "path": "car_references/qa/dirty_winding_r12/DIRTY_KIDNEY_IMPLEMENTATION_FROZEN_FILES.json",
+      "sha256": "8e7f3db5d1fc171b51dd6e3e87bb5f59307a4382177c720869cd213f5b10ac16",
+      "files": 4
+    },
+    {
+      "path": "car_references/qa/reaction_depth_r12/FROZEN_FILES.json",
+      "sha256": "9f615e6f986e4983b6ca3c270dd7376d57635538b13b0137d88652fd5fc571b8",
+      "files": 4
+    },
+    {
+      "path": "car_references/qa/V01_R12_S23_PHYSICAL_FEASIBILITY_FROZEN_FILES.json",
+      "sha256": "8aeb25319e9a8a3fb1a0fd49e07278e2d9646c7d106e04b0301200487f39fa4a",
+      "files": 6
+    }
+  ],
+  "frozen_sky": {
+    "car_references/video01/lookout_sky_refinement.py": "827e284f77980ef44b93dad5dc4ad4bf91d68ceb0156ae3807acac0dc0a73fd0",
+    "car_references/qa/probes/audit_lookout_sky_numeric.py": "e7248fd10cac6dd85809103668906616066c8edc21056c1a41cb86a3a548f62b",
+    "car_references/qa/V01_R12_LOOKOUT_SKY_SPARSE_INPUT.json": "03a1303e7186c4eea587f8a7a8a014be56e113d09206c6d013c37034d4563cd5",
+    "car_references/qa/V01_R12_LOOKOUT_SKY_NUMERIC_AUDIT.json": "ac6202c6c4eca193f7ee40888f0c252d05d055cd7308e9ba8f8f4add0f87f47d",
+    "car_references/qa/V01_R12_LOOKOUT_SKY_CANDIDATE.md": "fbe81efd02f26cc3c5330df7f957cc18ff8f790f31354e4da49629b9df46bbc0",
+    "car_references/qa/lookout_sky_r12/NUMERIC_MASK_CANARY_BOARD.png": "e4ebee6e8391265ce9495da84b0e6bb57e387b67e0849567fb88f4c24e711227"
+  },
+  "unchanged_protected_modules": {
+    "car_references/video01/phone.py": "2c1511bd84666daad1aee92fec22b07b904e0e80b9278486371e76b5f9157227",
+    "car_references/video01/photo_phone_refinement.py": "0201a13a1ed52d5b05879e47caf7c0ffbbdc50390f294dc678f60206814e4a35",
+    "car_references/video01/vehicle.py": "b0f30526f379da0edf2fec97cea082914913153e27fec705638c8c5c36e0c591",
+    "car_references/video01/departure_metric_camera.py": "d49ca4e4476f7b57c9dd7cf73062fb210793d4c64442664fa0e0a82366028ac4"
+  },
+  "compiled_modules": [
+    "car_references/infra/native_structure_audit.py",
+    "car_references/infra/render_job.py",
+    "car_references/qa/analyze_reaction_depth.py",
+    "car_references/qa/audit_v01_s23_bounded_arc_family.py",
+    "car_references/qa/audit_v01_s23_physical_feasibility.py",
+    "car_references/qa/dirty_state_r12/audit_dirty_material_candidate.py",
+    "car_references/qa/dirty_state_r12/audit_dirty_material_fields.py",
+    "car_references/qa/dirty_state_r12/build_dirty_optics_selection.py",
+    "car_references/qa/dirty_winding_r12/audit_dirty_kidney_candidate.py",
+    "car_references/qa/dirty_winding_r12/audit_kidney_bar_shells.py",
+    "car_references/qa/preserve_native_r12s.py",
+    "car_references/qa/probes/audit_lookout_sky_numeric.py",
+    "car_references/qa/reaction_depth_r12/measure_sparse_guard.py",
+    "car_references/video01/dirty_kidney_winding_refinement.py",
+    "car_references/video01/dirty_source_binding.py",
+    "car_references/video01/dirty_state_material_refinement.py",
+    "car_references/video01/environment.py",
+    "car_references/video01/lookout_sky_refinement.py"
+  ],
+  "embedded_driver_compiled": true,
+  "native_request_valid": true,
+  "native_audit_frames": [
+    0,
+    32,
+    52,
+    82,
+    114,
+    137,
+    147,
+    195,
+    210,
+    226,
+    233,
+    343,
+    387,
+    392
+  ],
+  "native_execution": "one sequential construction-only audit; two planner partitions; no beauty or auxiliary render",
+  "beauty_request_unchanged": true,
+  "reference_pixels_used_by_new_production_modules": false,
+  "Blender_executed_locally": false,
+  "visual_pass": false,
+  "full_current_video_QA_rounds": 0,
+  "out_of_scope_uncommitted": [
+    "U return zoom/rigid phone/scene-linear FX",
+    "cabin housing candidate"
+  ],
+  "native_audit_required_before_T_beauty_dispatch": true
+}

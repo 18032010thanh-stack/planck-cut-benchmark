@@ -41,8 +41,14 @@ def main():
     expected_frames = [52, 226, 300, 356, 383, 387, 390]
     scoped_q_recovery = request.get('request_id') == 'v01_r12q_native_api_corner_basis_recovery'
     scoped_s07_audit = request.get('request_id') == 'v01_r12s_native_rigid_s07_contacts'
+    scoped_t_audit = request.get('request_id') == 'v01_r12t_native_dirty_material_winding_and_lookout_sky'
     diagnostic_extension = scoped_q_recovery or request.get('request_id') == 'v01_r12p_scoped_native_recovery_and_component_api'
-    if scoped_s07_audit:
+    if scoped_t_audit:
+        if (recovery or request.get('component_probe_frames') or
+                request.get('native_shot_overrides') != {'147': 7}):
+            raise RuntimeError('T construction audit requires only its explicit sky/dirty and outgoing S07 scopes')
+        expected_frames = [0, 32, 52, 82, 114, 137, 147, 195, 210, 226, 233, 343, 387, 392]
+    elif scoped_s07_audit:
         if (recovery or request.get('component_probe_frames') or
                 request.get('native_shot_overrides') != {'147': 7}):
             raise RuntimeError('S07 construction audit requires its exact same-frame outgoing component scope')
@@ -104,7 +110,7 @@ def main():
     failed_front = False
     for frame in frames:
         row = {'frame': frame, 'status': 'NOT_BUILT'}
-        if failed_front and frame != 226:
+        if failed_front and not scoped_t_audit and frame != 226:
             row.update(status='BLOCKED_BY_SHARED_CLEAN_FRONT_BUILD_FAILURE',
                        detail='First native clean-car construction failed; retain independent garage audit and avoid repeating the same failed dependency.')
             summary['frames'].append(row)
@@ -112,14 +118,14 @@ def main():
             continue
         started = time.monotonic()
         try:
-            arguments = {'shot_override': 7} if scoped_s07_audit and frame == 147 else {}
+            arguments = {'shot_override': 7} if (scoped_s07_audit or scoped_t_audit) and frame == 147 else {}
             receipt = build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
             scene = bpy.context.scene
             if scene.frame_current != frame or receipt['frame'] != frame:
                 raise RuntimeError('Native construction frame mismatch')
             if receipt.get('characters_included') or scene.get('characters_included'):
                 raise RuntimeError('Construction audit must preserve environment-only phase')
-            if scoped_s07_audit:
+            if scoped_s07_audit or (scoped_t_audit and frame in (137, 147)):
                 phone = receipt.get('handheld_phone', {}).get('S07_rigid_listing_phone', {})
                 contacts = phone.get('native_surface_contacts', {})
                 if (receipt.get('shot_id') != 'V01_S07' or
@@ -137,6 +143,53 @@ def main():
                         phone['capture']['capture_parent'] is not None or
                         phone['capture']['same_absolute_frame_required'] != frame):
                     raise RuntimeError('S07 independent same-frame capture registration is missing')
+            if scoped_t_audit:
+                sky = receipt.get('lookout_camera_sky')
+                if frame in (82, 114):
+                    if (not sky or sky.get('status') != 'PROTECTED_EXACT_NO_OP' or
+                            sky.get('added_nodes') != 0 or sky.get('generated_images') or
+                            scene.get('lookout_sky_refinement_json')):
+                        raise RuntimeError('Protected S04/S06 sky changed or retained a stale scene property')
+                elif frame in (195, 210, 226, 233):
+                    if sky or scene.get('lookout_sky_refinement_json'):
+                        raise RuntimeError('Lookout sky leaked into an unrelated dirty/garage scene')
+                else:
+                    if (not sky or not sky.get('physical_scene_exactly_preserved') or
+                            sky.get('physical_scene_before_sha256') != sky.get('physical_scene_after_sha256') or
+                            not sky.get('camera_ray_only') or not sky.get('world_fixed_field') or
+                            sky.get('frame_animation') or sky.get('source_video_pixels')):
+                        raise RuntimeError('Native lookout camera-only field/preservation guards did not execute')
+                    names = sky.get('expected_native_generated_images', [])
+                    if len(names) != 1 or names != sky.get('generated_images'):
+                        raise RuntimeError('Exactly one native persistent lookout field must be registered')
+                    from car_references.infra.generated_image_resources import inspect_generated_image_resources
+                    receipt['lookout_sky_build_only_resources'] = inspect_generated_image_resources(expected_names=names)
+                material = receipt.get('dirty_state_material_refinement', {})
+                winding = receipt.get('dirty_kidney_winding_refinement', {})
+                if frame in (195, 210, 226):
+                    if (not material.get('applied') or material.get('state') != 'dirty' or
+                            len(material.get('paint', [])) != 1 or len(material.get('optics', [])) != 8 or
+                            not material.get('positions_topology_uv_normals_transforms_unchanged') or
+                            not material.get('existing_visibility_flags_unchanged') or
+                            material.get('reference_pixels_used') or material.get('clean_repair_world_camera_exposure_changed')):
+                        raise RuntimeError('Native dirty-only material/ownership guards did not execute')
+                    if (not winding.get('applied') or winding.get('state') != 'dirty' or
+                            winding.get('reversed_shells') != 10 or winding.get('reversed_triangles') != 2418 or
+                            winding.get('unselected_triangles_preserved') != 13706 or
+                            winding.get('native_validated_triangles') != 16124 or
+                            winding.get('positive_shells_preserved') != 10 or len(winding.get('shells', [])) != 20 or
+                            not winding.get('complete_unique_source_triangle_binding', {}).get('complete_unique_membership_and_original_orientation') or
+                            not winding.get('all_material_refs_indices_and_smooth_flags_unchanged') or
+                            not winding.get('all_transforms_and_hide_flags_unchanged') or
+                            winding.get('native_corner_normal_max_vector_error', 1.) > .008 or
+                            winding.get('native_source_attachment_position_max_error_m', 1.) > 1e-6 or
+                            winding.get('diagnostic_threshold_unchanged') != -.25 or
+                            winding.get('reference_pixels_used') or winding.get('visual_pass')):
+                        raise RuntimeError('Native dirty coherent-shell winding/corner-preservation guards did not execute')
+                elif material or winding:
+                    raise RuntimeError('Dirty material/winding candidate was applied outside its dirty state')
+                if frame == 392 and (receipt.get('handheld_phone') or scene.get('auxiliary_camera')):
+                    raise RuntimeError('Phone/capture or stale state survived the white return transition')
             if frame == 52 or (scoped_q_recovery and frame in (181, 290)):
                 front = receipt.get('front_intake_geometry', {})
                 if (not front.get('all_original_source_mesh_data_preserved') or

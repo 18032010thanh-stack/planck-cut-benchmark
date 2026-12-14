@@ -1,0 +1,219 @@
+{
+  "schema": "V01_R12_DIRTY_MATERIAL_CONTROLLED_BINDING_THAW",
+  "superseded_manifest_sha256": "42c694b71a430d3fd188a03cd8e2a4698ece3b5993d8988cb067ff495469fe93",
+  "superseded_manifest": {
+    "schema": "V01_R12_DIRTY_MATERIAL_FROZEN_FILES",
+    "status": "FROZEN_FOR_ROOT_REVIEW_AND_NATIVE_CANARIES_NO_VISUAL_PASS",
+    "canaries": [
+      195,
+      210,
+      226
+    ],
+    "exact_api": "refine_dirty_state_materials(vehicle), immediately after refine_dirty_paint(vehicle)",
+    "production_existing_files_edited": [],
+    "files": [
+      {
+        "path": "car_references/video01/dirty_state_material_refinement.py",
+        "bytes": 19564,
+        "sha256": "a39a4ca31608599fbc5a2153abc371ca0dd7c20ee0eaca045cf251eee6d4d91e"
+      },
+      {
+        "path": "car_references/video01/dirty_state_material_data.json",
+        "bytes": 180842,
+        "sha256": "c2fd8d894dac2dcf25617180a1c9aeebed0486de8700b122d7dd02ce1fdc382c"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/DIRTY_MATERIAL_CANDIDATE_STATIC_AUDIT.json",
+        "bytes": 7002,
+        "sha256": "f3a3a0f33c6263354ab7125fcfe0ebf9e9210c7f9ac3ad183fb4793fef99de9f"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/DIRTY_MATERIAL_FIELD_STATISTICS.json",
+        "bytes": 36852,
+        "sha256": "eb41de67f3fcb598182400a992309b062f5ae87929ef592d82c0465144ecea12"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/DIRTY_SOURCE_OBSERVATIONS.json",
+        "bytes": 14304,
+        "sha256": "1546ee82bf29d6e8b496c986876ebc8eff00446eab0a5ec36a48a072edc44e6e"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/NOISE_PROVENANCE.json",
+        "bytes": 1342,
+        "sha256": "6368f19d6ed7320228d184edef552767481ccd89d1c52827e8125eba44647157"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/NOTICE.txt",
+        "bytes": 3121,
+        "sha256": "94b622467840b6d5fd8c1395e42f169b81bc9ff2c2ab3d8b810ee55636e55b46"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/V01_R12_DIRTY_MATERIAL_CANDIDATE.md",
+        "bytes": 11050,
+        "sha256": "6e35a461533eb32a5334e733b512966ec40b438cad274b4b4286ef9ea8d8f3a8"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/audit_dirty_material_candidate.py",
+        "bytes": 6280,
+        "sha256": "f7c3a03553b9a835b195fdf4034e3a1bac625f16fb4d570a70753a39a5a76bc1"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/audit_dirty_material_fields.py",
+        "bytes": 12420,
+        "sha256": "dfe117472e3fd037c57bdccb31a27ed22a165922c5312e83abed6c5a1b472903"
+      },
+      {
+        "path": "car_references/qa/dirty_state_r12/build_dirty_optics_selection.py",
+        "bytes": 4738,
+        "sha256": "ac2946aa65046dd95075b308c5812dff24f7e9bb00f016c2963df895b5402d3e"
+      }
+    ]
+  },
+  "unchanged_required_parameters": {
+    "population_remap": [
+      0.4,
+      0.57
+    ],
+    "fragments_thresholds": [
+      0.515,
+      0.575
+    ],
+    "fragments_multiplier": 1.0,
+    "lengthwise_scuff_thresholds": [
+      0.53,
+      0.61
+    ],
+    "cross_scuff_thresholds": [
+      0.555,
+      0.635
+    ],
+    "wear_colour_linear": [
+      0.58,
+      0.55,
+      0.46,
+      1.0
+    ],
+    "gray_primer_colour_linear": [
+      0.24,
+      0.245,
+      0.225,
+      1.0
+    ],
+    "core_gray_mix_maximum": 0.28,
+    "artificial_view_coverage_multiplier": [
+      1.0,
+      1.0
+    ],
+    "layer_order": [
+      "surviving_red",
+      "thin_dust",
+      "lower_grime",
+      "pale_runoff",
+      "exposed_abrasion",
+      "hood_core",
+      "gray_scrape_band"
+    ],
+    "unchanged": [
+      "red substrate",
+      "dust/runoff fields",
+      "all metre noise frequencies",
+      "authored hood-region boundaries",
+      "BRDF exposure/roughness/coat formulas",
+      "bump amplitude",
+      "outer headlamp thin-sheet Fresnel",
+      "all emission remains zero"
+    ]
+  },
+  "unchanged_required_optics": {
+    "kidney_bars": {
+      "base": [
+        0.42,
+        0.43,
+        0.41,
+        1.0
+      ],
+      "metallic": 0.8,
+      "roughness": 0.34,
+      "interpretation": "weathered silver metal slats; original grille lattice retained"
+    },
+    "pale_main_backing": {
+      "base": [
+        0.48,
+        0.49,
+        0.46,
+        1.0
+      ],
+      "metallic": 0.05,
+      "roughness": 0.46,
+      "interpretation": "pale painted backing behind the intact main lens"
+    },
+    "aged_main_reflector": {
+      "base": [
+        0.4,
+        0.42,
+        0.42,
+        1.0
+      ],
+      "metallic": 0.72,
+      "roughness": 0.34,
+      "interpretation": "aged reflector metal; inherited zero-roughness mirror removed"
+    },
+    "aged_main_projector_frame": {
+      "base": [
+        0.22,
+        0.24,
+        0.24,
+        1.0
+      ],
+      "metallic": 0.65,
+      "roughness": 0.3,
+      "interpretation": "gray metal projector frame"
+    },
+    "aged_main_inner_frame": {
+      "base": [
+        0.32,
+        0.34,
+        0.34,
+        1.0
+      ],
+      "metallic": 0.65,
+      "roughness": 0.34,
+      "interpretation": "weathered silver internal frame"
+    },
+    "unlit_neutral_annuli": {
+      "base": [
+        0.31,
+        0.32,
+        0.3,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "interpretation": "unlit neutral gray annuli, no amber emissive appearance"
+    },
+    "empty_fog_housing": {
+      "base": [
+        0.006,
+        0.007,
+        0.006,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "interpretation": "retained native hollow fog housing, dull dark interior"
+    },
+    "absent_fog_cover": {
+      "transparent": true,
+      "interpretation": "removed cover via all-ray transparent surface; no opaque lens cap"
+    },
+    "absent_fog_bulb": {
+      "transparent": true,
+      "interpretation": "removed fog bulb only; merged main bulb faces preserved"
+    }
+  },
+  "cause": "Root identified pre-dispatch nativeMesh.validate removal of4 opposite duplicate remote trim polygons inObject22. Raw16128face indices are not native16124 indices. Material parameters remain fixed; complete unique triangle/orientation membership binds raw selected roles to native indices.",
+  "authorized_by": "Root explicit task before T publish/dispatch",
+  "superseded_status": "DO_NOT_DISPATCH_RAW_INDEX_BINDING",
+  "pre_supersession_scalar_rows_sha256": "134bc1adfdc7b5f6d01b9bb4e096be014a045072fda863aa513aabddd2134181",
+  "pre_supersession_scalar_candidate_sha256": "a39a4ca31608599fbc5a2153abc371ca0dd7c20ee0eaca045cf251eee6d4d91e"
+}

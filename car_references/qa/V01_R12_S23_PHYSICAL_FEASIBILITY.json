@@ -1,0 +1,2118 @@
+{
+  "schema": "S23_CONVEX_WHEEL_UNCERTAINTY_ACCELERATION_BOUND_01",
+  "status": "CONDITIONAL_FEASIBILITY_CONFLICT_NO_PRODUCTION_CANDIDATE",
+  "production_motion_approved": false,
+  "source_pixel_bounds_retained": true,
+  "world_region_representation": "256 circumscribing unit-normal support inequalities per frame",
+  "interpretation": "Conditional mathematical lower bound, not proof of original camera or source/asset identity. A low bound does not prove a complete physically valid motion exists.",
+  "sensitivity_does_not_modify_locked_observations_or_geometry": true,
+  "sensitivity_height_meaning": "Counterfactual measurement-plane height only; not an approved wheel-radius/body-scale derivative.",
+  "rows": [
+    {
+      "frames": [
+        500,
+        508,
+        512
+      ],
+      "conditional_global_lower_bound_m_per_s2": 0.0,
+      "qp_minimum_norm_for_outer_regions": 1.7594840239958068e-07,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.827974396741051,
+        0.5607659033333721
+      ],
+      "linear_support_certificate_gap": null,
+      "dual_stationarity_inf_norm": 3.552713678800501e-15,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": -82.55991393584083,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -2.6207651227031294,
+          -2.727061936005245
+        ],
+        [
+          -2.2913016021809804,
+          -7.443810543005296
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "512": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              700.0,
+              1191.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -2.227497667929422,
+                -5.937843910478179
+              ],
+              [
+                -1.960470290629202,
+                -5.3792267710264525
+              ],
+              [
+                -2.3270403191329065,
+                -5.898179145229481
+              ],
+              [
+                -2.054900065689442,
+                -5.341599333792587
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              879.0,
+              1184.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -4.263294113303475,
+                -7.579865832079722
+              ],
+              [
+                -3.8110912530464973,
+                -6.797049887728777
+              ],
+              [
+                -4.405589423106678,
+                -7.523165412801186
+              ],
+              [
+                -3.9445019040317795,
+                -6.743889738897801
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        515
+      ],
+      "conditional_global_lower_bound_m_per_s2": 10.544554735506683,
+      "qp_minimum_norm_for_outer_regions": 10.544555161164835,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.5956988484051823,
+        -0.8032078697378031
+      ],
+      "linear_support_certificate_gap": 4.2565815228101656e-07,
+      "dual_stationarity_inf_norm": 1.7763568394002505e-15,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 10.544554735506692,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.9979305905976832,
+          -3.8828571056496015
+        ],
+        [
+          -4.373728403737279,
+          -7.381458650034162
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "515": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              754.0,
+              1117.0
+            ],
+            "manual_component_bound_px": 8.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -3.92627432068486,
+                -8.790133852767632
+              ],
+              [
+                -3.56623165636906,
+                -8.073536774409021
+              ],
+              [
+                -4.027753876027379,
+                -8.750298038779306
+              ],
+              [
+                -3.662411899577408,
+                -8.035781206158179
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              945.0,
+              1132.0
+            ],
+            "manual_component_bound_px": 14.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -6.1191439999768935,
+                -9.998693631833422
+              ],
+              [
+                -5.341309184549692,
+                -8.720116343500708
+              ],
+              [
+                -6.319336848623877,
+                -9.920107900416124
+              ],
+              [
+                -5.52438072222674,
+                -8.64825158515757
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        518
+      ],
+      "conditional_global_lower_bound_m_per_s2": 17.308200861625085,
+      "qp_minimum_norm_for_outer_regions": 17.308200879709045,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.615231934029716,
+        -0.788346159596186
+      ],
+      "linear_support_certificate_gap": 1.808395921898409e-08,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 17.308200861625078,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 1.7763568394002505e-15,
+      "relaxed_root_positions_m": [
+        [
+          -2.0568119694402647,
+          -3.838057317130349
+        ],
+        [
+          -6.28641346232845,
+          -9.871734993684525
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "518": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              911.0,
+              1077.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -6.425336827957203,
+                -11.1578181008418
+              ],
+              [
+                -5.7068521071166955,
+                -9.927201372100937
+              ],
+              [
+                -6.578200751502953,
+                -11.098712656279039
+              ],
+              [
+                -5.848020636702655,
+                -9.872617998169993
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              1008.0,
+              1087.0
+            ],
+            "manual_component_bound_px": 14.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -8.483179360987352,
+                -12.98408089859371
+              ],
+              [
+                -7.31851356945417,
+                -11.1613032766947
+              ],
+              [
+                -8.725873025004164,
+                -12.89024242728177
+              ],
+              [
+                -7.5365332815170465,
+                -11.077005087128313
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 20.39414192968794,
+      "qp_minimum_norm_for_outer_regions": 20.39414192968847,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.41357483586585886,
+        -0.9104701286360404
+      ],
+      "linear_support_certificate_gap": 5.293543381412746e-13,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 20.394141929687947,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.7426253535767668,
+          -4.031653431246351
+        ],
+        [
+          -7.047278057031042,
+          -14.791476765834084
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -8.483529654177744,
+                -16.80092200845257
+              ],
+              [
+                -7.350880042510731,
+                -14.651452615082128
+              ],
+              [
+                -8.686661377922192,
+                -16.72396990382375
+              ],
+              [
+                -7.53390969443122,
+                -14.582115749992159
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.054206548111875,
+                -18.916775589169436
+              ],
+              [
+                -7.7697501654193175,
+                -16.368810779943175
+              ],
+              [
+                -9.275518377066259,
+                -18.83293634090549
+              ],
+              [
+                -7.967404967108484,
+                -16.29393348997783
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        526
+      ],
+      "conditional_global_lower_bound_m_per_s2": 18.774933305169505,
+      "qp_minimum_norm_for_outer_regions": 18.774933306684762,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.314064747034502,
+        -0.9494015666040131
+      ],
+      "linear_support_certificate_gap": 1.5152572530041652e-09,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 18.77493330516949,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.5202536173865984,
+          -4.121133720854642
+        ],
+        [
+          -7.336295532336142,
+          -19.015070974248278
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "526": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              742.0,
+              1008.0
+            ],
+            "manual_component_bound_px": 9.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -9.320044683047106,
+                -21.092444570453562
+              ],
+              [
+                -8.04101619300935,
+                -18.383579928856697
+              ],
+              [
+                -9.535613293105836,
+                -21.012459224889405
+              ],
+              [
+                -8.234129234655416,
+                -18.311926577449007
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              635.0,
+              995.0
+            ],
+            "manual_component_bound_px": 9.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.043884177006616,
+                -23.988554040743786
+              ],
+              [
+                -7.691910706764803,
+                -20.733087949031194
+              ],
+              [
+                -9.279158582715446,
+                -23.901256986511743
+              ],
+              [
+                -7.900682970643306,
+                -20.655624343982275
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        533
+      ],
+      "conditional_global_lower_bound_m_per_s2": 14.32409433127711,
+      "qp_minimum_norm_for_outer_regions": 14.324094331279223,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.0735645635996674,
+        -0.9972904566786902
+      ],
+      "linear_support_certificate_gap": 2.113864638886298e-12,
+      "dual_stationarity_inf_norm": 2.220446049250313e-15,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 14.324094331277164,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 3.552713678800501e-15,
+      "relaxed_root_positions_m": [
+        [
+          -1.1592125073585715,
+          -4.197566710187
+        ],
+        [
+          -5.428324552078471,
+          -25.303279456402663
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "533": [
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              347.0,
+              987.0
+            ],
+            "manual_component_bound_px": 8.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -6.477418234190642,
+                -31.43209276110484
+              ],
+              [
+                -5.3558524978124975,
+                -27.110928685219392
+              ],
+              [
+                -6.728619287883834,
+                -31.342284916677265
+              ],
+              [
+                -5.577176053227934,
+                -27.031802458873287
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    }
+  ],
+  "sensitivity": [
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 20.39414192968794,
+      "qp_minimum_norm_for_outer_regions": 20.39414192968847,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.41357483586585886,
+        -0.9104701286360404
+      ],
+      "linear_support_certificate_gap": 5.293543381412746e-13,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 20.394141929687947,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.7426253535767668,
+          -4.031653431246351
+        ],
+        [
+          -7.047278057031042,
+          -14.791476765834084
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0298819094518255,
+                -2.6957282223062187
+              ],
+              [
+                -0.852437915745623,
+                -2.357199535139121
+              ],
+              [
+                -1.1149007486701605,
+                -2.6611764822866855
+              ],
+              [
+                -0.9336900045163841,
+                -2.324178606212513
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -8.483529654177744,
+                -16.80092200845257
+              ],
+              [
+                -7.350880042510731,
+                -14.651452615082128
+              ],
+              [
+                -8.686661377922192,
+                -16.72396990382375
+              ],
+              [
+                -7.53390969443122,
+                -14.582115749992159
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.054206548111875,
+                -18.916775589169436
+              ],
+              [
+                -7.7697501654193175,
+                -16.368810779943175
+              ],
+              [
+                -9.275518377066259,
+                -18.83293634090549
+              ],
+              [
+                -7.967404967108484,
+                -16.29393348997783
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 18.69365738970646,
+      "qp_minimum_norm_for_outer_regions": 18.693657389704843,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.40524131400499547,
+        -0.9142097557035281
+      ],
+      "linear_support_certificate_gap": -1.616484723854228e-12,
+      "dual_stationarity_inf_norm": 1.7763568394002505e-15,
+      "dual_multipliers_max": 2.3491357675486866e-12,
+      "dual_objective_m_per_s2": 18.693657389706466,
+      "pixel_bound_multiplier": 1.25,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.7433319837073484,
+          -4.086636160111578
+        ],
+        [
+          -6.920320662399696,
+          -14.502758221346744
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 15.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.042536647725811,
+                -2.744608251770459
+              ],
+              [
+                -0.8212562973248474,
+                -2.321085876420086
+              ],
+              [
+                -1.1494296257054786,
+                -2.7011668402077538
+              ],
+              [
+                -0.9222620272997899,
+                -2.2800370482466636
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 15.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.6645304347272787,
+                -4.976169155933732
+              ],
+              [
+                -2.3156611157650135,
+                -4.362073889223765
+              ],
+              [
+                -2.804847878491558,
+                -4.919144008546125
+              ],
+              [
+                -2.447311655195048,
+                -4.308570980296295
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 12.5,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -8.617102983646483,
+                -17.113018796590573
+              ],
+              [
+                -7.202269446674675,
+                -14.42087742961171
+              ],
+              [
+                -8.874552079441077,
+                -17.015489718458472
+              ],
+              [
+                -7.428260974618652,
+                -14.335265377574729
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 12.5,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.20862675865493,
+                -19.289446954631025
+              ],
+              [
+                -7.6038654611990815,
+                -16.09734752505438
+              ],
+              [
+                -9.489468235380675,
+                -19.183056173798093
+              ],
+              [
+                -7.84767620844805,
+                -16.004985043281046
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 17.018631237007334,
+      "qp_minimum_norm_for_outer_regions": 17.018631237007455,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.405241314001141,
+        -0.9142097557052368
+      ],
+      "linear_support_certificate_gap": 1.2079226507921703e-13,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 17.01863123700734,
+      "pixel_bound_multiplier": 1.5,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 1.7763568394002505e-15,
+      "relaxed_root_positions_m": [
+        [
+          -1.7782657325312194,
+          -4.127095428959579
+        ],
+        [
+          -6.758753617128328,
+          -14.23836063147683
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 18.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0553397703945002,
+                -2.794061428891183
+              ],
+              [
+                -0.790416269921117,
+                -2.2853678386481304
+              ],
+              [
+                -1.1843633745293531,
+                -2.741626109055752
+              ],
+              [
+                -0.9109592422495392,
+                -2.236379055934015
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 18.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.6878357465952205,
+                -5.047795484555985
+              ],
+              [
+                -2.2700457202668214,
+                -4.310128546975577
+              ],
+              [
+                -2.857332521355136,
+                -4.978911828304055
+              ],
+              [
+                -2.4270565679911944,
+                -4.246319183772119
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 15.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -8.754447434328736,
+                -17.433926885780203
+              ],
+              [
+                -7.057246740511459,
+                -14.1958689961088
+              ],
+              [
+                -9.067747422336632,
+                -17.315239892862632
+              ],
+              [
+                -7.325162920514892,
+                -14.094374687217321
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 15.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.367810076465597,
+                -19.673613406668526
+              ],
+              [
+                -7.4422984159277625,
+                -15.832949935184445
+              ],
+              [
+                -9.71001739906748,
+                -19.54397548892635
+              ],
+              [
+                -7.731063758483479,
+                -15.723557367426395
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 13.745832079281382,
+      "qp_minimum_norm_for_outer_regions": 13.745832775192193,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.38268306791953616,
+        -0.9238796834694936
+      ],
+      "linear_support_certificate_gap": 6.959108116433299e-07,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 13.74583207928139,
+      "pixel_bound_multiplier": 2.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 1.7763568394002505e-15,
+      "relaxed_root_positions_m": [
+        [
+          -1.6888904444524953,
+          -4.275929650657631
+        ],
+        [
+          -6.487254377881564,
+          -13.713392236043072
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 24.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0814017321523122,
+                -2.8947280275229783
+              ],
+              [
+                -0.7297387789243577,
+                -2.2150929038383254
+              ],
+              [
+                -1.2554743096867038,
+                -2.823984760515386
+              ],
+              [
+                -0.8887211090226543,
+                -2.1504823282557872
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 24.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.735385467622422,
+                -5.193934354676639
+              ],
+              [
+                -2.1804746737829537,
+                -4.208127926037905
+              ],
+              [
+                -2.964416697723023,
+                -5.100855837120459
+              ],
+              [
+                -2.3872833875187562,
+                -4.124080661026172
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 20.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -9.041107069746724,
+                -18.103712926590877
+              ],
+              [
+                -6.777457517030095,
+                -13.76176500955317
+              ],
+              [
+                -9.470976721254713,
+                -17.940866012333345
+              ],
+              [
+                -7.126258036836427,
+                -13.629629400205953
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 20.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.701375600773506,
+                -20.47862668166391
+              ],
+              [
+                -7.131460125264926,
+                -15.324276308378117
+              ],
+              [
+                -10.172173851343222,
+                -20.300274843905253
+              ],
+              [
+                -7.506713461328998,
+                -15.182119615928421
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 7.457025061757673,
+      "qp_minimum_norm_for_outer_regions": 7.457025061749466,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.38268343236509056,
+        -0.9238795325112864
+      ],
+      "linear_support_certificate_gap": -8.207656776448857e-12,
+      "dual_stationarity_inf_norm": 4.440892098500626e-16,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 7.457025061757681,
+      "pixel_bound_multiplier": 3.0,
+      "counterfactual_hub_height_delta_m": 0.0,
+      "max_outer_region_constraint_error": 1.7763568394002505e-15,
+      "relaxed_root_positions_m": [
+        [
+          -1.9967838508500624,
+          -4.380176864387434
+        ],
+        [
+          -5.871265958174754,
+          -12.786024867877353
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 36.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -1.1354260585358902,
+                -3.1034016964872384
+              ],
+              [
+                -0.6122451831179991,
+                -2.0790151812722666
+              ],
+              [
+                -1.4028814928482212,
+                -2.994707544483597
+              ],
+              [
+                -0.8456600299647374,
+                -1.9841551575516858
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 36.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.8344227665382493,
+                -5.498314667551275
+              ],
+              [
+                -2.0076964092916643,
+                -4.011373606930796
+              ],
+              [
+                -3.187453286687133,
+                -5.35484271635444
+              ],
+              [
+                -2.3105628247355114,
+                -3.8882883973081395
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 30.0,
+            "fixed_feature_z_m": 0.32033199071884155,
+            "backprojected_quad_xy_m": [
+              [
+                -9.667478616110177,
+                -19.567242723883385
+              ],
+              [
+                -6.255671352268671,
+                -12.952193248946763
+              ],
+              [
+                -10.352061214138,
+                -19.307903263067406
+              ],
+              [
+                -6.755315170933596,
+                -12.762913885279193
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 30.0,
+            "fixed_feature_z_m": 0.3208164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -10.436534835922872,
+                -22.252829650506705
+              ],
+              [
+                -6.554810756974197,
+                -14.380614171584966
+              ],
+              [
+                -11.190740097598198,
+                -21.967115134141643
+              ],
+              [
+                -7.090511657960132,
+                -14.177675354237635
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 20.417016739214482,
+      "qp_minimum_norm_for_outer_regions": 20.417016739214503,
+      "qp_success": true,
+      "qp_message": "Optimization terminated successfully",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.41197436874474885,
+        -0.9111954343044995
+      ],
+      "linear_support_certificate_gap": 2.1316282072803006e-14,
+      "dual_stationarity_inf_norm": 0.0,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 20.417016739214482,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": -0.03,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.803967295150245,
+          -4.1452532807888245
+        ],
+        [
+          -7.209761255672503,
+          -15.113403874553352
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.2903319907188415,
+            "backprojected_quad_xy_m": [
+              [
+                -1.0899322330443355,
+                -2.809852986668667
+              ],
+              [
+                -0.9097924856087407,
+                -2.466181324797968
+              ],
+              [
+                -1.17624269024367,
+                -2.7747763318291447
+              ],
+              [
+                -0.9922789673659858,
+                -2.4326587373455197
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.2903319907188415,
+            "backprojected_quad_xy_m": [
+              [
+                -8.656816826680963,
+                -17.12933483046415
+              ],
+              [
+                -7.506959845235059,
+                -14.947210400355825
+              ],
+              [
+                -8.863034555707445,
+                -17.051213658803505
+              ],
+              [
+                -7.692770108978175,
+                -14.876820160007856
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.2908164572715759,
+            "backprojected_quad_xy_m": [
+              [
+                -9.236208174598811,
+                -19.277421231232037
+              ],
+              [
+                -7.932233364060892,
+                -16.69073788866239
+              ],
+              [
+                -9.460883028583067,
+                -19.1923079729356
+              ],
+              [
+                -8.132891701749445,
+                -16.61472277338733
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    },
+    {
+      "frames": [
+        500,
+        508,
+        522
+      ],
+      "conditional_global_lower_bound_m_per_s2": 20.37133022968165,
+      "qp_minimum_norm_for_outer_regions": 20.371330214134243,
+      "qp_success": false,
+      "qp_message": "Positive directional derivative for linesearch",
+      "directional_lp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "direction": [
+        -0.4151776110223918,
+        -0.9097403757697794
+      ],
+      "linear_support_certificate_gap": -1.5547406917448825e-08,
+      "dual_stationarity_inf_norm": 0.0,
+      "dual_multipliers_max": -0.0,
+      "dual_objective_m_per_s2": 20.371330229681643,
+      "pixel_bound_multiplier": 1.0,
+      "counterfactual_hub_height_delta_m": 0.03,
+      "max_outer_region_constraint_error": 0.0,
+      "relaxed_root_positions_m": [
+        [
+          -1.6812834120032558,
+          -3.918053581703892
+        ],
+        [
+          -6.88479485838945,
+          -14.469549657114879
+        ]
+      ],
+      "frame_witnesses": {
+        "508": [
+          {
+            "name": "rear_right_cap",
+            "source_pixel": [
+              770.0,
+              1332.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.3503319907188416,
+            "backprojected_quad_xy_m": [
+              [
+                -0.969831585859315,
+                -2.5816034579437686
+              ],
+              [
+                -0.7950833458825053,
+                -2.2482177454802725
+              ],
+              [
+                -1.0535588070966497,
+                -2.547576632744227
+              ],
+              [
+                -0.8751010416667815,
+                -2.215698475079506
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5072833404313521
+          },
+          {
+            "name": "front_right_ground",
+            "source_pixel": [
+              850.0,
+              1273.0
+            ],
+            "manual_component_bound_px": 12.0,
+            "fixed_feature_z_m": 0.0,
+            "backprojected_quad_xy_m": [
+              [
+                -2.641529966099188,
+                -4.9054797296880555
+              ],
+              [
+                -2.3618435132470723,
+                -4.414664915057195
+              ],
+              [
+                -2.7530497567380032,
+                -4.860157976902304
+              ],
+              [
+                -2.4678185142952667,
+                -4.37159657022384
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.6516071396370384
+          }
+        ],
+        "522": [
+          {
+            "name": "rear_left_cap",
+            "source_pixel": [
+              827.0,
+              1027.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.3503319907188416,
+            "backprojected_quad_xy_m": [
+              [
+                -8.310242481674523,
+                -16.472509186440988
+              ],
+              [
+                -7.194800239786403,
+                -14.355694829808431
+              ],
+              [
+                -8.51028820013694,
+                -16.396726148843996
+              ],
+              [
+                -7.375049279884262,
+                -14.287411339976465
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.5056026428719689
+          },
+          {
+            "name": "front_left_cap",
+            "source_pixel": [
+              786.0,
+              1012.0
+            ],
+            "manual_component_bound_px": 10.0,
+            "fixed_feature_z_m": 0.35081645727157595,
+            "backprojected_quad_xy_m": [
+              [
+                -8.872204921624935,
+                -18.55612994710683
+              ],
+              [
+                -7.607266966777745,
+                -16.046883671223963
+              ],
+              [
+                -9.09015372554945,
+                -18.47356470887538
+              ],
+              [
+                -7.801918232467523,
+                -15.973144206568328
+              ]
+            ],
+            "all_yaw_offset_enclosing_radius_m": 1.7347896902367617
+          }
+        ]
+      },
+      "assumptions": [
+        "Fixed42 camera hypothesis",
+        "Canonical native wheel offset and hub height; roadZ0",
+        "Published manual pixel rectangles contain the correct named source features",
+        "F500 root(0,-.72)",
+        "No body scaling, pitch/roll or changed ground height"
+      ],
+      "relaxations": [
+        "Every body yaw allowed independently",
+        "Every front steer allowed by enclosing radius",
+        "Wheel constraints intersected without enforcing a common rigid orientation",
+        "Every twice-differentiable route/timing allowed; no spline family assumed"
+      ]
+    }
+  ]
+}

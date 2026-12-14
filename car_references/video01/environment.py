@@ -106,6 +106,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'interaction_registry_manifest',
     'interior_camera_requires_pillar_and_roof_occlusion_qa',
     'joint_lookout_bundle_context_json',
+    'lookout_sky_refinement_json',
     'joint_lookout_bundle_sky_json',
     'lookout_context_diagnostics_json',
     'lookout_material_diagnostics_json',
@@ -855,6 +856,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)
+            from .dirty_state_material_refinement import refine_dirty_state_materials
+            receipt['dirty_state_material_refinement']=refine_dirty_state_materials(vehicle)
+            from .dirty_kidney_winding_refinement import refine_dirty_kidney_winding
+            receipt['dirty_kidney_winding_refinement']=refine_dirty_kidney_winding(vehicle)
     if shot==1 and vehicle:
         from .opening_tracking_motion import apply_opening_wheel_motion
         receipt['opening_tracking_motion']=apply_opening_wheel_motion(vehicle,frame)
@@ -1169,6 +1174,10 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None):
     if phone_info:
         extras['phone_camera']=phone_info['camera']
         receipt['phone_screen_render']='REQUIRES_SAME_FRAME_BLENDER_AUXILIARY_PASS'
+
+    if shot in {1,2,3,4,5,6,7,17,18}:
+        from .lookout_sky_refinement import refine_lookout_camera_sky
+        receipt['lookout_camera_sky']=refine_lookout_camera_sky(frame,shot,cam,C.ASSETS)
 
     if 383 <= frame <=402:
         bills=_money_burst(cam,frame)
