@@ -97,7 +97,28 @@ class ChocolateMacro(ChocolateProof):
         self.story=assign_story(list(hi-lo),focus_inside(first,lo,hi))
         assert self.story['total_cuts']==337
         bind_uncut(first)
-        cap=build_cap();self.caps={};self.reject_caps={}
+        # F158/201: broad white sheen hides the imported shallow tablet
+        # details, while F222/357/432 show a clipped horizontal steel glare.
+        # Preserve actual mesh, cut domains and shader coordinate continuity.
+        exterior=first.materials[0]
+        p=exterior.node_tree.nodes.get('Principled BSDF')
+        p.inputs['Roughness'].default_value=.48
+        p.inputs['Specular IOR Level'].default_value=.24
+        p.inputs['Coat Weight'].default_value=.012
+        for nd in exterior.node_tree.nodes:
+            if nd.type=='VALTORGB':
+                for el in nd.color_ramp.elements:
+                    r,g,b,a=el.color;el.color=(r*1.16,g*1.20,b*1.23,a)
+        cap=build_cap()
+        p=cap.node_tree.nodes.get('Principled BSDF')
+        p.inputs['Roughness'].default_value=.56
+        p.inputs['Specular IOR Level'].default_value=.21
+        p.inputs['Coat Weight'].default_value=.012
+        for nd in cap.node_tree.nodes:
+            if nd.name.startswith('EP04_PARTICULATE_COLOR_'):
+                for el in nd.color_ramp.elements:
+                    r,g,b,a=el.color;el.color=(r*1.22,g*1.24,b*1.26,a)
+        self.caps={};self.reject_caps={}
         self.meshes=[first];self.boxes=[(lo,hi)];self.rejects=[];self.audit=[]
         for c in range(1,LAST+1):
             r=self.story['cuts'][c];axis=r['axis'];plane=self.origin[axis]+r['plane_m']*self.units
@@ -116,8 +137,14 @@ class ChocolateMacro(ChocolateProof):
         self.hero=bpy.data.objects.new('CHOCOLATE_HERO',first);bpy.context.collection.objects.link(self.hero)
         self.poses=[pose(box) for box in self.boxes]
         self.cameras=[camera_pose(box,c) for c,box in enumerate(self.boxes)]
-        self.keylight.data.energy=650;self.fill.data.energy=400;self.front.data.energy=42
-        self.rim.data.energy=180;self.rim.data.size=3.5;self.rim.data.color=(1.,.95,.87)
+        self.keylight.data.energy=650;self.fill.data.energy=400
+        self.front.data.energy=12;self.front.data.size=1.30
+        self.rim.data.energy=140;self.rim.data.size=4.0;self.rim.data.color=(1.,.95,.87)
+        steel=self.knife.data.materials[0].node_tree.nodes
+        p=steel.get('Principled BSDF')
+        p.inputs['Base Color'].default_value=(.37,.40,.43,1)
+        p.inputs['Roughness'].default_value=.49
+        steel['BRUSHED_AMBIENT_STRENGTH'].outputs[0].default_value=.58
         self.hud.panel.hide_render=True
     def transform(self,frame,c,phase):
         old=max(0,c-1);k=smooth(phase/.78)
@@ -154,6 +181,10 @@ class ChocolateMacro(ChocolateProof):
         self.knife.hide_render=False;self.knife.location=loc
         self.knife.rotation_euler=Matrix((long,sweep,n)).transposed().to_euler()
         self.knife.scale=(length/8.,span/.88,1.)
+        # Horizontal blade catches a much larger reflection than vertical.
+        # Preserve its directional brushed grain instead of a white plate.
+        steel=self.knife.data.materials[0].node_tree.nodes
+        steel['BRUSHED_AMBIENT_STRENGTH'].outputs[0].default_value=.28 if axis==2 else .58
         return {'owner':owner,'axis':axis,'plane_world':loc[axis],'cutting_edge':edge,'visible':True}
     def update(self,frame):
         c=bisect.bisect_right(self.clock,frame)-1;assert 0<=c<=LAST
