@@ -1,0 +1,39 @@
+{
+  "schema": "uphill.adapted-audio/v1",
+  "id": "uphill-adapted-audio-a01",
+  "authorized": true,
+  "project": "driving-manual-uphill",
+  "frame_count": 454,
+  "fps": 24,
+  "sample_rate": 48000,
+  "mode": "stock_kokoro_tts_and_original_synthesis",
+  "japanese_optional": false,
+  "model_base_url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/",
+  "voices": {
+    "driver": {"preset": "am_michael", "language": "en", "phoneme_language": "en-us", "pan": -0.08},
+    "passenger": {"preset": "am_fenrir", "language": "en", "phoneme_language": "en-us", "pan": 0.08},
+    "pickup": {"preset": "pm_alex", "language": "pt-BR", "phoneme_language": "pt-br", "pan": 0.12},
+    "coupe": {"preset": "jf_alpha", "language": "ja", "phoneme_language": "ja", "pan": -0.12}
+  },
+  "cue_roles": {
+    "easy": "driver",
+    "stop": "passenger",
+    "son": "passenger",
+    "carefully": "passenger",
+    "one_way": "passenger",
+    "getting_out": "passenger",
+    "damn": "pickup",
+    "doing": "coupe",
+    "listen": "passenger",
+    "what_was_that": "pickup"
+  },
+  "credits": {
+    "adaptation": "New audio derived from visible subtitle text and visually timed actions. The source audio was neither copied nor auditioned. Voice assignments and sound effects are authored adaptation decisions, not claims of original sound or voice likeness.",
+    "kokoro_model": {"author": "hexgrad / Kokoro contributors", "version": "v1.0", "license": "Apache-2.0", "source": "https://huggingface.co/hexgrad/Kokoro-82M", "voice_inventory": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md"},
+    "kokoro_onnx": {"author": "thewh1teagle", "version": "0.4.9", "license": "MIT", "source": "https://github.com/thewh1teagle/kokoro-onnx", "license_url": "https://github.com/thewh1teagle/kokoro-onnx/blob/main/LICENSE"},
+    "misaki": {"author": "hexgrad / Misaki contributors", "version": "0.8.4", "license": "Apache-2.0", "source": "https://github.com/hexgrad/misaki", "license_url": "https://github.com/hexgrad/misaki/blob/main/LICENSE"},
+    "sfx": "Original deterministic NumPy/SciPy additive and filtered-noise synthesis; no samples, music, or external audio recordings.",
+    "existing_project_methods": ["voice.py: Kokoro ONNX v1.0 public model loading", "stage/audio5.py: separate dialogue/Foley stems and dialogue-aware gain"],
+    "review": "Technical clipping and temporal coverage checks only. Auditory quality and intelligibility have not been reviewed."
+  }
+}
