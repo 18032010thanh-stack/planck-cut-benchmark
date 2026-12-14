@@ -59,6 +59,9 @@ def rim(x, y, rx, ry, n=32):
 
 
 def oval(x, y, rx, ry, color, width=0, edge=INK):
+    if width and color is None:
+        line(rim(x,y,rx,ry),width,edge,True)
+        return
     if width:
         polygon(rim(x, y, rx+width/2, ry+width/2), edge)
     polygon(rim(x, y, rx, ry), color)

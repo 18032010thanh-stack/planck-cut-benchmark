@@ -41,7 +41,8 @@ def opening(f):
     if f<24 or 60<=f<84 or 120<=f<144:
         t=f%60
         actor(91+7*sin(.17*t),632+4*cos(.29*t),1.2,rear=True,
-              tilt=.09*sin(.23*t)-.08,lean=.03)
+              tilt=.09*sin(.23*t)-.08,lean=.03,
+              hands=[gesture(-1,0,0,0),gesture(1,.85*beat(t,1,9,17,24) if f>=60 else 0,173,35,'point',.25)])
     elif f<180:
         i=f//60
         t=f%60-24

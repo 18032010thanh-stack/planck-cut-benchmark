@@ -2,12 +2,12 @@ name: Dream House | Ink passes
 on:
   push:
     branches: [dream-house-new-character-20261214]
-    paths: ['.github/workflows/dream-ink.yml']
+    paths: ['.github/workflows/dream-ink.yml', 'dream/cast_ink.py', 'dream/performance.py', 'dream/cels.py']
 permissions:
   contents: read
 jobs:
   ink:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 40
     strategy:
       fail-fast: false

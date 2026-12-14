@@ -71,6 +71,8 @@ def head(b, mood, look, blink, talk, rear):
             oval(x,y,r,r,hair,3)
             stroke(f'{x-r*.77} {y} Q{x-r*.7} {y-r*.8} {x} {y-r*.78}',4,'503048')
         oval(-77,29,6,6,GOLD,2)
+        stroke('-70 -1 L-55 5',4)
+        stroke('68 -1 L58 4',4)
     else:
         cap(False)
     with group(look*11,0):
@@ -89,8 +91,8 @@ def head(b, mood, look, blink, talk, rear):
                 with group(0,brow,side*(-.35 if mood=='effort' else .12)):
                     shape('-18 1 Q-4 -9 17 -4 L19 2 Q-5 -1 -17 6',hair,1.6)
                 if b:
-                    oval(0,1,25,24,None,5)
-                    stroke('-17 -11 L-11 -17',3,CREAM)
+                    oval(0,1,25,24,None,4.5)
+                    stroke('-19 -9 L-13 -16',2.6,CREAM)
                 else:
                     for x,y in [(-7,20),(0,23),(6,19)]:
                         oval(x,y,1.7,1.7,'ad513d')
@@ -156,7 +158,9 @@ def arm(b, side, wrist, kind, angle):
              shoulder[1]+dy*.5+side*dx/dist*arc)
     segment(shoulder,elbow,30,25,COAT[b],DARK[b])
     segment(elbow,wrist,25,19,COAT[b],DARK[b])
-    oval(*elbow,24,23,COAT[b])
+    oval(*elbow,25,25,COAT[b])
+    with group(*elbow,atan2(-dx,dy),side,1):
+        stroke('18 -8 Q10 -3 15 6',2.2,DARK[b])
     with group(*wrist,atan2(elbow[0]-wrist[0],wrist[1]-elbow[1])):
         shape('-21 -17 L21 -17 L21 4 L-20 4',NAVY if not b else '82223c',3)
         stroke('-17 -10 L16 -10',3,CREAM)
@@ -179,9 +183,19 @@ def actor(x,y,scale,b=0,mood='smile',look=.6,tilt=0,blink=0,talk=0,
         for side,(fx,fy) in zip((-1,1),feet or [(-55,575),(62,575)]):
             u,v = side*38,305+bob
             knee = ((fx+u)/2+side*max(0,575-fy)*.65, (fy+v)/2)
-            segment((u,v),knee,40,33,trousers,INK)
-            segment(knee,(fx,fy-9),33,27,trousers,INK)
-            oval(*knee,32,35,trousers)
+            kx,ky = knee
+            outline = [(u-38,v-6),(u+38,v-6),(kx+34,ky-12),
+                       (kx+31,ky),(kx+36,ky+9),(fx+27,fy-41),
+                       (fx+31,fy-28),(fx+29,fy-11),(fx-29,fy-11),
+                       (fx-31,fy-29),(fx-26,fy-46),(kx-35,ky+14),
+                       (kx-31,ky+4),(kx-36,ky-6)]
+            shape(outline,trousers,5)
+            shape([(u-36,v),(u-15,v),(kx-12,ky-11),(kx+6,ky-1),
+                   (kx-17,ky+5),(fx-12,fy-35),(fx+19,fy-22),
+                   (fx-27,fy-22),(fx-23,fy-45),(kx-32,ky+14),
+                   (kx-28,ky+4),(kx-33,ky-6)],'20293d' if not b else '1e4149')
+            line([(kx+30,ky-2),(kx+13,ky+4)],2.5)
+            line([(fx-27,fy-28),(fx+27,fy-23)],3)
             with group(fx,fy):
                 shoe(b,side)
         with group(0,305+bob,lean):
