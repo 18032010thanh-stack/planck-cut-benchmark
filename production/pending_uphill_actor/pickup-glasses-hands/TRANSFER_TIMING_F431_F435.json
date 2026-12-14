@@ -1,0 +1,83 @@
+{
+  "schema": "uphill.reference-glasses-transfer/v1",
+  "status": "OBSERVED_SOURCE_TIMING_ONLY",
+  "source_ref": "sediment://file_00000000d7ec82128de107385f917a98",
+  "source_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
+  "method": {
+    "tool": "video_view",
+    "start_seconds": 17.916666666666668,
+    "end_seconds_exclusive": 18.125,
+    "fps": 24,
+    "resolution": [1080, 1920],
+    "frames_inspected": [431, 432, 433, 434, 435],
+    "audio_requested": false,
+    "measurement": "Manual visible-landmark estimates; no pixel extraction or hidden anatomy"
+  },
+  "conclusion": {
+    "first_visible_lowered_pose_frame": 432,
+    "last_near_face_pose_frame": 433,
+    "first_unambiguously_fully_detached_frame": 434,
+    "first_unambiguously_fully_detached_time_seconds": 18.041666666666668,
+    "boundary_confidence": "HIGH: adjacent F433 and F434 inspected",
+    "physical_contact_release_frame": null,
+    "physical_contact_limit": "F432-F433 overlap the lower face in projection; exact nose/ear contact and 3D detachment cannot be determined from that 2D overlap.",
+    "duplicate_white_glasses_visible": false,
+    "motion_trail_visible": false,
+    "observation_scope": "These five decoded source frames only"
+  },
+  "exposures": [
+    {
+      "frames": [431, 431],
+      "state": "WORN_HEIGHT_WITH_UPRIGHT_HAND_AT_TEMPLE",
+      "observation": "White-rimmed glasses remain across the eyes; upright fingers touch the temple area."
+    },
+    {
+      "frames": [432, 433],
+      "state": "LOWERED_NEAR_FACE_PINCH",
+      "observation": "Glasses shift down-left and expose the eyes above their rim. The white frame still overlaps the lower face. F433 visually repeats the F432 hand/prop pose; no bit-identical claim."
+    },
+    {
+      "frames": [434, 435],
+      "state": "DETACHED_HELD_BELOW_FACE",
+      "observation": "Hand and glasses are down-left near the chest, forearm approximately horizontal. Eyes and the face are clear of the white prop. F435 visually repeats the F434 hand/prop pose."
+    }
+  ],
+  "landmarks": {
+    "coordinate_system": "1080x1920; origin top-left; x right, y down; boxes [left,top,right,bottom]",
+    "433": {
+      "wrist_connection_proxy_px": [756, 1205],
+      "palm_center_px": [744, 1092],
+      "visible_front_fingertip_px": [766, 887],
+      "glasses_temple_pinch_region_center_px": [716, 1030],
+      "visible_white_glasses_bbox_px": [315, 872, 724, 1099],
+      "confidence": "MEDIUM, approximately +/-20px; fingertip +/-12px; pinch is a region, not an exact attachment",
+      "occlusion": "Upright fingers cover the near temple; subtitle crosses the lower wrist/forearm. The white cap strap behind the ear is excluded from the glasses bbox."
+    },
+    "434": {
+      "wrist_connection_proxy_px": [559, 1476],
+      "palm_center_px": [385, 1441],
+      "upper_left_fingertip_px": [142, 1378],
+      "visible_white_glasses_bbox_px": [16, 1082, 340, 1534],
+      "upper_temple_tip_px": [329, 1090],
+      "other_temple_tip_px": [100, 1242],
+      "partially_visible_temple_proxy_px": [321, 1312],
+      "exact_glasses_grasp_px": null,
+      "confidence": "MEDIUM, approximately +/-20-25px; visible temple tips +/-12px",
+      "occlusion": "Caption and fingers conceal the actual grasp and much of the glasses. The temple proxy is visible prop geometry, not a grip target."
+    }
+  },
+  "trajectory": {
+    "from_frame": 433,
+    "to_frame": 434,
+    "wrist_proxy_displacement_px": [-197, 271],
+    "palm_center_displacement_px": [-359, 349],
+    "observation": "A discrete down-left change between adjacent decoded frames; no displayed intermediate hand/prop pose or blur trail.",
+    "interpolation_observed": false
+  },
+  "binding_note": {
+    "source_backed_exposure_change": "temple_pinch_432 supports F432-F433; held_435_454 also supports the newly checked F434.",
+    "owner_switch_inference": "A hand-owned prop may begin with the first lowering at F432 while preserving the observed near-face pose. That is an implementation choice, not a measured release-contact event. The fully off-face held exposure must begin at F434.",
+    "single_prop": "Do not retain a second worn white-glasses drawing after F434. The tan/soot outline left around the eyes is not a second white-rimmed prop.",
+    "changes_made": "Timing/landmark notes only; no drawing, scene, timeline or behavior changes"
+  }
+}
