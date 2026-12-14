@@ -116,8 +116,8 @@ def build_cabin(root):
     cube('Transmission tunnel',(0,-.07,.39),(.285,1.18,.25),dark,.04,root)
     cube('Center armrest',(0,.59,.61),(.23,.38,.13),leather,.045,root)
     # Dashboard shell and stepped center stack.
-    cube('Dashboard upper',(0,-.78,.92),(1.40,.34,.17),dark,.045,root)
-    cube('Dashboard fascia',(0,-.60,.82),(1.39,.09,.18),black,.022,root)
+    cube('Dashboard upper',(0,-.64,.90),(1.28,.18,.11),dark,.045,root)
+    cube('Dashboard fascia',(0,-.60,.82),(1.32,.09,.18),black,.022,root)
     cube('Dashboard walnut strip',(0,-.546,.835),(1.34,.012,.065),w,.004,root)
     cube('Glovebox',(-.43,-.541,.715),(.53,.025,.13),dark,.006,root)
     cube('Glovebox release',(-.38,-.521,.77),(.06,.013,.012),chrome,.003,root)
@@ -152,7 +152,7 @@ def build_cabin(root):
         else:
             dial('Aux '+kind,(x,-.449,.538),.036,root,black,cream,red,top=18 if kind=='Volts' else 10)
     # Main cluster hood shields three dial faces from the windshield.
-    cube('Instrument cowl',(.4,-.622,.944),(.49,.18,.16),dark,.05,root)
+    cube('Instrument cowl',(.39,-.58,.934),(.47,.14,.145),dark,.05,root)
     for x,r,n,top in [(.25,.062,'Fuel',120),(.4,.075,'Speed',240),(.555,.061,'RPM',80)]:
         dial('Cluster '+n,(x,-.513,.927),r,root,black,cream,red,top)
     # Walnut center tunnel, window switches and gear gaiter.

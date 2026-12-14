@@ -317,6 +317,36 @@ def _junction_frontages(batch,mats):
         batch.add((xc,y+.45,ground+.085),(width,.9,.17),mats['concrete'])
 
 
+def _garage_block(batch,mats,rng):
+    """F129: low repair frontage, then a warmer brick apartment set behind it."""
+    x0,x1,y0,y1=FACADE_X,11.8,-4.,22.
+    low,top=road_z(y1)-.35,4.70
+    garage=_masonry('Garage aged warm gray masonry',(.28,.275,.23),(.43,.415,.35),False)
+    batch.add(((x0+x1)*.5,(y0+y1)*.5,(low+top)*.5),
+              (x1-x0,y1-y0,top-low),garage)
+    batch.add(((x0+x1)*.5,(y0+y1)*.5,top+.035),
+              (x1-x0+.12,y1-y0+.12,.07),mats['roof'])
+    for z in (top-.27,top-.12,top+.02):
+        batch.add((x0-.06,(y0+y1)*.5,z),(.18,y1-y0+.08,.075),mats['roof_edge'])
+    # Existing sign at y=5.7 stays on this frontage, above one wide repair bay.
+    by=5.7
+    bz=road_z(by)+1.45
+    batch.add((x0-.045,by,bz),(.055,5.0,2.70),mats['shop_glass'])
+    for y in (by-2.56,by+2.56):
+        batch.add((x0-.09,y,bz),(.13,.14,2.88),mats['stone_trim'])
+    batch.add((x0-.09,by,bz+1.42),(.13,5.26,.15),mats['stone_trim'])
+    # Reuse the existing building/window construction with a bounded +X setback.
+    class Setback:
+        def add(self,loc,dims,mat):
+            batch.add((loc[0]+6.8,loc[1],loc[2]),dims,mat)
+    rear_mats=dict(mats)
+    rear_mats['walls']=[_masonry('Garage rear apartment warm brown brick',
+                              (.235,.18,.14),(.37,.285,.22),True)]+mats['walls'][1:]
+    apartment=_building(Setback(),1,8.,24.,21.2,0,rear_mats,rng)
+    apartment['setback_x']=6.8
+    return [{'side':1,'range':[y0,y1],'top':top,'role':'low repair frontage'},apartment]
+
+
 def build_city():
     root=empty('UPHILL_CITY_ENVIRONMENT')
     root['authorship']='Original native geometry and procedural materials; no source video pixels or game rips.'
@@ -327,7 +357,7 @@ def build_city():
     rng=random.Random(414)
     batch=_Boxes()
     mats={
-        'asphalt':noisy_material('Street asphalt worn gray',[(.28,.285,.28),(.40,.395,.375)],38.,.97,.009),
+        'asphalt':noisy_material('Street asphalt worn gray',[(.182,.185,.182),(.260,.257,.244)],38.,.97,.009),
         'concrete':noisy_material('Sidewalk old concrete',[(.38,.38,.35),(.58,.565,.52)],8.,.94,.012),
         'seam':material('Sidewalk joints',(.19,.19,.175),.95),
         'yellow':noisy_material('Faded double yellow paint',[(.52,.45,.17),(.68,.60,.29)],40.,.92,.002),
@@ -395,6 +425,18 @@ def build_city():
     for side in (-1,1):
         for i,(a,b) in enumerate(spans):
             height=15.+(i%4)*2.5+(1.0 if side>0 else 0.)
+            if side==1 and i in (4,5):
+                # Preserve the random stream for all untouched blocks and trees.
+                class OmittedBlock:
+                    def add(self,*args):
+                        pass
+                local_rng=random.Random()
+                local_rng.setstate(rng.getstate())
+                _building(OmittedBlock(),side,a,b,height,(i+1)%4,mats,rng)
+                if i==4:
+                    buildings.append(_building(batch,side,a,-4.,height,1,mats,local_rng))
+                    buildings.extend(_garage_block(batch,mats,local_rng))
+                continue
             buildings.append(_building(batch,side,a,b,height,(i+(side>0))%4,mats,rng))
     _junction_frontages(batch,mats)
     near_marquee=_marquee('Near right theater',-1,-12.1,10.4,mats,root,batch)
@@ -431,14 +473,14 @@ def build_city():
     # Keep the whole foot on the sidewalk rather than across the driving lane.
     lx,ly=-3.86,-4.05
     lz=road_z(ly)+.17
-    batch.add((lx,ly,lz+.020),(.30,.30,.040),mats['stone_trim'])
-    batch.add((lx,ly,lz+.135),(.25,.25,.190),mats['concrete'])
-    batch.add((lx,ly,lz+.245),(.28,.28,.030),mats['stone_trim'])
+    batch.add((lx,ly,lz+.016),(.150,.150,.032),mats['stone_trim'])
+    batch.add((lx,ly,lz+.108),(.125,.125,.152),mats['concrete'])
+    batch.add((lx,ly,lz+.196),(.140,.140,.024),mats['stone_trim'])
     for side in (-1,1):
-        batch.add((lx+side*.126,ly,lz+.135),(.004,.16,.12),mats['stone_trim'])
-        batch.add((lx,ly+side*.126,lz+.135),(.16,.004,.12),mats['stone_trim'])
-    rod('Curb foreground lamp post',(lx,ly,lz+.26),(lx,ly,lz+5.3),.024,mats['pole'],parent=root)
-    line('Curb foreground lamp arm',[(lx,ly,lz+5.3),(lx+.28,ly,lz+5.58),(lx+1.25,ly,lz+5.63)],.022,mats['pole'],root)
+        batch.add((lx+side*.063,ly,lz+.108),(.003,.080,.096),mats['stone_trim'])
+        batch.add((lx,ly+side*.063,lz+.108),(.080,.003,.096),mats['stone_trim'])
+    rod('Curb foreground lamp post',(lx,ly,lz+.208),(lx,ly,lz+5.3),.012,mats['pole'],parent=root)
+    line('Curb foreground lamp arm',[(lx,ly,lz+5.3),(lx+.28,ly,lz+5.58),(lx+1.25,ly,lz+5.63)],.012,mats['pole'],root)
     objs=batch.flush(root)
     # Sparse treetops at the long approach, needed behind cabin side glass.
     leaves=noisy_material('Street tree leaves',[(.032,.061,.017),(.105,.17,.048)],5.,.95,.03)

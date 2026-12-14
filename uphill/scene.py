@@ -153,7 +153,7 @@ def evaluate(ctx, frame, key=False):
     elif name in ['driver_front_stop','driver_front_held']:
         _camera_local(c,cars['hero'],(.4,-.84,1.08),(.4,.31,.94),29)
     elif name=='exterior_rear_right_high_advance':
-        _camera_world(c,(-4.8,3.4,2.4),(-1.5,.5,.3),35)
+        _camera_world(c,(-3.10,4.50,1.70),(-.90,0.,0.),37)
     elif name=='exterior_left_side_slope_hold':
         _camera_world(c,(4.1,-.1,1.05),(-1.7,-.1,.75),40,math.radians(-6))
     elif name=='passenger_tilted_close':
@@ -167,7 +167,7 @@ def evaluate(ctx, frame, key=False):
     elif name=='pickup_window_high':
         _camera_local(c,cars['pickup'],(1.8,-.76,2.35),(.42,.10,.77),45,math.radians(-5))
     elif name=='queue_high_overhead':
-        _camera_world(c,(6.1,-8.2,23.),(-1.5,29.,-2.0),39,math.radians(-13))
+        _camera_world(c,(4.6,-10.14,15.503),(-1.544,10.279,-1.5),71.09,math.radians(-2.643))
     elif name=='magenta_coupe_anime_cabin':
         _camera_local(c,cars['skyline'],(.65,-.44,1.05),(-.34,.21,.81),34)
     elif name=='rear_queue_pickup_speaker_deck':

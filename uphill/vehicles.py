@@ -238,7 +238,12 @@ def _hero(asset_dir):
         cube('Hero.Wing pedestal',(side*.57,2.093,1.096),(.065,.17,.31),paint,.015,root)
     cube('Hero.Evolution rear wing',(0,2.13,1.273),(1.67,.30,.065),paint,.026,root)
     for x in [-.85,.85]:cube('Hero.Wing end plate',(x,2.14,1.287),(.024,.32,.127),paint,.008,root)
-    _plate('Hero.Rear plate',2.316,.48,root,True)
+    _plate('Hero.Rear plate',2.316,.657,root,True)
+    line('Hero.Rear badge rim',[(math.cos(i*math.tau/48)*.039,2.307,.86+math.sin(i*math.tau/48)*.039) for i in range(48)],.002,chrome,root,True)
+    for a in [math.pi/2,7*math.pi/6,11*math.pi/6]:
+        line('Hero.Rear badge spoke',[(0,2.309,.86),(math.cos(a)*.036,2.309,.86+math.sin(a)*.036)],.002,chrome,root)
+    text('Hero.Rear model badge','190 E',(-.53,2.308,.84),.070,chrome,(math.pi/2,0,math.pi),parent=root)
+    text('Hero.Rear version badge','2.5-16',(.51,2.308,.84),.064,chrome,(math.pi/2,0,math.pi),parent=root)
     _plate('Hero.Front plate',-2.128,.455,root,False)
     for y in [-.71,-.62]:
         line('Hero.Wiper',[(.13,y,.955),(.51,y+.18,1.065)],.005,rubber,root)
@@ -263,16 +268,68 @@ def _hero(asset_dir):
     return root,wheels
 
 
+def _control_anchor(name, point, parent, key):
+    anchor=empty(name,parent)
+    anchor.location=point
+    anchor['queue_cabin_anchor']=key
+    return anchor
+
+
+def _queue_steering(prefix, root, center, radius=.178):
+    """Static native control; grips are local children for the later actor pass."""
+    black=material('Queue cabin.Steering rubber',(.016,.017,.019),.58)
+    wheel=_control_anchor(prefix+'.Steering.control',center,root,'steering')
+    wheel.rotation_euler.x=math.radians(-70.)
+    ring=[(radius*math.cos(i*math.tau/72),radius*math.sin(i*math.tau/72),0) for i in range(72)]
+    line(prefix+'.Steering rim',ring,.021,black,wheel,True)
+    cube(prefix+'.Steering hub',(0,-.008,.007),(.155,.105,.062),black,.027,wheel)
+    for angle in [math.pi,0.,math.pi*.5]:
+        a=(math.cos(angle)*.045,math.sin(angle)*.035,-.008)
+        b=(math.cos(angle)*(radius-.011),math.sin(angle)*(radius-.011),-.006)
+        rod(prefix+'.Steering spoke',a,b,.022,black,12,wheel)
+    for key,a in [('left',math.pi*1.25),('right',math.pi*1.75)]:
+        _control_anchor(prefix+'.Steering.'+key+'.GripAnchor',
+                        (radius*math.cos(a),radius*math.sin(a),0),wheel,'grip_'+key)
+    return wheel
+
+
+def _queue_seat_anchors(prefix,root,driver_x,seat_y,seat_z,back_y,back_z):
+    for role,x in [('driver',driver_x),('passenger',-driver_x)]:
+        _control_anchor(prefix+'.'+role+'.SeatAnchor',(x,seat_y,seat_z),root,role+'_seat')
+        _control_anchor(prefix+'.'+role+'.BackAnchor',(x,back_y,back_z),root,role+'_back')
+
+
+def _queue_window_anchors(prefix,root,points):
+    for key,point in points.items():
+        _control_anchor(prefix+'.DriverWindow.'+key+'.Anchor',point,root,'window_'+key)
+
+
+def _queue_cabin_api(root):
+    # Public positions use object.matrix_world, so road pitch and root motion
+    # remain scene-owned. Grip transforms additionally follow steering rotation.
+    a={o['queue_cabin_anchor']:o for o in root.children_recursive if 'queue_cabin_anchor' in o}
+    return {'steering':a['steering'],
+            'steering_grips':{key:a['grip_'+key] for key in ['left','right']},
+            'driver':{'seat':a['driver_seat'],'back':a['driver_back']},
+            'passenger':{'seat':a['passenger_seat'],'back':a['passenger_back']},
+            'driver_window':{key:a['window_'+key] for key in ['sill','front','rear','top']}}
+
+
 def _pickup():
     root=empty('Gray pickup.SPEAKER_BED')
     root['source_asset']='native authored compact pickup'
+    root['forward']='-Y';root['driver_side']='+X'
     paint=_paint('Pickup.Gray metallic',(.20,.22,.23))
     rubber=material('Vehicle.Exterior rubber',(.010,.012,.014),.58)
     alloy=material('Vehicle.Chrome',(.49,.52,.55),.2,.9)
     glass=_glass('Pickup.Glass',.18)
     # Shaped side sill and center section leave the four wheel openings clear.
     cube('Pickup.Chassis',(0,0,.31),(1.45,4.30,.16),rubber,.045,root)
-    cube('Pickup.Doors',(0,-.34,.70),(1.62,1.35,.72),paint,.075,root)
+    # Side door panels preserve the exterior width while opening the seat space.
+    # The previous solid full-width box enclosed both seats up to z=1.06 m.
+    for side in [-1,1]:
+        cube('Pickup.Door panel',(side*.765,-.34,.65),(.09,1.35,.58),paint,.035,root)
+    cube('Pickup.Cabin floor',(0,-.34,.37),(1.45,1.35,.10),rubber,.015,root)
     cube('Pickup.Hood',(0,-1.49,.79),(1.64,1.08,.20),paint,.055,root)
     cube('Pickup.Front nose',(0,-2.056,.61),(1.68,.14,.43),paint,.04,root)
     # Cab frame uses trapezoid panels, with real window openings.
@@ -297,17 +354,28 @@ def _pickup():
         for ytop,ybottom in [(-.98,-1.21),(.12,.20)]:
             rod('Pickup.Cab pillar',(side*.78,ybottom,.88),(side*.67,ytop,1.49),.032,paint,12,root)
         window=[(side*.78,-1.17,.94),(side*.67,-.955,1.485),(side*.68,.075,1.485),(side*.78,.14,.94)]
-        mesh('Pickup.Side glass',window,[(0,1,2,3)],glass,root)
+        # F214/F428 have the driver leaning through an open window.
+        if side<0:mesh('Pickup.Side glass',window,[(0,1,2,3)],glass,root)
         line('Pickup.Window seal',window,.01,rubber,root,True)
         cube('Pickup.Handle',(side*.822,-.04,.90),(.025,.17,.031),rubber,.008,root)
         cube('Pickup.Mirror',(side*.91,-1.03,1.03),(.17,.18,.10),paint,.035,root)
     mesh('Pickup.Windshield',[(-.75,-1.21,.96),(.75,-1.21,.96),(.65,-.98,1.485),(-.65,-.98,1.485)],[(0,1,2,3)],glass,root)
-    cube('Pickup.Rear cab wall',(0,.19,1.08),(1.52,.085,.42),paint,.025,root)
+    cube('Pickup.Rear cab wall',(0,.19,.99),(1.52,.085,.22),paint,.025,root)
     mesh('Pickup.Rear cab glass',[(-.59,.239,1.10),(.59,.239,1.10),(.59,.17,1.47),(-.59,.17,1.47)],[(0,1,2,3)],glass,root)
     for x in [-.42,.42]:
         cube('Pickup.Seat',(x,-.32,.62),(.46,.49,.14),rubber,.05,root)
         cube('Pickup.Seatback',(x,-.01,.93),(.46,.14,.52),rubber,.06,root)
-    cube('Pickup.Dashboard',(0,-1.08,.96),(1.48,.22,.15),rubber,.03,root)
+        for off in [-.085,.085]:
+            rod('Pickup.Headrest post',(x+off,-.01,1.16),(x+off,-.01,1.25),.008,alloy,12,root)
+        cube('Pickup.Headrest',(x,-.01,1.29),(.29,.14,.20),rubber,.045,root)
+    cube('Pickup.Dashboard',(0,-1.06,.96),(1.44,.20,.15),rubber,.03,root)
+    steering=_queue_steering('Pickup',root,(.42,-.79,1.08))
+    rod('Pickup.Steering column',(.42,-1.035,.96),(.42,-.79,1.08),.032,rubber,20,root)
+    cube('Pickup.Instrument hood',(.42,-.992,1.025),(.37,.15,.115),rubber,.035,root)
+    _queue_seat_anchors('Pickup',root,.42,-.32,.69,-.08,.99)
+    _queue_window_anchors('Pickup',root,{
+        'sill':(.78,-.34,.94),'front':(.78,-1.17,.94),
+        'rear':(.78,.14,.94),'top':(.68,-.34,1.49)})
     cube('Pickup.Bed floor',(0,1.25,.57),(1.55,1.91,.14),rubber,.015,root)
     for x in [-.81,.81]:
         cube('Pickup.Bed side',(x,1.22,.86),(.12,1.96,.47),paint,.045,root)
@@ -344,9 +412,47 @@ def _pickup():
     return root
 
 
+def _skyline_cabin(root):
+    # The source GLB has only an exterior shell: no seat, dash or wheel mesh.
+    # F246 shows the rim/hub, dashboard and dark bolstered seat prominently.
+    trim=material('Skyline.Cabin charcoal',(.024,.025,.028),.72)
+    black=material('Skyline.Cabin black',(.012,.013,.015),.57)
+    textile=material('Skyline.Seat centers',(.033,.035,.039),.89)
+    cube('Skyline.Cabin floor',(0,.05,.29),(1.32,1.70,.08),black,.015,root)
+    cube('Skyline.Dashboard',(0,-.75,.855),(1.28,.34,.16),trim,.035,root)
+    cube('Skyline.Dashboard fascia',(0,-.555,.80),(1.24,.06,.17),black,.018,root)
+    cube('Skyline.Instrument hood',(-.34,-.584,.925),(.42,.20,.115),black,.035,root)
+    for x in [-.52,.18,.49]:
+        cube('Skyline.Dashboard vent',(x,-.515,.849),(.15,.025,.052),black,.006,root)
+        for z in [.834,.847,.860]:
+            cube('Skyline.Dashboard vent slat',(x,-.496,z),(.13,.008,.003),trim,0,root)
+    cube('Skyline.Center console',(.04,-.46,.625),(.25,.20,.35),black,.025,root)
+    cube('Skyline.Console radio',(.04,-.348,.70),(.19,.012,.055),trim,.004,root)
+    for x in [-.34,.34]:
+        cube('Skyline.Seat cushion',(x,.22,.48),(.47,.50,.14),black,.055,root)
+        cube('Skyline.Seat cushion insert',(x,.20,.555),(.29,.40,.018),textile,.009,root)
+        for side in [-1,1]:
+            cube('Skyline.Seat base bolster',(x+side*.19,.22,.55),(.085,.46,.085),black,.035,root)
+        back=cube('Skyline.Seatback',(x,.54,.84),(.47,.15,.57),black,.055,root)
+        back.rotation_euler.x=math.radians(8.)
+        face=cube('Skyline.Seatback insert',(x,.451,.85),(.29,.02,.46),textile,.012,root)
+        face.rotation_euler.x=math.radians(8.)
+        for side in [-1,1]:
+            bolster=cube('Skyline.Seat side bolster',(x+side*.195,.44,.84),(.085,.11,.53),black,.035,root)
+            bolster.rotation_euler.x=math.radians(8.)
+        cube('Skyline.Headrest',(x,.565,1.205),(.29,.15,.20),black,.04,root)
+    _queue_steering('Skyline',root,(-.34,-.355,.94),.182)
+    rod('Skyline.Steering column',(-.34,-.60,.84),(-.34,-.355,.94),.03,black,20,root)
+    _queue_seat_anchors('Skyline',root,-.34,.22,.565,.44,.84)
+    _queue_window_anchors('Skyline',root,{
+        'sill':(-.704,-.08,.925),'front':(-.706,-.595,.925),
+        'rear':(-.704,.435,.925),'top':(-.508,.04,1.275)})
+
+
 def _skyline(asset_dir):
     root=empty('Pink Skyline.R34')
     root['source_asset']='lexyc_r34'
+    root['forward']='-Y';root['driver_side']='-X'
     objects=_import_flat(asset_dir/'nissan-skyline-r34.decoded.glb',root)
     # Original front bumper/plate is -Y. World bounds recorded from verified GLB.
     for ob in objects:
@@ -384,6 +490,7 @@ def _skyline(asset_dir):
             mesh('Skyline.Hood louver recess',pts,[(0,1,2,3)],vent,root)
             a,b=pts[2],pts[3]
             line('Skyline.Hood louver lip',[(a[0],a[1],a[2]+.004),(b[0],b[1],b[2]+.004)],.006,pink,root)
+    _skyline_cabin(root)
     return root
 
 
@@ -430,4 +537,5 @@ def build_vehicles(asset_dir):
         # Small native silhouette variations among repeated queue models.
         o.scale=(1.+((j%3)-1)*.035,1.+((j%4)-1)*.045,1.+((j%3)-1)*.055)
         traffic.append(o)
-    return {'hero':hero,'hero_wheels':wheels,'pickup':pickup,'skyline':skyline,'traffic':traffic}
+    return {'hero':hero,'hero_wheels':wheels,'pickup':pickup,'skyline':skyline,'traffic':traffic,
+            'pickup_cabin':_queue_cabin_api(pickup),'skyline_cabin':_queue_cabin_api(skyline)}

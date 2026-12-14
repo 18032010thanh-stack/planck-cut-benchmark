@@ -25,6 +25,8 @@ def native_state(ctx):
     may contribute shadows, reflections or indirect light.
     """
     scene, camera, cars, controls = (ctx[k] for k in ('scene','camera','cars','cabin'))
+    if scene.get('actor_free') is not True:
+        raise ValueError('This reuse signature covers the actor-free environment only')
     if getattr(scene.render, 'use_motion_blur', False):
         raise ValueError('Motion blur requires shutter-interval state, not point-frame equivalence')
     if getattr(scene.cycles, 'use_animated_seed', False):

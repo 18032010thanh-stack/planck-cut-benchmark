@@ -1,10 +1,10 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e02-visible-defect-repair",
+  "id": "uphill-e03-camera-cabin-garage-repair",
   "authorized": true,
   "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
   "stage": "canary",
-  "parallel": 6,
+  "parallel": 8,
   "samples": 32,
   "retain_native": true,
   "jobs": [
@@ -14,21 +14,20 @@
         1,
         66
       ],
-      "runner": "ubuntu-22.04"
+      "runner": "ubuntu-24.04"
     },
     {
       "id": "gear-closeup",
       "frames": [
         40
       ],
-      "runner": "ubuntu-22.04"
+      "runner": "ubuntu-24.04"
     },
     {
       "id": "rear-street",
       "frames": [
         80
       ],
-      "archive_scene": true,
       "runner": "ubuntu-22.04"
     },
     {
@@ -36,7 +35,7 @@
       "frames": [
         129
       ],
-      "runner": "ubuntu-24.04"
+      "runner": "ubuntu-22.04"
     },
     {
       "id": "traffic-overhead",
@@ -51,28 +50,43 @@
         280
       ],
       "runner": "ubuntu-24.04"
+    },
+    {
+      "id": "pickup-cabin",
+      "frames": [
+        214,
+        428
+      ],
+      "runner": "ubuntu-24.04"
+    },
+    {
+      "id": "skyline-cabin",
+      "frames": [
+        246
+      ],
+      "runner": "ubuntu-24.04"
     }
   ],
   "review_gate": "Actual native images must be inspected against the reference before a 454-frame production batch.",
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
   "supersedes": {
-    "run_id": 49237066968,
+    "run_id": 49241650661,
     "completed_frames": [
       80,
       129,
+      240,
       280
     ],
-    "reason": "Three actual exterior canaries exposed shared lighting/roof and framing defects. Replace the still-unassigned old interior/overhead jobs with corrected source."
+    "reason": "Four E02 exterior images reviewed. Correct actual camera roof occlusion, excessive lateral view, foreground lamp, garage layering and confirmed cabin geometry; unassigned interior jobs are superseded with corrected source."
   },
   "changes": [
-    "Separate diffuse illumination from visible sky; lighten weathered street surfaces",
-    "Fit cabin fixtures under original curved roof; remove protruding duplicate headliner",
-    "Enlarge and raise the rear queue in camera composition",
-    "Bounded city junction and vehicle refinements from actual render",
-    "Move the gear closeup camera 25 cm ahead of the blocking passenger backrest",
-    "Keep the following queue behind the moving hero before the stop",
-    "Lower and move closer the rear-quarter camera from actual F80",
-    "Restore the curb-shot stone lamp foot",
-    "Lift the driver-front camera out of the dashboard; include F66 in canary output"
+    "F80 camera fits both vehicle landmarks and the uphill street junction",
+    "F240 camera removes foreground roof occlusion while keeping the traffic queue large",
+    "F129 replaces the continuous tall garage facade with low repair frontage and a setback brick apartment",
+    "Reduce the observed oversize curb lamp foot and narrow its pole",
+    "Darken asphalt from actual E02 and source road samples without globally changing illumination",
+    "Fit hero dashboard and instrument cowl within the windshield",
+    "Add source-visible pickup and R34 native cabin controls with vehicle-local contact anchors",
+    "Restore hero rear plate height, badge and model lettering"
   ]
 }
