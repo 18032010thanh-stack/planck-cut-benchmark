@@ -14,7 +14,7 @@ def main():
     repo = os.environ['GITHUB_REPOSITORY']
     assert request['repository'] == repo == '18032010thanh-stack/planck-cut-benchmark'
     assert request['branch'] == 'pip-dream-house-master-20261214'
-    assert request['workflow_id'] == 452744139
+    assert request['workflow_id'] == 453823756
     targets = request['runs']
     assert 1 <= len(targets) <= 4
     assert len({t['id'] for t in targets}) == len(targets)

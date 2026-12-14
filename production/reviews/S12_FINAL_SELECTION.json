@@ -4,7 +4,7 @@
   "frames": 599,
   "retained_output_frames": 570,
   "replaced_s12_positions": 29,
-  "request_sha256": "a9d93dbbf85f2d7e17e20910aca1352d15f71cb79ed56eff8bd2e1a79a93bcbc",
+  "request_sha256": "58b3e3a2dd54b9bc506ea5093c234bb7e6826491bc68b524e4e6c4b0503dab0c",
   "actual_canary_observations": {
     "schema": "dream.scoped-canary-observations/v1",
     "status": "FOUR_ACTUALLY_REVIEWED_F312_FAILED_REQUIRES_REPAIR",
@@ -162,5 +162,12 @@
       "file_sha256": "3027f60dd921926a838794646442af1413a07c989788c2c81187baf891d91498",
       "canonical_sha256": "5ebf58ac3e55555becd488cc18133034af4bae2a0498c4780b0dfbf1906a9f30"
     }
-  ]
+  ],
+  "superseded_finish_request_sha256": "a9d93dbbf85f2d7e17e20910aca1352d15f71cb79ed56eff8bd2e1a79a93bcbc",
+  "finish_dependency_repair": {
+    "superseded_run": 49330511785,
+    "error": "FileNotFoundError: ffmpeg",
+    "native_frame_bindings_unchanged": true,
+    "change": "Install FFmpeg package and verify both ffmpeg and ffprobe before rendering/encoding and join."
+  }
 }
