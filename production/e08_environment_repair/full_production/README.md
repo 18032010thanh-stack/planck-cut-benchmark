@@ -81,3 +81,7 @@ Use the same-run assembler's four outputs together: `ENVIRONMENT_CANDIDATE.json`
 Run the existing freezer with `--prepare-review` to create a hash-bound pending review from those actual outputs. Watch the full 454-frame film and record the actual review. Only a completed PASS with `whole_film_viewed:true`, range `[1,454]`, actor-free confirmation, no blocking defects, reviewer/time/notes, and exact source/video/scene/timeline pins allows `--review ... --output .../ENVIRONMENT_MASTER.zip` to freeze. This preparation never writes a PASS or freezes the environment.
 
 Raw native images remain in the worker artifacts for later finishing-only corrections. They are not added to the user-facing final source ZIP. Actor integration remains after the environment freeze.
+
+## Active run choice
+
+The root selected `--runner mixed-standard` for the next full render. It uses the same standard Ubuntu22.04/24.04/26.04 pools already exercised successfully by E06, round-robin across20workers. All workers remain free standard Linux runners; the source/audit pins and actual alias checks are unchanged. Cross-OS byte-identical pixels or system NotoCJK glyph files are not claimed. Each alias group remains within one worker.

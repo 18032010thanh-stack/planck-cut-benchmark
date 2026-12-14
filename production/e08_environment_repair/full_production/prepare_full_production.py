@@ -123,7 +123,8 @@ def prepare(args):
         require(digest(data) == expected and (repo/name).read_bytes() == data,
                 'Audited source is not the committed checkout bytes: '+name)
         sources[name] = data
-    jobs = [dict(id=f'environment-{i+1:02d}', frames=[], runner=args.runner,
+    runners = ['ubuntu-22.04','ubuntu-24.04','ubuntu-26.04'] if args.runner == 'mixed-standard' else [args.runner]
+    jobs = [dict(id=f'environment-{i+1:02d}', frames=[], runner=runners[i % len(runners)],
                  archive_scene=False) for i in range(WORKERS)]
     for index, members in enumerate(groups.values()):
         jobs[index % WORKERS]['frames'].extend(members)
@@ -147,8 +148,11 @@ def prepare(args):
     runtime_guard(repo, request, audit_bytes, sources)
     request_bytes = encoded(request)
     template = Path(args.template).read_text()
+    require(template.count('__RUNNER__') == WORKERS, 'Require one runner token per worker')
+    for job in jobs:
+        template = template.replace('__RUNNER__', job['runner'], 1)
     replacements = dict(__REQUEST_SHA__=digest(request_bytes),
-        __AUDITED_COMMIT__=args.audited_commit, __MANIFEST_SHA__=digest(audit_bytes), __RUNNER__=args.runner)
+        __AUDITED_COMMIT__=args.audited_commit, __MANIFEST_SHA__=digest(audit_bytes))
     for token, value in replacements.items():
         require(token in template, 'Missing workflow template token: '+token)
         template = template.replace(token, value)
@@ -224,7 +228,7 @@ def main():
     prep = commands.add_parser('prepare')
     for name in ('repo','audit','audited-commit','request-id','output'):
         prep.add_argument('--'+name, required=True)
-    prep.add_argument('--runner', choices=['ubuntu-22.04','ubuntu-24.04','ubuntu-26.04'], default='ubuntu-24.04')
+    prep.add_argument('--runner', choices=['ubuntu-22.04','ubuntu-24.04','ubuntu-26.04','mixed-standard'], default='ubuntu-24.04')
     prep.add_argument('--template', default=str(Path(__file__).with_name('uphill-environment.yml.template')))
     binding = commands.add_parser('bind')
     for name in ('repo','source-commit','output'):

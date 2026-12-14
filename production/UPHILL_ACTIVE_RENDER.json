@@ -1,40 +1,50 @@
 {
   "schema": "uphill.active-render/v1",
-  "status": "GLASS_CANARIES_RENDERING_AND_SMOKE_CANARY_PREPARED",
+  "status": "FULL454_DISPATCH_REQUEST_PREPARED_AFTER_ACTUAL_CANARIES",
   "authorized": true,
   "branch": "pip-uphill-environment-20261214",
-  "shader_source_commit": "7420fbae2d0694bbd25fe384694b56e1364cdb51",
-  "canary_request": "uphill/correction_request.json",
-  "canary_request_sha256": "a6fe89f8d5f732a59a03775ea91b0708fdab6c3b926182fa27890c12006dd87d",
-  "canary_frames": [
-    1,
-    60,
-    66,
-    167,
-    246,
-    375
+  "audited_source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
+  "request_path": "uphill/request.json",
+  "request_sha256": "06e653d558863c5e7f7128e8962a9e503af329031fbd76bfad72f94d97ebfc92",
+  "manifest_sha256": "61d773b745f9a1913d8ec460b1e93aa9fa7ae129b89b2a291e55b77d2d6698f1",
+  "native_renders": 219,
+  "output_frames": 454,
+  "workers": 20,
+  "standard_runners": [
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "ubuntu-26.04"
   ],
-  "superseded_runs": [
+  "archive_worker": "environment-20",
+  "glass_canary": {
+    "source_commit": "890322d0e31d3038d3433b0e8b0b3c31ca959ddb",
+    "run_id": 49274066351,
+    "review_path": "production/e08_environment_repair/GLASS_CANARY_REVIEW.json",
+    "review_sha256": "0e13ab3bf112f28bc5a6a1e52ea901c7ce581ed9bf1a87c79307bdba6697704c",
+    "actual_frames": [
+      1,
+      60,
+      66,
+      167,
+      246,
+      375
+    ],
+    "status": "PASS_FOR_SCOPED_GLASS_AND_CAMERA_REPAIRS"
+  },
+  "smoke_canary": {
+    "source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
+    "run_id": 49275217199,
+    "artifact_id": 16745417217,
+    "review_path": "production/e08_environment_repair/SMOKE_CANARY_REVIEW.json",
+    "actual_frame": 402,
+    "status": "PASS_FOR_OBSERVED_SMOKE_OCCLUSION_REPAIR"
+  },
+  "superseded_runs_cancelled": [
     49259545758,
     49269992389
   ],
-  "cancellation_run": 49273448140,
-  "reason": "Confirmed shared zero-thickness windshield backface total-reflection defect. Old two-source camera proof remains historical and is not valid for the new global material correction.",
-  "next": "Review6glass/cabinimages and1smokeimage, measure exactfinalnative equivalence, dispatchone-source454film, actualwholefilmreview/fix, thenfreeze.",
+  "next": "Obtain actual full dispatch/run IDs; same-run assembly; actual full-duration film review and concrete repairs; freeze independent environment; then Dream completion and bounded Master, then Uphill actors.",
   "environment_frozen": false,
   "dream_completed": false,
-  "uphill_actors_integrated": false,
-  "glass_canary_run": 49274066351,
-  "glass_canary_source_commit": "890322d0e31d3038d3433b0e8b0b3c31ca959ddb",
-  "glass_canary_frames": [
-    1,
-    60,
-    66,
-    167,
-    246,
-    375
-  ],
-  "smoke_canary_request_sha256": "e0e32eaf97cc1ffd1f88a232a3042c1d1465a291d025b8a8894a5cd72c1d94dc",
-  "smoke_canary_frame": 402,
-  "cancellation_status": "Both superseded full/camera runs observed cancelled"
+  "uphill_actors_integrated": false
 }

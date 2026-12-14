@@ -1,0 +1,170 @@
+{
+  "status": "PREPARED_NOT_DISPATCHED_NOT_VISUALLY_APPROVED",
+  "audited_source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
+  "counts": {
+    "output_frames": 454,
+    "native_renders": 219,
+    "avoided_renders": 235,
+    "native_render_reduction_percent": 51.76211453744494,
+    "native_render_work_ratio": 0.48237885462555063,
+    "multi_frame_groups": 12,
+    "singleton_groups": 207
+  },
+  "request_sha256": "06e653d558863c5e7f7128e8962a9e503af329031fbd76bfad72f94d97ebfc92",
+  "manifest_sha256": "61d773b745f9a1913d8ec460b1e93aa9fa7ae129b89b2a291e55b77d2d6698f1",
+  "workflow_sha256": "933da78e3ff9baed8bfc9434b79e27e0982a8c1b5fff4d43114cc52ba3a6d48d",
+  "archive_worker": "environment-20",
+  "workers": [
+    {
+      "id": "environment-01",
+      "runner": "ubuntu-22.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-02",
+      "runner": "ubuntu-24.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-03",
+      "runner": "ubuntu-26.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-04",
+      "runner": "ubuntu-22.04",
+      "output_frames": 30,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-05",
+      "runner": "ubuntu-24.04",
+      "output_frames": 33,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-06",
+      "runner": "ubuntu-26.04",
+      "output_frames": 37,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-07",
+      "runner": "ubuntu-22.04",
+      "output_frames": 30,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-08",
+      "runner": "ubuntu-24.04",
+      "output_frames": 28,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-09",
+      "runner": "ubuntu-26.04",
+      "output_frames": 24,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-10",
+      "runner": "ubuntu-22.04",
+      "output_frames": 30,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-11",
+      "runner": "ubuntu-24.04",
+      "output_frames": 32,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-12",
+      "runner": "ubuntu-26.04",
+      "output_frames": 42,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-13",
+      "runner": "ubuntu-22.04",
+      "output_frames": 26,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-14",
+      "runner": "ubuntu-24.04",
+      "output_frames": 35,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-15",
+      "runner": "ubuntu-26.04",
+      "output_frames": 20,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-16",
+      "runner": "ubuntu-22.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-17",
+      "runner": "ubuntu-24.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-18",
+      "runner": "ubuntu-26.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-19",
+      "runner": "ubuntu-22.04",
+      "output_frames": 11,
+      "native_renders": 11,
+      "archive_scene": false
+    },
+    {
+      "id": "environment-20",
+      "runner": "ubuntu-24.04",
+      "output_frames": 10,
+      "native_renders": 10,
+      "archive_scene": true
+    }
+  ],
+  "checks": [
+    "Exact committed audit sources",
+    "Complete 454-frame group partition",
+    "Existing load_equivalence guard",
+    "git apply --check"
+  ],
+  "pending": [
+    "Actual canary review",
+    "Real dispatch commit/run binding",
+    "Actual whole-film review"
+  ]
+}

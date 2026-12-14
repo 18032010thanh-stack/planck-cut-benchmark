@@ -70,9 +70,9 @@ jobs:
             fonts
       - name: Validate the exact production request and audited source
         env:
-          EXPECTED_REQUEST_SHA256: 612b190d28de68ece8689a46b3c141fdc99dfbe3e05f27ec764ddc6e998bc04b
-          AUDITED_SOURCE_COMMIT: 48d25e63298728f274200f312f2d190d0bac1700
-          EXPECTED_EQUIVALENCE_SHA256: 376be3184b5b1e00b68cf7c067bfacf59b9b5034323dbaa831f9296c88f3b97c
+          EXPECTED_REQUEST_SHA256: 06e653d558863c5e7f7128e8962a9e503af329031fbd76bfad72f94d97ebfc92
+          AUDITED_SOURCE_COMMIT: 8ec2080ab7415f9b29502a685b638d815abfc0e0
+          EXPECTED_EQUIVALENCE_SHA256: 61d773b745f9a1913d8ec460b1e93aa9fa7ae129b89b2a291e55b77d2d6698f1
         run: |
           python3 uphill/plan.py
           python3 - <<'PY'
@@ -89,6 +89,7 @@ jobs:
           assert request['parallel'] == len(request['jobs']) == 20
           assert {j['id'] for j in request['jobs']} == {f'environment-{i:02d}' for i in range(1,21)}
           assert all(j['runner'] in {'ubuntu-22.04','ubuntu-24.04','ubuntu-26.04'} for j in request['jobs'])
+          assert request['retain_native'] is True
           assert sum(bool(j.get('archive_scene')) for j in request['jobs']) == 1
           print(json.dumps({'manifest_sha256':equivalence['manifest_sha256'],
                             'native_renders':len(set(equivalence['mapping'].values())),

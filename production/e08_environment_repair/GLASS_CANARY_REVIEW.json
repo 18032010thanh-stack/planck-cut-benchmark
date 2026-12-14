@@ -1,0 +1,84 @@
+{
+  "schema": "uphill.canary-review/v1",
+  "reviewer": "Pip",
+  "reviewed_at_utc": "2026-12-14T11:31:30Z",
+  "source_commit": "890322d0e31d3038d3433b0e8b0b3c31ca959ddb",
+  "run_id": 49274066351,
+  "request_sha256": "a6fe89f8d5f732a59a03775ea91b0708fdab6c3b926182fa27890c12006dd87d",
+  "status": "PASS_FOR_SCOPED_GLASS_AND_CAMERA_REPAIRS",
+  "frames": [
+    {
+      "frame": 1,
+      "sha256": "5c1f327d9ccd31a09256ced4f4f334e9439f5e76592f06fa61f28001b78fd9ba",
+      "native_sha256": "12da6b445e6eaf5d28c21a02286087202850b205a515bc4868c40d4a1b65c9d2",
+      "job": "glass-001",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "The formerly opaque reflected cabin in the upper windshield has become transparent sky/street with residual grazing reflection. Opening seat/wheel/gear composition retained.",
+      "artifact_id": 16744302789,
+      "artifact_name": "uphill-correction-49274066351-glass-001-1",
+      "artifact_zip_sha256": "88ea215453d1c646cd3abd8bb66c2e6acb7600c9a870572b70e77dadca170066"
+    },
+    {
+      "frame": 60,
+      "sha256": "44de37edc6b386c511bbc2cba865ff401a4a8bfee5efc1ee0fd606ce29cebd7b",
+      "native_sha256": "fa0ed47e933437ba75e3dd64b68a1c293482650b1b6288079cd8105d867a7a78",
+      "job": "glass-060",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "Forward road/junction is visible through the windshield; no inverted dashboard or wheel duplicate. Larger windshield/wheel and separated seat backs restore the observed view.",
+      "artifact_id": 16744187277,
+      "artifact_name": "uphill-correction-49274066351-glass-060-1",
+      "artifact_zip_sha256": "f2c48797efbcdb1095ef6e52d70cd5f4cd46c12545dc30ceaa90196707984a72"
+    },
+    {
+      "frame": 66,
+      "sha256": "754259fe5811d3d9f044d0a00ad5217bd978606f90012acc81cd7dc6c750b644",
+      "native_sha256": "465667123f40dcac17fed40dd8c5773c2c435785636140053538bff19477759e",
+      "job": "glass-066",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "The front seat and surroundings are visible with open upper sky. Actual roof and near wheel occlusion remain consistent native geometry; no upside-down glass image.",
+      "artifact_id": 16743548708,
+      "artifact_name": "uphill-correction-49274066351-glass-066-1",
+      "artifact_zip_sha256": "af81f1a6deba7690517acb41369cf39c24dd34b89e71688acd51c4bacfb6bab6"
+    },
+    {
+      "frame": 167,
+      "sha256": "cac1aaa4530419ce737f67753b543ecae3d9f3f00be63aa88f57560bab801d9c",
+      "native_sha256": "81fc4b50d9231b3b8b8ddef4b3fae134589b733d019dcfa720a4727332b2940a",
+      "job": "glass-167",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "Open uphill junction restored. Wheel is large and cropped lower-right; diagonal driver pillar/mirror visible. Fatal inverted interior reflection removed.",
+      "artifact_id": 16744678608,
+      "artifact_name": "uphill-correction-49274066351-glass-167-1",
+      "artifact_zip_sha256": "2708a3073c5b436abf4586933a69316b05943bdade1b703fc3462dcc7423baaf"
+    },
+    {
+      "frame": 246,
+      "sha256": "42934203091b400fd0aa6e887a5f01ad91e3c4515d3ab9aed38f0ed2c5839f72",
+      "native_sha256": "9caf0f2b0ce91b8034be45872dcb7afac1f88dd181d502578f5b76687c08bb36",
+      "job": "glass-246",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "Single clear driver seat and wheel view; no displaced opaque duplicate over the future head position. Roof/mirror framing remains the documented native approximation.",
+      "artifact_id": 16745120515,
+      "artifact_name": "uphill-correction-49274066351-glass-246-1",
+      "artifact_zip_sha256": "c2386c1577ab7907c8bd11bd03435fb37adab4ee8a57e3825a7bc52b0f06aefc"
+    },
+    {
+      "frame": 375,
+      "sha256": "19e2ed2b513b3ef7a3888dfbdd05bdfcc7c33a256e32cdee829150e2f4bf4aed",
+      "native_sha256": "282525bef44639f0699d77c593a0811794d812974f2a4d866fcfa408eae1ba87",
+      "job": "glass-375",
+      "visual_result": "OBSERVED_DEFECT_RESOLVED",
+      "finding": "Large upper-left wheel and clear lower footwell restored. Gear enters the cropped lower-right rather than dominating the center. No mirrored dashboard in windshield.",
+      "artifact_id": 16744796606,
+      "artifact_name": "uphill-correction-49274066351-glass-375-1",
+      "artifact_zip_sha256": "1af8f016cb93c74fca2c28575013ab7d0d6185f94a8fa5c69e4e90629db14c79"
+    }
+  ],
+  "scope": "Actual six native finished PNGs inspected once; source/ZIP/PNG provenance verified. Actor-free still candidates, not a full-film or actor review.",
+  "blocking_findings": [],
+  "limits": [
+    "Scene/asset and camera-fit approximations documented in the source evidence remain; no pixel-identical reference claim.",
+    "No audio audition or motion approval from these stills.",
+    "Launch smoke has its own pending actualF402 check before full production."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e06-environment-production-454",
+  "id": "uphill-e08-environment-production-454",
   "authorized": true,
   "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
   "stage": "production",
@@ -9,10 +9,11 @@
   "retain_native": true,
   "native_equivalence_manifest": "uphill/native_equivalence_manifest.json",
   "native_equivalence_basis": {
-    "source_commit": "48d25e63298728f274200f312f2d190d0bac1700",
-    "native_renders": 218,
+    "source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
+    "source_tree": "61c06e686ad3225c881e737e07223dc86986b851",
+    "native_renders": 219,
     "output_frames": 454,
-    "visual_status": "PENDING_WHOLE_FILM_REVIEW"
+    "visual_status": "NOT_REVIEWED"
   },
   "jobs": [
     {
@@ -26,12 +27,12 @@
         101,
         121,
         376,
-        397,
-        417,
-        437
+        396,
+        416,
+        436
       ],
       "runner": "ubuntu-22.04",
-      "archive_scene": true
+      "archive_scene": false
     },
     {
       "id": "environment-02",
@@ -44,9 +45,9 @@
         102,
         122,
         377,
-        398,
-        418,
-        438
+        397,
+        417,
+        437
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -62,9 +63,9 @@
         103,
         123,
         378,
-        399,
-        419,
-        439
+        398,
+        418,
+        438
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -99,9 +100,9 @@
         142,
         143,
         379,
-        400,
-        420,
-        440
+        399,
+        419,
+        439
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -139,9 +140,9 @@
         165,
         166,
         380,
-        401,
-        421,
-        441
+        400,
+        420,
+        440
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -183,9 +184,9 @@
         192,
         193,
         381,
-        402,
-        422,
-        442
+        401,
+        421,
+        441
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -220,9 +221,9 @@
         212,
         213,
         382,
-        403,
-        423,
-        443
+        402,
+        422,
+        442
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -255,9 +256,9 @@
         230,
         231,
         383,
-        404,
-        424,
-        444
+        403,
+        423,
+        443
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -286,9 +287,9 @@
         244,
         245,
         384,
-        405,
-        425,
-        445
+        404,
+        424,
+        444
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -323,9 +324,9 @@
         264,
         265,
         385,
-        406,
-        426,
-        446
+        405,
+        425,
+        445
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -362,9 +363,9 @@
         286,
         287,
         386,
-        407,
-        427,
-        447
+        406,
+        426,
+        446
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -411,9 +412,9 @@
         318,
         319,
         387,
-        408,
-        428,
-        448
+        407,
+        427,
+        447
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -444,9 +445,9 @@
         334,
         335,
         388,
-        409,
-        429,
-        449
+        408,
+        428,
+        448
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -486,10 +487,9 @@
         359,
         360,
         389,
-        390,
-        410,
-        430,
-        450
+        409,
+        429,
+        449
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -513,10 +513,10 @@
         368,
         369,
         370,
-        391,
-        411,
-        431,
-        451
+        390,
+        410,
+        430,
+        450
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -531,10 +531,10 @@
         96,
         116,
         371,
-        392,
-        412,
-        432,
-        452
+        391,
+        411,
+        431,
+        451
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -549,10 +549,10 @@
         97,
         117,
         372,
-        393,
-        413,
-        433,
-        453
+        392,
+        412,
+        432,
+        452
       ],
       "runner": "ubuntu-24.04",
       "archive_scene": false
@@ -567,10 +567,10 @@
         98,
         118,
         373,
-        394,
-        414,
-        434,
-        454
+        393,
+        413,
+        433,
+        453
       ],
       "runner": "ubuntu-26.04",
       "archive_scene": false
@@ -585,9 +585,10 @@
         99,
         119,
         374,
-        395,
-        415,
-        435
+        394,
+        414,
+        434,
+        454
       ],
       "runner": "ubuntu-22.04",
       "archive_scene": false
@@ -602,14 +603,19 @@
         100,
         120,
         375,
-        396,
-        416,
-        436
+        395,
+        415,
+        435
       ],
       "runner": "ubuntu-24.04",
-      "archive_scene": false
+      "archive_scene": true
     }
   ],
-  "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "review_gate": "Full-film review candidate under the authorized one-review policy. E05/E06 canaries remain useful evidence as they finish. Review all 454 output frames as a film and resolve observed defects before ENVIRONMENT_MASTER freeze; U08 hero perspective remains a documented source mismatch."
+  "audio_artifact": {
+    "id": 16727563315,
+    "zip_sha256": "134777f0379a3f87436340469090cc579a4f1e508a9f29d5a85d244663222263",
+    "mix_sha256": "f175601761d181c6555d79a7ae739d6163926a0c0adadad7b1faa678baf4883c"
+  },
+  "review_gate": "Actual corrected-source canaries must be reviewed before dispatch. Full-film review is required before environment freeze.",
+  "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8"
 }

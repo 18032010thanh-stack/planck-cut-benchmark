@@ -88,7 +88,7 @@ jobs:
           assert manifest['source_commit'] == os.environ['AUDITED_SOURCE_COMMIT']
           assert request['parallel'] == len(request['jobs']) == 20
           assert {j['id'] for j in request['jobs']} == {f'environment-{i:02d}' for i in range(1,21)}
-          assert all(j['runner'] == '__RUNNER__' for j in request['jobs'])
+          assert all(j['runner'] in {'ubuntu-22.04','ubuntu-24.04','ubuntu-26.04'} for j in request['jobs'])
           assert request['retain_native'] is True
           assert sum(bool(j.get('archive_scene')) for j in request['jobs']) == 1
           print(json.dumps({'manifest_sha256':equivalence['manifest_sha256'],
