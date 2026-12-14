@@ -117,6 +117,8 @@ def source_dependencies(scene_id):
         files.append('stage/shutter.py')
     if int(scene_id[1:]) >= 14:
         files.append('stage/pair.py')
+    if scene_id == 'S15':
+        files.append('stage/s15_views.py')
     # Runtime dependency closure only. Review evidence is not a drawing input.
     if scene_id in ('S11', 'S12', 'S13'):
         files.extend(['motion_master/action_templates.py', 'motion_master/solve.py',

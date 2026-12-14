@@ -104,12 +104,29 @@ def stage(sc,k,start,end,skip=()):
   if fr in skip:continue
   sc.frame_set(fr);bpy.context.view_layer.update();m.camera(sc)
   ink.viseme=syllable(fr)
+  if shot==13 and 339<=fr<=340:
+   # The source exposes the newly covered near ceiling and no visible actor.
+   # Do not invent a hanging cel on the distant beam during this hidden move.
+   # Hidden anatomy/contact is deliberately unspecified, not certified by a
+   # fabricated world pose. The surrounding338 kneel/341 seated cels stay exact.
+   notes.append(dict(frame=fr,action='occluded transition above the beams',
+                     scene=sc.name,camera=sc.camera.name,cam_xyz=list(m.eye),
+                     target='actor.not_visible',support='NOT_OBSERVED',force=[0,0,0],
+                     contact=[],depth=[],joints={},
+                     reference_exposure={'id':'DH.EXP.0339-0340',
+                      'hold':[[339,340]],'visibility':'NO_VISIBLE_ACTOR_IN_SOURCE',
+                      'source_sha256':'edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4'},
+                     hidden_motion='UNSPECIFIED_NO_ANATOMY_OR_CONTACT_APPROVAL'))
+   continue
   if fr<200:first(fr)
   elif fr<=366:
    from warehouse import work
    work(fr,notes)
   elif 446<=fr<=475:
    from shutter import act
+   act(fr,notes)
+  elif 414<=fr<=432:
+   from s15_views import act
    act(fr,notes)
   else:
    from pair import act

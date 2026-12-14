@@ -1,0 +1,438 @@
+{
+  "status": "SOURCE_VECTOR_AND_DISPATCH_PASS_NATIVE_CANARIES_REQUIRED",
+  "S15": {
+    "status": "FROZEN_CANDIDATE_NATIVE_VECTOR_SCOPE_PASS; ACTUAL_GITHUB_QA_PENDING",
+    "file": "stage/s15_views.py",
+    "sha256": "5fd5b41e4d716675f2fe96a816118bfb23290e81725b3efb96a39e3c39cd28d2",
+    "dispatch": "In stage/build.py stage(): add elif 414 <= fr <= 432: from s15_views import act; act(fr, notes), before the general pair.act branch. Do not modify pair.py.",
+    "receipt_dependency": "In production/render.py source_dependencies for S15, add stage/s15_views.py using the normal file_hash(ROOT / path). Keep the three existing S15 environment helpers in the closure.",
+    "api": "s15_views.act(f, notes)",
+    "source_frames": [
+      414,
+      432
+    ],
+    "source_reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "actual_baseline_run": 49198915482,
+    "actual_baseline_frames": [
+      414,
+      432
+    ],
+    "required_native_canaries": [
+      414,
+      423,
+      432
+    ],
+    "unchanged_sources": {
+      "stage/pair.py": "bfe2383bce06b572dccc221eeb8a300432ca864c43cf427e2794d60790dcc7ab",
+      "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+      "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+      "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+      "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+      "production/environment_s15_camera.py": "f9a56b7ec6951e7920b65407ddc4131b511adeef71066982152b9c61526193a0",
+      "production/environment_s15_visibility.py": "e11e5187a887272d35ec27630a14a5d10641f5f8fbde4161d827af41decf3029",
+      "production/environment_s15_context.py": "e13de1021a5ebb4d667eff09e2be88613c326c48de9e168ea35707661ac35e1f"
+    },
+    "proof_file": "S15_NATIVE_VECTOR_PREFLIGHT.json",
+    "proof_sha256": "45c6cabdab0a8211f0c34d00dc50d4f43c9c4582c9b0b266fe8ec8c7d30521dd",
+    "native_vector_drawings": 38,
+    "all_19_world_roots_soles_camera_and_raw_leg_paths_exact": true,
+    "held_exposure_checks": [
+      {
+        "frames": [
+          414,
+          415
+        ],
+        "role": "Guest",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          414,
+          415
+        ],
+        "role": "Host",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          416,
+          417
+        ],
+        "role": "Guest",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          416,
+          417
+        ],
+        "role": "Host",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          418,
+          425
+        ],
+        "role": "Guest",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          418,
+          425
+        ],
+        "role": "Host",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          426,
+          427
+        ],
+        "role": "Guest",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          426,
+          427
+        ],
+        "role": "Host",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          428,
+          432
+        ],
+        "role": "Guest",
+        "all_native_paths_identical": true
+      },
+      {
+        "frames": [
+          428,
+          432
+        ],
+        "role": "Host",
+        "all_native_paths_identical": true
+      }
+    ],
+    "crown_anchor_checks": [
+      {
+        "frame": 414,
+        "role": "Guest",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0025557293176916573
+      },
+      {
+        "frame": 414,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 415,
+        "role": "Guest",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0025557293176916573
+      },
+      {
+        "frame": 415,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 416,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 416,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 417,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 417,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 418,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 418,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 419,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 419,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 420,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 420,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 421,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 421,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 422,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 422,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 423,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 423,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 424,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 424,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 425,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 425,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 426,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 426,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 427,
+        "role": "Guest",
+        "retained_crown_exposure": 423,
+        "native_vector_y_error_px": 0.003159346121606177
+      },
+      {
+        "frame": 427,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 428,
+        "role": "Guest",
+        "retained_crown_exposure": 432,
+        "native_vector_y_error_px": -0.0001789629681070437
+      },
+      {
+        "frame": 428,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 429,
+        "role": "Guest",
+        "retained_crown_exposure": 432,
+        "native_vector_y_error_px": -0.0001789629681070437
+      },
+      {
+        "frame": 429,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 430,
+        "role": "Guest",
+        "retained_crown_exposure": 432,
+        "native_vector_y_error_px": -0.0001789629681070437
+      },
+      {
+        "frame": 430,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 431,
+        "role": "Guest",
+        "retained_crown_exposure": 432,
+        "native_vector_y_error_px": -0.0001789629681070437
+      },
+      {
+        "frame": 431,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      },
+      {
+        "frame": 432,
+        "role": "Guest",
+        "retained_crown_exposure": 432,
+        "native_vector_y_error_px": -0.0001789629681070437
+      },
+      {
+        "frame": 432,
+        "role": "Host",
+        "retained_crown_exposure": 414,
+        "native_vector_y_error_px": 0.0012746994318604266
+      }
+    ],
+    "largest_crown_vector_residual_px": 0.003159346121606177,
+    "fixed_projected_arm_length_error": 0.0,
+    "release_set": [],
+    "limits": [
+      "No actual new native image has been rendered or visually accepted.",
+      "Source416 changes to the held middle crown/face exposure earlier than old interpolation; static endpoints preserve the already aligned crown heights.",
+      "Original trouser/shoe drawing paths remain exact; no full-body silhouette approval is asserted.",
+      "Arm depth is anatomical projection inference; final character consists only of native2D drawing paths."
+    ]
+  },
+  "S13": {
+    "reference_frames": [
+      339,
+      340
+    ],
+    "reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+    "actual_failure_run": 49200200358,
+    "actual_artifact_id": 16712378151,
+    "failure": "Native rear-beam hanging actor is fully readable although source has no visible actor.",
+    "fix": "Explicit source-hidden exposure; no actor cel generated339340, hidden motion/contacts unspecified.338341 and environment unchanged.",
+    "proof_board_sha256": "978bc4ebdc67cffe63096bfc2bd905793c23cd55c5722f6e412f521489dc3652"
+  },
+  "dispatch_checks": [
+    {
+      "scene": "S13",
+      "frames": [
+        336,
+        366
+      ],
+      "owner": "warehouse",
+      "hidden_frames": [
+        339,
+        340
+      ],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S14",
+      "frames": [
+        367,
+        413
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S15",
+      "frames": [
+        414,
+        432
+      ],
+      "owner": "s15_views",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S16",
+      "frames": [
+        433,
+        445
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S17",
+      "frames": [
+        446,
+        475
+      ],
+      "owner": "shutter",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    },
+    {
+      "scene": "S19",
+      "frames": [
+        506,
+        531
+      ],
+      "owner": "pair",
+      "hidden_frames": [],
+      "status": "EXACT_DISPATCH"
+    }
+  ]
+}
