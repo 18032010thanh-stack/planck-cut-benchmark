@@ -94,8 +94,11 @@ checks.append('all623_ordinary_scene_routing_and_progress_identical_to_published
 for f in (141,143):
     for shot in (7,8):
         rejects(lambda f=f,shot=shot:new_builder(f,shot_override=shot))
-        result=new_builder(f,shot_override=shot,s07_uv_onset_diagnostic=True)
-        assert result['shot']==shot
+        if f == 141 and shot == 8:
+            rejects(lambda:new_builder(141,shot_override=8,s07_uv_onset_diagnostic=True))
+        else:
+            result=new_builder(f,shot_override=shot,s07_uv_onset_diagnostic=True)
+            assert result['shot']==shot
 for f in (139,140,142,144,146,148,150,152,534):
     rejects(lambda f=f:new_builder(f,s07_uv_onset_diagnostic=True))
 checks.append('early_overrides_require_explicit_six_frame_diagnostic_flag')
@@ -120,10 +123,10 @@ for stmt in snapshot_fn.body:
 snapshot_code=compile(ast.fix_missing_locations(ast.Module(body=snapshot_statements,type_ignores=[])),'<actual_snapshot_key>','exec')
 keys=[]
 for f in CANARY_FRAMES:
-    for shot in ('V01_S07','V01_S08'):
-        scope={'metadata':{},'metric_r17':False,'shot':shot,'frame':f,'request':request};exec(snapshot_code,scope);keys.append(scope['snapshot_key'])
-assert len(set(keys))==12 and all('__uv_onset_r18__f'in x for x in keys)
-checks.append('twelve_actual_frame_and_shot_snapshot_keys_unique')
+    for shot in recipe(f)['native_component_shots']:
+        scope={'metadata':{},'metric_r17':False,'single_r18':False,'shot':shot,'frame':f,'request':request};exec(snapshot_code,scope);keys.append(scope['snapshot_key'])
+assert len(set(keys))==11 and all('__uv_onset_r18__f'in x for x in keys)
+checks.append('eleven_actual_frame_and_shot_snapshot_keys_unique_zero141_omits_incoming')
 
 with tempfile.TemporaryDirectory()as tmp:
     p=Path(tmp)/'plan.json';p.write_text(json.dumps(plan))

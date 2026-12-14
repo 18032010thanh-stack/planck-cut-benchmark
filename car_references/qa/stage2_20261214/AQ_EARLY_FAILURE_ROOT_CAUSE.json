@@ -1,0 +1,66 @@
+{
+  "schema": "AQ_ACTUAL_NATIVE_ZERO_BEAUTY_FAILURE",
+  "run": 49362093654,
+  "commit": "a3bf44275b343781ff0db80690f7afe5c48f5459",
+  "source_verified_receipt_archives": [
+    {
+      "id": 16795932821,
+      "name": "car-receipts-49362093654-1-v01-002-000573-000576",
+      "sha256": "sha256:4f67d95240bb834d70ba6c1cc3184d6252038539179da89cef398a42b52abc47"
+    },
+    {
+      "id": 16794863791,
+      "name": "car-receipts-49362093654-1-v01-000-000534-000546",
+      "sha256": "sha256:dd1b9e176fed192682dbd8a4b4e62cf63a5c228883a379dfb8c69c2a5de96f04"
+    },
+    {
+      "id": 16794123963,
+      "name": "car-receipts-49362093654-1-v01-001-000558-000571",
+      "sha256": "sha256:81065b5616a274fd70ec1cb91a0c588f266baa927230b12bdad36bdac2f06d6f"
+    }
+  ],
+  "failures": [
+    {
+      "artifact_name": "car-receipts-49362093654-1-v01-000-000534-000546",
+      "frame": 534,
+      "expected_frames": [
+        534,
+        546
+      ],
+      "rendered_frames": 0,
+      "wall_seconds": 38.478,
+      "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 1098, in <module>\n    native = render_native_scene(scene, result, frame, png)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 659, in render_native_scene\n    apply_method_canary(scene, result, frame)\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/method_canary.py\", line 216, in apply_method_canary\n    drawing, receipt = build_candidate(scene, frame, pose_id,\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/native_candidate.py\", line 233, in build_candidate\n    calibrated_colors, palette_receipt = calibrate_palette(scene, {key: palette[key] for key in used_colors})\n                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_calibration_r02.py\", line 107, in calibrate_palette\n    colors,final_by_name,solver_trace=solve_palette(evaluate,target,linear)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/palette_inverse_solver_r03.py\", line 136, in solve_palette\n    if failures:raise PaletteConvergenceError(failures,trace)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ncar_references.characters.palette_inverse_solver_r03.PaletteConvergenceError: Native character palette failed display roundtrip: {'red_collar_shade': 1.6809338521400778, 'red_shade': 2.0}",
+      "log_sha256": "a3037d73094ba8b74a13d0b32b3a200bd788cb0acca3bdca403259e804423323",
+      "local_path": "/workspace/scratch/92a2104432fa/evidence/AQ/FAILURES/car-receipts-49362093654-1-v01-000-000534-000546/blender_tail.log"
+    },
+    {
+      "artifact_name": "car-receipts-49362093654-1-v01-001-000558-000571",
+      "frame": 558,
+      "expected_frames": [
+        558,
+        571
+      ],
+      "rendered_frames": 0,
+      "wall_seconds": 27.466,
+      "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 1098, in <module>\n    native = render_native_scene(scene, result, frame, png)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 659, in render_native_scene\n    apply_method_canary(scene, result, frame)\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/method_canary.py\", line 157, in apply_method_canary\n    raise ValueError(\"Method proof is restricted to source frames 116, 309, 534 and 622\")\nValueError: Method proof is restricted to source frames 116, 309, 534 and 622",
+      "log_sha256": "9f10393aa9500ec6aea08a8577453a4012b436a5fdd812572759d1b38ad6ec8d",
+      "local_path": "/workspace/scratch/92a2104432fa/evidence/AQ/FAILURES/car-receipts-49362093654-1-v01-001-000558-000571/blender_tail.log"
+    },
+    {
+      "artifact_name": "car-receipts-49362093654-1-v01-002-000573-000576",
+      "frame": 573,
+      "expected_frames": [
+        573,
+        576
+      ],
+      "rendered_frames": 0,
+      "wall_seconds": 48.487,
+      "traceback": "Traceback (most recent call last):\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 1098, in <module>\n    native = render_native_scene(scene, result, frame, png)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_output/receipts/blender_driver.py\", line 659, in render_native_scene\n    apply_method_canary(scene, result, frame)\n  File \"/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/characters/method_canary.py\", line 157, in apply_method_canary\n    raise ValueError(\"Method proof is restricted to source frames 116, 309, 534 and 622\")\nValueError: Method proof is restricted to source frames 116, 309, 534 and 622",
+      "log_sha256": "e85c96f76b93150fb6f14e2ac5201209de9ca4618ea6603e9c17ab0179115d39",
+      "local_path": "/workspace/scratch/92a2104432fa/evidence/AQ/FAILURES/car-receipts-49362093654-1-v01-002-000573-000576/blender_tail.log"
+    }
+  ],
+  "no_native_visual_pass": true,
+  "R18_R19_save_reopen_not_reached": true,
+  "retry_without_fix_authorized": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "AP_UV_LATE_STILL_REVIEW_AND_EARLY_FAILURE",
+  "run_id": 49356693937,
+  "commit": "1f52d7a364de2bcef71f644408534442ede4300b",
+  "actual_frames_viewed": [
+    147,
+    149,
+    151
+  ],
+  "same_source_before_after_boards_viewed": [
+    {
+      "frame": 147,
+      "native_png_sha256": "3163c186070beb5ddd5fb1e88e504ca76bebd51d32b8569e3682d595697917c9",
+      "same_components_before_sha256": "2563a11e2b049cb0b79f714d2c9fa10b25f7c0c29c790f0d895cf66585980e14",
+      "private_board": "/workspace/scratch/92a2104432fa/evidence/AP/UV_PRIVATE_REVIEW/F147_source_before_after.jpg",
+      "visual_observation": "Capture/UI label residue is substantially removed; dark lateral phone rails remain. Source ghost/rail and background placement still differ.",
+      "new_P0_or_P1_confirmed_in_this_still": false
+    },
+    {
+      "frame": 149,
+      "native_png_sha256": "624407d63d28c21e883e931d66f5fe6b81587524cbd51ca84f5f64573667999f",
+      "same_components_before_sha256": "0b3df73a1b6f1a37d798562597c5cb6cf0072a91427bc8d84ad5a6e16f5af0e3",
+      "private_board": "/workspace/scratch/92a2104432fa/evidence/AP/UV_PRIVATE_REVIEW/F149_source_before_after.jpg",
+      "visual_observation": "Candidate and same-pair baseline are close; small remaining outgoing ghosts reduce while the incoming native car registration is retained.",
+      "new_P0_or_P1_confirmed_in_this_still": false
+    },
+    {
+      "frame": 151,
+      "native_png_sha256": "afa1fcb9acf09bd0a81c972bb4a3caa541ed2377c3325690cd2876a37a17d269",
+      "same_components_before_sha256": "71ec33c7404f146c11796eebb73df493241678edb6b97f1d7f723d56f4f55ce0",
+      "private_board": "/workspace/scratch/92a2104432fa/evidence/AP/UV_PRIVATE_REVIEW/F151_source_before_after.jpg",
+      "visual_observation": "Endpoint is visually almost identical to the same-pair baseline; no new phone remnant introduced. Source world/car-style differences remain.",
+      "new_P0_or_P1_confirmed_in_this_still": false
+    }
+  ],
+  "early141143145_beauty_count": 0,
+  "early_failure": "F141 incoming build reached active R14 camera outside declared142.825..185.175; no partial early beauty exists. Static helper143 gap identified before retry.",
+  "original_proposal_R13_clamp_description_was_wrong_and_corrected": true,
+  "repair": "F141 exact outgoing nativePNG identity; F143 retained actual R14 camera/body/shutter plus explicitly declared unchanged static world authoring144 with full143 shutter cover; F145 existingpair.",
+  "late_frames_need_not_repeat": true,
+  "whole_onset_P1_closed": false,
+  "continuous_source_motion_pass": false,
+  "ordinary_activation": false
+}

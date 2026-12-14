@@ -74,6 +74,10 @@ def recipe(frame):
         'range':list(EVALUATION_RANGE), 'from_shot':'V01_S07', 'to_shot':'V01_S08',
         'from_shot_override':7, 'to_shot_override':8,
         'alpha':warp_weight(frame),
+        'native_component_shots':['V01_S07'] if frame == 141 else ['V01_S07','V01_S08'],
+        'zero_alpha_outgoing_identity':frame == 141,
+        'early_incoming_static_cohort':{'actual_frame':143,'construction_frame':144}
+            if frame == 143 else None,
         'weights_by_frame':{str(k):v for k,v in WARP_WEIGHTS.items()},
         'weight_status':'RETAINED_TPS_CORRESPONDENCE_WEIGHT_NOT_SOURCE_OPACITY',
         'spatial_edit_status':'DIAGNOSTIC_NATIVE_UV_FIELD_PENDING_ACTUAL_SOURCE_REVIEW',

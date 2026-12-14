@@ -77,6 +77,9 @@ def calibrate_palette(scene, palette):
     target = {name: tuple(int(palette[name][i:i+2],16)/255.0 for i in (0,2,4)) for name in names}
     linear = {name: [v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4
                      for v in target[name]] for name in names}
+    from .palette_native_warmstarts_r04 import initial_values
+    warm_values,warm_receipts=initial_values(view,palette)
+    linear.update(warm_values)
     calibration_scene = bpy.data.scenes.new("CAR temporary palette calibration")
     calibration_scene.display_settings.display_device = view["display_device"]
     for key in ("view_transform", "look", "exposure", "gamma"):
@@ -121,6 +124,7 @@ def calibrate_palette(scene, palette):
                "signature": signature, "view": view, "colors": rows,
                "numeric_strip_evaluations": evaluations,
                "solver_revision": REVISION,"solver_trace": solver_trace,
+               "native_observation_warmstarts": warm_receipts,
                "all_roles_within_numeric_tolerance": True,
                "maximum_permitted_channel_error_8bit": TOLERANCE_8BIT,
                "unresolved_roles_rejected_before_material_creation": True,

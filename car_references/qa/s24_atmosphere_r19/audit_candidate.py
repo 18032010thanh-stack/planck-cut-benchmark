@@ -12,6 +12,8 @@ from car_references.video01 import s24_atmosphere_r19 as haze
 from car_references.video01 import s24_other_debris_r19 as debris
 from car_references.video01 import s24_camera_basis_r18 as basis
 from car_references.infra.render_job import DRIVER
+from car_references.characters import method_canary
+from car_references.infra.s24_single_camera_diagnostic_r18 import METHOD_FRAMES
 
 haze.verify_sources()
 states = [haze.preimpact_state(534 + i / 10) for i in range(251)]
@@ -56,12 +58,28 @@ for node in ast.walk(render):
 assert min(calls['apply_single_camera']) < min(calls['apply_s24_atmosphere']) < min(calls['apply_other_debris']) < min(calls['apply_method_canary'])
 assert len(calls['verify_s24_atmosphere']) >= 5 and len(calls['verify_other_debris']) >= 2
 assert 's24_refinements_r19_persistence' in DRIVER
+assert method_canary.S24_METHOD_FRAMES == set(METHOD_FRAMES)
+method_specs = {}
+for frame in METHOD_FRAMES:
+    spec = method_canary._s24_method_spec(frame)
+    assert spec['placement_evidence']['frame'] == frame
+    method_specs[frame] = spec['measured_placement']
+assert all(method_specs[f]['scale'] < 1 for f in METHOD_FRAMES if f != 622)
+assert method_specs[622]['scale'] == 1
+for frame in (533, 535, 571, 623):
+    try:
+        method_canary._s24_method_spec(frame)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Unadmitted method frame accepted')
 env = ast.parse((ROOT/'car_references/video01/environment.py').read_text())
 node = next(n for n in env.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == '_FRAME_OWNED_SCENE_ID_PROPERTIES' for t in n.targets))
 props = ast.literal_eval(node.value.args[0])
 assert {'s24_atmosphere_r19', 's24_other_debris_r19_json', 'r19_front_bridge_native_json'} <= props
 
 paths = [Path(haze.__file__), Path(debris.__file__), haze.DATA_PATH,
+         Path(method_canary.__file__),
          ROOT/'car_references/infra/render_job.py', ROOT/'car_references/video01/environment.py']
 report = {
     'schema': 'S24_ATMOSPHERE_AND_OTHER_DEBRIS_R19_PURE_PREFLIGHT',
@@ -72,6 +90,7 @@ report = {
     'airborne_tyre_and_plate_bridge_C1_endpoints': True,
     'foreground_wheel_and_front_assembly_excluded': True,
     'actual_driver_order_and_reopen_gates_verified': True,
+    'actual_method_builder_resolves_all_six_frame_specific_placements': method_specs,
     'new_scene_properties_reset_per_frame': True,
     'prior_R15_dust_proof_kept_as_history_before_deliberate_graph_change': True,
     'known_limit': 'Display contrast is a broad proxy, not recovered optical alpha. Actual native visual, actor separation, ground contact and complete motion are still pending.',

@@ -1,8 +1,11 @@
 {
-  "request_id": "v01_aq_single_camera_shallow_haze_and_fragment_canaries",
+  "request_id": "v01_ar_recover_native_palette_method_scope_and_uv_onset",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
+    141,
+    143,
+    145,
     534,
     546,
     558,
@@ -14,15 +17,28 @@
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 4,
   "save_blend": true,
-  "chunk_size": 2,
-  "render_timeout_minutes": 35,
+  "chunk_size": 3,
+  "render_timeout_minutes": 45,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
   "chunks": [
+    {
+      "frames": [
+        141,
+        143,
+        145
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        450,
+        500,
+        450
+      ]
+    },
     {
       "frames": [
         534,
@@ -58,7 +74,7 @@
     }
   ],
   "quality_scope": {
-    "purpose": "Actual native one-camera context, regional preimpact haze, upper impact dust, retained fragment placement and source character occlusion.",
+    "purpose": "Recover verified AQ admission/palette failures and AP early UV static-world scope; retain source palette, profile, camera and source-image exclusion guards.",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
@@ -79,5 +95,10 @@
     558,
     573,
     576
+  ],
+  "s07_uv_onset_diagnostic_frames": [
+    141,
+    143,
+    145
   ]
 }

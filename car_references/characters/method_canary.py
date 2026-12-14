@@ -18,7 +18,8 @@ from .native_candidate import (
 )
 from .contact_planes_r02 import bind_group_to_contact_plane
 
-ALLOWED_FRAMES = {116, 309, 534, 622}
+S24_METHOD_FRAMES = frozenset((534, 546, 558, 573, 576, 622))
+ALLOWED_FRAMES = {116, 309, *S24_METHOD_FRAMES}
 
 
 def _s16_method_spec(frame):
@@ -79,14 +80,14 @@ def _build_s16_method(scene, frame):
 def _s24_method_spec(frame):
     """Resolve the actual source exposure and measured placement for this frame.
 
-    F534 reuses the source-observed held drawing with its measured 0.79077
-    similarity. It must never receive F622's identity placement or hand point.
+    Each admitted S24 frame reuses the source-observed held drawing with its
+    own measured similarity, never F622's identity placement or hand point.
     The diagnostic builder currently supports this retained pose; if the
     library later changes its artwork, fail instead of silently ignoring it.
     """
     from .owner_pose_library_r03 import get_pose_spec
-    if frame not in {534, 622}:
-        raise ValueError("S24 method evidence is restricted to source F534 and F622")
+    if frame not in S24_METHOD_FRAMES:
+        raise ValueError("S24 method evidence requires an explicitly admitted source frame")
     spec = get_pose_spec("V01_S24", frame)
     if spec is None or spec.get("placement_evidence", {}).get("frame") != frame:
         raise RuntimeError("S24 method canary requires this frame's source placement evidence")
@@ -154,7 +155,7 @@ def apply_method_canary(scene, result, frame):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("Method canaries execute in Blender on GitHub only")
     if int(frame) != frame or int(frame) not in ALLOWED_FRAMES:
-        raise ValueError("Method proof is restricted to source frames 116, 309, 534 and 622")
+        raise ValueError("Method proof requires an explicitly admitted source frame")
     frame = int(frame)
     if int(result.get("frame", frame)) != frame:
         raise ValueError("Actor and environment source frame disagree")

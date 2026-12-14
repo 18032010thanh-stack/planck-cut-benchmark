@@ -17,6 +17,7 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import time
 
@@ -221,10 +222,10 @@ def uv_alpha(base_alpha, uv, frame, side_u):
     return np.clip(alpha,0.,1.)
 
 
-def _pair(components,frame):
+def _checked_components(components,frame,expected_shots):
     from . import phone_road_native_semantics_r14 as native
-    if len(components) != 2 or [x.get('shot') for x in components] != ['V01_S07','V01_S08']:
-        raise ValueError('R18 requires ordered native S07/S08 components')
+    if [x.get('shot') for x in components] != expected_shots:
+        raise ValueError('R18 native component identities differ from the explicit contract')
     observations = []
     points = []
     for component in components:
@@ -247,12 +248,33 @@ def _pair(components,frame):
         observations.append(observation)
         points.append(np.asarray([rows[k]['pixel1080'] for k in native.LANDMARK_IDS],float)/1080.)
     sources = [_producer(component) for component in components]
-    for key in ('plan_id','git_sha','run_id','run_attempt'):
-        if sources[0][key] != sources[1][key]:
-            raise ValueError('R18 native components have different immutable producers')
-    if any(components[0].get(k) != components[1].get(k) for k in ('width','height','samples','engine','device')):
-        raise ValueError('R18 native components use different render profiles')
+    for index in range(1,len(components)):
+        for key in ('plan_id','git_sha','run_id','run_attempt'):
+            if sources[0][key] != sources[index][key]:
+                raise ValueError('R18 native components have different immutable producers')
+        if any(components[0].get(k) != components[index].get(k) for k in ('width','height','samples','engine','device')):
+            raise ValueError('R18 native components use different render profiles')
     return observations,points
+
+
+def _pair(components,frame):
+    result=_checked_components(components,frame,['V01_S07','V01_S08'])
+    if frame == 143:
+        metadata=components[1].get('builder_metadata') or {}
+        static=metadata.get('sunset_early_transition_r19') or {}
+        persistence=metadata.get('sunset_early_transition_r19_persistence') or {}
+        if (static.get('actual_reference_frame') != frame or static.get('static_construction_frame') != 144
+                or static.get('paint_cohort_applied') is not True
+                or persistence.get('actual_native_save_reopen_performed') is not True
+                or not persistence.get('before') or persistence.get('before') != persistence.get('after')):
+            raise RuntimeError('F143 incoming component lacks its explicit static-cohort and actual-camera reopen proof')
+    return result
+
+
+def _identity_component(components,frame):
+    if frame != 141 or recipe(frame)['alpha'] != 0.:
+        raise ValueError('Only the declared exact-zero F141 holdout may omit its unused incoming scene')
+    return _checked_components(components,frame,['V01_S07'])
 
 
 def _write_rgb(path,rgb):
@@ -274,7 +296,8 @@ def finish(png,declared,components,frame,output):
     if declared != recipe(frame):
         raise ValueError('R18 native recipe differs from the frozen diagnostic contract')
     _check_pins()
-    observations,points = _pair(components,frame)
+    identity = frame == 141
+    observations,points = (_identity_component(components,frame) if identity else _pair(components,frame))
     source = components[0]['source']
     _current_producer(source)
     output = Path(output).resolve()
@@ -287,6 +310,32 @@ def finish(png,declared,components,frame,output):
     width,height = components[0]['width'],components[0]['height']
     if abs(width/height-9./16.) > 1.e-8 or components[0]['engine'] != 'CYCLES' or components[0]['device'] != 'CPU':
         raise ValueError('R18 requires portrait native CPU Cycles components')
+    if identity:
+        phone=components[0]['builder_metadata']['handheld_phone']
+        _,sides,projection_proof=uv_projection(observations[0],phone)
+        witness_uv=np.asarray([r['auxiliary_uv_and_depth_m'][:2] for r in observations[0]['landmarks']],float)
+        if np.any(uv_alpha(np.ones(len(witness_uv)),witness_uv,frame,sides)):
+            raise RuntimeError('F141 analytic opacity must remain exactly zero')
+        before=output/'receipts/transition_comparisons'/f'frame_{frame:06d}_R14_BEFORE.png'
+        before.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(files[0],before);shutil.copyfile(files[0],Path(png))
+        if _sha(before)!=hashes[0] or _sha(png)!=hashes[0] or _sha(files[0])!=hashes[0]:
+            raise RuntimeError('F141 native outgoing identity bytes changed')
+        return {'recipe':declared,'components':components,'frame_zero_based':frame,
+            'source_plan_id':source['plan_id'],'source_commit':source['git_sha'],
+            'blend_domain':'EXACT_NATIVE_PNG_IDENTITY_ZERO_ALPHA',
+            'blend_expression':'One fresh outgoing S07, exact native PNG bytes before/after',
+            'title_applied_in_components':False,'method_module_sha256':_sha(__file__),
+            'proof':{'native_uv_projection':projection_proof,'zero_alpha_exact':True,
+                'native_component_count':1,'incoming_component_built':False,'TPS_resampling_performed':False,
+                'same_native_components_before_after':True,'additional_beauty_renders':0,
+                'before_file':str(before.relative_to(output)),'before_png_sha256':hashes[0],
+                'before_title_applied':False,'native_png_identity_sha256':hashes[0],
+                'source_reference_pixels_or_masks_used':False,'ordinary_activation':False,
+                'visual_pass':False,'motion_pass':False},
+            'composite_seconds':round(time.monotonic()-start,3),'mixed_png_sha256_before_title':_sha(png),
+            'status':'R19_ZERO_ALPHA_NATIVE_OUTGOING_IDENTITY_NOT_VISUAL_OR_MOTION_PASS',
+            'pose_diagnostic_only':True,'ordinary_activation':False}
     a,b = [base._decode(p,width,height) for p in files]
     weight = declared['alpha']
     middle = (1.-weight)*points[0]+weight*points[1]

@@ -957,6 +957,14 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     expected_native_images += tuple(metadata.get('coastal_atmosphere', {}).get('expected_native_generated_images', []))
     expected_native_images += tuple(metadata.get('lookout_camera_sky', {}).get('expected_native_generated_images', []))
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
+    early_s08 = bool(metadata.get('sunset_early_transition_r19'))
+    if early_s08:
+        if (frame != 143 or shot != 'V01_S08' or not transition
+                or frame not in request.get('s07_uv_onset_diagnostic_frames', [])
+                or request.get('save_blend') is not True):
+            raise RuntimeError('Early S08 static cohort cannot leak outside its saved F143 UV diagnostic')
+        from car_references.video01.sunset_early_transition_r19 import verify_scene as verify_early_s08
+        verify_early_s08(scene,frame)
     if transition:
         scene['car_reference_transition_recipe'] = json.dumps(transition, sort_keys=True)
         scene['car_reference_transition_component'] = shot
@@ -1032,6 +1040,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         resource_prefix = resource_evidence / ('F%06d_' % frame + shot)
         resource_prefix.with_suffix('.before.json').write_text(json.dumps(packed_before, indent=2, allow_nan=False) + '\n')
         metric_r17_before = verify_metric_r17(scene, required=True) if metric_r17 else None
+        early_s08_before = verify_early_s08(scene,frame) if early_s08 else None
         single_r18_before = verify_single_camera(scene, required=True) if single_r18 else None
         s24_refinements_before = ({
             'atmosphere': verify_s24_atmosphere(scene, required=True),
@@ -1067,6 +1076,15 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         after = state_signature(scene)
         if before != after:
             raise RuntimeError('Scene transforms/camera/profile changed after save/reopen')
+        if early_s08:
+            early_s08_after = verify_early_s08(scene,frame)
+            if early_s08_before != early_s08_after:
+                raise RuntimeError('Early S08 actual camera/static cohort changed after native save/reopen')
+            metadata['sunset_early_transition_r19_persistence'] = {
+                'actual_native_save_reopen_performed':True,'snapshot_key':snapshot_key,
+                'before':early_s08_before,'after':early_s08_after,
+                'native_visual_pass':False,'native_motion_pass':False,
+            }
         if metric_r17:
             metric_r17_after = verify_metric_r17(scene, required=True)
             if metric_r17_before != metric_r17_after:
@@ -1168,6 +1186,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         raise RuntimeError('Every single S24 camera diagnostic frame requires its own actual saved/reopened scene')
     if single_r18 and not metadata.get('s24_refinements_r19_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Every S24 atmosphere/debris candidate requires its actual saved/reopened scene')
+    if early_s08 and not metadata.get('sunset_early_transition_r19_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Early S08 requires its actual static-cohort and camera reopen proof')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
         dirty_winding_after = verify_dirty_winding(scene, required=True)
         if dirty_winding_before != dirty_winding_after:
@@ -1260,7 +1280,13 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     return record
 
 def composite_crossfade(png, recipe, components, frame):
-    ordered = [components[recipe['from_shot']], components[recipe['to_shot']]]
+    if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18':
+        from car_references.infra.s07_uv_onset_diagnostic_r18 import recipe as checked_uv_recipe
+        if recipe != checked_uv_recipe(frame) or set(components) != set(recipe['native_component_shots']):
+            raise RuntimeError('UV diagnostic native component set differs from its explicit contract')
+        ordered = [components[shot] for shot in recipe['native_component_shots']]
+    else:
+        ordered = [components[recipe['from_shot']], components[recipe['to_shot']]]
     for component in ordered:
         if (component['frame_zero_based'] != frame or component['blender_frame'] != frame or
                 component['title_composited'] or component['source']['plan_id'] != config['plan_id'] or
@@ -1312,24 +1338,35 @@ for frame_index, frame in enumerate(config['frames']):
     transition_record = None
     if recipe:
         default_shot = result['shot_id']
-        alternate_shot = recipe['to_shot'] if default_shot == recipe['from_shot'] else recipe['from_shot']
-        alternate_override = recipe['to_shot_override'] if alternate_shot == recipe['to_shot'] else recipe['from_shot_override']
-        scene, result = build_native_scene(frame, shot_override=alternate_override)
-        if result.get('shot_id') != alternate_shot or (result.get('transition_recipe') or {}).get('type') == 'crossfade':
-            raise RuntimeError('Explicit alternate shot has the wrong identity or recursively requests another crossfade')
-        component_dir = output / 'receipts' / 'transitions'
-        alternate_path = component_dir / ('frame_%06d_%s.png' % (frame, alternate_shot))
-        alternate = render_native_scene(scene, result, frame, alternate_path, recipe, alternate_override)
-        # Rebuild the default scene after its counterpart. Both evaluate the
-        # same absolute frame, including future character integration.
-        scene, result = build_native_scene(frame)
-        if result.get('shot_id') != default_shot or crossfade_recipe(result, frame) != recipe:
-            raise RuntimeError('Default transition scene/recipe changed when rebuilt')
-        default_path = component_dir / ('frame_%06d_%s.png' % (frame, default_shot))
-        native = render_native_scene(scene, result, frame, default_path, recipe)
-        components = {alternate_shot: alternate, default_shot: native}
-        transition_record = composite_crossfade(png, recipe, components, frame)
-        native_records = list(components.values())
+        if recipe.get('zero_alpha_outgoing_identity'):
+            if (frame != 141 or default_shot != 'V01_S07'
+                    or frame not in request.get('s07_uv_onset_diagnostic_frames', [])
+                    or recipe.get('native_component_shots') != ['V01_S07']):
+                raise RuntimeError('Only the explicit F141 zero-alpha outgoing identity omits its incoming scene')
+            component_path = output / 'receipts' / 'transitions' / ('frame_%06d_V01_S07.png' % frame)
+            native = render_native_scene(scene, result, frame, component_path, recipe)
+            components = {'V01_S07':native}
+            transition_record = composite_crossfade(png, recipe, components, frame)
+            native_records = [native]
+        else:
+            alternate_shot = recipe['to_shot'] if default_shot == recipe['from_shot'] else recipe['from_shot']
+            alternate_override = recipe['to_shot_override'] if alternate_shot == recipe['to_shot'] else recipe['from_shot_override']
+            scene, result = build_native_scene(frame, shot_override=alternate_override)
+            if result.get('shot_id') != alternate_shot or (result.get('transition_recipe') or {}).get('type') == 'crossfade':
+                raise RuntimeError('Explicit alternate shot has the wrong identity or recursively requests another crossfade')
+            component_dir = output / 'receipts' / 'transitions'
+            alternate_path = component_dir / ('frame_%06d_%s.png' % (frame, alternate_shot))
+            alternate = render_native_scene(scene, result, frame, alternate_path, recipe, alternate_override)
+            # Rebuild the default scene after its counterpart. Both evaluate the
+            # same absolute frame, including future character integration.
+            scene, result = build_native_scene(frame)
+            if result.get('shot_id') != default_shot or crossfade_recipe(result, frame) != recipe:
+                raise RuntimeError('Default transition scene/recipe changed when rebuilt')
+            default_path = component_dir / ('frame_%06d_%s.png' % (frame, default_shot))
+            native = render_native_scene(scene, result, frame, default_path, recipe)
+            components = {alternate_shot: alternate, default_shot: native}
+            transition_record = composite_crossfade(png, recipe, components, frame)
+            native_records = list(components.values())
     else:
         native = render_native_scene(scene, result, frame, png)
         native_records = [native]

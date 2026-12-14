@@ -181,6 +181,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'title_text',
     'transition_component_shot_override',
     's07_uv_onset_diagnostic_json',
+    'sunset_early_transition_r19_json',
     's24_single_camera_r18_json',
     's24_atmosphere_r19',
     's24_other_debris_r19_json',
@@ -588,12 +589,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot_override is not None:
         if type(shot_override) is not int or shot_override not in {7,8}:
             raise ValueError('Only shot_override=7 or 8 is supported for the phone/road transition')
+        if s07_uv_onset_diagnostic and frame == 141 and shot_override == 8:
+            raise ValueError('The exact-zero F141 diagnostic has no incoming native component')
         if frame not in PHONE_ROAD_BLEND_WEIGHTS and not s07_uv_onset_diagnostic:
             raise ValueError('Shot override is only defined at absolute reference frames144..151')
         row=next(row for row in SHOT_ROWS if row[0]==shot_override)
     else:
         row=_shot(frame)
     shot,start,end,environment,state=row
+    early_s08_static = s07_uv_onset_diagnostic and frame == 143 and shot == 8
     if type(s23_static_diagnostic) is not bool:
         raise ValueError('s23_static_diagnostic must be boolean')
     if s23_static_diagnostic and (shot != 23 or shot_override is not None
@@ -1053,17 +1057,20 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['bridge_lighting_refinement']=refine_bridge_lighting(vehicle,frame,shot)
         from .bridge_context_refinement import refine_bridge_context
         receipt['bridge_context_refinement']=refine_bridge_context(frame)
-    if shot==8:
+    if early_s08_static:
+        from .sunset_early_transition_r19 import apply_static_environment
+        receipt['sunset_early_transition_r19']=apply_static_environment(scene,cam,location_data,vehicle,frame)
+    if shot==8 and not early_s08_static:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
         from .sunset_physical_sky_alignment import refine_sunset_physical_sky
         receipt['sunset_physical_sky_alignment']=refine_sunset_physical_sky(frame)
     # Actual component shot owns this hook.  F144--151 also build an outgoing
     # S07 component; numeric frame range alone must not apply S08 weather there.
-    if shot in {8,15}:
+    if shot in {8,15} and not early_s08_static:
         from .clean_reflection_environment_refinement import refine_clean_reflection_environment
         receipt['clean_reflection_environment']=refine_clean_reflection_environment(frame)
-    if shot==8:
+    if shot==8 and not early_s08_static:
         from .sunset_joint_field_r14 import refine_sunset_joint_field
         receipt['sunset_joint_field_r14']=refine_sunset_joint_field(frame)
         from .sunset_road_albedo_r13 import refine_sunset_road_albedo
@@ -1420,8 +1427,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         if shot==8:
             # The shot-specific derivative requires the inherited R13C
             # material, including the late-created intake paint slots.
-            from .sunset_paint_layer_r15 import refine_sunset_paint_layer
-            receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)
+            if early_s08_static:
+                from .sunset_early_transition_r19 import apply_paint_layer, DECLARATION
+                receipt['sunset_paint_layer_r15']=apply_paint_layer(scene,vehicle,frame)
+                receipt['sunset_early_transition_r19']=json.loads(scene[DECLARATION])
+            else:
+                from .sunset_paint_layer_r15 import refine_sunset_paint_layer
+                receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     receipt['interactions']=_export_interactions(vehicle,extras,shot_id,start,end)
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,

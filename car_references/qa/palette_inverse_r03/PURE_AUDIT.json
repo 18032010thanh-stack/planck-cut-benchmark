@@ -1,7 +1,7 @@
 {
   "schema": "CAR_PALETTE_INVERSE_PURE_PREFLIGHT_R03",
   "passed": true,
-  "solver_revision": "CAR_PALETTE_MONOTONIC_INVERSE_R03",
+  "solver_revision": "CAR_PALETTE_MONOTONIC_INVERSE_R04_TOE_BRACKET",
   "native_regression_trigger": {
     "producer_sha": "1f52d7a364de2bcef71f644408534442ede4300b",
     "run_id": 49356693937,
@@ -12,43 +12,110 @@
     "old_actual_appearance": "olive green instead of observed warm hair"
   },
   "quantized_cross_channel_and_clipped_model": {
-    "revision": "CAR_PALETTE_MONOTONIC_INVERSE_R03",
+    "revision": "CAR_PALETTE_MONOTONIC_INVERSE_R04_TOE_BRACKET",
     "tolerance_8bit": 0.75,
     "accepted_updates_monotonic_squared_error": true,
     "newton_rounds": 4,
-    "fallback_roles": {
-      "near_black": {
-        "iterations": 3,
-        "final_error_8bit": 0.4863813229571985
-      }
-    },
+    "fallback_roles": {},
     "initial_errors_8bit": {
       "near_black": 5.914396887159533,
       "ochre": 42.69649805447471,
       "red": 28.82879377431905,
       "skin": 47.54863813229572
     },
-    "numeric_strip_evaluations": 14,
+    "channel_toe_brackets": {
+      "near_black": [
+        {
+          "axis": 0,
+          "candidate_linear_channel": 0.005309295654296874,
+          "channel_residual_8bit": 0.0038910505836575737,
+          "complete_colour_error_8bit": 0.0038910505836575737
+        }
+      ]
+    },
+    "numeric_strip_evaluations": 30,
     "final_errors_8bit": {
-      "near_black": 0.4863813229571985,
+      "near_black": 0.0038910505836575737,
       "ochre": 0.03891050583657574,
       "red": 0.011673151750972721,
       "skin": 0.035019455252918164
     },
     "all_roles_within_numeric_tolerance": true
   },
-  "nonnegative_bounded_probe_count": 367,
+  "nonnegative_bounded_probe_count": 381,
   "unreachable_colour_rejected": {
     "impossible": 204.0
   },
   "invalid_evaluator_rejections": 2,
   "production_residual_guard_8bit": 0.75,
   "source_palette_changed": false,
+  "saturated_clipping_toe_regression": {
+    "revision": "CAR_PALETTE_MONOTONIC_INVERSE_R04_TOE_BRACKET",
+    "tolerance_8bit": 0.75,
+    "accepted_updates_monotonic_squared_error": true,
+    "newton_rounds": 3,
+    "fallback_roles": {},
+    "initial_errors_8bit": {
+      "saturated": 66.35
+    },
+    "channel_toe_brackets": {
+      "saturated": [
+        {
+          "axis": 2,
+          "candidate_linear_channel": 0.022061614990234377,
+          "channel_residual_8bit": 0.0016280223833974906,
+          "complete_colour_error_8bit": 0.0016280223833974906
+        }
+      ]
+    },
+    "numeric_strip_evaluations": 28,
+    "final_errors_8bit": {
+      "saturated": 0.0016280223833974906
+    },
+    "all_roles_within_numeric_tolerance": true
+  },
+  "native_warmstart_receipts": [
+    {
+      "producer_git_sha": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+      "run_id": 49351991262,
+      "source_frames": [
+        534,
+        622
+      ],
+      "frame622_png_sha256": "3a6edf28c07f33a4a24b0b58f333b60a106a72242dc30f973be31aa2cc371abf",
+      "evidence_kind": "VERIFIED_NATIVE_NUMERIC_DISPLAY_CALIBRATION_RECEIPTS",
+      "appearance_acceptance_implied": false,
+      "role": "shade",
+      "target_srgb_hex": "B00A02",
+      "observed_native_error_8bit": 0.0661478599221792,
+      "used_only_as_initial_value": true,
+      "fresh_native_evaluation_required": true
+    },
+    {
+      "producer_git_sha": "8ba4320dae1b3381bdedd0d46feb7e37cf7a0bdd",
+      "run_id": 49351991262,
+      "source_frames": [
+        534,
+        622
+      ],
+      "frame622_png_sha256": "3a6edf28c07f33a4a24b0b58f333b60a106a72242dc30f973be31aa2cc371abf",
+      "evidence_kind": "VERIFIED_NATIVE_NUMERIC_DISPLAY_CALIBRATION_RECEIPTS",
+      "appearance_acceptance_implied": false,
+      "role": "collar",
+      "target_srgb_hex": "C00A02",
+      "observed_native_error_8bit": 0.062256809338521624,
+      "used_only_as_initial_value": true,
+      "fresh_native_evaluation_required": true
+    }
+  ],
+  "incompatible_view_warmstart_rejected": true,
+  "AQ_failure_reproduced_as_local_clipped_toe_regression_not_native_render": true,
   "actual_Blender_AgX_fix_verified": false,
   "native_visual_pass": false,
   "local_Blender_execution": false,
   "files": {
-    "palette_inverse_solver_r03.py": "d21e68e9dc92e7aa1a5153ef922b712134084b1ce295a9e7941e0ed8c1497936",
-    "palette_calibration_r02.py": "92257a1e766d9e6e11eb27c123c7fa42c4c812ffdb006daff58148e4525912ec"
+    "palette_inverse_solver_r03.py": "328d9fb05b7533264ff7cc78a9c13e690ea92df07ecbdb06c65683ac66c15728",
+    "palette_calibration_r02.py": "476c19bc20d0093807ab6dd3444f4cd380dc113879db1d2d6a2b8e67f9eb1302",
+    "palette_native_warmstarts_r04.py": "33c5a03c25fcc89a2aab86d9e5f8410c5720ce6b70654a28dc3dadf525d29c82"
   }
 }

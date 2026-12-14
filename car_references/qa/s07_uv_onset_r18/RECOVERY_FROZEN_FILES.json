@@ -1,0 +1,31 @@
+{
+  "schema": "UV_EARLY_RECOVERY_FROZEN_FOR_NATIVE",
+  "files": {
+    "car_references/infra/s07_uv_onset_diagnostic_r18.py": "3487a853787359c4f255aa816d3ceadb3963ef43c59322a52bb573b105b7ffbb",
+    "car_references/infra/phone_road_uv_onset_r18.py": "3511c4f4a8773e7d43154b1529a9f860e0fb5d0f79863836f0f98515a7200088",
+    "car_references/video01/sunset_early_transition_r19.py": "c11e169f7cfd8831a6ab20ef4a938793ea2a2743ff9a38d84c0243e4dbce1f82",
+    "car_references/video01/environment.py": "c31b713408dbef54421c9cbe67e8e294dabfe6d810ae9123ae4378f75d3f7c6b",
+    "car_references/infra/render_job.py": "f9ed8bb32755740041f1e923483d3dbf02ad660148115018a2a1ce328c84466f",
+    "car_references/qa/s07_uv_onset_r18/test_diagnostic.py": "080fea9f0ed38b2bf61f5f5d572fb5368a973954a6d3fd1686a24135732042a2",
+    "car_references/qa/s07_uv_onset_r18/test_recovery.py": "178f3997556bbaf9885ab662b2067f62b02c266c29f80c30d6333a0724f7833b",
+    "car_references/qa/s07_uv_onset_r18/PURE_PREFLIGHT.json": "799d34796a8da3ad0b4eca20c1a9448ce28aed9b021ec6ed94fa84f2ced1c75d",
+    "car_references/qa/s07_uv_onset_r18/RECOVERY_PURE_PREFLIGHT.json": "52afb4544300b9de6a7f88bc45cdd29a79bb51835d9cd17a8d028c9060fe7d01",
+    "car_references/qa/s07_uv_onset_r18/SOURCE_NATIVE_REVIEW_AND_METHOD.md": "519529dfab749ed02d0fb12408b20ad79861716288dec811328c9c7c42dc8346",
+    "car_references/qa/s07_uv_onset_r18/AP_LATE_ACTUAL_AND_RECOVERY.json": "3d9bcc1b0de9cd7d4ea6ce768a5ae557544cf0144275a52b8f3ff85e1e8519c3",
+    "car_references/qa/s07_uv_onset_r18/AR_MIXED_ADMISSION.json": "c85a9203949155ee6fa99d26e1f6e8bd9565e419a0f6c220fa0829ab2b208d04"
+  },
+  "required_canaries": [
+    141,
+    143,
+    145
+  ],
+  "AP_late_frames_preserved": [
+    147,
+    149,
+    151
+  ],
+  "pure_checks": 48,
+  "peer_read_only_review": "s14_repair: no concrete native blocker found; actual143 remains unproved",
+  "native_recovery_pass": false,
+  "ordinary_activation": false
+}

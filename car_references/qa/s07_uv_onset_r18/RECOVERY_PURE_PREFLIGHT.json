@@ -1,0 +1,50 @@
+{
+  "schema": "S07_UV_R19_RECOVERY_PURE_PREFLIGHT",
+  "checks": [
+    "pinned_actual_R14_F143_shutter_analytic_whole_image_cover",
+    "2673_independent_actual_shutter_rays_inside_unchanged_plateau",
+    "actual_driver_F141_calls_exactly_one_outgoing_render_no_S08_build",
+    "actual_driver_remaining_canaries_keep_two_same_absolute_frame_components",
+    "actual_driver_rejects_false_zero_alpha_or_extra_incoming_contract",
+    "synthetic_record_admission_singleton_only_and_producer_fields_remain_strict",
+    "incoming143_without_actual_camera_static_reopen_witness_is_rejected",
+    "static_construction_never_advances_scene_or_vehicle_time",
+    "static_cohort_rejects_every_non143_or_noninteger_frame_before_scene_access",
+    "driver_actual_save_reopen_compares_explicit_early_camera_world_witness"
+  ],
+  "check_count": 10,
+  "cover_proof": {
+    "actual_frame": 143,
+    "shutter_frames": [
+      142.825,
+      143.0,
+      143.175
+    ],
+    "static_construction_frame": 144,
+    "world_support_frame": 144,
+    "rotation_distance_upper_bound_rad": 0.008832930624955888,
+    "float_allowance_rad": 4e-06,
+    "retained_plateau_radians": 0.020943951023931952,
+    "all_pixel_directions_and_continuous_shutter_covered": true,
+    "bound_basis": "Sum of heading/pitch/roll distances; shape-preserving interval; same lens/sensor/shift",
+    "retained_camera_profile_sha256": "2c4177880cc5a2b861909b758c5c3ea7ec9de954c3d39d1aab26f1c8eae9a94b",
+    "retained_field_profile_sha256": "4edbf2b2fff14f5eb003eb7143e26d99a93a0668d84e0ef233f199f15785161c"
+  },
+  "independent_ray_count": 2673,
+  "minimum_angular_plateau_weight": 1.0,
+  "synthetic_metadata_fixture_is_not_native_image_evidence": true,
+  "source_hashes": {
+    "car_references/video01/sunset_early_transition_r19.py": "c11e169f7cfd8831a6ab20ef4a938793ea2a2743ff9a38d84c0243e4dbce1f82",
+    "car_references/infra/phone_road_uv_onset_r18.py": "3511c4f4a8773e7d43154b1529a9f860e0fb5d0f79863836f0f98515a7200088",
+    "car_references/infra/s07_uv_onset_diagnostic_r18.py": "3487a853787359c4f255aa816d3ceadb3963ef43c59322a52bb573b105b7ffbb",
+    "car_references/video01/environment.py": "c31b713408dbef54421c9cbe67e8e294dabfe6d810ae9123ae4378f75d3f7c6b",
+    "car_references/infra/render_job.py": "f9ed8bb32755740041f1e923483d3dbf02ad660148115018a2a1ce328c84466f",
+    "car_references/qa/s07_uv_onset_r18/test_recovery.py": "178f3997556bbaf9885ab662b2067f62b02c266c29f80c30d6333a0724f7833b"
+  },
+  "old_AP_failure_retained": true,
+  "prior_AP_late147149151_not_rerendered": true,
+  "local_Blender_or_image_finishing": false,
+  "native_recovery_pass": false,
+  "source_motion_pass": false,
+  "ordinary_activation": false
+}

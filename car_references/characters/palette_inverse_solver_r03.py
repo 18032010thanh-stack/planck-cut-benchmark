@@ -7,7 +7,7 @@ is explicit; callers must not treat the last Newton iterate as calibrated.
 from __future__ import annotations
 import math
 
-REVISION="CAR_PALETTE_MONOTONIC_INVERSE_R03"
+REVISION="CAR_PALETTE_MONOTONIC_INVERSE_R04_TOE_BRACKET"
 TOLERANCE_8BIT=.75
 
 
@@ -95,11 +95,38 @@ def solve_palette(evaluate,targets,initial,tolerance_8bit=TOLERANCE_8BIT):
                 best[name],display[name],score[name]=color,actual,candidate_score;improved=True
         trace['newton_rounds']=iteration+1
         if not improved:break
+    # Small saturated channels can sit below a clipped display toe. Local
+    # derivatives and a tiny simplex cannot cross that flat interval. Locate
+    # each requested channel output by bounded bracketing before falling back.
+    fallback_seed={};trace['channel_toe_brackets']={}
+    for name in names:
+        if _error(display[name],targets[name])<=tolerance_8bit:continue
+        candidates=[];records=[]
+        for axis in (2,1,0):
+            if abs(display[name][axis]-targets[name][axis])*255.<=tolerance_8bit:continue
+            lower=best[name][:];upper=best[name][:];lower[axis]=0.;upper[axis]=max(.08,2.*best[name][axis])
+            values=sample([lower,upper]);lo_out,hi_out=values
+            for expansion in range(8):
+                if hi_out[axis]>=targets[name][axis] or upper[axis]>=16.:break
+                upper[axis]=min(16.,upper[axis]*2.);hi_out=sample([upper])[0]
+            if not lo_out[axis]<=targets[name][axis]<=hi_out[axis]:continue
+            lo,hi=lower[axis],upper[axis]
+            for step in range(19):
+                candidate=best[name][:];candidate[axis]=(lo+hi)*.5;actual=sample([candidate])[0]
+                if actual[axis]<targets[name][axis]:lo=candidate[axis]
+                else:hi=candidate[axis]
+            candidate_score=_score(actual,targets[name]);candidates.append((candidate,actual,candidate_score))
+            records.append({'axis':axis,'candidate_linear_channel':candidate[axis],
+                            'channel_residual_8bit':255.*abs(actual[axis]-targets[name][axis]),
+                            'complete_colour_error_8bit':_error(actual,targets[name])})
+            if candidate_score+1e-14<score[name]:best[name],display[name],score[name]=candidate,actual,candidate_score
+        trace['channel_toe_brackets'][name]=records
+        if candidates:fallback_seed[name]=min(candidates,key=lambda row:row[2])[0]
     for name in names:
         if _error(display[name],targets[name])<=tolerance_8bit:continue
         # Derivative-free fallback is only needed for unresolved display-gamut
         # corners. Its simplex always retains the globally best sampled state.
-        seed=best[name][:];simplex=[seed]
+        seed=fallback_seed.get(name,best[name])[:];simplex=[seed]
         for axis in range(3):
             color=seed[:];color[axis]+=max(.003,.25*color[axis]);simplex.append(_bounded(color))
         actual=sample(simplex);simplex=[(p,v,_score(v,targets[name])) for p,v in zip(simplex,actual)]
@@ -133,5 +160,7 @@ def solve_palette(evaluate,targets,initial,tolerance_8bit=TOLERANCE_8BIT):
     trace['final_errors_8bit']={name:_error(display[name],targets[name]) for name in names}
     failures={name:error for name,error in trace['final_errors_8bit'].items() if error>tolerance_8bit}
     trace['all_roles_within_numeric_tolerance']=not failures
-    if failures:raise PaletteConvergenceError(failures,trace)
+    if failures:
+        trace['unresolved_states']={name:{'target':list(targets[name]),'best_linear':list(best[name]),'actual_display':list(display[name])} for name in failures}
+        raise PaletteConvergenceError(failures,trace)
     return {name:tuple(best[name]) for name in names},{name:tuple(display[name]) for name in names},trace
