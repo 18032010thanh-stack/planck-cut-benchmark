@@ -1,0 +1,345 @@
+{
+  "schema": "REAR_CHAMBER_R14_PURE_LOCKED_SOURCE_STACK",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "native_binding": {
+    "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+    "git_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49261551868",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "method": "Pure original GLB triangles plus exact native S329 insert-construction formula, actual native camera and vehicle transform; no local Blender or beauty rendering",
+  "native_triangle_counts_matched": {
+    "inner_white": 79,
+    "outer_white": 263,
+    "lower_red": 168
+  },
+  "materials": {
+    "Object_48": {
+      "name": "Glass_-_Clear_-_Bumps",
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.023427182418394844,
+          0.023427182418394844,
+          0.023427182418394844,
+          0.75
+        ],
+        "roughnessFactor": 0,
+        "metallicFactor": 0
+      }
+    },
+    "Object_180": {
+      "name": "Glass_-_Clear_-_Ridged_-_UV",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "roughnessFactor": 0,
+        "metallicFactor": 0
+      }
+    },
+    "Object_252": {
+      "name": "Glass_-_Red_-_Bump",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "roughnessFactor": 0.1,
+        "metallicFactor": 0
+      }
+    },
+    "Object_256": {
+      "name": "Glass_ext-red",
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.10039699999999997,
+          0.009612710000000003,
+          0.0001320820000000005,
+          0.75
+        ],
+        "roughnessFactor": 0,
+        "metallicFactor": 0
+      }
+    },
+    "Object_264": {
+      "name": "Glass_-_Red_-_Rough_0.4",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.0027362,
+          0,
+          1
+        ],
+        "roughnessFactor": 0.4,
+        "metallicFactor": 0
+      }
+    }
+  },
+  "rays": [
+    {
+      "pixel720": [
+        470,
+        688
+      ],
+      "ray_direction_car": [
+        0.0014216155276023394,
+        -0.9979535248845682,
+        -0.06392762454336141
+      ],
+      "hits": [
+        {
+          "part": "Object_256",
+          "distance_m": 1.9358571963457514,
+          "hit_car_m": [
+            0.6123486446495459,
+            2.1135808872335997,
+            0.7619083479824446
+          ],
+          "triangle": 2198
+        },
+        {
+          "part": "insert_lower_red",
+          "distance_m": 1.937047790987225,
+          "hit_car_m": [
+            0.6123503372173753,
+            2.1123927291144327,
+            0.7618322360952211
+          ],
+          "triangle": 3121
+        },
+        {
+          "part": "Object_252",
+          "distance_m": 2.0466196713730556,
+          "hit_car_m": [
+            0.6125061063039203,
+            2.0030450848551626,
+            0.7548275660654056
+          ],
+          "triangle": 1332
+        },
+        {
+          "part": "Object_264",
+          "distance_m": 2.0741414345555316,
+          "hit_car_m": [
+            0.6125452316698076,
+            1.9755796442761722,
+            0.753068165121905
+          ],
+          "triangle": 2546
+        }
+      ]
+    },
+    {
+      "pixel720": [
+        568,
+        700
+      ],
+      "ray_direction_car": [
+        -0.09410399712928126,
+        -0.9927572270586292,
+        -0.07468283502354002
+      ],
+      "hits": [
+        {
+          "part": "Object_256",
+          "distance_m": 1.9173057036625945,
+          "hit_car_m": [
+            0.42917046956658067,
+            2.142057306208229,
+            0.7424732744436742
+          ],
+          "triangle": 2447
+        },
+        {
+          "part": "insert_lower_red",
+          "distance_m": 1.9184883606808958,
+          "hit_car_m": [
+            0.4290591768139255,
+            2.1408832149061787,
+            0.742384950264687
+          ],
+          "triangle": 3270
+        },
+        {
+          "part": "Object_264",
+          "distance_m": 2.0473669399609093,
+          "hit_car_m": [
+            0.41693118735933327,
+            2.012938073912897,
+            0.7327599325902495
+          ],
+          "triangle": 2552
+        }
+      ]
+    },
+    {
+      "pixel720": [
+        470,
+        641
+      ],
+      "ray_direction_car": [
+        0.0015056721354555316,
+        -0.9998520763010421,
+        -0.017133548024725047
+      ],
+      "hits": [
+        {
+          "part": "Object_48",
+          "distance_m": 1.9586962854007228,
+          "hit_car_m": [
+            0.6125457544187481,
+            2.087069852198949,
+            0.8521036831282361
+          ],
+          "triangle": 32
+        },
+        {
+          "part": "insert_outer_white",
+          "distance_m": 1.959889386848549,
+          "hit_car_m": [
+            0.6125475508383529,
+            2.0858769272391022,
+            0.8520832410672815
+          ],
+          "triangle": 2848
+        },
+        {
+          "part": "Object_48",
+          "distance_m": 2.0912331618236557,
+          "hit_car_m": [
+            0.6127453115004985,
+            1.9545525811210247,
+            0.8498328561909968
+          ],
+          "triangle": 169
+        },
+        {
+          "part": "insert_outer_white",
+          "distance_m": 2.092428511987057,
+          "hit_car_m": [
+            0.6127471113059316,
+            1.953357407778241,
+            0.8498123756015659
+          ],
+          "triangle": 2959
+        }
+      ]
+    },
+    {
+      "pixel720": [
+        560,
+        670
+      ],
+      "ray_direction_car": [
+        -0.08650772288700649,
+        -0.9952159936335696,
+        -0.04540418369326546
+      ],
+      "hits": [
+        {
+          "part": "Object_256",
+          "distance_m": 1.9247172440687113,
+          "hit_car_m": [
+            0.44309369401426113,
+            2.129967015480492,
+            0.7982728846927086
+          ],
+          "triangle": 2443
+        },
+        {
+          "part": "insert_inner_white",
+          "distance_m": 1.9259015877817398,
+          "hit_car_m": [
+            0.4429912391365315,
+            2.1287883376753265,
+            0.7982191105332063
+          ],
+          "triangle": 3267
+        },
+        {
+          "part": "Object_264",
+          "distance_m": 2.053671571316467,
+          "hit_car_m": [
+            0.4319381488076319,
+            2.001629606555268,
+            0.79241781873031
+          ],
+          "triangle": 2686
+        }
+      ]
+    }
+  ],
+  "rib_projection": [
+    {
+      "pixel": [
+        470,
+        641
+      ],
+      "point_car": [
+        0.6125475508383529,
+        2.0858769272391022,
+        0.8520832410672815
+      ],
+      "projected18mm_dxy_pixels": [
+        0.016068422401986027,
+        -9.208753174933463
+      ],
+      "projected_pitch_pixels": 9.208767193878105
+    },
+    {
+      "pixel": [
+        560,
+        670
+      ],
+      "point_car": [
+        0.4429912391365315,
+        2.1287883376753265,
+        0.7982191105332063
+      ],
+      "projected18mm_dxy_pixels": [
+        0.03009342249902147,
+        -9.50078005653097
+      ],
+      "projected_pitch_pixels": 9.500827716396838
+    }
+  ],
+  "old_red_backing": {
+    "Base Color": [
+      0.28,
+      0.018,
+      0.012,
+      1.0
+    ],
+    "Roughness": 0.32,
+    "Metallic": 0.0
+  },
+  "smoked_cover_neutral_transmission_per_crossing": 0.45,
+  "nominal_two_crossings_factor": 0.2025,
+  "normalized_red_diffuse_coefficient_old_backing": 0.05670000000000001,
+  "normalized_red_diffuse_coefficient_source_red_frame": 0.2025,
+  "coefficient_ratio": 3.571428571428571,
+  "coefficient_limit": "Material-only normal-incidence path coefficient before Fresnel, directions, lighting, occlusion, display transform; not a pixel prediction",
+  "white_rib_parameters": {
+    "pitch_m": 0.018,
+    "height_distance_m": 0.00025,
+    "bump_strength": 0.35,
+    "small_slope_bound_radians": 0.03054326190990077,
+    "small_slope_bound_degrees": 1.7500000000000002
+  },
+  "visual_pass": false,
+  "native_candidate_pass": false,
+  "limitations": [
+    "Scoped ray-order intersections contain the five original rear-lamp parts and the exact derived inserts; they do not substitute a full native lighting or visibility render.",
+    "The finite-difference 18mm projection is a sampling/scale witness, not proof that the bump shader produces source-visible ribs.",
+    "The coefficients exclude Fresnel, environment directions, occlusion and display transfer; no predicted RGB or brightness gain is claimed."
+  ],
+  "source_receipts_sha256": "2b17bada3ebdc0900be720310b84dc0d749c4a1afff85ea33009b23cc0997b09"
+}

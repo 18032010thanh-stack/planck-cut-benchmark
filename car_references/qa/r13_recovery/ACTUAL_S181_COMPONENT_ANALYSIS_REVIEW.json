@@ -1,0 +1,59 @@
+{
+  "schema": "S181_ACTUAL_NATIVE_COMPONENT_REVIEW_R14",
+  "source_commit": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+  "run_id": 49261551868,
+  "frame_zero_based": 181,
+  "timestamp_seconds": 7.541666666666667,
+  "analysis_sha256": "67e37f2cfdd70850b6bee10077313488187c72e6d3fbc04f73eda6fd56eeb44d",
+  "source_native_receipt_sha256": "cbe155692c8f2c84bf6a6ef7d6936a4e2fe49bba21320ff0df60f5bc8e8e46c7",
+  "native_probe_sha256": "8f5ef0dade3e0cd37d887a70a2071269b7f5d08fe6564d4356ae800231abcf56",
+  "all_26_EXR_size_sha_CRC_and_linear_decode_verified": true,
+  "all_channels_nonfinite_count": 0,
+  "hood_core_pixels": 5436,
+  "paint_core_pixels": 67847,
+  "hood_BSDF_Y_fractions": {
+    "diffuse": 0.14595327393764035,
+    "glossy": 0.8540467260623597,
+    "transmission": 0.0,
+    "volume": 0.0,
+    "emission": 0.0,
+    "environment": 0.0
+  },
+  "hood_light_origin_Y_fractions": {
+    "world": 0.9983454248148317,
+    "sun": 0.0016458271228390394,
+    "other": 8.748062329235875e-06
+  },
+  "paint_BSDF_Y_fractions": {
+    "diffuse": 0.27300543133315414,
+    "glossy": 0.726994568666846,
+    "transmission": 0.0,
+    "volume": 0.0,
+    "emission": 0.0,
+    "environment": 0.0
+  },
+  "paint_light_origin_Y_fractions": {
+    "world": 0.9949271884296796,
+    "sun": 0.0044325759578526525,
+    "other": 0.0006402356124677024
+  },
+  "noisy_BSDF_relative_RGB_L1": 1.6997062865014873e-06,
+  "noisy_lightgroup_relative_RGB_L1": 6.268377295134413e-09,
+  "interpretation": "Hood remains predominantly glossy and WORLD-lit. These are separate marginal fractions, not multiplicative source attribution or a source-video material estimate. X changes camera and world support, so inspect X actuals before another paint correction.",
+  "limits": [
+    "Diagnostic statistics are not a visual pass or a reference-similarity score.",
+    "Linear Rec.709 values are retained; no AgX, exposure, gamma, clipping, or alpha unpremultiply is applied.",
+    "Glossy includes the base and coat together. It cannot independently identify coat energy.",
+    "Light-group and BSDF components are separate marginal decompositions, never added or multiplied together.",
+    "Environment is the directly visible background, not all WORLD illumination on paint.",
+    "Noisy pass reconstruction is compared with Noisy Image, not treated as equal to denoised Combined.",
+    "Position is the unfiltered first-sample hit; Normal is sample-averaged. Motion blur can separate that hit from the recorded central hood; the mask rejects off-surface points.",
+    "Bright/low-chroma and SUN-aligned labels are explicit numerical candidates, not declarations that a highlight is wrong or legitimate.",
+    "SUN alignment uses the recorded central camera/light transforms and the recorded Normal pass. It is not a BRDF-lobe fit.",
+    "The capture receipt is self-describing; an optional externally verified receipt SHA anchors artifact identity."
+  ],
+  "private_complete_analysis": "/workspace/scratch/402d7626200e/research/s181_actual/NATIVE_COMPONENT_ANALYSIS.json",
+  "Blender_executed_locally": false,
+  "visual_pass": false,
+  "motion_pass": false
+}

@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14X current production checkpoint
+# CAR REFERENCES — R14Y current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -8,7 +8,19 @@ The user confirmed Stage 2 on 14 December 2026 (Asia/Bangkok). Continue autonomo
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
 
-## X current native request
+## Y current native request
+
+Parent X is `3442050970f00b8c1f525ef87d8d36fbcc593f5a`, run `49272453841`, tree `958c39ab0b98a5caad64047b111a906e167307fa`. Y requests **32, 145, 147, 149, 329**, five independent GitHub jobs at 720×1280 / 32 samples. No S23/S24 diagnostic is requested. X camera and sky changes remain active.
+
+- **S07/S08 transition145/147/149:** the read-only native helper captures eight actual car mesh landmarks, projecting S07 through the same-frame packed capture EXR and real screen UV plane. The editor aligns both native components into a common intermediate car image and applies an analytic spatial dissolve. All source imagery remains private and is not a production input. Pure analytic/boundary/RGB/endpoint/invalid-input tests pass; actual native projection, deformation, stills and continuous143–152 motion remain open. See `qa/semantic_native_r14/` and `qa/semantic_transition_r14/`.
+- **Rear lamps32/329:** reuse the licensed GLB's passive rough red material on the existing168 lower chamber triangles. Only one slot pointer changes; the outer smoked cover, two pale upper bands, rib geometry and all existing shader graphs remain unchanged. The old frozen handoff says inactive because it preceded root integration; Y is the explicit active canary. See `qa/rear_chamber_r14/`.
+- **Returned S32/S273:** runtime/PNG/packed reopening verified and actual images viewed. Lamp-band organization and front flare/fog treatment improve, but dark lower lamps, front silhouette/proportions, lighting and context still fail whole-frame matching. S273 camera/body diagnosis now precedes additional flare edits.
+- **S181 component analysis complete:**26 actual EXR passes are integrity checked and decoded finite. Hood energy is85.40% glossy in the BSDF decomposition and99.83% WORLD in the separate light-origin decomposition. These are marginal radiance fractions, not a reference similarity score. X camera/sky changes still need actual inspection before more paint changes.
+- **S515 static diagnostic:** GitHub job151556536791 succeeded; actual source/native and damper/reopening review is in progress. The new ground candidate is frozen separately and not integrated in Y. Early curb contact remains open; the physical clock is still inactive.
+
+Current gate remains **V01_ENV_OPEN**. No full-video QA round, ninety-percent similarity or final acceptance has been claimed.
+
+## X preceding native request
 
 Parent W is `b89aa71f892bdf8a8ae6ff9f0d7c0c1258244a65`, run `49269783330`. X requests six ordinary environment canaries **156, 166, 176, 181, 279, 290**, 720×1280, 32 samples, four threads. No S23/S24 pose diagnostic or S07 semantic edit is requested. Existing U font/bank, T road/context/notes, V cloud/impact and S vehicle changes remain active in their own ranges.
 
@@ -16,7 +28,7 @@ Parent W is `b89aa71f892bdf8a8ae6ff9f0d7c0c1258244a65`, run `49269783330`. X req
 - **S08 dependent sky:** update the fixed world frustum union for that new camera, retaining palette, solar direction, licensed clouds, horizon and the same1.20° plateau/3° outward apron. It is one field for all rays. Actual hood/road radiance may change; numerical world integrals are not predicted pixel brightness. Native evidence is required.
 - **S15 campus sky:** actual L290 improves broad hood colour but has rectangular pale camera-edge bands. Keep the useful common-field radiance and change only its support to a0.44° plateau plus3° outward apron, based on that shot's own0.429142° camera cover. Actual S15 motion blur remains disabled. No SUN, coat, palette, cloud mask, road or camera change. See `qa/campus_outward_r14/HANDOFF.md`.
 
-S156/S166/S181 actuals now verify source/runtime/PNG/reopening and show improved flares/fog apertures plus reduced old white borders; road, hood, cloud distribution and context remain open. S181 component archive is downloaded but its full26EXR analysis is not yet complete. S329 rear chambers now form two continuous pale bands, but the lower red region is too dark and rib detail remains weak. S141, L143 and true last frame I622 also have actual reviews. The immutable I run is complete. These results are preserved under `qa/r13_recovery/` with private comparison-board paths, not original footage in this public repo.
+S156/S166/S181 actuals now verify source/runtime/PNG/reopening and show improved flares/fog apertures plus reduced old white borders; road, hood, cloud distribution and context remain open. S181 component analysis has now completed; see the Y section and `ACTUAL_S181_COMPONENT_ANALYSIS_REVIEW.json`. S329 rear chambers now form two continuous pale bands, but the lower red region is too dark and rib detail remains weak. S141, L143 and true last frame I622 also have actual reviews. The immutable I run is complete. These results are preserved under `qa/r13_recovery/` with private comparison-board paths, not original footage in this public repo.
 
 S07 uniform fade and DIS failed. A separate geometry-correspondence spatial edit is being implemented with native car landmarks and the real phone UV plane; it is **not part of X**, and no visual/motion pass follows from its pure mathematical checks. The failed bounded early-door fit is frozen inactive in `qa/debris_door_r14/`; no hidden panel, forced identity, or discontinuous hook is active.
 
@@ -49,7 +61,7 @@ Exact source-containing boards remain private and reproducible from the original
 | V /49267566633 | 300,309,316,560,562,576,598 | Changed cloud representation and upper impact field |
 | U /49265670289 | 125,141,156,166,181,360 | Overlap-free native UI outline font; fixed left bank |
 | T /49263518484 | 166,181,343,356,387,393,395,398 | Licensed road albedo, fixed return city, two rigid note paths |
-| S /49261551868 | 32,273,515 still pending;141,156,166,181,329 returned | Front flare, passive rear lamps, outward sky, damper diagnostic515 |
+| S /49261551868 | All8 jobs complete;515 actual review in progress | Front flare, passive rear lamps, outward sky, damper diagnostic515 |
 | R /49257306004 | Remaining273; other returned frames reviewed | Immutable earlier candidate, not S static515 |
 | M /49241113801 | 188–246,59 frames in17 chunks | Dirty/repair sequence; retain existing request |
 | L /49240592650 | Rear glass, campus sky, early plate | L143/L290 returned; L329 rendering at latest inspection |

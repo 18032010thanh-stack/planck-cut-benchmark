@@ -934,6 +934,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['rear_lamp_surface_r13']=refine_rear_lamp_surfaces(vehicle)
             from .rear_lamp_diffusers_r13 import build_rear_chamber_diffusers
             receipt['rear_chamber_diffusers_r13']=build_rear_chamber_diffusers(vehicle)
+            from .rear_chamber_material_r14 import refine_rear_chamber_material
+            receipt['rear_chamber_material_r14']=refine_rear_chamber_material(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)

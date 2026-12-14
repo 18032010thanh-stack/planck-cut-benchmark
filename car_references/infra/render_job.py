@@ -793,6 +793,10 @@ def crossfade_recipe(result, frame):
         raise RuntimeError('Default frame does not belong to either declared crossfade shot')
     if shutil.which('ffmpeg') is None:
         raise RuntimeError('Native shot crossfade finishing requires FFmpeg on the GitHub runner')
+    if frame in request.get('s07_semantic_transition_frames', []):
+        from car_references.infra.phone_road_semantic_transition_r14 import SCHEMA
+        recipe['method'] = SCHEMA
+        recipe['spatial_edit_status'] = 'CANDIDATE_NATIVE_GEOMETRY_CORRESPONDENCE_AND_INFERRED_SPATIAL_DISSOLVE'
     return recipe
 
 def render_native_scene(scene, result, frame, png, transition=None, shot_override=None):
@@ -838,6 +842,10 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         scene['native_snapshot_finishing'] = 'Title-free native transition component; combine same-frame counterpart, then native title overlay once'
     title_record = prepare_title(scene)
     auxiliary_record = render_auxiliary(scene, frame, component_shot=shot if transition else None)
+    native_transition_semantics = None
+    if transition and transition.get('method') == 'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14':
+        from car_references.infra.phone_road_native_semantics_r14 import capture
+        native_transition_semantics = capture(scene, metadata, frame)
     currency_record = None
     currency_white_setup = None
     currency_white_binding = None
@@ -1006,6 +1014,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
               'samples': scene.cycles.samples, 'engine': scene.render.engine, 'device': scene.cycles.device,
               'builder_metadata': metadata, 'scene_snapshot': blend_record,
               'auxiliary': auxiliary_record,
+              'native_transition_semantics': native_transition_semantics,
               'auxiliary_render_seconds': auxiliary_record['render_seconds'] if auxiliary_record else 0,
               'currency_fx': currency_record,
               'currency_display_wipe_native': currency_white_native,
@@ -1041,6 +1050,9 @@ def composite_crossfade(png, recipe, components, frame):
             raise RuntimeError('Crossfade components use different production quality')
         if sha(output / component['file']) != component['sha256']:
             raise RuntimeError('Native crossfade component changed before finishing')
+    if recipe.get('method') == 'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14':
+        from car_references.infra.phone_road_semantic_transition_r14 import finish
+        return finish(png, recipe, ordered, frame, output)
     alpha = recipe['alpha']
     expression = 'A*%.17g+B*%.17g' % (1-alpha, alpha)
     graph = '[0:v]format=gbrp[outgoing];[1:v]format=gbrp[incoming];[outgoing][incoming]blend=all_expr=\'' + expression + '\',format=rgb24[finished]'

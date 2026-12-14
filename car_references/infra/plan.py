@@ -53,6 +53,15 @@ def validate_request(request: dict) -> dict:
         integer(frame, "frame", 0, 999999)
     if frames != sorted(set(frames)):
         raise ValueError("frames must be unique and sorted; requests never silently reorder or deduplicate")
+    if "s07_semantic_transition_frames" in request:
+        semantic = request["s07_semantic_transition_frames"]
+        if (not isinstance(semantic, list) or not semantic
+                or any(type(v) is not int for v in semantic)
+                or semantic != sorted(set(semantic))
+                or not set(semantic).issubset(set(range(144, 152)))
+                or not set(semantic).issubset(frames)
+                or request.get("audit_mode") or request.get("native_shot_overrides")):
+            raise ValueError("Semantic S07/S08 edits require explicit same-frame transition pairs144..151 without shot override or audit substitution")
     if "component_probe_frames" in request:
         probes = request["component_probe_frames"]
         if (not isinstance(probes, list) or probes != sorted(set(probes))

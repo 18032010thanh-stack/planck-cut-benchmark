@@ -1,0 +1,69 @@
+{
+  "schema": "S329_UPPER_LAMP_LIGHTING_READONLY_R14",
+  "status": "ANALYSIS_ONLY_NO_CANDIDATE_OR_SOURCE_CHANGE",
+  "source": {
+    "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+    "git_sha": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49261551868",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "native_receipts_sha256": "2b17bada3ebdc0900be720310b84dc0d749c4a1afff85ea33009b23cc0997b09",
+  "native_atmosphere_module_sha256": "fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb",
+  "actual_receipt_parameters": {
+    "dusk_ambient_mix": 1,
+    "directional_sun_energy": 0.0,
+    "solar_elevation_degrees": -1.3501359550127325
+  },
+  "source_bound_physical_world_at_frame329": {
+    "night_mix_color_linear_RGB": [
+      0.24,
+      0.28,
+      0.42
+    ],
+    "background_strength": 0.6,
+    "effective_constant_non_camera_linear_RGB": [
+      0.144,
+      0.168,
+      0.252
+    ],
+    "effective_B_over_R": 1.75,
+    "selection": "Existing World MixShader with Is Camera Ray: camera reads sparse sunset palette/clouds, non-camera rays read physical illumination. This analysis does not change either branch."
+  },
+  "white_backing": {
+    "base_color_linear_RGB": [
+      0.62,
+      0.64,
+      0.66
+    ],
+    "base_color_B_over_R": 1.0645161290322582,
+    "roughness": 0.38,
+    "physical_rib_pitch_m": 0.018,
+    "actual_camera_projected_pitch_px": [
+      9.208767193878105,
+      9.500827716396838
+    ],
+    "bump_distance_m": 0.00025,
+    "bump_strength": 0.35,
+    "small_slope_bound_degrees": 1.75
+  },
+  "reasoning": [
+    "The native white backing and neutral Fresnel response receive a strongly blue non-camera world. The white material itself has a much smaller blue bias than this illumination.",
+    "For an unoccluded Lambertian surface under a constant environment, changing its normal does not change integrated diffuse irradiance. A weak bump-only normal oscillation therefore produces little diffuse rib contrast; the real scene adds occlusion and reflections, so this is a mechanism explanation, not an assertion of exact uniform pixel values.",
+    "The measured 18mm pitch is about9px at329, so disappearing rib structure is not explained by subpixel sampling alone.",
+    "The source has more neutral/burgundy-gray bands and visible horizontal structure. This motivates later examination of directional illumination and actual molded relief, but the current lower-material candidate remains isolated."
+  ],
+  "limitations": [
+    "S329 has no per-lamp component AOV. Exact physical-world, solar-mesh, reflection and transmitted energy fractions have not been measured.",
+    "The warm emissive solar sphere remains in the scene even when the separate SUN light is0; no claim is made that the constant background is the only light path.",
+    "The reference shows only part of the surrounding sky and does not identify exact plastic optical coefficients or the unseen lighting field.",
+    "No world palette, exposure, lamp emission, bump amplitude, rib geometry or material color was edited by this read-only analysis."
+  ],
+  "frozen_lower_candidate_unchanged": {
+    "manifest": "car_references/qa/rear_chamber_r14/FROZEN_FILES.json",
+    "sha256": "7a552114804548bb668e97436867bce58ce7f74ec92273571d7fe7b0ce55924c"
+  },
+  "visual_pass": false,
+  "motion_pass": false
+}

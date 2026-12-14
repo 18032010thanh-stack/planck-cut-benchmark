@@ -1,0 +1,171 @@
+{
+  "schema": "V01_R14_NATIVE_SEMANTIC_CAPTURE_PURE_PREFLIGHT",
+  "module_sha256": "7d92add9aae3ee3a926cfd8feed216fb30d7045415d60cb09a1764dd6e9d49b8",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "checks_passed": [
+    "Both windshield landmarks uniquely belong to the retained 51-vertex original windscreen island",
+    "The actual licensed 109 fog triangles partition into two finite diffuser centroids",
+    "All-loop UV affine inversion recovers independent rigid world mapping, including duplicate loops",
+    "The same mapping tolerates native float32 UV/world coordinates without an image-space fit",
+    "Warped screen and degenerate UV samples fail closed",
+    "Static contract has no Blender operator, frame change, mesh edit, node creation or attribute assignment"
+  ],
+  "checks_count": 6,
+  "windshield_source_identity": [
+    {
+      "id": "windscreen_upper_driver",
+      "source_index": 136,
+      "source_car_m": [
+        0.5134908556938171,
+        -0.2289530336856842,
+        1.2755894660949707
+      ],
+      "source_component_vertices": 51,
+      "source_component_bounds_m": [
+        [
+          -0.7154035568237305,
+          -1.0271981954574585,
+          0.8841903209686279
+        ],
+        [
+          0.714668869972229,
+          -0.2255004346370697,
+          1.3035715818405151
+        ]
+      ],
+      "unique_match": true,
+      "removed_driver_window_island": false
+    },
+    {
+      "id": "windscreen_upper_passenger",
+      "source_index": 163,
+      "source_car_m": [
+        -0.5134907364845276,
+        -0.2289530336856842,
+        1.2755894660949707
+      ],
+      "source_component_vertices": 51,
+      "source_component_bounds_m": [
+        [
+          -0.7154035568237305,
+          -1.0271981954574585,
+          0.8841903209686279
+        ],
+        [
+          0.714668869972229,
+          -0.2255004346370697,
+          1.3035715818405151
+        ]
+      ],
+      "unique_match": true,
+      "removed_driver_window_island": false
+    }
+  ],
+  "fog_centroids": [
+    {
+      "id": "fog_diffuser_driver",
+      "triangles": 55,
+      "source_derivative_centroid_m": [
+        0.631792718212313,
+        -2.057873147716437,
+        0.34088846323507754
+      ],
+      "surface_area_m2": 0.0066093977792001405
+    },
+    {
+      "id": "fog_diffuser_passenger",
+      "triangles": 54,
+      "source_derivative_centroid_m": [
+        -0.6311888202900716,
+        -2.0580645553307977,
+        0.3403623323347342
+      ],
+      "surface_area_m2": 0.006518591598597297
+    }
+  ],
+  "affine_numeric_proof": {
+    "loop_count": 64,
+    "uv_min": [
+      -0.030000000000000027,
+      -0.10999999999999999
+    ],
+    "uv_max": [
+      1.03,
+      1.0699999999999998
+    ],
+    "matrix_uv1_to_world_m": [
+      [
+        0.08099999999999527,
+        0.012000000000013281,
+        0.016999999999999068
+      ],
+      [
+        0.002000000000005997,
+        -0.04100000000001813,
+        0.18800000000000106
+      ],
+      [
+        3.100999999999998,
+        -8.526999999999994,
+        0.5959999999999999
+      ]
+    ],
+    "all_loop_max_residual_m": 1.7020845086023684e-14,
+    "uv_unit_edge_lengths_m": [
+      0.08363013810821743,
+      0.19242920776223632
+    ],
+    "uv_unit_parallelogram_area_m2": 0.015835620290976862
+  },
+  "affine_float32_proof": {
+    "loop_count": 64,
+    "uv_min": [
+      -0.029999999329447746,
+      -0.10999999940395355
+    ],
+    "uv_max": [
+      1.0299999713897705,
+      1.0700000524520874
+    ],
+    "matrix_uv1_to_world_m": [
+      [
+        0.0809999978663602,
+        0.011999943390761577,
+        0.017000002168888
+      ],
+      [
+        0.0019999888621509143,
+        -0.04099996871242073,
+        0.18800000024905417
+      ],
+      [
+        3.101000011501611,
+        -8.527000011698977,
+        0.5959999996006828
+      ]
+    ],
+    "all_loop_max_residual_m": 4.789192927916315e-07,
+    "uv_unit_edge_lengths_m": [
+      0.08363012835978452,
+      0.19242920122349563
+    ],
+    "uv_unit_parallelogram_area_m2": 0.01583561743037486
+  },
+  "landmark_ids": [
+    "fog_diffuser_driver",
+    "fog_diffuser_passenger",
+    "halo_inner_driver",
+    "halo_inner_passenger",
+    "halo_outer_driver",
+    "halo_outer_passenger",
+    "windscreen_upper_driver",
+    "windscreen_upper_passenger"
+  ],
+  "Blender_imported_or_rendered_locally": false,
+  "source_video_pixels_used": false,
+  "scene_runtime_executed": false,
+  "native_capture_pass": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "next_gate": "Actual GitHub S07/S08 frame147 native capture, exact image/receipt binding and displayed transition review"
+}

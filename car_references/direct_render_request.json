@@ -1,19 +1,23 @@
 {
-  "request_id": "v01_r14x_joint_road_camera_and_campus_outward_sky",
+  "request_id": "v01_r14y_native_semantic_transition_and_rear_source_red",
   "stage": "env_canary",
   "frames": [
-    156,
-    166,
-    176,
-    181,
-    279,
-    290
+    32,
+    145,
+    147,
+    149,
+    329
+  ],
+  "s07_semantic_transition_frames": [
+    145,
+    147,
+    149
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 6,
+  "max_parallel": 5,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -21,7 +25,7 @@
   "chunks": [
     {
       "frames": [
-        156
+        32
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -30,7 +34,7 @@
     },
     {
       "frames": [
-        166
+        145
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -39,7 +43,7 @@
     },
     {
       "frames": [
-        176
+        147
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -48,7 +52,7 @@
     },
     {
       "frames": [
-        181
+        149
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -57,16 +61,7 @@
     },
     {
       "frames": [
-        279
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        290
+        329
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -80,18 +75,10 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "S08_joint_camera": [
-      156,
-      166,
-      176,
-      181
-    ],
-    "S15_outward_support": [
-      279,
-      290
-    ],
-    "method": "One continuous joint car/camera path and fixed-world sky support matching that path; campus reuses outward support with its own camera bound.",
-    "S07_semantic_edit": "Unpublished implementation work; not activated in X.",
+    "semantic_transition": "Two same-frame native images aligned by eight actual mesh correspondences and an inferred analytic spatial dissolve; no source pixels.",
+    "rear_chamber": "Reuse original passive rough red source material on the existing lower backing only.",
+    "S23_physical_clock_requested": false,
+    "S24_pose_diagnostic_requested": false,
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0

@@ -1,0 +1,84 @@
+{
+  "schema": "REAR_CHAMBER_R14_BOUNDED_MATERIAL_CAUSE",
+  "actual_review": "car_references/qa/r13_recovery/ACTUAL_S329_REAR_CHAMBER_REVIEW.json",
+  "actual_review_sha256": "93ed6e55e39c228377db5ea99c2799c3aec8859471f71008c4ff8e19e07cae64",
+  "pure_source_audit_sha256": "6b4db3048dd49503d5d305e08c5d9405dff5b7e70035655fe2924b8edddfb943",
+  "finding": "The added opaque low-albedo red backing replaces visibility of the original high-red source chamber surfaces. This explains the new loss of red response; the exact path-energy partition is still unmeasured.",
+  "rejected_specific_failure_hypotheses": {
+    "duplicate_exterior_cover_before_insert_at_two_tested_lower_rays": false,
+    "insert_outside_cover_at_two_tested_lower_rays": false,
+    "subpixel_white_rib_pitch_F329": false
+  },
+  "two_witness_cover_to_insert_distance_m": [
+    0.0011905946414736412,
+    0.0011826570183013363
+  ],
+  "surface_material_decision": {
+    "old_backing_base_color": [
+      0.28,
+      0.018,
+      0.012,
+      1.0
+    ],
+    "source_donor_base_color": [
+      1.0,
+      0.0027362,
+      0.0,
+      1.0
+    ],
+    "old_roughness": 0.32,
+    "source_roughness": 0.4,
+    "choice_basis": "Reuse the existing licensed nonemissive rough red frame/chamber material as one equivalent passive molded interior, without rescaling values or editing any source material graph.",
+    "source_material_coefficients_not_source_video_measurement": true
+  },
+  "single_candidate_scope": {
+    "existing_lower_material_slot_pointer": 1,
+    "affected_triangles": 168,
+    "new_meshes": 0,
+    "new_materials": 0,
+    "new_lights": 0,
+    "native_source_material_graph_reused": true,
+    "outer_cover_transmission_and_Fresnel_unchanged": true,
+    "white_band_extents_geometry_material_and_ribs_unchanged": true,
+    "camera_world_vehicle_motion_paint_unchanged": true
+  },
+  "rib_issue_deferred": {
+    "physical_pitch_m": 0.018,
+    "native720_projection_pixels": [
+      9.208767193878105,
+      9.500827716396838
+    ],
+    "bump_height_distance_m": 0.00025,
+    "strength": 0.35,
+    "maximum_small_slope_degrees": 1.7500000000000002,
+    "source_band_ribs_visible_but_native_weak": true,
+    "cause_inference": "Bump-only weak normal relief beneath the retained outer scattering sheet may be too subtle; this candidate does not change it. Exact source optical construction is unknown."
+  },
+  "Q_to_S_context_differences": {
+    "beach_camera_refinement": "Only protected_object_count80\u219282; numerical camera unchanged.",
+    "beach_contact_refinement": "Only protected_scene_object_count97\u219299 and material-slot hash changed; source positions/topology/UV/smoothing and contact points unchanged.",
+    "clean_coat_refinement": "Same graph/helper/parameters; source paint slots expand3\u21925 to include front-flare derivatives.",
+    "coastal_atmosphere": "Q/S low-cloud helper versions differ; high cirrus/lighting must not be claimed globally identical from these two frames. S329 visuals are dominated by retained high cirrus after low-cloud weather decay."
+  },
+  "preflight": {
+    "Python_syntax": "PASS",
+    "pure_exact_GLTF_SHA": "PASS",
+    "original_and_derived_rear_triangle_counts": "PASS",
+    "same_actual329_camera_and_source_bound": "PASS",
+    "local_Blender_run": false,
+    "production_hook_applied_by_agent": false
+  },
+  "canaries": [
+    329,
+    32
+  ],
+  "acceptance": [
+    "Compare native329 against exact source329 and retained Q/S329. Preserve the two improved band shapes and absence of circular grid.",
+    "Inspect lower redness versus near-black/purple at329, then ensure32 is not implausibly bright or saturated. No lamp should emit or contaminate car/ground light.",
+    "Confirm receipt names the exact source red donor and one replaced168-triangle slot, original graphs/geometry/camera/world preserved.",
+    "White bands, ribs, rear glass/body silhouette and full motion remain separate OPEN requirements."
+  ],
+  "visual_pass": false,
+  "motion_pass": false,
+  "status": "FROZEN_INACTIVE_SINGLE_MATERIAL_CANDIDATE_NATIVE_PENDING"
+}
