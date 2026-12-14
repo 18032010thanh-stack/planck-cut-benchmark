@@ -94,9 +94,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - run: python -m pip install --disable-pip-version-check -q -r production/requirements.txt
-      - name: Ensure FFmpeg and ffprobe for encoding and final checks
+      - name: Install ffprobe and preflight the pinned FFmpeg wheel
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+          if ! command -v ffprobe >/dev/null 2>&1; then
             if command -v sudo >/dev/null 2>&1; then
               sudo apt-get update
               sudo apt-get install --no-install-recommends -y ffmpeg
@@ -105,8 +105,7 @@ jobs:
               apt-get install --no-install-recommends -y ffmpeg
             fi
           fi
-          ffmpeg -version
-          ffprobe -version
+          python production/ensure_video_runtime.py
       - name: Native Blender compositor and typography
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,9 +136,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check -q numpy==1.26.4 Pillow==11.1.0 imageio-ffmpeg==0.6.0
-      - name: Ensure FFmpeg and ffprobe for encoding and final checks
+      - name: Install ffprobe and preflight the pinned FFmpeg wheel
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+          if ! command -v ffprobe >/dev/null 2>&1; then
             if command -v sudo >/dev/null 2>&1; then
               sudo apt-get update
               sudo apt-get install --no-install-recommends -y ffmpeg
@@ -148,8 +147,7 @@ jobs:
               apt-get install --no-install-recommends -y ffmpeg
             fi
           fi
-          ffmpeg -version
-          ffprobe -version
+          python production/ensure_video_runtime.py
       - name: Select exact successful chunk set
         env:
           GH_TOKEN: ${{ github.token }}
@@ -166,6 +164,7 @@ jobs:
           name: dream-house-final-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             finish-final
+            video-runtime.json
             !finish-final/chunk-sources/**
           if-no-files-found: error
           compression-level: 0

@@ -4,7 +4,7 @@
   "frames": 599,
   "retained_output_frames": 570,
   "replaced_s12_positions": 29,
-  "request_sha256": "58b3e3a2dd54b9bc506ea5093c234bb7e6826491bc68b524e4e6c4b0503dab0c",
+  "request_sha256": "d9254dfe05863a2fb4e81501dabc9061b8851b1e862e18606b656d7d64878340",
   "actual_canary_observations": {
     "schema": "dream.scoped-canary-observations/v1",
     "status": "FOUR_ACTUALLY_REVIEWED_F312_FAILED_REQUIRES_REPAIR",
@@ -43,7 +43,7 @@
         "findings": [
           "The actual native pose leans toward the car, with bent elbows and hands meeting the visible upper body surface.",
           "Two trouser legs and feet remain distinct; the cropped left arm/car contact is coherent in the actual render.",
-          "No new blocking scoped contact defect observed. Native car/warehouse asset differences remain; F304–305 and continuous motion are not yet visually approved."
+          "No new blocking scoped contact defect observed. Native car/warehouse asset differences remain; F304\u2013305 and continuous motion are not yet visually approved."
         ],
         "blocking_defects": []
       },
@@ -61,7 +61,7 @@
         "findings": [
           "Actual full-size native render shows a near-standing/leaning lower body with almost straight shins.",
           "The exact original frame312 shows a compact deep squat with visibly folded knees and low hips.",
-          "The proposed knee-hint change has not produced the required visible pose. This frame is excluded from final selection until the scoped312–314 repair is rendered and actually reviewed."
+          "The proposed knee-hint change has not produced the required visible pose. This frame is excluded from final selection until the scoped312\u2013314 repair is rendered and actually reviewed."
         ],
         "blocking_defects": [
           "Lower-body silhouette does not read as the required deep squat."
@@ -169,5 +169,11 @@
     "error": "FileNotFoundError: ffmpeg",
     "native_frame_bindings_unchanged": true,
     "change": "Install FFmpeg package and verify both ffmpeg and ffprobe before rendering/encoding and join."
+  },
+  "runtime_preflight_repair": {
+    "superseded_run": 49332477426,
+    "superseded_source": "7699ad05aaf74ab75bbcc5857c25ac1f52e5d6a9",
+    "native_bindings_changed": false,
+    "reason": "Select bundled pinned modernFFmpeg and verify fps_mode/encoders before grading; separately requireffprobe."
   }
 }
