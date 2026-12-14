@@ -1,318 +1,40 @@
 {
-  "request_id": "v01_r13f_joint_cameras_and_causal_departure_motion",
-  "stage": "env_motion",
+  "request_id": "v01_r13g_single_shared_angular_radiance_causal_canary",
+  "stage": "env_canary",
   "frames": [
-    156,
-    166,
-    181,
-    401,
-    410,
-    422,
-    492,
-    493,
-    494,
-    495,
-    496,
-    497,
-    498,
-    499,
-    500,
-    501,
-    502,
-    503,
-    504,
-    505,
-    506,
-    507,
-    508,
-    509,
-    510,
-    511,
-    512,
-    513,
-    514,
-    515,
-    516,
-    517,
-    518,
-    519,
-    520,
-    521,
-    522,
-    523,
-    524,
-    525,
-    526,
-    527,
-    528,
-    529,
-    530,
-    531,
-    532,
-    533,
-    534,
-    535,
-    536
+    181
+  ],
+  "component_probe_frames": [
+    181
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 12,
+  "max_parallel": 1,
   "threads": 4,
-  "chunk_size": 4,
+  "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 40,
+  "render_timeout_minutes": 30,
   "chunks": [
-    {
-      "frames": [
-        156
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        166
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
     {
       "frames": [
         181
       ],
-      "timeout_minutes": 25,
+      "timeout_minutes": 30,
       "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        401
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        410
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        422
-      ],
-      "timeout_minutes": 25,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        492,
-        493,
-        494,
-        495
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        496,
-        497,
-        498,
-        499
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        500,
-        501,
-        502,
-        503
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        504,
-        505,
-        506,
-        507
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        508,
-        509,
-        510,
-        511
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        512,
-        513,
-        514,
-        515
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        516,
-        517,
-        518,
-        519
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        520,
-        521,
-        522,
-        523
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        524,
-        525,
-        526,
-        527
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        528,
-        529,
-        530,
-        531
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        532,
-        533,
-        534,
-        535
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400,
-        400,
-        400,
-        400
-      ]
-    },
-    {
-      "frames": [
-        536
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        400
+        1000
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "S08_new_lens_road_static_context_canaries": [
-      156,
-      166,
-      181
-    ],
-    "S19_camera_only_optical_dolly_canaries": [
-      401,
-      410,
-      422
-    ],
-    "departure_contiguous_frames": [
-      492,
-      536
-    ],
-    "departure_unique_frame_count": 45,
-    "fps": 24,
-    "no_frame_interpolation": true,
-    "no_static_pose_opt_out": true,
+    "new_factor": "one shared upper-sky RGB radiance for all ray families",
+    "baseline_render_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+    "baseline_camera_lens_mm": 21.500909575982764,
+    "SUN_and_paint_unchanged": true,
+    "no_irradiance_or_exposure_compensation": true,
+    "ground_front_side_and_glazing_risk_open": true,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
     "motion_pass": false

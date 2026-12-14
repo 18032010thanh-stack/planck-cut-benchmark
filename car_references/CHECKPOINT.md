@@ -1,6 +1,10 @@
-# CAR REFERENCES — current checkpoint R13F
+# CAR REFERENCES — current checkpoint R13G
 
 ## Current stage — 2026-12-14, Asia/Bangkok
+
+R13G adds one causal F181 canary on F's new camera: every upper-sky ray family shares the same calibrated angular RGB field, gain1, while the previous lower hemisphere and actual SUN remain. The preceding two paint-factor changes did not resolve the wide pale reflection. At1130 actual sky-visible hood reflection directions, the camera-field evaluator matches nativeENV median0.999987; the independently evaluated physical Nishita field is11.02× brighter. This is an analytical radiance discrepancy, not a new native light-group measurement. Ground/front/side energy may fall substantially (upward unoccluded irradiance−65%); no exposure or brightness normalization hides that risk. F181 must show a whole-frame improvement, not only a darker hood. See qa/shared_sky_r13 for exact provenance, native risks and limits.
+
+At06:31UTC GitHub had retained E2/F in its runner queue; E began allocation after about21minutes. A separate two-pool read-only availability probe (commitdd32d8d) installs nothing and renders nothing. It checks whether another hosted Linux pool allocates before any production environment change is considered. The production Ubuntu24.04/Python3.12/OpenVDB guard remains intact. Do not interpret queued requests as executed render results.
 
 User authorized continuous Stage2 production. V01_ENV_OPEN; V02 environment and both final 2D character passes remain in the required order. Current whole-video QA rounds0, no accepted final or measured similarity score. Blender execution/render remains GitHub-only; no AI images. Reference movies, audio and comparisons containing original frames remain private.
 

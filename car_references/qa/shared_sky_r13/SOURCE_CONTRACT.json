@@ -1,0 +1,70 @@
+{
+  "schema": "V01_R13_SHARED_SKY_SOURCE_CONTRACT_R01",
+  "status": "PURE_SCOPE_AND_ACTUAL_GRAPH_BINDING_PASS_NATIVE_PENDING",
+  "script_sha256": "07366d9c8386945485782499087ae59b52b105e0ebefb38f4cac5f3362f5f26f",
+  "candidate_sha256": "67e06fd9a7ad278e4a730c4f9211cf4db71f97f4444fe71fd3d61798b2ab90a7",
+  "actual_D181_physics_sha256": "2699c93e4ff54d89f054ad825ea469532dfde24fb05a864e40308e0cb39be79d",
+  "existing_physical_to_split_link_to_replace": [
+    "Low sunset sky lighting",
+    "Background",
+    "Mix Shader",
+    "Shader"
+  ],
+  "existing_camera_to_split_link_preserved": [
+    "Background",
+    "Background",
+    "Mix Shader",
+    "Shader_001"
+  ],
+  "existing_camera_color_source": [
+    "Mix (Legacy).004",
+    "Color",
+    "Background",
+    "Color"
+  ],
+  "existing_weather_color_source": [
+    "R12 coherent reflection physical color with unchanged lower hem",
+    "Color",
+    "Low sunset sky lighting",
+    "Color"
+  ],
+  "existing_world_altitude_binding": [
+    "Separate XYZ.001",
+    "Z",
+    "R12 coherent reflection continuous preserved lower-world horizo",
+    "Value"
+  ],
+  "existing_horizon_node": "R12 coherent reflection continuous preserved lower-world horizo",
+  "runtime_changes": {
+    "new_nodes": 3,
+    "new_images_materials_objects_lights": 0,
+    "removed_existing_links": 1,
+    "existing_node_value_changes": 0,
+    "camera_branch_mutations": 0
+  },
+  "scope": {
+    "frames": [
+      144,
+      185
+    ],
+    "in_scope_count": 42,
+    "no_op_count_without_bpy_import": 581,
+    "invalid_frame_guards_pass": true,
+    "parent_hook_must_be_component_shot8": true
+  },
+  "camera_palette_and_detail_values_equal_actual_D181": true,
+  "no_bpy_operator_or_ray_family_exception": true,
+  "upper_radiance_gain": 1.0,
+  "native_API_executed": false,
+  "Blender_executed": false,
+  "reference_pixels_used": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "remaining_gates": [
+    "Native graph construction and preservation guards",
+    "Packed/reopened HDR and exact source identity",
+    "Actual F-camera181 native comparison with paint D",
+    "Ground/front/door/glass/cabin holdouts",
+    "S08 motion and outgoing component transitions"
+  ]
+}

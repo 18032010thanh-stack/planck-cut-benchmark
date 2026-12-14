@@ -1,0 +1,688 @@
+{
+  "schema": "V01_R13_SHARED_SKY_ENERGY_AND_NATIVE_RISK_R01",
+  "status": "ANALYTIC_CANDIDATE_NATIVE_VISUAL_AND_MOTION_PENDING",
+  "actual_run_id": 49224353182,
+  "actual_source_commit": "5868b5f35edd556f4e98f82bd76e2453ed03632f",
+  "script_sha256": "dec6073efa0715db999aa16708466ca37f69f5c7d593cbb673fb84638f156df1",
+  "candidate_sha256": "67e06fd9a7ad278e4a730c4f9211cf4db71f97f4444fe71fd3d61798b2ab90a7",
+  "physics_sha256": "2699c93e4ff54d89f054ad825ea469532dfde24fb05a864e40308e0cb39be79d",
+  "cloud_HDR_sha256": "66f8fbaf7452c332d05ce607e2c785a2f99578e2b3a095a11cfe9fde7e82c275",
+  "primary_Nishita_sha256": "a9e87e9bd7e3d7b57e10875e2cac76ba394b47b3666f7e2211bfbf129efc1510",
+  "angular_evaluator_sha256": "0d7abfd18fa677ed747e5d5af9db18a6036c9139ac54391c40bc8fad3a49bcba",
+  "RGBE_reader_sha256": "e7248fd10cac6dd85809103668906616066c8edc21056c1a41cb86a3a548f62b",
+  "frame_scope": [
+    144,
+    185
+  ],
+  "parameters": {
+    "radiance_gain": 1.0,
+    "horizon_z_smoothstep": [
+      0.0,
+      0.1
+    ],
+    "SUN_paint_camera_exposure_changes": false
+  },
+  "convergence": [
+    {
+      "grid_uniform_z_azimuth": [
+        48,
+        192
+      ],
+      "solid_angle_per_sample": 0.000681769239060285,
+      "current_D_upper_hemisphere_irradiance": {
+        "up": {
+          "RGB": [
+            1.4766828750803633,
+            1.7746997943399359,
+            1.8442285210123386
+          ],
+          "Y": 1.7163613713710981
+        },
+        "east": {
+          "RGB": [
+            0.8728662313267903,
+            1.0438689548352484,
+            0.9366580521087655
+          ],
+          "Y": 0.9997731486404982
+        },
+        "west": {
+          "RGB": [
+            1.9251231831527245,
+            1.6572986036291448,
+            1.2105080314687762
+          ],
+          "Y": 1.6819798299258792
+        },
+        "north": {
+          "RGB": [
+            2.396053375660389,
+            1.8359895234003354,
+            1.1527703701558898
+          ],
+          "Y": 1.9057306755265737
+        },
+        "south": {
+          "RGB": [
+            0.8600336449212415,
+            1.033103825918132,
+            0.9277427316682522
+          ],
+          "Y": 0.9887020344333517
+        },
+        "driver_side": {
+          "RGB": [
+            0.8668092617078482,
+            1.0217330611085267,
+            0.9096370170142402
+          ],
+          "Y": 0.980702926972335
+        },
+        "passenger_side": {
+          "RGB": [
+            1.5995355551242962,
+            1.466926473818374,
+            1.1343804996322497
+          ],
+          "Y": 1.4711093451677748
+        },
+        "front": {
+          "RGB": [
+            0.8915003032209238,
+            1.0725599803165617,
+            0.9624779826335231
+          ],
+          "Y": 1.0261187727333136
+        },
+        "rear": {
+          "RGB": [
+            2.6031409077223766,
+            1.9796014481446482,
+            1.2365612163180664
+          ],
+          "Y": 2.058518432512994
+        }
+      },
+      "candidate_upper_hemisphere_irradiance": {
+        "up": {
+          "RGB": [
+            0.809461222438362,
+            0.566441853373763,
+            0.3075816574122159
+          ],
+          "Y": 0.599418065088473
+        },
+        "east": {
+          "RGB": [
+            1.1286996498741118,
+            0.748637882678841,
+            0.1531688358335489
+          ],
+          "Y": 0.7864461492023255
+        },
+        "west": {
+          "RGB": [
+            1.4165769901509382,
+            0.8618720471897156,
+            0.17374183326213283
+          ],
+          "Y": 0.9301193166177
+        },
+        "north": {
+          "RGB": [
+            1.5155961841961847,
+            0.91545318055434,
+            0.18073064057244853
+          ],
+          "Y": 0.9899966157419036
+        },
+        "south": {
+          "RGB": [
+            1.0651224571658768,
+            0.7294322164639219,
+            0.16290252003193814
+          ],
+          "Y": 0.7598965175547683
+        },
+        "driver_side": {
+          "RGB": [
+            1.1311590558628024,
+            0.7490957029394507,
+            0.153488065403551
+          ],
+          "Y": 0.7873195003408633
+        },
+        "passenger_side": {
+          "RGB": [
+            1.3257238861489375,
+            0.8239051250323243,
+            0.17019206980002552
+          ],
+          "Y": 0.8833937110579443
+        },
+        "front": {
+          "RGB": [
+            1.0759639123621612,
+            0.7337197918316795,
+            0.16137862944443082
+          ],
+          "Y": 0.7651578599321005
+        },
+        "rear": {
+          "RGB": [
+            1.5739041444371016,
+            0.9382419824962741,
+            0.18287435828015622
+          ],
+          "Y": 1.0188462156564904
+        }
+      },
+      "Y_fraction_change": {
+        "up": -0.6507623190041654,
+        "east": -0.2133754039386404,
+        "west": -0.4470092327690469,
+        "north": -0.4805159887199921,
+        "south": -0.23142009312210754,
+        "driver_side": -0.1971885892382239,
+        "passenger_side": -0.39950506469170965,
+        "front": -0.25431842758911927,
+        "rear": -0.5050584927662245
+      },
+      "RGB_ratio": {
+        "up": [
+          0.5481618539080776,
+          0.3191761531614082,
+          0.16678066405966727
+        ],
+        "east": [
+          1.2930957910451466,
+          0.7171761160355582,
+          0.16352695147253463
+        ],
+        "west": [
+          0.735837063595612,
+          0.5200463243632694,
+          0.14352803017037588
+        ],
+        "north": [
+          0.6325385734691588,
+          0.49861568864449696,
+          0.15677939444957129
+        ],
+        "south": [
+          1.2384660338066387,
+          0.7060589634499383,
+          0.17559018731303822
+        ],
+        "driver_side": [
+          1.304968815900875,
+          0.733161851615843,
+          0.16873550936543316
+        ],
+        "passenger_side": [
+          0.8288180165185003,
+          0.5616540022539229,
+          0.15003084930955654
+        ],
+        "front": [
+          1.2069136807635221,
+          0.6840827602155406,
+          0.16766994399484147
+        ],
+        "rear": [
+          0.6046173450572802,
+          0.4739549889578164,
+          0.14788945008697213
+        ]
+      },
+      "sampled_pointwise_Y_ratio": {
+        "count": 9216,
+        "min": 0.05546061502472618,
+        "max": 4.776142804884032,
+        "mean": 0.5970417639018007,
+        "p05_p50_p95": [
+          0.1272114312189617,
+          0.33659874475012797,
+          2.5103415841364285
+        ]
+      },
+      "upper_field_vs_camera_max_abs_RGB": 0.0
+    },
+    {
+      "grid_uniform_z_azimuth": [
+        96,
+        384
+      ],
+      "solid_angle_per_sample": 0.00017044230976507124,
+      "current_D_upper_hemisphere_irradiance": {
+        "up": {
+          "RGB": [
+            1.4706142486733416,
+            1.7683104379614443,
+            1.8378273829158973
+          ],
+          "Y": 1.7100393515445051
+        },
+        "east": {
+          "RGB": [
+            0.8735205427510722,
+            1.0446662254114463,
+            0.9369390183455779
+          ],
+          "Y": 1.000502748927695
+        },
+        "west": {
+          "RGB": [
+            1.913955637856925,
+            1.6489964008905,
+            1.2056688250537608
+          ],
+          "Y": 1.6733184836941493
+        },
+        "north": {
+          "RGB": [
+            2.3822520117276262,
+            1.826391427273372,
+            1.1473603268051977
+          ],
+          "Y": 1.8955413420745442
+        },
+        "south": {
+          "RGB": [
+            0.8594139903898093,
+            1.032572428284124,
+            0.9276002451551818
+          ],
+          "Y": 0.9881799527658831
+        },
+        "driver_side": {
+          "RGB": [
+            0.8675916498625306,
+            1.0227251758041078,
+            0.9100863254704492
+          ],
+          "Y": 0.9816112631948383
+        },
+        "passenger_side": {
+          "RGB": [
+            1.5912917425605053,
+            1.460760598358672,
+            1.1308344042280998
+          ],
+          "Y": 1.4646908483997543
+        },
+        "front": {
+          "RGB": [
+            0.8910073581310735,
+            1.0721394714796846,
+            0.9623317329781779
+          ],
+          "Y": 1.025702665461961
+        },
+        "rear": {
+          "RGB": [
+            2.5874150552820625,
+            1.968514702078254,
+            1.2302505468060654
+          ],
+          "Y": 2.0467902451587316
+        }
+      },
+      "candidate_upper_hemisphere_irradiance": {
+        "up": {
+          "RGB": [
+            0.8071910942540427,
+            0.5658040033728848,
+            0.30777888878055
+          ],
+          "Y": 0.5984934856206524
+        },
+        "east": {
+          "RGB": [
+            1.1337656986067743,
+            0.7503801582467362,
+            0.15261563354628094
+          ],
+          "Y": 0.7887293254439074
+        },
+        "west": {
+          "RGB": [
+            1.410459760820668,
+            0.8595171300000913,
+            0.17415558011292231
+          ],
+          "Y": 0.9271644294106923
+        },
+        "north": {
+          "RGB": [
+            1.510141756702946,
+            0.9135911294868867,
+            0.18084863109093438
+          ],
+          "Y": 0.9875137844488332
+        },
+        "south": {
+          "RGB": [
+            1.0653532044642287,
+            0.7296363546912354,
+            0.16292540137009515
+          ],
+          "Y": 0.7600932261231874
+        },
+        "driver_side": {
+          "RGB": [
+            1.1365937997543274,
+            0.7509739897676373,
+            0.15289216911887646
+          ],
+          "Y": 0.7897752539199671
+        },
+        "passenger_side": {
+          "RGB": [
+            1.3212977686198137,
+            0.8221674600609331,
+            0.1705260458744594
+          ],
+          "Y": 0.8812340535562877
+        },
+        "front": {
+          "RGB": [
+            1.0767035625392145,
+            0.7341007282194534,
+            0.16133141211699006
+          ],
+          "Y": 0.7655841461732368
+        },
+        "rear": {
+          "RGB": [
+            1.5668881298423567,
+            0.9357978490216048,
+            0.1831088745285177
+          ],
+          "Y": 1.0156234987656956
+        }
+      },
+      "Y_fraction_change": {
+        "up": -0.650011863715245,
+        "east": -0.21166700812242567,
+        "west": -0.4459127545380295,
+        "north": -0.47903337029406867,
+        "south": -0.23081497049630328,
+        "driver_side": -0.19542971486543959,
+        "passenger_side": -0.3983480851818808,
+        "front": -0.2536003152254369,
+        "rear": -0.5037969810692876
+      },
+      "RGB_ratio": {
+        "up": [
+          0.5488802348965538,
+          0.31996870641399305,
+          0.16746887745911584
+        ],
+        "east": [
+          1.2979267723184666,
+          0.7182965620920652,
+          0.1628874777952631
+        ],
+        "west": [
+          0.7369344058569579,
+          0.5212365106048322,
+          0.14444727813639596
+        ],
+        "north": [
+          0.6339135193374359,
+          0.5002165011532008,
+          0.15762147850667266
+        ],
+        "south": [
+          1.2396274861443788,
+          0.7066200246153268,
+          0.17564182655303065
+        ],
+        "driver_side": [
+          1.310056176698358,
+          0.7342871844111897,
+          0.16799743589141633
+        ],
+        "passenger_side": [
+          0.8303303117087434,
+          0.5628351839341301,
+          0.15079665531653097
+        ],
+        "front": [
+          1.2084115273723968,
+          0.6847063723960316,
+          0.16764635996955995
+        ],
+        "rear": [
+          0.6055805104185518,
+          0.4753827075985964,
+          0.14883868574893036
+        ]
+      },
+      "sampled_pointwise_Y_ratio": {
+        "count": 36864,
+        "min": 0.04856149635640804,
+        "max": 5.010020745917569,
+        "mean": 0.5979023468653397,
+        "p05_p50_p95": [
+          0.12748235030755414,
+          0.3375950559694576,
+          2.484751193957257
+        ]
+      },
+      "upper_field_vs_camera_max_abs_RGB": 0.0
+    }
+  ],
+  "fine_vs_coarse_Y_relative_change": {
+    "up": 0.0015448446642016833,
+    "east": -0.002894752569643444,
+    "west": 0.0031870152836706023,
+    "north": 0.002514224441389601,
+    "south": -0.00025879531833539193,
+    "driver_side": -0.0031094334330113993,
+    "passenger_side": 0.0024507195255802916,
+    "front": -0.0005568117407694917,
+    "rear": 0.0031731413212783277
+  },
+  "native_old_AOV_risk": {
+    "actual_analysis_sha256": "c0ef343450789f79b6e71f30aa6138ebe47ffed83950718df75736a0e14afca0",
+    "decoded_cache_hashes_verified": {
+      "position_xyz": "00decf9197fea64e4561b82127d91dd2aa91fe063c24fbdcd837a5f6aae7961f",
+      "normal_xyz": "caa1c19d5d67bad3bdc42b8182f128830870a052928395aa8a9a29e082247483",
+      "paint_coverage": "70f559ebe757c817a51c0b65e6ddd89524715844b42840a9f129620bd462106f",
+      "combined_pre_compositor": "5474449eae708624b6b0cd4c13186539bd2567a5f278865cd4b5edbb2ca2b250",
+      "diffuse_color": "1ffd34c11232c557c5b07d0b6162f5e7b759bb3b52bcc54425c3f95d6df29da3",
+      "diffuse_direct": "5fd54a95c21e9de6a5198fa554d373627da8bcd9ea1c60c3015f837d49a5d4f4",
+      "diffuse_indirect": "3843bfbd667ee47a5ce941ac76cbc82e1546389bce07c0c826cf19a8b587f9c3",
+      "glossy_color": "9d8513e656f102ee980027f363c95f2df5b4ab0c9fe55f8cd9902e93d37d532c",
+      "glossy_direct": "fa61f4c87b8f33f6d05b745025a15714a19bd2768228347ed2086b87a8a71587",
+      "glossy_indirect": "5185bccbe8235a0f7e58a28e0f1d55fb8e592c07dd2f5c9efc634879609ecf53",
+      "transmission_color": "b6bcf1d023ffefcaa4970b0864d2db0f02619121b80910576f419fcc3a2cb7ab",
+      "transmission_direct": "1d1fa985db2f26acf25796ba96fce43893d903794ed73a1061c992449bd84330",
+      "transmission_indirect": "56f61adfe62b71fa5cf7be40b0f7a4b297ba9f8689d4a0c359cc80d107273c28",
+      "lightgroup_world": "e3291e8a9fe642f1c768cf992c4a3f6c2e1c0c0d6eda608d9bb7a0945398dddc",
+      "lightgroup_sun": "6e8a104bb3a954cd4c03c02349b29f68d3f48cbab3cac536006d9b7f711ba07f",
+      "lightgroup_other": "5700fbe1188d386b2a5a1a34d036287d9acce2d25f57d4fb6297ecf565765ad5",
+      "environment_camera_background": "bc5da95e8cf34b306b1bbaa6c7c813c38ffdae354a1c01d9d8ecd62541fbc8e8"
+    },
+    "regions": {
+      "ground_geometric_proxy": {
+        "pixels": 345351,
+        "native_lightgroup_energy_fraction": {
+          "World": 0.8666734510870475,
+          "SUN": 0.13289192765655178,
+          "other": 0.00043462125640063596
+        },
+        "native_BSDF_energy_fraction": {
+          "diffuse": 0.4318688907054212,
+          "glossy": 0.5681311092945788,
+          "transmission": 0.0
+        },
+        "native_combined_Y": {
+          "count": 345351,
+          "min": 0.0016744983876124024,
+          "max": 0.7598856298804283,
+          "mean": 0.07689028409042467,
+          "p05_p50_p95": [
+            0.036765548733249304,
+            0.060504130721092224,
+            0.17544865202754736
+          ]
+        },
+        "native_World_fraction_pixelwise": {
+          "count": 345351,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.9170112345943979,
+          "p05_p50_p95": [
+            0.5914896029171932,
+            0.9997041197587616,
+            1.0
+          ]
+        }
+      },
+      "paint_side_panel_proxy": {
+        "pixels": 1644,
+        "native_lightgroup_energy_fraction": {
+          "World": 0.9538503538147777,
+          "SUN": 0.04614841595436118,
+          "other": 1.2302308611438132e-06
+        },
+        "native_BSDF_energy_fraction": {
+          "diffuse": 0.07420270568573048,
+          "glossy": 0.9257972943142696,
+          "transmission": 0.0
+        },
+        "native_combined_Y": {
+          "count": 1644,
+          "min": 0.02452106663407758,
+          "max": 1.0561614586889743,
+          "mean": 0.2014301296974964,
+          "p05_p50_p95": [
+            0.04708609619300813,
+            0.11444400348812342,
+            0.881899849437326
+          ]
+        },
+        "native_World_fraction_pixelwise": {
+          "count": 1644,
+          "min": 0.6940136726906234,
+          "max": 1.0,
+          "mean": 0.9026747050698076,
+          "p05_p50_p95": [
+            0.7894040512744673,
+            0.898777944756989,
+            1.0
+          ]
+        }
+      },
+      "paint_front_panel_proxy": {
+        "pixels": 23138,
+        "native_lightgroup_energy_fraction": {
+          "World": 0.9938432723107277,
+          "SUN": 0.006068861839084326,
+          "other": 8.786585018812746e-05
+        },
+        "native_BSDF_energy_fraction": {
+          "diffuse": 0.5858490927376679,
+          "glossy": 0.41415090726233195,
+          "transmission": 0.0
+        },
+        "native_combined_Y": {
+          "count": 23138,
+          "min": 0.013535168107569917,
+          "max": 0.3490680919498205,
+          "mean": 0.046203016686394455,
+          "p05_p50_p95": [
+            0.024032410448762823,
+            0.035733633257728076,
+            0.09405454656189306
+          ]
+        },
+        "native_World_fraction_pixelwise": {
+          "count": 23138,
+          "min": 0.7005250404496386,
+          "max": 1.0,
+          "mean": 0.9919532348655173,
+          "p05_p50_p95": [
+            0.9694393811657053,
+            0.9969767774655738,
+            1.0
+          ]
+        }
+      },
+      "car_transmissive_first_surface_proxy": {
+        "pixels": 0,
+        "native_lightgroup_energy_fraction": {},
+        "native_BSDF_energy_fraction": {},
+        "native_combined_Y": {
+          "count": 0
+        },
+        "native_World_fraction_pixelwise": {
+          "count": 0
+        }
+      },
+      "diffuse_dominant_nonpaint_geometry": {
+        "pixels": 41967,
+        "native_lightgroup_energy_fraction": {
+          "World": 0.9844480912235504,
+          "SUN": 0.007813254849975982,
+          "other": 0.007738653926473453
+        },
+        "native_BSDF_energy_fraction": {
+          "diffuse": 0.8938993952500226,
+          "glossy": 0.10602891024701229,
+          "transmission": 7.169450296518645e-05
+        },
+        "native_combined_Y": {
+          "count": 41967,
+          "min": 4.59473949704261e-05,
+          "max": 4.041330986738204,
+          "mean": 0.13779048547502826,
+          "p05_p50_p95": [
+            0.050610291038975116,
+            0.13472043974399564,
+            0.22922339609265327
+          ]
+        },
+        "native_World_fraction_pixelwise": {
+          "count": 41967,
+          "min": 0.010559305631218764,
+          "max": 1.0,
+          "mean": 0.9862600686736753,
+          "p05_p50_p95": [
+            0.9517695755051084,
+            0.9978850913491021,
+            1.0
+          ]
+        }
+      }
+    },
+    "region_semantics": {
+      "ground": "Actual normal Z>.95 and |world position Z|<.08; may include paint/markings, excludes distant nonzero-height ground.",
+      "side_panel": "Paint coverage >=.99, |car X|>.65, car Y(-.35,1.1), car Z(.35,.95), |normal car X|>.6; not an object-ID door segmentation.",
+      "front_panel": "Paint coverage >=.99, car Y<-1.5, normal car Y<-.6; geometric proxy only.",
+      "transmissive": "Inside car bounds, native transmission fraction>.3; first surface, not isolated interior receivers.",
+      "diffuse_nonpaint": "Nonpaint first-hit geometry with reconstructed diffuse share>.8."
+    },
+    "limits": [
+      "World/SUN and BSDF families are separate marginal decompositions; their fractions must not be multiplied.",
+      "Old AOVs identify exposure to changed lighting, not a prediction of candidate pixel brightness.",
+      "Cabin bounce lighting and transmission cannot be isolated with these passes; native inspection remains mandatory."
+    ]
+  },
+  "limits": [
+    "Upper-hemisphere quadrature is unoccluded; lower-hemisphere radiance is unchanged and omitted from directional totals.",
+    "Primary-equation float64 Nishita differs from native LUT/float32 sampling; it is not an actual physical ENV-pass measurement.",
+    "The camera field was independently checked at same world directions against actual native ENV, recorded in D181_SAME_DIRECTION_WORLD_COHERENCE.json.",
+    "No neutral irradiance gain or exposure compensation is applied. Reduced upper light is a deliberate consequence to inspect, not hidden.",
+    "Ideal rays and unoccluded irradiance do not predict a rough paint pixel or scene indirect transport.",
+    "The 48/192 and 96/384 grids check numerical resolution, not render quality or source similarity."
+  ],
+  "reference_pixels_used": false,
+  "Blender_executed": false,
+  "render_calls": 0,
+  "visual_pass": false,
+  "motion_pass": false
+}

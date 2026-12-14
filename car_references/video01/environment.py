@@ -964,6 +964,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if shot in {8,15}:
         from .clean_reflection_environment_refinement import refine_clean_reflection_environment
         receipt['clean_reflection_environment']=refine_clean_reflection_environment(frame)
+    if shot==8:
+        from .sunset_shared_radiance_r13 import refine_sunset_shared_radiance
+        receipt['sunset_shared_radiance_r13']=refine_sunset_shared_radiance(frame)
     if shot in {4,6}:
         from .lookout_phone_bundle import actor_guides
         if shot==6:
