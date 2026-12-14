@@ -174,14 +174,21 @@ def rear_heads(H):
         art.driver_rear_head_u03(k);art.driver_rear_hood_u03(k)
     def passenger(k):
         art.passenger_rear_head_u03(k)
-        if H.frame<=60:
-            art.passenger_rear_polo_u03(k)
     H.cel('Driver.U03Rear',pd['depth'],lambda:H.attach(driver,pd),[pd['world']])
     H.cel('Passenger.U03Rear',pp['depth'],lambda:H.attach(passenger,pp),[pp['world']])
     if H.frame<=60:
-        _pixel_layer(H,'Passenger.U03VisibleShoulder',57,.255,lambda k:k.p(
-            'M1040 1020 Q940 1060 845 1240 L790 1370 875 1430 '
-            '985 1190 1090 1080Z','294b1e',9,'0d0908'))
+        # One rounded held garment replaces the two exposed pointed strips.
+        # Its upper/right closure remains under the actual passenger seat;
+        # the visible left edge follows the held sleeve and bare-arm sliver.
+        def held_polo(k):
+            k.p('M1140 1000 L1040 1030 Q940 1105 868 1246 '
+                'Q787 1276 752 1352 Q724 1410 731 1518 '
+                'L730 1690 Q732 1750 752 1786 '
+                'Q786 1800 828 1762 L1140 1720Z',
+                '294b1e',9,'0d0908')
+        # Existing frozen U03 rays put the upper seat at0.307-0.352m;
+        #0.36m lets that seat hide the support joining the unchanged head.
+        _pixel_layer(H,'Passenger.U03HeldPolo',57,.36,held_polo)
     def driver_lap(k):
         k.p('M165 1280 Q236 1238 300 1265 L368 1342 426 1465 '
             'L404 1550 240 1500 140 1380Z','616063',12,'080505')
@@ -203,6 +210,7 @@ def rear_heads(H):
         _pixel_layer(H,'Passenger.U03ForwardPolo',63,.30,forward_polo)
     H.note(scope='U03 cropped rear identities only',driver=pd,passenger=pp,
            crop_seams='Remain beyond the authored left/right crop; no unseen face completion',
+           held_sleeve='F57-60 single rounded source-visible polo field; obsolete pointed rear and shoulder strips removed; head/seat/arms unchanged',
            forward_sleeve='F61-65 single connected source-visible polo field; obsolete rear strip, shoulder strip and short cuff support suppressed; face/lap/crossing unchanged')
 
 
