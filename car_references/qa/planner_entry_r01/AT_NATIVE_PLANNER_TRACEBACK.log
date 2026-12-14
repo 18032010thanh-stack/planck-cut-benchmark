@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+2026-12-14T19:25:28.6867858Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/direct_plan.py", line 82, in <module>
+2026-12-14T19:25:28.6869685Z     main()
+2026-12-14T19:25:28.6870663Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/direct_plan.py", line 40, in main
+2026-12-14T19:25:28.6872037Z     request = validate_request(json.loads(request_path.read_text()))
+2026-12-14T19:25:28.6872922Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14T19:25:28.6873741Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/plan.py", line 85, in validate_request
+2026-12-14T19:25:28.6874767Z     from front_bridge_diagnostic_r19 import validate_request_scope as validate_front_bridge
+2026-12-14T19:25:28.6875858Z   File "/__w/planck-cut-benchmark/planck-cut-benchmark/car_references/infra/front_bridge_diagnostic_r19.py", line 16, in <module>
+2026-12-14T19:25:28.6876864Z     from car_references.video01 import front_contact_bridge_r19 as candidate
+2026-12-14T19:25:28.6877513Z ModuleNotFoundError: No module named 'car_references'
+2026-12-14T19:25:28.6975947Z

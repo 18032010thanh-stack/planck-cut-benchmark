@@ -12,12 +12,10 @@ import json
 import math
 import os
 
-from car_references.video01 import foreground_wheel_bridge_r19 as candidate
-
 SCHEMA = 'V01_S24_FOREGROUND_WHEEL_R19_NATIVE_DIAGNOSTIC'
 REQUEST_KEY = 's24_foreground_wheel_bridge_diagnostic_frames'
 CAMERA_REQUEST_KEY = 's24_single_camera_diagnostic_frames'
-PROPERTY = candidate.DECLARATION
+PROPERTY = 'foreground_wheel_bridge_r19_json'
 PIECE = 'V01_CRASH_wheel_foreground'
 ANCHOR = 'V01_CRASH_ANCHOR_wheel_foreground'
 MESH = 'V01_CRASH_wheel_foreground_source'
@@ -26,6 +24,15 @@ MATRIX_LIMIT = 2e-6
 PROFILE_LIMIT = 2e-5
 COMPATIBLE = {REQUEST_KEY, CAMERA_REQUEST_KEY,
               's24_front_bridge_diagnostic_frames', 'character_method_diagnostic_frames'}
+
+
+def _candidate():
+    # Keep the standalone request planner independent of native-package and
+    # numerical imports. Native code checks the declaration when it runs.
+    from car_references.video01 import foreground_wheel_bridge_r19
+    if foreground_wheel_bridge_r19.DECLARATION != PROPERTY:
+        raise RuntimeError('Wheel R19 native declaration differs from its lightweight gate')
+    return foreground_wheel_bridge_r19
 
 
 def validate_request_scope(request):
@@ -52,7 +59,7 @@ def _runtime(frame):
         raise RuntimeError('Wheel R19 native execution is restricted to GitHub Blender')
     if type(frame) is not int or not 592 <= frame <= 622:
         raise ValueError('Wheel R19 native scope is integer592..622 canaries')
-    candidate.load_profile()
+    _candidate().load_profile()
 
 
 def _matrix(obj):
@@ -65,6 +72,7 @@ def _native_context(scene):
     import numpy as np
     from car_references.video01 import foreground_wheel_contact_r16 as surface
     from car_references.video01 import s24_metric_camera_r17 as retained
+    candidate = _candidate()
 
     piece = scene.objects.get(PIECE)
     anchor = scene.objects.get(ANCHOR)
@@ -113,6 +121,7 @@ def _native_context(scene):
 
 def _expected(points, ground, frame):
     import numpy as np
+    candidate = _candidate()
     unique = np.unique(points, axis=0)
     state = candidate.replay(frame, unique, ground['height'])
     state['all_evaluated_vertex_count'] = len(points)
@@ -123,6 +132,7 @@ def _expected(points, ground, frame):
 
 def _contact(scene, piece, ground, expected, frame):
     from car_references.video01 import s24_metric_camera_r17 as retained
+    candidate = _candidate()
     points = retained._world_vertices(scene, piece)
     if len(points) != 12670:
         raise RuntimeError('Wheel R19 contact did not observe every original evaluated vertex')
@@ -155,6 +165,7 @@ def _witness(scene, frame):
     from car_references.video01 import s24_single_camera_r18 as camera
     from car_references.video01 import s24_metric_camera_r17 as retained
     _runtime(frame)
+    candidate = _candidate()
     camera_receipt = camera.verify_scene(scene, required=True)
     if camera_receipt.get('frame_zero_based') != frame:
         raise RuntimeError('Wheel R19 camera receipt is from another frame')
@@ -178,6 +189,7 @@ def _witness(scene, frame):
 
 def apply_diagnostic(scene, result, frame):
     _runtime(frame)
+    candidate = _candidate()
     import bpy
     from mathutils import Euler, Matrix
     from car_references.video01 import s24_single_camera_r18 as camera
@@ -272,6 +284,7 @@ def verify_witness(expected, observed, phase):
 
 def verify_scene(scene, frame, *, actual_save_reopen=False):
     _runtime(frame)
+    candidate = _candidate()
     piece = scene.objects.get(PIECE)
     if piece is None or not piece.get(PROPERTY) or scene.get('pose_diagnostic_only') is not True:
         raise RuntimeError('Wheel R19 saved scene lost its diagnostic declaration')

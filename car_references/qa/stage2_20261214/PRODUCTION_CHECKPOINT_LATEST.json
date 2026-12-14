@@ -1,0 +1,109 @@
+{
+  "schema": "CAR_REFERENCES_STAGE2_CURRENT_CHECKPOINT",
+  "repository": "18032010thanh-stack/planck-cut-benchmark",
+  "branch": "car-references-v1v2-20261213",
+  "current_phase": "V01 environment continuity and bounded actor-method contact canaries; production actors not activated",
+  "production_order": [
+    "character method",
+    "V01 environment",
+    "V01 characters",
+    "V01 final",
+    "V02 environment",
+    "V02 characters",
+    "V02 final"
+  ],
+  "V01": {
+    "frames": 623,
+    "fps": 24,
+    "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "final_delivered": false,
+    "complete_current_video_QA_rounds": 0
+  },
+  "V02": {
+    "frames": 1086,
+    "fps": 24,
+    "source_sha256": "e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6",
+    "production_started": false,
+    "final_delivered": false
+  },
+  "AS": {
+    "run_id": 49368873242,
+    "cash_actual_frames": [
+      401,
+      410,
+      422
+    ],
+    "cash_registration_scoped_pass": true,
+    "actual_cash_scene_reopen_frames": [
+      401
+    ],
+    "method309_failed_before_beauty": true,
+    "reports": [
+      "car_references/qa/stage2_20261214/AS_S19_CASH_ACTUAL_REVIEW.json",
+      "car_references/qa/s16_panel_articulation_r04/AS_ACTUAL_FAILURE_DIAGNOSIS.json"
+    ]
+  },
+  "AT": {
+    "run_id": 49372239022,
+    "all7_jobs_failed_before_native": true,
+    "actual_frames": [],
+    "repair_manifest": "car_references/qa/planner_entry_r01/FROZEN_FILES.json"
+  },
+  "AU": {
+    "producer_commit": "d314458214c63f7c5387e46c33f3cecd85579251",
+    "requested_range": [
+      188,
+      246
+    ],
+    "frames": 59,
+    "jobs": 6,
+    "max_parallel": 2,
+    "current_result": "Pending actual GitHub render; historical M59 is superseded only after new real review."
+  },
+  "AV": {
+    "requested_frames": [
+      145,
+      147,
+      309,
+      393,
+      397,
+      399,
+      400,
+      571,
+      573,
+      576,
+      592,
+      598,
+      599,
+      602,
+      606,
+      614,
+      622
+    ],
+    "jobs": 7,
+    "max_parallel": 4,
+    "status": "Request prepared for corrected GitHub launch; no native pass inferred."
+  },
+  "character_library": {
+    "cabin_manifest": "car_references/qa/owner_cabin_r03/FROZEN_FILES.json",
+    "S02_source_observed_occlusion_frames": 21,
+    "S13_source_drawing_frames": 13,
+    "cabin_router_active": false,
+    "source_ready_is_not_native_acceptance": true
+  },
+  "open_gates": [
+    "AV17 actual canary review",
+    "AU59 current motion review",
+    "Remaining full UV/currency/S24/currentcash continuity after successful fixes",
+    "All623 current environment review scopes",
+    "Full source actor coverage then native anatomy/contact/motion",
+    "Three complete combined-video QA scopes and native1080x1920 final",
+    "V02 after V01 final"
+  ],
+  "constraints": [
+    "No AI-generated images",
+    "Blender execution/rendering only on GitHub",
+    "Private reference video/audio never committed",
+    "Retain achieved assets, report actual evidence and failed history"
+  ]
+}

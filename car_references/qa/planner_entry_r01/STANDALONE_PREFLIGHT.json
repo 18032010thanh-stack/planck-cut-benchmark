@@ -1,0 +1,32 @@
+{
+  "schema": "AT_STANDALONE_PLANNER_IMPORT_RECOVERY",
+  "failed_run_id": 49372239022,
+  "failed_git_sha": "1d56a5fb49dbc9453224f3185e220d9f1758dc5c",
+  "failed_before_Blender": true,
+  "native_frames_produced": 0,
+  "exact_error": "front_bridge_diagnostic_r19.py:16 top-level car_references import raised ModuleNotFoundError in direct_plan.py/plan.py standalone mode",
+  "cause": "The entry script adds infra, not the repository root, to sys.path. Package-context pure tests had hidden the top-level native-wrapper import.",
+  "repair": "Only front/wheel native imports are delayed until native entry points. Request admission remains standard-library-only; no sys.path widening or ordinary helper change.",
+  "PYTHONPATH_unset": true,
+  "standalone_plan_cli_exit": 0,
+  "plan_summary": {
+    "request_id": "v01_at_native_contact_fracture_currency_uv_and_wheel",
+    "plan_id": "040fb869ef3db3da40cf562862cf22e8fe4b91d34f11621cd81aba3305b88cc3",
+    "jobs": 7,
+    "frames": 17,
+    "assets": 37,
+    "stage": "env_canary"
+  },
+  "direct_entry_probe": {
+    "direct_entry_import_and_admission": true,
+    "native_package_or_numpy_or_bpy_imported": false,
+    "negative_gates": 2
+  },
+  "native_lazy_module_import_probe": "Native lazy module identities resolved without executing Blender",
+  "request_sha256": "e5819a7e1386a06df75fb8b2792b6031be2e23726a591e08e4de282cbeacec83",
+  "expected_request_sha256": "e5819a7e1386a06df75fb8b2792b6031be2e23726a591e08e4de282cbeacec83",
+  "ordinary_helpers_changed": false,
+  "native_geometry_pose_shading_tolerances_changed": false,
+  "previous_failures_retained": true,
+  "native_canary_recovery_still_required": true
+}

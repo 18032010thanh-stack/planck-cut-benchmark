@@ -1,76 +1,34 @@
 {
-  "request_id": "v01_au_continuous_current_dirty_repair188_246",
-  "stage": "env_motion",
+  "request_id": "v01_av_exact_at17_after_standalone_planner_repair",
+  "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    188,
-    189,
-    190,
-    191,
-    192,
-    193,
-    194,
-    195,
-    196,
-    197,
-    198,
-    199,
-    200,
-    201,
-    202,
-    203,
-    204,
-    205,
-    206,
-    207,
-    208,
-    209,
-    210,
-    211,
-    212,
-    213,
-    214,
-    215,
-    216,
-    217,
-    218,
-    219,
-    220,
-    221,
-    222,
-    223,
-    224,
-    225,
-    226,
-    227,
-    228,
-    229,
-    230,
-    231,
-    232,
-    233,
-    234,
-    235,
-    236,
-    237,
-    238,
-    239,
-    240,
-    241,
-    242,
-    243,
-    244,
-    245,
-    246
+    145,
+    147,
+    309,
+    393,
+    397,
+    399,
+    400,
+    571,
+    573,
+    576,
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 4,
   "save_blend": true,
-  "chunk_size": 14,
-  "render_timeout_minutes": 40,
+  "chunk_size": 4,
+  "render_timeout_minutes": 45,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -78,172 +36,144 @@
   "chunks": [
     {
       "frames": [
-        188,
-        189,
-        190,
-        191,
-        192,
-        193,
-        194,
-        195,
-        196
+        145,
+        147
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        309
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130
+        650
       ]
     },
     {
       "frames": [
-        197,
-        198,
-        199,
-        200,
-        201,
-        202,
-        203,
-        204,
-        205
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        130,
-        130,
-        130,
-        130,
-        130,
-        155,
-        155,
-        155,
-        155
-      ]
-    },
-    {
-      "frames": [
-        206,
-        207,
-        208,
-        209,
-        210,
-        211,
-        212,
-        213,
-        214
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155
-      ]
-    },
-    {
-      "frames": [
-        215,
-        216,
-        217,
-        218,
-        219,
-        220,
-        221,
-        222,
-        223
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        155,
-        155,
-        155,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130
-      ]
-    },
-    {
-      "frames": [
-        224,
-        225,
-        226,
-        227,
-        228,
-        229,
-        230,
-        231,
-        232
+        393,
+        397
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130,
-        130
-      ]
-    },
-    {
-      "frames": [
-        233,
-        234,
-        235,
-        236,
-        237,
-        238,
-        239,
         240,
-        241,
-        242,
-        243,
-        244,
-        245,
-        246
+        240
+      ]
+    },
+    {
+      "frames": [
+        399,
+        400
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90,
-        90
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        571,
+        573,
+        576
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        300,
+        350,
+        350
+      ]
+    },
+    {
+      "frames": [
+        592,
+        598,
+        599,
+        602
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        606,
+        614,
+        622
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        400
       ]
     }
   ],
+  "s07_uv_onset_diagnostic_frames": [
+    145,
+    147
+  ],
+  "character_method_diagnostic_frames": [
+    309,
+    573,
+    576,
+    622
+  ],
+  "s24_single_camera_diagnostic_frames": [
+    571,
+    573,
+    576,
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_front_bridge_diagnostic_frames": [
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_foreground_wheel_bridge_diagnostic_frames": [
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
   "quality_scope": {
-    "purpose": "All59 current environment frames188..246 after retained AD pigment/floor-return revision. Replaces historical M motion evidence only for this affected interval.",
-    "actors": false,
+    "purpose": "Actual native contact repair309; regional phone opacity145147; currency foreground393397399400; upper mirror rail571573 and hidden red fragment576; same-camera true-contact wheel and front592598599602606614622.",
+    "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "complete_current_video_QA_rounds": 0,
-    "retained_environment_P2": "Licensed car geometry and material differences remain explicitly accepted at the environment scope in AD_M_LATE_NATIVE_REVIEW.json; actor contact remains a later gate.",
-    "concurrency": "Two jobs while AT may use four; no account runner quota is claimed."
+    "whole_video_QA_rounds": 0,
+    "remaining_known_risks": [
+      "Wheel598 silhouette differs from source box; native appearance pending.",
+      "Early upper-rail fracture identity and0.65m boundary are inferred.",
+      "Currency A curled exposure and C clipped end remain native visual risks."
+    ],
+    "recovery_from": {
+      "run_id": 49372239022,
+      "status": "ALL_SEVEN_JOBS_FAILED_BEFORE_NATIVE_PLANNING",
+      "actual_images": 0,
+      "change": "Lazy native imports only in front/wheel admission wrappers; original geometric candidates, guards and17frames preserved."
+    }
   }
 }

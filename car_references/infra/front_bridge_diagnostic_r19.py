@@ -13,13 +13,18 @@ import math
 import os
 from pathlib import Path
 
-from car_references.video01 import front_contact_bridge_r19 as candidate
-
 SCHEMA = 'V01_S24_FRONT_BRIDGE_R19_NATIVE_DIAGNOSTIC'
 REQUEST_KEY = 's24_front_bridge_diagnostic_frames'
 CAMERA_REQUEST_KEY = 's24_single_camera_diagnostic_frames'
 PROPERTY = 'r19_front_bridge_native_json'
 FLIGHT_GUARD_SHA256 = '1e76ac12a69df84c3106e020ad5e3d35e19346c116869f0909d25f901c1c5e8e'
+
+
+def _candidate():
+    # Standalone direct_plan/plan run with only infra on sys.path. Admission
+    # is pure and must not import the native package before Blender starts.
+    from car_references.video01 import front_contact_bridge_r19
+    return front_contact_bridge_r19
 
 
 def validate_request_scope(request):
@@ -60,7 +65,7 @@ def _guard_module():
     from . import front_flight_diagnostic_r18 as flight
     if hashlib.sha256(Path(flight.__file__).read_bytes()).hexdigest() != FLIGHT_GUARD_SHA256:
         raise RuntimeError('R19 source geometry/material guard changed')
-    candidate.provenance()
+    _candidate().provenance()
     return flight
 
 
@@ -77,6 +82,7 @@ def _witness(scene, frame):
     from car_references.video01.tire_surface_r15 import geometry_signature
 
     _runtime(); _frame(frame)
+    candidate = _candidate()
     guard = _guard_module()
     camera_receipt = camera_helper.verify_scene(scene, required=True)
     if camera_receipt.get('frame_zero_based') != frame:
@@ -165,6 +171,7 @@ def _witness(scene, frame):
 
 def apply_diagnostic(scene, result, frame):
     _runtime(); _frame(frame)
+    candidate = _candidate()
     from mathutils import Matrix
     import bpy
     from car_references.video01 import s24_single_camera_r18 as camera_helper
