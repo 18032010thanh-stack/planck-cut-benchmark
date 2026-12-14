@@ -1,0 +1,82 @@
+{
+  "status": "PHYSICAL_GEOMETRY_PASS_NATIVE_VISUAL_REQUIRED",
+  "base_source_commit": "bf2eab37288656e494ed32c91b4ef5cab233935d",
+  "native_scope": [
+    266,
+    273,
+    281
+  ],
+  "scene": "S12",
+  "components": [
+    42,
+    66,
+    120,
+    126,
+    132,
+    156,
+    198
+  ],
+  "visible_interval": [
+    263,
+    282
+  ],
+  "problem": "The old aisle lowered terrain but omitted seven native sheet components; component198 physically crosses the near thigh266267.",
+  "actual_failure_run": 49204337208,
+  "actual_failure_artifacts": [
+    16714091637,
+    16713539029
+  ],
+  "helper_sha256": "3a7987731a9b1877eed9a142d6427aefe1f651e27854706d54370ed79c6265bb",
+  "geometry_summary": {
+    "all73_status": "GEOMETRY_PASS_NATIVE_VISUAL_PENDING",
+    "native_body_intersections": 0,
+    "structural_centerline_crossings": 0,
+    "minimum_leg_chain_distance_m": 0.19890163838863373,
+    "minimum_sole_point_distance_m": 0.1887129247188568,
+    "maximum_rigid_edge_error_m": 7.644823810659673e-07,
+    "minimum_stable_support_margin_m": 0.02227389412737187,
+    "support_interval": "GEOMETRY_SUPPORT_INTERVAL_PASS",
+    "support_state_groups": 1,
+    "ground_rays": 644
+  },
+  "validation_limits": "All73 local geometry proof is not native image acceptance. This request has only3 integrated canaries and no Master export.",
+  "producer_inputs": {
+    "MANIFEST.json": "5ea588f4862c4ea9c7dd3d0e595c5846c15a0316a7787b8752a6457ada67a5a0",
+    ".github/workflows/pip-master.yml": "8beb77aff29315beff6714e7d3351af25e57da48be8741e4f03aa62c6856b812",
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+    "action.py": "7e034dba4b84c4ae5b37a9478804dcafc794fcbfda7e36106f1eff8252339f1e",
+    "edit.py": "46a6fe6b696d3377d77edb2e1051b7e221242ebbfc0139eb22cdb3b6dc022b28",
+    "audio/jaw.json": "7d7828562bc65fd8fb360c126a9242b956a5341675bc489e61dfba0a5ba14bbb",
+    "stage/mix5/jaw5.json": "ab8e8fef7d634a02ebedb3b9c6d08358ee6cfffa44ba0c525534c7872ae3a738",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "stage/build.py": "4ad77e030052ebe50dc5ad7fbdcf29874366ba094b0bf8b02f354e885de6484a",
+    "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+    "stage/warehouse.py": "83515c163059cff2dcf2f1dd3c8f57955b8cc0df78b3b1ab325a7b0fc736fc0d",
+    "stage/work_views.py": "868e9cb15a89f793d5bf3758ad14c42e6c0cd0551003d5ea93a93ee027094e24",
+    "stage/provenance.py": "081a94741e1632f468e3498b066d3f8932d0b05b31b9312f3d7e526e511a56d1",
+    "motion_master/action_templates.py": "32f760e2667ee243f39530db85dca10c5fc22376f02f9c796df4a6d3755ccfb9",
+    "motion_master/solve.py": "e4ad3f8f53de951e8a1ba40f53a1898cd91b1fefda4ae182b54c217b900468c2",
+    "motion_master/library.json": "6a16d41b35513e47054c1ce23220ff093a97deff0fa3474fa7e4e937671167ce",
+    "motion_master/library_v02.json": "2ab80c1cca8a1387196b592b0c085255bd9c5d684a489638692b6ffb59621670",
+    "motion_master/reference_contracts.json": "33b3193f93008938e4581dc0e3b0db0892033626add493d024429c3c166a3f2d",
+    "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+    "production/plan.py": "370016abec501deed505fa6095112be49fd42624e75f4169ed81bf6d16d16fd1",
+    "production/render.py": "f7773552587b4d593e7d456e909f079a31dac4003612ad2407550fb9ccd62af0",
+    "production/requirements.txt": "b55175bdb9dbf088b098e407df6f222a530fdd417a82d4873aa734f3ee81f1db",
+    "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+    "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+    "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+    "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+    "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981",
+    "production/environment_s12_flywheel.py": "09e4328a2e2c80a9b43861a72b3f162e6163391b0e7eb7c61f27edfaecc3ffa7",
+    "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0",
+    "production/environment_s12_debris_contact.py": "3a7987731a9b1877eed9a142d6427aefe1f651e27854706d54370ed79c6265bb"
+  },
+  "unaffected": "Other31 sheet components, actor poses, camera, floor/terrain, materials, scale/topology and visibility keys remain unchanged.",
+  "comparison": "Native canaries must judge grounded sheets and body visibility before the20-frame visible interval is produced.",
+  "final_release": "OPEN",
+  "A1": null,
+  "A2": null,
+  "A3": null
+}

@@ -100,6 +100,8 @@ def stage(sc,k,start,end,skip=()):
  if shot==12 and start<=282:
   from warehouse import aisle
   sc.frame_set(263);bpy.context.view_layer.update();aisle(sc)
+  from production.environment_s12_debris_contact import prepare_s12_debris_contact
+  prepare_s12_debris_contact(sc,'S12')
  for fr in range(start,end+1):
   if fr in skip:continue
   sc.frame_set(fr);bpy.context.view_layer.update();m.camera(sc)

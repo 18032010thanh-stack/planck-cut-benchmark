@@ -121,6 +121,7 @@ def source_dependencies(scene_id):
         files.append('stage/s15_views.py')
     if scene_id == 'S12':
         files.append('stage/work_views.py')
+        files.append('production/environment_s12_debris_contact.py')
     # Runtime dependency closure only. Review evidence is not a drawing input.
     if scene_id in ('S11', 'S12', 'S13'):
         files.extend(['motion_master/action_templates.py', 'motion_master/solve.py',
