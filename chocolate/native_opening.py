@@ -16,23 +16,23 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def chocolate_material(name,section=False):
     # Native PBR finish applied to a licensed existing mesh. Not a new
     # model, texture image, or AI-generated texture.
-    m=mat(name,(.115,.030,.012,1),.43 if section else .28,0.)
+    m=mat(name,(.100,.028,.012,1),.51 if section else .38,0.)
     ns=m.node_tree.nodes;links=m.node_tree.links;p=ns.get('Principled BSDF')
     p.inputs['Specular IOR Level'].default_value=.28 if section else .34
-    p.inputs['Coat Weight'].default_value=.035 if section else .12
-    p.inputs['Coat Roughness'].default_value=.30
+    p.inputs['Coat Weight'].default_value=.015 if section else .035
+    p.inputs['Coat Roughness'].default_value=.43
     tex=ns.new('ShaderNodeTexCoord')
     noise=ns.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=46. if section else 33.
     noise.inputs['Detail'].default_value=3.5;noise.inputs['Roughness'].default_value=.62
     links.new(tex.outputs['Object'],noise.inputs['Vector'])
     ramp=ns.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].position=.18
-    ramp.color_ramp.elements[0].color=(.065,.016,.006,1)
+    ramp.color_ramp.elements[0].color=(.047,.013,.005,1)
     ramp.color_ramp.elements[1].position=.82
-    ramp.color_ramp.elements[1].color=(.19,.064,.023,1)
+    ramp.color_ramp.elements[1].color=(.135,.043,.016,1)
     links.new(noise.outputs['Fac'],ramp.inputs[0]);links.new(ramp.outputs[0],p.inputs['Base Color'])
     bump=ns.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value=.22 if section else .07
+    bump.inputs['Strength'].default_value=.30 if section else .045
     bump.inputs['Distance'].default_value=.011 if section else .003
     links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs[0],p.inputs['Normal'])
     return m

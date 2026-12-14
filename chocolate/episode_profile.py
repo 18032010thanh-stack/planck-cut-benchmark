@@ -52,8 +52,8 @@ def stage_for(size):
     for row in STAGES[1:]:
         if size<=row[2]:result=row
     return result
-def assign_story(extent):
-    rows=physical_plan(extent)
+def assign_story(extent,focus=(.43,.57,.46)):
+    rows=physical_plan(extent,focus)
     for row in rows:
         stage=stage_for(row['size_m'])
         row.update(stage=stage[0],label=stage[1],color=stage[3])

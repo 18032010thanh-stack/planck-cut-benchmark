@@ -1,4 +1,4 @@
-name: EP04 Chocolate asset and native opening
+name: EP04 Chocolate physical macro QA
 on:
   push:
     branches: [planck-chocolate-ep04-20261214]
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   native-intake:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -36,13 +36,13 @@ jobs:
           path: ~/.cache/planck-blender
           key: planck-blender-4.3.2-linux-x64-4da1c956673c0485
       - run: bash production/pipeline_tools/setup_blender.sh
-      - name: Validate actual macro geometry and first cuts in Blender
+      - name: Validate 18 complementary physical cuts and all macro frame states
         run: |
-          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python chocolate/native_opening.py -- --asset chocolate-input/chocolate.glb --lock chocolate-input/asset_lock.json --output chocolate-proof
+          xvfb-run -a blender -b -noaudio --threads "$(nproc)" --python-exit-code 2 --python chocolate/macro_sequence.py -- --asset chocolate-input/chocolate.glb --lock chocolate-input/asset_lock.json --output chocolate-proof
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: chocolate-native-opening-${{ github.run_id }}
+          name: chocolate-native-macro-${{ github.run_id }}
           path: chocolate-proof/
           if-no-files-found: warn
           retention-days: 7

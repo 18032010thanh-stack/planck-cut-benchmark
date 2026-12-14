@@ -18,6 +18,7 @@ def main():
     assert 'cc0' in model and 'quaternius' in model and 'cc0' in author and 'ultimate food' in author
     assert 'handmade' in faq or 'hand-made' in faq
     p=OUT/'chocolate.glb';data=p.read_bytes()
+    assert sha(p)=='0c6f8e18a6c5f6704ae8f8e52855d9c97eff1cf11c8889a979c4fdec341f3e0f','Verified CC0 asset changed'
     magic,version,length=struct.unpack_from('<4sII',data)
     assert magic==b'glTF' and version==2 and length==len(data)
     size,kind=struct.unpack_from('<I4s',data,12);assert kind==b'JSON'
