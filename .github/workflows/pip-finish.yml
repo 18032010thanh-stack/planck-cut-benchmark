@@ -11,43 +11,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 1
       matrix:
         include:
-          - id: '0001-0060'
-            start: 1
-            end: 60
           - id: '0061-0120'
             start: 61
             end: 120
-          - id: '0121-0180'
-            start: 121
-            end: 180
-          - id: '0181-0240'
-            start: 181
-            end: 240
-          - id: '0241-0300'
-            start: 241
-            end: 300
-          - id: '0301-0360'
-            start: 301
-            end: 360
-          - id: '0361-0420'
-            start: 361
-            end: 420
-          - id: '0421-0480'
-            start: 421
-            end: 480
-          - id: '0481-0540'
-            start: 481
-            end: 540
-          - id: '0541-0599'
-            start: 541
-            end: 599
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -66,7 +39,8 @@ jobs:
       - name: Validate bound599 request and exact finishing chunk
         id: plan
         env:
-          EXPECTED_CHUNKS_SHA256: b00a68a330ebdbbf9859868d123b4af21a13e2207caedc3269e943a94081ab9e
+          EXPECTED_CHUNKS_SHA256: 80d23e8aba7cb56d4110a3872404f36a5a37cd0fdb1d7ed0ae71d4bf1e3c65ae
+          EXPECTED_REQUEST_SHA256: b7ce2a13b2d8826b13224fd23ce7c06bacd00dc3b2259e1875de025f5de1cca5
           CURRENT_MATRIX_JSON: ${{ toJSON(matrix) }}
           MATRIX_JOB_INDEX: ${{ strategy.job-index }}
           MATRIX_JOB_TOTAL: ${{ strategy.job-total }}
@@ -76,17 +50,19 @@ jobs:
           import hashlib,json,os
           from pathlib import Path
           request=json.loads(Path('production/finish_request.json').read_text())
+          assert hashlib.sha256(Path('production/finish_request.json').read_bytes()).hexdigest()==os.environ['EXPECTED_REQUEST_SHA256']
           lock=json.loads(Path('finish-plan/finish-plan.json').read_text())
           chunks=lock['chunks']
           actual=hashlib.sha256(json.dumps(chunks,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-          assert actual==os.environ['EXPECTED_CHUNKS_SHA256'], 'Bound request differs from the exact10-chunk matrix'
+          assert actual==os.environ['EXPECTED_CHUNKS_SHA256'], 'Bound request differs from the exact single repair chunk'
           assert request.get('mode','render')=='render' and request['frame_count']==599 and request['chunk_frames']==60
-          assert len(chunks)==int(os.environ['MATRIX_JOB_TOTAL'])==10 and request.get('parallel',8)>=10
+          assert len(chunks)==int(os.environ['MATRIX_JOB_TOTAL'])==1 and request['parallel']==1
+          assert request['render_ranges']==[[61,120]]
           assert json.loads(os.environ['CURRENT_MATRIX_JSON'])==chunks[int(os.environ['MATRIX_JOB_INDEX'])]
           assert lock['source_commit']==os.environ['GITHUB_SHA']
           PY
       - name: Preserve the validated conform lock once
-        if: matrix.id == '0001-0060'
+        if: matrix.id == '0061-0120'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: dream-house-conform-lock-${{ github.run_id }}-${{ github.run_attempt }}
@@ -121,7 +97,7 @@ jobs:
   join:
     needs: render
     if: always() && needs.render.result == 'success'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -148,10 +124,10 @@ jobs:
             fi
           fi
           python production/ensure_video_runtime.py
-      - name: Select exact successful chunk set
+      - name: Select repaired chunk and nine pinned existing clips
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python production/select_chunks.py --request production/finish_request.json --run-id ${{ github.run_id }} --output finish_join.json
+        run: python production/select_chunks.py --request production/finish_request.json --run-id ${{ github.run_id }} --output finish_join.json --reuse-selection production/finish_reuse_selection.json --reuse-sha256 852a799acd8e0ee8266f5414efc5c92303ac55bf1d088b5b0eafc1eff9e9efca
       - name: Assemble and inspect exact master
         env:
           GH_TOKEN: ${{ github.token }}
