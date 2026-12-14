@@ -1,6 +1,6 @@
 {
   "schema": "uphill.active-render/v1",
-  "status": "E09_TWO_STATE_REPAIR_MEASURED_DISPATCH_READY",
+  "status": "E09_TWO_NATIVE_CAMERA_FIXES_REVIEWED_ASSEMBLY_READY",
   "authorized": true,
   "branch": "pip-uphill-environment-20261214",
   "audited_source_commit": "8ec2080ab7415f9b29502a685b638d815abfc0e0",
@@ -43,7 +43,7 @@
     49259545758,
     49269992389
   ],
-  "next": "Measure and render only two corrected camera states; validate repaired shots, assemble with419unchangedE08frames, freeze environment; then Dream completion/Master and Uphill actor/final graphics.",
+  "next": "Assemble35corrected+419unchanged frames, verify repaired sequence/cuts, freeze environment, then execute Dream and bounded Master.",
   "environment_frozen": false,
   "dream_completed": false,
   "uphill_actors_integrated": false,
@@ -72,12 +72,22 @@
     "native_states": 2,
     "outputs": 35,
     "unchanged_outputs": 419,
-    "status": "MEASURED_READY_FOR_ACTUAL_RENDER",
+    "status": "ACTUAL_TWO_STATE_CAMERA_FIXES_REVIEWED",
     "audited_source_commit": "ac146f8ba9b7b0fa3591817a9be1681fe75e2ce9",
     "request_sha256": "318aa27156c8eb1ed6a3091348881faee8d35b8095b414f053a0737a4a05522e",
     "manifest_sha256": "e3231274131a387aa057f06a8d9486748845604b6400a0147ceb93570298a128",
     "measurement_sha256": "d65089b29fb7a5278e7f873f11557890f572312792e76c44b0c6154e5ef6ee53",
-    "non_camera_changes": false
+    "non_camera_changes": false,
+    "render_source_commit": "d1cad7106243ae25606a1ffa852cb0f2e9599568",
+    "run_id": 49304417860,
+    "repair_artifacts": [
+      16762396402,
+      16762540655
+    ],
+    "review_paths": [
+      "production/e09_environment_repair/fix_review/F0336_REVIEW.json",
+      "production/e09_environment_repair/fix_review/F0361_REVIEW.json"
+    ]
   },
   "required_final_compositing_fixes": [
     "Native2D impact burst394\u2013396 and angular wedges397"

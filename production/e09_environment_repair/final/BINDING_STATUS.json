@@ -1,0 +1,33 @@
+{
+  "schema": "uphill.e09-binding-status/v1",
+  "status": "BOUND_TECHNICAL_PROOF_REPLACEMENT_ARTIFACTS_PENDING",
+  "visual_status": "PENDING_ACTUAL_FILM_REVIEW",
+  "baseline_source_commit": "ded5aa7f4ed2be0068571355abf961dcfb0b6ff0",
+  "revised_source_commit": "d1cad7106243ae25606a1ffa852cb0f2e9599568",
+  "dispatched_run_id": 49304417860,
+  "replacement_frames": 35,
+  "proof_sha256": "8ddae742f1c43a05e7cdb965b6adced10aeafa0b0e98db2b9a44b377d3fe27c3",
+  "replacement_source_contract_sha256": "528a909737b8c49a433b7099e16b9df9db05cc61d5fb4b99752d1701ff7e1f4e",
+  "measurement_sha256": "d65089b29fb7a5278e7f873f11557890f572312792e76c44b0c6154e5ef6ee53",
+  "measurement_generator_sha256": "95e840822c29bac379bb3ce611e9cb2b7d06ab60f723f24edf0583976573f80b",
+  "camera_patch_sha256": "102fb293d7a0bde03949d0e8082e7b993b9bf5c7a2346340b43722a2fef5754d",
+  "baseline_selection_sha256": "78a5f64dde5d418ff48f1f65baaa0c9137c8c107e52358260eea3ac0a9611d11",
+  "pending_selection_template_sha256": "3c45e07e2e98ec61ceac921bcecd0dda55e2066af310fdc8d245296862e2117c",
+  "binder_adapter_sha256": "55a01b05ec0cd2ee01ddd9bded34de9317e778f74836c3e235cce4ea7213e6c0",
+  "reused_binder_sha256": "6957afdee61c53849f93e5ceaea637a9cc64f11cb1315e9a7ccd25418683529d",
+  "assembly_workflow_sha256": "39b36bd358319db1b9d5b0d64301bc985ce17a1e87afa2663f16be57b0e2fad5",
+  "assembly_ready": false,
+  "missing_inputs_per_worker": [
+    "artifact_id",
+    "run_attempt",
+    "workflow_job_id",
+    "zip_sha256"
+  ],
+  "missing_input_condition": "Both selected actual jobs must complete successfully; artifact metadata must match run/source/job/attempt",
+  "assembler_paths": {
+    "baseline_selection": "production/e09_environment_repair/baseline_selection.json",
+    "replacement_selection": "production/e09_environment_repair/final/camera_replacement_selection.json",
+    "proof_dir": "production/e09_environment_repair/final",
+    "workflow": ".github/workflows/uphill-e09-camera-assembly.yml"
+  }
+}

@@ -31,14 +31,9 @@ concurrency:
   group: uphill-e09-camera-assembly-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
-  resolve:
+  assemble:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      revised_source: ${{ steps.pins.outputs.revised_source }}
-      baseline_selection: ${{ steps.pins.outputs.baseline_selection }}
-      replacement_selection: ${{ steps.pins.outputs.replacement_selection }}
-      proof_dir: ${{ steps.pins.outputs.proof_dir }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -94,20 +89,6 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               for key,value in values.items():f.write(key+'='+value+'\n')
           PY
-  assemble:
-    needs: resolve
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          path: tools
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: |
-            production/environment_recovery
-            production/e09_environment_repair
-            production/e08_environment_repair/source_binding
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: baseline
@@ -119,7 +100,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           path: revised
-          ref: ${{ needs.resolve.outputs.revised_source }}
+          ref: ${{ steps.pins.outputs.revised_source }}
           persist-credentials: false
           sparse-checkout: |
             uphill
@@ -134,9 +115,9 @@ jobs:
       - name: Verify and assemble exact original plus camera-repair outputs
         env:
           GH_TOKEN: ${{ github.token }}
-          BASELINE_SELECTION: ${{ needs.resolve.outputs.baseline_selection }}
-          REPLACEMENT_SELECTION: ${{ needs.resolve.outputs.replacement_selection }}
-          PROOF_DIR: ${{ needs.resolve.outputs.proof_dir }}
+          BASELINE_SELECTION: ${{ steps.pins.outputs.baseline_selection }}
+          REPLACEMENT_SELECTION: ${{ steps.pins.outputs.replacement_selection }}
+          PROOF_DIR: ${{ steps.pins.outputs.proof_dir }}
         run: |
           python - <<'PY'
           import os

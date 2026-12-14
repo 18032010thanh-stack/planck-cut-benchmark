@@ -1,0 +1,148 @@
+name: Uphill | E09 two-state replacement assembly
+on:
+  push:
+    branches: [pip-uphill-environment-20261214]
+    paths: [production/e09_environment_repair/final/camera_replacement_selection.json]
+  workflow_dispatch:
+    inputs:
+      revised_source:
+        description: Exact committed render source named in the bound proof
+        type: string
+        required: true
+      baseline_selection:
+        description: Committed READY original20 artifact selection
+        type: string
+        default: production/e09_environment_repair/baseline_selection.json
+        required: true
+      replacement_selection:
+        description: Committed READY scoped artifact selection
+        type: string
+        default: production/e09_environment_repair/final/camera_replacement_selection.json
+        required: true
+      proof_dir:
+        description: Directory emitted by bind_camera_proof.py, committed outside uphill
+        type: string
+        default: production/e09_environment_repair/final
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: uphill-e09-camera-assembly-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: tools
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            production/environment_recovery
+            production/e09_environment_repair
+            production/e08_environment_repair/source_binding
+      - name: Resolve the committed READY selection and bound proof
+        id: pins
+        env:
+          REQUESTED_SOURCE: ${{ inputs.revised_source }}
+          REQUESTED_BASELINE: ${{ inputs.baseline_selection }}
+          REQUESTED_REPLACEMENT: ${{ inputs.replacement_selection }}
+          REQUESTED_PROOF_DIR: ${{ inputs.proof_dir }}
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,re
+          from pathlib import Path
+          base=Path('tools').resolve()
+          push=os.environ['GITHUB_EVENT_NAME']=='push'
+          values={
+              'baseline_selection':'production/e09_environment_repair/baseline_selection.json',
+              'replacement_selection':'production/e09_environment_repair/final/camera_replacement_selection.json',
+              'proof_dir':'production/e09_environment_repair/final'}
+          for key,env in [('baseline_selection','REQUESTED_BASELINE'),('replacement_selection','REQUESTED_REPLACEMENT'),('proof_dir','REQUESTED_PROOF_DIR')]:
+              if not push and os.environ.get(env):values[key]=os.environ[env]
+              p=(base/values[key]).resolve()
+              assert re.fullmatch(r'production/[A-Za-z0-9_./-]+',values[key]) and p.is_relative_to(base/'production')
+              assert p.is_dir() if key=='proof_dir' else p.is_file() and p.suffix=='.json'
+          def read(name):return json.loads((base/name).read_text())
+          def sha(name):return hashlib.sha256((base/name).read_bytes()).hexdigest()
+          selection=read(values['replacement_selection'])
+          proof_name=values['proof_dir']+'/CAMERA_REPLACEMENT_PROOF.json'
+          proof=read(proof_name)
+          baseline=read(values['baseline_selection'])
+          assert selection['schema']=='uphill.camera-replacement-selection/v1' and selection['status']=='READY'
+          assert baseline['schema']=='uphill.environment-recovery-selection/v1' and baseline['status']=='READY'
+          assert selection['proof_sha256']==sha(proof_name) and selection['baseline_selection_sha256']==sha(values['baseline_selection'])
+          assert proof['schema']=='uphill.camera-replacement-proof/v1' and proof['status']=='PASS'
+          assert proof['visual_status']=='PENDING_ACTUAL_FILM_REVIEW'
+          assert proof['baseline_source_commit']==baseline['render_source_commit']=='ded5aa7f4ed2be0068571355abf961dcfb0b6ff0'
+          assert proof['replacement_frames']==list(range(336,371))
+          assert proof['motion_correction']['allowed_frames']==proof['motion_correction']['changed_frames']==[]
+          assert len(baseline['workers'])==20 and len(selection['workers'])==2
+          source=proof['revised_source_commit']
+          assert re.fullmatch('[0-9a-f]{40}',source) and source==selection['revised_source_commit']
+          assert proof['replacement_request']==selection['replacement_request']
+          if not push and os.environ.get('REQUESTED_SOURCE'):assert os.environ['REQUESTED_SOURCE']==source
+          values['revised_source']=source
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for key,value in values.items():f.write(key+'='+value+'\n')
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: baseline
+          ref: ded5aa7f4ed2be0068571355abf961dcfb0b6ff0
+          persist-credentials: false
+          sparse-checkout: |
+            uphill
+            fonts
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: revised
+          ref: ${{ steps.pins.outputs.revised_source }}
+          persist-credentials: false
+          sparse-checkout: |
+            uphill
+            fonts
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check -q Pillow==11.1.0
+      - name: Verify and assemble exact original plus camera-repair outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_SELECTION: ${{ steps.pins.outputs.baseline_selection }}
+          REPLACEMENT_SELECTION: ${{ steps.pins.outputs.replacement_selection }}
+          PROOF_DIR: ${{ steps.pins.outputs.proof_dir }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          base=Path('tools/production').resolve()
+          for key in ('BASELINE_SELECTION','REPLACEMENT_SELECTION','PROOF_DIR'):
+              p=(Path('tools')/os.environ[key]).resolve()
+              assert p.is_relative_to(base) and p.exists()
+              assert p.is_dir() if key=='PROOF_DIR' else p.is_file() and p.suffix=='.json'
+          PY
+          python -u tools/production/e09_environment_repair/plumbing/assemble_camera_replacement.py \
+            --baseline-root baseline --source-root revised \
+            --baseline-selection "tools/$BASELINE_SELECTION" \
+            --replacement-selection "tools/$REPLACEMENT_SELECTION" \
+            --proof "tools/$PROOF_DIR/CAMERA_REPLACEMENT_PROOF.json" \
+            --replacement-contract "tools/$PROOF_DIR/REPLACEMENT_SOURCE_CONTRACT.json" \
+            --measurements "tools/$PROOF_DIR/CAMERA_SCOPE_MEASUREMENTS.json" \
+            --generator "tools/$PROOF_DIR/MEASUREMENT_GENERATOR.py" \
+            --patch "tools/$PROOF_DIR/CAMERA_REPLACEMENT.patch" \
+            --output camera-replacement-output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: uphill-environment-e09-assembly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: camera-replacement-output
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
