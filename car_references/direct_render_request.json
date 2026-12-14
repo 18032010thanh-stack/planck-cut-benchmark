@@ -1,47 +1,21 @@
 {
-  "request_id": "v01_ax_continuous_uv_cash_and_fixed_normal309",
+  "request_id": "v01_ay_complete_printed_plate_ground_support",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    142,
-    143,
-    144,
-    145,
-    146,
-    147,
-    148,
-    149,
-    150,
-    151,
-    309,
-    402,
-    403,
-    404,
-    405,
-    406,
-    407,
-    408,
-    409,
-    411,
-    412,
-    413,
-    414,
-    415,
-    416,
-    417,
-    418,
-    419,
-    420,
-    421
+    602,
+    606,
+    614,
+    622
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 3,
+  "max_parallel": 2,
   "save_blend": true,
-  "chunk_size": 7,
-  "render_timeout_minutes": 45,
+  "chunk_size": 2,
+  "render_timeout_minutes": 40,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
@@ -49,138 +23,61 @@
   "chunks": [
     {
       "frames": [
-        142,
-        143
+        602,
+        606
       ],
-      "timeout_minutes": 45,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        600,
-        600
-      ]
-    },
-    {
-      "frames": [
-        144,
-        145,
-        146,
-        147
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        350,
-        350,
         350,
         350
       ]
     },
     {
       "frames": [
-        148,
-        149,
-        150,
-        151
-      ],
-      "timeout_minutes": 45,
-      "frame_reservation_seconds": [
-        350,
-        350,
-        350,
-        350
-      ]
-    },
-    {
-      "frames": [
-        309
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        650
-      ]
-    },
-    {
-      "frames": [
-        402,
-        403,
-        404,
-        405,
-        406,
-        407
+        614,
+        622
       ],
       "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        210,
-        210,
-        210,
-        210,
-        210,
-        210
-      ]
-    },
-    {
-      "frames": [
-        408,
-        409,
-        411,
-        412,
-        413,
-        414
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        210,
-        210,
-        210,
-        210,
-        210,
-        210
-      ]
-    },
-    {
-      "frames": [
-        415,
-        416,
-        417,
-        418,
-        419,
-        420,
-        421
-      ],
-      "timeout_minutes": 40,
-      "frame_reservation_seconds": [
-        210,
-        210,
-        210,
-        210,
-        210,
-        210,
-        210
+        350,
+        400
       ]
     }
   ],
+  "character_method_diagnostic_frames": [
+    622
+  ],
+  "s24_single_camera_diagnostic_frames": [
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_front_bridge_diagnostic_frames": [
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_foreground_wheel_bridge_diagnostic_frames": [
+    602,
+    606,
+    614,
+    622
+  ],
   "quality_scope": {
-    "purpose": "Complete ordinaryUV142\u2013151, unchanged393\u2013422 cash placement missing19frames, and actual309 fixed-normal hand mapping",
+    "purpose": "Recover failed late S24 support with the unchanged full printed plate constructed before actual native BVH solve.602 shares the identical flat underside and is included to cover the same cause.",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0,
-    "retained_cash_frames": [
-      401,
-      410,
-      422
-    ],
-    "retained_cash_run": 49368873242,
-    "transition_boundary_frames_from_prior_ordinary_runs": [
-      139,
-      140,
-      141,
-      152
-    ],
-    "source_regions_reused_without_change": true,
-    "diagnostic_only_frames": [
-      309
-    ]
-  },
-  "character_method_diagnostic_frames": [
-    309
-  ]
+    "recovery_from": {
+      "run_id": 49375647979,
+      "job_id": 151960114700,
+      "failure_frame": 606,
+      "actual_images_in_failed_job": 0,
+      "reason": "Back print geometry appended after incomplete support solve; old vertex reader also excluded FONT."
+    },
+    "source_character_library_added": "S05 source-only13frames; no native acceptance"
+  }
 }

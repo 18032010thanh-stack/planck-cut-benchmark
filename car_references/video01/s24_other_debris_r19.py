@@ -12,7 +12,7 @@ import hashlib
 import json
 import math
 
-REVISION = "S24_OTHER_DEBRIS_SINGLE_BASIS_AND_PLATE_BACK_BAND_R19"
+REVISION = "S24_OTHER_DEBRIS_COMPLETE_PRINTED_PLATE_SUPPORT_R21"
 DECLARATION = "s24_other_debris_r19_json"
 PIECES = ("door_overhead", "door_panel", "plate", "wheel_airborne")
 CLEARANCE_M = .000025
@@ -52,6 +52,7 @@ def _back_country_band(scene, plate):
         raise RuntimeError("Expected original loose plate and country print")
     back = _plate_rect(name, .508, .019, -.005, band.data.materials[0], plate)
     back.location.y = .038
+    back.hide_render = band.hide_render
     back_label = label.copy()
     back_label.data = label.data.copy()
     back_label.name = "V01 loose plate observed back PARAGUAY"
@@ -68,15 +69,88 @@ def _back_country_band(scene, plate):
             "native_visual_pass": False}
 
 
+def _support_vertices(scene, piece):
+    """Read complete native plate geometry, including the actual FONT meshes.
+
+    The shared licensed-wheel helper intentionally reads MESH only. The loose
+    plate also has flat FONT children below its blank back, so the plate needs
+    its own evaluated support set. No data, modifier or transform is changed.
+    """
+    import bpy
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    samples = []
+    for obj in sorted(piece.children_recursive, key=lambda obj: obj.name):
+        if obj.type != 'MESH' and not (piece.name == 'V01_CRASH_plate' and obj.type == 'FONT'):
+            continue
+        if obj.hide_render:
+            continue
+        evaluated = obj.evaluated_get(deps)
+        mesh = evaluated.to_mesh()
+        try:
+            samples.extend((obj.name, obj.type, index, evaluated.matrix_world @ vertex.co)
+                           for index, vertex in enumerate(mesh.vertices))
+        finally:
+            evaluated.to_mesh_clear()
+    if not samples:
+        raise RuntimeError('Retained debris has no visible evaluated support geometry')
+    return samples
+
+
+def required_support_translation(gaps, clearance=CLEARANCE_M):
+    """Pure exact vertical translation; the native ray heights supply support."""
+    values = [float(value) for value in gaps]
+    if (not values or not all(math.isfinite(value) for value in values)
+            or not math.isfinite(clearance) or clearance != CLEARANCE_M):
+        raise ValueError('Complete finite native support gaps and unchanged clearance are required')
+    return clearance-min(values)
+
+
+def _font_states(scene, piece):
+    """Bind actual converted glyph geometry and its authored child transform."""
+    import bpy
+    from .tire_surface_r15 import geometry_signature, material_signature
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    states = {}
+    for obj in sorted(piece.children_recursive, key=lambda obj: obj.name):
+        if obj.type != 'FONT':
+            continue
+        if obj.parent != piece or obj.parent_type != 'OBJECT' or obj.parent_bone or obj.constraints:
+            raise RuntimeError('Printed plate glyph requires its original direct object parent')
+        evaluated = obj.evaluated_get(deps)
+        mesh = evaluated.to_mesh()
+        try:
+            geometry = geometry_signature(mesh)
+        finally:
+            evaluated.to_mesh_clear()
+        states[obj.name] = {
+            'converted_geometry_uv_normals_slots_sha256': geometry,
+            'body': obj.data.body,
+            'materials': [None if slot.material is None else
+                          {'name': slot.material.name, 'signature': material_signature(slot.material)}
+                          for slot in obj.material_slots],
+            'matrix_basis': [list(row) for row in obj.matrix_basis],
+            'matrix_parent_inverse': [list(row) for row in obj.matrix_parent_inverse],
+            'parent': piece.name, 'hide_render': bool(obj.hide_render)}
+    return states
+
+
 def _clearance(scene, piece, ground):
-    from .s24_metric_camera_r17 import _world_vertices
-    points = _world_vertices(scene, piece)
-    gaps, owners = [], set()
-    for point in points:
+    samples = _support_vertices(scene, piece)
+    gaps, owners, counts, closest = [], set(), {}, None
+    for name, kind, index, point in samples:
         z, surface = ground["ray"](point.x, point.y)
-        gaps.append(float(point.z-z)); owners.add(surface)
-    return {"evaluated_vertex_count": len(points),
-            "minimum_gap_m": min(gaps),
+        gap = float(point.z-z)
+        gaps.append(gap); owners.add(surface)
+        counts.setdefault(name, {'type': kind, 'evaluated_vertices': 0})['evaluated_vertices'] += 1
+        if closest is None or gap < closest['gap_m']:
+            closest = {'object': name, 'type': kind, 'vertex_index': index,
+                       'world_vertex_m': list(point), 'support_surface': surface,
+                       'actual_support_z_m': z, 'gap_m': gap}
+    return {"evaluated_vertex_count": len(samples), "evaluated_geometry": counts,
+            "minimum_gap_m": min(gaps), "minimum_gap_witness": closest,
+            "penetrating_vertices_over_2um": sum(x < -2e-6 for x in gaps),
             "penetrating_vertices_over_2mm": sum(x < -.002 for x in gaps),
             "surfaces": sorted(owners)}
 
@@ -109,6 +183,7 @@ def apply_canary(scene, result, frame):
             continue
         family = [piece, *piece.children_recursive]
         original_meshes = proof._mesh_states(family)
+        original_fonts = _font_states(scene, piece) if key == "plate" else None
         old_world = _matrix(piece)
         sample = piece.matrix_world.translation.copy()
         try:
@@ -128,24 +203,38 @@ def apply_canary(scene, result, frame):
                 raise RuntimeError("Rigid debris basis lost source registration: " + key)
         preserved = proof._require_mesh_states(original_meshes,
                     proof._mesh_states(family), "r19_rigid_metric_registration")
+        if original_fonts is not None and _font_states(scene, piece) != original_fonts:
+            raise RuntimeError('Rigid plate registration changed original glyph geometry or child data')
+        # Finalize the same observed back print before measuring support. AW
+        # measured the old blank back at-.004, then added a band at-.005 and
+        # glyphs at-.006 after settlement. That changed the underside after
+        # its contact solve and correctly tripped the unchanged gap guard.
+        addition = _back_country_band(scene, piece) if key == "plate" else None
         drop = vertical_bridge(frame, key, z_shift)
         if drop:
             world = piece.matrix_world.copy(); world.translation.z += drop
             piece.matrix_world = world
         settled = (key == "wheel_airborne" and frame >= 594
                    or key == "plate" and frame >= 602)
+        support_before = None
+        correction = 0.
         if settled:
-            points = proof._world_vertices(scene, piece)
-            correction = max(ground["ray"](p.x, p.y)[0]-p.z for p in points)+CLEARANCE_M
+            support_before = _clearance(scene, piece, ground)
+            correction = required_support_translation([support_before['minimum_gap_m']])
             world = piece.matrix_world.copy(); world.translation.z += correction
             piece.matrix_world = world
         if anchor is not None:
             world = anchor.matrix_world.copy(); world.translation = piece.matrix_world.translation
             anchor.matrix_world = world
-        addition = _back_country_band(scene, piece) if key == "plate" else None
         bpy.context.view_layer.update()
         contact = _clearance(scene, piece, ground) if settled else None
+        if key == 'plate' and settled:
+            print('R21_COMPLETE_PLATE_SUPPORT '+json.dumps({
+                'frame': frame, 'support_before': support_before,
+                'vertical_translation_m': correction, 'support_after': contact,
+                'clearance_m': CLEARANCE_M, 'camera_or_mesh_changed': False}, sort_keys=True),flush=True)
         if contact and not -2e-6 <= contact["minimum_gap_m"] <= .001:
+            print('R21_COMPLETE_DEBRIS_CONTACT_FAILURE '+json.dumps(contact,sort_keys=True),flush=True)
             raise RuntimeError("Settled R19 retained debris missed actual pavement: " + key)
         family = [piece, *piece.children_recursive]
         changed.update(obj.name for obj in family)
@@ -156,8 +245,13 @@ def apply_canary(scene, result, frame):
                "anchor_after_world": _matrix(anchor) if anchor else None,
                "rigid_scale": 1., "registered_origin_error_px1080": projected_error,
                "original_mesh_preservation": preserved, "vertical_bridge_delta_m": drop,
+               "original_font_geometry_preserved": original_fonts is not None,
+               "complete_support_before_translation": support_before,
+               "complete_support_translation_z_m": correction,
+               "support_geometry_finalized_before_settlement": True,
                "settled_actual_pavement": contact, "plate_back_print": addition,
                "saved_mesh_states": proof._mesh_states(family),
+               "saved_font_states": _font_states(scene, piece) if key == "plate" else None,
                "saved_family_world": {obj.name: _matrix(obj) for obj in family},
                "hidden_motion_or_foliage_support_inferred": key in ("door_overhead", "door_panel", "wheel_airborne"),
                "native_visual_pass": False, "native_motion_pass": False}
@@ -212,6 +306,8 @@ def verify_scene(scene, required=False):
             raise RuntimeError("Other-debris object disappeared")
         proof._require_mesh_states(row["saved_mesh_states"],
             proof._mesh_states([piece, *piece.children_recursive]), "r19_saved_mesh_identity")
+        if row.get('saved_font_states') is not None and _font_states(scene, piece) != row['saved_font_states']:
+            raise RuntimeError('Saved printed plate glyph geometry/material/authored transform changed')
         for name, matrix in row["saved_family_world"].items():
             if name not in scene.objects or proof._matrix_error(matrix, _matrix(scene.objects[name])) > 2e-6:
                 raise RuntimeError("Other-debris world pose changed: " + name)

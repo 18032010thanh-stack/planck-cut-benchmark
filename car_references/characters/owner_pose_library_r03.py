@@ -154,7 +154,7 @@ def s04_front_expression_component(frame):
     return rows
 
 
-AVAILABLE_CANONICAL_FRAMES = [6,40,47,52,56,60,66,67,73,78,84,92,93,102,116,136,162,209,226,241,251,253,254,257,259,273,285,309,358,368,374,410,439,466,500,502,622]
+AVAILABLE_CANONICAL_FRAMES = [6,40,47,52,56,60,66,67,73,78,84,92,93,95,102,116,136,162,209,226,241,251,253,254,257,259,273,285,309,358,368,374,410,439,466,500,502,622]
 
 
 def s06_worried_with_source_lids(frame):
@@ -202,9 +202,11 @@ def get_pose_spec(shot_id,frame):
         spec = standing_phone_spec(shot_id,frame)
         if spec is None:
             return None
-    elif shot_id=="V01_S05" and frame==102:
-        from .owner_walk_photo_r03 import pose102
-        spec = pose102()
+    elif shot_id=="V01_S05" and 95<=frame<=107:
+        from .owner_photo_library_r04 import get_pose_spec as photo_spec
+        spec=photo_spec(shot_id,frame)
+        if spec is None:
+            return None
     elif shot_id=="V01_S06" and 108<=frame<=124:
         from .s06_editorial_placement_r03 import placement_at,receipt_at
         spec = dict(POSES["owner_s06_worried_phone"])

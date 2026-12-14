@@ -130,6 +130,9 @@ def resolve_visible_roles(frame, shot_id=None):
         elif number==4:
             role["expression_state"] = s04_expression_at(frame)
             role["source_state_precision"] = "ALL25_SOURCE_FRAMES_OBSERVED_FIVE_BODY_STATES_AND_INDEPENDENT_HEAD_FACE_EXPOSURE_NATIVE_PENDING"
+        elif number==5:
+            role['expression_state']={'face':'not_visible','body':'first_lower_body95' if frame==95 else 'held_lower_body102','hand':'small_near_edge_thumb'}
+            role['source_state_precision']='ALL13_SOURCE_FRAMES_OBSERVED_TWO_LOWER_BODY_STATES_INDEPENDENT_REAR_HEAD_TORSO_AND_THUMB_TRACKS_NATIVE_PENDING'
         elif number==6:
             role["expression_state"] = {"face":"worried","upper_lids":"early" if frame<116 else "late"}
             role["source_state_precision"] = "FACE_EVERY_FRAME_OBSERVED_UPPER_LID_REPLACEMENT_AT_116"

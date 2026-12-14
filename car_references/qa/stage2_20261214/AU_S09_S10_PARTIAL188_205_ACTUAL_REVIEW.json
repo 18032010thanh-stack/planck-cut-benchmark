@@ -1,0 +1,120 @@
+{
+  "schema": "CAR_V01_AU_PARTIAL188_205_ACTUAL_REVIEW",
+  "run_id": 49373314981,
+  "producer_sha": "d314458214c63f7c5387e46c33f3cecd85579251",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "comparison_sha256": "469e4d779a03d77cbaa344b6f41ea0f3c36950c49cd14bdb1b587b126a7139ba",
+  "actual_frames_reviewed": [
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "review_method": "All18 actual source/native frames inspected at24fps in five bounded windows. The earlier truncated whole-window response was discarded; no unseen frames counted.",
+  "observations": [
+    "Fade-in188..193 brightens continuously, title remains visible and stable.",
+    "Native chunk join196/197 does not reset the held parking view.",
+    "Source/native both show the black environment beat at201 and cut to damaged front view at202.",
+    "Native hood, light and bumper damage remains fixed across202..205; no temporal geometry jump observed.",
+    "Source actor enters at204. Environment-only native has no actor; this review does not accept actor exposure, eye placement, silhouette or contact."
+  ],
+  "remaining_P2": [
+    "Native wear is more evenly speckled and less heavily stripped than reference.",
+    "Licensed car grille, light, bumper and hood contours differ.",
+    "Parking horizon, buildings, signage, paving markings and native saturation/light differ from source."
+  ],
+  "new_confirmed_environment_motion_P1": [],
+  "scoped_18frame_environment_motion_pass": true,
+  "whole59frame_scope_pass": false,
+  "whole_environment_pass": false,
+  "actor_visual_or_motion_pass": false,
+  "complete_current_video_QA_rounds": 0,
+  "frames": [
+    {
+      "frame": 188,
+      "native_sha256": "862cc23bca608c62066ae3e716afe9182714b04c31aa7498b302f6c1e252ccc4"
+    },
+    {
+      "frame": 189,
+      "native_sha256": "634380e562183074189eb1fd1f629ab374a9b3b5afce65a58cb58aff8eb20264"
+    },
+    {
+      "frame": 190,
+      "native_sha256": "fb93e577fbbb0e646aa90ed5771fd4324c6f49435ea483e6e6c7259294ab817d"
+    },
+    {
+      "frame": 191,
+      "native_sha256": "42161d26b09afd0297d56e701120534f4f21899465a7b1e65de8f7d16f6e5b68"
+    },
+    {
+      "frame": 192,
+      "native_sha256": "29c6900dafd946c5ed42e1230d006c1f2cadb4bbe94971c0534780567d673b05"
+    },
+    {
+      "frame": 193,
+      "native_sha256": "920cc4f3d7ce3c721539de3a7bb681a3efd194dc5569073492d2439d9c3d313a"
+    },
+    {
+      "frame": 194,
+      "native_sha256": "cdf207869fcf39557d49e3b39db00a2001f012e7c1f17ab7c4655335a8917d27"
+    },
+    {
+      "frame": 195,
+      "native_sha256": "52b7163a9f377c4f60122c6e0e5d1a1c4a92143fb0eca69f636133ba2a90ca3d"
+    },
+    {
+      "frame": 196,
+      "native_sha256": "455c36953697eae930fe72284da8a776f6021ea1dc9610aa2038e1a34222d1c7"
+    },
+    {
+      "frame": 197,
+      "native_sha256": "880c31c3d240f0df83347e93030dad2719af184b121cfd8e5d60dedacc7fa318"
+    },
+    {
+      "frame": 198,
+      "native_sha256": "2a7fcbbdf66d5c9bb1f9d58660f3797adaa7388db0c70d9e64e864b46347bf2d"
+    },
+    {
+      "frame": 199,
+      "native_sha256": "c248fb9f3d2909081043bf443299dae68cacef04d7e2af0407b0d0d878cb2a72"
+    },
+    {
+      "frame": 200,
+      "native_sha256": "261feb221944f7f3768f6dac07ba7ed536c0791727696c56ecd5a083f85920ca"
+    },
+    {
+      "frame": 201,
+      "native_sha256": "1f828c8a9912bb07f52e00e66b56ac7608323ab3cf1a308f01cb35577a6a1fea"
+    },
+    {
+      "frame": 202,
+      "native_sha256": "019876c340f4ce78dde648e54a1af61570c02a24e50cbb91ca1e0272d338e0fd"
+    },
+    {
+      "frame": 203,
+      "native_sha256": "fc842a7bd18519961bbda389b16b6c102136e067fb10abd5169ee5804331dc83"
+    },
+    {
+      "frame": 204,
+      "native_sha256": "2ba14906faf5b7cda182e120ea63762ea0436a98f5ad700908f83c17f19bd75d"
+    },
+    {
+      "frame": 205,
+      "native_sha256": "3fe0451319d3a29f51b98bc1e209c37d607b32b05de911b9f361553c57916e9d"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "S24_COMPLETE_PRINTED_PLATE_SUPPORT_R21_PREFLIGHT",
+  "status": "PURE_GEOMETRY_AND_ORDER_PASS_NATIVE_PENDING",
+  "native_failure": {
+    "run_id": "49375647979",
+    "job_id": "151960114700",
+    "frame": 606,
+    "stage": "apply_other_debris_before_front_wheel_save_or_beauty",
+    "artifact_id": 16801687298,
+    "artifact_sha256": "5fa520ee25c10f2b1f87de25d3fff34ac7a7a8f8b9618fb6d417728d3c4d2089",
+    "actual_beauty_count": 0
+  },
+  "cause": "Support measured original blank back before adding lower reverse band and FONT. Shared wheel vertex helper excludes FONT.",
+  "old_incomplete_support_translation_m": -0.005974999999999978,
+  "old_add_band_predicted_gap_m": -0.0009750000000000036,
+  "old_add_glyph_predicted_gap_m": -0.0019750000000000045,
+  "complete_flat_plate_translation_m": -0.003974999999999976,
+  "complete_vs_old_translation_delta_m": 0.0020000000000000018,
+  "unchanged_clearance_m": 2.5e-05,
+  "unchanged_native_minimum_gap_admission_m": [
+    -2e-06,
+    0.001
+  ],
+  "complete_print_constructed_before_solve": true,
+  "converted_FONT_native_vertices_in_support_and_persistence": true,
+  "original_plate_builder_AST_unchanged": true,
+  "original_XY_rotation_metric_and_camera_unchanged": true,
+  "inherited_vertical_bridge_AST_unchanged": true,
+  "pure598_622_samples": 769,
+  "selected_samples": [
+    {
+      "frame": 598.0,
+      "minimum_proxy_gap_m": 0.4972386970732806,
+      "world_center_before_support_m": [
+        2.731050700169848,
+        1.531852089981359,
+        0.6933231436284244
+      ],
+      "vertical_support_translation_m": 0.0,
+      "world_x_interval_m": [
+        2.4677528691509742,
+        2.994569515728391
+      ]
+    },
+    {
+      "frame": 599.0,
+      "minimum_proxy_gap_m": 0.4214963718311373,
+      "world_center_before_support_m": [
+        2.7352008391929576,
+        1.6802940865527098,
+        0.6063976524364831
+      ],
+      "vertical_support_translation_m": 0.0,
+      "world_x_interval_m": [
+        2.4764798058278057,
+        2.9942218431335146
+      ]
+    },
+    {
+      "frame": 600.0,
+      "minimum_proxy_gap_m": 0.33985725784827087,
+      "world_center_before_support_m": [
+        2.739350978216067,
+        1.8287360831240598,
+        0.5051615718142123
+      ],
+      "vertical_support_translation_m": 0.0,
+      "world_x_interval_m": [
+        2.4933722066678965,
+        2.985533677665389
+      ]
+    },
+    {
+      "frame": 601.0,
+      "minimum_proxy_gap_m": 0.16453187445801953,
+      "world_center_before_support_m": [
+        2.828311318922843,
+        2.434455994236311,
+        0.3204254911919413
+      ],
+      "vertical_support_translation_m": 0.0,
+      "world_x_interval_m": [
+        2.612286836840909,
+        3.044467705519411
+      ]
+    },
+    {
+      "frame": 602.0,
+      "minimum_proxy_gap_m": 2.4999999999997247e-05,
+      "world_center_before_support_m": [
+        2.9172716596296184,
+        3.040175905348563,
+        0.15000000000000013
+      ],
+      "vertical_support_translation_m": -0.003975000000000115,
+      "world_x_interval_m": [
+        2.7430253654843377,
+        3.091517953774899
+      ]
+    },
+    {
+      "frame": 606.0,
+      "minimum_proxy_gap_m": 2.4999999999997247e-05,
+      "world_center_before_support_m": [
+        2.9595792077638534,
+        3.3526245746254055,
+        0.15000000000000013
+      ],
+      "vertical_support_translation_m": -0.003975000000000115,
+      "world_x_interval_m": [
+        2.7853329136185727,
+        3.133825501909134
+      ]
+    },
+    {
+      "frame": 614.0,
+      "minimum_proxy_gap_m": 2.4999999999997247e-05,
+      "world_center_before_support_m": [
+        2.9595792077638534,
+        3.3526245746254055,
+        0.15000000000000013
+      ],
+      "vertical_support_translation_m": -0.003975000000000115,
+      "world_x_interval_m": [
+        2.7853329136185727,
+        3.133825501909134
+      ]
+    },
+    {
+      "frame": 622.0,
+      "minimum_proxy_gap_m": 2.4999999999997247e-05,
+      "world_center_before_support_m": [
+        2.9595792077638534,
+        3.3526245746254055,
+        0.15000000000000013
+      ],
+      "vertical_support_translation_m": -0.003975000000000115,
+      "world_x_interval_m": [
+        2.7853329136185727,
+        3.133825501909134
+      ]
+    }
+  ],
+  "support_region": "All conservative plate footprints inside actual fixed slab X1.25..5.35,Y\u221290..90,topZ.14; native rays remain authoritative.",
+  "retained_history_limit": {
+    "original602_contact_branch_has_Z_snap_m": 0.003974999999999976,
+    "existing600_602_root_descent_speed_m_s": 3.804,
+    "source_authored_landing_is_not_force_simulation": true,
+    "no_new_trajectory_fit_or_smoothing_claim": true
+  },
+  "negative_cases": [
+    "empty",
+    "nan",
+    "inf",
+    "negative_inf",
+    "weakened_clearance",
+    "zero_clearance"
+  ],
+  "actual_native_full_FONT_topology_contact_pending": true,
+  "native_save_reopen_pass": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "force_simulation_pass": false,
+  "local_Blender_execution": false,
+  "source_hashes": {
+    "car_references/video01/s24_other_debris_r19.py": "819f9fab5272946949ce0b422302a6e65eec0e9f39158e35a4005f0c3f20ca4a",
+    "car_references/video01/crash_debris.py": "daa454bfce36809fdd334a55aef61cb50dbba48c47ad803a613f56dbb2635780",
+    "car_references/video01/s24_camera_basis_r18.py": "ed1ad4fb548a7f2a3274d0405e3445c77c3b97853cd7d04eedab18cacc9271cf"
+  }
+}

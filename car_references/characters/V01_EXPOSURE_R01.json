@@ -425,7 +425,17 @@
       "frame_end_inclusive": 107,
       "source_frames_inspected": [
         95,
+        96,
+        97,
+        98,
+        99,
+        100,
         101,
+        102,
+        103,
+        104,
+        105,
+        106,
         107
       ],
       "layers": [
@@ -445,10 +455,31 @@
         }
       ],
       "observations": [
-        "Visible bent leg/shoe and raised arms; most head/back at left edge. Do not reuse a front standing body by squeezing it."
+        "All13sourceframes inspected; F95lower-body contour is separate from96\u2013107. Retained rear skull/torso use independent uniform registrations.",
+        "Only the small near-edge thumb pad is visible over the phone front. Its actual source translation is fitted independently; a fixed semantic guide is not treated as exact raster motion.",
+        "Near shoe outersole has source-correct separate ink/light contours and one actual native ground contract. Far shoe mostly cropped; no invented second support.",
+        "Only this photographer is excluded from its own auxiliary phone-camera capture using the existing per-object spec flag. Native contact, silhouette/lighting and motion remain unreviewed."
       ],
-      "observed_state_events": [],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "observed_state_events": [
+        {
+          "frame_start": 95,
+          "frame_end_inclusive": 95,
+          "part": "lower_body",
+          "state": "FIRST_CROUCH_LEG_POSE",
+          "canonical_source_frame": 95,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        },
+        {
+          "frame_start": 96,
+          "frame_end_inclusive": 107,
+          "part": "lower_body",
+          "state": "LATER_CROUCH_LEG_HOLD_WITH_MEASURED_SIMILARITY",
+          "canonical_source_frame": 102,
+          "evidence": "ALL_SOURCE_FRAMES_DIRECTLY_INSPECTED"
+        }
+      ],
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "source_component_evidence": "characters/OWNER_PHOTO_SOURCE_TRACKS_R04.json"
     },
     {
       "shot_id": "V01_S06",
