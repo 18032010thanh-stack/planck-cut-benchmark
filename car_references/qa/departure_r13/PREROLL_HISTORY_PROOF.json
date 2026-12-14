@@ -1,0 +1,288 @@
+{
+  "schema": "V01_R13_CAUSAL_LAUNCH_HISTORY_CORRECTION_01",
+  "baseline_actual_native_run": {
+    "run_id": 49223444001,
+    "attempt": 1,
+    "commit": "40329f3cf9b72c92e68cf6056b5bc34881186468",
+    "plan_sha256": "aaacc029445bc745f2352efb22fdc68d4ad1b72bd66780568a83f2511342888f"
+  },
+  "scope": "Pure numerical regression and static native-receipt review; no new Blender execution/render",
+  "checks": {
+    "S23_kinematics_exactly_equal_to_R13C": true,
+    "S22_kinematics_exactly_equal_to_R13C": true,
+    "all_S23_deposit_vertices_UVs_contact_samples_unchanged": true,
+    "launch_samples_495_to_499_present_without_new_releases": true,
+    "all_birth_contacts_follow_same_launch_and_departure_rigid_path": true,
+    "absolute_emission_history_prefix_is_immutable": true,
+    "release_IDs_birth_times_counts_exactly_equal_to_R13C": true,
+    "birth_geometry_tangent_speed_and_phase_immutable_across_rebuilds": true,
+    "velocity_queries_never_use_future_F500_for_preroll": true,
+    "births_from_501_65_keep_R13C_geometry_velocity_phase": true,
+    "global_gain_schedule_and_maturity_constants_unchanged": true,
+    "departure_smoke_vdb.py_byte_identical_to_R13C_native_guards": true,
+    "departure_contact_history.py_byte_identical_to_R13C_native_guards": true,
+    "departure_wheel_motion_r13.py_byte_identical_to_R13C_native_guards": true
+  },
+  "all_numeric_checks_pass": true,
+  "launch_contact_max_error_m": 0.0,
+  "old_clamp_error_at_preroll_birth_m_per_rear_lane": [
+    0.8157676419554792,
+    0.7114248126223189
+  ],
+  "first_finite_seed_velocity_basis": "Zero-speed bootstrap: no earlier sample is fabricated; actual hub speed at F494.72 is small. All subsequent releases use past intervals from the continuous launch.",
+  "source_vehicle_launch_speed_at_first_birth_m_per_s": 0.11114866740714581,
+  "field_release_details": {
+    "500": {
+      "eddy_count": 3,
+      "grid_shape_xyz": [
+        81,
+        49,
+        18
+      ]
+    },
+    "501": {
+      "eddy_count": 4,
+      "grid_shape_xyz": [
+        84,
+        53,
+        19
+      ]
+    },
+    "515": {
+      "eddy_count": 21,
+      "grid_shape_xyz": [
+        130,
+        313,
+        23
+      ]
+    },
+    "522": {
+      "eddy_count": 30,
+      "grid_shape_xyz": [
+        227,
+        415,
+        24
+      ]
+    },
+    "530": {
+      "eddy_count": 39,
+      "grid_shape_xyz": [
+        255,
+        573,
+        26
+      ]
+    },
+    "533": {
+      "eddy_count": 43,
+      "grid_shape_xyz": [
+        260,
+        647,
+        26
+      ]
+    }
+  },
+  "F500_eddy_births": [
+    {
+      "id": "tire_0_release_00",
+      "lane": 0,
+      "birth_frame": 494.72,
+      "age_seconds": 0.21999999999999886,
+      "birth_world_m": [
+        0.7375253046136422,
+        1.2484228681568725,
+        0.012
+      ],
+      "center_world_m": [
+        0.809965336483314,
+        1.2539228681568724,
+        0.185089728396267
+      ],
+      "tangent_xy": [
+        0.0,
+        -1.0
+      ],
+      "lateral_xy": [
+        1.0,
+        0.0
+      ],
+      "radii_m": [
+        0.4369974619125835,
+        0.5661364314628033,
+        0.3013531249391891
+      ],
+      "amplitude": 0.845241909349678,
+      "phase": 5.808382907654718,
+      "birth_speed_m_per_s": 0.0,
+      "birth_velocity_sample_frames": [
+        494.72,
+        494.72
+      ],
+      "birth_velocity_basis": "Causal rear-contact finite difference; first finite seed has zero-speed bootstrap",
+      "undiluted_age_seconds": 0.4,
+      "undiluted_amplitude": 0.845241909349678,
+      "volume_dilution_factor": 1.0,
+      "support_volume_product_m3": 0.07455481845209838,
+      "reference_volume_product_m3": 0.07455481845209838,
+      "optical_mass_proxy_m3": 0.06301685709967024
+    },
+    {
+      "id": "tire_0_release_01",
+      "lane": 0,
+      "birth_frame": 500.0,
+      "age_seconds": 0.0,
+      "birth_world_m": [
+        0.4887477674117844,
+        0.47151451922156784,
+        0.012
+      ],
+      "center_world_m": [
+        0.4887477674117844,
+        0.47151451922156784,
+        0.12
+      ],
+      "tangent_xy": [
+        -0.24505454231368945,
+        -0.9695092940717114
+      ],
+      "lateral_xy": [
+        0.9695092940717114,
+        -0.24505454231368945
+      ],
+      "radii_m": [
+        0.4549685508791586,
+        0.23602313526114987,
+        0.17136832869401394
+      ],
+      "amplitude": 0.0,
+      "phase": 5.674682131318165,
+      "birth_speed_m_per_s": 7.677448245684236,
+      "birth_velocity_sample_frames": [
+        499.25,
+        500.0
+      ],
+      "birth_velocity_basis": "Causal rear-contact finite difference; first finite seed has zero-speed bootstrap",
+      "undiluted_age_seconds": 0.4,
+      "undiluted_amplitude": 0.0,
+      "volume_dilution_factor": 1.0,
+      "support_volume_product_m3": 0.018402063032246847,
+      "reference_volume_product_m3": 0.018402063032246847,
+      "optical_mass_proxy_m3": 0.0
+    },
+    {
+      "id": "tire_1_release_00",
+      "lane": 1,
+      "birth_frame": 494.72,
+      "age_seconds": 0.21999999999999886,
+      "birth_world_m": [
+        -0.7412303482862886,
+        1.2484056643698365,
+        0.012
+      ],
+      "center_world_m": [
+        -0.7765514463019138,
+        1.2539056643698363,
+        0.23043023024333859
+      ],
+      "tangent_xy": [
+        0.0,
+        -1.0
+      ],
+      "lateral_xy": [
+        1.0,
+        0.0
+      ],
+      "radii_m": [
+        0.4369974619125835,
+        0.6223499467729895,
+        0.31599005307560407
+      ],
+      "amplitude": 0.9069120236366005,
+      "phase": 1.0064252701836591,
+      "birth_speed_m_per_s": 0.0,
+      "birth_velocity_sample_frames": [
+        494.72,
+        494.72
+      ],
+      "birth_velocity_basis": "Causal rear-contact finite difference; first finite seed has zero-speed bootstrap",
+      "undiluted_age_seconds": 0.4,
+      "undiluted_amplitude": 0.9069120236366005,
+      "volume_dilution_factor": 1.0,
+      "support_volume_product_m3": 0.08593834448420147,
+      "reference_volume_product_m3": 0.08593834448420147,
+      "optical_mass_proxy_m3": 0.07793851790414644
+    }
+  ],
+  "front_smoke_assessment": {
+    "pre_roll_frames": [
+      494.72,
+      500.0
+    ],
+    "wheel_slip": {
+      "front_left": {
+        "peak_abs_lateral_speed_m_per_s": 0.45239911316230375,
+        "integrated_abs_lateral_slide_m": 0.014264004176048135,
+        "slip_deg_range_when_longitudinal_speed_above_1_m_per_s": [
+          -0.8828161622289817,
+          2.874174864542325
+        ],
+        "lateral_speed_at_500_m_per_s": 0.4140507930826862
+      },
+      "front_right": {
+        "peak_abs_lateral_speed_m_per_s": 0.968588588660841,
+        "integrated_abs_lateral_slide_m": 0.05557778235054051,
+        "slip_deg_range_when_longitudinal_speed_above_1_m_per_s": [
+          -7.599617744242098,
+          0.4266089541456625
+        ],
+        "lateral_speed_at_500_m_per_s": -0.4062466653058756
+      },
+      "rear_left": {
+        "peak_abs_lateral_speed_m_per_s": 1.7003105003629526,
+        "integrated_abs_lateral_slide_m": 0.23030328680929732,
+        "slip_deg_range_when_longitudinal_speed_above_1_m_per_s": [
+          -23.825707927918472,
+          -8.307230539649478
+        ],
+        "lateral_speed_at_500_m_per_s": -1.1453661690372328
+      },
+      "rear_right": {
+        "peak_abs_lateral_speed_m_per_s": 1.7003106007213442,
+        "integrated_abs_lateral_slide_m": 0.2303032955972697,
+        "slip_deg_range_when_longitudinal_speed_above_1_m_per_s": [
+          -22.870110793664864,
+          -10.388997027498329
+        ],
+        "lateral_speed_at_500_m_per_s": -1.1453662977708863
+      }
+    },
+    "decision": "No front emitter added. Near/front_left accumulated lateral slide is only about 1.43 cm versus 23.03 cm at each rear. This rig does not justify dense front burnout; a future small scrub/dust hypothesis needs source-motion/contact evidence and a fixed smoke budget."
+  },
+  "protected_native_file_sha256": {
+    "departure_smoke_vdb.py": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+    "departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+    "departure_wheel_motion_r13.py": "8d7d6a33de8edbe6d8c4a12129cd2d15808ea295708d73de0a254290cd9e32be"
+  },
+  "modified_code_sha256": {
+    "departure_trajectory_r13.py": "5738d448eea09964d63e41ba0627713f5b79b65c24921d8477b0b912c5a444bf",
+    "departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+    "departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb"
+  },
+  "next_motion_request": {
+    "first_frame": 492,
+    "last_frame": 536,
+    "frame_count": 45,
+    "fps": 24,
+    "duration_seconds": 1.875,
+    "resolution": [
+      720,
+      1280
+    ],
+    "samples": 32,
+    "static_pose_opt_out": false,
+    "status": "DIAGNOSTIC_NOT_VISUAL_OR_PHYSICAL_ACCEPTANCE"
+  },
+  "ordinary_road_physics_pass": false,
+  "wheel_no_slip_pass": false,
+  "production_motion_pass": false,
+  "production_visual_pass": false
+}

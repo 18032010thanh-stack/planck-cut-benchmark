@@ -279,10 +279,13 @@ def _pixel_at_height(pixel,height):
     return world_to_road(tuple(c+scale*d for c,d in zip(loc,ray)))
 
 
-def _front(left_pixel,right_pixel,height,base,depth):
-    left=_pixel_at_height(left_pixel,base+height);right=_pixel_at_height(right_pixel,base+height)
+def _front(left_pixel,right_pixel,height,base,depth,calibration=None):
+    pixel_at_height=calibration.pixel_at_height if calibration is not None else _pixel_at_height
+    to_local=calibration.world_to_road if calibration is not None else world_to_road
+    basis=calibration.camera_basis if calibration is not None else camera_basis
+    left=pixel_at_height(left_pixel,base+height);right=pixel_at_height(right_pixel,base+height)
     tangent=_unit((right[0]-left[0],right[1]-left[1],0.));inward=(-tangent[1],tangent[0],0.)
-    camera=world_to_road(camera_basis()[0]);middle=tuple((a+b)/2 for a,b in zip(left,right))
+    camera=to_local(basis()[0]);middle=tuple((a+b)/2 for a,b in zip(left,right))
     if _dot(inward,tuple(a-b for a,b in zip(middle,camera)))<0:inward=tuple(-v for v in inward)
     return {'left':left,'right':right,'tangent':tangent,'inward':inward,'width':math.dist(left[:2],right[:2]),
             'height':height,'base':base,'depth':depth,'fitted_front_edge_pixels':[left_pixel,right_pixel]}
@@ -342,9 +345,11 @@ def _facade_finish(C,name,color):
     return material
 
 
-def _visible_side_front(front):
+def _visible_side_front(front,calibration=None):
     """The single physical side visible from the locked S08 camera."""
-    camera=world_to_road(camera_basis(166)[0])
+    to_local=calibration.world_to_road if calibration is not None else world_to_road
+    basis=calibration.camera_basis if calibration is not None else camera_basis
+    camera=to_local(basis(166)[0])
     center=_point(front,front['width']/2,front['base']+front['height']/2,front['depth']/2)
     right=_dot(tuple(a-b for a,b in zip(camera,center)),front['tangent'])>0
     edge=_point(front,front['width'] if right else 0,front['base']+front['height'])
@@ -469,11 +474,13 @@ def _facade_detail_boxes(front,style,columns,rows,secondary=False):
     return {group:boxes for group,boxes in groups.items() if boxes}
 
 
-def _build_facade_detail(C,name,front,style,columns,rows,palette):
+def _build_facade_detail(C,name,front,style,columns,rows,palette,calibration=None):
     record={'reference_frames':[150,166],'style':style,'front':{},'visible_side':{}}
     surfaces=[('front',front,columns)]
-    side=_visible_side_front(front)
-    pixels=[project_world(road_to_world(p)) for p in (side['left'],side['right'])]
+    side=_visible_side_front(front,calibration)
+    to_world=calibration.road_to_world if calibration is not None else road_to_world
+    project=calibration.project_world if calibration is not None else project_world
+    pixels=[project(to_world(p)) for p in (side['left'],side['right'])]
     if math.dist(*pixels)>3:
         surfaces.append(('visible_side',side,max(2,round(columns*side['width']/front['width']))))
     for label,surface,count in surfaces:
@@ -517,7 +524,7 @@ FACADE_SPECS = (
 )
 
 
-def build_sunset_context():
+def build_sunset_context(calibration=None):
     """Build S08-only fixed world context; root wires the matching pose helper."""
     import bpy
     from . import common as C
@@ -578,7 +585,7 @@ def build_sunset_context():
             'rail':dark_rail}
     records=[]
     for name,left,right,height,base,depth,style,columns,rows in FACADE_SPECS:
-        front=_front(left,right,height,base,depth)
+        front=_front(left,right,height,base,depth,calibration)
         if style=='office_asset':
             centre=_point(front,front['width']/2,base,depth/2)
             yaw=math.atan2(-front['inward'][0],front['inward'][1])
@@ -586,10 +593,10 @@ def build_sunset_context():
             native=asset['native_dimensions'];asset.scale=(front['width']/native[0],depth/native[1],height/native[2])
             asset['source_geometry_adaptation']='Nonuniform mass proportions fitted to observed narrow banded facade; native windows retained'
             front['asset']='Tevy office-tower, CC0, locked existing asset'
-            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style])
+            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style],calibration)
         else:
             _mass(C,'S08 '+name,front,wallmats[style])
-            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style])
+            details=_build_facade_detail(C,'S08 '+name,front,style,columns,rows,palettes[style],calibration)
             if style in ('cream','crown'):
                 cap=C.box('S08 '+name+' terracotta parapet',_point(front,front['width']/2,base+height-.10,depth/2),(front['width']+.25,depth+.25,.45),rust,.03,rotation=math.atan2(-front['inward'][0],front['inward'][1]))
             if style=='crown':
@@ -597,7 +604,7 @@ def build_sunset_context():
             if style=='salmon':
                 upper=dict(front);upper['left']=_point(front,front['width']*.13,base+height,depth*.10);upper['right']=_point(front,front['width']*.87,base+height,depth*.10);upper['width']=front['width']*.74;upper['base']=base+height;upper['height']=9.5;upper['depth']=depth*.76
                 _mass(C,'S08 salmon stepped upper block',upper,wallmats[style])
-                details['upper_block']=_build_facade_detail(C,'S08 salmon upper',upper,style,5,3,palettes[style])
+                details['upper_block']=_build_facade_detail(C,'S08 salmon upper',upper,style,5,3,palettes[style],calibration)
                 front['upper_height_m']=9.5
             if style=='gray':
                 for k in range(4):
@@ -614,7 +621,8 @@ def build_sunset_context():
     palm_pixels=[((750,795),11.,-2.5,'PRY'),((822,797),11.,-2.5,'PCO'),((882,786),12.,-1.5,'PCO'),
                  ((973,755),13.,-1.5,'PRY'),((1066,769),12.,-1.5,'PCO'),((915,815),9.,-1.5,'PCO')]
     for i,(pixel,height,base,variety) in enumerate(palm_pixels):
-        tip=_pixel_at_height(pixel,base+height);location=(tip[0],tip[1],base)
+        pixel_at_height=calibration.pixel_at_height if calibration is not None else _pixel_at_height
+        tip=pixel_at_height(pixel,base+height);location=(tip[0],tip[1],base)
         C.palm(location,height,yaw=.37*i,variety=variety)
         palm_records.append({'role':'right-bank fronds','position_road_local':location,'height_m':height,'variety':variety,'reference_top_pixel':pixel})
     # Shorter far-bank trees provide the observed dense low layer below the
@@ -628,6 +636,8 @@ def build_sunset_context():
         if obj.parent not in new:
             obj.parent=root;obj.matrix_parent_inverse.identity()
     root.rotation_euler.z=ROAD_YAW
+    if calibration is not None:
+        root.location,root.rotation_euler.z=calibration.world_root_pose()
     root['source_reference_frames']=json.dumps([150,153,156,161,166,171,176,178,181,185])
     root['camera_parented']=False;root['geometry_frame_independent']=True
     diagnostics={'road_yaw_rad':ROAD_YAW,'road_heading_degrees':math.degrees(ROAD_YAW),
@@ -659,6 +669,27 @@ def build_sunset_context():
                  'shoreline_elevation_inferred_m':-2.5,
                  'source_pixels_used_as_materials':False,'static_world_depth':True,
                  'status':'CANDIDATE_PENDING_GITHUB_F150_F166_F181_AND_MOTION_QA'}
+    if calibration is not None:
+        calibration_record=calibration.calibration_receipt()
+        diagnostics.update({
+            'road_yaw_rad':calibration.ROAD_YAW,
+            'road_heading_degrees':math.degrees(calibration.ROAD_YAW),
+            'road_lateral_m':calibration.ROAD_LATERAL_M,
+            'camera_offset_world_axes':list(calibration.CAMERA_KEYS[2][1][:3]),
+            'tracking_revision':calibration.SCHEMA,
+            'tracking_body_and_lens_unchanged':False,
+            'tracking_vehicle_geometry_unchanged':True,
+            'tracking_pose_keys':[(f,list(v)) for f,v in calibration.CAMERA_KEYS],
+            'tracking_key_columns':['camera_x','camera_y','camera_z','heading','pitch','roll'],
+            'static_authoring_calibration':calibration_record,
+            'status':calibration.STATUS})
+        diagnostics['facade_appearance_revision'].update({
+            'method':'Existing facade types/details at one static F166 shared-lens calibration',
+            'building_mass_specs_unchanged':False,
+            'building_height_base_depth_unchanged':True,
+            'front_width_and_position_recalibrated_once':True,
+            'road_camera_motion_revision':calibration.SCHEMA,
+            'status':calibration.STATUS})
     root['s08_context_diagnostics_json']=json.dumps(diagnostics,sort_keys=True)
     return {'ground_z':0.,'lane_center_x':0.,'double_yellow_x':list(YELLOW_LINE_X),
             's08_context_root':root,'s08_context_diagnostics':diagnostics}

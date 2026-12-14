@@ -19,7 +19,7 @@ import tempfile
 import time
 
 
-VERSION = 'V01_S23_TWO_CONTACT_WAKE_R02_FIXED_WORLD_STEP'
+VERSION = 'V01_S23_TWO_CONTACT_WAKE_R03_CONTINUOUS_LAUNCH_HISTORY'
 FIRST_FRAME, LAST_FRAME = 500, 533
 FPS = 24.
 REAR_TIRE_CONTACTS = ((.737874031, 1.249244094, .012),
@@ -69,16 +69,16 @@ def _history_parameters(age):
 def departure_smoke_state(frame, pose_at_progress):
     """Pure deterministic field parameters; callback is _departure_pose(u).
 
-    Outside S23 the callback is not called. Before frame500, the short existing
-    pre-roll remains at the initial rear contacts; no new fixed emitter is
-    continuously replenished at that position as the car drives away.
+    Outside S23 the callback is not called. The existing F494.72 pre-roll
+    follows the same inferred C2 launch as the native vehicle. Integer poses
+    before F500 are history samples, not additional smoke-release events.
     """
     frame = int(frame)
     if not FIRST_FRAME <= frame <= LAST_FRAME:
         return None
     import numpy as np
-    births = [PREROLL_FRAME]+list(range(FIRST_FRAME, frame+1))
-    positions = [pose_at_progress(max(0., (birth-FIRST_FRAME)/33.)) for birth in births]
+    births = [PREROLL_FRAME]+list(range(math.ceil(PREROLL_FRAME), frame+1))
+    positions = [pose_at_progress((birth-FIRST_FRAME)/33.) for birth in births]
     tracks = [[_pose_point(contact, pose) for pose in positions]
               for contact in REAR_TIRE_CONTACTS]
     # The R12 volume releases birth-indexed eddies. Retain the original
@@ -135,7 +135,7 @@ def departure_smoke_state(frame, pose_at_progress):
         'segments_per_track': len(selected)-1,
         'density_combination': 'MAXIMUM; no added density at history overlaps',
         'no_fixed_origin_drift_stream': True,
-        'preroll_inference': 'Existing -0.16 phase pre-roll is held at first source rear contacts; earlier exact tyre positions are not recovered',
+        'preroll_inference': 'F494.72--500 rear-contact history follows the same inferred C2 S22 launch as the native vehicle; source first visible motion is F495; release schedule is unchanged',
         'status': 'CANDIDATE_PENDING_GITHUB_IMAGE_AND_MOTION_QA',
     }
 

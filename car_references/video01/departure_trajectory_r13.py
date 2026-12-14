@@ -8,7 +8,7 @@ All positions are metres, time is the absolute zero-based 24 FPS source clock.
 from functools import lru_cache
 import math
 
-VERSION = 'V01_S23_R13_JOINT_CONTINUOUS_NATIVE_CANDIDATE_02'
+VERSION = 'V01_S23_R13_JOINT_CONTINUOUS_NATIVE_CANDIDATE_03_LAUNCH_HISTORY'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
 E46_SHA256 = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 START_FRAME = 500
@@ -155,10 +155,21 @@ def pose_at_frame(frame):
 
 
 def pose_at_phase(phase):
-    # Existing smoke pre-roll queries the launch state for negative phases.
-    # Preserve that endpoint behavior without admitting other shots.
-    phase=max(0.,min(1.,float(phase)))
-    return pose_at_frame(START_FRAME+(END_FRAME-START_FRAME)*phase)
+    """Same world path for S22 pre-roll and S23 history consumers.
+
+    Phase zero is F500. Negative phases must follow the actual C2 launch;
+    holding them at F500 incorrectly deposits older smoke at a future pose.
+    The historical endpoint-clamp contract remains bounded by F475--533.
+    """
+    phase=float(phase)
+    if not math.isfinite(phase):
+        raise ValueError('Departure history phase must be finite')
+    frame=max(LAUNCH_START_FRAME,min(END_FRAME,
+              START_FRAME+(END_FRAME-START_FRAME)*phase))
+    if frame<START_FRAME:
+        state=launch_state(frame)
+        return state['location'],state['yaw'],state['distance_m']
+    return pose_at_frame(frame)
 
 
 def camera_basis(frame):

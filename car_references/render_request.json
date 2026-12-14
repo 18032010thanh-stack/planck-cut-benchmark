@@ -1,47 +1,133 @@
 {
-  "request_id": "v01_r13e2_measured_display_white_valid_partition",
-  "stage": "env_canary",
+  "request_id": "v01_r13f_joint_cameras_and_causal_departure_motion",
+  "stage": "env_motion",
   "frames": [
-    386,
-    387,
-    388,
-    393,
-    394,
-    395,
-    396,
-    401
+    156,
+    166,
+    181,
+    401,
+    410,
+    422,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 3,
+  "max_parallel": 12,
   "threads": 4,
-  "chunk_size": 3,
+  "chunk_size": 4,
   "save_blend": true,
-  "render_timeout_minutes": 30,
+  "render_timeout_minutes": 40,
   "chunks": [
     {
       "frames": [
-        386,
-        387,
-        388
+        156
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 25,
       "frame_reservation_seconds": [
-        350,
-        500,
-        350
+        650
       ]
     },
     {
       "frames": [
-        393,
-        394,
-        395
+        166
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 25,
       "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        181
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        401
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        410
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        422
+      ],
+      "timeout_minutes": 25,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        492,
+        493,
+        494,
+        495
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
         400,
         400,
         400
@@ -49,34 +135,184 @@
     },
     {
       "frames": [
-        396,
-        401
+        496,
+        497,
+        498,
+        499
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 40,
       "frame_reservation_seconds": [
         400,
-        350
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        500,
+        501,
+        502,
+        503
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        504,
+        505,
+        506,
+        507
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        508,
+        509,
+        510,
+        511
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        512,
+        513,
+        514,
+        515
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        516,
+        517,
+        518,
+        519
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        520,
+        521,
+        522,
+        523
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        524,
+        525,
+        526,
+        527
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        528,
+        529,
+        530,
+        531
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        532,
+        533,
+        534,
+        535
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "frames": [
+        536
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        400
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
   "quality_scope": {
-    "measured_display_white": [
-      387,
-      393,
-      394
+    "S08_new_lens_road_static_context_canaries": [
+      156,
+      166,
+      181
     ],
-    "measured_clear": [
-      395
+    "S19_camera_only_optical_dolly_canaries": [
+      401,
+      410,
+      422
     ],
-    "boundary_holdouts": [
-      386,
-      388,
-      396,
-      401
+    "departure_contiguous_frames": [
+      492,
+      536
     ],
-    "existing_FX_capture_and_AlphaOver_proof_unchanged": true,
-    "additional_scene_renders_from_white_method": 0,
+    "departure_unique_frame_count": 45,
+    "fps": 24,
+    "no_frame_interpolation": true,
+    "no_static_pose_opt_out": true,
     "full_video_qa_rounds": 0,
     "visual_pass": false,
     "motion_pass": false

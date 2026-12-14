@@ -1,4 +1,22 @@
-# CAR REFERENCES — R12X bounded native optics and radiance integration
+# CAR REFERENCES — current checkpoint R13F
+
+## Current stage — 2026-12-14, Asia/Bangkok
+
+User authorized continuous Stage2 production. V01_ENV_OPEN; V02 environment and both final 2D character passes remain in the required order. Current whole-video QA rounds0, no accepted final or measured similarity score. Blender execution/render remains GitHub-only; no AI images. Reference movies, audio and comparisons containing original frames remain private.
+
+R13C run49223444001 completed10 actual canaries and R13D run49224353182 completed52/181/290. CRC, native PNG/receipt identity and same-frame imagery were checked. D reduces the fixed pale selection's displayed median by only1.96% relative toB: paint is not resolved. Actual world/glossy provenance and grazing-angle reflection now drive root-cause work instead of another coat/IOR adjustment. Coastal pure forward witnesses reproduce actual C native colors closely: wrong cloud support/pattern is the next method issue, not an unverified OCIO/coordinate failure.
+
+R13E's explicit three-frame chunks declared chunk_size1. The inconsistency was caught before accepting any native result; R13E2 commit b435b267a3150941cf0eca0a5efe0acf3185e633 corrects chunk_size3 and passes the existing plan validator, without weakening it. Run49225883349 requests the same white-transition frames on otherwise unchanged source. The obsolete queued request may fail plan validation and must not be rerun unchanged. Native display-white evidence is pending.
+
+R13F integrates two bounded camera candidates and one causal smoke-history correction. S08 uses one21.50091mm lens, fixed road transform and one-time F166 static-context calibration; car pose/steer/spin remain exact. Inferred facade widths/placements are recalibrated alongside the lens, while height/base/depth/style are retained. S19 uses a rigid27.49967mm cabin camera and slow optical-axis dolly, preserving vehicle geometry and S21. Holdout residuals and unresolved pillar/housing shapes remain explicit in the corresponding QA reports.
+
+The pre-roll smoke seed at494.72 previously used future F500 contact positions, displaced by0.816/0.711m. Negative phases now follow the existing S22 launch; history495–499 and causal past velocity lookup preserve release IDs/times/counts, density3.2, VDB and contact guards. No front emitter was invented. Numerical/history checks14/14 pass; launch/S23 accelerations53/45m/s² remain a physical limitation and no-slip=false.
+
+The validated R13F request contains51 actual frames: S08 canaries156/166/181, S19 canaries401/410/422 and contiguous492–536,45 frames at24FPS (1.875s),720×1280/32samples. Eighteen bounded jobs, max12 parallel, reserve actual measured render/build time and setup/upload time. No static-pose bypass, frame duplication or interpolation. This is diagnostic motion, not full-video acceptance. Next inspect actual images and the entire connected clip before any further trajectory tuning. In parallel, correct S23 fixed-world registration/road contrast and the coastal cloud representation from demonstrated causes.
+
+---
+
+## Earlier checkpoint evidence
 
 Updated14December2026, Asia/Bangkok. Parent W: `04d4b51599271cf09eeb7bd2e16c6c85f419ca27`. Candidate/diagnostic evidence only. V01 environment remains OPEN; comprehensive current-video QA rounds0; V02 environment and final drawn characters not started. Targets623/1086 frames,1080×1920,24FPS and prescribed environment→actors→post order are unchanged. All Blender execution only GitHub Actions; no AI images/reference pixels in render assets.
 

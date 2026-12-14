@@ -44,7 +44,8 @@ def _sample_track(track, births, frame):
 def release_eddies(state):
     """Stable release IDs and poses from the uncompressed original history.
 
-    Birth poses depend only on samples at/before the release. Their world
+    Birth poses interpolate the immutable absolute-clock history available
+    in the first integer output frame containing that release. Their world
     positions are identical when rebuilding a later frame, independently of
     the adaptive legacy polyline. Only smoke growth/advection depends on age.
     """
@@ -66,12 +67,18 @@ def release_eddies(state):
             if age >= 2.2:
                 continue
             origin = _sample_track(track, births, birth)
-            previous = _sample_track(track, births, max(FIRST_FRAME, birth-.75))
+            # The launch seed predates S23. Clamping this lookup to F500
+            # samples a future tire pose and reverses its release tangent.
+            # Use the available past interval; the very first finite seed
+            # has no prior history and deliberately retains zero speed.
+            previous_frame = max(float(births[0]), birth-.75)
+            previous = _sample_track(track, births, previous_frame)
+            velocity_interval_frames = birth-previous_frame
             displacement = origin[:2]-previous[:2]
             length = float(np.linalg.norm(displacement))
-            if length > 1e-6:
+            if velocity_interval_frames > 0. and length > 1e-6:
                 tangent = displacement/length
-                speed = min(38., length/.75*FPS)
+                speed = min(38., length/velocity_interval_frames*FPS)
             else:
                 tangent = np.asarray([0., -1.])
                 speed = 0.
@@ -119,6 +126,8 @@ def release_eddies(state):
                 'radii_m': [along, across, vertical],
                 'amplitude': amplitude, 'phase': phase_angle,
                 'birth_speed_m_per_s': speed,
+                'birth_velocity_sample_frames': [previous_frame, birth],
+                'birth_velocity_basis': 'Causal rear-contact finite difference; first finite seed has zero-speed bootstrap',
                 'undiluted_age_seconds': UNDILUTED_AGE_SECONDS,
                 'undiluted_amplitude': undiluted_amplitude,
                 'volume_dilution_factor': dilution,

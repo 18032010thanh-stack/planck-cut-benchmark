@@ -277,7 +277,7 @@ def _bridge_rear_tire_emitters(progress):
 
 def _sunset_road_state(frame):
     """S08 continuous native trajectory, including crossfade overrides."""
-    from .location_sunset_context import sunset_road_state
+    from .sunset_camera_r13 import sunset_road_state
     return sunset_road_state(frame,camera_drift=True)
 
 
@@ -638,7 +638,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
 
     if environment=='sunset_road':
         from .location_sunset_context import build_sunset_context
-        location_data=build_sunset_context()
+        from . import sunset_camera_r13
+        location_data=build_sunset_context(calibration=sunset_camera_r13)
         receipt['sunset_world_context']=location_data['s08_context_diagnostics']
     else:
         location_data=common.build_location(environment) or {}
@@ -737,7 +738,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['photo_return_camera']=photo_return_camera
     elif shot==8:
         position,yaw,spin,steer,camera_location,target,roll=_sunset_road_state(frame)
-        lens=38
+        from .sunset_camera_r13 import LENS_MM,calibration_receipt
+        lens=LENS_MM
+        receipt['sunset_camera_candidate']=calibration_receipt()
     elif shot==9:
         camera_location=(3.992,-6.973,1.463);target=(.205,-1.122,.508);lens=38
     elif shot==10:
@@ -784,10 +787,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         lens=beach_camera['lens'];roll=beach_camera['roll']
         shift_y=beach_camera['shift_y'];focus=beach_camera['focus']
     elif shot==19:
-        # R02 was in front of the windshield.  At passenger x=-.5, the
-        # source glass is around y=-.53,z=1.14.  This moves the camera into
-        # the cabin instead of looking through reflective exterior glass.
-        camera_location=(-.48,-.50,1.09);target=(.36,-.23,1.00);lens=24
+        from .cabin_camera_r13 import camera_pose as cabin_camera_pose
+        cabin_camera=cabin_camera_pose(frame)
+        camera_location=cabin_camera['location'];target=cabin_camera['target']
+        lens=cabin_camera['lens'];roll=cabin_camera['roll']
+        shift_y=cabin_camera['shift_y'];focus=cabin_camera['focus']
+        receipt['cabin_camera_candidate']=cabin_camera
     elif shot==20:
         # Joint car + standing-owner fit.  The preceding car-only camera
         # required an implausibly short owner to place the observed head.

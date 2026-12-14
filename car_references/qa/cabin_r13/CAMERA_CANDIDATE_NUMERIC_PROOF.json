@@ -1,0 +1,1052 @@
+{
+  "schema": "V01_R13_CABIN_RIGID_CAMERA_NUMERIC_PROOF_01",
+  "date_local": "2026-12-14 Asia/Bangkok",
+  "status": "CAMERA_CANDIDATE_ONLY_NO_NATIVE_RENDER_YET",
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_reading_method": "Manual exact-frame contour readings at1080x1920; explicit uncertainties; no actor silhouette used as a geometric fit anchor.",
+  "reading_uncertainty_px": {
+    "rim_top_x": 12.0,
+    "rim_top_y": 8.0,
+    "rim_right_x": 10.0,
+    "gear_left": 8.0,
+    "gear_right": 8.0,
+    "gear_top": 6.0,
+    "housing_left": 15.0,
+    "housing_right": 10.0,
+    "housing_bottom": 8.0,
+    "rim_left_at950": 12.0,
+    "rim_right_at950": 12.0,
+    "rim_left_at1000": 12.0,
+    "rim_right_at1000": 12.0,
+    "rim_left_at1050": 14.0,
+    "rim_right_at1050": 14.0
+  },
+  "source_frame_roles": {
+    "401": "joint seed; visible rim/gear/housing",
+    "410": "same-shot differential dolly observation",
+    "418": "later projection check, not optimised",
+    "422": "end-of-shot projection check, not optimised"
+  },
+  "actual_baseline": {
+    "run_id": "49221066081",
+    "source_sha": "2e08be8296743076966b79fed4ead8dcd316d611",
+    "frame_zero_based": 401,
+    "png_sha256": "c0ab66d291bfdaaad23f6edb6990b54ac003843c1389a53afa1fb16bedaa0180",
+    "records_sha256": "9931c0a60e6c4beb886d4832f4ac6679e648b3ad520deefd90a791d05597d977",
+    "camera_matrix_max_abs_error": 1.862762391557915e-07,
+    "actual_png_resolution": [
+      720,
+      1280
+    ]
+  },
+  "protected_dependencies": {
+    "cabin_overhead_refinement.py": "d05c07a87755730ee7f705457ad7fccf3e6f66bdecb707be34d76254ab503016",
+    "cabin_housing_visibility_refinement.py": "1914dadfb6d629fd34d633765314b4f94296a5499b88656d707f14d4409cb1db",
+    "cabin_inner_trim_refinement.py": "d0145db8a8c5c757589c35faefa84a878dd3ae6b76e0db4f3b0b659f959a48d8"
+  },
+  "helper_sha256": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+  "processor_sha256": "49369b1771118d32c9ce3a4d80cca3ebeb5e0cd8faf8784bb0e72cb8beb8b1eb",
+  "native_component_selection": {
+    "rim": 434,
+    "gear": 94,
+    "housing": 1154
+  },
+  "steering_geometry_and_view": {
+    "method": "Robust torus fit to upper actual GLB rim; not the actor anchor",
+    "source_object": "Object_186",
+    "fit_vertices": 177,
+    "centre_car_m": [
+      0.3453548103570938,
+      -0.3641020754799941,
+      0.8695106450697497
+    ],
+    "normal_car": [
+      0.0,
+      0.9160731917366882,
+      0.4010111063067417
+    ],
+    "axis_rake_degrees_above_horizontal": 23.641402844706352,
+    "torus_major_radius_m": 0.18804486724802372,
+    "torus_tube_radius_m": 0.01700016420126145,
+    "fit_absolute_residual_median_m": 0.0005430596258639425,
+    "fit_absolute_residual_p95_m": 0.0015226239298891556,
+    "native_shaft_endpoint_cloud_centroid_m": [
+      0.3450515818595886,
+      -0.5815412402153015,
+      0.7897253656387329
+    ],
+    "shaft_endpoint_to_rim_rake_degrees": 20.14967797453845,
+    "view_incidence": {
+      "baseline401": {
+        "absolute_view_dot_normal": 0.04170184198338624,
+        "angle_from_rim_plane_degrees": 2.3900326136990326
+      },
+      "candidate401": {
+        "absolute_view_dot_normal": 0.13854770836054364,
+        "angle_from_rim_plane_degrees": 7.963817101692857
+      },
+      "candidate422": {
+        "absolute_view_dot_normal": 0.12319846620431323,
+        "angle_from_rim_plane_degrees": 7.0767313551292
+      }
+    },
+    "limit": "Finite irregular rim and lower flat region; this is not an exact mechanical CAD recovery."
+  },
+  "frame_projections": [
+    {
+      "frame_zero_based": 393,
+      "timestamp_seconds": 16.375,
+      "source_readings_native1080": {},
+      "baseline_features_native1080": {
+        "rim_top_x": 853.8251344868115,
+        "rim_top_y": 881.2104136624184,
+        "rim_right_x": 878.2290478263055,
+        "rim_bottom_y_weak_occluded": 1433.3963077568164,
+        "gear_left": 435.80845962913804,
+        "gear_right": 583.3882919843056,
+        "gear_top": 1750.6590461283308,
+        "housing_left": 197.8433057701863,
+        "housing_right": 643.8945259720626,
+        "housing_bottom": 607.0804168053052,
+        "rim_left_at950": 785.1892271921391,
+        "rim_right_at950": 864.2279480928524,
+        "rim_left_at1000": 757.0450737940606,
+        "rim_right_at1000": 840.7441649062852,
+        "rim_left_at1050": 730.3987214230343,
+        "rim_right_at1050": 817.1727253180231
+      },
+      "candidate_features_native1080": {
+        "rim_top_x": 868.831845769166,
+        "rim_top_y": 870.965656541943,
+        "rim_right_x": 901.8613256939573,
+        "rim_bottom_y_weak_occluded": 1438.4331998578252,
+        "gear_left": 486.479411072185,
+        "gear_right": 628.2626731036556,
+        "gear_top": 1680.5822348726153,
+        "housing_left": 217.2370031769425,
+        "housing_right": 630.4259002245733,
+        "housing_bottom": 622.5602543779363,
+        "rim_left_at950": 780.6952115118867,
+        "rim_right_at950": 898.6675660384178,
+        "rim_left_at1000": 753.5428433149575,
+        "rim_right_at1000": 886.4252844297115,
+        "rim_left_at1050": 729.3124277585222,
+        "rim_right_at1050": 871.3441935907849
+      },
+      "baseline_residual_px": {},
+      "candidate_residual_px": {},
+      "candidate_pose": {
+        "location": [
+          -0.5993850962927393,
+          -0.5768054993570109,
+          1.004711454514766
+        ],
+        "target": [
+          0.33425423712629776,
+          -0.21874620235799658,
+          1.0152535096003594
+        ],
+        "lens": 27.49967343693762,
+        "roll": -0.06345269921990994,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "focus": null,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "frame_zero_based": 393.0,
+        "shot_id": 19,
+        "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+        "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+        "dolly_distance_from_F401_m": -0.026255175826055303,
+        "constant_optical_axis_speed_m_s": 0.07876552747816591,
+        "source_calibration_frames": [
+          401,
+          410
+        ],
+        "source_projection_check_frames": [
+          418,
+          422
+        ],
+        "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+        "geometry_lights_world_contacts_unchanged": true,
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "status": "NUMERIC_PROJECTION_ONLY_VISUAL_AND_MOTION_OPEN"
+    },
+    {
+      "frame_zero_based": 401,
+      "timestamp_seconds": 16.708333333333332,
+      "source_readings_native1080": {
+        "rim_top_x": 870.0,
+        "rim_top_y": 875.0,
+        "rim_right_x": 909.0,
+        "gear_left": 501.0,
+        "gear_right": 625.0,
+        "gear_top": 1706.0,
+        "housing_left": 180.0,
+        "housing_right": 626.0,
+        "housing_bottom": 604.0,
+        "rim_left_at950": 800.0,
+        "rim_right_at950": 903.0,
+        "rim_left_at1000": 754.0,
+        "rim_right_at1000": 895.0,
+        "rim_left_at1050": 716.0,
+        "rim_right_at1050": 875.0
+      },
+      "baseline_features_native1080": {
+        "rim_top_x": 853.8251344868115,
+        "rim_top_y": 881.2104136624184,
+        "rim_right_x": 878.2290478263055,
+        "rim_bottom_y_weak_occluded": 1433.3963077568164,
+        "gear_left": 435.80845962913804,
+        "gear_right": 583.3882919843056,
+        "gear_top": 1750.6590461283308,
+        "housing_left": 197.8433057701863,
+        "housing_right": 643.8945259720626,
+        "housing_bottom": 607.0804168053052,
+        "rim_left_at950": 785.1892271921391,
+        "rim_right_at950": 864.2279480928524,
+        "rim_left_at1000": 757.0450737940606,
+        "rim_right_at1000": 840.7441649062852,
+        "rim_left_at1050": 730.3987214230343,
+        "rim_right_at1050": 817.1727253180231
+      },
+      "candidate_features_native1080": {
+        "rim_top_x": 878.3736327515867,
+        "rim_top_y": 868.3821271474305,
+        "rim_right_x": 911.6831439224185,
+        "rim_bottom_y_weak_occluded": 1453.0981405397472,
+        "gear_left": 484.17523289044954,
+        "gear_right": 632.1079030494344,
+        "gear_top": 1710.8540278195392,
+        "housing_left": 205.23509253405723,
+        "housing_right": 633.2700937480782,
+        "housing_bottom": 611.157186407245,
+        "rim_left_at950": 788.3535383003583,
+        "rim_right_at950": 907.9583774028324,
+        "rim_left_at1000": 761.4428376227921,
+        "rim_right_at1000": 895.3846377958456,
+        "rim_left_at1050": 737.0529445162884,
+        "rim_right_at1050": 880.2182912679791
+      },
+      "baseline_residual_px": {
+        "rim_top_x": -16.17486551318848,
+        "rim_top_y": 6.210413662418432,
+        "rim_right_x": -30.770952173694468,
+        "gear_left": -65.19154037086196,
+        "gear_right": -41.611708015694376,
+        "gear_top": 44.65904612833083,
+        "housing_left": 17.843305770186305,
+        "housing_right": 17.894525972062638,
+        "housing_bottom": 3.0804168053051626,
+        "rim_left_at950": -14.810772807860872,
+        "rim_right_at950": -38.77205190714756,
+        "rim_left_at1000": 3.045073794060613,
+        "rim_right_at1000": -54.255835093714836,
+        "rim_left_at1050": 14.398721423034317,
+        "rim_right_at1050": -57.82727468197686
+      },
+      "candidate_residual_px": {
+        "rim_top_x": 8.373632751586683,
+        "rim_top_y": -6.617872852569462,
+        "rim_right_x": 2.6831439224184805,
+        "gear_left": -16.824767109550464,
+        "gear_right": 7.107903049434412,
+        "gear_top": 4.854027819539169,
+        "housing_left": 25.23509253405723,
+        "housing_right": 7.270093748078239,
+        "housing_bottom": 7.157186407245035,
+        "rim_left_at950": -11.64646169964169,
+        "rim_right_at950": 4.9583774028324115,
+        "rim_left_at1000": 7.442837622792126,
+        "rim_right_at1000": 0.384637795845606,
+        "rim_left_at1050": 21.05294451628845,
+        "rim_right_at1050": 5.218291267979112
+      },
+      "candidate_pose": {
+        "location": [
+          -0.5748722314357014,
+          -0.567404589558148,
+          1.0049882380246062
+        ],
+        "target": [
+          0.3587671019833356,
+          -0.2093452925591337,
+          1.0155302931101997
+        ],
+        "lens": 27.49967343693762,
+        "roll": -0.06345269921990994,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "focus": null,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "frame_zero_based": 401.0,
+        "shot_id": 19,
+        "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+        "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+        "dolly_distance_from_F401_m": 0.0,
+        "constant_optical_axis_speed_m_s": 0.07876552747816591,
+        "source_calibration_frames": [
+          401,
+          410
+        ],
+        "source_projection_check_frames": [
+          418,
+          422
+        ],
+        "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+        "geometry_lights_world_contacts_unchanged": true,
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "status": "NUMERIC_PROJECTION_ONLY_VISUAL_AND_MOTION_OPEN"
+    },
+    {
+      "frame_zero_based": 410,
+      "timestamp_seconds": 17.083333333333332,
+      "source_readings_native1080": {
+        "rim_top_x": 878.0,
+        "rim_top_y": 872.0,
+        "rim_right_x": 918.0,
+        "gear_left": 500.0,
+        "gear_right": 628.0,
+        "gear_top": 1744.0,
+        "housing_left": 165.0,
+        "housing_right": 629.0,
+        "housing_bottom": 587.0,
+        "rim_left_at950": 810.0,
+        "rim_right_at950": 913.0,
+        "rim_left_at1000": 763.0,
+        "rim_right_at1000": 904.0,
+        "rim_left_at1050": 722.0,
+        "rim_right_at1050": 884.0
+      },
+      "baseline_features_native1080": {
+        "rim_top_x": 853.8251344868115,
+        "rim_top_y": 881.2104136624184,
+        "rim_right_x": 878.2290478263055,
+        "rim_bottom_y_weak_occluded": 1433.3963077568164,
+        "gear_left": 435.80845962913804,
+        "gear_right": 583.3882919843056,
+        "gear_top": 1750.6590461283308,
+        "housing_left": 197.8433057701863,
+        "housing_right": 643.8945259720626,
+        "housing_bottom": 607.0804168053052,
+        "rim_left_at950": 785.1892271921391,
+        "rim_right_at950": 864.2279480928524,
+        "rim_left_at1000": 757.0450737940606,
+        "rim_right_at1000": 840.7441649062852,
+        "rim_left_at1050": 730.3987214230343,
+        "rim_right_at1050": 817.1727253180231
+      },
+      "candidate_features_native1080": {
+        "rim_top_x": 889.792386888523,
+        "rim_top_y": 865.2903910799793,
+        "rim_right_x": 923.3900763714205,
+        "rim_bottom_y_weak_occluded": 1470.7091883289254,
+        "gear_left": 481.33381200498883,
+        "gear_right": 636.8549046706339,
+        "gear_top": 1747.7702967988628,
+        "housing_left": 190.61945056794116,
+        "housing_right": 636.6915202344487,
+        "housing_bottom": 597.4679783517624,
+        "rim_left_at950": 797.5938430329873,
+        "rim_right_at950": 918.9996129164475,
+        "rim_left_at1000": 770.9306764889005,
+        "rim_right_at1000": 906.0310745142331,
+        "rim_left_at1050": 746.4063410321851,
+        "rim_right_at1050": 890.7468334967328
+      },
+      "baseline_residual_px": {
+        "rim_top_x": -24.17486551318848,
+        "rim_top_y": 9.210413662418432,
+        "rim_right_x": -39.77095217369447,
+        "gear_left": -64.19154037086196,
+        "gear_right": -44.611708015694376,
+        "gear_top": 6.659046128330829,
+        "housing_left": 32.843305770186305,
+        "housing_right": 14.894525972062638,
+        "housing_bottom": 20.080416805305163,
+        "rim_left_at950": -24.81077280786087,
+        "rim_right_at950": -48.77205190714756,
+        "rim_left_at1000": -5.954926205939387,
+        "rim_right_at1000": -63.255835093714836,
+        "rim_left_at1050": 8.398721423034317,
+        "rim_right_at1050": -66.82727468197686
+      },
+      "candidate_residual_px": {
+        "rim_top_x": 11.79238688852297,
+        "rim_top_y": -6.709608920020742,
+        "rim_right_x": 5.390076371420491,
+        "gear_left": -18.66618799501117,
+        "gear_right": 8.854904670633914,
+        "gear_top": 3.7702967988627734,
+        "housing_left": 25.619450567941158,
+        "housing_right": 7.691520234448717,
+        "housing_bottom": 10.46797835176244,
+        "rim_left_at950": -12.406156967012748,
+        "rim_right_at950": 5.999612916447518,
+        "rim_left_at1000": 7.930676488900531,
+        "rim_right_at1000": 2.031074514233069,
+        "rim_left_at1050": 24.406341032185082,
+        "rim_right_at1050": 6.746833496732847
+      },
+      "candidate_pose": {
+        "location": [
+          -0.5472952584715338,
+          -0.5568285660344272,
+          1.0052996194731765
+        ],
+        "target": [
+          0.3863440749475032,
+          -0.19876926903541292,
+          1.01584167455877
+        ],
+        "lens": 27.49967343693762,
+        "roll": -0.06345269921990994,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "focus": null,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "frame_zero_based": 410.0,
+        "shot_id": 19,
+        "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+        "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+        "dolly_distance_from_F401_m": 0.02953707280431221,
+        "constant_optical_axis_speed_m_s": 0.07876552747816591,
+        "source_calibration_frames": [
+          401,
+          410
+        ],
+        "source_projection_check_frames": [
+          418,
+          422
+        ],
+        "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+        "geometry_lights_world_contacts_unchanged": true,
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "status": "NUMERIC_PROJECTION_ONLY_VISUAL_AND_MOTION_OPEN"
+    },
+    {
+      "frame_zero_based": 418,
+      "timestamp_seconds": 17.416666666666668,
+      "source_readings_native1080": {
+        "rim_top_x": 885.0,
+        "rim_top_y": 870.0,
+        "rim_right_x": 928.0,
+        "gear_left": 496.0,
+        "gear_right": 634.0,
+        "gear_top": 1778.0,
+        "housing_left": 150.0,
+        "housing_right": 633.0,
+        "housing_bottom": 571.0
+      },
+      "baseline_features_native1080": {
+        "rim_top_x": 853.8251344868115,
+        "rim_top_y": 881.2104136624184,
+        "rim_right_x": 878.2290478263055,
+        "rim_bottom_y_weak_occluded": 1433.3963077568164,
+        "gear_left": 435.80845962913804,
+        "gear_right": 583.3882919843056,
+        "gear_top": 1750.6590461283308,
+        "housing_left": 197.8433057701863,
+        "housing_right": 643.8945259720626,
+        "housing_bottom": 607.0804168053052,
+        "rim_left_at950": 785.1892271921391,
+        "rim_right_at950": 864.2279480928524,
+        "rim_left_at1000": 757.0450737940606,
+        "rim_right_at1000": 840.7441649062852,
+        "rim_left_at1050": 730.3987214230343,
+        "rim_right_at1050": 817.1727253180231
+      },
+      "candidate_features_native1080": {
+        "rim_top_x": 900.6093838951526,
+        "rim_top_y": 862.3615864673352,
+        "rim_right_x": 934.4331804531016,
+        "rim_bottom_y_weak_occluded": 1487.4541445932582,
+        "gear_left": 478.5537699318537,
+        "gear_right": 641.5049499725961,
+        "gear_top": 1783.636853753224,
+        "housing_left": 176.51311559581563,
+        "housing_right": 639.9506208900475,
+        "housing_bottom": 584.365248564648,
+        "rim_left_at950": 806.4240237911296,
+        "rim_right_at950": 929.3822450940982,
+        "rim_left_at1000": 779.9968715002153,
+        "rim_right_at1000": 916.0415728505468,
+        "rim_left_at1050": 755.4663178234093,
+        "rim_right_at1050": 900.6300882659083
+      },
+      "baseline_residual_px": {
+        "rim_top_x": -31.17486551318848,
+        "rim_top_y": 11.210413662418432,
+        "rim_right_x": -49.77095217369447,
+        "gear_left": -60.19154037086196,
+        "gear_right": -50.611708015694376,
+        "gear_top": -27.34095387166917,
+        "housing_left": 47.843305770186305,
+        "housing_right": 10.894525972062638,
+        "housing_bottom": 36.08041680530516
+      },
+      "candidate_residual_px": {
+        "rim_top_x": 15.609383895152632,
+        "rim_top_y": -7.638413532664799,
+        "rim_right_x": 6.433180453101613,
+        "gear_left": -17.446230068146292,
+        "gear_right": 7.504949972596137,
+        "gear_top": 5.636853753223932,
+        "housing_left": 26.513115595815634,
+        "housing_right": 6.950620890047503,
+        "housing_bottom": 13.365248564648027
+      },
+      "candidate_pose": {
+        "location": [
+          -0.522782393614496,
+          -0.5474276562355643,
+          1.0055764029830168
+        ],
+        "target": [
+          0.4108569398045411,
+          -0.18936835923655004,
+          1.0161184580686102
+        ],
+        "lens": 27.49967343693762,
+        "roll": -0.06345269921990994,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "focus": null,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "frame_zero_based": 418.0,
+        "shot_id": 19,
+        "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+        "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+        "dolly_distance_from_F401_m": 0.05579224863036752,
+        "constant_optical_axis_speed_m_s": 0.07876552747816591,
+        "source_calibration_frames": [
+          401,
+          410
+        ],
+        "source_projection_check_frames": [
+          418,
+          422
+        ],
+        "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+        "geometry_lights_world_contacts_unchanged": true,
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "status": "NUMERIC_PROJECTION_ONLY_VISUAL_AND_MOTION_OPEN"
+    },
+    {
+      "frame_zero_based": 422,
+      "timestamp_seconds": 17.583333333333332,
+      "source_readings_native1080": {
+        "rim_top_x": 890.0,
+        "rim_top_y": 868.0,
+        "rim_right_x": 934.0,
+        "gear_left": 493.0,
+        "gear_right": 637.0,
+        "gear_top": 1799.0,
+        "housing_left": 143.0,
+        "housing_right": 635.0,
+        "housing_bottom": 563.0
+      },
+      "baseline_features_native1080": {
+        "rim_top_x": 853.8251344868115,
+        "rim_top_y": 881.2104136624184,
+        "rim_right_x": 878.2290478263055,
+        "rim_bottom_y_weak_occluded": 1433.3963077568164,
+        "gear_left": 435.80845962913804,
+        "gear_right": 583.3882919843056,
+        "gear_top": 1750.6590461283308,
+        "housing_left": 197.8433057701863,
+        "housing_right": 643.8945259720626,
+        "housing_bottom": 607.0804168053052,
+        "rim_left_at950": 785.1892271921391,
+        "rim_right_at950": 864.2279480928524,
+        "rim_left_at1000": 757.0450737940606,
+        "rim_right_at1000": 840.7441649062852,
+        "rim_left_at1050": 730.3987214230343,
+        "rim_right_at1050": 817.1727253180231
+      },
+      "candidate_features_native1080": {
+        "rim_top_x": 906.2727014278723,
+        "rim_top_y": 860.8281894901025,
+        "rim_right_x": 940.1967812620451,
+        "rim_bottom_y_weak_occluded": 1496.245256613715,
+        "gear_left": 477.06254667184606,
+        "gear_right": 644.0015288620514,
+        "gear_top": 1802.82339416489,
+        "housing_left": 169.0239867387662,
+        "housing_right": 641.6639723721918,
+        "housing_bottom": 577.4521754055925,
+        "rim_left_at950": 811.0772718828838,
+        "rim_right_at950": 934.7886426835511,
+        "rim_left_at1000": 784.7742825641255,
+        "rim_right_at1000": 921.2538551552385,
+        "rim_left_at1050": 760.2704297196299,
+        "rim_right_at1050": 905.7698407907351
+      },
+      "baseline_residual_px": {
+        "rim_top_x": -36.17486551318848,
+        "rim_top_y": 13.210413662418432,
+        "rim_right_x": -55.77095217369447,
+        "gear_left": -57.19154037086196,
+        "gear_right": -53.611708015694376,
+        "gear_top": -48.34095387166917,
+        "housing_left": 54.843305770186305,
+        "housing_right": 8.894525972062638,
+        "housing_bottom": 44.08041680530516
+      },
+      "candidate_residual_px": {
+        "rim_top_x": 16.272701427872335,
+        "rim_top_y": -7.171810509897455,
+        "rim_right_x": 6.196781262045079,
+        "gear_left": -15.937453328153936,
+        "gear_right": 7.001528862051373,
+        "gear_top": 3.8233941648900327,
+        "housing_left": 26.02398673876621,
+        "housing_right": 6.663972372191779,
+        "housing_bottom": 14.45217540559247
+      },
+      "candidate_pose": {
+        "location": [
+          -0.5105259611859769,
+          -0.542727201336133,
+          1.0057147947379368
+        ],
+        "target": [
+          0.4231133722330601,
+          -0.18466790433711866,
+          1.0162568498235303
+        ],
+        "lens": 27.49967343693762,
+        "roll": -0.06345269921990994,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "focus": null,
+        "sensor_fit": "VERTICAL",
+        "sensor_height": 36.0,
+        "frame_zero_based": 422.0,
+        "shot_id": 19,
+        "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+        "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+        "dolly_distance_from_F401_m": 0.06891983654339517,
+        "constant_optical_axis_speed_m_s": 0.07876552747816591,
+        "source_calibration_frames": [
+          401,
+          410
+        ],
+        "source_projection_check_frames": [
+          418,
+          422
+        ],
+        "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+        "geometry_lights_world_contacts_unchanged": true,
+        "visual_pass": false,
+        "motion_pass": false
+      },
+      "status": "NUMERIC_PROJECTION_ONLY_VISUAL_AND_MOTION_OPEN"
+    }
+  ],
+  "observed_differential_motion": {
+    "rim_top_x": {
+      "source_401_to410_px": 8.0,
+      "candidate_401_to410_px": 11.418754136936286,
+      "residual_px": 3.418754136936286
+    },
+    "rim_top_y": {
+      "source_401_to410_px": -3.0,
+      "candidate_401_to410_px": -3.0917360674512793,
+      "residual_px": -0.09173606745127927
+    },
+    "rim_right_x": {
+      "source_401_to410_px": 9.0,
+      "candidate_401_to410_px": 11.70693244900201,
+      "residual_px": 2.706932449002011
+    },
+    "gear_left": {
+      "source_401_to410_px": -1.0,
+      "candidate_401_to410_px": -2.841420885460707,
+      "residual_px": -1.8414208854607068
+    },
+    "gear_right": {
+      "source_401_to410_px": 3.0,
+      "candidate_401_to410_px": 4.747001621199502,
+      "residual_px": 1.7470016211995016
+    },
+    "gear_top": {
+      "source_401_to410_px": 38.0,
+      "candidate_401_to410_px": 36.916268979323604,
+      "residual_px": -1.083731020676396
+    },
+    "housing_left": {
+      "source_401_to410_px": -15.0,
+      "candidate_401_to410_px": -14.615641966116073,
+      "residual_px": 0.3843580338839274
+    },
+    "housing_right": {
+      "source_401_to410_px": 3.0,
+      "candidate_401_to410_px": 3.4214264863704784,
+      "residual_px": 0.4214264863704784
+    },
+    "housing_bottom": {
+      "source_401_to410_px": -17.0,
+      "candidate_401_to410_px": -13.689208055482595,
+      "residual_px": 3.3107919445174048
+    },
+    "rim_left_at950": {
+      "source_401_to410_px": 10.0,
+      "candidate_401_to410_px": 9.240304732628942,
+      "residual_px": -0.7596952673710575
+    },
+    "rim_right_at950": {
+      "source_401_to410_px": 10.0,
+      "candidate_401_to410_px": 11.041235513615106,
+      "residual_px": 1.0412355136151064
+    },
+    "rim_left_at1000": {
+      "source_401_to410_px": 9.0,
+      "candidate_401_to410_px": 9.487838866108405,
+      "residual_px": 0.48783886610840455
+    },
+    "rim_right_at1000": {
+      "source_401_to410_px": 9.0,
+      "candidate_401_to410_px": 10.646436718387463,
+      "residual_px": 1.6464367183874629
+    },
+    "rim_left_at1050": {
+      "source_401_to410_px": 6.0,
+      "candidate_401_to410_px": 9.353396515896634,
+      "residual_px": 3.353396515896634
+    },
+    "rim_right_at1050": {
+      "source_401_to410_px": 9.0,
+      "candidate_401_to410_px": 10.528542228753736,
+      "residual_px": 1.5285422287537358
+    }
+  },
+  "geometric_ray_witnesses": {
+    "baseline401": {
+      "cardinal_first_hits": {
+        "front_minusY": {
+          "object": "Object_129",
+          "distance_m": 0.1347900299594269,
+          "world_xyz_m": [
+            -0.48,
+            -0.6347900299594269,
+            1.09
+          ],
+          "transparent_sheet": true
+        },
+        "rear_plusY": {
+          "object": "Object_200",
+          "distance_m": 0.829600627848771,
+          "world_xyz_m": [
+            -0.48,
+            0.329600627848771,
+            1.09
+          ],
+          "transparent_sheet": false
+        },
+        "driver_plusX": {
+          "object": "native_inner_trim",
+          "distance_m": 1.1269289098017132,
+          "world_xyz_m": [
+            0.6469289098017132,
+            -0.5,
+            1.09
+          ],
+          "transparent_sheet": false
+        },
+        "passenger_minusX": {
+          "object": "native_inner_trim",
+          "distance_m": 0.16935968442386862,
+          "world_xyz_m": [
+            -0.6493596844238686,
+            -0.5,
+            1.09
+          ],
+          "transparent_sheet": false
+        },
+        "up_plusZ": {
+          "object": "Object_129",
+          "distance_m": 0.06962003778389544,
+          "world_xyz_m": [
+            -0.48,
+            -0.5,
+            1.1596200377838954
+          ],
+          "transparent_sheet": true
+        },
+        "down_minusZ": {
+          "object": "Object_10",
+          "distance_m": 0.7842442357540131,
+          "world_xyz_m": [
+            -0.48,
+            -0.5,
+            0.30575576424598694
+          ],
+          "transparent_sheet": false
+        }
+      },
+      "limit": "Geometric clearances, not a full collision/optical/lighting pass; near-wall boxes are only fallback rays.",
+      "all_pillar_coverage_intervals_y_native1080": {
+        "850": [
+          [
+            718,
+            792
+          ]
+        ],
+        "950": [
+          [
+            774,
+            852
+          ]
+        ]
+      },
+      "pillar_limit": "2px ray steps; disconnected mirror/trim bands retained, no appearance score."
+    },
+    "candidate393": {
+      "cardinal_first_hits": {
+        "front_minusY": {
+          "object": "Object_129",
+          "distance_m": 0.15455909639398818,
+          "world_xyz_m": [
+            -0.5993850962927393,
+            -0.7313645957509991,
+            1.004711454514766
+          ],
+          "transparent_sheet": true
+        },
+        "rear_plusY": {
+          "object": "Object_12",
+          "distance_m": 2.3358435441932377,
+          "world_xyz_m": [
+            -0.5993850962927393,
+            1.7590380448362268,
+            1.004711454514766
+          ],
+          "transparent_sheet": false
+        },
+        "driver_plusX": {
+          "object": "Object_59",
+          "distance_m": 1.3097149550108633,
+          "world_xyz_m": [
+            0.710329858718124,
+            -0.5768054993570109,
+            1.004711454514766
+          ],
+          "transparent_sheet": false
+        },
+        "passenger_minusX": {
+          "object": "Object_129",
+          "distance_m": 0.09940654631404972,
+          "world_xyz_m": [
+            -0.698791642606789,
+            -0.5768054993570109,
+            1.004711454514766
+          ],
+          "transparent_sheet": true
+        },
+        "up_plusZ": {
+          "object": "Object_141",
+          "distance_m": 0.07964153703281643,
+          "world_xyz_m": [
+            -0.5993850962927393,
+            -0.5768054993570109,
+            1.0843529915475825
+          ],
+          "transparent_sheet": false
+        },
+        "down_minusZ": {
+          "object": "Object_10",
+          "distance_m": 0.09946403311118224,
+          "world_xyz_m": [
+            -0.5993850962927393,
+            -0.5768054993570109,
+            0.9052474214035837
+          ],
+          "transparent_sheet": false
+        }
+      },
+      "limit": "Geometric clearances, not a full collision/optical/lighting pass; near-wall boxes are only fallback rays."
+    },
+    "candidate401": {
+      "cardinal_first_hits": {
+        "front_minusY": {
+          "object": "Object_129",
+          "distance_m": 0.17827323671780543,
+          "world_xyz_m": [
+            -0.5748722314357014,
+            -0.7456778262759534,
+            1.0049882380246062
+          ],
+          "transparent_sheet": true
+        },
+        "rear_plusY": {
+          "object": "Object_12",
+          "distance_m": 2.3520783261128786,
+          "world_xyz_m": [
+            -0.5748722314357014,
+            1.7846737365547307,
+            1.0049882380246062
+          ],
+          "transparent_sheet": false
+        },
+        "driver_plusX": {
+          "object": "Object_59",
+          "distance_m": 1.2858503555489296,
+          "world_xyz_m": [
+            0.7109781241132281,
+            -0.567404589558148,
+            1.0049882380246062
+          ],
+          "transparent_sheet": false
+        },
+        "passenger_minusX": {
+          "object": "Object_129",
+          "distance_m": 0.12476034543659659,
+          "world_xyz_m": [
+            -0.699632576872298,
+            -0.567404589558148,
+            1.0049882380246062
+          ],
+          "transparent_sheet": true
+        },
+        "up_plusZ": {
+          "object": "Object_129",
+          "distance_m": 0.0952718381066442,
+          "world_xyz_m": [
+            -0.5748722314357014,
+            -0.567404589558148,
+            1.1002600761312504
+          ],
+          "transparent_sheet": true
+        },
+        "down_minusZ": {
+          "object": "Object_10",
+          "distance_m": 0.11658827547357653,
+          "world_xyz_m": [
+            -0.5748722314357014,
+            -0.567404589558148,
+            0.8883999625510297
+          ],
+          "transparent_sheet": false
+        }
+      },
+      "limit": "Geometric clearances, not a full collision/optical/lighting pass; near-wall boxes are only fallback rays.",
+      "all_pillar_coverage_intervals_y_native1080": {
+        "850": [
+          [
+            714,
+            790
+          ]
+        ],
+        "950": [
+          [
+            758,
+            836
+          ]
+        ]
+      },
+      "pillar_limit": "2px ray steps; disconnected mirror/trim bands retained, no appearance score."
+    },
+    "candidate422": {
+      "cardinal_first_hits": {
+        "front_minusY": {
+          "object": "Object_129",
+          "distance_m": 0.23538152399809423,
+          "world_xyz_m": [
+            -0.5105259611859769,
+            -0.7781087253342271,
+            1.0057147947379368
+          ],
+          "transparent_sheet": true
+        },
+        "rear_plusY": {
+          "object": "Object_200",
+          "distance_m": 0.8624825446620386,
+          "world_xyz_m": [
+            -0.5105259611859769,
+            0.3197553433259056,
+            1.0057147947379368
+          ],
+          "transparent_sheet": false
+        },
+        "driver_plusX": {
+          "object": "Object_59",
+          "distance_m": 1.2203111280157966,
+          "world_xyz_m": [
+            0.7097851668298196,
+            -0.542727201336133,
+            1.0057147947379368
+          ],
+          "transparent_sheet": false
+        },
+        "passenger_minusX": {
+          "object": "Object_129",
+          "distance_m": 0.1904006306195191,
+          "world_xyz_m": [
+            -0.700926591805496,
+            -0.542727201336133,
+            1.0057147947379368
+          ],
+          "transparent_sheet": true
+        },
+        "up_plusZ": {
+          "object": "Object_129",
+          "distance_m": 0.12787205427502393,
+          "world_xyz_m": [
+            -0.5105259611859769,
+            -0.542727201336133,
+            1.1335868490129608
+          ],
+          "transparent_sheet": true
+        },
+        "down_minusZ": {
+          "object": "Object_10",
+          "distance_m": 0.1786079397386717,
+          "world_xyz_m": [
+            -0.5105259611859769,
+            -0.542727201336133,
+            0.8271068549992651
+          ],
+          "transparent_sheet": false
+        }
+      },
+      "limit": "Geometric clearances, not a full collision/optical/lighting pass; near-wall boxes are only fallback rays."
+    }
+  },
+  "trajectory_proof": {
+    "fixed_lens_mm": 27.49967343693762,
+    "fixed_roll_radians": -0.06345269921990994,
+    "fixed_azimuth_radians": 0.3662098633989299,
+    "fixed_pitch_radians": 0.0105422503604437,
+    "dolly_m_per_nine_frames": 0.029537072804312215,
+    "speed_m_s": 0.07876552747816591,
+    "total_travel_393_422_m": 0.09517501236945047,
+    "absolute_subframe_velocity_error_max_m_per_frame": 8.803721640582296e-17,
+    "no_zoom_no_orbit_no_per_frame_geometry": true
+  },
+  "open_limits": [
+    "Housing upper silhouette is substantially taller in source; matching its lower envelope is not a shape pass.",
+    "Gear-head left extent remains about20px wrong; source/mesh silhouette semantics and optics need native comparison.",
+    "Lower rim is partly actor-occluded; candidate projected bottom is about50px below the weak F401 reading.",
+    "F393--400 uses a short constant-velocity extrapolation through the existing wipe.",
+    "Only geometric source observations, no source movie motion acceptance or native candidate rendering yet.",
+    "S21 remains unchanged; an S19 camera delta cannot establish an S21 correction.",
+    "No steering rim deformation, assembly relocation, contact-anchor edit, actor rescaling or camera-derived world pin."
+  ],
+  "local_blender_executed": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "quality_percentage": null
+}
