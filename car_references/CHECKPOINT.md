@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AE current production checkpoint
+# CAR REFERENCES — R14AF current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -7,6 +7,12 @@ The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded t
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
+
+## AF continuous opening motion request
+
+AE is published at `7a2d36cce5311a2c71e9941b814d0e9ed859457f`, run `49328679989`, with nine canaries in four jobs. It continues independently. AF requests ordinary environment frames0–143 in nine calibrated chunks at720×1280/32samples and24fps, max_parallel6. This creates actual continuous evidence for S01–S07 while the independent character method, S08, S14, S16 and S23 candidates return. No method-only actor image is mixed into this range; no actor production is activated.
+
+Reservations range100–210seconds perframe with ten minutes setup/upload headroom; these are bounded capacity values, not runtime predictions. Phone capture receives its own smaller chunks. All existing source/plan/asset/save-reopen/diagnostic-exclusion guards remain. The visible source content, camera, props and transitions still require actual image and motion review. Complete current-video QA rounds remain0.
 
 ## AE current corrective request
 
