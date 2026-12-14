@@ -446,6 +446,8 @@ def validate_request(request):
                 finite(value, 'Impact polygon coordinate')
     for row in rows:
         validate_actor_restore_row(row, config)
+        from production.foreground_smear import validate_row as validate_foreground_smear
+        validate_foreground_smear(row)
         if 141 <= row['frame'] <= 161:
             require(row.get('recipe') == 'dissolve', 'Missing explicit S07/S08 dissolve layers')
         elif row.get('recipe') == 'dissolve':
@@ -688,6 +690,12 @@ def frame_finish_specification(row, request):
     frame = row['frame']
     config = effects(request)
     active = {}
+    if row.get('foreground_smear'):
+        from production import foreground_smear
+        foreground_smear.validate_row(row)
+        active['foreground_smear'] = dict(version=foreground_smear.VERSION,
+            profile=foreground_smear.PROFILES[frame], samples=foreground_smear.SAMPLES,
+            source_sha256=sha(Path(foreground_smear.__file__)))
     s07_grade = s07_grade_for_row(row, config)
     if s07_grade is not None:
         active['s07_color_ramp'] = s07_grade
@@ -966,7 +974,11 @@ def compose_frame(scene, row, images, config, burst, destination):
         if kind == 'dissolve' and 'foreground_alpha' not in row:
             a, b = config['dissolve']['actor_fade']
             alpha = smooth((frame - a) / (b - a))
-        film = mix(background, read_image(images['foreground']), alpha, over=True)
+        foreground = read_image(images['foreground'])
+        if row.get('foreground_smear'):
+            from production.foreground_smear import compose as compose_foreground_smear
+            foreground = compose_foreground_smear(tree, foreground, frame)
+        film = mix(background, foreground, alpha, over=True)
     if s10_tone is not None:
         luminance = node('RGBToBW')
         connect(luminance, 0, film)

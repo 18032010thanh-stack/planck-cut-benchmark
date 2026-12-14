@@ -94,7 +94,7 @@ def build(selection_path):
             key = tuple(plan[name])
             require(key in bindings, 'Unbound finishing input: ' + str(key))
             row[name] = bindings[key]
-        for name in ('foreground_alpha', 'background_mix', 'blur'):
+        for name in ('foreground_alpha', 'background_mix', 'blur', 'foreground_smear'):
             if name in plan:
                 row[name] = plan[name]
         rows.append(row)

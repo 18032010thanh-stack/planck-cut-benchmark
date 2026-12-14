@@ -950,6 +950,10 @@
         "foreground_alpha": {
           "$ref": "#/$defs/opacity"
         },
+        "foreground_smear": {
+          "const": "s05-turn-smear-v1",
+          "description": "Native own-frame foreground RGBA exposure smear, restricted by runtime validation to S05 F71 and F79."
+        },
         "background_mix": {
           "$ref": "#/$defs/opacity"
         },

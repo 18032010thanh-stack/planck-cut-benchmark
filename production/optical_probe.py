@@ -152,10 +152,12 @@ def validate_request(request):
     used = set()
     for row in rows:
         finish.validate_actor_restore_row(row, config)
+        from production.foreground_smear import validate_row as validate_foreground_smear
+        validate_foreground_smear(row)
         kind = row.get('recipe', 'integrated')
         roles = finish.frame_bindings(row)
         finish.require(set(row) <= {'frame', 'recipe', 'native', 'background', 'foreground', 'previous', 'matte',
-                                    'actor_restore', 'blur', 'foreground_alpha', 'background_mix'}, 'Unknown frame recipe property')
+                                    'actor_restore', 'blur', 'foreground_alpha', 'background_mix', 'foreground_smear'}, 'Unknown frame recipe property')
         if 141 <= row['frame'] <= 161:
             finish.require(kind == 'dissolve', 'S07/S08 canaries require the real dissolve bindings')
         else:
