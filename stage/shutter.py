@@ -16,12 +16,12 @@ import ink
 import meshink as m
 from structure import memo
 
-VERSION = 'shutter.standing.fixed_plane.v01-candidate'
-MESH_NAME = 'Master.S17.HeldHost.FixedInk.v01'
-ROOT = V((.49161636288555854,-.7139783369319538,.003))
-FACE_HEIGHT = 1.1665781019730497
+VERSION = 'shutter.standing.fixed_plane.v02-candidate'
+MESH_NAME = 'Master.S17.HeldHost.FixedInk.v02'
+ROOT = V((0.6998438666826216, -1.1516299486816701, 0.003))
+FACE_HEIGHT = 1.4091297768524031
 UNIT = FACE_HEIGHT/846.
-PLANE_YAW = .74
+PLANE_YAW = -0.03342641127160665
 RIGHT = V((math.cos(PLANE_YAW),-math.sin(PLANE_YAW),0.))
 UP = V((0.,0.,1.))
 FRONT = RIGHT.cross(UP)
@@ -134,7 +134,7 @@ def _support(point):
 def act(frame,notes):
     """Replacement for the S17 branch only; camera helper must run first."""
     if not 446<=frame<=475:raise ValueError(('S17 exposure outside held shot',frame))
-    if m.scene.get('master_s17_camera_revision')!='s17-fixed-support-camera-01-candidate':
+    if m.scene.get('master_s17_camera_revision')!='s17-joint-reveal-camera-02-candidate':
         raise ValueError('S17 requires the fixed-support camera candidate before drawing')
     mesh = _mesh(frame)
     obj = bpy.data.objects.new('Astra.%04d.Host shutter held'%frame,mesh)

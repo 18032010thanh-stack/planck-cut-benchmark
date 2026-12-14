@@ -1,0 +1,36 @@
+{
+  "schema": "dream-house.scoped-repair-evidence/v1",
+  "status": "GEOMETRY_PASS_NATIVE_GATE_PENDING",
+  "source_files": {
+    "production/environment_s17_camera.py": "c89472d4ccf26bf893113340cc45c136f683894554f0f0bbd93aaeef614c1dde",
+    "stage/shutter.py": "f784a6c7bb9244cd0b98a93e1dfb1905c48eea9b4f7b78ed983f495795008fa1"
+  },
+  "source_scene_sha256": "a96895321417144ba9b676d05733ec62006cbe9db1e4ef36f00c0226ba6dd3cb",
+  "rootcause": "Previous facade-only camera projected both parked cars outside the image; active original meshes were never missing",
+  "method": "Joint facade/actor/shutter/car reprojection with original car roots and architecture fixed; a single lens and constant 2D actor plane",
+  "rejected_method": "Per-shot large car displacement would invalidate clearance/continuity; not applied",
+  "finite": {
+    "frames": 30,
+    "sole_drift": [
+      0.0,
+      0.0
+    ],
+    "root_drift": 0.0,
+    "noncamera_nonshutter_environment_preserved": true,
+    "actor_occlusion_rays": 240,
+    "car_and_foreground_ray_gates": "PASS"
+  },
+  "fit_residual_px": {
+    "rms": 13.6016456441,
+    "max": 29.791005555
+  },
+  "native_gate": [
+    446,
+    461,
+    475
+  ],
+  "limitations": [
+    "Fit residual is not similarity measurement. Existing car silhouette and sourceleftthreshold remain residuals. Actual wholeframe reveal/material/camera motion mandatory."
+  ],
+  "no_similarity_claim": true
+}
