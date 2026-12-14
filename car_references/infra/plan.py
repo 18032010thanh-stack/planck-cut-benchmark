@@ -84,6 +84,12 @@ def validate_request(request: dict) -> dict:
         else:
             from front_bridge_diagnostic_r19 import validate_request_scope as validate_front_bridge
         validate_front_bridge(request)
+    if "s24_foreground_wheel_bridge_diagnostic_frames" in request:
+        if __package__:
+            from .foreground_wheel_bridge_diagnostic_r19 import validate_request_scope as validate_wheel_bridge
+        else:
+            from foreground_wheel_bridge_diagnostic_r19 import validate_request_scope as validate_wheel_bridge
+        validate_wheel_bridge(request)
     if "s07_semantic_transition_frames" in request:
         semantic = request["s07_semantic_transition_frames"]
         if (not isinstance(semantic, list) or not semantic

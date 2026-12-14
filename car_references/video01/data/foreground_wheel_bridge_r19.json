@@ -1,0 +1,82 @@
+{
+  "schema": "V01_S24_FOREGROUND_WHEEL_DECELERATING_BRIDGE_R19",
+  "start_frame": 592,
+  "join_frame": 606,
+  "end_frame": 622,
+  "fps": 24,
+  "start_world_xy_m": [
+    0.7415995268901528,
+    2.7610696318561865
+  ],
+  "late606_world_xy_m": [
+    0.5967547107344835,
+    5.774261210526848
+  ],
+  "late622_world_xy_m": [
+    0.44656772693360547,
+    9.03733885446046
+  ],
+  "position_offset592_from_late_line_m": [
+    0.013431205329901053,
+    -0.15799864022875054
+  ],
+  "path": "late_line(frame)+offset592*(1-(frame-592)/14)^3 until606; exact retained late trajectory afterward",
+  "original_radius_m": 0.320331991,
+  "spin606_radians": -18.6507625579834,
+  "source_initial_position_basis": "Position only from the single bounded592/594 silhouette fit; rejected fit velocities are not reused. No second image optimizer.",
+  "rejected_fit_sha256": "3214a8c2054c7c0ef36b5b23ea793b8c0d8ea1a2c017ab8e2d6465b2202d71f6",
+  "rejected_reason": "F598 holdout outside manual one-sigma and fitted speed rises4.03to5.84m/s over nearly level road, requiring unsupported driving force.",
+  "new_path_basis": "One analytic C2 decay of the observed initial positional offset; monotonically dissipative XY speed. No hidden acceleration event.",
+  "initial592_supported": "Inferred candidate initial state, not a recovered source landing. Brown haze does not resolve a distinct separated shadow.",
+  "initial592_airborne_confirmed": false,
+  "full_force_history_recovered": false,
+  "old_linear_early_holdout_FAIL_retained": true,
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_observations_bbox1080": {
+    "592": [
+      49.5,
+      1266.0,
+      186.0,
+      1512.0
+    ],
+    "594": [
+      75.0,
+      1243.5,
+      201.0,
+      1471.5
+    ],
+    "598": [
+      114.0,
+      1201.5,
+      219.0,
+      1396.5
+    ],
+    "602": [
+      144.0,
+      1168.5,
+      231.0,
+      1341.0
+    ],
+    "606": [
+      165.0,
+      1143.0,
+      246.0,
+      1299.0
+    ]
+  },
+  "manual_source_uncertainty_px1080": [
+    6,
+    8,
+    6,
+    8
+  ],
+  "native_render_required": [
+    592,
+    598,
+    602,
+    606,
+    614,
+    622
+  ],
+  "ordinary_activation": false
+}

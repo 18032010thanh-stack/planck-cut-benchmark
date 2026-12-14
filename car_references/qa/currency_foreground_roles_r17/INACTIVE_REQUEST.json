@@ -1,0 +1,56 @@
+{
+  "request_id": "v01_currency_foreground_roles_r17_INACTIVE_AT",
+  "stage": "env_canary",
+  "frame_count": 623,
+  "frames": [
+    393,
+    397,
+    399,
+    400
+  ],
+  "width": 720,
+  "height": 1280,
+  "samples": 32,
+  "threads": 4,
+  "max_parallel": 2,
+  "save_blend": true,
+  "chunk_size": 2,
+  "render_timeout_minutes": 35,
+  "asset_manifest": "car_references/assets/manifest.json",
+  "direct_runner_hosts": [
+    "ubuntu-24.04"
+  ],
+  "chunks": [
+    {
+      "frames": [
+        393,
+        397
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        399,
+        400
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240
+      ]
+    }
+  ],
+  "quality_scope": {
+    "purpose": "Native comparison for source roles A/B/C in slots17/31/37; other35 exact; ambiguous A curl/occlusion and C399 clipped end explicitly pending",
+    "candidate_applied_in_code_after_R16": true,
+    "native_visual_pass": false,
+    "native_motion_pass": false,
+    "whole_currency_layout_pass": false,
+    "whole_mesh_collision_pass": false,
+    "complete_current_video_QA_rounds": 0
+  }
+}

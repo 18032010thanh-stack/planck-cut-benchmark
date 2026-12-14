@@ -129,8 +129,8 @@
     {
       "frame": 575,
       "location_local_m": [
-        -0.2,
-        -0.6,
+        0.15,
+        0.6,
         0.95
       ],
       "rotation_xyz_degrees": [
@@ -164,5 +164,21 @@
     "No repeated free fit, nonuniform scale, alpha fade or camera parenting is used.",
     "Hidden midpoint575 is staged at depth behind the source owner silhouette; this is not a proof of actual native actor occlusion."
   ],
-  "native_approved": false
+  "native_approved": false,
+  "r20_hidden_midpoint_correction": {
+    "reason": "Actual AR576 exposes a bright red strip left of the owner. The unobserved575 midpoint is moved deeper and right behind the retained owner; exact573 and586 endpoints and all orientations remain unchanged.",
+    "previous_location_local_m": [
+      -0.2,
+      -0.6,
+      0.95
+    ],
+    "candidate_location_local_m": [
+      0.15,
+      0.6,
+      0.95
+    ],
+    "source_hidden_path_is_inference": true,
+    "native_actor_occlusion_pass": false,
+    "no_image_opacity_or_scale_change": true
+  }
 }

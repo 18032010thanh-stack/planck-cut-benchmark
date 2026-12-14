@@ -33,6 +33,8 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
     if not 0 <= start <= end < 623:
         raise ValueError('Video1 clip must lie within absolute reference frames0..622')
     needed = set(range(start, end+1))
+    if needed.intersection(plan['request'].get('s24_foreground_wheel_bridge_diagnostic_frames', [])):
+        raise ValueError('Foreground wheel bridge diagnostics cannot establish accepted production motion')
     if needed.intersection(plan['request'].get('s24_single_camera_diagnostic_frames', [])):
         raise ValueError('Single S24 camera diagnostics cannot establish accepted production motion')
     if needed.intersection(plan['request'].get('s24_front_bridge_diagnostic_frames', [])):

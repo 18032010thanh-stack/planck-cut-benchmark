@@ -311,7 +311,16 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         observed=_canvas(scene,target);source_canvas=_point(configuration['required_surface_samples_canvas'][name],placement)
         # A second camera ray independently proves the panel is behind each
         # required actual pad. Nearest-surface success alone is insufficient.
-        ray_hit=_surface_hit(scene,configuration['surface'],observed)
+        try:
+            ray_hit=_surface_hit(scene,configuration['surface'],observed)
+        except RuntimeError as error:
+            detail={'sample':name,'actual_canvas':observed,'source_canvas':source_canvas,
+                    'actual_hand_world_m':list(target),'rigid_hand_world_m':record['rigid_hand_world_m'],
+                    'nearest_surface_world_m':record['surface_world_m'],
+                    'nearest_surface_polygon':record['surface_polygon'],
+                    'camera_matrix_world':_flat(scene.camera.matrix_world),
+                    'panel_owner_matrix_world':_flat(owner.matrix_world)}
+            raise RuntimeError('Required S16 panel ray misses; nearest proximity is insufficient: '+json.dumps(detail,sort_keys=True)) from error
         ray_gap=float((target-ray_hit['point']).dot(ray_hit['normal']))
         if not RECIPE['minimum_required_normal_clearance_m']<=ray_gap<=RECIPE['maximum_required_normal_clearance_m']:
             raise RuntimeError('Required panel pad has an invalid actual-ray gap: '+name+' '+str(ray_gap))
@@ -379,6 +388,7 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         'handled_contact_groups':[hand],'source_reference_frame':spec['reference_frame'],
         'source_frame':spec['placement_evidence']['frame'],'licensed_panel':mesh.name,
         'recipe_asset_sha256':RECIPE['asset_sha256'],'panel_recipe_car_local_m':RECIPE['target_origin_car_local_m'],
+        'panel_recipe_revision':RECIPE.get('revision','INITIAL_R04'),
         'two_link_solution':solve,'source_arm_lengths_inferred_from_grounded_art_plane':True,
         'source_metric_anatomy_recovered':False,'upper_and_lower_arm_stretch_applied':False,
         'source_screen_deviation_canvas':{'wrist':wrist_deviation,'elbow':elbow_deviation,

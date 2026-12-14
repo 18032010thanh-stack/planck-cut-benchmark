@@ -259,11 +259,16 @@ def evaluate_money_tracks(frame):
     from .currency_upright_r15 import override_tracks as override_upright_tracks
     result=override_upright_tracks(result,frame)
     from .currency_left_bright_r16 import override_tracks as override_left_bright_tracks
-    return override_left_bright_tracks(result,frame)
+    result=override_left_bright_tracks(result,frame)
+    from .currency_foreground_roles_r17 import override_tracks as override_foreground_roles
+    return override_foreground_roles(result,frame)
 
 
 def _unit_paper(curl, phase, twist, profile='soft_curve'):
     """Integrate a bent center line so curling preserves its paper arc length."""
+    if profile=='foreground_developable_r17':
+        from .currency_foreground_roles_r17 import unit_paper
+        return unit_paper(curl,phase,twist)
     if profile=='hero2_front_wave':
         if abs(phase)>1e-12 or abs(twist)>1e-12:
             raise RuntimeError('R12 pair requires intrinsic curve, zero added twist/phase')
@@ -330,6 +335,9 @@ def project_paper(pose, gate):
         scale,location=native_metric_placement(pose,gate)
     if 'left_bright_native_long_arc_m' in pose:
         from .currency_left_bright_r16 import native_metric_placement
+        scale,location=native_metric_placement(pose,gate)
+    if 'foreground_roles_native_long_arc_m' in pose:
+        from .currency_foreground_roles_r17 import native_metric_placement
         scale,location=native_metric_placement(pose,gate)
     unit,faces,uv=_unit_paper(pose['curl'],pose['curl_phase'],pose['twist'],pose['paper_profile'])
     vertices=[tuple(v*scale for v in p) for p in unit]
@@ -499,7 +507,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
         mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
         layer=mesh.uv_layers.new(name='Verified physical paper UV')
         for face in mesh.polygons:
-            face.use_smooth=pose['paper_profile'] in {'soft_curve','hero2_front_wave'}
+            face.use_smooth=pose['paper_profile'] in {'soft_curve','hero2_front_wave','foreground_developable_r17'}
             for li in face.loop_indices:layer.data[li].uv=uv[mesh.loops[li].vertex_index]
         obj=bpy.data.objects.new('Money burst bill %02d %s'%(pose['id'],pose['name']),mesh)
         scene.collection.objects.link(obj);obj.parent=cam;obj.location=location;obj.rotation_euler=pose['rotation']
@@ -524,6 +532,7 @@ def build_money_burst(cam, frame, material=None, pass_index=1901):
                  'rigid_left_r14':next((p.get('rigid_left_r14') for p in poses if p['id']==4),None),
                  'upright_r15':next((p.get('upright_r15') for p in poses if p['id']==3),None),
                  'left_bright_r16':next((p.get('left_bright_r16') for p in poses if p['id']==13),None),
+                 'foreground_roles_r17':[p['foreground_roles_r17'] for p in poses if 'foreground_roles_r17' in p],
                  'paper_form_basis':'Native full sheets; pair2/16, semantic9/10, rigid-left4/11 and late-upright3 have separate scoped producer receipts; source particle identity/UV unresolved.',
                  'exact_source_note_count':'UNKNOWN_OVERLAPPING_AND_OFFSCREEN',
                  'paper_opacity':poses[0]['opacity'] if poses else 0.,'clear_from_frame':401,

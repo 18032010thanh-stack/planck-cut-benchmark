@@ -76,6 +76,13 @@ def audit():
     determinant=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0])
     assert orth<1e-7 and abs(determinant-1.)<1e-7
     probe=json.loads(Path(__file__).with_name('LOCKED_GEOMETRY_NUMERIC_PROBE.json').read_text())
+    recovery=json.loads(Path(__file__).with_name('POST_AS_NUMERIC_RECOVERY.json').read_text());selected=recovery['selected']
+    assert recovery['required_point_camera_rays_passed']==10 and not recovery['native_render_pass']
+    assert selected['target_origin_car_local_m']==RECIPE['target_origin_car_local_m']
+    assert len(selected['samples'])==10 and selected['curve_samples']==305
+    assert all(.0005<=row['camera_backed_normal_gap_m']<=.0035 for row in selected['samples'].values())
+    assert selected['curve_nearest_gap_range_m'][0]>.0002
+    assert selected['curve_max_deformation_m']<RECIPE['maximum_local_hand_surface_deformation_m']
     assert probe['asset_sha256']==RECIPE['asset_sha256'] and not probe['native_render_pass']
     assert probe['curve_sample_count']==305 and len(probe['required_samples'])==10
     assert probe['curve_signed_clearance_range_m'][0]>0.
@@ -84,8 +91,8 @@ def audit():
     source_s=(.26980689467474533,1.6062412741888568,.5623029948442221)
     source_e=(.12142921965735476,1.5606521524202313,.46146330827174165)
     source_w=(-.003234692627455238,1.5223490972157379,.653572543766527)
-    rerun=solve_two_link(source_s,source_e,source_w,probe['required_samples']['wrist']['world'])
-    assert rerun['reachable'] and math.dist(rerun['elbow'],probe['ik']['elbow'])<1e-12
+    rerun=solve_two_link(source_s,source_e,source_w,selected['samples']['wrist']['world'])
+    assert rerun['reachable'] and math.dist(rerun['elbow'],selected['ik']['elbow'])<1e-12
     from car_references.characters.method_canary import ALLOWED_FRAMES,S24_METHOD_FRAMES
     assert ALLOWED_FRAMES=={116,309,534,546,558,573,576,622}
     assert S24_METHOD_FRAMES=={534,546,558,573,576,622}
@@ -96,10 +103,13 @@ def audit():
         'required_contact_samples':list(config['required_surface_samples_canvas']),
         'inverse_kinematics_identity_reachable_tangent_and_failure_checks':8,
         'pure_locked_geometry_two_link_solution':rerun,'recipe_basis_orthonormal_error':orth,
-        'recipe_basis_determinant':determinant,'source_curve_local_conformance_max_m':probe['max_curve_deformation_m'],
-        'source_curve_minimum_signed_clearance_m':probe['curve_signed_clearance_range_m'][0],
-        'maximum_required_source_canvas_deviation':probe['max_hand_source_pixel_deviation_canvas'],
-        'geometry_evidence_scope':'305 pure source contour samples; actual native evaluated mesh/rays remain mandatory',
+        'recipe_basis_determinant':determinant,'source_curve_local_conformance_max_m':selected['curve_max_deformation_m'],
+        'source_curve_minimum_signed_clearance_m':selected['curve_nearest_gap_range_m'][0],
+        'maximum_required_source_canvas_deviation':selected['max_hand_deviation_canvas'],
+        'geometry_evidence_scope':'305 pure source contour proximity samples and 10 independent required camera rays; actual native evaluated mesh/rays remain mandatory',
+        'post_AS_required_camera_rays_passed':10,'post_AS_required_camera_ray_margin_canvas':.25,
+        'post_AS_outer_curve_camera_ray_misses':selected['curve_ray_misses'],
+        'all_source_curve_camera_backing_claimed':False,
         'native_actual_mesh_rays_or_clearance_executed':False,'native_visual_pass':False,'native_contact_pass':False,
         'native_motion_pass':False,'local_Blender_execution':False,'S24_method_scope_unchanged':True,
         'files':{name:hashlib.sha256((char/name).read_bytes()).hexdigest() for name in FILES}}

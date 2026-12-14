@@ -2,7 +2,8 @@
 FLAG = 's24_single_camera_diagnostic_frames'
 FRAME_RANGE = (534,622)
 METHOD_FRAMES = (534,546,558,573,576,622)
-COMPATIBLE = {FLAG,'character_method_diagnostic_frames','s24_front_bridge_diagnostic_frames'}
+COMPATIBLE = {FLAG,'character_method_diagnostic_frames','s24_front_bridge_diagnostic_frames',
+              's24_foreground_wheel_bridge_diagnostic_frames'}
 
 
 def validate_request(request):

@@ -829,6 +829,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     """Render one complete, title-free scene, including its current phone view."""
     start = time.monotonic()
     single_r18 = frame in request.get('s24_single_camera_diagnostic_frames', [])
+    wheel_r19 = frame in request.get('s24_foreground_wheel_bridge_diagnostic_frames', [])
     metric_r17 = frame in request.get('s24_metric_camera_diagnostic_frames', [])
     if result.get('s24_single_camera_r18') or scene.get('s24_single_camera_r18_json'):
         raise RuntimeError('Single S24 camera research must not leak from an ordinary environment build')
@@ -876,6 +877,14 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if not single_r18 or transition or shot_override is not None:
             raise RuntimeError('R19 front bridge must consume the single S24 camera basis')
         apply_diagnostic(scene, result, frame)
+    if wheel_r19:
+        from car_references.infra.foreground_wheel_bridge_diagnostic_r19 import validate_request_scope as validate_wheel_bridge
+        from car_references.infra.foreground_wheel_bridge_diagnostic_r19 import apply_diagnostic as apply_wheel_bridge
+        from car_references.infra.foreground_wheel_bridge_diagnostic_r19 import verify_scene as verify_wheel_bridge
+        validate_wheel_bridge(request)
+        if not single_r18 or transition or shot_override is not None:
+            raise RuntimeError('R19 foreground wheel must consume the saved single S24 camera basis')
+        apply_wheel_bridge(scene, result, frame)
     if config.get('character_activation'):
         from car_references.infra.character_activation import ACTOR_STAGES, verify_frame_actor_record
         from car_references.characters.production_r03 import build_actors
@@ -1027,6 +1036,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         snapshot_key += '__metric_camera_r17__f%06d' % frame
     if single_r18:
         snapshot_key += '__single_camera_r18__f%06d' % frame
+    if wheel_r19:
+        snapshot_key += '__foreground_wheel_bridge_r19'
     if frame in request.get('s07_uv_onset_diagnostic_frames', []):
         snapshot_key += '__uv_onset_r18__f%06d' % frame
     if request['save_blend'] and snapshot_key not in saved_keys:
@@ -1042,6 +1053,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         metric_r17_before = verify_metric_r17(scene, required=True) if metric_r17 else None
         early_s08_before = verify_early_s08(scene,frame) if early_s08 else None
         single_r18_before = verify_single_camera(scene, required=True) if single_r18 else None
+        wheel_r19_before = verify_wheel_bridge(scene, frame, actual_save_reopen=False) if wheel_r19 else None
         s24_refinements_before = ({
             'atmosphere': verify_s24_atmosphere(scene, required=True),
             'other_debris': verify_other_debris(scene, required=True),
@@ -1152,6 +1164,17 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         if frame in request.get('s24_front_bridge_diagnostic_frames', []):
             from car_references.infra.front_bridge_diagnostic_r19 import verify_scene as verify_front_bridge
             metadata['s24_front_bridge_native_persistence'] = verify_front_bridge(scene, frame, actual_save_reopen=True)
+        if wheel_r19:
+            wheel_r19_after = verify_wheel_bridge(scene, frame, actual_save_reopen=True)
+            if (wheel_r19_before['state_sha256'] != wheel_r19_after['state_sha256']
+                    or wheel_r19_before['native_witness_sha256'] != wheel_r19_after['native_witness_sha256']):
+                raise RuntimeError('Foreground wheel R19 changed across its actual native save/reopen')
+            metadata['s24_foreground_wheel_bridge_native_persistence'] = {
+                'actual_native_save_reopen_performed': True,
+                'before': wheel_r19_before, 'after': wheel_r19_after,
+                'native_witness_equal': True, 'ordinary_final_use_allowed': False,
+                'force_simulation_pass': False, 'visual_pass': False, 'motion_pass': False,
+            }
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:
@@ -1186,6 +1209,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         raise RuntimeError('Every single S24 camera diagnostic frame requires its own actual saved/reopened scene')
     if single_r18 and not metadata.get('s24_refinements_r19_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Every S24 atmosphere/debris candidate requires its actual saved/reopened scene')
+    if wheel_r19 and not metadata.get('s24_foreground_wheel_bridge_native_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Every R19 foreground wheel canary requires its own actual saved/reopened scene')
     if early_s08 and not metadata.get('sunset_early_transition_r19_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Early S08 requires its actual static-cohort and camera reopen proof')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:

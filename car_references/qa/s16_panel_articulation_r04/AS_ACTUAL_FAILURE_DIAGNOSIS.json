@@ -1,0 +1,118 @@
+{
+  "schema": "CAR_S16_AS_ACTUAL_FAILURE_DIAGNOSIS_R04",
+  "producer": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
+  "run": 49368873242,
+  "job": 151935938825,
+  "frame": 309,
+  "receipt_artifact": 16798881969,
+  "native_seconds": 13.119,
+  "valid_native_images": 0,
+  "error": "Authored contact ray misses the native surface: Object_12",
+  "failure_site": "seated_panel_articulation_r04.adapt_panel_contact mandatory camera backing",
+  "independent_pure_reproduction": [
+    {
+      "name": "wrist",
+      "canvas": [
+        277.12459665245103,
+        539.6669992498856
+      ],
+      "body_hit": true,
+      "triangle": 5716,
+      "ray_gap": 0.0008282339542129635
+    },
+    {
+      "name": "thumb_pad",
+      "canvas": [
+        281.9086059079104,
+        527.6054314022841
+      ],
+      "body_hit": true,
+      "triangle": 5479,
+      "ray_gap": 0.0017643886428198167
+    },
+    {
+      "name": "index_pad",
+      "canvas": [
+        289.5699230637916,
+        517.9206180639496
+      ],
+      "body_hit": true,
+      "triangle": 5479,
+      "ray_gap": 0.0017643886428198345
+    },
+    {
+      "name": "middle_pad",
+      "canvas": [
+        291.2467160325693,
+        518.8312410980791
+      ],
+      "body_hit": true,
+      "triangle": 5481,
+      "ray_gap": 0.001799983242927934
+    },
+    {
+      "name": "ring_pad",
+      "canvas": [
+        289.02520008199053,
+        527.3337989700498
+      ],
+      "body_hit": true,
+      "triangle": 5481,
+      "ray_gap": 0.0017999832429276546
+    },
+    {
+      "name": "little_pad",
+      "canvas": [
+        286.02239531140674,
+        534.9390395030658
+      ],
+      "body_hit": true,
+      "triangle": 5481,
+      "ray_gap": 0.0017999832429278144
+    },
+    {
+      "name": "palm",
+      "canvas": [
+        281.39172060825763,
+        534.3225821566024
+      ],
+      "body_hit": true,
+      "triangle": 5481,
+      "ray_gap": 0.0017999832429278011
+    },
+    {
+      "name": "palm_outer",
+      "canvas": [
+        281.3925468137211,
+        540.2132112782244
+      ],
+      "body_hit": true,
+      "triangle": 5724,
+      "ray_gap": 0.001797880454729763
+    },
+    {
+      "name": "cuff_near",
+      "canvas": [
+        277.3554679089384,
+        534.1936724824703
+      ],
+      "body_hit": false,
+      "triangle": null,
+      "ray_gap": null
+    },
+    {
+      "name": "cuff_far",
+      "canvas": [
+        277.4563651154784,
+        544.5369550415783
+      ],
+      "body_hit": false,
+      "triangle": null,
+      "ray_gap": null
+    }
+  ],
+  "root_cause": "Positive nearest-surface distance did not prove camera backing for the two cuff samples. Runtime ray guard rejected them correctly.",
+  "correction": "Translate the fixed panel patch by 4.47213595 mm along the panel basis, keeping rotation, source arm lengths, head/torso and all gates. Recheck 10 mandatory rays and positive proximity for305 authored contour samples.",
+  "same_guards_retained": true,
+  "native_recovery_image_pass": false
+}

@@ -37,6 +37,7 @@ def validate_request_scope(request):
             or any(set(frames).intersection(request.get(key, [])) for key in request
                    if key.endswith('_diagnostic_frames')
                    and key not in (REQUEST_KEY, CAMERA_REQUEST_KEY,
+                                   's24_foreground_wheel_bridge_diagnostic_frames',
                                    'character_method_diagnostic_frames'))):
         raise ValueError('R19 requires saved env_canary frames587..622 paired with the single-camera diagnostic, without another same-frame pose diagnostic')
     return {'schema': SCHEMA, 'frames': list(frames), 'diagnostic_only': True,

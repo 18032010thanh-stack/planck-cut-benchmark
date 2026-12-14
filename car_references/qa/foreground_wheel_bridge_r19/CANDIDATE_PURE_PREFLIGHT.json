@@ -1,0 +1,705 @@
+{
+  "schema": "S24_WHEEL_R19_PURE_PREFLIGHT",
+  "status": "PURE_CANDIDATE_READY_FOR_GITHUB_NATIVE_GEOMETRY_AND_APPEARANCE_REVIEW",
+  "helper_sha256": "7df9af7c5cb2df7c26e77a30d11cc08132b5fee3d03ee9e08a57da5d29e3224f",
+  "profile_sha256": "c851842fdea060ae6e11b041c368fc7c47dfdea4614c8b80a4cf6ec8e2a2cc24",
+  "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "original_tire_vertices_checked": 1369,
+  "native_all12670_geometry_test_pending": true,
+  "local_Blender_used": false,
+  "no_second_pixel_fit": true,
+  "source_initial592_airborne_confirmed": false,
+  "source_initial592_support_inferred": true,
+  "path_C2_at606": true,
+  "heading_C1_at606": true,
+  "late606622_xy_and_spin_literal_exact": true,
+  "rolling_spin_boundary606_exact": true,
+  "angular_velocity_constant_during_free_flight": true,
+  "speed_start_end_m_s": [
+    5.7147667364212955,
+    4.899798122473589
+  ],
+  "speed_monotonically_decreasing": true,
+  "peak_xy_acceleration_m_s2": 2.795983257896098,
+  "maximum_horizontal_power_per_kg": 0.0,
+  "convergence64_vs128": {
+    "592": {
+      "center_z_difference_m": 2.2117985565284215e-07,
+      "spin_difference_rad": 0.00035642547625514
+    },
+    "598": {
+      "center_z_difference_m": 4.295852815972001e-06,
+      "spin_difference_rad": 0.00010255888695276383
+    },
+    "599": {
+      "center_z_difference_m": 2.857766783770366e-07,
+      "spin_difference_rad": 8.441669745629099e-05
+    },
+    "602": {
+      "center_z_difference_m": 7.014852915210312e-08,
+      "spin_difference_rad": 1.9727081678411196e-05
+    },
+    "606": {
+      "center_z_difference_m": 0.0,
+      "spin_difference_rad": 0.0
+    },
+    "622": {
+      "center_z_difference_m": 0.0,
+      "spin_difference_rad": 0.0
+    }
+  },
+  "frame_order_independent": true,
+  "frames": {
+    "592": {
+      "physics": {
+        "frame": 592.0,
+        "world_center_m": [
+          0.7415995268901528,
+          2.7610696318561865,
+          0.32735650685881074
+        ],
+        "rotation_xyz_radians": [
+          -9.226669490437304,
+          0.0,
+          0.05153063494136579
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.32735650685881074,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -17.840137410507012,
+        "gravity_events_over_2mm": [],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        57.31598720988842,
+        1265.9776177936046,
+        175.63746730663706,
+        1510.2900762601187
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.5000000000003318e-05,
+      "tire_width_height1080": [
+        118.32148009674864,
+        244.31245846651404
+      ],
+      "source_bbox1080": [
+        49.5,
+        1266.0,
+        186.0,
+        1512.0
+      ],
+      "edge_residual1080": [
+        7.815987209888419,
+        -0.02238220639537758,
+        -10.362532693362937,
+        -1.709923739881333
+      ],
+      "source_width_height1080": [
+        136.5,
+        246.0
+      ],
+      "center_residual1080": [
+        -1.2732727417372587,
+        -0.866152973138469
+      ],
+      "maximum_manual_sigma": 1.7270887822271561,
+      "source_silhouette_gate": "FAIL_RETAINED"
+    },
+    "594": {
+      "physics": {
+        "frame": 594.0,
+        "world_center_m": [
+          0.7178530837200069,
+          3.227455291601682,
+          0.3273179001327889
+        ],
+        "rotation_xyz_radians": [
+          -10.685428242870373,
+          0.0,
+          0.050221620251405155
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.3273179001327889,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -17.194435843322204,
+        "gravity_events_over_2mm": [],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        80.08922402735703,
+        1239.1552348146843,
+        188.8345698556193,
+        1465.1455988341513
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.5000000000003318e-05,
+      "tire_width_height1080": [
+        108.74534582826226,
+        225.99036401946705
+      ],
+      "source_bbox1080": [
+        75.0,
+        1243.5,
+        201.0,
+        1471.5
+      ],
+      "edge_residual1080": [
+        5.089224027357034,
+        -4.344765185315737,
+        -12.165430144380707,
+        -6.354401165848685
+      ],
+      "source_width_height1080": [
+        126.0,
+        228.0
+      ],
+      "center_residual1080": [
+        -3.5381030585118367,
+        -5.349583175582211
+      ],
+      "maximum_manual_sigma": 2.027571690730118,
+      "source_silhouette_gate": "FAIL_RETAINED"
+    },
+    "598": {
+      "physics": {
+        "frame": 598.0,
+        "world_center_m": [
+          0.6743543167489565,
+          4.11324159271561,
+          0.3273521467866621
+        ],
+        "rotation_xyz_radians": [
+          -13.455426083020066,
+          0.0,
+          0.04799377726033261
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.3273521467866621,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -16.126681681639372,
+        "gravity_events_over_2mm": [],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        116.87621121451667,
+        1197.065691841388,
+        210.3380756313311,
+        1394.684244920999
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.5000000000003318e-05,
+      "tire_width_height1080": [
+        93.46186441681442,
+        197.61855307961105
+      ],
+      "source_bbox1080": [
+        114.0,
+        1201.5,
+        219.0,
+        1396.5
+      ],
+      "edge_residual1080": [
+        2.8762112145166725,
+        -4.434308158612112,
+        -8.661924368668906,
+        -1.8157550790010646
+      ],
+      "source_width_height1080": [
+        105.0,
+        195.0
+      ],
+      "center_residual1080": [
+        -2.8928565770761168,
+        -3.125031618806588
+      ],
+      "maximum_manual_sigma": 1.4436540614448177,
+      "source_silhouette_gate": "FAIL_RETAINED"
+    },
+    "599": {
+      "physics": {
+        "frame": 599.0,
+        "world_center_m": [
+          0.6641404168136052,
+          4.326914911277298,
+          0.32033927443035703
+        ],
+        "rotation_xyz_radians": [
+          -14.126640824565568,
+          0.0,
+          0.04754372564443348
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.32033927443035703,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -15.931985096871415,
+        "gravity_events_over_2mm": [
+          {
+            "release_after_frame": 598.171875,
+            "contact_frame": 598.921875,
+            "maximum_clearance_m": 0.002951407326426958,
+            "vertical_impact_speed_m_s": 0.3768164062500003
+          }
+        ],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        124.30609703001238,
+        1190.41607055882,
+        215.0575818489262,
+        1382.1160113592468
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.4999999999997247e-05,
+      "tire_width_height1080": [
+        90.75148481891381,
+        191.69994080042693
+      ]
+    },
+    "602": {
+      "physics": {
+        "frame": 602.0,
+        "world_center_m": [
+          0.6346147209489572,
+          4.954806700062891,
+          0.3203372898180794
+        ],
+        "rotation_xyz_radians": [
+          -16.0895713486006,
+          0.0,
+          0.04651382406923012
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.3203372898180794,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -15.50366442577073,
+        "gravity_events_over_2mm": [
+          {
+            "release_after_frame": 598.171875,
+            "contact_frame": 598.921875,
+            "maximum_clearance_m": 0.002951407326426958,
+            "vertical_impact_speed_m_s": 0.3768164062500003
+          }
+        ],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        144.9206046196498,
+        1167.061346691742,
+        227.60136185354992,
+        1343.294093642356
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.4999999999997247e-05,
+      "tire_width_height1080": [
+        82.68075723390012,
+        176.232746950614
+      ],
+      "source_bbox1080": [
+        144.0,
+        1168.5,
+        231.0,
+        1341.0
+      ],
+      "edge_residual1080": [
+        0.9206046196497937,
+        -1.4386533082579263,
+        -3.3986381464500823,
+        2.2940936423560743
+      ],
+      "source_width_height1080": [
+        87.0,
+        172.5
+      ],
+      "center_residual1080": [
+        -1.2390167634001443,
+        0.427720167049074
+      ],
+      "maximum_manual_sigma": 0.5664396910750137,
+      "source_silhouette_gate": "WITHIN_MANUAL_STILL_BOUNDS_ONLY"
+    },
+    "606": {
+      "physics": {
+        "frame": 606.0,
+        "world_center_m": [
+          0.5967547107344835,
+          5.774261210526848,
+          0.32035602837228827
+        ],
+        "rotation_xyz_radians": [
+          -18.6507625579834,
+          0.0,
+          0.045993715839669845
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.32035602837228827,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -15.295999962968386,
+        "gravity_events_over_2mm": [
+          {
+            "release_after_frame": 598.171875,
+            "contact_frame": 598.921875,
+            "maximum_clearance_m": 0.002951407326426958,
+            "vertical_impact_speed_m_s": 0.3768164062500003
+          }
+        ],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        168.06841714665597,
+        1141.3170771123348,
+        241.90229794464642,
+        1300.5427633088016
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.4999999999997247e-05,
+      "tire_width_height1080": [
+        73.83388079799045,
+        159.22568619646677
+      ],
+      "source_bbox1080": [
+        165.0,
+        1143.0,
+        246.0,
+        1299.0
+      ],
+      "edge_residual1080": [
+        3.0684171466559746,
+        -1.6829228876651996,
+        -4.0977020553535795,
+        1.5427633088015682
+      ],
+      "source_width_height1080": [
+        81.0,
+        156.0
+      ],
+      "center_residual1080": [
+        -0.5146424543488024,
+        -0.07007978943192938
+      ],
+      "maximum_manual_sigma": 0.68295034255893,
+      "source_silhouette_gate": "WITHIN_MANUAL_STILL_BOUNDS_ONLY"
+    },
+    "614": {
+      "physics": {
+        "frame": 614.0,
+        "world_center_m": [
+          0.5216612188340445,
+          7.405800032493653,
+          0.32034438259125914
+        ],
+        "rotation_xyz_radians": [
+          -23.749429212306193,
+          0.0,
+          0.045993715839669845
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.32034438259125914,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -15.295999962968386,
+        "gravity_events_over_2mm": [
+          {
+            "release_after_frame": 598.171875,
+            "contact_frame": 598.921875,
+            "maximum_clearance_m": 0.002951407326426958,
+            "vertical_impact_speed_m_s": 0.3768164062500003
+          }
+        ],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        204.20724358415418,
+        1101.7467872221905,
+        264.80424935087314,
+        1234.7850464628118
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.4999999999997247e-05,
+      "tire_width_height1080": [
+        60.59700576671895,
+        133.0382592406213
+      ]
+    },
+    "622": {
+      "physics": {
+        "frame": 622.0,
+        "world_center_m": [
+          0.44656772693360547,
+          9.03733885446046,
+          0.32031962889998017
+        ],
+        "rotation_xyz_radians": [
+          -28.848095866628988,
+          0.0,
+          0.045993715839669845
+        ],
+        "vertical_velocity_m_s": 0.0,
+        "required_center_z_m": 0.32031962889998017,
+        "clearance_above_contact_m": 0.0,
+        "supported": true,
+        "angular_velocity_rad_s": -15.295999962968386,
+        "gravity_events_over_2mm": [
+          {
+            "release_after_frame": 598.171875,
+            "contact_frame": 598.921875,
+            "maximum_clearance_m": 0.002951407326426958,
+            "vertical_impact_speed_m_s": 0.3768164062500003
+          }
+        ],
+        "initial_spin_rad": -9.226669490437304,
+        "phase_boundary_trace": [
+          {
+            "iteration": 0,
+            "phase_residual606_rad": -0.006696536499205763
+          },
+          {
+            "iteration": 1,
+            "phase_residual606_rad": -3.8544249097327565e-05
+          },
+          {
+            "iteration": 2,
+            "phase_residual606_rad": -1.782940177363912e-05
+          },
+          {
+            "iteration": 3,
+            "phase_residual606_rad": 0.0
+          }
+        ],
+        "numerical_contact_projection_at606_m": 0.0,
+        "substeps_per_frame": 64,
+        "initial592_support_is_inferred": true,
+        "constant_angular_velocity_while_unsupported": true,
+        "force_simulation_pass": false
+      },
+      "original_tire_bbox1080": [
+        231.5117071741896,
+        1072.6716129161348,
+        282.5550651194662,
+        1186.4249242547696
+      ],
+      "pure_tire_minimum_ground_gap_m": 2.4999999999997247e-05,
+      "tire_width_height1080": [
+        51.04335794527657,
+        113.75331133863483
+      ]
+    }
+  },
+  "negative_rejections": [
+    "stage_env_motion",
+    "stage_env_full",
+    "stage_actor_canary",
+    "stage_actor_motion",
+    "stage_final",
+    "save_False",
+    "save_None",
+    "save_1",
+    "frames_[]",
+    "frames_[591]",
+    "frames_[623]",
+    "frames_[True]",
+    "frames_[592.0]",
+    "frames_[592, 592]",
+    "frames_[606, 592]",
+    "frames_592",
+    "missing_camera",
+    "partial_camera",
+    "absent_frame",
+    "actor_activation",
+    "audit_mode",
+    "override",
+    "component_probe",
+    "method_early",
+    "s24_metric_camera_diagnostic_frames",
+    "s24_front_flight_diagnostic_frames",
+    "s24_front_shell_diagnostic_frames",
+    "s23_pose_diagnostic_frames",
+    "s23_joint_diagnostic_frames",
+    "s23_ground_diagnostic_frames",
+    "s23_physical_clock_diagnostic_frames",
+    "s07_uv_onset_diagnostic_frames",
+    "unrecognized_pose_diagnostic_frames",
+    "pure_time_591",
+    "pure_time_623",
+    "pure_time_True",
+    "pure_time_nan",
+    "pure_time_inf",
+    "pure_time_606",
+    "assembler_whole_video",
+    "assembler_motion"
+  ],
+  "negative_count": 41,
+  "actual_driver_apply_save_reopen_order_verified": true,
+  "source_silhouette_holdout_gate": "OPEN_FAIL_RETAINED_NATIVE_REVIEW_REQUIRED",
+  "force_simulation_pass": false,
+  "native_visual_pass": false,
+  "native_motion_pass": false,
+  "ordinary_final_use_allowed": false,
+  "full_video_qa_rounds": 0,
+  "elapsed_seconds": 70.40491371100507,
+  "limits": [
+    "This pure preflight uses original tire vertices and a conservative ground profile. The native helper independently uses all12670 tire/rim evaluated vertices and actual BVH surfaces.",
+    "Initial592 support is inferred from a hazy source; no earlier crash-force or landing history is claimed.",
+    "Manual still silhouettes are observations with recorded uncertainty, not permission to resize geometry or alter camera. Existing holdout failure is retained."
+  ]
+}

@@ -93,6 +93,8 @@ def apply_canary(scene, result, frame):
         raise RuntimeError("Other-debris basis already applied")
     if type(frame) is not int or not 534 <= frame <= 622:
         raise ValueError("Other-debris diagnostic requires an integer S24 frame")
+    from .door_rail_fracture_r20 import prepare_canary as prepare_rail
+    rail = prepare_rail(scene,frame) if frame >= 564 else None
     matrix = Matrix(rigid_matrix())
     z_shift = float(matrix[2][3])
     ground = proof._ground(scene)
@@ -176,6 +178,7 @@ def apply_canary(scene, result, frame):
     state = {"schema": REVISION, "frame": frame, "diagnostic_only": True,
              "module_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
              "native_ground_sha256": ground["sha256"], "pieces": records,
+             "door_rail_fracture_candidate": rail,
              "foreground_rolling_wheel_changed": False, "front_assembly_changed": False,
              "source_raster_used": False, "native_visual_pass": False,
              "native_motion_pass": False, "whole_video_QA_rounds": 0}
@@ -196,6 +199,9 @@ def verify_scene(scene, required=False):
         raise RuntimeError("Other-debris state binding changed")
     if state["module_sha256"] != hashlib.sha256(Path(__file__).read_bytes()).hexdigest():
         raise RuntimeError("Other-debris helper source changed after application")
+    if state.get("door_rail_fracture_candidate") is not None:
+        from .door_rail_fracture_r20 import verify_record
+        verify_record(state["door_rail_fracture_candidate"])
     ground = proof._ground(scene)
     if ground["sha256"] != state["native_ground_sha256"]:
         raise RuntimeError("Other-debris actual support geometry changed")

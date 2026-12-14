@@ -186,6 +186,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     's24_atmosphere_r19',
     's24_other_debris_r19_json',
     'r19_front_bridge_native_json',
+    'foreground_wheel_bridge_r19_json',
 })
 
 

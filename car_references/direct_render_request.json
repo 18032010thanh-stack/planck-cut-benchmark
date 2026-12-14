@@ -1,26 +1,50 @@
 {
-  "request_id": "v01_as_seated_panel_articulation_and_s19_rigid_cash",
+  "request_id": "v01_at_native_contact_fracture_currency_uv_and_wheel",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
+    145,
+    147,
     309,
-    401,
-    410,
-    422
+    393,
+    397,
+    399,
+    400,
+    571,
+    573,
+    576,
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 2,
+  "max_parallel": 4,
   "save_blend": true,
-  "chunk_size": 3,
-  "render_timeout_minutes": 35,
+  "chunk_size": 4,
+  "render_timeout_minutes": 45,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
     "ubuntu-24.04"
   ],
   "chunks": [
+    {
+      "frames": [
+        145,
+        147
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        600,
+        600
+      ]
+    },
     {
       "frames": [
         309
@@ -32,27 +56,118 @@
     },
     {
       "frames": [
-        401,
-        410,
-        422
+        393,
+        397
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        399,
+        400
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        240,
+        240
+      ]
+    },
+    {
+      "frames": [
+        571,
+        573,
+        576
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
         300,
-        240,
-        240
+        350,
+        350
+      ]
+    },
+    {
+      "frames": [
+        592,
+        598,
+        599,
+        602
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        300,
+        300
+      ]
+    },
+    {
+      "frames": [
+        606,
+        614,
+        622
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        300,
+        300,
+        400
       ]
     }
   ],
+  "s07_uv_onset_diagnostic_frames": [
+    145,
+    147
+  ],
+  "character_method_diagnostic_frames": [
+    309,
+    573,
+    576,
+    622
+  ],
+  "s24_single_camera_diagnostic_frames": [
+    571,
+    573,
+    576,
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_front_bridge_diagnostic_frames": [
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
+  "s24_foreground_wheel_bridge_diagnostic_frames": [
+    592,
+    598,
+    599,
+    602,
+    606,
+    614,
+    622
+  ],
   "quality_scope": {
-    "purpose": "Actual native309 articulated panel contact after AR palette recovery; rigid S19 cash401410422 under unchanged R13 cabin camera.",
+    "purpose": "Actual native contact repair309; regional phone opacity145147; currency foreground393397399400; upper mirror rail571573 and hidden red fragment576; same-camera true-contact wheel and front592598599602606614622.",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
-    "complete_current_video_QA_rounds": 0,
-    "late_debris_and_currency": "Continue preparation separately; no extra scene changes in this request."
-  },
-  "character_method_diagnostic_frames": [
-    309
-  ]
+    "whole_video_QA_rounds": 0,
+    "remaining_known_risks": [
+      "Wheel598 silhouette differs from source box; native appearance pending.",
+      "Early upper-rail fracture identity and0.65m boundary are inferred.",
+      "Currency A curled exposure and C clipped end remain native visual risks."
+    ]
+  }
 }
