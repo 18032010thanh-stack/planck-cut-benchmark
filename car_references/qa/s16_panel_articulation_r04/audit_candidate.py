@@ -78,7 +78,7 @@ def audit():
     probe=json.loads(Path(__file__).with_name('LOCKED_GEOMETRY_NUMERIC_PROBE.json').read_text())
     recovery=json.loads(Path(__file__).with_name('POST_AS_NUMERIC_RECOVERY.json').read_text());selected=recovery['selected']
     assert recovery['required_point_camera_rays_passed']==10 and not recovery['native_render_pass']
-    assert selected['target_origin_car_local_m']==RECIPE['target_origin_car_local_m']
+    assert selected['target_origin_car_local_m']==RECIPE['pre_AV_target_origin_car_local_m']
     assert len(selected['samples'])==10 and selected['curve_samples']==305
     assert all(.0005<=row['camera_backed_normal_gap_m']<=.0035 for row in selected['samples'].values())
     assert selected['curve_nearest_gap_range_m'][0]>.0002
@@ -93,6 +93,19 @@ def audit():
     source_w=(-.003234692627455238,1.5223490972157379,.653572543766527)
     rerun=solve_two_link(source_s,source_e,source_w,selected['samples']['wrist']['world'])
     assert rerun['reachable'] and math.dist(rerun['elbow'],selected['ik']['elbow'])<1e-12
+    av=json.loads(Path(__file__).with_name('POST_AV_FIXED_NORMAL_RECOVERY.json').read_text())
+    current=av['selected'];probe_av=av['current_fill_and_curve_probe']
+    assert current['target_origin_car_local_m']==RECIPE['target_origin_car_local_m']
+    assert av['full_source_normal_ray_missing_samples']==0 and av['full_source_fill_curve_and_ink_margin_sample_count']==3276
+    assert current['maximum_local_deformation_m']<RECIPE['maximum_local_hand_surface_deformation_m']
+    assert len(probe_av['required'])==10 and all(.0005<=r['camera_ray_gap_m']<=.0035 for r in probe_av['required'].values())
+    for fill in probe_av['fill_probes']:
+        assert not fill['normal_ray_missing_vertices'] and fill['fixed_normal_mapping']['inverted']==0
+        for field in ('vertex_nearest_signed_gap_range_m','triangle_centre_nearest_signed_gap_range_m'):
+            assert fill[field][0]>=.0002 and fill[field][1]<=.0035
+    assert av['native_inversion_guard_retained'] and av['no_nearest_point_fallback'] and not av['native_actual_BMesh_or_final_visual_pass']
+    legacy=json.loads(Path(__file__).with_name('AV_NEAREST_MAPPING_FAILURE_REPRO.json').read_text())
+    assert sum(f['nearest_mapping']['inverted'] for f in legacy['fill_probes'])>0
     from car_references.characters.method_canary import ALLOWED_FRAMES,S24_METHOD_FRAMES
     assert ALLOWED_FRAMES=={116,309,534,546,558,573,576,622}
     assert S24_METHOD_FRAMES=={534,546,558,573,576,622}
@@ -103,10 +116,14 @@ def audit():
         'required_contact_samples':list(config['required_surface_samples_canvas']),
         'inverse_kinematics_identity_reachable_tangent_and_failure_checks':8,
         'pure_locked_geometry_two_link_solution':rerun,'recipe_basis_orthonormal_error':orth,
-        'recipe_basis_determinant':determinant,'source_curve_local_conformance_max_m':selected['curve_max_deformation_m'],
+        'recipe_basis_determinant':determinant,'source_curve_local_conformance_max_m':current['maximum_local_deformation_m'],
         'source_curve_minimum_signed_clearance_m':selected['curve_nearest_gap_range_m'][0],
-        'maximum_required_source_canvas_deviation':selected['max_hand_deviation_canvas'],
-        'geometry_evidence_scope':'305 pure source contour proximity samples and 10 independent required camera rays; actual native evaluated mesh/rays remain mandatory',
+        'maximum_required_source_canvas_deviation':max(r['source_deviation_canvas'] for r in current['required'].values()),
+        'post_AV_fixed_normal_patch_origin_car_local_m':current['target_origin_car_local_m'],
+        'post_AV_required_camera_rays_passed_pure':10,'post_AV_full_source_normal_rays_passed_pure':3276,
+        'post_AV_filled_triangles_checked_pure':sum(f['triangles'] for f in probe_av['fill_probes']),
+        'post_AV_inverted_fill_triangles_pure':0,'post_AV_native_inversion_guard_retained':True,
+        'geometry_evidence_scope':'PostAV:3276source fill/curve/ink-margin normal rays,3748independent fill triangles,10required camera rays. Historical postASnearest witnesses retained separately. Native evaluated BMesh and beauty remain unproved.',
         'post_AS_required_camera_rays_passed':10,'post_AS_required_camera_ray_margin_canvas':.25,
         'post_AS_outer_curve_camera_ray_misses':selected['curve_ray_misses'],
         'all_source_curve_camera_backing_claimed':False,

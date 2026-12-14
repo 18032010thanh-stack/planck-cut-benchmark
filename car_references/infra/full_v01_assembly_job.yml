@@ -1,0 +1,41 @@
+
+  assemble_v01_intermediate:
+    needs: [render]
+    if: ${{ success() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check the full Video 1 admission before downloading frames
+        run: python3 car_references/infra/assemble_github_v01.py --check-request car_references/direct_render_request.json
+      - name: Provide the CPU media tools if the hosted image lacks them
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -hide_banner -version
+      - name: Verify native artifacts and assemble a silent intermediate
+        env:
+          CAR_ASSEMBLY_TOKEN: ${{ github.token }}
+        run: >-
+          python3 car_references/infra/assemble_github_v01.py
+          --request car_references/direct_render_request.json
+          --work-dir "${{ runner.temp }}/car-v01-assembly"
+          --output car_delivery
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: car-v01-silent-intermediate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: car_delivery
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0

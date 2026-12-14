@@ -66,9 +66,9 @@ def turned_driver273(frame):
 
 def get_pose_spec(shot_id,frame):
     from .owner_cabin_source_tracks_r03 import placement_at,receipt_at
-    if shot_id=="V01_S08" and 144<=frame<=185:
+    if shot_id=="V01_S08" and 142<=frame<=185:
         spec={"factory":driver162,"drawing_id":"owner_s08_road_driver_hold",
-            "reference_frame":162,"frames":[144,185],"view":"mild_threequarter_driver_front",
+            "reference_frame":162,"frames":[142,185],"view":"mild_threequarter_driver_front",
             "expression":"weighted_road_gaze_small_closed_smile","head_pivot":[324,453],"body_pivot":[332,459],
             "eye_centres_canvas":{"near":[316,443],"far":[327,442]},
             "head_landmarks_canvas":{"visible_crown":[322,426],"chin":[322,456],"neck":[325,459]},
@@ -92,8 +92,13 @@ def get_pose_spec(shot_id,frame):
             "gaze_status":"SOURCE_HEAD_TURN_TOWARD_COMPANION_AND_BLINK266267_NO_ADDED_PUPILS"}
     else:
         return None
+    if shot_id=="V01_S08" and frame in (142,143):
+        from .s08_fade_entry_r04 import placement_at as entry_placement,receipt_at as entry_receipt
+        placement=entry_placement(frame);evidence=entry_receipt(frame)
+    else:
+        placement=placement_at(shot_id,frame);evidence=receipt_at(shot_id,frame)
     spec.update(depth_anchor="driver_seat",native_parent_anchor="V01_E46_ROOT",
-        measured_placement=placement_at(shot_id,frame),placement_evidence=receipt_at(shot_id,frame),
+        measured_placement=placement,placement_evidence=evidence,
         source_sha256=SOURCE_SHA256,native_dependencies=["driver_seat","windshield","roof","dashboard","steering_wheel"],
         native_visual_pass=False,native_motion_pass=False,
         warning="Native vehicle parenting is required for shutter-time motion. Source registration is not an anatomy, glass, roof, wheel contact or native visual acceptance. Hidden body continuations and dissolved early placement remain limited evidence.")

@@ -550,7 +550,8 @@
         }
       ],
       "observations": [
-        "At144..151 both shot components exist. From152 driver remains seated behind windshield. Do not hide actor transmission rays or flatten entire car into an opaque mask."
+        "At144..151 both shot components exist. From152 driver remains seated behind windshield. Do not hide actor transmission rays or flatten entire car into an opaque mask.",
+        "R21 source fade onset142 admits separate incoming native S08components142/143. They reuse the existing early hold placement, explicitly inferred under dissolve; their own actual native car/camera/rim still must bind. Source shot partition remains unchanged; outgoingS07 persists through151."
       ],
       "observed_state_events": [
         {
@@ -566,9 +567,32 @@
           "part": "driver",
           "state": "ordinary driving memory; no independent idle bob",
           "evidence": "VISUALLY_OBSERVED_AT_LISTED_SAMPLE_FRAMES"
+        },
+        {
+          "frame_start": 142,
+          "frame_end_inclusive": 143,
+          "part": "incoming driver component",
+          "state": "RETAINED_HOLD_PLACEMENT_INFERRED_UNDER_DISSOLVE",
+          "evidence": "SOURCE_FADE_ONSET_OBSERVED_BY_ENVIRONMENT_REVIEW_HEAD_NOT_DIRECTLY_MEASURABLE"
         }
       ],
-      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE"
+      "status": "SOURCE_RESEARCH_AND_EXPOSURE_CONTRACT_NOT_NATIVE_ACCEPTANCE",
+      "native_incoming_transition_frame_scope": [
+        142,
+        151
+      ],
+      "early_under_fade_inference": {
+        "frames": [
+          142,
+          143
+        ],
+        "retained_pose_frame": 162,
+        "retained_early_placement_frame": 144,
+        "underlying_first_visible_registration_frame": 147,
+        "new_drawing_or_expression_inferred": false,
+        "source_head_direct_measurement_claimed": false,
+        "alpha_owner": "EXISTING_NATIVE_DRIVER"
+      }
     },
     {
       "shot_id": "V01_S09",

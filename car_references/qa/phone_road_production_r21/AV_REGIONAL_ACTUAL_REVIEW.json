@@ -1,0 +1,44 @@
+{
+  "schema": "V01_AV_UV_ACTUAL_REVIEW_R21",
+  "run_id": 49373909192,
+  "source_commit": "388758c5a468860494127369b06d206bda1f5d89",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "actual_frames_viewed": [
+    145,
+    147
+  ],
+  "actual_png_sha256": {
+    "145": "0ed363a7ec3ec563bd9c95059258cac4a469bc40cdc925caee76005c5bd350d6",
+    "147": "f0b4b3cef270740e5b9875b8b6f52ea06de6b41fb3e293ea1a3bb100cf16cdf9"
+  },
+  "scope": "Direct visual comparison with same-frame original source; no whole transition acceptance",
+  "findings": {
+    "capture_caption145": "AV retains the source caption later than AR; improvement",
+    "lower_phone_casing145": "AV retains bottom casing and selector too strongly after source has largely released it; open correction",
+    "header145": "Left logo/icon retained too long, right word fragment remains source-visible",
+    "F147": "Caption and capture region mostly released; side rails remain; asset/background shape differences remain"
+  },
+  "next_candidate_changes": {
+    "header_start_left": [
+      143.6,
+      143.1
+    ],
+    "bottom_time": [
+      [
+        143.0,
+        146.6
+      ],
+      [
+        142.0,
+        145.0
+      ]
+    ],
+    "capture_time_unchanged": [
+      145.0,
+      147.0
+    ]
+  },
+  "native_visual_pass": false,
+  "whole_motion_pass": false,
+  "next_required_scope": "Actual ordinary142\u2013151 including early142 extension; review with unchanged139\u2013141 and152 boundary frames"
+}

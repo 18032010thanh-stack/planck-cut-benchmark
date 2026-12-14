@@ -182,7 +182,7 @@ def map_to_uv(outgoing_map, inverse, width, height):
     return homogeneous[...,:2]/homogeneous[...,2,None]
 
 
-def uv_alpha(base_alpha, uv, frame, side_u):
+def uv_alpha(base_alpha, uv, frame, side_u, *, profile=None):
     """One continuous, monotone-in-time field attached to the native phone."""
     warp_weight(frame)  # finite/range gate, separate from opacity.
     alpha = np.asarray(base_alpha,float)
@@ -196,7 +196,7 @@ def uv_alpha(base_alpha, uv, frame, side_u):
     if frame >= 152.:
         return np.ones_like(alpha)
     u,q = uv[...,0],1.-uv[...,1]
-    p = PROFILE
+    p = PROFILE if profile is None else profile
     ur = np.exp(-((u-p['upper_right_centre_uv_top'][0])/p['upper_right_width_uv'][0])**2
                 -((q-p['upper_right_centre_uv_top'][1])/p['upper_right_width_uv'][1])**2)
     ur *= _ramp(frame,p['upper_right_time'])

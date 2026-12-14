@@ -1,67 +1,25 @@
 {
-  "schema": "CAR_S16_PANEL_ARTICULATION_FROZEN_FILES_R04",
-  "status": "FROZEN_POST_AS_CUFF_RAY_RECOVERY_FOR_NATIVE_CANARY",
-  "prior_failed_native_producer": "addcbbcea5a0c47080001ce44d3d21c0636884e2",
-  "first_native_frame": 309,
-  "files": {
-    "car_references/characters/two_link_ik_r04.py": {
-      "sha256": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644",
-      "bytes": 2319
-    },
-    "car_references/characters/owner_seated_r03.py": {
-      "sha256": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
-      "bytes": 9255
-    },
-    "car_references/characters/seated_panel_recipe_r04.py": {
-      "sha256": "21b1f60565403883ecfb015d0c2b416c8925b8b928638cc28561a65a45f7c374",
-      "bytes": 1976
-    },
-    "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json": {
-      "sha256": "ac6c3518a9c8ba96a909b2ba8c983de789b3b4375fc39e963b03566ea2890f84",
-      "bytes": 2140
-    },
-    "car_references/characters/seated_panel_articulation_r04.py": {
-      "sha256": "b884846996266fe8874ec759ff8b49e5343fda40345d108fb6c7b3139df0d457",
-      "bytes": 26173
-    },
-    "car_references/characters/native_candidate.py": {
-      "sha256": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401",
-      "bytes": 19718
-    },
-    "car_references/characters/production_r03.py": {
-      "sha256": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03",
-      "bytes": 17640
-    },
-    "car_references/characters/method_canary.py": {
-      "sha256": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547",
-      "bytes": 15956
-    },
-    "car_references/qa/s16_panel_articulation_r04/audit_candidate.py": {
-      "sha256": "fce62560d9a7c83078255c2721999251f4d0c810c202e98347e95876406fe801",
-      "bytes": 8412
-    },
-    "car_references/qa/s16_panel_articulation_r04/PURE_AUDIT.json": {
-      "sha256": "3b34692160249be4e82c9a7b37435615feda3f8bd8b0dce0c66166a0708884ef",
-      "bytes": 4373
-    },
-    "car_references/qa/s16_panel_articulation_r04/LOCKED_GEOMETRY_NUMERIC_PROBE.json": {
-      "sha256": "c896bc59df3ad63738352b0d69111d2f5d0229e116337db923ceb0f08ebb71e6",
-      "bytes": 11939
-    },
-    "car_references/qa/s16_panel_articulation_r04/HANDOFF.md": {
-      "sha256": "62ef5cd08ddad333574397a8d961a69754709609e116adf409e92348cd8ecdbe",
-      "bytes": 4487
-    },
-    "car_references/qa/s16_panel_articulation_r04/POST_AS_NUMERIC_RECOVERY.json": {
-      "sha256": "762102872d1c7a3a51e4c6ca45327c9e475ee3b54b0d258ce699a592d3aab6b0",
-      "bytes": 14320
-    },
-    "car_references/qa/s16_panel_articulation_r04/AS_ACTUAL_FAILURE_DIAGNOSIS.json": {
-      "sha256": "34e51f22d83ca8835402734cc82150f589e0908dddf44edfba130536d3be94b4",
-      "bytes": 2968
-    }
-  },
-  "native_contact_pass": false,
+  "schema": "CAR_S16_POST_AV_FIXED_NORMAL_RECOVERY_FROZEN_R04",
   "native_visual_pass": false,
-  "native_motion_pass": false
+  "native_actual_mesh_recovery_unrendered": true,
+  "guards_retained": true,
+  "unchanged_runtime_dependencies": {
+    "car_references/characters/two_link_ik_r04.py": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644",
+    "car_references/characters/owner_seated_r03.py": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
+    "car_references/characters/native_candidate.py": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401",
+    "car_references/characters/production_r03.py": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03",
+    "car_references/characters/method_canary.py": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547"
+  },
+  "next_required_native_frame": 309,
+  "API": "adapt_panel_contact(scene,drawing,spec,binding) unchanged",
+  "files": {
+    "car_references/characters/seated_panel_articulation_r04.py": "c0cdddeae3ea2ce3277dbad167291d4253eeff4efb7d97a5825ac89742a7836a",
+    "car_references/characters/seated_panel_recipe_r04.py": "6aee521998bff3f778b64c4c4feba19ceb8a0d86dd5af64f09aedf9c2b0ef43c",
+    "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json": "21b570cc508098a9e0a4c7801ff5c7e2fa826bf712bf51ce7fa43bfb50986737",
+    "car_references/qa/s16_panel_articulation_r04/audit_candidate.py": "5e5a3b72fe02360da67bce16cf220f727c8cf9dc8811486d29740903d9b6d4f7",
+    "car_references/qa/s16_panel_articulation_r04/PURE_AUDIT.json": "0c6de360353b3c519e543a7507f161da70556b2e62d3ef1fb4ace88505e90eec",
+    "car_references/qa/s16_panel_articulation_r04/HANDOFF.md": "ea93a3d1bae891394dd36709dc0e41dca69592bb70bed0fd1c4c65a34a2e838b",
+    "car_references/qa/s16_panel_articulation_r04/AV_NEAREST_MAPPING_FAILURE_REPRO.json": "0bc34f8f09013a8db8aa7a1e8667d7d09ac2072a07f9d51c6a024977e9a551f3",
+    "car_references/qa/s16_panel_articulation_r04/POST_AV_FIXED_NORMAL_RECOVERY.json": "a66ac4043343a0e938eb5272b48496dd1789f3b37fad3d164584afd5b5b2c5c4"
+  }
 }

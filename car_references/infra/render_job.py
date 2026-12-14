@@ -799,6 +799,12 @@ def crossfade_recipe(result, frame):
     if not recipe or recipe.get('type') != 'crossfade':
         return None
     recipe = record_json(recipe)
+    if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_TRANSITION_R21':
+        from car_references.infra.phone_road_transition_r21 import recipe as production_uv_recipe
+        if (recipe != production_uv_recipe(frame) or result.get('pose_diagnostic_only')
+                or not result.get('phone_road_transition_r21')):
+            raise RuntimeError('Ordinary UV transition differs from its explicit native component recipe')
+        return recipe
     if recipe.get('range') != [144, 151] or not 144 <= frame <= 151:
         raise RuntimeError('Unexpected crossfade range; no generic transition is inferred')
     if (recipe.get('from_shot'), recipe.get('to_shot'), recipe.get('from_shot_override'),
@@ -967,6 +973,14 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     expected_native_images += tuple(metadata.get('lookout_camera_sky', {}).get('expected_native_generated_images', []))
     shot = re.sub(r'[^A-Za-z0-9_.-]', '_', str(result.get('shot_id', result.get('shot', 'snapshot'))))[:64]
     early_s08 = bool(metadata.get('sunset_early_transition_r19'))
+    onset_s08 = bool(metadata.get('sunset_onset_environment_r21'))
+    if onset_s08:
+        if (frame not in (142,143) or shot != 'V01_S08' or not transition
+                or transition.get('method') != 'V01_S07_S08_NATIVE_UV_TRANSITION_R21'
+                or metadata.get('pose_diagnostic_only') or request.get('save_blend') is not True):
+            raise RuntimeError('Ordinary early S08 cohort requires its actual saved transition component')
+        from car_references.video01.sunset_onset_environment_r21 import verify_scene as verify_onset_s08
+        verify_onset_s08(scene,frame)
     if early_s08:
         if (frame != 143 or shot != 'V01_S08' or not transition
                 or frame not in request.get('s07_uv_onset_diagnostic_frames', [])
@@ -984,7 +998,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
     native_transition_semantics = None
     if transition and transition.get('method') in (
             'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14',
-            'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18'):
+            'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18',
+            'V01_S07_S08_NATIVE_UV_TRANSITION_R21'):
         from car_references.infra.phone_road_native_semantics_r14 import capture
         native_transition_semantics = capture(scene, metadata, frame)
     currency_record = None
@@ -1040,6 +1055,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         snapshot_key += '__foreground_wheel_bridge_r19'
     if frame in request.get('s07_uv_onset_diagnostic_frames', []):
         snapshot_key += '__uv_onset_r18__f%06d' % frame
+    if onset_s08:
+        snapshot_key += '__ordinary_onset_r21__f%06d' % frame
     if request['save_blend'] and snapshot_key not in saved_keys:
         # The snapshot is the actual scene at this requested frame. It does
         # not certify full animation unless the builder itself has baked it.
@@ -1052,6 +1069,7 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         resource_prefix.with_suffix('.before.json').write_text(json.dumps(packed_before, indent=2, allow_nan=False) + '\n')
         metric_r17_before = verify_metric_r17(scene, required=True) if metric_r17 else None
         early_s08_before = verify_early_s08(scene,frame) if early_s08 else None
+        onset_s08_before = verify_onset_s08(scene,frame) if onset_s08 else None
         single_r18_before = verify_single_camera(scene, required=True) if single_r18 else None
         wheel_r19_before = verify_wheel_bridge(scene, frame, actual_save_reopen=False) if wheel_r19 else None
         s24_refinements_before = ({
@@ -1095,6 +1113,15 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             metadata['sunset_early_transition_r19_persistence'] = {
                 'actual_native_save_reopen_performed':True,'snapshot_key':snapshot_key,
                 'before':early_s08_before,'after':early_s08_after,
+                'native_visual_pass':False,'native_motion_pass':False,
+            }
+        if onset_s08:
+            onset_s08_after = verify_onset_s08(scene,frame)
+            if onset_s08_before != onset_s08_after:
+                raise RuntimeError('Ordinary onset camera/static cohort changed after native save/reopen')
+            metadata['sunset_onset_environment_r21_persistence'] = {
+                'actual_native_save_reopen_performed':True,'snapshot_key':snapshot_key,
+                'before':onset_s08_before,'after':onset_s08_after,
                 'native_visual_pass':False,'native_motion_pass':False,
             }
         if metric_r17:
@@ -1213,6 +1240,8 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
         raise RuntimeError('Every R19 foreground wheel canary requires its own actual saved/reopened scene')
     if early_s08 and not metadata.get('sunset_early_transition_r19_persistence', {}).get('actual_native_save_reopen_performed'):
         raise RuntimeError('Early S08 requires its actual static-cohort and camera reopen proof')
+    if onset_s08 and not metadata.get('sunset_onset_environment_r21_persistence', {}).get('actual_native_save_reopen_performed'):
+        raise RuntimeError('Ordinary onset requires its actual static-cohort and camera reopen proof')
     if dirty_winding_before is not None and 'dirty_winding_persistence' not in metadata:
         dirty_winding_after = verify_dirty_winding(scene, required=True)
         if dirty_winding_before != dirty_winding_after:
@@ -1326,6 +1355,9 @@ def composite_crossfade(png, recipe, components, frame):
             raise RuntimeError('Native crossfade component changed before finishing')
     if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_ONSET_DIAGNOSTIC_R18':
         from car_references.infra.phone_road_uv_onset_r18 import finish
+        return finish(png, recipe, ordered, frame, output)
+    if recipe.get('method') == 'V01_S07_S08_NATIVE_UV_TRANSITION_R21':
+        from car_references.infra.phone_road_transition_r21 import finish
         return finish(png, recipe, ordered, frame, output)
     if recipe.get('method') == 'V01_S07_S08_NATIVE_SEMANTIC_EDIT_R14':
         from car_references.infra.phone_road_semantic_transition_r14 import finish
@@ -1695,6 +1727,13 @@ def main() -> None:
                             if (not before_path.is_relative_to(output/'receipts'/'transition_comparisons')
                                     or digest(before_path) != components[0]['sha256']):
                                 raise ValueError('F141 before/native exact PNG identity bytes differ')
+                    elif recipe.get('method') == 'V01_S07_S08_NATIVE_UV_TRANSITION_R21':
+                        from car_references.infra.phone_road_transition_r21 import validate_completed_component_contract
+                        validate_completed_component_contract(transition,frame)
+                        if transition.get('method_module_sha256') != plan['source_hashes']['car_references/infra/phone_road_transition_r21.py']:
+                            raise ValueError('Ordinary UV finishing module differs from its immutable producer plan')
+                        if transition.get('proof', {}).get('shared_UV_field_module_sha256') != plan['source_hashes']['car_references/infra/phone_road_uv_onset_r18.py']:
+                            raise ValueError('Ordinary UV field differs from its immutable producer plan')
                     elif [value.get("shot") for value in components] != [recipe["from_shot"], recipe["to_shot"]]:
                         raise ValueError("Native crossfade requires its two ordered shot components")
                     component_summaries = []

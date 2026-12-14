@@ -1,26 +1,46 @@
 {
-  "request_id": "v01_aw_s24_geometry_template_scope_recovery",
+  "request_id": "v01_ax_continuous_uv_cash_and_fixed_normal309",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    571,
-    573,
-    576,
-    592,
-    598,
-    599,
-    602,
-    606,
-    614,
-    622
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    309,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 4,
+  "max_parallel": 3,
   "save_blend": true,
-  "chunk_size": 4,
+  "chunk_size": 7,
   "render_timeout_minutes": 45,
   "asset_manifest": "car_references/assets/manifest.json",
   "direct_runner_hosts": [
@@ -29,92 +49,138 @@
   "chunks": [
     {
       "frames": [
-        571,
-        573,
-        576
+        142,
+        143
       ],
-      "timeout_minutes": 35,
+      "timeout_minutes": 45,
       "frame_reservation_seconds": [
-        300,
+        600,
+        600
+      ]
+    },
+    {
+      "frames": [
+        144,
+        145,
+        146,
+        147
+      ],
+      "timeout_minutes": 45,
+      "frame_reservation_seconds": [
+        350,
+        350,
         350,
         350
       ]
     },
     {
       "frames": [
-        592,
-        598,
-        599,
-        602
+        148,
+        149,
+        150,
+        151
       ],
       "timeout_minutes": 45,
       "frame_reservation_seconds": [
-        300,
-        300,
-        300,
-        300
+        350,
+        350,
+        350,
+        350
       ]
     },
     {
       "frames": [
-        606,
-        614,
-        622
+        309
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
+    },
+    {
+      "frames": [
+        402,
+        403,
+        404,
+        405,
+        406,
+        407
       ],
       "timeout_minutes": 40,
       "frame_reservation_seconds": [
-        300,
-        300,
-        400
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ]
+    },
+    {
+      "frames": [
+        408,
+        409,
+        411,
+        412,
+        413,
+        414
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ]
+    },
+    {
+      "frames": [
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421
+      ],
+      "timeout_minutes": 40,
+      "frame_reservation_seconds": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
       ]
     }
   ],
-  "character_method_diagnostic_frames": [
-    573,
-    576,
-    622
-  ],
-  "s24_single_camera_diagnostic_frames": [
-    571,
-    573,
-    576,
-    592,
-    598,
-    599,
-    602,
-    606,
-    614,
-    622
-  ],
-  "s24_front_bridge_diagnostic_frames": [
-    592,
-    598,
-    599,
-    602,
-    606,
-    614,
-    622
-  ],
-  "s24_foreground_wheel_bridge_diagnostic_frames": [
-    592,
-    598,
-    599,
-    602,
-    606,
-    614,
-    622
-  ],
   "quality_scope": {
-    "purpose": "Re-run exact10S24frames after separating reusable currency geometry from S19-specific motion and contact",
+    "purpose": "Complete ordinaryUV142\u2013151, unchanged393\u2013422 cash placement missing19frames, and actual309 fixed-normal hand mapping",
     "production_actors": false,
     "native_visual_pass": false,
     "native_motion_pass": false,
     "whole_video_QA_rounds": 0,
-    "recovery_from": {
-      "run_id": 49373909192,
-      "actual_s24_images": 0,
-      "failure": "S24 geometry construction incorrectly called S19 pose_at outside393\u2013422",
-      "change": "Explicit S24 geometry template API; real S19 pose and contact guards retained; S24 candidate transforms and all geometry unchanged"
-    }
-  }
+    "retained_cash_frames": [
+      401,
+      410,
+      422
+    ],
+    "retained_cash_run": 49368873242,
+    "transition_boundary_frames_from_prior_ordinary_runs": [
+      139,
+      140,
+      141,
+      152
+    ],
+    "source_regions_reused_without_change": true,
+    "diagnostic_only_frames": [
+      309
+    ]
+  },
+  "character_method_diagnostic_frames": [
+    309
+  ]
 }

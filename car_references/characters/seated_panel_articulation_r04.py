@@ -2,8 +2,8 @@
 
 Head/torso stay fixed. Upper and lower arm groups move rigidly with exact
 source-derived segment lengths. The palm is first rotated rigidly onto a
-fixed licensed panel patch; a small closest-surface adjustment then follows
-its actual curvature. This avoids screen-preserving deep hand stretching.
+fixed licensed panel patch; a bounded fixed-normal projection then follows
+its actual curvature without moving tangent coordinates. This avoids screen-preserving deep hand stretching.
 Every required pad is measured independently against the evaluated body.
 """
 from __future__ import annotations
@@ -50,19 +50,44 @@ def _canvas(scene,world):
     return [float(uv.x*540.),float((1.-uv.y)*960.)]
 
 
+def _normal_surface(scene,mesh_name,point,normal):
+    """First actual panel hit along one fixed normal; never nearest fallback.
+
+    A height-field map retains the rigid palm's two tangent coordinates.
+    Euclidean nearest-point mapping does not, and AV309 exposed true folds
+    in thin palm/cuff fill triangles at the native panel's curved boundary.
+    """
+    obj,bvh,world,inverse=_surface(scene,mesh_name)
+    origin=point+normal*.02
+    local_direction=inverse.to_3x3()@(-normal)
+    local_length=local_direction.length
+    if local_length<1e-12:raise RuntimeError('Panel normal projection direction is degenerate')
+    surface,n,polygon,distance=bvh.ray_cast(inverse@origin,local_direction/local_length,.04*local_length)
+    if surface is None:
+        raise RuntimeError('Bounded fixed-normal hand projection misses the actual panel: '+json.dumps({
+            'native_panel':mesh_name,'rigid_point_world_m':list(point),'normal_world':list(normal),
+            'ray_start_world_m':list(origin),'ray_length_m':.04},sort_keys=True))
+    surface=world@surface;n=(inverse.transposed().to_3x3()@n).normalized()
+    return surface,n,int(polygon),(surface-point).length
+
+
 def _conform(scene,mesh_name,point,normal,clearance,maximum_deformation):
-    surface,n,polygon,distance=_nearest(scene,mesh_name,point)
+    surface,n,polygon,distance=_normal_surface(scene,mesh_name,point,normal)
     cosine=float(n.dot(normal))
     if cosine<.3:raise RuntimeError('Hand conformance reached a differently facing native panel')
     target=surface+normal*clearance
-    displacement=(target-point).length
+    delta=target-point;displacement=delta.length
+    tangent_displacement=(delta-normal*delta.dot(normal)).length
+    if tangent_displacement>1e-6:
+        raise RuntimeError('Fixed-normal hand mapping changed a tangent coordinate: '+str(tangent_displacement))
     if displacement>maximum_deformation:
         raise RuntimeError('Hand conformance exceeds its bounded local motion: '+str(displacement))
     return target,{'surface_world_m':list(surface),'surface_normal_world':list(n),
         'surface_polygon':polygon,'rigid_hand_world_m':list(point),'actual_hand_world_m':list(target),
         'surface_distance_before_conformance_m':distance,'local_conformance_m':displacement,
         'signed_normal_clearance_m':float((target-surface).dot(n)),
-        'surface_normal_alignment':cosine}
+        'surface_normal_alignment':cosine,'projection_kind':'BOUNDED_FIRST_FIXED_NORMAL_NATIVE_RAY',
+        'tangent_displacement_m':tangent_displacement,'nearest_surface_fallback_used':False}
 
 
 def conformed_landmark(drawing,group_name,source_world,layer):
@@ -129,22 +154,34 @@ def _prepare_hand_meshes(scene,drawing,group_name,rigid,normal,mesh_name,recipe)
                                       recipe['maximum_local_hand_surface_deformation_m'])
                 targets.append(target);witness.append(record)
             # A local surface fit must not invert a native filled triangle.
-            inverted=0
+            inverted=0;inverted_examples=[];minimum_fill_alignment=1.
             for poly in mesh.polygons:
                 if len(poly.vertices)!=3:raise RuntimeError('Surface hand tessellation is not triangular')
                 a,b,c=poly.vertices
                 before=(rigid_points[b]-rigid_points[a]).cross(rigid_points[c]-rigid_points[a])
                 after=(targets[b]-targets[a]).cross(targets[c]-targets[a])
-                if before.length>1e-10 and after.length>1e-10 and before.dot(after)<-1e-13:inverted+=1
+                if before.length>1e-10 and obj.get('shape_role')!='ink stroke':
+                    alignment=abs(float(before.normalized().dot(normal)))
+                    minimum_fill_alignment=min(minimum_fill_alignment,alignment)
+                    if alignment<.999:
+                        raise RuntimeError('Rigid native palm fill is not planar in its declared target normal: '+obj.name+' '+str(alignment))
+                if before.length>1e-10 and after.length>1e-10 and before.dot(after)<-1e-13:
+                    inverted+=1
+                    if len(inverted_examples)<8:
+                        inverted_examples.append({'triangle':int(poly.index),'source_rigid_world_m':[list(rigid_points[v]) for v in (a,b,c)],
+                            'target_world_m':[list(targets[v]) for v in (a,b,c)],'before_after_dot_m4':float(before.dot(after))})
             if inverted and obj.get('shape_role')!='ink stroke':
-                raise RuntimeError('Surface conformance inverted native hand fill triangles')
+                raise RuntimeError('Surface conformance inverted native hand fill triangles: '+json.dumps({
+                    'source_object':obj.name,'inverted_count':inverted,'examples':inverted_examples},sort_keys=True))
             inverse_group=group.matrix_world.inverted()
             for vertex,point in zip(mesh.vertices,targets):vertex.co=inverse_group@point
             mesh.update()
             records.append({'source':obj,'mesh':mesh,'vertex_witness':witness,
                             'world_vertices':targets,'source_world_vertices':original,
                             'inverted_ink_triangles':inverted,'layer_clearance_m':clearance,
-                            'maximum_source_tessellation_edge_m':maximum_edge})
+                            'maximum_source_tessellation_edge_m':maximum_edge,
+                            'minimum_source_fill_normal_alignment':minimum_fill_alignment,
+                            'maximum_tangent_displacement_m':max(r['tangent_displacement_m'] for r in witness)})
         return records
     except Exception:
         for record in records:
@@ -273,6 +310,9 @@ def adapt_panel_contact(scene,drawing,spec,binding):
     configuration=spec.get('articulated_panel_contact')
     if not configuration:raise ValueError('Missing explicit S16 native articulation contract')
     bpy.context.view_layer.update()
+    # One adaptation owns one evaluated immutable panel snapshot. Avoid stale
+    # cache reuse when a later same-process scene reuses native pointers.
+    _SURFACES.clear()
     upper=configuration['upper_arm_group'];forearm=configuration['forearm_group'];hand=configuration['hand_group']
     if any(name not in drawing.groups for name in (upper,forearm,hand)):
         raise RuntimeError('Source sleeve was not separated into the two required rigid segments')
@@ -374,7 +414,10 @@ def adapt_panel_contact(scene,drawing,spec,binding):
             'maximum_vertex_normal_clearance_m':max(r['signed_normal_clearance_m'] for r in record['vertex_witness']),
             'source_curve_retained_hidden':True,
             'surface_layer_clearance_m':record['layer_clearance_m'],
-            'maximum_source_tessellation_edge_m':record['maximum_source_tessellation_edge_m']})
+            'maximum_source_tessellation_edge_m':record['maximum_source_tessellation_edge_m'],
+            'minimum_source_fill_normal_alignment':record['minimum_source_fill_normal_alignment'],
+            'maximum_tangent_displacement_m':record['maximum_tangent_displacement_m'],
+            'inverted_fill_triangles':0 if source.get('shape_role')!='ink stroke' else None})
     drawing.layers[:]=[replacements.get(obj,obj) for obj in drawing.layers]
     group['surface_conform_native_object']=mesh.name;group['surface_conform_rigid_matrix']=_flat(rigid)
     group['surface_conform_normal_world']=list(normal);group['surface_conform_clearance_m']=RECIPE['normal_clearance_m']
@@ -397,6 +440,8 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         'hand_axis_length_checks':hand_lengths,'hand_meshes':mesh_receipts,
         'evaluated_hand_geometry_witness':evaluated_hand,'actual_rigid_arm_joint_witness':rigid_arm,
         'source_palm_first_moved_rigidly':True,'deep_screen_preserving_hand_wrap_used':False,
+        'surface_mapping':'BOUNDED_FIXED_NORMAL_HEIGHT_FIELD_NO_NEAREST_FALLBACK',
+        'original_fill_triangle_orientation_guard_retained':True,
         'source_head_torso_and_free_arm_transforms_unchanged':True,
         'environment_camera_and_geometry_changed':False,'source_palette_changed':False,
         'actual_hand_render_and_wrist_seam_review_pending':True,

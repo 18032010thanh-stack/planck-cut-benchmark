@@ -182,6 +182,8 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'transition_component_shot_override',
     's07_uv_onset_diagnostic_json',
     'sunset_early_transition_r19_json',
+    'phone_road_transition_r21_json',
+    'sunset_onset_environment_r21_json',
     's24_single_camera_r18_json',
     's24_atmosphere_r19',
     's24_other_debris_r19_json',
@@ -297,6 +299,9 @@ def _bridge_rear_tire_emitters(progress):
 
 def _sunset_road_state(frame):
     """S08 continuous native trajectory, including crossfade overrides."""
+    if frame < 142.825:
+        from .sunset_onset_motion_r21 import sunset_road_state
+        return sunset_road_state(frame,camera_drift=True)
     from .sunset_joint_camera_r14 import sunset_road_state
     return sunset_road_state(frame,camera_drift=True)
 
@@ -587,18 +592,21 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         if (frame not in CANARY_FRAMES or s23_static_diagnostic
                 or s23_joint_diagnostic or s23_physical_clock_diagnostic):
             raise ValueError('R18 UV onset builder requires its isolated explicit six canaries')
+    from car_references.infra.phone_road_transition_r21 import applies as production_uv_applies
+    production_onset = production_uv_applies(frame) and not s07_uv_onset_diagnostic
     if shot_override is not None:
         if type(shot_override) is not int or shot_override not in {7,8}:
             raise ValueError('Only shot_override=7 or 8 is supported for the phone/road transition')
         if s07_uv_onset_diagnostic and frame == 141 and shot_override == 8:
             raise ValueError('The exact-zero F141 diagnostic has no incoming native component')
-        if frame not in PHONE_ROAD_BLEND_WEIGHTS and not s07_uv_onset_diagnostic:
+        if frame not in PHONE_ROAD_BLEND_WEIGHTS and not s07_uv_onset_diagnostic and not production_onset:
             raise ValueError('Shot override is only defined at absolute reference frames144..151')
         row=next(row for row in SHOT_ROWS if row[0]==shot_override)
     else:
         row=_shot(frame)
     shot,start,end,environment,state=row
-    early_s08_static = s07_uv_onset_diagnostic and frame == 143 and shot == 8
+    early_s08_production = production_onset and frame in (142,143) and shot == 8
+    early_s08_static = early_s08_production or (s07_uv_onset_diagnostic and frame == 143 and shot == 8)
     if type(s23_static_diagnostic) is not bool:
         raise ValueError('s23_static_diagnostic must be boolean')
     if s23_static_diagnostic and (shot != 23 or shot_override is not None
@@ -666,7 +674,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['transition_component']={
             'shot_override':shot_override,'absolute_reference_frame':frame,
             'evaluation_progress':raw_progress,'native_shot_range':[start,end],
-            'transition_evaluation_range':[139,152] if s07_uv_onset_diagnostic else [144,151],
+            'transition_evaluation_range':([142,151] if production_onset else
+                                          [139,152] if s07_uv_onset_diagnostic else [144,151]),
             'motion_basis':'CONTINUOUS_ABSOLUTE_FRAME_EVALUATION_NOT_HELD_STILL',
         }
         scene['transition_component_shot_override']=shot_override
@@ -694,6 +703,15 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         scene['s07_uv_onset_diagnostic_json'] = json.dumps(declaration,sort_keys=True)
         if shot_override is None:
             receipt['transition_recipe'] = recipe(frame)
+    if production_onset:
+        from car_references.infra.phone_road_transition_r21 import SCHEMA, recipe
+        declaration={'schema':SCHEMA,'frame_zero_based':frame,
+                     'ordinary_activation':True,'diagnostic_only':False,
+                     'source_pixels_used':False,'visual_pass':False,'motion_pass':False}
+        receipt['phone_road_transition_r21']=declaration
+        scene['phone_road_transition_r21_json']=json.dumps(declaration,sort_keys=True)
+        if shot_override is None:
+            receipt['transition_recipe']=recipe(frame)
     if frame in BLACK_FRAMES:
         common.setup_lighting('night')
         for node in scene.world.node_tree.nodes:
@@ -818,6 +836,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         from .sunset_joint_camera_r14 import LENS_MM,calibration_receipt
         lens=LENS_MM
         receipt['sunset_camera_candidate']=calibration_receipt()
+        if frame == 142:
+            from .sunset_onset_motion_r21 import calibration_receipt as onset_calibration
+            receipt['sunset_camera_candidate']=onset_calibration(frame)
     elif shot==9:
         camera_location=(3.992,-6.973,1.463);target=(.205,-1.122,.508);lens=38
     elif shot==10:
@@ -1059,8 +1080,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         from .bridge_context_refinement import refine_bridge_context
         receipt['bridge_context_refinement']=refine_bridge_context(frame)
     if early_s08_static:
-        from .sunset_early_transition_r19 import apply_static_environment
-        receipt['sunset_early_transition_r19']=apply_static_environment(scene,cam,location_data,vehicle,frame)
+        if early_s08_production:
+            from .sunset_onset_environment_r21 import apply_static_environment
+            receipt['sunset_onset_environment_r21']=apply_static_environment(scene,cam,location_data,vehicle,frame)
+        else:
+            from .sunset_early_transition_r19 import apply_static_environment
+            receipt['sunset_early_transition_r19']=apply_static_environment(scene,cam,location_data,vehicle,frame)
     if shot==8 and not early_s08_static:
         from .sunset_sky import refine_sunset_sky
         receipt['sunset_sky_refinement']=refine_sunset_sky(cam)
@@ -1429,9 +1454,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             # The shot-specific derivative requires the inherited R13C
             # material, including the late-created intake paint slots.
             if early_s08_static:
-                from .sunset_early_transition_r19 import apply_paint_layer, DECLARATION
+                if early_s08_production:
+                    from .sunset_onset_environment_r21 import apply_paint_layer, DECLARATION
+                else:
+                    from .sunset_early_transition_r19 import apply_paint_layer, DECLARATION
                 receipt['sunset_paint_layer_r15']=apply_paint_layer(scene,vehicle,frame)
-                receipt['sunset_early_transition_r19']=json.loads(scene[DECLARATION])
+                receipt['sunset_onset_environment_r21' if early_s08_production
+                        else 'sunset_early_transition_r19']=json.loads(scene[DECLARATION])
             else:
                 from .sunset_paint_layer_r15 import refine_sunset_paint_layer
                 receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)

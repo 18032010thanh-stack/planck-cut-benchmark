@@ -70,10 +70,20 @@
   },
   "recipe_basis_orthonormal_error": 3.3306690738754696e-16,
   "recipe_basis_determinant": 0.9999999999999998,
-  "source_curve_local_conformance_max_m": 0.004361971691011566,
+  "source_curve_local_conformance_max_m": 0.005493214062566833,
   "source_curve_minimum_signed_clearance_m": 0.0016363818145333656,
-  "maximum_required_source_canvas_deviation": 18.11897761105452,
-  "geometry_evidence_scope": "305 pure source contour proximity samples and 10 independent required camera rays; actual native evaluated mesh/rays remain mandatory",
+  "maximum_required_source_canvas_deviation": 18.131815962829887,
+  "post_AV_fixed_normal_patch_origin_car_local_m": [
+    0.856122860738708,
+    1.470181118753398,
+    0.6545763042936676
+  ],
+  "post_AV_required_camera_rays_passed_pure": 10,
+  "post_AV_full_source_normal_rays_passed_pure": 3276,
+  "post_AV_filled_triangles_checked_pure": 3748,
+  "post_AV_inverted_fill_triangles_pure": 0,
+  "post_AV_native_inversion_guard_retained": true,
+  "geometry_evidence_scope": "PostAV:3276source fill/curve/ink-margin normal rays,3748independent fill triangles,10required camera rays. Historical postASnearest witnesses retained separately. Native evaluated BMesh and beauty remain unproved.",
   "post_AS_required_camera_rays_passed": 10,
   "post_AS_required_camera_ray_margin_canvas": 0.25,
   "post_AS_outer_curve_camera_ray_misses": [
@@ -90,9 +100,9 @@
   "files": {
     "two_link_ik_r04.py": "43b52a479460621e4f0a6d900f2cefe19bbd110439c7281cbb858ee081a43644",
     "owner_seated_r03.py": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
-    "seated_panel_recipe_r04.py": "21b1f60565403883ecfb015d0c2b416c8925b8b928638cc28561a65a45f7c374",
-    "S16_PANEL_RECIPE_EVIDENCE_R04.json": "ac6c3518a9c8ba96a909b2ba8c983de789b3b4375fc39e963b03566ea2890f84",
-    "seated_panel_articulation_r04.py": "b884846996266fe8874ec759ff8b49e5343fda40345d108fb6c7b3139df0d457",
+    "seated_panel_recipe_r04.py": "6aee521998bff3f778b64c4c4feba19ceb8a0d86dd5af64f09aedf9c2b0ef43c",
+    "S16_PANEL_RECIPE_EVIDENCE_R04.json": "21b570cc508098a9e0a4c7801ff5c7e2fa826bf712bf51ce7fa43bfb50986737",
+    "seated_panel_articulation_r04.py": "c0cdddeae3ea2ce3277dbad167291d4253eeff4efb7d97a5825ac89742a7836a",
     "native_candidate.py": "ec4bb11cc8e77a14bf97a5f03d27da00c960cb0731be4666634dc5fc1b398401",
     "production_r03.py": "7f0e43b4a9302c3da9f83eaf39c85879c7dd4d2c0c45f2667d48364f11693d03",
     "method_canary.py": "3dd89304b68aac4d9bda3831366c71d81fbd133f413c2644bfc8c06203839547"

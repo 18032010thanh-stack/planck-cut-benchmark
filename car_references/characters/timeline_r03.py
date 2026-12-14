@@ -1,7 +1,7 @@
 """Shot-aware visible actor requirements for all623 V01 source frames.
 
 This is a resolver, not a claim that all drawings exist. Missing library
-states remain explicit work items. In the native F144--151 transition,
+states remain explicit work items. In the native F142--151 transition,
 S07 owns the outgoing phone hand and S08 owns the incoming driver. Each
 component is built in its actual native shot; the existing transition
 driver owns alpha, so this module never adds a second fade.
@@ -83,8 +83,9 @@ def resolve_visible_roles(frame, shot_id=None):
                 "transition_alpha_owner":"EXISTING_NATIVE_DRIVER"}
     default = source_shot(frame)
     shot_id = default if shot_id is None else shot_id
-    outgoing_transition = shot_id=="V01_S07" and 144<=frame<=151
-    if shot_id!=default and not outgoing_transition:
+    outgoing_transition = shot_id=="V01_S07" and 142<=frame<=151
+    incoming_early_transition = shot_id=="V01_S08" and frame in (142,143)
+    if shot_id!=default and not (outgoing_transition or incoming_early_transition):
         raise ValueError("Actor shot/frame mismatch: "+str(shot_id)+" F"+str(frame))
     shot = next(s for s in _sheet()["shots"] if s["shot_id"]==shot_id)
     number = int(shot_id.rsplit("S",1)[1])
@@ -173,6 +174,8 @@ def expected_full_timeline():
     result = []
     for frame in range(SOURCE_FRAME_COUNT):
         result.append(resolve_visible_roles(frame))
-        if 144<=frame<=151:
+        if frame in (142,143):
+            result.append(resolve_visible_roles(frame,"V01_S08"))
+        elif 144<=frame<=151:
             result.append(resolve_visible_roles(frame,"V01_S07"))
     return result

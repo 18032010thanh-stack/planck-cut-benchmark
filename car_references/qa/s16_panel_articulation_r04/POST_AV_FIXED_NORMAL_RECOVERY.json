@@ -1,0 +1,2895 @@
+{
+  "schema": "CAR_S16_POST_AV_FIXED_NORMAL_RECOVERY_R04",
+  "actual_native_failure": {
+    "producer": "388758c5a468860494127369b06d206bda1f5d89",
+    "run_id": 49373909192,
+    "job_id": 151953883584,
+    "artifact_id": 16800337949,
+    "artifact_sha256": "89d0e4333ee5c0aea0dcc7bae184c68ef0f3d4a02bcaa57555568501d7a41714",
+    "log_sha256": "51ce250940589ba06a6e8c2d0dd0bf99e09a392f903a7379c9a957fbe3cb46aa",
+    "valid_images": 0,
+    "native_failure": "Surface conformance inverted native hand fill triangles",
+    "prior_required_panel_ray_stage_completed": true
+  },
+  "cause": "Euclidean nearest-surface mapping changes tangent coordinates and folds thin triangles over a curved/seamed licensed panel. Fixed-normal projection is an injective tangent map for the planar palm; independent exactGLB probe reproduces old inversion and removes it without changing guard.",
+  "old_failure_numeric_repro": "AV_NEAREST_MAPPING_FAILURE_REPRO.json",
+  "selected": {
+    "cost": 153.47377290696605,
+    "offset_from_AT_tangent_m": [
+      -1.3877787807814457e-17,
+      -0.002000000000000012
+    ],
+    "target_origin_world_m": [
+      -0.043877139261291984,
+      1.470181118753398,
+      0.6545763042936676
+    ],
+    "target_origin_car_local_m": [
+      0.856122860738708,
+      1.470181118753398,
+      0.6545763042936676
+    ],
+    "required": {
+      "wrist": {
+        "world": [
+          -0.02519207704933263,
+          1.4460616533899195,
+          0.6332879351231033
+        ],
+        "source_canvas": [
+          269,
+          535
+        ],
+        "canvas": [
+          277.4760684161104,
+          538.8166136998041
+        ],
+        "source_deviation_canvas": 9.295712771386427,
+        "camera_ray_gap_m": 0.0017879294047696392,
+        "normal_projection_triangle": 5719,
+        "normal_alignment": 0.9932941165292024,
+        "deformation_m": 0.0009962004067634905
+      },
+      "thumb_pad": {
+        "world": [
+          -0.04211865741584216,
+          1.4328736264827635,
+          0.6760904176968919
+        ],
+        "source_canvas": [
+          265,
+          522
+        ],
+        "canvas": [
+          282.5206969469832,
+          526.6677541282619
+        ],
+        "source_deviation_canvas": 18.131815962829887,
+        "camera_ray_gap_m": 0.00176438860923776,
+        "normal_projection_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "deformation_m": 0.0017970503706725943
+      },
+      "index_pad": {
+        "world": [
+          -0.07344499643012023,
+          1.4746059692413889,
+          0.714104726479453
+        ],
+        "source_canvas": [
+          277,
+          508
+        ],
+        "canvas": [
+          290.2032363389544,
+          516.9466270415337
+        ],
+        "source_deviation_canvas": 15.948905455942372,
+        "camera_ray_gap_m": 0.0017643886054752476,
+        "normal_projection_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "deformation_m": 0.0022000520696638065
+      },
+      "middle_pad": {
+        "world": [
+          -0.08160654355708152,
+          1.5096755514466145,
+          0.7129887433340789
+        ],
+        "source_canvas": [
+          287,
+          507
+        ],
+        "canvas": [
+          291.6784998269916,
+          517.9318846051978
+        ],
+        "source_deviation_canvas": 11.890940318264148,
+        "camera_ray_gap_m": 0.0020706657078525346,
+        "normal_projection_triangle": 5728,
+        "normal_alignment": 0.9412308762363775,
+        "deformation_m": 0.0009588117216927411
+      },
+      "ring_pad": {
+        "world": [
+          -0.07546951736903804,
+          1.5259089595004847,
+          0.6843278336671195
+        ],
+        "source_canvas": [
+          292,
+          515
+        ],
+        "canvas": [
+          289.52780356000414,
+          526.4633671364193
+        ],
+        "source_deviation_canvas": 11.726915252625705,
+        "camera_ray_gap_m": 0.0017999832325914945,
+        "normal_projection_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "deformation_m": 0.0005436387053518771
+      },
+      "little_pad": {
+        "world": [
+          -0.0652336097765734,
+          1.5285842781510313,
+          0.6579695513281164
+        ],
+        "source_canvas": [
+          293,
+          523
+        ],
+        "canvas": [
+          286.5231070459872,
+          534.0736133704411
+        ],
+        "source_deviation_canvas": 12.828680969443113,
+        "camera_ray_gap_m": 0.001799983231695365,
+        "normal_projection_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "deformation_m": 0.0004347535369263228
+      },
+      "palm": {
+        "world": [
+          -0.043406931200927805,
+          1.470345354174683,
+          0.6547777927579479
+        ],
+        "source_canvas": [
+          276,
+          527
+        ],
+        "canvas": [
+          281.8779619497661,
+          533.4762827958529
+        ],
+        "source_deviation_canvas": 8.746009120436444,
+        "camera_ray_gap_m": 0.001799983232539394,
+        "normal_projection_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "deformation_m": 0.0005372769234642566
+      },
+      "palm_outer": {
+        "world": [
+          -0.04638901598376875,
+          1.500546566717386,
+          0.6367718371158012
+        ],
+        "source_canvas": [
+          285,
+          531
+        ],
+        "canvas": [
+          281.8970433857263,
+          539.3446607499677
+        ],
+        "source_deviation_canvas": 8.902904176846825,
+        "camera_ray_gap_m": 0.0017999832314660332,
+        "normal_projection_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "deformation_m": 0.0004068343473727404
+      },
+      "cuff_near": {
+        "world": [
+          -0.02381867627606052,
+          1.4192591553451626,
+          0.6504041384694139
+        ],
+        "source_canvas": [
+          261,
+          531
+        ],
+        "canvas": [
+          277.8522277735218,
+          533.4064480555255
+        ],
+        "source_deviation_canvas": 17.023177528728358,
+        "camera_ray_gap_m": 0.0007829589133104905,
+        "normal_projection_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "deformation_m": 0.000424022630945185
+      },
+      "cuff_far": {
+        "world": [
+          -0.02899369754092413,
+          1.4764354006293272,
+          0.6187012117108038
+        ],
+        "source_canvas": [
+          278,
+          538
+        ],
+        "canvas": [
+          277.669929566223,
+          543.7329298980721
+        ],
+        "source_deviation_canvas": 5.742423852996503,
+        "camera_ray_gap_m": 0.0009527572930148102,
+        "normal_projection_triangle": 5724,
+        "normal_alignment": 0.9988224748498389,
+        "deformation_m": 0.0014835395487357889
+      }
+    },
+    "wrist_displacement_canvas": 9.295712771386427,
+    "elbow_displacement_canvas": 6.274767816891596,
+    "hand_axis_ratio_range": [
+      1.0000000040565342,
+      1.0038668757375295
+    ],
+    "full_source_sample_count": 3276,
+    "full_sample_normal_ray_misses": 0,
+    "maximum_local_deformation_m": 0.005493214062566833,
+    "normal_clearance_range_m": [
+      0.0009690954372377949,
+      0.002299978588185792
+    ],
+    "ik": {
+      "reachable": true,
+      "shoulder": [
+        0.26980689467474533,
+        1.6062412741888568,
+        0.5623029948442221
+      ],
+      "elbow": [
+        0.11321045158107527,
+        1.5519830612190655,
+        0.47986183284990785
+      ],
+      "wrist": [
+        -0.02519207704933263,
+        1.4460616533899195,
+        0.6332879351231033
+      ],
+      "source_lengths_m": [
+        0.18510252525353896,
+        0.23219425795343035
+      ],
+      "actual_lengths_m": [
+        0.18510252525353896,
+        0.2321942579534304
+      ],
+      "maximum_length_error_m": 5.551115123125783e-17,
+      "target_shoulder_distance_m": 0.34310459918798963,
+      "elbow_displacement_m": 0.021936430830907443,
+      "stretch_applied": false,
+      "source_metric_anatomy_recovered": false
+    }
+  },
+  "current_fill_and_curve_probe": {
+    "schema": "CAR_S16_AV_FIXED_NORMAL_MAPPING_NUMERIC_R04",
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "target_origin_car_local_m": [
+      0.856122860738708,
+      1.470181118753398,
+      0.6545763042936676
+    ],
+    "required": {
+      "wrist": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5719,
+        "normal_alignment": 0.9932941165292024,
+        "world": [
+          -0.025192077044942134,
+          1.446061653391453,
+          0.6332879351249846
+        ],
+        "surface_world": [
+          -0.026767381085916492,
+          1.4455114273433909,
+          0.6326129029025584
+        ],
+        "normal": [
+          0.9247709469799003,
+          0.25177497385469433,
+          0.2853209739265003
+        ],
+        "canvas": [
+          277.47606841485083,
+          538.8166136993082
+        ],
+        "source_deviation_canvas": 9.29571277003429,
+        "deformation_m": 0.0009962004158987083,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017879294097527365,
+        "nearest_gap_m": 0.00178792940975249
+      },
+      "thumb_pad": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "world": [
+          -0.04211865738585893,
+          1.4328736264932358,
+          0.67609041770974
+        ],
+        "surface_world": [
+          -0.043693961426833294,
+          1.4323234004451737,
+          0.6754153854873138
+        ],
+        "normal": [
+          0.8425687694693786,
+          0.16564925043739978,
+          0.5124823846186177
+        ],
+        "canvas": [
+          282.5206969384286,
+          526.6677541248554
+        ],
+        "source_deviation_canvas": 18.13181595368666,
+        "deformation_m": 0.0017970503438421669,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.001764388642819911,
+        "nearest_gap_m": 0.001764388642819856
+      },
+      "index_pad": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "world": [
+          -0.07344499639677766,
+          1.4746059692530347,
+          0.7141047264937406
+        ],
+        "surface_world": [
+          -0.07502030043775203,
+          1.4740557432049726,
+          0.7134296942713144
+        ],
+        "normal": [
+          0.8425687694693786,
+          0.16564925043739978,
+          0.5124823846186177
+        ],
+        "canvas": [
+          290.20323632930115,
+          516.9466270376507
+        ],
+        "source_deviation_canvas": 15.948905445772782,
+        "deformation_m": 0.002200052040660956,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017643886428198243,
+        "nearest_gap_m": 0.0017643886428199244
+      },
+      "middle_pad": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5728,
+        "normal_alignment": 0.9412308762363775,
+        "world": [
+          -0.0816065435555912,
+          1.509675551447135,
+          0.7129887433347175
+        ],
+        "surface_world": [
+          -0.08318184759656556,
+          1.5091253253990728,
+          0.7123137111122914
+        ],
+        "normal": [
+          0.9860421105547249,
+          0.13268416168335007,
+          0.10057767869249183
+        ],
+        "canvas": [
+          291.6784998265544,
+          517.931884605022
+        ],
+        "source_deviation_canvas": 11.890940317930554,
+        "deformation_m": 0.0009588117273595315,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0020706657095554758,
+        "nearest_gap_m": 0.0016942155772254853
+      },
+      "ring_pad": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "world": [
+          -0.07546951735999179,
+          1.5259089595036441,
+          0.6843278336709958
+        ],
+        "surface_world": [
+          -0.07704482140096615,
+          1.525358733455582,
+          0.6836528014485697
+        ],
+        "normal": [
+          0.875922823818858,
+          0.3079219662810713,
+          0.37140714774327704
+        ],
+        "canvas": [
+          289.52780355733336,
+          526.4633671353532
+        ],
+        "source_deviation_canvas": 11.72691525214666,
+        "deformation_m": 0.0005436387179359425,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017999832429278259,
+        "nearest_gap_m": 0.0017999832429280022
+      },
+      "little_pad": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "world": [
+          -0.06523360976674313,
+          1.5285842781544647,
+          0.6579695513323287
+        ],
+        "surface_world": [
+          -0.06680891380771749,
+          1.5280340521064026,
+          0.6572945191099026
+        ],
+        "normal": [
+          0.875922823818858,
+          0.3079219662810713,
+          0.37140714774327704
+        ],
+        "canvas": [
+          286.52310704308104,
+          534.0736133692891
+        ],
+        "source_deviation_canvas": 12.828680969915984,
+        "deformation_m": 0.000434753549956113,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017999832429280178,
+        "nearest_gap_m": 0.0017999832429280143
+      },
+      "palm": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "world": [
+          -0.04340693119183579,
+          1.4703453541778584,
+          0.6547777927618438
+        ],
+        "surface_world": [
+          -0.044982235232810155,
+          1.4697951281297963,
+          0.6541027605394176
+        ],
+        "normal": [
+          0.875922823818858,
+          0.3079219662810713,
+          0.37140714774327704
+        ],
+        "canvas": [
+          281.8779619471353,
+          533.4762827948111
+        ],
+        "source_deviation_canvas": 8.746009117897,
+        "deformation_m": 0.0005372769360743045,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017999832429278233,
+        "nearest_gap_m": 0.0017999832429278924
+      },
+      "palm_outer": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5481,
+        "normal_alignment": 0.9999906905155617,
+        "world": [
+          -0.04638901597373748,
+          1.5005465667208895,
+          0.6367718371200997
+        ],
+        "surface_world": [
+          -0.04796432001471184,
+          1.4999963406728274,
+          0.6360968048976735
+        ],
+        "normal": [
+          0.875922823818858,
+          0.3079219662810713,
+          0.37140714774327704
+        ],
+        "canvas": [
+          281.89704338279057,
+          539.3446607488107
+        ],
+        "source_deviation_canvas": 8.902904176785581,
+        "deformation_m": 0.00040683436051671773,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0017999832429279163,
+        "nearest_gap_m": 0.001799983242927862
+      },
+      "cuff_near": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5479,
+        "normal_alignment": 0.980215912677736,
+        "world": [
+          -0.023818676264590978,
+          1.4192591553491685,
+          0.6504041384743287
+        ],
+        "surface_world": [
+          -0.025393980305565337,
+          1.4187089293011064,
+          0.6497291062519025
+        ],
+        "normal": [
+          0.8425687694693786,
+          0.16564925043739978,
+          0.5124823846186177
+        ],
+        "canvas": [
+          277.8522277702639,
+          533.406448054237
+        ],
+        "source_deviation_canvas": 17.023177525321003,
+        "deformation_m": 0.0004240226458036252,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0007829589260300361,
+        "nearest_gap_m": 0.0017643886428198717
+      },
+      "cuff_far": {
+        "normal_ray_hit": true,
+        "normal_ray_triangle": 5724,
+        "normal_alignment": 0.9988224748498389,
+        "world": [
+          -0.028993697538410853,
+          1.476435400630205,
+          0.6187012117118807
+        ],
+        "surface_world": [
+          -0.030569001579385212,
+          1.4758851745821429,
+          0.6180261794894546
+        ],
+        "normal": [
+          0.8537855591846549,
+          0.3098496852643951,
+          0.41838187277808925
+        ],
+        "canvas": [
+          277.66992956549376,
+          543.7329298977861
+        ],
+        "source_deviation_canvas": 5.742423852752856,
+        "deformation_m": 0.001483539557740797,
+        "camera_ray_hit": true,
+        "camera_ray_gap_m": 0.0009527572956254279,
+        "nearest_gap_m": 0.0017978804547296807
+      }
+    },
+    "contours": [
+      {
+        "name": "S16 open panel palm rounded fingers:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005864505873443289,
+        "nearest_gap_m": 0.001764388642819939,
+        "camera_ray_gap_m": 0.0014442463984929948
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008168134065688179,
+        "nearest_gap_m": 0.0017643886428198806,
+        "camera_ray_gap_m": 0.0015479289710659423
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:2",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0010267771184714538,
+        "nearest_gap_m": 0.0017643886428198865,
+        "camera_ray_gap_m": 0.001489599521691838
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:3",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0012169927309604786,
+        "nearest_gap_m": 0.0017643886428198835,
+        "camera_ray_gap_m": 0.0014310755931536627
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:4",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0013881105084245973,
+        "nearest_gap_m": 0.0017643886428198384,
+        "camera_ray_gap_m": 0.0013723078209209923
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:5",
+        "normal_ray_hit": true,
+        "deformation_m": 0.001540780031344411,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.001313246861454771
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:6",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0016756502541933835,
+        "nearest_gap_m": 0.0017643886428199273,
+        "camera_ray_gap_m": 0.001253843389966211
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:7",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0017933695616365421,
+        "nearest_gap_m": 0.0017643886428198982,
+        "camera_ray_gap_m": 0.0017643886428197768
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:8",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018945858230408562,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428197887
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:9",
+        "normal_ray_hit": true,
+        "deformation_m": 0.001979946445301728,
+        "nearest_gap_m": 0.0017643886428198893,
+        "camera_ray_gap_m": 0.00176438864281993
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:10",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0020500984239915955,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428197824
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:11",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021056883928403333,
+        "nearest_gap_m": 0.0017643886428198893,
+        "camera_ray_gap_m": 0.0017643886428197698
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:12",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021473626715534278,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428198637
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:13",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021757673119677926,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428199472
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:14",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021915481425602186,
+        "nearest_gap_m": 0.0017643886428198266,
+        "camera_ray_gap_m": 0.0017643886428198507
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:15",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021953508113035864,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.001764388642819916
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:16",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021878208268828305,
+        "nearest_gap_m": 0.0017643886428198691,
+        "camera_ray_gap_m": 0.001764388642819763
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:17",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021696035982619014,
+        "nearest_gap_m": 0.0017643886428198618,
+        "camera_ray_gap_m": 0.001764388642819853
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:18",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002141344472624546,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198503
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:19",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021036887716711365,
+        "nearest_gap_m": 0.0017643886428199435,
+        "camera_ray_gap_m": 0.0017643886428198195
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:20",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0020572818262836468,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428197497
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:21",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002002769009566222,
+        "nearest_gap_m": 0.0017643886428199186,
+        "camera_ray_gap_m": 0.0017643886428198364
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:22",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0019407957682436553,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428200335
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:23",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018720076524434929,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428197412
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:24",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0017970503438421669,
+        "nearest_gap_m": 0.001764388642819856,
+        "camera_ray_gap_m": 0.001764388642819911
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:25",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0031034960126473457,
+        "nearest_gap_m": 0.0017643886428198835,
+        "camera_ray_gap_m": 0.0017643886428197985
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:26",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0032647587422049763,
+        "nearest_gap_m": 0.001764388642819961,
+        "camera_ray_gap_m": 0.0017643886428198791
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:27",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0034102649679336283,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428198813
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:28",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003540284123185299,
+        "nearest_gap_m": 0.0017643886428198618,
+        "camera_ray_gap_m": 0.0017643886428199093
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:29",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003655085084284113,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428198015
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:30",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0037549362305762573,
+        "nearest_gap_m": 0.0017643886428198835,
+        "camera_ray_gap_m": 0.0017643886428198201
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:31",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003840105502805598,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428197683
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:32",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003910860459827152,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428198325
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:33",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0039674683336535736,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428198433
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:34",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0040101960828581055,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198544
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:35",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004039310444327581,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428198457
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:36",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004055077983380314,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198806
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:37",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004057765142248581,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428198984
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:38",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004047638286922678,
+        "nearest_gap_m": 0.0017643886428198776,
+        "camera_ray_gap_m": 0.0017643886428198358
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:39",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0040249637523728,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.0017643886428198464
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:40",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003990007886138524,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198787
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:41",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003943037090292328,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.001764388642819751
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:42",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0038843178617689058,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198717
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:43",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0038141168310759006,
+        "nearest_gap_m": 0.0017643886428198676,
+        "camera_ray_gap_m": 0.0017643886428199054
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:44",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0037327007993612133,
+        "nearest_gap_m": 0.001764388642819856,
+        "camera_ray_gap_m": 0.001764388642819832
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:45",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003640336773855462,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428196991
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:46",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0035372920016737875,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.001764388642819868
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:47",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003423834001977197,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.001764388642819788
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:48",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0033002305964899073,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198624
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:49",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0031667499383682208,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198724
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:50",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0030870604764288725,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198863
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:51",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0029929189977942277,
+        "nearest_gap_m": 0.0017643886428198208,
+        "camera_ray_gap_m": 0.001764388642819797
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:52",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002885472520535901,
+        "nearest_gap_m": 0.0017643886428199142,
+        "camera_ray_gap_m": 0.0017643886428198828
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:53",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0027658684252790753,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198295
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:54",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0026352545446446836,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.001764388642819776
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:55",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0024947792401488053,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428199012
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:56",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0023455914665528473,
+        "nearest_gap_m": 0.001764388642819856,
+        "camera_ray_gap_m": 0.0017643886428198796
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:57",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021888408236395633,
+        "nearest_gap_m": 0.0017643886428198893,
+        "camera_ray_gap_m": 0.0017643886428196972
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:58",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002025677595407865,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198494
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:59",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018572527766512873,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428197334
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:60",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0016847180869197583,
+        "nearest_gap_m": 0.0017643886428198776,
+        "camera_ray_gap_m": 0.0017643886428197857
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:61",
+        "normal_ray_hit": true,
+        "deformation_m": 0.001509225971827947,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.001764388642819747
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:62",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0013319295917007857,
+        "nearest_gap_m": 0.0017643886428198776,
+        "camera_ray_gap_m": 0.0017643886428198037
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:63",
+        "normal_ray_hit": true,
+        "deformation_m": 0.001153982797531328,
+        "nearest_gap_m": 0.0017643886428199362,
+        "camera_ray_gap_m": 0.0017643886428198219
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:64",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009765400942417594,
+        "nearest_gap_m": 0.0017643886428199377,
+        "camera_ray_gap_m": 0.0017643886428198542
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:65",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008007565912181212,
+        "nearest_gap_m": 0.0017643886428199244,
+        "camera_ray_gap_m": 0.001764388642819819
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:66",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006277879401285583,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.001764388642819781
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:67",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000458790259993082,
+        "nearest_gap_m": 0.0017643886428198893,
+        "camera_ray_gap_m": 0.0017643886428198457
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:68",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00029492004951517343,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.001764388642819926
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:69",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00013733408667055718,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428198286
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:70",
+        "normal_ray_hit": true,
+        "deformation_m": 1.2810684441571762e-05,
+        "nearest_gap_m": 0.0017643886428199362,
+        "camera_ray_gap_m": 0.0017643886428198518
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:71",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00015435727947604822,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.001764388642819847
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:72",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00028614881242927887,
+        "nearest_gap_m": 0.0017643886428198893,
+        "camera_ray_gap_m": 0.0017643886428198629
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:73",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00040702864691680716,
+        "nearest_gap_m": 0.0017643886428198926,
+        "camera_ray_gap_m": 0.0017643886428197796
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:74",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006616227177832759,
+        "nearest_gap_m": 0.0017999832429279792,
+        "camera_ray_gap_m": 0.0017999832429277302
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:75",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000666493216407223,
+        "nearest_gap_m": 0.0017999832429280325,
+        "camera_ray_gap_m": 0.0009248597243737821
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:76",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006713362716631675,
+        "nearest_gap_m": 0.0017999832429279107,
+        "camera_ray_gap_m": 0.0010235148687707796
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:77",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006761233507423062,
+        "nearest_gap_m": 0.0017999832429279852,
+        "camera_ray_gap_m": 0.0011201191661684123
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:78",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006808259072237972,
+        "nearest_gap_m": 0.0017999832429279657,
+        "camera_ray_gap_m": 0.0012136354684664748
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:79",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006854153811447177,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0013030261524687237
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:80",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000689863199100354,
+        "nearest_gap_m": 0.001799983242927961,
+        "camera_ray_gap_m": 0.0013872531235817626
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:81",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006941407743761037,
+        "nearest_gap_m": 0.0017999832429280386,
+        "camera_ray_gap_m": 0.0014652778206532358
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:82",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006982195071148455,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.0015360612219512202
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:83",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007020707845082223,
+        "nearest_gap_m": 0.0017999832429279852,
+        "camera_ray_gap_m": 0.001598563852287882
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:84",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007056659810278586,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0016517457912849697
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:85",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007089764586797722,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.001694566682790198
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:86",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007119735672980513,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0017259857454389321
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:87",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007146286448652836,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.001744961784365463
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:88",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007169130178662953,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017504532040668159
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:89",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007187980016725716,
+        "nearest_gap_m": 0.0017999832429278924,
+        "camera_ray_gap_m": 0.0017414180224195165
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:90",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007202549009620663,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0017168138858487982
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:91",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007212550101647795,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0016755980856543759
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:92",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007217696139451049,
+        "nearest_gap_m": 0.0017686944679560094,
+        "camera_ray_gap_m": 0.0016167275754935995
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:93",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0011349760712461455,
+        "nearest_gap_m": 0.0017582868727914586,
+        "camera_ray_gap_m": 0.0019441901666397599
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:94",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0015139324646982163,
+        "nearest_gap_m": 0.001751056632208775,
+        "camera_ray_gap_m": 0.0022188707817424155
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:95",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018619558012160095,
+        "nearest_gap_m": 0.0017510566322087937,
+        "camera_ray_gap_m": 0.002443005033763871
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:96",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0021696788396490326,
+        "nearest_gap_m": 0.0017510566322087595,
+        "camera_ray_gap_m": 0.002606394985173836
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:97",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0024351661134158127,
+        "nearest_gap_m": 0.0017510566322087784,
+        "camera_ray_gap_m": 0.0027061272160131644
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:98",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0026583823311393086,
+        "nearest_gap_m": 0.0017529056379105051,
+        "camera_ray_gap_m": 0.0027411506859790317
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:99",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002926393213212268,
+        "nearest_gap_m": 0.0017571582288317678,
+        "camera_ray_gap_m": 0.002860548176478666
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:100",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0031687001981024073,
+        "nearest_gap_m": 0.0017601997180857086,
+        "camera_ray_gap_m": 0.0029418704029723713
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:101",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0033853416150193137,
+        "nearest_gap_m": 0.001760199718085669,
+        "camera_ray_gap_m": 0.0029866575021136456
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:102",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003576355853607818,
+        "nearest_gap_m": 0.0017601997180857086,
+        "camera_ray_gap_m": 0.002996450605134357
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:103",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0037417814569665436,
+        "nearest_gap_m": 0.0017601997180856953,
+        "camera_ray_gap_m": 0.002972791928182182
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:104",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003881657214420997,
+        "nearest_gap_m": 0.0017601997180857003,
+        "camera_ray_gap_m": 0.0029172248513544908
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:105",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003996022254049689,
+        "nearest_gap_m": 0.0017601997180856509,
+        "camera_ray_gap_m": 0.0028312939864015554
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:106",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004084916134949645,
+        "nearest_gap_m": 0.0017601997180857398,
+        "camera_ray_gap_m": 0.0027165452330719588
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:107",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004148378939231442,
+        "nearest_gap_m": 0.0017601997180857038,
+        "camera_ray_gap_m": 0.0052645768794192145
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:108",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004186451363718915,
+        "nearest_gap_m": 0.001760199718085712,
+        "camera_ray_gap_m": 0.00530698708379502
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:109",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004199174811356811,
+        "nearest_gap_m": 0.0017601997180856606,
+        "camera_ray_gap_m": 0.005324143054053667
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:110",
+        "normal_ray_hit": true,
+        "deformation_m": 0.004032132551918115,
+        "nearest_gap_m": 0.0016942155772254853,
+        "camera_ray_gap_m": 0.005161596161811743
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:111",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003823670042773679,
+        "nearest_gap_m": 0.001694215577225474,
+        "camera_ray_gap_m": 0.004957657224181543
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:112",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003577955174436432,
+        "nearest_gap_m": 0.0016942155772255013,
+        "camera_ray_gap_m": 0.004716460727499235
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:113",
+        "normal_ray_hit": true,
+        "deformation_m": 0.003296179003985005,
+        "nearest_gap_m": 0.0016942155772254604,
+        "camera_ray_gap_m": 0.0044391643408669725
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:114",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002979534617468584,
+        "nearest_gap_m": 0.0016942155772254604,
+        "camera_ray_gap_m": 0.003374852941513092
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:115",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0026292171758480823,
+        "nearest_gap_m": 0.0016942155772254853,
+        "camera_ray_gap_m": 0.0030779939250472036
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:116",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0022464239519523334,
+        "nearest_gap_m": 0.001694215577225417,
+        "camera_ray_gap_m": 0.002755401047486529
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:117",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018323543584291523,
+        "nearest_gap_m": 0.0016942155772254465,
+        "camera_ray_gap_m": 0.002408152741319536
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:118",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0013882099666433644,
+        "nearest_gap_m": 0.0016942155772254853,
+        "camera_ray_gap_m": 0.0020373291719180406
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:119",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0010678889005333878,
+        "nearest_gap_m": 0.0017964013421701173,
+        "camera_ray_gap_m": 0.001796401342170186
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:120",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009827658037271927,
+        "nearest_gap_m": 0.001796401342170189,
+        "camera_ray_gap_m": 0.002153218046013521
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:121",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008915507921688576,
+        "nearest_gap_m": 0.0017964013421701269,
+        "camera_ray_gap_m": 0.002064967581900259
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:122",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007943649249700918,
+        "nearest_gap_m": 0.0017964013421701269,
+        "camera_ray_gap_m": 0.0019704069472045315
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:123",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005743112154025471,
+        "nearest_gap_m": 0.0017999832429279852,
+        "camera_ray_gap_m": 0.0017999832429277391
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:124",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00057600492960571,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.001799983242927774
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:125",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005775607897194033,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0017999832429278864
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:126",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005789702824054518,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429277801
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:127",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005802248893804851,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.001799983242927797
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:128",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005813160877269929,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.001799983242927756
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:129",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005822353502351302,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429277602
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:130",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005829741457774911,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0017999832429279538
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:131",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005835239397139796,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429276238
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:132",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005838761943400578,
+        "nearest_gap_m": 0.0017999832429279822,
+        "camera_ray_gap_m": 0.0017999832429277727
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:133",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005840223693530951,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429278872
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:134",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005839539223653412,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.0017999832429280334
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:135",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005836623094438073,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429277777
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:136",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005831389856817067,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.001799983242927665
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:137",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005823754058096668,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429279464
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:138",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005813630248327433,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429278194
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:139",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005800932987063834,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429276771
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:140",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005785576850438446,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.001799983242927996
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:141",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005767476438560651,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.001799983242927841
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:142",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005746546383240658,
+        "nearest_gap_m": 0.0017999832429280095,
+        "camera_ray_gap_m": 0.0017999832429279022
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:143",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005722701356076708,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429279278
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:144",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006118364665180673,
+        "nearest_gap_m": 0.001796401342170189,
+        "camera_ray_gap_m": 0.0018422337082520065
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:145",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006496263219950599,
+        "nearest_gap_m": 0.001796401342170189,
+        "camera_ray_gap_m": 0.0018830162593534536
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:146",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006779616842698668,
+        "nearest_gap_m": 0.0017964013421701269,
+        "camera_ray_gap_m": 0.0019146614656275812
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:147",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006964922130635526,
+        "nearest_gap_m": 0.0017964013421701394,
+        "camera_ray_gap_m": 0.0019368274981805013
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:148",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007459950039458374,
+        "nearest_gap_m": 0.0017964013421701047,
+        "camera_ray_gap_m": 0.0019897253714644767
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:149",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007889138812950033,
+        "nearest_gap_m": 0.0017964013421701394,
+        "camera_ray_gap_m": 0.002036100229507646
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:150",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008251995051742065,
+        "nearest_gap_m": 0.0017964013421700922,
+        "camera_ray_gap_m": 0.002075889491431369
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:151",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008548026936235629,
+        "nearest_gap_m": 0.001796401342170152,
+        "camera_ray_gap_m": 0.00210903072512856
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:152",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000877674440663083,
+        "nearest_gap_m": 0.001796401342170102,
+        "camera_ray_gap_m": 0.0021354616658887117
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:153",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008937659345219301,
+        "nearest_gap_m": 0.0017964013421700677,
+        "camera_ray_gap_m": 0.002155120235308601
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:154",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009030285760811422,
+        "nearest_gap_m": 0.0017964013421701269,
+        "camera_ray_gap_m": 0.002167944560477116
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:155",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009054139975246735,
+        "nearest_gap_m": 0.0017964013421700427,
+        "camera_ray_gap_m": 0.0021738729934351144
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:156",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009008740812042153,
+        "nearest_gap_m": 0.0017964013421701394,
+        "camera_ray_gap_m": 0.002172844130904419
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:157",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008893609787034756,
+        "nearest_gap_m": 0.0017964013421701143,
+        "camera_ray_gap_m": 0.0021647968342828135
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:158",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008708271301035422,
+        "nearest_gap_m": 0.0017964013421701143,
+        "camera_ray_gap_m": 0.0021496702499003545
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:159",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008452252834400806,
+        "nearest_gap_m": 0.0017964013421700893,
+        "camera_ray_gap_m": 0.0021274038295285166
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:160",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008125085143508424,
+        "nearest_gap_m": 0.0017964013421701646,
+        "camera_ray_gap_m": 0.002097937351142422
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:161",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00077263024590562,
+        "nearest_gap_m": 0.0017964013421700301,
+        "camera_ray_gap_m": 0.002061210939925594
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:162",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007255442686153101,
+        "nearest_gap_m": 0.0017964013421701143,
+        "camera_ray_gap_m": 0.0020171650895163093
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:163",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006712047606080827,
+        "nearest_gap_m": 0.001796401342170211,
+        "camera_ray_gap_m": 0.001965740683481477
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:164",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006095663079754597,
+        "nearest_gap_m": 0.0017964013421701269,
+        "camera_ray_gap_m": 0.0019068790170214064
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:165",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005405839252739231,
+        "nearest_gap_m": 0.001796401342170102,
+        "camera_ray_gap_m": 0.0018405218188894594
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:166",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004975853563983047,
+        "nearest_gap_m": 0.001799983242927973,
+        "camera_ray_gap_m": 0.0017999832429278096
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:167",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004953039638978228,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429278517
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:168",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004932140561984266,
+        "nearest_gap_m": 0.0017999832429278682,
+        "camera_ray_gap_m": 0.0017999832429278326
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:169",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004913288838829014,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429279614
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:170",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000489661684447656,
+        "nearest_gap_m": 0.001799983242927973,
+        "camera_ray_gap_m": 0.0017999832429280535
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:171",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000488225680527633,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429278879
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:172",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004637002178777056,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.0017999832429278122
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:173",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004639332413596053,
+        "nearest_gap_m": 0.0017999832429278803,
+        "camera_ray_gap_m": 0.001799983242927946
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:174",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004642381697434611,
+        "nearest_gap_m": 0.0017999832429280386,
+        "camera_ray_gap_m": 0.0017999832429277858
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:175",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046459336367215165,
+        "nearest_gap_m": 0.0017999832429279367,
+        "camera_ray_gap_m": 0.0017999832429278577
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:176",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004649771732314934,
+        "nearest_gap_m": 0.0017999832429278924,
+        "camera_ray_gap_m": 0.0017999832429278029
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:177",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046536793850610584,
+        "nearest_gap_m": 0.0017999832429279822,
+        "camera_ray_gap_m": 0.0017999832429278222
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:178",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004657439901314726,
+        "nearest_gap_m": 0.0017999832429278803,
+        "camera_ray_gap_m": 0.0017999832429277602
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:179",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000466083649818923,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429276485
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:180",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004663652308717815,
+        "nearest_gap_m": 0.0017999832429279852,
+        "camera_ray_gap_m": 0.0017999832429278302
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:181",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046656703868477195,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0017999832429278838
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:182",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004666673712266499,
+        "nearest_gap_m": 0.0017999832429279046,
+        "camera_ray_gap_m": 0.0017999832429279453
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:183",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004666445195107334,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429279412
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:184",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046647676804705874,
+        "nearest_gap_m": 0.0017999832429279974,
+        "camera_ray_gap_m": 0.0017999832429278371
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:185",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004661423952791519,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429278111
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:186",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004656196740068476,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.001799983242927874
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:187",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004648868717926773,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429278551
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:188",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004639222513531025,
+        "nearest_gap_m": 0.001799983242927961,
+        "camera_ray_gap_m": 0.0017999832429278777
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:189",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046270407093212485,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429278335
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:190",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00046121058466240983,
+        "nearest_gap_m": 0.001799983242927941,
+        "camera_ray_gap_m": 0.001799983242927969
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:191",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004594200429090261,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429278684
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:192",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004573106925955978,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429277894
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:193",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004548607775200255,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429278367
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:194",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004520485386472718,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.001799983242927769
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:195",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00044885221439187,
+        "nearest_gap_m": 0.0017999832429279852,
+        "camera_ray_gap_m": 0.0017999832429277805
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:196",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00044525004088363795,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.0017999832429278328
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:197",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00043739401613128296,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429278567
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:198",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00042994620260415655,
+        "nearest_gap_m": 0.0017999832429279488,
+        "camera_ray_gap_m": 0.0017999832429277886
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:199",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00042289981837805366,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.001799983242927772
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:200",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00041624798558701,
+        "nearest_gap_m": 0.001799983242927973,
+        "camera_ray_gap_m": 0.0017999832429278423
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:201",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00040998373733746197,
+        "nearest_gap_m": 0.0017999832429279046,
+        "camera_ray_gap_m": 0.0017999832429278048
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:202",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00040410002446015245,
+        "nearest_gap_m": 0.0017999832429278682,
+        "camera_ray_gap_m": 0.0017999832429278417
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:203",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00039858972210181186,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429279336
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:204",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003934456361403708,
+        "nearest_gap_m": 0.0017999832429279094,
+        "camera_ray_gap_m": 0.0017999832429278642
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:205",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00038866050942729113,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429277073
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:206",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00038422702784432196,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0017999832429279273
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:207",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003801378261726885,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.001799983242927906
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:208",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003763854937716876,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429277378
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:209",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00037296258006475324,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429278803
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:210",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003698615998198991,
+        "nearest_gap_m": 0.001799983242927967,
+        "camera_ray_gap_m": 0.0017999832429278064
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:211",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003670750382348624,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429277235
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:212",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00036459535581650484,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429278686
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:213",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003624149930545172,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429276869
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:214",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003605263748909296,
+        "nearest_gap_m": 0.00179998324292799,
+        "camera_ray_gap_m": 0.0017999832429277122
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:215",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003589219149756374,
+        "nearest_gap_m": 0.0017999832429279107,
+        "camera_ray_gap_m": 0.001799983242927855
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:216",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003575940197181201,
+        "nearest_gap_m": 0.0017999832429279276,
+        "camera_ray_gap_m": 0.001799983242927968
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:217",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00035653509213167805,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.001852038113780806
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:218",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0003874434524770687,
+        "nearest_gap_m": 0.0017978804547296601,
+        "camera_ray_gap_m": 0.0017978804547296439
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:219",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004664470984045607,
+        "nearest_gap_m": 0.0017978804547296387,
+        "camera_ray_gap_m": 0.0017978804547297668
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:220",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005386826462336186,
+        "nearest_gap_m": 0.0017978804547296586,
+        "camera_ray_gap_m": 0.001797880454729877
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:221",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0010966033714659867,
+        "nearest_gap_m": 0.0016363818145333734,
+        "camera_ray_gap_m": null
+      },
+      {
+        "name": "S16 open panel palm rounded fingers:0:222",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005864505873443289,
+        "nearest_gap_m": 0.001764388642819939,
+        "camera_ray_gap_m": 0.0014442463984929948
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.002232349458521881,
+        "nearest_gap_m": 0.0017643886428199186,
+        "camera_ray_gap_m": 0.0017643886428197995
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0020073038172183275,
+        "nearest_gap_m": 0.0017643886428198952,
+        "camera_ray_gap_m": 0.001764388642819889
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:2",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0018021963436104893,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428197909
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:3",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0016163794663044166,
+        "nearest_gap_m": 0.0017643886428199069,
+        "camera_ray_gap_m": 0.001764388642819792
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:4",
+        "normal_ray_hit": true,
+        "deformation_m": 0.001449205227420934,
+        "nearest_gap_m": 0.0017643886428199069,
+        "camera_ray_gap_m": 0.0017643886428198305
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:5",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0013000253260471108,
+        "nearest_gap_m": 0.0017643886428199186,
+        "camera_ray_gap_m": 0.001764388642819859
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:6",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00116819116004083,
+        "nearest_gap_m": 0.0017643886428199069,
+        "camera_ray_gap_m": 0.0017643886428198518
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:7",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0010530538661871944,
+        "nearest_gap_m": 0.0017643886428198266,
+        "camera_ray_gap_m": 0.0017643886428198678
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:8",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009539643587002995,
+        "nearest_gap_m": 0.0017643886428198835,
+        "camera_ray_gap_m": 0.0017643886428197982
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:9",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008702733660700405,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198605
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:10",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008013314662490683,
+        "nearest_gap_m": 0.00176438864281985,
+        "camera_ray_gap_m": 0.0017643886428197635
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:11",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007464891201831085,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.001764388642819868
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:12",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007050967036746347,
+        "nearest_gap_m": 0.0017643886428199186,
+        "camera_ray_gap_m": 0.0017643886428198182
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:13",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006765045375860034,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428196957
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:14",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006600629163784026,
+        "nearest_gap_m": 0.0017643886428198618,
+        "camera_ray_gap_m": 0.001764388642819819
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:15",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006551221349869697,
+        "nearest_gap_m": 0.0017643886428198442,
+        "camera_ray_gap_m": 0.0017643886428198485
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:16",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006610325140239101,
+        "nearest_gap_m": 0.0017643886428199084,
+        "camera_ray_gap_m": 0.0017643886428198269
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:17",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000677144423326509,
+        "nearest_gap_m": 0.0017643886428198266,
+        "camera_ray_gap_m": 0.0017643886428198555
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:18",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007028083038305861,
+        "nearest_gap_m": 0.001764388642819866,
+        "camera_ray_gap_m": 0.001764388642819743
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:19",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007373746877829077,
+        "nearest_gap_m": 0.0017643886428199186,
+        "camera_ray_gap_m": 0.0017643886428198945
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:20",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0007801942172880956,
+        "nearest_gap_m": 0.0017643886428198923,
+        "camera_ray_gap_m": 0.001764388642819879
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:21",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008306176611917119,
+        "nearest_gap_m": 0.0017643886428198297,
+        "camera_ray_gap_m": 0.0017643886428198561
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:22",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0008879959302999442,
+        "nearest_gap_m": 0.0017643886428198865,
+        "camera_ray_gap_m": 0.0017643886428198366
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:23",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0009516800909357677,
+        "nearest_gap_m": 0.001764388642819856,
+        "camera_ray_gap_m": 0.001764388642819828
+      },
+      {
+        "name": "S16 thumb bend visible on palm:0:24",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0010210213768380198,
+        "nearest_gap_m": 0.0017643886428198865,
+        "camera_ray_gap_m": 0.001252618263721342
+      },
+      {
+        "name": "S16 middle finger separation:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00040702864691680716,
+        "nearest_gap_m": 0.0017643886428198926,
+        "camera_ray_gap_m": 0.0017643886428197796
+      },
+      {
+        "name": "S16 middle finger separation:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004407832775844351,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198488
+      },
+      {
+        "name": "S16 middle finger separation:0:2",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004803484501848743,
+        "nearest_gap_m": 0.0017643886428198325,
+        "camera_ray_gap_m": 0.0017643886428197948
+      },
+      {
+        "name": "S16 middle finger separation:0:3",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005255124641660464,
+        "nearest_gap_m": 0.0017643886428199127,
+        "camera_ray_gap_m": 0.0017643886428198292
+      },
+      {
+        "name": "S16 middle finger separation:0:4",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005760638981006135,
+        "nearest_gap_m": 0.001764388642819901,
+        "camera_ray_gap_m": 0.0017643886428198928
+      },
+      {
+        "name": "S16 middle finger separation:0:5",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006317915983890957,
+        "nearest_gap_m": 0.001734571892908453,
+        "camera_ray_gap_m": 0.001764388642819763
+      },
+      {
+        "name": "S16 middle finger separation:0:6",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000692484668019997,
+        "nearest_gap_m": 0.0017992576949992596,
+        "camera_ray_gap_m": 0.0017643886428198056
+      },
+      {
+        "name": "S16 middle finger separation:0:7",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006891944232488502,
+        "nearest_gap_m": 0.0017999832429278682,
+        "camera_ray_gap_m": 0.001697010530166465
+      },
+      {
+        "name": "S16 middle finger separation:0:8",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006851615027827961,
+        "nearest_gap_m": 0.0017999832429279488,
+        "camera_ray_gap_m": 0.0016244500393379929
+      },
+      {
+        "name": "S16 middle finger separation:0:9",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006811168021812738,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0015476296412690362
+      },
+      {
+        "name": "S16 middle finger separation:0:10",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006770656599358644,
+        "nearest_gap_m": 0.0017999832429280386,
+        "camera_ray_gap_m": 0.0014667603962050723
+      },
+      {
+        "name": "S16 middle finger separation:0:11",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006730134124245548,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.0013820531649093401
+      },
+      {
+        "name": "S16 middle finger separation:0:12",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006689653941739339,
+        "nearest_gap_m": 0.0017999832429280082,
+        "camera_ray_gap_m": 0.0012937186195650858
+      },
+      {
+        "name": "S16 middle finger separation:0:13",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006649269381267624,
+        "nearest_gap_m": 0.0017999832429280325,
+        "camera_ray_gap_m": 0.0012019672546166853
+      },
+      {
+        "name": "S16 middle finger separation:0:14",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006609033759041824,
+        "nearest_gap_m": 0.0017999832429279154,
+        "camera_ray_gap_m": 0.0011070093975555622
+      },
+      {
+        "name": "S16 middle finger separation:0:15",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006569000380673326,
+        "nearest_gap_m": 0.0017999832429280325,
+        "camera_ray_gap_m": 0.001009055219649543
+      },
+      {
+        "name": "S16 middle finger separation:0:16",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006529222543789129,
+        "nearest_gap_m": 0.0017999832429280082,
+        "camera_ray_gap_m": 0.0009083147466158296
+      },
+      {
+        "name": "S16 middle finger separation:0:17",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006489753540621662,
+        "nearest_gap_m": 0.0017999832429280204,
+        "camera_ray_gap_m": 0.0017999832429276851
+      },
+      {
+        "name": "S16 middle finger separation:0:18",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006450646660601379,
+        "nearest_gap_m": 0.001799983242927996,
+        "camera_ray_gap_m": 0.0017999832429278848
+      },
+      {
+        "name": "S16 middle finger separation:0:19",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006411955192914591,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429279354
+      },
+      {
+        "name": "S16 middle finger separation:0:20",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006373732429098774,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.001799983242927791
+      },
+      {
+        "name": "S16 middle finger separation:0:21",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006336031665569046,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.0017999832429278296
+      },
+      {
+        "name": "S16 middle finger separation:0:22",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006298906206169971,
+        "nearest_gap_m": 0.0017999832429280264,
+        "camera_ray_gap_m": 0.001799983242927848
+      },
+      {
+        "name": "S16 middle finger separation:0:23",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006262409364712869,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429277517
+      },
+      {
+        "name": "S16 middle finger separation:0:24",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006226594467495299,
+        "nearest_gap_m": 0.001799983242927996,
+        "camera_ray_gap_m": 0.0017999832429277868
+      },
+      {
+        "name": "S16 ring finger separation:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006211129969399255,
+        "nearest_gap_m": 0.0017964013421701394,
+        "camera_ray_gap_m": 0.0018096317994964817
+      },
+      {
+        "name": "S16 ring finger separation:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006102998817723068,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429278558
+      },
+      {
+        "name": "S16 ring finger separation:0:2",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006089926020252455,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0017999832429278508
+      },
+      {
+        "name": "S16 ring finger separation:0:3",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000607548779501118,
+        "nearest_gap_m": 0.0017999832429280507,
+        "camera_ray_gap_m": 0.0017999832429278389
+      },
+      {
+        "name": "S16 ring finger separation:0:4",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006059746743532151,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.001799983242927821
+      },
+      {
+        "name": "S16 ring finger separation:0:5",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006042765395194872,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429278638
+      },
+      {
+        "name": "S16 ring finger separation:0:6",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006024606215465022,
+        "nearest_gap_m": 0.0017999832429280143,
+        "camera_ray_gap_m": 0.0017999832429278963
+      },
+      {
+        "name": "S16 ring finger separation:0:7",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0006005331613707855,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.001799983242927685
+      },
+      {
+        "name": "S16 ring finger separation:0:8",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005985003950626503,
+        "nearest_gap_m": 0.0017999832429279488,
+        "camera_ray_gap_m": 0.0017999832429278215
+      },
+      {
+        "name": "S16 ring finger separation:0:9",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005963685545224248,
+        "nearest_gap_m": 0.001799983242927958,
+        "camera_ray_gap_m": 0.0017999832429278404
+      },
+      {
+        "name": "S16 ring finger separation:0:10",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005941438681435613,
+        "nearest_gap_m": 0.001799983242927961,
+        "camera_ray_gap_m": 0.0017999832429276383
+      },
+      {
+        "name": "S16 ring finger separation:0:11",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005918325614301297,
+        "nearest_gap_m": 0.0017999832429278682,
+        "camera_ray_gap_m": 0.0017999832429278994
+      },
+      {
+        "name": "S16 ring finger separation:0:12",
+        "normal_ray_hit": true,
+        "deformation_m": 0.000589440857574238,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429278794
+      },
+      {
+        "name": "S16 ring finger separation:0:13",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005869749779948482,
+        "nearest_gap_m": 0.0017999832429279336,
+        "camera_ray_gap_m": 0.0017999832429277667
+      },
+      {
+        "name": "S16 ring finger separation:0:14",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005844411428344406,
+        "nearest_gap_m": 0.0017999832429279779,
+        "camera_ray_gap_m": 0.0017999832429279074
+      },
+      {
+        "name": "S16 ring finger separation:0:15",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005818455714178867,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429279245
+      },
+      {
+        "name": "S16 ring finger separation:0:16",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005791944826667751,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0017999832429278339
+      },
+      {
+        "name": "S16 ring finger separation:0:17",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005764940954794622,
+        "nearest_gap_m": 0.0017999832429278985,
+        "camera_ray_gap_m": 0.0017999832429278198
+      },
+      {
+        "name": "S16 ring finger separation:0:18",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005737506290651684,
+        "nearest_gap_m": 0.0017999832429279458,
+        "camera_ray_gap_m": 0.0017999832429277673
+      },
+      {
+        "name": "S16 ring finger separation:0:19",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005709703032434003,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429278716
+      },
+      {
+        "name": "S16 ring finger separation:0:20",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005681593386998233,
+        "nearest_gap_m": 0.0017999832429279488,
+        "camera_ray_gap_m": 0.0017999832429277417
+      },
+      {
+        "name": "S16 ring finger separation:0:21",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005653239572031495,
+        "nearest_gap_m": 0.001799983242927967,
+        "camera_ray_gap_m": 0.0017999832429278376
+      },
+      {
+        "name": "S16 ring finger separation:0:22",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005624703817823377,
+        "nearest_gap_m": 0.0017999832429279033,
+        "camera_ray_gap_m": 0.0017999832429278807
+      },
+      {
+        "name": "S16 ring finger separation:0:23",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005596048368643505,
+        "nearest_gap_m": 0.0017999832429280022,
+        "camera_ray_gap_m": 0.0017999832429277942
+      },
+      {
+        "name": "S16 ring finger separation:0:24",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0005567335483723907,
+        "nearest_gap_m": 0.0017999832429279215,
+        "camera_ray_gap_m": 0.0017999832429278532
+      },
+      {
+        "name": "S16 little finger separation:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.00047573274318290257,
+        "nearest_gap_m": 0.00179998324292797,
+        "camera_ray_gap_m": 0.0017999832429279356
+      },
+      {
+        "name": "S16 little finger separation:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0004656778571220812,
+        "nearest_gap_m": 0.0017999832429279367,
+        "camera_ray_gap_m": 0.001799983242927822
+      },
+      {
+        "name": "S16 narrow cuff at panel palm:0:0",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0015963729642205367,
+        "nearest_gap_m": 0.001764388642819853,
+        "camera_ray_gap_m": 0.0016107633524335195
+      },
+      {
+        "name": "S16 narrow cuff at panel palm:0:1",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0014648648692811201,
+        "nearest_gap_m": 0.0017978804547296558,
+        "camera_ray_gap_m": 0.0013827904256118045
+      },
+      {
+        "name": "S16 narrow cuff at panel palm:0:2",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0019774756727296214,
+        "nearest_gap_m": 0.0017737108503748417,
+        "camera_ray_gap_m": null
+      },
+      {
+        "name": "S16 narrow cuff at panel palm:0:3",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0023548336523009027,
+        "nearest_gap_m": 0.0017469917715994719,
+        "camera_ray_gap_m": null
+      },
+      {
+        "name": "S16 narrow cuff at panel palm:0:4",
+        "normal_ray_hit": true,
+        "deformation_m": 0.0015963729642205367,
+        "nearest_gap_m": 0.001764388642819853,
+        "camera_ray_gap_m": 0.0016107633524335195
+      }
+    ],
+    "fill_probes": [
+      {
+        "vertex_nearest_signed_gap_range_m": [
+          0.0016363818145333734,
+          0.0017999832429280798
+        ],
+        "triangle_centre_nearest_signed_gap_range_m": [
+          0.0013210159154211788,
+          0.001892285837320275
+        ],
+        "source_name": "S16 open panel palm rounded fingers",
+        "vertices": 1787,
+        "triangles": 3334,
+        "normal_ray_missing_vertices": [],
+        "nearest_mapping": {
+          "inverted": 1,
+          "minimum_before_after_dot_m4": -2.2488100394570147e-11,
+          "inverted_source_canvas_triangles": [
+            [
+              [
+                271.8999999999998,
+                535.6046874999995
+              ],
+              [
+                279.0,
+                539.0
+              ],
+              [
+                260.0,
+                530.0
+              ]
+            ]
+          ]
+        },
+        "fixed_normal_mapping": {
+          "inverted": 0,
+          "minimum_before_after_dot_m4": 1.719161432512495e-14,
+          "inverted_source_canvas_triangles": []
+        }
+      },
+      {
+        "vertex_nearest_signed_gap_range_m": [
+          0.0006283892242376004,
+          0.0022999785881858627
+        ],
+        "triangle_centre_nearest_signed_gap_range_m": [
+          0.0005205986197612692,
+          0.0033159357343026346
+        ],
+        "source_name": "S16 narrow cuff at panel palm",
+        "vertices": 210,
+        "triangles": 414,
+        "normal_ray_missing_vertices": [],
+        "nearest_mapping": {
+          "inverted": 6,
+          "minimum_before_after_dot_m4": -1.4560297674048702e-10,
+          "inverted_source_canvas_triangles": [
+            [
+              [
+                270.2999999999998,
+                533.9000000000003
+              ],
+              [
+                265.39999999999986,
+                531.8000000000002
+              ],
+              [
+                259.0,
+                529.0
+              ]
+            ],
+            [
+              [
+                278.69999999999965,
+                540.2000000000007
+              ],
+              [
+                279.39999999999964,
+                538.8000000000006
+              ],
+              [
+                280.0,
+                538.0
+              ]
+            ],
+            [
+              [
+                272.39999999999975,
+                539.5000000000007
+              ],
+              [
+                274.4999999999997,
+                540.2000000000007
+              ],
+              [
+                275.8999999999997,
+                540.9000000000008
+              ]
+            ],
+            [
+              [
+                262.5999999999999,
+                535.3000000000004
+              ],
+              [
+                267.49999999999983,
+                537.4000000000005
+              ],
+              [
+                257.0,
+                533.0
+              ]
+            ],
+            [
+              [
+                274.4999999999997,
+                540.2000000000007
+              ],
+              [
+                275.1999999999997,
+                540.2000000000007
+              ],
+              [
+                275.8999999999997,
+                540.9000000000008
+              ]
+            ],
+            [
+              [
+                275.8999999999997,
+                540.9000000000008
+              ],
+              [
+                277.29999999999967,
+                541.6000000000008
+              ],
+              [
+                278.0,
+                542.0
+              ]
+            ]
+          ]
+        },
+        "fixed_normal_mapping": {
+          "inverted": 0,
+          "minimum_before_after_dot_m4": 7.666862151705337e-13,
+          "inverted_source_canvas_triangles": []
+        }
+      }
+    ],
+    "pure_source_tessellation_not_native_Bmesh": true,
+    "native_render_pass": false
+  },
+  "full_source_fill_curve_and_ink_margin_sample_count": 3276,
+  "full_source_normal_ray_missing_samples": 0,
+  "native_actual_BMesh_or_final_visual_pass": false,
+  "first_native_evaluated_mesh_contact_check_still_required": true,
+  "changed_native_files": [
+    "seated_panel_articulation_r04.py",
+    "seated_panel_recipe_r04.py"
+  ],
+  "camera_car_geometry_head_torso_source_palette_unchanged": true,
+  "source_lengths_preserved_no_stretch": true,
+  "maximum_deformation_bound_unchanged_m": 0.008,
+  "required_camera_gap_bounds_unchanged_m": [
+    0.0005,
+    0.0035
+  ],
+  "evaluated_vertex_centre_gap_bounds_unchanged_m": [
+    0.0002,
+    0.0035
+  ],
+  "native_inversion_guard_retained": true,
+  "no_nearest_point_fallback": true,
+  "projection_ray_start_margin_m": 0.02,
+  "projection_ray_length_m": 0.04,
+  "new_native_planarity_and_tangent_checks": true,
+  "surface_cache_cleared_at_each_adaptation": true,
+  "local_Blender_execution": false
+}
