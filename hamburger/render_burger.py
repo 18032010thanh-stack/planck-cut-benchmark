@@ -140,7 +140,7 @@ def crumb_hierarchy(m,kind,coord,extent,p):
     """
     if kind=='bread':
         freqs=(19.,145.,1100.,8200.)
-        stops=[(.07,(.075,.040,.019)),(.15,(.095,.052,.025)),(.205,(.20,.113,.050)),(.255,(.51,.32,.155)),(.32,(.76,.53,.29)),(.47,(.64,.43,.23)),(.90,(.72,.51,.29))]
+        stops=[(.06,(.055,.027,.012)),(.16,(.083,.043,.018)),(.23,(.18,.091,.036)),(.29,(.40,.245,.111)),(.36,(.61,.40,.20)),(.52,(.55,.35,.16)),(.90,(.62,.43,.22))]
         grain=(.72,.67,.59)
         p.inputs['Roughness'].default_value=.78
     elif kind=='matrix':
@@ -185,8 +185,8 @@ def crumb_hierarchy(m,kind,coord,extent,p):
         # grain is weighted to the bread walls, not painted into the void.
         # This changes native shading only, not the licensed macro mesh.
         if kind=='bread':
-            shoulder=nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',q,.14),.18)))
-            relief_grain=nmath(m,'MULTIPLY',shoulder,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.11))
+            shoulder=nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',q,.13),.23)))
+            relief_grain=nmath(m,'MULTIPLY',shoulder,nmath(m,'MULTIPLY',grain_noise.outputs['Fac'],.22))
             height=nmath(m,'ADD',shoulder,relief_grain)
         elif kind=='starch':
             shoulder=nmath(m,'MINIMUM',1.,nmath(m,'MAXIMUM',0.,nmath(m,'DIVIDE',nmath(m,'SUBTRACT',.45,q),.16)))
@@ -205,8 +205,8 @@ def crumb_hierarchy(m,kind,coord,extent,p):
             relief=nmath(m,'ADD',nmath(m,'MULTIPLY',relief,nmath(m,'SUBTRACT',1.,weight)),nmath(m,'MULTIPLY',height,weight))
     connect(m,pigment,p.inputs['Base Color'])
     bump=node(m,'ShaderNodeBump','NESTED_NATIVE_CUT_RELIEF')
-    bump.inputs['Strength'].default_value=.60 if kind=='bread' else .40
-    bump.inputs['Distance'].default_value=.020 if kind=='bread' else .010
+    bump.inputs['Strength'].default_value=.74 if kind=='bread' else .40
+    bump.inputs['Distance'].default_value=.026 if kind=='bread' else .010
     connect(m,relief,bump.inputs['Height']);connect(m,bump.outputs['Normal'],p.inputs['Normal'])
     m['burger_section_material']=kind;m['hierarchical_rest_domain']=True
     return m
@@ -473,6 +473,34 @@ class BurgerFilm(base.Film):
                     weight=nmath(vm,'ADD',.65,nmath(vm,'MULTIPLY',noise,.35))
                     connect(vm,nmath(vm,'MULTIPLY',old,weight),target)
                     vm['ep03_local_glare_guard']=True
+            # Match the actual EP01/02 late-stage contrast without raising
+            # overall exposure: keep white wireframes and final text unchanged.
+            if stage in ('quarks','planck'):
+                seen=set()
+                for ob in h['objects']:
+                    if ob.type!='MESH':continue
+                    for vm in ob.data.materials:
+                        if not vm or vm in seen or not vm.use_nodes:continue
+                        seen.add(vm);ns=vm.node_tree.nodes
+                        if vm.get('ep03_field_contrast'):continue
+                        if stage=='quarks' and vm.get('r20_quark_field'):
+                            # F2185: boost native interior lobes only, taper
+                            # to the existing dense quark field as it grows.
+                            vol=next((n for n in ns if n.type=='PRINCIPLED_VOLUME'),None)
+                            progress=ns.get('R20_QUARK_CLOUD_BLEND')
+                            if vol and progress and vol.inputs['Emission Strength'].is_linked:
+                                target=vol.inputs['Emission Strength'];old=target.links[0].from_socket
+                                gain=nmath(vm,'ADD',1.,nmath(vm,'MULTIPLY',.8,nmath(vm,'SUBTRACT',1.,progress.outputs[0])))
+                                connect(vm,nmath(vm,'MULTIPLY',old,gain),target)
+                                vm['ep03_field_contrast']=True
+                        elif stage=='planck' and ns.get('FOAM_FILAMENT_WIDTH'):
+                            # F2859: fine filament contrast, not uniform haze.
+                            # Remains a native evolving volume, not raster.
+                            vol=next((n for n in ns if n.type=='PRINCIPLED_VOLUME'),None)
+                            if vol and vol.inputs['Emission Strength'].is_linked:
+                                target=vol.inputs['Emission Strength'];old=target.links[0].from_socket
+                                connect(vm,nmath(vm,'MULTIPLY',old,1.55),target)
+                                vm['ep03_field_contrast']=True
             if stage in ('cellulose','chains_transition'):
                 for o in h['objects']:
                     if o.type=='MESH':
