@@ -1,0 +1,1864 @@
+{
+  "schema": "uphill.public-whole-result-review/v1",
+  "review_id": "A1",
+  "status": "COMPLETE",
+  "visual_result": "NO_NEW_BLOCKING_DEFECT_OBSERVED_WITH_RETAINED_LIMITATIONS",
+  "review_scope": "One coordinated sampled visual review of the actual assembled actor film, with full-rate critical windows.",
+  "subject": {
+    "file_name": "UPHILL_ACTOR_FILM_REVIEW.mp4",
+    "sha256": "856875faee39d739a04bfe42134c553b2a7a05732b4a290090cd67dcb13d79d2",
+    "bytes": 6183143,
+    "frame_count": 454,
+    "fps": "24/1",
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 18.916667
+  },
+  "provenance": {
+    "repository": "18032010thanh-stack/planck-cut-benchmark",
+    "native": {
+      "source_commit": "2b50d7854e4b0dcc0f7fa74d4804bc291b5c2ace",
+      "run_id": 49365045717,
+      "run_attempt": 1,
+      "successful_worker_count": 30,
+      "frame_count": 454,
+      "request_sha256": "d74e4a9abc7498d31ff48fedd7eb918e6d07140cf58966f4c3dee54be5d38c73"
+    },
+    "assembly": {
+      "source_commit": "5e2fd03953352197d4d1d710c998468d0424c968",
+      "run_id": 49375088627,
+      "run_attempt": 1,
+      "job_run_id": 151958094582,
+      "artifact_id": 16799658965,
+      "artifact_zip_sha256": "eb665dccb6779943a282cc267765a286ccaa9cec72617e92d3a2e109caeac121",
+      "artifact_zip_bytes": 56095401,
+      "request_sha256": "b0bc88bc9e796d1de58bdfae0391ceedb76ee16117400f5bed172cb6dbaa9ba6",
+      "selection_sha256": "b6e945042d36c9cedb5727196279a09c4ba00157bf8e08d48dbe2e4065906f19"
+    }
+  },
+  "method": {
+    "basis": "Only actual successfully emitted and inspected images in the three review ledgers are counted. Repeated images are included in emission totals and deduplicated in unique-frame totals. Planned or truncated/unemitted images are excluded.",
+    "overview_fps": 6,
+    "overview_short_side_pixels": 360,
+    "critical_window_fps": 24,
+    "critical_window_short_side_pixels": 540,
+    "frame_numbering": "1-based; frame=round(returned_timestamp_seconds*24)+1",
+    "real_time_playback_claimed": false,
+    "every_frame_individually_reviewed": false,
+    "new_views_or_renders_during_consolidation": false,
+    "reference_basis": "Existing source-observed exposure/placement/cut notes, plus the early reviewer's one targeted rear-glass visibility comparison. No new reference inspection was performed for this consolidation."
+  },
+  "coverage": {
+    "assigned_frame_ranges_cover": [
+      1,
+      454
+    ],
+    "assigned_frame_count": 454,
+    "assigned_ranges_have_gaps": false,
+    "assigned_ranges_overlap": false,
+    "emitted_images_reviewed": 261,
+    "distinct_frames_reviewed": 225,
+    "cross_part_shared_frames": [
+      194
+    ],
+    "shared_frame_reason": "F194 was inspected by both adjacent reviewers for the193/194 cut.",
+    "emitted_images_by_sampling_fps": {
+      "6": 115,
+      "24": 146
+    },
+    "actual_unique_frames": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74,
+      77,
+      81,
+      82,
+      83,
+      84,
+      85,
+      89,
+      93,
+      97,
+      98,
+      99,
+      100,
+      101,
+      105,
+      109,
+      113,
+      117,
+      121,
+      122,
+      123,
+      124,
+      125,
+      129,
+      133,
+      137,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      149,
+      153,
+      157,
+      161,
+      165,
+      166,
+      167,
+      171,
+      175,
+      179,
+      183,
+      187,
+      191,
+      193,
+      194,
+      198,
+      202,
+      206,
+      210,
+      212,
+      213,
+      214,
+      215,
+      218,
+      222,
+      226,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      238,
+      242,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      270,
+      274,
+      278,
+      282,
+      286,
+      287,
+      288,
+      292,
+      296,
+      300,
+      304,
+      308,
+      309,
+      310,
+      311,
+      312,
+      316,
+      319,
+      320,
+      321,
+      324,
+      328,
+      332,
+      335,
+      336,
+      337,
+      340,
+      344,
+      348,
+      352,
+      356,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      384,
+      388,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      400,
+      404,
+      408,
+      412,
+      416,
+      417,
+      418,
+      419,
+      423,
+      427,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      439,
+      443,
+      447,
+      451,
+      454
+    ],
+    "full_rate_reviewed_frame_ranges_inclusive": [
+      [
+        25,
+        69
+      ],
+      [
+        71,
+        74
+      ],
+      [
+        82,
+        85
+      ],
+      [
+        98,
+        101
+      ],
+      [
+        122,
+        125
+      ],
+      [
+        142,
+        146
+      ],
+      [
+        166,
+        166
+      ],
+      [
+        193,
+        194
+      ],
+      [
+        212,
+        215
+      ],
+      [
+        229,
+        233
+      ],
+      [
+        244,
+        267
+      ],
+      [
+        287,
+        287
+      ],
+      [
+        309,
+        311
+      ],
+      [
+        319,
+        321
+      ],
+      [
+        335,
+        337
+      ],
+      [
+        358,
+        363
+      ],
+      [
+        368,
+        379
+      ],
+      [
+        392,
+        398
+      ],
+      [
+        417,
+        418
+      ],
+      [
+        430,
+        435
+      ],
+      [
+        454,
+        454
+      ]
+    ]
+  },
+  "parts": [
+    {
+      "id": "early",
+      "report_file": "early.json",
+      "report_sha256": "c8161eb0da045028e71582906061c090014f35323386de2754db616982722e1b",
+      "reported_decision": "NO_NEW_BLOCKING_DEFECT_OBSERVED_WITH_LIMITS",
+      "assigned_frame_ranges_inclusive": [
+        [
+          1,
+          166
+        ]
+      ],
+      "assigned_timestamp_ranges_seconds_end_exclusive": [
+        [
+          0.0,
+          6.916666666666667
+        ]
+      ],
+      "actual_unique_frame_count": 92,
+      "emitted_images_reviewed": 109,
+      "actual_unique_frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        77,
+        81,
+        82,
+        83,
+        84,
+        85,
+        89,
+        93,
+        97,
+        98,
+        99,
+        100,
+        101,
+        105,
+        109,
+        113,
+        117,
+        121,
+        122,
+        123,
+        124,
+        125,
+        129,
+        133,
+        137,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        149,
+        153,
+        157,
+        161,
+        165,
+        166
+      ],
+      "review_windows": [
+        {
+          "id": "overview",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33,
+            37,
+            41,
+            45,
+            49,
+            53,
+            57,
+            61,
+            65,
+            69,
+            73,
+            77,
+            81,
+            85,
+            89,
+            93,
+            97,
+            101,
+            105,
+            109,
+            113,
+            117,
+            121,
+            125,
+            129,
+            133,
+            137,
+            141,
+            145,
+            149,
+            153,
+            157,
+            161,
+            165
+          ],
+          "returned_timestamps_seconds": [
+            0,
+            0.166666667,
+            0.333333333,
+            0.5,
+            0.666666667,
+            0.833333333,
+            1,
+            1.166666667,
+            1.333333333,
+            1.5,
+            1.666666667,
+            1.833333333,
+            2,
+            2.166666667,
+            2.333333333,
+            2.5,
+            2.666666667,
+            2.833333333,
+            3,
+            3.166666667,
+            3.333333333,
+            3.5,
+            3.666666667,
+            3.833333333,
+            4,
+            4.166666667,
+            4.333333333,
+            4.5,
+            4.666666667,
+            4.833333333,
+            5,
+            5.166666667,
+            5.333333333,
+            5.5,
+            5.666666667,
+            5.833333333,
+            6,
+            6.166666667,
+            6.333333333,
+            6.5,
+            6.666666667,
+            6.833333333
+          ],
+          "emitted_images_reviewed": 42
+        },
+        {
+          "id": "hands",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "returned_timestamps_seconds": [
+            1,
+            1.041666667,
+            1.083333333,
+            1.125,
+            1.166666667,
+            1.208333333,
+            1.25,
+            1.291666667,
+            1.333333333,
+            1.375,
+            1.416666667,
+            1.458333333,
+            1.5,
+            1.541666667,
+            1.583333333,
+            1.625,
+            1.666666667,
+            1.708333333,
+            1.75,
+            1.791666667,
+            1.833333333,
+            1.875,
+            1.916666667,
+            1.958333333,
+            2,
+            2.041666667,
+            2.083333333,
+            2.125,
+            2.166666667,
+            2.208333333,
+            2.25,
+            2.291666667,
+            2.333333333,
+            2.375,
+            2.416666667,
+            2.458333333,
+            2.5,
+            2.541666667,
+            2.583333333,
+            2.625,
+            2.666666667,
+            2.708333333,
+            2.75,
+            2.791666667,
+            2.833333333
+          ],
+          "emitted_images_reviewed": 45
+        },
+        {
+          "id": "cut_71_74",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            71,
+            72,
+            73,
+            74
+          ],
+          "returned_timestamps_seconds": [
+            2.916666667,
+            2.958333333,
+            3,
+            3.041666667
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "cut_82_85",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "returned_timestamps_seconds": [
+            3.375,
+            3.416666667,
+            3.458333333,
+            3.5
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "cut_98_101",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            98,
+            99,
+            100,
+            101
+          ],
+          "returned_timestamps_seconds": [
+            4.041666667,
+            4.083333333,
+            4.125,
+            4.166666667
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "cut_122_125",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            122,
+            123,
+            124,
+            125
+          ],
+          "returned_timestamps_seconds": [
+            5.041666667,
+            5.083333333,
+            5.125,
+            5.166666667
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "cut_142_146",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            142,
+            143,
+            144,
+            145,
+            146
+          ],
+          "returned_timestamps_seconds": [
+            5.875,
+            5.916666667,
+            5.958333333,
+            6,
+            6.041666667
+          ],
+          "emitted_images_reviewed": 5
+        },
+        {
+          "id": "cut_166_166",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            166
+          ],
+          "returned_timestamps_seconds": [
+            6.875
+          ],
+          "emitted_images_reviewed": 1
+        }
+      ]
+    },
+    {
+      "id": "middle_late",
+      "report_file": "root_middle_late.json",
+      "report_sha256": "efe7613dc2bbdd0d856c9a45493f90feba0e147036882f0f638b0cc0003fa06f",
+      "reported_decision": "PASS_SCOPED_ACTUAL_FILM_REVIEW",
+      "assigned_frame_ranges_inclusive": [
+        [
+          167,
+          193
+        ],
+        [
+          288,
+          418
+        ]
+      ],
+      "assigned_timestamp_ranges_seconds_end_exclusive": [
+        [
+          6.916666666666667,
+          8.041666666666666
+        ],
+        [
+          11.958333333333334,
+          17.416666666666668
+        ]
+      ],
+      "actual_unique_frame_count": 70,
+      "emitted_images_reviewed": 78,
+      "actual_unique_frames": [
+        167,
+        171,
+        175,
+        179,
+        183,
+        187,
+        191,
+        193,
+        194,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        309,
+        310,
+        311,
+        312,
+        316,
+        319,
+        320,
+        321,
+        324,
+        328,
+        332,
+        335,
+        336,
+        337,
+        340,
+        344,
+        348,
+        352,
+        356,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        384,
+        388,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        400,
+        404,
+        408,
+        412,
+        416,
+        417,
+        418
+      ],
+      "review_windows": [
+        {
+          "id": "uphill_root_view_167_193",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            167,
+            171,
+            175,
+            179,
+            183,
+            187,
+            191
+          ],
+          "returned_timestamps_seconds": [
+            6.916666667,
+            7.083333333,
+            7.25,
+            7.416666667,
+            7.583333333,
+            7.75,
+            7.916666667
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_overview_288_315",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            288,
+            292,
+            296,
+            300,
+            304,
+            308,
+            312
+          ],
+          "returned_timestamps_seconds": [
+            11.958333333,
+            12.125,
+            12.291666667,
+            12.458333333,
+            12.625,
+            12.791666667,
+            12.958333333
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_overview_316_343",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            316,
+            320,
+            324,
+            328,
+            332,
+            336,
+            340
+          ],
+          "returned_timestamps_seconds": [
+            13.125,
+            13.291666667,
+            13.458333333,
+            13.625,
+            13.791666667,
+            13.958333333,
+            14.125
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_overview_344_371",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            344,
+            348,
+            352,
+            356,
+            360,
+            364,
+            368
+          ],
+          "returned_timestamps_seconds": [
+            14.291666667,
+            14.458333333,
+            14.625,
+            14.791666667,
+            14.958333333,
+            15.125,
+            15.291666667
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_overview_372_399",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            372,
+            376,
+            380,
+            384,
+            388,
+            392,
+            396
+          ],
+          "returned_timestamps_seconds": [
+            15.458333333,
+            15.625,
+            15.791666667,
+            15.958333333,
+            16.125,
+            16.291666667,
+            16.458333333
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_overview_400_418",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            400,
+            404,
+            408,
+            412,
+            416
+          ],
+          "returned_timestamps_seconds": [
+            16.625,
+            16.791666667,
+            16.958333333,
+            17.125,
+            17.291666667
+          ],
+          "emitted_images_reviewed": 5
+        },
+        {
+          "id": "uphill_root_dense_193_194",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            193,
+            194
+          ],
+          "returned_timestamps_seconds": [
+            8,
+            8.041666667
+          ],
+          "emitted_images_reviewed": 2
+        },
+        {
+          "id": "uphill_root_dense_309_311",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            309,
+            310,
+            311
+          ],
+          "returned_timestamps_seconds": [
+            12.833333333,
+            12.875,
+            12.916666667
+          ],
+          "emitted_images_reviewed": 3
+        },
+        {
+          "id": "uphill_root_dense_319_321",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            319,
+            320,
+            321
+          ],
+          "returned_timestamps_seconds": [
+            13.25,
+            13.291666667,
+            13.333333333
+          ],
+          "emitted_images_reviewed": 3
+        },
+        {
+          "id": "uphill_root_dense_335_337",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            335,
+            336,
+            337
+          ],
+          "returned_timestamps_seconds": [
+            13.916666667,
+            13.958333333,
+            14
+          ],
+          "emitted_images_reviewed": 3
+        },
+        {
+          "id": "uphill_root_dense_358_363",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            358,
+            359,
+            360,
+            361,
+            362,
+            363
+          ],
+          "returned_timestamps_seconds": [
+            14.875,
+            14.916666667,
+            14.958333333,
+            15,
+            15.041666667,
+            15.083333333
+          ],
+          "emitted_images_reviewed": 6
+        },
+        {
+          "id": "uphill_root_dense_368_373",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            368,
+            369,
+            370,
+            371,
+            372,
+            373
+          ],
+          "returned_timestamps_seconds": [
+            15.291666667,
+            15.333333333,
+            15.375,
+            15.416666667,
+            15.458333333,
+            15.5
+          ],
+          "emitted_images_reviewed": 6
+        },
+        {
+          "id": "uphill_root_dense_374_379",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            374,
+            375,
+            376,
+            377,
+            378,
+            379
+          ],
+          "returned_timestamps_seconds": [
+            15.541666667,
+            15.583333333,
+            15.625,
+            15.666666667,
+            15.708333333,
+            15.75
+          ],
+          "emitted_images_reviewed": 6
+        },
+        {
+          "id": "uphill_root_dense_392_398",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398
+          ],
+          "returned_timestamps_seconds": [
+            16.291666667,
+            16.333333333,
+            16.375,
+            16.416666667,
+            16.458333333,
+            16.5,
+            16.541666667
+          ],
+          "emitted_images_reviewed": 7
+        },
+        {
+          "id": "uphill_root_dense_417_418",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            417,
+            418
+          ],
+          "returned_timestamps_seconds": [
+            17.333333333,
+            17.375
+          ],
+          "emitted_images_reviewed": 2
+        }
+      ]
+    },
+    {
+      "id": "queue_girl_pickup",
+      "report_file": "queue_girl_pickup.json",
+      "report_sha256": "076f713e60ad04406ce7c8755b5470cf216751b72fe85bbe150018bd037b25a8",
+      "reported_decision": "SCOPED_PASS_WITH_RETAINED_LIMITATIONS",
+      "assigned_frame_ranges_inclusive": [
+        [
+          194,
+          287
+        ],
+        [
+          419,
+          454
+        ]
+      ],
+      "assigned_timestamp_ranges_seconds_end_exclusive": [
+        [
+          8.041666666666666,
+          11.958333333333334
+        ],
+        [
+          17.416666666666668,
+          18.916666666666668
+        ]
+      ],
+      "actual_unique_frame_count": 64,
+      "emitted_images_reviewed": 74,
+      "actual_unique_frames": [
+        194,
+        198,
+        202,
+        206,
+        210,
+        212,
+        213,
+        214,
+        215,
+        218,
+        222,
+        226,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        238,
+        242,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        270,
+        274,
+        278,
+        282,
+        286,
+        287,
+        419,
+        423,
+        427,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        439,
+        443,
+        447,
+        451,
+        454
+      ],
+      "review_windows": [
+        {
+          "id": "overview_a",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            194,
+            198,
+            202,
+            206,
+            210,
+            214,
+            218,
+            222,
+            226,
+            230
+          ],
+          "returned_timestamps_seconds": [
+            8.041666667,
+            8.208333333,
+            8.375,
+            8.541666667,
+            8.708333333,
+            8.875,
+            9.041666667,
+            9.208333333,
+            9.375,
+            9.541666667
+          ],
+          "emitted_images_reviewed": 10
+        },
+        {
+          "id": "overview_a2",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            234,
+            238,
+            242,
+            246,
+            250,
+            254,
+            258,
+            262,
+            266,
+            270
+          ],
+          "returned_timestamps_seconds": [
+            9.708333333,
+            9.875,
+            10.041666667,
+            10.208333333,
+            10.375,
+            10.541666667,
+            10.708333333,
+            10.875,
+            11.041666667,
+            11.208333333
+          ],
+          "emitted_images_reviewed": 10
+        },
+        {
+          "id": "overview_a3",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            274,
+            278,
+            282,
+            286
+          ],
+          "returned_timestamps_seconds": [
+            11.375,
+            11.541666667,
+            11.708333333,
+            11.875
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "overview_b",
+          "sampling_fps": 6,
+          "short_side_pixels": 360,
+          "frames_actually_reviewed": [
+            419,
+            423,
+            427,
+            431,
+            435,
+            439,
+            443,
+            447,
+            451
+          ],
+          "returned_timestamps_seconds": [
+            17.416666667,
+            17.583333333,
+            17.75,
+            17.916666667,
+            18.083333333,
+            18.25,
+            18.416666667,
+            18.583333333,
+            18.75
+          ],
+          "emitted_images_reviewed": 9
+        },
+        {
+          "id": "cut_212_215",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            212,
+            213,
+            214,
+            215
+          ],
+          "returned_timestamps_seconds": [
+            8.791666667,
+            8.833333333,
+            8.875,
+            8.916666667
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "cut_229_233",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            229,
+            230,
+            231,
+            232,
+            233
+          ],
+          "returned_timestamps_seconds": [
+            9.5,
+            9.541666667,
+            9.583333333,
+            9.625,
+            9.666666667
+          ],
+          "emitted_images_reviewed": 5
+        },
+        {
+          "id": "girl_244_267_page1",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            244,
+            245,
+            246,
+            247,
+            248
+          ],
+          "returned_timestamps_seconds": [
+            10.125,
+            10.166666667,
+            10.208333333,
+            10.25,
+            10.291666667
+          ],
+          "emitted_images_reviewed": 5
+        },
+        {
+          "id": "girl_244_267_page2",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            249,
+            250,
+            251,
+            252,
+            253,
+            254
+          ],
+          "returned_timestamps_seconds": [
+            10.333333333,
+            10.375,
+            10.416666667,
+            10.458333333,
+            10.5,
+            10.541666667
+          ],
+          "emitted_images_reviewed": 6
+        },
+        {
+          "id": "girl_244_267_page3",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            255,
+            256,
+            257,
+            258,
+            259,
+            260
+          ],
+          "returned_timestamps_seconds": [
+            10.583333333,
+            10.625,
+            10.666666667,
+            10.708333333,
+            10.75,
+            10.791666667
+          ],
+          "emitted_images_reviewed": 6
+        },
+        {
+          "id": "girl_244_267_page4",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            261,
+            262,
+            263,
+            264,
+            265
+          ],
+          "returned_timestamps_seconds": [
+            10.833333333,
+            10.875,
+            10.916666667,
+            10.958333333,
+            11
+          ],
+          "emitted_images_reviewed": 5
+        },
+        {
+          "id": "girl_244_267_page5",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            266,
+            267
+          ],
+          "returned_timestamps_seconds": [
+            11.041666667,
+            11.083333333
+          ],
+          "emitted_images_reviewed": 2
+        },
+        {
+          "id": "glasses_430_435_page1",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            430,
+            431,
+            432,
+            433
+          ],
+          "returned_timestamps_seconds": [
+            17.875,
+            17.916666667,
+            17.958333333,
+            18
+          ],
+          "emitted_images_reviewed": 4
+        },
+        {
+          "id": "glasses_430_435_page2",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            434,
+            435
+          ],
+          "returned_timestamps_seconds": [
+            18.041666667,
+            18.083333333
+          ],
+          "emitted_images_reviewed": 2
+        },
+        {
+          "id": "endpoint_454",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            454
+          ],
+          "returned_timestamps_seconds": [
+            18.875
+          ],
+          "emitted_images_reviewed": 1
+        },
+        {
+          "id": "endpoint_287",
+          "sampling_fps": 24,
+          "short_side_pixels": 540,
+          "frames_actually_reviewed": [
+            287
+          ],
+          "returned_timestamps_seconds": [
+            11.916666667
+          ],
+          "emitted_images_reviewed": 1
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "frame_ranges_inclusive": [
+        [
+          1,
+          26
+        ]
+      ],
+      "result": "No new blocking defect observed in opening samples; faces, garments, laps and control-side hands remained readable during exterior motion."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          27,
+          56
+        ]
+      ],
+      "result": "Every frame was inspected. Fourteen authored hand exposure intervals remained readable; observed translucent prior hands cleared on settled frames, no red ghost cuff or opaque duplicate recurred, and the knob stayed visible in the F51 hand aperture."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          57,
+          65
+        ]
+      ],
+      "result": "Every frame was inspected. The repaired rounded held polo persisted57–60; raised passenger hand appeared59, and forward palm/forearm and connected polo appeared61 through65. No pointed-strip recurrence, detached cuff or extra garment pop was observed."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          66,
+          166
+        ]
+      ],
+      "result": "Reviewed driver/passenger views and exterior cuts showed connected visible garments and intended foreground occlusion, with the retained tiny rear-glass visibility limitation. Sampled titles remained readable."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          167,
+          193
+        ]
+      ],
+      "result": "Sampled rim-hand/lap continuity and subtitle changes showed no new holes or layer changes; the193/194 cut was inspected at full rate."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          194,
+          245
+        ]
+      ],
+      "result": "Sampled queue, pickup and overhead occupants stayed aligned to openings. Inspected212–215 and229–233 cuts showed no new clipping, missing texture or orphaned cel."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          246,
+          265
+        ]
+      ],
+      "result": "All20 frames and nine authored exposure groups were inspected. The far wheel wrap remained fixed, the near hand made finite gestures and returned to the wheel, and no extra mouth/eye cycle or disappearing limb was observed. The waist limitation remains."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          266,
+          287
+        ]
+      ],
+      "result": "Sampled rear-queue bodies, pickup bed/speakers and foreground car remained stable; the exact287 endpoint contained no unexpected layer or prop."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          288,
+          335
+        ]
+      ],
+      "result": "Sampled close views retained coherent pose, deliberate blur, separate sharp title and connected garments without a floating hem or new seat cut."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          336,
+          370
+        ]
+      ],
+      "result": "Windshield and interior holds retained connected visible face/sleeve/knee contours and intended mirror occlusion; full-rate windows showed the effort and pose changes at the documented boundaries."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          371,
+          379
+        ]
+      ],
+      "result": "Every pedal/gear frame was inspected. Leg exposure changed at375, the rim stayed in front of the upper cloth, and the lever hand remained coherent without a new detached segment."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          392,
+          398
+        ]
+      ],
+      "result": "Every frame was inspected. Native graphic bursts are present at394–397 with the intended polarity changes, without the prior gray-smoke leakage;398 returns to the normal launch/smoke scene."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          398,
+          418
+        ]
+      ],
+      "result": "Sampled vehicle retreat, smoke and camera progression remained coherent through exact417/418, without an unexpected scene reset."
+    },
+    {
+      "frame_ranges_inclusive": [
+        [
+          419,
+          454
+        ]
+      ],
+      "result": "Sampled cap/head/neck and detached-held wrist connection remained continuous. Full-rate430–435 showed one glasses-removal sequence: worn through431, lowered432–433, detached434 onward, retained through the exact454 endpoint. Lighter/browner soot remains."
+    }
+  ],
+  "new_blocking_defects": [],
+  "retained_limitations": [
+    {
+      "id": "sampling",
+      "scope": "whole film",
+      "finding": "One coordinated sampled visual review: 225 distinct frames were inspected, not all454 frames individually and not real-time playback. Absence of a defect in unviewed frames is not certified."
+    },
+    {
+      "id": "u05_rear_glass",
+      "frame_ranges_inclusive": [
+        [
+          73,
+          83
+        ]
+      ],
+      "finding": "Tiny native occupant fragments behind rear glazing were not clearly readable at the reviewed540px scale. The targeted reference check showed only tiny white/red traces; clear native occupant visibility is not claimed."
+    },
+    {
+      "id": "u02_authored_hands",
+      "frame_ranges_inclusive": [
+        [
+          27,
+          56
+        ]
+      ],
+      "finding": "Family-based foreshortening at F37/F39/F52, inferred registration/contact targets, and omitted ambiguous F45 ghosting remain authored approximations. The observed exposures do not establish exact reference matching."
+    },
+    {
+      "id": "girl_waist",
+      "frame_ranges_inclusive": [
+        [
+          246,
+          265
+        ]
+      ],
+      "finding": "Tight lower torso/waist and stylized garment closure against the seat remain visible; a source-exact full seated silhouette is not claimed."
+    },
+    {
+      "id": "reaction_soot",
+      "frame_ranges_inclusive": [
+        [
+          419,
+          454
+        ]
+      ],
+      "finding": "Soot remains lighter and browner than the reference. Visible grain does not establish the same dark coverage."
+    },
+    {
+      "id": "frozen_environment",
+      "scope": "whole film",
+      "finding": "Previously documented differences in city perspective, building/sky composition, vehicle composition and pickup proportions remain. The authored fallback pickup remains simplified compared with the rounded reference vehicle."
+    },
+    {
+      "id": "inferred_pickup_contacts_timing",
+      "frame_ranges_inclusive": [
+        [
+          214,
+          231
+        ],
+        [
+          419,
+          454
+        ]
+      ],
+      "finding": "Clean pickup214–230 hold timing is based on observed214/231 endpoints; some caption-occluded contacts remain inferred. The glasses owner switch at432 is an implementation inference; physical nose/ear release and hidden grasp/wrist contacts were not measured."
+    },
+    {
+      "id": "audio",
+      "scope": "whole film",
+      "finding": "Audio was not auditioned. Existing technical audio/stream evidence does not establish auditory quality or audiovisual synchronization approval."
+    },
+    {
+      "id": "source_equivalence",
+      "scope": "whole film",
+      "finding": "This report does not upgrade prior source-equivalence, pixel-matching, anatomy/contact generalization, or retargetability claims."
+    }
+  ],
+  "technical_verification": {
+    "status": "TECHNICAL_CHECKS_COMPLETE",
+    "source": "Completed artifact recovery and existing read-only stream checks; no new encoding or technical test was performed for this consolidation.",
+    "checks": {
+      "artifact_digest_size_crc_and_safe_members_verified": true,
+      "candidate_frame_evidence_matches_selected_worker_receipts": 454,
+      "video_decoded_frame_count": 454,
+      "video_codec": "h264",
+      "pixel_format": "yuv420p",
+      "video_fps": "24/1",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "audio_stream_count": 1,
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "native_fx_declared_frames": [
+        394,
+        395,
+        396,
+        397
+      ],
+      "png_finishing_performed_by_assembler": false
+    },
+    "evidence": [
+      {
+        "file": "TECHNICAL_CHECKS.json",
+        "sha256": "84a2fe8d8b0fc4d6400039969d0d9fbc9399a99f5770906987ba3e01cc42402d"
+      },
+      {
+        "file": "FFPROBE_LOCAL.json",
+        "sha256": "455e37dd1e39999af110211a50f656d6d2392444352a4f25de6a46a0f036357f"
+      },
+      {
+        "file": "ACTOR_FILM_CANDIDATE.json",
+        "sha256": "b69c8e8c932bf9dfa3df6a4bf954c8c4f26d3d1abd35b3abacca85cd4bc250e4"
+      },
+      {
+        "file": "ENCODED_STREAMS.json",
+        "sha256": "eaa894ae022bf32b468796210bf2577fcf0abe23cc10abfeb580f7203ca91fb2"
+      }
+    ],
+    "historical_note": "The technical recovery report recorded visual status before the three subsequent reviews. It is preserved unchanged; this A1 records those later visual findings."
+  },
+  "audio": {
+    "auditioned": false,
+    "auditory_pass": false,
+    "audiovisual_sync_pass": false,
+    "basis": "Stream structure and existing technical evidence only; no listening claim."
+  },
+  "approval_limits": {
+    "new_source_equivalence_approval": false,
+    "pixel_identity_claim": false,
+    "general_pose_or_retarget_approval": false,
+    "scope": "This conclusion applies to the inspected final-film samples and declared technical evidence. Existing bounded Master and environment limits remain unchanged."
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "pip.uphill-dream-delivery/v1",
+  "status": "FINAL_FILES_COMPLETE_WITH_DECLARED_REVIEW_LIMITS",
+  "repository": "18032010thanh-stack/planck-cut-benchmark",
+  "production_method": "Editable native 2D paths and cels in Blender, with a native 3D environment. Production rendering and encoding use standard GitHub Linux runners in the public repository.",
+  "reference_raster_in_public_source": false,
+  "dream_house": {
+    "status": "FINAL_FILM_AND_BOUNDED_MASTER_FROZEN",
+    "frames": 599,
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "native_producer_commit": "c5704889cf2c2e04605368ce9650abb2d5eecf63",
+    "final_render_run": 49348817266,
+    "video_sha256": "76ff3e9167ac9d0319f3f2f936c855b3e6426bcd59635291a1ef8d22962a0bfe",
+    "actual_review_sha256": "fa64fe7ab71aef2d5317df5c3442c6ea8999a360df87e37a5aedb80637132253",
+    "video_package_sha256": "e83e46c8b791a7e71023a7319f1be4e0fd8c5b2a77325d34a2d9ae35d20218e8",
+    "finite_final_repair": "Native S05 foreground blur in F70-78 was corrected, and the actual review of 12 boundary frames passed. The other 590 lossless native RGB frames and source PCM remain unchanged. This does not assert that the decoded H264 frames are identical.",
+    "master": {
+      "file": "DREAM_HOUSE_CHARACTER_MOTION_MASTER_BOUNDED_V1.zip",
+      "sha256": "99fb4a4f8282828a7ac2810c4c25fab22fee01f923b1f208c741635fc63a6078",
+      "packaging_commit": "4b624801573efe6f9f867a6b78548487c5fc82bd",
+      "run": 49353591966,
+      "artifact_id": 16789713610,
+      "approved_templates": [
+        "dream_house.host",
+        "dream_house.guest",
+        "hand.tucked_rear"
+      ],
+      "scope": "Reuse is bounded. The remaining catalog entries retain their own restricted, archive, or sample classifications."
+    },
+    "final_file_name": "DREAM_HOUSE_FINAL.mp4",
+    "duration_seconds": 24.958333333333332,
+    "video_package_file": "DREAM_HOUSE_VIDEO_PACKAGE.zip",
+    "video_package_bytes": 60282006
+  },
+  "uphill": {
+    "status": "FINAL_FILM_COMPLETE_WITH_DECLARED_REVIEW_LIMITS",
+    "frames": 454,
+    "fps": 24,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "producer_commit": "2b50d7854e4b0dcc0f7fa74d4804bc291b5c2ace",
+    "render_run": 49365045717,
+    "worker_request_sha256": "d74e4a9abc7498d31ff48fedd7eb918e6d07140cf58966f4c3dee54be5d38c73",
+    "job_count": 30,
+    "maximum_parallel_jobs": 20,
+    "actual_canary_repairs": "Repairs address head and seat occlusion; source-visible seated garments and laps; hand and lever overlap; connected polo fields; the pickup driver's cap and wrist; and native FX isolation. Actual images from the scoped M01-M04 canaries were reviewed.",
+    "joined_video_sha256": "856875faee39d739a04bfe42134c553b2a7a05732b4a290090cd67dcb13d79d2",
+    "actual_whole_film_review": {
+      "file": "WHOLE_RESULT_A1.json",
+      "sha256": "e1c81525035f7e5a5ad8c4aadbc3e074d00050be151eb54d45cbbda4855823e7",
+      "result": "NO_NEW_BLOCKING_DEFECT_OBSERVED_WITH_RETAINED_LIMITATIONS",
+      "distinct_frames_inspected": 225,
+      "displayed_images_inspected": 261,
+      "all454_frames_individually_reviewed": false,
+      "audio_auditioned": false
+    },
+    "environment_master": {
+      "file": "ENVIRONMENT_MASTER.zip",
+      "sha256": "05fcb13c126c7436a91a96b9894a71e32a55c6f96c821669f880424b37d0250a",
+      "status": "FROZEN_AFTER_ACTUAL_FILM_REVIEW",
+      "actor_free": true,
+      "scene_sha256": "483ba6bb60ebdbd0cedd70cd6acb8b43db636df2faca803a3596030d8b4e59c9",
+      "timeline_sha256": "4354121c1211db8d55ba1a56277b97f28e0262c324165987ce64789e57c2427f",
+      "packaging_commit": "2e04f44123c657590d2ab404ece17b9504ad12f8",
+      "run": 49314832716,
+      "artifact_id": 16765367915
+    },
+    "audio": {
+      "source_mix_sha256": "f175601761d181c6555d79a7ae739d6163926a0c0adadad7b1faa678baf4883c",
+      "run": 49236448427,
+      "artifact_id": 16727563315,
+      "auditioned": false,
+      "technical_and_asr_checked": true,
+      "known_asr_uncertainty": "Two Portuguese mano endings remain uncertain. No auditory PASS is claimed."
+    },
+    "assembly_source_commit": "5e2fd03953352197d4d1d710c998468d0424c968",
+    "assembly_run_id": 49375088627,
+    "assembly_artifact_id": 16799658965,
+    "technical_checks_sha256": "84a2fe8d8b0fc4d6400039969d0d9fbc9399a99f5770906987ba3e01cc42402d",
+    "candidate_manifest_sha256": "b69c8e8c932bf9dfa3df6a4bf954c8c4f26d3d1abd35b3abacca85cd4bc250e4",
+    "final_file_name": "UPHILL_FINAL.mp4",
+    "duration_seconds": 18.916666666666668,
+    "retained_visual_limits": [
+      {
+        "id": "sampling",
+        "scope": "whole film",
+        "finding": "One coordinated sampled visual review: 225 distinct frames were inspected, not all454 frames individually and not real-time playback. Absence of a defect in unviewed frames is not certified."
+      },
+      {
+        "id": "u05_rear_glass",
+        "frame_ranges_inclusive": [
+          [
+            73,
+            83
+          ]
+        ],
+        "finding": "Tiny native occupant fragments behind rear glazing were not clearly readable at the reviewed540px scale. The targeted reference check showed only tiny white/red traces; clear native occupant visibility is not claimed."
+      },
+      {
+        "id": "u02_authored_hands",
+        "frame_ranges_inclusive": [
+          [
+            27,
+            56
+          ]
+        ],
+        "finding": "Family-based foreshortening at F37/F39/F52, inferred registration/contact targets, and omitted ambiguous F45 ghosting remain authored approximations. The observed exposures do not establish exact reference matching."
+      },
+      {
+        "id": "girl_waist",
+        "frame_ranges_inclusive": [
+          [
+            246,
+            265
+          ]
+        ],
+        "finding": "Tight lower torso/waist and stylized garment closure against the seat remain visible; a source-exact full seated silhouette is not claimed."
+      },
+      {
+        "id": "reaction_soot",
+        "frame_ranges_inclusive": [
+          [
+            419,
+            454
+          ]
+        ],
+        "finding": "Soot remains lighter and browner than the reference. Visible grain does not establish the same dark coverage."
+      },
+      {
+        "id": "frozen_environment",
+        "scope": "whole film",
+        "finding": "Previously documented differences in city perspective, building/sky composition, vehicle composition and pickup proportions remain. The authored fallback pickup remains simplified compared with the rounded reference vehicle."
+      },
+      {
+        "id": "inferred_pickup_contacts_timing",
+        "frame_ranges_inclusive": [
+          [
+            214,
+            231
+          ],
+          [
+            419,
+            454
+          ]
+        ],
+        "finding": "Clean pickup214\u2013230 hold timing is based on observed214/231 endpoints; some caption-occluded contacts remain inferred. The glasses owner switch at432 is an implementation inference; physical nose/ear release and hidden grasp/wrist contacts were not measured."
+      },
+      {
+        "id": "audio",
+        "scope": "whole film",
+        "finding": "Audio was not auditioned. Existing technical audio/stream evidence does not establish auditory quality or audiovisual synchronization approval."
+      },
+      {
+        "id": "source_equivalence",
+        "scope": "whole film",
+        "finding": "This report does not upgrade prior source-equivalence, pixel-matching, anatomy/contact generalization, or retargetability claims."
+      }
+    ],
+    "video_package": {
+      "file": "UPHILL_VIDEO_PACKAGE.zip",
+      "sha256": "473baec1e7912c9855205b8563de809d1cb3c73cdb10b221aacf5db915df78a0",
+      "bytes": 14080204,
+      "members": [
+        {
+          "name": "UPHILL_FINAL.mp4",
+          "bytes": 6183143,
+          "sha256": "856875faee39d739a04bfe42134c553b2a7a05732b4a290090cd67dcb13d79d2"
+        },
+        {
+          "name": "UPHILL_COMPARISON.mp4",
+          "bytes": 5510994,
+          "sha256": "52a91cf7df50cfd0e16ffe31171d2703cbc89e0c184762cd4c81d96e18579b16"
+        },
+        {
+          "name": "UPHILL_COMPARISON_SHEET.jpg",
+          "bytes": 2385689,
+          "sha256": "c3e5f5a95c8b0f3070451504d05902ba78206c38defebdd8a661ff1ffce9aa03"
+        }
+      ]
+    }
+  },
+  "video_package_members_policy": "The video package contains only the native MP4, private comparison MP4, and large comparison JPG. Masters and source are supplied separately.",
+  "public_source_note": "No reference videos, reference pixel geometry, or private comparison media are published in the repository."
+}
