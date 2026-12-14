@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_SOURCE_GEOMETRY_ONLY_NATIVE_CONTACT_REVIEW_REQUIRED",
+  "reviewer": "root integration of independent visual agent",
+  "source_file": "stage/warehouse.py",
+  "source_sha256": "151551b1ce5b2c886d5753ee761e7d9141d840efc14e5d6c350598f3281c9e41",
+  "scope_frames": [
+    266,
+    267,
+    281,
+    282,
+    283
+  ],
+  "actual_failures": {
+    "source_run": 49195993719,
+    "frames": [
+      266,
+      281
+    ],
+    "withdrawn_frame": 279,
+    "reason": "Fullsize279 crop and ray review show shaft alreadycontinuous; retain279."
+  },
+  "changes": [
+    "Native 2D torso, leg, arm and head paths receive separate joint-derived depth surfaces only in five opt-in exposures.",
+    "281\u2013283 calibrate shoulder girdle in camera plane and fixed-length wrist/arm chains against measured source directions.",
+    "The rigid1.34m shaft and offscreen brush bind an actual debris support; no limb stretching or painted tool overlay.",
+    "At283 debris clears: same source hold retained, brush explicitly lifted with no contact claim."
+  ],
+  "geometry_proof_pins": {
+    "SCOPE_AND_GEOMETRY_PREFLIGHT.json": "61db26394b79440f5d30b8d47f5a65b13768f6b4cd92737f34c2b1bc2f7e1f43",
+    "NATIVE_OCCLUSION_FINAL.json": "969f68c8983ae2aa50fc3a89c8c6f4b3a33eb26bb17e98f9823b3ca1f3eb5c0e",
+    "MEASURED_AND_INFERRED_CONTRACT.json": "2d6078c79413673d8951dc7a912c654b9438bd09a57e51441d688280bb330d13"
+  },
+  "boundaries": [
+    "All other work poses, camera, scene assets and animation timing retained.",
+    "Real GitHub image/contact/occlusion acceptance remains pending.",
+    "Reference cannot observe cropped bristles, so that support/depth is declared inference."
+  ]
+}

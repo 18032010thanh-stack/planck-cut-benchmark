@@ -163,6 +163,158 @@ def draw_broom(f,pose):
   point=brush-axis*offset;o=prop(f,name,point,point,0,rgb,size)
   o.rotation_euler.y=atan2(axis.x,axis.z)
  return shaft.name
+def sweep_grasp_joints(p):
+ view=p['sweep_grasp_view']
+ if min(m.depth(V(p['chest']))-m.depth(V(g)) for g in p['grips'])<.03:raise ValueError('source-visible front grasp lies behind torso')
+ base=dict(p);old_axis=V(p.get('shoulder_axis') or (1,0,0)).normalized();C=V(p['chest'])
+ base['grips']=[tuple(C+old_axis*(i*2-1)*.148-V((0,0,.42))) for i in range(2)]
+ J=solve_pose(base)
+ right=V((m.M[0][0],m.M[1][0],0)).normalized();away=V((m.M[0][2],m.M[1][2],0)).normalized()
+ axis=(right*view['camera_axis'][0]+away*view['camera_axis'][1]).normalized();report=[]
+ for i,xy in enumerate(view['wrist_pixels']):
+  A=C+axis*(i*2-1)*.148;P=V(p['grips'][i]);ray=m.cast(*xy,1)-m.eye;off=m.eye-P
+  aa=ray.dot(ray);bb=2*ray.dot(off);cc=off.dot(off)-.061**2;disc=bb*bb-4*aa*cc
+  if disc<0:raise ValueError(('measured wrist ray unreachable from fixed palm',i,disc))
+  choices=[]
+  for z in ((-bb-math.sqrt(disc))/(2*aa),(-bb+math.sqrt(disc))/(2*aa)):
+   W=m.cast(*xy,z)
+   try:fit=projected_joint_pole(A,W,.333,.318,view['elbow_pixels'][i],m.screen,p['elbow_hints'][i],angle_limit=math.pi)
+   except ValueError:continue
+   E=V(fit['joint']);choices.append((fit['residual_px'],W,E,fit))
+  if not choices:raise ValueError(('measured view has no fixed-arm wrist solution',i))
+  _,W,E,fit=min(choices,key=lambda row:row[0])
+  if fit['residual_px']>8:raise ValueError(('source grasp joint fit exceeds bounded view',i,fit['residual_px']))
+  for name,v in (('shoulder',A),('wrist',W),('elbow',E),('palm',P)):J[name+str(i)]=tuple(v)
+  report.append({'index':i,'shoulder_pixel':list(m.screen(A)),'wrist_pixel':list(m.screen(W)),'elbow_pixel':list(m.screen(E)),'elbow_residual_px':fit['residual_px'],'palm_length_error_m':abs((P-W).length-.061),'pole':fit['pole']})
+ return J
+
+
+def sweep_grasp_pose(f,notes,label,objectname,hip,chest,feet,grips,direction=1,look='side',bend=0,mode='grip',support='V2 foundation floor',force=-Z,elbows=None,knees=None,neck=None,free=False,pose_joints=None,hand_modes=None,expression='mad',neck_axis=None,binding=None,contact_hands=(0,1),foot_frames=None,foot_profile='standard',arm_order='standard'):
+ # S12 opt-in A+B native drawing. The path vocabulary and fixed joint solver
+ # match world_pose. Each structural part has its own joint-derived surface;
+ # the hand's 30mm contact relief cannot pull shirt or trouser paint in front
+ # of a real handle. No tool overlay, image, or bone scaling is used.
+ ax=X if look!='side' else (Y*.94+X*.34).normalized()
+ d=direction;shadow=True;P=m.screen
+ facecenter=chest+V((.048*d if look=='side' else 0,0,.265)) if neck is None else neck
+ H=[hip+ax*t*.093 for t in (-1,1)]
+ A=[chest+ax*t*.148 for t in (-1,1)]
+ ankles=[p+(V(foot_frames[i]['up']).normalized() if foot_frames else Z)*.077 for i,p in enumerate(feet)]
+ if pose_joints is not None:
+  H=[V(pose_joints['hip'+str(i)]) for i in range(2)]
+  A=[V(pose_joints['shoulder'+str(i)]) for i in range(2)]
+  ankles=[V(pose_joints['ankle'+str(i)]) for i in range(2)]
+  K1=[V(pose_joints['knee'+str(i)]) for i in range(2)]
+  W=[V(pose_joints['wrist'+str(i)]) for i in range(2)]
+  E=[V(pose_joints['elbow'+str(i)]) for i in range(2)]
+ else:
+  K1=knees or [joint(h,b,.451,.442,X*.83*d+Y*(-.31+i*.63)) for i,(h,b) in enumerate(zip(H,ankles))]
+  W=[g-(g-a).normalized()*.061 for g,a in zip(grips,A)]
+  E=elbows or [joint(a,w,.333,.318,V(((-1+i*2)*.62,-.22,-1 if mode!='hook' else .22))) for i,(a,w) in enumerate(zip(A,W))]
+ J={'pelvis':hip,'chest':chest,'head':facecenter}
+ for i in range(2):
+  for nm,t in [('shoulder',A),('elbow',E),('wrist',W),('palm',grips),('hip',H),('knee',K1),('ankle',ankles),('sole',feet)]:J[nm+str(i)]=t[i]
+ memo(notes,f,label,objectname,[grips[i] for i in contact_hands],force,support,J)
+ errors=[]
+ for i in range(2):
+  errors += [abs((A[i]-E[i]).length-.333),abs((E[i]-W[i]).length-.318),abs((H[i]-K1[i]).length-.451),abs((K1[i]-ankles[i]).length-.442)]
+ notes[-1]['anatomy']={'max_limb_error_m':max(errors),'status':'GEOMETRY_PASS' if max(errors)<.001 else 'GEOMETRY_FAIL'}
+ if binding is not None:notes[-1]['motion_binding']=binding
+ s=1/(m.depth(chest)*m.unit*520)
+ cel=m.Cel(f,label,m.depth(hip))
+ for pt in [hip,chest,facecenter,*K1,*feet,*E,*grips]:cel.mark(pt,115*s)
+ if contact_hands:
+  # Contact depth follows semantic hand roles, not a brittle exact action label.
+  # This also applies to reused broom, wall, self/head and beam grips.
+  for i in contact_hands:
+   wrist,cp=W[i],grips[i]
+   for q in (wrist,cp,cp+(cp-wrist)*.73):
+    cel.zones.append((*P(q),m.depth(q)-.030,0))
+ def use_surface(points,contact_index=None):
+  cel.zones=[];cel.surface=None
+  for point in points:cel.mark(point,115*s)
+  if contact_index is not None:
+   wrist,cp=W[contact_index],grips[contact_index]
+   for point in (wrist,cp,cp+(cp-wrist)*.73):cel.zones.append((*P(point),m.depth(point)-.030,0))
+ def bar(a,b,ra,rb,c):
+  x=P(a);y=P(b)
+  if math.dist(x,y)<.1:return
+  taper(x,y,s*(ra+5),s*(rb+5),ink.K)
+  taper(x,y,s*ra,s*rb,c)
+ def drawleg(i):
+  use_surface([H[i],K1[i],ankles[i],feet[i]])
+  color='767577' if not i else '676668'
+  bar(H[i],K1[i],47,39,color)
+  bar(K1[i],ankles[i],38,32,color)
+  x,y=P(K1[i]);el(x,y,s*37,s*36,color)
+  x,y=P(feet[i])
+  angle=0;flip=d
+  if foot_frames:
+   projected_up=V(P(feet[i]+V(foot_frames[i]['up'])))-V((x,y))
+   projected_forward=V(P(feet[i]+V(foot_frames[i]['forward'])))-V((x,y))
+   angle=atan2(projected_up.x,-projected_up.y)
+   flip=1 if projected_forward.dot(V((cos(angle),sin(angle))))>=0 else -1
+  # Named drawing proportions; the ankle and rigid foot axes still come from
+  # the structural pose. Default preserves all previously rendered artwork.
+  width,height=(1.45,1.12) if foot_profile=='hero_broad_sole' else (1,1)
+  push(x,y,angle,flip*s*width,s*height)
+  p('M-33 -52 Q-8 -48 25 -56 L46 -34 Q83 -27 72 -6 Q49 1 -30 -3 Q-43 -16 -33 -52Z','e8e6dd',5)
+  p('M-34 -16 Q30 -9 72 -20 M37 -39 L24 -27 M47 -33 L35 -23',None,3,'6c6868')
+  pop()
+ def drawarm(i):
+  use_surface([A[i],E[i],W[i],grips[i]],i if i in contact_hands else None)
+  handmode=hand_modes[i] if hand_modes else mode
+  c=L if not i else R
+  bar(A[i],E[i],37,32,c);bar(E[i],W[i],32,27,c)
+  x,y=P(E[i]);el(x,y,s*30,s*30,c)
+  x,y=P(W[i]);u,t=P(grips[i]);angle=atan2(u-x,y-t)
+  push(x,y,angle,(1 if i else -1)*s,s)
+  p('M-29 10 L-29 -5 27 -6 28 10Z',B,4)
+  if handmode in ('press','open'):
+   p('M-21 0 L-26 -34 -22 -56 Q-18 -69 -12 -63 L-8 -41 -5 -70 Q-2 -78 5 -70 L9 -41 12 -63 Q20 -68 21 -52 L23 -33 Q38 -49 40 -40 Q37 -19 19 0Z',SK,4)
+  elif handmode=='temple':
+   p('M-21 3 L-27 -28 -23 -51 Q-21 -61 -15 -56 L-11 -38 -8 -64 Q-4 -72 2 -65 L5 -38 9 -60 Q15 -67 20 -58 L21 -33 25 -48 Q32 -52 34 -41 L29 -13 17 3Z',SK,4)
+   p('M-12 -37 L-8 -18 M4 -38 L6 -18 M20 -31 L18 -12',None,2.5)
+  elif handmode=='loose':
+   p('M-23 2 Q-27 -10 -22 -29 Q-18 -39 -12 -34 L-8 -25 0 -38 Q7 -41 12 -33 L19 -27 Q28 -28 29 -19 L23 -7 15 3Z',SK,4)
+   p('M-14 -29 L-9 -16 M0 -33 L4 -19 M15 -27 L16 -15',None,2.4)
+  elif handmode=='hook':
+   p('M-22 3 L-27 -22 Q-28 -40 -18 -46 L-7 -50 18 -48 Q31 -44 30 -31 L23 -17 17 -20 19 -35 6 -36 1 -20 -5 2Z',SK,4)
+   p('M-16 -36 L-15 -21 M-5 -39 L-6 -23 M6 -36 L4 -20',None,2.4)
+  else:
+   p('M-23 0 Q-32 -12 -28 -29 Q-25 -52 -14 -46 L-6 -52 4 -49 Q14 -56 20 -45 Q33 -43 29 -27 L18 -3Z',SK,4)
+   p('M-13 -45 L-10 -28 M3 -47 L4 -28 M17 -44 L15 -32 M-24 -19 Q-4 -33 10 -18 L3 -12 -12 -15',None,2.8)
+  pop()
+ for i in (1,0):drawleg(i)
+ drawarm(1)
+ if arm_order=='behind_torso':drawarm(0)
+ elif arm_order!='standard':raise ValueError(('unknown arm draw order',arm_order))
+ use_surface([hip,chest,facecenter,*K1,*feet])
+ a,b=P(hip),P(chest);theta=atan2(b[0]-a[0],a[1]-b[1]);height=math.dist(a,b)/s
+ push(*a,theta,s,s)
+ w=79 if look=='side' else 95
+ p(f'M{-w} -5 L{-w-5} {-height+25} Q{-w-5} {-height-50} 0 {-height-42} Q{w+5} {-height-42} {w+4} {-height+13} L{w} 13 Q0 55 {-w} 13Z',R,8)
+ p(f'M{-w+4} 0 L{-w} {-height+23} L-29 {-height-17} Q-10 -113 -36 23Z',L)
+ p('M-46 5 Q-20 -12 -6 -51 L-11 -14Z',B)
+ push(0,-height)
+ p('M-85 -20 Q-112 -78 -44 -91 L68 -70 79 -31 Q13 35 -39 31Z',L,6)
+ if look=='back':p('M-75 -26 Q4 16 69 -34 Q44 37 0 58 Q-62 28 -75 -26Z',R,5)
+ pop();pop()
+ use_surface([chest,facecenter])
+ up=V(neck_axis).normalized() if neck_axis is not None else Z
+ bar(chest+up*.061,facecenter-up*.068,31,38,SK if look!='back' else R)
+ push(*P(facecenter),bend,d*s,s)
+ if look=='side':structure_module.prof(False,0,expression)
+ else:ink.face('back' if look=='back' else expression,.04,.28,0,0,0)
+ pop()
+ if arm_order=='standard':drawarm(0)
+ cel.done()
+ notes[-1]['native_contact_surface']={'profile':'sweep.independent_structural_parts.v01',
+  'torso_controls':'pelvis chest head knees soles',
+  'hand_controls':'own shoulder elbow wrist palm plus original contact relief',
+  'no_source_pixels':True,'native_2d_paths':True}
+
+
 def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contract_id=None,force=-Z):
  """A single action binding owns the mannequin; world_pose owns native 2D art."""
  contract=next((c for c in _contracts if c['id']==contract_id),None) if contract_id else exposure(f)
@@ -174,7 +326,7 @@ def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contrac
   pose['feet']=[pose['feet'][i] for i in order]
   if pose.get('foot_frames'):pose['foot_frames']=[pose['foot_frames'][i] for i in order]
   pose['knee_hints']=stance['knee_hints']
- J=solve_pose(pose)
+ J=sweep_grasp_joints(pose) if pose.get('sweep_grasp_view') else solve_pose(pose)
  binding=dict(reference_contract_id=contract_id,template_id=pose['template_id'],template_version=pose['template_version'],
               reuse_mode='retarget',character_profile_id='dream_house.red_hoodie.hero',phase=pose['phase'],
               phase_to_frame=contract['exposure_holds'] if contract else [[f,f]],coordinate_space='scene metres; support/object-local retarget',
@@ -184,7 +336,8 @@ def library_pose(f,notes,pose,label,target,support='V2 foundation floor',contrac
  if pose.get('derived_from'):binding['derived_from']=pose['derived_from'];binding['reuse_mode']='A+B'
  if stance:binding['stance_retarget']=stance
  with scoped_work_head(pose.get('drawing_view'),structure_module):
-  world_pose(f,notes,label,target,V(pose['hip']),V(pose['chest']),list(map(V,pose['feet'])),list(map(V,pose['grips'])),
+  draw_pose=sweep_grasp_pose if pose.get('sweep_contact_surface') else world_pose
+  draw_pose(f,notes,label,target,V(pose['hip']),V(pose['chest']),list(map(V,pose['feet'])),list(map(V,pose['grips'])),
              pose['direction'],pose['look'],pose['head_tilt'],support=support,force=force,neck=V(pose['head']),
              pose_joints=J,hand_modes=pose['hand_modes'],expression=pose['expression'],neck_axis=pose['neck_axis'],
              binding=binding,contact_hands=pose['contact_hands'],foot_frames=pose.get('foot_frames'),foot_profile=pose.get('foot_profile','standard'),arm_order=pose.get('arm_order','standard'))
@@ -293,11 +446,16 @@ def reference_floor_broom(pose,spec,depth):
    else:
     pt,row=shaft_grip(top,socket,xy);grips.append(pt);evidence.append(row)
   return grips,evidence
- if mode in ('planted','outside_crop_ground'):
+ if mode in ('planted','outside_crop_ground','outside_crop_support_hold'):
   if mode=='planted':
    brush,mesh,normal=projected_debris_support(*t['brush'])
    if brush is None:raise ValueError(('broom has no upward physical contact',t['brush']))
    socket=brush+Z*h
+  elif mode=='outside_crop_support_hold':
+   # A source-cropped return keeps its rigid pose while the source's debris
+   # state changes. The recorded rest surface is verified at the first hold;
+   # actual bristle contact is evaluated below and never asserted when absent.
+   brush=V(t['brush_world']);socket=brush+Z*h;mesh=t['support_object'];normal=V(t['support_normal'])
   else:
    socket=m.ground(*t['socket'],h);brush,mesh=support_surface(socket-Z*h)
    socket=brush+Z*h;normal=Z
@@ -310,7 +468,7 @@ def reference_floor_broom(pose,spec,depth):
    if distance<=0:continue
    candidate_top=m.eye+ray*distance;candidate_grips,evidence=grip_set(candidate_top,socket)
    check=dict(pose);check['grips']=candidate_grips
-   try:solve_pose(check);unreachable=False
+   try:sweep_grasp_joints(check) if check.get('sweep_grasp_view') else solve_pose(check);unreachable=False
    except ValueError:unreachable=True
    solutions.append((unreachable,abs(distance-depth),candidate_top,candidate_grips,evidence))
   if not solutions:raise ValueError(('no positive fixed-shaft solution',mode))
@@ -345,6 +503,9 @@ def reference_floor_broom(pose,spec,depth):
  pose['grips']=grips
  pose['tool']={'top':tuple(top),'socket':tuple(socket),'brush':tuple(brush),'profile':t['profile'],
                'shaft_length_m':L,'bristle_height_m':h,'head_width_m':t['head_width_m'],'head_yaw_rad':t.get('head_yaw_rad',.70)}
+ if mode=='outside_crop_support_hold':
+  contact={'rest_surface':mesh,'rest_point':v(brush),'normal':v(normal),
+   'status':'HELD_RETURN_ACTUAL_FIBER_CONTACT_PENDING','source_visibility':'OUTSIDE_CROP_INFERRED'}
  return {'mode':mode,'shaft_length_error_m':abs((socket-top).length-L),'grips':evidence,'bristle_contact':contact}
 def sweep(f,notes,origin=None,d=1,base=0):
  c=exposure(f);params=c['params'];rear=params['rear'];spec=params['measured_binding']
@@ -361,12 +522,34 @@ def sweep(f,notes,origin=None,d=1,base=0):
  pose['neck_axis']=tuple((V(pose['head'])-V(pose['chest'])).normalized());pose['head_tilt']=spec['tilt']
  if spec.get('shoulder_axis'):pose['shoulder_axis']=tuple(V(spec['shoulder_axis']).normalized())
  pose['arm_order']=spec.get('arm_order','standard');pose['source_hidden_hands']=spec.get('hidden_hands',[])
+ # Exact two source exposure families. Hidden/rear grips stay on the
+ # already checked path; all other shots retain the default native writer.
+ if f in (266,267,281,282,283):pose['sweep_contact_surface']=True
+ if 281<=f<=283:
+  pose['sweep_grasp_view']={'id':'sweep.front_threequarter_grasp.v01',
+   'camera_axis':[.98,.20],'wrist_pixels':[[444,552],[487,575]],
+   'wrist_uncertainty_px':3,'elbow_pixels':spec['elbows'],
+   'shoulder_depth':'bounded camera-aware anatomical inference; source shoulder centers partly hidden',
+   'scope':'arm girdle and wrist view only; original hip/knee/sole solve retained'}
+  spec=dict(spec);tool=dict(spec['tool']);spec['tool']=tool
+  tool.update(mode='outside_crop_support_hold',brush_world=[2.1600000858306885,5.,.07633447647094727],
+   support_object='V2 continuous layered debris terrain',support_normal=[-.34259939193725586,-.09619620442390442,.934543788433075],head_yaw_rad=4.080710686705939)
  tool_evidence=reference_floor_broom(pose,spec,depth)
- joints=solve_pose(pose);fits={}
+ if pose.get('sweep_grasp_view'):
+  tool_evidence['offscreen_support_inference']={
+   'reference_measured':False,'socket_pixel':list(m.screen(V(pose['tool']['socket']))),
+   'reason':'source-cropped head; fixed rigid return over actual debris with held exposure',
+   'source_visible_constraints':'shaft top and palm observations; fixed shaft and arm lengths',
+   'preserved':'actor soles, hips, knees, torso/head anchors and source hold timing'}
+ joints=sweep_grasp_joints(pose) if pose.get('sweep_grasp_view') else solve_pose(pose);fits={}
  for kind,field,upper,lower in [('elbow','elbows',.333,.318),('knee','knees',.451,.442)]:
   hints=list(pose[kind+'_hints'])
   for i,xy in enumerate(spec[field]):
    if xy is None:continue
+   if kind=='elbow' and pose.get('sweep_grasp_view'):
+    fits[kind+str(i)]={'reference_pixel':xy,'residual_px':math.dist(m.screen(V(joints['elbow'+str(i)])),xy),
+     'status':'FIXED_ARM_AND_PALM_SOURCE_VIEW_NATIVE_PENDING'}
+    continue
    aa=joints[('shoulder' if kind=='elbow' else 'hip')+str(i)];bb=joints[('wrist' if kind=='elbow' else 'ankle')+str(i)]
    fit=projected_joint_pole(aa,bb,upper,lower,xy,lambda point:m.screen(V(point)),hints[i],angle_limit=pi)
    hints[i]=fit['pole'];fits[kind+str(i)]={'reference_pixel':xy,'residual_px':fit['residual_px'],'angle_rad':fit['angle_rad'],'arc_limit_rad':pi,'status':fit['status']}
@@ -378,6 +561,16 @@ def sweep(f,notes,origin=None,d=1,base=0):
  library_pose(f,notes,pose,c['action_id'],target,support=contacts[0]['object'],force=X*(-1 if rear else 1))
  notes[-1]['brush']=list(pose['tool']['brush']);notes[-1]['tool_contact']=tool_evidence['bristle_contact']
  notes[-1]['tool_head_geometry']=pose['tool_head_evidence']
+ if pose.get('sweep_grasp_view'):
+  head=pose['tool_head_evidence'];contacts=[r for r in head['fiber_contacts'] if r['surface']]
+  notes[-1]['grasp_view']=pose['sweep_grasp_view']
+  notes[-1]['tool_contact']={
+   'status':'ACTUAL_FIBERS_ON_UPWARD_SURFACE' if contacts else 'LIFTED_RETURN_NO_CONTACT_ASSERTED',
+   'source_visibility':'OUTSIDE_CROP_INFERRED','actual_contact_fiber_count':len(contacts),
+   'actual_surfaces':sorted({r['surface'] for r in contacts}),
+   'held_rest_point':list(pose['tool']['brush']),
+   'note':'Source hold is retained while debris clears at283; absent support is never certified.'}
+  return
  anchor=V(pose['tool_head_evidence']['actual_anchor_tip'])
  if (anchor-V(pose['tool']['brush'])).length>.001:
   notes[-1]['brush_rest_point']=list(pose['tool']['brush']);notes[-1]['brush']=list(anchor)
