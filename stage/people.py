@@ -126,7 +126,14 @@ def reveal(k,fr):
  push(2,-833,0,1.03);three('calm','smirk');pop()
  pop();c.done()
 def clasp(fr,f):
- row=next(r for r in json.load(open('stage/data/S23.json')) if r['frame']==fr)
+ data=json.load(open('stage/data/S23.json'))
+ row=next(r for r in data if r['frame']==fr)
+ if fr>=595:
+  text=m.bpy.data.texts.get('Astra.Supports.json')
+  if text:text.clear();text.write(json.dumps(data,indent=1))
+  for i,pt in enumerate(row['contact']):
+   ob=m.scene.objects.get('Anchor.%04d.settle%d'%(fr,i))
+   if ob:ob.location=pt
  J={n:V(v) for n,v in row['joints'].items()}
  for name,d in [('Guest',-1),('Host',1)]:
   g=d<0
@@ -173,7 +180,7 @@ def clasp(fr,f):
   p('M-28 9 L-20 12 -22 82 -31 84Z',GS if g else L)
   p('M-21 -34 L-17 -17 6 -8 22 -19 21 -43Z',BR if g else SK,2)
   p('M-32 1 L-37 -17 -24 -29 10 -10 -11 2 -16 -10Z' if g else 'M-32 0 L-56 -25 -28 -31 11 -18 22 -9 10 6 -22 -10Z',G if g else L,2.9)
-  push(8 if f<590 else 13,-51 if not g else -55,0,.306 if not g else .32)
+  push(8 if f<590 or f>=595 else 13,-51 if not g else -55,0,.306 if not g else .32)
   profile(g,'smile' if f<590 else 'set');pop()
   if not g:arm()
   elif f<589:
