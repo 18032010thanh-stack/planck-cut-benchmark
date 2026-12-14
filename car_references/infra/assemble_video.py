@@ -54,6 +54,10 @@ def load_plan(path: Path) -> dict:
     request = plan["request"]
     if request.get("s23_pose_diagnostic_frames") or request.get("s23_joint_diagnostic_frames"):
         raise ValueError("Static S23 optics diagnostics cannot enter whole-video assembly")
+    if request.get("s23_physical_clock_diagnostic_frames"):
+        raise ValueError("Physical-clock diagnostics cannot enter whole-video assembly")
+    if request.get("s24_front_shell_diagnostic_frames"):
+        raise ValueError("R04 front-shell diagnostics cannot enter whole-video assembly")
     if request["frames"] != list(range(FRAME_COUNT)):
         raise ValueError("Video 1 assembly requires the explicit complete frame list 0..622")
     if request["width"] % 2 or request["height"] % 2:

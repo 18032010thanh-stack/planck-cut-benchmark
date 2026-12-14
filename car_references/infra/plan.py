@@ -83,6 +83,30 @@ def validate_request(request: dict) -> dict:
                 or request.get("native_shot_overrides")
                 or set(joint).intersection(request.get("component_probe_frames", []))):
             raise ValueError("R15 joint diagnostics require their explicit static canaries without legacy pose, motion, audit or same-frame component-probe substitution")
+    if "s23_physical_clock_diagnostic_frames" in request:
+        physical = request["s23_physical_clock_diagnostic_frames"]
+        if (not isinstance(physical, list) or physical != [515]
+                or any(type(v) is not int for v in physical)
+                or not set(physical).issubset(frames)
+                or request["stage"] != "env_canary"
+                or request.get("save_blend") is not True
+                or request.get("s23_pose_diagnostic_frames")
+                or request.get("s23_joint_diagnostic_frames")
+                or request.get("audit_mode") or request.get("native_shot_overrides")
+                or set(physical).intersection(request.get("component_probe_frames", []))):
+            raise ValueError("Physical-clock diagnostics require saved F515 only, without production, old pose, audit, transition or same-frame component-probe substitution")
+    if "s24_front_shell_diagnostic_frames" in request:
+        front = request["s24_front_shell_diagnostic_frames"]
+        if (not isinstance(front, list) or not front
+                or any(type(v) is not int for v in front)
+                or front != sorted(set(front))
+                or not set(front).issubset({592, 593, 596, 598, 606})
+                or not set(front).issubset(frames)
+                or request["stage"] != "env_canary"
+                or request.get("save_blend") is not True
+                or request.get("audit_mode") or request.get("native_shot_overrides")
+                or set(front).intersection(request.get("component_probe_frames", []))):
+            raise ValueError("R04 front-shell diagnostics require saved explicit supported stills, not production or motion")
     integer(request.get("width"), "width", 16, 7680)
     integer(request.get("height"), "height", 16, 7680)
     integer(request.get("samples"), "samples", 1, 4096)

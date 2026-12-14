@@ -1,0 +1,130 @@
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -99,6 +99,7 @@
+     'city_sale_sidewalk_top_z',
+     'city_surface_r13_json',
+     's23_joint_native_candidate_json',
++    's23_physical_clock_native_json',
+     'pose_diagnostic_only',
+     'coastal_atmosphere_diagnostics_json',
+     'coastal_finishing_json',
+@@ -560,7 +561,8 @@
+ 
+ 
+ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
+-                s23_static_diagnostic=False, s23_joint_diagnostic=False):
++                s23_static_diagnostic=False, s23_joint_diagnostic=False,
++                s23_physical_clock_diagnostic=False):
+     frame=int(frame)
+     if not 0 <= frame < FRAME_COUNT:
+         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
+@@ -583,7 +585,13 @@
+     if s23_joint_diagnostic and (shot != 23 or shot_override is not None
+             or s23_static_diagnostic or frame not in (500,512,515,525)):
+         raise ValueError('R15 joint builder mode is limited to its explicit static canaries')
+-    exclude_s23_motion_history = s23_static_diagnostic or s23_joint_diagnostic
++    if type(s23_physical_clock_diagnostic) is not bool:
++        raise ValueError('s23_physical_clock_diagnostic must be boolean')
++    if s23_physical_clock_diagnostic and (shot != 23 or shot_override is not None
++            or s23_static_diagnostic or s23_joint_diagnostic or frame != 515):
++        raise ValueError('Physical-clock native bridge is a distinct F515 diagnostic only')
++    exclude_s23_motion_history = (s23_static_diagnostic or s23_joint_diagnostic
++                                  or s23_physical_clock_diagnostic)
+     shot_id=f'V01_S{shot:02d}'
+     raw_progress=(frame-start)/max(1,end-start)
+     # Alternate transition components continue their native motion at the
+@@ -627,6 +635,9 @@
+             'production_motion_callback_supplied':False,
+             'native_static_candidate_only':True,
+         }
++    if s23_physical_clock_diagnostic:
++        from .departure_physical_native_r15 import BUILD_KEY, prebuild_contract
++        receipt[BUILD_KEY] = prebuild_contract(frame)
+     if shot_override is not None:
+         receipt['transition_component']={
+             'shot_override':shot_override,'absolute_reference_frame':frame,
+--- a/car_references/infra/render_job.py
++++ b/car_references/infra/render_job.py
+@@ -725,6 +725,17 @@
+                 or request.get('s23_pose_diagnostic_frames')):
+             raise RuntimeError('R15 joint prebuild exclusion requires explicit static V01 canaries')
+         arguments['s23_joint_diagnostic'] = True
++    if frame in request.get('s23_physical_clock_diagnostic_frames', []):
++        if (request['stage'] != 'env_canary'
++                or config['builder_module'] != 'car_references.video01.environment'
++                or type(frame) is not int or frame != 515 or shot_override is not None
++                or request.get('save_blend') is not True
++                or request.get('s23_pose_diagnostic_frames')
++                or request.get('s23_joint_diagnostic_frames')
++                or request.get('audit_mode') or request.get('native_shot_overrides')
++                or frame in request.get('component_probe_frames', [])):
++            raise RuntimeError('Physical-clock prebuild requires an explicit saved F515 native diagnostic')
++        arguments['s23_physical_clock_diagnostic'] = True
+     result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
+     if not isinstance(result, dict):
+         raise TypeError('build_scene must return a dict with scene/shot metadata')
+@@ -797,6 +808,11 @@
+             raise RuntimeError('R15 joint snapshots cannot replace production or transition motion')
+         from car_references.video01.departure_joint_native_r15 import apply_s23_joint_candidate
+         apply_s23_joint_candidate(scene, result, frame)
++    if frame in request.get('s23_physical_clock_diagnostic_frames', []):
++        if request['stage'] != 'env_canary' or transition or shot_override is not None:
++            raise RuntimeError('Physical-clock diagnostic cannot replace production or transition frames')
++        from car_references.video01.departure_physical_native_r15 import apply_s23_physical_clock_candidate
++        apply_s23_physical_clock_candidate(scene, result, frame)
+     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
+     dirty_winding_before = None
+     if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
+@@ -897,6 +913,9 @@
+             if len(damper_roots) != 1:
+                 raise RuntimeError('The widened joint scene requires one saved native damper partition owner')
+             metadata['rear_damper_partition_persistence'] = verify_native_damper_partition(damper_roots[0])
++        if frame in request.get('s23_physical_clock_diagnostic_frames', []):
++            from car_references.video01.departure_physical_native_r15 import verify_s23_physical_clock_candidate
++            metadata['s23_physical_clock_native_persistence'] = verify_s23_physical_clock_candidate(scene, frame)
+         if dirty_winding_before is not None:
+             dirty_winding_after = verify_dirty_winding(scene, required=True)
+             if dirty_winding_before != dirty_winding_after:
+--- a/car_references/infra/plan.py
++++ b/car_references/infra/plan.py
+@@ -83,6 +83,18 @@
+                 or request.get("native_shot_overrides")
+                 or set(joint).intersection(request.get("component_probe_frames", []))):
+             raise ValueError("R15 joint diagnostics require their explicit static canaries without legacy pose, motion, audit or same-frame component-probe substitution")
++    if "s23_physical_clock_diagnostic_frames" in request:
++        physical = request["s23_physical_clock_diagnostic_frames"]
++        if (not isinstance(physical, list) or physical != [515]
++                or any(type(v) is not int for v in physical)
++                or not set(physical).issubset(frames)
++                or request["stage"] != "env_canary"
++                or request.get("save_blend") is not True
++                or request.get("s23_pose_diagnostic_frames")
++                or request.get("s23_joint_diagnostic_frames")
++                or request.get("audit_mode") or request.get("native_shot_overrides")
++                or set(physical).intersection(request.get("component_probe_frames", []))):
++            raise ValueError("Physical-clock diagnostics require saved F515 only, without production, old pose, audit, transition or same-frame component-probe substitution")
+     integer(request.get("width"), "width", 16, 7680)
+     integer(request.get("height"), "height", 16, 7680)
+     integer(request.get("samples"), "samples", 1, 4096)
+--- a/car_references/infra/assemble_motion.py
++++ b/car_references/infra/assemble_motion.py
+@@ -35,6 +35,8 @@
+         raise ValueError('Static S23 optics snapshots cannot be assembled as motion evidence')
+     if needed.intersection(plan['request'].get('s23_joint_diagnostic_frames', [])):
+         raise ValueError('R15 static joint snapshots have no accepted motion or FX history')
++    if needed.intersection(plan['request'].get('s23_physical_clock_diagnostic_frames', [])):
++        raise ValueError('Physical-clock static diagnostics cannot be certified as accepted motion')
+     if not needed.issubset(plan['request']['frames']):
+         raise ValueError('Plan lacks intermediate frames; sampled stills are not motion evidence')
+     jobs = {row['id']: row for row in plan['jobs']}
+--- a/car_references/infra/assemble_video.py
++++ b/car_references/infra/assemble_video.py
+@@ -54,6 +54,8 @@
+     request = plan["request"]
+     if request.get("s23_pose_diagnostic_frames") or request.get("s23_joint_diagnostic_frames"):
+         raise ValueError("Static S23 optics diagnostics cannot enter whole-video assembly")
++    if request.get("s23_physical_clock_diagnostic_frames"):
++        raise ValueError("Physical-clock diagnostics cannot enter whole-video assembly")
+     if request["frames"] != list(range(FRAME_COUNT)):
+         raise ValueError("Video 1 assembly requires the explicit complete frame list 0..622")
+     if request["width"] % 2 or request["height"] % 2:

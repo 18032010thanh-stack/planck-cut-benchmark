@@ -725,6 +725,17 @@ def build_native_scene(frame, shot_override=None):
                 or request.get('s23_pose_diagnostic_frames')):
             raise RuntimeError('R15 joint prebuild exclusion requires explicit static V01 canaries')
         arguments['s23_joint_diagnostic'] = True
+    if frame in request.get('s23_physical_clock_diagnostic_frames', []):
+        if (request['stage'] != 'env_canary'
+                or config['builder_module'] != 'car_references.video01.environment'
+                or type(frame) is not int or frame != 515 or shot_override is not None
+                or request.get('save_blend') is not True
+                or request.get('s23_pose_diagnostic_frames')
+                or request.get('s23_joint_diagnostic_frames')
+                or request.get('audit_mode') or request.get('native_shot_overrides')
+                or frame in request.get('component_probe_frames', [])):
+            raise RuntimeError('Physical-clock prebuild requires an explicit saved F515 native diagnostic')
+        arguments['s23_physical_clock_diagnostic'] = True
     result = module.build_scene(frame, request['width'], request['height'], request['samples'], **arguments)
     if not isinstance(result, dict):
         raise TypeError('build_scene must return a dict with scene/shot metadata')
@@ -797,6 +808,18 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             raise RuntimeError('R15 joint snapshots cannot replace production or transition motion')
         from car_references.video01.departure_joint_native_r15 import apply_s23_joint_candidate
         apply_s23_joint_candidate(scene, result, frame)
+    if frame in request.get('s23_physical_clock_diagnostic_frames', []):
+        if request['stage'] != 'env_canary' or transition or shot_override is not None:
+            raise RuntimeError('Physical-clock diagnostic cannot replace production or transition frames')
+        from car_references.video01.departure_physical_native_r15 import apply_s23_physical_clock_candidate
+        apply_s23_physical_clock_candidate(scene, result, frame)
+    if frame in request.get('s24_front_shell_diagnostic_frames', []):
+        if (request['stage'] != 'env_canary' or transition or shot_override is not None
+                or config['builder_module'] != 'car_references.video01.environment'
+                or request.get('save_blend') is not True):
+            raise RuntimeError('R04 front-shell diagnostic cannot replace ordinary production or motion')
+        from car_references.infra.front_shell_diagnostic_r04 import apply_diagnostic
+        apply_diagnostic(scene, result, frame)
     metadata = record_json({k: v for k, v in result.items() if k != 'scene'})
     dirty_winding_before = None
     if metadata.get('dirty_kidney_winding_refinement', {}).get('applied'):
@@ -897,6 +920,12 @@ def render_native_scene(scene, result, frame, png, transition=None, shot_overrid
             if len(damper_roots) != 1:
                 raise RuntimeError('The widened joint scene requires one saved native damper partition owner')
             metadata['rear_damper_partition_persistence'] = verify_native_damper_partition(damper_roots[0])
+        if frame in request.get('s23_physical_clock_diagnostic_frames', []):
+            from car_references.video01.departure_physical_native_r15 import verify_s23_physical_clock_candidate
+            metadata['s23_physical_clock_native_persistence'] = verify_s23_physical_clock_candidate(scene, frame)
+        if frame in request.get('s24_front_shell_diagnostic_frames', []):
+            from car_references.infra.front_shell_diagnostic_r04 import verify_reopened
+            metadata['s24_front_shell_native_persistence'] = verify_reopened(scene, frame)
         if dirty_winding_before is not None:
             dirty_winding_after = verify_dirty_winding(scene, required=True)
             if dirty_winding_before != dirty_winding_after:

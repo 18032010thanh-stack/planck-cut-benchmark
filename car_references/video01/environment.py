@@ -99,6 +99,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'city_sale_sidewalk_top_z',
     'city_surface_r13_json',
     's23_joint_native_candidate_json',
+    's23_physical_clock_native_json',
     'pose_diagnostic_only',
     'coastal_atmosphere_diagnostics_json',
     'coastal_finishing_json',
@@ -560,7 +561,8 @@ def _fallback_vehicle_anchor(vehicle,name,local,shot_id,start,end,extras):
 
 
 def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
-                s23_static_diagnostic=False, s23_joint_diagnostic=False):
+                s23_static_diagnostic=False, s23_joint_diagnostic=False,
+                s23_physical_clock_diagnostic=False):
     frame=int(frame)
     if not 0 <= frame < FRAME_COUNT:
         raise ValueError(f'Video 1 requires reference frame 0..622, got {frame}')
@@ -583,7 +585,13 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
     if s23_joint_diagnostic and (shot != 23 or shot_override is not None
             or s23_static_diagnostic or frame not in (500,512,515,525)):
         raise ValueError('R15 joint builder mode is limited to its explicit static canaries')
-    exclude_s23_motion_history = s23_static_diagnostic or s23_joint_diagnostic
+    if type(s23_physical_clock_diagnostic) is not bool:
+        raise ValueError('s23_physical_clock_diagnostic must be boolean')
+    if s23_physical_clock_diagnostic and (shot != 23 or shot_override is not None
+            or s23_static_diagnostic or s23_joint_diagnostic or frame != 515):
+        raise ValueError('Physical-clock native bridge is a distinct F515 diagnostic only')
+    exclude_s23_motion_history = (s23_static_diagnostic or s23_joint_diagnostic
+                                  or s23_physical_clock_diagnostic)
     shot_id=f'V01_S{shot:02d}'
     raw_progress=(frame-start)/max(1,end-start)
     # Alternate transition components continue their native motion at the
@@ -627,6 +635,9 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             'production_motion_callback_supplied':False,
             'native_static_candidate_only':True,
         }
+    if s23_physical_clock_diagnostic:
+        from .departure_physical_native_r15 import BUILD_KEY, prebuild_contract
+        receipt[BUILD_KEY] = prebuild_contract(frame)
     if shot_override is not None:
         receipt['transition_component']={
             'shot_override':shot_override,'absolute_reference_frame':frame,

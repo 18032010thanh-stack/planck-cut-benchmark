@@ -88,6 +88,11 @@ def _geometry_hash(meshes):
     return hashlib.sha256(b''.join(struct.pack('<3f',*v.co)for obj in meshes for v in obj.data.vertices)).hexdigest()
 
 
+def _rna_float32(value):
+    """Expected camera RNA storage value; do not widen comparison tolerance."""
+    return struct.unpack('<f',struct.pack('<f',float(value)))[0]
+
+
 def apply_front_shell_candidate(scene,piece,frame,*,diagnostic_only,diagnostics=None):
     """Call AFTER legacy pose/floor guard; before final debris receipts/rays.
 
@@ -103,7 +108,8 @@ def apply_front_shell_candidate(scene,piece,frame,*,diagnostic_only,diagnostics=
     if hashlib.sha256(Path(__file__).with_name('reaction_context_refinement.py').read_bytes()).hexdigest()!=p['camera_source_sha256']:
         raise RuntimeError('R04 requires the unchanged reviewed S24 camera source')
     cam=scene.camera
-    if cam is None or abs(cam.data.lens-expected_cam['lens'])>1e-6:
+    expected_native_lens=_rna_float32(expected_cam['lens'])
+    if cam is None or abs(cam.data.lens-expected_native_lens)>1e-6:
         raise RuntimeError('R04 camera focal length differs from its immutable projection')
     if (cam.matrix_world.translation-Vector(expected_cam['location'])).length>1e-6:
         raise RuntimeError('R04 camera position changed')
@@ -157,6 +163,9 @@ def apply_front_shell_candidate(scene,piece,frame,*,diagnostic_only,diagnostics=
     anchor=bpy.data.objects.get('V01_CRASH_ANCHOR_front_assembly')
     if anchor is not None and anchor.parent==piece.parent:anchor.location=piece.location
     receipt=dict(pose,native_vertex_count=3331,native_triangle_count=6105,
+        native_camera_lens_guard={'expected_author_float64_mm':expected_cam['lens'],
+            'expected_RNA_float32_mm':expected_native_lens,'actual_native_mm':cam.data.lens,
+            'unchanged_tolerance_mm':1e-6,'revision':'R04_RNA_ENCODING_AMENDMENT_01'},
         actual_mesh_geometry_sha256_before=before,actual_mesh_geometry_sha256_after=_geometry_hash(meshes),
         minimum_geometry_world_z=minimum,actual_existing_surface_contact=support,
         actual_source_asset_sha256=p['asset_sha256'],native_proof_scope='single evaluated rigid diagnostic; not accepted motion')

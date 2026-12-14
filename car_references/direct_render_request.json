@@ -1,20 +1,17 @@
 {
-  "request_id": "v01_r13v_sparse_cloud_contours_upper_impact_dust",
+  "request_id": "v01_r13w_front_shell_r04_native_geometry_diagnostic",
   "stage": "env_canary",
   "frames": [
-    300,
-    309,
-    316,
-    560,
-    562,
-    576,
-    598
+    592,
+    593,
+    596,
+    606
   ],
   "frame_count": 623,
   "width": 720,
   "height": 1280,
   "samples": 32,
-  "max_parallel": 7,
+  "max_parallel": 4,
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
@@ -22,7 +19,7 @@
   "chunks": [
     {
       "frames": [
-        300
+        592
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -31,7 +28,7 @@
     },
     {
       "frames": [
-        309
+        593
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -40,7 +37,7 @@
     },
     {
       "frames": [
-        316
+        596
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -49,34 +46,7 @@
     },
     {
       "frames": [
-        560
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        562
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        576
-      ],
-      "timeout_minutes": 35,
-      "frame_reservation_seconds": [
-        900
-      ]
-    },
-    {
-      "frames": [
-        598
+        606
       ],
       "timeout_minutes": 35,
       "frame_reservation_seconds": [
@@ -90,22 +60,23 @@
     "ubuntu-24.04"
   ],
   "quality_scope": {
-    "cloud": [
-      300,
-      309,
-      316
+    "S24_front_shell_diagnostic": [
+      592,
+      593,
+      596,
+      606
     ],
-    "cloud_method": "Three sparse fixed nonconvex world volumes; shared material density for view/solar transport; retained light/camera/palette/drying. 309 is an explicitly unresolved holdout.",
-    "impact": [
-      560,
-      562,
-      576,
-      598
-    ],
-    "impact_method": "Existing short-flash vignette receives a bounded analytic shape correction; one world dust volume has higher initial vertical coverage, returning exactly to retained state606. No second overlay or source raster.",
-    "inactive_R04_front_shell": true,
+    "method": "Existing rigid licensed fragment with corrected semantic pose and actual sidewalk contact after599. Known physical force failure retained; ordinary/motion/final assemblers reject these frames.",
+    "S23_physical_clock_bridge": "Integrated behind explicit F515-only request gate, not requested in W. Await actual S515 rear-damper result.",
+    "actual_I594": "Source/runtime/PNG/reopen verified; semantic orientation, plate/door/wheel and atmosphere differences remain.",
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0
-  }
+  },
+  "s24_front_shell_diagnostic_frames": [
+    592,
+    593,
+    596,
+    606
+  ]
 }

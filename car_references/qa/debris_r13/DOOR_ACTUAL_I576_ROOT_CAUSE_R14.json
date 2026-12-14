@@ -1,0 +1,257 @@
+{
+  "schema": "ACTUAL_I576_DOOR_POSE_AND_OCCLUSION_CAUSE_R14",
+  "status": "READ_ONLY_NATIVE_VISUAL_REJECT_PROPOSAL_NO_PRODUCTION_EDIT",
+  "actual_source": {
+    "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+    "git_sha": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+    "builder_module": "car_references.video01.environment",
+    "run_id": "49232095757",
+    "run_attempt": "1",
+    "shot_override": null
+  },
+  "frame_zero_based": 576,
+  "timestamp_seconds": 24.0,
+  "native_PNG_sha256": "ff093ca495e1b17a7209197dacbf4b181d32c49236e77c2b836cb1488d9e73b3",
+  "source_PNG_sha256": "fdd8fba47df7947a34861e0323c7af3bee1a8e6535385983cef13e24592ff553",
+  "actual_receipt_door": {
+    "visible": true,
+    "position": [
+      -0.3854764997959137,
+      0.5,
+      2.2885794639587402
+    ],
+    "rotation_xyz_radians": [
+      3.8521780967712402,
+      2.2091166973114014,
+      2.216149091720581
+    ],
+    "vertices": 593,
+    "faces": 807,
+    "mesh_names": [
+      "V01_CRASH_door_source",
+      "V01_CRASH_original_inner_door"
+    ],
+    "geometry_sha256": "a98dcbd96248952677c4df163ae2d5b4f1c422ef04028e5becfcb6b978605dcb",
+    "source_dimensions": [
+      0.34896236658096313,
+      1.4773995876312256,
+      0.749472975730896
+    ]
+  },
+  "actual_camera": {
+    "name": "Reference camera",
+    "matrix_world": [
+      1.0,
+      0.0,
+      0.0,
+      2.0999999,
+      0.0,
+      0.0307544,
+      -0.999527,
+      -3.55,
+      0.0,
+      0.999527,
+      0.0307544,
+      1.59,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "lens": 45.5081978,
+    "type": "PERSP",
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "ortho_scale": 6.0,
+    "clip_start": 0.025,
+    "clip_end": 2500.0
+  },
+  "current_source": {
+    "crash_debris_sha256": "a5b62055e63356b1293c3483ad9c99b16819945e8136a3793ce24ee850d2e071",
+    "reaction_camera_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+    "door_POSES_canonical_sha256": "dae6ef64880bd033a33c7a5ae456e1b39e7d7914b213ef0a8949bad620ac2d2d",
+    "F576_current_key_interpolation_matches_actual_RNA_position_and_rotation_exactly": true,
+    "shared_source_hash_changed_since_old_readonly_report": "Whole crash_debris source has other revisions; do not claim whole-file equality to07b16c2. The explicit door pose interpolation is byte-equivalent at actual576."
+  },
+  "actor_occlusion_test": {
+    "source_sha256": "fdd8fba47df7947a34861e0323c7af3bee1a8e6535385983cef13e24592ff553",
+    "native_sha256": "ff093ca495e1b17a7209197dacbf4b181d32c49236e77c2b836cb1488d9e73b3",
+    "source_size": [
+      1080,
+      1920
+    ],
+    "native_size": [
+      720,
+      1280
+    ],
+    "actual_visible_red_door_color_predicate": "inside conservative door ROI185..625/495..810 source pixels, native R-G>=35,R-B>=45,R>115",
+    "native_red_sample_count": 23804,
+    "outside_conservative_actor_cover_count": 18682,
+    "outside_conservative_actor_cover_fraction": 0.7848260796504789,
+    "actor_upper_region_conservative_rectangle_source_px": [
+      380,
+      635,
+      760,
+      1920
+    ],
+    "this_is_color_witness_subset_not_full_semantic_or_native_Cryptomatte": true,
+    "same_location_source_RGB_median": [
+      152.0,
+      129.0,
+      109.0
+    ],
+    "native_RGB_median": [
+      156.0,
+      94.0,
+      69.0
+    ],
+    "full_door_geometry_not_solved": true
+  },
+  "source_visual_findings": [
+    "The source retains hazy facade/palm structure above and to the left of the actor; it has no corresponding large broad red door face in the actual I door region.",
+    "A majority of actual visible red-panel witness samples cannot be hidden by even the deliberately enlarged actor rectangle. Actor integration alone cannot fix the observed defect.",
+    "The colour predicate is a conservative visible-red subset, not a full semantic matte. Haze changes source/native contrast and does not independently identify an invisible object.",
+    "The small brown/red low-left sheet at575..579 is a separate observation group. It is not assigned as the same upper mirror-bearing door without a landmark correspondence."
+  ],
+  "geometry_assessment": {
+    "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "same_licensed_door_geometry_as_existing_selection": true,
+    "old_roof_chip_already_excluded": true,
+    "native_geometry_sha256": "a98dcbd96248952677c4df163ae2d5b4f1c422ef04028e5becfcb6b978605dcb",
+    "native_vertices": 593,
+    "native_faces": 807,
+    "native_source_dimensions_m": [
+      0.34896236658096313,
+      1.4773995876312256,
+      0.749472975730896
+    ],
+    "scaling_or_mesh_deformation_proposed": false,
+    "native_looks_large_because_projected_pose_not_proven_asset_inflation": true
+  },
+  "strong_early_constraints": {
+    "local_identity": "Mirror housing plus neck at572 and573",
+    "source_mirror573_bbox_nominal_px": [
+      400,
+      55,
+      496,
+      195
+    ],
+    "bbox_uncertainty": {
+      "width_plus_minus": 12,
+      "height_plus_minus": 25
+    },
+    "current_exact573_mirror_bbox_from_existing_same_door_proof": [
+      525.78,
+      301.51,
+      605.77,
+      396.14
+    ],
+    "source_mirror_centres_approx_px": {
+      "572": [
+        915,
+        170
+      ],
+      "573": [
+        450,
+        145
+      ]
+    },
+    "current_mirror_572_to573_moves_down_where_source_stays_nearly_level": true,
+    "already_proved_single_exact_door_cannot_cover_both573_upper_mirror_and_lower_right_strip": true,
+    "certificate": "qa/debris_r13/SAME_DOOR_RIGID_FEASIBILITY_R13.json"
+  },
+  "causal_assessment": [
+    "Current R05 key poses were fit under earlier camera calibration; present camera remains unrefitted for the early mirror/trim observations.",
+    "The574..578 linear Euler/pivot interpolation creates the actual broad face at576. It is continuous as an authored interpolation but has no source visibility or rigid-body motion acceptance.",
+    "The forced connection to586..622 later red panel assumes identity across574..583 occlusion. Existing source research does not establish that identity.",
+    "The keyed pivot velocities reverse/change sharply around571..574 without an established contact. The pivot is not measured centre of mass; these values are diagnostics, not by themselves a proof of impossible force."
+  ],
+  "old_pivot_key_velocity_diagnostics": [
+    {
+      "frames": [
+        564,
+        568
+      ],
+      "centre_velocity_m_s": [
+        2.400000000000001,
+        2.400000000000001,
+        2.3999999999999995
+      ],
+      "speed_m_s": 4.156921938165306
+    },
+    {
+      "frames": [
+        568,
+        571
+      ],
+      "centre_velocity_m_s": [
+        -2.0018160000000016,
+        -8.991096,
+        -11.681543999999999
+      ],
+      "speed_m_s": 14.876341781601013
+    },
+    {
+      "frames": [
+        571,
+        572
+      ],
+      "centre_velocity_m_s": [
+        -10.799999999999997,
+        0.0,
+        7.199999999999996
+      ],
+      "speed_m_s": 12.979984591670357
+    },
+    {
+      "frames": [
+        572,
+        574
+      ],
+      "centre_velocity_m_s": [
+        -16.448712000000004,
+        32.686644,
+        0.4482240000000033
+      ],
+      "speed_m_s": 36.59477732130442
+    },
+    {
+      "frames": [
+        574,
+        578
+      ],
+      "centre_velocity_m_s": [
+        1.0257180000000001,
+        8.4,
+        -4.662954000000001
+      ],
+      "speed_m_s": 9.662051408559158
+    }
+  ],
+  "bounded_next_method": {
+    "preserve": [
+      "Exact selected mesh/UV/materials and animation pivot",
+      "Current S24 camera/lens",
+      "Current fixed object scale",
+      "Other debris, plate, dust and front-shell work"
+    ],
+    "fit_scope": "One continuous rigid-body pose/trajectory for local mirror-bearing door571..574 first; source572/573 mirror contour+neck and loose upper trim regions, not red bounding-box centres.",
+    "test_scope": "Reject candidate that exposes broad door face in unobscured source regions575..578. Use actual source actor silhouette only as QA occlusion bounds, never render-time masks.",
+    "physics": "Use a fixed rigid orientation trajectory (quaternion/constant angular momentum model) and ballistic or justified aerodynamic centre motion; do not add a velocity reset/hidden collision just to reach late inferred pose.",
+    "identity": "Late584..590 panel remains independent uncertain identity. No added second door and no deleting the observed late panel are authorized by this report. A coherent cross-gap hypothesis must be tested, not silently forced.",
+    "first_canaries_after_a_valid_bounded_candidate": [
+      572,
+      573,
+      576
+    ],
+    "additional_identity_holdout": 586,
+    "motion_after_stills": "Exact source-rate571..586 plus late settling if identity is established.",
+    "one_bounded_solve_only_before_method_reassessment": true
+  },
+  "production_files_edited": [],
+  "front_shell_scope_untouched": true,
+  "camera_or_scale_cheats": false,
+  "native_visual_pass": false,
+  "motion_pass": false,
+  "private_board": "/workspace/scratch/402d7626200e/research/s24_door_actual_r14/PRIVATE_SOURCE_NATIVE_DOOR_REGION_F576.jpg"
+}

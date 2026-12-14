@@ -1,0 +1,259 @@
+{
+  "schema": "R15_PHYSICAL_NATIVE_BRIDGE_PURE_PROOF_01",
+  "checks": {
+    "all_12_frozen_dependency_hashes_unchanged": true,
+    "native_scope_and_mixed_contracts_fail_closed": true,
+    "converter_extension_does_not_mutate_pure_bake_receipt": true,
+    "actual_F515_field_matches_frozen_numeric_bake": true,
+    "actual_array_bytes_match_metadata": true,
+    "converter_recipe_and_SI_grid_contract_complete": true,
+    "actual_camera_outside_fresh_field": true,
+    "field_history_time_and_density_tamper_rejected": true,
+    "deposit_ribbons_bind_shifted_contact_and_physical_time": true,
+    "post500_only_deposits_no_invented_hidden_marks": true,
+    "physical_wheel_integral_keeps_spatial_distance": true,
+    "both_traffic_wheel_distances_use_same_physical_time": true,
+    "patched_plan_scope_negative_cases_reject": true,
+    "whole_video_assembler_rejects_physical_diagnostic": true,
+    "motion_assembler_rejects_physical_diagnostic": true,
+    "five_patched_shared_files_parse_without_importing_Blender": true,
+    "all_checks_pass": true
+  },
+  "sources": {
+    "files": {
+      "departure_contour_candidate_r15.py": "2d02ed7d42268cdb074ee8bd1d70935246c23823e6585ac2fda66d70c5325470",
+      "departure_physical_clock_r15.py": "7f813dd4b62f9dd963dbf025236917c989f543ebb8c4cd39d760a834f7af2ad4",
+      "departure_physical_smoke_r15.py": "c205fe1dfdb3376682e56ec7a190cbbdc3caaa029fee07e48a9f720480c85adf",
+      "departure_joint_native_r15.py": "9ef0d2393e8f744754b7c02a1af6469a2cfb059c11d60505f092221c4f585a65",
+      "departure_wheel_motion_r13.py": "8d7d6a33de8edbe6d8c4a12129cd2d15808ea295708d73de0a254290cd9e32be",
+      "departure_contact_history.py": "d03992d66a264385b0e4fcfc4ad6a96995f1f13ea855aa11395344068dfe086f",
+      "departure_smoke_vdb.py": "04a43e263f5b4a3280e7c352cdad96e5b2391b3c21823bea9929aad561a99a8b",
+      "departure_smoke_eddies.py": "a08355fb9c6d14ea1f85acfede5c96531bc0bd0d0c47f5ab1533d7b843ab3afb",
+      "departure_smoke_vdb_convert.py": "57208f26e8432f557efcddaaa68a55cecf9885457c85aeeeeb97e0798bb0d534",
+      "departure_smoke_refinement.py": "4db897db8e9ed77b826ace04a9b0c9ca5c29531eadaea5d9f3b508981befe66e",
+      "widebody_rear_derivative_r13.py": "20bac1984e2f403c3d0389680e52007a6bcc1ca15ff31e82a8722f9fbc639182",
+      "rear_damper_partition_r02.py": "5d1f88ad7cc8c60fd037f9985ed75c0dadf8a24ef1d99c5e0d2b1a31e43f489f",
+      "departure_physical_native_history_r15.py": "530a21a15c4676d2298f4cb5e47a46ee04882932711d33dccf3d567b87eb5c63",
+      "departure_physical_native_smoke_r15.py": "f55065cc01c800e899e977352b08d8eb65d7d4af947b2397b7f8a001866b9230",
+      "departure_physical_native_r15.py": "8eee18cf61e8f1e47a72b87db7674c11d41dd3cd3636f9e26eac08e114964f29"
+    },
+    "candidate_payload_sha256": "f35ce07f42472812fbb5bb3c5521b76f0a13871b14094727daebe355dfdfca57",
+    "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+    "contact_contract_sha256": "572729f6e5f8cf76948ba7d5f70ccf49605128fa2cac3b902bdb44af1be6eddd",
+    "pivot_contract_sha256": "1015207f7574604ce77a53c8d2c13b570017bbe7882163a36d4a97a528144a5e"
+  },
+  "frame_zero_based": 515,
+  "physical_time_seconds": 1.5625,
+  "field": {
+    "schema": "V01_R15_PHYSICAL_CLOCK_FINITE_EDDIES_CANDIDATE_01",
+    "frame_zero_based": 515.0,
+    "physical_time_seconds": 1.5625,
+    "clock_contract_sha256": "7ce199b11f8b3a0a7c1a5e55a87c4099b83a705d1a8d62a49e735384921df89e",
+    "history_sha256": "8523f80f88cdd31b35342bf36c130f89877e271e03dac381c661746dcc9b83db",
+    "eddy_sha256": "e9991d1824741c653a26a68745728de25f327b0e2a517958bc851c08837320bb",
+    "field_xyz_sha256": "fbd1c4ec1465b366814a07843e60d70ca1664a0a9b59bb07410aed1afc5de3c9",
+    "shape_xyz": [
+      165,
+      343,
+      28
+    ],
+    "grid_origin_world_m": [
+      -3.52,
+      -11.52,
+      0.0
+    ],
+    "voxel_size_m": 0.04,
+    "axis_order": "array[i,j,k] maps to VDB(i,j,k) and world XYZ",
+    "density_gain": 3.2,
+    "clear_below_per_m": 0.0001,
+    "active_voxels": 247965,
+    "dense_voxels": 1584660,
+    "peak_density_per_m": 2.8987302780151367,
+    "density_volume_integral_m2": 5.037505703428137,
+    "retained_eddy_count": 21,
+    "bake_seconds": 0.5347401750004792,
+    "physical_history_was_computed": true,
+    "source_pixels_or_camera_mask_used": false,
+    "no_native_VDB_or_render_executed": true,
+    "native_pass": false,
+    "visual_pass": false
+  },
+  "geometry_plan_sha256": "6f64a021c9470b7af23f55a14a0563673f65d76c53055db49c5e48788fe0d0ff",
+  "ribbon_vertex_bounds_m": [
+    [
+      -3.106229506735033,
+      1.1480331405893087
+    ],
+    [
+      -10.90223999371636,
+      0.6054817695010694
+    ],
+    [
+      0.0025,
+      0.0025
+    ]
+  ],
+  "road_box_prior_x_bounds_m": [
+    -17.15,
+    1.15
+  ],
+  "road_box_prior_minimum_edge_margin_m": 0.0019668594106911907,
+  "road_box_is_only_numeric_preflight_not_native_BVH": true,
+  "maximum_contact_midpoint_error_m": 2.220446049250313e-16,
+  "maximum_physical_age_error_s": 0.0,
+  "maximum_wheel_distance_difference_m": 3.552713678800501e-15,
+  "maximum_traffic_distance_difference_m": 7.105427357601002e-15,
+  "negative_cases": [
+    {
+      "kind": "native_frame_scope",
+      "value": "500",
+      "rejected": true
+    },
+    {
+      "kind": "native_frame_scope",
+      "value": "512",
+      "rejected": true
+    },
+    {
+      "kind": "native_frame_scope",
+      "value": "525",
+      "rejected": true
+    },
+    {
+      "kind": "native_frame_scope",
+      "value": "533",
+      "rejected": true
+    },
+    {
+      "kind": "native_frame_scope",
+      "value": "True",
+      "rejected": true
+    },
+    {
+      "kind": "native_frame_scope",
+      "value": "nan",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_prebuild_or_history",
+      "value": "s23_joint_diagnostic_build",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_prebuild_or_history",
+      "value": "s23_static_diagnostic_build",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_prebuild_or_history",
+      "value": "departure_contact_history",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_prebuild_or_history",
+      "value": "departure_smoke_refinement",
+      "rejected": true
+    },
+    {
+      "kind": "clock_provenance",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_converter_metadata",
+      "value": "physical_time_seconds",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_converter_metadata",
+      "value": "history_sha256",
+      "rejected": true
+    },
+    {
+      "kind": "mixed_converter_metadata",
+      "value": "density_gain",
+      "rejected": true
+    },
+    {
+      "kind": "screen_time_smoke_age",
+      "rejected": true
+    }
+  ],
+  "patched_plan_negative_cases": [
+    {
+      "key": "stage",
+      "value": "env_motion",
+      "rejected": true
+    },
+    {
+      "key": "stage",
+      "value": "env_full",
+      "rejected": true
+    },
+    {
+      "key": "save_blend",
+      "value": false,
+      "rejected": true
+    },
+    {
+      "key": "s23_physical_clock_diagnostic_frames",
+      "value": [
+        500
+      ],
+      "rejected": true
+    },
+    {
+      "key": "s23_physical_clock_diagnostic_frames",
+      "value": [
+        515.0
+      ],
+      "rejected": true
+    },
+    {
+      "key": "s23_physical_clock_diagnostic_frames",
+      "value": [],
+      "rejected": true
+    },
+    {
+      "key": "s23_joint_diagnostic_frames",
+      "value": [
+        515
+      ],
+      "rejected": true
+    },
+    {
+      "key": "s23_pose_diagnostic_frames",
+      "value": [
+        515
+      ],
+      "rejected": true
+    },
+    {
+      "key": "component_probe_frames",
+      "value": [
+        515
+      ],
+      "rejected": true
+    },
+    {
+      "key": "audit_mode",
+      "value": true,
+      "rejected": true
+    },
+    {
+      "key": "native_shot_overrides",
+      "value": {
+        "515": 23
+      },
+      "rejected": true
+    }
+  ],
+  "integration_patch_sha256": "1413ba21b1d355b5a7ee7bc25f2d33b1b635c5dac9c416d531e7e4127aa4eab2",
+  "native_Blender_or_OpenVDB_executed": false,
+  "actual_native_contact_VDB_and_reopen_pending": true,
+  "existing_world_registration": "UNREGISTERED",
+  "S22_continuity_proven": false,
+  "traffic_historical_world_support_pass": false,
+  "ordinary_and_final_assembly_allowed": false,
+  "motion_pass": false,
+  "visual_pass": false
+}

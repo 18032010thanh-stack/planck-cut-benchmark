@@ -35,6 +35,10 @@ def inputs(plan_path, receipt_inputs, frame_directory, start, end):
         raise ValueError('Static S23 optics snapshots cannot be assembled as motion evidence')
     if needed.intersection(plan['request'].get('s23_joint_diagnostic_frames', [])):
         raise ValueError('R15 static joint snapshots have no accepted motion or FX history')
+    if needed.intersection(plan['request'].get('s23_physical_clock_diagnostic_frames', [])):
+        raise ValueError('Physical-clock static diagnostics cannot be certified as accepted motion')
+    if needed.intersection(plan['request'].get('s24_front_shell_diagnostic_frames', [])):
+        raise ValueError('R04 still diagnostics have unaccepted physics and cannot be assembled as motion evidence')
     if not needed.issubset(plan['request']['frames']):
         raise ValueError('Plan lacks intermediate frames; sampled stills are not motion evidence')
     jobs = {row['id']: row for row in plan['jobs']}

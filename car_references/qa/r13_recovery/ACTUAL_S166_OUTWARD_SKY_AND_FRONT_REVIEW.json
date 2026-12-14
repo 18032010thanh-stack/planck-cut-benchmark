@@ -1,0 +1,78 @@
+{
+  "schema": "ACTUAL_S166_OUTWARD_SKY_AND_FRONT_REVIEW_R01",
+  "source_commit": "93a4b46468901eb02efbdb79498ad7e7a9a92ae0",
+  "run_id": 49261551868,
+  "frame": 166,
+  "timestamp_seconds": 6.916666666666667,
+  "plan_id": "345d8053f3c4683186b0e8cab8f7dd2a63b179040a5b3827fe0ae070433ca29d",
+  "PNG_sha256": "29085336603f59c0372aef557fe5f91567bc7eb5f0a2a7e716e3fa9baef5cce5",
+  "reference_frame_sha256": "e4f1f163b33e7f3deba8635761ef2e2da6c8fe912568939f2352d43a18efbc8e",
+  "technical": {
+    "runtime_plan_frame_hashes_verified": true,
+    "saved_reopened_generated_images_exact": true,
+    "unpacked_external_resources": 0,
+    "native_front_mount_max_error_m": 5.960464477539063e-08,
+    "prior_native_camera_exact": true,
+    "prior_vehicle_transform_exact": true,
+    "outward_field": {
+      "schema": "V01_R13_S08_SHARED_FIELD_OUTWARD_APRON_R01",
+      "applied": true,
+      "frame": 166,
+      "shot": 8,
+      "module_sha256": "b173acdeb68301f6bd2321bd5a0d2f3157eb0eaa0cafef3f897150bda189f561",
+      "profile_sha256": "0d4b295e8539261c1d6f5e2072ef52607b1fa3c8cca9739dacdb9859b4f73f57",
+      "base_constructor_module_sha256": "91d67c5ee4d93fc40e290abc3e57d29ec16c22dc6564726895e319ded8d8c483",
+      "base_K_construction_receipt_sha256": "0a86bb1bb4d69e78a8c5393dead74be7cc166a794ca5ef0aa67104a329ff440a",
+      "base_K_inward_support_superseded": true,
+      "active_support": {
+        "plateau_padding_degrees": 1.2,
+        "outward_inferred_apron_degrees": 3.0,
+        "far_prior_signed_margin_degrees": -4.2,
+        "continuous_camera_rotation_cover_bound_degrees": 1.191098850329531,
+        "complete_frustum_and_shutter_plateau": true,
+        "lower_world_horizon_preserved": [
+          0.0,
+          0.1
+        ],
+        "prior_exact_immediately_outside_observed_union": false,
+        "prior_exact_outside_inferred_apron": true
+      },
+      "ten_RGB_values_F166_reanchor_cloud_field_preserved": true,
+      "same_field_all_ray_families": true,
+      "new_world_node_count": 2,
+      "active_LightPath_count": 0,
+      "gain_or_exposure_adjustment": false,
+      "geometry_materials_SUN_camera_compositor_preserved": true,
+      "new_images_meshes_materials_lights": 0,
+      "reference_raster_or_AI_used": false,
+      "status": "CANDIDATE_PENDING_NATIVE_EDGE_HOOD_ROAD_AND_MOTION_REVIEW",
+      "visual_pass": false,
+      "motion_pass": false,
+      "limits": [
+        "Additional plateau and apron directions are inferred, not measured source radiance.",
+        "The same field changes actual illumination; no brightness compensation is introduced.",
+        "Fixed min/max support is continuous with interior derivative seams; palette interpolation remains linear.",
+        "The retained horizon blend below worldZ0.1 is distinct from angular camera coverage.",
+        "Road darkness, hood colour and cloud morphology require actual native review."
+      ]
+    }
+  },
+  "actual_visual_review": {
+    "status": "PARTIAL_IMPROVEMENT_ENVIRONMENT_OPEN",
+    "root_viewed_exact_source_K_S_side_by_side": true,
+    "findings": [
+      "K white viewport-edge seams are absent in actual S166. This single view supports the outward-field boundary correction, not the entire shot.",
+      "The native front flare is broader and the right fog diffuser is filled, both closer to the source. Camera and vehicle transform are unchanged from K.",
+      "Front car shape still differs; source bonnet highlights are pale red-white while native carries a strong golden strip. Splitter shading and bumper openings remain different.",
+      "Road is still too dark and sharply streaked. S retains the old road material; T road-albedo evidence is pending and must not be credited here.",
+      "Left-bank buildings and palms remain too sparse/misplaced. S predates U bank changes; the separate continuous camera/world correction remains open.",
+      "Sky has compatible broad sunset colours but different cloud contours and distribution. Ending the white border does not establish 90 percent visual similarity.",
+      "Actor absence is intentional at the current environment gate; motion is not evaluated from this still."
+    ]
+  },
+  "visual_pass": false,
+  "motion_pass": false,
+  "known_scope": "S has old road material and old palm placement; later T/U results must be reviewed separately.",
+  "private_board": "/workspace/scratch/402d7626200e/evidence/r13s/PRIVATE_SOURCE_K_S_TRIPLE_F000166.jpg",
+  "scene_ZIP_not_downloaded": true
+}
