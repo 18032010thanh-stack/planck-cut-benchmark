@@ -12,7 +12,7 @@ an editable detailed cabin, procedural street materials, physical camera moves,
 vehicle/controls animation, and a frame-exact finishing script. It has no actor
 drawings, actor shadows, actor reflections, or reference-video image planes.
 
-The E03 ten-view request and separate E04 gear/garage correction are visual candidates, **not an approved master**. No visual
+The E05 combined correction request is a visual candidate, **not an approved master**. No visual
 similarity percentage is assigned from code, geometry, hashes or job success.
 Only free GitHub-hosted runners are authorized. `render.py` refuses production
 rendering outside GitHub Actions.
@@ -26,7 +26,8 @@ geometry. Asset origins, rights and modification notices are recorded in
 `asset_manifest.json`; reference videos are not repository assets.
 
 `uphill.scene.build(asset_dir)` creates the complete environment. All vehicle
-roots use metres, forward −Y and driver-left +X. The road centerline is x=0;
+roots use metres and forward −Y. Hero and pickup drivers are at+X; the Skyline
+driver is at−X, matching its native cabin. The road centerline is x=0;
 the hero lane is x=−1.7. `road_z(y)` is the common support surface. One evaluator
 owns camera, car transforms, wheel rotations, steering, gear and pedals.
 Grip/seat/foot anchors belong to the actual evaluated car or control.
@@ -75,15 +76,29 @@ and animated sample seeds invalidate point-frame reuse and are rejected.
 
 ## Current bounded correction
 
-E03 run `49245510951` continues on its original source. Its actual F129
-exposed the incorrect apartment placement after the low garage was introduced.
-The separate correction workflow uses only standard free Ubuntu 26.04 workers
-for F40 and F129, without canceling E03. It also verifies the packed scene and
-exports all 454 baked camera/control positions to `INTERACTION_TIMELINE.json`.
-This contract includes actual object-local and world contact targets; it does
-not claim actor contact or visual approval.
+E03 run `49245510951` and E04 run `49248607507` provided actual native
+images. E05 combines the observed repairs in one ten-view request:
+opening1, gear40, driver66, rear80, garage129, pickup214, skyline246,
+rear-queue280, driver-close288, pickup-reaction428. The source-grounded changes cover camera
+framing, thin glass without refractive double images, body normals, the gear
+boot, gauge ordering, swept wing supports and the garage facade tone. The early
+one-metre queue setback and approach throughF124 are explicitly inferred; hero
+motion and all later queue positions are retained.
 
-The full film preparation uses 20 workers and source-bound native-state reuse.
-`assemble_run.py` verifies one complete production run, its adapted audio and
-packed scene/interaction hashes, then produces the review MP4 and a separate
-source bundle. Neither job success nor assembly promotes an environment master.
+The steering rim previously crossed the windshield plane. Moving its parent
+16 cm rearward preserves local grip coordinates and provides space for the
+source-like inside camera. Camera projection/clearance checks are geometric
+evidence, not image approval. E05 must still be viewed.
+
+The packed scene exports all454 baked camera/control positions and38 scene
+contact targets to `INTERACTION_TIMELINE.json`. These are object-local/world
+positions; they do not certify actor contact. The full film uses20 workers and
+source-bound exact native-state reuse. `assemble_run.py` downloads four worker
+artifacts concurrently, verifies full coverage and provenance, and produces the
+review MP4 plus a separate source bundle. A single actual whole-film review
+covers image, motion and continuity; only concrete defects trigger repairs.
+
+The adapted TTS/SFX track is independent of the source audio. Sample length,
+peaks and cue timing were checked; the active review model cannot audition
+returned audio. This limitation remains explicit. Neither successful jobs nor
+successful assembly promote an environment master.

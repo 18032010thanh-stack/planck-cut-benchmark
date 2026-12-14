@@ -106,6 +106,16 @@ def hero_y(frame):
     return -29.4-(frame-397)*2.4
 
 
+def early_queue_setback(frame):
+    """Inferred spacing: source U05/F84 shows no pickup in the foreground.
+
+    One extra metre clears U05 with its unchanged camera. The unmeasured
+    approach eases to the established queue positions by F124; hero is untouched.
+    """
+    t=max(0.,min(1.,(frame-84.)/40.))
+    return 1.-t*t*(3.-2.*t)
+
+
 def evaluate(ctx, frame, key=False):
     s=ctx['scene'];cars=ctx['cars'];c=ctx['camera'];controls=ctx['cabin']
     s.frame_set(frame)
@@ -118,6 +128,7 @@ def evaluate(ctx, frame, key=False):
     # The following queue approaches with the hero, then holds after the stop.
     # Fixed final queue positions intersected the hero during the opening drive.
     queue_offset=max(0.,y) if frame<=83 else 0.
+    queue_offset+=early_queue_setback(frame)
     _set_car(cars['pickup'],5.2+queue_offset)
     _set_car(cars['skyline'],10.25+queue_offset)
     for index,root in enumerate(cars['traffic']):
@@ -145,13 +156,13 @@ def evaluate(ctx, frame, key=False):
         if 371<=frame<=389 and pedal_name=='clutch':pedal.rotation_euler.x=-.25*(1-(frame-371)/18.)
     c.data.dof.use_dof=False
     if name=='cabin_two_shot_moving':
-        _camera_local(c,cars['hero'],(-.67,-.32,1.12),(.15,.11,.79),23)
+        _camera_local(c,cars['hero'],(-.523,-.438,1.146),(.265,.164,1.020),34.1,math.radians(-8.9))
     elif name=='gear_closeup':
-        _camera_local(c,cars['hero'],(-.27,.18,.94),(0,-.13,.56),38,math.radians(-15))
+        _camera_local(c,cars['hero'],(.079574,.132754,.950000),(-.045255,-.126475,.526224),44.934310,math.radians(-13.361548))
     elif name=='backseat_to_dashboard':
         _camera_local(c,cars['hero'],(0,.91,1.10),(0,-.62,.91),23)
     elif name in ['driver_front_stop','driver_front_held']:
-        _camera_local(c,cars['hero'],(.4,-.84,1.08),(.4,.31,.94),29)
+        _camera_local(c,cars['hero'],(.369,-.444,1.142),(.436,.542,.985),25.25,math.radians(1.99))
     elif name=='exterior_rear_right_high_advance':
         _camera_world(c,(-3.10,4.50,1.70),(-.90,0.,0.),37)
     elif name=='exterior_left_side_slope_hold':
@@ -165,15 +176,15 @@ def evaluate(ctx, frame, key=False):
     elif name=='front_three_quarter_queue':
         _camera_world(c,(.25,-5.7,2.27),(-1.35,1.9,.82),59)
     elif name=='pickup_window_high':
-        _camera_local(c,cars['pickup'],(1.8,-.76,2.35),(.42,.10,.77),45,math.radians(-5))
+        _camera_local(c,cars['pickup'],(1.618858,-1.901599,1.602648),(0.420000,-0.345849,0.974200),41.164185,math.radians(-2.303165))
     elif name=='queue_high_overhead':
         _camera_world(c,(4.6,-10.14,15.503),(-1.544,10.279,-1.5),71.09,math.radians(-2.643))
     elif name=='magenta_coupe_anime_cabin':
-        _camera_local(c,cars['skyline'],(.65,-.44,1.05),(-.34,.21,.81),34)
+        _camera_local(c,cars['skyline'],(.350000,-.933317,1.174588),(-.429816,.131808,1.064251),50.533307,math.radians(-1.977972))
     elif name=='rear_queue_pickup_speaker_deck':
-        _camera_world(c,(.75,13.5,3.2),(-.92,6.8,-.50),45)
+        _camera_world(c,(-.060056,14.005515,1.076593),(-1.166213,6.8,-.651360),55.324132,math.radians(-2.851733))
     elif name=='driver_front_close_radialblur':
-        _camera_local(c,cars['hero'],(.4,-.65,1.09),(.4,.29,1.02),40)
+        _camera_local(c,cars['hero'],(.4,-.30,1.16),(.4,.29,1.09),40)
     elif name=='passenger_close_radialblur':
         _camera_local(c,cars['hero'],(.03,-.35,1.10),(-.4,.34,.99),45,math.radians(-23))
     elif name=='front_windshield_static':
@@ -187,7 +198,7 @@ def evaluate(ctx, frame, key=False):
         _camera_world(c,(.65+math.sin(frame*1.9)*shake,3.60,1.0+math.cos(frame*2.3)*shake),
                       (-1.6,-4.0,.9),30,math.sin(frame*1.4)*shake)
     elif name=='pickup_window_reaction':
-        _camera_local(c,cars['pickup'],(1.56,-.03,1.14),(.40,.22,1.03),43)
+        _camera_local(c,cars['pickup'],(1.337170,-1.306532,1.103274),(0.420000,-0.220999,1.397886),38.580019,math.radians(-12.000000))
     if name.endswith('radialblur'):
         c.data.dof.use_dof=True
         c.data.dof.focus_distance=.8

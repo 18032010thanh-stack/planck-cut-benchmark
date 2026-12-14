@@ -1,0 +1,79 @@
+{
+  "schema": "uphill.observed-corrections/v1",
+  "status": "WAITING_E05_ACTUAL_IMAGES",
+  "scope": "environment only; no actors",
+  "source_observations": {
+    "E03": {
+      "commit": "e412cf4e2fe671c5a4c439944b8555dac1adc42b",
+      "run_id": 49245510951,
+      "frames": [
+        1,
+        66,
+        80,
+        129,
+        214,
+        240,
+        246,
+        428,
+        280
+      ]
+    },
+    "E04": {
+      "commit": "de132576e5d9accb91f938d215a4bcac277b630c",
+      "run_id": 49248607507,
+      "frames": [
+        40,
+        129
+      ]
+    }
+  },
+  "changes": [
+    {
+      "scope": "hero glass",
+      "observed": "refractive double seats and dashboard",
+      "action": "thin transparent pane with Fresnel reflection"
+    },
+    {
+      "scope": "hero cameras1/40/66/288",
+      "observed": "framing and outside-windshield errors",
+      "action": "projected camera fits;0.16m steering parent clearance correction; local grip coordinates retained"
+    },
+    {
+      "scope": "gear",
+      "observed": "jagged boot, display at wrong bay",
+      "action": "continuous rounded boot and source-visible middle digital bay"
+    },
+    {
+      "scope": "hero exterior",
+      "observed": "visible body triangulation, reversed badges, straight thick spoiler",
+      "action": "normal smoothing, badge sides, thin swept supports"
+    },
+    {
+      "scope": "F80 queue",
+      "observed": "pickup hood enters foreground absent in source",
+      "action": "inferred extra1m queue gap throughF84, smooth approach to existingF124 positions; hero unchanged"
+    },
+    {
+      "scope": "garage129",
+      "observed": "facade too pale and window frames too bright",
+      "action": "bounded brown masonry/window correction; sourceU08 endpoint-backed top/bottom falloff"
+    },
+    {
+      "scope": "pickup214/428 and skyline246",
+      "observed": "wrong viewing side/framing",
+      "action": "landmark-based camera corrections"
+    },
+    {
+      "scope": "rear-queue280",
+      "observed": "camera too high/steep, source shows sky and lower road vanishing point",
+      "action": "bounded camera-only perspective correction"
+    }
+  ],
+  "inference_limits": [
+    "Early queue gap and unobserved approach speed are reconstruction choices, not source measurements.",
+    "Depths and physical dimensions inferred from source images remain approximate.",
+    "Camera projection matches do not certify appearance, actor contact or a similarity percentage."
+  ],
+  "review_policy": "One actual whole-result review, then only concrete defect repairs.",
+  "audio_auditioned": false
+}

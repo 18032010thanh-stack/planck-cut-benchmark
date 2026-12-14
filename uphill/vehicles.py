@@ -27,14 +27,21 @@ def _glass(name='Vehicle.Clear slightly green glass', darkness=.08):
     m['vehicle_glass'] = True
     nt = m.node_tree
     p = nt.nodes.get('Principled BSDF')
-    p.inputs['Transmission Weight'].default_value = 1.
+    # These are zero-thickness game-style panes. A refractive solid-glass lobe
+    # produced displaced duplicate seats and controls in actual cabin images.
+    p.inputs['Transmission Weight'].default_value = 0.
+    p.inputs['Metallic'].default_value = 1.
+    p.inputs['Base Color'].default_value = (.70,.76,.73,1.)
     p.inputs['IOR'].default_value = 1.46
-    # Thin pane approximation: clear transmission plus restrained reflection.
+    # Thin pane: straight transparent transmission plus Fresnel reflection.
     transparent = nt.nodes.new('ShaderNodeBsdfTransparent')
+    transparent.inputs['Color'].default_value = (1-darkness*.55,1-darkness*.25,1-darkness*.40,1.)
+    fresnel = nt.nodes.new('ShaderNodeFresnel')
+    fresnel.inputs['IOR'].default_value = 1.46
     mix = nt.nodes.new('ShaderNodeMixShader')
-    mix.inputs[0].default_value = .72 - darkness
-    nt.links.new(p.outputs[0], mix.inputs[1])
-    nt.links.new(transparent.outputs[0], mix.inputs[2])
+    nt.links.new(fresnel.outputs[0],mix.inputs[0])
+    nt.links.new(transparent.outputs[0], mix.inputs[1])
+    nt.links.new(p.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], nt.nodes.get('Material Output').inputs['Surface'])
     return m
 
@@ -195,6 +202,10 @@ def _hero(asset_dir):
         bm=bmesh.new();bm.from_mesh(ob.data);bm.faces.ensure_lookup_table()
         bmesh.ops.delete(bm,geom=[bm.faces[i] for i in discard],context='FACES')
         bm.to_mesh(ob.data);bm.free();ob.data.update()
+        for polygon in ob.data.polygons:polygon.use_smooth=True
+        ob.data.set_sharp_from_angle(angle=math.radians(38.))
+        normals=ob.modifiers.new('Native body panel normals','WEIGHTED_NORMAL')
+        normals.keep_sharp=True
         if not ob.data.polygons:
             bpy.data.objects.remove(ob,do_unlink=True)
     # Thin transparent panes fit the original frame. They leave the authored cabin visible.
@@ -240,15 +251,21 @@ def _hero(asset_dir):
             cube('Hero.Rear lens rib',(side*.515,2.300,z),(.35,.008,.009),red,.002,root)
         cube('Hero.Reverse strip',(side*.515,2.301,.673),(.28,.009,.023),lamp,.002,root)
         for y in [-.32,.91]:cube('Hero.Door handle',(side*.78,y,.80),(.026,.16,.028),rubber,.008,root)
-        cube('Hero.Wing pedestal',(side*.57,2.093,1.096),(.065,.17,.31),paint,.015,root)
-    cube('Hero.Evolution rear wing',(0,2.13,1.273),(1.67,.30,.065),paint,.026,root)
-    for x in [-.85,.85]:cube('Hero.Wing end plate',(x,2.14,1.287),(.024,.32,.127),paint,.008,root)
+        # Source F80/F84: narrow outboard supports sweep aft as they rise.
+        # The roof-relative wing height is retained; the 0.2 m sweep is inferred.
+        yz=[(1.99,.94),(2.08,.94),(2.28,1.25),(2.17,1.25)]
+        vertices=[(side*.72+dx,y,z) for dx in [-.025,.025] for y,z in yz]
+        faces=[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+        support=mesh('Hero.Swept wing support',vertices,faces,paint,root)
+        edge=support.modifiers.new('Rounded support edges','BEVEL');edge.width=.006;edge.segments=2
+    cube('Hero.Evolution rear wing',(0,2.21,1.273),(1.67,.26,.042),paint,.017,root)
+    for x in [-.85,.85]:cube('Hero.Wing end plate',(x,2.22,1.278),(.022,.28,.075),paint,.007,root)
     _plate('Hero.Rear plate',2.316,.657,root,True)
     line('Hero.Rear badge rim',[(math.cos(i*math.tau/48)*.039,2.307,.86+math.sin(i*math.tau/48)*.039) for i in range(48)],.002,chrome,root,True)
     for a in [math.pi/2,7*math.pi/6,11*math.pi/6]:
         line('Hero.Rear badge spoke',[(0,2.309,.86),(math.cos(a)*.036,2.309,.86+math.sin(a)*.036)],.002,chrome,root)
-    text('Hero.Rear model badge','190 E',(-.53,2.308,.84),.070,chrome,(math.pi/2,0,math.pi),parent=root)
-    text('Hero.Rear version badge','2.5-16',(.51,2.308,.84),.064,chrome,(math.pi/2,0,math.pi),parent=root)
+    text('Hero.Rear model badge','190 E',(.53,2.308,.84),.070,chrome,(math.pi/2,0,math.pi),parent=root)
+    text('Hero.Rear version badge','2.5-16',(-.51,2.308,.84),.064,chrome,(math.pi/2,0,math.pi),parent=root)
     _plate('Hero.Front plate',-2.128,.455,root,False)
     for y in [-.71,-.62]:
         line('Hero.Wiper',[(.13,y,.955),(.51,y+.18,1.065)],.005,rubber,root)
@@ -446,6 +463,10 @@ def _skyline_cabin(root):
             bolster=cube('Skyline.Seat side bolster',(x+side*.195,.44,.84),(.085,.11,.53),black,.035,root)
             bolster.rotation_euler.x=math.radians(8.)
         cube('Skyline.Headrest',(x,.565,1.205),(.29,.15,.20),black,.04,root)
+    # F246 shows the back of the interior mirror below the windscreen header.
+    # Roof probe at this XY is z1.311m: case/stem remain inside the real shell.
+    rod('Skyline.Interior mirror stem',(.025,-.25,1.311),(.025,-.25,1.289),.008,black,16,root)
+    cube('Skyline.Interior mirror case',(.025,-.25,1.26),(.25,.045,.075),black,.018,root)
     _queue_steering('Skyline',root,(-.34,-.355,.94),.182)
     rod('Skyline.Steering column',(-.34,-.60,.84),(-.34,-.355,.94),.03,black,20,root)
     _queue_seat_anchors('Skyline',root,-.34,.22,.565,.44,.84)

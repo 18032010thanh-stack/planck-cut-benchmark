@@ -71,6 +71,24 @@ def radial_blur(im, frame):
     return Image.fromarray(np.rint(total / samples).astype(np.uint8))
 
 
+def curb_vignette(im):
+    """U08 source endpoints F124/F143 retain dark top/bottom optical falloff.
+
+    The fixed profile is a visual reconstruction, not measured lens calibration.
+    It affects only the rendered picture; title and dialogue stay sharp/bright.
+    """
+    import numpy as np
+    yy=np.arange(im.height,dtype=np.float32)[:,None]/max(1,im.height-1)
+    xx=np.arange(im.width,dtype=np.float32)[None,:]/max(1,im.width-1)
+    distance=np.abs((yy-.50)/.50)
+    t=np.clip((distance-.40)/.60,0.,1.)
+    vertical=1.-.86*t*t*(3.-2.*t)
+    horizontal=1.-.12*np.abs((xx-.5)/.5)**4
+    factor=vertical*horizontal
+    values=np.asarray(im,dtype=np.float32)*factor[...,None]
+    return Image.fromarray(np.clip(np.rint(values),0,255).astype(np.uint8))
+
+
 def process_frame(input_png, out_png, frame):
     """Process one native GHA render once. Called directly by uphill.render."""
     if type(frame) is not int or not 1 <= frame <= COUNT:
@@ -84,6 +102,8 @@ def process_frame(input_png, out_png, frame):
         if opened.info.get('uphill_finish_schema'):
             raise ValueError('This PNG is already finished; do not apply overlays twice')
         im = opened.convert('RGB')
+    if 124 <= frame <= 143:
+        im = curb_vignette(im)
     if 288 <= frame <= 335:
         im = radial_blur(im, frame)
     if frame in (394, 395, 396, 397):

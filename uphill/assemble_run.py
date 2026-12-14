@@ -15,6 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -78,10 +79,14 @@ def extract_artifact(row, destination, zip_sha256=None):
     with zipfile.ZipFile(archive) as z:
         if z.testzip() is not None:
             raise ValueError('Artifact ZIP CRC failed')
+        names=set()
         for member in z.infolist():
             rel = PurePosixPath(member.filename)
             if rel.is_absolute() or '..' in rel.parts or '\\' in member.filename:
                 raise ValueError('Unsafe ZIP member')
+            if member.filename in names:
+                raise ValueError('Duplicate artifact ZIP member')
+            names.add(member.filename)
             if (member.external_attr >> 16) & 0o170000 == 0o120000:
                 raise ValueError('ZIP symlinks are not accepted')
         z.extractall(destination)
@@ -123,10 +128,10 @@ def main():
     output = ROOT / 'uphill-final'
     work.mkdir(exist_ok=True)
     output.mkdir(exist_ok=True)
-    provenance = []
-    for name, row in sorted(selected.items()):
+    def hydrate(item):
+        name,row=item
         folder = work / expected[name]['id']
-        provenance.append(extract_artifact(row, folder))
+        evidence=extract_artifact(row, folder)
         reports = list(folder.rglob('receipt.json'))
         if len(reports) != 1:
             raise ValueError('Expected exactly one worker receipt')
@@ -136,6 +141,9 @@ def main():
                 or report['job']['id'] != expected[name]['id']
                 or sorted(f['frame'] for f in report['frames']) != sorted(expected[name]['frames'])):
             raise ValueError('Worker receipt identity/coverage mismatch')
+        return evidence
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        provenance=list(pool.map(hydrate,sorted(selected.items())))
     audio = request.get('audio_artifact', {
         'id': 16727563315,
         'zip_sha256': '134777f0379a3f87436340469090cc579a4f1e508a9f29d5a85d244663222263',

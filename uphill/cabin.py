@@ -144,7 +144,7 @@ def build_cabin(root):
     for x in [-.13,.128]:
         rod('Stereo knob',(x,-.471,.636),(x,-.453,.636),.009,black,20,root)
     # Supplementary gauges below the radio: essential to the gear close-up.
-    for x,kind in [(-.104,'Digital'),(0,'Pressure'),(.104,'Volts')]:
+    for x,kind in [(-.104,'Volts'),(0,'Digital'),(.104,'Pressure')]:
         rod('Aux gauge rim',(x,-.47,.538),(x,-.455,.538),.044,chrome,40,root)
         if kind=='Digital':
             cube('Trip LCD',(x,-.444,.538),(.055,.01,.028),cream,.002,root)
@@ -161,28 +161,34 @@ def build_cabin(root):
         for y in [-.185,-.077,.033,.14]:
             cube('Window switch',(x,y,.53),(.055,.070,.025),black,.006,root)
             line('Window glyph',[(x-.012,y-.013,.544),(x+.012,y-.013,.544),(x+.012,y+.009,.544),(x-.012,y+.009,.544),(x-.012,y-.013,.544)],.0012,cream,root)
-    # Gaiter is an irregular ring loft, not a rigid cylinder.
-    verts=[];faces=[];N=40
+    # A continuous rounded-square base and restrained interior folds. The
+    # earlier per-vertex ripple made the close-up perimeter visibly serrated.
+    verts=[];faces=[];N=64
     for lev,(a,b,z,dy) in enumerate([(.101,.135,.525,0),(.080,.104,.554,-.008),(.051,.063,.603,-.018),(.021,.022,.660,-.024)]):
         for j in range(N):
             t=j*math.tau/N
-            ripple=1+.06*math.sin(j*3.9+lev)
-            verts.append((a*math.copysign(abs(math.cos(t))**.65,math.cos(t))*ripple,
-                          -.02+dy+b*math.copysign(abs(math.sin(t))**.65,math.sin(t))*ripple,z))
+            ripple=1+(0,.055,.07,.025)[lev]*math.sin(8*t+.8*lev)
+            exponent=.5+.5*lev/3
+            verts.append((a*math.copysign(abs(math.cos(t))**exponent,math.cos(t))*ripple,
+                          -.02+dy+b*math.copysign(abs(math.sin(t))**exponent,math.sin(t))*ripple,z))
         if lev:
             for j in range(N): faces.append(((lev-1)*N+j,(lev-1)*N+(j+1)%N,lev*N+(j+1)%N,lev*N+j))
     gaiter=mesh('Gear leather gaiter',verts,faces,leather,root)
     for p in gaiter.data.polygons:p.use_smooth=True
+    smooth=gaiter.modifiers.new('Soft leather folds','SUBSURF');smooth.levels=1;smooth.render_levels=2
+    line('Gear gaiter base seam',verts[:N],.0045,black,root,True)
     gear=empty('Gear.control',root);gear.location=(0,-.044,.59)
     rod('Gear shaft',(0,0,0),(0,0,.135),.009,chrome,24,gear)
     knob=cube('Gear knob',(0,0,.155),(.055,.07,.052),black,.021,gear)
-    text('Gear markings','1 3 5\n2 4 R',(0,0,.183),.011,cream,font=None,parent=gear)
+    text('Gear markings','1 3 5\n2 4 R',(0,0,.183),.011,cream,(0,0,math.pi),font=None,parent=gear)
     grip=empty('Gear.GripAnchor',gear);grip.location=(0,0,.15)
-    gear['coordinate_owner']='uphill.scene.control_state'
+    gear['coordinate_owner']='uphill.scene.evaluate'
     # Wheel's local Z is the steering axis, following the car when pitched.
     steering=empty('Steering.control',root)
-    steering.location=(.40,-.445,.91)
+    # Clear the windshield: the old upper rim crossed its plane by3.75 mm.
+    steering.location=(.40,-.285,.91)
     steering.rotation_euler.x=math.radians(-66)
+    rod('Steering column',(0,0,-.335),(0,0,-.025),.028,black,20,steering)
     ring=[(.193*math.cos(i*math.tau/96),.193*math.sin(i*math.tau/96),0) for i in range(96)]
     line('Steering leather rim',ring,.017,leather,steering,True)
     cube('Steering center pad',(0,-.016,.006),(.23,.115,.054),black,.028,steering)
@@ -199,8 +205,8 @@ def build_cabin(root):
         o=empty('Steering.'+key+'.GripAnchor',steering)
         o.location=(.193*math.cos(a),.193*math.sin(a),0)
         wheel_anchors[key]=o
-    steering['coordinate_owner']='uphill.scene.control_state'
-    rod('Steering stalk',(.38,-.59,.89),(.22,-.51,.88),.007,black,12,root)
+    steering['coordinate_owner']='uphill.scene.evaluate'
+    rod('Steering stalk',(.38,-.43,.89),(.22,-.35,.88),.007,black,12,root)
     # Foot controls remain independently animatable even without an actor pass.
     pedals={}
     for x,key,width in [(.55,'clutch',.072),(.43,'brake',.072),(.31,'accelerator',.04)]:

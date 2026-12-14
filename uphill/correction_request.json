@@ -1,15 +1,23 @@
 {
   "schema": "uphill.environment.request/v1",
-  "id": "uphill-e04-gear-garage-correction",
+  "id": "uphill-e05-combined-camera-surface-correction",
   "authorized": true,
   "authorization_basis": "User confirmed Stage 2 with a dot in this conversation on 2026-12-14; public GitHub free hosted rendering only.",
   "stage": "scoped-repair",
-  "parallel": 2,
+  "parallel": 10,
   "samples": 32,
   "retain_native": true,
   "jobs": [
     {
-      "id": "critical-gear",
+      "id": "opening",
+      "frames": [
+        1
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": true
+    },
+    {
+      "id": "gear",
       "frames": [
         40
       ],
@@ -17,25 +25,90 @@
       "archive_scene": false
     },
     {
-      "id": "garage-correction",
+      "id": "driver-front",
+      "frames": [
+        66
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "rear-street",
+      "frames": [
+        80
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "garage-tone",
       "frames": [
         129
       ],
       "runner": "ubuntu-26.04",
-      "archive_scene": true
+      "archive_scene": false
+    },
+    {
+      "id": "pickup-front",
+      "frames": [
+        214
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "skyline-interior",
+      "frames": [
+        246
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "rear-queue",
+      "frames": [
+        280
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "driver-close",
+      "frames": [
+        288
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
+    },
+    {
+      "id": "pickup-reaction",
+      "frames": [
+        428
+      ],
+      "runner": "ubuntu-26.04",
+      "archive_scene": false
     }
   ],
   "reference_video_sha256": "83bf8e41a40a04378efabce14014fd713410a3f96b446dd6a15f9d14c9e589a8",
-  "review_gate": "Inspect these actual native images before accepting the scoped correction.",
-  "purpose": "Obtain still-queued gear closeup and corrected garage on another standard GitHub pool. E03 opening1/66 and rear80 began rendering and remain authoritative canary observations for their source.",
+  "review_gate": "Inspect corrected views once; fix concrete remaining defects. No ritual repeated QA passes.",
+  "purpose": "One combined actual-image check of all observed camera and surface defects, before full454 environment production.",
   "existing_request_unchanged": "uphill/request.json",
-  "archive_purpose": "Validate the packed454-position scene and independent object/interaction timeline during the corrected garage view.",
+  "archive_purpose": "Preserve the complete corrected environment and38 interaction targets without actors.",
   "observed_fix_basis": {
-    "source_commit": "e412cf4e2fe671c5a4c439944b8555dac1adc42b",
-    "run_id": 49245510951,
-    "artifact_id": 16731778112,
-    "frames": [
-      129
-    ]
+    "E03_run_id": 49245510951,
+    "E04_run_id": 49248607507,
+    "actual_reviewed_frames": [
+      1,
+      40,
+      66,
+      80,
+      129,
+      214,
+      240,
+      246,
+      428,
+      280
+    ],
+    "remaining_unreviewed_prior_canary": []
   }
 }

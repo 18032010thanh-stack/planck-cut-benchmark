@@ -52,7 +52,7 @@ class _Boxes:
         return out
 
 
-def _masonry(name, c1, c2, brick=True, facing_y=False):
+def _masonry(name, c1, c2, brick=True, facing_y=False, mortar_color=(.24,.24,.22)):
     old = bpy.data.materials.get(name)
     if old:
         return old
@@ -83,7 +83,7 @@ def _masonry(name, c1, c2, brick=True, facing_y=False):
         mortar.inputs['Scale'].default_value = 1.0
         mortar.inputs['Color1'].default_value = (*c1,1.)
         mortar.inputs['Color2'].default_value = (*c2,1.)
-        mortar.inputs['Mortar'].default_value = (.24,.24,.22,1.)
+        mortar.inputs['Mortar'].default_value = (*mortar_color,1.)
         mortar.inputs['Mortar Size'].default_value = .008
         mortar.inputs['Mortar Smooth'].default_value = .009
         mortar.inputs['Brick Width'].default_value = .46
@@ -352,7 +352,11 @@ def _garage_block(batch,mats,rng):
                              z+road_z(18.835496))
     rear_mats=dict(mats)
     rear_mats['walls']=[_masonry('Garage rear apartment warm brown brick',
-                              (.235,.18,.14),(.37,.285,.22),True)]+mats['walls'][1:]
+                              (.070,.055,.045),(.160,.120,.095),True,
+                              mortar_color=(.085,.080,.070))]+mats['walls'][1:]
+    rear_mats['frame']=material('Garage apartment dark window frames',(.065,.060,.052),.88)
+    rear_mats['stone_trim']=noisy_material('Garage apartment weathered lintels',
+                                          [(.11,.10,.085),(.24,.22,.19)],10.,.92,.006)
     apartment=_building(ApartmentPlacement(),1,0.,18.391127,30.481011,0,rear_mats,rng)
     apartment.update(range=[18.835496,34.971929],top=27.467332,
                      role='angled rear apartment',rotation_degrees=28.669318)

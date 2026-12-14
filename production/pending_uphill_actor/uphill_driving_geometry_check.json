@@ -1,0 +1,84 @@
+{
+  "status": "GEOMETRY_CHECK_ONLY_NO_VISUAL_APPROVAL",
+  "fixture_basis": "Current cabin.py/vehicles.py authored anchor coordinates, not a source measurement or collision check",
+  "cases": [
+    {
+      "vehicle": "hero",
+      "mode": "neutral_steering",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0,
+      "rigid_world_length_error_m": 3.885780586188048e-16
+    },
+    {
+      "vehicle": "hero",
+      "mode": "gear_reach",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0,
+      "rigid_world_length_error_m": 3.885780586188048e-16
+    },
+    {
+      "vehicle": "hero",
+      "mode": "pedal_foot",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0,
+      "rigid_world_length_error_m": 3.885780586188048e-16
+    },
+    {
+      "vehicle": "pickup",
+      "mode": "neutral_steering",
+      "max_limb_error_m": 8.326672684688674e-17,
+      "max_anchor_binding_error_m": 0.0,
+      "rigid_world_length_error_m": 2.7755575615628914e-16
+    },
+    {
+      "vehicle": "skyline",
+      "mode": "neutral_steering",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0,
+      "rigid_world_length_error_m": 3.3306690738754696e-16
+    },
+    {
+      "vehicle": "hero",
+      "mode": "gear_reach",
+      "existing_control_state": "source-owner authored gear or pedal state; no new trajectory",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0
+    },
+    {
+      "vehicle": "hero",
+      "mode": "pedal_foot",
+      "existing_control_state": "source-owner authored gear or pedal state; no new trajectory",
+      "max_limb_error_m": 1.1102230246251565e-16,
+      "max_anchor_binding_error_m": 0.0
+    }
+  ],
+  "expected_rejections": [
+    "Gear reach needs an explicit hand and existing gear anchor",
+    "('unreachable', 19.713945986432886, 0.333, 0.318)"
+  ],
+  "module_sha256": "bc58a64fc09f8d1c6669e54c13b7a7312d81c634d09a17b1f0d93e1716880668",
+  "existing_blender_readonly_check": {
+    "archive": "results/e02/rear-street/UPHILL_ENVIRONMENT_CANDIDATE.blend",
+    "frame": 1,
+    "vehicle": "hero",
+    "scene_objects_actions_playhead_unchanged": true,
+    "cases": [
+      {
+        "mode": "neutral_steering",
+        "max_limb_error_m": 5.551115123125783e-17,
+        "max_anchor_binding_error_m": 0.0
+      },
+      {
+        "mode": "gear_reach",
+        "max_limb_error_m": 5.551115123125783e-17,
+        "max_anchor_binding_error_m": 0.0
+      },
+      {
+        "mode": "pedal_foot",
+        "max_limb_error_m": 5.551115123125783e-17,
+        "max_anchor_binding_error_m": 0.0
+      }
+    ],
+    "queue_blender_check": "Not claimed: current queue APIs checked with source-coordinate fixtures only"
+  }
+}

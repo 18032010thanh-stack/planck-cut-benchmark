@@ -86,7 +86,7 @@ def main():
     }
     (output/'native_equivalence_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (output/'native_representatives.json').write_text(json.dumps(list(groups),indent=2)+'\n')
-    # Deterministic example: twenty workers, nine native representatives each.
+    # Deterministic partition: twenty workers balanced by native representatives.
     # Groups remain indivisible, and frames are sorted so their representative
     # is evaluated and rendered before any alias in that worker.
     jobs=[{'id':'environment-%02d'%(j+1),'native_representatives':[],'frames':[]} for j in range(20)]
