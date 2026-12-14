@@ -23,8 +23,9 @@ REFERENCE_SHA256='f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af
 FROZEN_INPUT_SHA256={
     'coastal_atmosphere.py':'fb30e1cbdfa77d430b09549c8c2e949cd9e501b109a0157e481e1f04c6de13bb',
     'coastal_palette.py':'99cbd310397fc7b26be690181e16b6e7b6e960ddee21526f2cc91e18dc079298',
-    'layered_cloud_refinement.py':'6b782881814f575287ccedfd5738369fc6a88698b7325ca9c2b8f4f2f87320fb',
-    'coastal_cloud_masses_r13.py':'16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f',
+    'layered_cloud_refinement.py':'8f997690d1864594b5ab59a746e5d7e81a77d48e54fe03469301ff27795526d1',
+    'coastal_cloud_masses_r13.py':'9d61f04bb9e71ba54729b80894f1fda8556dc7bbbb9e177b34ba498d52e5140b',
+    'coastal_connected_density_r13.py':'f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24',
     'beach_camera_refinement.py':'ca9782cd56d428b4ed9fba3641403c52b49a5585684b2ed368b4f6730a0b7117',
     'cloud_structure_refinement.py':'f450853cb22a61bffe0959e0f91bfd71020c1847e045de3129180a8e203c014d',
 }

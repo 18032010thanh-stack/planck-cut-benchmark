@@ -2,8 +2,9 @@
 
 The old handset was a screen-space rectangle at .55m. This helper reuses the
 same Tevy case and metric owner as S03–S06/S17/S18, then moves the whole device.
-The independent same-frame scene capture keeps H's world-camera optics; it is
-not parented to the handset and is not claimed to be the handheld lens view.
+The independent same-frame scene capture keeps H's world vantage and uses one
+fixed R13 optical crop. It is not parented to the handset and is not claimed
+to be the handheld lens view.
 
 Only the new S07 builder may call this module. It must replace the legacy
 phone call and camera-parented grip empties, never run after them. Source
@@ -161,7 +162,7 @@ def project_native(points, frame):
 
 
 def _prepare_same_frame_capture(phone, frame, main_camera):
-    """Fixed native screen geometry/UV plus H's independent world optics."""
+    """Fixed native screen geometry/UV plus an independent world capture."""
     import bpy
     from .physical_phone import _mesh_geometry_hash
     from .photo_phone_refinement import _emission, SOURCE_CASE_WIDTH_M, SOURCE_CASE_HEIGHT_M
@@ -201,6 +202,8 @@ def _prepare_same_frame_capture(phone, frame, main_camera):
     capture.data.dof.use_dof = False
     capture['role'] = 'Independent world camera retaining H same-frame scene photograph optics; not the tilted phone lens'
     capture['object_id'] = 's07_listing_capture_camera'; capture['reference_frame_start'] = 125; capture['reference_frame_end'] = 151
+    from .listing_capture_optics_r13 import refine_listing_capture_camera
+    capture_optics = refine_listing_capture_camera(capture, main_camera, frame)
     prefixes = ['V01 HANDHELD PHONE', 'V01 PHONE REAR', UI_PREFIX, 'Reference title', 'Title yellow']
     scene['auxiliary_camera'] = capture.name; scene['auxiliary_image'] = image.name
     scene['auxiliary_exclude_prefixes'] = json.dumps(prefixes)
@@ -214,6 +217,7 @@ def _prepare_same_frame_capture(phone, frame, main_camera):
     if capture.parent is not None: raise RuntimeError('S07 capture camera must remain independent of handset')
     return capture, image, {'mode': 'SAME_FRAME_NATIVE_RECONSTRUCTED_SCENE',
                            'source_commit_optics_basis': H_SOURCE_COMMIT, 'capture_lens_mm': float(capture.data.lens),
+                           'fixed_capture_optics_r13': capture_optics,
                            'capture_camera_world_matrix': [list(row) for row in capture.matrix_world],
                            'capture_parent': None, 'handheld_lens_optics_claimed': False,
                            'same_absolute_frame_required': int(frame), 'source_pixels_used': False,

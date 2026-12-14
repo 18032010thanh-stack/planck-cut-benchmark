@@ -1,0 +1,320 @@
+{
+  "schema": "V01_R13_CONNECTED_LOW_CLOUD_SPARSE_SYNTHETIC_AUDIT_R01",
+  "status": "PURE_METHOD_CHECKS_PASS_NATIVE_VISUAL_AND_MOTION_PENDING",
+  "checks": [
+    {
+      "name": "All14 parent observation pairs share an unbroken density bridge",
+      "result": "PASS",
+      "parents": [
+        {
+          "parent": "early_upper_body",
+          "centre_bridge_max_normalized_radius_bound": 0.4256766675803664,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            32.26501869372297,
+            35.921376945904015
+          ]
+        },
+        {
+          "parent": "early_top_fragment",
+          "centre_bridge_max_normalized_radius_bound": 0.3225776475411354,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            27.707327126351544,
+            29.254411367867007
+          ]
+        },
+        {
+          "parent": "left_upper_body",
+          "centre_bridge_max_normalized_radius_bound": 0.2732178011299192,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            32.85242793492229,
+            34.429883877688575
+          ]
+        },
+        {
+          "parent": "left_middle_body",
+          "centre_bridge_max_normalized_radius_bound": 0.29823546021146985,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            36.40311244351846,
+            38.36986346625056
+          ]
+        },
+        {
+          "parent": "left_lower_body",
+          "centre_bridge_max_normalized_radius_bound": 0.2741938020763715,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            31.513166493943263,
+            32.61269172197229
+          ]
+        },
+        {
+          "parent": "middle_upper_body",
+          "centre_bridge_max_normalized_radius_bound": 0.29504596272200506,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            34.75837165955912,
+            37.41191011738276
+          ]
+        },
+        {
+          "parent": "middle_lower_body",
+          "centre_bridge_max_normalized_radius_bound": 0.26619812405656246,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            28.852395083857793,
+            33.220399947474895
+          ]
+        },
+        {
+          "parent": "middle_vertical_body",
+          "centre_bridge_max_normalized_radius_bound": 0.27118802585868934,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            31.59465978020041,
+            33.41274007378784
+          ]
+        },
+        {
+          "parent": "right_upper_body",
+          "centre_bridge_max_normalized_radius_bound": 0.299834531456737,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            36.822883070444036,
+            38.92407772214505
+          ]
+        },
+        {
+          "parent": "right_lower_body",
+          "centre_bridge_max_normalized_radius_bound": 0.23399565275369624,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            33.83895078997903,
+            35.738234787077964
+          ]
+        },
+        {
+          "parent": "far_right_upper_fragment",
+          "centre_bridge_max_normalized_radius_bound": 0.32147379414470506,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            25.163635349542183,
+            26.325729638737403
+          ]
+        },
+        {
+          "parent": "far_right_middle_fragment",
+          "centre_bridge_max_normalized_radius_bound": 0.2532189662116586,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            23.769627059313645,
+            25.50683714064897
+          ]
+        },
+        {
+          "parent": "far_right_lower_fragment",
+          "centre_bridge_max_normalized_radius_bound": 0.21586124650787744,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            25.809493444901594,
+            27.02797522964844
+          ]
+        },
+        {
+          "parent": "upper_cut_fragment",
+          "centre_bridge_max_normalized_radius_bound": 0.26730716431416335,
+          "guaranteed_positive_after_maximum_erosion": true,
+          "sparse_actual_union_density_min_max": [
+            29.669190384527415,
+            31.964670696761253
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finite deterministic bounded extinction and invertible R8",
+      "result": "PASS",
+      "density_global_upper_bound": 58.32000000000001,
+      "raw_tau_global_upper_bound": 91.73052286041816,
+      "rational_R_global_upper_bound": 0.9892160642563695,
+      "maximum_R8_from_global_bound": 252,
+      "far_field_samples_exact_zero": true
+    },
+    {
+      "name": "Analytic camera slab length, constant illumination and weather applied once",
+      "result": "PASS",
+      "synthetic_grid_shape": [
+        17,
+        17,
+        17
+      ],
+      "maximum_fraction_error": 4.768371808516747e-09,
+      "raw_depth_identical_for_three_weather_states": true,
+      "outside_ray_exact_zero": true
+    },
+    {
+      "name": "Single-scatter moment quadrature converges to analytic linear source function",
+      "result": "PASS",
+      "steps": [
+        20,
+        40,
+        80
+      ],
+      "absolute_fraction_errors": [
+        0.00016663685159079566,
+        4.16629792650558e-05,
+        1.0414712509343449e-05
+      ],
+      "production_steps": 40
+    },
+    {
+      "name": "Directional Beer Lambert transport from the same synthetic extinction",
+      "result": "PASS",
+      "synthetic_grid_shape": [
+        17,
+        33,
+        17
+      ],
+      "maximum_analytic_transmission_error": 2.9014747271460806e-08,
+      "vacuum_exact_one": true,
+      "increased_extinction_never_brighter": true,
+      "below_horizon_direct_sun_zero_matches_retained_SUN_gate": true
+    },
+    {
+      "name": "Native shader plane and finite volume rays share exact world camera/advection",
+      "result": "PASS",
+      "samples": 24,
+      "maximum_unit_ray_error": 3.3308497693360055e-16,
+      "all_frame_contracts_use_existing_solar_and_weather": true
+    },
+    {
+      "name": "Existing radiance interval guard unchanged for every legal low alpha/source fraction",
+      "result": "PASS",
+      "bound": {
+        "schema": "S16_RGB_HALO_INTERVAL_BOUND_R01",
+        "camera_value_upper": 9.785089917607213,
+        "legacy_scalar_branch_upper": 9.777113640000001,
+        "threshold_preserved": 10.0,
+        "minimum_headroom": 0.21491008239278742,
+        "worst_candidate_interval": {
+          "time_interval": [
+            309.0,
+            309.25
+          ],
+          "world_z_interval": [
+            0.05768711921325181,
+            0.06
+          ],
+          "component_bounds": [
+            9.785089917607213,
+            4.860848864306884,
+            0.7278201934589712
+          ],
+          "low_alpha_upper": 1.6243662490608737e-35,
+          "clear_upper": [
+            7.2423064,
+            3.5919542,
+            0.5350634514212829
+          ],
+          "halo_upper": [
+            0.009338081101125016,
+            0.013710081139765422,
+            0.006420917900767989
+          ]
+        },
+        "time_intervals": 156,
+        "altitude_intervals": 211,
+        "high_transmission_at_multiplier_upper": 0.8541666666666666,
+        "covers_all_optical_channels_and_convex_interpolants": true,
+        "bound_uses_same_optical_channel_ranges_and_bank": true,
+        "lower_hemisphere_bound": "No clouds; altitude clamp at0 and halo no larger than Z0 interval while solar elevation positive, zero afterward",
+        "not_a_sampled_render_maximum": true
+      }
+    }
+  ],
+  "producer": {
+    "schema": "V01_S16_CONNECTED_DENSITY_TWO_MOMENTS_R13_R02",
+    "module_sha256": "f80d9ec6d9e030e35a6c0b6d8a3e9d80a775e28f9bc6b1c50afcbb3b62499e24",
+    "grid_shape_RFZ": [
+      320,
+      320,
+      48
+    ],
+    "density_dtype": "float32",
+    "camera_quadrature_steps": 40,
+    "solar_solver": "DOMINANT_F_CHARACTERISTIC_BEER_LAMBERT",
+    "native_field_total_budget_seconds": 240.0,
+    "maximum_persistent_density_plus_light_bytes": 50331648,
+    "parent_swept_lobes": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "height_to_minor_radius": 0.3,
+    "smooth_union_radius": 0.14,
+    "erosion_range": [
+      0.02,
+      0.26
+    ],
+    "edge_rise": 0.12,
+    "extinction_per_prior_strength": 8.0,
+    "coherent_3D_octave_weights": [
+      0.5,
+      0.28,
+      0.15,
+      0.07
+    ],
+    "licensed_density_gain": [
+      0.65,
+      1.35
+    ],
+    "independent_shaded_density_or_colour_ellipse": false,
+    "source_image_pixels_or_AI": false,
+    "physical_scale_and_density_are_inferred": true
+  },
+  "mass_wrapper_sha256": "9d61f04bb9e71ba54729b80894f1fda8556dc7bbbb9e177b34ba498d52e5140b",
+  "mass_recipe_sha256": "3df766efb8bb0f5b02c2128539d5c0765e247d3178eb1def74c03594af89a5be",
+  "sparse_observation_sha256": "f242eb5b2520bcf74ec025d860f815cf84da9652570269fbb9b49e171502b40e",
+  "fixed_volume_bounds_RFZ": [
+    [
+      -0.5248597871996988,
+      0.5801284870135576
+    ],
+    [
+      1.2776124142292529,
+      2.3934907450661598
+    ],
+    [
+      0.9559073210245346,
+      1.0440926789754654
+    ]
+  ],
+  "fixed_noise_scale": 0.08958057708189272,
+  "density_plus_sunlight_bytes": 39321600,
+  "production_tables_baked_locally": false,
+  "production_images_created_locally": false,
+  "Blender_run_locally": false,
+  "reference_images_loaded": false,
+  "new_optimization": false,
+  "native_frames_required": [
+    300,
+    316
+  ],
+  "later_source_fps_motion_required": [
+    293,
+    332
+  ],
+  "late329_high_cirrus_preserved_not_visually_accepted": true,
+  "open": [
+    "Native connected edge morphology and illumination",
+    "Clear sky palette mismatch at316 remains",
+    "Late high cirrus stripe morphology remains",
+    "Finite-volume quadrature resolution on actual GH",
+    "Continuous motion/advection/weather appearance293--332"
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

@@ -1,0 +1,349 @@
+{
+  "method": "Finite P3P from2 named rear tips and one same-side lower rear-vent cap; no trajectory optimization.",
+  "frame": 593,
+  "observations_px": [
+    [
+      606.0,
+      145.0
+    ],
+    [
+      677.0,
+      559.0
+    ],
+    [
+      784.0,
+      484.0
+    ]
+  ],
+  "uncertainty_px": [
+    15.0,
+    9.0,
+    8.0
+  ],
+  "object_points_by_order": {
+    "Lupper": [
+      [
+        -0.7392476797103882,
+        -0.865185558795929,
+        0.8754671812057495
+      ],
+      [
+        0.7388776540756226,
+        -0.8653209209442139,
+        0.8758169412612915
+      ],
+      [
+        0.258,
+        -1.184,
+        0.923
+      ]
+    ],
+    "Rupper": [
+      [
+        0.7388776540756226,
+        -0.8653209209442139,
+        0.8758169412612915
+      ],
+      [
+        -0.7392476797103882,
+        -0.865185558795929,
+        0.8754671812057495
+      ],
+      [
+        -0.258,
+        -1.184,
+        0.923
+      ]
+    ]
+  },
+  "vent_cap": "Approximate geometric centre of the actual20-edge rear-vent opening cap, inferred from its locked native boundary. This point is not an individually recovered native vertex. The image centre is uncertain by8px.",
+  "branches": [
+    {
+      "branch": "Lupper_0",
+      "COM_world_m": [
+        2.990468948042669,
+        1.2234174477153195,
+        2.4731344323285507
+      ],
+      "rotation_xyz_degrees": [
+        156.09022142844935,
+        43.92699286014501,
+        -85.07142374596299
+      ],
+      "rotation_matrix": [
+        [
+          0.06187724003878852,
+          -0.8866481265865994,
+          -0.45828627165305313
+        ],
+        [
+          -0.7175613815033692,
+          -0.3586731726760372,
+          0.5970420579636596
+        ],
+        [
+          -0.6937412132345595,
+          0.2919052154775234,
+          -0.6584181606220032
+        ]
+      ],
+      "min_depth_m": 3.9833479080501295,
+      "min_world_z_m": 1.9832769924704567,
+      "bbox_unclipped": [
+        606.000000240488,
+        145.0000004482157,
+        1302.139098272517,
+        671.9551458149937
+      ]
+    },
+    {
+      "branch": "Lupper_1",
+      "COM_world_m": [
+        2.9382863740555645,
+        1.5187822394467156,
+        2.354874434043814
+      ],
+      "rotation_xyz_degrees": [
+        29.638180864197437,
+        25.267660408606893,
+        80.61737544846056
+      ],
+      "rotation_matrix": [
+        [
+          0.1474289570888044,
+          -0.8231250519393494,
+          0.5483884129716369
+        ],
+        [
+          0.8922252589626795,
+          0.34995841144810036,
+          0.28541758447177273
+        ],
+        [
+          -0.4268475019028305,
+          0.4472071769622723,
+          0.7860069662495032
+        ]
+      ],
+      "min_depth_m": 4.30026203809034,
+      "min_world_z_m": 1.7870197517447564,
+      "bbox_unclipped": [
+        605.9999994133728,
+        144.39082027146992,
+        1122.084353308335,
+        796.007813649286
+      ]
+    },
+    {
+      "branch": "Rupper_0",
+      "COM_world_m": [
+        2.793735112527221,
+        1.4022774721042648,
+        2.2678826627208517
+      ],
+      "rotation_xyz_degrees": [
+        40.83934652948366,
+        -43.916988296201545,
+        94.939420149049
+      ],
+      "rotation_matrix": [
+        [
+          -0.06202347494640147,
+          -0.7146819723694106,
+          0.6966941702969401
+        ],
+        [
+          0.7176703328028956,
+          -0.5170390540971552,
+          -0.4664974919041901
+        ],
+        [
+          0.6936154424248022,
+          0.47106294155716355,
+          0.5449746077766909
+        ]
+      ],
+      "min_depth_m": 3.9810686448838184,
+      "min_world_z_m": 1.5898406118672885,
+      "bbox_unclipped": [
+        606.000000309228,
+        144.36056867804427,
+        994.2948953020168,
+        887.7322251975847
+      ]
+    },
+    {
+      "branch": "Rupper_1",
+      "COM_world_m": [
+        3.0798076582848126,
+        1.6294209715232268,
+        2.6377889379533395
+      ],
+      "rotation_xyz_degrees": [
+        167.22482157973062,
+        -25.26363997302924,
+        -99.39546245039524
+      ],
+      "rotation_matrix": [
+        [
+          -0.14763375779968976,
+          -0.9467562204840358,
+          -0.28610650557567874
+        ],
+        [
+          -0.8922217509253748,
+          0.25231372261299295,
+          -0.3745372245275918
+        ],
+        [
+          0.42678404460991803,
+          0.19997610946299826,
+          -0.8819665157535415
+        ]
+      ],
+      "min_depth_m": 4.495770091866293,
+      "min_world_z_m": 2.3559698844022905,
+      "bbox_unclipped": [
+        605.9192042722069,
+        144.905878903342,
+        1262.3786388468218,
+        577.9276087194346
+      ]
+    }
+  ],
+  "cv2_version": "4.11.0",
+  "status": "CORRESPONDENCE_INITIALIZATION_ONLY_NOT_NATIVE_PASS",
+  "locked_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "camera_source_sha256": "d2668b8567f77440d8b246f778d1dac396dbbed97d6fd75df83be4490caca647",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "source_frame593_provenance": {
+    "frame": 593,
+    "exact_rgb_equal": true,
+    "rgb_sha256": "e0d4b478446d9a6e30974d04cbd55395ec6e9878d656477d55c40109d850620b",
+    "png_sha256": "20799e5648bfa0c2f674633e7752efbc20d4b943f9a4cecb13ba5c7ba462c266"
+  },
+  "rear_tips_exact_source_vertices": {
+    "left": 1267,
+    "right": 1309
+  },
+  "branch_choice": "Lupper_1 is the most useful initializer: rear-vent placement and outer envelope are independently closer than the other three finite branches. This does not establish a unique camera/pose or native appearance.",
+  "independent_rotation_evidence": "Existing historical H puts the long rear vent across the top in590/592. The source vent is predominantly vertical on the image-left boundary, with the kidney front entering from the right by596/598.",
+  "notable_limit": "Upper rear tip593 is blurred;15px uncertainty is material. Frame594 top observed red-bound at y375 is a title intersection and must not be labelled a physical corner.",
+  "source_code_sha256": "6314843c2f158a798983ac6946629a259e76229f0eb6f5f4b0a90046e481fd38",
+  "geometry_mass_model": {
+    "schema": "SOURCE_GEOMETRY_INERTIA_AND_SEMANTIC_PINS_READONLY",
+    "asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "mass_assumption": "Uniform areal density of the exact extracted hood and kidney surfaces. Actual material thickness/density is unknown; this is an explicitly inferred mass model, not measured vehicle inertia.",
+    "surface_area_m2": 1.7437353590485458,
+    "mass_normalized_inertia_kg_m2_per_kg": [
+      [
+        0.12930391369334182,
+        0.0001690042372421489,
+        6.111915357263656e-06
+      ],
+      [
+        0.0001690042372421489,
+        0.17234583510114126,
+        -0.02898549243587123
+      ],
+      [
+        6.111915357263656e-06,
+        -0.02898549243587123,
+        0.2827925667163091
+      ]
+    ],
+    "principal_moments_kg_m2_per_kg": [
+      0.1293031427635779,
+      0.16520187239774087,
+      0.2899373003494734
+    ],
+    "principal_axes_columns": [
+      [
+        0.9999893425821876,
+        0.004611784662565737,
+        -0.00021485872193093724
+      ],
+      [
+        -0.004529180015671677,
+        0.9709277308976441,
+        -0.239329956132403
+      ],
+      [
+        -0.0008951259296359738,
+        0.23932837862689504,
+        0.9709382709180807
+      ]
+    ],
+    "COM_car_local_m": [
+      -0.00010653066228960854,
+      -1.63021349261821,
+      0.8192991832681851
+    ],
+    "geometry_unchanged": true,
+    "pins": {
+      "rear_left": {
+        "source_object": "Object_12",
+        "source_vertex_index": 1267,
+        "car_local": [
+          -0.7392476797103882,
+          -0.865185558795929,
+          0.8754671812057495
+        ]
+      },
+      "rear_right": {
+        "source_object": "Object_12",
+        "source_vertex_index": 1309,
+        "car_local": [
+          0.7388776540756226,
+          -0.8653209209442139,
+          0.8758169412612915
+        ]
+      },
+      "outer_front_left": {
+        "source_object": "Object_12",
+        "source_vertex_index": 1243,
+        "car_local": [
+          -0.6681592464447021,
+          -1.9492589235305786,
+          0.7011654376983643
+        ]
+      },
+      "outer_front_right": {
+        "source_object": "Object_12",
+        "source_vertex_index": 1109,
+        "car_local": [
+          0.6681593656539917,
+          -1.9492589235305786,
+          0.7011654376983643
+        ]
+      },
+      "kidney_left": {
+        "source_object": "Object_53",
+        "car_local_bbox": [
+          -0.2781144976615906,
+          -2.1680679321289062,
+          0.54325270652771,
+          -0.004463518504053354,
+          -2.102644681930542,
+          0.7043742537498474
+        ],
+        "point_count": 159
+      },
+      "kidney_right": {
+        "source_object": "Object_53",
+        "car_local_bbox": [
+          0.00434303842484951,
+          -2.1683669090270996,
+          0.5426985025405884,
+          0.27819502353668213,
+          -2.102644681930542,
+          0.7042227983474731
+        ],
+        "point_count": 163
+      }
+    },
+    "source_identity_status": "573 same-shell hypothesis remains unproved; geometric candidates must satisfy semantic and clear-region holdouts."
+  },
+  "production_candidate": false,
+  "native_pass": false
+}

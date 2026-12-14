@@ -1,19 +1,13 @@
-"""Finite advected S16 cloud masses with licensed internal optical detail.
+"""Native low-cloud wrapper: one connected density, two optical moments.
 
-Actual R13C native samples matched the existing forward transfer, but its
-photographic saturation mask placed zero cloud density where the reference
-has dense white/amber cloud bodies.  This changes that representation.  A
-small set of semantic centres/sizes becomes one fixed world optical field;
-the licensed HDR modulates internal density and light variation only.
-
-The same lower-plane transport, finite bank, opacity ceiling, RGB transfer,
-physical world illumination and persistent high cirrus remain in use. A
-continuous drying-front clock changes the low optical depth, rather than
-blending unrelated images. Its timing is an explicit weather inference
-supported by the late loss of coarse cloud contrast in this time lapse.
-No source image is read, traced, rasterized or used as a render resource.
-The sole new image replaces the old lower-cloud image and is generated only
-in background Blender on GitHub.  Still and source-fps motion QA are open.
+Actual I300/316 rejected the independent smooth lit/shaded ellipses. Their
+same sparse observations now delimit connected finite parent volumes. Both
+the camera depth and solar illumination come from this one advected density
+field, with coherent volume erosion and locked licensed internal detail.
+The same camera, solar direction, weather law, finite bank, RGB transfer,
+opacity ceiling, physical illumination and high cirrus remain in use.
+All production tables and packed images are baked only in GitHub Blender.
+Reference images are neither loaded nor rasterized. Native quality is open.
 """
 from __future__ import annotations
 
@@ -22,15 +16,14 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import time
 
 import numpy as np
 
 
-SCHEMA = 'V01_S16_R13_FINITE_CLOUD_MASSES_R01'
+SCHEMA = 'V01_S16_R13_CONNECTED_CLOUD_DENSITY_R02'
 REFERENCE_SHA256 = 'f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92'
-STATUS = 'CANDIDATE_PENDING_NATIVE_F300_F316_F329_AND_F293_F332_MOTION'
-DENSITY_DETAIL_RANGE = (.65, 1.35)
-SOURCE_DETAIL_AMOUNT = .18
+STATUS = 'CHANGED_METHOD_CANDIDATE_PENDING_NATIVE_F300_F316_AND_F293_F332_MOTION'
 DRY_FRONT_START_FRAME = 318.0
 DRY_FRONT_SCALE_OUTPUT_FRAMES = 4.6
 
@@ -64,20 +57,20 @@ def _hash(value):
 
 
 def recipe_contract():
+    from .coastal_connected_density_r13 import producer_contract
     return {
         'schema': SCHEMA, 'semantic_observations': MASS_OBSERVATIONS,
         'observations_are_exact_masks': False,
         'reference_sha256': REFERENCE_SHA256,
-        'profile': 'Compact C2 Wendland bodies plus offset shaded caps',
-        'body_source': 'Sunlit moment from the body outside its denser cap',
-        'density_detail_range': DENSITY_DETAIL_RANGE,
-        'source_detail_amount': SOURCE_DETAIL_AMOUNT,
-        'detail_source': 'Exact licensed CloudLayers4K saturation/log-luminance residual',
+        'profile': 'Connected smooth union of three finite 3D lobes per parent with coherent density erosion',
+        'body_source': 'Camera optical depth and weighted solar transmission integrated through the SAME density',
+        'connected_density_producer': producer_contract(),
+        'detail_source': 'Exact licensed CloudLayers4K saturation modulates material extinction only',
         'macro_support_depends_on_photographic_saturation': False,
         'transport': 'Existing one fixed world low-plane velocity and bank',
-        'raw_depth_is_effective_density_parameter': True,
+        'raw_depth_is_integrated_material_extinction': True,
         'output_R': 'effective depth/(1+effective depth); invert before weather evolution and slab transmission',
-        'output_G': 'Bounded sunlit optical moment fraction with licensed internal variation',
+        'output_G': 'Bounded sunlight moment divided by camera material optical depth; no independent shade mask',
         'weather_evolution': {
             'front_start_output_frame': DRY_FRONT_START_FRAME,
             'front_scale_output_frames': DRY_FRONT_SCALE_OUTPUT_FRAMES,
@@ -124,55 +117,21 @@ def world_recipes():
                  for name, frame, lit, shaded, strength in MASS_OBSERVATIONS)
 
 
-def _profile(r, f, ellipse):
-    center = ellipse['center_RF']
-    inverse = ellipse['inverse_metric']
-    dr, df = r - center[0], f - center[1]
-    x = inverse[0][0] * dr + inverse[0][1] * df
-    y = inverse[1][0] * dr + inverse[1][1] * df
-    radius = np.sqrt(x * x + y * y)
-    inside = np.maximum(0., 1. - radius)
-    return inside ** 4 * (4. * np.minimum(radius, 1.) + 1.)
+def raw_optical_state_rf(r, f, *, native_field):
+    """Sample explicit native same-density tables; no legacy ellipse fallback.
 
-
-def raw_optical_state_rf(r, f):
-    """Return fixed effective depth and sunlit moment at scalar/grid points.
-
-    This pure numeric API creates no image.  Both components are finite,
-    nonnegative and share their parent body's world transport.
+    The previous frame-independent numerical API cannot describe a solar
+    volume integral. Callers must supply the exact frame-bound native field.
+    Small synthetic transport audits use the connected helper directly.
     """
-    r, f = np.broadcast_arrays(np.asarray(r, dtype=np.float64),
-                               np.asarray(f, dtype=np.float64))
-    if not np.isfinite(r).all() or not np.isfinite(f).all():
-        raise ValueError('Finite cloud coordinates required')
-    depth = np.zeros(r.shape, dtype=np.float64)
-    moment = np.zeros_like(depth)
-    for recipe in world_recipes():
-        body = _profile(r, f, recipe['sunlit'])
-        cap = _profile(r, f, recipe['shaded'])
-        # A cap attenuates the light through the same connected body.  This
-        # produces a soft lit/shaded transition rather than a bright ring.
-        lit = recipe['strength'] * body * np.exp(-3.5 * cap)
-        shade = recipe['strength'] * cap
-        depth += lit + shade
-        moment += lit
-    return depth, moment
+    from .coastal_connected_density_r13 import integrate_optical
+    return integrate_optical(native_field.density, native_field.sunlight, native_field.bounds,
+                             r, f, native_field.camera, native_field.moisture)
 
 
-def optical_channels_rf(r, f, licensed_coverage, licensed_source_fraction):
-    """Bounded rational depth/source channels; detail cannot erase a mass."""
-    depth, moment = raw_optical_state_rf(r, f)
-    detail = np.clip(np.asarray(licensed_coverage, dtype=np.float64), 0., 1.)
-    source = np.clip(np.asarray(licensed_source_fraction, dtype=np.float64), 0., 1.)
-    detail_gain = DENSITY_DETAIL_RANGE[0] + (
-        DENSITY_DETAIL_RANGE[1] - DENSITY_DETAIL_RANGE[0]) * detail
-    effective_depth = depth * detail_gain
-    encoded_depth = effective_depth / (1. + effective_depth)
-    fraction = np.divide(moment, depth, out=np.zeros_like(moment), where=depth > 1e-12)
-    # Preserve exact fully shaded/sunlit endpoints.  Only mixed internal
-    # regions receive the signed photographic lighting-detail residual.
-    fraction += SOURCE_DETAIL_AMOUNT * (2. * source - 1.) * 4. * fraction * (1. - fraction)
-    return np.clip(encoded_depth, 0., 1.), np.clip(fraction, 0., 1.)
+def optical_channels_rf(r, f, *, native_field):
+    """Rational depth/source channels from the same bounded native volume."""
+    return native_field.optical_channels(r, f)
 
 
 def weather_state(frame):
@@ -195,14 +154,16 @@ def weather_state(frame):
             'frame_image_crossfade': False, 'real_elapsed_weather_time_measured': False}
 
 
-def optical_state(world_direction, frame, licensed_coverage=.5, licensed_source_fraction=.5):
-    """Pure current-frame witness through the retained world transport."""
+def optical_state(world_direction, frame, *, native_field):
+    """Explicit frame-bound witness through the retained world transport."""
     from . import layered_cloud_refinement as layers
     d = np.asarray(world_direction, dtype=np.float64)
     q = layers.plane_coordinates(d, frame, 'low')
     r = q @ np.asarray(layers.WORLD_RIGHT_XY)
     f = q @ np.asarray(layers.WORLD_FORWARD_XY)
-    encoded_depth, fraction = optical_channels_rf(r, f, licensed_coverage, licensed_source_fraction)
+    if native_field.proof['frame_contract']['frame_zero_based'] != float(frame):
+        raise ValueError('Connected cloud witness has a different native frame')
+    encoded_depth, fraction = optical_channels_rf(r, f, native_field=native_field)
     depth = encoded_depth / np.maximum(1. - encoded_depth, 1. / 255.)
     depth *= weather_state(frame)['remaining_low_optical_depth_fraction']
     coverage = -np.expm1(-depth)
@@ -214,6 +175,7 @@ def optical_state(world_direction, frame, licensed_coverage=.5, licensed_source_
 def validate_native_low_chain(nodes, frame, low_image, low_proof):
     """Fail closed if the actual shader bypasses depth decode or weather law."""
     from . import layered_cloud_refinement as layers
+    from . import coastal_connected_density_r13 as connected
     layers._native_only()
     module_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     if (low_proof.get('schema') != SCHEMA
@@ -222,6 +184,21 @@ def validate_native_low_chain(nodes, frame, low_image, low_proof):
             or low_proof.get('source') != layers.CLOUD_LAYERS_4K
             or low_image.name != layers.LOW_IMAGE_NAME):
         raise RuntimeError('Finite cloud native image provenance differs from its producer')
+    volume = low_proof.get('connected_density_field', {})
+    if (_hash(volume.get('producer')) != _hash(connected.producer_contract())
+            or _hash(volume.get('frame_contract')) != _hash(connected.frame_contract(frame))
+            or volume.get('licensed_asset_sha256') != layers.CLOUD_LAYERS_4K['sha256']
+            or volume.get('density_grid_shape_RFZ') != list(connected.GRID_SHAPE)
+            or volume.get('persistent_array_bytes') != 2 * 4 * math.prod(connected.GRID_SHAPE)
+            or volume.get('source_moment_from_same_density_only') is not True
+            or volume.get('independent_shadow_colour_mask') is not False
+            or volume.get('source_images_or_AI') is not False
+            or not 0. < volume.get('rational_R8_global_upper_bound', 1.) < 254.5 / 255.
+            or not 0. < volume.get('native_field_seconds', math.inf) <= connected.MAX_FIELD_SECONDS
+            or not all(len(volume.get(key, '')) == 64 for key in
+                       ('density_grid_float32_sha256', 'sunlight_grid_float32_sha256',
+                        'licensed_coverage_float_sha256'))):
+        raise RuntimeError('Connected cloud native frame, same-density moments or bounded bake differs')
 
     def required(label, kind, operation=None):
         node = nodes.get('S16 LAYERED ' + label)
@@ -289,19 +266,26 @@ def validate_native_low_chain(nodes, frame, low_image, low_proof):
             'native_weather_remaining_depth': remaining,
             'finite_bank_and_opacity_ceiling_bound': layers.LOW_OPACITY_MAX,
             'native_image_source_and_channel_bindings_checked': True,
+            'connected_density_module_sha256': volume['producer']['module_sha256'],
+            'native_camera_solar_advection_weather_binding_verified': True,
+            'same_density_camera_and_solar_moments_verified': True,
             'reference_pixels': False, 'visual_pass': False, 'motion_pass': False}
 
 
-def build_low_image(asset_root, source_contract):
+def build_low_image(asset_root, source_contract, *, frame):
     """Replace only the native low image; all image generation stays on GH."""
     from . import layered_cloud_refinement as layers
+    from . import coastal_connected_density_r13 as connected
     bpy = layers._native_only()
+    bake_started = time.monotonic()
     source_contract = layers._cloud_source_contract(source_contract)
     if source_contract != layers.CLOUD_LAYERS_4K:
         raise RuntimeError('Finite S16 masses require the reviewed exact CloudLayers4K contract')
     module_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     contract = {'mass_recipe_sha256': RECIPE_SHA256, 'mass_module_sha256': module_sha,
                 'retained_layer_recipe_sha256': layers.RECIPE_SHA256,
+                'connected_density_producer': connected.producer_contract(),
+                'frame_contract': connected.frame_contract(frame),
                 'source': source_contract}
     signature = _hash(contract)
     existing = layers._cached_image(layers.LOW_IMAGE_NAME, signature, source_contract['dimensions'])
@@ -320,17 +304,15 @@ def build_low_image(asset_root, source_contract):
     rgb = pixels.reshape(height, width, 4)[..., :3]
     if not np.isfinite(rgb).all() or rgb.min() < 0.:
         raise RuntimeError('CloudLayers4K must contain finite nonnegative scene-linear RGB')
-    maximum, minimum = rgb.max(axis=-1), rgb.min(axis=-1)
-    licensed_coverage = np.clip((.57 - (maximum - minimum) / np.maximum(maximum, 1e-8)) / .35, 0., 1.)
-    logarithm = np.log(np.maximum(rgb @ np.array((.2126, .7152, .0722), dtype=np.float32), 1e-4))
-    extended = np.concatenate((logarithm, logarithm[::-1]), axis=0)
-    ky = np.fft.fftfreq(extended.shape[0])[:, None]
-    kx = np.fft.rfftfreq(extended.shape[1])[None, :]
-    kernel = np.exp(-2. * np.pi * np.pi * (((height * 3. / 180.) * ky) ** 2
-                                         + ((width * 4. / 360.) * kx) ** 2))
-    broad = np.fft.irfft2(np.fft.rfft2(extended) * kernel, s=extended.shape)[:height]
-    licensed_source = np.clip(.5 + (logarithm - broad) / .75, 0., 1.)
-    del extended, kernel, broad, logarithm, pixels, rgb, maximum, minimum
+    licensed_coverage = np.empty((height, width), np.float32)
+    for row0 in range(0, height, 32):
+        block = rgb[row0:row0+32]
+        maximum, minimum = block.max(axis=-1), block.min(axis=-1)
+        licensed_coverage[row0:row0+32] = np.clip(
+            (.57 - (maximum - minimum) / np.maximum(maximum, 1e-8)) / .35, 0., 1.)
+    del pixels, rgb, block, maximum, minimum
+    field = connected.prepare_native_field(licensed_coverage, frame)
+    del licensed_coverage
 
     encoded = np.zeros((height, width, 4), dtype=np.uint8)
     encoded[..., 3] = 255
@@ -348,8 +330,7 @@ def build_low_image(asset_root, source_contract):
         x, y = tangent[:, None] * cosine, tangent[:, None] * sine
         r = x * layers.WORLD_RIGHT_XY[0] + y * layers.WORLD_RIGHT_XY[1]
         f = x * layers.WORLD_FORWARD_XY[0] + y * layers.WORLD_FORWARD_XY[1]
-        depth_channel, fraction = optical_channels_rf(r, f, licensed_coverage[row0:row1],
-                                                       licensed_source[row0:row1])
+        depth_channel, fraction = optical_channels_rf(r, f, native_field=field)
         if not np.isfinite(depth_channel).all() or not np.isfinite(fraction).all():
             raise RuntimeError('Finite cloud image acquired nonfinite optical data')
         encoded[row0:row1, :, 0] = np.rint(depth_channel * 255.).astype(np.uint8)
@@ -358,6 +339,8 @@ def build_low_image(asset_root, source_contract):
         max_source = max(max_source, float(fraction.max()))
     if int(encoded[..., 0].max()) >= 255:
         raise RuntimeError('Rational cloud depth must remain invertible after RGBA8 encoding')
+    connected._budget(field.deadline)
+    field.proof['native_field_seconds'] = connected.MAX_FIELD_SECONDS - (field.deadline - time.monotonic())
     proof = {
         'schema': SCHEMA, 'contract_sha256': signature, 'contract': contract,
         'source': source_contract, 'source_image': source.name,
@@ -365,7 +348,17 @@ def build_low_image(asset_root, source_contract):
         'source_native_is_float': bool(source.is_float),
         'recipe_sha256': layers.RECIPE_SHA256, 'mass_recipe_sha256': RECIPE_SHA256,
         'mass_module_sha256': module_sha, 'mass_recipe': recipe_contract(),
-        'method': 'Finite semantic world masses; licensed HDR modulates internal optical depth/source fraction',
+        'method': 'One connected physical density; camera depth and sunlight moment from the same advected volume',
+        'connected_density_field': field.proof,
+        'native_bake_before_image_pack_seconds': time.monotonic() - bake_started,
+        'native_Python_array_budget': {
+            'density_plus_sunlight_bytes_enforced': 2 * 4 * math.prod(connected.GRID_SHAPE),
+            'source_float_RGBA_read_bytes': width * height * 4 * 4,
+            'licensed_float_coverage_bytes_released_before_atlas': width * height * 4,
+            'output_RGBA8_bytes': width * height * 4,
+            'output_float_pack_buffer_bytes': width * height * 4 * 4,
+            'source_decode_rows_per_block': 32, 'atlas_rows_per_block': 32,
+            'Blender_internal_images_and_renderer_memory_excluded': True},
         'finite_world_bank_and_continuous_weather_clock': True,
         'frame_image_crossfade': False,
         'photographed_horizon_or_land_used': False,

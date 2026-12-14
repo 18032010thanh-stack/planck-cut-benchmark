@@ -1,13 +1,13 @@
 {
-  "request_id": "v01_r13q_smoked_rear_lamps_and_contour_joint_static",
+  "request_id": "v01_r13r_fixed_capture_fog_connected_clouds_and_smoke_probe",
   "stage": "env_canary",
   "frames": [
-    32,
-    329,
-    500,
-    512,
-    515,
-    525
+    125,
+    141,
+    273,
+    300,
+    316,
+    515
   ],
   "frame_count": 623,
   "width": 720,
@@ -17,85 +17,91 @@
   "threads": 4,
   "chunk_size": 1,
   "save_blend": true,
-  "render_timeout_minutes": 30,
+  "render_timeout_minutes": 35,
   "chunks": [
     {
       "frames": [
-        32
+        125
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
+        900
       ]
     },
     {
       "frames": [
-        329
+        141
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
+        900
       ]
     },
     {
       "frames": [
-        500
+        273
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
+        900
       ]
     },
     {
       "frames": [
-        512
+        300
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
+        900
+      ]
+    },
+    {
+      "frames": [
+        316
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        900
       ]
     },
     {
       "frames": [
         515
       ],
-      "timeout_minutes": 30,
+      "timeout_minutes": 35,
       "frame_reservation_seconds": [
-        600
-      ]
-    },
-    {
-      "frames": [
-        525
-      ],
-      "timeout_minutes": 30,
-      "frame_reservation_seconds": [
-        600
+        900
       ]
     }
   ],
   "asset_manifest": "car_references/assets/manifest.json",
+  "component_probe_frames": [
+    515
+  ],
   "quality_scope": {
-    "rear_lamps": "Native optical candidate32/329; lowerneutraltransmission.45, upperdiffusetransmission.65 and reflectionroughness.16. Physicalmesh/internalmaterialsunchanged.",
-    "joint_frames": [
-      500,
-      512,
-      515,
-      525
+    "capture": [
+      125,
+      141
     ],
-    "joint_mode": "STATIC_DIAGNOSTIC_ONLY_NO_SMOKE_DEPOSIT_HISTORY",
-    "camera_and_ego": "Single frozenR15 changed-contour solve with fixed+.12mreartrack derivative",
-    "traffic": "Same physical clock and metric asset sizes; actual groundSAT measured",
-    "world": "Retained current world remains unregistered to jointcalibration; notenvironmentacceptance",
-    "motion": "Numericalpath accel62.2m/s2 rejected; no S22 bridge and no motionpass",
+    "capture_method": "One fixed independent listing-camera optical crop, calibrated on 125 and held out at 141. Phone and main camera unchanged.",
+    "fog": [
+      125,
+      141,
+      273
+    ],
+    "fog_method": "A licensed-cover-derived inner luminous diffuser behind the original clear cover; tiny bulb emission replaced, not doubled.",
+    "clouds": [
+      300,
+      316
+    ],
+    "cloud_method": "Connected finite density with coupled sunlight and view-ray attenuation. Retained palette, advection, camera and high cirrus.",
+    "smoke": [
+      515
+    ],
+    "smoke_method": "Ordinary production pose and smoke history with explicit component probes; this is not a Q static joint recovery.",
+    "static_joint_mode": false,
     "visual_pass": false,
     "motion_pass": false,
     "complete_current_video_QA_rounds": 0
-  },
-  "s23_joint_diagnostic_frames": [
-    500,
-    512,
-    515,
-    525
-  ]
+  }
 }

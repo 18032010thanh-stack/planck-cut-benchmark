@@ -908,6 +908,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             receipt['clean_caliper_winding']=refine_clean_caliper_normals(vehicle)
             from .clean_front_optical_refinement import refine_clean_front_optics
             receipt['clean_front_optical_refinement']=refine_clean_front_optics(vehicle)
+            from .fog_diffuser_r13 import build_fog_inner_diffuser
+            receipt['fog_inner_diffuser_r13']=build_fog_inner_diffuser(vehicle)
             from .rear_glass_tint_r13 import refine_rear_glass
             bpy.context.view_layer.update()
             receipt['rear_glass_tint_r13']=refine_rear_glass(vehicle)

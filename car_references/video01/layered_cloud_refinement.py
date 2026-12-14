@@ -424,10 +424,10 @@ def _cloud_source_contract(source_contract):
     return result
 
 
-def build_low_image(asset_root, source_contract=None):
+def build_low_image(asset_root, source_contract=None, *, frame):
     """Build the finite-mass low field with the same native licensed identity gate."""
     from .coastal_cloud_masses_r13 import build_low_image as build_mass_field
-    return build_mass_field(asset_root, source_contract)
+    return build_mass_field(asset_root, source_contract, frame=frame)
 
 
 def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, source_contract=None):
@@ -446,7 +446,7 @@ def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, s
     if any(n.name.startswith("S16 LAYERED ") for n in nodes):
         raise RuntimeError("Layered cloud chain already exists; refuse duplicate contribution")
     high_image, high_proof = build_high_image()
-    low_image, low_proof = build_low_image(asset_root, source_contract)
+    low_image, low_proof = build_low_image(asset_root, source_contract, frame=frame)
 
     def new(kind, label):
         node = nodes.new(kind)
@@ -545,7 +545,7 @@ def build_layer_nodes(nodes, links, world_direction_socket, frame, asset_root, s
     low_channels = new("ShaderNodeSeparateColor", "low optical channels")
     low_channels.mode = "RGB"
     links.new(low_texture.outputs["Color"], low_channels.inputs["Color"])
-    # R13: decode the static rational optical-depth field before applying
+    # R13: decode the frame-bound volume optical-depth field before applying
     # a continuous drying-front clock.  The finite outer bank and the .9
     # ceiling stay unchanged, so the existing radiance interval remains valid.
     low_denominator = scalar("MAXIMUM", scalar("SUBTRACT", 1., low_channels.outputs["Red"]),

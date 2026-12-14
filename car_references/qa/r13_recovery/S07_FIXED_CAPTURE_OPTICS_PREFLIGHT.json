@@ -1,0 +1,227 @@
+{
+  "schema": "S07_FIXED_CAPTURE_OPTICS_SPARSE_CALIBRATION_R01",
+  "status": "CANDIDATE_PENDING_GITHUB_NATIVE",
+  "production_changed": true,
+  "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "basis_native_source": "3b80dc760484dd9f44ae23bbf8b2c34fb05eabcf",
+  "basis_native_run": 49186658948,
+  "labels": [
+    "image_left_outer_halo_center",
+    "image_right_outer_halo_center",
+    "visible_front_wheel_hub_center"
+  ],
+  "landmark_uncertainty_px": {
+    "halo": 5,
+    "front_wheel_hub": 10
+  },
+  "calibration_frames": [
+    125
+  ],
+  "holdout_frames": [
+    141
+  ],
+  "fixed_parameter_count": 3,
+  "lens_ratio": 1.071846368627365,
+  "lens_mm": 55.73601116862298,
+  "capture_uv_offset_top_down": [
+    -0.06740854744912117,
+    -0.057918837261176595
+  ],
+  "capture_shift_x": 0.03791730794013066,
+  "capture_shift_y": -0.057918837261176595,
+  "intrinsic_mapping": "u_new=.5+z*(u_old-.5)+dx; v_new=.5+z*(v_old-.5)+dy",
+  "main_camera_and_phone_pose_changed": false,
+  "reference_pixels_as_runtime_input": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "frames": {
+    "125": {
+      "landmarks": {
+        "source": [
+          [
+            349,
+            953
+          ],
+          [
+            588,
+            964
+          ],
+          [
+            719,
+            1027
+          ]
+        ],
+        "native": [
+          [
+            403,
+            1018
+          ],
+          [
+            625,
+            1019
+          ],
+          [
+            746,
+            1097
+          ]
+        ]
+      },
+      "predicted_native_points": [
+        [
+          349.66713433662386,
+          952.7005257246333
+        ],
+        [
+          588.0948225705482,
+          953.645298152459
+        ],
+        [
+          718.1745196445316,
+          1037.599844423874
+        ]
+      ],
+      "old_residual_px": [
+        [
+          54,
+          65
+        ],
+        [
+          37,
+          55
+        ],
+        [
+          27,
+          70
+        ]
+      ],
+      "new_residual_px": [
+        [
+          0.6671343366238602,
+          -0.29947427536671967
+        ],
+        [
+          0.0948225705482173,
+          -10.354701847541037
+        ],
+        [
+          -0.8254803554683576,
+          10.599844423873947
+        ]
+      ],
+      "old_rms_vector_px": 75.63949585589087,
+      "new_rms_vector_px": 8.579077541003652,
+      "capture_uv_to_screen1080_homography": [
+        [
+          628.4454106922938,
+          21.309684025123083,
+          253.9908296120637
+        ],
+        [
+          -0.19107349586670352,
+          1234.5143168547843,
+          394.5999584691514
+        ],
+        [
+          -0.0051563361642073865,
+          0.05018636817131641,
+          1.0
+        ]
+      ]
+    },
+    "141": {
+      "landmarks": {
+        "source": [
+          [
+            324,
+            998
+          ],
+          [
+            586,
+            1004
+          ],
+          [
+            726,
+            1070
+          ]
+        ],
+        "native": [
+          [
+            386,
+            1067
+          ],
+          [
+            630,
+            1064
+          ],
+          [
+            747,
+            1137
+          ]
+        ]
+      },
+      "predicted_native_points": [
+        [
+          326.13133103597744,
+          997.7932593082376
+        ],
+        [
+          588.2634746950686,
+          994.4116007537968
+        ],
+        [
+          714.1070108818518,
+          1073.0401282330427
+        ]
+      ],
+      "old_residual_px": [
+        [
+          62,
+          69
+        ],
+        [
+          44,
+          60
+        ],
+        [
+          21,
+          67
+        ]
+      ],
+      "new_residual_px": [
+        [
+          2.131331035977439,
+          -0.20674069176243393
+        ],
+        [
+          2.2634746950685667,
+          -9.588399246203153
+        ],
+        [
+          -11.892989118148193,
+          3.040128233042651
+        ]
+      ],
+      "old_rms_vector_px": 79.73079706111058,
+      "new_rms_vector_px": 9.171179519489126,
+      "capture_uv_to_screen1080_homography": [
+        [
+          682.3179434213841,
+          62.34610446814072,
+          204.00536848742632
+        ],
+        [
+          -20.33161371196985,
+          1343.034541608832,
+          401.6496547347439
+        ],
+        [
+          -0.00616691704547799,
+          0.05792418130952227,
+          1.0
+        ]
+      ]
+    }
+  },
+  "production_hook_prepared": true,
+  "actual_native_new_optics_available": false
+}
