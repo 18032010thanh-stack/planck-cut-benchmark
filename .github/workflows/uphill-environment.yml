@@ -7,11 +7,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: uphill-environment-${{ github.ref }}-${{ github.sha }}
-  cancel-in-progress: false
+  group: uphill-environment-${{ github.ref }}-6726540530e8e1822cbcea7e8fab92904f3b36f0
+  cancel-in-progress: true
 jobs:
   plan:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -32,7 +32,7 @@ jobs:
           if-no-files-found: error
   render:
     needs: plan
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
       fail-fast: false
