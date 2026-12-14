@@ -2,7 +2,9 @@
 
 This helper NEVER invokes a render operator. Prepare after scene/reopen and
 before the existing beauty render; finish immediately after that render,
-before title/appearance finishing. Only F181/F290 are eligible. Diagnostic
+before title/appearance finishing. F181/F290 and the R13 F515 smoke witness
+are eligible. F515 reuses the existing volume/direct/indirect/noisy passes
+to diagnose gray wake appearance without changing production physics. Diagnostic
 passes, light-group labels and sidecar compositor branches are temporary.
 The production Composite, shaders, lights, world graph, camera and geometry
 are preserved and fingerprinted. No reference pixels enter this module.
@@ -21,7 +23,7 @@ from pathlib import Path
 import struct
 
 SCHEMA = 'V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01'
-FRAMES = (181, 290)
+FRAMES = (181, 290, 515)
 BLENDER_VERSION = (4, 3, 2)
 NODE_PREFIX = 'R12 paint component probe | '
 GROUPS = ('PROBE_WORLD', 'PROBE_SUN', 'PROBE_OTHER')
@@ -40,6 +42,9 @@ SOURCE_FILES = (
     'car_references/video01/sunset_physical_sky_alignment.py',
     'car_references/video01/day_light_refinement.py',
     'car_references/video01/location_campus.py',
+    'car_references/video01/departure_smoke_vdb.py',
+    'car_references/video01/departure_smoke_eddies.py',
+    'car_references/video01/departure_smoke_refinement.py',
 )
 
 # (stable sidecar stem, exact 4.3.2 compositor output, socket type).
@@ -412,7 +417,7 @@ def prepare_clean_paint_component_probe(frame, output_dir):
     """
     if isinstance(frame,bool) or not isinstance(frame,int):raise ValueError('Probe needs an integer reference frame')
     if frame not in FRAMES:
-        return {'schema':SCHEMA,'applied':False,'frame':frame,'reason':'Outside F181/F290','scene_mutated':False}
+        return {'schema':SCHEMA,'applied':False,'frame':frame,'reason':'Outside F181/F290/F515','scene_mutated':False}
     import bpy
     if tuple(bpy.app.version)!=BLENDER_VERSION:raise RuntimeError('Probe is pinned to Blender 4.3.2')
     scene=bpy.context.scene;layer=bpy.context.view_layer

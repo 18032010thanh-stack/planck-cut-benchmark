@@ -893,6 +893,8 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
             from .rear_glass_tint_r13 import refine_rear_glass
             bpy.context.view_layer.update()
             receipt['rear_glass_tint_r13']=refine_rear_glass(vehicle)
+            from .gear_material_r13 import refine_gear_knob_material
+            receipt['gear_material_r13']=refine_gear_knob_material(vehicle)
         if state=='dirty':
             from .dirty_paint_refinement import refine_dirty_paint
             receipt['dirty_paint_refinement']=refine_dirty_paint(vehicle)

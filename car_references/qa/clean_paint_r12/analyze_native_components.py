@@ -25,7 +25,12 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 SCHEMA = 'V01_R12_OFFLINE_NATIVE_PAINT_COMPONENT_ANALYSIS_R01'
 PROBE_SCHEMA = 'V01_R12_SAME_RENDER_CLEAN_PAINT_COMPONENT_PROBE_R01'
-PROBE_SHA = '3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9'
+PROBE_SHA = '8f5ef0dade3e0cd37d887a70a2071269b7f5d08fe6564d4356ae800231abcf56'
+# Original captures keep their exact producer identity and original frame scope.
+CAPTURE_PRODUCERS = {
+    '3e2c51c8762f9e9fca93014fe8280516f360f8ede025dfd8dfb97f4d4f4902f9': (181, 290),
+    PROBE_SHA: (181, 290, 515),
+}
 ASSET_SHA = '8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e'
 LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float64)
 STEMS = (
@@ -110,10 +115,10 @@ def validate_bundle(receipt_path, expected_receipt_sha=None):
     if expected_receipt_sha and actual_sha != expected_receipt_sha:
         raise ValueError('Capture receipt SHA does not match the external artifact witness')
     receipt = load_json(path)
-    if (receipt.get('schema') != PROBE_SCHEMA or receipt.get('frame') not in (181, 290)
+    if (receipt.get('schema') != PROBE_SCHEMA or receipt.get('frame') not in CAPTURE_PRODUCERS.get(receipt.get('module_sha256'), ())
             or receipt.get('blender_version') != [4, 3, 2]
             or receipt.get('status') != 'CAPTURED_NATIVE_COMPONENT_DATA_NOT_VISUAL_PASS'
-            or receipt.get('module_sha256') != PROBE_SHA
+            or receipt.get('module_sha256') not in CAPTURE_PRODUCERS
             or receipt.get('source_asset_sha256') != ASSET_SHA
             or receipt.get('format') != 'OPEN_EXR_RGBA_FLOAT32_ZIP_SCENE_LINEAR_REC709_NO_VIEW_TRANSFORM'
             or receipt.get('additional_render_calls') != 0
@@ -493,7 +498,8 @@ def analyze_capture(receipt_path, output_dir, expected_receipt_sha=None, ffmpeg=
             stats[stem] = pass_statistics(planes)
         analysis = analyze_arrays(passes, receipt, physics, hood)
         result = {'schema': SCHEMA, 'frame': receipt['frame'], 'dimensions': receipt['dimensions'],
-            'processor_sha256': sha256(__file__), 'native_probe_sha256': PROBE_SHA,
+            'processor_sha256': sha256(__file__), 'native_probe_sha256': receipt['module_sha256'],
+            'local_reviewed_contract_sha256': PROBE_SHA,
             'native_source_asset_sha256': receipt['source_asset_sha256'],
             'integrity': integrity, 'decoder': decoder, 'decode_records': decodes,
             'linear_float32_statistics': stats, 'primary_source_proof': sources,

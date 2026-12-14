@@ -1,4 +1,4 @@
-# CAR REFERENCES — R13M motion coverage / R13L production checkpoint
+# CAR REFERENCES — R13N gear material / smoke attribution checkpoint
 
 ## Authorization and acceptance
 
@@ -64,3 +64,11 @@ Preserve original AAC packets and audio tail according to `spec/VIDEO_01_AUDIO_C
 ## Parallel M motion coverage
 
 L source`09eb41dea3cf7898c94769bb95dac40ebeed34a1`, run49240592650, is published with16 native canaries. M changes only the render request and status documents; every production module/data/asset stays exactly L. It requests **every188–246 frame**,59 frames at24fps,720×1280/32samples,17 scene-bounded jobs with up to12 parallel runners. This covers complete dirty-car S09/S10/S11/S12 and exact black cut frames201/218/233. Existing B195/210/226 and prior native repair/UV/ground evidence justify complete-motion review; they do not grant acceptance. Clean-state rear-glass and S15/plate hooks do not affect these dirty shots. No new material, camera, motion method or actor is introduced. Obtain exact PNG/receipts, assemble contiguous188–246, compare at source n/24, and resolve visible/motion/contact defects before retaining any shot.
+
+## N: isolated gear correction and same-render smoke attribution
+
+N retains M/L and changes one clean-vehicle object material: only Object_192/gear-knob_94 gets an object-linked copy with active Principled Metallic0 and inferred roughness.35. Original pigment/IOR/geometry/UV/other slots stay fixed. Actual D181 showed Metallic1/Roughness1; source401/410/422 glints support testing dielectric satin but do not measure roughness. N requests those three exact cabin frames. The frozen gear handoff was written before activation; this section supersedes its inactive status. All clean builds share this one material, including native phone captures. No markings were invented.
+
+The fourth canary515 retains existing smoke/world/camera/geometry. It enables the existing26 same-render component EXRs to separate volume direct/indirect, noisy/denoised output and road context. Only explicit diagnostic whitelist515 and audited source provenance were added; no additional render call or physics mutation. Analyzer retains exact old-producer181/290 support and records each capture actual SHA, with the newly reviewed local contract separately. This diagnostic is warranted by all20 exact paired F496–515 frames: low-contrast gray wake remains and global density reduction is not yet justified.
+
+I329 actual native holdout completed: source/pack/reopen/high-cirrus preservation verified. Lower-cloud300/316 still pending, so no coastal or motion acceptance. Original F492–515 and replay520–527 are downloaded with authoritative SHA/CRC;516–519 and528+ are still needed for the whole requested cut/turn sequence. The road/traffic/camera experiments remain inactive. Current source0complete QA rounds, V01_ENV_OPEN.

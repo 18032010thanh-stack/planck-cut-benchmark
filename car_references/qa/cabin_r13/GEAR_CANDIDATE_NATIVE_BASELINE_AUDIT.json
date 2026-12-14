@@ -1,0 +1,41 @@
+{
+  "schema": "V01_R13_GEAR_CANDIDATE_NATIVE_BASELINE_AUDIT_R01",
+  "status": "SOURCE_AND_RETAINED_NATIVE_CONTRACT_PASS_NEW_NATIVE_CANDIDATE_PENDING",
+  "candidate_revision": "V01_R13_GEAR_ONLY_DIELECTRIC_SATIN_R01",
+  "candidate_helper_sha256": "0d979a61c8bc26284e8b090365aeeefcd3c6d4accf4a4f7ec6f443f01cf7b46a",
+  "source_asset_sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+  "actual_D181_payload_sha256": "2699c93e4ff54d89f054ad825ea469532dfde24fb05a864e40308e0cb39be79d",
+  "actual_D181_object_binding_and_active_shader_match": true,
+  "source_asset_has_one_gear_primitive_and_one_material_user": true,
+  "source_gear_TEXCOORD_present": false,
+  "new_candidate_shader_inputs": {
+    "Metallic": [
+      1.0,
+      0.0
+    ],
+    "Roughness": [
+      1.0,
+      0.35
+    ]
+  },
+  "all_other_declared_inputs_identical": true,
+  "roughness_status": "INFERRED_035_NOT_SOURCE_MEASURED",
+  "helper_python_syntax": "PASS",
+  "local_Blender_executed": false,
+  "new_native_runtime_guards_executed": false,
+  "native_runtime_guard_requirements": [
+    "exact asset and Object_192/sourcePart",
+    "one material slot and retained direct two-node baseline graph",
+    "baseline active Principled inputs verified before mutation",
+    "only Metallic/Roughness differ in copied shader",
+    "original shader, gear geometry/normals/UV/transform/mesh slots unchanged",
+    "all non-gear object material slot bindings unchanged"
+  ],
+  "native_canary_frames": [
+    401,
+    410,
+    422
+  ],
+  "native_visual_pass": false,
+  "native_motion_pass": false
+}

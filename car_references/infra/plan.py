@@ -57,10 +57,10 @@ def validate_request(request: dict) -> dict:
         probes = request["component_probe_frames"]
         if (not isinstance(probes, list) or probes != sorted(set(probes))
                 or any(isinstance(v, bool) or not isinstance(v, int) for v in probes)
-                or not set(probes).issubset({181, 290})
+                or not set(probes).issubset({181, 290, 515})
                 or not set(probes).issubset(frames)
                 or request["stage"] != "env_canary"):
-            raise ValueError("Component probes require explicit F181/F290 canary frames in this request")
+            raise ValueError("Component probes require explicit F181/F290/F515 canary frames in this request")
     if "s23_pose_diagnostic_frames" in request:
         diagnostic = request["s23_pose_diagnostic_frames"]
         if (not isinstance(diagnostic, list) or not diagnostic

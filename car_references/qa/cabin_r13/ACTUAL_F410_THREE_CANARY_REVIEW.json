@@ -1,0 +1,133 @@
+{
+  "schema": "V01_R13F_ACTUAL_CABIN_F410_AND_THREE_CANARY_REVIEW_R01",
+  "status": "THREE_NATIVE_STILLS_CAMERA_FRAMING_SUPPORTED_ENV_AND_CONNECTED_MOTION_OPEN",
+  "run_id": 49226258338,
+  "source_commit": "9071eb2e8446868e9f75761c3f078b081e809a13",
+  "plan_id": "0dd2ca7040f68d28ccc9f7b2fc3e4161991ecb9a71054159f792c3596d43d31e",
+  "frame_zero_based": 410,
+  "timestamp_seconds": 17.083333333333332,
+  "PNG_sha256": "2b314501f4f49050bafde3c2c671606c7b2ee5589128703f4869a3d816e2e826",
+  "reference_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "artifacts": [
+    {
+      "id": 16728448043,
+      "ZIP_sha256": "bea63a762b4464dc220fd662499a874bf053780ff9c1890064b94915a527c0a0"
+    },
+    {
+      "id": 16729166129,
+      "ZIP_sha256": "b73c50a99693b66b68520339a1ca26b835929faba4326473e9b53bc45de81aa0"
+    }
+  ],
+  "artifact_ZIP_SHA_CRC_verified": true,
+  "job_receipt_sha256": "051a0f47600421f72dc9224f8ca392273cf657f05bfc097aec8933c7475f7429",
+  "frame_receipt_sha256": "f5ba6e260344e0ead231369ae4d0695efbe0134a9dec32f4394f452083b52f71",
+  "native_profile": {
+    "width": 720,
+    "height": 1280,
+    "samples": 32,
+    "fps": 24.0,
+    "camera_lens_mm": 27.4996738,
+    "camera_matrix_max_abs_error_vs_frozen_candidate": 2.9699901432644893e-07,
+    "helper_sha256": "a9544b2ca5b7dc390a7f64f3aab90c6326ef4b94a5bb62b93aadda5b50e80684",
+    "native_candidate_receipt": {
+      "location": [
+        -0.5472952584715338,
+        -0.5568285660344272,
+        1.0052996194731765
+      ],
+      "target": [
+        0.3863440749475032,
+        -0.19876926903541292,
+        1.01584167455877
+      ],
+      "lens": 27.49967343693762,
+      "roll": -0.06345269921990994,
+      "shift_x": 0.0,
+      "shift_y": 0.0,
+      "focus": null,
+      "sensor_fit": "VERTICAL",
+      "sensor_height": 36.0,
+      "frame_zero_based": 410.0,
+      "shot_id": 19,
+      "revision": "V01_R13_S19_JOINT_CAMERA_OPTICAL_DOLLY_01",
+      "status": "CANDIDATE_PENDING_GITHUB_F401_F410_F422_AND_CONNECTED_S19_QA",
+      "dolly_distance_from_F401_m": 0.02953707280431221,
+      "constant_optical_axis_speed_m_s": 0.07876552747816591,
+      "source_calibration_frames": [
+        401,
+        410
+      ],
+      "source_projection_check_frames": [
+        418,
+        422
+      ],
+      "F393_F400_motion": "short constant-velocity extrapolation through the existing wipe",
+      "geometry_lights_world_contacts_unchanged": true,
+      "visual_pass": false,
+      "motion_pass": false
+    },
+    "packed_reopen_status": "PACKED_PAYLOAD_AND_DECODED_IMAGE_RESOURCES_EXACT",
+    "images_exact": 31,
+    "unpacked_external_resources": []
+  },
+  "comparison": {
+    "source_PNG_sha256": "b6320464bd287af551f296f926498496efbd3bbab6caeeb89abf0f52dc2ace37",
+    "old_W_PNG_sha256": "56e7c05cfe321a9a9dd3e6d5f4e1bcac08d6f2eece661e7c61f65d889a0cd064",
+    "old_W_run": 49195323633,
+    "private_board": "evidence/r13f/PRIVATE_CABIN_SOURCE_W_F_TRIPLE_F000410.jpg",
+    "original_F_artifact_selected_over_duplicate_replay": true
+  },
+  "three_native_still_measurements": {
+    "coordinate_system": "1080x1920 source; native720x1280 enlarged1.5 with LANCZOS for manual silhouette readout.",
+    "feature": "Visible gear knob top, independent of the absent actor artwork.",
+    "rows": [
+      {
+        "frame": 401,
+        "source_gear_top_y": 1706,
+        "source_uncertainty_px": 6,
+        "native_gear_top_y": 1711,
+        "native_uncertainty_px": 4,
+        "delta_px": 5,
+        "source_used_in_camera_fit": true
+      },
+      {
+        "frame": 410,
+        "source_gear_top_y": 1744,
+        "source_uncertainty_px": 6,
+        "native_gear_top_y": 1748,
+        "native_uncertainty_px": 4,
+        "delta_px": 4,
+        "source_used_in_camera_fit": true
+      },
+      {
+        "frame": 422,
+        "source_gear_top_y": 1798,
+        "source_uncertainty_px": 5,
+        "native_gear_top_y": 1803,
+        "native_uncertainty_px": 3,
+        "delta_px": 5,
+        "source_used_in_camera_fit": false
+      }
+    ],
+    "source_401_to_422_delta_y": 92,
+    "native_401_to_422_delta_y": 92,
+    "source_401_to_410_delta_y": 38,
+    "native_401_to_410_delta_y": 37,
+    "native_24fps_motion_proven": false
+  },
+  "static_findings": [
+    "The gear remains in the intended bottom-frame region at all three native canaries; sparse visible gear displacement is consistent with the authored optical dolly.",
+    "The visible upper rim is broader than the old almost edge-on baseline. The source actor prevents assessment of most lower rim, seat and wheel-center surfaces.",
+    "The exposed gear head remains more faceted and almost black; the source has visible shift markings and a rounded highlight.",
+    "The exposed overhead casing/lining differ in shape, surface response and detail; pillar contour remains open.",
+    "The exterior wall/window context remains simplified; actor-held cash interaction/contact is not established."
+  ],
+  "brightness_scope_clarification": "Qualitative darkness remarks in earlier401/422 reports concern unresolved local visible detail. Most native bare-seat/wheel area is occupied by bright actor artwork in the source. Those pixels cannot justify a global cabin/city-fill adjustment. No such lighting change is recommended here.",
+  "required_next": [
+    "Connected native393-422 sequence and exact source comparisons; three stills do not prove24fps motion.",
+    "Retain current wheel/column geometry; separate casing/gear material and geometry diagnosis from camera framing.",
+    "Future2D actor/contact staging must use actual native steering/gear/cash occlusion rather than treating missing artwork as an ENV error."
+  ],
+  "visual_pass": false,
+  "motion_pass": false
+}

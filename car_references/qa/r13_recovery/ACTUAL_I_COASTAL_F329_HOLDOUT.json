@@ -1,0 +1,255 @@
+{
+  "schema": "ACTUAL_R13I_COASTAL_NATIVE_AND_PRIVATE_COMPARE",
+  "run_id": 49232095757,
+  "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "measurements_are_diagnostics_not_similarity_acceptance": true,
+  "three_stills_do_not_prove_motion": true,
+  "frames": [
+    {
+      "frame": 329,
+      "timestamp_seconds": 13.708333333333334,
+      "source_commit": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8",
+      "plan_id": "bf696eed814eabd578239a0ca956e14b7182a0b847684965028c35576a2abf0b",
+      "PNG_sha256": "752fb613969761088eccebedfad6f41dd399f5eefd09b801acf8621ace6668b3",
+      "C_PNG_sha256": "354f7a05fa4b6ac9b357651e84fbe25bc60c708edb0a10cadb6ca4d2f22561c6",
+      "reference_frame_sha256": "54fa79d48d475553541d293b90aa51a0208fbf75ff0fbaa5eccc0046f64a9835",
+      "native_bindings": [
+        {
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "motion_pass": false,
+          "native_image_source_and_channel_bindings_checked": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 0.003285171294594102,
+          "rational_R8_decode_exactly_bound": true,
+          "reference_pixels": false,
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "visual_pass": false
+        },
+        {
+          "schema": "V01_S16_R13_FINITE_CLOUD_MASSES_R01",
+          "status": "PASSED_IN_THIS_NATIVE_BUILD",
+          "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+          "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+          "rational_R8_decode_exactly_bound": true,
+          "native_transmission_exp_minus_tau": true,
+          "native_weather_remaining_depth": 0.003285171294594102,
+          "finite_bank_and_opacity_ceiling_bound": 0.9,
+          "native_image_source_and_channel_bindings_checked": true,
+          "reference_pixels": false,
+          "visual_pass": false,
+          "motion_pass": false
+        }
+      ],
+      "radiance_bound": 9.785089917607213,
+      "same_high_cirrus_decoded_bytes_as_C": true,
+      "low_image": {
+        "mass_module_sha256": "16e3d883e1290b3f69e61caccb9ede399cf3823434392455127eb5a709bdb07f",
+        "mass_recipe_sha256": "d83cc16d09ab03948572ad72141c8cf33b7a3ecebf6907b15ac876883e7cfd2f",
+        "encoded_RGBA8_sha256": "60da84d818b15775fcc3707580fb3edca8e675099e9b4ff402fd26521d531c29",
+        "packed_image_sha256": "b27a3ed6157242ab15f1da58d4eb3c50b55fc20272455755956693cea7659017",
+        "dimensions": [
+          4096,
+          2048
+        ],
+        "maximum_encoded_channel_prior": {
+          "rational_depth": 0.84036763047479,
+          "source_fraction": 1.0
+        }
+      },
+      "native_reopen_producer_status": "EXACT_GENERATED_IMAGE_REOPEN_PASS",
+      "no_independent_local_Blender_reopen": true,
+      "upper_sky_metrics": {
+        "reference": {
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ],
+          "coarse_log_luma_rms_sigma8_32": 0.021698329741268414,
+          "coarse_log_luma_abs_p90": 0.03169909419654339
+        },
+        "C": {
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ],
+          "coarse_log_luma_rms_sigma8_32": 0.013480275026587767,
+          "coarse_log_luma_abs_p90": 0.019929887581487872
+        },
+        "I": {
+          "region_source_pixels": [
+            40,
+            12,
+            1040,
+            268
+          ],
+          "coarse_log_luma_rms_sigma8_32": 0.013483358863169842,
+          "coarse_log_luma_abs_p90": 0.019928496603811765
+        }
+      },
+      "witnesses": [
+        {
+          "source_pixel": [
+            100,
+            60
+          ],
+          "RGB8_median_5x5": {
+            "reference": [
+              94.0,
+              101.0,
+              141.0
+            ],
+            "C": [
+              108.0,
+              108.0,
+              143.0
+            ],
+            "I": [
+              108.0,
+              108.0,
+              143.0
+            ]
+          }
+        },
+        {
+          "source_pixel": [
+            700,
+            60
+          ],
+          "RGB8_median_5x5": {
+            "reference": [
+              105.0,
+              106.0,
+              144.0
+            ],
+            "C": [
+              103.0,
+              105.0,
+              142.0
+            ],
+            "I": [
+              103.0,
+              105.0,
+              142.0
+            ]
+          }
+        },
+        {
+          "source_pixel": [
+            1000,
+            100
+          ],
+          "RGB8_median_5x5": {
+            "reference": [
+              112.0,
+              111.0,
+              143.0
+            ],
+            "C": [
+              115.0,
+              114.0,
+              145.0
+            ],
+            "I": [
+              115.0,
+              114.0,
+              145.0
+            ]
+          }
+        },
+        {
+          "source_pixel": [
+            540,
+            600
+          ],
+          "RGB8_median_5x5": {
+            "reference": [
+              186.0,
+              128.0,
+              114.0
+            ],
+            "C": [
+              184.0,
+              125.0,
+              112.0
+            ],
+            "I": [
+              184.0,
+              125.0,
+              112.0
+            ]
+          }
+        }
+      ],
+      "visual_pass": false,
+      "motion_pass": false,
+      "C_vs_I_native_difference": {
+        "upper_sky_native_xyxy": {
+          "box": [
+            0,
+            0,
+            720,
+            170
+          ],
+          "mean_abs_RGB8": 0.014986383442265796,
+          "rms_RGB8": 0.1336087841032261,
+          "p99_abs_RGB8": 1.0,
+          "max_abs_RGB8": 3.0
+        },
+        "lower_scene_native_xyxy": {
+          "box": [
+            0,
+            720,
+            720,
+            1280
+          ],
+          "mean_abs_RGB8": 0.1709970238095238,
+          "rms_RGB8": 0.7395502172330989,
+          "p99_abs_RGB8": 5.0,
+          "max_abs_RGB8": 8.0
+        },
+        "full_native_xyxy": {
+          "box": [
+            0,
+            0,
+            720,
+            1280
+          ],
+          "mean_abs_RGB8": 0.18196180555555555,
+          "rms_RGB8": 0.8843167187313479,
+          "p99_abs_RGB8": 5.0,
+          "max_abs_RGB8": 18.0
+        }
+      },
+      "visual_review": "Late329 low-field erosion preserves previous C scene closely. Existing high cirrus image is byte-identical; source high clouds are broader/less uniformly streaked than native, so this is preservation evidence, not final sky similarity acceptance. No motion conclusion from this still."
+    }
+  ],
+  "status": "ACTUAL_F329_NATIVE_BINDING_PASS_LATE_HOLDOUT_PRESERVED_300_316_PENDING",
+  "artifact_verification": [
+    {
+      "artifact_id": 16729897571,
+      "name": "car-frames-49232095757-1-v01-004-000329-000329",
+      "size_bytes": 823413,
+      "sha256": "9161d494bfb49290dda6e0047e593b02b16b446ec064364b571ef0fee2580534",
+      "ZIP_CRC": "PASS",
+      "source_head": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8"
+    },
+    {
+      "artifact_id": 16729474229,
+      "name": "car-receipts-49232095757-1-v01-004-000329-000329",
+      "size_bytes": 1545015,
+      "sha256": "53170b1448202074a113f21dd977a6a4f4931e7ac785981c301a17522191816b",
+      "ZIP_CRC": "PASS",
+      "source_head": "e0bfda64cf1045d5a2969fd14c1e51c300e56ae8"
+    }
+  ],
+  "review_scope": "Only F329 complete at review time; F300/F316 native output and source-fps motion still pending. No final visual acceptance.",
+  "reference_pixels_embedded": false
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "V01_R13_GEAR_MATERIAL_READONLY_CAUSE_R01",
+  "status": "ACTUAL_IMPORTED_SHADER_CAUSE_CONFIRMED_LOCAL_CANDIDATE_NOT_YET_RENDERED",
+  "scope": "Exposed gear knob only; no global cabin or city light inference from actor-occluded pixels.",
+  "asset": {
+    "title": "BMW M3 E46",
+    "license": "CC-BY-4.0",
+    "sha256": "8f35afdd3e228adbd98364ed56e242ab590788429d417cd873ca048f132bff5e",
+    "node": "Object_192",
+    "sourcePart": "Object_192/gear-knob_94/GLTF_SceneRootNode/root/Sketchfab_model",
+    "mesh_index": 26,
+    "material_index": 28,
+    "material_name": "Plastic_int_matt",
+    "material_users_in_original_asset": [
+      "Object_192"
+    ],
+    "vertex_count": 304,
+    "triangle_count": 526,
+    "attributes": {
+      "NORMAL": 182,
+      "POSITION": 183
+    },
+    "has_TEXCOORD_attribute": false,
+    "original_material": {
+      "name": "Plastic_int_matt",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.00489270228091264,
+          0.00489270228091264,
+          0.00489270228091264,
+          1
+        ]
+      }
+    }
+  },
+  "actual_native_evidence": {
+    "run_id": 49224353182,
+    "source_commit": "5868b5f35edd556f4e98f82bd76e2453ed03632f",
+    "frame_zero_based": 181,
+    "artifact_receipt_name": "car-receipts-49224353182-1-v01-001-000181-000181",
+    "payload_relative_path": "paint_components/F000181/production_scene_fingerprint_payload.json",
+    "payload_sha256": "2699c93e4ff54d89f054ad825ea469532dfde24fb05a864e40308e0cb39be79d",
+    "object_name": "Object_192",
+    "object_material_binding": [
+      "Plastic_int_matt"
+    ],
+    "active_graph_links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ]
+    ],
+    "active_principled_inputs": {
+      "Base Color": [
+        0.004892702214419842,
+        0.004892702214419842,
+        0.004892702214419842,
+        1.0
+      ],
+      "Metallic": 1.0,
+      "Roughness": 1.0,
+      "IOR": 1.5,
+      "Specular IOR Level": 0.5,
+      "Coat Weight": 0.0,
+      "Transmission Weight": 0.0,
+      "Alpha": 1.0
+    },
+    "viewport_properties_not_active_shader": {
+      "metallic": 0.0,
+      "roughness": 0.4000000059604645
+    },
+    "input_linked_textures": false
+  },
+  "source_observations": {
+    "reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+    "frames_zero_based": [
+      401,
+      410,
+      422
+    ],
+    "private_review_crops": [
+      "evidence/r13f/PRIVATE_ACTUAL_GEAR_PAIR_000401.png",
+      "evidence/r13f/PRIVATE_ACTUAL_GEAR_PAIR_000410.png",
+      "evidence/r13f/PRIVATE_ACTUAL_GEAR_PAIR_000422.png"
+    ],
+    "observed": "Black rounded cap with small bright glints, a dim broader grey reflection band and visible shift markings. Native cap is nearly black and faceted with no markings.",
+    "uncertainties": [
+      "The source does not identify coating chemistry or roughness numerically.",
+      "Small glints and a broad dim band support a partially polished dielectric candidate but do not uniquely determine Roughness=.35.",
+      "Markings and silhouette are separate asset details; this material candidate will not synthesize or correct them."
+    ]
+  },
+  "source_code_path": {
+    "file": "car_references/video01/vehicle.py",
+    "fact": "The retained material dispatch sets Leather_BK and Momo_leather to dielectric but has no Plastic_int_matt / gear-knob branch. The existing gear material therefore retains the glTF-imported default metal/roughness.",
+    "reviewed_source_sha256": "2f016a3e2191d14ba3508e7933c0233835f12e4bba5e23070307fb31dec8b83e"
+  },
+  "native_evidence_limit": "The active BSDF was recorded in D181, not in F401/410/422 receipts. The common unchanged vehicle material path supports the inference that F uses it; the new gear helper must guard and receipt the actual baseline at runtime before mutation.",
+  "primary_default_source": {
+    "url": "https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.pbrMetallicRoughness.schema.json",
+    "fact": "Both metallicFactor and roughnessFactor default to 1 when omitted. The native BSDF independently confirms these values."
+  },
+  "bounded_candidate": {
+    "target": "Only Object_192 gear-knob material slot; clone original material.",
+    "new_inputs": {
+      "Metallic": 0.0,
+      "Roughness": 0.35
+    },
+    "kept": [
+      "Base Color",
+      "IOR",
+      "Specular IOR Level",
+      "Coat Weight",
+      "all lights and world",
+      "camera",
+      "mesh geometry and normals",
+      "UV/asset/textures",
+      "all other materials and object slots"
+    ],
+    "physical_interpretation": "Nonmetallic black satin/polished cap. Metallic=0 corrects the semantic plastic/dielectric mismatch; roughness .35 is an explicitly inferred candidate, not measured recovery.",
+    "no_shift_markings_added": true,
+    "next_native_risk_frames": [
+      401,
+      410,
+      422
+    ]
+  },
+  "production_changed_by_this_report": false,
+  "visual_pass": false,
+  "motion_pass": false,
+  "similarity_percentage": null
+}
