@@ -81,6 +81,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Trust only the explicit checked-out repository for the root container
+        run: |
+          set -euo pipefail
+          test "$PWD" = "$GITHUB_WORKSPACE"
+          test -d "$GITHUB_WORKSPACE/.git"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - id: plan
         name: Freeze only the separate F500 canary request
         run: python car_references/infra/plan.py --request car_references/infra/noble_container_canary_request.json

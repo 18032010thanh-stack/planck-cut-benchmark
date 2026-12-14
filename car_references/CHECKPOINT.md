@@ -50,3 +50,7 @@ Next: execute the alternative-runner native compatibility canary, obtain E2/F/G 
 Audio packet preservation and exact timing are specified in `spec/VIDEO_01_AUDIO_CAPTION_REGISTRY.json`. Subjective audio perception was previously unavailable and is not certified by metadata. Preserve all source AAC packets including the container tail; no silent trimming, normalization or made-up transcript.
 
 The proposed H holdout request is saved at `qa/r13h_integration/NATIVE_REQUEST.json`; it is not the production trigger. The unchanged standard render_request still points to G. This commit only triggers the isolated container F500 compatibility job. H native frames300/316/329/401/475/515/530/559/560/576/594/622 wait for that result; F500 may be retained from the compatibility job after its actual evidence is checked.
+
+## Container runtime recovery H2
+
+Initial H canary run49229662421 bootstrapped Noble and completed checkout, but the planner failed at git rev-parse HEAD because the root container did not retain checkout's temporary-HOME safe.directory setting. No Blender invocation or frame was produced. H2 trusts only the exact GITHUB_WORKSPACE repository after checkout and immediately checks HEAD equals the untouched GITHUB_SHA. No wildcard trust, source/plan verifier change, quality change or renderer change is made. The F500 request identity changes only to trigger this bounded recovery.
