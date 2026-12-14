@@ -122,7 +122,7 @@ def stage(sc,k,start,end,skip=()):
    continue
   if fr<200:first(fr)
   elif shot==12:
-   from work_views import act
+   from prop_work_views import act
    act(fr,notes)
   elif fr<=366:
    from warehouse import work
