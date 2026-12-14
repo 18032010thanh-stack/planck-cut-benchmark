@@ -39,9 +39,15 @@ def first(f):
    leftw=(-202,167);rightw=(181,185)
    arms=[((-153,246),(mix(-70,leftw[0],release),mix(228,leftw[1],release)),'edge',-.08),
          ((139,251),(mix(65,rightw[0],release),mix(229,rightw[1],release)),'edge',.12)]
+   late=f>=113
+   if late:
+    # The source cuts to curled, oblique cups for the closing exposure.
+    # Retarget measured wrists; keep shoulder/elbow and body placement.
+    arms=[((-153,246),(-230,176.5),'cup_tucked',0),
+          ((139,251),(177,194),'cup_upright',-.08)]
    saved_viseme=ink.viseme
    if 98<=f<=101:ink.viseme='grin'
-   actor(294,459-4*ease((t-8)/23),s,f,'idle','squint' if t<23 else 'doubt',action.say(f),turn=-.62,tilt=-.08,blink=action.blink(t,17),arms=arms,face_profile='skeptical_threequarter',hood_profile='open_fold')
+   actor(294,459-4*ease((t-8)/23),s,f,'idle','squint' if t<23 else 'doubt',action.say(f),turn=-.35 if late else -.62,tilt=-.08,blink=1 if 104<=f<=105 else 0,arms=arms,face_profile='relaxed_threequarter' if late else 'skeptical_threequarter',hood_profile='open_fold',hand_scale=.94 if late else 1)
    ink.viseme=saved_viseme
  elif 141<=f<=184:
   arms=[((-133,285),(-159,430),'hang',.08),((130,292),(151,432),'hang',-.06)]

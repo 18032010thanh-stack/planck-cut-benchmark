@@ -1,0 +1,66 @@
+{
+  "status": "FROZEN_FOR_GITHUB_NATIVE_QA",
+  "source_hashes": {
+    "ink.py": "f860925677ef5208acec8bd9a93a942da90d2914320abcdea53772047271e119",
+    "stage/pair.py": "4dd74ef720d66aa8f3f087772ef36ea60d10ba03a2a4d5080eee412dc535da15"
+  },
+  "affected_ranges": {
+    "S14": "367\u2013413 Host body/arms/legs; only378/396 head pixels change through removal of unsupported blink",
+    "S19": "506\u2013531 Host closed smile, both actors eyes open and breath_scale0"
+  },
+  "bindings": {
+    "S14_Host": "actor torso_profile=relaxed_hoodie; player pose idle with measured silhouette-specific limbs; reused tucked_rear native hand behind cuff; fixed181/171 arms and194/192 legs; original head/root/camera preserved",
+    "S19": "optional player blink_override=0; breath_scale0; Host smug with word0 and empty source syllable; Guest smile with word0"
+  },
+  "source_evidence": {
+    "S14_main_red_hem395": {
+      "source_max": 771,
+      "source_x": 450,
+      "native_R4_max": 768,
+      "native_x": 420
+    },
+    "S14_main_red_hem413": {
+      "source_max": 783,
+      "source_x": 460,
+      "native_R4_max": 770,
+      "native_x": 420
+    },
+    "S14_sleeve_bottom395_413": [
+      790,
+      805
+    ],
+    "clarification": "The comparison board has a30px header. Main hem and right sleeve must be measured separately; a45px whole-torso extension would be wrong.",
+    "S14_eyes378_396": "open as neighboring exposure drawings",
+    "S19": "All26 source frames hold a small closed Host smile and toothy Guest grin; both eyes open, no actor breath modulation."
+  },
+  "verification": {
+    "S14_geometry_all47": "PASS;188 strict projected fixed-length chains",
+    "default_actor_path_cases_exact": 140,
+    "S14_head_paths_exact_except_measured_blinks": [
+      378,
+      396
+    ],
+    "S14_Guest_calls_and_roots_memo_exact": true,
+    "S17_original_dispatch_byte_identical": true,
+    "S19_transform_parameters_and_roots_exact": true,
+    "S19_each_actor26heldpaths_exact": true,
+    "S15_S23_full_default_paths_exact_sha256": "180f77f430cb5fc2e35ea7f70547c3572f6c0639189bc14041c5cb76de03e43e",
+    "diff_check": "pass"
+  },
+  "contacts": {
+    "S14_sole_y": 1018,
+    "S14_world_floor_z": 0.006,
+    "S14_sole_x": [
+      385.928,
+      466.7
+    ],
+    "below_crop_uncertainty": "Source shoes are outside540x960. The narrower pant silhouette is source measured; below-frame sole layout is the physical20% inference, not a source-pixel claim."
+  },
+  "native_review_risks": [
+    395,
+    413,
+    516,
+    523
+  ],
+  "limits": "No local rendering, no image output for character construction, no90% claim. Existing native images predate this candidate. Native shape/occlusion and complete sequence QA remain necessary."
+}

@@ -1,0 +1,63 @@
+{
+  "status": "S06_FROZEN_FOR_NATIVE_QA",
+  "source_hashes": {
+    "ink.py": "794dcb25a6a73d6488858a4402b2714ca6b2cbef47eb4074050aa55a728de123",
+    "stage/build.py": "e3e686ce6e4385d7ab6b3ad6f663f02c2fa21513c655d684cba319ecd61123d8"
+  },
+  "affected_source_exposures": [
+    104,
+    105,
+    113,
+    114,
+    115,
+    116,
+    117
+  ],
+  "bindings": {
+    "104-105": "skeptical_threequarter eyes close through actual supported eyelid path;103/106open",
+    "113-117": "relaxed_threequarter yaw\u22120.35, shoulders/elbows/body retained; left cup_tucked at(-230,176.5), rightcup_upright at(177,194), handscale0.94"
+  },
+  "native_hand113_bounds": {
+    "left": [
+      38.379,
+      556.852,
+      101.246,
+      633.383
+    ],
+    "right": [
+      440.094,
+      562.832,
+      498.551,
+      652.578
+    ]
+  },
+  "source_hand113_bounds_approx": {
+    "left": [
+      38,
+      556,
+      99,
+      632
+    ],
+    "right": [
+      438,
+      560,
+      505,
+      652
+    ]
+  },
+  "invariants": {
+    "s04_all15_exact_path_equality": true,
+    "published_s08_all44_exact_path_equality": true,
+    "s06_all_other21_frames_exact_path_equality": true,
+    "S15_S23_exact_path_equality_receipt": "analysis_visual/optical3_review/S15_S23_AFTER_S01_S06_INVARIANT.json",
+    "S11_camera_stage_AST_identical": true,
+    "mouth_op_action_say_and_syllable_timing_unchanged": true
+  },
+  "native_risk_frames": [
+    104,
+    105,
+    113,
+    117
+  ],
+  "limits": "No localrender; scope/path proof only. Actual native sequence and fullvideo QA pending."
+}

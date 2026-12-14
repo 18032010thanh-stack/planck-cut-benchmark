@@ -1,0 +1,46 @@
+{
+  "status": "S16_FROZEN_FOR_NATIVE_QA",
+  "source_sha256": "a73909cd1741d96d12f09e6817a9c54cc127db2687bde99521abd44558540387",
+  "scope": [
+    433,
+    445
+  ],
+  "changed_source": "stage/pair.py remote() only; free arm/view and metadata",
+  "free_arm": {
+    "projected_shoulder": [
+      91,
+      157
+    ],
+    "projected_elbow": [
+      117,
+      327
+    ],
+    "projected_wrist": [
+      108,
+      481
+    ],
+    "bones": [
+      181,
+      171
+    ],
+    "hand": "grip view rotated pi, scale0.75",
+    "reason": "source lower/left wrist, curled hand under cuff; no wholebody/activewrist move"
+  },
+  "geometry_frames": 13,
+  "preserved_remote_world_anchor_count": 65,
+  "max_remote_anchor_delta": 0.0,
+  "press_release_metadata_identical": true,
+  "path_invariants": "S16_FREEARM_PATH_PREFLIGHT.json; body/legs/active arm paths exactly equal; head differs only at438 by measured blink removal",
+  "risk_native_frames": [
+    440,
+    445
+  ],
+  "no_local_render": true,
+  "limitations": "Actual new native proof pending; fixed-chain/path checks are not visual acceptance.",
+  "eyelid_correction": {
+    "source": "S16_SOURCE_FACES_433_445.jpg",
+    "held_halfopen_all_frames": true,
+    "removed_invented_full_blink": 438,
+    "other_head_shape_placement_unchanged": true
+  }
+}

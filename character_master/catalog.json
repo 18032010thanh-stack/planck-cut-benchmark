@@ -196,6 +196,10 @@
         "turn": [
           -0.7,
           -0.4
+        ],
+        "blink": [
+          0,
+          1
         ]
       },
       "production_bindings": [
@@ -203,7 +207,7 @@
           "scene": "S06",
           "frames": [
             90,
-            117
+            112
           ]
         }
       ],
@@ -265,6 +269,53 @@
           ]
         }
       ],
+      "native_evidence": []
+    },
+    {
+      "id": "head.host.rear_opening",
+      "entrypoint": "ink.face",
+      "description": "Opening-specific rear crown, skin band and ear; preserves default rear",
+      "parameter_domain": {
+        "profile": "rear_opening",
+        "mood": "back",
+        "green": false
+      },
+      "production_bindings": [
+        {
+          "scene": "S01",
+          "frames": [
+            1,
+            11
+          ]
+        }
+      ],
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "id": "head.host.relaxed_threequarter",
+      "entrypoint": "ink.face",
+      "description": "Measured relaxed ending view with existing cupped-hand family",
+      "parameter_domain": {
+        "profile": "relaxed_threequarter",
+        "green": false,
+        "turn": [
+          -0.35,
+          -0.35
+        ]
+      },
+      "production_bindings": [
+        {
+          "scene": "S06",
+          "frames": [
+            113,
+            117
+          ]
+        }
+      ],
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
       "native_evidence": []
     }
   ],
@@ -886,6 +937,42 @@
       "limitations": [
         "This hand renderer is part of the physical-pose API; supply a complete reachable pose and actual contact targets."
       ]
+    },
+    {
+      "id": "hand.tucked_rear",
+      "version": "0.2.0-candidate",
+      "status": "CANDIDATE",
+      "entrypoint": "ink.hand",
+      "description": "Wrist-bound hand beneath native clothing/cuff paths, exposing measured knuckle fragments",
+      "parameter_domain": {
+        "kind": "tucked_rear",
+        "g": [
+          false
+        ],
+        "s": {
+          "positive": true
+        }
+      },
+      "production_bindings": [
+        {
+          "scene": "S01",
+          "frames": [
+            1,
+            11
+          ]
+        },
+        {
+          "scene": "S14",
+          "frames": [
+            367,
+            413
+          ]
+        }
+      ],
+      "native_evidence": [],
+      "limitations": [
+        "Clothing occlusion depends on matching arm/torso draw order; no flat screen mask."
+      ]
     }
   ],
   "visemes": [
@@ -1071,6 +1158,17 @@
       ],
       "method": "Hidden depth inference preserves upper/forearm lengths; only measured XY vector paths appear in Blender output.",
       "reuse_scope": "Shot-specific measured held view families; no arbitrary camera/view approval."
+    },
+    {
+      "id": "s14_relaxed_hoodie",
+      "entrypoint": "ink.actor torso_profile=relaxed_hoodie",
+      "status": "GEOMETRY_PASS_NATIVE_PENDING",
+      "scene": "S14",
+      "frames": [
+        367,
+        413
+      ],
+      "notes": "Asymmetric hem and sleeve; fixed limb chains. Hidden shoe placement inferred, not measured."
     }
   ]
 }

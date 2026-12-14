@@ -4,7 +4,7 @@ import action,figure
 from figure import sidebody
 def anchor(cel,p,r):
  cel.mark(p,r);return p
-def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0,view_y=1,head_scale=(1,1),head_offset=(0,0),lean=0,legs=None,breath_scale=1,hood_profile=None):
+def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,tilt=0,view_y=1,head_scale=(1,1),head_offset=(0,0),lean=0,legs=None,breath_scale=1,hood_profile=None,blink_override=None,torso_profile=None,hand_scale=1):
  x,y=m.screen(foot);H=y-846*scale*view_y
  cel=m.Cel(f,role,m.depth(foot))
  for j,i in enumerate([-1,1]):
@@ -13,7 +13,8 @@ def player(f,role,foot,scale,angle,pose,mood,g=False,arms=None,gesture=0,word=0,
   sole=m.ground(sx,sy,foot.z)
   cel.mark(sole,65*scale)
  push(x,H,0,scale,scale*view_y)
- actor(0,0,1,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=action.blink(f,378,396,438,523),head_scale=head_scale,head_offset=head_offset,lean=lean,legs=legs,breath_scale=breath_scale,hood_profile=hood_profile)
+ blink=action.blink(f,378,396,438,523) if blink_override is None else blink_override
+ actor(0,0,1,f,pose,mood,word,turn=angle,tilt=tilt,g=g,gesture=gesture,arms=arms,blink=blink,head_scale=head_scale,head_offset=head_offset,lean=lean,legs=legs,breath_scale=breath_scale,hood_profile=hood_profile,torso_profile=torso_profile,hand_scale=hand_scale)
  pop()
  return cel.done()
 def reverse(f,notes):
@@ -41,7 +42,22 @@ def speaker(f,notes):
  green=m.ground(108,1040,.006)
  guest_viseme=ink.viseme
  ink.viseme=""
- player(f,'Host',red,.636,-.84,'lean','smug',tilt=-.097+.016*sin(.2*t),hood_profile='open_fold')
+ # The source uses a relaxed, long-sleeve hoodie with a narrow standing base.
+ # Keep the reviewed head, root and camera. Only the authored torso/limb view
+ # changes. The ankles stay on the same floor plane; shoes are below frame.
+ hostlegs=[]
+ for side,ank,pole in [(-1,(-52,804),(-.60,0,-.80)),(1,(75,804),(.30,0,-.95))]:
+  hip=V((side*43,425,0));ankle=V((*ank,0))
+  knee=joint(hip,ankle,194,192,V(pole))
+  hostlegs.append((tuple(knee)[:2],ank))
+ hostarms=[]
+ for side,ep,wp in [(-1,(-94,280),(-77,393)),(1,(132,320),(126,485))]:
+  shoulder=V((side*91,157,0));elbow=V((*ep,0));wrist=V((*wp,0))
+  elbow.z=sqrt(181**2-(elbow-shoulder).length_squared)
+  wrist.z=elbow.z-sqrt(171**2-((wrist.x-elbow.x)**2+(wrist.y-elbow.y)**2))
+  elbow=joint(shoulder,wrist,181,171,elbow-shoulder)
+  hostarms.append((tuple(elbow)[:2],wp,'tucked_rear',0 if side<0 else .10))
+ player(f,'Host',red,.636,-.84,'idle','smug',tilt=-.097+.016*sin(.2*t),hood_profile='open_fold',arms=hostarms,legs=hostlegs,torso_profile='relaxed_hoodie',hand_scale=.85,blink_override=0)
  ink.viseme=guest_viseme
  x,y=m.screen(green);s=.691;h=y-823*s
  cel=m.Cel(f,'Guest',m.depth(green))
@@ -93,7 +109,14 @@ def remote(f,notes):
  w=m.cast(wx,wy,z-.017)
  actorcel=m.Cel(f,'Trigger',z)
  actorcel.mark(w,67)
- actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=action.blink(t,5),arms=[((-149,211),((wx-x)/s,(wy-H)/s),None,0),((126,289),(132,432),'hang',0)],head_scale=(1.16,1.18),head_offset=(28,16),hood_profile='open_fold')
+ # The source's free wrist hangs lower and closer to the hip. Its fingers
+ # curl back under the cuff, rather than forming the long edge-on hanging
+ # silhouette. A fixed181/171 chain is projected through this held view.
+ fs=V((91,157,0));fe=V((117,327,0));fw=V((108,481,0))
+ fe.z=sqrt(181**2-(fe-fs).length_squared)
+ fw.z=fe.z-sqrt(171**2-((fw.x-fe.x)**2+(fw.y-fe.y)**2))
+ fe=joint(fs,fw,181,171,fe-fs)
+ actor(x,H,s,f,'idle','smug',turn=-.57,tilt=-.137,blink=0,arms=[((-149,211),((wx-x)/s,(wy-H)/s),None,0),(tuple(fe)[:2],tuple(fw)[:2],'grip',pi)],head_scale=(1.16,1.18),head_offset=(28,16),hood_profile='open_fold',hand_scale=.75)
  actorcel.done()
  # The remote is a physical object. The illustrated hand cups it from the camera side.
  right=m.M.to_3x3()@X;up=m.M.to_3x3()@Y;front=m.M.to_3x3()@Z
@@ -132,6 +155,7 @@ def remote(f,notes):
  memo(notes,f,'remote press' if q else 'release red button' if f>=444 else 'hold red button remote',body.name,[button],-axis,'V2 front sidewalk',{'wrist':w,'elbow':m.cast(x-153*s,H+247*s,z),'shoulder':m.cast(x-91*s,H+157*s,z),'foot':floor,'button':button})
  notes[-1]['button_exposure']={'pressed':bool(q),'thumb':'pressed' if q else 'raised_release' if f>=444 else 'poised','cap_pixel':list(m.screen(button)),'radius_px':9,'travel_px':24-4*q}
  notes[-1]['shutter_z']=m.scene.objects['V2 rolling shutter control'].matrix_world.translation.z
+ notes[-1]['free_arm_view']={'profile':'host.remote.relaxed_curl.v01','bone_lengths':[181,171],'shoulder_local':list(fs),'elbow_local':list(fe),'wrist_local':list(fw),'hand':'grip, rotated down, scale0.75; active remote hand unchanged'}
 def five(f,notes):
  # One shared target in world space. Lead sole and trailing sole transfer load on alternate beats.
  # Source exposures: the impact body is held on 589–591, then 592–594;
@@ -257,5 +281,8 @@ def act(f,notes):
  elif f<=531:
   for i in range(2):
    p=V((-1.946-.594*i,5.23,.004))
-   player(f,'Guest' if i else 'Host',p,1.74/(m.depth(p)*m.unit*960),-.29 if i else .19,'idle','smile',bool(i))
+   # S19 is one held drawing: the Host has a closed smile, the Guest shows
+   # teeth, and neither actor blinks or breathes through the camera move.
+   held=506<=f<=531
+   player(f,'Guest' if i else 'Host',p,1.74/(m.depth(p)*m.unit*960),-.29 if i else .19,'idle','smile' if i or not held else 'smug',bool(i),blink_override=0 if held else None,breath_scale=0 if held else 1)
  else:five(f,notes)

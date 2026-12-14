@@ -62,11 +62,14 @@ def eye(side,mood,blink,look,brow):
         # not two mirrored angry eyebrows. Side is anatomical, before yaw.
         if side==1:
             p('M-28 -23 L-20 -30 Q-15 -31 -5 -28 L22 -23 Q25 -19 21 -18 L-15 -23 -28 -20Z',K)
-            p('M-26 -4 Q-12 -8 19 -5 Q27 -5 22 0 L10 1 Q6 9 -12 8 Q-25 7 -26 -4Z',K)
+            if blink>.86:p('M-26 -2 Q-7 8 23 -2 Q10 8 -10 7 Q-23 6 -26 -2Z',K)
+            else:p('M-26 -4 Q-12 -8 19 -5 Q27 -5 22 0 L10 1 Q6 9 -12 8 Q-25 7 -26 -4Z',K)
         else:
             p('M-29 -16 L-19 -24 Q1 -24 26 -17 L29 -12 Q7 -13 -23 -12Z',K)
-            p('M-28 -4 Q-15 -9 24 -4 L25 0 12 2 Q3 9 -15 7 Q-26 7 -28 -4Z',K)
-            p('M-26 10 Q-7 5 20 14 L9 16 Q-5 9 -26 14Z',K)
+            if blink>.86:p('M-28 -2 Q-8 9 25 -2 Q11 8 -11 8 Q-24 7 -28 -2Z',K)
+            else:
+                p('M-28 -4 Q-15 -9 24 -4 L25 0 12 2 Q3 9 -15 7 Q-26 7 -28 -4Z',K)
+                p('M-26 10 Q-7 5 20 14 L9 16 Q-5 9 -26 14Z',K)
         pop();return
     if mood=='grit':
         # One joined brow/closed-lid wedge in the strained source exposure.
@@ -99,6 +102,7 @@ viseme=''
 FACE_PROFILES={
     'skeptical_close':dict(fringe=18,crown=0,hair_width=1.055,eyes='skeptical',mouth_y=1),
     'skeptical_threequarter':dict(fringe=15,crown=-3,hair_width=1,hair_left=-112,hair_right=80,eyes='skeptical',mouth_y=-3),
+    'relaxed_threequarter':dict(fringe=15,crown=-3,hair_width=1,hair_left=-94,hair_right=80,eyes='relaxed',mouth_y=-3),
     'bright_front':dict(fringe=12,crown=0,hair_width=1,eyes=None,mouth_y=0),
 }
 def face(mood,op,turn,blink,look,brow,green=False,profile=None):
@@ -145,7 +149,7 @@ def face(mood,op,turn,blink,look,brow,green=False,profile=None):
         skeptical=spec.get('eyes')=='skeptical'
         offset=(8 if side==1 else -3) if skeptical else 0
         push(31*u+side*(35-7*u)+offset,2 if skeptical else 3,0,(1-(.47 if side>0 else .05)*u)*(1.12 if skeptical else 1),.92 if skeptical else 1)
-        eye(side,'skeptical' if skeptical else mood,blink,look,brow*(1 if side==-1 else .63));pop()
+        eye(side,'skeptical' if skeptical else 'smug' if spec.get('eyes')=='relaxed' else mood,blink,look,brow*(1 if side==-1 else .63));pop()
     push(u*44,0,0,1-.24*u,1)
     if u>.39:p('M2 18 L7 33 Q6 41 -6 42',None,1.5)
     p('M-12 42 Q-1 45 10 42 Q2 50 -12 42',K)
@@ -302,16 +306,17 @@ def arm(a,e,b,side,g,kind,rot,front=False,hand_scale=1):
     if kind and kind!='tucked_rear':
         if not g and kind!='hang':el(*b,29,21,K)
         hand(*b,rot,kind,-side,g,(.94 if g else 1)*hand_scale)
-def leg(a,e,b,side,back=False):
+def leg(a,e,b,side,back=False,profile=None):
     c='616063' if side>0 else '777679'
+    widths=(48,49,49) if profile=='relaxed_hoodie' else (45,38,36)
     for d,v in [(5,K),(0,c)]:
-        taper(a,e,45+d,38+d,v)
-        taper(e,b,38+d,36+d,v,False)
+        taper(a,e,widths[0]+d,widths[1]+d,v)
+        taper(e,b,widths[1]+d,widths[2]+d,v,False)
     push(*b,0,side,1)
     p('M-31 -6 Q-3 3 29 -12 Q46 9 63 16 Q73 18 70 34 Q64 47 -29 41 Q-40 37 -31 -6Z','e9e6de',4.8)
     p('M-32 30 Q33 38 69 28 M26 2 L14 13 M36 9 L23 18',None,2.2,'655f62')
     pop()
-def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0),breath_scale=1,face_profile=None,hood_profile=None,hand_scale=1):
+def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,brow=0,g=False,phase=0,gesture=0,lean=0,arms=None,legs=None,nod=0,head_scale=(1,1),head_offset=(0,0),breath_scale=1,face_profile=None,hood_profile=None,hand_scale=1,torso_profile=None):
     push(x,y,0,s)
     back=mood=='back'
     breath=sin(f*.123)*2.8*breath_scale
@@ -324,8 +329,10 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
             legs=[((i*57,598+20*i*sin(phase)),(i*61,768-105*max(0,i*sin(phase)))) for i in (-1,1)]
     if not legs:legs=[((-64,620),(-86,804)),((66,623),(81,804))]
     if pose=='lean':legs=[((-90,611),(-147,761)),((55,613),(44,805))]
-    for i,(e,b) in enumerate(legs):leg(((i*2-1)*43,hip-9),e,b,i*2-1,back)
-    p('M-89 414 L-85 485 -4 467 76 480 89 411Z','6b696a')
+    for i,(e,b) in enumerate(legs):leg(((i*2-1)*43,hip-9),e,b,i*2-1,back,torso_profile)
+    if torso_profile=='relaxed_hoodie':
+        p('M-70 407 L-84 491 -2 478 91 488 105 425Z','6b696a')
+    else:p('M-89 414 L-85 485 -4 467 76 480 89 411Z','6b696a')
     push(0,420,lean);push(0,-420+breath)
     a=[(-91,157),(91,157)]
     if not arms:
@@ -343,9 +350,17 @@ def actor(x,y,s,f=0,pose='idle',mood='smile',op=0,turn=0,tilt=0,blink=0,look=0,b
         if pose=='head':arms=[((-172,170),(-109,12),'spread',.49),((177,170),(107,11),'spread',-.49)]
         if pose=='run':arms=[((-136-15*sin(phase),252),(-127-24*sin(phase),287-73*sin(phase)),'grip',pi),((141+12*sin(phase),251),(139+24*sin(phase),287+73*sin(phase)),'grip',pi)]
     for j,(e,b,kind,r) in enumerate(arms):arm(a[j],e,b,j*2-1,g,kind,r,hand_scale=hand_scale)
-    p('M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z',G if g else R)
-    p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
-    p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
+    if torso_profile=='relaxed_hoodie':
+        # A held three-quarter hoodie view: the hem descends toward the far
+        # pocket and the loose trousers remain underneath it. The head/neck
+        # transform is unchanged; this is not a whole-figure stretch.
+        p('M-92 123 Q-16 92 102 123 L127 187 111 258 104 442 C92 486 14 482 -70 423 L-74 269 -119 184Z',G if g else R)
+        p('M-92 126 L-31 110 14 166 C-22 234 16 370 5 458 Q-51 454 -65 419 L-74 263 -112 169Z',GL if g else L)
+        p('M-75 242 L-70 423 C14 482 92 486 104 442 L110 239 M-92 123 L-50 106 M50 105 L102 123',None,9)
+    else:
+        p('M-92 123 Q-16 92 92 123 L118 187 96 258 90 429 C77 472 -73 472 -91 430 L-95 269 -119 184Z',G if g else R)
+        p('M-92 126 L-31 110 14 166 C-22 234 4 365 -19 453 Q-81 450 -87 425 L-91 263 -112 169Z',GL if g else L)
+        p('M-96 242 L-90 425 C-73 472 74 472 90 429 L95 239 M-92 123 L-50 106 M50 105 L92 123',None,9)
     if not back:
         nt=min(57,57+head_offset[1])
         if hood_profile=='open_fold':
