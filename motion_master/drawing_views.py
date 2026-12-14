@@ -8,7 +8,7 @@ rear view, which never calls these profiles. No default ink routine is edited.
 from contextlib import contextmanager
 import ink
 
-VERSION = 'work-head-views-03-candidate'
+VERSION = 'work-head-views-04-candidate'
 
 
 def _down_eye(x, y, width=1., far=False):
@@ -88,6 +88,17 @@ def scoped_work_head(spec, structure_module):
         return
     previous_face, previous_profile = ink.face, structure_module.prof
     previous_viseme=ink.viseme
+    if spec['id']=='work.down_away.v04':
+        # Reuse the existing native rear skull and nape. The physical head
+        # anchor, pitched placement and side body remain owned by the pose.
+        # Saving this callback before the scope avoids recursive face calls.
+        try:
+            ink.face=lambda *a,**kw: previous_face('back',0,0,0,0,0)
+            structure_module.prof=lambda *a,**kw: previous_face('back',0,0,0,0,0)
+            yield
+        finally:
+            ink.face, structure_module.prof = previous_face, previous_profile
+        return
     if spec['id']=='work.calm_profile.v03':
         try:
             ink.viseme='closed'

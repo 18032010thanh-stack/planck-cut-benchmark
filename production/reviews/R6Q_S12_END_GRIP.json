@@ -1,0 +1,103 @@
+{
+  "status": "FROZEN_CANDIDATE_GEOMETRY_ONLY_NATIVE_QA_REQUIRED",
+  "source_reference_sha256": "edf32e522b2791bbf5b9ebe9f69cda1f0f50ab259db08e43feaff5dbadce7ac4",
+  "baseline_native_commit": "020d53eedc17610c7dc125cbc6a550673dda59dd",
+  "baseline_native_run": 49195993719,
+  "baseline_native_artifact": 16710695921,
+  "scope_frames": [
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    306,
+    307
+  ],
+  "minimum_native_canaries": [
+    284,
+    286,
+    288,
+    290,
+    292,
+    293,
+    306
+  ],
+  "unchanged_native_sweep_canaries": [
+    263,
+    266,
+    268,
+    271,
+    273,
+    276,
+    279,
+    281
+  ],
+  "files_sha256": {
+    "stage/warehouse.py": "6fc0ca158feef687fdc25ed59be14a59e918cd8fa4a0c2b7424440352e5e37b9",
+    "motion_master/action_templates.py": "32f760e2667ee243f39530db85dca10c5fc22376f02f9c796df4a6d3755ccfb9",
+    "motion_master/reference_contracts.json": "fb9faae7f09901b85cc22a96e25f9ff099619cc520f627cf77fb96378a1115c8",
+    "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59"
+  },
+  "proofs": {
+    "SCOPE_AND_HOLD_PREFLIGHT.json": "9c9f29f1d46a6f9d6047ee4d4260b61cd95b364b46096d8db5c99506272496fa",
+    "NATIVE_TOOL_MESH_PREFLIGHT.json": "cfdb54c9f23179b61fb502af1d6b2637d729b4170d469a53ea7e83bde119f88e",
+    "NATIVE_VECTOR_PREFLIGHT.json": "d29222bf773c86989694574b2fe27d07eb916331a27ba3b8ff47227ab54d1126"
+  },
+  "runtime_source_closure": {
+    "stage/warehouse.py": "6fc0ca158feef687fdc25ed59be14a59e918cd8fa4a0c2b7424440352e5e37b9",
+    "stage/structure.py": "fa2944e39a1d49f52b68a02ff9f009a7f50a1da828b4ed8c58cd68d732a125e2",
+    "motion_master/action_templates.py": "32f760e2667ee243f39530db85dca10c5fc22376f02f9c796df4a6d3755ccfb9",
+    "motion_master/reference_contracts.json": "fb9faae7f09901b85cc22a96e25f9ff099619cc520f627cf77fb96378a1115c8",
+    "motion_master/drawing_views.py": "a641be5fed8769d2717db71d19a413b8cf585a487ed0e918defeb614f81bcc59",
+    "production/environment_s12_flywheel.py": "da4c478e8898f3a45ec5b6e7e393773240b79da94116e737ad20eb04bd9c5788",
+    "production/environment_s12_structure.py": "df8faf1a3889e05c965fa8ab348a32146882cd96f3e900b8e8f961c719f429b0",
+    "ink.py": "9490ac768aaf998f15ab033ee3b03304deca9f21a96ddf63218d41a1163100af",
+    "figure.py": "7172454b7403a21b80d859406de37adf73f8e40c9065276be7e8920e94d54c51",
+    "stage/meshink.py": "7fd4b92811cc626f13560dbde1125ac3e11b498f6db7962b95c9af41af6bbfd6",
+    "production/environment.py": "8321b6f0f33b3d1c7b705c4429aef6ca01c636fb52c91aef917eb9505300d2a5",
+    "production/environment_assets.py": "073d762833fcfa256245966b187a7d98af20c586a4119e903c5ba564d4c95f6a",
+    "production/environment_workshop.py": "33b7fb8558cbdd70e13418f6b729e1a446e27f868c6f131da9c58b50458b4c7d",
+    "production/environment_s12_aperture.py": "a000362d47e4ea19ca36abffac92d9956a755fcebf2f868638bff2e03bf260fa",
+    "production/environment_s12_car.py": "ab3a43a01e14a0d5998f7e4683b163b5131ade9b2a8c21ba749e7d981b658981"
+  },
+  "new_template_ids": [
+    "broom.overhead_planted_endgrip.v04",
+    "broom.overhead_airborne_endgrip.v04",
+    "broom.overhead_landed_endgrip.v04",
+    "standing.low_handwork_away.v04"
+  ],
+  "new_head_view": "work.down_away.v04",
+  "new_tool_profile": "house_overhead_broom.endgrip.v04",
+  "release_set": [],
+  "known_limits": [
+    "Actual rendered hand wrapping, fibers and held cuts remain unverified for this revision.",
+    "The source hints at brushing hanging debris; existing native vine/ceiling contact is not physically certified and is explicitly not asserted.",
+    "Shaft1.58m and bounded hand depth offsets are physical inference from source scale, fixed limb reach and actual room clearance; not source3D measurements.",
+    "No aggregate similarity, audio, fullmotion or Master release claim."
+  ],
+  "root_dispatch_scope": {
+    "status": "ACTUAL_NATIVE_PENDING",
+    "frames": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      306,
+      307
+    ],
+    "P13_unchanged_frames": "All61 out-of-scope pose/contracts exact.48newunchangedpositions alreadyrunning P13.",
+    "contact_limit": "Brush-to-vine/ceiling contactunproven; nofalsecontactclaim.",
+    "no_final_or_similarity_claim": true
+  }
+}

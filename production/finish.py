@@ -1047,7 +1047,9 @@ def compose_frame(scene, row, images, config, burst, destination):
             for x0, y0, x1, y1 in impact['actor_restore_regions']:
                 box = node('BoxMask')
                 box.x, box.y = (x0 + x1) / 1080., 1. - (y0 + y1) / 1920.
-                box.width, box.height = (x1 - x0) / 540., (y1 - y0) / 960.
+                # Generic Node.width/height size the editor UI. BoxMask uses
+                # mask_width/mask_height, both normalized to the image width.
+                box.mask_width, box.mask_height = (x1 - x0) / 540., (y1 - y0) / 540.
                 union = box.outputs[0] if union is None else math_value('MAXIMUM', union, box.outputs[0])
             film = mix(film, restored, math_value('MULTIPLY', alpha, union))
         elif config['highfive'].get('semantic_matte', False) and impact.get('preserve_actor', False):
@@ -1057,7 +1059,8 @@ def compose_frame(scene, row, images, config, burst, destination):
                 for x0, y0, x1, y1 in impact['preserve_regions']:
                     box = node('BoxMask')
                     box.x, box.y = (x0 + x1) / 1080., 1. - (y0 + y1) / 1920.
-                    box.width, box.height = (x1 - x0) / 540., (y1 - y0) / 960.
+                    # BoxMask height is aspect-corrected in image-width units.
+                    box.mask_width, box.mask_height = (x1 - x0) / 540., (y1 - y0) / 540.
                     union = box.outputs[0] if union is None else math_value('MAXIMUM', union, box.outputs[0])
                 coverage = math_value('MULTIPLY', coverage, union)
             film = mix(film, before_burst, coverage)

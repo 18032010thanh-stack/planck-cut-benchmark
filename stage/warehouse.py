@@ -4,7 +4,7 @@ import figure
 import structure as structure_module
 from motion_master.drawing_views import scoped_work_head
 from pathlib import Path
-from motion_master.action_templates import sample_action,solve_pose,placed,rotated,projected_joint_pole,LENGTHS
+from motion_master.action_templates import sample_action,solve_pose,placed,rotated,projected_joint_pole,LENGTHS,bind_endgrip_broom,fixed_segment_end_on_ray
 _contracts=json.loads((Path(__file__).parents[1]/'motion_master/reference_contracts.json').read_text())['contracts']
 _frame_contract={f:c for c in _contracts for f in range(c['frame_range'][0],c['frame_range'][1]+1)}
 def exposure(f):return _frame_contract[f]
@@ -114,8 +114,45 @@ def broom_head(f,t):
  m.held(ob,f)
  tips=[m.screen(V(row['tip'])) for row in evidence]
  return {'profile':'house_sweep_broom.brush_view.v03','rail_yaw_rad':yaw,'rail_endpoints_540x960':[list(m.screen(railcenter-along*width/2)),list(m.screen(railcenter+along*width/2))],'socket':v(socket),'brush_anchor':v(brush),'bundle_count':len(evidence),'max_compression_m':max(row['compression_m'] for row in evidence),'max_fiber_length_error_m':max(row['two_segment_length_error_m'] for row in evidence),'tip_screen_bounds':[list(map(min,zip(*tips))),list(map(max,zip(*tips)))],'fiber_contacts':evidence,'actual_anchor_tip':next(row['tip'] for row in evidence if row['anchor_fiber']),'actual_anchor_surface':next(row['surface'] for row in evidence if row['anchor_fiber']),'status':'GEOMETRY_ONLY_NATIVE_FIBER_APPEARANCE_PENDING'}
+def overhead_broom_head(f,t):
+ """One rigid head orientation; fixed rail and separate native bristle mesh."""
+ socket=V(t['socket']);axis=(socket-V(t['top'])).normalized()
+ across=V(t['head_cross_axis']);depthaxis=axis.cross(across).normalized()
+ rotation=Matrix((across,depthaxis,axis)).transposed()
+ width=t['head_width_m'];height=t['bristle_height_m'];railheight=t['rail_height_m']
+ railcenter=socket+axis*railheight*.5
+ rail=prop(f,'overhead broom wood rail',railcenter,railcenter,0,(.19,.13,.075),(width,t['head_depth_m'],railheight))
+ rail.rotation_euler=rotation.to_euler()
+ bevel=rail.modifiers.new('wood rail edge radius','BEVEL');bevel.width=.006;bevel.segments=2
+ vertices=[];faces=[];materials=[];tips=[]
+ for row in range(3):
+  for col in range(23):
+   u=(col-11)/22*width*.90;vrow=(row-1)*.022
+   start=socket+across*u+depthaxis*vrow+axis*(railheight-.006)
+   tip=socket+across*(u*1.04)+depthaxis*(vrow*1.05)+axis*(railheight+height-.004*(1+(col*7+row*5)%4))
+   direction=(tip-start).normalized();a=across-direction*across.dot(direction);a.normalize();b=direction.cross(a).normalized()
+   radius=.0052+(col%3)*.0005;first=len(vertices)
+   for point,r in ((start,radius*.82),(tip,radius)):
+    for k in range(5):vertices.append(tuple(point+(a*cos(k*tau/5)+b*sin(k*tau/5))*r))
+   faces.append(tuple(first+i for i in reversed(range(5))));materials.append((row+col)%3)
+   faces.append(tuple(first+5+i for i in range(5)));materials.append((row+col)%3)
+   for k in range(5):faces.append((first+k,first+(k+1)%5,first+5+(k+1)%5,first+5+k));materials.append((row+col)%3)
+   tips.append(tip)
+ mesh=bpy.data.meshes.new('overhead broom separate rigid bristles');mesh.from_pydata(vertices,[],faces);mesh.update()
+ ob=bpy.data.objects.new('Astra.%04d.overhead broom bristles'%f,mesh);m.scene.collection.objects.link(ob)
+ for k,color in enumerate(((.042,.027,.015),(.055,.035,.020),(.068,.044,.025))):
+  material=mat('Stage overhead broom fiber '+str(k),color);material.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.94;mesh.materials.append(material)
+ for polygon,index in zip(mesh.polygons,materials):polygon.material_index=index
+ m.held(ob,f)
+ pixels=[m.screen(p) for p in tips]
+ return {'profile':t['profile'],'fixed_shaft_length_m':t['shaft_length_m'],'rail_endpoints_540x960':[list(m.screen(railcenter-across*width/2)),list(m.screen(railcenter+across*width/2))],'rigid_head_axes':[v(across),v(depthaxis),v(axis)],'fiber_count':len(tips),'tip_screen_bounds':[list(map(min,zip(*pixels))),list(map(max,zip(*pixels)))],'physical_environment_contact':'UNPROVEN; no ceiling/vine load asserted','status':'GEOMETRY_ONLY_NATIVE_APPEARANCE_PENDING'}
 def draw_broom(f,pose):
  t=pose['tool'];top=V(t['top']);brush=V(t['brush'])
+ if t.get('profile')=='house_overhead_broom.endgrip.v04':
+  if not t['visible']:return 'actor.free_raised_hand; source tool not visible'
+  socket=V(t['socket']);shaft=prop(f,'end-grip ash handle',top,socket,.018,(.25,.19,.105))
+  pose['tool_head_evidence']=overhead_broom_head(f,t)
+  return shaft.name
  if t.get('profile')=='house_sweep_broom.v02':
   socket=V(t['socket']);shaft=prop(f,'dark ash floor handle',top,socket,.018,(.15,.14,.10))
   pose['tool_head_evidence']=broom_head(f,t)
@@ -416,7 +453,7 @@ def tools(f,notes):
   pose=rotated(sample_action('machine.kneel_handwork.v02'),0,look='back')
   pose=placed(pose,tuple(on_floor((447,624))));target='V2 near engine block'
  elif f<=307:
-  pose=placed(sample_action('standing.low_handwork_down.v03'),tuple(on_floor((195,537))))
+  pose=placed(sample_action('standing.low_handwork_away.v04'),tuple(on_floor((195,537))))
   target='EnvironmentMaster.SecondPipeRiser'
  elif f<=309:
   pose=placed(sample_action('standing.handwork.v02',direction=-1),(1.12,9.72,0));target='V2 rear lathe large flywheel'
@@ -453,21 +490,40 @@ def tools(f,notes):
    pose['observation']='Reference shows nearby small apparatus absent from current environment; free handwork candidate only, physical contact unresolved'
  library_pose(f,notes,pose,c['action_id'],target)
  if unresolved:notes[-1]['unresolved_physical_target']=unresolved
+def reference_overhead_broom(pose,spec):
+ """Measured endpoint/limb retarget; same body and actual support anchors."""
+ loaded=spec['loaded_hand'];depth=m.depth(V(pose['grips'][loaded]))+spec.get('grip_depth_offset_m',0)
+ grip=m.cast(*spec['grip_xy'],depth);socket_xy=spec['socket_xy'];ray=m.cast(*socket_xy,1)-m.eye
+ socket=V(fixed_segment_end_on_ray(tuple(grip),tuple(m.eye),tuple(ray),1.58,spec['depth_branch']))
+ pose=bind_endgrip_broom(pose,tuple(grip),tuple(socket),loaded,
+                         second_grip=spec.get('second_hand'),visible=spec['tool_visible'])
+ axis=(socket-grip).normalized();slope=spec['rail_slope']
+ ray0=m.cast(socket_xy[0]-10,socket_xy[1]-10*slope,1)-m.eye
+ ray1=m.cast(socket_xy[0]+10,socket_xy[1]+10*slope,1)-m.eye
+ crossaxis=axis.cross(ray0.cross(ray1).normalized()).normalized()
+ pose['tool']['head_cross_axis']=tuple(crossaxis)
+ J=solve_pose(pose);poles=list(pose.get('elbow_hints') or [(-.62,-.22,-1),(.62,-.22,-1)]);fits={}
+ for name,xy in spec['elbows'].items():
+  i=int(name);fit=projected_joint_pole(J['shoulder'+name],J['wrist'+name],.333,.318,xy,lambda point:m.screen(V(point)),poles[i],angle_limit=pi)
+  poles[i]=fit['pole'];fits[name]={'reference_pixel':xy,'residual_px':fit['residual_px'],'status':fit['status']}
+ pose['elbow_hints']=poles
+ pose['view_retarget']=dict(pose.get('view_retarget',{}),overhead_end_grip={'grip_reference_pixel':spec['grip_xy'],'socket_reference_pixel':socket_xy,'fixed_shaft_length_m':1.58,'shaft_length_error_m':abs((socket-grip).length-1.58),'loaded_hand':loaded,'second_grip_spacing_m':pose['tool']['second_grip_spacing_m'],'grip_depth_offset_m':spec.get('grip_depth_offset_m',0),'depth_branch':spec['depth_branch'],'elbow_fits':fits,'measured_joint_uncertainty_px':5,'tool_visible':spec['tool_visible'],'body_head_soles_unchanged':True,'visibility_evidence':spec['visibility_evidence'],'status':'REFERENCE_AND_PHYSICAL_GEOMETRY_ONLY_NATIVE_QA_REQUIRED'})
+ return pose
 def vines(f,notes):
  c=exposure(f)
  if f<=285:
-  pose=sample_action('broom.overhead_planted.v02',phase=0,direction=-1)
+  pose=sample_action('broom.overhead_planted_endgrip.v04',phase=0,direction=-1)
   pose['look']='front'
   pose=placed(pose,tuple(on_floor((99,580))))
   pose['observation']='Raised overhead broom behind car; lower body intentionally car-occluded'
   support='V2 foundation floor'
  elif f<=289:
-  pose=sample_action('broom.overhead_airborne.v02',direction=-1)
+  pose=sample_action('broom.overhead_airborne_endgrip.v04',direction=-1)
   head=(259,392) if f<=287 else (258,373)
   origin=m.cast(*head,8.75)-V(pose['head'])
   pose=placed(pose,tuple(origin));support='AIRBORNE_NO_PLANTED_SUPPORT'
  else:
-  pose=sample_action('broom.overhead_landed_fold.v03',phase=c['params']['landed_phase'])
+  pose=sample_action('broom.overhead_landed_endgrip.v04',phase=c['params']['landed_phase'])
   pose=placed(pose,tuple(on_floor(c['params']['root_xy'])));support='V2 foundation floor'
   spec=c['params']['landed_support_view']
   pose['feet']=[tuple(on_floor(xy)) for xy in spec['soles']]
@@ -477,9 +533,11 @@ def vines(f,notes):
    poles.append(fit['pole']);fits.append(dict(reference_pixel=xy,residual_px=fit['residual_px'],status=fit['status']))
   pose['knee_hints']=poles
   pose['view_retarget']={'method':'source folded-knee projection on fixed-bone hinge circles; same real sole anchors in both landed exposures','knee_fits':fits,'measurement_uncertainty_px':4}
+ pose=reference_overhead_broom(pose,c['params']['overhead_end_grip'])
  target=draw_broom(f,pose)
  library_pose(f,notes,pose,c['action_id'],target,support=support)
- notes[-1]['tool_contact']={'object':'V2 wispy mixed vine stems 0' if f<=287 else 'V2 wispy mixed vine stems 1','point':list(pose['tool']['brush']),'status':'CONTACT_PROJECTION_CANDIDATE_NEEDS_NATIVE_QA'}
+ notes[-1]['tool_contact']={'object':None,'point':list(pose['tool']['brush']) if pose['tool']['visible'] else None,'status':'ENVIRONMENT_BRUSH_CONTACT_UNPROVEN' if pose['tool']['visible'] else 'SOURCE_TOOL_NOT_VISIBLE_NO_CONTACT_ASSERTION','source_visibility':c['params']['overhead_end_grip']['visibility_evidence']}
+ if pose.get('tool_head_evidence'):notes[-1]['native_tool_geometry']=pose['tool_head_evidence']
 def finish_work(f,notes):
  c=exposure(f);xy=c['params']['root_xy'];target='actor.free_hands'
  if f<=329:

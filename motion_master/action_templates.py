@@ -115,6 +115,19 @@ def sample_action(action, phase=0., direction=1):
         p['knee_hints']=[(-d,0,0),(-d,0,0)]
         p['derived_from']='broom.overhead_landed.v02'
         p['observation']='Two landed exposures share visible planted soles; hip settles and knees fold left in the observed view. Hands, fixed long shaft, chest and physical head anchor are inherited unchanged; scene binding fits only visible knee poles and actual floor soles.'
+    elif action in ('broom.overhead_planted_endgrip.v04',
+                    'broom.overhead_airborne_endgrip.v04',
+                    'broom.overhead_landed_endgrip.v04'):
+        base={'broom.overhead_planted_endgrip.v04':'broom.overhead_planted.v02',
+              'broom.overhead_airborne_endgrip.v04':'broom.overhead_airborne.v02',
+              'broom.overhead_landed_endgrip.v04':'broom.overhead_landed_fold.v03'}[action]
+        p=sample_action(base,phase,d)
+        loaded=p['contact_hands'][0];grip=p['grips'][loaded]
+        axis=unit(sub(p['tool']['brush'],grip))
+        p=bind_endgrip_broom(p,grip,add(grip,mul(axis,1.58)),loaded,
+                            second_grip=1-loaded if 'airborne' in action else None)
+        p['derived_from']=base
+        p['observation']='Reference end-grip broom: one fixed1.58m shaft ends at the loaded palm; an airborne second hand holds the same shaft80mm above it. Body/support family is inherited; reference binding owns observed socket ray and fixed-bone elbow poles. The old1.8m nominal guess was rejected by source scale and real beam clearance.'
     elif action == "standing.relaxed.v02":
         p=_pose((0,0,.88),(0,0,1.36),[(-.14,-.04,0),(.14,.04,0)],
                 [(-.20,-.06,.86),(.20,.06,.86)],head=(0,0,1.625),look='back',
@@ -172,6 +185,11 @@ def sample_action(action, phase=0., direction=1):
         p['drawing_view']={'id':'work.down_profile.v03','offset_y':0,'source_view':'right/down, closed mouth, dark lowered eye'}
         p['derived_from']='standing.low_handwork.v02'
         p['observation']='Low apparatus operation: pelvis stays behind the loaded chest, with head pitched toward unchanged real pipe grips. Existing sole/chest/head/hand targets retained; fixed bone lengths, no body scaling.'
+    elif action == 'standing.low_handwork_away.v04':
+        p=sample_action('standing.low_handwork_down.v03',phase,d)
+        p['drawing_view']={'id':'work.down_away.v04','source_view':'hair-dominant away/down head; small nape, no source-visible eye or mouth'}
+        p['derived_from']='standing.low_handwork_down.v03'
+        p['observation']='A+B low pipe work retains every world joint, body lean and real hand/sole contact. Source306–307 shows the back of the pitched head; the previously drawn readable side eye was a view error, not a reason to move the body.'
     elif action == 'support.beam_pullup_hold.v02':
         p=_pose((0,0,-.44),(0,0,.05),[(-.12,-.04,-1.26),(.14,.04,-1.26)],
                 [(-.23,-.12,.01),(.23,-.12,.01)],head=(0,0,.315),look='back',
@@ -418,6 +436,44 @@ def sample_action(action, phase=0., direction=1):
     p.update(template_id=action, template_version=VERSION, phase=phase,
              direction=direction, status="CANDIDATE")
     return p
+
+
+def bind_endgrip_broom(pose, grip, socket, loaded, second_grip=None, *, visible=True):
+    """Rigid household tool attachment, independent of shot/frame/camera.
+
+    The grasp is the actual shaft endpoint. The optional second hand is an
+    authored80mm grip spacing on that same rod. A source visibility cut can
+    release the tool without inventing an unseen swing or external contact.
+    """
+    if loaded not in (0,1) or second_grip==loaded:raise ValueError('invalid broom hand roles')
+    shaft=1.58;axis=unit(sub(socket,grip))
+    if abs(length(sub(socket,grip))-shaft)>1.e-5:raise ValueError('end-grip broom must keep fixed shaft length')
+    result=dict(pose);result['grips']=list(pose['grips']);result['grips'][loaded]=tuple(grip)
+    result['contact_hands']=[loaded] if visible else []
+    if second_grip is not None:
+        result['grips'][second_grip]=add(grip,mul(axis,.08))
+        if visible:result['contact_hands'].append(second_grip)
+    result['tool']={'top':tuple(grip),'socket':tuple(socket),'brush':add(socket,mul(axis,.275)),
+                    'profile':'house_overhead_broom.endgrip.v04','shaft_length_m':shaft,
+                    'head_width_m':.40,'rail_height_m':.055,'bristle_height_m':.22,
+                    'head_depth_m':.075,'visible':bool(visible),'loaded_hand':loaded,
+                    'second_grip_spacing_m':.08 if second_grip is not None else None}
+    return result
+
+
+def fixed_segment_end_on_ray(start, ray_origin, ray_direction, segment_length, branch=0):
+    """Intersect a fixed physical segment with an observed endpoint ray.
+
+    Both real solutions remain explicit. The reference adapter must choose a
+    branch using room clearance and plausible depth, not silently clamp it.
+    """
+    import math
+    ray=unit(ray_direction);offset=sub(ray_origin,start);b=dot(ray,offset)
+    discriminant=b*b-dot(offset,offset)+segment_length*segment_length
+    if discriminant<0:raise ValueError(('fixed segment misses observed ray',discriminant))
+    roots=[-b-math.sqrt(discriminant),-b+math.sqrt(discriminant)]
+    if branch not in (0,1) or roots[branch]<=0:raise ValueError('invalid positive segment branch')
+    return add(ray_origin,mul(ray,roots[branch]))
 
 
 def projected_joint_pole(a,b,u,l,target_xy,project,preferred_hint,angle_limit=1.5707963267948966):
