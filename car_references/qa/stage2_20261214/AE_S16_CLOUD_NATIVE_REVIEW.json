@@ -1,0 +1,129 @@
+{
+  "schema": "AE_S16_R16_NATIVE_VISUAL_REVIEW_R01",
+  "run_id": 49328679989,
+  "job_id": 151791498003,
+  "commit": "7a2d36cce5311a2c71e9941b814d0e9ed859457f",
+  "scope": "S16 lower-cloud environment only; actors intentionally absent; three stills do not certify motion.",
+  "source_video_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frames": [
+    {
+      "frame": 300,
+      "native_png_sha256": "dc9af9c2fc97d625846167d23ec64d62eca40805212388cfa276cafc0a2ac388",
+      "actual_png_inspected": true,
+      "source_exact_frame_inspected": true,
+      "visual_grade": "P1_LOW_CLOUD_SOURCE_CONTRAST_FAIL",
+      "observation": "Optical columns are visible in upper centre, with clearer gaps than AC. They read as broad pale grey/beige patches rather than bright branching white cells. Source has strong white branch edges and warm open holes.",
+      "density_min_max": [
+        0.0,
+        82.40504455566406
+      ],
+      "native_field_seconds": 2.317244948000024,
+      "render_seconds": 30.79,
+      "total_seconds": 67.978,
+      "source_same_density_transport_range": [
+        0.5887159705162048,
+        1.0
+      ]
+    },
+    {
+      "frame": 309,
+      "native_png_sha256": "2fcdb58f475a85061bfe22c311d208b4883912a5c7298d2e6c1aa772debd1292",
+      "actual_png_inspected": true,
+      "source_exact_frame_inspected": true,
+      "visual_grade": "P1_LOW_CLOUD_SOURCE_CONTRAST_FAIL",
+      "observation": "Cloud cells return in the upper band but contrast is weak and grey. Diagonal cirrus remains more apparent than the intended low branching cluster. Selected worst canary for the bounded transfer correction.",
+      "density_min_max": [
+        0.0,
+        82.40504455566406
+      ],
+      "native_field_seconds": 2.3518364519999864,
+      "render_seconds": 30.581,
+      "total_seconds": 42.482,
+      "source_same_density_transport_range": [
+        0.581937849521637,
+        1.0
+      ]
+    },
+    {
+      "frame": 316,
+      "native_png_sha256": "b9d9ae33393a21dd1aaa57f58645175af8bec7cd206afc5b3f2610208c5cf663",
+      "actual_png_inspected": true,
+      "source_exact_frame_inspected": true,
+      "visual_grade": "P1_LOW_CLOUD_SOURCE_CONTRAST_FAIL",
+      "observation": "Upper fragments remain grey/beige while the source still shows a prominent high-contrast white cluster and golden clear holes. Optical presence improved but the required white branch structure is not delivered.",
+      "density_min_max": [
+        0.0,
+        82.40504455566406
+      ],
+      "native_field_seconds": 2.3507483740000055,
+      "render_seconds": 30.4,
+      "total_seconds": 42.405,
+      "source_same_density_transport_range": [
+        0.5788808465003967,
+        1.0
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16776083039,
+      "name": "car-receipts-49328679989-1-v01-001-000300-000316",
+      "digest": "sha256:facc0f4d0385936eb44955c167a62877bd90e73b87c59d6f40a24b651dc6a536",
+      "size_in_bytes": 3989729
+    },
+    {
+      "id": 16774884363,
+      "name": "car-frames-49328679989-1-v01-001-000300-000316",
+      "digest": "sha256:fe422985e6681439f332e526791cdc92f3b41c2bb8fe94fd2830e10cb55244f3",
+      "size_in_bytes": 3251717
+    },
+    {
+      "id": 16775409016,
+      "sha256": "f8b366317e31fcabc3e9550f29be8a525c30d56e02202529ed4da0fc42ff8fe6",
+      "bytes": 16317982,
+      "kind": "scenes"
+    }
+  ],
+  "technical_pass": true,
+  "receipt_png_binding_and_archive_verification": true,
+  "snapshot_F300_sha256": "67de45cae7935ab27b9e74d13508381a9eae7c258bc6c71910a9111e223bbffe",
+  "snapshot_reopen_scope": "F300 scene and exact generated images; no full animation proof",
+  "visual_pass": false,
+  "motion_pass": false,
+  "full_video_qa_rounds": 0,
+  "P1_before_continuous": [
+    "Bright readable branching lower cloud source is absent at309/316. R16 material is present; source colour remains coupled to amber clear sky."
+  ],
+  "P2_not_reopened": [
+    "Exact microcell placement and detailed cirrus distribution are not per-pixel matching targets.",
+    "Unchanged car/ground/palm differences remain outside this bounded source repair."
+  ],
+  "diagnosis": {
+    "optical_restoration_measured": true,
+    "native_F300_alpha_active_median_AC": 0.2662756865424571,
+    "native_F300_alpha_active_median_AE": 0.4735541853138691,
+    "native_F300_source_moment_active_median_AE": 0.8480595203178398,
+    "source_endpoint_F309_F316": [
+      0.90365118735,
+      1.170688755975,
+      1.7424674699999998
+    ],
+    "root_cause": "Clear-sky RGB in the view direction multiplies cloud source. Fully-lit red ratio is0.90365 after the previous0.75 gain, so added mass makes this limited endpoint more visible.",
+    "numeric_diagnosis_is_not_visual_pass": true
+  },
+  "decision": {
+    "retain_R16_material_and_transport": true,
+    "continuous_at_AE_state": false,
+    "next_candidate": "coastal_incident_source_r17.py: one low-source socket replaced by bounded neutral incident radiance; density, weather, paths, seed, clear sky, physical lights, camera and ground retained.",
+    "next_canary_frames": [
+      309
+    ],
+    "holdout_after_visible_improvement": [
+      316
+    ],
+    "no_density_sweep": true,
+    "glare_threshold_unchanged": 10,
+    "bound": 9.785089917607213
+  },
+  "original_pixels_saved_in_repository": false
+}

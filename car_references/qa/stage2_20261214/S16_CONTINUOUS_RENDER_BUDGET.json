@@ -1,0 +1,99 @@
+{
+  "schema": "S16_CONDITIONAL_CONTINUOUS_RENDER_BUDGET_R01",
+  "basis_run": "49319319133",
+  "basis_helper": "AC R15; update with AE R16 actual timings when returned",
+  "condition": "Only after native R16 cloud canaries visibly recover branching cloud structure.",
+  "source_frame_range_inclusive": [
+    293,
+    332
+  ],
+  "source_fps": 24,
+  "frames": 40,
+  "measured_frame_times_seconds": [
+    {
+      "frame": 300,
+      "render": 53.514,
+      "total": 113.896
+    },
+    {
+      "frame": 309,
+      "render": 54.156,
+      "total": 74.051
+    },
+    {
+      "frame": 316,
+      "render": 53.781,
+      "total": 71.06
+    }
+  ],
+  "steady_total_seconds_mean": 72.5555,
+  "first_frame_total_seconds": 113.896,
+  "native_field_seconds_measured_range": [
+    3.994310158000019,
+    6.503493579000008
+  ],
+  "peak_process_RSS_KiB_basis": 1694200,
+  "single_40_frame_process_estimate_seconds": 2943.5605,
+  "single_40_frame_process_estimate_minutes": 49.05934166666667,
+  "existing_workflow_timeout_minutes": 45,
+  "existing_upload_reserve_seconds": 300,
+  "single_chunk_40_is_not_recommended": true,
+  "suggested_chunks_inclusive": [
+    [
+      293,
+      302
+    ],
+    [
+      303,
+      312
+    ],
+    [
+      313,
+      322
+    ],
+    [
+      323,
+      332
+    ]
+  ],
+  "process_estimate_seconds_per_10_frame_chunk": 766.8954999999999,
+  "aggregate_process_minutes_four_chunks": 51.126366666666655,
+  "conditional_two_active_runners_process_wall_minutes": 25.563183333333328,
+  "operational_estimate_if_two_runners_available_no_queue_minutes": [
+    28,
+    35
+  ],
+  "limits": [
+    "Measured values are native process times, not promises of queue, setup, upload or download duration.",
+    "R16 may change table build time; use its actual canary timing before final scheduling.",
+    "No runner count, workflow timeout, samples, resolution or thread setting is changed by this report.",
+    "Continuous QA still requires all 40 exact frames and actual video review."
+  ],
+  "full_video_qa_rounds_completed": 0,
+  "AE_R16_actual_update": {
+    "run_id": 49328679989,
+    "samples": 32,
+    "resolution": [
+      720,
+      1280
+    ],
+    "frame_render_seconds": [
+      30.79,
+      30.581,
+      30.4
+    ],
+    "frame_total_seconds": [
+      67.978,
+      42.482,
+      42.405
+    ],
+    "wrapper_wall_seconds": 153.603,
+    "first_frame_seconds": 67.978,
+    "steady_mean_seconds": 42.4435,
+    "single_40frame_process_estimate_minutes": 28.721241666666668,
+    "four_10frame_chunks_process_minutes_each": 7.499491666666667,
+    "all_4_chunks_aggregate_worker_minutes": 29.997966666666667,
+    "queue_upload_cache_runner_variability_excluded": true,
+    "decision": "Retain4x10 to bound variance; AE faster than AC, both observed timing bands retained. Actual R17 F309 improvement required before continuousS16."
+  }
+}

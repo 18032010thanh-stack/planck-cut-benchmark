@@ -49,10 +49,14 @@ def build_reaction_cash(frame, scene):
     from .reaction_context_refinement import camera_pose
     from ..characters.s24_editorial_placement_r01 import placement_at
 
+    # The environment has just created its real structural locators. Resolve
+    # their dependency-graph matrices before recording or reading the depth.
+    bpy.context.view_layer.update()
     camera = scene.camera
     camera_before = _camera_signature(camera)
     existing = {obj.name: [list(row) for row in obj.matrix_world] for obj in scene.objects}
-    stands = [obj for obj in scene.objects if obj.get('object_id') == 'seller_reaction_stand']
+    stands = [obj for obj in scene.objects
+              if obj.get('interaction_id') == 'seller_reaction_stand']
     if len(stands) != 1:
         raise RuntimeError('S24 cash requires the original seller stand depth guide')
     if any(obj.get('object_id') == 'seller_cash_bundle' for obj in scene.objects):
@@ -137,6 +141,8 @@ def build_reaction_cash(frame, scene):
         'surface_clearance_behind_fingers_m':FACE_CLEARANCE_M,
         'pinch_projection_error_canvas_px':projection_error,
         'camera_parenting':False, 'existing_environment_transforms_unchanged':True,
+        'depth_guide_object':stands[0].name,
+        'depth_guide_semantic_id':stands[0]['interaction_id'],
         'source_geometry_uv_and_materials_reused':True,
         'metric_body_support_validated':False,'whole_hand_collision_pass':False,
         'visual_pass':False,'motion_pass':False,

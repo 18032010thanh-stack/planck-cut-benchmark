@@ -1,0 +1,23 @@
+--- a/car_references/video01/environment.py
++++ b/car_references/video01/environment.py
+@@ -106,6 +106,7 @@
+     'coastal_atmosphere_diagnostics_json',
+     'coastal_finishing_json',
+     'coastal_radiance_refinement_json',
++    'coastal_incident_source_r17_json',
+     'currency_optical_layer_json',
+     'currency_optical_capture_json',
+     'currency_optical_composite_json',
+@@ -994,6 +995,12 @@
+         receipt['departure_individual_wheel_motion']=apply_wheel_motion(vehicle,frame)
+         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
+     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
++    if shot==16:
++        # This helper verifies the real camera; lighting/world creation
++        # earlier in this builder deliberately precedes camera construction.
++        bpy.context.view_layer.update()
++        from .coastal_incident_source_r17 import refine_incident_cloud_source
++        receipt['coastal_incident_source_r17']=refine_incident_cloud_source(frame,scene.world)
+     if shot==24:
+         from .reaction_world_details import refine_reaction_world
+         receipt['reaction_world_details']=refine_reaction_world(frame,cam)

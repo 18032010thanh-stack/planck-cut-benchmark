@@ -106,6 +106,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'coastal_atmosphere_diagnostics_json',
     'coastal_finishing_json',
     'coastal_radiance_refinement_json',
+    'coastal_incident_source_r17_json',
     'currency_optical_layer_json',
     'currency_optical_capture_json',
     'currency_optical_composite_json',
@@ -116,6 +117,7 @@ _FRAME_OWNED_SCENE_ID_PROPERTIES = frozenset({
     'garage_emitter_contribution_json',
     'r15_garage_floor_return_json',
     's14_depth_layers_r15_json',
+    'character_production_json',
     'golden_camera_sky_diagnostics_json',
     'interaction_manifest',
     'interaction_registry_manifest',
@@ -993,6 +995,12 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['departure_individual_wheel_motion']=apply_wheel_motion(vehicle,frame)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     cam=_camera(camera_location,target,lens,roll,focus,shift_y)
+    if shot==16:
+        # This helper verifies the real camera; lighting/world creation
+        # earlier in this builder deliberately precedes camera construction.
+        bpy.context.view_layer.update()
+        from .coastal_incident_source_r17 import refine_incident_cloud_source
+        receipt['coastal_incident_source_r17']=refine_incident_cloud_source(frame,scene.world)
     if shot==24:
         from .reaction_world_details import refine_reaction_world
         receipt['reaction_world_details']=refine_reaction_world(frame,cam)
@@ -1041,8 +1049,6 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         receipt['sunset_left_bank_r13']=refine_sunset_left_bank(location_data,frame)
         from .sunset_reflected_fill_r15 import apply_sunset_reflected_fill
         receipt['sunset_reflected_fill_r15']=apply_sunset_reflected_fill(frame)
-        from .sunset_paint_layer_r15 import refine_sunset_paint_layer
-        receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)
     if shot==15:
         from .campus_outward_field_r14 import refine_campus_outward_field
         receipt['campus_outward_field_r14']=refine_campus_outward_field(frame)
@@ -1386,6 +1392,11 @@ def build_scene(frame, width=1080, height=1920, samples=64, shot_override=None,
         # paint, so every effective body/intake slot gets the same candidate.
         from .clean_coat_refinement import refine_clean_coat
         receipt['clean_coat_refinement']=refine_clean_coat(vehicle)
+        if shot==8:
+            # The shot-specific derivative requires the inherited R13C
+            # material, including the late-created intake paint slots.
+            from .sunset_paint_layer_r15 import refine_sunset_paint_layer
+            receipt['sunset_paint_layer_r15']=refine_sunset_paint_layer(vehicle,frame)
         receipt['vehicle_diagnostics']=vehicle.get('diagnostics',{})
     receipt['interactions']=_export_interactions(vehicle,extras,shot_id,start,end)
     receipt['vehicle_transform']={'location':list(position),'yaw_radians':yaw,

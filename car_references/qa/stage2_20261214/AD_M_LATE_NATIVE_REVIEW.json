@@ -1,0 +1,173 @@
+{
+  "schema": "V01_AD_M_LATE_MATERIAL_LIGHT_NATIVE_REVIEW_R01",
+  "reviewed_on_client_date": "2026-12-14",
+  "run_id": "49321382775",
+  "job_id": "151765336386",
+  "git_sha": "7c6660bd821410346d0c726631d2dcfe48e48ff6",
+  "frames": [
+    225,
+    235,
+    241
+  ],
+  "scope": "Material and garage floor-return changes, compared with the same native M frames and exact-frame source in the already verified M comparison clip. Actors intentionally absent and excluded from environment defects.",
+  "primary_evidence": {
+    "native_AD": "Direct inspection of all three SHA-verified 720x1280 PNGs.",
+    "native_M": "Direct inspection of unchanged prior native 720x1280 PNGs.",
+    "source": "Video Understanding exact F225/F235/F241 from source-left/native-M-right comparison clip; original source exact-frame alignment and SHA were established in M_MOTION_REVIEW.json.",
+    "comparison_clip_sha256": "94d2e8df58e5297aa3b0e1f6ec72d929c052ec55f2edef217f5b876bd062eead",
+    "media_error": false,
+    "audio_requested": false,
+    "reference_pixels_in_repo": false
+  },
+  "native_png_sha256": {
+    "225": "f4b912a8e06b8817fe8ad77866911acc6242781dd29b8e31508ac4cb5cfebf9d",
+    "235": "49d9a7dc0ba885ac685c0b1e2dd10f109be1693b89f7a0c4ae70e6d9cd3e00f1",
+    "241": "ce566cd354d91cbe596aeb2a9a420d3d2aa18474f6ca7515b436dc6ffd0e9b37"
+  },
+  "integrity": {
+    "frames_artifact_id": 16774319461,
+    "frames_zip_sha256": "a369c8c95b25288aca30c6a80d3bd4f5ee380d878c1fa8c6a1b2c77ecceb6eb5",
+    "receipts_artifact_id": 16774304604,
+    "receipts_zip_sha256": "531ae6579f7407a19bd2256d827b77c519bc810c6f595a98e6c57be947b79a0a",
+    "runner_verified_download_bytes_SHA256_ZIP_CRC_and_receipt_bindings": true,
+    "reviewer_independently_checked_all_three_PNG_SHA256_against_frame_records": true
+  },
+  "native_contract": {
+    "grade": "PASS_BOUNDED_TECHNICAL_SCOPE",
+    "helper_sha256": "a40efe431295e97500ac4b1a1af63eb99f45d57a05c5b171a9b43339c5238034",
+    "six_dirty_pigment_constants_changed_only_at_F225": true,
+    "maximum_F225_constant_linear_luminance_error": 1.1348724404669497e-08,
+    "F235_F241_bare_metal_pigments_not_changed": true,
+    "return_lighting_all_three_frames": {
+      "old_downward_proxy_w": 90.0,
+      "new_downward_w": 72.0,
+      "new_upward_w": 18.0,
+      "total_proxy_w": 90.0,
+      "fixed_world_origin_m": [
+        -2.3,
+        -2.0,
+        0.012
+      ],
+      "area_dimensions_m": [
+        2.8,
+        2.2
+      ],
+      "normal_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "native_guards_preserved_existing_world_transforms_camera_exposure_geometry_materials_and_wheel_timing": true,
+      "diffuse_proxy_approximation_not_measured_original_transport": true
+    }
+  },
+  "per_frame_visual_review": [
+    {
+      "frame": 225,
+      "shot": 11,
+      "visual_grade": "ACCEPTED_ENVIRONMENT_SCOPE_WITH_P2_HOLDOUTS",
+      "delta_grade": "SMALL_IMPROVEMENT_RETAIN",
+      "observed_improvement": "Pale scratches and runoff are more neutral than M; some underbody/fitted-wheel detail lifts slightly. The body, drill position and wheel placement appear stable.",
+      "remaining": [
+        "Retained red substrate still reads orange under the warm garage illuminant.",
+        "Large hood wear patches, the regular wide black front seam and damaged bumper/headlamp forms differ from the finer source treatment.",
+        "Garage ceiling and floor remain darker/more saturated and more crisply patterned than source.",
+        "Hand/drill interaction is deferred to the intentionally absent actor."
+      ]
+    },
+    {
+      "frame": 235,
+      "shot": 12,
+      "visual_grade": "ACCEPTED_ENVIRONMENT_SCOPE_WITH_P2_HOLDOUTS",
+      "delta_grade": "VISIBLE_ARCH_READABILITY_IMPROVEMENT_RETAIN",
+      "observed_improvement": "Brake disc, vertical strut and inner wheel-well supports are visibly less crushed into black than M. The detached wheel remains upright and grounded in the same location.",
+      "remaining": [
+        "The inner support structure is still broad and blocky relative to the source's finer exposed components.",
+        "Bare-metal body and wheel retain an ochre/grey cast and diffuse mottling rather than the source's brighter worn metal appearance.",
+        "Fender contour, body height/framing and support geometry still differ. The light change does not repair those shapes.",
+        "Foreground floor remains much sharper in pattern than source."
+      ]
+    },
+    {
+      "frame": 241,
+      "shot": 12,
+      "visual_grade": "ACCEPTED_ENVIRONMENT_SCOPE_WITH_P2_HOLDOUTS",
+      "delta_grade": "SMALL_LOCAL_READABILITY_IMPROVEMENT_RETAIN",
+      "observed_improvement": "Spoke and wheel-well detail is slightly clearer than M while the wheel endpoint and ground contact appearance remain stable.",
+      "remaining": [
+        "The wheel is still much darker and more yellow than the source's light aluminium wheel.",
+        "The same bare-metal, fender and support-shape mismatches remain.",
+        "A still cannot establish rolling continuity, hand contact or hidden physical clearance."
+      ]
+    }
+  ],
+  "numeric_readability_crosscheck": {
+    "scope": "Fixed aligned native-only F235 boxes, display RGB8 weighted luma (0.2126,0.7152,0.0722). These quantify a viewed delta; they are not source-match scores or a fitting objective.",
+    "brake_disc": {
+      "xy_box": [
+        300,
+        680,
+        390,
+        756
+      ],
+      "M_mean": 10.667028333333333,
+      "AD_mean": 23.440118070175433
+    },
+    "inner_arch_strut": {
+      "xy_box": [
+        260,
+        500,
+        350,
+        640
+      ],
+      "M_mean": 22.78211303174603,
+      "AD_mean": 35.40260873015873
+    },
+    "foreground_floor_control": {
+      "xy_box": [
+        60,
+        900,
+        230,
+        1060
+      ],
+      "M_mean": 87.53505483823528,
+      "AD_mean": 83.15259368382353
+    }
+  },
+  "decision": "ACCEPT ENVIRONMENT SCOPE WITH EXPLICIT P2 HOLDOUTS. Retain the neutral mineral constants and fixed 72 W down / 18 W up return. No further environment repair is required before continuous rendering and actor integration on the evidence inspected. Revisit an accepted P2 only if motion/interaction exposes a concrete P1 failure.",
+  "motion_scope": "The earlier 59-frame M environment continuity pass remains historical evidence. These three AD stills and preservation guards do not constitute a new continuous-motion acceptance.",
+  "VISUAL_PASS": false,
+  "MOTION_PASS": false,
+  "full_video_qa_rounds_completed": 0,
+  "environment_visual_scope_accepted": true,
+  "priority_decision": {
+    "P1_environment_repairs_required_before_full_motion": [],
+    "why_no_visible_P1": "Actual AD retains the recognizable car/body state, correct hub and wheel relationship, upright grounded detached wheel, plausible drill action location and stable framing. Native guards preserve the geometry/camera/path previously reviewed across 59 M frames. No new gross contact, support, silhouette or camera break is visible in these canaries.",
+    "P2_accepted_holdouts": [
+      {
+        "issue": "Residual orange/ochre cast and simplified bare-metal finish",
+        "rationale": "Material appearance differs, but dirty-red versus stripped-metal states remain immediately readable. Further constant/light tuning would not correct the licensed asset shape and is not needed for the action."
+      },
+      {
+        "issue": "Large wear patches and regular bumper seam",
+        "rationale": "These are conspicuous source-style differences but remain plausible wear and misalignment on the old car; they do not create a new floating/intersecting part or obscure the repair action."
+      },
+      {
+        "issue": "Fender contour slightly higher/wider and inner support structure simplified",
+        "rationale": "The matching hub, wheel endpoint and ground relationship preserve the mechanical action. These asset-shape differences are accepted at this environment gate, not described as exact source reconstruction."
+      },
+      {
+        "issue": "Sharper floor/ceiling pattern and warm illumination",
+        "rationale": "The setting remains readable and coherent, with the useful arch-readability improvement. More brightness would flatten the scene without resolving asset geometry."
+      }
+    ],
+    "next_actual_P1_gates": [
+      "Full continuous result must have no wheel sliding, popping, support loss or body intersections.",
+      "Actor hands must grip the tire/drill naturally and maintain intended environment contact without penetration.",
+      "A P2 becomes P1 only if native motion or actor interaction reveals a concrete functional/major silhouette failure."
+    ],
+    "no_additional_P2_tuning_before_integration": true
+  },
+  "final_video_acceptance": false,
+  "VISUAL_PASS_scope": "Final combined video acceptance; still false because actors and full-video QA are incomplete. The environment scope acceptance above is separate and affirmative."
+}

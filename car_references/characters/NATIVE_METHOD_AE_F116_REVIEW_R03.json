@@ -1,0 +1,101 @@
+{
+  "schema": "CAR_CHARACTER_NATIVE_AE_F116_REVIEW_R03",
+  "scope": "S06 F116 still image only; partial output retained from a job that later failed at F181",
+  "commit": "7a2d36cce5311a2c71e9941b814d0e9ed859457f",
+  "run_id": 49328679989,
+  "job_id": 151791498439,
+  "frame": 116,
+  "image_sha256": "20e7adfbf3a82d1a2002c17f06327a1143d11af9be13d6bc76643a6a2700a2ea",
+  "source_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "image_size": [
+    720,
+    1280
+  ],
+  "samples": 32,
+  "actual_image_review_performed": true,
+  "whole_job_technical_pass": false,
+  "quality_priority_review": {
+    "form": "Basic proportions and source-worried expression remain coherent in the actual still. Shoulder/collar contour differs from source and is still a candidate. No full-shot anatomy or motion pass.",
+    "gaze": "Weighted lids and inward-rising worried brows preserve source direction/expression; no invented pupils.",
+    "hand_phone": "All four visible finger projections read continuously. The phone no longer clips the ring finger as in AC. Whole wrist reach and thumb wrap remain unverified.",
+    "sleeve": "Unwanted closed join line has been removed. Native sleeve silhouette and cuff remain legible.",
+    "palette": "Skin, hair and hoodie median sample colors are close to source under unchanged AgX scene view."
+  },
+  "colour_sample_rgb": {
+    "frame": 116,
+    "scope": "Comparative flat-region samples only; fog/grading/compression may influence both. Not a material or quality pass.",
+    "native": "/workspace/scratch/92a2104432fa/evidence/AE/partial116/car-frames-49328679989-1-v01-000-000116-000270/frame_000116.png",
+    "boxes_canvas_540x960": {
+      "skin_base": [
+        315,
+        480,
+        350,
+        505
+      ],
+      "hair_base": [
+        300,
+        310,
+        340,
+        340
+      ],
+      "hoodie_base": [
+        370,
+        790,
+        390,
+        820
+      ]
+    },
+    "samples": {
+      "skin_base": {
+        "source_rgb": [
+          217.0,
+          175.0,
+          159.0
+        ],
+        "native_rgb": [
+          217.0,
+          176.0,
+          159.0
+        ]
+      },
+      "hair_base": {
+        "source_rgb": [
+          63.0,
+          36.0,
+          27.0
+        ],
+        "native_rgb": [
+          63.0,
+          37.0,
+          28.0
+        ]
+      },
+      "hoodie_base": {
+        "source_rgb": [
+          215.0,
+          52.0,
+          35.0
+        ],
+        "native_rgb": [
+          217.0,
+          51.0,
+          37.0
+        ]
+      }
+    }
+  },
+  "numeric_display_max_channel_error_8bit": 0.3696498054474695,
+  "phone_normal_gap_m": 0.0014999349630215875,
+  "phone_control_projection_max_error_canvas": 0.0005787153864673382,
+  "numeric_receipt_is_not_full_hand_collision_proof": true,
+  "environment_transforms_unchanged_receipt": true,
+  "method_still_repair_acceptance": [
+    "palette inverse for these semantic colors",
+    "visible phone finger clipping repair",
+    "open sleeve join repair"
+  ],
+  "full_character_visual_pass": false,
+  "full_character_motion_pass": false,
+  "complete_video_qa_rounds": 0,
+  "next_scope": "Retain this still; inspect recovery F622 cash, sleeve gap, hand silhouette and color. Then actor canaries after environment gate."
+}

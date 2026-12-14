@@ -1,4 +1,4 @@
-# CAR REFERENCES — R14AF current production checkpoint
+# CAR REFERENCES — R14AG current production checkpoint
 
 ## Authorization, order and acceptance
 
@@ -7,6 +7,18 @@ The user reconfirmed Stage 2 on 14 December 2026 (Asia/Bangkok) and superseded t
 **Current gate: V01_ENV_OPEN. Complete current-video QA rounds: 0. No 90 percent similarity, complete visual/motion or final acceptance.** V01 contains 623 frames (0–622); V02 contains 1086 (0–1085); both are 24 fps, final target 1080×1920. Preserve successful ranges and rerender only affected scopes. Source video/audio and source-containing comparisons remain private; public files contain code, licensed derivatives and numeric research. Preserve original AAC packets/tails. Audio listening has not been claimed.
 
 Repository: `18032010thanh-stack/planck-cut-benchmark`; branch: `car-references-v1v2-20261213`. Recovered inputs, 37 locked assets, latest source and actual evidence are accessible. Do not redownload all history. Original V01 SHA256 is `f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92`; V02 SHA256 is `e2dae0b453dad537dc5bcff0ef87b1f383dec882cb08cb80776433eaa86528f6`.
+
+## AG bounded recovery request and current evidence
+
+AF commit `29f6435a464c969b4042f7630fb6db7248093f17`, run `49329540064`, continues ordinary environment frames0–143 in nine calibrated jobs. AG requests181/270,309,622 in three jobs at720×1280/32samples with saved scenes. It does not cancel AF or repeat the valid F116 method image.
+
+AE run `49328679989` completed: cloud300/309/316 and ordinary S23 frames506/515 succeeded. The mixed method job rendered116 correctly, then stopped at181 because the derived paint ran before the inherited clean-coat material existed.270 was not executed. The separate622 stopped because the cash helper queried object_id rather than the real structural guide's interaction_id. Both guards remain strict; AG corrects the hook order and semantic lookup.
+
+Actual R02 F116 has been viewed against the source: all four phone fingers remain visible on the physical phone plane, the sleeve seam is removed, and flat-patch skin/hair/hoodie colours are substantially closer. This is one method pose, not production actor coverage or motion acceptance. Original full private source audio cannot be listened to through the current tool; AAC preservation and technical timing checks remain possible.
+
+AD195/210/225/235/241 now have actual visual reviews. The scoped dirt/garage appearance is accepted with P2 residual pigment, mask and asset-shape differences; the existing59-frame M continuity evidence is preserved. Actual AE S23 ordinary tire observers report all hero tires supported by road, no sampled penetration beyond2mm and no misses at506/515. Whole-shot image/motion acceptance remains open, including curb appearance and plume shape.
+
+AE restored S16 cloud mass but retained grey/beige clouds because of its view-coloured incident source. AG309 checks one bounded neutral incident source while preserving density, opacity, paths, sky and sun. S24 joint camera/ground/foreground registration remains inactive research. No whole-environment acceptance, final video or completed full-video QA round is claimed. V02 production has not started.
 
 ## AF continuous opening motion request
 
