@@ -1,4 +1,14 @@
-# F309 native articulation — post-AX semantic correction
+# F309 native articulation — post-BC provenance evaluation correction
+
+## Latest BB/BC native failure and bounded repair
+
+BB and BC passed native construction far enough to save the scene, then failed the unchanged strict state signature after reopening, before any beauty PNG. The preserved BB scene contains pre-save checks for all seven evaluated skin/panel pressure rays, pad normal gaps1.764–2.067mm, arm length error1.70e−8m, zero elbow seam gap, wrist seam5.59e−9m, and no rigid-cuff/panel triangle collision. These are pre-save construction witnesses, not accepted persistence/contact/appearance. Palette numeric roundtrip error is at most0.642/255; the actual rendered hair remains unreviewed.
+
+BC archived complete raw and rounded states. Exactly six retained source CURVEs changed only derived `matrix_world` to Identity after reopen. All six are render-hidden provenance for the converted hand meshes. Their authored basis, parent inverse, parent identity, local TRS and unchanged parent matrices persist exactly. All183 other raw object states, camera, frame/profile and all other signed scene fields are unchanged. There are60 ordinary differing matrix fields and no extra signed-zero-only differences. Reconstructing from preserved parent/basis state agrees with the pre-save world matrices within2.67e−8 in mixed matrix units; this observation is diagnostic, not a new persistence tolerance.
+
+The six originals were globally disabled with `hide_viewport=True`, leaving their evaluated transforms unavailable on reopen. The repair keeps dependency evaluation enabled (`hide_viewport=False`) while preserving `hide_render=True`, and displays their retained editable source curves as viewport wires. An explicit native check rejects a render-visible or globally disabled provenance curve. All six remain inside the original strict scene signature. No rendered hand mesh, cuff, source path/material/TRS, camera, environment, state hash or contact tolerance changes. The next GitHub canary must prove the actual save/reopen and beauty result.
+
+`BB_NATIVE_PRESAVE_WITNESS_R04.json` binds the preserved native construction evidence. `BC_NATIVE_STATE_FAILURE_ANALYSIS_R04.json` binds the exact before/after state files, six names and authored-transform equality. `BC_REOPEN_FIX_FROZEN_FILES.json` is the current small repair manifest; older freeze files are historical.
 
 ## Entry and unchanged integration
 
@@ -24,8 +34,8 @@ The new native cuff helper independently checks proper rotation, unchanged evalu
 
 ## Review / status
 
-Pure audit passes:24source contours,16closed fills,zero sampled crossings; protected AP head/neck/legs/free-arm/palette retained;40S16source states remain available; exact IK negative cases reject; current target/basis/skin bounds equal AX. A separate peer read found no concrete API, matrix basis, parent, lifetime or state-order error in the new native cloth helper. All actual native collision, occlusion, shared-wrist checks and the beauty image are still pending.
+Pure audit passes:24source contours,16closed fills,zero sampled crossings; protected AP head/neck/legs/free-arm/palette retained;40S16source states remain available; exact IK negative cases reject; current target/basis/skin bounds equal AX. A separate peer read found no concrete API, matrix basis, parent, lifetime or state-order error in the new native cloth helper. BB now records pre-save native collision, sampled occlusion and shared-wrist checks. Actual persistence of the complete scene and the beauty image remain pending after the BC provenance repair.
 
 The next single method F309 canary must inspect hair colour, full palm/fingertip support, wrist/cuff-to-sleeve seam, elbow shape, apparent finger thickness and contact shadows. The diagnostic is excluded from production assembly. Do not promote pure numeric checks or source coverage to visual/contact/motion pass. No Blender execution or render occurred locally.
 
-Historical AS/AV/AX failed contracts and probes remain in the QA directory. `AX_NATIVE_FAILURE_AND_CUFF_CLASSIFICATION.json` and `POST_AX_CUFF_SEMANTIC_RECOVERY.json` are the current cause/correction evidence.
+Historical AS/AV/AX failed contracts and probes remain in the QA directory. `AX_NATIVE_FAILURE_AND_CUFF_CLASSIFICATION.json` and `POST_AX_CUFF_SEMANTIC_RECOVERY.json` retain the earlier semantic cause/correction evidence; the latest persistence cause is documented above.

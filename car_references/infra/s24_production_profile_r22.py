@@ -36,6 +36,7 @@ SOURCE_FILES = (
     'car_references/video01/crash_atmosphere_refinement.py',
     'car_references/video01/impact_dust_tail_r15.py',
     'car_references/video01/s24_other_debris_r19.py',
+    'car_references/video01/s24_rigid_registration_r23.py',
     'car_references/video01/crash_debris.py',
     'car_references/video01/door_rail_fracture_r20.py',
     'car_references/video01/door_fragments_r18.py',

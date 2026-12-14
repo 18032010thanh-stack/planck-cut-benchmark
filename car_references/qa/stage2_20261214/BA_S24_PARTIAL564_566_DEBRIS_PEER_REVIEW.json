@@ -1,0 +1,68 @@
+{
+  "schema": "V01_S24_PARTIAL564_566_INDEPENDENT_ACTUAL_DEBRIS_REVIEW_R01",
+  "status": "CONFIRMED_VISIBLE_ONSET_EVENT_MISSING_P1",
+  "producer_commit": "2b577858e22a53c2296a2119d6a22bec734859ab",
+  "run_id": 49381852782,
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "frames_actually_viewed": [
+    564,
+    565,
+    566
+  ],
+  "visual_evidence": {
+    "private_board_path": "evidence/BA/PARTIAL564_566_REVIEW/BA_PARTIAL_NOT_ASSEMBLY_COMPARE_01.jpg",
+    "private_board_sha256": "c9d7f766ab5fdef9b78233b1f39038dca3695d18586f0cffc33b492a4e49791b",
+    "method": "Direct inspection of all three exact source/native pairs at full board resolution. No unseen frame or full motion acceptance inferred.",
+    "partial_archive_proof_path": "evidence/BA/F564_F573/car-frames-49381852782-1-v01-003-000564-000573/PARTIAL_ARTIFACT_VERIFIED.json",
+    "partial_archive_proof_sha256": "1fe4901a000a450eb3ac3792c5c0e859acfcecd76c1dfd35001f482de56594c8",
+    "native_job_failed_at_frame": 567,
+    "assembly_eligible": false
+  },
+  "observations": [
+    {
+      "frame": 564,
+      "source": "Two separate visible edge regions coexist: a dark red/brown plane clipped by the top-right border and a thin red tip along the lower-left border. Their full topology and source identity remain unresolved.",
+      "native": "No corresponding readable red fragment in either of these exposed image regions.",
+      "confidence": "Upper-right and lower-left visible event discrepancy clear; exact fragment identity not established."
+    },
+    {
+      "frame": 565,
+      "source": "A broad red chunk is clearly exposed at the lower-left edge, with a small pale edge/strip. It occupies open background left of the actor rather than being wholly covered by the body. A separate upper-right fragment remains partly clipped near the side border.",
+      "native": "The corresponding lower-left background and upper-right border contain no readable matching red part.",
+      "confidence": "Clear event visibility failure independent of absent actor."
+    },
+    {
+      "frame": 566,
+      "source": "A large red region is now higher and farther right, behind the viewer-left arm/shoulder, with exposed red surface and a pale detail outside the actor silhouette. Successive positions suggest an upward/right traversal, but these three stills alone do not establish exact rigid-part identity.",
+      "native": "No corresponding exposed red region is visible near the viewer-left arm location or adjacent open background.",
+      "confidence": "Clear source/native event difference; actual actor occlusion still belongs to the later actor stage."
+    }
+  ],
+  "decision": {
+    "new_confirmed_P1": true,
+    "reason": "The source depicts a visible moving debris event across three successive frames, while the matching exposed native regions have no readable counterpart. This is an onset visibility/timing failure, not a licensed-mesh silhouette variation that can be retained as P2.",
+    "wait_for_full89_to_acknowledge_P1": false,
+    "bounded_follow_up": "Restore the source-supported debris entry/visibility and assess the corrected continuous onset before accepting S24 motion. Keep native identity, pose and occlusion hypotheses explicit. Existing early571 entry and late576 patch holdouts are not resolved by these frames.",
+    "root_cause_not_proven": [
+      "wrong native fragment identity",
+      "registration or phase error",
+      "offscreen or wrong-depth pose",
+      "occlusion or atmosphere suppressing an otherwise present part"
+    ],
+    "do_not_infer": [
+      "No claim that the upper-right and lower-left source regions are one rigid door.",
+      "No whole-door topology requirement from the clipped source views.",
+      "No actor-absence penalty.",
+      "No claim that haze alone is the cause."
+    ]
+  },
+  "limits": {
+    "source_or_native_full_motion_review_performed": false,
+    "full89_S24_accepted": false,
+    "partial_failed_job_admitted_to_assembly": false,
+    "geometry_or_driver_or_request_edited": false,
+    "native_force_history_or_contact_pass_claimed": false,
+    "actor_visual_or_motion_pass": false,
+    "whole_video_QA_rounds": 0
+  }
+}

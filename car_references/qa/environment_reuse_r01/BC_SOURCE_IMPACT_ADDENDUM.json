@@ -1,0 +1,109 @@
+{
+  "schema": "V01_BA_TO_BC_SOURCE_IMPACT_ADDENDUM_R01",
+  "status": "ORDINARY_ENVIRONMENT_SOURCE_IMPACTS_ACCOUNTED",
+  "base_commit": "2b577858e22a53c2296a2119d6a22bec734859ab",
+  "target_commit": "1b5923dfdda30da4aad91de28ce09fee680449eb",
+  "base_reports": [
+    {
+      "path": "car_references/qa/environment_reuse_r01/BA_SOURCE_APPLICABILITY_REVIEW.json",
+      "sha256": "535d520d92e7ddd8b7a288d2e39de2907a340b974975bceec8d564003dbb5d13"
+    },
+    {
+      "path": "car_references/qa/environment_reuse_r01/BA_SOURCE_APPLICABILITY_EXTENSION_534.json",
+      "sha256": "104e30b24e9e4d4069a413cdeab649ad71f6b7d9a46ec09e4cbf8e17a6cdb8c5"
+    }
+  ],
+  "selected_ordinary_intervals": [
+    [
+      0,
+      533
+    ]
+  ],
+  "selected_unique_count": 534,
+  "changed_runtime_source_paths": [
+    {
+      "path": "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json",
+      "BA_sha256": "21b570cc508098a9e0a4c7801ff5c7e2fa826bf712bf51ce7fa43bfb50986737",
+      "BC_sha256": "81047212792537d6c96c459ccb3d23693812df1ddd0ace3910e334074267ef5f",
+      "source_effect": "Source-only S16 actor/wrist articulation change. No selected ordinary environment config activates actors or this diagnostic; AM309 remains ordinary actor-absent evidence, AX309 diagnostic is excluded."
+    },
+    {
+      "path": "car_references/characters/owner_seated_r03.py",
+      "BA_sha256": "8953bcd59a895d18256ffff4e23eca7dd985ac22d306eeff84c3edae319aab9e",
+      "BC_sha256": "4ce971ed96cbe05c0c1ff1128c963e1b07d1b124fc5d73aa381f5017f06fc513",
+      "source_effect": "Source-only S16 actor/wrist articulation change. No selected ordinary environment config activates actors or this diagnostic; AM309 remains ordinary actor-absent evidence, AX309 diagnostic is excluded."
+    },
+    {
+      "path": "car_references/characters/rigid_wrist_cloth_r04.py",
+      "BA_sha256": null,
+      "BC_sha256": "5b5c2967ce77471bdb3f5c21b0ec320a221920a68061a9c086265c2e175b8e29",
+      "source_effect": "Source-only S16 actor/wrist articulation change. No selected ordinary environment config activates actors or this diagnostic; AM309 remains ordinary actor-absent evidence, AX309 diagnostic is excluded."
+    },
+    {
+      "path": "car_references/characters/seated_panel_articulation_r04.py",
+      "BA_sha256": "c0cdddeae3ea2ce3277dbad167291d4253eeff4efb7d97a5825ac89742a7836a",
+      "BC_sha256": "58948885ecfb59c7aaa7c69647254358f7451d8520da92ffb0307aa33fa52aee",
+      "source_effect": "Source-only S16 actor/wrist articulation change. No selected ordinary environment config activates actors or this diagnostic; AM309 remains ordinary actor-absent evidence, AX309 diagnostic is excluded."
+    },
+    {
+      "path": "car_references/characters/seated_panel_recipe_r04.py",
+      "BA_sha256": "6aee521998bff3f778b64c4c4feba19ceb8a0d86dd5af64f09aedf9c2b0ef43c",
+      "BC_sha256": "153c415de4e0769f726787cd69e809997dd79850e5c5e4aa8d5021a3c69a356a",
+      "source_effect": "Source-only S16 actor/wrist articulation change. No selected ordinary environment config activates actors or this diagnostic; AM309 remains ordinary actor-absent evidence, AX309 diagnostic is excluded."
+    },
+    {
+      "path": "car_references/infra/render_job.py",
+      "BA_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6",
+      "BC_sha256": "9f47ac48d1bb3a795496923e83b3a339cb6a48379f44dc66297fbba7f88846bc",
+      "source_effect": "Read-only state capture and failure-only forensic records; signed state/hash and strict rejection preserved."
+    }
+  ],
+  "source_evidence": {
+    "video01_environment_and_all_geometry_material_motion_modules_byte_identical": true,
+    "assets_spec_and_shared_sources_byte_identical": true,
+    "R22_S24_geometry_and_math_sources_byte_identical": true,
+    "inactive_character_changes_do_not_activate_actors": true,
+    "outer_launcher_AST_identical_after_replacing_DRIVER_literal": true,
+    "signed_state_construction_and_hash_return_AST_exact": true,
+    "state_signature_original_AST_sha256": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d",
+    "render_native_scene_AST_exact_after_removing_only_forensic_reads_and_failure_writes": true,
+    "render_native_scene_BA_AST_sha256": "a7a707b0d952498200ba43e8d8ccf16595547c1b6496b0e55dce8bd6201217c1",
+    "removed_additions_for_AST_comparison": [
+      "capture_dict:before_capture",
+      "capture_call:before",
+      "capture_dict:after_capture",
+      "capture_call:after",
+      "failure_only_writes_preserving_exact_raise"
+    ],
+    "other_common_generated_driver_functions_AST_exact": {
+      "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+      "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+      "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+      "composite_crossfade": "cd352eedff9e347ab32ec9e9f73ff6b09ee8b41721b0a981ccfe4d0421945fe7",
+      "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+      "crossfade_recipe": "acb67dd947fab276449db815112893a1eccf9b1d24d4294f5bf4980b37d4e4fe",
+      "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+      "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+      "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+      "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+      "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+      "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9"
+    },
+    "beauty_render_and_finishing_tail_AST_exact": true,
+    "beauty_tail_AST_sha256": "381628cdc24d4794650a5289cf7ce40f9a9bef7726ae76e04b289f3d1a81215b",
+    "strict_before_after_inequality_and_RuntimeError_AST_exact": true,
+    "new_state_field_differences_function_effect": "Pure recursion through captured Python values, used only after an existing real before/after mismatch. It does not write scene data or replace the signed state."
+  },
+  "read_only_scope": "capture stores the already-built signed state plus raw object transforms in separate Python dictionaries. It uses no scene/object setter and performs no additional frame_set or view_layer.update. File writes occur only in the existing mismatch branch before the identical RuntimeError. No successful native render is relabelled and no mismatch is accepted.",
+  "limits": {
+    "new_native_render_or_image_review_performed": false,
+    "S24_actual_accepted_here": false,
+    "AX_BB_BC_actor309_acceptance_claimed": false,
+    "actor_stage_activated": false,
+    "source_pixel_or_rerender_byte_identity_claimed": false,
+    "whole_environment_or_video_gate_changed": false,
+    "whole_video_QA_rounds": 0,
+    "CURRENT_COVERAGE_modified": false
+  },
+  "finding": "The unchanged ordinary environment path and separately proven forensic-only driver extension preserve applicability of the selected actual0–533 evidence from BA to BC. S24 and actor native acceptance remain separate observed-result questions; this addendum introduces no new approval or quality gate."
+}

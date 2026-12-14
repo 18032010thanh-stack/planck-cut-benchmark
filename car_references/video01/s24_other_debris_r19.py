@@ -162,6 +162,7 @@ def _apply(scene, result, frame, mode):
     from .s24_camera_basis_r18 import rigid_matrix
     from .s24_single_camera_r18 import verify_scene as verify_camera
     from . import s24_metric_camera_r17 as proof
+    from . import s24_rigid_registration_r23 as registration
     from .reaction_context_refinement import project_native
     execution.require(scene,frame,mode)
     verify_camera(scene, required=True,mode=mode)
@@ -187,13 +188,14 @@ def _apply(scene, result, frame, mode):
         original_meshes = proof._mesh_states(family)
         original_fonts = _font_states(scene, piece) if key == "plate" else None
         old_world = _matrix(piece)
+        anchor = scene.objects.get("V01_CRASH_ANCHOR_"+key)
+        registration_before = registration.capture(scene, piece, anchor)
         sample = piece.matrix_world.translation.copy()
         try:
             before_pixel = project_native(sample, frame)[:2]
         except ValueError:
             before_pixel = None
         piece.matrix_world = matrix @ piece.matrix_world
-        anchor = scene.objects.get("V01_CRASH_ANCHOR_"+key)
         if anchor is not None:
             anchor.matrix_world = matrix @ anchor.matrix_world
         bpy.context.view_layer.update()
@@ -201,8 +203,9 @@ def _apply(scene, result, frame, mode):
         if before_pixel is not None:
             after_pixel = proof._project(scene, scene.camera, piece.matrix_world.translation)
             projected_error = math.dist(before_pixel, after_pixel)
-            if projected_error > .025:
-                raise RuntimeError("Rigid debris basis lost source registration: " + key)
+        registration_proof = registration.native_record(
+            scene, key, frame, registration_before,
+            registration.capture(scene, piece, anchor), projected_error)
         preserved = proof._require_mesh_states(original_meshes,
                     proof._mesh_states(family), "r19_rigid_metric_registration")
         if original_fonts is not None and _font_states(scene, piece) != original_fonts:
@@ -246,6 +249,7 @@ def _apply(scene, result, frame, mode):
                "after_world": _matrix(piece), "anchor": anchor.name if anchor else None,
                "anchor_after_world": _matrix(anchor) if anchor else None,
                "rigid_scale": 1., "registered_origin_error_px1080": projected_error,
+               "rigid_registration_r23": registration_proof,
                "original_mesh_preservation": preserved, "vertical_bridge_delta_m": drop,
                "original_font_geometry_preserved": original_fonts is not None,
                "complete_support_before_translation": support_before,
@@ -298,6 +302,7 @@ def apply_production(scene, result, frame):
 
 def verify_scene(scene, required=False, *, mode=None):
     from . import s24_metric_camera_r17 as proof
+    from . import s24_rigid_registration_r23 as registration
     if not scene.get(DECLARATION):
         if required:
             raise RuntimeError("Required other-debris declaration missing")
@@ -317,6 +322,7 @@ def verify_scene(scene, required=False, *, mode=None):
         raise RuntimeError("Other-debris actual support geometry changed")
     contacts = {}
     for key, row in state["pieces"].items():
+        registration.verify_record(row['rigid_registration_r23'])
         piece = scene.objects.get(row["object"])
         if piece is None:
             raise RuntimeError("Other-debris object disappeared")

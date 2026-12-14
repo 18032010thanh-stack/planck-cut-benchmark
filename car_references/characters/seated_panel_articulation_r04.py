@@ -422,7 +422,16 @@ def adapt_panel_contact(scene,drawing,spec,binding):
         obj.parent=group;obj.matrix_parent_inverse=Matrix.Identity(4);obj.matrix_basis=Matrix.Identity(4)
         _copy_flags(source,obj)
         obj['native_surface_conformed_hand']=True;obj['retained_native_curve_source']=source.name
-        source.hide_render=True;source.hide_viewport=True;source['retained_authored_curve_provenance_only']=True
+        # BC309 proved that globally viewport-disabled provenance curves lose
+        # their evaluated matrix_world after reopen, while their authored
+        # basis/parent transforms remain intact. Keep dependency evaluation
+        # enabled and show only wire provenance in the viewport. The curves
+        # stay excluded from every rendered view by hide_render=True.
+        source.hide_render=True;source.hide_viewport=False;source.display_type='WIRE'
+        source['retained_authored_curve_provenance_only']=True
+        source['provenance_evaluation_policy']='RENDER_HIDDEN_VIEWPORT_EVALUATED_WIRE'
+        if not source.hide_render or source.hide_viewport:
+            raise RuntimeError('Source provenance must be render-hidden and dependency-evaluated')
         replacements[source]=obj
         mesh_receipts.append({'source_curve':source.name,'native_surface_mesh':obj.name,
             'evaluated_vertex_count':len(data.vertices),'native_triangle_count':len(data.polygons),
@@ -430,6 +439,10 @@ def adapt_panel_contact(scene,drawing,spec,binding):
             'minimum_vertex_normal_clearance_m':min(r['signed_normal_clearance_m'] for r in record['vertex_witness']),
             'maximum_vertex_normal_clearance_m':max(r['signed_normal_clearance_m'] for r in record['vertex_witness']),
             'source_curve_retained_hidden':True,
+            'source_curve_hide_render':bool(source.hide_render),
+            'source_curve_hide_viewport':bool(source.hide_viewport),
+            'source_curve_viewport_display':source.display_type,
+            'source_curve_retained_for_strict_reopen_signature':True,
             'surface_layer_clearance_m':record['layer_clearance_m'],
             'maximum_source_tessellation_edge_m':record['maximum_source_tessellation_edge_m'],
             'minimum_source_fill_normal_alignment':record['minimum_source_fill_normal_alignment'],

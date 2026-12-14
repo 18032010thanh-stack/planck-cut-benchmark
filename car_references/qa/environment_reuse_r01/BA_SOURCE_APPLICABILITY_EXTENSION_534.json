@@ -1,0 +1,1826 @@
+{
+  "schema": "V01_BA_BOUNDED_SOURCE_APPLICABILITY_EXTENSION_R01",
+  "status": "SELECTED_ORDINARY_SOURCE_IMPACTS_ACCOUNTED",
+  "target_source_commit": "2b577858e22a53c2296a2119d6a22bec734859ab",
+  "source_reference_sha256": "f701eeaa109f6028aebedc38080ac2d405a55349e1764bc169cba1db9ef1af92",
+  "previous_report": {
+    "path": "car_references/qa/environment_reuse_r01/BA_SOURCE_APPLICABILITY_REVIEW.json",
+    "sha256": "535d520d92e7ddd8b7a288d2e39de2907a340b974975bceec8d564003dbb5d13"
+  },
+  "selection": {
+    "previous_unique_count": 446,
+    "extension_selected_frame_references": 106,
+    "overlap_with_previous_AU188_205": 18,
+    "new_unique_count": 88,
+    "combined_unique_count": 534,
+    "combined_intervals": [
+      [
+        0,
+        533
+      ]
+    ],
+    "excluded_pending_S24_intervals": [
+      [
+        534,
+        622
+      ]
+    ],
+    "excluded_AX_character_diagnostic": [
+      309
+    ]
+  },
+  "method": {
+    "native_git_plan_check": "Every filtered native-plan source hash matched its immutable producer git blob. Compare BA blobs and classify every changed path; enumerate new target-only source/workflows separately. This expanded filter includes inactive characters, so counts exceed the earlier native-only subset.",
+    "environment_AST": "AU59 exact frame specialization; AX/AZ all28 functions identical. Pure source inspection only; no local Blender.",
+    "driver_AST": "Parse embedded DRIVER, compare common functions and beauty/finishing tail from scene.render.filepath to function return; review inactive branch selection against actual configs.",
+    "actual_reviews": "Bind four completed actual reviews without additional visual inspection. Preserve their P2 and scene-reopen limits.",
+    "no_new_gate": "Source evidence only; no CURRENT_COVERAGE mutation, added approval layer, or diagnostic pixel admission."
+  },
+  "source_groups": [
+    {
+      "producer_commit": "d314458214c63f7c5387e46c33f3cecd85579251",
+      "plan_id": "0cf189c921dd4d45437ce4329c77478f6fd43d03351e7bb63afa14a1b49251ae",
+      "native_plan_file": "evidence/AU/plan/car-direct-plan-49373314981-1-v01-000-000188-000196/car_render_plan.json",
+      "native_plan_sha256": "37f5296d0e88ffc3ff0aa6bcd799ad3b2b461936175c810a6775e54db256d553",
+      "native_source_filter": "video01/infra/characters/spec code and JSON, shared fonts/tools, asset manifest and package initializer; QA narratives/direct requests are not declared pixel dependencies.",
+      "checked_source_file_count": 320,
+      "all_selected_source_hashes_match_producer_git_blobs": true,
+      "unchanged_source_file_count": 299,
+      "changed_source_modules": [
+        {
+          "path": "car_references/characters/S16_PANEL_RECIPE_EVIDENCE_R04.json",
+          "native_sha256": "ac6c3518a9c8ba96a909b2ba8c983de789b3b4375fc39e963b03566ea2890f84",
+          "target_sha256": "21b570cc508098a9e0a4c7801ff5c7e2fa826bf712bf51ce7fa43bfb50986737",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/V01_EXPOSURE_R01.json",
+          "native_sha256": "1924406d13dec605dfb96159e91d65779714214643a0ae343b1728dcee2d49e3",
+          "target_sha256": "3e786adf4b078b9021fbe0b7cd7ef93da8d6cc7a0000a495a9aa5c28d9011a8e",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_cabin_r03.py",
+          "native_sha256": "adadedea5cd3bd60b54de378ca12ffb6f40753401a14b9e37716d8c1b071602a",
+          "target_sha256": "c4870d773dbd22984aa8d3e26f7d7815af74143b9b805c408d5f840b67d8d161",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_heart_graduate_r03.py",
+          "native_sha256": "0635e39a4b5640e3c787b12b51d1df3d65c1acc4e2749f45b0b27cd639717ca6",
+          "target_sha256": "9f33009bea4c7e48962d6611ad2878096e0ff680e56a90bd6548c6977d31cbaa",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_pose_library_r03.py",
+          "native_sha256": "44a6aa25e3e3cddbe5e788d86e6f8e7f86b36982407caaf16fd9fffd39800247",
+          "target_sha256": "7546b6cdc902109f71c207cb368656fb628efdce58a9ea42f893866a7857c296",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_repair_r03.py",
+          "native_sha256": "11dfcc8f968410d49b67cb0ab2744c1880aafdfc62a5e2d110260ca33d4903c1",
+          "target_sha256": "98e826389560a650aaf6216c519d382f0bd0e5d556a0d98fd2fa958126600b02",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/seated_panel_articulation_r04.py",
+          "native_sha256": "b884846996266fe8874ec759ff8b49e5343fda40345d108fb6c7b3139df0d457",
+          "target_sha256": "c0cdddeae3ea2ce3277dbad167291d4253eeff4efb7d97a5825ac89742a7836a",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/seated_panel_recipe_r04.py",
+          "native_sha256": "21b1f60565403883ecfb015d0c2b416c8925b8b928638cc28561a65a45f7c374",
+          "target_sha256": "6aee521998bff3f778b64c4c4feba19ceb8a0d86dd5af64f09aedf9c2b0ef43c",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/timeline_r03.py",
+          "native_sha256": "ef5d28589035c1a921cf42f172329abecdacef1fcdf78d1bddf9df2ae5cc1969",
+          "target_sha256": "fc7e23f0e5858099a9cdb870b1ff7e1c8accc666377a539ae8983f4a40261e6d",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/infra/character_activation.py",
+          "native_sha256": "4b3317e260d76ca1e12d924d59d15faf657fa01d483c8e8c9b2facf8432ed094",
+          "target_sha256": "a9d94125e772556a9fb2e58f38213d85db9eebf9bfcfdd74e2ef687d1ee0ac56",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py",
+          "native_sha256": "9b43e3cabcddbab0bcee0258303d1cbd95c842fd260110cf2f62742d17a9015f",
+          "target_sha256": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/front_bridge_diagnostic_r19.py",
+          "native_sha256": "827fd1bd93a8b082ad4bb9616e646fddbefee5ce76df2c414118380559a96907",
+          "target_sha256": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/phone_road_uv_onset_r18.py",
+          "native_sha256": "397eda96ad58b9705636eed6beb8c792360802dc69888bb7e06a76681a3b8bfe",
+          "target_sha256": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7",
+          "applicability_class": "diagnostic_UV"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "69e659f4b64fa592513ed20a9c821dc5104eff256049c7d461cfdea0bd80270a",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6",
+          "applicability_class": "driver"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "de118057feaeb4db62ce386f199b567c3d7543c4096de9c99f9528a985a1360e",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9",
+          "applicability_class": "currency"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "77dfa9589b214a48e7f1984241b82e6957f1d2b45fbf26aa0375536fa7d96307",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+          "applicability_class": "environment_AST"
+        },
+        {
+          "path": "car_references/video01/reaction_cash_r15.py",
+          "native_sha256": "f8bc3c90840b3a09c2178f2a874a8357df3d4704d49aea3706349a01b12b206b",
+          "target_sha256": "8158afb6b9416ca98d19e9a17bad9e5222c4e0c0769d13e3dd2cc099a4a2eece",
+          "applicability_class": "cash_template"
+        },
+        {
+          "path": "car_references/video01/remaining_hand_props.py",
+          "native_sha256": "d142889fa78f483d999f601491c6db78fcc2848ab386a1faa758e71f03fb3681",
+          "target_sha256": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+          "applicability_class": "cash_template"
+        },
+        {
+          "path": "car_references/video01/s24_atmosphere_r19.py",
+          "native_sha256": "000e1adbb304698e89817ff1fd710947dc81af3794cef8b45a64e4bfe77798d2",
+          "target_sha256": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_other_debris_r19.py",
+          "native_sha256": "e7fe03339326f8285fa9652edaf7ead1b4c45ef0284b25ba4da4d3011e06e54d",
+          "target_sha256": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_single_camera_r18.py",
+          "native_sha256": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+          "target_sha256": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a",
+          "applicability_class": "S24"
+        }
+      ],
+      "same_asset_manifest": true,
+      "selected_frames": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246
+      ],
+      "selected_intervals": [
+        [
+          188,
+          246
+        ]
+      ],
+      "selected_count": 59,
+      "native_asset_manifest_sha256": "bc16277b013a0319ab5a77ab9e6fb4a5f73c9d66b37f2349fc485dea6b329dfe",
+      "stage": "env_motion",
+      "native_source_manifest_sha256": "18c4f1aea341d78e7e2f0bef70080d13b66628a58490e12c0b170f85b964f157",
+      "native_driver_configuration_evidence": [
+        {
+          "path": "evidence/AU/F188_F196/car-receipts-49373314981-1-v01-000-000188-000196/driver_config.json",
+          "sha256": "df8f2a138e0c02c35da11d3cd668618b9abb0273c7ace69cfdecc7ae32ad0256",
+          "frames": [
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AU/F197_F205/car-receipts-49373314981-1-v01-001-000197-000205/driver_config.json",
+          "sha256": "cee110c0e4b2004fcc8df027c621744b686d04d22c80afb3d7aaa7e5fdc61089",
+          "frames": [
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AU/F206_F214/car-receipts-49373314981-1-v01-002-000206-000214/driver_config.json",
+          "sha256": "6e9fa42e62b3e067856d1fd1b2f124a462f0daa195524ceab1ddf591e44a448f",
+          "frames": [
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AU/F215_F223/car-receipts-49373314981-1-v01-003-000215-000223/driver_config.json",
+          "sha256": "575d0195fba06554cfd994b08cb4d7d377f5738ff185dfc71385f68ab827bc18",
+          "frames": [
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AU/F224_F232/car-receipts-49373314981-1-v01-004-000224-000232/driver_config.json",
+          "sha256": "b3d44cbab8b29f4ef69e5a039acc285a1d4d65ffbb0164132b13ba59e9212f3d",
+          "frames": [
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AU/F233_F246/car-receipts-49373314981-1-v01-005-000233-000246/driver_config.json",
+          "sha256": "6d15e95b75b8bf30a0634056c5d90f99ad708ec1a25d38891d434305d479a9d3",
+          "frames": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246
+          ],
+          "stage": "env_motion",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        }
+      ],
+      "native_technical_manifests": [
+        {
+          "path": "evidence/AU/F188_F196/VERIFIED_RECEIPTS.json",
+          "sha256": "b9c011437aed7d8b5684b7f820964499e2cf763e936fff4466398a796040e987",
+          "frames": [
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195,
+            196
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AU/F197_F205/VERIFIED_RECEIPTS.json",
+          "sha256": "708b1ff34a3b2477cf9a038029b0f6f84d7091c71587138da77800b021ae6c83",
+          "frames": [
+            197,
+            198,
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AU/F206_F214/VERIFIED_RECEIPTS.json",
+          "sha256": "f5c732c72034a8241f2ce9657fbeebac70363f4d7b156329a2a910d2e77f4287",
+          "frames": [
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AU/F215_F223/VERIFIED_RECEIPTS.json",
+          "sha256": "8ab25f876728eebae163f0f28aae0b1eeed2d9048ce02fda0d080063def8712d",
+          "frames": [
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AU/F224_F232/VERIFIED_RECEIPTS.json",
+          "sha256": "a875b89ba03c7508ff07e5f052a45c358f5a360ff59e41c85144b736c93e8492",
+          "frames": [
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AU/F233_F246/VERIFIED_RECEIPTS.json",
+          "sha256": "679332afd74e8b7b0d8ba4bf86e85743343fbb80abb27e685d925e9e34e4a735",
+          "frames": [
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246
+          ],
+          "run_id": 49373314981,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        }
+      ],
+      "target_added_source_or_workflow_paths": [
+        {
+          "path": "car_references/characters/OWNER_PHOTO_SOURCE_TRACKS_R04.json",
+          "target_sha256": "61b3859ea112e610c7a97234bba20f82014584a2f1af6a10fc07563a99adc2d1",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/OWNER_WALKING_SOURCE_TRACKS_R04.json",
+          "target_sha256": "a77c34755137ef25042d86e778b721416c77c212e60c2bdf170cfb3ad74b3e67",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/S10_EARLY_SOURCE_TRACKS_R04.json",
+          "target_sha256": "9dfa01d325319008f28347a86638a2de744c9944e49b44ce5b3710f2a770e1d9",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/S12_SOURCE_EXPOSURE_R04.json",
+          "target_sha256": "e0e772aad1467b6fff9880b4dbfe3187399d6b6227e00f0d053ae419c641eacb",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_cabin_library_r03.py",
+          "target_sha256": "03998b0d2173ed01998c6ff570081c5449e95016bc9668cc9e8119e2289b348b",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_cabin_tracks_r03.py",
+          "target_sha256": "a8691bd4cd870f8aa45785539f5a0ad7b8b23be45d091f0130891532cce194ab",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_heart_entry_r04.py",
+          "target_sha256": "4d6353ae1ce68d93370dd62c1709da37bb4e70e68c7fe23969240f9445fda216",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_heart_entry_tracks_r04.py",
+          "target_sha256": "8fc1f13da4020f327061b4e7008e74f50dfc9af3b891963c2460005ce2dee548",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_library_r04.py",
+          "target_sha256": "aa8c08bd458248815cdd4fbb2bc8440c27d13c6590b63231d32735b9603f78c0",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_tracks_r04.py",
+          "target_sha256": "768b5a68eed98db5c5bceb0d367e458f5490fde973f18e6f56ddfd1c05c4bde5",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_components_r04.py",
+          "target_sha256": "f75a38d1e3aafe0495c1ab41ef2362203642a8e4f4b765d43a59b3d249da3d74",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_library_r04.py",
+          "target_sha256": "8219f74cbfb1623794344962d5e1a76c099fea4344dec1a185c8ecd84a684d4c",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_tracks_r04.py",
+          "target_sha256": "16cefe88371cb1243d0d6a0ea97b67a5e92a144368b3cfd94cfa5c01090652f4",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_walking_components_r04.py",
+          "target_sha256": "363328185e89f708a96480e160bbea66eaf3d496b67dfa80669409f6d23dded3",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_walking_expressions_r04.py",
+          "target_sha256": "2d8aff8061db8f948d48fd6ecab759ba506caecdded9ae9b1661d4ae21f69ccf",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_walking_library_r04.py",
+          "target_sha256": "15246d86b641c8e0a395c4e25a2b72d9c2b1dd1187e8697348cae609c79622f9",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_walking_tracks_r04.py",
+          "target_sha256": "0d77a20a1f1a2d97c02a4144350f313f7afb061ef88dced875bc263a1967b2fb",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_components_r04.py",
+          "target_sha256": "31e29b967d745ba5eb4d756684fc088003c6410c964a214af52f35604bb82e18",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_library_r04.py",
+          "target_sha256": "2f2443189589caacfa5cc20e6b85c0e1ddb2feaf4bf416050e80ad3ed440b0b6",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_tracks_r04.py",
+          "target_sha256": "43514eea8200dcbb69278318b134b78a1dd2a9931e2a992fe7a3db4ed4fd4977",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/s08_fade_entry_r04.py",
+          "target_sha256": "3966955d3790abe65c9ed8812086dd6ce16baeef8aca8201f7ab3683e8ae47f2",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/infra/assemble_environment_review.py",
+          "target_sha256": "ca591e94b2e47bb73961e7846bfd7976c92a4d31cffa77e1d4ceea1d8483ca01",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/assemble_github_v01.py",
+          "target_sha256": "04160b491fe0351478c8b5828a9880ef96ff50c811c91f68169799e14fc754a4",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/environment_review_assembly_workflow.yml",
+          "target_sha256": "328060122e800019553cbfd782ff286a45551fe776692038773e964d96c11966",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/finish_v01_private_audio.py",
+          "target_sha256": "d9a725c8ca26990612572e19e23608f4cd7e4259c0f3e20425b163d35c939c75",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/full_v01_assembly_job.yml",
+          "target_sha256": "8346c7f2f9bab4626654efe259dc3aad534867c4c5e6f67193e2cad6b1d6a462",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/generate_environment_review_workflow.py",
+          "target_sha256": "579f045f376857ebd56baad019cf03aca89b3b72e05ce280a31e1ab4620a2b69",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/generate_full_direct_workflow.py",
+          "target_sha256": "1f860def860f70ddce47a4b8792b1a5ca8ff1a0e567d14c7296bfabf38bd872d",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/phone_road_transition_r21.py",
+          "target_sha256": "5f221ef49c180553685325180e392c0eb80f6b95b783ad34904540e12c1f4293",
+          "reason": "Only onset142–151, outside AU. Already present in AX/AZ."
+        },
+        {
+          "path": "car_references/infra/s24_execution_mode_r22.py",
+          "target_sha256": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+          "reason": "S24-only profile; enabled_for false below534."
+        },
+        {
+          "path": "car_references/infra/s24_production_profile_r22.py",
+          "target_sha256": "e5cc7216c5d29915efc27cfbe0c616bc79afe239fb8bfbc12213c8870f744541",
+          "reason": "S24-only profile; enabled_for false below534."
+        },
+        {
+          "path": "car_references/video01/currency_bottom_phase_r18.py",
+          "target_sha256": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb",
+          "reason": "Only395–400, outside AU/AX. Already present in AZ."
+        },
+        {
+          "path": "car_references/video01/data/currency_bottom_phase_r18.json",
+          "target_sha256": "d252ce74e598b281a92d9b9510e5b41cab1049e05891688e4b881e166c5d51fa",
+          "reason": "Only395–400, outside AU/AX. Already present in AZ."
+        },
+        {
+          "path": "car_references/video01/sunset_onset_environment_r21.py",
+          "target_sha256": "4783486385ee344c6be2117e129694845001067ed8cccc9bfcedaab4037baefd",
+          "reason": "Only onset142–151, outside AU. Already present in AX/AZ."
+        },
+        {
+          "path": "car_references/video01/sunset_onset_motion_r21.py",
+          "target_sha256": "6cda8ef0a46a4e2bcf43fb64af670b7f1c18fae379e43414632a392d8fcae609",
+          "reason": "Only onset142–151, outside AU. Already present in AX/AZ."
+        }
+      ],
+      "driver_AST_evidence": {
+        "identical_function_AST_sha256": {
+          "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+          "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+          "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+          "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+          "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+          "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+          "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+          "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+          "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+          "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+          "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+        },
+        "changed_function_names": [
+          "composite_crossfade",
+          "crossfade_recipe",
+          "render_native_scene"
+        ],
+        "target_added_function_names": [],
+        "native_beauty_render_and_finishing_tail_AST_exact": true,
+        "native_beauty_tail_AST_sha256": "381628cdc24d4794650a5289cf7ce40f9a9bef7726ae76e04b289f3d1a81215b"
+      }
+    },
+    {
+      "producer_commit": "4e7e4f29cb5e6425ae7e9bbb6fbe10801a7e0854",
+      "plan_id": "61ac0a554ee8679d01b32f06decfc1abfb9f925292b13536bfc24a632f19894e",
+      "native_plan_file": "evidence/AX/plan/car-direct-plan-49376718530-1-v01-000-000142-000143/car_render_plan.json",
+      "native_plan_sha256": "35c1eff673a5fc507c08fddf7e2e181eae5fb927d959cfda5da66526b6744855",
+      "native_source_filter": "video01/infra/characters/spec code and JSON, shared fonts/tools, asset manifest and package initializer; QA narratives/direct requests are not declared pixel dependencies.",
+      "checked_source_file_count": 334,
+      "all_selected_source_hashes_match_producer_git_blobs": true,
+      "unchanged_source_file_count": 321,
+      "changed_source_modules": [
+        {
+          "path": "car_references/characters/V01_EXPOSURE_R01.json",
+          "native_sha256": "b5dc6b7df0956371e701374fc7a5a45a139ae08a668dd4d846a480ab80368fb1",
+          "target_sha256": "3e786adf4b078b9021fbe0b7cd7ef93da8d6cc7a0000a495a9aa5c28d9011a8e",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_heart_graduate_r03.py",
+          "native_sha256": "0635e39a4b5640e3c787b12b51d1df3d65c1acc4e2749f45b0b27cd639717ca6",
+          "target_sha256": "9f33009bea4c7e48962d6611ad2878096e0ff680e56a90bd6548c6977d31cbaa",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_pose_library_r03.py",
+          "native_sha256": "b6a9fb66114a0a0cdcf1d673c17c9ef843b48fbdddab8b96bd16263ce0fb50a8",
+          "target_sha256": "7546b6cdc902109f71c207cb368656fb628efdce58a9ea42f893866a7857c296",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_repair_r03.py",
+          "native_sha256": "11dfcc8f968410d49b67cb0ab2744c1880aafdfc62a5e2d110260ca33d4903c1",
+          "target_sha256": "98e826389560a650aaf6216c519d382f0bd0e5d556a0d98fd2fa958126600b02",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/timeline_r03.py",
+          "native_sha256": "2a5bf18f5322cad55f81648e7aa7166f13a165d7d254c808e7cfda22126e8b4c",
+          "target_sha256": "fc7e23f0e5858099a9cdb870b1ff7e1c8accc666377a539ae8983f4a40261e6d",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py",
+          "native_sha256": "15b5cd2761c5a4db1549e6a19b788dc629d869b8ea5466b00273459238e6df04",
+          "target_sha256": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/front_bridge_diagnostic_r19.py",
+          "native_sha256": "af74ed110c32a85d3ed803510443300d98100f742f91449199053bccddbfb3c0",
+          "target_sha256": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "ad1c74579bc3397d4dd0ea8779f8841360fec3e2d94902ab8d1364f48cba1a5d",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6",
+          "applicability_class": "driver"
+        },
+        {
+          "path": "car_references/video01/currency_motion.py",
+          "native_sha256": "de118057feaeb4db62ce386f199b567c3d7543c4096de9c99f9528a985a1360e",
+          "target_sha256": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9",
+          "applicability_class": "currency"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "61f4f6d0c02c5547782f4f6ec167a7f5a149be2842c1304bf91a407a26acd994",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+          "applicability_class": "environment_AST"
+        },
+        {
+          "path": "car_references/video01/s24_atmosphere_r19.py",
+          "native_sha256": "000e1adbb304698e89817ff1fd710947dc81af3794cef8b45a64e4bfe77798d2",
+          "target_sha256": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_other_debris_r19.py",
+          "native_sha256": "e7fe03339326f8285fa9652edaf7ead1b4c45ef0284b25ba4da4d3011e06e54d",
+          "target_sha256": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_single_camera_r18.py",
+          "native_sha256": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+          "target_sha256": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a",
+          "applicability_class": "S24"
+        }
+      ],
+      "same_asset_manifest": true,
+      "selected_frames": [
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421
+      ],
+      "selected_intervals": [
+        [
+          142,
+          151
+        ],
+        [
+          402,
+          409
+        ],
+        [
+          411,
+          421
+        ]
+      ],
+      "selected_count": 29,
+      "native_asset_manifest_sha256": "bc16277b013a0319ab5a77ab9e6fb4a5f73c9d66b37f2349fc485dea6b329dfe",
+      "stage": "env_canary",
+      "native_source_manifest_sha256": "c2a3ba6f3d0d5730059dfa9b420a574338708a4272938f88251acc81d36b2101",
+      "native_driver_configuration_evidence": [
+        {
+          "path": "evidence/AX/F142_F143/car-receipts-49376718530-1-v01-000-000142-000143/driver_config.json",
+          "sha256": "81c5a89ae8b3402361fe7157143914499e9aad59716dee6ac9ce43c902ff7705",
+          "frames": [
+            142,
+            143
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AX/F144_F147/car-receipts-49376718530-1-v01-001-000144-000147/driver_config.json",
+          "sha256": "b35888208c3baf8f9b363220481fb0a656e2c84e2db7a5af751a2eac1f52ff23",
+          "frames": [
+            144,
+            145,
+            146,
+            147
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AX/F148_F151/car-receipts-49376718530-1-v01-002-000148-000151/driver_config.json",
+          "sha256": "a91415e88827a1a9a23114216c74196c0ef8ff25b8a6796fb764bac1fe02da03",
+          "frames": [
+            148,
+            149,
+            150,
+            151
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AX/F402_F407/car-receipts-49376718530-1-v01-004-000402-000407/driver_config.json",
+          "sha256": "ade223d1ba9d70b820e5192de1d52ca580ef9a6a5bd18c23f99d3249669fd9a4",
+          "frames": [
+            402,
+            403,
+            404,
+            405,
+            406,
+            407
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AX/F408_F414/car-receipts-49376718530-1-v01-005-000408-000414/driver_config.json",
+          "sha256": "0f467968a10b941e36553ebc4be7ca3c7946fe07a130a13992eabc61138d20c6",
+          "frames": [
+            408,
+            409,
+            411,
+            412,
+            413,
+            414
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AX/F415_F421/car-receipts-49376718530-1-v01-006-000415-000421/driver_config.json",
+          "sha256": "3547ffcce612172aef97bee2fd1879e122592df2be2ca034a3a1caef4ab14964",
+          "frames": [
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {
+            "character_method_diagnostic_frames": []
+          },
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        }
+      ],
+      "native_technical_manifests": [
+        {
+          "path": "evidence/AX/F142_F143/VERIFIED_RECEIPTS.json",
+          "sha256": "0c9c9b39ee5a8b51a79f185b433c5f1695ab8e828a014532cc9a77773132fd15",
+          "frames": [
+            142,
+            143
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AX/F144_F147/VERIFIED_RECEIPTS.json",
+          "sha256": "797b07f893fd240d6d12225baedfe53118dc65fd319b2554349b3571283b47b4",
+          "frames": [
+            144,
+            145,
+            146,
+            147
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AX/F148_F151/VERIFIED_RECEIPTS.json",
+          "sha256": "056be0d05760ccb1f82b75e4ed3a213ef0f59204b244e437faae7afbc8e6f445",
+          "frames": [
+            148,
+            149,
+            150,
+            151
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AX/F402_F407/VERIFIED_RECEIPTS.json",
+          "sha256": "49d50f9253aa6b7b227fef35c309e4d41a546c19bce547fa7c4b74f23ec8162f",
+          "frames": [
+            402,
+            403,
+            404,
+            405,
+            406,
+            407
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AX/F408_F414/VERIFIED_RECEIPTS.json",
+          "sha256": "bf840b19a8c08a86eaac460550bb79100e47b804006d7705395403afb692857e",
+          "frames": [
+            408,
+            409,
+            411,
+            412,
+            413,
+            414
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AX/F415_F421/VERIFIED_RECEIPTS.json",
+          "sha256": "2eb4adfe741884ed521277d07d6d1cea3c8002ff71634790a01316b2b4aab9fc",
+          "frames": [
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421
+          ],
+          "run_id": 49376718530,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        }
+      ],
+      "target_added_source_or_workflow_paths": [
+        {
+          "path": "car_references/characters/OWNER_PHOTO_SOURCE_TRACKS_R04.json",
+          "target_sha256": "61b3859ea112e610c7a97234bba20f82014584a2f1af6a10fc07563a99adc2d1",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/S10_EARLY_SOURCE_TRACKS_R04.json",
+          "target_sha256": "9dfa01d325319008f28347a86638a2de744c9944e49b44ce5b3710f2a770e1d9",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/S12_SOURCE_EXPOSURE_R04.json",
+          "target_sha256": "e0e772aad1467b6fff9880b4dbfe3187399d6b6227e00f0d053ae419c641eacb",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_heart_entry_r04.py",
+          "target_sha256": "4d6353ae1ce68d93370dd62c1709da37bb4e70e68c7fe23969240f9445fda216",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_heart_entry_tracks_r04.py",
+          "target_sha256": "8fc1f13da4020f327061b4e7008e74f50dfc9af3b891963c2460005ce2dee548",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_library_r04.py",
+          "target_sha256": "aa8c08bd458248815cdd4fbb2bc8440c27d13c6590b63231d32735b9603f78c0",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_tracks_r04.py",
+          "target_sha256": "768b5a68eed98db5c5bceb0d367e458f5490fde973f18e6f56ddfd1c05c4bde5",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_components_r04.py",
+          "target_sha256": "f75a38d1e3aafe0495c1ab41ef2362203642a8e4f4b765d43a59b3d249da3d74",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_library_r04.py",
+          "target_sha256": "8219f74cbfb1623794344962d5e1a76c099fea4344dec1a185c8ecd84a684d4c",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_photo_tracks_r04.py",
+          "target_sha256": "16cefe88371cb1243d0d6a0ea97b67a5e92a144368b3cfd94cfa5c01090652f4",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_components_r04.py",
+          "target_sha256": "31e29b967d745ba5eb4d756684fc088003c6410c964a214af52f35604bb82e18",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_library_r04.py",
+          "target_sha256": "2f2443189589caacfa5cc20e6b85c0e1ddb2feaf4bf416050e80ad3ed440b0b6",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_tracks_r04.py",
+          "target_sha256": "43514eea8200dcbb69278318b134b78a1dd2a9931e2a992fe7a3db4ed4fd4977",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/infra/assemble_environment_review.py",
+          "target_sha256": "ca591e94b2e47bb73961e7846bfd7976c92a4d31cffa77e1d4ceea1d8483ca01",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/environment_review_assembly_workflow.yml",
+          "target_sha256": "328060122e800019553cbfd782ff286a45551fe776692038773e964d96c11966",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/generate_environment_review_workflow.py",
+          "target_sha256": "579f045f376857ebd56baad019cf03aca89b3b72e05ce280a31e1ab4620a2b69",
+          "reason": "Assembly/workflow tooling not called during construction of selected historical native frames; does not alter PNGs."
+        },
+        {
+          "path": "car_references/infra/s24_execution_mode_r22.py",
+          "target_sha256": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+          "reason": "S24-only profile; enabled_for false below534."
+        },
+        {
+          "path": "car_references/infra/s24_production_profile_r22.py",
+          "target_sha256": "e5cc7216c5d29915efc27cfbe0c616bc79afe239fb8bfbc12213c8870f744541",
+          "reason": "S24-only profile; enabled_for false below534."
+        },
+        {
+          "path": "car_references/video01/currency_bottom_phase_r18.py",
+          "target_sha256": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb",
+          "reason": "Only395–400, outside AU/AX. Already present in AZ."
+        },
+        {
+          "path": "car_references/video01/data/currency_bottom_phase_r18.json",
+          "target_sha256": "d252ce74e598b281a92d9b9510e5b41cab1049e05891688e4b881e166c5d51fa",
+          "reason": "Only395–400, outside AU/AX. Already present in AZ."
+        }
+      ],
+      "driver_AST_evidence": {
+        "identical_function_AST_sha256": {
+          "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+          "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+          "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+          "composite_crossfade": "cd352eedff9e347ab32ec9e9f73ff6b09ee8b41721b0a981ccfe4d0421945fe7",
+          "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+          "crossfade_recipe": "acb67dd947fab276449db815112893a1eccf9b1d24d4294f5bf4980b37d4e4fe",
+          "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+          "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+          "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+          "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+          "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+          "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+          "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+        },
+        "changed_function_names": [
+          "render_native_scene"
+        ],
+        "target_added_function_names": [],
+        "native_beauty_render_and_finishing_tail_AST_exact": true,
+        "native_beauty_tail_AST_sha256": "381628cdc24d4794650a5289cf7ce40f9a9bef7726ae76e04b289f3d1a81215b"
+      }
+    },
+    {
+      "producer_commit": "a0642823204a3c361314883a3d0beb4d9b69f3b0",
+      "plan_id": "a7fcd555012154110a51c49c0877288350c1ba1713c4e87f060c64875a6aa1d0",
+      "native_plan_file": "evidence/AZ/plan/car-direct-plan-49379774069-1-v01-000-000383-000388/car_render_plan.json",
+      "native_plan_sha256": "9ccf9635d19f49119745bdb48914eae398fa960943ac3e9f559dd8c1b9013903",
+      "native_source_filter": "video01/infra/characters/spec code and JSON, shared fonts/tools, asset manifest and package initializer; QA narratives/direct requests are not declared pixel dependencies.",
+      "checked_source_file_count": 345,
+      "all_selected_source_hashes_match_producer_git_blobs": true,
+      "unchanged_source_file_count": 334,
+      "changed_source_modules": [
+        {
+          "path": "car_references/characters/V01_EXPOSURE_R01.json",
+          "native_sha256": "387c5b66024217ac0053b2890ad36deb02468d873e72bd482b171110ee11ef7a",
+          "target_sha256": "3e786adf4b078b9021fbe0b7cd7ef93da8d6cc7a0000a495a9aa5c28d9011a8e",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_pose_library_r03.py",
+          "native_sha256": "08b4f274ddbad170b7816a3f7694f64a5618130cbf41683e8de322f49d9d21fd",
+          "target_sha256": "7546b6cdc902109f71c207cb368656fb628efdce58a9ea42f893866a7857c296",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/owner_repair_r03.py",
+          "native_sha256": "11dfcc8f968410d49b67cb0ab2744c1880aafdfc62a5e2d110260ca33d4903c1",
+          "target_sha256": "98e826389560a650aaf6216c519d382f0bd0e5d556a0d98fd2fa958126600b02",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/characters/timeline_r03.py",
+          "native_sha256": "07314f94d23521cc26c58563c736eea0dd55fb2a52759048367f227ca8cdbb40",
+          "target_sha256": "fc7e23f0e5858099a9cdb870b1ff7e1c8accc666377a539ae8983f4a40261e6d",
+          "applicability_class": "actors_inactive"
+        },
+        {
+          "path": "car_references/infra/foreground_wheel_bridge_diagnostic_r19.py",
+          "native_sha256": "15b5cd2761c5a4db1549e6a19b788dc629d869b8ea5466b00273459238e6df04",
+          "target_sha256": "56702f0e28f192a63b976079d68f1e2e3b627ce89b45f3ef272f0078584cc7b2",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/front_bridge_diagnostic_r19.py",
+          "native_sha256": "af74ed110c32a85d3ed803510443300d98100f742f91449199053bccddbfb3c0",
+          "target_sha256": "11c8e9a6ae9225fde572c118b5a0209ae7e9281bb6e9873fc415e0ba239d11cc",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/infra/render_job.py",
+          "native_sha256": "ad1c74579bc3397d4dd0ea8779f8841360fec3e2d94902ab8d1364f48cba1a5d",
+          "target_sha256": "d8f3bcf37007e361d6f34f9f5ab2662d3cd20dc21beb90f21086ae47fa5930d6",
+          "applicability_class": "driver"
+        },
+        {
+          "path": "car_references/video01/environment.py",
+          "native_sha256": "61f4f6d0c02c5547782f4f6ec167a7f5a149be2842c1304bf91a407a26acd994",
+          "target_sha256": "9e7ad8443e0a34f66333a9edff1b06a603aa2baa0faa15aa5866762ffb03a70b",
+          "applicability_class": "environment_AST"
+        },
+        {
+          "path": "car_references/video01/s24_atmosphere_r19.py",
+          "native_sha256": "000e1adbb304698e89817ff1fd710947dc81af3794cef8b45a64e4bfe77798d2",
+          "target_sha256": "b9d13f11c9403d64355e3d8dcd5c76a51b8c9e0a07cb90172c2dbafa4e693b06",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_other_debris_r19.py",
+          "native_sha256": "819f9fab5272946949ce0b422302a6e65eec0e9f39158e35a4005f0c3f20ca4a",
+          "target_sha256": "98e5c05e1b4eccd0e69f177c7683fecde04d0db3d2d35eb755c1ef51fdd21250",
+          "applicability_class": "S24"
+        },
+        {
+          "path": "car_references/video01/s24_single_camera_r18.py",
+          "native_sha256": "29ceba0d0978bcbc25dfd875a408f9162cac26d54a88b9534d45026c7dbb9e5a",
+          "target_sha256": "4126f6b4dcaa8f32463956c50a4bb103be4589bdca89f8a56a3c414467e67e1a",
+          "applicability_class": "S24"
+        }
+      ],
+      "same_asset_manifest": true,
+      "selected_frames": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400
+      ],
+      "selected_intervals": [
+        [
+          383,
+          400
+        ]
+      ],
+      "selected_count": 18,
+      "native_asset_manifest_sha256": "bc16277b013a0319ab5a77ab9e6fb4a5f73c9d66b37f2349fc485dea6b329dfe",
+      "stage": "env_canary",
+      "native_source_manifest_sha256": "f64a245bda059234fd8d0d21e0045de11888e290f408a5e2fc3ebfd003be3e92",
+      "native_driver_configuration_evidence": [
+        {
+          "path": "evidence/AZ/F383_F388/car-receipts-49379774069-1-v01-000-000383-000388/driver_config.json",
+          "sha256": "fdba62a6b324224802f6e77728669a3038850ef91044a892d304f9640e3cc03c",
+          "frames": [
+            383,
+            384,
+            385,
+            386,
+            387,
+            388
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AZ/F389_F394/car-receipts-49379774069-1-v01-001-000389-000394/driver_config.json",
+          "sha256": "85bc17b8c74bcdf841f3fcb1b875dfd2298bc9af56369136ca98dfcd916477c1",
+          "frames": [
+            389,
+            390,
+            391,
+            392,
+            393,
+            394
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        },
+        {
+          "path": "evidence/AZ/F395_F400/car-receipts-49379774069-1-v01-002-000395-000400/driver_config.json",
+          "sha256": "e453aa65cf8268a45533eb6185f7d107c9431965c2eb0b9e99b387479e57a2d7",
+          "frames": [
+            395,
+            396,
+            397,
+            398,
+            399,
+            400
+          ],
+          "stage": "env_canary",
+          "diagnostic_or_probe_overlap": {},
+          "ordinary_environment_configuration": true,
+          "production_actor_activation": false
+        }
+      ],
+      "native_technical_manifests": [
+        {
+          "path": "evidence/AZ/F383_F388/VERIFIED_RECEIPTS.json",
+          "sha256": "ef4179c6fd16690adbb27221c51a6a2b946117b4a0e43cd0797edc94bc105b35",
+          "frames": [
+            383,
+            384,
+            385,
+            386,
+            387,
+            388
+          ],
+          "run_id": 49379774069,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AZ/F389_F394/VERIFIED_RECEIPTS.json",
+          "sha256": "746d7f587ce3c7e66b955cfb8d404a79f187db906da4131b60c7c4ba62775729",
+          "frames": [
+            389,
+            390,
+            391,
+            392,
+            393,
+            394
+          ],
+          "run_id": 49379774069,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        },
+        {
+          "path": "evidence/AZ/F395_F400/VERIFIED_RECEIPTS.json",
+          "sha256": "d91d9149fc5aa93916b44589eacaa184d5fe19fe4219e38d4926fab96387f025",
+          "frames": [
+            395,
+            396,
+            397,
+            398,
+            399,
+            400
+          ],
+          "run_id": 49379774069,
+          "archive_PNG_receipt_binding_verified": true,
+          "all_frame_scene_reopen_claimed": false
+        }
+      ],
+      "target_added_source_or_workflow_paths": [
+        {
+          "path": "car_references/characters/S12_SOURCE_EXPOSURE_R04.json",
+          "target_sha256": "e0e772aad1467b6fff9880b4dbfe3187399d6b6227e00f0d053ae419c641eacb",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_library_r04.py",
+          "target_sha256": "aa8c08bd458248815cdd4fbb2bc8440c27d13c6590b63231d32735b9603f78c0",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_opening_tracks_r04.py",
+          "target_sha256": "768b5a68eed98db5c5bceb0d367e458f5490fde973f18e6f56ddfd1c05c4bde5",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_components_r04.py",
+          "target_sha256": "31e29b967d745ba5eb4d756684fc088003c6410c964a214af52f35604bb82e18",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_library_r04.py",
+          "target_sha256": "2f2443189589caacfa5cc20e6b85c0e1ddb2feaf4bf416050e80ad3ed440b0b6",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/characters/owner_wheel_tracks_r04.py",
+          "target_sha256": "43514eea8200dcbb69278318b134b78a1dd2a9931e2a992fe7a3db4ed4fd4977",
+          "reason": "Inactive source-ready actor library."
+        },
+        {
+          "path": "car_references/infra/s24_execution_mode_r22.py",
+          "target_sha256": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+          "reason": "S24-only profile; enabled_for false below534."
+        },
+        {
+          "path": "car_references/infra/s24_production_profile_r22.py",
+          "target_sha256": "e5cc7216c5d29915efc27cfbe0c616bc79afe239fb8bfbc12213c8870f744541",
+          "reason": "S24-only profile; enabled_for false below534."
+        }
+      ],
+      "driver_AST_evidence": {
+        "identical_function_AST_sha256": {
+          "build_native_scene": "1eb2d069e3716d91bb6777a84ff2c08d5f74bb96c3a650095e6b183516645318",
+          "camera_state": "d7e560355f75df8b2ee704b826cf7bacedf1254b4dbef104bdbffbcd6d8b781f",
+          "check_resources": "41475f7ab92df9931485b646408656e082747d0c97343e7eba2e5f5f2f13f0f5",
+          "composite_crossfade": "cd352eedff9e347ab32ec9e9f73ff6b09ee8b41721b0a981ccfe4d0421945fe7",
+          "composite_title": "585482c0b6199739f756c1360e5a93bfaa4b155411bca65e6fc089b8ac09ed60",
+          "crossfade_recipe": "acb67dd947fab276449db815112893a1eccf9b1d24d4294f5bf4980b37d4e4fe",
+          "finish_title_occlusion": "1d39e652885be9a4a7d1933fb5bf26f25d06ea3d7142d35136e10a94d144c675",
+          "prepare_title": "dc2307ddda4aa72a594acb2ed9410225a109a08d18b9457541982287d304aa04",
+          "prepare_title_occlusion": "4605aaf0992be553ab30f10cee23b5261a2b687fcc16d6ac3549e9f307446ecf",
+          "record_json": "8bf966ee99b0658b15d8eb58ad6aa7cd9414e0f8db54063816e353935d6e8219",
+          "render_auxiliary": "a11f5e150cf13f2439a2cafd4f362d172736a15db746e3837d08edb8f418573d",
+          "sha": "e3b0d776e1968e5f4b2c1ad1dcc49f9240e150a726d682dfa92b5071b10229e9",
+          "state_signature": "1e0fdb9fdc12dc78f8418d362137b131659b48d05eb990c9828b249d7c19797d"
+        },
+        "changed_function_names": [
+          "render_native_scene"
+        ],
+        "target_added_function_names": [],
+        "native_beauty_render_and_finishing_tail_AST_exact": true,
+        "native_beauty_tail_AST_sha256": "381628cdc24d4794650a5289cf7ce40f9a9bef7726ae76e04b289f3d1a81215b"
+      }
+    }
+  ],
+  "changed_module_classes": {
+    "actors_inactive": "Selected configs have no actor activation and no selected character diagnostic. Altered source-ready libraries are not built; no actor native acceptance is inferred.",
+    "environment_AST": "AU build_scene exactly matches after ordinary branch specialization for all59 selected frames; other26 common functions match and extra sunset motion branch is shot8-only. AX/AZ all28 environment functions match. Added reset keys are absent metadata on the fresh frame.",
+    "driver": "Actual embedded DRIVER is parsed. Common helper functions and the complete beauty/finishing tail from scene.render.filepath through return match. AX/AZ only differ in R22 branches that return false below534. AU also has onset crossfade changes restricted142–151.",
+    "diagnostic_UV": "UV diagnostic changes are never selected in AU188–246. Ordinary onset applies142–151 only.",
+    "cash_template": "AU shots9–12 never build seller or reaction cash. AX already contains the current R20 S19 pose and geometry-only S24 template split; active AX cash modules are byte-identical to BA.",
+    "currency": "R18 affects only IDs23/25/34 at395–400. AU188–246 and AX142–151 never build burst. AX402 returns an empty track list before overrides; AX403–421 skips the environment383–402 FX hook. AZ already rendered the exact final currency code/data.",
+    "S24": "R22/diagnostic shared cores only apply534–622. enabled_for returns False below534 before reading request/transition admission. All selected frames are below534."
+  },
+  "environment_AST_evidence": {
+    "AU": {
+      "producer": "d314458214c63f7c5387e46c33f3cecd85579251",
+      "target": "2b577858e22a53c2296a2119d6a22bec734859ab",
+      "frames": [
+        188,
+        246
+      ],
+      "count": 59,
+      "all_specialized_build_scene_AST_exact": true,
+      "other26_common_functions_exact": true,
+      "frame_proofs": [
+        {
+          "frame": 188,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 189,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 190,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 191,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 192,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 193,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 194,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 195,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 196,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 197,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 198,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 199,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 200,
+          "specialized_build_scene_AST_sha256": "594aa669afdf41752674ff6390a6160339ae5d7254171136022d27bb1aec3c8d"
+        },
+        {
+          "frame": 201,
+          "specialized_build_scene_AST_sha256": "84ee8f1932518a3eab578980af440e1dfe69d8440550c8c32020800154f0b290"
+        },
+        {
+          "frame": 202,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 203,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 204,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 205,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 206,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 207,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 208,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 209,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 210,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 211,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 212,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 213,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 214,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 215,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 216,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 217,
+          "specialized_build_scene_AST_sha256": "ffe384599aa22c98bd470735fd656209a2b1df7dfbbe0a0369827c2fe309d305"
+        },
+        {
+          "frame": 218,
+          "specialized_build_scene_AST_sha256": "9ee0a3de47fb2516d46aeb74ec035357990e687eeb4f81ccacc6a71f9eaa626f"
+        },
+        {
+          "frame": 219,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 220,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 221,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 222,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 223,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 224,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 225,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 226,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 227,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 228,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 229,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 230,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 231,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 232,
+          "specialized_build_scene_AST_sha256": "96045e67b196341c3de73e815beeaa4912f6b2bf06149b59fdad202763a74883"
+        },
+        {
+          "frame": 233,
+          "specialized_build_scene_AST_sha256": "403ff683f8ecac750065af9dcea397b9fc6ee33be56c8563714a644f0460f36e"
+        },
+        {
+          "frame": 234,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 235,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 236,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 237,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 238,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 239,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 240,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 241,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 242,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 243,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 244,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 245,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        },
+        {
+          "frame": 246,
+          "specialized_build_scene_AST_sha256": "6890fa404bf20d9203b4c3107caf7210666b313f887d2d6e4adf86a88287b2cb"
+        }
+      ]
+    },
+    "AX": {
+      "all_28_environment_function_AST_exact": true,
+      "function_AST_sha256": {
+        "_add": "f655f1d721f85d9009762f6c080c2b778dc4fd60c53939866acc7827c8bf81a2",
+        "_banknote_material": "2b197b7c3c27e3c93ec91e235d1f3cd8eaafd4d638d466da7aa931d8492f3435",
+        "_bridge_rear_emitter": "4d179f8fa94548a559b45f0bd6fd035af4d765a6da7cf30010ce2ffece53e885",
+        "_bridge_rear_tire_emitters": "b730da744b4d7edda0eed550fa55506384400de3a426c10b6f3cafcfd87b76c6",
+        "_bridge_vehicle_state": "b1b65bf9dc8948806d37c37bd51593d55f485207d9c997685db95b99fcd21593",
+        "_camera": "76303bfae6d6e23c5fbd18bf40bc054169abf031b91bf86a4abbdea80f5dcac9",
+        "_camera_plane": "6f844ad2088f33203850a209ff72df8c569cf8102c1c5a87f8f7334312ef2c7c",
+        "_clamp": "ca58c8087c67b6aad3b462e7383fb608a4590b048bb8fe5ad801ecd268fb7c1d",
+        "_crash_atmosphere": "56fd7b35bdb63618afc13182b646872a2aa16b371d0314399f86aa30652beac1",
+        "_departure_camera": "1ba3d54d887cae3c0b72cc77f015742676a61bcb09857416dba0f93e34e07a92",
+        "_departure_pose": "ca8ec0a2f6840465bb77dee29156cabcd7e332fd708deb2a21aa66ca0ea1194a",
+        "_departure_rear_emitter": "280ec370b7fd0f99a81e090dd368c1cc4022d075a7b8214b47edb5a31e58d11a",
+        "_departure_steering": "8f9957fa21e5a9f6121c85c45e49bf042c4d75203e253de1345c008a0c64f7c1",
+        "_ease": "40d1437b4d1d2ad5159a6a69994832bb7082913fb80f5bb6b80d304b2a12ba60",
+        "_export_interactions": "cfcf17049491b751bad74408c0fb04168c8f88077f3f277ee5b2e4afcc76e63a",
+        "_fade_for": "c7ed8bc109899010acae07ec2126511c9eb967900c97183a5a73c01ff8aff9b6",
+        "_fallback_vehicle_anchor": "d7c3f9c9dc5401734116263510eb3f9a648afc72f883b0c39781d202ef84fbb9",
+        "_interaction": "2732e4741b772c2b63187735fdfc37afb1580319583185d8b8f04da7a38b1059",
+        "_lerp": "f7077d199f25987dce52a5e6d3b934e20e4be2b555a5d277d5cadb50c8da7d5a",
+        "_money_burst": "9ee9754cf166a9d9146db447708bb7b78f571cd3e200ea25d2df05f95517d8b0",
+        "_phone": "9646fa414b9b85bc797479abb8dd987497e4e294c503ff5c55d411e1044eacf9",
+        "_point_with_car": "e497c5cb619989f73416397c590c16f0771ff2d90228e151bde0eccc7922cee0",
+        "_reset_frame_owned_scene_state": "286ef00d30d81089a976ae36902891602f1464dde8f8bd629534561970add87c",
+        "_s08_native_motion_blur": "9d675244bf4abeaf9bc9d9e7c9233201b1b7fc6e7fd7a1ce0ad729c573bb67a1",
+        "_shot": "3cc4218458c36ebb14d1487e69c37f7175c5bcc0a1623d834612e63b5a870b2e",
+        "_sunset_road_state": "1cfcb4fee16526f0a61cafabd8d30dfceb001d8fd1203faa4e9755596c4bb980",
+        "_title_independent_fade": "b9a6ed731e12a81004da832e0225c095e8aa03c1ac61695466b322e1b8398387",
+        "build_scene": "bf90f4f00f82d5fa5caeea4376da36d00f85e7abd929818a7ac20580eb23287c"
+      }
+    },
+    "AZ": {
+      "all_28_environment_function_AST_exact": true,
+      "function_AST_sha256": {
+        "_add": "f655f1d721f85d9009762f6c080c2b778dc4fd60c53939866acc7827c8bf81a2",
+        "_banknote_material": "2b197b7c3c27e3c93ec91e235d1f3cd8eaafd4d638d466da7aa931d8492f3435",
+        "_bridge_rear_emitter": "4d179f8fa94548a559b45f0bd6fd035af4d765a6da7cf30010ce2ffece53e885",
+        "_bridge_rear_tire_emitters": "b730da744b4d7edda0eed550fa55506384400de3a426c10b6f3cafcfd87b76c6",
+        "_bridge_vehicle_state": "b1b65bf9dc8948806d37c37bd51593d55f485207d9c997685db95b99fcd21593",
+        "_camera": "76303bfae6d6e23c5fbd18bf40bc054169abf031b91bf86a4abbdea80f5dcac9",
+        "_camera_plane": "6f844ad2088f33203850a209ff72df8c569cf8102c1c5a87f8f7334312ef2c7c",
+        "_clamp": "ca58c8087c67b6aad3b462e7383fb608a4590b048bb8fe5ad801ecd268fb7c1d",
+        "_crash_atmosphere": "56fd7b35bdb63618afc13182b646872a2aa16b371d0314399f86aa30652beac1",
+        "_departure_camera": "1ba3d54d887cae3c0b72cc77f015742676a61bcb09857416dba0f93e34e07a92",
+        "_departure_pose": "ca8ec0a2f6840465bb77dee29156cabcd7e332fd708deb2a21aa66ca0ea1194a",
+        "_departure_rear_emitter": "280ec370b7fd0f99a81e090dd368c1cc4022d075a7b8214b47edb5a31e58d11a",
+        "_departure_steering": "8f9957fa21e5a9f6121c85c45e49bf042c4d75203e253de1345c008a0c64f7c1",
+        "_ease": "40d1437b4d1d2ad5159a6a69994832bb7082913fb80f5bb6b80d304b2a12ba60",
+        "_export_interactions": "cfcf17049491b751bad74408c0fb04168c8f88077f3f277ee5b2e4afcc76e63a",
+        "_fade_for": "c7ed8bc109899010acae07ec2126511c9eb967900c97183a5a73c01ff8aff9b6",
+        "_fallback_vehicle_anchor": "d7c3f9c9dc5401734116263510eb3f9a648afc72f883b0c39781d202ef84fbb9",
+        "_interaction": "2732e4741b772c2b63187735fdfc37afb1580319583185d8b8f04da7a38b1059",
+        "_lerp": "f7077d199f25987dce52a5e6d3b934e20e4be2b555a5d277d5cadb50c8da7d5a",
+        "_money_burst": "9ee9754cf166a9d9146db447708bb7b78f571cd3e200ea25d2df05f95517d8b0",
+        "_phone": "9646fa414b9b85bc797479abb8dd987497e4e294c503ff5c55d411e1044eacf9",
+        "_point_with_car": "e497c5cb619989f73416397c590c16f0771ff2d90228e151bde0eccc7922cee0",
+        "_reset_frame_owned_scene_state": "286ef00d30d81089a976ae36902891602f1464dde8f8bd629534561970add87c",
+        "_s08_native_motion_blur": "9d675244bf4abeaf9bc9d9e7c9233201b1b7fc6e7fd7a1ce0ad729c573bb67a1",
+        "_shot": "3cc4218458c36ebb14d1487e69c37f7175c5bcc0a1623d834612e63b5a870b2e",
+        "_sunset_road_state": "1cfcb4fee16526f0a61cafabd8d30dfceb001d8fd1203faa4e9755596c4bb980",
+        "_title_independent_fade": "b9a6ed731e12a81004da832e0225c095e8aa03c1ac61695466b322e1b8398387",
+        "build_scene": "bf90f4f00f82d5fa5caeea4376da36d00f85e7abd929818a7ac20580eb23287c"
+      }
+    }
+  },
+  "active_family_target_file_pins": {
+    "car_references/video01/maintenance_surface_readability_r15.py": "a40efe431295e97500ac4b1a1af63eb99f45d57a05c5b171a9b43339c5238034",
+    "car_references/video01/remaining_hand_props.py": "d86666ea76262b0b63a2bb524e0eee6771e2616201a772186e19770c0b7bfacc",
+    "car_references/video01/seller_cash_pose_r20.py": "aa19b2c79aa4a2bf321b3c3c62252c3b3ab2a5f47c465092a56f616b4a96ba2f",
+    "car_references/video01/data/seller_cash_pose_r20.json": "5b318f2ab290f68330a7082a4c0e9c93a39d6e1eaaa789b8462c5e80cf266c4f",
+    "car_references/infra/phone_road_transition_r21.py": "5f221ef49c180553685325180e392c0eb80f6b95b783ad34904540e12c1f4293",
+    "car_references/infra/phone_road_uv_onset_r18.py": "88a1db00484a045ac72c92c7344e74ce54785cbdcc0a20ca720b78e216665fd7",
+    "car_references/video01/sunset_onset_motion_r21.py": "6cda8ef0a46a4e2bcf43fb64af670b7f1c18fae379e43414632a392d8fcae609",
+    "car_references/video01/sunset_onset_environment_r21.py": "4783486385ee344c6be2117e129694845001067ed8cccc9bfcedaab4037baefd",
+    "car_references/video01/currency_motion.py": "146a0a3bf1b72e1ce61fa61e92145cac0877f76eed810a85e311705a3a1748b9",
+    "car_references/video01/currency_bottom_phase_r18.py": "7bea462f1eae1197574f2eac3e86ec6f5ad596b1379180048ca2f8d83b763abb",
+    "car_references/video01/data/currency_bottom_phase_r18.json": "d252ce74e598b281a92d9b9510e5b41cab1049e05891688e4b881e166c5d51fa",
+    "car_references/infra/s24_execution_mode_r22.py": "54b189a1b12590ccecf7b757689f745575a6acb4130dbec1628fd3eacb451059",
+    "car_references/infra/s24_production_profile_r22.py": "e5cc7216c5d29915efc27cfbe0c616bc79afe239fb8bfbc12213c8870f744541"
+  },
+  "existing_actual_reviews": [
+    {
+      "path": "car_references/qa/stage2_20261214/AU_S09_S12_FULL188_246_ACTUAL_REVIEW.json",
+      "sha256": "afa73ca3d9184ee4b79fb4650de1be2736e0586612ce25e6aa12e6f955864627",
+      "group": "AU",
+      "extension_frames": [
+        [
+          188,
+          246
+        ]
+      ],
+      "actual_review_result_key": "scoped_full59_environment_visual_and_motion_pass",
+      "actual_review_result": true,
+      "scope": "Existing completed source/native review. P2 and persistence limits retained; no new image review claimed."
+    },
+    {
+      "path": "car_references/qa/stage2_20261214/AX_AS_CASH401_422_FULL_ACTUAL_REVIEW.json",
+      "sha256": "3bf49416d83fb5ac6f33b042d4419da6600c05f227d3089152a6d0b47be6c24b",
+      "group": "AX",
+      "extension_frames": [
+        [
+          402,
+          409
+        ],
+        [
+          411,
+          421
+        ]
+      ],
+      "actual_review_result_key": "scoped_full22_cash_environment_motion_pass",
+      "actual_review_result": true,
+      "scope": "Existing completed source/native review. P2 and persistence limits retained; no new image review claimed."
+    },
+    {
+      "path": "car_references/qa/stage2_20261214/AX_UV139_152_FULL_ACTUAL_REVIEW.json",
+      "sha256": "ce7b290c037327d7acafb92a3d5aff2b2c51c74fa2b0be133eff5728a3a93cd6",
+      "group": "AX",
+      "extension_frames": [
+        [
+          142,
+          151
+        ]
+      ],
+      "actual_review_result_key": "scoped_environment_transition_visual_and_motion_pass",
+      "actual_review_result": true,
+      "scope": "Existing completed source/native review. P2 and persistence limits retained; no new image review claimed."
+    },
+    {
+      "path": "car_references/qa/stage2_20261214/AZ_CURRENCY_FULL383_400_ACTUAL_REVIEW.json",
+      "sha256": "65ea76cd0e3a0d284fadeba1bbfb896ef9228c7161b4c67a6ea4e0bb3c559c37",
+      "group": "AZ",
+      "extension_frames": [
+        [
+          383,
+          400
+        ]
+      ],
+      "actual_review_result_key": "status",
+      "actual_review_result": "SCOPED_CURRENCY_CONTINUITY_PASS_WITH_P2_VISUAL_RESIDUALS",
+      "scope": "Existing completed source/native review. P2 and persistence limits retained; no new image review claimed."
+    }
+  ],
+  "limits": {
+    "source_pixel_identity_claimed": false,
+    "rerender_byte_identity_claimed": false,
+    "per_frame_actual_scene_reopen_claimed": false,
+    "actor_acceptance_claimed": false,
+    "S24_actual_acceptance_claimed": false,
+    "whole_environment_pass_claimed": false,
+    "whole_video_QA_rounds": 0,
+    "CURRENT_COVERAGE_modified": false,
+    "previous_report_modified": false
+  },
+  "finding": "All selected actual ordinary producer paths AU59, AX29 and AZ18 remain applicable to immutable BA. With the previous446-frame source report the union is exactly534 unique frames0–533. Actual review conclusions remain those of the pinned reports; neither S24 nor actors are included."
+}

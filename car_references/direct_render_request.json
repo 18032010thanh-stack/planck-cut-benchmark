@@ -1,15 +1,16 @@
 {
-  "request_id": "v01_bc_seated309_actual_reopen_state_forensics",
+  "request_id": "v01_bd_rigid_registration567_and_wrist_provenance309",
   "stage": "env_canary",
   "frame_count": 623,
   "frames": [
-    309
+    309,
+    567
   ],
   "width": 720,
   "height": 1280,
   "samples": 32,
   "threads": 4,
-  "max_parallel": 1,
+  "max_parallel": 2,
   "save_blend": true,
   "chunk_size": 1,
   "render_timeout_minutes": 35,
@@ -26,19 +27,35 @@
       "frame_reservation_seconds": [
         650
       ]
+    },
+    {
+      "frames": [
+        567
+      ],
+      "timeout_minutes": 35,
+      "frame_reservation_seconds": [
+        650
+      ]
     }
   ],
   "quality_scope": {
-    "purpose": "Retain strict save/reopen rejection and collect actual exact state/raw-transform differences after BB. No geometry/contact/pose changes and no success inference.",
+    "purpose": "Verify actual309 scene reopen after enabling evaluation of render-hidden provenance; verify actual567 complete geometry registration without ill-conditioned offscreen pivot rejection. Geometry, source poses, camera and strict contact limits retained.",
     "production_actors": false,
-    "native_visual_pass": false,
-    "native_contact_pass": false,
-    "native_motion_pass": false,
-    "whole_video_QA_rounds": 0,
     "diagnostic_only_frames": [
       309
     ],
-    "freeze_sha256": "4f11df2d4d764a78d765fe983a47e9f63e41bea6241e0538bfa6a7662fb53475"
+    "ordinary_registration_only_frames": [
+      567
+    ],
+    "known_visual_P1_retained": [
+      "S24 visible debris onset missing564\u2013566;567 image for root-cause review, not visual acceptance"
+    ],
+    "hand_freeze_sha256": "c33267b9079ed85efd042b1ac1c32e8d68ada29e91e6187a74949f5939d7645e",
+    "registration_freeze_sha256": "3d6b8bd34d4102df3cef5a6bd561c16c9b6d35dbc6659abae5d5098eaf177da6",
+    "native_visual_pass": false,
+    "native_motion_pass": false,
+    "whole_environment_pass": false,
+    "whole_video_QA_rounds": 0
   },
   "character_method_diagnostic_frames": [
     309
